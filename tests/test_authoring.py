@@ -52,3 +52,14 @@ def test_pinned_project_resources_and_knowledge_proposals(call):
     assert call("next", **scope, target_type="spec", target_id=spec["id"]) == guide
     hits = call("knowledge_search", **scope, query="Indicator", layer="working")["hits"]
     assert next(hit for hit in hits if hit["source"]["id"] == spec["id"])["related_refs"] == [first["ref"]]
+
+
+def test_relationships_reject_cross_project_references_without_writes(call):
+    first = call("project_save", name="First", purpose="Independent scope")["entity"]
+    second = call("project_save", name="Second", purpose="Independent scope")["entity"]
+    specs = [call("spec_save", project_id=project["id"], title="Delivery", purpose="Visibility",
+                  scope="Show status", delivery_context="greenfield")["entity"] for project in (first, second)]
+    call("relation_save", project_id=first["id"], source_ref=specs[0]["ref"],
+         target_ref=specs[1]["ref"], relation="depends_on", error="scope_mismatch")
+    assert call("list", scope_ref=first["ref"], kind="relations")["items"] == []
+    assert call("list", scope_ref=second["ref"], kind="relations")["items"] == []

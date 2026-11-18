@@ -33,8 +33,8 @@
     },
     {
       "id": "SCOPE-02",
-      "status": "partial",
-      "evidence": "A transferência entre Specs é proibida pelo serviço. Falta o teste dedicado de composição entre projetos."
+      "status": "passed",
+      "evidence": "tests/test_authoring.py"
     },
     {
       "id": "SCOPE-03",
@@ -224,7 +224,7 @@
     {
       "id": "PACKAGING-02",
       "status": "partial",
-      "evidence": "Atomicidade, concorrência e persistência com releitura foram exercitadas. Falta testar a recuperação de todas as falhas de processo."
+      "evidence": "Atomicidade, concorrência, reinicialização com preservação da configuração e IDs e preservação das bases upstream foram verificadas. Falta verificação de recuperação do histórico após falha de processo."
     },
     {
       "id": "MODEL-01",
@@ -403,8 +403,8 @@
     },
     {
       "id": "STARTUP-02",
-      "status": "partial",
-      "evidence": "O teste de inicialização repete a abertura e compara o token. Falta o cenário completo de restart por CLI."
+      "status": "passed",
+      "evidence": "tests/test_startup.py"
     },
     {
       "id": "STARTUP-03",

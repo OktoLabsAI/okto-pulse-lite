@@ -92,3 +92,24 @@ def test_occupied_port_keeps_a_valid_installation(tmp_path):
         assert "bind" in process.stderr.lower()
         path, token = installation(tmp_path)
         assert path.is_file() and token
+
+
+def test_process_restart_preserves_existing_configuration_and_board(tmp_path):
+    from core.application.workspace import Workspace
+
+    flags = ["--home", os.fspath(tmp_path)]
+    assert main(["init", *flags]) == 0
+    path, token = installation(tmp_path)
+    settings = tmp_path / "config.json"
+    stored = json.loads(settings.read_bytes())
+    stored["server"]["port"] = 20123
+    settings.write_text(json.dumps(stored), encoding="utf-8")
+    created = Workspace(path).call("pulse_project_save", {"name": "Persistent", "purpose": "Reopen across processes"})
+
+    restarted = subprocess.run([sys.executable, "-m", "pulse_lite.cli", "init", *flags], capture_output=True, timeout=15)
+    assert restarted.returncode == 0, restarted.stderr
+    assert installation(tmp_path) == (path, token)
+    assert configuration(tmp_path)["port"] == 20123
+    assert Workspace(path).call("pulse_list", {"scope_ref": "pulse-lite://workspace", "kind": "projects"})["data"]["items"] == [
+        created["data"]["entity"]
+    ]
