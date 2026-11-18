@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:ProgressReport",
+  "type": "object",
+  "properties": {
+    "entity_type": {
+      "type": "string",
+      "const": "progress_report"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "recorded"
+      ]
+    },
+    "archived": {
+      "type": "boolean",
+      "const": false
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "card_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "card_revision_before": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "card_revision_after": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "implementation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ImplementationUpdate"
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "validation": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ValidationUpdate"
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "summary": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "files_changed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024
+      },
+      "minItems": 0,
+      "maxItems": 20,
+      "uniqueItems": true
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "agent",
+        "user",
+        "harness"
+      ]
+    }
+  },
+  "required": [
+    "entity_type",
+    "id",
+    "project_id",
+    "ref",
+    "revision",
+    "state",
+    "archived",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "card_id",
+    "card_revision_before",
+    "card_revision_after",
+    "implementation",
+    "validation",
+    "summary",
+    "files_changed",
+    "source"
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "properties": {
+        "implementation": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "validation": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "summary": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "ImplementationUpdate": {
+      "type": "object",
+      "properties": {
+        "criterion_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "done"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "criterion_id",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "ValidationUpdate": {
+      "type": "object",
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "passed",
+            "failed",
+            "blocked"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "scenario_id",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

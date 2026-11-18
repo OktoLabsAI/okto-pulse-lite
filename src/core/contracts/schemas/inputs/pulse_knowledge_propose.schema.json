@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:pulse_knowledge_propose:input",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "impacts",
+        "contradicts",
+        "supersedes"
+      ]
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+    },
+    "target_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "supporting_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024,
+        "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+      },
+      "minItems": 0,
+      "maxItems": 8,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "project_id",
+    "kind",
+    "source_ref",
+    "target_ref",
+    "rationale"
+  ],
+  "additionalProperties": false
+}

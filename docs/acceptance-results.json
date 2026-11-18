@@ -1,0 +1,495 @@
+{
+  "matrix": "pulse-lite-codex-plan/tests/acceptance-matrix.json",
+  "cases": [
+    {
+      "id": "SURFACE-01",
+      "status": "passed",
+      "evidence": "tests/test_server.py"
+    },
+    {
+      "id": "SURFACE-02",
+      "status": "passed",
+      "evidence": "tests/test_server.py"
+    },
+    {
+      "id": "SCHEMA-01",
+      "status": "passed",
+      "evidence": "tests/test_authoring.py"
+    },
+    {
+      "id": "SCHEMA-02",
+      "status": "passed",
+      "evidence": "tests/test_authoring.py"
+    },
+    {
+      "id": "SCHEMA-03",
+      "status": "passed",
+      "evidence": "tests/test_server.py"
+    },
+    {
+      "id": "SCOPE-01",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "SCOPE-02",
+      "status": "partial",
+      "evidence": "A transferência entre Specs é proibida pelo serviço. Falta o teste dedicado de composição entre projetos."
+    },
+    {
+      "id": "SCOPE-03",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "SCOPE-04",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "SCOPE-05",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "METRIC-01",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "METRIC-02",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "METRIC-03",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "METRIC-04",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "METRIC-05",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "METRIC-06",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "METRIC-07",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "REPORT-01",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "REPORT-02",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "REPORT-03",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "REPORT-04",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "REPORT-05",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "REPORT-06",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "REPORT-07",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "GUIDE-01",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "GUIDE-02",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "GUIDE-03",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "GUIDE-04",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "GUIDE-05",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "LIFECYCLE-01",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "LIFECYCLE-02",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "LIFECYCLE-03",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "LIFECYCLE-04",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "LIFECYCLE-05",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "CONTEXT-01",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "CONTEXT-02",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "CONTEXT-03",
+      "status": "passed",
+      "evidence": "tests/test_server.py"
+    },
+    {
+      "id": "RESOURCE-01",
+      "status": "passed",
+      "evidence": "tests/test_authoring.py"
+    },
+    {
+      "id": "RESOURCE-02",
+      "status": "passed",
+      "evidence": "frontend/tests/e2e/workspace.spec.ts"
+    },
+    {
+      "id": "KNOWLEDGE-01",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "KNOWLEDGE-02",
+      "status": "passed",
+      "evidence": "tests/test_authoring.py"
+    },
+    {
+      "id": "KNOWLEDGE-03",
+      "status": "passed",
+      "evidence": "tests/test_authoring.py"
+    },
+    {
+      "id": "UI-01",
+      "status": "passed",
+      "evidence": "frontend/tests/e2e/workspace.spec.ts"
+    },
+    {
+      "id": "PACKAGING-01",
+      "status": "passed",
+      "evidence": "frontend/tests/e2e/workspace.spec.ts"
+    },
+    {
+      "id": "PACKAGING-02",
+      "status": "partial",
+      "evidence": "Atomicidade, concorrência e persistência com releitura foram exercitadas. Falta testar a recuperação de todas as falhas de processo."
+    },
+    {
+      "id": "MODEL-01",
+      "status": "not_run",
+      "reason": "Nenhum runtime de inferência local (Ollama, llama.cpp ou LM Studio) disponível no ambiente de verificação."
+    },
+    {
+      "id": "SCHEMA-04",
+      "status": "partial",
+      "evidence": "O serviço e o cliente MCP trocam entradas tipadas. A compatibilidade do mecanismo de inferência local está pendente."
+    },
+    {
+      "id": "FORK-01",
+      "status": "passed",
+      "evidence": "Visual comparison and git status of both upstream repositories"
+    },
+    {
+      "id": "FORK-02",
+      "status": "passed",
+      "evidence": "Visual comparison and git status of both upstream repositories"
+    },
+    {
+      "id": "LIFECYCLE-06",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "LIFECYCLE-07",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "LIFECYCLE-08",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "LIFECYCLE-09",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "LIFECYCLE-10",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "LIFECYCLE-11",
+      "status": "passed",
+      "evidence": "tests/test_authoring.py"
+    },
+    {
+      "id": "LIFECYCLE-12",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py e tests/test_execution_growth.py"
+    },
+    {
+      "id": "LIFECYCLE-13",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "LIFECYCLE-14",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "AUTHOR-01",
+      "status": "passed",
+      "evidence": "tests/test_authoring.py"
+    },
+    {
+      "id": "AUTHOR-02",
+      "status": "passed",
+      "evidence": "tests/test_authoring.py"
+    },
+    {
+      "id": "AUTHOR-03",
+      "status": "passed",
+      "evidence": "tests/test_server.py"
+    },
+    {
+      "id": "GROWTH-01",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "GROWTH-02",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "GROWTH-03",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "GROWTH-04",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "GROWTH-05",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "GROWTH-06",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "CORRECTION-01",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "CORRECTION-02",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "CORRECTION-03",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "CORRECTION-04",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "CORRECTION-05",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "CORRECTION-06",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "CORRECTION-07",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "CORRECTION-08",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "CORRECTION-09",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "CORRECTION-10",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "VALIDATION-01",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "VALIDATION-02",
+      "status": "passed",
+      "evidence": "tests/test_execution_growth.py"
+    },
+    {
+      "id": "STARTUP-01",
+      "status": "passed",
+      "evidence": "frontend/tests/e2e/workspace.spec.ts"
+    },
+    {
+      "id": "STARTUP-02",
+      "status": "partial",
+      "evidence": "O teste de inicialização repete a abertura e compara o token. Falta o cenário completo de restart por CLI."
+    },
+    {
+      "id": "STARTUP-03",
+      "status": "passed",
+      "evidence": "tests/test_startup.py"
+    },
+    {
+      "id": "STARTUP-04",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "STARTUP-05",
+      "status": "passed",
+      "evidence": "tests/test_startup.py"
+    },
+    {
+      "id": "STARTUP-06",
+      "status": "passed",
+      "evidence": "tests/test_workspace.py"
+    },
+    {
+      "id": "STARTUP-07",
+      "status": "passed",
+      "evidence": "tests/test_startup.py"
+    },
+    {
+      "id": "STARTUP-08",
+      "status": "passed",
+      "evidence": "tests/test_startup.py"
+    },
+    {
+      "id": "STARTUP-09",
+      "status": "passed",
+      "evidence": "tests/test_startup.py"
+    },
+    {
+      "id": "STARTUP-10",
+      "status": "passed",
+      "evidence": "tests/test_startup.py"
+    },
+    {
+      "id": "UI-02",
+      "status": "partial",
+      "evidence": "O navegador exerce Evaluate, Revise e Start. A referência corretiva foi testada no serviço."
+    },
+    {
+      "id": "UI-03",
+      "status": "passed",
+      "evidence": "frontend/tests/e2e/workspace.spec.ts"
+    },
+    {
+      "id": "MODEL-02",
+      "status": "not_run",
+      "reason": "Nenhum runtime de inferência local (Ollama, llama.cpp ou LM Studio) disponível no ambiente de verificação."
+    },
+    {
+      "id": "MODEL-03",
+      "status": "not_run",
+      "reason": "Nenhum runtime de inferência local (Ollama, llama.cpp ou LM Studio) disponível no ambiente de verificação."
+    },
+    {
+      "id": "MONOREPO-01",
+      "status": "passed",
+      "evidence": "Visual comparison and git status of both upstream repositories"
+    },
+    {
+      "id": "MONOREPO-02",
+      "status": "passed",
+      "evidence": "Visual comparison and git status of both upstream repositories"
+    },
+    {
+      "id": "MONOREPO-03",
+      "status": "passed",
+      "evidence": "tests/test_server.py"
+    },
+    {
+      "id": "MONOREPO-04",
+      "status": "passed",
+      "evidence": "Instalação do wheel em venv independente com uv pip install --offline. Propriedade dos módulos e arquivos do pacote verificada."
+    },
+    {
+      "id": "MONOREPO-05",
+      "status": "passed",
+      "evidence": "Execução do wheel instalado fora do checkout. GET / e GET do JavaScript compilado retornaram HTTP 200."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:pulse_discovery_save:input",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "expected_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "ideation",
+        "refinement"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "problem": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "approach": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "scope": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "source_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 128
+    }
+  },
+  "required": [
+    "project_id",
+    "kind",
+    "title",
+    "problem"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "required": [
+      "id"
+    ]
+  },
+  "then": {
+    "required": [
+      "expected_revision"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "expected_revision"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "refinement"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "source_id"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "source_id": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

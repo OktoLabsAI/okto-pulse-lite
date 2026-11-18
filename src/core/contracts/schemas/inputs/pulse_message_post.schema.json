@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:pulse_message_post:input",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+    },
+    "subject_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "note",
+        "question",
+        "answer"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 6000
+    },
+    "reply_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 128
+    }
+  },
+  "required": [
+    "project_id",
+    "subject_ref",
+    "kind",
+    "text"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "answer"
+      }
+    },
+    "required": [
+      "kind"
+    ]
+  },
+  "then": {
+    "required": [
+      "reply_to"
+    ],
+    "properties": {
+      "reply_to": {
+        "type": "string"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "reply_to": {
+        "type": "null"
+      }
+    }
+  }
+}

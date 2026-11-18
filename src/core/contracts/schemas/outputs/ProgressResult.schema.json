@@ -1,0 +1,719 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:ProgressResult",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "ok"
+        },
+        "data": {
+          "$ref": "#/$defs/ProgressData"
+        }
+      },
+      "required": [
+        "status",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$ref": "#/$defs/Failure"
+    }
+  ],
+  "$defs": {
+    "Error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "not_found",
+            "invalid_arguments",
+            "revision_conflict",
+            "request_id_conflict",
+            "scope_mismatch",
+            "invalid_relation",
+            "dependency_cycle",
+            "criterion_already_assigned",
+            "item_not_in_card_scope",
+            "duplicate_item",
+            "pending_work",
+            "inactive_target",
+            "invalid_transition",
+            "dangling_reference",
+            "payload_too_large",
+            "cursor_expired",
+            "projection_unavailable",
+            "internal_error"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "current_revision": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable",
+        "field",
+        "current_revision"
+      ],
+      "additionalProperties": false
+    },
+    "Failure": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "error"
+        },
+        "data": {
+          "type": "null"
+        },
+        "error": {
+          "$ref": "#/$defs/Error"
+        }
+      },
+      "required": [
+        "status",
+        "data",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "Guide": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "pulse-lite-guide/2.0",
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/Guide_Target"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "complete",
+            "unknown",
+            "inactive"
+          ]
+        },
+        "implementation": {
+          "$ref": "#/$defs/Guide_ImplementationMetric"
+        },
+        "validation": {
+          "$ref": "#/$defs/Guide_ValidationMetric"
+        },
+        "pending_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Guide_Issue"
+          },
+          "maxItems": 10
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Guide_Action"
+          },
+          "maxItems": 3
+        },
+        "page": {
+          "$ref": "#/$defs/Guide_Page"
+        }
+      },
+      "required": [
+        "contract_version",
+        "target",
+        "status",
+        "implementation",
+        "validation",
+        "pending_count",
+        "pending",
+        "next_actions",
+        "page"
+      ],
+      "additionalProperties": false,
+      "description": "Server-calculated progress and remaining work. Percentages express recorded coverage, not effort, human approval or independent proof. Cross-field equations, complete/inactive meaning and pagination consistency are domain invariants."
+    },
+    "Guide_Action": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "author",
+            "implement",
+            "validate",
+            "inspect",
+            "wait",
+            "transition"
+          ]
+        },
+        "subject_type": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "card",
+            "requirement",
+            "criterion",
+            "scenario"
+          ]
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "tool": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "pulse_project_save",
+            "pulse_list",
+            "pulse_read",
+            "pulse_next",
+            "pulse_discovery_save",
+            "pulse_spec_save",
+            "pulse_requirement_save",
+            "pulse_criterion_save",
+            "pulse_scenario_save",
+            "pulse_card_save",
+            "pulse_resource_save",
+            "pulse_relation_save",
+            "pulse_message_post",
+            "pulse_report_progress",
+            "pulse_transition",
+            "pulse_knowledge_search",
+            "pulse_knowledge_propose",
+            "pulse_retire",
+            "pulse_decision_save",
+            null
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "context_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "resource_uri": {
+          "type": "string",
+          "pattern": "^pulse-lite://protocol/[a-z-]+@2\\.0-plan$",
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "kind",
+        "subject_type",
+        "subject_id",
+        "tool",
+        "summary",
+        "context_ref",
+        "resource_uri"
+      ],
+      "additionalProperties": false
+    },
+    "Guide_ImplementationMetric": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "done": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "percent": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "status",
+        "total",
+        "done",
+        "percent"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "known"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "done": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "percent": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "Guide_Issue": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "structure",
+            "dependency",
+            "implementation",
+            "validation"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "criterion_missing",
+            "criterion_unassigned",
+            "criterion_owner_inactive",
+            "scenario_missing",
+            "requirement_without_criteria",
+            "scenario_without_active_criteria",
+            "implementation_not_started",
+            "implementation_in_progress",
+            "validation_not_run",
+            "validation_failed",
+            "validation_blocked",
+            "validation_stale",
+            "validation_scope_missing",
+            "dependency_pending",
+            "card_completion_pending",
+            "scope_unknown"
+          ]
+        },
+        "subject_type": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "card",
+            "requirement",
+            "criterion",
+            "scenario"
+          ]
+        },
+        "subject_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "detail_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "correction_ref": {
+          "type": "string",
+          "pattern": "^pulse-lite://projects/[^/]+/cards/[^/]+$",
+          "maxLength": 512,
+          "description": "Optional explicit route to an active Bug linked by corrects. It does not remove this pending item or change its metric contribution."
+        }
+      },
+      "required": [
+        "id",
+        "phase",
+        "code",
+        "subject_type",
+        "subject_id",
+        "summary",
+        "detail_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Guide_Page": {
+      "type": "object",
+      "properties": {
+        "returned": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "returned",
+        "has_more",
+        "next_cursor"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "has_more": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "next_cursor": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "next_cursor": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "Guide_Target": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "target_type": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "card"
+          ]
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workflow_status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "archived": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "project_id",
+        "target_type",
+        "target_id",
+        "spec_id",
+        "revision",
+        "workflow_status",
+        "archived"
+      ],
+      "additionalProperties": false
+    },
+    "Guide_ValidationMetric": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "passed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "failed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "blocked": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "not_run": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "stale": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "percent": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "status",
+        "total",
+        "passed",
+        "failed",
+        "blocked",
+        "not_run",
+        "stale",
+        "percent"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "known"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "passed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "blocked": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "not_run": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stale": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "percent": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "ProgressData": {
+      "type": "object",
+      "properties": {
+        "report": {
+          "$ref": "#/$defs/ProgressSummary"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "replayed": {
+          "type": "boolean"
+        },
+        "guide": {
+          "$ref": "#/$defs/Guide"
+        }
+      },
+      "required": [
+        "report",
+        "revision",
+        "replayed",
+        "guide"
+      ],
+      "additionalProperties": false
+    },
+    "ProgressSummary": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "card_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "agent",
+            "user",
+            "harness"
+          ]
+        },
+        "implementation_updates": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "validation_updates": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "summary_excerpt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "summary_has_more": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "ref",
+        "card_id",
+        "recorded_at",
+        "source",
+        "implementation_updates",
+        "validation_updates",
+        "summary_excerpt",
+        "summary_has_more"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

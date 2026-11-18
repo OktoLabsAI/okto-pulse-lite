@@ -1,0 +1,337 @@
+{
+  "version": "2.0-plan",
+  "status": "Normative service applicability rules; JSON Schema validates command shape, not state-dependent transitions.",
+  "global_rules": [
+    "All writes use the current integer expected_revision; actor/session metadata is derived from the local connection, never an approval role.",
+    "Effective inactivity includes the target and archived/cancelled ancestor containers. Inactive work returns an inactive guide without execution actions.",
+    "Archive is an overlay on Project, Discovery, Spec and Card. Restore removes that overlay while preserving the underlying workflow state.",
+    "Archive/cancel preserve Criterion ownership and implements relations. Active obligations do not silently disappear from Spec scope.",
+    "No transition requires human approval, another author, an independent reviewer, a receipt, RBAC, or disposition of a knowledge proposal.",
+    "The same agent may author, evaluate, revise, answer its own questions, implement and validate. Questions and knowledge proposals are not completion gates.",
+    "evaluate signals that a version is ready for examination/handoff; it is not an approval or identity gate. Ordinary revisions/history identify the version.",
+    "Material content of an evaluate Discovery/Spec and the evaluated tree is frozen. Use revise to draft before material edits. Presentation metadata, notes, questions and answers remain available.",
+    "Execution/progress patches require Spec in_progress. Card.start does too, but Card.start is not required before reporting. Summary-only history is allowed in any active stage.",
+    "Reports never automatically change lifecycle. A done Card can report validation-only work in an in_progress Spec. Material implementation requires reopen or an active Bug with an explicit corrects relation.",
+    "A done historical Card routes explicitly covered work to an active corrective Bug. Uncovered material work still suggests reopen; routing never hides pending counts or changes percentages.",
+    "Adding Tasks, Bugs, criteria or Scenarios to an in_progress Spec keeps it in_progress. No global reset, revision round or evaluation stage is triggered.",
+    "Direct material authoring of a done Spec/Card requires reopen. Related changes can invalidate current results without rewriting historical completion.",
+    "Transitions never assign implementation percentages or fabricate scenario outcomes.",
+    "Materialized guide revisions advance when related context, metric scope, correction routes or completion prerequisites change."
+  ],
+  "transitions": [
+    {
+      "target": "project",
+      "action": "archive",
+      "from": [
+        "active"
+      ],
+      "to": "preserve",
+      "effect": "Set archived=true; descendant work becomes effectively inactive."
+    },
+    {
+      "target": "project",
+      "action": "restore",
+      "from": [
+        "active"
+      ],
+      "to": "preserve",
+      "effect": "Set archived=false; retain descendant states and links."
+    },
+    {
+      "target": "discovery",
+      "action": "evaluate",
+      "from": [
+        "draft"
+      ],
+      "to": "evaluate",
+      "effect": "Mark this ordinary revision ready for examination/handoff. The same author may continue."
+    },
+    {
+      "target": "discovery",
+      "action": "revise",
+      "from": [
+        "evaluate"
+      ],
+      "to": "draft",
+      "effect": "Resume material authoring while retaining history."
+    },
+    {
+      "target": "discovery",
+      "action": "complete",
+      "from": [
+        "evaluate"
+      ],
+      "to": "done",
+      "effect": "Close the evaluated discovery narrative; no human, role or different-author requirement."
+    },
+    {
+      "target": "discovery",
+      "action": "reopen",
+      "from": [
+        "done",
+        "cancelled"
+      ],
+      "to": "draft",
+      "effect": "Resume authoring."
+    },
+    {
+      "target": "discovery",
+      "action": "cancel",
+      "from": [
+        "draft",
+        "evaluate"
+      ],
+      "to": "cancelled",
+      "reason_required": true
+    },
+    {
+      "target": "spec",
+      "action": "evaluate",
+      "from": [
+        "draft"
+      ],
+      "to": "evaluate",
+      "effect": "Close this authored version for examination/handoff; notes/questions/answers remain possible."
+    },
+    {
+      "target": "spec",
+      "action": "revise",
+      "from": [
+        "evaluate"
+      ],
+      "to": "draft",
+      "effect": "Re-enable material changes to the evaluated tree; no approval receipt."
+    },
+    {
+      "target": "spec",
+      "action": "start",
+      "from": [
+        "evaluate"
+      ],
+      "to": "in_progress"
+    },
+    {
+      "target": "spec",
+      "action": "complete",
+      "from": [
+        "in_progress"
+      ],
+      "to": "done",
+      "preconditions": [
+        "Known implementation=100",
+        "Known validation=100",
+        "No structural or unresolved dependency diagnostic",
+        "Every non-cancelled/non-archived Card is done"
+      ],
+      "effect": "Create the Canonical snapshot for the completed Spec revision; preserve source references."
+    },
+    {
+      "target": "spec",
+      "action": "reopen",
+      "from": [
+        "done",
+        "cancelled"
+      ],
+      "to": "in_progress",
+      "effect": "Resume Working state; retain the previous Canonical snapshot with its revision label."
+    },
+    {
+      "target": "spec",
+      "action": "cancel",
+      "from": [
+        "draft",
+        "evaluate",
+        "in_progress"
+      ],
+      "to": "cancelled",
+      "reason_required": true,
+      "effect": "Children remain recorded; no cascading retirement or false completion."
+    },
+    {
+      "target": "card",
+      "action": "start",
+      "from": [
+        "not_started"
+      ],
+      "to": "in_progress",
+      "preconditions": [
+        "Parent Spec is in_progress"
+      ]
+    },
+    {
+      "target": "card",
+      "action": "block",
+      "from": [
+        "not_started",
+        "in_progress"
+      ],
+      "to": "blocked",
+      "reason_required": true
+    },
+    {
+      "target": "card",
+      "action": "resume",
+      "from": [
+        "blocked"
+      ],
+      "to": "in_progress",
+      "effect": "Clear blocked_reason; metrics remain unchanged."
+    },
+    {
+      "target": "card",
+      "action": "complete",
+      "from": [
+        "not_started",
+        "in_progress",
+        "blocked"
+      ],
+      "to": "done",
+      "preconditions": [
+        "Parent Spec is in_progress",
+        "Known implementation=100",
+        "Known validation=100",
+        "No structural or unresolved dependency diagnostic",
+        "For Bug, all current pending obligations explicitly assumed through active corrects links are resolved"
+      ],
+      "effect": "Clear blocked_reason; no intermediate resume or review required."
+    },
+    {
+      "target": "card",
+      "action": "reopen",
+      "from": [
+        "done",
+        "cancelled"
+      ],
+      "to": "in_progress",
+      "effect": "Clear blocked_reason; preserve item states until an explicit content/progress change invalidates them."
+    },
+    {
+      "target": "card",
+      "action": "cancel",
+      "from": [
+        "not_started",
+        "in_progress",
+        "blocked"
+      ],
+      "to": "cancelled",
+      "reason_required": true,
+      "effect": "Clear transient blocker; preserve implements links and Spec obligations."
+    },
+    {
+      "target": "knowledge_proposal",
+      "action": "apply",
+      "from": [
+        "open"
+      ],
+      "to": "applied",
+      "effect": "Create only the declared semantic relationship; do not rewrite source entities, scope or progress."
+    },
+    {
+      "target": "knowledge_proposal",
+      "action": "dismiss",
+      "from": [
+        "open"
+      ],
+      "to": "dismissed",
+      "effect": "Record disposition without a semantic mutation."
+    }
+  ],
+  "container_overlay_actions": {
+    "targets": [
+      "project",
+      "discovery",
+      "spec",
+      "card"
+    ],
+    "archive": "Set archived=true without changing state; repeated overlay state is a semantic no-op.",
+    "restore": "If archived=true, remove it first; do not simultaneously reopen a cancelled/done workflow."
+  },
+  "retirement": {
+    "tool": "pulse_retire",
+    "targets": [
+      "requirement",
+      "criterion",
+      "scenario",
+      "resource",
+      "relation",
+      "decision"
+    ],
+    "from": "active",
+    "to": "retired",
+    "reason_required": true,
+    "rules": {
+      "requirement": "Refuse while it has active criteria. Return dangling_reference with guidance to inspect its relations/context.",
+      "criterion": "Refuse while an active implements/corrects relation or active Scenario criterion_ids references it. Adjust/retire these explicit links or Scenarios first; never cascade silently.",
+      "scenario": "Allow explicit retirement. Recompute metrics and missing-scenario diagnostics; history remains.",
+      "resource": "Preserve immutable pinned revisions for existing associations; disallow new uses of the retired Resource until restored.",
+      "relation": "Remove only its active effect. Retiring implements leaves its criterion unassigned and resets implementation/related validation. Retiring corrects removes routing/reporting eligibility and assumed obligations from the Bug; original states/ownership remain unchanged and any unresolved original work stays pending.",
+      "decision": "Refuse while active constrains links require it. Preserve narrative/history and existing historical resource ownership."
+    },
+    "restore": "pulse_transition restore reactivates only after validating references and uniqueness. Restored Criterion starts not_started; a restored Scenario with an old recorded outcome is stale, otherwise not_run. Resource restoration keeps immutable versions."
+  },
+  "dependencies": {
+    "allowed_pairs": [
+      [
+        "card",
+        "card"
+      ],
+      [
+        "spec",
+        "spec"
+      ]
+    ],
+    "same_project": true,
+    "cycles_allowed": false,
+    "resolved": "Target dependency is done and its current guide is complete. A cancelled/archived dependency is not silently treated as delivered; the dependent must explicitly remove/change that dependency or restore the prerequisite.",
+    "evaluation": "Use a topologically ordered query/cache over the acyclic dependency graph. Do not recursively trigger writes or LLM calls."
+  },
+  "material_changes": {
+    "requirement_statement": "Reset descendant active criteria and stale related scenarios.",
+    "criterion_statement_or_requirement": "Reset that active criterion and stale its scenarios; moving across Specs is rejected by ordinary save.",
+    "scenario_given_when_then_method_or_criterion_ids": "Invalidate the scenario's prior outcome; bump all affected Card/Spec revisions.",
+    "spec_purpose_scope_out_of_scope_delivery_context": "After explicit reopen when needed, reset affected Spec criteria conservatively and stale scenarios; metadata title-only changes do not invalidate.",
+    "resource_revision_association": "An explicit change to material context resets the associated target's criteria/results conservatively; creating an unassociated resource revision changes nothing.",
+    "decision_choice_or_required_rule": "Bump relevant context/guide revisions and make the new content visible. There is no automatic proof of rule compliance; affected implementation/scenarios must be explicitly reset when the behavior has changed.",
+    "summary_title_history_note": "No semantic invalidation solely because prose metadata changed."
+  },
+  "service_errors": [
+    "invalid_arguments",
+    "invalid_transition",
+    "inactive_target",
+    "pending_work",
+    "revision_conflict",
+    "dangling_reference",
+    "dependency_cycle",
+    "scope_mismatch",
+    "criterion_already_assigned"
+  ],
+  "verification_note": "These lifecycle predicates and corrective/report rules have focused pure reference tests. Full SQL/MCP execution, cross-Spec dependency resolution, persistence and harness/model behavior remain implementation acceptance requirements.",
+  "evaluation_edit_policy": {
+    "frozen": "Material Discovery/Spec content and the evaluated Spec tree, including requirements, criteria, Scenarios, Cards, material relations and resource-version associations.",
+    "allowed": "Presentation metadata, notes, questions, answers and summary-only history; the same agent may supply all of them.",
+    "recovery": "invalid_transition with an actionable revise instruction for material editing in evaluate; start for entering execution from evaluate.",
+    "no_special_evidence": "Use ordinary integer revisions and entity history, without approval signatures or snapshots of authority."
+  },
+  "report_policy": {
+    "execution_stage": "Nonempty implementation/validation patches require effective active Spec in_progress; empty arrays plus a summary are ordinary history.",
+    "card_start": "Not required before reporting; not_started Cards can report and complete when real work conditions are satisfied.",
+    "done_card": "Validation-only updates and implementation no-ops are allowed in Spec in_progress. An actual implementation-state change through the done Card requires reopen.",
+    "active_bug": "May report its owned criteria and originals linked by corrects, and Scenarios covering either set. Does not transfer ownership or require reopening the original Card.",
+    "revisions": "Advance reporter, original owners, affected related Cards/correctors and Spec in the same transaction."
+  },
+  "corrective_work": {
+    "relation": "corrects, Bug Card -> active original Criterion, same Spec; source must be a Bug. Optional when no original criterion is identified.",
+    "independent_scope": "Bug owns its repair criteria through implements. Original implements ownership remains unchanged.",
+    "route_active": "Bug status not_started, in_progress or blocked, not archived, and active corrects relation. Do not infer from prose.",
+    "progress": "Own criteria and related Scenarios determine Bug percentages. Original obligations assumed via corrects become additional pending items, without duplicate denominators.",
+    "complete": "Own known percentages=100 plus no current pending own or explicitly assumed original obligations. No corrects link is demanded from a Bug without an identified original.",
+    "route_removal": "Done/cancelled/archived Bug or retired corrects stops routing to that Bug. It never makes unresolved original work complete.",
+    "creation": "Creating a Bug/link does not fabricate failed/stale outcomes or reset original implementation."
+  },
+  "question_reply": {
+    "existing_question": "reply_to identifies an existing Message with kind=question.",
+    "same_context": "Answer and question have the same project_id and subject_ref.",
+    "authorship": "Same or different author/session is allowed. No self-answer prohibition and no reviewer role.",
+    "lifecycle": "Notes/questions/answers may be recorded in any active lifecycle stage, including evaluate; they do not themselves alter material artifact content or percentages."
+  }
+}

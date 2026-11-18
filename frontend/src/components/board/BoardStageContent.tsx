@@ -1,48 +1,14 @@
-import { IdeationsPanel } from '@/components/ideations';
-import { KanbanBoard } from '@/components/kanban';
-import { RefinementsPanel } from '@/components/refinements';
-import { SpecsPanel } from '@/components/specs';
-import { StoriesPanel } from '@/components/stories';
+import { IdeationsPanel } from '@/components/ideations/IdeationsPanel';
+import { RefinementsPanel } from '@/components/refinements/RefinementsPanel';
+import { SpecsPanel } from '@/components/specs/SpecsPanel';
+import { KanbanBoard } from '@/components/kanban/KanbanBoard';
 
-export type StageTabId =
-  | 'stories'
-  | 'ideations'
-  | 'refinements'
-  | 'specs'
-  | 'tasks';
+export type StageTabId = 'ideations' | 'refinements' | 'specs' | 'tasks';
+export interface StageProps { boardId: string; refreshKey: number }
 
-interface BoardStageContentProps {
-  activeTab: StageTabId;
-  boardId: string;
-  refreshKey: number;
-}
+const PANELS = { ideations: IdeationsPanel, refinements: RefinementsPanel, specs: SpecsPanel, tasks: KanbanBoard };
 
-/**
- * Keeps refresh behavior per panel while guaranteeing that board-local UI
- * state cannot leak when the active board changes.
- */
-export function BoardStageContent({
-  activeTab,
-  boardId,
-  refreshKey,
-}: BoardStageContentProps) {
-  return (
-    <>
-      {activeTab === 'stories' && (
-        <StoriesPanel key={boardId} boardId={boardId} refreshKey={refreshKey} />
-      )}
-      {activeTab === 'ideations' && (
-        <IdeationsPanel key={`${boardId}:${refreshKey}`} boardId={boardId} />
-      )}
-      {activeTab === 'refinements' && (
-        <RefinementsPanel key={`${boardId}:${refreshKey}`} boardId={boardId} />
-      )}
-      {activeTab === 'specs' && (
-        <SpecsPanel key={`${boardId}:${refreshKey}`} boardId={boardId} />
-      )}
-      {activeTab === 'tasks' && (
-        <KanbanBoard key={boardId} boardId={boardId} refreshKey={refreshKey} />
-      )}
-    </>
-  );
+export function BoardStageContent({ activeTab, ...props }: StageProps & { activeTab: StageTabId }) {
+  const Panel = PANELS[activeTab];
+  return <Panel {...props} />;
 }

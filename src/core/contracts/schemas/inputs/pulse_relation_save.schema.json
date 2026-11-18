@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:pulse_relation_save:input",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "expected_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+    },
+    "target_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+    },
+    "relation": {
+      "type": "string",
+      "enum": [
+        "depends_on",
+        "implements",
+        "corrects",
+        "uses_resource",
+        "constrains"
+      ]
+    }
+  },
+  "required": [
+    "project_id",
+    "source_ref",
+    "target_ref",
+    "relation"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "required": [
+      "id"
+    ]
+  },
+  "then": {
+    "required": [
+      "expected_revision"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "expected_revision"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "relation": {
+            "const": "uses_resource"
+          }
+        },
+        "required": [
+          "relation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_ref": {
+            "pattern": "/revisions/[1-9][0-9]*$"
+          }
+        }
+      }
+    }
+  ]
+}

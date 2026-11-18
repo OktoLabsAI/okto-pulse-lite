@@ -1,0 +1,1628 @@
+{
+  "contract_version": "2.0-plan",
+  "tools": [
+    {
+      "name": "pulse_card_save",
+      "description": "Write a Task or Bug. Criteria are allocated with implements; scenarios derive from criterion links. Lifecycle is separate from recorded completion percentages. Create omits id/revision; update requires both.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "spec_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "objective": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "task",
+              "bug"
+            ]
+          },
+          "defect": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "expected": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "observed": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "reproduce": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            },
+            "required": [
+              "expected",
+              "observed",
+              "reproduce"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "project_id",
+          "spec_id",
+          "title",
+          "objective",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "id"
+          ]
+        },
+        "then": {
+          "required": [
+            "expected_revision"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "bug"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "defect"
+              ],
+              "properties": {
+                "defect": {
+                  "type": "object"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "defect": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pulse_criterion_save",
+      "description": "Write one acceptance criterion. At most one Card owns implementation via implements; unassigned criteria remain visible in Spec pending work. Cancelling the owner does not release ownership. Status uses report_progress. Create omits id/revision; update requires both.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "requirement_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "project_id",
+          "requirement_id",
+          "statement"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "id"
+          ]
+        },
+        "then": {
+          "required": [
+            "expected_revision"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "pulse_decision_save",
+      "description": "Write a design decision and its rationale. Decisions have no autonomous verification gate; testable behavior belongs in requirements/criteria/scenarios. Create omits id/revision; update requires both.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "spec_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "choice": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "context": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "minItems": 0,
+            "maxItems": 4
+          },
+          "requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "minItems": 0,
+            "maxItems": 8,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "project_id",
+          "spec_id",
+          "title",
+          "choice",
+          "rationale"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "id"
+          ]
+        },
+        "then": {
+          "required": [
+            "expected_revision"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "pulse_discovery_save",
+      "description": "Write an Ideation or optional Refinement. Refinement names its Ideation; Ideation has source_id=null. Create omits id/revision; update requires both. Brownfield observations can be concise source-linked notes/resources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ideation",
+              "refinement"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "problem": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "approach": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "project_id",
+          "kind",
+          "title",
+          "problem"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "id"
+          ]
+        },
+        "then": {
+          "required": [
+            "expected_revision"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "refinement"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "source_id"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "source_id": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pulse_knowledge_propose",
+      "description": "Record a semantic impact, contradiction or supersession proposal. Apply/dismiss through pulse_transition; no human approval requirement. A proposal alone neither edits source artifacts nor changes progress.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "impacts",
+              "contradicts",
+              "supersedes"
+            ]
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+          },
+          "target_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "supporting_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024,
+              "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+            },
+            "minItems": 0,
+            "maxItems": 8,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "project_id",
+          "kind",
+          "source_ref",
+          "target_ref",
+          "rationale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pulse_knowledge_search",
+      "description": "Search project Working/Canonical facts with bounded results. Mandatory task obligations come from deterministic context, not top-k retrieval. Return projection revision/health; indexing failure is not empty success.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "working",
+              "canonical",
+              "both"
+            ]
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          }
+        },
+        "required": [
+          "project_id",
+          "query",
+          "layer"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pulse_list",
+      "description": "List bounded summaries in the given scope. A page is not the whole population. scope_ref=pulse-lite://workspace lists projects; use project or entity refs for children.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "projects",
+              "discoveries",
+              "specs",
+              "cards",
+              "requirements",
+              "criteria",
+              "scenarios",
+              "resources",
+              "decisions",
+              "messages",
+              "relations",
+              "proposals",
+              "progress"
+            ]
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          }
+        },
+        "required": [
+          "scope_ref",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pulse_message_post",
+      "description": "Append a note, question or answer. reply_to must identify an existing question in the same subject/project. The same author may ask and answer. Identity/time are automatic; no profile or reviewer gate. Messages do not set progress percentages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "subject_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "note",
+              "question",
+              "answer"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "reply_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "project_id",
+          "subject_ref",
+          "kind",
+          "text"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "answer"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "then": {
+          "required": [
+            "reply_to"
+          ],
+          "properties": {
+            "reply_to": {
+              "type": "string"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "reply_to": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "pulse_next",
+      "description": "List what remains on a Spec or Card, with server-calculated implementation and validation percentages. No approval stage. Reports inactive/unknown explicitly and pages all pending items. A percentage is recorded progress, not proof of code correctness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "spec",
+              "card"
+            ]
+          },
+          "target_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5
+          }
+        },
+        "required": [
+          "project_id",
+          "target_type",
+          "target_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pulse_project_save",
+      "description": "Write one small project record. Rules take effect directly; no approval workflow. Omit id/revision to create; update needs both. Optional fields omitted on update are preserved. Paths are informative, not filesystem grants.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "repository_paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "minItems": 0,
+            "maxItems": 8,
+            "uniqueItems": true
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1500
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "required",
+                    "advisory"
+                  ]
+                }
+              },
+              "required": [
+                "statement",
+                "level"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "name",
+          "purpose"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "id"
+          ]
+        },
+        "then": {
+          "required": [
+            "expected_revision"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "pulse_read",
+      "description": "Read typed content, context, history, progress or relations. Protocol URIs return exact full protocol text/hash. Paged responses state completeness; read remaining pages when needed. References never execute content or fetch arbitrary network URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "content",
+              "context",
+              "history",
+              "progress",
+              "relations"
+            ],
+            "default": "content"
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          }
+        },
+        "required": [
+          "ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pulse_relation_save",
+      "description": "Write a typed edge. implements assigns a criterion to one Card. corrects links a Bug to an original criterion in its Spec without changing ownership. uses_resource pins /revisions/n. Server validates endpoints/scope/cycles. Create omits id/revision; update requires both.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+          },
+          "target_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "depends_on",
+              "implements",
+              "corrects",
+              "uses_resource",
+              "constrains"
+            ]
+          }
+        },
+        "required": [
+          "project_id",
+          "source_ref",
+          "target_ref",
+          "relation"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "id"
+          ]
+        },
+        "then": {
+          "required": [
+            "expected_revision"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "relation": {
+                  "const": "uses_resource"
+                }
+              },
+              "required": [
+                "relation"
+              ]
+            },
+            "then": {
+              "properties": {
+                "target_ref": {
+                  "pattern": "/revisions/[1-9][0-9]*$"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pulse_report_progress",
+      "description": "Report owned criteria or active Bug corrects links; validate related scenarios. Patches require Spec in_progress; summary-only is a note. Current Card revision required. Apply implementation then validation atomically. Server computes percentages; Passed may precede Done. No receipts/reviewer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "card_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "implementation": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "criterion_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "in_progress",
+                    "done"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "criterion_id",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "validation": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scenario_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "not_run",
+                    "passed",
+                    "failed",
+                    "blocked"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "command": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "scenario_id",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "\\S"
+          },
+          "files_changed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "minItems": 0,
+            "maxItems": 20,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "project_id",
+          "card_id",
+          "expected_revision"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "implementation"
+            ],
+            "properties": {
+              "implementation": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "validation"
+            ],
+            "properties": {
+              "validation": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "summary"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "pulse_requirement_save",
+      "description": "Write one typed, testable requirement. Specialized API/observability subcontracts are outside Lite. Create omits id/revision; update requires both. Semantic edits invalidate related recorded progress as specified by the model.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "spec_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "functional",
+              "technical",
+              "business_rule",
+              "integration",
+              "observability"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "project_id",
+          "spec_id",
+          "kind",
+          "statement"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "id"
+          ]
+        },
+        "then": {
+          "required": [
+            "expected_revision"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "pulse_resource_save",
+      "description": "Write bounded Markdown knowledge, HTML mockup or Mermaid diagram. New content creates a resource revision; uses_resource pins it. Source references are informative and never fetched/executed implicitly. Create omits id/revision; update requires both.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "owner_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "knowledge",
+              "mockup",
+              "architecture_diagram"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "minItems": 0,
+            "maxItems": 8,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "project_id",
+          "owner_ref",
+          "kind",
+          "title",
+          "content"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "id"
+          ]
+        },
+        "then": {
+          "required": [
+            "expected_revision"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "pulse_retire",
+      "description": "Retire one leaf or relation while preserving history. It removes that item from applicable counts without marking it implemented or passed. Backend refuses dangling active links; no cascade is implicit. Restore uses pulse_transition.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "requirement",
+              "criterion",
+              "scenario",
+              "decision",
+              "resource",
+              "relation"
+            ]
+          },
+          "target_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "project_id",
+          "target_type",
+          "target_id",
+          "expected_revision",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pulse_scenario_save",
+      "description": "Write a Spec-owned scenario linked to criteria. No Test Card or separate scenario owner. Its result is reported through an eligible Card; relevant edits make older results stale. Create omits id/revision; update requires both.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "spec_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "criterion_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true
+          },
+          "given": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "when": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "then": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "automated",
+              "inspection"
+            ]
+          }
+        },
+        "required": [
+          "project_id",
+          "spec_id",
+          "title",
+          "criterion_ids",
+          "given",
+          "when",
+          "then",
+          "method"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "id"
+          ]
+        },
+        "then": {
+          "required": [
+            "expected_revision"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "pulse_spec_save",
+      "description": "Write the Spec header and scope only. Other records stay independently identified. Omit source_id for direct authoring. Create omits id/revision; update requires both. Optional fields omitted on update are preserved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "out_of_scope": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "minItems": 0,
+            "maxItems": 8
+          },
+          "delivery_context": {
+            "type": "string",
+            "enum": [
+              "brownfield",
+              "greenfield",
+              "hybrid"
+            ]
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "project_id",
+          "title",
+          "purpose",
+          "scope",
+          "delivery_context"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "id"
+          ]
+        },
+        "then": {
+          "required": [
+            "expected_revision"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "pulse_transition",
+      "description": "Change lifecycle. Discovery: draft→evaluate→done. Spec: draft→evaluate→in_progress→done. revise returns evaluate→draft; Card has no evaluate. Same actor may perform all stages; no roles or approval. block/cancel need reason. Server checks state/revision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "project",
+              "discovery",
+              "spec",
+              "requirement",
+              "criterion",
+              "scenario",
+              "card",
+              "resource",
+              "relation",
+              "decision",
+              "knowledge_proposal"
+            ]
+          },
+          "target_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128,
+            "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "evaluate",
+              "revise",
+              "start",
+              "block",
+              "resume",
+              "complete",
+              "reopen",
+              "cancel",
+              "archive",
+              "restore",
+              "apply",
+              "dismiss"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "project_id",
+          "target_type",
+          "target_id",
+          "expected_revision",
+          "action"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "enum": [
+                    "block",
+                    "cancel"
+                  ]
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "required": [
+                "reason"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "enum": [
+                    "evaluate",
+                    "revise"
+                  ]
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "properties": {
+                "target_type": {
+                  "enum": [
+                    "discovery",
+                    "spec"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

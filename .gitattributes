@@ -1,4 +1,6 @@
 * text=auto
 pulse-lite-codex-plan/** -text
 src/core/contracts/schemas/** -text
+src/pulse_lite/resources/*.md -text
+src/pulse_lite/web/** -text
 LICENSES/** -text

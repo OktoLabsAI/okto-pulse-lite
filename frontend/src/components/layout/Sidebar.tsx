@@ -1,17 +1,13 @@
-/**
- * Sidebar component for board navigation (collapsible with animation)
- * Shows "My Boards" and "Shared with me" sections.
- */
+import { LayoutDashboard, Plus } from 'lucide-react';
 
-import { LayoutDashboard, Plus, Share2 } from 'lucide-react';
-import { useBoards, useSharedBoards, useCurrentBoard } from '@/store/dashboard';
-import type { BoardSummary } from '@/types';
+import type { Item } from '@/services/workspace';
 
 interface SidebarProps {
   onSelectBoard: (boardId: string) => void;
   onCreateBoard: () => void;
   isOpen: boolean;
-  canCreateBoard?: boolean;
+  boards: Item[];
+  currentBoard: Item | null;
 }
 
 function BoardList({
@@ -20,7 +16,7 @@ function BoardList({
   onSelectBoard,
   icon: Icon = LayoutDashboard,
 }: {
-  boards: BoardSummary[];
+  boards: Item[];
   currentBoard: { id: string } | null;
   onSelectBoard: (id: string) => void;
   icon?: typeof LayoutDashboard;
@@ -38,7 +34,7 @@ function BoardList({
             }`}
           >
             <Icon size={16} />
-            <span className="truncate">{board.name}</span>
+            <span className="truncate">{board.title}</span>
           </button>
         </li>
       ))}
@@ -46,11 +42,7 @@ function BoardList({
   );
 }
 
-export function Sidebar({ onSelectBoard, onCreateBoard, isOpen, canCreateBoard = true }: SidebarProps) {
-  const boards = useBoards();
-  const sharedBoards = useSharedBoards();
-  const currentBoard = useCurrentBoard();
-
+export function Sidebar({ onSelectBoard, onCreateBoard, isOpen, boards, currentBoard }: SidebarProps) {
   return (
     <aside
       className={`flex h-full min-h-0 shrink-0 flex-col overflow-hidden border-r border-surface-200/50 bg-surface-50/80 backdrop-blur-md transition-all duration-300 ease-in-out dark:border-surface-700/30 dark:bg-surface-900/80 ${
@@ -63,7 +55,6 @@ export function Sidebar({ onSelectBoard, onCreateBoard, isOpen, canCreateBoard =
             <h2 className="font-semibold text-gray-700 dark:text-gray-200">Boards</h2>
             <button
               onClick={onCreateBoard}
-              disabled={!canCreateBoard}
               className="p-1 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 rounded"
               title="New board"
             >
@@ -83,8 +74,7 @@ export function Sidebar({ onSelectBoard, onCreateBoard, isOpen, canCreateBoard =
                 No boards created
                 <button
                   onClick={onCreateBoard}
-                  disabled={!canCreateBoard}
-                  className="block mx-auto mt-2 text-blue-500 hover:text-blue-600"
+                      className="block mx-auto mt-2 text-blue-500 hover:text-blue-600"
                 >
                   Create first board
                 </button>
@@ -94,20 +84,6 @@ export function Sidebar({ onSelectBoard, onCreateBoard, isOpen, canCreateBoard =
             )}
           </div>
 
-          {/* Shared with me */}
-          {sharedBoards.length > 0 && (
-            <div>
-              <h3 className="px-3 py-1 text-xs font-medium uppercase tracking-wider text-gray-400 dark:text-gray-500">
-                Shared with me
-              </h3>
-              <BoardList
-                boards={sharedBoards}
-                currentBoard={currentBoard}
-                onSelectBoard={onSelectBoard}
-                icon={Share2}
-              />
-            </div>
-          )}
         </nav>
       </div>
     </aside>

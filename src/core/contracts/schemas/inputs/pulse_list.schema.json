@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:pulse_list:input",
+  "type": "object",
+  "properties": {
+    "scope_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "projects",
+        "discoveries",
+        "specs",
+        "cards",
+        "requirements",
+        "criteria",
+        "scenarios",
+        "resources",
+        "decisions",
+        "messages",
+        "relations",
+        "proposals",
+        "progress"
+      ]
+    },
+    "cursor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 10
+    }
+  },
+  "required": [
+    "scope_ref",
+    "kind"
+  ],
+  "additionalProperties": false
+}

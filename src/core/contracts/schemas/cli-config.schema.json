@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pulse-lite://schemas/cli-config@2.0-plan",
+  "title": "Pulse Lite local installation configuration",
+  "description": "Proposed persisted config.json. Home selection is external: CLI flag, PULSE_LITE_HOME or default. No client MCP/harness settings or role profiles.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["product", "format_version", "server"],
+  "properties": {
+    "product": {"const": "pulse-lite"},
+    "format_version": {"const": 1},
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host", "port"],
+      "properties": {
+        "host": {"enum": ["127.0.0.1", "::1", "localhost"]},
+        "port": {"type": "integer", "minimum": 1, "maximum": 65535}
+      }
+    }
+  }
+}

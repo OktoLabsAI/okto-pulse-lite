@@ -1,0 +1,92 @@
+{
+  "contract_version": "2.0-plan",
+  "default_mcp_output_schema_advertisement": false,
+  "output_schema_note": "Schemas remain enforced by the server. Host may still transform/include outputs; measure actual prompt separately. Registry is not injected into model context.",
+  "response_utf8_byte_budgets": {
+    "pulse_next": 8192,
+    "pulse_report_progress": 16384,
+    "pulse_list": 8192,
+    "pulse_read": 16384,
+    "pulse_knowledge_search": 8192,
+    "other_mutations": 8192
+  },
+  "budget_note": "Budgets apply to compact UTF-8 JSON structuredContent, excluding MCP transport wrappers. Adapter reduces page/chunk size without hiding totals or silently dropping content. JSON Schema maxLength counts codepoints, not bytes.",
+  "tools": {
+    "pulse_project_save": {
+      "input": "inputs/pulse_project_save.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_discovery_save": {
+      "input": "inputs/pulse_discovery_save.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_spec_save": {
+      "input": "inputs/pulse_spec_save.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_requirement_save": {
+      "input": "inputs/pulse_requirement_save.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_criterion_save": {
+      "input": "inputs/pulse_criterion_save.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_scenario_save": {
+      "input": "inputs/pulse_scenario_save.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_card_save": {
+      "input": "inputs/pulse_card_save.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_resource_save": {
+      "input": "inputs/pulse_resource_save.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_relation_save": {
+      "input": "inputs/pulse_relation_save.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_message_post": {
+      "input": "inputs/pulse_message_post.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_decision_save": {
+      "input": "inputs/pulse_decision_save.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_knowledge_propose": {
+      "input": "inputs/pulse_knowledge_propose.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_report_progress": {
+      "input": "inputs/pulse_report_progress.schema.json",
+      "output": "outputs/ProgressResult.schema.json"
+    },
+    "pulse_transition": {
+      "input": "inputs/pulse_transition.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_retire": {
+      "input": "inputs/pulse_retire.schema.json",
+      "output": "outputs/MutationResult.schema.json"
+    },
+    "pulse_list": {
+      "input": "inputs/pulse_list.schema.json",
+      "output": "outputs/ListResult.schema.json"
+    },
+    "pulse_read": {
+      "input": "inputs/pulse_read.schema.json",
+      "output": "outputs/ReadResult.schema.json"
+    },
+    "pulse_next": {
+      "input": "inputs/pulse_next.schema.json",
+      "output": "outputs/GuideResult.schema.json"
+    },
+    "pulse_knowledge_search": {
+      "input": "inputs/pulse_knowledge_search.schema.json",
+      "output": "outputs/KnowledgeResult.schema.json"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:pulse_requirement_save:input",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "expected_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "description": "Optional replay key. Reuse only with the same request after an uncertain response."
+    },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "functional",
+        "technical",
+        "business_rule",
+        "integration",
+        "observability"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    }
+  },
+  "required": [
+    "project_id",
+    "spec_id",
+    "kind",
+    "statement"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "required": [
+      "id"
+    ]
+  },
+  "then": {
+    "required": [
+      "expected_revision"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "expected_revision"
+      ]
+    }
+  }
+}

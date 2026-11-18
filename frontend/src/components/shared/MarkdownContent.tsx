@@ -6,15 +6,16 @@
 import { useEffect, useRef, useState, memo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import mermaid from 'mermaid';
 
-// Initialize mermaid once
-mermaid.initialize({
-  startOnLoad: false,
-  theme: 'default',
-  securityLevel: 'loose',
-  fontFamily: 'inherit',
-});
+let renderer: Promise<typeof import('mermaid').default> | undefined;
+
+function loadMermaid() {
+  renderer ??= import('mermaid').then(({ default: mermaid }) => {
+    mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'strict', fontFamily: 'inherit', htmlLabels: false });
+    return mermaid;
+  });
+  return renderer;
+}
 
 let mermaidCounter = 0;
 
@@ -29,7 +30,9 @@ const MermaidBlock = memo(function MermaidBlock({ chart }: { chart: string }) {
     let cancelled = false;
     (async () => {
       try {
-        const { svg: rendered } = await mermaid.render(idRef.current, chart.trim());
+        const mermaid = await loadMermaid();
+        if (cancelled) return;
+        const { svg: rendered } = await mermaid.render(idRef.current, chart.trim(), containerRef.current ?? undefined);
         if (!cancelled) {
           setSvg(rendered);
           setError('');
@@ -71,8 +74,9 @@ const MermaidBlock = memo(function MermaidBlock({ chart }: { chart: string }) {
     <div
       ref={containerRef}
       className="my-3 flex justify-center overflow-x-auto bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 p-3"
-      dangerouslySetInnerHTML={{ __html: svg }}
-    />
+    >
+      <img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} alt="Mermaid diagram" />
+    </div>
   );
 });
 
