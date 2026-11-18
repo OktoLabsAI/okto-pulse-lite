@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "version": "2.0-plan",
+  "configuration_schema": "checked",
+  "configuration_fixtures": [
+    {
+      "id": "default",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "custom_port_ipv6",
+      "expected_valid": true,
+      "passed": true
+    },
+    {
+      "id": "wrong_product",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "future_format",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "port_zero",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "remote_binding",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "client_config_injected",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "role_profile_injected",
+      "expected_valid": false,
+      "passed": true
+    },
+    {
+      "id": "home_redirect_injected",
+      "expected_valid": false,
+      "passed": true
+    }
+  ],
+  "source_references": [
+    {
+      "path": "src/okto_pulse/community/cli.py",
+      "status": "local_path_and_lines_checked"
+    },
+    {
+      "path": "src/okto_pulse/community/cli.py",
+      "status": "local_path_and_lines_checked"
+    },
+    {
+      "path": "src/okto_pulse/community/cli.py",
+      "status": "local_path_and_lines_checked"
+    },
+    {
+      "path": "src/okto_pulse/community/config.py",
+      "status": "local_path_and_lines_checked"
+    },
+    {
+      "path": "src/okto_pulse/community/config.py",
+      "status": "local_path_and_lines_checked"
+    },
+    {
+      "path": "src/okto_pulse/community/data_home.py",
+      "status": "local_path_and_lines_checked"
+    }
+  ],
+  "runtime_acceptance_cases_defined": 18,
+  "runtime_acceptance_cases_executed": 0,
+  "limits": [
+    "Static configuration and document consistency only.",
+    "No CLI process, SQLite migration, process lock, permission failure or crash recovery was exercised.",
+    "No user home or client MCP/harness configuration was modified."
+  ]
+}

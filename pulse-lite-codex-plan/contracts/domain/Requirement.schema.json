@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:Requirement",
+  "type": "object",
+  "properties": {
+    "entity_type": {
+      "type": "string",
+      "const": "requirement"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "active",
+        "retired"
+      ]
+    },
+    "archived": {
+      "type": "boolean",
+      "const": false
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "functional",
+        "technical",
+        "business_rule",
+        "integration",
+        "observability"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    }
+  },
+  "required": [
+    "entity_type",
+    "id",
+    "project_id",
+    "ref",
+    "revision",
+    "state",
+    "archived",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "spec_id",
+    "kind",
+    "statement"
+  ],
+  "additionalProperties": false
+}

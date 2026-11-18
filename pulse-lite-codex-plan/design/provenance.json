@@ -1,0 +1,48 @@
+{
+  "version": "2.0-plan",
+  "compiled_on": "2026-11-18",
+  "timezone": "America/Sao_Paulo",
+  "baseline_version": "0.4.3",
+  "latest_claim": "The plan is pinned to the previously audited0.4.3 sources. This package does not assert that a moving upstream branch will remain latest.",
+  "sources": [
+    {
+      "id": "core",
+      "repository": "https://github.com/OktoLabsAI/okto-pulse-core",
+      "commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "evidence": "Read-only source clone; paths listed in reuse-map.json."
+    },
+    {
+      "id": "community",
+      "repository": "https://github.com/OktoLabsAI/okto-pulse",
+      "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "evidence": "Read-only source clone; package version and source paths inspected."
+    },
+    {
+      "id": "mcp-tools",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+      "use": "Input/output schemas and optional outputSchema advertisement."
+    },
+    {
+      "id": "mcp-transports",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports",
+      "use": "Streamable HTTP transport and local host requirements."
+    },
+    {
+      "id": "sqlite-fts5",
+      "url": "https://www.sqlite.org/fts5.html",
+      "use": "Official local text-index documentation; no claim of embedding-equivalent retrieval."
+    }
+  ],
+  "evidence_categories": {
+    "observed": "Source structure/coupling, generated schema validity, synthetic fixtures, reference semantics and UTF-8/reference-token measurements.",
+    "design": "New19-tool public boundary, eight protocols, ownership/formulas, simplified lifecycle, SQLite projection and build order.",
+    "not_executed": "A new Pulse Lite product, full HTTP/MCP server, real persistent replay, source execution capture, legacy migration, hardware/model evaluation or deployment."
+  },
+  "prior_package": "R2 remains historical and unchanged locally. R3 incorporates the explicit single-project monorepo and internal src/core layout, preserving the R2 public contracts and workflow behavior.",
+  "license_note": "Construction P0 must retain the applicable upstream license notices and attribution for selected code. This package itself does not copy product source into a new published fork.",
+  "plan_revision": "R3",
+  "supersedes_plan": "1.0-plan",
+  "read_only_baselines_rechecked_on": "2026-11-18",
+  "contract_version": "2.0-plan",
+  "supersedes_plan_revision": "R2"
+}

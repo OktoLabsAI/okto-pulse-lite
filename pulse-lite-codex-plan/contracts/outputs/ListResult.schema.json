@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:ListResult",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "ok"
+        },
+        "data": {
+          "$ref": "#/$defs/ListData"
+        }
+      },
+      "required": [
+        "status",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$ref": "#/$defs/Failure"
+    }
+  ],
+  "$defs": {
+    "EntitySummary": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "enum": [
+            "project",
+            "discovery",
+            "spec",
+            "requirement",
+            "criterion",
+            "scenario",
+            "card",
+            "resource",
+            "relation",
+            "message",
+            "decision",
+            "knowledge_proposal",
+            "progress_report"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "draft",
+            "evaluate",
+            "not_started",
+            "in_progress",
+            "blocked",
+            "done",
+            "cancelled",
+            "retired",
+            "open",
+            "applied",
+            "dismissed",
+            "recorded"
+          ]
+        },
+        "archived": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "title",
+        "revision",
+        "state",
+        "archived"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "not_found",
+            "invalid_arguments",
+            "revision_conflict",
+            "request_id_conflict",
+            "scope_mismatch",
+            "invalid_relation",
+            "dependency_cycle",
+            "criterion_already_assigned",
+            "item_not_in_card_scope",
+            "duplicate_item",
+            "pending_work",
+            "inactive_target",
+            "invalid_transition",
+            "dangling_reference",
+            "payload_too_large",
+            "cursor_expired",
+            "projection_unavailable",
+            "internal_error"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "current_revision": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable",
+        "field",
+        "current_revision"
+      ],
+      "additionalProperties": false
+    },
+    "Failure": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "error"
+        },
+        "data": {
+          "type": "null"
+        },
+        "error": {
+          "$ref": "#/$defs/Error"
+        }
+      },
+      "required": [
+        "status",
+        "data",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "ListData": {
+      "type": "object",
+      "properties": {
+        "scope_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntitySummary"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "page": {
+          "$ref": "#/$defs/Page"
+        }
+      },
+      "required": [
+        "scope_ref",
+        "items",
+        "page"
+      ],
+      "additionalProperties": false
+    },
+    "Page": {
+      "type": "object",
+      "properties": {
+        "returned": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "total_is_exact": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "returned",
+        "total",
+        "has_more",
+        "next_cursor",
+        "total_is_exact"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "has_more": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "next_cursor": {
+                "type": "string"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "next_cursor": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "total_is_exact": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "total": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

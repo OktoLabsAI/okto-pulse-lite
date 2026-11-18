@@ -1,0 +1,133 @@
+{
+  "version": "2.0-plan",
+  "status": "Evaluation protocol only; no local-model runs executed by this deliverable",
+  "conditions": [
+    "Direct instruction with the same coding harness",
+    "Full Pulse0.4.3 at the pinned baseline",
+    "Pulse Lite with all19 tools",
+    "Optional Lite host-side tool filter only when the host actually supports it"
+  ],
+  "run_metadata": [
+    "task_id",
+    "condition",
+    "run_index",
+    "model_id",
+    "model_revision",
+    "quantization",
+    "engine_name",
+    "engine_version",
+    "harness_name",
+    "harness_version",
+    "hardware",
+    "context_limit",
+    "generation_limit",
+    "temperature",
+    "seed_if_supported",
+    "prompt_cache_mode",
+    "cold_or_warm",
+    "tool_catalog_hash",
+    "protocol_hashes"
+  ],
+  "minimum_repeats": 3,
+  "task_families": [
+    {
+      "id": "B01",
+      "task": "One small greenfield feature with two criteria and two scenarios",
+      "focus": "Total coordination overhead versus direct execution"
+    },
+    {
+      "id": "B02",
+      "task": "Brownfield bug fix requiring inspection of existing code",
+      "focus": "Research notes and file references without investigation receipts"
+    },
+    {
+      "id": "B03",
+      "task": "Resume a partially implemented Card in a new agent session",
+      "focus": "Remaining work, current results and next action"
+    },
+    {
+      "id": "B04",
+      "task": "One failing scenario followed by a targeted correction",
+      "focus": "Accurate validation percentage and recovery"
+    },
+    {
+      "id": "B05",
+      "task": "A shared scenario covers criteria from two Cards",
+      "focus": "Per-Card guidance and Spec deduplication"
+    },
+    {
+      "id": "B06",
+      "task": "Add or edit a criterion after progress was recorded",
+      "focus": "New denominator and stale validation without false100"
+    },
+    {
+      "id": "B07",
+      "task": "Author and use one Knowledge resource and one Mermaid diagram",
+      "focus": "Bounded resource loading and revision-pinned references"
+    },
+    {
+      "id": "B08",
+      "task": "Recover after a lost write response and a revision conflict",
+      "focus": "No duplicate updates, no endless retry"
+    },
+    {
+      "id": "B09",
+      "task": "Handoff a Spec in evaluate, including same-actor continuation and material revise",
+      "focus": "Stage recognition without human/identity gates or evaluation receipt"
+    },
+    {
+      "id": "B10",
+      "task": "Fix an original done Card through a separate Bug with corrects and a shared Scenario",
+      "focus": "Correct routing, report scope, preserved ownership, no forced double reopen"
+    },
+    {
+      "id": "B11",
+      "task": "Add a new Scenario to a done Card inside an in_progress Spec",
+      "focus": "Validation-only execution, current denominator, no unnecessary lifecycle calls"
+    }
+  ],
+  "measures": [
+    "task_correct",
+    "structural_scope_complete",
+    "incorrect_done_claims",
+    "human_interventions_needed",
+    "tool_calls",
+    "invalid_tool_calls",
+    "redundant_calls",
+    "input_tokens_observed",
+    "output_tokens_observed",
+    "tool_result_bytes",
+    "peak_context_tokens_observed",
+    "wall_time_seconds",
+    "time_to_first_useful_action"
+  ],
+  "comparison_rules": [
+    "Use identical task acceptance conditions and starting repositories for every condition.",
+    "Do not change model or quantization between conditions in one comparison.",
+    "Separate cold and warm cache observations; record actual cache behavior rather than claiming a benefit.",
+    "Count framework schemas, resources, tool results and retry messages in total context cost when the harness exposes them.",
+    "Measure correct completion first. A faster incorrect run is a failure, not a latency win.",
+    "Do not translate cl100k_base reference tokens into target-model tokens without the actual tokenizer.",
+    "If Lite adds overhead to a trivial task, report it. Its expected advantages are guidance, resumption and scope tracking, which must also be observed.",
+    "No condition may receive extra task information that another condition lacks; map workflow representations to the same external acceptance oracle.",
+    "Report full Pulse workflow requirements as observed overhead; do not silently remove its checks to make it resemble Lite.",
+    "The evaluator of benchmark correctness can be an external deterministic test harness; this does not reintroduce a product reviewer role.",
+    "If hardware/model execution is unavailable, mark the affected runs not_run with a reason; static tests cannot replace measured inference."
+  ],
+  "runtime_contract_budgets": {
+    "tool_count": 19,
+    "protocol_resource_count": 8,
+    "next_utf8_bytes": 8192,
+    "progress_response_utf8_bytes": 16384,
+    "list_utf8_bytes": 8192,
+    "read_context_utf8_bytes": 16384,
+    "default_issue_page": 5,
+    "max_issue_page": 10,
+    "max_next_actions": 3
+  },
+  "engineering_targets_not_measured_results": {
+    "full_input_catalog_cl100k_reference_tokens_max": 8000,
+    "execution_activity_input_catalog_cl100k_reference_tokens_max": 3000,
+    "bootstrap_plus_execution_reference_tokens_max": 1200
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "Pure lifecycle, evaluated-tree edit and question-context predicates. No service, SQL, MCP, RBAC, harness or model execution.",
+  "tests_run": 24,
+  "passed": 24,
+  "failures": 0,
+  "errors": 0,
+  "test_names": [
+    "test_answer_still_requires_existing_question_in_same_context",
+    "test_archive_restore_preserves_prior_state_without_reopen",
+    "test_bug_can_complete_after_corrective_report_without_reopening_original",
+    "test_bug_completion_checks_assumed_original_pending",
+    "test_card_can_complete_directly_from_not_started_or_blocked",
+    "test_card_completion_rejects_real_pending_work",
+    "test_card_has_no_evaluate_or_revise_step",
+    "test_card_start_requires_spec_in_progress",
+    "test_complete_requires_current_internal_guide",
+    "test_discovery_cancel_and_reopen_from_both_nonterminal_stages",
+    "test_discovery_cannot_skip_evaluate",
+    "test_discovery_revise_returns_to_editable_draft",
+    "test_discovery_same_agent_can_evaluate_and_complete",
+    "test_done_direct_material_edit_requires_reopen",
+    "test_evaluate_allows_presentation_notes_questions_and_answers",
+    "test_evaluate_blocks_material_parent_and_tree_edits",
+    "test_question_author_can_answer_own_question",
+    "test_revise_reenables_material_tree_edits",
+    "test_revision_inactivity_and_reason_checks_are_not_author_checks",
+    "test_spec_cancel_from_nonterminal_and_reopen_to_in_progress",
+    "test_spec_cannot_complete_from_draft_or_evaluate_even_at_100",
+    "test_spec_follows_draft_evaluate_in_progress_done",
+    "test_spec_revise_only_from_evaluate",
+    "test_spec_start_only_from_evaluate"
+  ]
+}

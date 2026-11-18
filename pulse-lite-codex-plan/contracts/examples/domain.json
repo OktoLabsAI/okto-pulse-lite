@@ -1,0 +1,264 @@
+{
+  "Project": {
+    "entity_type": "project",
+    "id": "project-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1",
+    "revision": 1,
+    "state": "active",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "name": "Example local project",
+    "purpose": "Recover access",
+    "repository_paths": [],
+    "rules": [
+      {
+        "statement": "Do not log reset tokens.",
+        "level": "required"
+      }
+    ]
+  },
+  "Discovery": {
+    "entity_type": "discovery",
+    "id": "discovery-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/discoveries/discovery-1",
+    "revision": 1,
+    "state": "draft",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "kind": "ideation",
+    "title": "Credential recovery",
+    "problem": "A user can lose access.",
+    "approach": null,
+    "scope": "Reset credentials",
+    "source_id": null
+  },
+  "Spec": {
+    "entity_type": "spec",
+    "id": "spec-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/specs/spec-1",
+    "revision": 1,
+    "state": "draft",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "title": "Reset credentials",
+    "purpose": "Recover access",
+    "scope": "Email reset flow",
+    "out_of_scope": [
+      "Account registration"
+    ],
+    "delivery_context": "brownfield",
+    "source_id": null
+  },
+  "Requirement": {
+    "entity_type": "requirement",
+    "id": "requirement-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/requirements/requirement-1",
+    "revision": 1,
+    "state": "active",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "spec_id": "spec-1",
+    "kind": "functional",
+    "statement": "Reject reset links after expiry."
+  },
+  "Criterion": {
+    "entity_type": "criterion",
+    "id": "criterion-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/criteria/criterion-1",
+    "revision": 1,
+    "state": "active",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "requirement_id": "requirement-1",
+    "statement": "An expired link returns an expired-link response.",
+    "spec_id": "spec-1",
+    "card_id": "card-1",
+    "implementation_status": "not_started",
+    "last_report_ref": null
+  },
+  "Scenario": {
+    "entity_type": "scenario",
+    "id": "scenario-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/scenarios/scenario-1",
+    "revision": 1,
+    "state": "active",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "spec_id": "spec-1",
+    "title": "Expired link",
+    "criterion_ids": [
+      "criterion-1"
+    ],
+    "given": "A link beyond expiry",
+    "when": "It is submitted",
+    "then": "The request is rejected",
+    "method": "automated",
+    "validation_status": "not_run",
+    "last_report_ref": null,
+    "last_reported_status": null
+  },
+  "Card": {
+    "entity_type": "card",
+    "id": "card-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/cards/card-1",
+    "revision": 1,
+    "state": "not_started",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "spec_id": "spec-1",
+    "title": "Reject expired reset links",
+    "objective": "Implement the expiry response",
+    "kind": "task",
+    "defect": null,
+    "blocked_reason": null
+  },
+  "Resource": {
+    "entity_type": "resource",
+    "id": "resource-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/resources/resource-1",
+    "revision": 1,
+    "state": "active",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "owner_ref": "pulse-lite://projects/project-1/specs/spec-1",
+    "kind": "knowledge",
+    "title": "Existing authentication behavior",
+    "content": "Observed auth/reset.py and tests/test_reset.py. Expiry is currently unchecked.",
+    "source_refs": [
+      "repo:auth/reset.py"
+    ],
+    "format": "markdown",
+    "content_revision": 1
+  },
+  "Relation": {
+    "entity_type": "relation",
+    "id": "relation-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/relations/relation-1",
+    "revision": 1,
+    "state": "active",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "source_ref": "pulse-lite://projects/project-1/cards/card-1",
+    "target_ref": "pulse-lite://projects/project-1/criteria/criterion-1",
+    "relation": "implements"
+  },
+  "Message": {
+    "entity_type": "message",
+    "id": "message-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/messages/message-1",
+    "revision": 1,
+    "state": "active",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "subject_ref": "pulse-lite://projects/project-1/specs/spec-1",
+    "kind": "question",
+    "text": "Should old reset links stop working?",
+    "reply_to": null,
+    "answered": false
+  },
+  "Decision": {
+    "entity_type": "decision",
+    "id": "decision-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/decisions/decision-1",
+    "revision": 1,
+    "state": "active",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "spec_id": "spec-1",
+    "title": "Use expiring reset tokens",
+    "choice": "Short-lived random tokens",
+    "rationale": "Bound the exposure window",
+    "context": "Existing account store",
+    "alternatives": [
+      "Reusable reset link"
+    ],
+    "requirement_ids": [
+      "requirement-1"
+    ]
+  },
+  "KnowledgeProposal": {
+    "entity_type": "knowledge_proposal",
+    "id": "knowledge_proposal-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/proposals/knowledge_proposal-1",
+    "revision": 1,
+    "state": "open",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "kind": "impacts",
+    "source_ref": "pulse-lite://projects/project-1/decisions/decision-1",
+    "target_ref": "pulse-lite://projects/project-1/requirements/requirement-1",
+    "rationale": "Token choice constrains expiry behavior",
+    "supporting_refs": [],
+    "disposition_note": null
+  },
+  "ProgressReport": {
+    "entity_type": "progress_report",
+    "id": "progress_report-1",
+    "project_id": "project-1",
+    "ref": "pulse-lite://projects/project-1/progress/progress_report-1",
+    "revision": 1,
+    "state": "recorded",
+    "archived": false,
+    "created_at": "2026-11-18T12:00:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "created_by": "agent-local",
+    "card_id": "card-1",
+    "card_revision_before": 1,
+    "card_revision_after": 2,
+    "implementation": [
+      {
+        "criterion_id": "criterion-1",
+        "status": "done"
+      }
+    ],
+    "validation": [
+      {
+        "scenario_id": "scenario-1",
+        "status": "passed",
+        "command": "pytest tests/test_reset.py"
+      }
+    ],
+    "summary": "Expiry behavior implemented and tested.",
+    "files_changed": [
+      "auth/reset.py",
+      "tests/test_reset.py"
+    ],
+    "source": "agent"
+  }
+}

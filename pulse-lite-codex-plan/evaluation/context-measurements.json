@@ -1,0 +1,237 @@
+{
+  "version": "2.0-plan",
+  "measurement_kind": "Static serialized-schema and document reference-token count",
+  "tokenizer": "cl100k_base",
+  "tiktoken_version": "0.14.0",
+  "serialization": "UTF-8 JSON compact separators, ensure_ascii=False, sort_keys=True; catalogue is an array of name/description/inputSchema records.",
+  "full_catalog": {
+    "tool_count": 19,
+    "utf8_bytes": 23184,
+    "reference_tokens_cl100k_base": 5212,
+    "sha256": "292cb0d00686bd84cab9b5a10aa399a28bfe19681bba859f18d1d02610c48cfb"
+  },
+  "optional_execution_subset": {
+    "tool_count": 6,
+    "names": [
+      "pulse_list",
+      "pulse_message_post",
+      "pulse_next",
+      "pulse_read",
+      "pulse_report_progress",
+      "pulse_transition"
+    ],
+    "utf8_bytes": 6924,
+    "reference_tokens_cl100k_base": 1535,
+    "status": "Measurement of a six-tool host-filtered subset only; no dynamic routing/tool-filter feature is implemented by this plan. Full product still exposes19 tools."
+  },
+  "per_tool": [
+    {
+      "name": "pulse_card_save",
+      "utf8_bytes": 1560,
+      "reference_tokens_cl100k_base": 364
+    },
+    {
+      "name": "pulse_criterion_save",
+      "utf8_bytes": 1014,
+      "reference_tokens_cl100k_base": 220
+    },
+    {
+      "name": "pulse_decision_save",
+      "utf8_bytes": 1382,
+      "reference_tokens_cl100k_base": 333
+    },
+    {
+      "name": "pulse_discovery_save",
+      "utf8_bytes": 1428,
+      "reference_tokens_cl100k_base": 337
+    },
+    {
+      "name": "pulse_knowledge_propose",
+      "utf8_bytes": 1351,
+      "reference_tokens_cl100k_base": 295
+    },
+    {
+      "name": "pulse_knowledge_search",
+      "utf8_bytes": 688,
+      "reference_tokens_cl100k_base": 150
+    },
+    {
+      "name": "pulse_list",
+      "utf8_bytes": 792,
+      "reference_tokens_cl100k_base": 174
+    },
+    {
+      "name": "pulse_message_post",
+      "utf8_bytes": 1195,
+      "reference_tokens_cl100k_base": 265
+    },
+    {
+      "name": "pulse_next",
+      "utf8_bytes": 716,
+      "reference_tokens_cl100k_base": 158
+    },
+    {
+      "name": "pulse_project_save",
+      "utf8_bytes": 1280,
+      "reference_tokens_cl100k_base": 294
+    },
+    {
+      "name": "pulse_read",
+      "utf8_bytes": 790,
+      "reference_tokens_cl100k_base": 165
+    },
+    {
+      "name": "pulse_relation_save",
+      "utf8_bytes": 1519,
+      "reference_tokens_cl100k_base": 336
+    },
+    {
+      "name": "pulse_report_progress",
+      "utf8_bytes": 1973,
+      "reference_tokens_cl100k_base": 452
+    },
+    {
+      "name": "pulse_requirement_save",
+      "utf8_bytes": 1073,
+      "reference_tokens_cl100k_base": 234
+    },
+    {
+      "name": "pulse_resource_save",
+      "utf8_bytes": 1377,
+      "reference_tokens_cl100k_base": 310
+    },
+    {
+      "name": "pulse_retire",
+      "utf8_bytes": 931,
+      "reference_tokens_cl100k_base": 196
+    },
+    {
+      "name": "pulse_scenario_save",
+      "utf8_bytes": 1360,
+      "reference_tokens_cl100k_base": 322
+    },
+    {
+      "name": "pulse_spec_save",
+      "utf8_bytes": 1284,
+      "reference_tokens_cl100k_base": 299
+    },
+    {
+      "name": "pulse_transition",
+      "utf8_bytes": 1451,
+      "reference_tokens_cl100k_base": 324
+    }
+  ],
+  "resources": {
+    "bootstrap": {
+      "utf8_bytes": 2442,
+      "reference_tokens_cl100k_base": 460,
+      "sha256": "d3059e0113f7303cb3c6ce534570af2344acc2b57a9963bb8eb295103ec4d108"
+    },
+    "discovery": {
+      "utf8_bytes": 1770,
+      "reference_tokens_cl100k_base": 342,
+      "sha256": "fe5872d41d7746280d09c87c85c0bf8229475136147ad830ebddbd7df5a1830f"
+    },
+    "execution": {
+      "utf8_bytes": 2326,
+      "reference_tokens_cl100k_base": 422,
+      "sha256": "fd06e1eb7d8d95df5817b34db371b73e3ed3457d3906d762e9b286860f5d5b67"
+    },
+    "knowledge": {
+      "utf8_bytes": 1916,
+      "reference_tokens_cl100k_base": 328,
+      "sha256": "3fa3e6a688daa01a578e34e5bbf10cffdaafe15c53b2cc85ee8d427f8e6fb7fb"
+    },
+    "progress": {
+      "utf8_bytes": 3604,
+      "reference_tokens_cl100k_base": 651,
+      "sha256": "580ef65167e7e098c217cf9464dafbb0abd323437596f1611f973631b0d97c56"
+    },
+    "project-resources": {
+      "utf8_bytes": 2049,
+      "reference_tokens_cl100k_base": 349,
+      "sha256": "a223058dc8ef1deebc65753230e18958c8d7588f6c48ac51d390ced1770ffccb"
+    },
+    "recovery": {
+      "utf8_bytes": 1975,
+      "reference_tokens_cl100k_base": 359,
+      "sha256": "d752cffc6bd679c7949ed3d0ce0ab75cccdbe8607c942d9a1e64aafbb16c9986"
+    },
+    "specification": {
+      "utf8_bytes": 2945,
+      "reference_tokens_cl100k_base": 541,
+      "sha256": "3f727a699132f120f8821f00ad500109e9f1a1f8973b435575b4a4bb7ee88e66"
+    }
+  },
+  "resources_total": {
+    "count": 8,
+    "utf8_bytes": 19027,
+    "reference_tokens_cl100k_base": 3452
+  },
+  "bootstrap_plus_activity": {
+    "discovery": {
+      "utf8_bytes": 4212,
+      "reference_tokens_cl100k_base": 802
+    },
+    "execution": {
+      "utf8_bytes": 4768,
+      "reference_tokens_cl100k_base": 882
+    },
+    "knowledge": {
+      "utf8_bytes": 4358,
+      "reference_tokens_cl100k_base": 788
+    },
+    "progress": {
+      "utf8_bytes": 6046,
+      "reference_tokens_cl100k_base": 1111
+    },
+    "project-resources": {
+      "utf8_bytes": 4491,
+      "reference_tokens_cl100k_base": 809
+    },
+    "recovery": {
+      "utf8_bytes": 4417,
+      "reference_tokens_cl100k_base": 819
+    },
+    "specification": {
+      "utf8_bytes": 5387,
+      "reference_tokens_cl100k_base": 1001
+    }
+  },
+  "output_schemas_separate_from_default_catalog": {
+    "GuideResult.schema": {
+      "utf8_bytes": 7230,
+      "reference_tokens_cl100k_base": 1660
+    },
+    "KnowledgeResult.schema": {
+      "utf8_bytes": 4305,
+      "reference_tokens_cl100k_base": 1006
+    },
+    "ListResult.schema": {
+      "utf8_bytes": 3322,
+      "reference_tokens_cl100k_base": 779
+    },
+    "MutationResult.schema": {
+      "utf8_bytes": 4795,
+      "reference_tokens_cl100k_base": 1134
+    },
+    "ProgressResult.schema": {
+      "utf8_bytes": 8376,
+      "reference_tokens_cl100k_base": 1922
+    },
+    "ReadResult.schema": {
+      "utf8_bytes": 36594,
+      "reference_tokens_cl100k_base": 8745
+    }
+  },
+  "excluded_costs": [
+    "MCP/host wrappers and injected instructions",
+    "outputSchema if a host adds it",
+    "project context and retrieved sources",
+    "tool-result tokens",
+    "retries and repeated calls",
+    "actual target-model tokenizer",
+    "latency/quality/local-model execution"
+  ],
+  "interpretation": "These are reproducible size proxies. They do not establish an inference speedup, task success rate or actual session context load."
+}

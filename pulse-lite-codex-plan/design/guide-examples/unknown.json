@@ -1,0 +1,47 @@
+{
+  "contract_version": "pulse-lite-guide/2.0",
+  "target": {
+    "project_id": "pr-1",
+    "target_type": "spec",
+    "target_id": "sp-1",
+    "spec_id": "sp-1",
+    "revision": 1,
+    "workflow_status": "in_progress",
+    "archived": false
+  },
+  "status": "unknown",
+  "implementation": {
+    "status": "unknown",
+    "total": null,
+    "done": null,
+    "percent": null
+  },
+  "validation": {
+    "status": "unknown",
+    "total": null,
+    "passed": null,
+    "failed": null,
+    "blocked": null,
+    "not_run": null,
+    "stale": null,
+    "percent": null
+  },
+  "pending_count": null,
+  "pending": [
+    {
+      "id": "scope_unknown:sp-1",
+      "phase": "structure",
+      "code": "scope_unknown",
+      "subject_type": "spec",
+      "subject_id": "sp-1",
+      "summary": "Não foi possível obter todo o escopo atual.",
+      "detail_ref": "pulse-lite://projects/pr-1/specs/sp-1"
+    }
+  ],
+  "next_actions": [],
+  "page": {
+    "returned": 1,
+    "has_more": false,
+    "next_cursor": null
+  }
+}

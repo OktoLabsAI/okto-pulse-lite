@@ -1,0 +1,159 @@
+{
+  "plan_revision": "R3",
+  "contract_version": "2.0-plan",
+  "status": "Normative implementation layout; no product files have been created by this plan",
+  "confirmed_user_decision": "One monorepo; core code under src/core; one product/project, no separately installable Core library or Community application.",
+  "repository": "okto-pulse-lite",
+  "python_project": {
+    "root_manifest": "pyproject.toml",
+    "project_count": 1,
+    "distribution_name": "okto-pulse-lite",
+    "distribution_count": 1,
+    "wheel_count_per_release_target": 1,
+    "source_root": "src",
+    "internal_import_packages": [
+      "core",
+      "pulse_lite"
+    ],
+    "cli": "pulse-lite",
+    "entrypoint": "pulse_lite.cli:main",
+    "version_policy": "One product version and release train shared by both internal packages and the bundled UI.",
+    "independent_core_install": false,
+    "core_dependency_declaration": false,
+    "legacy_runtime_dependencies": []
+  },
+  "paths": [
+    {
+      "path": "pyproject.toml",
+      "responsibility": "Only Python project/build definition; package both internal import packages into the same distribution."
+    },
+    {
+      "path": "src/core/__init__.py",
+      "responsibility": "Internal Python package marker, without its own project metadata, release or installation."
+    },
+    {
+      "path": "src/core/domain/",
+      "responsibility": "Entities, states, lifecycle, domain invariants and pure calculations."
+    },
+    {
+      "path": "src/core/application/",
+      "responsibility": "Authoring, queries, relations, messages, progress, guide, corrections, retirement and knowledge services shared by MCP and HTTP."
+    },
+    {
+      "path": "src/core/storage/",
+      "responsibility": "SQLite persistence, repositories, transactions, affected revisions, replay, history and FTS5."
+    },
+    {
+      "path": "src/core/storage/migrations/",
+      "responsibility": "Versioned Lite migrations, packaged as data in the same wheel."
+    },
+    {
+      "path": "src/core/contracts/",
+      "responsibility": "Typed input/output/domain adapters and validation of the normative contracts."
+    },
+    {
+      "path": "src/core/contracts/schemas/",
+      "responsibility": "Authoritative runtime copies of this handoff schemas; generate derived copies/types instead of maintaining two hand-edited sources."
+    },
+    {
+      "path": "src/pulse_lite/__init__.py",
+      "responsibility": "Application package inside the same Python distribution."
+    },
+    {
+      "path": "src/pulse_lite/cli.py",
+      "responsibility": "Single CLI entrypoint and subcommand parsing."
+    },
+    {
+      "path": "src/pulse_lite/cli_admin.py",
+      "responsibility": "Status, backup and export command presentation."
+    },
+    {
+      "path": "src/pulse_lite/config.py",
+      "responsibility": "Home resolution and local configuration."
+    },
+    {
+      "path": "src/pulse_lite/startup.py",
+      "responsibility": "Home/process lock, ensure_initialized orchestration and starting the listener."
+    },
+    {
+      "path": "src/pulse_lite/composition.py",
+      "responsibility": "Small composition root wiring core services, storage and local transports in one process."
+    },
+    {
+      "path": "src/pulse_lite/transport/",
+      "responsibility": "MCP and HTTP adapters, connection attribution and bounded serialization; no duplicate business rules."
+    },
+    {
+      "path": "src/pulse_lite/resources/",
+      "responsibility": "Eight packaged operational resources and their manifest."
+    },
+    {
+      "path": "src/pulse_lite/web/",
+      "responsibility": "Compiled frontend assets included in the same installable product."
+    },
+    {
+      "path": "frontend/",
+      "responsibility": "React/TypeScript source and private build tooling; no separately published frontend or Community product."
+    },
+    {
+      "path": "tests/",
+      "responsibility": "One product test suite: core semantics, services, transports, UI and installed-distribution tests."
+    },
+    {
+      "path": "docs/",
+      "responsibility": "Installation, architecture, provenance and measured results for the same product."
+    }
+  ],
+  "dependency_rules": [
+    "core/domain is independent of HTTP, MCP, CLI, frontend and database process startup.",
+    "core/contracts may refer to core/domain; storage may use domain/contracts; application combines core/domain, core/contracts and core/storage.",
+    "core must not import pulse_lite, frontend or either old upstream runtime package.",
+    "pulse_lite/composition, startup and transports import core directly as internal modules of the same installed distribution.",
+    "HTTP and MCP delegate business mutations and queries to core/application instead of writing SQL or reimplementing domain rules.",
+    "frontend uses the local HTTP API; build-generated types may derive from the canonical contracts.",
+    "No mandatory DI framework, plugin loader, IPC boundary or second server is introduced merely to separate folders."
+  ],
+  "frontend_build": {
+    "manifest": "frontend/package.json",
+    "private": true,
+    "separate_product": false,
+    "separate_runtime_service": false,
+    "bundled_asset_destination": "src/pulse_lite/web/",
+    "node_required_for_normal_installed_runtime": false
+  },
+  "packaging": {
+    "one_root_install": true,
+    "wheel_must_include": [
+      "core/",
+      "pulse_lite/",
+      "core/contracts/schemas/",
+      "core/storage/migrations/",
+      "pulse_lite/resources/",
+      "pulse_lite/web/"
+    ],
+    "must_test_outside_checkout": true,
+    "editable_core_install_allowed": false,
+    "pythonpath_hack_allowed": false,
+    "import_identity_check": "In a clean environment, core and pulse_lite resolve to files owned by the same okto-pulse-lite distribution."
+  },
+  "forbidden_project_layouts": [
+    "core/pyproject.toml",
+    "src/core/pyproject.toml",
+    "src/pulse_lite/pyproject.toml",
+    "community/pyproject.toml",
+    "packages/core/pyproject.toml"
+  ],
+  "superseded_target_prefixes": [
+    "src/pulse_lite/domain/",
+    "src/pulse_lite/application/",
+    "src/pulse_lite/storage/"
+  ],
+  "unchanged": [
+    "19 MCP tools and their input/output schemas",
+    "8 operational resources and 2.0-plan URIs",
+    "progress and corrective routing",
+    "evaluate/revise lifecycle",
+    "serve auto-initialization and home rules",
+    "single local database and process"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "contract_version": "pulse-lite-guide/2.0",
+  "target": {
+    "project_id": "pr-1",
+    "target_type": "card",
+    "target_id": "ca-1",
+    "spec_id": "sp-1",
+    "revision": 2,
+    "workflow_status": "done",
+    "archived": false
+  },
+  "status": "pending",
+  "implementation": {
+    "status": "known",
+    "total": 1,
+    "done": 1,
+    "percent": 100
+  },
+  "validation": {
+    "status": "known",
+    "total": 3,
+    "passed": 2,
+    "failed": 0,
+    "blocked": 0,
+    "not_run": 1,
+    "stale": 0,
+    "percent": 66
+  },
+  "pending_count": 1,
+  "pending": [
+    {
+      "id": "validation_not_run:sc-new",
+      "phase": "validation",
+      "code": "validation_not_run",
+      "subject_type": "scenario",
+      "subject_id": "sc-new",
+      "summary": "Executar a validação deste cenário e registrar seu resultado.",
+      "detail_ref": "pulse-lite://projects/pr-1/scenarios/sc-new"
+    }
+  ],
+  "next_actions": [
+    {
+      "kind": "validate",
+      "subject_type": "scenario",
+      "subject_id": "sc-new",
+      "tool": null,
+      "summary": "Executar a validação deste cenário e registrar seu resultado.",
+      "context_ref": "pulse-lite://projects/pr-1/scenarios/sc-new",
+      "resource_uri": "pulse-lite://protocol/progress@2.0-plan"
+    }
+  ],
+  "page": {
+    "returned": 1,
+    "has_more": false,
+    "next_cursor": null
+  }
+}

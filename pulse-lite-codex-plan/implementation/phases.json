@@ -1,0 +1,261 @@
+{
+  "version": "2.0-plan",
+  "interpretation": "Dependency-ordered construction work packages. No calendar or effort estimate is implied.",
+  "phases": [
+    {
+      "id": "P0",
+      "title": "Isolate the fork and its baseline",
+      "depends_on": [],
+      "tasks": [
+        "Create okto-pulse-lite from a separate checkout; preserve upstream attribution and pinned provenance.",
+        "Create one root pyproject.toml and Python distribution with src/core and src/pulse_lite as internal packages; keep frontend private and bundled, with one product release.",
+        "Establish the19-tool and8-resource contracts as the normative public boundary.",
+        "Exclude imports that materialize the old Core MCP server, receipt services or SaaS identity startup.",
+        "Define one CLI home resolver without importing upstream DATA_DIR/.env behavior or permission profiles.",
+        "Enforce the repository-layout contract: no second Core/Community project, core wheel, path dependency or internal package release."
+      ],
+      "exit_conditions": [
+        "The old repositories and databases remain untouched.",
+        "No old MCP action is registered implicitly.",
+        "The new package imports without a graph service, cloud credentials or a model download.",
+        "Core domain/application/storage/contracts live under src/core and use direct same-distribution imports without reverse dependency on pulse_lite."
+      ],
+      "artifacts": [
+        "pyproject.toml",
+        "frontend/package.json",
+        "docs/upstream-provenance.json",
+        "src/pulse_lite/config.py",
+        "src/core/__init__.py",
+        "src/pulse_lite/__init__.py"
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "Typed domain and SQLite persistence",
+      "depends_on": [
+        "P0"
+      ],
+      "tasks": [
+        "Implement entities and references from contracts/domain.schema.json (or generated equivalent).",
+        "Create versioned schema migrations for a fresh SQLite database with foreign keys and transactional writes.",
+        "Implement project/discovery/spec/requirement/criterion/scenario/card/resource/decision/message/relation/proposal CRUD.",
+        "Enforce criterion ownership, same-project and same-Spec relationships, immutable resource revisions and bounded body sizes.",
+        "Implement expected_revision conflicts, optional request_id replay, soft retirement and history pages.",
+        "Add typed corrects (Bug→Criterion, same Spec), same-author answers and scope-integrity validation without actor gates.",
+        "Create the first ensure_initialized/bootstrap vertical slice shared by init and serve so persistence tests use a real new home."
+      ],
+      "exit_conditions": [
+        "Create/update/read/retire/restore operations persist and survive process restart.",
+        "A second owner for one criterion is refused atomically.",
+        "Cross-project references and dangling active relations cannot be created.",
+        "Same request_id with the same payload replays; changed payload conflicts."
+      ],
+      "artifacts": [
+        "src/core/domain/",
+        "src/core/storage/",
+        "src/core/storage/migrations/",
+        "tests/integration/test_storage.py",
+        "src/core/contracts/"
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Progress and remaining-work vertical slice",
+      "depends_on": [
+        "P1"
+      ],
+      "tasks": [
+        "Implement pulse_report_progress as one atomic patch operation over the named items.",
+        "Implement the exact metric formulas, independent validation and implementation, stale-result rules and shared-scenario deduplication.",
+        "Build pulse_next directly from one consistent database read.",
+        "Expose paginated issues, bounded next actions, global counts, unknown and inactive states.",
+        "Return a fresh guide after progress writes; preserve ordinary lifecycle separately.",
+        "Route explicitly corrected historical work to the active Bug; accept related report scope without transferring implements.",
+        "Keep own Bug percentages separate from assumed correction pending items and deduplicate the Spec scope.",
+        "Treat newly added Card/criterion/Scenario and validation-only work without synthetic results or global progress resets."
+      ],
+      "exit_conditions": [
+        "All reference fixtures and acceptance categories METRIC,REPORT,GUIDE pass against the real service.",
+        "No percentage is accepted as input or derived from Card status alone.",
+        "Unassigned criteria remain in Spec totals.",
+        "No receipt, reviewer or human approval is required to report or validate work."
+      ],
+      "artifacts": [
+        "src/core/application/progress.py",
+        "src/core/application/guide.py",
+        "tests/integration/test_progress.py"
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "Simplified lifecycle and authoring flow",
+      "depends_on": [
+        "P2"
+      ],
+      "tasks": [
+        "Implement Discovery draft→evaluate→done and Spec draft→evaluate→in_progress→done with revise and explicit terminal reopen.",
+        "Guard material evaluation-version edits with revise, using ordinary revision/history only; allow notes and same-author answers.",
+        "Permit the same actor to ask/answer, author/evaluate, implement/validate and apply/dismiss knowledge; remove imported granular identity gates.",
+        "Keep Card statuses small and permit reporting without a preliminary Card start inside an in_progress Spec.",
+        "Complete from real pending-work checks; allow blocked→done directly and validation-only reports on done Cards in active Specs.",
+        "Add work to in_progress Specs without reverting them; route corrective Bug work and handle cancelled/retired routes honestly.",
+        "Implement cancel/archive/restore/retire with explicit scope effects and preserved history."
+      ],
+      "exit_conditions": [
+        "One agent can complete the ordinary Spec/Card flow.",
+        "The service refuses a misleading complete transition when required scope is missing, while pulse_next explains the exact gap.",
+        "Cancelled/archived targets remain inactive rather than becoming delivered.",
+        "Retirement changes scope explicitly and never deletes history.",
+        "Evaluate handoff works with either the same or another agent identity.",
+        "Adding work never restarts unaffected scope or forces both historical and corrective Cards to reopen."
+      ],
+      "artifacts": [
+        "src/core/domain/lifecycle.py",
+        "tests/integration/test_lifecycle.py"
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "MCP and resource protocol",
+      "depends_on": [
+        "P3"
+      ],
+      "tasks": [
+        "Register exactly19 named MCP tools with the generated input schemas and short descriptions.",
+        "Validate every service result against its output contract without duplicating all output unions in model context by default.",
+        "Serve the8 versioned protocol resources and an identical pulse_read fallback.",
+        "Apply response budgets, pagination and concise recoverable error messages.",
+        "Provide local MCP connection instructions without modifying harness files or creating permission profiles.",
+        "Check target engine/harness support for conditional, nullable and bounded-array input schemas; if needed, publish a documented compatible input projection while preserving full server-side validation and the same19 operations."
+      ],
+      "exit_conditions": [
+        "A real MCP client lists exactly19 tools and discovers pulse_next.",
+        "All calls return contract-valid structured results; protocol resources match their published hashes.",
+        "Core workflow works when the harness does not expose native resources/read.",
+        "Invalid fields and truncated results cannot silently enter the domain."
+      ],
+      "artifacts": [
+        "src/pulse_lite/transport/mcp.py",
+        "src/pulse_lite/resources/",
+        "tests/transport/test_mcp.py"
+      ]
+    },
+    {
+      "id": "P5",
+      "title": "Local UI with shared behavior",
+      "depends_on": [
+        "P4"
+      ],
+      "tasks": [
+        "Adapt the project navigator, Spec editor, Kanban and Card detail to the new entities.",
+        "Show separate implementation and validation percentages with their numerators and denominators.",
+        "Show the same pending-work list as pulse_next, with direct navigation to each item.",
+        "Implement simple progress entry and history, without validation approval buttons.",
+        "Bundle local assets; render Mockup HTML and Mermaid as bounded content without external scripts or CDN dependencies.",
+        "Expose evaluate/revise and corrective Bug links using shared lifecycle/guide semantics; no reviewer or permission-profile screens."
+      ],
+      "exit_conditions": [
+        "UI and MCP observe the same state and use the same mutation services.",
+        "An end-to-end agent report is visible in the UI without manually recomputing metrics.",
+        "All mandatory screens work without internet after installation.",
+        "No legacy receipt or reviewer field leaks into the new user flow."
+      ],
+      "artifacts": [
+        "frontend/src/features/",
+        "src/pulse_lite/transport/http.py",
+        "tests/e2e/"
+      ]
+    },
+    {
+      "id": "P6",
+      "title": "Knowledge and project resources",
+      "depends_on": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "tasks": [
+        "Implement revision-pinned Knowledge/Mockup/Mermaid associations.",
+        "Build deterministic Working nodes/edges and Canonical snapshots when a Spec reaches done.",
+        "Index bounded text with SQLite FTS5 and preserve exact source references in results.",
+        "Implement impacts/contradicts/supersedes proposals and apply/dismiss without mandatory human approval.",
+        "Keep mandatory execution context independent of ranked search and projection availability."
+      ],
+      "exit_conditions": [
+        "A Spec reopening keeps the previous Canonical snapshot and exposes current Working state separately.",
+        "Search never crosses project boundaries or silently substitutes a revision.",
+        "A resource revision cannot mutate an existing pinned association.",
+        "Knowledge projection failure does not fabricate progress or block unrelated local work."
+      ],
+      "artifacts": [
+        "src/core/application/knowledge.py",
+        "src/core/storage/search.py",
+        "tests/integration/test_knowledge.py"
+      ]
+    },
+    {
+      "id": "P7",
+      "title": "Packaging and recovery",
+      "depends_on": [
+        "P5",
+        "P6"
+      ],
+      "tasks": [
+        "Finish pulse-lite serve auto-init, optional init, status, backup and export with one shared home resolver.",
+        "Resolve --home (alias --data-dir), then PULSE_LITE_HOME, then ~/.pulse-lite; normalize paths consistently.",
+        "Implement staged atomic bootstrap, exclusive home lock, existing-config preservation and actionable failure recovery.",
+        "Reject foreign/legacy or unsupported data without overwriting or automatic migration; keep upstream homes isolated.",
+        "Bundle frontend and the eight protocol resources in the installable package.",
+        "Bind to loopback by default and use one local connection identity/token without cloud login, roles or agent permission setup.",
+        "Verify crash recovery, restart, replay, stale cursors and backup/export through real processes.",
+        "Show/copy MCP connection configuration without auto-editing the harness; document the locked dependencies and supported OS matrix.",
+        "Build one distribution containing core, pulse_lite, schemas, migrations, operational resources and compiled frontend assets; install outside the checkout in a clean environment."
+      ],
+      "exit_conditions": [
+        "A fresh installation starts with pulse-lite serve alone, including an explicitly chosen home.",
+        "Repeated init/serve preserve IDs, existing data, settings and local token.",
+        "Startup failures or concurrent attempts do not overwrite valid or foreign databases.",
+        "Backup/export need no MCP administration tool; non-start commands do not create an absent home.",
+        "Interrupted writes are atomic and unknown-response retries do not duplicate work.",
+        "MCP/harness configuration remains an explicit user operation and upstream data stays untouched.",
+        "core and pulse_lite resolve to the same installed product without upstream packages, a second wheel/editable install, PYTHONPATH hacks or a mandatory Node runtime."
+      ],
+      "artifacts": [
+        "src/pulse_lite/cli.py",
+        "tests/packaging/",
+        "docs/local-installation.md"
+      ]
+    },
+    {
+      "id": "P8",
+      "title": "Evaluate usefulness with local models",
+      "depends_on": [
+        "P7"
+      ],
+      "tasks": [
+        "Run the benchmark protocol against direct instructions, the pinned full Pulse and Lite.",
+        "Record model,quantization,engine,harness,context,hardware and cache state.",
+        "Measure correct outcomes, interventions, argument errors, repeated calls, total tokens and wall time.",
+        "Test full19-tool exposure and a supported host-filtered tool exposure separately.",
+        "Resolve concrete regressions without reopening excluded governance features by default.",
+        "Include evaluate handoff, new tests on done Cards and explicit corrective Bug routing in observed local-model runs."
+      ],
+      "exit_conditions": [
+        "A comparison report contains observed runs, failure categories and reproducible task fixtures.",
+        "No inference benefit is claimed solely from smaller schemas.",
+        "The selected local model can finish the representative tasks and recover from ordinary errors.",
+        "Any target for latency or quality is accepted only from observed data, not estimates in this plan."
+      ],
+      "artifacts": [
+        "evaluation/results/",
+        "evaluation/report.html"
+      ]
+    }
+  ],
+  "parallel_work_after_P1": [
+    "UI shell/layout against contract fixtures",
+    "Project-resource renderers",
+    "Knowledge indexing implementation"
+  ],
+  "integration_order": "Progress/guide behavior must be integrated before polishing dashboards; do not postpone the core metric semantics until the end."
+}

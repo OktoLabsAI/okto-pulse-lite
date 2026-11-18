@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "scope": "Offline schema, synthetic fixture and cross-contract checks; no server/SQLite/MCP transport or local-model run.",
+  "tools": 19,
+  "schemas_checked": 39,
+  "input_cases": 144,
+  "output_cases": 84,
+  "domain_examples": 13,
+  "domain_variant_cases": 15,
+  "same_author_question_answer_fixture": "passed",
+  "guide_interop_examples": 9,
+  "corrective_routing_examples": "passed",
+  "read_discriminators": 10,
+  "sample_max_utf8_response_bytes": {
+    "MutationResult": 543,
+    "ProgressResult": 1190,
+    "ListResult": 348,
+    "ReadResult": 1780,
+    "GuideResult": 2042,
+    "KnowledgeResult": 657
+  }
+}

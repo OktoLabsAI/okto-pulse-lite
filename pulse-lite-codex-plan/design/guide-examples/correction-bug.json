@@ -1,0 +1,111 @@
+{
+  "contract_version": "pulse-lite-guide/2.0",
+  "target": {
+    "project_id": "pr-1",
+    "target_type": "card",
+    "target_id": "bug-1",
+    "spec_id": "sp-1",
+    "revision": 1,
+    "workflow_status": "not_started",
+    "archived": false
+  },
+  "status": "pending",
+  "implementation": {
+    "status": "known",
+    "total": 1,
+    "done": 0,
+    "percent": 0
+  },
+  "validation": {
+    "status": "known",
+    "total": 1,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 0,
+    "not_run": 1,
+    "stale": 0,
+    "percent": 0
+  },
+  "pending_count": 5,
+  "pending": [
+    {
+      "id": "implementation_in_progress:ac-1",
+      "phase": "implementation",
+      "code": "implementation_in_progress",
+      "subject_type": "criterion",
+      "subject_id": "ac-1",
+      "summary": "Implementar o comportamento deste critério.",
+      "detail_ref": "pulse-lite://projects/pr-1/criteria/ac-1"
+    },
+    {
+      "id": "implementation_not_started:ac-fix",
+      "phase": "implementation",
+      "code": "implementation_not_started",
+      "subject_type": "criterion",
+      "subject_id": "ac-fix",
+      "summary": "Implementar o comportamento deste critério.",
+      "detail_ref": "pulse-lite://projects/pr-1/criteria/ac-fix"
+    },
+    {
+      "id": "validation_failed:sc-1",
+      "phase": "validation",
+      "code": "validation_failed",
+      "subject_type": "scenario",
+      "subject_id": "sc-1",
+      "summary": "Corrigir o comportamento ou o cenário e executar a validação novamente.",
+      "detail_ref": "pulse-lite://projects/pr-1/scenarios/sc-1"
+    },
+    {
+      "id": "validation_not_run:sc-fix",
+      "phase": "validation",
+      "code": "validation_not_run",
+      "subject_type": "scenario",
+      "subject_id": "sc-fix",
+      "summary": "Executar a validação deste cenário e registrar seu resultado.",
+      "detail_ref": "pulse-lite://projects/pr-1/scenarios/sc-fix"
+    },
+    {
+      "id": "validation_stale:sc-2",
+      "phase": "validation",
+      "code": "validation_stale",
+      "subject_type": "scenario",
+      "subject_id": "sc-2",
+      "summary": "Validar novamente após a alteração relevante registrada.",
+      "detail_ref": "pulse-lite://projects/pr-1/scenarios/sc-2"
+    }
+  ],
+  "next_actions": [
+    {
+      "kind": "implement",
+      "subject_type": "criterion",
+      "subject_id": "ac-1",
+      "tool": null,
+      "summary": "Implementar o comportamento deste critério.",
+      "context_ref": "pulse-lite://projects/pr-1/criteria/ac-1",
+      "resource_uri": "pulse-lite://protocol/execution@2.0-plan"
+    },
+    {
+      "kind": "implement",
+      "subject_type": "criterion",
+      "subject_id": "ac-fix",
+      "tool": null,
+      "summary": "Implementar o comportamento deste critério.",
+      "context_ref": "pulse-lite://projects/pr-1/criteria/ac-fix",
+      "resource_uri": "pulse-lite://protocol/execution@2.0-plan"
+    },
+    {
+      "kind": "validate",
+      "subject_type": "scenario",
+      "subject_id": "sc-1",
+      "tool": null,
+      "summary": "Corrigir o comportamento ou o cenário e executar a validação novamente.",
+      "context_ref": "pulse-lite://projects/pr-1/scenarios/sc-1",
+      "resource_uri": "pulse-lite://protocol/progress@2.0-plan"
+    }
+  ],
+  "page": {
+    "returned": 5,
+    "has_more": false,
+    "next_cursor": null
+  }
+}

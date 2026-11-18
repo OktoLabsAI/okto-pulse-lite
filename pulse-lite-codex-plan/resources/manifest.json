@@ -1,0 +1,289 @@
+{
+  "$schema": "./manifest.schema.json",
+  "manifest_version": "2.0-plan",
+  "contract_status": "implementation_plan_not_installed",
+  "resource_count": 8,
+  "global_tool_count": 19,
+  "tools_catalog_path": "../contracts/tools.json",
+  "resource_path_base": "manifest_directory",
+  "hash_algorithm": "sha256_exact_utf8_bytes",
+  "loading": {
+    "initial": [
+      "pulse-lite://protocol/bootstrap@2.0-plan"
+    ],
+    "activity_rule": "Load only the activity needed now; progress, knowledge and recovery are on demand. Cached bootstrap need not be loaded again.",
+    "automatic_transitive_load": false,
+    "native_resource_read": "resources/read exact URI returns the versioned UTF-8 body.",
+    "tool_fallback": "pulse_read with the exact protocol URI returns the identical body and metadata.",
+    "links_are_content": false,
+    "all_bodies_in_tools_list": false,
+    "protocol_cache_key": [
+      "uri",
+      "version",
+      "sha256"
+    ],
+    "mutable_entity_cache": "Entity revisions are separate from protocol hashes; re-read changed work."
+  },
+  "size_budget": {
+    "per_resource_max_utf8_bytes": 5000,
+    "all_resource_bodies_max_utf8_bytes": 28000,
+    "bootstrap_plus_one_max_utf8_bytes": 8000,
+    "rationale": "Small activity guidance and bounded calls reduce context load for local models; actual target-tokenizer and client behavior still require measurement.",
+    "measurement_scope": "Exact UTF-8 bytes and whitespace words. Optional cl100k_base counts are reference-token counts, not target-model tokens, hidden client metadata, latency or a successful local-model benchmark."
+  },
+  "resources": [
+    {
+      "topic": "bootstrap",
+      "uri": "pulse-lite://protocol/bootstrap@2.0-plan",
+      "version": "2.0-plan",
+      "title": "Orientation and bounded context",
+      "path": "bootstrap.md",
+      "mime_type": "text/markdown",
+      "sha256": "d3059e0113f7303cb3c6ce534570af2344acc2b57a9963bb8eb295103ec4d108",
+      "utf8_bytes": 2442,
+      "whitespace_words": 362,
+      "reference_tokens_cl100k_base": 460,
+      "required_resources": [],
+      "load_when": "Session initialization or protocol version change.",
+      "primary_tools": [
+        "pulse_list",
+        "pulse_read",
+        "pulse_next"
+      ],
+      "tool_names_mentioned": [
+        "pulse_list",
+        "pulse_next",
+        "pulse_read",
+        "pulse_report_progress"
+      ]
+    },
+    {
+      "topic": "discovery",
+      "uri": "pulse-lite://protocol/discovery@2.0-plan",
+      "version": "2.0-plan",
+      "title": "Discovery and investigation",
+      "path": "discovery.md",
+      "mime_type": "text/markdown",
+      "sha256": "fe5872d41d7746280d09c87c85c0bf8229475136147ad830ebddbd7df5a1830f",
+      "utf8_bytes": 1770,
+      "whitespace_words": 259,
+      "reference_tokens_cl100k_base": 342,
+      "required_resources": [
+        "pulse-lite://protocol/bootstrap@2.0-plan"
+      ],
+      "load_when": "Recording Ideation, Refinement or an actual open question.",
+      "primary_tools": [
+        "pulse_discovery_save",
+        "pulse_message_post"
+      ],
+      "tool_names_mentioned": [
+        "pulse_discovery_save",
+        "pulse_knowledge_search",
+        "pulse_message_post",
+        "pulse_spec_save",
+        "pulse_transition"
+      ]
+    },
+    {
+      "topic": "specification",
+      "uri": "pulse-lite://protocol/specification@2.0-plan",
+      "version": "2.0-plan",
+      "title": "Structured specification and decomposition",
+      "path": "specification.md",
+      "mime_type": "text/markdown",
+      "sha256": "3f727a699132f120f8821f00ad500109e9f1a1f8973b435575b4a4bb7ee88e66",
+      "utf8_bytes": 2945,
+      "whitespace_words": 394,
+      "reference_tokens_cl100k_base": 541,
+      "required_resources": [
+        "pulse-lite://protocol/bootstrap@2.0-plan"
+      ],
+      "load_when": "Defining requirements, criteria, scenarios, Cards or their links.",
+      "primary_tools": [
+        "pulse_spec_save",
+        "pulse_requirement_save",
+        "pulse_criterion_save",
+        "pulse_scenario_save",
+        "pulse_card_save",
+        "pulse_decision_save",
+        "pulse_relation_save"
+      ],
+      "tool_names_mentioned": [
+        "pulse_card_save",
+        "pulse_criterion_save",
+        "pulse_decision_save",
+        "pulse_next",
+        "pulse_relation_save",
+        "pulse_requirement_save",
+        "pulse_scenario_save",
+        "pulse_spec_save",
+        "pulse_transition"
+      ]
+    },
+    {
+      "topic": "execution",
+      "uri": "pulse-lite://protocol/execution@2.0-plan",
+      "version": "2.0-plan",
+      "title": "Card execution and lifecycle",
+      "path": "execution.md",
+      "mime_type": "text/markdown",
+      "sha256": "fd06e1eb7d8d95df5817b34db371b73e3ed3457d3906d762e9b286860f5d5b67",
+      "utf8_bytes": 2326,
+      "whitespace_words": 330,
+      "reference_tokens_cl100k_base": 422,
+      "required_resources": [
+        "pulse-lite://protocol/bootstrap@2.0-plan"
+      ],
+      "load_when": "Starting, continuing or completing implementation work.",
+      "primary_tools": [
+        "pulse_transition"
+      ],
+      "tool_names_mentioned": [
+        "pulse_message_post",
+        "pulse_next",
+        "pulse_report_progress",
+        "pulse_transition"
+      ]
+    },
+    {
+      "topic": "progress",
+      "uri": "pulse-lite://protocol/progress@2.0-plan",
+      "version": "2.0-plan",
+      "title": "Reported implementation and validation",
+      "path": "progress.md",
+      "mime_type": "text/markdown",
+      "sha256": "580ef65167e7e098c217cf9464dafbb0abd323437596f1611f973631b0d97c56",
+      "utf8_bytes": 3604,
+      "whitespace_words": 525,
+      "reference_tokens_cl100k_base": 651,
+      "required_resources": [
+        "pulse-lite://protocol/bootstrap@2.0-plan"
+      ],
+      "load_when": "Reporting item results or interpreting percentages, invalidation or shared scenarios.",
+      "primary_tools": [
+        "pulse_report_progress"
+      ],
+      "tool_names_mentioned": [
+        "pulse_next",
+        "pulse_report_progress"
+      ]
+    },
+    {
+      "topic": "project-resources",
+      "uri": "pulse-lite://protocol/project-resources@2.0-plan",
+      "version": "2.0-plan",
+      "title": "Project rules and reusable content",
+      "path": "project-resources.md",
+      "mime_type": "text/markdown",
+      "sha256": "a223058dc8ef1deebc65753230e18958c8d7588f6c48ac51d390ced1770ffccb",
+      "utf8_bytes": 2049,
+      "whitespace_words": 270,
+      "reference_tokens_cl100k_base": 349,
+      "required_resources": [
+        "pulse-lite://protocol/bootstrap@2.0-plan"
+      ],
+      "load_when": "Editing project configuration, Knowledge, HTML mockups or Mermaid references.",
+      "primary_tools": [
+        "pulse_project_save",
+        "pulse_resource_save",
+        "pulse_retire"
+      ],
+      "tool_names_mentioned": [
+        "pulse_project_save",
+        "pulse_relation_save",
+        "pulse_resource_save",
+        "pulse_retire"
+      ]
+    },
+    {
+      "topic": "knowledge",
+      "uri": "pulse-lite://protocol/knowledge@2.0-plan",
+      "version": "2.0-plan",
+      "title": "Knowledge layers and semantic proposals",
+      "path": "knowledge.md",
+      "mime_type": "text/markdown",
+      "sha256": "3fa3e6a688daa01a578e34e5bbf10cffdaafe15c53b2cc85ee8d427f8e6fb7fb",
+      "utf8_bytes": 1916,
+      "whitespace_words": 254,
+      "reference_tokens_cl100k_base": 328,
+      "required_resources": [
+        "pulse-lite://protocol/bootstrap@2.0-plan"
+      ],
+      "load_when": "Retrieving existing knowledge or proposing semantic relationships.",
+      "primary_tools": [
+        "pulse_knowledge_search",
+        "pulse_knowledge_propose"
+      ],
+      "tool_names_mentioned": [
+        "pulse_knowledge_propose",
+        "pulse_knowledge_search",
+        "pulse_next",
+        "pulse_transition"
+      ]
+    },
+    {
+      "topic": "recovery",
+      "uri": "pulse-lite://protocol/recovery@2.0-plan",
+      "version": "2.0-plan",
+      "title": "Conflict recovery and resumption",
+      "path": "recovery.md",
+      "mime_type": "text/markdown",
+      "sha256": "d752cffc6bd679c7949ed3d0ce0ab75cccdbe8607c942d9a1e64aafbb16c9986",
+      "utf8_bytes": 1975,
+      "whitespace_words": 291,
+      "reference_tokens_cl100k_base": 359,
+      "required_resources": [
+        "pulse-lite://protocol/bootstrap@2.0-plan"
+      ],
+      "load_when": "Revision conflict, uncertain write response, interruption or inactive work.",
+      "primary_tools": [],
+      "tool_names_mentioned": [
+        "pulse_next"
+      ]
+    }
+  ],
+  "tool_to_primary_resource": {
+    "pulse_list": "pulse-lite://protocol/bootstrap@2.0-plan",
+    "pulse_read": "pulse-lite://protocol/bootstrap@2.0-plan",
+    "pulse_next": "pulse-lite://protocol/bootstrap@2.0-plan",
+    "pulse_discovery_save": "pulse-lite://protocol/discovery@2.0-plan",
+    "pulse_message_post": "pulse-lite://protocol/discovery@2.0-plan",
+    "pulse_spec_save": "pulse-lite://protocol/specification@2.0-plan",
+    "pulse_requirement_save": "pulse-lite://protocol/specification@2.0-plan",
+    "pulse_criterion_save": "pulse-lite://protocol/specification@2.0-plan",
+    "pulse_scenario_save": "pulse-lite://protocol/specification@2.0-plan",
+    "pulse_card_save": "pulse-lite://protocol/specification@2.0-plan",
+    "pulse_decision_save": "pulse-lite://protocol/specification@2.0-plan",
+    "pulse_relation_save": "pulse-lite://protocol/specification@2.0-plan",
+    "pulse_transition": "pulse-lite://protocol/execution@2.0-plan",
+    "pulse_report_progress": "pulse-lite://protocol/progress@2.0-plan",
+    "pulse_project_save": "pulse-lite://protocol/project-resources@2.0-plan",
+    "pulse_resource_save": "pulse-lite://protocol/project-resources@2.0-plan",
+    "pulse_retire": "pulse-lite://protocol/project-resources@2.0-plan",
+    "pulse_knowledge_search": "pulse-lite://protocol/knowledge@2.0-plan",
+    "pulse_knowledge_propose": "pulse-lite://protocol/knowledge@2.0-plan"
+  },
+  "totals": {
+    "utf8_bytes": 19027,
+    "whitespace_words": 2685,
+    "reference_tokens_cl100k_base": 3452,
+    "bootstrap_plus_activity_utf8_bytes": {
+      "discovery": 4212,
+      "specification": 5387,
+      "execution": 4768,
+      "progress": 6046,
+      "project-resources": 4491,
+      "knowledge": 4358,
+      "recovery": 4417
+    },
+    "bootstrap_plus_activity_reference_tokens_cl100k_base": {
+      "discovery": 802,
+      "specification": 1001,
+      "execution": 882,
+      "progress": 1111,
+      "project-resources": 809,
+      "knowledge": 788,
+      "recovery": 819
+    }
+  }
+}

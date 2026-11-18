@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:Message",
+  "type": "object",
+  "properties": {
+    "entity_type": {
+      "type": "string",
+      "const": "message"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "active"
+      ]
+    },
+    "archived": {
+      "type": "boolean",
+      "const": false
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "subject_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "note",
+        "question",
+        "answer"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 6000
+    },
+    "reply_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "answered": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "entity_type",
+    "id",
+    "project_id",
+    "ref",
+    "revision",
+    "state",
+    "archived",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "subject_ref",
+    "kind",
+    "text",
+    "reply_to",
+    "answered"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "answer"
+      }
+    },
+    "required": [
+      "kind"
+    ]
+  },
+  "then": {
+    "required": [
+      "reply_to"
+    ],
+    "properties": {
+      "reply_to": {
+        "type": "string"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "reply_to": {
+        "type": "null"
+      }
+    }
+  }
+}

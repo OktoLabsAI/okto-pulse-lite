@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:Spec",
+  "type": "object",
+  "properties": {
+    "entity_type": {
+      "type": "string",
+      "const": "spec"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "evaluate",
+        "in_progress",
+        "done",
+        "cancelled"
+      ]
+    },
+    "archived": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "minItems": 0,
+      "maxItems": 8
+    },
+    "delivery_context": {
+      "type": "string",
+      "enum": [
+        "brownfield",
+        "greenfield",
+        "hybrid"
+      ]
+    },
+    "source_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 128
+    }
+  },
+  "required": [
+    "entity_type",
+    "id",
+    "project_id",
+    "ref",
+    "revision",
+    "state",
+    "archived",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "title",
+    "purpose",
+    "scope",
+    "out_of_scope",
+    "delivery_context",
+    "source_id"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,102 @@
+{
+  "contract_version": "pulse-lite-guide/2.0",
+  "target": {
+    "project_id": "pr-1",
+    "target_type": "spec",
+    "target_id": "sp-1",
+    "spec_id": "sp-1",
+    "revision": 1,
+    "workflow_status": "in_progress",
+    "archived": false
+  },
+  "status": "pending",
+  "implementation": {
+    "status": "known",
+    "total": 2,
+    "done": 1,
+    "percent": 50
+  },
+  "validation": {
+    "status": "known",
+    "total": 2,
+    "passed": 1,
+    "failed": 0,
+    "blocked": 0,
+    "not_run": 1,
+    "stale": 0,
+    "percent": 50
+  },
+  "pending_count": 4,
+  "pending": [
+    {
+      "id": "card_completion_pending:ca-1",
+      "phase": "dependency",
+      "code": "card_completion_pending",
+      "subject_type": "card",
+      "subject_id": "ca-1",
+      "summary": "Finalizar este Card quando suas pendências estiverem resolvidas.",
+      "detail_ref": "pulse-lite://projects/pr-1/cards/ca-1"
+    },
+    {
+      "id": "card_completion_pending:ca-2",
+      "phase": "dependency",
+      "code": "card_completion_pending",
+      "subject_type": "card",
+      "subject_id": "ca-2",
+      "summary": "Finalizar este Card quando suas pendências estiverem resolvidas.",
+      "detail_ref": "pulse-lite://projects/pr-1/cards/ca-2"
+    },
+    {
+      "id": "implementation_not_started:ac-2",
+      "phase": "implementation",
+      "code": "implementation_not_started",
+      "subject_type": "criterion",
+      "subject_id": "ac-2",
+      "summary": "Implementar o comportamento deste critério.",
+      "detail_ref": "pulse-lite://projects/pr-1/criteria/ac-2"
+    },
+    {
+      "id": "validation_not_run:sc-2",
+      "phase": "validation",
+      "code": "validation_not_run",
+      "subject_type": "scenario",
+      "subject_id": "sc-2",
+      "summary": "Executar a validação deste cenário e registrar seu resultado.",
+      "detail_ref": "pulse-lite://projects/pr-1/scenarios/sc-2"
+    }
+  ],
+  "next_actions": [
+    {
+      "kind": "inspect",
+      "subject_type": "card",
+      "subject_id": "ca-1",
+      "tool": "pulse_next",
+      "summary": "Finalizar este Card quando suas pendências estiverem resolvidas.",
+      "context_ref": "pulse-lite://projects/pr-1/cards/ca-1",
+      "resource_uri": "pulse-lite://protocol/progress@2.0-plan"
+    },
+    {
+      "kind": "inspect",
+      "subject_type": "card",
+      "subject_id": "ca-2",
+      "tool": "pulse_next",
+      "summary": "Finalizar este Card quando suas pendências estiverem resolvidas.",
+      "context_ref": "pulse-lite://projects/pr-1/cards/ca-2",
+      "resource_uri": "pulse-lite://protocol/progress@2.0-plan"
+    },
+    {
+      "kind": "implement",
+      "subject_type": "criterion",
+      "subject_id": "ac-2",
+      "tool": null,
+      "summary": "Implementar o comportamento deste critério.",
+      "context_ref": "pulse-lite://projects/pr-1/criteria/ac-2",
+      "resource_uri": "pulse-lite://protocol/execution@2.0-plan"
+    }
+  ],
+  "page": {
+    "returned": 4,
+    "has_more": false,
+    "next_cursor": null
+  }
+}

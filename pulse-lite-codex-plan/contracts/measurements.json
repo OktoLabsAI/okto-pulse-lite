@@ -1,0 +1,15 @@
+{
+  "tools": 19,
+  "catalog_utf8_bytes": 23184,
+  "catalog_sha256": "292cb0d00686bd84cab9b5a10aa399a28bfe19681bba859f18d1d02610c48cfb",
+  "measurement": "Compact sorted-key array of names, descriptions and inputSchemas; excludes response schemas, prompts, wrappers and actual model tokenizer.",
+  "sum_input_schema_utf8_bytes": 17589,
+  "output_schema_files": {
+    "GuideResult": 7230,
+    "KnowledgeResult": 4305,
+    "ListResult": 3322,
+    "MutationResult": 4795,
+    "ProgressResult": 8376,
+    "ReadResult": 36594
+  }
+}

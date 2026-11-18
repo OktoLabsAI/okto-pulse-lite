@@ -1,0 +1,88 @@
+{
+  "contract_version": "pulse-lite-guide/2.0",
+  "target": {
+    "project_id": "pr-1",
+    "target_type": "card",
+    "target_id": "ca-1",
+    "spec_id": "sp-1",
+    "revision": 1,
+    "workflow_status": "done",
+    "archived": false
+  },
+  "status": "pending",
+  "implementation": {
+    "status": "known",
+    "total": 1,
+    "done": 0,
+    "percent": 0
+  },
+  "validation": {
+    "status": "known",
+    "total": 3,
+    "passed": 0,
+    "failed": 1,
+    "blocked": 0,
+    "not_run": 1,
+    "stale": 1,
+    "percent": 0
+  },
+  "pending_count": 4,
+  "pending": [
+    {
+      "id": "implementation_in_progress:ac-1",
+      "phase": "implementation",
+      "code": "implementation_in_progress",
+      "subject_type": "criterion",
+      "subject_id": "ac-1",
+      "summary": "Implementar o comportamento deste critério.",
+      "detail_ref": "pulse-lite://projects/pr-1/criteria/ac-1",
+      "correction_ref": "pulse-lite://projects/pr-1/cards/bug-1"
+    },
+    {
+      "id": "validation_failed:sc-1",
+      "phase": "validation",
+      "code": "validation_failed",
+      "subject_type": "scenario",
+      "subject_id": "sc-1",
+      "summary": "Corrigir o comportamento ou o cenário e executar a validação novamente.",
+      "detail_ref": "pulse-lite://projects/pr-1/scenarios/sc-1",
+      "correction_ref": "pulse-lite://projects/pr-1/cards/bug-1"
+    },
+    {
+      "id": "validation_not_run:sc-fix",
+      "phase": "validation",
+      "code": "validation_not_run",
+      "subject_type": "scenario",
+      "subject_id": "sc-fix",
+      "summary": "Executar a validação deste cenário e registrar seu resultado.",
+      "detail_ref": "pulse-lite://projects/pr-1/scenarios/sc-fix",
+      "correction_ref": "pulse-lite://projects/pr-1/cards/bug-1"
+    },
+    {
+      "id": "validation_stale:sc-2",
+      "phase": "validation",
+      "code": "validation_stale",
+      "subject_type": "scenario",
+      "subject_id": "sc-2",
+      "summary": "Validar novamente após a alteração relevante registrada.",
+      "detail_ref": "pulse-lite://projects/pr-1/scenarios/sc-2",
+      "correction_ref": "pulse-lite://projects/pr-1/cards/bug-1"
+    }
+  ],
+  "next_actions": [
+    {
+      "kind": "inspect",
+      "subject_type": "card",
+      "subject_id": "bug-1",
+      "tool": "pulse_next",
+      "summary": "Continuar a correção no Bug explicitamente associado a esta pendência.",
+      "context_ref": "pulse-lite://projects/pr-1/cards/bug-1",
+      "resource_uri": "pulse-lite://protocol/execution@2.0-plan"
+    }
+  ],
+  "page": {
+    "returned": 4,
+    "has_more": false,
+    "next_cursor": null
+  }
+}

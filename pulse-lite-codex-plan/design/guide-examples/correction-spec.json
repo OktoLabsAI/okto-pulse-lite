@@ -1,0 +1,105 @@
+{
+  "contract_version": "pulse-lite-guide/2.0",
+  "target": {
+    "project_id": "pr-1",
+    "target_type": "spec",
+    "target_id": "sp-1",
+    "spec_id": "sp-1",
+    "revision": 1,
+    "workflow_status": "in_progress",
+    "archived": false
+  },
+  "status": "pending",
+  "implementation": {
+    "status": "known",
+    "total": 3,
+    "done": 1,
+    "percent": 33
+  },
+  "validation": {
+    "status": "known",
+    "total": 3,
+    "passed": 0,
+    "failed": 1,
+    "blocked": 0,
+    "not_run": 1,
+    "stale": 1,
+    "percent": 0
+  },
+  "pending_count": 6,
+  "pending": [
+    {
+      "id": "card_completion_pending:bug-1",
+      "phase": "dependency",
+      "code": "card_completion_pending",
+      "subject_type": "card",
+      "subject_id": "bug-1",
+      "summary": "Finalizar este Card quando suas pendências estiverem resolvidas.",
+      "detail_ref": "pulse-lite://projects/pr-1/cards/bug-1"
+    },
+    {
+      "id": "implementation_in_progress:ac-1",
+      "phase": "implementation",
+      "code": "implementation_in_progress",
+      "subject_type": "criterion",
+      "subject_id": "ac-1",
+      "summary": "Implementar o comportamento deste critério.",
+      "detail_ref": "pulse-lite://projects/pr-1/criteria/ac-1",
+      "correction_ref": "pulse-lite://projects/pr-1/cards/bug-1"
+    },
+    {
+      "id": "implementation_not_started:ac-fix",
+      "phase": "implementation",
+      "code": "implementation_not_started",
+      "subject_type": "criterion",
+      "subject_id": "ac-fix",
+      "summary": "Implementar o comportamento deste critério.",
+      "detail_ref": "pulse-lite://projects/pr-1/criteria/ac-fix"
+    },
+    {
+      "id": "validation_failed:sc-1",
+      "phase": "validation",
+      "code": "validation_failed",
+      "subject_type": "scenario",
+      "subject_id": "sc-1",
+      "summary": "Corrigir o comportamento ou o cenário e executar a validação novamente.",
+      "detail_ref": "pulse-lite://projects/pr-1/scenarios/sc-1",
+      "correction_ref": "pulse-lite://projects/pr-1/cards/bug-1"
+    },
+    {
+      "id": "validation_not_run:sc-fix",
+      "phase": "validation",
+      "code": "validation_not_run",
+      "subject_type": "scenario",
+      "subject_id": "sc-fix",
+      "summary": "Executar a validação deste cenário e registrar seu resultado.",
+      "detail_ref": "pulse-lite://projects/pr-1/scenarios/sc-fix",
+      "correction_ref": "pulse-lite://projects/pr-1/cards/bug-1"
+    }
+  ],
+  "next_actions": [
+    {
+      "kind": "inspect",
+      "subject_type": "card",
+      "subject_id": "bug-1",
+      "tool": "pulse_next",
+      "summary": "Finalizar este Card quando suas pendências estiverem resolvidas.",
+      "context_ref": "pulse-lite://projects/pr-1/cards/bug-1",
+      "resource_uri": "pulse-lite://protocol/progress@2.0-plan"
+    },
+    {
+      "kind": "implement",
+      "subject_type": "criterion",
+      "subject_id": "ac-fix",
+      "tool": null,
+      "summary": "Implementar o comportamento deste critério.",
+      "context_ref": "pulse-lite://projects/pr-1/criteria/ac-fix",
+      "resource_uri": "pulse-lite://protocol/execution@2.0-plan"
+    }
+  ],
+  "page": {
+    "returned": 5,
+    "has_more": true,
+    "next_cursor": "fixture-cursor:1:5:5"
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "pulse_project_save": [
+    {
+      "name": "Example local project",
+      "purpose": "Recover access",
+      "repository_paths": [],
+      "rules": []
+    },
+    {
+      "name": "Example local project",
+      "purpose": "Recover access"
+    }
+  ],
+  "pulse_discovery_save": [
+    {
+      "project_id": "project-1",
+      "kind": "ideation",
+      "title": "Credential recovery",
+      "problem": "Lost credentials",
+      "approach": null,
+      "scope": "Reset credentials",
+      "source_id": null
+    },
+    {
+      "project_id": "project-1",
+      "kind": "refinement",
+      "title": "Inspect existing reset flow",
+      "problem": "Unknown current expiry",
+      "approach": "Read auth/reset.py and relevant tests; record findings",
+      "scope": "Reset credentials",
+      "source_id": "discovery-1"
+    },
+    {
+      "project_id": "project-1",
+      "kind": "ideation",
+      "title": "Credential recovery",
+      "problem": "Lost credentials"
+    }
+  ],
+  "pulse_spec_save": [
+    {
+      "project_id": "project-1",
+      "title": "Reset credentials",
+      "purpose": "Recover access",
+      "scope": "Email reset flow",
+      "out_of_scope": [
+        "Account registration"
+      ],
+      "delivery_context": "brownfield",
+      "source_id": null
+    },
+    {
+      "project_id": "project-1",
+      "title": "Reset credentials",
+      "purpose": "Recover access",
+      "scope": "Email reset flow",
+      "delivery_context": "brownfield"
+    }
+  ],
+  "pulse_requirement_save": [
+    {
+      "project_id": "project-1",
+      "spec_id": "spec-1",
+      "kind": "functional",
+      "statement": "Reject reset links after expiry."
+    }
+  ],
+  "pulse_criterion_save": [
+    {
+      "project_id": "project-1",
+      "requirement_id": "requirement-1",
+      "statement": "An expired link returns an expired-link response."
+    }
+  ],
+  "pulse_scenario_save": [
+    {
+      "project_id": "project-1",
+      "spec_id": "spec-1",
+      "title": "Expired link",
+      "criterion_ids": [
+        "criterion-1"
+      ],
+      "given": "A link beyond expiry",
+      "when": "It is submitted",
+      "then": "The request is rejected",
+      "method": "automated"
+    }
+  ],
+  "pulse_card_save": [
+    {
+      "project_id": "project-1",
+      "spec_id": "spec-1",
+      "title": "Reject expired reset links",
+      "objective": "Implement the expiry response",
+      "kind": "task",
+      "defect": null
+    },
+    {
+      "project_id": "project-1",
+      "spec_id": "spec-1",
+      "title": "Reject expired reset links",
+      "objective": "Implement the expiry response",
+      "kind": "bug",
+      "defect": {
+        "expected": "Expired link rejected",
+        "observed": "Expired link accepted",
+        "reproduce": "Submit a stale link"
+      }
+    },
+    {
+      "project_id": "project-1",
+      "spec_id": "spec-1",
+      "title": "Reject expired reset links",
+      "objective": "Implement the expiry response",
+      "kind": "task"
+    }
+  ],
+  "pulse_resource_save": [
+    {
+      "project_id": "project-1",
+      "owner_ref": "pulse-lite://projects/project-1/specs/spec-1",
+      "kind": "knowledge",
+      "title": "Existing authentication behavior",
+      "content": "Observed auth/reset.py and tests/test_reset.py. Expiry is currently unchecked.",
+      "source_refs": [
+        "repo:auth/reset.py"
+      ]
+    },
+    {
+      "project_id": "project-1",
+      "owner_ref": "pulse-lite://projects/project-1/specs/spec-1",
+      "kind": "architecture_diagram",
+      "title": "Existing authentication behavior",
+      "content": "flowchart TD\n UI --> API",
+      "source_refs": [
+        "repo:auth/reset.py"
+      ]
+    },
+    {
+      "project_id": "project-1",
+      "owner_ref": "pulse-lite://projects/project-1/specs/spec-1",
+      "kind": "mockup",
+      "title": "Existing authentication behavior",
+      "content": "<main><h1>Link expired</h1></main>",
+      "source_refs": [
+        "repo:auth/reset.py"
+      ]
+    },
+    {
+      "project_id": "project-1",
+      "owner_ref": "pulse-lite://projects/project-1/specs/spec-1",
+      "kind": "knowledge",
+      "title": "Existing authentication behavior",
+      "content": "Observed auth/reset.py and tests/test_reset.py. Expiry is currently unchecked."
+    }
+  ],
+  "pulse_relation_save": [
+    {
+      "project_id": "project-1",
+      "source_ref": "pulse-lite://projects/project-1/cards/card-1",
+      "target_ref": "pulse-lite://projects/project-1/criteria/criterion-1",
+      "relation": "implements"
+    },
+    {
+      "project_id": "project-1",
+      "source_ref": "pulse-lite://projects/project-1/cards/card-1",
+      "target_ref": "pulse-lite://projects/project-1/resources/resource-1/revisions/1",
+      "relation": "uses_resource"
+    },
+    {
+      "project_id": "project-1",
+      "source_ref": "pulse-lite://projects/project-1/cards/card-bug-1",
+      "target_ref": "pulse-lite://projects/project-1/criteria/criterion-1",
+      "relation": "corrects"
+    }
+  ],
+  "pulse_message_post": [
+    {
+      "project_id": "project-1",
+      "subject_ref": "pulse-lite://projects/project-1/specs/spec-1",
+      "kind": "question",
+      "text": "Should old reset links stop working?",
+      "reply_to": null
+    },
+    {
+      "project_id": "project-1",
+      "subject_ref": "pulse-lite://projects/project-1/specs/spec-1",
+      "kind": "answer",
+      "text": "Yes, the requirement says so.",
+      "reply_to": "message-1"
+    },
+    {
+      "project_id": "project-1",
+      "subject_ref": "pulse-lite://projects/project-1/specs/spec-1",
+      "kind": "question",
+      "text": "Should old reset links stop working?"
+    }
+  ],
+  "pulse_decision_save": [
+    {
+      "project_id": "project-1",
+      "spec_id": "spec-1",
+      "title": "Use expiring reset tokens",
+      "choice": "Short-lived random tokens",
+      "rationale": "Bound the exposure window",
+      "context": "Existing account store",
+      "alternatives": [
+        "Reusable reset link"
+      ],
+      "requirement_ids": [
+        "requirement-1"
+      ]
+    },
+    {
+      "project_id": "project-1",
+      "spec_id": "spec-1",
+      "title": "Use expiring reset tokens",
+      "choice": "Short-lived random tokens",
+      "rationale": "Bound the exposure window"
+    }
+  ],
+  "pulse_knowledge_propose": [
+    {
+      "project_id": "project-1",
+      "kind": "impacts",
+      "source_ref": "pulse-lite://projects/project-1/decisions/decision-1",
+      "target_ref": "pulse-lite://projects/project-1/requirements/requirement-1",
+      "rationale": "Token choice constrains expiry behavior",
+      "supporting_refs": []
+    },
+    {
+      "project_id": "project-1",
+      "kind": "impacts",
+      "source_ref": "pulse-lite://projects/project-1/decisions/decision-1",
+      "target_ref": "pulse-lite://projects/project-1/requirements/requirement-1",
+      "rationale": "Token choice constrains expiry behavior"
+    }
+  ],
+  "pulse_report_progress": [
+    {
+      "project_id": "project-1",
+      "card_id": "card-1",
+      "expected_revision": 1,
+      "implementation": [
+        {
+          "criterion_id": "criterion-1",
+          "status": "done"
+        }
+      ],
+      "validation": [
+        {
+          "scenario_id": "scenario-1",
+          "status": "passed",
+          "command": "pytest tests/test_reset.py"
+        }
+      ],
+      "summary": "Expiry behavior implemented and tested.",
+      "files_changed": [
+        "auth/reset.py",
+        "tests/test_reset.py"
+      ]
+    },
+    {
+      "project_id": "project-1",
+      "card_id": "card-1",
+      "expected_revision": 2,
+      "summary": "Resuming local work."
+    },
+    {
+      "project_id": "project-1",
+      "card_id": "card-1",
+      "expected_revision": 2,
+      "validation": [
+        {
+          "scenario_id": "scenario-1",
+          "status": "blocked",
+          "note": "Local test database is unavailable."
+        }
+      ]
+    },
+    {
+      "project_id": "project-1",
+      "card_id": "card-bug-1",
+      "expected_revision": 3,
+      "implementation": [
+        {
+          "criterion_id": "criterion-bug-1",
+          "status": "done"
+        },
+        {
+          "criterion_id": "criterion-1",
+          "status": "done"
+        }
+      ],
+      "validation": [
+        {
+          "scenario_id": "scenario-1",
+          "status": "passed"
+        }
+      ],
+      "summary": "Fixed own correction scope and original criterion linked by corrects."
+    }
+  ],
+  "pulse_transition": [
+    {
+      "project_id": "project-1",
+      "target_type": "card",
+      "target_id": "card-1",
+      "expected_revision": 2,
+      "action": "start"
+    },
+    {
+      "project_id": "project-1",
+      "target_type": "knowledge_proposal",
+      "target_id": "knowledge_proposal-1",
+      "expected_revision": 1,
+      "action": "apply"
+    },
+    {
+      "project_id": "project-1",
+      "target_type": "discovery",
+      "target_id": "discovery-1",
+      "expected_revision": 1,
+      "action": "evaluate"
+    },
+    {
+      "project_id": "project-1",
+      "target_type": "spec",
+      "target_id": "spec-1",
+      "expected_revision": 2,
+      "action": "revise"
+    }
+  ],
+  "pulse_retire": [
+    {
+      "project_id": "project-1",
+      "target_type": "criterion",
+      "target_id": "criterion-1",
+      "expected_revision": 2,
+      "reason": "Scope was explicitly reduced."
+    }
+  ],
+  "pulse_list": [
+    {
+      "scope_ref": "pulse-lite://workspace",
+      "kind": "projects"
+    },
+    {
+      "scope_ref": "pulse-lite://projects/project-1/specs/spec-1",
+      "kind": "criteria",
+      "limit": 10
+    }
+  ],
+  "pulse_read": [
+    {
+      "ref": "pulse-lite://projects/project-1/cards/card-1",
+      "section": "context"
+    },
+    {
+      "ref": "pulse-lite://protocol/progress@2.0-plan"
+    }
+  ],
+  "pulse_next": [
+    {
+      "project_id": "project-1",
+      "target_type": "card",
+      "target_id": "card-1"
+    },
+    {
+      "project_id": "project-1",
+      "target_type": "spec",
+      "target_id": "spec-1",
+      "limit": 5
+    }
+  ],
+  "pulse_knowledge_search": [
+    {
+      "project_id": "project-1",
+      "query": "reset token expiry decisions",
+      "layer": "both"
+    }
+  ]
+}

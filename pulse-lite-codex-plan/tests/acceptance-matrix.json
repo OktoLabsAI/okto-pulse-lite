@@ -1,0 +1,692 @@
+{
+  "version": "2.0-plan",
+  "status": "Product acceptance requirements, not a claim that the product tests already pass.",
+  "cases": [
+    {
+      "id": "SURFACE-01",
+      "phase": "P4",
+      "given": "A real client connects to the Lite MCP server",
+      "when": "It lists tools",
+      "then": "Exactly the19 names in contracts/tools.json are registered; no legacy or hidden executor tool exists."
+    },
+    {
+      "id": "SURFACE-02",
+      "phase": "P4",
+      "given": "The host lacks native resources/read",
+      "when": "The agent uses pulse_read with a protocol URI",
+      "then": "It gets the same versioned UTF-8 body/hash as native resource reading."
+    },
+    {
+      "id": "SCHEMA-01",
+      "phase": "P1",
+      "given": "An input has an unknown property or removed approval/receipt field",
+      "when": "It is submitted",
+      "then": "It fails validation before any mutation."
+    },
+    {
+      "id": "SCHEMA-02",
+      "phase": "P1",
+      "given": "Project rules exist",
+      "when": "project_save omits rules on update",
+      "then": "Rules remain unchanged; rules=[] explicitly clears them. Create defaults are materialized by the service."
+    },
+    {
+      "id": "SCHEMA-03",
+      "phase": "P4",
+      "given": "A service returns any public success or failure",
+      "when": "The transport serializes it",
+      "then": "The output validates against its registry contract; a domain error is not an untyped stack trace."
+    },
+    {
+      "id": "SCOPE-01",
+      "phase": "P1",
+      "given": "A Criterion already has one implements owner",
+      "when": "Another active relation assigns a second owner",
+      "then": "criterion_already_assigned is returned atomically."
+    },
+    {
+      "id": "SCOPE-02",
+      "phase": "P1",
+      "given": "References come from another project or incompatible Spec",
+      "when": "They are linked in a mutation",
+      "then": "scope_mismatch/invalid_relation is returned with no partial write."
+    },
+    {
+      "id": "SCOPE-03",
+      "phase": "P3",
+      "given": "A Card is cancelled or archived with unfinished criteria",
+      "when": "The Spec guide is read",
+      "then": "Criteria remain in the denominator and report criterion_owner_inactive; owner/link are preserved until explicit reassignment."
+    },
+    {
+      "id": "SCOPE-04",
+      "phase": "P3",
+      "given": "A Requirement/Criterion has active dependent items",
+      "when": "Retirement would strand them",
+      "then": "The operation refuses without cascade and explains what needs adjustment."
+    },
+    {
+      "id": "SCOPE-05",
+      "phase": "P3",
+      "given": "The last Scenario covering an active Criterion is retired",
+      "when": "The guide is read",
+      "then": "scenario_missing remains a structural pending item; no false completion occurs."
+    },
+    {
+      "id": "METRIC-01",
+      "phase": "P2",
+      "given": "Four active criteria, two done",
+      "when": "The implementation metric is calculated",
+      "then": "done=2,total=4,percent=50, independently of Card column state."
+    },
+    {
+      "id": "METRIC-02",
+      "phase": "P2",
+      "given": "Three active scenarios: passed,failed,not_run",
+      "when": "Validation is calculated",
+      "then": "passed=1,total=3,percent=33; attempts do not count as successful validation."
+    },
+    {
+      "id": "METRIC-03",
+      "phase": "P2",
+      "given": "One Scenario covers criteria in two Cards",
+      "when": "Each Card and the Spec are calculated",
+      "then": "Each Card may include it; Spec counts the Scenario ID once."
+    },
+    {
+      "id": "METRIC-04",
+      "phase": "P2",
+      "given": "Active criteria remain unassigned",
+      "when": "The Spec is calculated",
+      "then": "They stay in its total and create assignment diagnostics."
+    },
+    {
+      "id": "METRIC-05",
+      "phase": "P2",
+      "given": "An active target has zero criteria or zero scenarios",
+      "when": "Its guide is read",
+      "then": "Corresponding percent is null/status unknown and structure is pending; no vacuous100%."
+    },
+    {
+      "id": "METRIC-06",
+      "phase": "P2",
+      "given": "All existing scenarios pass but one Criterion has no Scenario",
+      "when": "The guide is read",
+      "then": "Validation may be100 while scenario_missing prevents guide complete."
+    },
+    {
+      "id": "METRIC-07",
+      "phase": "P2",
+      "given": "Implementation is not_started/in_progress",
+      "when": "The agent records a legitimate passed Scenario",
+      "then": "The result is accepted; metrics remain independent and no implementation-first gate appears."
+    },
+    {
+      "id": "REPORT-01",
+      "phase": "P2",
+      "given": "Existing implementation and validation results",
+      "when": "A report changes one item or contains summary only",
+      "then": "Omitted items remain unchanged; summary-only changes no numerator."
+    },
+    {
+      "id": "REPORT-02",
+      "phase": "P2",
+      "given": "One invalid or duplicate item exists in a report",
+      "when": "The report is processed",
+      "then": "Every mutation rolls back; there is no partial progress."
+    },
+    {
+      "id": "REPORT-03",
+      "phase": "P2",
+      "given": "Implementation actually changes and validation passes in one report",
+      "when": "The transaction commits",
+      "then": "Implementation invalidation occurs first; the supplied validation is current afterward."
+    },
+    {
+      "id": "REPORT-04",
+      "phase": "P2",
+      "given": "A prior scenario result exists",
+      "when": "The same implementation status is repeated",
+      "then": "It stays current; a true status change invalidates the prior result."
+    },
+    {
+      "id": "REPORT-05",
+      "phase": "P2",
+      "given": "Criterion/Scenario content or ownership changes materially",
+      "when": "The mutation commits",
+      "then": "Only the affected scope is reset/staled, and all affected Card/Spec revisions advance."
+    },
+    {
+      "id": "REPORT-06",
+      "phase": "P2",
+      "given": "A shared Scenario changed through another Card",
+      "when": "A stale Card revision attempts a report",
+      "then": "revision_conflict prevents overwriting the newer state."
+    },
+    {
+      "id": "REPORT-07",
+      "phase": "P7",
+      "given": "A write response is lost",
+      "when": "The same identity/tool/project/request_id and payload are retried",
+      "then": "The original operation is replayed once with replayed=true; a changed payload conflicts; no old snapshot overwrites current state."
+    },
+    {
+      "id": "GUIDE-01",
+      "phase": "P2",
+      "given": "A Spec has no Requirement",
+      "when": "pulse_next is called",
+      "then": "The next action creates a Requirement before attempting a Criterion that would need an absent requirement_id."
+    },
+    {
+      "id": "GUIDE-02",
+      "phase": "P2",
+      "given": "More diagnostics exist than fit in the first page",
+      "when": "The guide is read",
+      "then": "Totals cover the full snapshot, page metadata is correct and at most3 actions are returned."
+    },
+    {
+      "id": "GUIDE-03",
+      "phase": "P4",
+      "given": "Scope changes between guide pages",
+      "when": "The old cursor is reused",
+      "then": "cursor_expired asks for a fresh read; no mixed snapshots are concatenated."
+    },
+    {
+      "id": "GUIDE-04",
+      "phase": "P2",
+      "given": "A progress report commits successfully",
+      "when": "Its response is inspected",
+      "then": "It contains report summary, Card revision and a fresh guide from the committed snapshot; no immediate next call is required."
+    },
+    {
+      "id": "GUIDE-05",
+      "phase": "P3",
+      "given": "A done Card has material implementation work without an active explicit corrective Bug.",
+      "when": "The guide is read",
+      "then": "It suggests reopen and concrete missing work; lifecycle stays unchanged. Validation-only or explicitly corrected work follows the distinct R2 rules."
+    },
+    {
+      "id": "LIFECYCLE-01",
+      "phase": "P3",
+      "given": "A Card belongs to an in_progress Spec and its own and explicitly assumed work, coverage and dependencies are resolved.",
+      "when": "It calls complete with a current revision",
+      "then": "The same agent can complete it without a human, other identity, independent reviewer or receipt."
+    },
+    {
+      "id": "LIFECYCLE-02",
+      "phase": "P3",
+      "given": "A blocked Card now satisfies all completion conditions",
+      "when": "complete is called",
+      "then": "It goes directly to done and clears blocked_reason; resume is unnecessary."
+    },
+    {
+      "id": "LIFECYCLE-03",
+      "phase": "P3",
+      "given": "Both Spec percentages are100 but an active Card is not done",
+      "when": "Spec complete is attempted",
+      "then": "card_completion_pending identifies that Card; closing it resolves the lifecycle prerequisite."
+    },
+    {
+      "id": "LIFECYCLE-04",
+      "phase": "P3",
+      "given": "A dependency is incomplete or an insertion would form a cycle",
+      "when": "The dependent completes or the relation is saved",
+      "then": "pending_work/dependency_cycle is returned; cancellation is not silently counted as delivery."
+    },
+    {
+      "id": "LIFECYCLE-05",
+      "phase": "P3",
+      "given": "A Project/Spec ancestor is inactive",
+      "when": "A child guide/write is requested",
+      "then": "Effective inactivity is respected; historical reads remain possible and mutations require explicit reactivation."
+    },
+    {
+      "id": "CONTEXT-01",
+      "phase": "P4",
+      "given": "Applicable required rules and dependencies exist",
+      "when": "The agent reads context",
+      "then": "All relevant obligations are deterministically enumerable; ranking/search cannot hide one."
+    },
+    {
+      "id": "CONTEXT-02",
+      "phase": "P4",
+      "given": "Unicode-rich content exceeds a response byte cap",
+      "when": "It is serialized",
+      "then": "Explicit pages/chunks preserve the entire content and revision/hash; no silent truncation or oversized valid-looking body."
+    },
+    {
+      "id": "CONTEXT-03",
+      "phase": "P4",
+      "given": "The output schemas are large",
+      "when": "The MCP catalogue is built",
+      "then": "Default advertisement includes input schemas only; runtime outputs remain validated and the real host prompt is measured separately."
+    },
+    {
+      "id": "RESOURCE-01",
+      "phase": "P6",
+      "given": "A Spec pins Resource revision2",
+      "when": "Revision3 is authored",
+      "then": "The Spec still reads revision2 until its association is explicitly changed."
+    },
+    {
+      "id": "RESOURCE-02",
+      "phase": "P5",
+      "given": "Network is unavailable after installation",
+      "when": "HTML/Mermaid/Markdown are rendered",
+      "then": "Local assets suffice; content scripts and CDN dependencies are not required."
+    },
+    {
+      "id": "KNOWLEDGE-01",
+      "phase": "P6",
+      "given": "A completed Spec is reopened and edited",
+      "when": "Working and Canonical are queried",
+      "then": "Current Working and the last completed Canonical revision remain separately identified."
+    },
+    {
+      "id": "KNOWLEDGE-02",
+      "phase": "P6",
+      "given": "A semantic proposal is open",
+      "when": "The local agent applies/dismisses it",
+      "then": "No human gate is needed; apply changes only the declared relation and no progress percentage."
+    },
+    {
+      "id": "KNOWLEDGE-03",
+      "phase": "P6",
+      "given": "No Grafx or embedding runtime is installed",
+      "when": "The normal workflow and local search run",
+      "then": "Core functionality works using SQLite/FTS5; next/progress never depend on ranked retrieval."
+    },
+    {
+      "id": "UI-01",
+      "phase": "P5",
+      "given": "Progress is reported through MCP",
+      "when": "UI refreshes",
+      "then": "It displays the same counts, unknown/stale states and pending list from shared services."
+    },
+    {
+      "id": "PACKAGING-01",
+      "phase": "P7",
+      "given": "A fresh machine and a separate data directory",
+      "when": "The user runs pulse-lite serve in an uninitialized Lite home.",
+      "then": "It initializes and starts in one command. No cloud login, separate init, old Pulse server, graph service or embedding model download is required."
+    },
+    {
+      "id": "PACKAGING-02",
+      "phase": "P7",
+      "given": "An interrupted write and a backup/restore cycle",
+      "when": "The server restarts",
+      "then": "Transactions are atomic, IDs/revisions/history persist and upstream databases are untouched."
+    },
+    {
+      "id": "MODEL-01",
+      "phase": "P8",
+      "given": "The same local model/hardware/task baseline",
+      "when": "Direct, full Pulse and Lite runs are compared",
+      "then": "Observed correctness, interventions, context, calls and latency are recorded with cold/warm cache separated; schema-size estimates are not reported as measured speedup."
+    },
+    {
+      "id": "SCHEMA-04",
+      "phase": "P4",
+      "given": "The selected local engine/harness consumes the advertised tool schemas",
+      "when": "Its supported JSON Schema features and constrained generation are exercised",
+      "then": "Required conditional/nullable/array behavior works or a documented compatible representation is used; server validation and the19-tool boundary remain unchanged, without a freeform JSON argument string."
+    },
+    {
+      "id": "FORK-01",
+      "phase": "P0",
+      "given": "Pinned Core and Community repositories and existing user data.",
+      "when": "Create the Lite checkout and import its package.",
+      "then": "Original files/databases remain unchanged; upstream license notices and provenance are retained."
+    },
+    {
+      "id": "FORK-02",
+      "phase": "P0",
+      "given": "Lite composition and dependencies.",
+      "when": "Inspect imports and the runtime registration boundary.",
+      "then": "No full Core MCP server, evidence collector, reviewer policy, SaaS identity bootstrap or hidden action dispatcher is imported."
+    },
+    {
+      "id": "LIFECYCLE-06",
+      "phase": "P3",
+      "given": "A draft Ideation or Refinement.",
+      "when": "Run evaluate, then complete with the same local actor.",
+      "then": "States are draft→evaluate→done, without reviewer identity or approval record."
+    },
+    {
+      "id": "LIFECYCLE-07",
+      "phase": "P3",
+      "given": "An evaluate Discovery.",
+      "when": "Run revise, or cancel with a reason.",
+      "then": "revise returns draft; cancel returns cancelled and keeps history. draft may also cancel."
+    },
+    {
+      "id": "LIFECYCLE-08",
+      "phase": "P3",
+      "given": "A draft Spec with normal authoring content.",
+      "when": "Run evaluate, start, and complete after its work is resolved.",
+      "then": "States are draft→evaluate→in_progress→done; evaluate is observable for handoff."
+    },
+    {
+      "id": "LIFECYCLE-09",
+      "phase": "P3",
+      "given": "A draft Spec/Discovery or an evaluate Spec.",
+      "when": "Attempt a lifecycle shortcut that bypasses the required stage.",
+      "then": "Spec draft→start, Discovery draft→complete and Spec evaluate→complete are rejected with the next legal action; no mutation occurs."
+    },
+    {
+      "id": "LIFECYCLE-10",
+      "phase": "P3",
+      "given": "An evaluate version with descendants.",
+      "when": "Change material content before revise.",
+      "then": "Return an actionable invalid transition/precondition error. After revise the material edit works; no receipt or identity check is required."
+    },
+    {
+      "id": "LIFECYCLE-11",
+      "phase": "P3",
+      "given": "An evaluate version.",
+      "when": "Post a note, same-author answer, or presentation-only metadata.",
+      "then": "These operations remain available and do not imply approval or material re-evaluation."
+    },
+    {
+      "id": "LIFECYCLE-12",
+      "phase": "P3",
+      "given": "A done or cancelled entity without an archive flag.",
+      "when": "Run reopen.",
+      "then": "Discovery returns draft; Spec and Card return in_progress. Historical content/results remain available."
+    },
+    {
+      "id": "LIFECYCLE-13",
+      "phase": "P3",
+      "given": "A Spec in draft or evaluate.",
+      "when": "Report actual implementation/validation or start one of its Cards.",
+      "then": "Execution asks to move the Spec to in_progress using legal actions; structural authoring and messages remain available."
+    },
+    {
+      "id": "LIFECYCLE-14",
+      "phase": "P3",
+      "given": "A not_started Card in an in_progress Spec.",
+      "when": "Report progress without an earlier Card start.",
+      "then": "The patch is accepted in the allowed scope; report does not change workflow automatically. No extra Card-start ceremony is required."
+    },
+    {
+      "id": "AUTHOR-01",
+      "phase": "P3",
+      "given": "A local actor posted a question.",
+      "when": "The same actor posts an answer using reply_to.",
+      "then": "The answer is accepted and attributed automatically; no self-answer prohibition exists."
+    },
+    {
+      "id": "AUTHOR-02",
+      "phase": "P1",
+      "given": "An answer names a missing question or a question in another subject/project.",
+      "when": "Post that answer.",
+      "then": "Reject invalid references atomically. This is referential integrity, not actor separation."
+    },
+    {
+      "id": "AUTHOR-03",
+      "phase": "P4",
+      "given": "A fresh local connection.",
+      "when": "Create, evaluate, implement, validate and dispose a knowledge proposal.",
+      "then": "No permission profile, user/team role or special evaluator setup is required; transport identity stays automatic."
+    },
+    {
+      "id": "GROWTH-01",
+      "phase": "P3",
+      "given": "An in_progress Spec with recorded work.",
+      "when": "Create another Task or Bug.",
+      "then": "Spec remains in_progress; new Card is not_started, existing progress/history remain, and an empty Card creates structural pending work."
+    },
+    {
+      "id": "GROWTH-02",
+      "phase": "P2",
+      "given": "A Spec has 4 done criteria out of 4.",
+      "when": "Add one new active criterion.",
+      "then": "Implementation becomes 4/5=80; old criteria remain done; the new item is not_started and lacks required links until supplied."
+    },
+    {
+      "id": "GROWTH-03",
+      "phase": "P2",
+      "given": "A Spec has 3 current passed Scenarios out of 3.",
+      "when": "Add one Scenario for an existing criterion.",
+      "then": "Validation becomes 3/4=75; implementation is unchanged; new Scenario is not_run."
+    },
+    {
+      "id": "GROWTH-04",
+      "phase": "P3",
+      "given": "An in_progress Spec is at 100/100 with done Cards.",
+      "when": "Add an empty active Card.",
+      "then": "Numbers may remain 100/100, but structural/Card completion pending prevents complete; no synthetic criteria are created."
+    },
+    {
+      "id": "GROWTH-05",
+      "phase": "P2",
+      "given": "A bug was described without a recorded test run.",
+      "when": "Create the Bug and a reproducing Scenario.",
+      "then": "Bug starts not_started and Scenario not_run; no failed execution result is invented."
+    },
+    {
+      "id": "GROWTH-06",
+      "phase": "P3",
+      "given": "A done Spec.",
+      "when": "Attempt to add scope, then reopen and retry.",
+      "then": "Direct closed-scope mutation requests reopen; after reopen the Spec is in_progress without a new mandatory evaluate round."
+    },
+    {
+      "id": "CORRECTION-01",
+      "phase": "P1",
+      "given": "A Bug and original Criterion in one Spec.",
+      "when": "Save corrects, with a distinct owned correction Criterion via implements.",
+      "then": "Both relations persist without transferring the original owner or resetting unrelated work."
+    },
+    {
+      "id": "CORRECTION-02",
+      "phase": "P1",
+      "given": "A Task or a Bug from another Spec.",
+      "when": "Use it as source of corrects to the original Criterion.",
+      "then": "Reject non-Bug source or cross-Spec relation without partial writes."
+    },
+    {
+      "id": "CORRECTION-03",
+      "phase": "P2",
+      "given": "A done historical Card has affected pending work and an active Bug explicitly corrects it.",
+      "when": "Call pulse_next for the original Card or Spec.",
+      "then": "The issue includes correction_ref and guides toward the active Bug, without requiring both Cards to reopen."
+    },
+    {
+      "id": "CORRECTION-04",
+      "phase": "P2",
+      "given": "An active Bug has own and explicitly corrected criteria.",
+      "when": "Report progress for a corrected original and its associated Scenario through the Bug.",
+      "then": "Accept in one transaction; preserve implements; bump Bug, original owner and Spec revisions; invalidate affected old results before supplied validation."
+    },
+    {
+      "id": "CORRECTION-05",
+      "phase": "P2",
+      "given": "A Bug tries to report an unrelated criterion or Scenario.",
+      "when": "Submit pulse_report_progress.",
+      "then": "Reject the entire patch. Text mentioning another Card does not extend report scope."
+    },
+    {
+      "id": "CORRECTION-06",
+      "phase": "P2",
+      "given": "A Bug owns one criterion and corrects a separate original criterion.",
+      "when": "Compute its metrics and the Spec metrics.",
+      "then": "Bug percentages describe its own items; assumed original pending work remains in its guide; the Spec counts each criterion and Scenario ID only once."
+    },
+    {
+      "id": "CORRECTION-07",
+      "phase": "P3",
+      "given": "A Bug own scope is complete but an explicitly assumed original remains unresolved.",
+      "when": "Attempt complete.",
+      "then": "Return pending_work with the unresolved original; corrects cannot hide unfinished work by closing the route."
+    },
+    {
+      "id": "CORRECTION-08",
+      "phase": "P3",
+      "given": "An active corrective Bug covers historical pending work.",
+      "when": "Cancel/archive the Bug or retire its corrects relation before resolution.",
+      "then": "The guide stops routing to the inactive/retired correction and exposes remaining original work; history and percentages are not fabricated."
+    },
+    {
+      "id": "CORRECTION-09",
+      "phase": "P3",
+      "given": "A valid Bug has no traceable original Criterion.",
+      "when": "Complete its own resolved scope.",
+      "then": "Complete is permitted without a corrects relation; no mandatory origin gate is added."
+    },
+    {
+      "id": "CORRECTION-10",
+      "phase": "P2",
+      "given": "Multiple active Bugs explicitly correct the same original.",
+      "when": "Read the guide repeatedly and page it.",
+      "then": "Routing is deterministic with explicit references; all applicable pending work stays discoverable and concurrent writes use the affected revisions."
+    },
+    {
+      "id": "VALIDATION-01",
+      "phase": "P3",
+      "given": "A done Card in an in_progress Spec gets a new Scenario.",
+      "when": "Record only the new validation result.",
+      "then": "Accept without reopen; preserve Card state and implementation; guide updates the current validation."
+    },
+    {
+      "id": "VALIDATION-02",
+      "phase": "P3",
+      "given": "A done Card has actual material implementation rework.",
+      "when": "Report implementation directly with no active corrective route.",
+      "then": "Require reopen or an explicit active Bug route; validation-only exception cannot modify material implementation silently."
+    },
+    {
+      "id": "STARTUP-01",
+      "phase": "P7",
+      "given": "A nonexistent default Lite home.",
+      "when": "Run pulse-lite serve.",
+      "then": "Initialize and start in one invocation; config, DB and local token are created once."
+    },
+    {
+      "id": "STARTUP-02",
+      "phase": "P7",
+      "given": "An existing valid Lite home with recorded work.",
+      "when": "Run serve or init again.",
+      "then": "Reuse the same data/token/config and IDs; init is idempotent and serve does not reset the DB."
+    },
+    {
+      "id": "STARTUP-03",
+      "phase": "P7",
+      "given": "CLI home, PULSE_LITE_HOME and default all differ.",
+      "when": "Resolve home for each administrative command.",
+      "then": "Use explicit --home/--data-dir first, then PULSE_LITE_HOME, then ~/.pulse-lite; never inherit upstream DATA_DIR or .env."
+    },
+    {
+      "id": "STARTUP-04",
+      "phase": "P7",
+      "given": "Relative paths, tilde and selectors before/after the subcommand.",
+      "when": "Parse and normalize the chosen home.",
+      "then": "Equivalent paths resolve identically; conflicting selectors fail before writes."
+    },
+    {
+      "id": "STARTUP-05",
+      "phase": "P7",
+      "given": "The home contains a legacy/foreign DB or invalid config.",
+      "when": "Run serve.",
+      "then": "Fail with a repairable error and preserve bytes; no automatic overwrite, adoption or legacy migration."
+    },
+    {
+      "id": "STARTUP-06",
+      "phase": "P7",
+      "given": "Another process is initializing or serving the same home.",
+      "when": "Start a second serve.",
+      "then": "Do not race, recreate tokens or mutate partial state; explain lock/busy ownership through the CLI."
+    },
+    {
+      "id": "STARTUP-07",
+      "phase": "P7",
+      "given": "Bootstrap is interrupted at each persisted boundary.",
+      "when": "Restart serve.",
+      "then": "Recognized staged initialization resumes or cleans up safely; a partial final DB is not silently treated as empty."
+    },
+    {
+      "id": "STARTUP-08",
+      "phase": "P7",
+      "given": "Filesystem permission failure, full disk, unavailable port or unsupported DB version.",
+      "when": "Run serve.",
+      "then": "Return an actionable error without losing committed data or claiming the server started."
+    },
+    {
+      "id": "STARTUP-09",
+      "phase": "P7",
+      "given": "Home is absent.",
+      "when": "Run status, backup or export.",
+      "then": "Report absence without initializing or changing data as an unintended side effect."
+    },
+    {
+      "id": "STARTUP-10",
+      "phase": "P7",
+      "given": "A user has existing harness configuration and another Pulse installation.",
+      "when": "Start Lite and inspect the local MCP connection instructions.",
+      "then": "Show the Lite connection details without editing harness files, upstream home or client plugins."
+    },
+    {
+      "id": "UI-02",
+      "phase": "P5",
+      "given": "A Spec in evaluate or a historical Card with corrective work.",
+      "when": "Open entity details and pending work in UI.",
+      "then": "Expose legal evaluate/revise/start actions and correction links; no reviewer selector, approval queue or permission-profile setup appears."
+    },
+    {
+      "id": "UI-03",
+      "phase": "P5",
+      "given": "An in_progress Spec is visible with saved percentages.",
+      "when": "Add a Task, Bug or Scenario through UI while MCP is connected.",
+      "then": "Both surfaces retain Spec state and agree on new counts, stale items, revisions and guide."
+    },
+    {
+      "id": "MODEL-02",
+      "phase": "P8",
+      "given": "One model is handed a Spec in evaluate created by another or by itself.",
+      "when": "Continue using only documented context and operations.",
+      "then": "It can identify the stage, evaluate or revise, and start without identity-gate failures or formal reports."
+    },
+    {
+      "id": "MODEL-03",
+      "phase": "P8",
+      "given": "A model sees a new Scenario or corrective Bug for previously completed work.",
+      "when": "Continue and finish the defined scope.",
+      "then": "Record observed success/failure, redundant calls and any unnecessary reopen requests; compare guidance with direct instructions fairly."
+    },
+    {
+      "id": "MONOREPO-01",
+      "phase": "P0",
+      "given": "The agreed Lite repository layout.",
+      "when": "Inspect project manifests, installation dependencies and release definitions.",
+      "then": "Exactly one Python project manifest at the repository root and one product distribution/release exist; src/core has no independent project, wheel, path dependency or installation."
+    },
+    {
+      "id": "MONOREPO-02",
+      "phase": "P0",
+      "given": "Core code selected from the pinned sources.",
+      "when": "Place the Lite implementation and resolve imports.",
+      "then": "Domain/application/storage/contracts live in src/core, migrations in src/core/storage/migrations; entrypoints/adapters live in src/pulse_lite and no upstream Core/Community runtime dependency is required."
+    },
+    {
+      "id": "MONOREPO-03",
+      "phase": "P0",
+      "given": "The internal module dependency graph.",
+      "when": "Inspect core and transport/composition imports.",
+      "then": "core never imports pulse_lite/frontend or the old runtimes; HTTP and MCP use the same core services without a second server or duplicate business rules."
+    },
+    {
+      "id": "MONOREPO-04",
+      "phase": "P7",
+      "given": "The built Lite distribution and a clean environment outside the checkout.",
+      "when": "Install the sole wheel and import core and pulse_lite without PYTHONPATH changes or extra editable installs.",
+      "then": "Both imports resolve to files owned by the same okto-pulse-lite distribution; runtime schemas, migrations, eight resources and UI assets are included."
+    },
+    {
+      "id": "MONOREPO-05",
+      "phase": "P7",
+      "given": "The installed single-distribution product, no upstream runtime and no Node runtime.",
+      "when": "Run pulse-lite serve with a new home and exercise UI/API/MCP.",
+      "then": "One process initializes and serves the product using bundled frontend assets; no Core/Community service, separate core installation or frontend publication is required."
+    }
+  ]
+}

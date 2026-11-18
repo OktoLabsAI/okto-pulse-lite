@@ -1,0 +1,179 @@
+{
+  "version": "2.0-plan",
+  "date": "2026-11-18",
+  "status": "Implementation specification; not a deployed application",
+  "precedence": [
+    "The user's latest decisions in this conversation",
+    "This consolidated R3, repository-layout decision and preserved 2.0-plan typed contracts, lifecycle, startup and progress rules",
+    "Pinned Pulse 0.4.3 sources as selective implementation references",
+    "R2, 1.0-plan and 0.1-analysis packages as superseded historical construction documents"
+  ],
+  "confirmed_user_decisions": [
+    {
+      "id": "D01",
+      "decision": "Pulse Lite serves local and quantized models with a small operational burden.",
+      "consequence": "No required cloud inference, telemetry, embeddings download or external account to execute the core workflow."
+    },
+    {
+      "id": "D02",
+      "decision": "At most20 MCP tools for the whole Lite product.",
+      "consequence": "The complete catalogue has 19 tools; do not hide additional command catalogues in resources or generic payloads."
+    },
+    {
+      "id": "D03",
+      "decision": "The remaining-work tool is indispensable.",
+      "consequence": "pulse_next exists from Spec drafting through Card execution and returns actionable missing work."
+    },
+    {
+      "id": "D04",
+      "decision": "Preserve separate implementation and validation percentages.",
+      "consequence": "Compute percentages from identified criteria and scenarios; do not accept a percentage supplied by a model."
+    },
+    {
+      "id": "D05",
+      "decision": "No mandatory human validation.",
+      "consequence": "No human_approval_pending gate, owner-approval round or human-only policy activation in the Lite core."
+    },
+    {
+      "id": "D06",
+      "decision": "Progress records are simple local reports.",
+      "consequence": "No signed evidence receipts, issuer reservations, trusted collector prerequisite, proof ledger or receipt conflict-resolution subsystem."
+    },
+    {
+      "id": "D07",
+      "decision": "Compile the agreed direction into a construction plan with schemas.",
+      "consequence": "This deliverable contains contracts, reference behavior and acceptance conditions. It does not create the product repository or deploy an application."
+    },
+    {
+      "id": "D08",
+      "decision": "Remove granular actor and reviewer gates.",
+      "consequence": "The same agent may ask and answer, author and evaluate, implement and validate. Neither role separation nor another identity is required."
+    },
+    {
+      "id": "D09",
+      "decision": "Remove agent permission profiles and startup permission configuration.",
+      "consequence": "No RBAC, per-tool permission matrix or profile management. Connection identity/token is transport and attribution only."
+    },
+    {
+      "id": "D10",
+      "decision": "serve encapsulates initialization while preserving the rest of MCP/harness setup.",
+      "consequence": "Resolve selected home, initialize idempotently if needed and start. Keep init optional and support an alternative home."
+    },
+    {
+      "id": "D11",
+      "decision": "Discovery uses draft, evaluate, done and cancelled.",
+      "consequence": "Happy path draft→evaluate→done; evaluate→draft; cancellation from either nonterminal state."
+    },
+    {
+      "id": "D12",
+      "decision": "Spec uses draft, evaluate, in_progress, done and cancelled.",
+      "consequence": "Happy path draft→evaluate→in_progress→done; evaluate is an evaluation/handoff stage, not identity approval."
+    },
+    {
+      "id": "D13",
+      "decision": "Tasks, Bugs and tests can be added during execution.",
+      "consequence": "Spec stays in_progress. New items enter appropriate denominators and the guide, preserving unrelated work and history."
+    },
+    {
+      "id": "D14",
+      "decision": "Use one monorepo with core under src/core, without separate Core/Community projects or an independently installed core library.",
+      "consequence": "One root pyproject.toml, one distribution/version/release and direct internal imports. Frontend builds into the same installed application."
+    }
+  ],
+  "carried_forward_design": [
+    "Ideation and optional Refinement lead to a Spec; direct Spec authoring is supported.",
+    "Requirements, acceptance criteria, scenarios and domain decisions retain stable identities.",
+    "Task and Bug Cards implement work; no Test Card entity.",
+    "Knowledge Markdown, Mockup HTML and Mermaid diagrams are versioned project resources.",
+    "Working and Canonical knowledge projections and semantic impact/contradiction/supersession proposals remain available.",
+    "Documentation is activity-scoped and typed inputs remain in the MCP catalogue."
+  ],
+  "implementation_choices_closed_in_this_plan": [
+    {
+      "id": "I01",
+      "decision": "Implement the user-defined single-project monorepo as one Python distribution okto-pulse-lite, including internal core and pulse_lite packages plus bundled UI/resources. Core/Community are selective source origins only."
+    },
+    {
+      "id": "I02",
+      "decision": "SQLite is the source of truth. The initial graph projection uses typed nodes/edges and FTS5 in the same local database. Grafx or embedding backends may be added later through adapters; they are not startup prerequisites."
+    },
+    {
+      "id": "I03",
+      "decision": "Each criterion has at most one responsible Card. A scenario can cover criteria from several Cards; the Spec deduplicates scenario IDs."
+    },
+    {
+      "id": "I04",
+      "decision": "Implementation and validation are independent reported metrics. A passing test can be recorded before implementation is marked done."
+    },
+    {
+      "id": "I05",
+      "decision": "Writes use ordinary integer revision checks. Optional request_id supports retry without evidence bureaucracy."
+    },
+    {
+      "id": "I06",
+      "decision": "pulse_report_progress returns the current guide in the same committed result to avoid an immediate follow-up read."
+    },
+    {
+      "id": "I07",
+      "decision": "No mandatory independent reviewer. Technical validation results may be recorded by the executing agent."
+    },
+    {
+      "id": "I08",
+      "decision": "Project rules take effect on save. Semantic proposals may be applied or dismissed through ordinary local operations; neither waits for a human approval gate."
+    },
+    {
+      "id": "I09",
+      "decision": "MCP uses Streamable HTTP at /mcp on a loopback server. UI and API share the same application service layer."
+    },
+    {
+      "id": "I10",
+      "decision": "The v1 starts with a new database. Existing Pulse databases and receipt structures are not migrated automatically."
+    },
+    {
+      "id": "I11",
+      "decision": "corrects is a typed Bug→original Criterion relation within one Spec. It routes pending work explicitly without transferring implements. An active Bug can report related original criteria; its own metrics stay separate and all assumed pending work must be resolved to complete."
+    },
+    {
+      "id": "I12",
+      "decision": "evaluate/revise reuse pulse_transition and ordinary history. Material edits of an evaluation version require revise; notes, presentation metadata and same-author answers remain permitted."
+    },
+    {
+      "id": "I13",
+      "decision": "A validation-only report on a done Card in an in_progress Spec does not require reopen. Material implementation needs reopen or an active corrective Bug."
+    },
+    {
+      "id": "I14",
+      "decision": "CLI is pulse-lite; --home (alias --data-dir) takes precedence over PULSE_LITE_HOME and then ~/.pulse-lite. Do not inherit upstream DATA_DIR or .env."
+    },
+    {
+      "id": "I15",
+      "decision": "Any optional host-side tool filtering is a context optimization only, not a product permission profile or an initial-setup prerequisite."
+    }
+  ],
+  "superseded_prior_proposals": [
+    "pulse_review_submit and a mandatory review resource",
+    "pulse_evidence_submit and authenticated implementation/verification receipts",
+    "Opaque writer base_ref / authority manifests supplied by agents",
+    "Human activation of project policy or mandatory human disposition of knowledge proposals",
+    "Autonomous Decision verification as an additional completion gate",
+    "Brownfield investigation receipt admission as a missing prerequisite",
+    "The old experimental20-tool count and its token measurements as measurements of this revised19-tool contract",
+    "Discovery draft→done and Spec draft→in_progress without the evaluate stage",
+    "Requiring a separate init command before every first serve",
+    "Always reopening a historical done Card for validation-only or explicitly routed corrective work",
+    "Prohibiting agents from answering their own questions or evaluating their own work",
+    "Per-agent capability profiles, RBAC, and permission onboarding",
+    "Placing core domain/application/storage under src/pulse_lite or reproducing Core/Community as separately installable projects"
+  ],
+  "excluded_from_v1": [
+    "Stories, Topics, Sprints and Test Cards",
+    "Architecture Design validation and governed copies of resources per Card",
+    "Full specialized endpoint, integration-data-contract and observability-metric subcontracts",
+    "Users, teams, RBAC, agent permission profiles, same-author prohibitions, owner-review policies and cloud identity providers",
+    "Generic shell, filesystem, browser, SQL or Cypher execution tools inside Pulse Lite",
+    "Binary asset upload, unbounded resource bodies and remote URL ingestion",
+    "Automatic legacy data migration, feature parity and background autonomous LLM agents",
+    "Cryptographic proof, receipt reconciliation and independent certification of reported outcomes"
+  ],
+  "plan_revision": "R3"
+}

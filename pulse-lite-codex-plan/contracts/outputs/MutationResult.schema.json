@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:MutationResult",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "ok"
+        },
+        "data": {
+          "$ref": "#/$defs/MutationData"
+        }
+      },
+      "required": [
+        "status",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$ref": "#/$defs/Failure"
+    }
+  ],
+  "$defs": {
+    "EntitySummary": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "enum": [
+            "project",
+            "discovery",
+            "spec",
+            "requirement",
+            "criterion",
+            "scenario",
+            "card",
+            "resource",
+            "relation",
+            "message",
+            "decision",
+            "knowledge_proposal",
+            "progress_report"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "draft",
+            "evaluate",
+            "not_started",
+            "in_progress",
+            "blocked",
+            "done",
+            "cancelled",
+            "retired",
+            "open",
+            "applied",
+            "dismissed",
+            "recorded"
+          ]
+        },
+        "archived": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "title",
+        "revision",
+        "state",
+        "archived"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "not_found",
+            "invalid_arguments",
+            "revision_conflict",
+            "request_id_conflict",
+            "scope_mismatch",
+            "invalid_relation",
+            "dependency_cycle",
+            "criterion_already_assigned",
+            "item_not_in_card_scope",
+            "duplicate_item",
+            "pending_work",
+            "inactive_target",
+            "invalid_transition",
+            "dangling_reference",
+            "payload_too_large",
+            "cursor_expired",
+            "projection_unavailable",
+            "internal_error"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "current_revision": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable",
+        "field",
+        "current_revision"
+      ],
+      "additionalProperties": false
+    },
+    "Failure": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "error"
+        },
+        "data": {
+          "type": "null"
+        },
+        "error": {
+          "$ref": "#/$defs/Error"
+        }
+      },
+      "required": [
+        "status",
+        "data",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "GuideTarget": {
+      "type": "object",
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "target_type": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "card"
+          ]
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "project_id",
+        "target_type",
+        "target_id"
+      ],
+      "additionalProperties": false
+    },
+    "Guide_ImplementationMetric": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "done": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "percent": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "status",
+        "total",
+        "done",
+        "percent"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "known"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "done": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "percent": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "Guide_ValidationMetric": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "passed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "failed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "blocked": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "not_run": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "stale": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "percent": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "status",
+        "total",
+        "passed",
+        "failed",
+        "blocked",
+        "not_run",
+        "stale",
+        "percent"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "status": {
+            "const": "known"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "passed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "blocked": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "not_run": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "stale": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "percent": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "MetricPair": {
+      "type": "object",
+      "properties": {
+        "implementation": {
+          "$ref": "#/$defs/Guide_ImplementationMetric"
+        },
+        "validation": {
+          "$ref": "#/$defs/Guide_ValidationMetric"
+        }
+      },
+      "required": [
+        "implementation",
+        "validation"
+      ],
+      "additionalProperties": false
+    },
+    "MutationData": {
+      "type": "object",
+      "properties": {
+        "entity": {
+          "$ref": "#/$defs/EntitySummary"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "replayed": {
+          "type": "boolean"
+        },
+        "metrics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MetricPair"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "next_target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GuideTarget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "entity",
+        "revision",
+        "replayed",
+        "metrics",
+        "next_target"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

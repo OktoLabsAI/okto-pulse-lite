@@ -1,0 +1,1819 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pulse-lite:2.0-plan:domain",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Project"
+    },
+    {
+      "$ref": "#/$defs/Discovery"
+    },
+    {
+      "$ref": "#/$defs/Spec"
+    },
+    {
+      "$ref": "#/$defs/Requirement"
+    },
+    {
+      "$ref": "#/$defs/Criterion"
+    },
+    {
+      "$ref": "#/$defs/Scenario"
+    },
+    {
+      "$ref": "#/$defs/Card"
+    },
+    {
+      "$ref": "#/$defs/Resource"
+    },
+    {
+      "$ref": "#/$defs/Relation"
+    },
+    {
+      "$ref": "#/$defs/Message"
+    },
+    {
+      "$ref": "#/$defs/Decision"
+    },
+    {
+      "$ref": "#/$defs/KnowledgeProposal"
+    },
+    {
+      "$ref": "#/$defs/ProgressReport"
+    }
+  ],
+  "$defs": {
+    "Card": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "card"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "blocked",
+            "done",
+            "cancelled"
+          ]
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "task",
+            "bug"
+          ]
+        },
+        "defect": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "expected": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "observed": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "reproduce": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "expected",
+            "observed",
+            "reproduce"
+          ],
+          "additionalProperties": false
+        },
+        "blocked_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "spec_id",
+        "title",
+        "objective",
+        "kind",
+        "defect",
+        "blocked_reason"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "bug"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "defect"
+            ],
+            "properties": {
+              "defect": {
+                "type": "object"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "defect": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "blocked"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "blocked_reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Criterion": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "criterion"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "retired"
+          ]
+        },
+        "archived": {
+          "type": "boolean",
+          "const": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "requirement_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "card_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "implementation_status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "done"
+          ]
+        },
+        "last_report_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "requirement_id",
+        "statement",
+        "spec_id",
+        "card_id",
+        "implementation_status",
+        "last_report_ref"
+      ],
+      "additionalProperties": false
+    },
+    "Decision": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "decision"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "retired"
+          ]
+        },
+        "archived": {
+          "type": "boolean",
+          "const": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "choice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "context": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "minItems": 0,
+          "maxItems": 4
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "spec_id",
+        "title",
+        "choice",
+        "rationale",
+        "context",
+        "alternatives",
+        "requirement_ids"
+      ],
+      "additionalProperties": false
+    },
+    "Discovery": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "discovery"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "evaluate",
+            "done",
+            "cancelled"
+          ]
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "ideation",
+            "refinement"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "problem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "approach": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "kind",
+        "title",
+        "problem",
+        "approach",
+        "scope",
+        "source_id"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "refinement"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "source_id"
+            ],
+            "properties": {
+              "source_id": {
+                "type": "string"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source_id": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ImplementationUpdate": {
+      "type": "object",
+      "properties": {
+        "criterion_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "done"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "criterion_id",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "KnowledgeProposal": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "knowledge_proposal"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "open",
+            "applied",
+            "dismissed"
+          ]
+        },
+        "archived": {
+          "type": "boolean",
+          "const": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "impacts",
+            "contradicts",
+            "supersedes"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "supporting_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "disposition_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "kind",
+        "source_ref",
+        "target_ref",
+        "rationale",
+        "supporting_refs",
+        "disposition_note"
+      ],
+      "additionalProperties": false
+    },
+    "Message": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "message"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active"
+          ]
+        },
+        "archived": {
+          "type": "boolean",
+          "const": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "note",
+            "question",
+            "answer"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000
+        },
+        "reply_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "answered": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "subject_ref",
+        "kind",
+        "text",
+        "reply_to",
+        "answered"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "answer"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "reply_to"
+        ],
+        "properties": {
+          "reply_to": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reply_to": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "ProgressReport": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "progress_report"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "recorded"
+          ]
+        },
+        "archived": {
+          "type": "boolean",
+          "const": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "card_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "card_revision_before": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "card_revision_after": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "implementation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ImplementationUpdate"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "validation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ValidationUpdate"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "files_changed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "minItems": 0,
+          "maxItems": 20,
+          "uniqueItems": true
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "agent",
+            "user",
+            "harness"
+          ]
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "card_id",
+        "card_revision_before",
+        "card_revision_after",
+        "implementation",
+        "validation",
+        "summary",
+        "files_changed",
+        "source"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "implementation": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "validation": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "summary": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      ]
+    },
+    "Project": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "project"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active"
+          ]
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "repository_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "statement": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1500
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "required",
+                  "advisory"
+                ]
+              }
+            },
+            "required": [
+              "statement",
+              "level"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "name",
+        "purpose",
+        "repository_paths",
+        "rules"
+      ],
+      "additionalProperties": false
+    },
+    "Relation": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "relation"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "retired"
+          ]
+        },
+        "archived": {
+          "type": "boolean",
+          "const": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "depends_on",
+            "implements",
+            "corrects",
+            "uses_resource",
+            "constrains"
+          ]
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "source_ref",
+        "target_ref",
+        "relation"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "relation": {
+                "const": "uses_resource"
+              }
+            },
+            "required": [
+              "relation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "target_ref": {
+                "pattern": "/revisions/[1-9][0-9]*$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Requirement": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "requirement"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "retired"
+          ]
+        },
+        "archived": {
+          "type": "boolean",
+          "const": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "functional",
+            "technical",
+            "business_rule",
+            "integration",
+            "observability"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "spec_id",
+        "kind",
+        "statement"
+      ],
+      "additionalProperties": false
+    },
+    "Resource": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "resource"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "retired"
+          ]
+        },
+        "archived": {
+          "type": "boolean",
+          "const": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "owner_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "knowledge",
+            "mockup",
+            "architecture_diagram"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "minItems": 0,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "markdown",
+            "html",
+            "mermaid"
+          ]
+        },
+        "content_revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "owner_ref",
+        "kind",
+        "title",
+        "content",
+        "source_refs",
+        "format",
+        "content_revision"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "knowledge"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "format": {
+                "const": "markdown"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "mockup"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "format": {
+                "const": "html"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "architecture_diagram"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "format": {
+                "const": "mermaid"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Scenario": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "scenario"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "active",
+            "retired"
+          ]
+        },
+        "archived": {
+          "type": "boolean",
+          "const": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "criterion_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "given": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "when": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "then": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "automated",
+            "inspection"
+          ]
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "passed",
+            "failed",
+            "blocked",
+            "stale"
+          ]
+        },
+        "last_report_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "last_reported_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "not_run",
+            "passed",
+            "failed",
+            "blocked",
+            null
+          ]
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "spec_id",
+        "title",
+        "criterion_ids",
+        "given",
+        "when",
+        "then",
+        "method",
+        "validation_status",
+        "last_report_ref",
+        "last_reported_status"
+      ],
+      "additionalProperties": false
+    },
+    "Spec": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "type": "string",
+          "const": "spec"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Copy a Pulse-issued reference. It does not execute content or grant filesystem/network access."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "evaluate",
+            "in_progress",
+            "done",
+            "cancelled"
+          ]
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "delivery_context": {
+          "type": "string",
+          "enum": [
+            "brownfield",
+            "greenfield",
+            "hybrid"
+          ]
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "entity_type",
+        "id",
+        "project_id",
+        "ref",
+        "revision",
+        "state",
+        "archived",
+        "created_at",
+        "updated_at",
+        "created_by",
+        "title",
+        "purpose",
+        "scope",
+        "out_of_scope",
+        "delivery_context",
+        "source_id"
+      ],
+      "additionalProperties": false
+    },
+    "ValidationUpdate": {
+      "type": "object",
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "passed",
+            "failed",
+            "blocked"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "scenario_id",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

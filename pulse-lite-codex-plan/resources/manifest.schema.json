@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pulse-lite://schemas/resource-manifest@2.0-plan",
+  "title": "Pulse Lite implementation-plan resource manifest",
+  "type": "object",
+  "required": ["$schema", "manifest_version", "contract_status", "resource_count", "global_tool_count", "tools_catalog_path", "resource_path_base", "hash_algorithm", "loading", "size_budget", "resources", "tool_to_primary_resource", "totals"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"const": "./manifest.schema.json"},
+    "manifest_version": {"const": "2.0-plan"},
+    "contract_status": {"const": "implementation_plan_not_installed"},
+    "resource_count": {"const": 8},
+    "global_tool_count": {"const": 19},
+    "tools_catalog_path": {"type": "string", "minLength": 1},
+    "resource_path_base": {"const": "manifest_directory"},
+    "hash_algorithm": {"const": "sha256_exact_utf8_bytes"},
+    "loading": {
+      "type": "object", "additionalProperties": false,
+      "required": ["initial", "activity_rule", "automatic_transitive_load", "native_resource_read", "tool_fallback", "links_are_content", "all_bodies_in_tools_list", "protocol_cache_key", "mutable_entity_cache"],
+      "properties": {
+        "initial": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"const": "pulse-lite://protocol/bootstrap@2.0-plan"}},
+        "activity_rule": {"type": "string"},
+        "automatic_transitive_load": {"const": false},
+        "native_resource_read": {"type": "string"},
+        "tool_fallback": {"type": "string"},
+        "links_are_content": {"const": false},
+        "all_bodies_in_tools_list": {"const": false},
+        "protocol_cache_key": {"const": ["uri", "version", "sha256"]},
+        "mutable_entity_cache": {"type": "string"}
+      }
+    },
+    "size_budget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["per_resource_max_utf8_bytes", "all_resource_bodies_max_utf8_bytes", "bootstrap_plus_one_max_utf8_bytes", "rationale", "measurement_scope"],
+      "properties": {
+        "per_resource_max_utf8_bytes": {"type": "integer", "minimum": 1},
+        "all_resource_bodies_max_utf8_bytes": {"type": "integer", "minimum": 1},
+        "bootstrap_plus_one_max_utf8_bytes": {"type": "integer", "minimum": 1},
+        "rationale": {"type": "string"},
+        "measurement_scope": {"type": "string"}
+      }
+    },
+    "resources": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"$ref": "#/$defs/resource"}},
+    "tool_to_primary_resource": {"type": "object", "minProperties": 19, "maxProperties": 19, "propertyNames": {"pattern": "^pulse_[a-z_]+$"}, "additionalProperties": {"$ref": "#/$defs/uri"}},
+    "totals": {
+      "type": "object", "additionalProperties": false,
+      "required": ["utf8_bytes", "whitespace_words", "reference_tokens_cl100k_base", "bootstrap_plus_activity_utf8_bytes", "bootstrap_plus_activity_reference_tokens_cl100k_base"],
+      "properties": {
+        "utf8_bytes": {"type": "integer", "minimum": 1},
+        "whitespace_words": {"type": "integer", "minimum": 1},
+        "reference_tokens_cl100k_base": {"type": ["integer", "null"], "minimum": 1},
+        "bootstrap_plus_activity_utf8_bytes": {"type": "object", "minProperties": 7, "maxProperties": 7, "additionalProperties": {"type": "integer", "minimum": 1}},
+        "bootstrap_plus_activity_reference_tokens_cl100k_base": {"type": ["object", "null"], "minProperties": 7, "maxProperties": 7, "additionalProperties": {"type": "integer", "minimum": 1}}
+      }
+    }
+  },
+  "$defs": {
+    "uri": {"type": "string", "pattern": "^pulse-lite://protocol/[a-z-]+@2[.]0-plan$"},
+    "resource": {
+      "type": "object", "additionalProperties": false,
+      "required": ["topic", "uri", "version", "title", "path", "mime_type", "sha256", "utf8_bytes", "whitespace_words", "reference_tokens_cl100k_base", "required_resources", "load_when", "primary_tools", "tool_names_mentioned"],
+      "properties": {
+        "topic": {"enum": ["bootstrap", "discovery", "specification", "execution", "progress", "project-resources", "knowledge", "recovery"]},
+        "uri": {"$ref": "#/$defs/uri"},
+        "version": {"const": "2.0-plan"},
+        "title": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "pattern": "^[a-z-]+[.]md$"},
+        "mime_type": {"const": "text/markdown"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "utf8_bytes": {"type": "integer", "minimum": 1},
+        "whitespace_words": {"type": "integer", "minimum": 1},
+        "reference_tokens_cl100k_base": {"type": ["integer", "null"], "minimum": 1},
+        "required_resources": {"type": "array", "maxItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/uri"}},
+        "load_when": {"type": "string", "minLength": 1},
+        "primary_tools": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^pulse_[a-z_]+$"}},
+        "tool_names_mentioned": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^pulse_[a-z_]+$"}}
+      }
+    }
+  }
+}

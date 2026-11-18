@@ -1,0 +1,120 @@
+{
+  "version": "2.0-plan",
+  "status": "Normative build-plan semantics; pure reference examples do not implement the production backend.",
+  "source_of_truth": "Current structured criteria/scenarios and accepted direct progress reports; no formal receipt, mandatory reviewer or human approval.",
+  "ownership": {
+    "criterion": "At most one responsible Card, via implements relation. Missing owner stays in Spec scope and becomes a diagnostic.",
+    "scenario": "Spec-owned; references one or more criteria. No scenario owner or Test Card.",
+    "card_validation": "Unique active scenarios related to any criterion owned by the Card.",
+    "spec_validation": "All unique active Spec scenarios, including those attached to unassigned criteria.",
+    "cancelled_card": "Does not silently remove its active criteria/scenarios from Spec denominators. Unfinished criteria with an inactive owner require resume or reassignment."
+  },
+  "metrics": {
+    "implementation": "floor(100 * done_criteria / active_applicable_criteria)",
+    "validation": "floor(100 * current_passed_scenarios / active_applicable_scenarios)",
+    "meaning": "Item coverage with equal weight, not estimated effort or independent proof.",
+    "aggregation": "Count unique IDs at Spec scope; never average Card percentages.",
+    "independence": "A passed scenario is admitted even when related implementation is not done; TDD and partial reporting are valid. Validation may exceed implementation.",
+    "partial_implementation": "not_started and in_progress contribute zero to numerator, remain in denominator.",
+    "validation_outcomes": "failed, blocked, not_run and derived stale contribute zero to passed numerator and remain in denominator.",
+    "zero_active_scope": "For an active target: metric status unknown, total 0, percent null and a structural diagnostic; never fabricated 0% or 100%.",
+    "unknown_population": "If complete population cannot be read, counts and percentages that require it are null. The guide reports unknown.",
+    "inactive_scope": "Guide status inactive; no automatic execution actions. Existing counts may remain visible; an empty inactive population is not_applicable, never complete.",
+    "applicability": "Applicable means active, not retired, and in the selected scope. There is no waiver/exemption status. Cancelling a Card does not retire its criteria."
+  },
+  "completion": {
+    "condition": "implementation.percent=100 AND validation.percent=100 AND no structural/dependency/implementation/validation pending diagnostics",
+    "structural_note": "A criterion without a scenario stays pending even when all existing scenarios passed. 100% of existing scenarios does not establish full validation design coverage.",
+    "workflow_note": "Stored lifecycle status is separate. A Card guide may be complete before its explicit complete transition. Spec completion additionally requires all non-cancelled, non-archived Cards done. No human approval. A material change may make a stored Done target pending again; the build plan defines explicit reopen behavior.",
+    "inactive_note": "Cancelled or archived-overlay targets never become complete just because current work is not applicable.",
+    "action": "The guide suggests the next legal lifecycle action: Spec draft -> evaluate, evaluate -> start/revise, in_progress -> complete when covered. A Card may complete directly from not_started/in_progress/blocked while its Spec is in_progress and actual conditions are met; completion clears blocked_reason. Reports never auto-transition lifecycle."
+  },
+  "report": {
+    "implementation_statuses": [
+      "not_started",
+      "in_progress",
+      "done"
+    ],
+    "validation_statuses": [
+      "not_run",
+      "passed",
+      "failed",
+      "blocked"
+    ],
+    "stale": "Derived only; agent does not submit stale or a trust flag.",
+    "patch_semantics": "Omitted/empty arrays leave that dimension unchanged. At least one update or non-empty summary. Each subject occurs once per array; max20 items per dimension.",
+    "transaction": "Validate every item and Card revision first; apply all or nothing. Apply implementation changes first, then validation results from the same report.",
+    "concurrency": "expected_revision is the current Card integer revision. Reports and relevant changes increment affected Card revisions, including other Cards sharing a touched scenario.",
+    "latest": "Latest accepted report item is current; earlier observations stay in history. Arrival order is serialized by revision, not model timestamps.",
+    "metadata": "Server adds timestamp, actor/session identity and record ID. Agent supplies no receipt producer, provenance signature or arbitrary percent.",
+    "request_id": "Optional idempotency key. Exact replay is a no-op and returns the earlier operation reference; same key with another payload conflicts. Current-state snapshot is not overwritten by replay.",
+    "input": "Required: project_id, card_id, expected_revision. Optional: implementation[0..20], validation[0..20], summary[1..2000], files_changed[0..20], request_id[8..128]. At least one update or non-empty summary; files_changed alone is not a progress report.",
+    "notes": "Each implementation/validation item may carry a note[1..1000]; a validation item may carry a command[1..1000]. These are reported context, not proof fields or executable commands.",
+    "replay_scope": "Production keys by identity, tool, project and request_id. Exact replay returns the original response snapshot with replayed=true; its guide need not be current if work advanced. Re-read mutable work before continuing. Replay never restores an older persisted state. The pure reference models only state preservation, not the transport wrapper.",
+    "eligibility": "A normal Card reports its own criteria and related scenarios. An active Bug additionally reports original active criteria explicitly linked by active corrects relations in the same Spec, and scenarios related to either own or corrective criteria. Ownership never transfers.",
+    "done_card": "With its Spec in_progress, a done Card may submit validation-only or unchanged-implementation reports without reopening. A real implementation-state change through that done Card requires reopen. An active Bug can make that change through explicit corrects without reopening the historical Card.",
+    "revision_fanout": "Accepted reports advance the reporter, owners of changed/reported criteria, other eligible correctors whose guides changed, owners related to affected scenarios, and the Spec. This includes a historical Card even when the corrected criterion has no scenario."
+  },
+  "invalidation": {
+    "status_change": "Any actual implementation-state change invalidates prior results of associated scenarios.",
+    "no_op": "Repeating the same implementation state, or changing only a report summary, does not invalidate prior results.",
+    "criterion_meaning": "Relevant criterion/requirement content change resets its implementation to not_started and makes related prior scenario results stale.",
+    "scenario_meaning": "Scenario behavior/method/criteria-link change makes its prior result stale, without resetting unrelated implementation.",
+    "ownership_change": "Owner reassignment resets that criterion and stales related results; both old/new affected Cards receive revision bumps.",
+    "same_report": "A validation result supplied after implementation updates in the same atomic report is current.",
+    "external_code": "No mandatory code watcher. The agent must report rework or set relevant scenarios to not_run after code changes. Repeating in_progress when already in_progress is a no-op, so use not_run for the affected validation results.",
+    "integration": "Optional harness capture may help, but metrics always describe the registered state; no autonomous detection is claimed."
+  },
+  "scope_changes": {
+    "retire": "Only explicit retirement removes an item from the active denominator; preserve history. Removing a requirement/card never silently removes dependent obligations.",
+    "new_item": "New criteria/scenarios enter the denominator immediately with not_started/not_run state.",
+    "duplicate_links": "Duplicate associations cannot increase numerator or denominator.",
+    "retire_scenario": "Retiring the last scenario of an active criterion creates scenario_missing. Explicit scope changes can change percentages; the guide describes the remaining active scope and history preserves what was retired.",
+    "while_in_progress": "Adding a Task, Bug, criterion or Scenario never moves an in_progress Spec back to draft/evaluate. New Cards start not_started; new criteria not_started; new scenarios not_run. Existing unrelated item states and report history remain intact.",
+    "bug_creation": "Creating a Bug or corrects relation does not invent a failed scenario or reset an original criterion. Failures and material changes must be reported or recorded separately."
+  },
+  "guide": {
+    "input": [
+      "project_id",
+      "target_type",
+      "target_id",
+      "limit?",
+      "cursor?"
+    ],
+    "output_schema": "design/guide.output.schema.json",
+    "limits": {
+      "pending_page": 10,
+      "next_actions": 3,
+      "proposed_utf8_bytes": 8192
+    },
+    "snapshot": "Compute totals and diagnostics in one consistent DB read before paginating. Cursor binds project/target/current scope revision/limit/offset. Changed scope returns cursor_expired and asks a fresh read.",
+    "pending_count": "Count of distinct diagnostic entries across the full target, not a progress numerator and not page length.",
+    "actions": "Guidance only; no operation execution, reservation or approval. External implementation/test execution has tool=null and points to harness work.",
+    "budget": "The proposed 8192-byte UTF-8 response cap needs runtime byte budgeting, not only maxItems. Return fewer pending items/actions and shorter generated summaries as needed, while preserving totals, status, pending_count and a next cursor. Never drop a diagnostic silently. The pure reference checks its examples, not every maximal string combination.",
+    "initial_structure": "For a Spec without any active requirement or criterion, criterion_missing first suggests pulse_requirement_save. A criterion cannot be created without its required requirement_id.",
+    "reopen": "A done Card with material implementation/structure work not routed to an explicit active corrective Bug suggests reopen. Validation-only pending work may be executed/reported on done while the Spec is in_progress. A done Spec requires reopen before new execution. The guide never changes lifecycle automatically.",
+    "correction_ref": "An Issue may include correction_ref pointing to an eligible active Bug linked by corrects. Its subject/detail_ref remain the original item; the corresponding action points to the Bug. Pending counts and percentages are never hidden or normalized by routing. Multiple eligible Bugs are ordered by stable ID; the first is suggested without assigning exclusive ownership.",
+    "lifecycle_actions": "A draft Spec with structural gaps suggests only authoring/useful inspection; once structure is ready it suggests evaluate. An evaluate Spec suggests revise for structural/material edits, otherwise start. complete is suggested only from an eligible lifecycle state. Evaluation is a handoff signal, not an author/identity check."
+  },
+  "reference_limits": [
+    "The pure fixtures do not run MCP, SQL transactions, transport authentication, filesystem monitoring, a model or project tests.",
+    "Lifecycle predicates and corrective routing are executable references. Full cross-Spec dependency graphs, database persistence, access transport and adaptive byte pagination remain implementation requirements.",
+    "Detailed content/read schemas and domain CRUD are owned by the contract package."
+  ],
+  "corrective_work": {
+    "relation": "corrects: Bug Card -> original Criterion, same Spec. Optional for Bugs without an identified original; required only for deterministic routing to a separate Bug.",
+    "ownership": "The historical implements owner remains. The Bug has its own repair criteria via implements; no second owner is assigned to the original criterion.",
+    "active_route": "Only non-archived Bugs in not_started, in_progress or blocked, with an active corrects link to an active original criterion, provide a route. No free-text inference.",
+    "bug_metrics": "Implementation and validation percentages use the Bug's own criteria and their related scenarios only. Original criteria/scenarios assumed through corrects are additional pending obligations, deduplicated by diagnostic identity, not additional metric denominators.",
+    "completion": "A Bug can complete only when its own metrics are known 100% and all current pending obligations of the originals explicitly assumed through corrects are resolved. No corrects link is required for a Bug with no identified original.",
+    "route_removal": "Cancelling, archiving or completing the Bug, or retiring corrects, removes that route. Original pending work remains visible. No status/result changes are fabricated when a route disappears.",
+    "history": "Corrective reporting may restore current original results while the historical Card remains done. Earlier observations and completion history are preserved."
+  },
+  "evaluation": {
+    "discovery": "draft -> evaluate -> done; revise evaluate -> draft; cancel from draft/evaluate; reopen done/cancelled -> draft.",
+    "spec": "draft -> evaluate -> in_progress -> done; revise evaluate -> draft; start only evaluate; complete only in_progress; cancel from nonterminal states; reopen done/cancelled -> in_progress.",
+    "meaning": "evaluate signals that a version is ready for examination or handoff. The same agent may evaluate, revise, answer its own questions, implement and validate. No RBAC or authorship segregation.",
+    "frozen_material": "Material contents of a Discovery/Spec and its evaluated tree cannot be edited while evaluate. Use revise to draft first. Presentation metadata, notes, questions and answers remain available.",
+    "cards": "Cards have no evaluate state or obligatory evaluation step."
+  }
+}

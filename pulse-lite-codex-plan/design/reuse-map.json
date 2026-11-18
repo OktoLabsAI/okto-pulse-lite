@@ -1,0 +1,609 @@
+{
+  "schema_version": "pulse-lite-reuse-map/2.0-plan",
+  "status": "design_evidence_not_implemented",
+  "source_snapshot": {
+    "core": {
+      "clone": "okto-pulse-core",
+      "repository": "https://github.com/OktoLabsAI/okto-pulse-core",
+      "commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+    },
+    "community": {
+      "clone": "okto-pulse",
+      "repository": "https://github.com/OktoLabsAI/okto-pulse",
+      "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+    }
+  },
+  "source_access": "Read-only local clones pinned to the recorded commits; no upstream source was edited.",
+  "strategy": {
+    "chosen_by": "User decision: single-project monorepo and src/core. Selective extraction and internal layer boundaries implement that decision.",
+    "layout": "One Python/React monorepo and one Python distribution; src/core contains internal domain/application/storage/contracts, src/pulse_lite contains application entrypoints/adapters, and frontend builds into the same product.",
+    "storage": "new SQLite database and migration namespace; do not run legacy migration automatically",
+    "knowledge": "SQLite deterministic nodes/edges plus FTS5 in V1; optional Grafx/embeddings later",
+    "composition": "Explicit Lite services and 19 tools; no complete upstream server import or legacy-gate feature flags",
+    "human_workflow": "No mandatory human review, independent reviewer or receipt proof infrastructure",
+    "progress": "Named item states, simple current results and history; pulse_next derives implementation/validation percentages and actionable pending items",
+    "packaging": "One root pyproject.toml and one installed product. No separate Core library, Community project, core wheel, path dependency or independent release.",
+    "layout_contract": "design/repository-layout.json"
+  },
+  "disposition_definitions": {
+    "adapt": "Extract a bounded useful component and change its dependencies/contracts; not a drop-in reuse claim.",
+    "reuse_pattern": "Reuse the demonstrated separation or algorithmic pattern; existing class/service is too coupled to import directly.",
+    "rewrite": "Implement against Lite contracts because the existing model or composition carries removed obligations.",
+    "exclude": "Not part of the normal Lite composition or required operation.",
+    "optional_extension": "Not a V1 dependency; retain a future adapter seam only."
+  },
+  "components": [
+    {
+      "component": "MCP transport-neutral tool registry",
+      "disposition": "adapt",
+      "sources": [
+        {
+          "repository": "core",
+          "path": "src/okto_pulse/core/mcp/catalog.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-core/blob/58d9f64b18e46951eb86aecd2df38d7c6c5a99f5/src/okto_pulse/core/mcp/catalog.py"
+        }
+      ],
+      "observed_upstream": "Core exposes typed tool metadata and derives JSON Schema without embedding the concrete MCP transport. The registry also imports admission-class policy.",
+      "lite_change": "Extract the small registry and typed-schema derivation pattern into the Lite namespace. Register an explicit catalogue of exactly 19 tools, with the new contracts and simple local caller identity. Do not import the complete Core server or permission registry.",
+      "implementation_acceptance": [
+        "tools/list contains exactly the 19 names in contracts/tools.json.",
+        "Typed nested inputs are closed and bounded. Removed names and proof/approval fields are absent."
+      ],
+      "implementation_targets": [
+        "src/pulse_lite/transport/mcp.py",
+        "src/core/contracts/"
+      ]
+    },
+    {
+      "component": "Versioned operational resource catalogue",
+      "disposition": "adapt",
+      "sources": [
+        {
+          "repository": "core",
+          "path": "src/okto_pulse/core/ports/mcp_resources.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-core/blob/58d9f64b18e46951eb86aecd2df38d7c6c5a99f5/src/okto_pulse/core/ports/mcp_resources.py"
+        }
+      ],
+      "observed_upstream": "The Core port defines immutable resource specifications, deterministic loading, URI-conflict checks, integrity checks and manifest canonicalization with standard-library dependencies.",
+      "lite_change": "Retain URI/version/hash and bounded-loader principles, simplify to the eight Lite protocol resources, and use a distinct pulse-lite:// namespace. Keep resource metadata separate from tool descriptors.",
+      "implementation_acceptance": [
+        "Native resources/read and pulse_read return identical bytes and metadata for each URI.",
+        "Manifest path confinement, hash integrity and mandatory dependency acyclicity pass."
+      ],
+      "implementation_targets": [
+        "src/pulse_lite/resources/"
+      ]
+    },
+    {
+      "component": "Concrete MCP host",
+      "disposition": "adapt",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/mcp_host.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/mcp_host.py"
+        }
+      ],
+      "observed_upstream": "The Community host materializes the catalogue through FastMCP and integrates the current credentials, admission and runtime composition.",
+      "lite_change": "Extract transport/resource materialization and lifecycle handling. Wire only Lite services and the 19-tool catalogue; keep the source host composition out of imports.",
+      "implementation_acceptance": [
+        "A fresh local process starts without importing the old catalogue or optional graph providers.",
+        "Tool and resource errors use the small Lite error envelope."
+      ],
+      "implementation_targets": [
+        "src/pulse_lite/transport/mcp.py"
+      ]
+    },
+    {
+      "component": "SQLite database lifecycle and transaction boundaries",
+      "disposition": "adapt",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/sqlalchemy_database.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/sqlalchemy_database.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/sqlite_only_boundary.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/sqlite_only_boundary.py"
+        }
+      ],
+      "observed_upstream": "Community provides SQLite-only database construction, consistent reads, commit/rollback/close and cleanup logic. Its current session setup also installs delivery/currentness functions and a broad semantic session.",
+      "lite_change": "Reuse selected transaction and cleanup patterns in a smaller UOW. Create a new Lite database and migration namespace. Do not carry source delivery SQL functions, semantic session hooks or all repository registrations.",
+      "implementation_acceptance": [
+        "Failed multi-item reports roll back atomically.",
+        "pulse_next metrics and pending counts read one consistent whole-scope snapshot.",
+        "A new empty Lite database runs without a previous Pulse database."
+      ],
+      "implementation_targets": [
+        "src/core/storage/",
+        "src/core/storage/migrations/",
+        "src/pulse_lite/startup.py"
+      ]
+    },
+    {
+      "component": "Relational entities and typed contracts",
+      "disposition": "rewrite",
+      "sources": [
+        {
+          "repository": "core",
+          "path": "src/okto_pulse/core/models/schemas.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-core/blob/58d9f64b18e46951eb86aecd2df38d7c6c5a99f5/src/okto_pulse/core/models/schemas.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/sqlalchemy_models.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/sqlalchemy_models.py"
+        }
+      ],
+      "observed_upstream": "Upstream schemas represent the full product domain and are coupled to its larger lifecycle and evidence model.",
+      "lite_change": "Implement the bounded Lite entities from the new contracts, with integer revisions, stable IDs, immutable resource revisions, simple progress history and no proof ledger. Generate frontend types from these contracts.",
+      "implementation_acceptance": [
+        "No legacy database migration runs automatically.",
+        "Entity relationships, scope changes and optimistic concurrency follow the same services for MCP and UI."
+      ],
+      "implementation_targets": [
+        "src/core/domain/",
+        "src/core/contracts/"
+      ]
+    },
+    {
+      "component": "Structured small-entity mutation services",
+      "disposition": "reuse_pattern",
+      "sources": [
+        {
+          "repository": "core",
+          "path": "src/okto_pulse/core/services/spec_structured_entities.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-core/blob/58d9f64b18e46951eb86aecd2df38d7c6c5a99f5/src/okto_pulse/core/services/spec_structured_entities.py"
+        },
+        {
+          "repository": "core",
+          "path": "src/okto_pulse/core/services/spec_entity_canonicalization.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-core/blob/58d9f64b18e46951eb86aecd2df38d7c6c5a99f5/src/okto_pulse/core/services/spec_entity_canonicalization.py"
+        }
+      ],
+      "observed_upstream": "The current service has small structured mutations and identity canonicalization, but imports human_validation_cycle.require_draft_mutation and verification/evidence concerns.",
+      "lite_change": "Reuse the atomic small-mutation and stable-ID design, and selected independent utilities after dependency inspection. Reimplement the write services around Lite requirements, criteria, scenarios and relations.",
+      "implementation_acceptance": [
+        "Edits preserve stable identities and reject cross-project links.",
+        "No edit requires a human cycle, reviewer token or authenticated receipt."
+      ],
+      "implementation_targets": [
+        "src/core/application/"
+      ]
+    },
+    {
+      "component": "pulse_next deterministic pending diagnosis",
+      "disposition": "rewrite",
+      "sources": [
+        {
+          "repository": "core",
+          "path": "src/okto_pulse/core/domain/delivery_diagnostics.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-core/blob/58d9f64b18e46951eb86aecd2df38d7c6c5a99f5/src/okto_pulse/core/domain/delivery_diagnostics.py"
+        },
+        {
+          "repository": "core",
+          "path": "src/okto_pulse/core/domain/spec_planning_readiness.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-core/blob/58d9f64b18e46951eb86aecd2df38d7c6c5a99f5/src/okto_pulse/core/domain/spec_planning_readiness.py"
+        }
+      ],
+      "observed_upstream": "Upstream already separates deterministic diagnosis from execution, but its cause/action census includes proof, reviewer and broader planning obligations.",
+      "lite_change": "Retain deterministic ordered diagnosis as a design principle. Replace the census with exact structural, dependency, implementation and validation pending items from SQL source entities; compute whole-scope metrics before pagination.",
+      "implementation_acceptance": [
+        "Unassigned criteria are included in Spec totals.",
+        "Shared scenarios count once per Spec and once in each applicable Card.",
+        "Unknown population and zero active denominators never become automatic completion.",
+        "Returned actions reference existing Lite tools and current IDs."
+      ],
+      "implementation_targets": [
+        "src/core/application/guide.py"
+      ]
+    },
+    {
+      "component": "Progress currentness and lifecycle checks",
+      "disposition": "rewrite",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/sqlalchemy_verification_currentness.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/sqlalchemy_verification_currentness.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/readiness_projection_worker.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/readiness_projection_worker.py"
+        }
+      ],
+      "observed_upstream": "Delivery progress and currentness are implemented through a richer set of relational adapters, projections and delivery-specific semantics.",
+      "lite_change": "Use named criterion/scenario patches, a current result plus simple history, deterministic invalidation and revision bumps. Derive percentages without a background readiness or graph worker. Done requires both metrics100 and no blocking pending item, without independent review.",
+      "implementation_acceptance": [
+        "A real implementation-state change invalidates older linked results; a no-op preserves them.",
+        "Report applies implementation changes before supplied validation results.",
+        "Test-first passed validation is permitted independently of implementation percentage."
+      ],
+      "implementation_targets": [
+        "src/core/application/progress.py",
+        "src/core/domain/lifecycle.py"
+      ]
+    },
+    {
+      "component": "Independent-review and human-validation machinery",
+      "disposition": "exclude",
+      "sources": [
+        {
+          "repository": "core",
+          "path": "src/okto_pulse/core/services/reviewer_separation.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-core/blob/58d9f64b18e46951eb86aecd2df38d7c6c5a99f5/src/okto_pulse/core/services/reviewer_separation.py"
+        },
+        {
+          "repository": "core",
+          "path": "src/okto_pulse/core/services/spec_structured_entities.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-core/blob/58d9f64b18e46951eb86aecd2df38d7c6c5a99f5/src/okto_pulse/core/services/spec_structured_entities.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/sqlalchemy_spec_validation_receipts.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/sqlalchemy_spec_validation_receipts.py"
+        }
+      ],
+      "observed_upstream": "The inspected source contains reviewer/executor separation policy, draft-mutation human-cycle hooks and Spec validation receipt persistence.",
+      "lite_change": "Do not compose these services in Lite. There is no review tool or human-only transition. The local actor may implement, validate, edit rules and dispose knowledge proposals within ordinary project access.",
+      "implementation_acceptance": [
+        "No required reviewer identity, human signature, validation-cycle receipt or approval_mode is present in the 19 tool inputs.",
+        "All normal task paths are usable by one local agent."
+      ],
+      "implementation_targets": []
+    },
+    {
+      "component": "Receipt verification, evidence issuers and filesystem observers",
+      "disposition": "exclude",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/test_evidence.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/test_evidence.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/delivery_verification.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/delivery_verification.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/filesystem_observation.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/filesystem_observation.py"
+        }
+      ],
+      "observed_upstream": "These adapters implement source evidence/verification and filesystem observation concerns beyond a small progress report.",
+      "lite_change": "The V1 path does not compose evidence issuers, signed receipt verification or mandatory repository observation. Keep optional source references and execution notes in report history. A future harness adapter may report results through the same normal contract.",
+      "implementation_acceptance": [
+        "A local agent can record a result without obtaining an issuer or receipt.",
+        "Unobserved external edits are explicitly a limitation; the UI and API never label a report as independently proven."
+      ],
+      "implementation_targets": []
+    },
+    {
+      "component": "Project rules",
+      "disposition": "rewrite",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/sqlalchemy_policy_constraint_projection.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/sqlalchemy_policy_constraint_projection.py"
+        }
+      ],
+      "observed_upstream": "The source policy projection is a broad relational-to-KG system and includes semantic evidence and receipt-derived content.",
+      "lite_change": "Store up to eight simple required/advisory rules directly in Project. Activate saved changes immediately, return applicable required rules deterministically in context, and use basic history/revisions.",
+      "implementation_acceptance": [
+        "Project metadata saves preserve omitted rules.",
+        "Explicit rules=[] removes rules without any human activation workflow.",
+        "A search miss does not hide a required rule."
+      ],
+      "implementation_targets": [
+        "src/core/application/authoring.py"
+      ]
+    },
+    {
+      "component": "Working and Canonical knowledge projections",
+      "disposition": "reuse_pattern",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/resources.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/resources.py"
+        }
+      ],
+      "observed_upstream": "Upstream has relational knowledge propagation and composition-owned KG resource guidance, providing a useful source-to-projection boundary.",
+      "lite_change": "Implement SQLite knowledge nodes, edges and FTS5 for V1. Working follows current edits; Canonical snapshots the latest completed Spec revision. Reopening keeps the previous Canonical revision labeled alongside new Working context. Normal writes drive projections; proposals use apply/dismiss.",
+      "implementation_acceptance": [
+        "No autonomous graph mutation or consolidation tool is registered.",
+        "Canonical never means human approved or independently verified.",
+        "pulse_next uses domain SQL even if optional semantic retrieval is unavailable."
+      ],
+      "implementation_targets": [
+        "src/core/application/knowledge_projection.py",
+        "src/core/storage/"
+      ]
+    },
+    {
+      "component": "Grafx and embedding retrieval",
+      "disposition": "optional_extension",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/hybrid_search.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/hybrid_search.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/grafx_graph_store.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/grafx_graph_store.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/grafx_graph_schema_manager.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/grafx_graph_schema_manager.py"
+        }
+      ],
+      "observed_upstream": "The hybrid adapter explicitly requires graph-store vector_search, an embedding provider encode method and typed Cypher expansion. It is not imported at module load, which demonstrates an optional-adapter seam.",
+      "lite_change": "Keep the separation as an extension point after V1. Use local FTS5 and explicit relations for the default workflow, without Grafx or an embedding model dependency.",
+      "implementation_acceptance": [
+        "Install/start/create/work/complete succeeds with no Grafx files or embedding runtime.",
+        "Optional provider failure degrades retrieval without changing progress or completion."
+      ],
+      "implementation_targets": []
+    },
+    {
+      "component": "Application composition and CLI packaging",
+      "disposition": "rewrite",
+      "sources": [
+        {
+          "repository": "core",
+          "path": "src/okto_pulse/core/composition.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse-core/blob/58d9f64b18e46951eb86aecd2df38d7c6c5a99f5/src/okto_pulse/core/composition.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/composition.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/composition.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/adapters/runtime_composition.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/adapters/runtime_composition.py"
+        },
+        {
+          "repository": "community",
+          "path": "src/okto_pulse/community/cli.py",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/cli.py"
+        }
+      ],
+      "observed_upstream": "The existing composition and CLI assemble the full Core/Community product and its runtime adapters.",
+      "lite_change": "Create one monorepo and one Python project/distribution. Put internal domain/application/storage/contracts in src/core and local entrypoints/adapters in src/pulse_lite; bundle the private frontend build in the same artefact. Use direct internal imports, no Core library dependency, second project, core wheel or independent release. Keep the explicit small composition and independent Lite home/command.",
+      "implementation_acceptance": [
+        "Starting Lite does not discover or register excluded tool modules.",
+        "Dependency and import inspection shows no mandatory legacy review/evidence/KG provider path."
+      ],
+      "implementation_targets": [
+        "pyproject.toml",
+        "src/pulse_lite/composition.py",
+        "src/pulse_lite/cli.py",
+        "src/pulse_lite/web/"
+      ]
+    },
+    {
+      "component": "Kanban board and Card presentation",
+      "disposition": "adapt",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "frontend/src/components/kanban/KanbanBoard.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/kanban/KanbanBoard.tsx"
+        },
+        {
+          "repository": "community",
+          "path": "frontend/src/components/kanban/KanbanCard.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/kanban/KanbanCard.tsx"
+        },
+        {
+          "repository": "community",
+          "path": "frontend/src/components/kanban/CardModal.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/kanban/CardModal.tsx"
+        },
+        {
+          "repository": "community",
+          "path": "frontend/src/components/kanban/CreateCardModal.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/kanban/CreateCardModal.tsx"
+        }
+      ],
+      "observed_upstream": "The board/card presentation is reusable, but KanbanCard renders test-card distinctions, validation/rejected statuses, CognitivePendingBadge and DeliveryReadinessView.",
+      "lite_change": "Reuse layout, drag/drop and editor presentation selectively. Replace the view model with Task/Bug, the Lite lifecycle and two server-calculated percentages plus a pending-items link. Remove old review/evidence/KG gate badges.",
+      "implementation_acceptance": [
+        "UI and MCP show the same current metrics and pending counts.",
+        "No hidden UI approval stage blocks local-agent completion."
+      ],
+      "implementation_targets": [
+        "frontend/src/features/"
+      ]
+    },
+    {
+      "component": "Spec editor and coverage panel",
+      "disposition": "adapt",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "frontend/src/components/specs/SpecModal.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/specs/SpecModal.tsx"
+        },
+        {
+          "repository": "community",
+          "path": "frontend/src/components/specs/SpecCoveragePanel.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/specs/SpecCoveragePanel.tsx"
+        }
+      ],
+      "observed_upstream": "The current Spec UI already renders structured sections and coverage counts, but covers additional dimensions such as TestCard mapping and decision verification.",
+      "lite_change": "Reuse editor shell and structured-section presentation. Replace fields with Lite requirements, criteria, scenarios, decisions, allocations and references. Use the same bounded typed writes as MCP and the simple next-guide model.",
+      "implementation_acceptance": [
+        "The panel distinguishes missing structure from reported implementation and validation.",
+        "A covered scenario link never appears as an executed pass."
+      ],
+      "implementation_targets": [
+        "frontend/src/features/specs/"
+      ]
+    },
+    {
+      "component": "Progress reporting and history UI",
+      "disposition": "rewrite",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "frontend/src/components/code-traceability/CardProgressPanel.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/code-traceability/CardProgressPanel.tsx"
+        },
+        {
+          "repository": "community",
+          "path": "frontend/src/components/code-traceability/CardProgressHistory.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/code-traceability/CardProgressHistory.tsx"
+        }
+      ],
+      "observed_upstream": "CardProgressPanel builds delivery batches with expected_card_version, expected_spec_edition, expected_delivery_revision and idempotency fields from the richer delivery basis.",
+      "lite_change": "Build a small item-result editor from pulse_report_progress with expected_revision, an optional request_id, brief notes and history. Reuse only appropriate history presentation from the source.",
+      "implementation_acceptance": [
+        "Omitted items remain unchanged.",
+        "Validation may be passed, failed, blocked or not_run; derived stale is shown but not accepted as a reported result.",
+        "A result is labeled reported, without proof/receipt claims."
+      ],
+      "implementation_targets": [
+        "frontend/src/features/progress/"
+      ]
+    },
+    {
+      "component": "Validation-cycle and receipt details UI",
+      "disposition": "exclude",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "frontend/src/components/validation-cycle/ValidationCyclePrimitives.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/validation-cycle/ValidationCyclePrimitives.tsx"
+        },
+        {
+          "repository": "community",
+          "path": "frontend/src/components/specs/ScenarioReceiptDetails.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/specs/ScenarioReceiptDetails.tsx"
+        }
+      ],
+      "observed_upstream": "These components specifically present validation-cycle or scenario-receipt concepts.",
+      "lite_change": "Do not port these components. Preserve ordinary progress notes/history and a readable list of missing work.",
+      "implementation_acceptance": [
+        "The normal Lite UI has no reviewer ceremony, receipt upload or human signoff control."
+      ],
+      "implementation_targets": []
+    },
+    {
+      "component": "Knowledge resource workspace",
+      "disposition": "adapt",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "frontend/src/components/resources/KnowledgeWorkspace.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/resources/KnowledgeWorkspace.tsx"
+        }
+      ],
+      "observed_upstream": "The source has a dedicated resource workspace that can supply useful list/editor presentation.",
+      "lite_change": "Reuse the workspace presentation with Lite immutable content versions, explicit pinned associations, Working/Canonical labels and short source excerpts. Keep semantic proposals informational until apply/dismiss.",
+      "implementation_acceptance": [
+        "Updating a resource does not silently change existing pinned references.",
+        "Pending knowledge proposals do not block Card/Spec progress."
+      ],
+      "implementation_targets": [
+        "frontend/src/features/resources/"
+      ]
+    },
+    {
+      "component": "Markdown, Mermaid and mockup rendering",
+      "disposition": "adapt",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "frontend/src/components/shared/MarkdownContent.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/shared/MarkdownContent.tsx"
+        },
+        {
+          "repository": "community",
+          "path": "frontend/src/components/specs/MockupsTab.tsx",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/components/specs/MockupsTab.tsx"
+        }
+      ],
+      "observed_upstream": "MarkdownContent configures Mermaid securityLevel='loose'. MockupsTab injects a Tailwind CDN script and uses iframe sandbox='allow-same-origin allow-scripts'. These observed defaults conflict with the intended local/offline Lite renderer.",
+      "lite_change": "Keep useful rendering presentation, but bundle assets locally, restrict Mermaid rendering, disable scripts in mockup content and isolate HTML previews. This is a concrete adaptation requirement, not a claim that upstream sanitization has been fully security audited.",
+      "implementation_acceptance": [
+        "Mockups render without contacting a CDN.",
+        "Content cannot execute scripts in the application origin.",
+        "HTML/Mermaid remains reference material and does not introduce architecture validation gates."
+      ],
+      "implementation_targets": [
+        "frontend/src/features/resources/"
+      ]
+    },
+    {
+      "component": "Frontend delivery API types",
+      "disposition": "rewrite",
+      "sources": [
+        {
+          "repository": "community",
+          "path": "frontend/src/types/delivery-readiness.ts",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/types/delivery-readiness.ts"
+        },
+        {
+          "repository": "community",
+          "path": "frontend/src/types/delivery-evidence.ts",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/types/delivery-evidence.ts"
+        },
+        {
+          "repository": "community",
+          "path": "frontend/src/types/delivery-summary.ts",
+          "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/frontend/src/types/delivery-summary.ts"
+        }
+      ],
+      "observed_upstream": "Existing frontend types mirror the current richer delivery and evidence model.",
+      "lite_change": "Replace delivery DTOs with generated Lite input/output contracts and a single guide/progress view model. Avoid translating simple inputs back into the old proof model.",
+      "implementation_acceptance": [
+        "Frontend builds against the same contracts validated for all 19 tools.",
+        "Unknown, stale and inactive have explicit rendering and are never coerced to100%."
+      ],
+      "implementation_targets": [
+        "frontend/src/",
+        "src/core/contracts/"
+      ]
+    }
+  ],
+  "limits": [
+    "This map identifies source seams and required adaptations. It does not estimate unchanged lines, engineering duration or verified runtime compatibility.",
+    "Source files were inspected for architecture and concrete coupling; the full upstream test suite and a built Lite application were not executed.",
+    "The new source subset still needs implementation import/dependency checks and contract integration tests.",
+    "Removal of mandatory receipts means percentages represent recorded coverage, not independently attested code correctness.",
+    "No target local-model benchmark is claimed from source size or tool-count reduction alone."
+  ],
+  "plan_revision": "R3"
+}

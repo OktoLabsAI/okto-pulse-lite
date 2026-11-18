@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "resource_count": 8,
+  "tool_count": 19,
+  "contracts": "checked",
+  "manifest_schema": "checked",
+  "read_output_contract": "checked",
+  "checks": [
+    "bootstrap: hash, size, version, names and URI integrity",
+    "discovery: hash, size, version, names and URI integrity",
+    "specification: hash, size, version, names and URI integrity",
+    "execution: hash, size, version, names and URI integrity",
+    "progress: hash, size, version, names and URI integrity",
+    "project-resources: hash, size, version, names and URI integrity",
+    "knowledge: hash, size, version, names and URI integrity",
+    "recovery: hash, size, version, names and URI integrity",
+    "Exactly eight resources, nineteen tools, complete primary mapping, budgets and no mandatory loading cycle",
+    "Nineteen input contracts and lifecycle states agree with report states, scenario coverage, evaluate/revise, corrects, proposal disposition and optional project rules",
+    "Manifest validates against manifest.schema.json",
+    "Eight exact protocol payloads validate against ReadResult and fit 16KiB; bounded context/page/chunk contracts are present"
+  ],
+  "limits": [
+    "Static design checks only; no installed MCP host exercised.",
+    "Native resource and pulse_read body parity must be tested in the implementation.",
+    "No target local model, tokenizer, quantization or end-to-end latency benchmark has been run."
+  ]
+}

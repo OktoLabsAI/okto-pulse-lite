@@ -1,0 +1,75 @@
+{
+  "contract_version": "pulse-lite-guide/2.0",
+  "target": {
+    "project_id": "pr-1",
+    "target_type": "spec",
+    "target_id": "sp-1",
+    "spec_id": "sp-1",
+    "revision": 1,
+    "workflow_status": "in_progress",
+    "archived": false
+  },
+  "status": "unknown",
+  "implementation": {
+    "status": "unknown",
+    "total": 0,
+    "done": 0,
+    "percent": null
+  },
+  "validation": {
+    "status": "unknown",
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "stale": 0,
+    "percent": null
+  },
+  "pending_count": 2,
+  "pending": [
+    {
+      "id": "criterion_missing:sp-1",
+      "phase": "structure",
+      "code": "criterion_missing",
+      "subject_type": "spec",
+      "subject_id": "sp-1",
+      "summary": "Definir primeiro um requisito para então registrar seus critérios de aceite.",
+      "detail_ref": "pulse-lite://projects/pr-1/specs/sp-1"
+    },
+    {
+      "id": "validation_scope_missing:sp-1",
+      "phase": "structure",
+      "code": "validation_scope_missing",
+      "subject_type": "spec",
+      "subject_id": "sp-1",
+      "summary": "Definir cenários para estabelecer o escopo de validação.",
+      "detail_ref": "pulse-lite://projects/pr-1/specs/sp-1"
+    }
+  ],
+  "next_actions": [
+    {
+      "kind": "author",
+      "subject_type": "spec",
+      "subject_id": "sp-1",
+      "tool": "pulse_requirement_save",
+      "summary": "Definir primeiro um requisito para então registrar seus critérios de aceite.",
+      "context_ref": "pulse-lite://projects/pr-1/specs/sp-1",
+      "resource_uri": "pulse-lite://protocol/specification@2.0-plan"
+    },
+    {
+      "kind": "author",
+      "subject_type": "spec",
+      "subject_id": "sp-1",
+      "tool": "pulse_scenario_save",
+      "summary": "Definir cenários para estabelecer o escopo de validação.",
+      "context_ref": "pulse-lite://projects/pr-1/specs/sp-1",
+      "resource_uri": "pulse-lite://protocol/specification@2.0-plan"
+    }
+  ],
+  "page": {
+    "returned": 2,
+    "has_more": false,
+    "next_cursor": null
+  }
+}

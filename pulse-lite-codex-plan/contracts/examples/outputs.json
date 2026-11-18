@@ -1,0 +1,1613 @@
+{
+  "MutationResult": [
+    {
+      "status": "ok",
+      "data": {
+        "entity": {
+          "entity_type": "card",
+          "id": "card-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/cards/card-1",
+          "revision": 1,
+          "state": "not_started",
+          "archived": false,
+          "title": "Reject expired reset links"
+        },
+        "revision": 1,
+        "replayed": false,
+        "metrics": {
+          "implementation": {
+            "status": "known",
+            "total": 1,
+            "done": 1,
+            "percent": 100
+          },
+          "validation": {
+            "status": "known",
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "blocked": 0,
+            "not_run": 0,
+            "stale": 0,
+            "percent": 100
+          }
+        },
+        "next_target": {
+          "project_id": "project-1",
+          "target_type": "card",
+          "target_id": "card-1"
+        }
+      }
+    },
+    {
+      "status": "error",
+      "data": null,
+      "error": {
+        "code": "revision_conflict",
+        "message": "Read the current Card and retry the intended update.",
+        "retryable": true,
+        "field": "expected_revision",
+        "current_revision": 2
+      }
+    }
+  ],
+  "ProgressResult": [
+    {
+      "status": "ok",
+      "data": {
+        "report": {
+          "id": "progress_report-1",
+          "ref": "pulse-lite://projects/project-1/progress/progress_report-1",
+          "card_id": "card-1",
+          "recorded_at": "2026-11-18T12:00:00Z",
+          "source": "agent",
+          "implementation_updates": 1,
+          "validation_updates": 1,
+          "summary_excerpt": "Expiry behavior implemented and tested.",
+          "summary_has_more": false
+        },
+        "revision": 2,
+        "replayed": false,
+        "guide": {
+          "contract_version": "pulse-lite-guide/2.0",
+          "target": {
+            "project_id": "project-1",
+            "target_type": "card",
+            "target_id": "card-1",
+            "spec_id": "spec-1",
+            "revision": 2,
+            "workflow_status": "in_progress",
+            "archived": false
+          },
+          "status": "complete",
+          "implementation": {
+            "status": "known",
+            "total": 1,
+            "done": 1,
+            "percent": 100
+          },
+          "validation": {
+            "status": "known",
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "blocked": 0,
+            "not_run": 0,
+            "stale": 0,
+            "percent": 100
+          },
+          "pending_count": 0,
+          "pending": [],
+          "next_actions": [
+            {
+              "kind": "transition",
+              "subject_type": "card",
+              "subject_id": "card-1",
+              "tool": "pulse_transition",
+              "summary": "Registrar a conclusão com a ação complete; o trabalho definido já está coberto.",
+              "context_ref": "pulse-lite://projects/project-1/cards/card-1",
+              "resource_uri": "pulse-lite://protocol/progress@2.0-plan"
+            }
+          ],
+          "page": {
+            "returned": 0,
+            "has_more": false,
+            "next_cursor": null
+          }
+        }
+      }
+    },
+    {
+      "status": "error",
+      "data": null,
+      "error": {
+        "code": "revision_conflict",
+        "message": "Read the current Card and retry the intended update.",
+        "retryable": true,
+        "field": "expected_revision",
+        "current_revision": 2
+      }
+    }
+  ],
+  "ListResult": [
+    {
+      "status": "ok",
+      "data": {
+        "scope_ref": "pulse-lite://workspace",
+        "items": [
+          {
+            "entity_type": "project",
+            "id": "project-1",
+            "project_id": "project-1",
+            "ref": "pulse-lite://projects/project-1",
+            "revision": 1,
+            "state": "active",
+            "archived": false,
+            "title": "Example local project"
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "total": 1,
+          "has_more": false,
+          "next_cursor": null,
+          "total_is_exact": true
+        }
+      }
+    },
+    {
+      "status": "error",
+      "data": null,
+      "error": {
+        "code": "revision_conflict",
+        "message": "Read the current Card and retry the intended update.",
+        "retryable": true,
+        "field": "expected_revision",
+        "current_revision": 2
+      }
+    }
+  ],
+  "ReadResult": [
+    {
+      "status": "ok",
+      "data": {
+        "view": "protocol",
+        "ref": "pulse-lite://protocol/progress@2.0-plan",
+        "version": "2.0-plan",
+        "content_hash": "6c362ddc8e16786cb9a3c1c36891a567d86852837d994d2422676d6a59e2393e",
+        "content": "Read the guide, perform the work, then report the result."
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "summary",
+        "entity": {
+          "entity_type": "card",
+          "id": "card-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/cards/card-1",
+          "revision": 1,
+          "state": "not_started",
+          "archived": false,
+          "title": "Reject expired reset links"
+        },
+        "metrics": {
+          "implementation": {
+            "status": "known",
+            "total": 1,
+            "done": 1,
+            "percent": 100
+          },
+          "validation": {
+            "status": "known",
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "blocked": 0,
+            "not_run": 0,
+            "stale": 0,
+            "percent": 100
+          }
+        },
+        "related_refs": [
+          "pulse-lite://projects/project-1/specs/spec-1"
+        ],
+        "full_content": "read_content"
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "resource_content",
+        "resource": {
+          "entity_type": "resource",
+          "id": "resource-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/resources/resource-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "owner_ref": "pulse-lite://projects/project-1/specs/spec-1",
+          "kind": "knowledge",
+          "title": "Existing authentication behavior",
+          "source_refs": [
+            "repo:auth/reset.py"
+          ],
+          "format": "markdown",
+          "content_revision": 1
+        },
+        "chunk": {
+          "text": "Observed auth/reset.py and tests/test_reset.py. Expiry is currently unchecked.",
+          "unit": "unicode_codepoint",
+          "start": 0,
+          "end": 78,
+          "total": 78,
+          "has_more": false,
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content_chunk",
+        "ref": "pulse-lite://projects/project-1/specs/spec-1",
+        "document_kind": "entity",
+        "revision": 1,
+        "format": "json",
+        "document_hash": "842a678d64e92636232212a43b249199c8982b2a8abab0261e1ef8371d3eb81b",
+        "chunk": {
+          "text": "{\"archived\":false,\"created_at\":\"2026-11-18T12:00:00Z\",\"created_by\":\"agent-local\",\"delivery_context\":\"brownfield\",\"entity_type\":\"spec\",\"id\":\"spec-1\",\"out_of_scope\":[\"Account registration\"],\"project_id\":\"project-1\",\"purpose\":\"Recover access\",\"ref\":\"pulse-lite://projects/project-1/specs/spec-1\",\"revision\":1,\"scope\":\"Email reset flow\",\"source_id\":null,\"state\":\"draft\",\"title\":\"Reset credentials\",\"updated_at\":\"2026-11-18T12:00:00Z\"}",
+          "unit": "unicode_codepoint",
+          "start": 0,
+          "end": 430,
+          "total": 430,
+          "has_more": false,
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "context",
+        "target": {
+          "entity_type": "card",
+          "id": "card-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/cards/card-1",
+          "revision": 1,
+          "state": "not_started",
+          "archived": false,
+          "title": "Reject expired reset links"
+        },
+        "project": {
+          "entity_type": "project",
+          "id": "project-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "title": "Example local project"
+        },
+        "spec": {
+          "entity_type": "spec",
+          "id": "spec-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/specs/spec-1",
+          "revision": 1,
+          "state": "draft",
+          "archived": false,
+          "title": "Reset credentials"
+        },
+        "context_revision": 2,
+        "items": [
+          {
+            "entity_type": "requirement",
+            "id": "requirement-1",
+            "project_id": "project-1",
+            "ref": "pulse-lite://projects/project-1/requirements/requirement-1",
+            "revision": 1,
+            "state": "active",
+            "archived": false,
+            "title": "Reject reset links after expiry."
+          },
+          {
+            "entity_type": "criterion",
+            "id": "criterion-1",
+            "project_id": "project-1",
+            "ref": "pulse-lite://projects/project-1/criteria/criterion-1",
+            "revision": 1,
+            "state": "active",
+            "archived": false,
+            "title": "An expired link returns an expired-link response."
+          },
+          {
+            "entity_type": "scenario",
+            "id": "scenario-1",
+            "project_id": "project-1",
+            "ref": "pulse-lite://projects/project-1/scenarios/scenario-1",
+            "revision": 1,
+            "state": "active",
+            "archived": false,
+            "title": "Expired link"
+          },
+          {
+            "entity_type": "resource",
+            "id": "resource-1",
+            "project_id": "project-1",
+            "ref": "pulse-lite://projects/project-1/resources/resource-1",
+            "revision": 1,
+            "state": "active",
+            "archived": false,
+            "title": "Existing authentication behavior"
+          }
+        ],
+        "page": {
+          "returned": 4,
+          "total": 4,
+          "has_more": false,
+          "next_cursor": null,
+          "total_is_exact": true
+        },
+        "protocol_refs": [
+          "pulse-lite://protocol/execution@2.0-plan"
+        ],
+        "detail_policy": "read_all_obligations_before_execution"
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "history",
+        "subject_ref": "pulse-lite://projects/project-1/cards/card-1",
+        "entries": [
+          {
+            "id": "history-1",
+            "subject_ref": "pulse-lite://projects/project-1/cards/card-1",
+            "at": "2026-11-18T12:00:00Z",
+            "actor_id": "agent-local",
+            "action": "progress_reported",
+            "before_revision": 1,
+            "after_revision": 2,
+            "changed_fields": [
+              "criterion.implementation_status",
+              "scenario.validation_status"
+            ],
+            "note_excerpt": "Expiry behavior implemented and tested.",
+            "note_has_more": false,
+            "detail_ref": "pulse-lite://projects/project-1/cards/card-1/history/history-1"
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "total": 1,
+          "has_more": false,
+          "next_cursor": null,
+          "total_is_exact": true
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "history_event",
+        "event": {
+          "id": "history-1",
+          "subject_ref": "pulse-lite://projects/project-1/cards/card-1",
+          "at": "2026-11-18T12:00:00Z",
+          "actor_id": "agent-local",
+          "action": "progress_reported",
+          "before_revision": 1,
+          "after_revision": 2,
+          "changed_fields": [
+            "criterion.implementation_status",
+            "scenario.validation_status"
+          ],
+          "note": "Expiry behavior implemented and tested."
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "progress",
+        "subject_ref": "pulse-lite://projects/project-1/cards/card-1",
+        "reports": [
+          {
+            "id": "progress_report-1",
+            "ref": "pulse-lite://projects/project-1/progress/progress_report-1",
+            "card_id": "card-1",
+            "recorded_at": "2026-11-18T12:00:00Z",
+            "source": "agent",
+            "implementation_updates": 1,
+            "validation_updates": 1,
+            "summary_excerpt": "Expiry behavior implemented and tested.",
+            "summary_has_more": false
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "total": 1,
+          "has_more": false,
+          "next_cursor": null,
+          "total_is_exact": true
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "relations",
+        "subject_ref": "pulse-lite://projects/project-1/cards/card-1",
+        "relations": [
+          {
+            "entity_type": "relation",
+            "id": "relation-1",
+            "project_id": "project-1",
+            "ref": "pulse-lite://projects/project-1/relations/relation-1",
+            "revision": 1,
+            "state": "active",
+            "archived": false,
+            "created_at": "2026-11-18T12:00:00Z",
+            "updated_at": "2026-11-18T12:00:00Z",
+            "created_by": "agent-local",
+            "source_ref": "pulse-lite://projects/project-1/cards/card-1",
+            "target_ref": "pulse-lite://projects/project-1/criteria/criterion-1",
+            "relation": "implements"
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "total": 1,
+          "has_more": false,
+          "next_cursor": null,
+          "total_is_exact": true
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "project",
+          "id": "project-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "name": "Example local project",
+          "purpose": "Recover access",
+          "repository_paths": [],
+          "rules": [
+            {
+              "statement": "Do not log reset tokens.",
+              "level": "required"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "discovery",
+          "id": "discovery-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/discoveries/discovery-1",
+          "revision": 1,
+          "state": "draft",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "kind": "ideation",
+          "title": "Credential recovery",
+          "problem": "A user can lose access.",
+          "approach": null,
+          "scope": "Reset credentials",
+          "source_id": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "spec",
+          "id": "spec-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/specs/spec-1",
+          "revision": 1,
+          "state": "draft",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "title": "Reset credentials",
+          "purpose": "Recover access",
+          "scope": "Email reset flow",
+          "out_of_scope": [
+            "Account registration"
+          ],
+          "delivery_context": "brownfield",
+          "source_id": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "requirement",
+          "id": "requirement-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/requirements/requirement-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "spec_id": "spec-1",
+          "kind": "functional",
+          "statement": "Reject reset links after expiry."
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "criterion",
+          "id": "criterion-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/criteria/criterion-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "requirement_id": "requirement-1",
+          "statement": "An expired link returns an expired-link response.",
+          "spec_id": "spec-1",
+          "card_id": "card-1",
+          "implementation_status": "not_started",
+          "last_report_ref": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "scenario",
+          "id": "scenario-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/scenarios/scenario-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "spec_id": "spec-1",
+          "title": "Expired link",
+          "criterion_ids": [
+            "criterion-1"
+          ],
+          "given": "A link beyond expiry",
+          "when": "It is submitted",
+          "then": "The request is rejected",
+          "method": "automated",
+          "validation_status": "not_run",
+          "last_report_ref": null,
+          "last_reported_status": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "card",
+          "id": "card-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/cards/card-1",
+          "revision": 1,
+          "state": "not_started",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "spec_id": "spec-1",
+          "title": "Reject expired reset links",
+          "objective": "Implement the expiry response",
+          "kind": "task",
+          "defect": null,
+          "blocked_reason": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "resource",
+          "id": "resource-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/resources/resource-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "owner_ref": "pulse-lite://projects/project-1/specs/spec-1",
+          "kind": "knowledge",
+          "title": "Existing authentication behavior",
+          "content": "Observed auth/reset.py and tests/test_reset.py. Expiry is currently unchecked.",
+          "source_refs": [
+            "repo:auth/reset.py"
+          ],
+          "format": "markdown",
+          "content_revision": 1
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "relation",
+          "id": "relation-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/relations/relation-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "source_ref": "pulse-lite://projects/project-1/cards/card-1",
+          "target_ref": "pulse-lite://projects/project-1/criteria/criterion-1",
+          "relation": "implements"
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "message",
+          "id": "message-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/messages/message-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "subject_ref": "pulse-lite://projects/project-1/specs/spec-1",
+          "kind": "question",
+          "text": "Should old reset links stop working?",
+          "reply_to": null,
+          "answered": false
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "decision",
+          "id": "decision-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/decisions/decision-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "spec_id": "spec-1",
+          "title": "Use expiring reset tokens",
+          "choice": "Short-lived random tokens",
+          "rationale": "Bound the exposure window",
+          "context": "Existing account store",
+          "alternatives": [
+            "Reusable reset link"
+          ],
+          "requirement_ids": [
+            "requirement-1"
+          ]
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "knowledge_proposal",
+          "id": "knowledge_proposal-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/proposals/knowledge_proposal-1",
+          "revision": 1,
+          "state": "open",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "kind": "impacts",
+          "source_ref": "pulse-lite://projects/project-1/decisions/decision-1",
+          "target_ref": "pulse-lite://projects/project-1/requirements/requirement-1",
+          "rationale": "Token choice constrains expiry behavior",
+          "supporting_refs": [],
+          "disposition_note": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "progress_report",
+          "id": "progress_report-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/progress/progress_report-1",
+          "revision": 1,
+          "state": "recorded",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "card_id": "card-1",
+          "card_revision_before": 1,
+          "card_revision_after": 2,
+          "implementation": [
+            {
+              "criterion_id": "criterion-1",
+              "status": "done"
+            }
+          ],
+          "validation": [
+            {
+              "scenario_id": "scenario-1",
+              "status": "passed",
+              "command": "pytest tests/test_reset.py"
+            }
+          ],
+          "summary": "Expiry behavior implemented and tested.",
+          "files_changed": [
+            "auth/reset.py",
+            "tests/test_reset.py"
+          ],
+          "source": "agent"
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "discovery",
+          "id": "discovery-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/discoveries/discovery-1",
+          "revision": 1,
+          "state": "evaluate",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "kind": "ideation",
+          "title": "Credential recovery",
+          "problem": "A user can lose access.",
+          "approach": null,
+          "scope": "Reset credentials",
+          "source_id": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "spec",
+          "id": "spec-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/specs/spec-1",
+          "revision": 1,
+          "state": "evaluate",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "title": "Reset credentials",
+          "purpose": "Recover access",
+          "scope": "Email reset flow",
+          "out_of_scope": [
+            "Account registration"
+          ],
+          "delivery_context": "brownfield",
+          "source_id": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "card",
+          "id": "card-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/cards/card-1",
+          "revision": 1,
+          "state": "blocked",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "spec_id": "spec-1",
+          "title": "Reject expired reset links",
+          "objective": "Implement the expiry response",
+          "kind": "task",
+          "defect": null,
+          "blocked_reason": "Local dependency unavailable."
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "card",
+          "id": "card-bug-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/cards/card-bug-1",
+          "revision": 1,
+          "state": "not_started",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "spec_id": "spec-1",
+          "title": "Reject expired reset links",
+          "objective": "Implement the expiry response",
+          "kind": "bug",
+          "defect": {
+            "expected": "Expired links remain rejected",
+            "observed": "A regression accepts expired links",
+            "reproduce": "Submit the previously failing regression case"
+          },
+          "blocked_reason": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "criterion",
+          "id": "criterion-bug-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/criteria/criterion-bug-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "requirement_id": "requirement-1",
+          "statement": "The regression is fixed and expired links are rejected again.",
+          "spec_id": "spec-1",
+          "card_id": "card-bug-1",
+          "implementation_status": "not_started",
+          "last_report_ref": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "relation",
+          "id": "relation-corrects-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/relations/relation-corrects-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "source_ref": "pulse-lite://projects/project-1/cards/card-bug-1",
+          "target_ref": "pulse-lite://projects/project-1/criteria/criterion-1",
+          "relation": "corrects"
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "message",
+          "id": "message-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/messages/message-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "subject_ref": "pulse-lite://projects/project-1/specs/spec-1",
+          "kind": "question",
+          "text": "Should old reset links stop working?",
+          "reply_to": null,
+          "answered": true
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "message",
+          "id": "message-answer-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/messages/message-answer-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "subject_ref": "pulse-lite://projects/project-1/specs/spec-1",
+          "kind": "answer",
+          "text": "Yes. I checked the stated requirement and existing behavior.",
+          "reply_to": "message-1",
+          "answered": false
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "view": "content",
+        "entity": {
+          "entity_type": "scenario",
+          "id": "scenario-1",
+          "project_id": "project-1",
+          "ref": "pulse-lite://projects/project-1/scenarios/scenario-1",
+          "revision": 1,
+          "state": "active",
+          "archived": false,
+          "created_at": "2026-11-18T12:00:00Z",
+          "updated_at": "2026-11-18T12:00:00Z",
+          "created_by": "agent-local",
+          "spec_id": "spec-1",
+          "title": "Expired link",
+          "criterion_ids": [
+            "criterion-1",
+            "criterion-bug-1"
+          ],
+          "given": "A link beyond expiry",
+          "when": "It is submitted",
+          "then": "The request is rejected",
+          "method": "automated",
+          "validation_status": "not_run",
+          "last_report_ref": null,
+          "last_reported_status": null
+        }
+      }
+    },
+    {
+      "status": "error",
+      "data": null,
+      "error": {
+        "code": "revision_conflict",
+        "message": "Read the current Card and retry the intended update.",
+        "retryable": true,
+        "field": "expected_revision",
+        "current_revision": 2
+      }
+    }
+  ],
+  "GuideResult": [
+    {
+      "status": "ok",
+      "data": {
+        "contract_version": "pulse-lite-guide/2.0",
+        "target": {
+          "project_id": "project-1",
+          "target_type": "card",
+          "target_id": "card-1",
+          "spec_id": "spec-1",
+          "revision": 2,
+          "workflow_status": "in_progress",
+          "archived": false
+        },
+        "status": "complete",
+        "implementation": {
+          "status": "known",
+          "total": 1,
+          "done": 1,
+          "percent": 100
+        },
+        "validation": {
+          "status": "known",
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "blocked": 0,
+          "not_run": 0,
+          "stale": 0,
+          "percent": 100
+        },
+        "pending_count": 0,
+        "pending": [],
+        "next_actions": [
+          {
+            "kind": "transition",
+            "subject_type": "card",
+            "subject_id": "card-1",
+            "tool": "pulse_transition",
+            "summary": "Registrar a conclusão com a ação complete; o trabalho definido já está coberto.",
+            "context_ref": "pulse-lite://projects/project-1/cards/card-1",
+            "resource_uri": "pulse-lite://protocol/progress@2.0-plan"
+          }
+        ],
+        "page": {
+          "returned": 0,
+          "has_more": false,
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "contract_version": "pulse-lite-guide/2.0",
+        "target": {
+          "project_id": "project-1",
+          "target_type": "card",
+          "target_id": "card-1",
+          "spec_id": "spec-1",
+          "revision": 2,
+          "workflow_status": "in_progress",
+          "archived": false
+        },
+        "status": "unknown",
+        "implementation": {
+          "status": "unknown",
+          "total": null,
+          "done": null,
+          "percent": null
+        },
+        "validation": {
+          "status": "unknown",
+          "total": null,
+          "passed": null,
+          "failed": null,
+          "blocked": null,
+          "not_run": null,
+          "stale": null,
+          "percent": null
+        },
+        "pending_count": null,
+        "pending": [
+          {
+            "id": "scope_unknown:card-1",
+            "phase": "structure",
+            "code": "scope_unknown",
+            "subject_type": "card",
+            "subject_id": "card-1",
+            "summary": "Não foi possível obter todo o escopo atual.",
+            "detail_ref": "pulse-lite://projects/project-1/cards/card-1"
+          }
+        ],
+        "next_actions": [],
+        "page": {
+          "returned": 1,
+          "has_more": false,
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "contract_version": "pulse-lite-guide/2.0",
+        "target": {
+          "project_id": "project-1",
+          "target_type": "card",
+          "target_id": "card-1",
+          "spec_id": "spec-1",
+          "revision": 2,
+          "workflow_status": "in_progress",
+          "archived": true
+        },
+        "status": "inactive",
+        "implementation": {
+          "status": "known",
+          "total": 1,
+          "done": 1,
+          "percent": 100
+        },
+        "validation": {
+          "status": "known",
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "blocked": 0,
+          "not_run": 0,
+          "stale": 0,
+          "percent": 100
+        },
+        "pending_count": 0,
+        "pending": [],
+        "next_actions": [],
+        "page": {
+          "returned": 0,
+          "has_more": false,
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "contract_version": "pulse-lite-guide/2.0",
+        "target": {
+          "project_id": "project-1",
+          "target_type": "card",
+          "target_id": "card-1",
+          "spec_id": "spec-1",
+          "revision": 2,
+          "workflow_status": "in_progress",
+          "archived": false
+        },
+        "status": "pending",
+        "implementation": {
+          "status": "known",
+          "total": 1,
+          "done": 0,
+          "percent": 0
+        },
+        "validation": {
+          "status": "known",
+          "total": 1,
+          "passed": 0,
+          "failed": 0,
+          "blocked": 0,
+          "not_run": 1,
+          "stale": 0,
+          "percent": 0
+        },
+        "pending_count": 2,
+        "pending": [
+          {
+            "id": "implementation_not_started:criterion-1",
+            "phase": "implementation",
+            "code": "implementation_not_started",
+            "subject_type": "criterion",
+            "subject_id": "criterion-1",
+            "summary": "Implementar o comportamento deste critério.",
+            "detail_ref": "pulse-lite://projects/project-1/criteria/criterion-1"
+          }
+        ],
+        "next_actions": [
+          {
+            "kind": "implement",
+            "subject_type": "criterion",
+            "subject_id": "criterion-1",
+            "tool": null,
+            "summary": "Implementar o comportamento deste critério.",
+            "context_ref": "pulse-lite://projects/project-1/criteria/criterion-1",
+            "resource_uri": "pulse-lite://protocol/execution@2.0-plan"
+          },
+          {
+            "kind": "validate",
+            "subject_type": "scenario",
+            "subject_id": "scenario-1",
+            "tool": null,
+            "summary": "Executar a validação deste cenário e registrar seu resultado.",
+            "context_ref": "pulse-lite://projects/project-1/scenarios/scenario-1",
+            "resource_uri": "pulse-lite://protocol/progress@2.0-plan"
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "has_more": true,
+          "next_cursor": "fixture-cursor:2:1:1"
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "contract_version": "pulse-lite-guide/2.0",
+        "target": {
+          "project_id": "project-1",
+          "target_type": "card",
+          "target_id": "card-1",
+          "spec_id": "spec-1",
+          "revision": 2,
+          "workflow_status": "done",
+          "archived": false
+        },
+        "status": "pending",
+        "implementation": {
+          "status": "known",
+          "total": 1,
+          "done": 1,
+          "percent": 100
+        },
+        "validation": {
+          "status": "known",
+          "total": 1,
+          "passed": 0,
+          "failed": 1,
+          "blocked": 0,
+          "not_run": 0,
+          "stale": 0,
+          "percent": 0
+        },
+        "pending_count": 1,
+        "pending": [
+          {
+            "id": "validation_failed:scenario-1",
+            "phase": "validation",
+            "code": "validation_failed",
+            "subject_type": "scenario",
+            "subject_id": "scenario-1",
+            "summary": "Corrigir o comportamento ou o cenário e executar a validação novamente.",
+            "detail_ref": "pulse-lite://projects/project-1/scenarios/scenario-1",
+            "correction_ref": "pulse-lite://projects/project-1/cards/card-bug-1"
+          }
+        ],
+        "next_actions": [
+          {
+            "kind": "inspect",
+            "subject_type": "card",
+            "subject_id": "card-bug-1",
+            "tool": "pulse_next",
+            "summary": "Continuar a correção no Bug explicitamente associado a esta pendência.",
+            "context_ref": "pulse-lite://projects/project-1/cards/card-bug-1",
+            "resource_uri": "pulse-lite://protocol/execution@2.0-plan"
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "has_more": false,
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "contract_version": "pulse-lite-guide/2.0",
+        "target": {
+          "project_id": "project-1",
+          "target_type": "card",
+          "target_id": "card-bug-1",
+          "spec_id": "spec-1",
+          "revision": 1,
+          "workflow_status": "in_progress",
+          "archived": false
+        },
+        "status": "pending",
+        "implementation": {
+          "status": "known",
+          "total": 1,
+          "done": 0,
+          "percent": 0
+        },
+        "validation": {
+          "status": "known",
+          "total": 1,
+          "passed": 0,
+          "failed": 1,
+          "blocked": 0,
+          "not_run": 0,
+          "stale": 0,
+          "percent": 0
+        },
+        "pending_count": 2,
+        "pending": [
+          {
+            "id": "implementation_not_started:criterion-bug-1",
+            "phase": "implementation",
+            "code": "implementation_not_started",
+            "subject_type": "criterion",
+            "subject_id": "criterion-bug-1",
+            "summary": "Implementar o comportamento deste critério.",
+            "detail_ref": "pulse-lite://projects/project-1/criteria/criterion-bug-1"
+          },
+          {
+            "id": "validation_failed:scenario-1",
+            "phase": "validation",
+            "code": "validation_failed",
+            "subject_type": "scenario",
+            "subject_id": "scenario-1",
+            "summary": "Corrigir o comportamento ou o cenário e executar a validação novamente.",
+            "detail_ref": "pulse-lite://projects/project-1/scenarios/scenario-1"
+          }
+        ],
+        "next_actions": [
+          {
+            "kind": "implement",
+            "subject_type": "criterion",
+            "subject_id": "criterion-bug-1",
+            "tool": null,
+            "summary": "Implementar o comportamento deste critério.",
+            "context_ref": "pulse-lite://projects/project-1/criteria/criterion-bug-1",
+            "resource_uri": "pulse-lite://protocol/execution@2.0-plan"
+          },
+          {
+            "kind": "validate",
+            "subject_type": "scenario",
+            "subject_id": "scenario-1",
+            "tool": null,
+            "summary": "Corrigir o comportamento ou o cenário e executar a validação novamente.",
+            "context_ref": "pulse-lite://projects/project-1/scenarios/scenario-1",
+            "resource_uri": "pulse-lite://protocol/progress@2.0-plan"
+          }
+        ],
+        "page": {
+          "returned": 2,
+          "has_more": false,
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "contract_version": "pulse-lite-guide/2.0",
+        "target": {
+          "project_id": "project-1",
+          "target_type": "spec",
+          "target_id": "spec-1",
+          "spec_id": "spec-1",
+          "revision": 2,
+          "workflow_status": "in_progress",
+          "archived": false
+        },
+        "status": "pending",
+        "implementation": {
+          "status": "known",
+          "total": 2,
+          "done": 1,
+          "percent": 50
+        },
+        "validation": {
+          "status": "known",
+          "total": 1,
+          "passed": 0,
+          "failed": 1,
+          "blocked": 0,
+          "not_run": 0,
+          "stale": 0,
+          "percent": 0
+        },
+        "pending_count": 3,
+        "pending": [
+          {
+            "id": "card_completion_pending:card-bug-1",
+            "phase": "dependency",
+            "code": "card_completion_pending",
+            "subject_type": "card",
+            "subject_id": "card-bug-1",
+            "summary": "Finalizar este Card quando suas pendências estiverem resolvidas.",
+            "detail_ref": "pulse-lite://projects/project-1/cards/card-bug-1"
+          },
+          {
+            "id": "implementation_not_started:criterion-bug-1",
+            "phase": "implementation",
+            "code": "implementation_not_started",
+            "subject_type": "criterion",
+            "subject_id": "criterion-bug-1",
+            "summary": "Implementar o comportamento deste critério.",
+            "detail_ref": "pulse-lite://projects/project-1/criteria/criterion-bug-1"
+          },
+          {
+            "id": "validation_failed:scenario-1",
+            "phase": "validation",
+            "code": "validation_failed",
+            "subject_type": "scenario",
+            "subject_id": "scenario-1",
+            "summary": "Corrigir o comportamento ou o cenário e executar a validação novamente.",
+            "detail_ref": "pulse-lite://projects/project-1/scenarios/scenario-1",
+            "correction_ref": "pulse-lite://projects/project-1/cards/card-bug-1"
+          }
+        ],
+        "next_actions": [
+          {
+            "kind": "inspect",
+            "subject_type": "card",
+            "subject_id": "card-bug-1",
+            "tool": "pulse_next",
+            "summary": "Finalizar este Card quando suas pendências estiverem resolvidas.",
+            "context_ref": "pulse-lite://projects/project-1/cards/card-bug-1",
+            "resource_uri": "pulse-lite://protocol/progress@2.0-plan"
+          },
+          {
+            "kind": "implement",
+            "subject_type": "criterion",
+            "subject_id": "criterion-bug-1",
+            "tool": null,
+            "summary": "Implementar o comportamento deste critério.",
+            "context_ref": "pulse-lite://projects/project-1/criteria/criterion-bug-1",
+            "resource_uri": "pulse-lite://protocol/execution@2.0-plan"
+          }
+        ],
+        "page": {
+          "returned": 3,
+          "has_more": false,
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "data": {
+        "contract_version": "pulse-lite-guide/2.0",
+        "target": {
+          "project_id": "project-1",
+          "target_type": "spec",
+          "target_id": "spec-1",
+          "spec_id": "spec-1",
+          "revision": 2,
+          "workflow_status": "evaluate",
+          "archived": false
+        },
+        "status": "pending",
+        "implementation": {
+          "status": "known",
+          "total": 1,
+          "done": 1,
+          "percent": 100
+        },
+        "validation": {
+          "status": "known",
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "blocked": 0,
+          "not_run": 0,
+          "stale": 0,
+          "percent": 100
+        },
+        "pending_count": 1,
+        "pending": [
+          {
+            "id": "card_completion_pending:card-1",
+            "phase": "dependency",
+            "code": "card_completion_pending",
+            "subject_type": "card",
+            "subject_id": "card-1",
+            "summary": "Finalizar este Card quando suas pendências estiverem resolvidas.",
+            "detail_ref": "pulse-lite://projects/project-1/cards/card-1"
+          }
+        ],
+        "next_actions": [
+          {
+            "kind": "transition",
+            "subject_type": "spec",
+            "subject_id": "spec-1",
+            "tool": "pulse_transition",
+            "summary": "Usar start para iniciar a execução da Spec avaliada.",
+            "context_ref": "pulse-lite://projects/project-1/specs/spec-1",
+            "resource_uri": "pulse-lite://protocol/specification@2.0-plan"
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "has_more": false,
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "status": "error",
+      "data": null,
+      "error": {
+        "code": "revision_conflict",
+        "message": "Read the current Card and retry the intended update.",
+        "retryable": true,
+        "field": "expected_revision",
+        "current_revision": 2
+      }
+    }
+  ],
+  "KnowledgeResult": [
+    {
+      "status": "ok",
+      "data": {
+        "project_id": "project-1",
+        "query": "reset token expiry",
+        "layer": "both",
+        "projection": {
+          "status": "current",
+          "revision": 2,
+          "source_revision": 2
+        },
+        "hits": [
+          {
+            "source": {
+              "entity_type": "decision",
+              "id": "decision-1",
+              "project_id": "project-1",
+              "ref": "pulse-lite://projects/project-1/decisions/decision-1",
+              "revision": 1,
+              "state": "active",
+              "archived": false,
+              "title": "Use expiring reset tokens"
+            },
+            "layer": "working",
+            "excerpt": "Short-lived random tokens bound the exposure window.",
+            "score": 1.0,
+            "related_refs": [
+              "pulse-lite://projects/project-1/requirements/requirement-1"
+            ]
+          }
+        ],
+        "page": {
+          "returned": 1,
+          "total": 1,
+          "has_more": false,
+          "next_cursor": null,
+          "total_is_exact": true
+        }
+      }
+    },
+    {
+      "status": "error",
+      "data": null,
+      "error": {
+        "code": "revision_conflict",
+        "message": "Read the current Card and retry the intended update.",
+        "retryable": true,
+        "field": "expected_revision",
+        "current_revision": 2
+      }
+    }
+  ]
+}

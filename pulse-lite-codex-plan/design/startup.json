@@ -1,0 +1,433 @@
+{
+  "version": "2.0-plan",
+  "status": "implementation_contract_not_runtime_execution",
+  "mcp_resource": false,
+  "user_decision": "serve checks initialization, initializes when necessary and starts; init remains optional; custom home supported; MCP/harness configuration remains manual.",
+  "commands": {
+    "serve": {
+      "behavior": "Acquire the resolved-home process lock, call ensure_initialized, start one local server, retain lock until shutdown.",
+      "automatic_initialization": true,
+      "requires_prior_init": false,
+      "optional_port_flag": "--port",
+      "default_port": 8110
+    },
+    "init": {
+      "behavior": "Acquire the same lock, call the same ensure_initialized function, report the resulting home and exit without a listener.",
+      "optional": true,
+      "repeated_success_is_no_op": true
+    }
+  },
+  "home_selection": {
+    "precedence": [
+      "explicit --home or --data-dir",
+      "nonempty PULSE_LITE_HOME",
+      "~/.pulse-lite"
+    ],
+    "aliases": [
+      "--home",
+      "--data-dir"
+    ],
+    "supported_positions": [
+      "before_subcommand",
+      "after_subcommand"
+    ],
+    "multiple_explicit_values": "Resolve every explicit value first. Accept only if all canonical paths are equal; otherwise usage error before persistent changes.",
+    "explicit_over_environment": true,
+    "empty_explicit_value": "usage_error",
+    "empty_environment_value": "treated_as_unset",
+    "normalization": [
+      "expand user home marker ~",
+      "resolve relative paths from invocation cwd",
+      "canonical absolute path including existing symlink components"
+    ],
+    "does_not_expand": [
+      "shell substitutions",
+      "environment variable text inside a path"
+    ],
+    "ignored_for_home": [
+      "DATA_DIR",
+      "OKTO_PULSE_*",
+      "dotenv .env",
+      "config.json"
+    ],
+    "invalid_explicit_path": "fail_without_falling_back",
+    "report": [
+      "resolved_home",
+      "selection_source"
+    ]
+  },
+  "layout": {
+    "configuration": "config.json",
+    "database": "data/pulse-lite.sqlite3",
+    "process_lock": "run/instance.lock",
+    "migration_backups": "backups/",
+    "configuration_schema": "design/cli-config.schema.json",
+    "database_identity": "Product pulse-lite plus supported schema version stored in SQLite metadata; filename alone is not identity.",
+    "independent_of_legacy": true,
+    "private_connection_metadata": "Identity and token of the local connection are stored in private installation metadata inside data/pulse-lite.sqlite3, outside domain DTOs and model tool inputs/normal outputs."
+  },
+  "configuration": {
+    "default": {
+      "product": "pulse-lite",
+      "format_version": 1,
+      "server": {
+        "host": "127.0.0.1",
+        "port": 8110
+      }
+    },
+    "existing_valid": "preserve_existing_bytes_and_values",
+    "invalid_or_future": "fail_with_path_without_replacing_with_defaults",
+    "port_precedence": [
+      "--port for this serve invocation",
+      "config.json server.port",
+      "8110 during initial config creation"
+    ],
+    "port_flag_persists": false,
+    "client_configuration_written": false,
+    "agent_profiles_seeded": false,
+    "identity": "Transport connection identity and token are persisted in private SQLite installation metadata; one default local connection is sufficient, with no author/reviewer/executor roles or agent profiles."
+  },
+  "ensure_initialized": [
+    "Resolve and validate selectors before creating files.",
+    "Create only needed own directories under the selected home; acquire its process lock.",
+    "Inspect existing config and DB identity. Reject recognizable legacy home or unknown DB without mutation of those files.",
+    "Create only missing valid components; close/checkpoint any temporary SQLite database into a self-contained file before atomic no-replace publication. Never publish only its main file while required data remains in WAL.",
+    "For a recognized older Lite DB with supported migration path, create a distinct SQLite backup and run the versioned migration transaction.",
+    "Refuse future/unknown schema, corruption, missing migration path, failed backup or migration failure. Do not start listener.",
+    "Check resulting initialized state. init exits; serve binds and announces readiness only after successful bind."
+  ],
+  "idempotency": {
+    "seed": "Technical schema/metadata only; no Projects, Specs, Cards, Questions or agent profiles.",
+    "existing_current_installation": "No recreation, reseed, config replacement or redundant migration backup.",
+    "valid_database_missing_config": "Create missing default config only, under lock.",
+    "valid_config_missing_database": "Create missing Lite DB only, if no legacy/unknown conflict exists.",
+    "orphan_temp": "Unpublished own temporary files are not an installation; never erase unknown files to repair startup.",
+    "connection_identity_and_token": {
+      "storage": "private_installation_metadata_in_sqlite",
+      "created": "once, atomically with installation metadata when creating a new database",
+      "default": "one local connection identity, without roles",
+      "repeated_init_or_serve": "reuse existing identity and token",
+      "missing_config_only": "recreate config without changing identity or rotating token",
+      "exposed_as_domain_dto_or_tool_input": false,
+      "included_in_normal_tool_responses": false
+    }
+  },
+  "migration": {
+    "legacy_pulse_database": "never_open_for_writing_or_convert_automatically",
+    "recognized_legacy_path_example": "data/pulse.db",
+    "supported_lite_forward_path": "automatic_with_distinct_backup_and_transaction",
+    "future_or_unknown_version": "fail_without_downgrade_or_recreation",
+    "backup": "Use SQLite backup facilities including committed WAL state; never overwrite an earlier backup.",
+    "failure": "Rollback, preserve backup, do not listen, return a nonzero exit status."
+  },
+  "concurrency_and_failure": {
+    "scope": "one operating-system process lock per canonical home",
+    "lock_file_existence": "not evidence that a process is alive; use OS lock ownership, PID only for diagnostics",
+    "wait": "bounded; never wait indefinitely",
+    "second_serve": "error without killing or replacing the live process",
+    "init_while_serving": "error without modifying live data",
+    "concurrent_init": "serialize; second may see the first completed state and return an idempotent success",
+    "permissions": "Use private permissions for newly created files/directories where supported. Do not change existing parent permissions, elevate or fall back to another home.",
+    "interrupt": "Rollback incomplete transaction, close connections and release OS lock; leave valid committed components reusable.",
+    "port_busy": "fail explicitly; keep initialized files and do not choose a different port automatically",
+    "client_configs": "never edited as part of recovery"
+  },
+  "configuration_fixtures": [
+    {
+      "id": "default",
+      "valid": true,
+      "value": {
+        "product": "pulse-lite",
+        "format_version": 1,
+        "server": {
+          "host": "127.0.0.1",
+          "port": 8110
+        }
+      }
+    },
+    {
+      "id": "custom_port_ipv6",
+      "valid": true,
+      "value": {
+        "product": "pulse-lite",
+        "format_version": 1,
+        "server": {
+          "host": "::1",
+          "port": 9222
+        }
+      }
+    },
+    {
+      "id": "wrong_product",
+      "valid": false,
+      "value": {
+        "product": "okto-pulse",
+        "format_version": 1,
+        "server": {
+          "host": "127.0.0.1",
+          "port": 8110
+        }
+      }
+    },
+    {
+      "id": "future_format",
+      "valid": false,
+      "value": {
+        "product": "pulse-lite",
+        "format_version": 2,
+        "server": {
+          "host": "127.0.0.1",
+          "port": 8110
+        }
+      }
+    },
+    {
+      "id": "port_zero",
+      "valid": false,
+      "value": {
+        "product": "pulse-lite",
+        "format_version": 1,
+        "server": {
+          "host": "127.0.0.1",
+          "port": 0
+        }
+      }
+    },
+    {
+      "id": "remote_binding",
+      "valid": false,
+      "value": {
+        "product": "pulse-lite",
+        "format_version": 1,
+        "server": {
+          "host": "0.0.0.0",
+          "port": 8110
+        }
+      }
+    },
+    {
+      "id": "client_config_injected",
+      "valid": false,
+      "value": {
+        "product": "pulse-lite",
+        "format_version": 1,
+        "server": {
+          "host": "127.0.0.1",
+          "port": 8110
+        },
+        "mcpServers": {}
+      }
+    },
+    {
+      "id": "role_profile_injected",
+      "valid": false,
+      "value": {
+        "product": "pulse-lite",
+        "format_version": 1,
+        "server": {
+          "host": "127.0.0.1",
+          "port": 8110
+        },
+        "profiles": [
+          "reviewer"
+        ]
+      }
+    },
+    {
+      "id": "home_redirect_injected",
+      "valid": false,
+      "value": {
+        "product": "pulse-lite",
+        "format_version": 1,
+        "server": {
+          "host": "127.0.0.1",
+          "port": 8110
+        },
+        "home": "/another/home"
+      }
+    }
+  ],
+  "runtime_acceptance_cases": [
+    {
+      "id": "S01_serve_empty_home",
+      "setup": "No Lite files at selected new home.",
+      "action": "pulse-lite serve --home <temp>",
+      "expected": "Creates valid own config/DB and binds; no preceding init and no client config writes.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S02_optional_init",
+      "setup": "Empty home.",
+      "action": "pulse-lite init --home <temp>, then pulse-lite serve --home <temp>",
+      "expected": "init prepares only; serve reuses the same installation without duplicates.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S03_repeated_init",
+      "setup": "Current valid initialized home, no running process.",
+      "action": "Run init twice.",
+      "expected": "Success; config bytes, existing business data, local connection identity and token unchanged.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S04_home_precedence",
+      "setup": "PULSE_LITE_HOME=B, explicit --home=A.",
+      "action": "serve with flag.",
+      "expected": "Uses A; does not read or mutate B.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S05_alias_conflict",
+      "setup": "Different explicit canonical paths A and B.",
+      "action": "pulse-lite --home A serve --data-dir B",
+      "expected": "Usage error before persistent changes.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S06_equivalent_aliases",
+      "setup": "Explicit selectors resolve to the same canonical directory.",
+      "action": "Use both before/after command.",
+      "expected": "One home/lock; no last-option-wins ambiguity.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S07_relative_path",
+      "setup": "Known invocation cwd; PULSE_LITE_HOME unset.",
+      "action": "init --home ./pulse-data",
+      "expected": "Resolves against cwd and reports absolute home; never changes OS HOME.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S08_ignore_legacy_env",
+      "setup": "Only DATA_DIR and upstream .env point to an old Pulse installation.",
+      "action": "pulse-lite serve with no selector",
+      "expected": "Uses ~/.pulse-lite; old paths remain unchanged.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S09_legacy_conflict",
+      "setup": "Selected home contains old data/pulse.db or destination is a non-Lite SQLite DB.",
+      "action": "serve or init",
+      "expected": "Nonzero failure; no conversion, replacement or write to the old DB.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S10_permission_failure",
+      "setup": "Selected home or needed parent is not writable.",
+      "action": "serve",
+      "expected": "Actionable failure naming path; no elevation, chmod widening or fallback home.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S11_concurrent_serve",
+      "setup": "First serve holds home lock.",
+      "action": "Start second serve on same resolved home.",
+      "expected": "Second fails within bounded time; first remains healthy.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S12_concurrent_init",
+      "setup": "Two init processes target empty same home.",
+      "action": "Run concurrently.",
+      "expected": "One initialization; other waits boundedly or reports busy, never duplicate data or file replacement.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S13_known_migration",
+      "setup": "Recognized Lite database with supported older schema.",
+      "action": "serve",
+      "expected": "Creates distinct consistent backup, migrates transactionally, preserves data, then binds.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S14_future_schema",
+      "setup": "Recognized Lite database newer than application.",
+      "action": "serve",
+      "expected": "Failure before writing/migrating; no downgrade or empty DB recreation.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S15_failed_migration",
+      "setup": "Inject error after a supported migration begins.",
+      "action": "serve",
+      "expected": "Rollback, preserved backup, no listener; retry starts from a valid recorded version.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S16_interrupted_initialization",
+      "setup": "Inject interruption before publication, then between DB and config publication.",
+      "action": "Restart serve on same home.",
+      "expected": "No partial public file accepted; valid published components preserved and missing components initialized. If only config is missing, reuse the identity/token already stored in the valid SQLite database.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S17_port_busy",
+      "setup": "Port8110 occupied by another process; home valid or freshly initialized.",
+      "action": "serve",
+      "expected": "Explicit bind failure, no silent port change, lock released, valid files retained.",
+      "requires_runtime_test": true
+    },
+    {
+      "id": "S18_invalid_config",
+      "setup": "Existing malformed or future config.json.",
+      "action": "serve",
+      "expected": "Fail with file path; do not overwrite existing config with defaults.",
+      "requires_runtime_test": true
+    }
+  ],
+  "upstream_audit": {
+    "repository": "https://github.com/OktoLabsAI/okto-pulse",
+    "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "method": "read_only_source_inspection",
+    "cli_executed": false,
+    "sources": [
+      {
+        "path": "src/okto_pulse/community/cli.py",
+        "line_start": 619,
+        "line_end": 816,
+        "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/cli.py#L619-L816",
+        "observation": "Separate init initializes data/schema/seed and graph composition, then instructs serve."
+      },
+      {
+        "path": "src/okto_pulse/community/cli.py",
+        "line_start": 939,
+        "line_end": 966,
+        "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/cli.py#L939-L966",
+        "observation": "serve runs data-home readiness preflight before starting."
+      },
+      {
+        "path": "src/okto_pulse/community/cli.py",
+        "line_start": 1312,
+        "line_end": 1354,
+        "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/cli.py#L1312-L1354",
+        "observation": "init/serve parser options have no --home or --data-dir selector."
+      },
+      {
+        "path": "src/okto_pulse/community/config.py",
+        "line_start": 142,
+        "line_end": 185,
+        "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/config.py#L142-L185",
+        "observation": "Settings constructor explicit value, DATA_DIR environment, dotenv, then ~/.okto-pulse default."
+      },
+      {
+        "path": "src/okto_pulse/community/config.py",
+        "line_start": 249,
+        "line_end": 259,
+        "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/config.py#L249-L259",
+        "observation": "Home expansion/resolution and default data/pulse.db database path."
+      },
+      {
+        "path": "src/okto_pulse/community/data_home.py",
+        "line_start": 15,
+        "line_end": 23,
+        "url": "https://github.com/OktoLabsAI/okto-pulse/blob/d2bfa4d235dfc4e522fcb94588fe9640c2795cad/src/okto_pulse/community/data_home.py#L15-L23",
+        "observation": "Preflight refuses uninitialized implicit default home; condition does not reject every explicit home."
+      }
+    ]
+  },
+  "validation_limits": [
+    "Configuration schema/fixtures are static plan checks.",
+    "OS locking, crash recovery, SQLite migrations, permissions and actual startup still require implementation runtime tests.",
+    "This package did not start, initialize or change either upstream application."
+  ]
+}

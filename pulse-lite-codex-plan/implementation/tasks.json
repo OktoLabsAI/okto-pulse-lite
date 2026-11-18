@@ -1,0 +1,761 @@
+{
+  "version": "2.0-plan",
+  "status": "Implementation backlog, not completed product work",
+  "ordering": "Dependencies are normative; independent tasks may run concurrently after their contracts stabilize. Phase P7 finalizes startup whose resolver/bootstrap begins in P0/P1.",
+  "tasks": [
+    {
+      "id": "T01",
+      "phase": "P0",
+      "title": "Criar monorepo e projeto Lite único",
+      "depends_on": [],
+      "implementation": [
+        "Fixar commits de origem e preservar licenças.",
+        "Criar um único pyproject.toml e distribuição okto-pulse-lite, com módulos internos src/core e src/pulse_lite, sem projeto/lib Core separado."
+      ],
+      "artifacts": [
+        "pyproject.toml",
+        "docs/upstream-provenance.json",
+        "src/core/__init__.py",
+        "src/pulse_lite/__init__.py"
+      ],
+      "acceptance_ids": [
+        "FORK-01",
+        "MONOREPO-01",
+        "MONOREPO-02"
+      ],
+      "done_when": "Um único projeto inclui core e aplicação, com imports internos e sem modificar upstream ou dados existentes."
+    },
+    {
+      "id": "T02",
+      "phase": "P0",
+      "title": "Compor servidor mínimo sem gates legados",
+      "depends_on": [
+        "T01"
+      ],
+      "implementation": [
+        "Definir application services independentes de transporte.",
+        "Eliminar imports do MCP completo, RBAC, receipts e cloud identity.",
+        "Manter core independente de pulse_lite e fazer transportes/composição consumirem os serviços internos, sem servidor ou distribuição separados."
+      ],
+      "artifacts": [
+        "src/pulse_lite/composition.py"
+      ],
+      "acceptance_ids": [
+        "FORK-02",
+        "MONOREPO-03"
+      ],
+      "done_when": "Árvore de imports e registro explicitamente limitados ao Lite."
+    },
+    {
+      "id": "T03",
+      "phase": "P0",
+      "title": "Fixar contratos e resolução de home",
+      "depends_on": [
+        "T01"
+      ],
+      "implementation": [
+        "Portar os contratos deste handoff para src/core/contracts/schemas como fonte canônica de runtime; gerar derivados, sem manter cópias manuais divergentes.",
+        "Implementar parser e resolve_home comum conforme design/startup."
+      ],
+      "artifacts": [
+        "src/core/contracts/",
+        "src/core/contracts/schemas/",
+        "src/pulse_lite/config.py"
+      ],
+      "acceptance_ids": [],
+      "done_when": "CLI expõe seletores consistentes sem herdar configuração upstream."
+    },
+    {
+      "id": "T04",
+      "phase": "P1",
+      "title": "Implementar entidades e migrations SQLite",
+      "depends_on": [
+        "T02",
+        "T03"
+      ],
+      "implementation": [
+        "Mapear as 13 entidades e relacionamentos.",
+        "Criar índices, FKs, schema_migrations e transações."
+      ],
+      "artifacts": [
+        "src/core/domain/",
+        "src/core/storage/",
+        "src/core/storage/migrations/"
+      ],
+      "acceptance_ids": [
+        "SCHEMA-01",
+        "SCHEMA-02"
+      ],
+      "done_when": "Banco novo persiste e relê DTOs válidos, inclusive defaults e revisão."
+    },
+    {
+      "id": "T05",
+      "phase": "P1",
+      "title": "Construir saves e leitura de domínio",
+      "depends_on": [
+        "T04"
+      ],
+      "implementation": [
+        "Implementar criação/patch de conteúdo com validação antes da escrita.",
+        "Distinguir omissão, null e listas vazias; validar escopo."
+      ],
+      "artifacts": [
+        "src/core/application/authoring.py"
+      ],
+      "acceptance_ids": [
+        "SCOPE-02"
+      ],
+      "done_when": "Entidades salvas e lidas usam a mesma camada e não criam referências soltas."
+    },
+    {
+      "id": "T06",
+      "phase": "P1",
+      "title": "Implementar relações, perguntas e autoria",
+      "depends_on": [
+        "T05"
+      ],
+      "implementation": [
+        "Aplicar implements único, corrects Bug→Criterion, depends_on e uses_resource.",
+        "Validar reply_to no mesmo assunto/projeto, permitindo mesmo autor."
+      ],
+      "artifacts": [
+        "src/core/application/relations.py",
+        "src/core/application/messages.py"
+      ],
+      "acceptance_ids": [
+        "SCOPE-01",
+        "CORRECTION-01",
+        "CORRECTION-02",
+        "AUTHOR-02"
+      ],
+      "done_when": "Relações e respostas corretas persistem; violações reais são atômicas."
+    },
+    {
+      "id": "T07",
+      "phase": "P1",
+      "title": "Revisões, replay, histórico e bootstrap inicial",
+      "depends_on": [
+        "T04",
+        "T05"
+      ],
+      "implementation": [
+        "Incrementar revisões afetadas em uma transação e registrar histórico.",
+        "Implementar request replay e ensure_initialized compartilhado; endurecer startup em P7."
+      ],
+      "artifacts": [
+        "src/core/storage/revisions.py",
+        "src/core/storage/replay.py",
+        "src/pulse_lite/startup.py"
+      ],
+      "acceptance_ids": [],
+      "done_when": "Mudanças sobrevivem a restart, chamadas repetidas não duplicam e home nova serve para testes de processo."
+    },
+    {
+      "id": "T08",
+      "phase": "P2",
+      "title": "Portar cálculo de implementação e validação",
+      "depends_on": [
+        "T05",
+        "T06"
+      ],
+      "implementation": [
+        "Portar fórmulas e unknown/inactive da referência para consultas de snapshot.",
+        "Contar IDs únicos na Spec, incluindo sem dono."
+      ],
+      "artifacts": [
+        "src/core/application/progress.py"
+      ],
+      "acceptance_ids": [
+        "METRIC-01",
+        "METRIC-02",
+        "METRIC-03",
+        "METRIC-04",
+        "METRIC-05",
+        "METRIC-06",
+        "METRIC-07"
+      ],
+      "done_when": "Métricas reais coincidem com fixtures, sem usar coluna ou percentuais informados."
+    },
+    {
+      "id": "T09",
+      "phase": "P2",
+      "title": "Implementar report atômico e invalidação",
+      "depends_on": [
+        "T07",
+        "T08"
+      ],
+      "implementation": [
+        "Validar todo o patch e scope antes de escrever.",
+        "Aplicar implementação antes de resultados no mesmo commit.",
+        "Atualizar dependentes sem invalidar no-op ou notas."
+      ],
+      "artifacts": [
+        "src/core/application/reports.py"
+      ],
+      "acceptance_ids": [
+        "REPORT-01",
+        "REPORT-02",
+        "REPORT-03",
+        "REPORT-04",
+        "REPORT-05",
+        "REPORT-06"
+      ],
+      "done_when": "Falha parcial faz rollback; cenário compartilhado usa revisão coerente."
+    },
+    {
+      "id": "T10",
+      "phase": "P2",
+      "title": "Construir guia paginado e retorno integrado",
+      "depends_on": [
+        "T08",
+        "T09"
+      ],
+      "implementation": [
+        "Calcular missing work global e devolver página limitada.",
+        "Gerar próximas ações legais; incluir guia no resultado do report."
+      ],
+      "artifacts": [
+        "src/core/application/guide.py"
+      ],
+      "acceptance_ids": [
+        "GUIDE-01",
+        "GUIDE-02",
+        "GUIDE-04"
+      ],
+      "done_when": "Guia explica os IDs exatos e não exige next redundante após report."
+    },
+    {
+      "id": "T11",
+      "phase": "P2",
+      "title": "Orientar correções por corrects",
+      "depends_on": [
+        "T06",
+        "T09",
+        "T10"
+      ],
+      "implementation": [
+        "Implementar correction_ref e seleção determinística de Bugs ativos.",
+        "Ampliar report ao escopo corretivo explícito, sem mudar owner.",
+        "Manter percentuais próprios e pendências originais assumidas."
+      ],
+      "artifacts": [
+        "src/core/application/corrections.py"
+      ],
+      "acceptance_ids": [
+        "CORRECTION-03",
+        "CORRECTION-04",
+        "CORRECTION-05",
+        "CORRECTION-06",
+        "CORRECTION-10"
+      ],
+      "done_when": "Pendência histórica aponta Bug capaz de resolvê-la e não duplica totais."
+    },
+    {
+      "id": "T12",
+      "phase": "P2",
+      "title": "Recalcular adições de escopo",
+      "depends_on": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "implementation": [
+        "Criar critérios not_started e cenários not_run.",
+        "Recalcular somente conjuntos afetados sem inventar falha ao abrir Bug."
+      ],
+      "artifacts": [
+        "tests/integration/test_scope_growth.py"
+      ],
+      "acceptance_ids": [
+        "GROWTH-02",
+        "GROWTH-03",
+        "GROWTH-05"
+      ],
+      "done_when": "Denominadores crescem e os resultados anteriores continuam íntegros."
+    },
+    {
+      "id": "T13",
+      "phase": "P3",
+      "title": "Implementar evaluate e revise",
+      "depends_on": [
+        "T05",
+        "T07",
+        "T10"
+      ],
+      "implementation": [
+        "Aplicar matriz Discovery/Spec com revisão/histórico comum.",
+        "Restringir edição material em evaluate, permitir notas/apresentação."
+      ],
+      "artifacts": [
+        "src/core/domain/lifecycle.py"
+      ],
+      "acceptance_ids": [
+        "LIFECYCLE-06",
+        "LIFECYCLE-07",
+        "LIFECYCLE-08",
+        "LIFECYCLE-09",
+        "LIFECYCLE-10",
+        "LIFECYCLE-11"
+      ],
+      "done_when": "Mesmo agente usa evaluate, revise e start sem artefato de aprovação."
+    },
+    {
+      "id": "T14",
+      "phase": "P3",
+      "title": "Concluir, bloquear e retomar sem cerimônia",
+      "depends_on": [
+        "T13",
+        "T11"
+      ],
+      "implementation": [
+        "Complete usa pendências e etapa aplicável.",
+        "Permitir blocked→done, report em Card not_started e validação pura no done.",
+        "Exigir Spec in_progress para patches de execução."
+      ],
+      "artifacts": [
+        "tests/integration/test_lifecycle.py"
+      ],
+      "acceptance_ids": [
+        "LIFECYCLE-01",
+        "LIFECYCLE-02",
+        "LIFECYCLE-03",
+        "LIFECYCLE-04",
+        "LIFECYCLE-12",
+        "LIFECYCLE-13",
+        "LIFECYCLE-14",
+        "VALIDATION-01",
+        "VALIDATION-02"
+      ],
+      "done_when": "Estados e métricas permanecem independentes e coerentes."
+    },
+    {
+      "id": "T15",
+      "phase": "P3",
+      "title": "Cancelar, arquivar, retirar e restaurar",
+      "depends_on": [
+        "T13",
+        "T06"
+      ],
+      "implementation": [
+        "Preservar owner, histórico e obrigações da Spec.",
+        "Recusar cascata implícita e restauração com referência inválida."
+      ],
+      "artifacts": [
+        "src/core/application/retirement.py"
+      ],
+      "acceptance_ids": [
+        "SCOPE-03",
+        "SCOPE-04",
+        "SCOPE-05",
+        "LIFECYCLE-05"
+      ],
+      "done_when": "Inatividade não é confundida com entrega ou remoção de escopo."
+    },
+    {
+      "id": "T16",
+      "phase": "P3",
+      "title": "Integrar evolução e correção durante execução",
+      "depends_on": [
+        "T11",
+        "T12",
+        "T14",
+        "T15"
+      ],
+      "implementation": [
+        "Manter Spec in_progress ao criar trabalho.",
+        "Resolver corrects antes de complete e expor origem se rota for desativada.",
+        "Permitir Bug sem origem e perguntas respondidas pelo próprio agente."
+      ],
+      "artifacts": [
+        "tests/integration/test_corrections.py"
+      ],
+      "acceptance_ids": [
+        "GROWTH-01",
+        "GROWTH-04",
+        "GROWTH-06",
+        "CORRECTION-07",
+        "CORRECTION-08",
+        "CORRECTION-09",
+        "AUTHOR-01",
+        "GUIDE-05"
+      ],
+      "done_when": "Fluxo de Bug histórico e teste novo termina sem reabertura dupla nem aprovação."
+    },
+    {
+      "id": "T17",
+      "phase": "P4",
+      "title": "Registrar exatamente 19 ferramentas MCP",
+      "depends_on": [
+        "T13",
+        "T14",
+        "T16"
+      ],
+      "implementation": [
+        "Mapear entradas e saídas pelo registry.",
+        "Servir /mcp e identidade local sem roles."
+      ],
+      "artifacts": [
+        "src/pulse_lite/transport/mcp.py"
+      ],
+      "acceptance_ids": [
+        "SURFACE-01",
+        "SCHEMA-03",
+        "AUTHOR-03"
+      ],
+      "done_when": "Cliente real lista somente os 19 nomes e executa operações tipadas."
+    },
+    {
+      "id": "T18",
+      "phase": "P4",
+      "title": "Servir oito resources e fallback equivalente",
+      "depends_on": [
+        "T17"
+      ],
+      "implementation": [
+        "Distribuir documentos versionados e manifesto.",
+        "Implementar resources/read e pulse_read protocol com o mesmo corpo."
+      ],
+      "artifacts": [
+        "src/pulse_lite/resources/"
+      ],
+      "acceptance_ids": [
+        "SURFACE-02"
+      ],
+      "done_when": "Hash e conteúdo coincidem nos dois caminhos, com leitura por atividade."
+    },
+    {
+      "id": "T19",
+      "phase": "P4",
+      "title": "Limitar contexto, paginação e conteúdo",
+      "depends_on": [
+        "T10",
+        "T17",
+        "T18"
+      ],
+      "implementation": [
+        "Aplicar bytes após serialização e cursors por revisão.",
+        "Implementar context determinístico, content_chunk e resource_content sem truncar."
+      ],
+      "artifacts": [
+        "src/pulse_lite/transport/serialization.py",
+        "tests/transport/test_read_pages.py"
+      ],
+      "acceptance_ids": [
+        "GUIDE-03",
+        "CONTEXT-01",
+        "CONTEXT-02"
+      ],
+      "done_when": "Contexto obrigatório é enumerável e respostas cabem no orçamento."
+    },
+    {
+      "id": "T20",
+      "phase": "P4",
+      "title": "Verificar compatibilidade de schema do harness",
+      "depends_on": [
+        "T17",
+        "T19"
+      ],
+      "implementation": [
+        "Validar outputs no servidor sem anunciá-los por padrão.",
+        "Testar if/then, nullable e arrays; projeção compatível só se necessário."
+      ],
+      "artifacts": [
+        "tests/transport/test_mcp_contracts.py",
+        "docs/harness-compatibility.md"
+      ],
+      "acceptance_ids": [
+        "CONTEXT-03",
+        "SCHEMA-04"
+      ],
+      "done_when": "Prompt real e suporte do cliente ficam documentados sem payload JSON livre."
+    },
+    {
+      "id": "T21",
+      "phase": "P5",
+      "title": "Construir navegação, autoria e estados",
+      "depends_on": [
+        "T17",
+        "T20"
+      ],
+      "implementation": [
+        "Adaptar UI de projeto, Discovery, Spec e Cards.",
+        "Exibir evaluate/revise/start e remoções de escopo usando serviços comuns."
+      ],
+      "artifacts": [
+        "frontend/src/features/projects/",
+        "frontend/src/features/specs/"
+      ],
+      "acceptance_ids": [
+        "UI-02"
+      ],
+      "done_when": "UI representa a progressão Lite sem campos de governança herdados."
+    },
+    {
+      "id": "T22",
+      "phase": "P5",
+      "title": "Exibir percentuais, guia e registro simples",
+      "depends_on": [
+        "T21",
+        "T10",
+        "T11"
+      ],
+      "implementation": [
+        "Mostrar numerador/denominador, unknown, stale e correction_ref.",
+        "Registrar patches e reutilizar guia da resposta."
+      ],
+      "artifacts": [
+        "frontend/src/features/progress/"
+      ],
+      "acceptance_ids": [
+        "UI-01",
+        "UI-03"
+      ],
+      "done_when": "Alterações UI/MCP compartilham estado e semântica, inclusive escopo adicionado."
+    },
+    {
+      "id": "T23",
+      "phase": "P5",
+      "title": "Renderizar recursos locais e integrar a UI",
+      "depends_on": [
+        "T21",
+        "T18"
+      ],
+      "implementation": [
+        "Empacotar assets locais; restringir HTML/Mermaid.",
+        "Exercitar fluxo completo offline após instalação."
+      ],
+      "artifacts": [
+        "frontend/src/features/resources/",
+        "tests/e2e/"
+      ],
+      "acceptance_ids": [
+        "RESOURCE-02"
+      ],
+      "done_when": "Telas obrigatórias funcionam sem CDN, scripts de conteúdo ou prompts de aprovação."
+    },
+    {
+      "id": "T24",
+      "phase": "P6",
+      "title": "Versionar conteúdo e associações fixas",
+      "depends_on": [
+        "T06",
+        "T18"
+      ],
+      "implementation": [
+        "Persistir revisões imutáveis e referências revision-pinned.",
+        "Preservar revisão antiga mesmo com recurso atualizado/retirado."
+      ],
+      "artifacts": [
+        "src/core/application/resources.py"
+      ],
+      "acceptance_ids": [
+        "RESOURCE-01"
+      ],
+      "done_when": "Contexto usa a revisão explicitamente associada, sem troca silenciosa."
+    },
+    {
+      "id": "T25",
+      "phase": "P6",
+      "title": "Construir Working e Canonical determinísticos",
+      "depends_on": [
+        "T13",
+        "T24"
+      ],
+      "implementation": [
+        "Projetar Working no banco local.",
+        "Criar snapshot Canonical na conclusão sem apagar o anterior ao reabrir."
+      ],
+      "artifacts": [
+        "src/core/application/knowledge_projection.py"
+      ],
+      "acceptance_ids": [
+        "KNOWLEDGE-01"
+      ],
+      "done_when": "Fontes e revisões de cada camada são identificáveis."
+    },
+    {
+      "id": "T26",
+      "phase": "P6",
+      "title": "Buscar e registrar relações semânticas",
+      "depends_on": [
+        "T25",
+        "T17"
+      ],
+      "implementation": [
+        "Indexar FTS5 com isolamento por projeto.",
+        "Aplicar/dismiss propostas sem aprovação humana nem efeito em progresso."
+      ],
+      "artifacts": [
+        "src/core/application/knowledge.py",
+        "src/core/storage/search.py"
+      ],
+      "acceptance_ids": [
+        "KNOWLEDGE-02",
+        "KNOWLEDGE-03"
+      ],
+      "done_when": "Busca local tem fontes limitadas e não governa pendências ou execução."
+    },
+    {
+      "id": "T27",
+      "phase": "P7",
+      "title": "Fechar serve com inicialização idempotente",
+      "depends_on": [
+        "T03",
+        "T07",
+        "T23",
+        "T26"
+      ],
+      "implementation": [
+        "Compartilhar ensure_initialized entre init e serve.",
+        "Respeitar precedência home/env/default e manter token/config existentes."
+      ],
+      "artifacts": [
+        "src/pulse_lite/cli.py",
+        "src/pulse_lite/startup.py"
+      ],
+      "acceptance_ids": [
+        "STARTUP-01",
+        "STARTUP-02",
+        "STARTUP-03",
+        "STARTUP-04",
+        "PACKAGING-01"
+      ],
+      "done_when": "Uma chamada inicia home nova ou existente com dados corretos."
+    },
+    {
+      "id": "T28",
+      "phase": "P7",
+      "title": "Testar bootstrap interrompido e falhas reais",
+      "depends_on": [
+        "T27"
+      ],
+      "implementation": [
+        "Usar lock e staging descritos no design.",
+        "Injetar crash, disco/permissão/porta/version mismatch em processos reais."
+      ],
+      "artifacts": [
+        "tests/packaging/test_startup_recovery.py"
+      ],
+      "acceptance_ids": [
+        "STARTUP-05",
+        "STARTUP-06",
+        "STARTUP-07",
+        "STARTUP-08"
+      ],
+      "done_when": "Falhas não destroem dados nem inventam um startup bem-sucedido."
+    },
+    {
+      "id": "T29",
+      "phase": "P7",
+      "title": "Adicionar administração, backup e recovery",
+      "depends_on": [
+        "T27",
+        "T07"
+      ],
+      "implementation": [
+        "Status/backup/export não criam home ausente.",
+        "Verificar replay persistente, backup consistente e restart."
+      ],
+      "artifacts": [
+        "src/pulse_lite/cli_admin.py",
+        "tests/integration/test_restart.py"
+      ],
+      "acceptance_ids": [
+        "STARTUP-09",
+        "PACKAGING-02",
+        "REPORT-07"
+      ],
+      "done_when": "Dados e histórico sobrevivem, repetição é segura e backup não usa ferramenta MCP."
+    },
+    {
+      "id": "T30",
+      "phase": "P7",
+      "title": "Empacotar e documentar conexão MCP",
+      "depends_on": [
+        "T28",
+        "T29",
+        "T23"
+      ],
+      "implementation": [
+        "Distribuir frontend/resources e travar dependências verificadas.",
+        "Mostrar configuração MCP; não editar harness ou instalação upstream.",
+        "Exercitar matriz OS suportada e registrar limitações reais.",
+        "Empacotar core, pulse_lite, schemas, migrations, resources e assets em uma única distribuição.",
+        "Instalar o wheel fora do checkout em ambiente limpo; verificar origem comum dos imports core/pulse_lite, sem instalação separada ou PYTHONPATH."
+      ],
+      "artifacts": [
+        "docs/local-installation.md",
+        "tests/packaging/",
+        "src/pulse_lite/web/",
+        "tests/packaging/test_single_distribution.py"
+      ],
+      "acceptance_ids": [
+        "STARTUP-10",
+        "MONOREPO-04",
+        "MONOREPO-05"
+      ],
+      "done_when": "Artefato único instalado fora do checkout inicia offline com core e UI incorporados, sem segundo projeto ou runtime, e mantém a configuração do harness explícita."
+    },
+    {
+      "id": "T31",
+      "phase": "P8",
+      "title": "Preparar tarefas e rastreio do benchmark",
+      "depends_on": [
+        "T30",
+        "T20"
+      ],
+      "implementation": [
+        "Fixar cenários e repositórios iniciais comparáveis.",
+        "Registrar modelo/quantização/engine/hardware/tokenizer reais e cache."
+      ],
+      "artifacts": [
+        "evaluation/runs/",
+        "evaluation/run-manifest.json"
+      ],
+      "acceptance_ids": [],
+      "done_when": "Protocolo reproduzível distingue medidas de arquivo de observações de inferência."
+    },
+    {
+      "id": "T32",
+      "phase": "P8",
+      "title": "Comparar direto, Pulse e Lite em execução",
+      "depends_on": [
+        "T31"
+      ],
+      "implementation": [
+        "Executar pelo menos três repetições por caso/condição.",
+        "Medir resultado, falsas conclusões, intervenções, calls, tokens e tempo.",
+        "Incluir evaluate, correção histórica e novo Scenario; manter filtro opcional separado."
+      ],
+      "artifacts": [
+        "evaluation/results.jsonl",
+        "evaluation/report.md"
+      ],
+      "acceptance_ids": [
+        "MODEL-01",
+        "MODEL-02",
+        "MODEL-03"
+      ],
+      "done_when": "Relatório traz runs observados, falhas, dispersão e ambiente; sem resultado inventado se falta modelo/hardware."
+    },
+    {
+      "id": "T33",
+      "phase": "P8",
+      "title": "Fechar aceite e entregar produto implementado",
+      "depends_on": [
+        "T32"
+      ],
+      "implementation": [
+        "Mapear todos os IDs de aceite aos testes reais e resultados.",
+        "Corrigir regressões concretas, sem repor gates excluídos.",
+        "Entregar instruções, comandos de teste, mudanças e limites comprovados."
+      ],
+      "artifacts": [
+        "docs/implementation-results.md",
+        "tests/acceptance-results.json"
+      ],
+      "acceptance_ids": [],
+      "done_when": "Todos os requisitos necessários estão implementados e testados, ou limitações ambientais ficam explícitas sem alegação de sucesso."
+    }
+  ]
+}
