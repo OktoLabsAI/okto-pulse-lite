@@ -91,6 +91,7 @@ from core.domain.validation_cycle import (
     RequirementLintPreflight,
     ValidationSubmissionFence,
 )
+from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
 from core.domain.human_validation_cycle import is_current_edition
 from core.domain.quality_canonicalization import (
     SEMANTIC_FIELD_MANIFEST_V1,
@@ -881,7 +882,7 @@ class CommunitySqlAlchemyQualityAssessmentPreflightReader:
             if not (authority.domain_write and authority.quality_assess):
                 raise AssessmentReadAccessDenied()
             subject_status = _enum_value(spec.status)
-            if subject_status != "approved":
+            if subject_status not in SPEC_VALIDATION_SOURCE_STATES:
                 from core.ports.quality_assessment import (
                     RequirementLintSubjectNotApproved,
                 )

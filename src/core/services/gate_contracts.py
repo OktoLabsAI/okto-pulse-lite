@@ -128,13 +128,12 @@ class GateContractError(ValueError):
 def spec_validation_gate_error(
     *, spec_id: str, current_status: str, target_status: str = "validated",
 ) -> GateContractError:
-    """move_spec approved->validated direct is blocked when the Spec Validation
-    Gate is on; the only path to validated is the semantic gate tool."""
-    review_start = current_status == "review" and target_status == "in_progress"
+    """Project the configured Spec Validation Gate and its submission path."""
+    review = current_status == "review"
     message = (
-        "Spec Validation Gate is enabled on this board. Admit the Spec for "
-        "validation, submit its evidence, then start execution."
-        if review_start
+        "Spec Validation Gate is enabled on this board. Submit the configured "
+        "validation directly from Review, then start execution."
+        if review
         else (
             "Spec Validation Gate is enabled on this board. Direct "
             "approved→validated is blocked — submit a spec validation "
@@ -158,10 +157,6 @@ def spec_validation_gate_error(
             "promotes the spec to validated. Direct move_spec to validated is blocked."
         ),
         next_action={
-            "tool": "okto_pulse_move_spec",
-            "params": {"spec_id": spec_id, "status": "approved"},
-            "hint": "Admit the Spec for the configured semantic validation.",
-        } if review_start else {
             "tool": "okto_pulse_submit_spec_validation",
             "params": {"spec_id": spec_id},
             "hint": "Run the semantic validation gate instead of moving directly.",
@@ -686,7 +681,7 @@ def spec_gate_readiness(
             }
         )
     spec_validation_applicable = (
-        spec_status == "approved" and bool(require_spec_validation)
+        spec_status in {"review", "approved"} and bool(require_spec_validation)
     )
     if spec_validation_applicable:
         details = spec_validation_gate_error(
@@ -707,7 +702,7 @@ def spec_gate_readiness(
 
     checklist_stale_reasons = tuple(checklist_stale_reasons)
     checklist_gate_applicable = (
-        spec_status == "approved"
+        spec_status in {"review", "approved"}
         and checklist_mode == "blocking"
         and checklist_allowed is False
     )

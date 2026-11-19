@@ -49,6 +49,7 @@ from core.domain.quality_assessment import (
     AssessmentSubjectRef,
     AssessmentSubjectType,
 )
+from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
 from core.domain.checklist import (
     ChecklistPhase,
     ChecklistTargetType,
@@ -275,7 +276,7 @@ class CommunitySqlAlchemyQualityAssessmentLifecycle:
         # is reused by every read/write for that edition.
         if (
             subject.subject_type is AssessmentSubjectType.SPEC
-            and transition.after.status in {"review", "approved"}
+            and transition.after.status in SPEC_VALIDATION_SOURCE_STATES
         ):
             from pulse_lite.adapters.sqlalchemy_checklist import (
                 CommunitySqlAlchemyChecklist,
@@ -292,7 +293,7 @@ class CommunitySqlAlchemyQualityAssessmentLifecycle:
             )
         if (
             subject.subject_type is AssessmentSubjectType.SPEC
-            and transition.after.status == "approved"
+            and transition.after.status in SPEC_VALIDATION_SOURCE_STATES
         ):
             from pulse_lite.adapters.sqlalchemy_quality_assessment import (
                 freeze_requirement_lint_validation_snapshot,
@@ -308,12 +309,12 @@ class CommunitySqlAlchemyQualityAssessmentLifecycle:
                 spec=spec_row,
             )
 
-        validation_status = {
-            AssessmentSubjectType.IDEATION: "evaluating",
-            AssessmentSubjectType.REFINEMENT: "approved",
-            AssessmentSubjectType.SPEC: "approved",
+        validation_statuses = {
+            AssessmentSubjectType.IDEATION: {"evaluating"},
+            AssessmentSubjectType.REFINEMENT: {"approved"},
+            AssessmentSubjectType.SPEC: SPEC_VALIDATION_SOURCE_STATES,
         }[subject.subject_type]
-        if transition.after.status == validation_status:
+        if transition.after.status in validation_statuses:
             from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
                 CommunitySqlAlchemySemanticGuidelineAssessment,
             )

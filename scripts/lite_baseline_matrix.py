@@ -25,12 +25,16 @@ ADDENDUM_GATE_AUTHORITIES = {
     "human_control_required": "A1-06/A1-07",
 }
 GATE_POLICY_VERIFICATION = "inventory/r5-gate-policy-verification.json"
+SPEC_VALIDATION_TEST_EVIDENCE = (
+    "tests/test_lite_completion.py; tests/test_spec_planning_lint_parity.py; "
+    "tests/test_spec_planning_policy_parity.py"
+)
 GATE_TEST_EVIDENCE = {
     "board_setting:delivery_evidence_gate": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
     "board_setting:require_task_validation": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
-    "board_setting:require_spec_validation": GATE_POLICY_VERIFICATION,
+    "board_setting:require_spec_validation": f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}",
     "board_setting:require_test_task_for_bug": GATE_POLICY_VERIFICATION,
-    "gate_contract:spec_validation": GATE_POLICY_VERIFICATION,
+    "gate_contract:spec_validation": f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}",
     "gate_contract:test_card_completion": GATE_POLICY_VERIFICATION,
     "gate_contract:resource_gate": f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}",
 }
@@ -40,6 +44,8 @@ UI_DELTA_SYMBOLS = {
     },
     "frontend/src/components/analytics/BoardDashboard.tsx": {"<module>", "BoardDashboard"},
     "frontend/src/components/specs/SpecCoveragePanel.tsx": {"<module>", "SpecCoveragePanel"},
+    "frontend/src/components/specs/SpecValidationPanel.tsx": {"<module>", "SpecValidationPanel"},
+    "frontend/src/types/index.ts": {"<module>", "SpecValidationConclusionResponse", "RequirementLintPreflight"},
     "frontend/src/services/api.ts": {"<module>", "createDashboardApi"},
     "frontend/src/components/board/DesignSystemPanel.tsx": {
         "<module>", "DesignSystemPanel",
@@ -81,6 +87,10 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_permission_namespace_introductions.py": {"test_new_namespace_manifests_are_ordered_and_registered"},
+    "tests/test_code_traceability_settings_permissions.py": {"test_code_traceability_permission_generation_is_fail_closed"},
+    "tests/test_spec_planning_lint_parity.py": {"test_native_lint_readiness_and_public_promotions"},
+    "tests/test_spec_validation_lifecycle_gate.py": {"test_review_status_rejects_submit"},
     "tests/test_af04_core_test_suite_import_gate.py": {
         "test_af04_checked_out_core_and_community_modules_win_over_site_packages",
         "test_af04_boundary_gate_import_smoke_does_not_load_community_package",
@@ -190,7 +200,7 @@ MCP_GROUPS = {
     ),
     "pulse_transition": (
         "move_card", "move_ideation", "move_refinement", "move_spec", "move_story",
-        "evaluate_ideation", "submit_spec_evaluation",
+        "evaluate_ideation", "submit_spec_evaluation", "submit_spec_validation",
     ),
     "pulse_retire": ("archive_story", "restore_story", "archive_tree", "restore_tree"),
     "pulse_knowledge_search": ("kg_query_natural", "kg_query_global", "kg_get_similar_nodes"),
@@ -272,7 +282,40 @@ SCOPED_DELIVERY_PROGRESS_DELTA = (
     "Show current criterion and scenario progress next to the native delivery proof.",
 )
 
+SPEC_VALIDATION_DELTA = (
+    "M03/M04/M08/R01/A1-06",
+    "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
+)
+
 FILE_DELTAS = {
+    **{
+        ("core", f"src/okto_pulse/core/{path}"): SPEC_VALIDATION_DELTA
+        for path in (
+            "application/use_cases/submit_spec_validation.py",
+            "domain/spec_planning_readiness.py",
+            "domain/spec_validation.py",
+            "domain/validation_cycle.py",
+            "mcp/resources/reference/tool-docs/quality.md",
+            "services/quality_assessment.py",
+        )
+    },
+    **{
+        ("community", path): SPEC_VALIDATION_DELTA
+        for path in (
+            "src/okto_pulse/community/api/specs.py",
+            "frontend/src/components/specs/SpecValidationPanel.tsx",
+            "frontend/src/components/specs/specValidationAvailability.ts",
+            "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+            "frontend/src/types/index.ts",
+        )
+    },
+    **{
+        (edition, path): SPEC_VALIDATION_DELTA
+        for edition in ("core", "community")
+        for path in ("tests/test_spec_planning_lint_parity.py", "tests/test_spec_validation_lifecycle_gate.py")
+    },
+    ("core", "tests/test_permission_namespace_introductions.py"): SPEC_VALIDATION_DELTA,
+    ("core", "tests/test_code_traceability_settings_permissions.py"): SPEC_VALIDATION_DELTA,
     ("core", "src/okto_pulse/core/domain/guideline_semantic_assessment.py"): (
         "M03/M08/R02", "Admit semantic assessments from the subject editor while retaining the confidence requirement.",
     ),
@@ -286,7 +329,7 @@ FILE_DELTAS = {
         "M03/M08/R02", "Verify admission, assessor attribution, idempotency, and refusal before writing low-confidence evidence.",
     ),
     ("core", "tests/test_skb3_semantic_policy_transition_gate.py"): (
-        "M03/M04/M08/R01", "Verify the added Refinement transition evaluates the same semantic policy.",
+        "M03/M04/M08/R01/A1-06", "Verify the additional Refinement and Spec transitions use the native semantic policy.",
     ),
     ("core", "src/okto_pulse/core/application/boundary/storage_bypass_gate.py"): (
         "M01/R07", "Preserve the pinned storage-occurrence fingerprints across both package layouts and supported Python versions.",
@@ -395,7 +438,7 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/relational_application.py"): ("M14/R04", "Resolve the local operator without inherited agent policy and retain preset records."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py"): ("M14/R04", "Resolve authenticated local ownership without inheriting an agent preset."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py"): ("M14/R04", "Resolve the local operator independently from enrolled agents while checking board membership."),
-    ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py"): ("M14/R04", "Use local operator authority for assessment evidence while checking board membership."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py"): ("M08/R01/M14/R04/A1-06", "Use local operator authority for assessment evidence while checking board membership. Accept Spec requirement lint during Review."),
     ("community", "src/okto_pulse/community/api/me.py"): ("M14/R04", "Describe the local operator projection while retaining the REST response schema."),
     ("community", "src/okto_pulse/community/api/ideations.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Ideation transitions."),
     ("community", "src/okto_pulse/community/api/refinements.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Refinement transitions."),
@@ -421,18 +464,18 @@ FILE_DELTAS = {
     ("community", "tests/test_skb3_semantic_policy_governance_rest.py"): ("A1-13", "Verify preview rejects threshold maps and historical metric codes retain the native alphabet."),
     ("core", "src/okto_pulse/core/services/reviewer_separation.py"): ("M04/M08/R02", "Keep attribution and use advisory warning modes."),
     ("core", "src/okto_pulse/core/services/board_governance.py"): ("M03/R02", "Allow repeat Q&A authorship while preserving stored settings."),
-    ("core", "src/okto_pulse/core/models/schemas.py"): ("M03/M08/R02", "Use Lite reviewer and Q&A defaults; continue decoding legacy values."),
-    ("core", "src/okto_pulse/core/domain/sdlc_registry.py"): ("M03/M04/R01", "Allow direct Ideation evaluation and a governed Spec start from review."),
-    ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01", "Introduce Ideation lifecycle and Spec start permissions in separate generations."),
-    ("core", "src/okto_pulse/core/domain/quality_assessment_lifecycle.py"): ("M03/M04/M08", "Recognize Spec review as the Checklist admission point for boards offering direct start."),
+    ("core", "src/okto_pulse/core/models/schemas.py"): ("M03/M08/R01/R02/A1-06", "Use Lite reviewer and Q&A defaults and decode legacy values. Report the actual Spec status after assessment in Review."),
+    ("core", "src/okto_pulse/core/domain/sdlc_registry.py"): ("M03/M04/R01/A1-06", "Allow direct Ideation evaluation and governed Spec validation and start from Review."),
+    ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01/A1-06", "Introduce separately versioned Ideation and Spec lifecycle permissions while translating existing validator grants."),
+    ("core", "src/okto_pulse/core/domain/quality_assessment_lifecycle.py"): SPEC_VALIDATION_DELTA,
     ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M03/M08", "Apply the native dependency fence to Spec starts from review."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/R01/R05/R06/A1-09/A1-13", "Apply current-scope gates, use subsecond Card discussion timestamps, fence Lite archive trees to their board, retain stored mockup provenance during collection edits and inherit active legacy thresholds during guideline adoption."),
+    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/R01/R05/R06/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds."),
     ("core", "src/okto_pulse/core/application/use_cases/boards_crud.py"): ("M02/M03", "Stage native archive and restore cascades with their Lite activity and replay receipt."),
     ("core", "src/okto_pulse/core/services/delivery_evidence.py"): ("M05/M08/R03/R05", "Use current scope results for Lite completion and keep evidence recording and projections."),
     ("core", "src/okto_pulse/core/services/delivery_readiness_lifecycle.py"): ("M05/M08", "Evaluate the same progress gate in native completion readiness."),
     ("core", "src/okto_pulse/core/services/bug_regression_scenarios.py"): ("M07/M08/R06", "Allow direct eligible regression scenarios while preserving fresh validation and scope."),
     ("core", "src/okto_pulse/core/services/code_traceability_gate.py"): ("M03/M08", "Apply the Spec evidence disposition to a direct start."),
-    ("core", "src/okto_pulse/core/services/gate_contracts.py"): ("M03/M08", "Identify the configured Spec validation prerequisite for a start from review."),
+    ("core", "src/okto_pulse/core/services/gate_contracts.py"): SPEC_VALIDATION_DELTA,
     ("core", "src/okto_pulse/core/application/use_cases/mcp_spec_crud.py"): ("M02/M03", "Keep native Spec create and update in the Lite writer's transaction."),
     ("core", "src/okto_pulse/core/application/use_cases/mcp_card_crud.py"): ("M02/M06/M07", "Keep native Card creation and updates in the Lite writer's transaction."),
     ("core", "src/okto_pulse/core/application/use_cases/card_crud.py"): ("M02/M06/K04", "Keep native Card dependency writes in the Lite writer's transaction."),
@@ -447,9 +490,9 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/services/effective_resource_propagation.py"): ("M02/M03/K09", "Use native Knowledge assignments for the Lite Spec create path."),
     ("core", "src/okto_pulse/core/application/service_catalog.py"): ("M02/M03/K09", "Expose native Knowledge inheritance to the Spec create command."),
     ("core", "src/okto_pulse/core/ports/application_services.py"): ("M02/M03/K09", "Expose native Knowledge inheritance to the Spec create command."),
-    ("community", "src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py"): ("M02/M03", "Share the validation summary projection with the Lite writer in its transaction."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py"): ("M02/M03/M04/M08/R01/A1-06", "Share the transaction-local summary and show the same frozen validation gates in Review and Approved."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py"): ("M02/M03/K09", "Resolve eligible ancestor Knowledge for a Refinement fallback and preserve existing source assignments."),
-    ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M03/M05/M07/M08/R06/A1-07", "Project native Spec start and progress gates. Use the same recorded Bug regression results in preview and mutation."),
+    ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M03/M05/M07/M08/R01/R06/A1-06/A1-07", "Project native Spec validation from Review and the configured start and progress gates. Reuse recorded Bug regression evidence."),
     **{
         ("core", f"src/okto_pulse/core/application/use_cases/{module}.py"): (
             "M02/M03", "Let the Lite transport commit native discovery authoring with its request receipt.",
@@ -463,12 +506,12 @@ FILE_DELTAS = {
         for module in ("card_crud", "move_ideation", "refinements_crud", "spec_crud", "stories_crud")
     },
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_checklist.py"): ("M03/M08", "Allow Checklist execution during the admitted review phase."),
-    ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M08", "Freeze the Checklist binding on admission for direct Spec start."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M04/M08/R01/A1-06", "Freeze Checklist configuration, lint and Guidelines scope at first admission into Spec Review."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M03/M10/M11", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction."),
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): ("M05/M08/R01/R02", "Describe progress validation and preserve author separation guidance."),
     ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M05/M08/R02/R05/A1-05", "Use recorded progress for the native transition, show Delivery progress, and describe current validation access."),
     ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05", "Verify the native move using recorded progress in the existing Delivery panel."),
-    ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/A1-06", "Display the actual Spec start blocker and keep the dependency link when the dependency gate supplies blocking facts."),
+    ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/A1-06", "Open native validation directly in Review. Show the actual start blocker and keep the dependency link."),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx"): ("M08/A1-06", "Verify that the Spec start diagnostic uses the actual blocked gate."),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"): ("M06", "Verify Scenario authoring in the active Spec edition with optimistic snapshots."),
     ("community", "frontend/src/components/traceability/LineagePathsPanel.test.tsx"): ("M07", "Verify the corrective Bug edge and its declared source in the native lineage panel."),
@@ -603,6 +646,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = "CHECKPOINT proposal storage, citations and replay; tests/test_lite_mcp_knowledge.py"
         elif destination == "pulse_retire":
             verification = "CHECKPOINT native archive and restore impacts and replay; tests/test_lite_mcp_retire.py"
+        elif name == "submit_spec_validation":
+            verification = "PASS native conclusion, currentness and replay; tests/test_lite_completion.py"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,
@@ -705,6 +750,9 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
                 "test_evidence": GATE_TEST_EVIDENCE.get(f"gate_contract:{gate}", ""),
             })
     for row in rows:
+        if row["id"] == "gate_contract:spec_validation":
+            row.update(disposition="MODIFY", authority="M03/M04/M08/R01",
+                       resulting_rule="Allow assessment during Review. Require current technical validation before execution where configured.")
         if row["id"].startswith("gate_contract:") and row["setting"] in ADDENDUM_GATE_AUTHORITIES:
             row["authority"] += f'/{ADDENDUM_GATE_AUTHORITIES[row["setting"]]}'
     write_csv(ROOT / "GATE_MATRIX.csv", " ".join(rows[0]), rows)
@@ -765,6 +813,8 @@ def apply_source_delta(entry: dict) -> None:
         or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
         or entry["id"] in {
             "api_routes:community:GET:/api/v1/me/permissions",
+            "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
+            "api_routes:community:POST:/api/v1/specs/{spec_id}/validation",
             "api_routes:community:POST:/api/v1/ideations/{ideation_id}/move",
             "api_routes:community:POST:/api/v1/refinements/{refinement_id}/move",
             "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",

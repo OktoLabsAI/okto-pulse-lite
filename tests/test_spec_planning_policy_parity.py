@@ -15,7 +15,7 @@ from sqlalchemy import func, select
 
 from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, Board, DomainEventRow, Spec, SpecHistory,
-    SpecValidationOperationReceiptRow, SemanticGuidelineAssessmentV2Row,
+    SpecValidationOperationReceiptRow, SemanticGuidelineAssessmentV2Row, SemanticGuidelineValidationScopeRow,
 )
 from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
     CommunitySqlAlchemySemanticGuidelineAssessment,
@@ -50,7 +50,7 @@ from test_spec_validation_native_gate import ACTOR, USER_ID, _decomposition_subm
 __all__ = ['composition_client', 'db_factory']
 
 
-async def _policy(db_factory, board_id, spec_id, enforcement, score):
+async def _policy(db_factory, board_id, spec_id, enforcement, score, *, enter_review=None):
     revision = GuidelineRevision(
         revision_id=str(uuid4()), guideline_id=str(uuid4()), revision_number=1,
         semantic_version='1.0.0', title='Mock planning clarity',
@@ -70,6 +70,8 @@ async def _policy(db_factory, board_id, spec_id, enforcement, score):
                 enforcement=enforcement, actor_id=USER_ID,
             )
             await uow.commit()
+    if enter_review is not None:
+        enter_review()
     if score is None:
         return None
     async with db_factory() as db:
@@ -239,3 +241,46 @@ async def test_native_policy_readiness_and_public_promotions(
         assert after[4] == before[4]
         assert len(after[3] or []) == int(quality_enabled)
         assert after[5][-1] == before[5][-1]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('composition_client', ['draft'], indirect=True)
+@pytest.mark.parametrize('score', [None, 60, 95])
+async def test_review_freezes_and_enforces_the_native_guideline_scope(composition_client, db_factory, score):
+    client, spec_id, _ = composition_client
+    async with db_factory() as db:
+        board_id = (await db.get(Spec, spec_id)).board_id
+
+    def enter_review():
+        response = client.post(f'/api/v1/specs/{spec_id}/move', json={'status': 'review'})
+        assert response.status_code == 200, response.text
+
+    receipt_id = await _policy(
+        db_factory, board_id, spec_id, GuidelineEnforcement.BLOCKING, score,
+        enter_review=enter_review,
+    )
+    await _record_lint(db_factory, board_id, spec_id, findings=())
+    async with db_factory() as db:
+        spec = await db.get(Spec, spec_id)
+        scope = await db.get(SemanticGuidelineValidationScopeRow, (board_id, 'spec', spec_id, spec.edition))
+        assert scope is not None
+        payload = {
+            **_validation_payload(),
+            'expected_spec_version': spec.version,
+            'expected_planning_manifest': await current_manifest(db, spec_id),
+            'decomposition': _decomposition_submit_data(),
+            'idempotency_key': 'policy-review-validation',
+        }
+        summary = await SpecService(db).get_planning_readiness(
+            spec, await db.get(Board, board_id), can_read=lambda _: True, can_act=lambda _: True,
+        )
+        component = next(item for item in summary.components if item.key == 'policy_compliance')
+    assert component.state == ('ready' if score == 95 else 'blocked')
+    if receipt_id:
+        assert receipt_id in component.result_ids
+    response = client.post(f'/api/v1/specs/{spec_id}/validation', json=payload)
+    assert response.status_code == (201 if score == 95 else 409), response.text
+    async with db_factory() as db:
+        spec = await db.get(Spec, spec_id)
+        assert spec.status.value == ('validated' if score == 95 else 'review')
+        assert len(spec.validations or []) == int(score == 95)

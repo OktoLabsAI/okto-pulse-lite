@@ -47,6 +47,7 @@ import { SpecPlanningSummary, SpecValidationSummaryCard } from './SpecPlanningSu
 import { ContextualHelpLink } from '@/components/help/ContextualHelpLink';
 import { SpecDecompositionPanel } from './SpecDecompositionPanel';
 import { SpecValidationHistoryPanel } from './SpecValidationHistoryPanel';
+import { canSubmitFromSpecStatus } from './specValidationAvailability';
 import { resolveSpecSemanticAnchor } from './specSemanticAnchors';
 
 type ValidationSubTab =
@@ -179,8 +180,8 @@ function specValidationState(
   }
   if (loading) return status === 'draft' ? 'not_started' : 'in_progress';
   if (cycleState === 'in_progress' || cycleState === 'pending') return 'in_progress';
-  if (status === 'draft' || status === 'review') return 'not_started';
-  if (status === 'approved') return 'in_progress';
+  if (status === 'draft') return 'not_started';
+  if (canSubmitFromSpecStatus(status)) return 'in_progress';
   // Without an explicit current result, post-validation lifecycle states are
   // inconclusive. Only a persisted failed outcome is presented as Failed.
   return 'needs_attention';
@@ -798,7 +799,7 @@ export function SpecValidationPanel({
 
       {canReadDecomposition && <AccessibleTabPanel idBase={tabIdPrefix} tabId="decomposition" value={activeTab} mount="lazy-keep" className="space-y-3">
         <SpecDecompositionPanel specId={specId} edition={specEdition}
-          canSubmit={canSubmitDecomposition && ['approved', 'validated'].includes(specStatus) && !specArchived}
+          canSubmit={canSubmitDecomposition && (canSubmitFromSpecStatus(specStatus) || specStatus === 'validated') && !specArchived}
           refreshKey={validationHistoryRefreshKey + workspaceReloadKey + cycleReloadKey}
           onRecorded={() => { refreshCycle(); onAssessmentRecorded?.(); }} />
       </AccessibleTabPanel>}
@@ -820,7 +821,7 @@ export function SpecValidationPanel({
             expectedSpecEdition={specEdition}
             canRead={canReadChecklist}
             canExecute={canExecuteChecklist}
-            validationStageActive={specStatus === 'approved'}
+            validationStageActive={canSubmitFromSpecStatus(specStatus)}
             showHistory
             embedded
             onStateChange={refreshCycle}

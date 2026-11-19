@@ -261,6 +261,7 @@ class SubmitSpecValidationUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> SubmitSpecValidationResult:
         command.validate()
         await uow.begin_write()
@@ -353,5 +354,6 @@ class SubmitSpecValidationUseCase:
         await uow.spec_validation_receipts.save(SpecValidationOperationReceipt(
             scope=scope, request_digest=request_digest, result=conclusion,
         ))
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return SubmitSpecValidationResult(payload=conclusion.model_dump(mode="json"))

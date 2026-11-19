@@ -17,6 +17,8 @@ SPEC_VALIDATION_PINPOINT_SNAPSHOT_VERSION = (
     "spec-validation-pinpoint-snapshot/v1"
 )
 
+SPEC_VALIDATION_SOURCE_STATES = frozenset({"review", "approved"})
+
 
 def require_spec_validation_edition(record: Mapping[str, Any]) -> int:
     """Refuse incompatible history without assigning or converting an edition."""
@@ -331,6 +333,7 @@ class RequirementLintRequired(SpecValidationConflictError):
 __all__ = [
     "RequirementLintRequired",
     "SPEC_VALIDATION_PINPOINT_SNAPSHOT_VERSION",
+    "SPEC_VALIDATION_SOURCE_STATES",
     "SpecValidationAnchorSnapshot",
     "SpecValidationAnchorSnapshotAvailability",
     "SpecValidationMetric",

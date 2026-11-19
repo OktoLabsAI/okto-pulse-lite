@@ -278,10 +278,13 @@ command even when the entity has since returned to the same state.
 The native history, lifecycle mutation and receipt commit together after
 response validation. An identical retry recovers the recorded result.
 
-On boards offering direct Spec start, entering review freezes the edition's
-Checklist configuration. The start still applies planning, Checklist,
-architecture, evaluation and dependency checks. Boards requiring semantic
-validation keep the native validation step before execution.
+Entering Spec Review freezes the edition's Checklist binding, requirement lint
+rules and semantic Guidelines scope. When the board requires Spec Validation,
+the existing modal and REST operation and the Lite `validate` action accept
+technical evidence from Review. A failed assessment preserves the status and
+records the attempt. A successful assessment can move the Spec to Validated.
+Starting execution still applies planning, Checklist, architecture, evaluation
+and dependency checks. Boards can also use the optional Approved path.
 
 The baseline's separate create and update tools for Story, Ideation and
 Refinement now share `pulse_discovery_save`. The Lite transport uses the

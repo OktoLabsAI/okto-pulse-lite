@@ -153,7 +153,7 @@ def build_spec_validation_summary(
 
     if state == "unavailable":
         return result("unavailable", "planning_unavailable")
-    if subject_status in {"draft", "review", "cancelled"}:
+    if subject_status in {"draft", "cancelled"}:
         return result("not_validated", "validation_stage_not_reached")
     if blockers:
         first = blockers[0]
@@ -163,7 +163,7 @@ def build_spec_validation_summary(
         return result("not_required", "validation_not_required")
     if current_validation_edition != edition or current_validation_outcome != "success":
         return result("not_validated", "current_validation_required")
-    if subject_status == "approved":
+    if subject_status in {"review", "approved"}:
         return result("ready_to_conclude", "planning_ready", "submit_spec_validation" if can_conclude else None)
     if exception_count is None:
         return result("unavailable", "validation_exceptions_unavailable")

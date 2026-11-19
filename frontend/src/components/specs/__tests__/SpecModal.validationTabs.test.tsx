@@ -1258,13 +1258,17 @@ describe('SpecModal validation navigation', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('offers the validation form for the canonical Spec Validation gate blocker', async () => {
+  it.each(['review', 'approved'] as const)(
+    'offers the validation form for the canonical Spec Validation gate blocker in %s', async (status) => {
     boardSettingsMock.requireSpecValidation = false;
+    const gateReason = status === 'review'
+      ? 'spec_validation_gate_required'
+      : 'spec_validation_required';
     apiMock.getAllowedTransitions.mockResolvedValue({
       board_id: 'board-1',
       entity_type: 'spec',
       entity_id: baseSpec.id,
-      current_status: 'approved',
+      current_status: status,
       source: 'core_sdlc_registry_v1',
       allowed_transitions: [
         {
@@ -1272,8 +1276,7 @@ describe('SpecModal validation navigation', () => {
           label: 'Validated',
           gate: 'spec_validation',
           blocked_reason: (
-            'spec_validation_required: submit the Spec Validation Gate; '
-            + 'direct approved→validated moves are not admitted.'
+            `${gateReason}: submit the Spec Validation Gate.`
           ),
           blocked_facts: null,
           preconditions: ['spec_validation_ready'],
@@ -1295,7 +1298,7 @@ describe('SpecModal validation navigation', () => {
         },
       ],
     });
-    renderSpec('approved');
+    renderSpec(status);
 
     await screen.findByText(baseSpec.title);
     fireEvent.click(

@@ -11,3 +11,12 @@ requirement and `pulse_criterion_save` to add an observable outcome. Link a
 scenario that exercises it. Use `pulse_next` to inspect missing links,
 effective gates and pending checks. In `pulse_transition`, use `evaluate` to
 enter review and `start` to begin execution after satisfying the Board gates.
+
+When Spec Validation is enabled, submit the technical assessment from Review
+with `pulse_transition` using `action: "validate"` and `spec_validation`. Get
+the planning manifest and submission fence from
+`GET /api/v1/specs/{spec_id}/validation-cycle`. If Requirement Lint is pending,
+use `GET /api/v1/specs/{spec_id}/requirement-lint/preflight` and
+`POST /api/v1/specs/{spec_id}/requirement-lint` first. A successful assessment
+with ready planning moves the Spec to Validated. Use the returned revision for
+`start`. Approved remains available for optional review.

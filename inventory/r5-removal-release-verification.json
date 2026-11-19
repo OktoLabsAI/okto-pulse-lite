@@ -199,8 +199,29 @@
         "f16_ownership_rows": 9626,
         "f16_findings": 0,
         "f16_documentation_findings": 0,
-        "singleton_gate_scanned_file_count": 893
+        "singleton_gate_scanned_file_count": 893,
+        "runtime_smoke": {
+          "tools": 19,
+          "resources": 8,
+          "restart": true,
+          "full_backup_restored": true,
+          "backup_source_files": 1681,
+          "preserved_unmarked_store": true
+        }
       }
+    },
+    "spec_review_validation_verification": {
+      "acceptance": "A49",
+      "authority": ["M03", "M04", "M08", "R01", "A1-06"],
+      "lite_mcp_integration_cases_passed": 1,
+      "native_rest_and_mcp_lint_cases_passed": 24,
+      "semantic_policy_registry_cases_passed": 18,
+      "blocking_guideline_api_cases_passed": 3,
+      "frontend_gate_cases_passed": 3,
+      "start_before_configured_validation_blocked": true,
+      "low_confidence_audited_without_promotion": true,
+      "identical_replay_and_stale_head_verified": true,
+      "started_with_validation_enabled_and_without_approval": true
     },
     "source_boundary_audit": {
       "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
@@ -263,7 +284,6 @@
   "remaining": [
     "Run the tagged container gate where a Docker daemon is available.",
     "Verify the installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
-    "Reconcile A49 for boards with native Spec Validation enabled. The Review-to-execution edge still depends on an Approved status to submit the configured assessment.",
     "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
   ]
 }

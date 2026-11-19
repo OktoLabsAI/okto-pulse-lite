@@ -6,17 +6,23 @@ import re
 from pydantic import ValidationError
 
 from core.application.use_cases.authorization import PermissionRequirement, require_all
-from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.base import ActorContext, CommandValidationError, PermissionDeniedError
 from core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
 from core.application.use_cases.move_ideation import MoveIdeationCommand, MoveIdeationUseCase
 from core.application.use_cases.refinements_crud import MoveRefinementCommand, MoveRefinementUseCase
 from core.application.use_cases.spec_crud import MoveSpecCommand, MoveSpecUseCase
 from core.application.use_cases.stories_crud import MoveStoryCommand, MoveStoryUseCase
+from core.application.use_cases.submit_spec_validation import SubmitSpecValidationCommand, SubmitSpecValidationUseCase
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import LifecycleTransitionConflictError
 from core.domain.sdlc_registry import is_transition_allowed
+from core.domain.spec_validation import (
+    SpecValidationEditionConflict, SpecValidationGateNotReady, SpecValidationVersionConflict,
+)
 from core.models.schemas import CardMove, IdeationMove, RefinementMove, SpecMove, StoryMove
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
+from core.ports.spec_planning_manifest import SpecPlanningManifestConflict
+from core.ports.spec_validation_receipts import SpecValidationIdempotencyConflict
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
@@ -54,7 +60,7 @@ LITE_TRANSITION_DESTINATIONS = {
         "evaluate": {"draft": "review", "approved": "review"}, "approve": {"review": "approved"},
         "revise": {"review": "draft", "approved": "draft", "validated": "draft",
                    "in_progress": "draft", "done": "draft"},
-        "validate": {"approved": "validated", "in_progress": "validated"},
+        "validate": {"review": "validated", "approved": "validated", "in_progress": "validated"},
         "start": {"review": "in_progress", "validated": "in_progress"},
         "complete": {"in_progress": "done"}, "reopen": {"done": "in_progress", "cancelled": "draft"},
     },
@@ -99,10 +105,16 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
         raise LiteMutationConflict("transition_revision_changed")
 
     destination = _destination(target, arguments["action"])
-    fields = {"status": destination, **arguments.get("report", {})}
-    if "reason" in arguments:
-        fields["cancellation_reason"] = arguments["reason"]
-    updated = await _apply_move(target, fields, actor, uow)
+    validation = None
+    if "spec_validation" in arguments:
+        validation = await _submit_validation(target, arguments["spec_validation"], actor, uow)
+        entity = await _load_target_entity(uow, "spec", target.entity.id)
+        updated = replace(target, entity=entity, spec=entity)
+    else:
+        fields = {"status": destination, **arguments.get("report", {})}
+        if "reason" in arguments:
+            fields["cancellation_reason"] = arguments["reason"]
+        updated = await _apply_move(target, fields, actor, uow)
     try:
         await require_all(actor, PermissionRequirement(
             f"{target.native_kind}.entity.read", entity=target.native_kind, state=updated.status,
@@ -114,6 +126,8 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
     else:
         gates, revision = guide["gates"], guide["transition_revision"]
     response = {"state": updated.status, "revision": revision, "gates": gates}
+    if validation is not None:
+        response["spec_validation"] = validation
     uow.lite_progress.remember(**key, response=response)
     return response
 
@@ -147,3 +161,26 @@ async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: C
         target, entity=entity, spec=entity if target.native_kind == "spec" else target.spec,
         progress_revision=progress_revision,
     )
+
+
+async def _submit_validation(target: _Target, data: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    try:
+        result = await SubmitSpecValidationUseCase().execute(
+            SubmitSpecValidationCommand(target.entity.id, data),
+            actor=actor, uow=uow, commit_changes=False,
+        )
+        await uow.prepare_mutation_result()
+    except CommandValidationError as exc:
+        raise LiteToolError("VALIDATION_ERROR", "invalid_spec_validation", str(exc)) from exc
+    except (SpecValidationEditionConflict, SpecValidationVersionConflict, SpecPlanningManifestConflict) as exc:
+        raise LiteMutationConflict("spec_validation_source_changed") from exc
+    except SpecValidationIdempotencyConflict as exc:
+        raise LiteMutationConflict("spec_validation_request_changed") from exc
+    except ValueError as exc:
+        if isinstance(exc, SpecValidationGateNotReady) and exc.details.get("reason") in {
+            "head_revision_conflict", "lifecycle_fence_conflict",
+        }:
+            raise LiteMutationConflict("spec_validation_source_changed") from exc
+        reason = getattr(exc, "code", None) or "spec_validation_blocked"
+        raise LiteToolError("POLICY_BLOCKED", reason, "The native Spec validation gate blocked this action.") from exc
+    return result.payload

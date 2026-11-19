@@ -4163,7 +4163,7 @@ class SpecValidationConclusionResponse(BaseModel):
     validation_edition: int
     is_current: bool
     outcome: Literal["success", "failed"]
-    spec_status: Literal["approved", "validated"]
+    spec_status: Literal["review", "approved", "validated"]
     planning_result: Literal["ready", "blocked"]
     decomposition_ids: list[str]
     planning_blockers: list[str]

@@ -118,6 +118,18 @@ _REFINEMENT_COMPLETION = _edge(
     ),
     policy_compliance=True,
 )
+_SPEC_VALIDATION = _edge(
+    "validated",
+    gate="spec_validation",
+    preconditions=("spec_validation_ready",),
+    capabilities=("validate",),
+    reason_codes=(
+        "spec_validation_required",
+        "spec_checklist_gate_required",
+        "transition_not_allowed",
+    ),
+    policy_compliance=True,
+)
 _SPEC_START_EXECUTION = _edge(
     "in_progress",
     gate="spec_evaluation",
@@ -289,23 +301,13 @@ SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
                 "review": [
                     _edge("draft", effects=_NEW_EDITION_EFFECTS),
                     _edge("approved"),
+                    _SPEC_VALIDATION,
                     _SPEC_START_EXECUTION,
                     _edge("cancelled", **_CANCEL),
                 ],
                 "approved": [
                     _edge("review"),
-                    _edge(
-                        "validated",
-                        gate="spec_validation",
-                        preconditions=("spec_validation_ready",),
-                        capabilities=("validate",),
-                        reason_codes=(
-                            "spec_validation_required",
-                            "spec_checklist_gate_required",
-                            "transition_not_allowed",
-                        ),
-                        policy_compliance=True,
-                    ),
+                    _SPEC_VALIDATION,
                     _edge(
                         "draft",
                         gate="unlock_content",

@@ -268,6 +268,8 @@ The wheel rebuilt for this change passed byte provenance and the
 installed F16 audit. F16 classified 9,626 ownership rows, scanned 893
 Core files for the singleton gate, and returned zero findings and zero
 documentation discrepancies.
+The installed runtime also passed the restart and backup smoke test. It restored
+the 1,681-file backup to a separate test home and preserved the unmarked store.
 
 The four failures in the third Core run reproduced in the relocated
 source fixtures and the storage occurrence checker. Forty-one tests
@@ -276,9 +278,14 @@ The checker scanned 30 files and matched all 11 frozen occurrence keys
 from the pinned Core on Python 3.11, 3.12, 3.13, and 3.14. Added and
 modified filesystem calls still fail the occurrence checks.
 
-A49 remains partial. The default setting blocks a start from Review
-until native validation is recorded. The validation command still
-requires an Approved Spec before it can record the assessment.
+A49 passed with native Spec Validation enabled. The public Lite MCP moved a
+Draft Spec through Review and Validated to In Progress. A low-confidence attempt
+stayed in Review, an identical replay returned the original conclusion, and
+a stale validation head was rejected. The same integration verified that REST
+and MCP blocked an early start. The 24 REST and native MCP lint cases passed
+from Review and Approved. Three REST cases verified that a blocking Guideline
+was frozen at entry into Review and required current passing evidence.
+The native Spec modal exposed the validation form in both statuses.
 
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private

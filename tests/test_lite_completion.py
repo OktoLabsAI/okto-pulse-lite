@@ -40,6 +40,7 @@ from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_transition
 
 from test_lite_mcp_spec_children import _draft_spec
+from test_spec_planning_lint_parity import _record_lint, _validation_payload, current_manifest, decomposition_payload
 
 
 async def _record_subject(session, *, board, kind, identity, change):
@@ -69,7 +70,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         "card.conclusion.write", "spec.tests.execute",
         "card.move.in_progress_to_done", "spec.move.in_progress_to_done",
         "card.move.in_progress_to_on_hold", "card.move.on_hold_to_in_progress", "spec.move.review_to_in_progress",
-        "spec.move.draft_to_review",
+        "spec.move.draft_to_review", "spec.move.validated_to_in_progress",
+        "spec.validation.submit", "spec.evaluations.submit", "spec.validation.read", "spec.evaluations.read",
         "story.entity.read", "story.move.draft_to_triage", "story.move.triage_to_ready",
         "ideation.entity.read", "ideation.move.draft_to_evaluating", "ideation.move.evaluating_to_draft",
         "ideation.move.evaluating_to_cancelled", "ideation.move.cancelled_to_draft",
@@ -259,29 +261,68 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     "request_id": request_id, "expected_revision": revision, **fields,
                 })
 
+            async with factory.begin() as session:
+                board = await session.get(Board, "work")
+                board.settings = {**board.settings, "require_spec_validation": True}
             assessment = await transition("spec", "ready-to-start", "evaluate", "evaluate-ready-spec")
             assert not assessment.isError, assessment.content
             assert assessment.structuredContent["state"] == "review"
             revision = assessment.structuredContent["revision"]
             assert revision == (await guide("spec", "ready-to-start"))["transition_revision"]
 
-            async with factory.begin() as session:
-                board = await session.get(Board, "work")
-                board.settings = {**board.settings, "require_spec_validation": True}
             blocked_start = await transition("spec", "ready-to-start", "start", "start-from-review", revision)
             assert blocked_start.structuredContent["error"]["details"]["reason"] == "spec_validation_gate_required"
             native = await rest.post("/specs/ready-to-start/move", json={"status": "in_progress"})
             assert native.status_code == 409
             assert native.json()["detail"]["code"] == "spec_validation_gate_required"
-            async with factory.begin() as session:
-                board = await session.get(Board, "work")
-                board.settings = {**board.settings, "require_spec_validation": False}
+            await _record_lint(factory, "work", "ready-to-start", findings=(), reviewer_id="owner")
 
-            planned = await transition("spec", "ready-to-start", "start", "start-from-review",
-                                       revision)
+            async def spec_validation_payload(request_id, *, head_revision, **scores):
+                async with factory() as session:
+                    session.info["realm_scope"] = RealmScope.local()
+                    manifest = await current_manifest(session, "ready-to-start")
+                return {
+                    **_validation_payload(),
+                    "idempotency_key": request_id,
+                    "expected_planning_manifest": manifest,
+                    "expected_spec_version": manifest["spec_version"],
+                    "expected_validation_edition": manifest["edition"],
+                    "expected_head_revision": head_revision,
+                    **scores,
+                }
+
+            revision = (await guide("spec", "ready-to-start"))["transition_revision"]
+            low_confidence = await spec_validation_payload("low-quality", head_revision=0, confidence=50)
+            rejected = await transition("spec", "ready-to-start", "validate", "low-quality",
+                                        revision, spec_validation=low_confidence)
+            assert not rejected.isError, rejected.content
+            assert rejected.structuredContent["state"] == "review"
+            assert rejected.structuredContent["spec_validation"]["outcome"] == "failed"
+            replay = await transition("spec", "ready-to-start", "validate", "low-quality",
+                                      revision, spec_validation=low_confidence)
+            assert replay.structuredContent == rejected.structuredContent
+            stale_validation = await spec_validation_payload("stale-quality", head_revision=0)
+            stale = await transition("spec", "ready-to-start", "validate", "stale-quality",
+                                     spec_validation=stale_validation)
+            assert stale.structuredContent["error"]["details"]["reason"] == "spec_validation_source_changed"
+
+            current_validation = await spec_validation_payload(
+                "current-quality", head_revision=1, decomposition=decomposition_payload(),
+            )
+            validated = await transition("spec", "ready-to-start", "validate", "current-quality",
+                                         spec_validation=current_validation)
+            assert not validated.isError, validated.content
+            assert validated.structuredContent["state"] == "validated"
+            assert validated.structuredContent["spec_validation"]["planning_result"] == "ready"
+            planned = await transition("spec", "ready-to-start", "start", "start-from-review")
             assert not planned.isError, planned.content
             assert planned.structuredContent["state"] == "in_progress"
             assert planned.structuredContent["revision"] == (await guide("spec", "ready-to-start"))["transition_revision"]
+            async with factory.begin() as session:
+                spec = await session.get(Spec, "ready-to-start")
+                assert [(v["head_revision"], v["reviewer_id"]) for v in spec.validations] == [(1, "owner"), (2, "owner")]
+                board = await session.get(Board, "work")
+                board.settings = {**board.settings, "require_spec_validation": False}
 
             for kind, identity, expected_state in (
                 ("story", "story", "triage"), ("ideation", "idea", "evaluating"), ("refinement", "plan", "review"),

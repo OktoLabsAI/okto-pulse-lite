@@ -48,6 +48,7 @@ from core.domain.quality_assessment import (
     evaluate_assessment_currentness,
 )
 from core.domain.quality_canonicalization import canonical_sha256
+from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
 from core.ports.application_persistence import PAGE_LIMIT_MAX, PAGE_OFFSET_MAX
 from core.ports.quality_assessment import (
     AssessmentAuthorityConflict,
@@ -678,7 +679,7 @@ class QualityAssessmentService:
                 raise QualityAssessmentValidationError("assessment_subject_edition_required")
             if preflight.origin is not AssessmentOrigin.HUMAN_OR_AGENT:
                 raise QualityAssessmentForbiddenError("requirement_lint_internal_cognition_forbidden")
-            if preflight.status != "approved":
+            if preflight.status not in SPEC_VALIDATION_SOURCE_STATES:
                 raise QualityAssessmentConflictError("assessment_subject_status_conflict", retryable=False)
             if (
                 submission.scale.kind is not AssessmentScaleKind.FINDING_COUNT

@@ -832,10 +832,10 @@ class ListAllowedTransitionsUseCase:
                 return self._exception_reason(exc)
 
         if target_status == "validated" or direct_start:
-            if (spec.status == SpecStatus.APPROVED or direct_start) and board_settings.get(
+            if spec.status in (SpecStatus.REVIEW, SpecStatus.APPROVED) and board_settings.get(
                 "require_spec_validation", True
             ):
-                if not direct_start:
+                if spec.status == SpecStatus.APPROVED:
                     return (
                         "spec_validation_required: submit the Spec Validation Gate; "
                         "direct approved→validated moves are not admitted."

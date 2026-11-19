@@ -6,6 +6,7 @@ from core.domain.permissions import (
     ADMIN_CATALOG_PERMISSION_INTRODUCTION_V1,
     ALL_FLAGS,
     KG_OPERATIONS_PERMISSION_INTRODUCTION_V1,
+    LITE_SPEC_REVIEW_VALIDATION_PERMISSION_INTRODUCTION_V1,
     MCP_GAPS_PERMISSION_INTRODUCTION_V1,
     OPERATIONAL_PERMISSION_INTRODUCTION_V1,
     PERMISSION_INTRODUCTION_MANIFESTS,
@@ -49,7 +50,7 @@ def test_new_namespace_manifests_are_ordered_and_registered() -> None:
     assert not any(leaf.startswith("sprint.") for leaf in leaves)
     assert set(leaves) <= set(ALL_FLAGS)
     assert "code_traceability.evidence.classify_legacy" not in ALL_FLAGS
-    assert len(ALL_FLAGS) == 538
+    assert len(ALL_FLAGS) == 544
     assert "readiness.requeue" in ALL_FLAGS
 
 
@@ -75,6 +76,18 @@ def test_new_leaves_require_both_capability_and_historical_authority() -> None:
             assert PermissionSet({}).has(leaf) is False
             assert PermissionSet(_flags(leaf)).has(leaf) is False
             assert PermissionSet(_flags(leaf, authority)).has(leaf) is True
+
+
+def test_spec_review_validation_preserves_the_existing_validator_authority() -> None:
+    manifest = LITE_SPEC_REVIEW_VALIDATION_PERMISSION_INTRODUCTION_V1
+    leaf = "spec.move.review_to_validated"
+    authority = "spec.move.approved_to_validated"
+    assert PERMISSION_INTRODUCTION_MANIFESTS[-1] == manifest
+    assert manifest.historical_authority_for(leaf) == authority
+    assert not PermissionSet(_flags(leaf)).has(leaf)
+    assert PermissionSet(_flags(leaf, authority)).has(leaf)
+    for preset in get_builtin_presets():
+        assert PermissionSet(preset["flags"]).has(leaf) is (preset["name"] in {"Full Control", "Validator"})
 
 
 def test_builtin_grant_matrix_matches_effective_policy() -> None:

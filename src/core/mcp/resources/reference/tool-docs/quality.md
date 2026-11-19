@@ -155,8 +155,8 @@ Permissions:
 ## `okto_pulse_record_requirement_lint`
 
 Record one immutable Requirement Lint assessment produced by the external
-agent for the current Spec edition. The Spec must be `approved`; Pulse Core and
-Community do not inspect a local repository or run an internal analyzer.
+agent for the current Spec edition. The Spec can be in `review` or `approved`.
+Pulse Core and Community accept the submitted assessment.
 
 First call `okto_pulse_get_requirement_lint_preflight`. Use its exact
 optimistic fences, edition-pinned `ruleset_digest`, and anchors.

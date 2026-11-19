@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from core.domain.spec_planning import SpecPlanningManifest
 from core.domain.spec_planning_readiness import SpecPlanningReadiness, SpecValidationSummary
+from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES
 
 import math
 import re
@@ -816,7 +817,7 @@ class RequirementLintPreflight:
             "requirement_lint_subject_edition_invalid",
         )
         object.__setattr__(self, "subject_edition", edition)
-        if self.subject_status != "approved":
+        if self.subject_status not in SPEC_VALIDATION_SOURCE_STATES:
             raise ValidationCycleContractError("requirement_lint_subject_not_approved")
         object.__setattr__(
             self,

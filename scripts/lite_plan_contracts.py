@@ -552,6 +552,12 @@ def input_for(models: dict, tools: dict) -> dict:
                 "if": {"required": ["report"]},
                 "then": {"properties": {"action": choices("validate", "complete")}},
             })
+        if family == "spec":
+            fields["spec_validation"] = ref("SpecValidationSubmit")
+            rules.append({
+                "if": {"required": ["spec_validation"]},
+                "then": {"properties": {"action": constant("validate")}},
+            })
         transition_variants.append(closed(
             {**fields, "action": choices(*actions)}, *required, "action",
             **({"allOf": rules} if rules else {}),
@@ -1040,6 +1046,10 @@ def output_for() -> dict:
         },
     }
     success = {name: closed(properties, *properties) for name, properties in fields.items()}
+    transition = fields["pulse_transition"]
+    success["pulse_transition"] = closed(
+        {**transition, "spec_validation": ref("SpecValidationConclusionResponse")}, *transition,
+    )
     success["pulse_next"] = next_guide
     error = closed({"error": ref("LiteError")}, "error")
     return {name: {"oneOf": [payload, error]} for name, payload in success.items()}
@@ -1150,7 +1160,7 @@ def main() -> None:
     from core.domain.criterion_verification import CriterionRequirementLink
     from core.models.knowledge_propagation import KnowledgeRelevanceLinkRequest
     from core.models.lineage_query import LineagePathStep
-    from core.models.schemas import IdeationSummary
+    from core.models.schemas import IdeationSummary, SpecValidationConclusionResponse, SpecValidationSubmit
     from pulse_lite.inbound.lite_mcp_context import LiteBoardContext
     from pulse_lite.inbound.lite_mcp_list import LiteWorkListItem
     from pulse_lite.inbound.lite_mcp_spec_children import LiteCriterion, LiteTextRequirement
@@ -1164,6 +1174,10 @@ def main() -> None:
             models.setdefault(name, definition)
         models.setdefault(model.__name__, projected)
     models["LineagePathStep"] = LineagePathStep.model_json_schema(mode="serialization")
+    for model in (SpecValidationSubmit, SpecValidationConclusionResponse):
+        schema = model.model_json_schema()
+        models.update(schema.pop("$defs", {}))
+        models[model.__name__] = schema
     resource_schema = read_json(CONTRACTS / "operational-resource.schema.json")
     models["LiteOperationalResource"] = {
         key: value for key, value in resource_schema.items() if key not in {"$schema", "$id"}

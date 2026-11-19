@@ -249,6 +249,7 @@ def test_registry_keeps_semantic_gates_on_live_lite_edges() -> None:
         ("refinement", "approved", "done"),
         ("refinement", "review", "done"),
         ("spec", "approved", "validated"),
+        ("spec", "review", "validated"),
         ("card", "in_progress", "done"),
         ("card", "validation", "done"),
         ("test_scenario", "draft", "automated"),

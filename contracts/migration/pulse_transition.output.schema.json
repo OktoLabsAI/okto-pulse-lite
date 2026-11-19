@@ -20,6 +20,9 @@
           "items": {
             "$ref": "#/$defs/LiteGateResult"
           }
+        },
+        "spec_validation": {
+          "$ref": "#/$defs/SpecValidationConclusionResponse"
         }
       },
       "additionalProperties": false,
@@ -143,6 +146,75 @@
         "evaluation_reason",
         "result"
       ]
+    },
+    "SpecValidationConclusionResponse": {
+      "additionalProperties": false,
+      "description": "Operation receipt fields; native assessments retain their own histories.",
+      "properties": {
+        "validation_id": {
+          "title": "Validation Id",
+          "type": "string"
+        },
+        "validation_edition": {
+          "title": "Validation Edition",
+          "type": "integer"
+        },
+        "is_current": {
+          "title": "Is Current",
+          "type": "boolean"
+        },
+        "outcome": {
+          "enum": [
+            "success",
+            "failed"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "spec_status": {
+          "enum": [
+            "review",
+            "approved",
+            "validated"
+          ],
+          "title": "Spec Status",
+          "type": "string"
+        },
+        "planning_result": {
+          "enum": [
+            "ready",
+            "blocked"
+          ],
+          "title": "Planning Result",
+          "type": "string"
+        },
+        "decomposition_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Decomposition Ids",
+          "type": "array"
+        },
+        "planning_blockers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Planning Blockers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "validation_id",
+        "validation_edition",
+        "is_current",
+        "outcome",
+        "spec_status",
+        "planning_result",
+        "decomposition_ids",
+        "planning_blockers"
+      ],
+      "title": "SpecValidationConclusionResponse",
+      "type": "object"
     }
   }
 }

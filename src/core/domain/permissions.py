@@ -902,6 +902,7 @@ _EXECUTOR_TRANSITION_GRANTS = (
 _VALIDATOR_TRANSITION_GRANTS = (
     *_transition_subset(
         "spec",
+        ("review", "validated"),
         ("approved", "validated"),
         ("validated", "in_progress"),
         ("in_progress", "done"),
@@ -1232,6 +1233,18 @@ LITE_SPEC_START_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
     ),
 )
 
+_LITE_SPEC_REVIEW_VALIDATION_TRANSITIONS = ("spec.move.review_to_validated",)
+LITE_SPEC_REVIEW_VALIDATION_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
+    version="LITE-SPEC-REVIEW-VALIDATION/v1",
+    leaves=_LITE_SPEC_REVIEW_VALIDATION_TRANSITIONS,
+    preset_grants=_explicit_preset_grants(_LITE_SPEC_REVIEW_VALIDATION_TRANSITIONS, {
+        "Validator": _LITE_SPEC_REVIEW_VALIDATION_TRANSITIONS,
+    }),
+    historical_authorities=(
+        ("spec.move.review_to_validated", "spec.move.approved_to_validated"),
+    ),
+)
+
 
 # Ordered oldest-to-newest.  Upgrade and normalization logic depends on this
 # order so that each introduction generation is classified independently.
@@ -1252,6 +1265,7 @@ PERMISSION_INTRODUCTION_MANIFESTS: tuple[PermissionIntroductionManifest, ...] = 
     LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_REOPEN_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_START_PERMISSION_INTRODUCTION_V1,
+    LITE_SPEC_REVIEW_VALIDATION_PERMISSION_INTRODUCTION_V1,
 )
 
 # Preserve the original generations for documents that still carry retired data.
@@ -1295,6 +1309,7 @@ PERMISSION_INTRODUCTION_MANIFESTS = tuple(
     LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_REOPEN_PERMISSION_INTRODUCTION_V1,
     LITE_SPEC_START_PERMISSION_INTRODUCTION_V1,
+    LITE_SPEC_REVIEW_VALIDATION_PERMISSION_INTRODUCTION_V1,
 ) = PERMISSION_INTRODUCTION_MANIFESTS
 
 
@@ -2588,7 +2603,7 @@ def get_builtin_presets() -> list[dict[str, Any]]:
     - QA:         owns test scenarios and test card lifecycle. Reads specs,
                   asks questions. Never submits any gate.
     - Validator:  exclusive gate-holder. Submits spec_validation, spec_evaluation,
-                  task_validation. Owns approved→validated,
+                  task_validation. Owns review→validated, approved→validated,
                   validated→in_progress, in_progress→done (spec) and the backward
                   unlock transitions. On cards, submits task validation; the
                   completion decision routes Validation→Done/Rejected

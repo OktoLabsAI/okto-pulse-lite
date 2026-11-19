@@ -177,10 +177,15 @@ Use `cancel` with a reason. The active state and Card type determine
 which actions are available. A Card's `validate` and `complete` actions
 accept the native execution report fields when a Board policy needs them.
 
-`start` can move a Spec from review to execution after the native
+`start` can move a Spec from Review to execution after the native
 planning, Checklist, architecture, evaluation and dependency checks.
-On Boards with the semantic Spec Validation Gate enabled, admit the
-Spec to validation and submit the evidence before starting from Validated.
+When the board requires Spec Validation, call `validate` from Review with
+the native `spec_validation` payload. Use the latest planning manifest,
+edition, technical version and validation head from the Spec's validation
+cycle. The response includes the native assessment conclusion. A failed
+assessment retains Review and advances the validation head. After a
+successful assessment and planning checks, call `start` from Validated.
+The `approve` action is available for optional approval.
 
 One transaction records the native move, lifecycle history and request
 receipt. The response gives the new state, the next transition revision

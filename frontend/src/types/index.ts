@@ -994,7 +994,7 @@ export interface RequirementLintSubmissionFence {
 export interface RequirementLintPreflight {
   assessment_kind: 'requirement_lint';
   subject_edition: number;
-  subject_status: 'approved';
+  subject_status: 'review' | 'approved';
   ruleset_digest: string;
   requirement_anchors: Array<{
     anchor_type: string;
@@ -3440,7 +3440,7 @@ export interface SpecValidationSubmitResponse {
   validation_id: string;
   validation_edition: number;
   is_current: boolean;
-  spec_status: 'approved' | 'validated';
+  spec_status: 'review' | 'approved' | 'validated';
   outcome: 'success' | 'failed';
   planning_result: 'ready' | 'blocked';
   decomposition_ids: string[];

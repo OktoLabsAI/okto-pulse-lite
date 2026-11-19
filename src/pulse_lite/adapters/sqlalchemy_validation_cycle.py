@@ -56,7 +56,7 @@ from pulse_lite.adapters.sqlalchemy_quality_assessment import (
 )
 from core.models.schemas import SpecValidationResponse
 from core.application.service_catalog import build_application_service_catalog
-from core.domain.spec_validation import require_spec_validation_edition
+from core.domain.spec_validation import SPEC_VALIDATION_SOURCE_STATES, require_spec_validation_edition
 from core.domain.spec_planning_readiness import SpecPlanningReadiness, SpecValidationSummary
 from core.domain.quality_assessment import (
     AssessmentKind,
@@ -718,7 +718,7 @@ def _policy_union_statement(
     ).where(
         QualityAssessmentLifecycleTransitionRow.subject_type == "spec",
         QualityAssessmentLifecycleTransitionRow.action == "admit_validation",
-        QualityAssessmentLifecycleTransitionRow.after_status == "approved",
+        QualityAssessmentLifecycleTransitionRow.after_status.in_(SPEC_VALIDATION_SOURCE_STATES),
         QualityAssessmentLifecycleTransitionRow.after_edition.is_not(None),
         scope_required_filter,
     )
@@ -1879,10 +1879,10 @@ class CommunitySqlAlchemyValidationCycleReader:
                         if current is not None
                         else (
                             ValidationCycleState.IN_PROGRESS
-                            if subject_status == "approved" and any_started
+                            if subject_status in SPEC_VALIDATION_SOURCE_STATES and any_started
                             else (
                                 ValidationCycleState.PENDING
-                                if subject_status == "approved"
+                                if subject_status in SPEC_VALIDATION_SOURCE_STATES
                                 else ValidationCycleState.NOT_STARTED
                             )
                         )
@@ -1915,7 +1915,7 @@ class CommunitySqlAlchemyValidationCycleReader:
                         ),
                         checks=checks,
                         remaining_actions=(
-                            actions if subject_status == "approved" else ()
+                            actions if subject_status in SPEC_VALIDATION_SOURCE_STATES else ()
                         ),
                         visible_sections=access.visible_sections,
                         planning_manifest=planning_manifests.get(ref.subject_id),
@@ -2134,10 +2134,10 @@ class CommunitySqlAlchemyValidationCycleReader:
                     if current is not None
                     else (
                         ValidationCycleState.IN_PROGRESS
-                        if status == "approved" and any_started
+                        if status in SPEC_VALIDATION_SOURCE_STATES and any_started
                         else (
                             ValidationCycleState.PENDING
-                            if status == "approved"
+                            if status in SPEC_VALIDATION_SOURCE_STATES
                             else ValidationCycleState.NOT_STARTED
                         )
                     )
@@ -2160,7 +2160,7 @@ class CommunitySqlAlchemyValidationCycleReader:
                 else None
             ),
             checks=checks,
-            remaining_actions=actions if status == "approved" else (),
+            remaining_actions=actions if status in SPEC_VALIDATION_SOURCE_STATES else (),
             visible_sections=access.visible_sections,
             planning_manifest=manifest,
             planning_readiness=planning,

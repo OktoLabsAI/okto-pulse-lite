@@ -100,6 +100,7 @@ from core.domain.human_validation_cycle import (
 )
 from core.domain.pending_qa import planning_qa_transition_requires_answers
 from core.domain.spec_validation import (
+    SPEC_VALIDATION_SOURCE_STATES,
     RequirementLintRequired,
     SpecValidationEditionConflict,
     SpecValidationGateNotReady,
@@ -11923,7 +11924,7 @@ class SpecService:
             # from approvedâ†’validated is blocked so users/agents cannot bypass the
             # quality check. Reopening a validated/in_progress/done Spec to Draft
             # starts the next editable validation edition.
-            if (spec.status == SpecStatus.APPROVED or direct_start) and validation_required:
+            if spec.status.value in SPEC_VALIDATION_SOURCE_STATES and validation_required:
                 # R4-IMP1: same block, normalized operational contract (GateContractError
                 # subclasses ValueError â€” no state-machine change, no auto-promotion).
                 from core.services.gate_contracts import (
@@ -12101,7 +12102,6 @@ class SpecService:
                 or (
                     data.status == SpecStatus.REVIEW
                     and old_status == SpecStatus.DRAFT
-                    and not validation_required
                 )
             )
             else None
@@ -12434,7 +12434,7 @@ class SpecService:
         actor_type: str = "user",
         surface: str = "service",
     ) -> dict:
-        """Submit a Spec Validation Gate record for a spec in 'approved' status.
+        """Submit a Spec Validation Gate record for a spec in Review or Approved.
 
         Runs coverage prerequisites and records the native quality outcome.
         Optionally appends an authorized decomposition review in the same unit
@@ -12513,9 +12513,9 @@ class SpecService:
                 },
             )
 
-        if spec.status != SpecStatus.APPROVED:
+        if spec.status.value not in SPEC_VALIDATION_SOURCE_STATES:
             raise SpecValidationGateNotReady(
-                "Spec must be approved before validation "
+                "Spec must be in Review or Approved before validation "
                 f"(currently '{spec.status.value}').",
                 details={"reason": "subject_not_approved", "status": spec.status.value},
             )
@@ -13100,7 +13100,7 @@ class SpecService:
         actor_type: str = "user",
         surface: str = "service",
     ) -> dict:
-        """Append a decomposition review in Approved or Validated without promoting.
+        """Append a decomposition review in Review, Approved or Validated without promoting.
 
         Caminho de escrita ÃšNICO da spec evaluation â€” consumido pelo endpoint
         REST ``POST /specs/{id}/evaluations`` e pelo MCP tool
@@ -13114,9 +13114,9 @@ class SpecService:
         spec = await self.get_spec(spec_id)
         if not spec:
             raise ValueError("Spec not found")
-        if spec.status not in (SpecStatus.APPROVED, SpecStatus.VALIDATED):
+        if spec.status.value not in SPEC_VALIDATION_SOURCE_STATES and spec.status != SpecStatus.VALIDATED:
             raise ValueError(
-                f"Spec must be in 'approved' or 'validated' status to submit evaluations "
+                f"Spec must be in 'review', 'approved' or 'validated' to submit evaluations "
                 f"(currently '{spec.status.value}')"
             )
 

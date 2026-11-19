@@ -57,7 +57,7 @@ def _validation_payload():
 
 
 @pytest_asyncio.fixture
-async def composition_client(db_factory, monkeypatch):
+async def composition_client(db_factory, monkeypatch, request):
     from pulse_lite.api import specs, allowed_transitions, auth_deps
     # The reusable fixture bypasses lint for unrelated gate cases. This suite
     # restores the actual requirement-lint predicate before doing any work.
@@ -65,11 +65,14 @@ async def composition_client(db_factory, monkeypatch):
     monkeypatch.setattr(relational_application, 'require_relational_application_adapter',
                         lambda: CommunityRelationalApplicationAdapter())
     board_id, spec_id = 'planning-native-board', 'planning-native-spec'
+    source_status = getattr(request, 'param', 'approved')
     async with db_factory() as db:
         async with CommunityUnitOfWork(db, actor=ACTOR, realm_scope=RealmScope.local()) as uow:
-            db.add(Board(id=board_id, realm_id='local', name='Native planning parity', owner_id=USER_ID, settings={}))
+            db.add(Board(id=board_id, realm_id='local', name='Native planning parity', owner_id=USER_ID,
+                         settings={'require_spec_validation': True}))
             db.add(_new_spec(id=spec_id, board_id=board_id, title='Native mock planning',
-                            created_by=USER_ID, status='approved', version=1, edition=1,
+                            created_by=USER_ID, status='approved' if source_status == 'approved' else 'draft',
+                            version=1, edition=1,
                             functional_requirements=[], business_rules=[], technical_requirements=[],
                             acceptance_criteria=[], test_scenarios=[], api_contracts=[],
                             integration_requirements=[], observability_requirements=[], decisions=[]))
@@ -95,12 +98,15 @@ async def composition_client(db_factory, monkeypatch):
     app.dependency_overrides[specs.get_unit_of_work] = uow_dependency
     monkeypatch.setattr(server, 'get_unit_of_work_factory_for_mcp', lambda: uow_factory)
     with TestClient(app) as client:
+        if source_status == 'review':
+            response = client.post(f'/api/v1/specs/{spec_id}/move', json={'status': 'review'})
+            assert response.status_code == 200, response.text
         yield client, spec_id, None
 
 
-async def _record_lint(db_factory, board_id, spec_id, *, findings):
+async def _record_lint(db_factory, board_id, spec_id, *, findings, reviewer_id=USER_ID):
     """Use the public coordinator with real preflight, authority, CAS and commit."""
-    actor = ActorContext(USER_ID, 'rest', board_id=board_id, actor_kind='human',
+    actor = ActorContext(reviewer_id, 'rest', board_id=board_id, actor_kind='human',
                          realm_scope=RealmScope.local())
     reader = CommunitySqlAlchemyQualityAssessmentPreflightReader(db_factory)
     preflight = await GetRequirementLintPreflightUseCase(preflight_reader=reader).execute(
@@ -129,6 +135,7 @@ async def _record_lint(db_factory, board_id, spec_id, *, findings):
 @pytest.mark.parametrize('surface', ['rest', 'mcp'])
 @pytest.mark.parametrize('quality_enabled', [True, False])
 @pytest.mark.parametrize('lint', ['missing', 'accepted_clean', 'accepted_findings'])
+@pytest.mark.parametrize('composition_client', ['review', 'approved'], indirect=True)
 async def test_native_lint_readiness_and_public_promotions(
     composition_client, db_factory, monkeypatch, surface, quality_enabled, lint,
 ):
@@ -183,7 +190,8 @@ async def test_native_lint_readiness_and_public_promotions(
     })
     assert preview.status_code == 200, preview.text
     transition = next(item for item in preview.json()['allowed_transitions'] if item['to_status'] == 'validated')
-    assert ('spec_validation_required' in transition['blocked_reason']) if quality_enabled else transition['blocked_reason'] is None
+    expected_gate = 'spec_validation_gate_required' if before[0] == 'review' else 'spec_validation_required'
+    assert (expected_gate in transition['blocked_reason']) if quality_enabled else transition['blocked_reason'] is None
     assert await persisted() == before
 
     if surface == 'rest':
@@ -200,7 +208,8 @@ async def test_native_lint_readiness_and_public_promotions(
         monkeypatch.setattr(server, '_get_agent_ctx', AsyncMock(return_value=SimpleNamespace(
             agent_id=USER_ID, agent_name='Lint parity reviewer', realm_id='local',
             permissions=['spec.read', 'spec.update', 'spec.entity.read', 'spec.entity.edit_fields',
-                         'spec.interact_in.approved', 'spec.validation.submit', 'spec.move.approved_to_validated'],
+                         f'spec.interact_in.{before[0]}', 'spec.validation.submit',
+                         f'spec.move.{before[0]}_to_validated'],
         )))
         if quality_enabled:
             tool = await server.mcp.get_tool('okto_pulse_submit_spec_validation')

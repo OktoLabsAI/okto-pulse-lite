@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26989,
-    "MODIFY": 3299,
+    "KEEP": 26967,
+    "MODIFY": 3321,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1665,7 +1665,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/move": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}": {
@@ -1721,7 +1721,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/validation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/stories/{story_id}/ideations": {
@@ -21277,7 +21277,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/specs/SpecValidationPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/specs/SpecsPanel.tsx": {
@@ -21421,7 +21421,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/specs/__tests__/SpecModalQaAnswer.test.tsx": {
@@ -21517,7 +21517,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/specs/specValidationAvailability.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/specs/useSpecCollectionEditor.ts": {
@@ -22113,7 +22113,7 @@
       "evidence": []
     },
     "files:community:frontend/src/types/index.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/types/knowledge-graph.ts": {
@@ -27201,7 +27201,7 @@
       "evidence": []
     },
     "files:community:tests/test_spec_planning_lint_parity.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_spec_planning_manifest.py": {
@@ -27233,7 +27233,7 @@
       "evidence": []
     },
     "files:community:tests/test_spec_validation_lifecycle_gate.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_spec_validation_native_gate.py": {
@@ -34389,7 +34389,7 @@
       "evidence": []
     },
     "files:core:tests/test_code_traceability_settings_permissions.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_cognitive_action_center_rest_s3_3.py": {
@@ -36641,7 +36641,7 @@
       "evidence": []
     },
     "files:core:tests/test_permission_namespace_introductions.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_permission_policy_port_contract.py": {
@@ -38945,7 +38945,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModalQaAnswer.test.tsx": {
@@ -44057,7 +44057,7 @@
       "evidence": []
     },
     "gate_contract:spec_validation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "gate_contract:state_transition": {
@@ -63593,7 +63593,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_spec_planning_lint_parity.py#test_native_lint_readiness_and_public_promotions": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_spec_planning_manifest.py#test_all_native_revision_triggers_compile_for_every_writer_operation": {
@@ -72461,7 +72461,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_code_traceability_settings_permissions.py#test_code_traceability_permission_generation_is_fail_closed": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_code_traceability_settings_permissions.py#test_incompatible_policy_is_refused_without_conversion": {
@@ -93589,7 +93589,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_permission_namespace_introductions.py#test_new_namespace_manifests_are_ordered_and_registered": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_permission_namespace_introductions.py#test_required_action_namespaces_are_present": {
@@ -115513,7 +115513,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#CurrentValidationCard::94": {
@@ -115529,7 +115529,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanel:SpecValidationPanel:355": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanelProps::59": {
@@ -115849,7 +115849,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModalQaAnswer.test.tsx#<module>::1": {
@@ -116113,11 +116113,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/specValidationAvailability.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/specValidationAvailability.ts#isSpecValidationAvailable:isSpecValidationAvailable:10": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/useSpecCollectionEditor.ts#<module>::1": {
@@ -118657,7 +118657,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/types/index.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/types/index.ts#Agent:Agent:2695": {
@@ -119873,7 +119873,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/types/index.ts#RequirementLintPreflight:RequirementLintPreflight:994": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/types/index.ts#RequirementLintSubmissionFence:RequirementLintSubmissionFence:988": {

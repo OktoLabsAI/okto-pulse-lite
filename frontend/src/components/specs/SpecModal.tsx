@@ -115,6 +115,7 @@ import { ArchitectureClassificationsPanel } from './ArchitectureClassificationsP
 import { ObservabilityRequirementsTab } from './ObservabilityRequirementsTab';
 import { KGValidationTab } from './KGValidationTab';
 import { SpecValidationPanel } from './SpecValidationPanel';
+import { canSubmitFromSpecStatus } from './specValidationAvailability';
 import {
   isAllowedTransitionActionable,
   policyTransitionRejectionMessage,
@@ -253,8 +254,8 @@ function requiresSpecValidationSubmission(
     && Array.isArray(transition.reason_codes)
     && transition.reason_codes.includes(SPEC_VALIDATION_REQUIRED_CODE)
     && typeof transition.blocked_reason === 'string'
-    && transition.blocked_reason.trimStart().startsWith(
-      `${SPEC_VALIDATION_REQUIRED_CODE}:`,
+    && /^(spec_validation_required|spec_validation_gate_required):/.test(
+      transition.blocked_reason.trimStart(),
     )
   );
 }
@@ -2035,13 +2036,13 @@ export function SpecModal({
       setCancelDialogOpen(true);
       return;
     }
-    // Spec Validation Gate: when the board opts in, intercept approved→validated
+    // When the board enables the gate, open the native validation form.
     // to show the new SubmitSpecValidationModal. The modal calls the backend gate
     // which runs coverage checks and then computes outcome — on success the spec
     // is promoted to validated automatically, so we just refetch after.
     if (
       status === 'validated'
-      && spec.status === 'approved'
+      && canSubmitFromSpecStatus(spec.status)
       && (
         requireSpecValidation
         || specValidationSubmissionRequired
@@ -2052,7 +2053,7 @@ export function SpecModal({
     }
     // Legacy path (pre-gate): direct move_spec with coverage gate feedback in the
     // existing validate modal.
-    if (status === 'validated' && spec.status === 'approved') {
+    if (status === 'validated' && canSubmitFromSpecStatus(spec.status)) {
       setShowValidateModal(true);
       setValidateResult({ success: false, error: null });
       setValidating(true);
@@ -2132,7 +2133,7 @@ export function SpecModal({
 
   if (!spec) return null;
 
-  const statusFlowStatuses = nextStatuses.filter((s) => !(s === 'validated' && spec.status === 'approved'));
+  const statusFlowStatuses = nextStatuses.filter((s) => !(s === 'validated' && canSubmitFromSpecStatus(spec.status)));
   const dependencyReadiness = canReadDependencies
     ? spec.dependency_readiness ?? null
     : null;
@@ -3041,7 +3042,7 @@ export function SpecModal({
               onOpenRequirementLintHelp={() =>
                 openContextualHelp('requirement-lint')}
               canSubmitValidation={
-                spec.status === 'approved'
+                canSubmitFromSpecStatus(spec.status)
                 && canSubmitValidation
                 && perms.has('spec.validation.submit')
               }
@@ -3191,7 +3192,7 @@ export function SpecModal({
             Delete spec
           </button>
           <div className="flex items-center gap-2">
-            {spec.status === 'approved' && canSubmitValidation && perms.has('spec.validation.submit') && (
+            {canSubmitFromSpecStatus(spec.status) && canSubmitValidation && perms.has('spec.validation.submit') && (
               <button
                 onClick={() => handleMoveSpec('validated' as SpecStatus)}
                 disabled={validating}

@@ -6014,7 +6014,8 @@
       "expected_revision",
       "reason",
       "report",
-      "request_id"
+      "request_id",
+      "spec_validation"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -14434,7 +14435,8 @@
       "expected_revision",
       "reason",
       "report",
-      "request_id"
+      "request_id",
+      "spec_validation"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -14481,7 +14483,8 @@
       "expected_revision",
       "reason",
       "report",
-      "request_id"
+      "request_id",
+      "spec_validation"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -14528,7 +14531,8 @@
       "expected_revision",
       "reason",
       "report",
-      "request_id"
+      "request_id",
+      "spec_validation"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -14575,7 +14579,8 @@
       "expected_revision",
       "reason",
       "report",
-      "request_id"
+      "request_id",
+      "spec_validation"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -14617,7 +14622,8 @@
       "expected_revision",
       "reason",
       "report",
-      "request_id"
+      "request_id",
+      "spec_validation"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -18967,7 +18973,7 @@
   },
   "okto_pulse_submit_code_investigation_receipt": {
     "destination": "FORMAL_REMOVAL",
-    "authority": "R03",
+    "authority": "R03/A1-01",
     "input_before": {
       "type": "object",
       "properties": {
@@ -19731,13 +19737,14 @@
       "expected_revision",
       "reason",
       "report",
-      "request_id"
+      "request_id",
+      "spec_validation"
     ],
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_submit_spec_validation": {
-    "destination": "REST/UI-only",
-    "authority": "M02/R08/K17",
+    "destination": "pulse_transition",
+    "authority": "M02/R08",
     "input_before": {
       "properties": {
         "board_id": {
@@ -20056,15 +20063,16 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": null,
-    "candidate_output_schema": null,
-    "same_envelope_names": [],
+    "candidate_input_schema": "pulse_transition.input.schema.json",
+    "candidate_output_schema": "pulse_transition.output.schema.json",
+    "same_envelope_names": [
+      "board_id"
+    ],
     "old_envelope_names_requiring_field_mapping": [
       "ambiguity",
       "ambiguity_justification",
       "assertiveness",
       "assertiveness_justification",
-      "board_id",
       "clarity",
       "clarity_justification",
       "confidence",
@@ -20081,7 +20089,15 @@
       "recommendation",
       "spec_id"
     ],
-    "new_envelope_names": [],
+    "new_envelope_names": [
+      "action",
+      "entity_ref",
+      "expected_revision",
+      "reason",
+      "report",
+      "request_id",
+      "spec_validation"
+    ],
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_submit_task_validation": {

@@ -150,7 +150,7 @@ async def _update_spec(service, db, *args, **kwargs):
 
 @pytest.mark.asyncio
 class TestStateGuard:
-    """Spec must be in 'approved' status to submit validation."""
+    """Spec validation is available from Review or Approved."""
 
     async def test_approved_status_allows_submit(self, db_factory):
         """Spec in 'approved' status should accept validation submission."""
@@ -578,54 +578,27 @@ class TestStateGuard:
                     data=_valid_submit_data(),
                 )
 
-    async def test_review_status_rejects_submit(self, db_factory):
-        """Spec in 'review' status must raise ValueError."""
-        spec_id = str(uuid.uuid4())
-        board_id = str(uuid.uuid4())
+    async def test_failed_assessment_keeps_spec_in_review(self, db_factory):
+        await _seed_board(db_factory)
         async with db_factory() as db:
-            db.add(
-                Board(
-                    id=board_id,
-                    name="Validation Gate Board",
-                    owner_id=USER_ID,
-                    realm_id="local",
-                    settings={
-                        "require_spec_validation": True,
-                        "min_spec_confidence": 80,
-                        "min_spec_assertiveness": 80,
-                        "max_spec_ambiguity": 30,
-                    },
-                )
-            )
-            db.add(
-                _new_spec(
-                    id=spec_id,
-                    board_id=board_id,
-                    title="Review Spec",
-                    status=SpecStatus.REVIEW,
-                    archived=False,
-                    acceptance_criteria=[],
-                    functional_requirements=[],
-                    test_scenarios=[],
-                    business_rules=[],
-                    technical_requirements=[],
-                    api_contracts=[],
-                    decisions=[],
-                    created_by=USER_ID,
-                )
-            )
+            spec = await db.get(Spec, SPEC_ID)
+            spec.status = SpecStatus.REVIEW
             await _commit(db)
-
             service = SpecService(db)
-            with pytest.raises(ValueError, match="'review'"):
-                await _submit_spec_validation(
-                    service,
-                    db,
-                    spec_id=spec_id,
-                    reviewer_id=USER_ID,
-                    reviewer_name="Tester",
-                    data=_valid_submit_data(),
-                )
+            result = await _submit_spec_validation(
+                service,
+                db,
+                spec_id=SPEC_ID,
+                reviewer_id=USER_ID,
+                reviewer_name="Tester",
+                data={**_valid_submit_data(), "confidence": 0},
+            )
+        assert result["spec_status"] == "review"
+        assert result["outcome"] == "failed"
+        async with db_factory() as db:
+            spec = await db.get(Spec, SPEC_ID)
+            assert spec.status == SpecStatus.REVIEW
+            assert spec.current_validation_id == result["id"]
 
     async def test_nonexistent_spec_rejects_submit(self, db_factory):
         """Submitting validation for a nonexistent spec must raise ValueError."""
