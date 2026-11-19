@@ -11,5 +11,14 @@ The baseline is the two pinned upstream 0.4.3 tags in
 | REST | Registered routes, request/response schemas and frontend references | [api_routes.csv](../inventory/api_routes.csv) and [baseline-openapi.json](../inventory/baseline-openapi.json). |
 | Board policy | Typed settings and gate decision contracts | [GATE_MATRIX.csv](../GATE_MATRIX.csv) and source references. |
 
-This records the preparatory state. File and contract changes enter this
-report when the corresponding candidate build and tests are available.
+Commit `4fa92deaab6a26c95fd3f823a4c8dd4f2720eed1` imports the full Core Git
+history and copies its tree under `upstream/core`. All 5,338 input blobs
+matched at the transplant commit, including Git file modes. See
+[blob verification](../inventory/transplant-blob-coverage.json).
+
+The exact transplant and a pristine checkout of the two tags returned equal
+health, HTML and normalized OpenAPI documents, and equal public MCP
+initialization, tools and resources. Both servers used new local stores.
+See [runtime comparison](../inventory/transplant-runtime-comparison.json).
+This establishes the integration checkpoint before the distribution and
+behavior changes.

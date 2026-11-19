@@ -24,9 +24,14 @@ interactions, theme coverage and per-view visual comparisons remain pending.
 Baseline Vitest measured 3,102 passed and 3 failed tests across 305 test files.
 The failures were in `HelpPanel.resourceGate.test.tsx` and two foreign Spec
 context cases in `CardModal.test.tsx`. The upstream browser run against the
-disposable packaged-matching server measured 8 passed, 26 failed, 2 skipped and
+disposable server with the freshly built bundle measured 8 passed, 26 failed, 2 skipped and
 1 that did not run. This run included the upstream graph, historical archive,
 onboarding, lineage and delivery suites. The R5 preservation spec is measured
 separately.
+
+The pristine tagged bundle and the exact R5 transplant returned identical
+HTML. The freshly rebuilt bundle generated a different HTML asset reference.
+The exact transplant check compares the shipped bundle from the tag.
+[Runtime evidence](inventory/transplant-runtime-comparison.json).
 
 Candidate screenshots, pixel comparisons and full UI parity are pending.
