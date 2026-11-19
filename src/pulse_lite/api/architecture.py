@@ -466,6 +466,7 @@ async def delete_architecture_design(
 async def get_architecture_diagram_payload(
     design_id: str,
     diagram_id: str,
+    version: int | None = Query(None, ge=1, description="Read Mermaid source recorded in this design version."),
     user_id: str = Depends(require_user),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
 ):
@@ -476,7 +477,7 @@ async def get_architecture_diagram_payload(
     store payload → "Diagram payload not found"."""
     try:
         result = await GetArchitectureDiagramPayloadUseCase().execute(
-            GetArchitectureDiagramPayloadCommand(design_id, diagram_id),
+            GetArchitectureDiagramPayloadCommand(design_id, diagram_id, version=version),
             actor=RESTAdapterContract.actor(user_id),
             uow=uow,
         )

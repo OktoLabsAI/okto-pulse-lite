@@ -1,11 +1,16 @@
 from base64 import b64encode
 from hashlib import sha256
+import json
 
 from fastmcp import Client
 import pytest
 from sqlalchemy import select
 
 from core.application.use_cases.base import ActorContext
+from core.application.use_cases.architecture_crud import (
+    GetArchitectureDiagramPayloadCommand,
+    GetArchitectureDiagramPayloadUseCase,
+)
 from core.infra.storage import configure_storage
 from core.models.schemas import SpecKnowledgeUpdate
 from core.ports.relational_application import register_relational_application_adapter
@@ -109,6 +114,60 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
             )
             assert revised["preview"]["hash"] != design["preview"]["hash"]
             assert (await read(revised))["result"] == revised
+
+            mermaid_source = (
+                "architecture-beta\n"
+                "  service api(server)[API]\n"
+                "  service db(database)[Database]\n"
+                "  api:R -- L:db\n"
+            )
+            mermaid = {
+                "id": "services", "title": "Service topology", "format": "mermaid",
+                "adapter_payload": mermaid_source,
+            }
+            authored = await call(
+                scope_ref=spec, resource_type="diagram", request_id="mermaid-initial",
+                content=[mermaid],
+                patch={"title": "Architecture", "global_description": "API and database."},
+            )
+            identity = authored["resource"]["id"]
+            edit_mermaid = {
+                "scope_ref": spec, "resource_type": "diagram", "resource_id": identity,
+                "expected_revision": authored["revision"],
+            }
+            invalid = await call(
+                **edit_mermaid, request_id="mermaid-malformed",
+                content=[{**mermaid, "adapter_payload": "architecture-beta\n api:R --"}],
+                error="VALIDATION_ERROR",
+            )
+            assert invalid.structuredContent["error"]["details"]["reason"] == "invalid_resource_payload"
+            assert (await read(authored))["result"] == authored
+
+            next_source = 'flowchart LR\n  API["API"] --> DB["Database"]\n'
+            updated = await call(
+                **edit_mermaid, request_id="mermaid-revised",
+                content=[{**mermaid, "adapter_payload": next_source}],
+            )
+            assert updated["preview"]["hash"] != authored["preview"]["hash"]
+            assert (await read(updated))["result"] == updated
+            assert await call(
+                **edit_mermaid, request_id="mermaid-revised",
+                content=[{**mermaid, "adapter_payload": next_source}],
+            ) == updated
+
+            await runtime.engine.dispose()
+            async with uows(actor=actor) as uow:
+                payloads = GetArchitectureDiagramPayloadUseCase()
+                for version, expected in ((None, next_source), (1, mermaid_source), (2, next_source)):
+                    reply = await payloads.execute(
+                        GetArchitectureDiagramPayloadCommand(identity, "services", "work", version=version),
+                        actor=actor, uow=uow,
+                    )
+                    assert reply.response.payload == expected
+                    assert reply.response.format == "mermaid"
+                    canonical = json.dumps(expected, ensure_ascii=False).encode("utf-8")
+                    assert reply.response.size_bytes == len(canonical)
+                    assert reply.response.content_hash == sha256(canonical).hexdigest()
 
             mockup = await call(
                 scope_ref=spec, resource_type="mockup", request_id="mockup",

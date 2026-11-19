@@ -1,0 +1,45 @@
+{
+  "authority": "A1-10",
+  "REST": {
+    "operation": "GET /api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    "baseline": "baseline-openapi.json",
+    "added_optional_parameter": {
+      "name": "version",
+      "in": "query",
+      "required": false,
+      "schema": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Read Mermaid source recorded in this design version.",
+        "title": "Version"
+      },
+      "description": "Read Mermaid source recorded in this design version."
+    },
+    "retained_original_parameters": true
+  },
+  "MCP": {
+    "tool": "pulse_resource_save",
+    "previous_lite_commit": "ad8acad2",
+    "branches_tested": [
+      "create",
+      "edit"
+    ],
+    "before_allowed_diagram_formats": [
+      "excalidraw_json"
+    ],
+    "after_allowed_diagram_formats": [
+      "mermaid",
+      "excalidraw_json"
+    ],
+    "mermaid_source_admitted_and_excalidraw_scene_retained": true,
+    "mismatched_format_and_payload_types_rejected": true,
+    "installed_tool_schema_matches_worktree": true
+  }
+}

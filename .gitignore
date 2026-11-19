@@ -63,6 +63,7 @@ tsconfig.tsbuildinfo
 .playwright-mcp/
 frontend/.playwright-cli/
 frontend/output/playwright/
+/frontend/src/components/architecture/mermaid-preview.generated.js
 
 # Local editable-install virtualenv used for development server
 .venv/

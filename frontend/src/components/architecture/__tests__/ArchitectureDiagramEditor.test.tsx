@@ -181,12 +181,21 @@ describe('ArchitectureDiagramEditor', () => {
     });
   });
 
-  it('shows non-Excalidraw diagram payloads instead of an empty canvas', () => {
+  it('renders Mermaid in a sandboxed frame and surfaces a preview error', () => {
     render(<ArchitectureDiagramEditor diagram={mermaidDiagram} onChange={vi.fn()} />);
 
     expect(screen.getByTestId('architecture-nonvisual-preview')).toHaveTextContent('Mermaid');
-    expect(screen.getByText(/UI --> API/)).toBeInTheDocument();
+    const frame = screen.getByTitle<HTMLIFrameElement>('Mermaid preview');
+    expect(frame).toHaveAttribute('sandbox', 'allow-scripts');
+    expect(frame.getAttribute('srcdoc')).not.toContain('UI --> API');
     expect(screen.queryByTestId('architecture-canvas')).not.toBeInTheDocument();
+    const data = { kind: 'architecture-mermaid-rendered', error: 'Unexpected token' };
+    fireEvent(window, new MessageEvent('message', { origin: 'http://localhost', source: frame.contentWindow, data }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    fireEvent(window, new MessageEvent('message', { origin: 'null', source: frame.contentWindow, data }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Unexpected token');
+    fireEvent.click(screen.getByTitle('Fullscreen diagram'));
+    expect(screen.getByTitle('Exit fullscreen')).toBeInTheDocument();
   });
 
   it('keeps non-Excalidraw raw payload edits in the original format', () => {
@@ -194,14 +203,14 @@ describe('ArchitectureDiagramEditor', () => {
     render(<ArchitectureDiagramEditor diagram={mermaidDiagram} onChange={onChange} />);
 
     fireEvent.click(screen.getByTitle('Raw payload'));
-    fireEvent.change(screen.getByRole('textbox'), {
-      target: { value: 'graph LR\n  API --> Queue' },
+    fireEvent.change(screen.getByRole('textbox', { name: 'Mermaid source' }), {
+      target: { value: 'graph LR\n  API --> Queue\n' },
     });
-    fireEvent.click(screen.getByText('Apply Raw'));
+    fireEvent.click(screen.getByRole('button', { name: 'Apply source' }));
 
     const updated = onChange.mock.calls[onChange.mock.calls.length - 1][0] as ArchitectureDiagram;
     expect(updated.format).toBe('mermaid');
-    expect(updated.adapter_payload).toBe('graph LR\n  API --> Queue');
+    expect(updated.adapter_payload).toBe('graph LR\n  API --> Queue\n');
   });
 
   it('moves visual elements with pointer drag', () => {

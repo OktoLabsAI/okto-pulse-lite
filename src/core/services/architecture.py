@@ -15,10 +15,12 @@ import re
 import logging
 import uuid
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass
 from time import perf_counter
 from typing import Any
 
+from anyio import to_thread
 from pydantic import TypeAdapter, ValidationError
 
 from core.ports.architecture_persistence import (
@@ -34,6 +36,7 @@ from core.models.schemas import (
     ArchitectureDesignResponse,
     ArchitectureDesignSummary,
     ArchitectureDesignUpdate,
+    ArchitectureDiagramPayloadResponse,
     ArchitectureDiffResponse,
     ArchitectureWarningAcknowledgementRequest,
 )
@@ -42,6 +45,11 @@ from core.services.architecture_observability import (
     observe_architecture_gate_eval,
     observe_architecture_projection,
     observe_architecture_warning_ack,
+)
+from core.services.architecture_mermaid import (
+    MERMAID_FORMAT,
+    mermaid_syntax_issues,
+    require_mermaid_text,
 )
 
 _BOUNDARIES_ADAPTER = TypeAdapter(ArchitectureBoundaries)
@@ -198,6 +206,7 @@ logger = logging.getLogger("okto_pulse.architecture")
 
 ARCHITECTURE_DESIGN_SCHEMA_VERSION = "2026-05-04"
 SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT = "excalidraw_json"
+AUTHORING_DIAGRAM_FORMATS = (SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT, MERMAID_FORMAT)
 
 TOPOLOGY_WARNING_CODES: frozenset[str] = frozenset({
     "isolated_entity_node",
@@ -692,7 +701,7 @@ def architecture_design_payload_schema() -> dict[str, Any]:
             "allowed_values": {
                 "parent_type": ["ideation", "refinement", "spec", "card"],
                 "interface.direction": sorted(ALLOWED_INTERFACE_DIRECTIONS),
-                "diagram.format": [SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT],
+                "diagram.format": list(AUTHORING_DIAGRAM_FORMATS),
                 "excalidraw.connectionType": sorted(ALLOWED_CONNECTION_TYPES),
                 "topology_warning.code": sorted(TOPOLOGY_WARNING_CODES),
                 "topology_warning.severity": ["warning"],
@@ -724,7 +733,8 @@ def architecture_design_payload_schema() -> dict[str, Any]:
                     "title should name the architecture slice being described",
                     "global_description should explain architecture intent, boundaries, responsibilities, and important constraints",
                     "entities, interfaces, and diagrams should be present whenever they reduce ambiguity for implementers or validators",
-                    "diagram.format must be excalidraw_json; Mermaid, PlantUML, C4, SVG, and raw snippets belong only in descriptive text such as entity responsibility, boundaries, notes, or global_description",
+                    "Prefer diagram.format='mermaid' with editable Mermaid source in adapter_payload for new architecture diagrams.",
+                    "Use diagram.format='excalidraw_json' for visual scenes and models with linked Excalidraw elements.",
                 ],
             },
             "entity_type_examples": [
@@ -1392,6 +1402,15 @@ class RawArchitectureDiagramAdapter(ArchitectureDiagramAdapter):
             raise ValueError("raw diagram payload must be string, object, or array")
 
 
+class MermaidArchitectureDiagramAdapter(ArchitectureDiagramAdapter):
+    """Preserve source text exactly across the native payload store."""
+
+    format = MERMAID_FORMAT
+
+    def validate(self, payload: Any) -> None:
+        require_mermaid_text(payload)
+
+
 class ArchitectureDiagramAdapterRegistry:
     """Registry that resolves diagram adapters by format."""
 
@@ -1399,7 +1418,7 @@ class ArchitectureDiagramAdapterRegistry:
         raw = RawArchitectureDiagramAdapter()
         self._adapters: dict[str, ArchitectureDiagramAdapter] = {
             raw.format: raw,
-            "mermaid": raw,
+            MERMAID_FORMAT: MermaidArchitectureDiagramAdapter(),
             "svg": raw,
             "plantuml": raw,
             "c4": raw,
@@ -2343,7 +2362,8 @@ class ArchitecturePropagationEligibilityPolicy:
         reason: str,
     ) -> ArchitecturePropagationEligibility:
         diagrams = await repo._diagrams_for_validation(list(design.diagrams or []))
-        critique = repo.critique_payload(
+        critique = await to_thread.run_sync(
+            repo.critique_payload,
             {
                 "title": design.title,
                 "global_description": design.global_description,
@@ -2517,7 +2537,7 @@ class ArchitectureDesignRepository:
         critique_input["diagrams"] = await self._diagrams_for_validation(
             list(payload.get("diagrams") or [])
         )
-        critique = self._critique_for_save(
+        critique = await self._critique_for_save(
             design_id=design_id,
             board_id=board_id,
             entity_type=parent_type,
@@ -2621,12 +2641,13 @@ class ArchitectureDesignRepository:
             "interfaces": payload.get("interfaces", design.interfaces or []),
             "diagrams": candidate_diagrams,
         }
-        critique = self._critique_for_save(
+        critique = await self._critique_for_save(
             design_id=design.id,
             board_id=design.board_id,
             entity_type=design.parent_type,
             payload=candidate_payload,
             acknowledgement=acknowledgement,
+            existing_diagrams=design.diagrams or [],
         )
         if "title" in payload:
             design.title = payload["title"]
@@ -2669,7 +2690,7 @@ class ArchitectureDesignRepository:
             )
         return design
 
-    def _critique_for_save(
+    async def _critique_for_save(
         self,
         *,
         design_id: str,
@@ -2677,8 +2698,26 @@ class ArchitectureDesignRepository:
         entity_type: str | None,
         payload: dict[str, Any],
         acknowledgement: ArchitectureWarningAcknowledgementRequest | dict[str, Any] | None,
+        existing_diagrams: Sequence[dict[str, Any]] = (),
     ) -> dict[str, Any]:
-        critique = self.critique_payload(payload)
+        prior_mermaid_refs = {
+            (diagram.get("id"), diagram.get("adapter_payload_ref"))
+            for diagram in existing_diagrams
+            if diagram.get("format") == MERMAID_FORMAT and diagram.get("adapter_payload_ref")
+        }
+        for index, diagram in enumerate(payload.get("diagrams") or []):
+            if (
+                isinstance(diagram, dict)
+                and diagram.get("format") == MERMAID_FORMAT
+                and diagram.get("adapter_payload") is None
+            ):
+                identity = diagram.get("id")
+                ref = diagram.get("adapter_payload_ref")
+                if not isinstance(identity, str) or not isinstance(ref, str) or (identity, ref) not in prior_mermaid_refs:
+                    raise ArchitecturePayloadValidationError(
+                        [f"diagrams[{index}].adapter_payload must contain Mermaid source for this diagram."]
+                    )
+        critique = await to_thread.run_sync(self.critique_payload, payload)
         issues = list(critique.get("issues") or [])
         if issues:
             raise ArchitecturePayloadValidationError(issues)
@@ -2715,7 +2754,7 @@ class ArchitectureDesignRepository:
         for diagram in diagrams:
             item = dict(diagram)
             ref = item.get("adapter_payload_ref")
-            if ref and "adapter_payload" not in item:
+            if ref and "adapter_payload" not in item and item.get("format") != MERMAID_FORMAT:
                 try:
                     loaded = await self.diagram_store.load_payload(ref)
                     # payload_text retorna string JSON; o TopologyWarningEngine
@@ -2913,6 +2952,20 @@ class ArchitectureDesignRepository:
         if design is None:
             raise ValueError(f"architecture design not found: {design_id}")
         envelope = self._envelope_snapshot(design)
+        for diagram in envelope["diagrams"]:
+            ref = diagram.get("adapter_payload_ref")
+            if diagram.get("format") != MERMAID_FORMAT or not ref:
+                continue
+            try:
+                source = await self.diagram_store.load_payload(ref)
+            except KeyError:
+                continue
+            if isinstance(source, str):
+                # The current payload row is mutable. Record the exact source
+                # in the immutable version so later edits cannot replace it.
+                diagram["adapter_payload"] = source
+                diagram["content_hash"] = _hash_payload(source)
+                diagram["size_bytes"] = _payload_size(source)
         return await _architecture_create(
             self.db,
             "architecture_design_version",
@@ -2931,6 +2984,30 @@ class ArchitectureDesignRepository:
             created_by=actor_id,
             change_summary=reason,
         )
+
+    async def mermaid_at_version(
+        self, design_id: str, diagram_id: str, version: int,
+    ) -> ArchitectureDiagramPayloadResponse | None:
+        rows = await _architecture_list(
+            self.db,
+            "architecture_design_version",
+            filters=(_arf("design_id", "eq", design_id), _arf("version", "eq", version)),
+            limit=1,
+        )
+        if not rows:
+            return None
+        for diagram in rows[0].envelope_snapshot.get("diagrams", []):
+            source = diagram.get("adapter_payload")
+            if diagram.get("id") == diagram_id and diagram.get("format") == MERMAID_FORMAT and isinstance(source, str):
+                return ArchitectureDiagramPayloadResponse(
+                    design_id=design_id,
+                    diagram_id=diagram_id,
+                    format=MERMAID_FORMAT,
+                    content_hash=_hash_payload(source),
+                    size_bytes=_payload_size(source),
+                    payload=source,
+                )
+        return None
 
     async def diff(self, design_id: str, from_version: int, to_version: int) -> ArchitectureDiffResponse:
         rows = await _architecture_list(
@@ -3064,7 +3141,7 @@ class ArchitectureDesignRepository:
         # consistent with the entity's entity_type and the canonical registry.
         if isinstance(diagrams_value, list):
             for d_index, raw_diagram in enumerate(diagrams_value):
-                if not isinstance(raw_diagram, dict):
+                if not isinstance(raw_diagram, dict) or raw_diagram.get("format") == MERMAID_FORMAT:
                     continue
                 adapter_payload = raw_diagram.get("adapter_payload")
                 if not isinstance(adapter_payload, dict):
@@ -3312,6 +3389,7 @@ class ArchitectureDesignRepository:
 
         seen_ids: dict[str, int] = {}
         seen_titles: dict[str, int] = {}
+        mermaid_sources: list[tuple[str, str]] = []
         for index, raw_diagram in enumerate(raw_diagrams):
             path = f"diagrams[{index}]"
             if not isinstance(raw_diagram, dict):
@@ -3332,16 +3410,18 @@ class ArchitectureDesignRepository:
                     seen_titles[title_key] = index
 
             format_name = raw_diagram.get("format") or SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT
-            if format_name != SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT:
+            if format_name not in AUTHORING_DIAGRAM_FORMATS:
                 issues.append(
                     f"{path}.format='{format_name}' is unsupported. Architecture Design diagrams must use "
-                    f"format='{SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT}'. Mermaid, PlantUML, C4, SVG, and raw "
+                    "format='mermaid' or format='excalidraw_json'. PlantUML, C4, SVG, and raw "
                     "snippets are accepted only as descriptive text in entity responsibility, boundaries, notes, "
                     "or global_description; they cannot be registered as diagram formats."
                 )
                 continue
             payload_present = "adapter_payload" in raw_diagram and raw_diagram.get("adapter_payload") is not None
             if not payload_present:
+                if format_name == MERMAID_FORMAT and not raw_diagram.get("adapter_payload_ref"):
+                    issues.append(f"{path}.adapter_payload must contain Mermaid source.")
                 continue
             payload = raw_diagram.get("adapter_payload")
             try:
@@ -3350,8 +3430,11 @@ class ArchitectureDesignRepository:
             except Exception as exc:
                 issues.append(f"{path}.adapter_payload invalid for format '{format_name}': {exc}")
                 continue
-            if format_name == "excalidraw_json" and isinstance(payload, dict):
+            if format_name == MERMAID_FORMAT:
+                mermaid_sources.append((f"{path}.adapter_payload", payload))
+            elif isinstance(payload, dict):
                 self._validate_excalidraw_links(path, payload, entity_refs, interface_refs, interface_items, issues, warnings)
+        issues.extend(mermaid_syntax_issues(mermaid_sources))
 
     def _validate_excalidraw_links(
         self,
@@ -3521,7 +3604,7 @@ class ArchitectureDesignRepository:
             lower = message.casefold()
             if ".format" in lower and "excalidraw_json" in lower:
                 fixes.append(
-                    "Use diagrams[].format='excalidraw_json'. Put Mermaid, PlantUML, C4, SVG, or raw snippets "
+                    "Use diagrams[].format='mermaid' for source or 'excalidraw_json' for a scene. Put PlantUML, C4, SVG, or raw snippets "
                     "in entity responsibility, boundaries, notes, or global_description instead of diagram formats."
                 )
             elif "connectiontype" in lower:
@@ -3612,6 +3695,11 @@ class ArchitectureDesignRepository:
                 diagram["adapter_payload_ref"] = payload_row.id
                 diagram["content_hash"] = payload_row.content_hash
                 diagram["size_bytes"] = payload_row.size_bytes
+            elif format_name == MERMAID_FORMAT:
+                ref = diagram["adapter_payload_ref"]
+                info = await self.diagram_store.stat(ref)
+                diagram["content_hash"] = info["content_hash"]
+                diagram["size_bytes"] = info["size_bytes"]
             normalized_diagrams.append(diagram)
         return normalized_diagrams
 

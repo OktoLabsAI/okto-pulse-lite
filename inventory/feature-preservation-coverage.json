@@ -2,8 +2,8 @@
   "total_inventory": 30289,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27119,
-    "MODIFY": 3167,
+    "KEEP": 27103,
+    "MODIFY": 3183,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -233,7 +233,7 @@
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/architecture/{design_id}/diff": {
@@ -1081,7 +1081,7 @@
       "evidence": []
     },
     "api_routes:community:PATCH:/api/v1/architecture/{design_id}": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}": {
@@ -1177,7 +1177,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/architecture/validate": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/architecture/{design_id}/diagrams/import-excalidraw": {
@@ -1505,7 +1505,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/ideations/{ideation_id}/architecture": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/ideations/{ideation_id}/derive-spec": {
@@ -1609,7 +1609,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/architecture": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/derive-spec": {
@@ -1645,7 +1645,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/architecture": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/evaluations": {
@@ -1749,7 +1749,7 @@
       "evidence": []
     },
     "api_routes:community:PUT:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:PUT:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}": {
@@ -19453,11 +19453,11 @@
       "evidence": []
     },
     "files:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/architecture/ArchitectureTab.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx": {
@@ -19469,7 +19469,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": {
@@ -38133,7 +38133,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": {
@@ -107225,11 +107225,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditor:ArchitectureDiagramEditor:432": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditorProps::114": {
@@ -107321,7 +107321,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureCanvasElement::87": {
@@ -107345,7 +107345,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTabProps::62": {
@@ -107413,7 +107413,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx#<module>::1": {

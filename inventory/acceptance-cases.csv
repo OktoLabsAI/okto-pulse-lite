@@ -22,7 +22,7 @@ A20,design system CRUD e vinculação,PARTIAL,tests/test_spec_lineage_design_sys
 A21,mockup aplica versão correta do design system,PENDING,
 A22,Help e About intactos.,CHECKPOINT,UI_PRESERVATION_REPORT.md
 A23,KB CRUD/preview,PARTIAL,tests/test_spec_c_knowledge_workspace_backend.py
-A24,Mermaid/diagrama CRUD/preview,PENDING,
+A24,Mermaid/diagrama CRUD/preview,PASS,inventory/r5-a1-mermaid-verification.json
 A25,HTML mockup CRUD/sanitização/preview,PENDING,
 A26,recursos em detalhe de entidade,PENDING,
 A27,links cruzados não quebrados,PENDING,
@@ -83,8 +83,8 @@ A81,"Gates de Ideation, Refinement e Spec permanecem em serviço e na UI.",PARTI
 A82,Gates de Task/Test/Bug/Delivery são configuráveis por board e bloqueiam transições indevidas.,PENDING,
 A83,"Duas políticas diferentes produzem resultados determinísticos distintos, persistidos após restart.",PENDING,
 A84,"Resources e KB mantêm CRUD, edição, preview, escopo, versão e links existentes.",PENDING,
-A85,"Mermaid arquitetural pode ser criado, renderizado e reeditado a partir do fonte versionado.",PENDING,
-A86,Erro de Mermaid não destrói resource anteriormente válido.,PENDING,
+A85,"Mermaid arquitetural pode ser criado, renderizado e reeditado a partir do fonte versionado.",PASS,inventory/r5-a1-mermaid-verification.json
+A86,Erro de Mermaid não destrói resource anteriormente válido.,PASS,inventory/r5-a1-mermaid-verification.json
 A87,"Lineage/dependencies/`precedes` preservados em sua UI e motor original, independentes de Mermaid.",PENDING,
 A88,"Mockup HTML/artefatos suportados mantêm editor, preview seguro e vínculo à entidade.",PENDING,
 A89,"Guidelines mantêm CRUD, versões, escopos, associação e resolução de precedência.",PENDING,

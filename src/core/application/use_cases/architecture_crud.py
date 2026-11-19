@@ -34,10 +34,11 @@ mutation, then return the projected ``to_response`` — exactly as the legacy
 
 from __future__ import annotations
 
-from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
-
 from typing import Any
 
+from anyio import to_thread
+
+from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
 from core.application.use_cases.base import (
     ActorContext,
     ConflictError,
@@ -556,7 +557,7 @@ class ValidateArchitecturePayloadUseCase:
         uow: PulseUnitOfWork,
     ) -> ValidateArchitecturePayloadResult:
         repo = uow.services.architecture_designs
-        critique = repo.critique_payload(command.payload)
+        critique = await to_thread.run_sync(repo.critique_payload, command.payload)
         if command.design_id:
             critique["structured_warnings"] = [
                 {
@@ -696,7 +697,7 @@ class McpValidateArchitecturePayloadUseCase:
             }
             parent_type = command.parent_type
 
-        critique = repo.critique_payload(candidate)
+        critique = await to_thread.run_sync(repo.critique_payload, candidate)
         if not command.commit_requested or not critique.get("valid"):
             await commit(uow)
             return McpValidateArchitecturePayloadResult(
@@ -851,17 +852,20 @@ class ArchitecturePropagationReportUseCase:
 
 
 class GetArchitectureDiagramPayloadCommand:
-    __slots__ = ("design_id", "diagram_id", "board_id")
+    __slots__ = ("design_id", "diagram_id", "board_id", "version")
 
     def __init__(
         self,
         design_id: str,
         diagram_id: str,
         board_id: str | None = None,
+        *,
+        version: int | None = None,
     ) -> None:
         self.design_id = design_id
         self.diagram_id = diagram_id
         self.board_id = board_id
+        self.version = version
 
 
 class GetArchitectureDiagramPayloadResult:
@@ -896,6 +900,13 @@ class GetArchitectureDiagramPayloadUseCase:
             command.design_id,
             board_id=command.board_id,
         )
+        if command.version is not None:
+            historical = await uow.services.architecture_designs.mermaid_at_version(
+                command.design_id, command.diagram_id, command.version,
+            )
+            if historical is None:
+                raise EntityNotFoundError("Diagram payload", command.diagram_id)
+            return GetArchitectureDiagramPayloadResult(historical)
         diagram = next(
             (
                 item

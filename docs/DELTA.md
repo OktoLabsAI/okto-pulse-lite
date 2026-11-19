@@ -330,11 +330,23 @@ accepts `excalidraw_json` and directs Mermaid to descriptive text. The
 existing `ArchitectureDiagramEditor` edits native Excalidraw scenes. The
 Markdown renderer can display Mermaid in descriptive content.
 
-R5-A1 adds authored Mermaid source to the native architecture resource path.
-The existing `ArchitectureDesign` envelope, diagram payload read and design
-revision fences are the starting points for the change. Source validation
-and safe preview must precede a committed replacement. The acceptance covers
-create, edit, readback, malformed input and the existing Excalidraw path.
+R5-A1 accepts editable Mermaid source in `adapter_payload` with
+`format: "mermaid"` in native architecture resources. The existing
+Excalidraw canvas and import flow remain available. Mermaid is the initial
+format in the new architecture form.
+
+The REST create and update routes and Lite MCP use the same syntax validator
+before the native write. Vite packages its Mermaid grammar during the build.
+The installed Python process runs the parser in a bounded V8 isolate.
+The Architecture tab renders the source in a sandboxed browser frame that
+loads the packaged renderer and blocks network requests from the diagram.
+
+The current native payload read continues to serve the diagram source.
+`GET /api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload?version=1`
+reads the exact Mermaid source in the first immutable design snapshot.
+Snapshots created before this change may lack the historical source.
+Current and prior sources are available after later successful edits and
+after a rejected syntax error.
 The SDLC lineage contract remains under A1-11.
 [Addendum crosswalk](../inventory/r5-addendum-crosswalk.csv).
 

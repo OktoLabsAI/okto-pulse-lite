@@ -24,7 +24,13 @@ ADDENDUM_GATE_AUTHORITIES = {
     "spec_dependencies": "A1-06/A1-07",
     "human_control_required": "A1-06/A1-07",
 }
-GUIDELINE_UI_DELTA_SYMBOLS = {
+UI_DELTA_SYMBOLS = {
+    "frontend/src/components/architecture/ArchitectureTab.tsx": {
+        "<module>", "makeBlankDiagram", "ArchitectureTab",
+    },
+    "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx": {
+        "<module>", "parseRawPayload", "ArchitectureDiagramEditor",
+    },
     "frontend/src/types/policy-governance.ts": {
         "<module>", "CreateGuidelineRevisionRequest", "GuidelineMetric", "GuidelineMetricInput",
         "PreviewGuidelineImpactRequest",
@@ -156,6 +162,12 @@ POLICY_DELTAS = {
 }
 
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/services/architecture.py"): ("A1-10", "Validate native Mermaid source and preserve it in design revision snapshots. Keep Excalidraw scene authoring and validation."),
+    ("core", "src/okto_pulse/core/application/use_cases/architecture_crud.py"): ("A1-10", "Use native syntax validation and expose exact versioned Mermaid source behind existing design access."),
+    ("community", "src/okto_pulse/community/api/architecture.py"): ("A1-10", "Accept authored Mermaid and optionally read its source from a design version."),
+    ("community", "frontend/src/components/architecture/ArchitectureTab.tsx"): ("A1-10", "Offer new Mermaid source and preserve Excalidraw canvas, creation and imports."),
+    ("community", "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx"): ("A1-10", "Add a sandboxed Mermaid preview and keep exact source editing alongside the original visual editor."),
+    ("community", "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx"): ("A1-10", "Verify isolated preview, syntax error display and exact Mermaid source editing alongside Excalidraw."),
     ("community", "pyproject.toml"): ("M01/R07", "Merge package metadata, dependencies, entry points and wheel contents."),
     ("community", "uv.lock"): ("M01/R07", "Resolve the single distribution and retain the pinned runtime dependency versions."),
     ("community", "build.sh"): ("M01/R07", "Build one wheel and verify the packaged frontend."),
@@ -524,8 +536,8 @@ def apply_source_delta(entry: dict) -> None:
     if entry["disposition"] != "KEEP":
         return
     edition, path = entry["repository"], entry["path"]
-    if entry["id"].startswith("ui_components:") and path in GUIDELINE_UI_DELTA_SYMBOLS:
-        if entry["symbol"] not in GUIDELINE_UI_DELTA_SYMBOLS[path]:
+    if entry["id"].startswith("ui_components:") and path in UI_DELTA_SYMBOLS:
+        if entry["symbol"] not in UI_DELTA_SYMBOLS[path]:
             return
     semantic = FILE_DELTAS.get((edition, path))
     moved = (
@@ -542,6 +554,13 @@ def apply_source_delta(entry: dict) -> None:
             "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
             "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
             "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/import",
+            "api_routes:community:POST:/api/v1/specs/{spec_id}/architecture",
+            "api_routes:community:POST:/api/v1/ideations/{ideation_id}/architecture",
+            "api_routes:community:POST:/api/v1/refinements/{refinement_id}/architecture",
+            "api_routes:community:PATCH:/api/v1/architecture/{design_id}",
+            "api_routes:community:POST:/api/v1/architecture/validate",
+            "api_routes:community:GET:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+            "api_routes:community:PUT:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
         }
     ):
         entry.update(disposition="MODIFY", authority=semantic[0], justification=semantic[1])

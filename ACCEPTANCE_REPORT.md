@@ -64,6 +64,19 @@ rejected explicit threshold maps and returned the same definitions in
 the old and new revisions. A90 passed at this checkpoint.
 [Guideline board adoption evidence](inventory/r5-a1-guideline-overrides-verification.json).
 
+The A1-10 architecture checkpoint adds Mermaid source authoring to REST,
+Lite MCP and the native Resources tab. The installed wheel started without
+Node on PATH. The browser created a diagram, rendered the source in a
+sandboxed frame, saved an edited revision and displayed a syntax error on a
+later draft. A malformed save returned HTTP 422 while both saved sources and
+the current content hash remained available. The native design snapshot
+retains exact source for new Mermaid revisions. REST also deleted a
+disposable Mermaid resource and reloaded an Excalidraw scene. The focused
+suites passed 42 backend and 60 frontend tests. A24, A85 and A86 passed at
+this checkpoint.
+[Architecture Mermaid evidence](inventory/r5-a1-mermaid-verification.json).
+[Installed REST and MCP schema diff](inventory/r5-mermaid-schema-diff.json).
+
 The installed Lite listener passed the read probe with a key carrying a
 legacy board-read denial. Both listeners used their default loopback binds on
 initial startup, restart and startup from a restored copy. The HTTP regression

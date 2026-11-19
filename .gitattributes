@@ -2,3 +2,4 @@
 # Generated assets are authenticated byte-for-byte by the distribution manifest.
 # Preserve their exact bytes even in Windows checkouts with core.autocrlf=true.
 /src/pulse_lite/frontend_dist/** -text
+/src/core/services/mermaid_parser.js -text

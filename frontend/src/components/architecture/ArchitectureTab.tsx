@@ -537,15 +537,22 @@ function textToSchema(value: string): Record<string, unknown> | null {
   }
 }
 
-function makeBlankDiagram(order: number): ArchitectureDiagram {
+const MERMAID_STARTER = 'flowchart LR\n  Client --> Service\n';
+type AuthoringDiagramFormat = 'mermaid' | 'excalidraw_json';
+
+function makeBlankDiagram(
+  order: number,
+  format: AuthoringDiagramFormat,
+  source = MERMAID_STARTER,
+): ArchitectureDiagram {
   return {
     id: `diag_${Date.now()}`,
     title: `Diagram ${order + 1}`,
     diagram_type: 'container',
-    format: 'excalidraw_json',
+    format,
     description: null,
     order_index: order,
-    adapter_payload: {
+    adapter_payload: format === 'mermaid' ? source : {
       type: 'excalidraw',
       version: 2,
       elements: [],
@@ -707,6 +714,8 @@ export function ArchitectureTab({
   const [showImport, setShowImport] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
+  const [newDiagramFormat, setNewDiagramFormat] = useState<AuthoringDiagramFormat>('mermaid');
+  const [newMermaidSource, setNewMermaidSource] = useState(MERMAID_STARTER);
   const [entityDraft, setEntityDraft] = useState<ArchitectureEntityDraft | null>(null);
   const [interfaceDraft, setInterfaceDraft] = useState<ArchitectureInterface | null>(null);
   const [editingEntityIndex, setEditingEntityIndex] = useState<number | null>(null);
@@ -1172,7 +1181,10 @@ export function ArchitectureTab({
   };
 
   const createDesign = async () => {
-    if (entityAuthoringLocked || !newTitle.trim() || !newDescription.trim()) return;
+    if (
+      entityAuthoringLocked || !newTitle.trim() || !newDescription.trim()
+      || (newDiagramFormat === 'mermaid' && !newMermaidSource.trim())
+    ) return;
     setCreating(true);
     const origin = currentReadScope.current;
     const isCurrent = () => currentReadScope.current.scope === origin.scope && currentReadScope.current.generation === origin.generation;
@@ -1182,7 +1194,7 @@ export function ArchitectureTab({
         global_description: newDescription.trim(),
         entities: [],
         interfaces: [],
-        diagrams: [makeBlankDiagram(0)],
+        diagrams: [makeBlankDiagram(0, newDiagramFormat, newMermaidSource)],
       });
       if (!isCurrent()) return;
       const receipt = { id: created.id, version: created.version, kind: 'create' as const };
@@ -1374,9 +1386,9 @@ export function ArchitectureTab({
     });
   };
 
-  const addDiagram = () => {
+  const addDiagram = (format: AuthoringDiagramFormat) => {
     if (!design || authoringLocked) return;
-    const next = makeBlankDiagram(design.diagrams.length);
+    const next = makeBlankDiagram(design.diagrams.length, format);
     patchDesign({ diagrams: [...design.diagrams, next] });
     setSelectedDiagramId(next.id || '');
   };
@@ -1405,7 +1417,7 @@ export function ArchitectureTab({
   };
 
   const addEntityToCurrentDiagram = (entity: ArchitectureEntity, index: number) => {
-    if (!design || !selectedDiagram || authoringLocked) return;
+    if (!design || !selectedDiagram || selectedDiagram.format === 'mermaid' || authoringLocked) return;
     const nextDiagram = addEntityNodeToDiagram(selectedDiagram, entity, index);
     patchDesign({
       diagrams: design.diagrams.map((diagram) => (diagram.id === nextDiagram.id ? nextDiagram : diagram)),
@@ -1413,7 +1425,7 @@ export function ArchitectureTab({
   };
 
   const addComponentToCurrentDiagram = (preset: ArchitectureComponentPreset) => {
-    if (!design || !selectedDiagram || authoringLocked) return;
+    if (!design || !selectedDiagram || selectedDiagram.format === 'mermaid' || authoringLocked) return;
     const entity: ArchitectureEntityDraft = {
       id: nextCanvasId(preset.id),
       name: `New ${preset.label}`,
@@ -1696,7 +1708,13 @@ export function ArchitectureTab({
             </button>
           ))}
           {!lockedProp && !cardSnapshotReadOnly && (
-            <button type="button" disabled={entityAuthoringLocked || draftDirty || Boolean(entityDraft || interfaceDraft)} onClick={() => setNewTitle(newTitle ? '' : 'New architecture')} className="px-2 py-1 rounded text-xs text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 flex items-center gap-1 disabled:opacity-50">
+            <button type="button" disabled={entityAuthoringLocked || draftDirty || Boolean(entityDraft || interfaceDraft)} onClick={() => {
+              if (!newTitle) {
+                setNewDiagramFormat('mermaid');
+                setNewMermaidSource(MERMAID_STARTER);
+              }
+              setNewTitle(newTitle ? '' : 'New architecture');
+            }} className="px-2 py-1 rounded text-xs text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 flex items-center gap-1 disabled:opacity-50">
               <Plus size={12} /> New
             </button>
           )}
@@ -1754,9 +1772,33 @@ export function ArchitectureTab({
               <input value={newDescription} disabled={creating || saving || Boolean(confirmedSave) || saveOutcomeUnknown} onChange={(event) => setNewDescription(event.target.value)} className="mt-1 w-full px-2 py-1.5 text-sm border border-gray-300 dark:border-gray-700 rounded bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100" />
             </label>
           </div>
+          <label className="block">
+            <span className="text-xs text-gray-500">Diagram format</span>
+            <select
+              value={newDiagramFormat}
+              disabled={entityAuthoringLocked}
+              onChange={(event) => setNewDiagramFormat(event.target.value as AuthoringDiagramFormat)}
+              className="mt-1 w-full px-2 py-1.5 text-sm border border-gray-300 dark:border-gray-700 rounded bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100"
+            >
+              <option value="mermaid">Mermaid</option>
+              <option value="excalidraw_json">Excalidraw</option>
+            </select>
+          </label>
+          {newDiagramFormat === 'mermaid' && (
+            <label className="block">
+              <span className="text-xs text-gray-500">Mermaid source</span>
+              <textarea
+                value={newMermaidSource}
+                disabled={entityAuthoringLocked}
+                onChange={(event) => setNewMermaidSource(event.target.value)}
+                rows={5}
+                className="mt-1 w-full px-2 py-1.5 text-xs font-mono border border-gray-300 dark:border-gray-700 rounded bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 resize-y"
+              />
+            </label>
+          )}
           <div className="flex justify-end gap-2">
             <button type="button" disabled={creating || saving || Boolean(confirmedSave) || saveOutcomeUnknown} onClick={() => setNewTitle('')} className="btn btn-secondary text-sm">Cancel</button>
-            <button type="button" onClick={createDesign} disabled={!newTitle.trim() || !newDescription.trim() || entityAuthoringLocked} className="btn btn-primary text-sm disabled:opacity-50">
+            <button type="button" onClick={createDesign} disabled={!newTitle.trim() || !newDescription.trim() || entityAuthoringLocked || (newDiagramFormat === 'mermaid' && !newMermaidSource.trim())} className="btn btn-primary text-sm disabled:opacity-50">
               {creating ? 'Creating...' : 'Create'}
             </button>
           </div>
@@ -1849,7 +1891,7 @@ export function ArchitectureTab({
                       key={item.id}
                       type="button"
                       onClick={() => addComponentToCurrentDiagram(item)}
-                      disabled={authoringLocked}
+                      disabled={authoringLocked || selectedDiagram?.format === 'mermaid'}
                       title={`Add ${item.label} component`}
                       className="min-h-[58px] rounded border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 px-1.5 py-2 text-[11px] font-medium text-gray-700 dark:text-gray-200 hover:border-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-200 disabled:opacity-50 flex flex-col items-center justify-center gap-1"
                     >
@@ -1875,9 +1917,14 @@ export function ArchitectureTab({
                 </button>
               ))}
               {!authoringLocked && (
-                <button type="button" onClick={addDiagram} className="px-2 py-1 rounded text-xs text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 flex items-center gap-1">
-                  <Plus size={12} /> Diagram
-                </button>
+                <>
+                  <button type="button" onClick={() => addDiagram('mermaid')} className="px-2 py-1 rounded text-xs text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 flex items-center gap-1">
+                    <Plus size={12} /> Mermaid
+                  </button>
+                  <button type="button" onClick={() => addDiagram('excalidraw_json')} className="px-2 py-1 rounded text-xs text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 flex items-center gap-1">
+                    <Plus size={12} /> Excalidraw
+                  </button>
+                </>
               )}
             </div>
             {selectedDiagram && (
@@ -2083,7 +2130,7 @@ export function ArchitectureTab({
                     {!locked && (
                       <div className="flex justify-end gap-2">
                         <button type="button" onClick={() => setEditingEntityIndex(null)} className="btn btn-secondary text-xs">Done</button>
-                        <button type="button" onClick={() => addEntityToCurrentDiagram(entity, index)} className="text-xs text-cyan-600 hover:text-cyan-500">
+                        <button type="button" onClick={() => addEntityToCurrentDiagram(entity, index)} disabled={selectedDiagram?.format === 'mermaid'} className="text-xs text-cyan-600 hover:text-cyan-500 disabled:opacity-50">
                           Add to diagram
                         </button>
                       </div>

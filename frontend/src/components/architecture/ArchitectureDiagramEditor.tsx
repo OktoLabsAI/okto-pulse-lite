@@ -41,6 +41,7 @@ import {
   type ArchitectureVisualTheme,
 } from './architectureVisualRegistry';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
+import { ArchitectureMermaidPreview } from './ArchitectureMermaidPreview';
 
 type DiagramMode = 'visual' | 'raw';
 type ConnectionType = 'direct' | 'elbow';
@@ -155,6 +156,7 @@ function rawPayloadText(payload: RawArchitecturePayload): string {
 }
 
 function parseRawPayload(format: string, value: string): Record<string, unknown> | unknown[] | string | null {
+  if (format === 'mermaid') return value;
   if (format === 'excalidraw_json') {
     return JSON.parse(value);
   }
@@ -463,6 +465,11 @@ export function ArchitectureDiagramEditor({
   const visualTheme = useArchitectureVisualTheme();
   const payload = useMemo(() => asPayload(diagram), [diagram]);
   const visualDiagram = isVisualDiagram(diagram);
+  const isMermaid = diagram?.format === 'mermaid';
+  useEscapeToClose(() => setIsFullscreen(false), {
+    enabled: isMermaid && isFullscreen,
+    priority: 12,
+  });
   const rawPreview = useMemo(() => rawPayloadText(diagram?.adapter_payload), [diagram]);
   const elements = useMemo(() => getElements(diagram), [diagram]);
   const selectedElement = elements.find((item) => item.id === selectedElementId) || null;
@@ -643,6 +650,7 @@ export function ArchitectureDiagramEditor({
     try {
       const parsed = parseRawPayload(diagram.format, rawDraft);
       onChange({ ...diagram, adapter_payload: parsed, format: diagram.format });
+      if (diagram.format === 'mermaid') setMode('visual');
     } catch {
       window.alert('Invalid JSON payload');
     }
@@ -1207,14 +1215,14 @@ export function ArchitectureDiagramEditor({
     : titleCase(diagram.format);
 
   return (
-    <div className={`w-full max-w-full min-w-0 min-h-[460px] h-full border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-900 flex flex-col ${isFullscreen ? 'fixed inset-4 z-[9999] shadow-2xl' : ''}`}>
+    <div className={`max-w-full min-w-0 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-900 flex flex-col ${isMermaid && isFullscreen ? '' : 'w-full min-h-[460px] h-full'} ${isFullscreen ? 'fixed inset-4 z-[9999] shadow-2xl' : ''}`}>
       <div className="shrink-0 px-3 py-2 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between gap-2 min-w-0">
         <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
             onClick={() => setMode('visual')}
             className={`p-1.5 rounded ${mode === 'visual' ? 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-200' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
-            title="Visual editor"
+            title={isMermaid ? 'Visual preview' : 'Visual editor'}
           >
             <MousePointer2 size={15} />
           </button>
@@ -1228,7 +1236,7 @@ export function ArchitectureDiagramEditor({
           </button>
         </div>
 
-        {mode === 'visual' && (
+        {mode === 'visual' && !isMermaid && (
           <div className="flex items-center gap-1 flex-wrap justify-end min-w-0 overflow-x-auto">
             <button
               type="button"
@@ -1256,11 +1264,22 @@ export function ArchitectureDiagramEditor({
             </button>
           </div>
         )}
+        {isMermaid && (
+          <button
+            type="button"
+            onClick={() => setIsFullscreen((current) => !current)}
+            className={iconButtonClass}
+            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen diagram'}
+          >
+            {isFullscreen ? <Minimize2 size={15} /> : <Fullscreen size={15} />}
+          </button>
+        )}
       </div>
 
       {mode === 'raw' ? (
         <div className="min-h-0 flex-1 overflow-y-auto p-3 space-y-2 [scrollbar-gutter:stable]">
           <textarea
+            aria-label={isMermaid ? 'Mermaid source' : 'Raw payload'}
             value={rawDraft}
             onChange={(event) => setRawDraft(event.target.value)}
             readOnly={readOnly}
@@ -1270,7 +1289,7 @@ export function ArchitectureDiagramEditor({
           {!readOnly && (
             <div className="flex justify-end">
               <button type="button" onClick={applyRawPayload} className="btn btn-secondary text-sm">
-                Apply Raw
+                {isMermaid ? 'Apply source' : 'Apply Raw'}
               </button>
             </div>
           )}
@@ -1284,9 +1303,17 @@ export function ArchitectureDiagramEditor({
             <Code2 size={16} className="text-cyan-600 dark:text-cyan-300" />
             <span>{formatLabel}</span>
           </div>
-          <pre className="max-h-full overflow-auto whitespace-pre-wrap rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-3 text-xs font-mono text-gray-800 dark:text-gray-100">
-            {rawPreview || 'No payload'}
-          </pre>
+          {isMermaid && typeof diagram.adapter_payload === 'string' && diagram.adapter_payload.trim() ? (
+            <ArchitectureMermaidPreview
+              key={`${visualTheme}:${isFullscreen}:${diagram.adapter_payload}`}
+              source={diagram.adapter_payload}
+              dark={visualTheme === 'dark'}
+            />
+          ) : (
+            <pre className="max-h-full overflow-auto whitespace-pre-wrap rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-3 text-xs font-mono text-gray-800 dark:text-gray-100">
+              {rawPreview || 'No payload'}
+            </pre>
+          )}
         </div>
       ) : (
         <div className={showElementMenu ? 'grid grid-cols-[minmax(0,1fr)_260px] min-h-0 flex-1 min-w-0 overflow-hidden' : 'min-h-0 flex-1 min-w-0 overflow-hidden'}>

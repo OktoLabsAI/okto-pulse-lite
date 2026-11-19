@@ -1,0 +1,67 @@
+{
+  "authority": "A1-10",
+  "acceptance": [
+    "A24",
+    "A85",
+    "A86"
+  ],
+  "status": "PASS",
+  "schema_diff": "r5-mermaid-schema-diff.json",
+  "backend": {
+    "passed": 42,
+    "suite_files": [
+      "tests/test_lite_mcp_resources.py",
+      "tests/test_sqlalchemy_architecture_persistence.py",
+      "tests/test_architecture_acceptance_witnesses.py",
+      "tests/test_architecture_adoption_characterization.py",
+      "tests/test_architecture_association_projection.py",
+      "tests/test_entity_export_rich_media.py"
+    ],
+    "mcp_mermaid_create_reject_invalid_edit_valid_edit_and_replay": true,
+    "exact_historical_mermaid_source_and_hash_after_sqlite_reconnection": true,
+    "log_sha256": "8a7fbdd8ae36a495c17c335f5dcc8ce10bd637cfb2be030460c8e75a100c6ee4"
+  },
+  "frontend": {
+    "passed": 60,
+    "suite_path": "frontend/src/components/architecture",
+    "log_sha256": "21b1cb013e6c2961d8a5e3b0a1ac81b06ead462d318f203c7538ccd83e499ec0",
+    "packaged_files_verified": 80,
+    "packaged_tree_sha256": "9aa18735a71f5086fcc97b6e47418d4cf97bff4ff82f3519d47df99a2171ecfe"
+  },
+  "installed_wheel": {
+    "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "55915308eb8c8da7f26c8d3e2f28e942d893d2eee9dd7bef6e31c421e9cda530",
+    "packaged_parser_sha256": "30ae718197869674580989352d799da63174ccf4a7436265f1a61caaf9e3a867",
+    "packaged_preview_asset": "pulse_lite/frontend_dist/assets/mermaid-preview.generated-Con7KBO_.js",
+    "served_with_node_absent_from_path": true,
+    "rest": {
+      "native_version": 2,
+      "malformed_write_status": 422,
+      "prior_mermaid_source_and_current_hash_preserved": true,
+      "valid_browser_edits_read_back": true,
+      "old_excalidraw_write_and_read_preserved": true,
+      "disposable_mermaid_resource_deleted_through_native_rest": true
+    }
+  },
+  "browser": {
+    "engine": "Chromium (Microsoft Edge)",
+    "viewport": [
+      1440,
+      1000
+    ],
+    "created_source_in_spec_resources": true,
+    "reopened_saved_source_after_wheel_restart": true,
+    "edited_source_and_saved_version_2": true,
+    "invalid_draft_visible_and_save_rejected": true,
+    "fullscreen_svg_rendered_and_escape_closed_it": true,
+    "fullscreen_frame_size": {
+      "width": 1368,
+      "height": 228
+    },
+    "capture_directory_relative_to_validation": "output/playwright/architecture-mermaid",
+    "capture_sha256": {
+      "mermaid-revision-2-fullscreen.png": "6c9e008c77c5cc85720d3bed51af1cb58a1c91c117ffa759d2e4af370e1cfff2",
+      "mermaid-syntax-error-fullscreen.png": "ca7673255e8b5044fc3cabfe2e3bc4565261b7f311209f20b2839af18538c9ab"
+    }
+  }
+}
