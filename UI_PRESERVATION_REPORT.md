@@ -42,3 +42,11 @@ and transient UI states. Eighteen pairs are pixel-identical. The reviewer
 policy captures show the approved control change below the first fold. The
 visual checks cover the named screens and entry
 panels. Entity detail, canvas, theme and interaction coverage remain pending.
+
+The [lineage browser test](frontend/tests/e2e/lineage-without-sprints.spec.ts)
+passed against the tagged baseline and the R5 bundle after aligning its mock
+with the preservation harness. The fixture acknowledges the read-only
+workspace revision query and one initial board runtime activation. Opening
+the lineage graph and the connected Task detail produced no additional
+writes. Full dependency layout, cycle and canvas interaction coverage
+remains pending.

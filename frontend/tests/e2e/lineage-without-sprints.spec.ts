@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('packaged lineage connects Spec to task and opens its details without a Sprint stage', async ({ page }) => {
   const errors: string[] = [], writes: string[] = [], selections: string[] = [], sprintRequests: string[] = [];
-  let cardReads = 0;
+  let cardReads = 0, boardActivations = 0;
   page.on('pageerror', error => errors.push(error.message));
   const dates = { created_at: '2026-09-20T00:00:00Z', updated_at: '2026-09-20T00:00:00Z' };
   const board = { ...dates, id: 'board-1', name: 'Lineage Board', owner_id: 'local-user', settings: {}, cards: [], agents: [] };
@@ -28,6 +28,18 @@ test('packaged lineage connects Spec to task and opens its details without a Spr
     if (/\/sprints(?:\/|$)/.test(path)) {
       sprintRequests.push(path);
       return route.fulfill({ status: 404, json: { detail: 'Retired route' } });
+    }
+    if (path === '/api/v1/workspace-revisions/query' && request.method() === 'POST') {
+      const { subjects } = request.postDataJSON();
+      const token = { incarnation: 'fixture', revision: 1 };
+      return route.fulfill({ json: {
+        board_id: board.id, authority: token,
+        subjects: subjects.map((subject: { subject_type: string; subject_id: string }) => ({ ...subject, token })),
+      } });
+    }
+    if (path === `/api/v1/boards/${board.id}/runtime/activate` && request.method() === 'POST') {
+      boardActivations += 1;
+      return route.fulfill({ json: { board_id: board.id, state: 'ready' } });
     }
     if (request.method() !== 'GET') {
       writes.push(path);
@@ -73,6 +85,7 @@ test('packaged lineage connects Spec to task and opens its details without a Spr
   await page.getByRole('button', { name: 'Specs', exact: true }).click();
   await page.getByText(spec.title, { exact: true }).click();
   await expect(page.getByRole('tab', { name: /^Sprints/ })).toHaveCount(0);
+  await expect.poll(() => boardActivations).toBe(1);
   await page.getByRole('dialog', { name: spec.title }).getByTitle('Open lineage graph').click();
   const dialog = page.getByRole('dialog', { name: 'SDLC Lineage' });
   try {
@@ -89,6 +102,7 @@ test('packaged lineage connects Spec to task and opens its details without a Spr
   await dialog.getByRole('button', { name: 'Show details', exact: true }).click();
   await expect.poll(() => cardReads).toBeGreaterThan(0);
   expect(selections).toEqual(['spec']);
+  expect(boardActivations).toBe(1);
   expect(writes).toEqual([]);
   expect(sprintRequests).toEqual([]);
   expect(errors).toEqual([]);
