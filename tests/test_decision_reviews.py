@@ -140,7 +140,7 @@ async def test_conflicting_result_is_not_hidden_until_explicit_reconciliation(re
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize('change,error', [('source','source_unresolved'), ('scope','scope_conflict'),
-    ('version','version_conflict'), ('revision','revision_conflict'), ('author','reviewer_separation_required')])
+    ('version','version_conflict'), ('revision','revision_conflict')])
 async def test_forgery_and_stale_fences_rejected_before_insert(reviews, change, error):
     session, store = reviews
     cmd = await command(store)
@@ -155,8 +155,31 @@ async def test_forgery_and_stale_fences_rejected_before_insert(reviews, change, 
         payload['expected_review_revision'] = 'f' * 64
     with pytest.raises(ValueError, match=error):
         await store.record_decision_reviews(DecisionReviewCommand.model_validate(payload),
-            actor_id='owner' if change == 'author' else 'reviewer', actor_kind='agent')
+            actor_id='reviewer', actor_kind='agent')
     assert await session.scalar(select(func.count()).select_from(Record)) == 0
+
+
+@pytest.mark.asyncio
+async def test_decision_author_can_record_an_attributed_observation(reviews):
+    session, store = reviews
+    cmd = await command(store)
+    result = await store.record_decision_reviews(cmd, actor_id='owner', actor_kind='agent')
+    await session.commit()
+
+    projection = await store.decision_reviews(QUERY, actor_id='owner')
+    decision = projection['decisions'][0]
+    assert decision['status'] == 'verified'
+    assert decision['record_ids'] == [result['id']]
+    history = projection['history'][0]
+    assert history['actor_id'] == 'owner'
+    assert history['observations'][0]['separation'] == decision['separation']
+    assert decision['separation'] == {
+        'mode': 'warn',
+        'allowed': True,
+        'warning': True,
+        'conflicts': ['decision_author'],
+        'source': 'legacy_board_settings',
+    }
 
 
 @pytest.mark.asyncio

@@ -15,7 +15,7 @@ Before authoring, assessing, or relying on semantic board guidelines, read
 | Explore a board | Session pre-flight; bounded lists/summary | Fetch only relevant detail and follow pagination | Missing access or incomplete required context |
 | Author Ideation/Refinement/Spec | Matching workflow; current context, relevant source artifacts and required KG queries | Edit in an allowed state; read back IDs/version | Unresolved user intent, frozen content or conflicting provenance |
 | Start/rework a card | Card execution pre-flight below | Choose a currently allowed edge; verify `in_progress` before work | Refusal, missing authority or required context |
-| Validate/complete | Full gate context; current evidence/head/binding; independent reviewer where required | Submit the type-specific gate; re-read status and blockers | An accepted submission is not automatically an approved delivery |
+| Validate/complete | Full gate context, current evidence/head/binding and reviewer attribution | Submit the type-specific gate; re-read status and blockers | An accepted submission is not automatically an approved delivery |
 | Handle error/background work | Outer V2 outcome and domain state; retry protocol below | Follow the owned handle/next action; verify terminal result | Unknown outcome, unavailable authority, repeated non-progress or exhausted budget |
 
 These routes do not replace the mandatory domain resources. Reuse unchanged

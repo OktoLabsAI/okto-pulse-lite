@@ -19,8 +19,8 @@ Read the outer `okto-pulse.mcp-tool-outcome` V2 envelope first:
   domain result. `data.status="accepted"` is not job completion and a readiness
   read can succeed while reporting blockers.
 - `outcome="action_required"`: follow `next_action` and the domain blocker;
-  do not interpret `retryable=true` as permission to repeat unchanged or bypass
-  an independent reviewer/human approval.
+  use `retryable=true` to determine whether to retry after addressing the
+  reported blocker.
 - `outcome="error"`: inspect `error_code`, `message`, `retryable` and
   `next_action`; apply the retry protocol in `okto-pulse://workflows/preflight`.
 

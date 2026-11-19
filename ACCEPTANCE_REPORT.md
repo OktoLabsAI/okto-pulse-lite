@@ -220,12 +220,26 @@ F13 boundary checks passed. Before updating the inherited fixtures, the
 native board and reviewer test pair returned the same 43 passes and
 12 failures as `88216342`.
 
-The reconciled board governance suite passed all 10 cases. It verifies
-that a stored `false` remains readable while effective policy permits
-repeat authorship. It also checks that modifying an effective
-critical-context setting preserves unrelated settings and records the
-change. Nine inherited reviewer cases remain open, including the
-relocated resource fixture. A92 and the full suite remain open.
+The board and reviewer suites passed all 56 cases after reconciliation.
+They verify that legacy settings remain readable, approvals and
+rejections retain the actor's attribution, and malformed executor
+history produces no validation write. The handoff and attribution
+suite passed nine cases, including a same-agent approval and rejection
+through native MCP. The currentness and Decision review suite passed
+20 cases, including policy changes between the initial read and the
+validation write and review of a Decision by its author.
+
+The default-template editor now sends the same authorship defaults as
+the API. The preserved guides describe the advisory reviewer policy.
+All 209 selected frontend tests passed and the compiled frontend
+verified against the 80 packaged files. The first broad Community and
+Core runs stopped at the inherited AF25 layout assertion and the
+structured-requirement fixture, respectively. The four AF25 and all
+15 structured-requirement cases passed after updating the stale layout
+and local authorization fixtures. The reruns passed those checks before
+stopping at the AF33 paired README fixture (336 Community tests passed)
+and the AF03 singleton path fixture (179 Core tests passed). A92 and
+the full suite remain open.
 
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private

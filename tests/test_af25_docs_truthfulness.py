@@ -23,12 +23,13 @@ def test_dockerfile_uses_community_mcp_host_without_patching_core() -> None:
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
     compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
     main_source = (
-        ROOT / "src" / "okto_pulse" / "community" / "main.py"
+        ROOT / "src" / "pulse_lite" / "main.py"
     ).read_text(encoding="utf-8")
 
     assert 'MCP_HOST: "0.0.0.0"' in compose
     assert 'os.environ.get("MCP_HOST", "127.0.0.1")' in main_source
     assert "okto_pulse/core/mcp/server.py" not in dockerfile
+    assert "src/core/mcp/server.py" not in dockerfile
     assert "sed -i" not in dockerfile
 
 

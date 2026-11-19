@@ -74,12 +74,13 @@ their separate lifecycle; see `okto-pulse://reference/transitions`.
 | `normal_card_spec_done` | Attempted normal-card authoring/start/reopen on a Done Spec | Preserve delivered history; use the governed revision path for new normal work. Collaboration and Bug/regression operations retain their own controls. |
 | `spec_status_too_early` | Tried to execute a Card while its Spec is still Draft | Keep planned Cards `not_started`; finish Spec planning/validation before execution. |
 | `task_validation_subject_version_conflict` | The card changed after the validation payload was prepared | Reload gate context and retry with the new `expected_subject_version` and a new idempotency key. |
-| `task_validation_policy_conflict` | The Board policy could not be fenced for the validation transaction | Reload gate context and retry only after current Board access and policy are available. No validation or status change is admitted. Policy is reloaded under the Board fence; a newly enforced independence rule returns `reviewer_separation_required`. |
+| `task_validation_policy_conflict` | The Board policy could not be fenced for the validation transaction | Reload gate context and retry after current Board access and policy are available. No validation or status change is admitted. |
 | `card_dependency_conflict` | The Board could not be fenced for a dependency mutation | Reload the Cards and retry with current Board access. The dependency and its projection event are not admitted. |
 | `task_validation_idempotency_conflict` | One idempotency key was reused with a different validation payload | Preserve the original key only for an exact retry; otherwise use a new key. |
-| `reviewer_separation_required` | `reviewer_separation_mode="enforce"` and the task validator is also the card creator, current assignee, or executor-report author | This is an `action_required` outcome, not a transient retry. Follow remediation `request_independent_task_validator`: have a different authorized principal read `okto_pulse_get_task_context(..., profile="full", context_scope="gate")` and submit the validation. The blocked attempt persists neither a validation nor a status change. |
+| `reviewer_separation_policy_invalid` | The stored reviewer mode is outside the accepted contract | Review the board settings before submitting another validation. |
+| `reviewer_separation_conclusion_invalid` | The stored executor history contains an incompatible authorship record | Report the card and incompatible record to the operator. The refused attempt persists neither a validation nor a status change. |
 
-An omitted `reviewer_separation_mode` uses `enforce` with `source="board_default"`. Invalid values are refused without conversion; explicit `off`/`warn` decisions retain their conflicts and source for auditability.
+An omitted `reviewer_separation_mode` uses `warn` with `source="board_default"`. A stored `enforce` resolves to `warn` with `source="legacy_board_settings"`. Admitted `off` and `warn` decisions retain their conflicts and source for audit.
 
 ## Card Creation
 

@@ -116,6 +116,14 @@ and reject malformed conclusion history. Q&A permits one actor to ask and
 answer. Board settings show the applicable warning choices and remove the
 self-answering opt-in control. This implements part of the R02 delta.
 
+The default-template editor and Board Settings fallbacks now use the
+same authorship defaults as the API. Stored legacy values still load.
+The retained Core task validation tool and bundled guides describe
+advisory attribution and the existing threshold and history checks.
+Native integration tests cover both outcomes from the executing agent,
+the effective policy after a concurrent update, and attribution for an
+observation recorded by the Decision's author.
+
 Ideations can move directly from Draft to Evaluating and return to Draft for
 revision. The original Review path and the completion gates remain available.
 The transition permissions use a new introduction generation, keeping the

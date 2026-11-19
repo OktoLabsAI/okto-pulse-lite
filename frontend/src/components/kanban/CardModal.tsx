@@ -4393,8 +4393,8 @@ function ValidationsTab({
       )}
       {card.status === 'validation' && !canSubmit && (
         <div className="rounded-lg border border-violet-200 bg-violet-50 p-3 text-sm text-violet-800 dark:border-violet-800 dark:bg-violet-950/20 dark:text-violet-200">
-          This card is awaiting independent validation. Your current role can
-          read the history but cannot submit Task Validation.
+          This card is awaiting validation. Your current access includes
+          the validation history.
         </div>
       )}
 

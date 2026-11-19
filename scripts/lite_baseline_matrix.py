@@ -35,6 +35,9 @@ GATE_TEST_EVIDENCE = {
     "gate_contract:resource_gate": f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}",
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/board/DefaultBoardConfigPanel.tsx": {
+        "<module>", "DEFAULT_TEMPLATE_SETTINGS", "toBoardSettings", "DefaultBoardConfigPanel",
+    },
     "frontend/src/components/analytics/BoardDashboard.tsx": {"<module>", "BoardDashboard"},
     "frontend/src/components/specs/SpecCoveragePanel.tsx": {"<module>", "SpecCoveragePanel"},
     "frontend/src/services/api.ts": {"<module>", "createDashboardApi"},
@@ -76,6 +79,37 @@ UI_DELTA_SYMBOLS = {
         "canonicalSemanticMetrics",
     },
 }
+
+TEST_DELTA_SYMBOLS = {
+    "tests/test_task_reviewer_separation.py": {
+        "test_enforce_allows_an_independent_task_reviewer",
+        "test_enforce_fails_closed_before_validation_or_status_mutation",
+        "test_full_task_context_projects_current_default_decision",
+        "test_mcp_enforce_response_projects_action_required_and_remediation",
+        "test_mcp_resources_describe_task_reviewer_separation_contract",
+        "test_native_executor_alone_cannot_review_and_invalid_history_never_writes",
+        "test_new_boards_and_default_template_versions_keep_enforce_default",
+        "test_settings_patch_uses_current_creation_default",
+        "test_task_decision_evaluates_creator_assignee_and_executor_conflicts",
+    },
+    "tests/test_task_review_currentness.py": {
+        "test_review_rechecks_human_policy_changed_after_board_read",
+    },
+    "tests/test_executor_reviewer_handoff.py": {
+        "test_executor_and_reviewer_handoff_preserves_report_and_grant_boundaries",
+    },
+    "tests/test_decision_reviews.py": {
+        "test_forgery_and_stale_fences_rejected_before_insert",
+    },
+    "tests/test_af25_docs_truthfulness.py": {
+        "test_dockerfile_uses_community_mcp_host_without_patching_core",
+    },
+    "tests/test_add_business_rule_structured_fr.py": {
+        "test_update_api_contract_tr_id_structured_requirement",
+        "test_update_decision_tr_id_structured_requirement",
+    },
+}
+
 MCP_GROUPS = {
     "pulse_project_save": ("link_board_design_system", "unlink_board_design_system", "unlink_guideline_from_board"),
     "pulse_list": (
@@ -267,6 +301,18 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/kg_runtime_access.py"): ("M01/R08/A1-08", "Expose the typed discovery runtime and canonical bounded Knowledge search."),
     ("core", "src/okto_pulse/core/services/board_governance.py"): ("M01/R08", "Share the board normalization policy with the application interface and preserve the service entry points."),
     ("core", "tests/test_board_governance_settings.py"): ("M04/R01/R02", "Verify repeat authorship and preserve the historical setting and audit of effective board changes."),
+    ("core", "tests/test_task_reviewer_separation.py"): ("M04/M08/R02", "Verify advisory attribution, legacy settings, and refusal of invalid executor history."),
+    ("core", "tests/test_add_business_rule_structured_fr.py"): ("M14/R04", "Exercise structured requirement links with the current local operator permissions."),
+    ("core", "src/okto_pulse/core/services/default_board_configuration.py"): ("M01/M08/R02", "Document the advisory default for board creation and versioned templates."),
+    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M08/R02", "Document advisory attribution on the retained native task validation operation."),
+    ("core", "src/okto_pulse/core/mcp/resources/reference/errors.md"): ("M08/R02", "Document current attribution integrity errors."),
+    ("core", "src/okto_pulse/core/mcp/resources/reference/projection_profiles.md"): ("M08/R02", "Describe how to handle the remaining domain blockers."),
+    ("core", "src/okto_pulse/core/mcp/resources/reference/spec_gates.md"): ("M08/R02", "Document task validation gates and advisory attribution."),
+    ("core", "src/okto_pulse/core/mcp/resources/reference/tool-docs/board.md"): ("M08/R02", "Document advisory defaults for boards and templates."),
+    ("core", "src/okto_pulse/core/mcp/resources/reference/tool-docs/code-traceability.md"): ("M08/R02", "Document Decision attribution and unchanged inspection and coverage checks."),
+    ("core", "src/okto_pulse/core/mcp/resources/reference/tool-docs/misc.md"): ("M08/R02", "Document the retained task validation response and recorded attribution."),
+    ("core", "src/okto_pulse/core/mcp/resources/workflows/cards.md"): ("M08/R02", "Document task validation and legacy reviewer policy resolution."),
+    ("core", "src/okto_pulse/core/mcp/resources/workflows/preflight.md"): ("M08/R02", "Describe the validation preflight with reviewer attribution."),
     ("core", "src/okto_pulse/core/services/story_permissions.py"): ("M01/R08", "Reuse the domain permission rules and preserve existing imports."),
     ("core", "src/okto_pulse/core/services/main.py"): ("M01/M05/R08", "Expose execution-scope validation through SpecService in the existing write transaction."),
     ("community", "scripts/build-community-release.sh"): ("M01/R07", "Route the former release build command to the single Lite wheel builder."),
@@ -363,7 +409,7 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M08", "Freeze the Checklist binding on admission for direct Spec start."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M03/M10/M11", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction."),
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): ("M05/M08/R01/R02", "Describe progress validation and preserve author separation guidance."),
-    ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M05/M08/R05/A1-05", "Allow a native transition using recorded progress and show current criterion and scenario progress in the Delivery tab."),
+    ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M05/M08/R02/R05/A1-05", "Use recorded progress for the native transition, show Delivery progress, and describe current validation access."),
     ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05", "Verify the native move using recorded progress in the existing Delivery panel."),
     ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/A1-06", "Display the actual Spec start blocker and keep the dependency link when the dependency gate supplies blocking facts."),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx"): ("M08/A1-06", "Verify that the Spec start diagnostic uses the actual blocked gate."),
@@ -373,10 +419,16 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"): ("M05/M08/R05", "Keep the delivery report and offer a native transition using recorded progress."),
     ("community", "frontend/src/components/board/reviewerSeparationSettings.ts"): ("M08/R02", "Display the historical enforce setting as advisory."),
     ("community", "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"): ("M08/R02", "Test the updated author-separation controls."),
-    ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): ("M08/R02", "Test versioned author attribution settings."),
+    ("community", "frontend/src/components/board/DefaultBoardConfigPanel.tsx"): ("M03/M08/R02", "Use current authorship and reviewer defaults for new templates."),
+    ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): ("M03/M08/R02", "Test current authorship defaults and versioned reviewer settings."),
     ("community", "frontend/src/components/layout/AgentsModal.tsx"): ("M14/R04", "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors."),
     ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),
-    ("community", "frontend/src/components/layout/Header.tsx"): ("M13/M14/R04", "Update About and remove the former agent preset menu item. Keep the board and other settings."),
+    ("community", "frontend/src/components/layout/Header.tsx"): ("M03/M08/M13/M14/R02/R04", "Use current authorship defaults, update About and remove the former agent preset menu item."),
+    ("community", "tests/test_executor_reviewer_handoff.py"): ("M04/M08/R02", "Verify same-agent review and audit history while retaining capability and rework checks."),
+    ("community", "tests/test_task_review_currentness.py"): ("M04/M08/R02", "Verify a concurrent policy update governs the persisted reviewer attribution."),
+    ("community", "tests/test_decision_reviews.py"): ("M04/M08/R02", "Verify authors can record attributed Decision observations and keep the version and source fences."),
+    ("community", "tests/test_af25_docs_truthfulness.py"): ("M01/R07", "Verify the relocated MCP host and keep the Core image patch guard."),
+    ("community", "docs/ARCHITECTURE.md"): ("M01/R07", "Record the current unified package import audit."),
     ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04/A1-13", "Document Lite operations, local agent credentials, board assignment and read-only guideline metric definitions."),
     ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): ("M14/R04", "Verify normal board settings remain reachable after removing the preset menu."),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"): ("M14/R04", "Verify the checklist remains reachable through the local operator's board."),
@@ -651,6 +703,7 @@ def apply_source_delta(entry: dict) -> None:
     )
     if semantic and (
         entry["id"].startswith(("files:", "architecture:", "ui_components:", "frontend_test_files:"))
+        or (entry["id"].startswith("test_baseline:") and entry["symbol"] in TEST_DELTA_SYMBOLS.get(path, ()))
         or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
         or entry["id"] in {
             "api_routes:community:GET:/api/v1/me/permissions",

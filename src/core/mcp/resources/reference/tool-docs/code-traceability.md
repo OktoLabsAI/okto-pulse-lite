@@ -112,9 +112,10 @@ condition, outcome and exact sources returned by the read operation. At most
 The server owns actor/time and admission. A signed-in declaration establishes
 who reported the observation, not that Pulse executed the inspection.
 
-Reviewer separation follows the Board's off/warn/enforce setting and checks
-native Decision authors and scope executors; unknown authorship cannot prove
-independence. Both selected obligation proof and inspection must pass. Results
+Reviewer attribution follows the Board's `off` or `warn` policy. A stored
+`enforce` resolves to `warn`. The check records native Decision authors,
+scope executors and unknown authorship as applicable. Both selected obligation
+proof and inspection must pass. Results
 failed, inconclusive, aborted, unavailable, revoked or materially stale remain
 pending. Conflicting results for the same base require explicit `reconciles`
 listing all current observation IDs; a newer passing report alone is insufficient.

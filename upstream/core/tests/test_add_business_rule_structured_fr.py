@@ -18,7 +18,7 @@ from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Spec, SpecStatus
 from core.services.analytics_service import resolve_linked_fr_indices
 from core.services.main import SpecService
-from core.domain.permissions import get_builtin_presets, resolve_permissions
+from pulse_lite.auth import local_operator_permissions
 
 pytestmark = pytest.mark.asyncio
 
@@ -47,9 +47,7 @@ def _stub_ctx(board_id: str):
             "agent_id": USER_ID,
             "agent_name": USER_ID,
             "board_id": board_id,
-            "permissions": resolve_permissions(
-                None, next(p['flags'] for p in get_builtin_presets() if p['name'] == 'Spec'), None
-            ),
+            "permissions": local_operator_permissions(),
         },
     )()
 

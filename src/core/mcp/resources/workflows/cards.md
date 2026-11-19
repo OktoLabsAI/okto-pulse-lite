@@ -301,9 +301,9 @@ The historical case adds only the differences below:
 
 There is no way to close a historical bug without validator-confirmed coverage and a clean KG. The error codes are in `reference/errors.md`, the amendment tools in `reference/tool-docs/card.md`, and the KG health contract in `reference/kg-health.md`.
 
-## 2.11 Task Validation Workflow — Independent Quality Checkpoint
+## 2.11 Task Validation Workflow — Quality Checkpoint
 
-When the **Task Validation Gate** is enabled, cards must pass through an independent validation before moving to `done`.
+When the **Task Validation Gate** is enabled, cards must satisfy the configured validation before moving to `done`. The implementor can also submit the validation.
 
 - Gate is enabled when `validation_config.required == true` for the card
 - Applies to `card_type: "normal"` and `card_type: "bug"`
@@ -380,7 +380,7 @@ full operation confirmations, and compose related evidence/report writes when
 their facts are ready. Do not add heartbeat calls, per-tool checkpoints,
 duplicate comments, broad Spec-ledger reads per UI section, or a confirmation
 read after an authoritative accepted state. Required preflight, reauthorization,
-freshness checks and independent review remain mandatory. Lost responses use
+freshness checks and applicable validation gates still apply. Lost responses use
 the original intent; a changed basis requires review and a new key.
 
 User-facing rules must remain in central Help and the exact contextual Help
@@ -452,7 +452,7 @@ generate human submission receipts; the human UI is not the agent evidence path.
 
 1. Confirm the card is in `validation` before analyzing. Find queued cards with `okto_pulse_list_cards_by_status(board_id, status="validation")`; if a candidate is not in that status, the implementor has not completed the handoff and validation must not start.
 2. Get full gate context for each card — `okto_pulse_get_task_context(board_id, card_id, profile="full", context_scope="gate")`. Inspect `reviewer_separation` before acting; it is evaluated for the current agent against the card creator, assignee, and executor report author.
-3. Analyze the work — review implementation against card description and spec requirements. When `reviewer_separation.mode="enforce"` and `allowed=false`, hand the validation to an independent principal instead of retrying.
+3. Analyze the work against the card description and Spec requirements. The current agent can submit the validation. The recorded reviewer decision identifies any creator, assignee, or executor conflicts.
 4. Submit validation — `okto_pulse_submit_task_validation(board_id, card_id, expected_subject_version, idempotency_key, ...)` with:
    - `confidence` (0-100) + `confidence_justification`
    - `estimated_completeness` (0-100) + `completeness_justification`
@@ -466,11 +466,11 @@ generate human submission receipts; the human UI is not the agent evidence path.
 
 | Mode | Task-validation behavior |
 |------|--------------------------|
-| `enforce` | Creator, assignee, or executor conflicts fail closed with `reviewer_separation_required` and remediation `request_independent_task_validator`. No validation or status change is persisted. |
+| `enforce` | A stored legacy setting resolves to `warn` with `source="legacy_board_settings"`. |
 | `warn` | Submission continues; `reviewer_separation.warning=true`, conflicts, and source are persisted in the validation and returned to the caller. |
 | `off` | Submission continues transparently, while the complete decision (including conflicts) is still persisted and returned. |
 
-New boards (including the no-active-template fallback) and new default-board template versions materialize `enforce` unless `warn`/`off` is explicitly selected. An omitted setting uses `enforce` with `source="board_default"`. Invalid policy values are refused. Community bootstrap Boards explicitly select `off`.
+New boards and default-board template versions default to `warn`. A board without a stored setting uses `warn` with `source="board_default"`. Invalid policy values and malformed executor history are refused. The Lite example board explicitly selects `off`.
 
 ### Deterministic Thresholds
 

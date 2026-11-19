@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import uuid
-from pathlib import Path
+from importlib.resources import files
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -24,7 +24,7 @@ from core.services.board_governance import BoardGovernanceService
 from core.services.default_board_configuration import (
     DefaultBoardConfigurationService,
 )
-from core.services.main import CardOperationError, CardService
+from core.services.main import CardService
 from core.services.reviewer_separation import (
     evaluate_task_reviewer_separation,
 )
@@ -114,7 +114,10 @@ def test_task_decision_evaluates_creator_assignee_and_executor_conflicts() -> No
             },
         )(),
     )
-    assert decision.allowed is False
+    assert decision.allowed is True
+    assert decision.warning is True
+    assert decision.mode == "warn"
+    assert decision.source == "legacy_board_settings"
     assert decision.conflicts == (
         f"card_assignee:{card_id}",
         f"card_creator:{card_id}",
@@ -127,10 +130,10 @@ def test_settings_patch_uses_current_creation_default() -> None:
         {"max_scenarios_per_card": 3},
         {"max_scenarios_per_card": 4},
     )
-    assert merged["reviewer_separation_mode"] == "enforce"
+    assert merged["reviewer_separation_mode"] == "warn"
 
 
-def test_enforce_allows_an_independent_task_reviewer() -> None:
+def test_legacy_enforce_does_not_warn_for_an_independent_reviewer() -> None:
     decision = evaluate_task_reviewer_separation(
         board=type(
             "BoardFact",
@@ -216,29 +219,35 @@ async def test_off_and_warn_modes_persist_transparent_decision(
 
 
 @pytest.mark.asyncio
-async def test_enforce_fails_closed_before_validation_or_status_mutation(
+async def test_legacy_enforce_admits_validation_and_preserves_attribution(
     db_factory,
 ) -> None:
-    _, card_id = await _seed_conflicted_card(db_factory, mode="enforce")
+    board_id, card_id = await _seed_conflicted_card(db_factory, mode="enforce")
 
     async with db_factory() as db:
-        with pytest.raises(CardOperationError) as raised:
-            await CardService(db).submit_task_validation(
-                card_id,
-                REVIEWER_ID,
-                "Task Reviewer",
-                _validation_payload(),
-            )
+        result = await CardService(db).submit_task_validation(
+            card_id, REVIEWER_ID, "Task Reviewer", _validation_payload(),
+        )
+        await db.commit()
 
-        payload = raised.value.to_dict()
-        assert payload["code"] == "reviewer_separation_required"
-        assert payload["remediation"] == "request_independent_task_validator"
-        assert payload["facts"]["reviewer_separation"]["mode"] == "enforce"
-        assert payload["facts"]["reviewer_separation"]["allowed"] is False
-
+    async with db_factory() as db:
         persisted = await db.get(Card, card_id)
-        assert persisted.status == CardStatus.VALIDATION
-        assert not (persisted.validations or [])
+        board = await db.get(Board, board_id)
+        assert board.settings["reviewer_separation_mode"] == "enforce"
+        assert persisted.status == CardStatus.REJECTED
+        assert persisted.validations[-1]["id"] == result["id"]
+        assert persisted.validations[-1]["reviewer_id"] == REVIEWER_ID
+        assert persisted.validations[-1]["reviewer_separation"] == {
+            "mode": "warn",
+            "allowed": True,
+            "warning": True,
+            "conflicts": [
+                f"card_assignee:{card_id}",
+                f"card_creator:{card_id}",
+                f"card_executor:{card_id}",
+            ],
+            "source": "legacy_board_settings",
+        }
 
 
 class _Ctx:
@@ -276,7 +285,7 @@ async def _call_tool(name: str, db_factory, **kwargs) -> dict:
 
 
 @pytest.mark.asyncio
-async def test_mcp_enforce_response_projects_action_required_and_remediation(
+async def test_native_mcp_projects_advisory_conflicts_on_admitted_validation(
     db_factory,
 ) -> None:
     board_id, card_id = await _seed_conflicted_card(db_factory, mode="enforce")
@@ -288,18 +297,20 @@ async def test_mcp_enforce_response_projects_action_required_and_remediation(
         **_validation_payload(),
     )
 
-    assert raw["error"] == "reviewer_separation_required"
-    assert raw["remediation"] == "request_independent_task_validator"
-    assert raw["facts"]["reviewer_separation"]["conflicts"]
-
     outcome = coerce_mcp_tool_outcome(
         json.dumps(raw),
         tool_name="okto_pulse_submit_task_validation",
     ).structured_content(tool_name="okto_pulse_submit_task_validation")
-    assert outcome["outcome"] == "action_required"
-    assert outcome["error_code"] == "reviewer_separation_required"
-    assert outcome["retryable"] is True
-    assert outcome["next_action"] == {"hint": "request_independent_task_validator"}
+    assert outcome["outcome"] == "success"
+    assert outcome["data"]["reviewer_id"] == REVIEWER_ID
+    assert outcome["data"]["validation_outcome"] == "failed"
+    assert outcome["data"]["completion_outcome"] == "rejected"
+    decision = outcome["data"]["reviewer_separation"]
+    assert decision["mode"] == "warn"
+    assert decision["source"] == "legacy_board_settings"
+    assert decision["allowed"] is True
+    assert decision["warning"] is True
+    assert f"card_executor:{card_id}" in decision["conflicts"]
 
 
 @pytest.mark.asyncio
@@ -315,14 +326,15 @@ async def test_full_task_context_projects_current_default_decision(db_factory) -
 
     decision = context["reviewer_separation"]
     assert decision["applies_to_task_validation"] is True
-    assert decision["mode"] == "enforce"
+    assert decision["mode"] == "warn"
     assert decision["source"] == "board_default"
-    assert decision["allowed"] is False
-    assert decision["conflicts"]
+    assert decision["allowed"] is True
+    assert decision["warning"] is True
+    assert f"card_executor:{card_id}" in decision["conflicts"]
 
 
 @pytest.mark.asyncio
-async def test_new_boards_and_default_template_versions_keep_enforce_default(
+async def test_new_boards_and_default_template_versions_use_advisory_default(
     db_factory,
 ) -> None:
     scope = _id("default-scope")
@@ -333,7 +345,7 @@ async def test_new_boards_and_default_template_versions_keep_enforce_default(
             scope=scope,
         )
         assert snapshot is None
-        assert fallback["reviewer_separation_mode"] == "enforce"
+        assert fallback["reviewer_separation_mode"] == "warn"
 
         explicit_off, _ = await service.build_snapshot_for_create(
             settings_override={"reviewer_separation_mode": "off"},
@@ -347,18 +359,18 @@ async def test_new_boards_and_default_template_versions_keep_enforce_default(
             actor=REVIEWER_ID,
             scope=scope,
         )
-        assert template.settings_payload["reviewer_separation_mode"] == "enforce"
+        assert template.settings_payload["reviewer_separation_mode"] == "warn"
 
 
 def test_mcp_resources_describe_task_reviewer_separation_contract() -> None:
-    root = (
-        Path(__file__).parents[1] / "src" / "okto_pulse" / "core" / "mcp" / "resources"
-    )
+    root = files("core.mcp").joinpath("resources")
     cards = (root / "workflows" / "cards.md").read_text(encoding="utf-8")
     errors = (root / "reference" / "errors.md").read_text(encoding="utf-8")
     gates = (root / "reference" / "spec_gates.md").read_text(encoding="utf-8")
     for text in (cards, errors, gates):
-        assert "reviewer_separation_required" in text
+        assert "legacy_board_settings" in text
+        assert "board_default" in text
+        assert "reviewer_separation_required" not in text
         assert "legacy_absent_compat" not in text
     assert "ready for validation only after the move succeeds" in cards
     assert "the implementor has not completed the handoff" in cards
@@ -398,7 +410,7 @@ def test_incompatible_conclusion_is_refused_without_inventing_independence(recor
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("recommendation", ["approve", "reject"])
-async def test_native_executor_alone_cannot_review_and_invalid_history_never_writes(
+async def test_native_executor_review_refuses_invalid_history_and_preserves_attribution(
     db_factory, recommendation,
 ):
     _, card_id = await _seed_conflicted_card(db_factory, mode="enforce")
@@ -406,18 +418,10 @@ async def test_native_executor_alone_cannot_review_and_invalid_history_never_wri
         card = await db.get(Card, card_id)
         card.created_by = "independent-creator"
         card.assignee_id = "independent-assignee"
-        await db.commit()
-        payload = {**_validation_payload(), "recommendation": recommendation}
-        with pytest.raises(CardOperationError) as raised:
-            await CardService(db).submit_task_validation(
-                card_id, REVIEWER_ID, "Task Reviewer", payload,
-            )
-        assert raised.value.to_dict()["facts"]["reviewer_separation"]["conflicts"] == [
-            f"card_executor:{card_id}",
-        ]
-        assert not card.validations and card.status == CardStatus.VALIDATION
+        original_conclusions = card.conclusions
         card.conclusions = [{"actor_id": REVIEWER_ID, "text": "Unsupported record"}]
         await db.commit()
+        payload = {**_validation_payload(), "recommendation": recommendation}
         with pytest.raises(ValueError, match="^reviewer_separation_conclusion_invalid$"):
             await CardService(db).submit_task_validation(
                 card_id, REVIEWER_ID, "Task Reviewer", payload,
@@ -425,4 +429,23 @@ async def test_native_executor_alone_cannot_review_and_invalid_history_never_wri
         await db.commit()
         await db.refresh(card)
         assert not card.validations and card.status == CardStatus.VALIDATION
+        assert not card.rejection_records
         assert card.conclusions == [{"actor_id": REVIEWER_ID, "text": "Unsupported record"}]
+
+        card.conclusions = original_conclusions
+        await db.commit()
+        # The raw card fixture has no registered semantic subject. Isolate
+        # admission and attribution from downstream completion gate evaluation.
+        with patch.object(CardService, "_task_completion_gate_failures", AsyncMock(return_value=())):
+            result = await CardService(db).submit_task_validation(
+                card_id, REVIEWER_ID, "Task Reviewer", payload,
+            )
+        await db.commit()
+        await db.refresh(card)
+        decision = card.validations[-1]["reviewer_separation"]
+        assert result["reviewer_id"] == REVIEWER_ID
+        assert card.validations[-1]["id"] == result["id"]
+        assert decision["allowed"] is True
+        assert decision["warning"] is True
+        assert decision["conflicts"] == [f"card_executor:{card_id}"]
+        assert card.conclusions == original_conclusions

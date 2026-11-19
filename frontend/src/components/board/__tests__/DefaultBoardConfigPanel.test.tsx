@@ -385,6 +385,23 @@ describe('DefaultBoardConfigPanel', () => {
     );
   });
 
+  it('uses Lite authorship defaults when saving the first template', async () => {
+    apiMock.getActiveDefaultBoardConfig.mockResolvedValue({ scope: 'global', active: null });
+    render(<DefaultBoardConfigPanel boardId="b1" />);
+
+    fireEvent.click(await screen.findByRole('switch', { name: 'Require task validation' }));
+    fireEvent.click(screen.getByTestId('dbc-save-template'));
+
+    await waitFor(() => expect(apiMock.createDefaultBoardConfigVersion).toHaveBeenCalledTimes(1));
+    expect(apiMock.createDefaultBoardConfigVersion).toHaveBeenCalledWith(expect.objectContaining({
+      settings_payload: expect.objectContaining({
+        allow_agent_self_answering: true,
+        reviewer_separation_mode: 'warn',
+        require_task_validation: false,
+      }),
+    }));
+  });
+
   it('composes guideline edit authority with lifecycle actions that change exact pins', async () => {
     grant(
       'default_board_config.read',

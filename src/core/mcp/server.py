@@ -17316,10 +17316,10 @@ async def okto_pulse_submit_task_validation(
     dimensions: confidence, completeness, and drift. The system applies
     threshold checks (preserved Card migration override → Spec → Board) and
     applies the board's reviewer-separation policy to task creator, assignee,
-    and executor conflicts. ``enforce`` returns
-    ``reviewer_separation_required`` as an actionable outcome; ``warn`` and
-    ``off`` accept the submission and persist the complete decision. An omitted
-    policy uses the current ``enforce`` creation default; invalid values are refused.
+    and executor conflicts. ``warn`` flags conflicts, and ``off`` still records
+    attribution. An omitted policy uses ``warn``; a stored ``enforce`` resolves
+    to advisory ``warn``. Invalid policy values and malformed executor history
+    are refused before mutation.
     The system then
     automatically routes the card: successful completion → done; a failed
     validation or other admitted completion blocker → rejected. Rejected is a

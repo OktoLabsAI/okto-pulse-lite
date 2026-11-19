@@ -332,11 +332,10 @@ Evaluates the implementation quality of a completed task against three
 dimensions: confidence, completeness, and drift. The system applies
 threshold checks (resolved from Spec overrides and Board defaults) and
 the board's `reviewer_separation_mode` against task creator, assignee, and
-executor conflicts. `enforce` returns the action-required code
-`reviewer_separation_required` with remediation
-`request_independent_task_validator` before any mutation. `warn` and `off`
-continue and persist/return `reviewer_separation`. An omitted setting uses
-`enforce` with `source=board_default`; invalid values are refused.
+executor conflicts. `warn` flags conflicts, and `off` still records
+attribution. An omitted setting uses `warn` with `source="board_default"`.
+A stored `enforce` resolves to `warn` with `source="legacy_board_settings"`.
+Invalid policy values and malformed executor history are refused before mutation.
 
 The result separates two decisions:
 
@@ -376,9 +375,8 @@ Returns:
     JSON with the legacy `outcome`, explicit `validation_outcome` and
     `completion_outcome`, threshold violations, completion-gate failures,
     Current rejection cause when applicable, subject version, replay marker,
-    `reviewer_separation`, and card routing. Under `enforce`, a reviewer
-    conflict returns `outcome=action_required` in MCP Outcome V2 with code,
-    conflicts/source facts, and remediation; no validation is persisted.
+    `reviewer_separation`, and card routing. The admitted validation persists
+    the effective policy, warning, conflicts and source.
 
 ## `okto_pulse_list_design_systems`
 

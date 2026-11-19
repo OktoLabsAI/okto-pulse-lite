@@ -548,7 +548,7 @@ read `okto_pulse_get_decision_reviews` before inspection or closeout.
 
 ## Task Validation Gate — `okto_pulse_submit_task_validation`
 
-When the **Task Validation Gate** is enabled (`validation_config.required == true`), cards must pass through an independent validation before moving to `done`.
+When the **Task Validation Gate** is enabled (`validation_config.required == true`), cards must satisfy the configured validation before moving to `done`. The implementor can also submit the validation.
 
 **Deterministic thresholds:**
 
@@ -571,7 +571,7 @@ the mutable status check, while key reuse with a different payload fails.
 
 The `resolved_from` field in `validation_config` tells you which level provided the active configuration (`"board"` or `"spec"`).
 
-**Independent reviewer policy:** `reviewer_separation_mode` is resolved from the board before any task-validation mutation. The full task context projects the current caller's `reviewer_separation` decision against card creator, assignee, and executor identities. `enforce` blocks with the action-required code `reviewer_separation_required`; `warn` and `off` proceed and persist the decision in the append-only validation. Omitted settings use the current `enforce` default with `source=board_default`; invalid policy values are refused. Community bootstrap Boards explicitly select `off`; authored Boards and new default-board template versions use `enforce` unless configured otherwise.
+The board's reviewer policy is resolved before a task-validation mutation. Full task context compares the caller with the card creator, assignee, and executor. The append-only validation records that decision. `warn` flags conflicts and `off` records them without a warning. An omitted setting uses `warn` with `source="board_default"`. A stored `enforce` resolves to `warn` with `source="legacy_board_settings"`. Invalid policy values and malformed executor history are refused.
 
 **Coverage summary tools:**
 - `okto_pulse_list_spec_evaluations(board_id, spec_id)` — evaluations history.

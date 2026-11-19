@@ -72,7 +72,7 @@ async def snapshot(factory):
 @pytest.mark.asyncio
 @pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)
 @pytest.mark.parametrize('recommendation', ['approve', 'reject'])
-@pytest.mark.parametrize('executor_can_review', [False, True], ids=['grant-denied', 'separation-enforced'])
+@pytest.mark.parametrize('executor_can_review', [False, True], ids=['grant-denied', 'advisory-conflict'])
 async def test_executor_and_reviewer_handoff_preserves_report_and_grant_boundaries(
     ledger, tmp_path, monkeypatch, recommendation, executor_can_review,
 ):
@@ -165,17 +165,12 @@ async def test_executor_and_reviewer_handoff_preserves_report_and_grant_boundari
             'confidence': 95, 'confidence_justification': 'Inspected the accepted implementation record',
             'estimated_completeness': 100, 'completeness_justification': 'All allocated implementation is present',
             'estimated_drift': 0, 'drift_justification': 'No difference from the assigned scope',
-            'general_justification': 'Independent reviewer inspected the preserved implementation and report',
+            'general_justification': 'Reviewed the preserved implementation and execution report',
             'recommendation': recommendation,
         }
-        async with Client(host) as executor_client:
-            refused = await executor_client.call_tool('okto_pulse_submit_task_validation', validation, raise_on_error=False)
-            if executor_can_review:
-                outcome = json.loads(refused.content[0].text)
-                assert outcome['outcome'] == 'action_required', outcome
-                assert outcome['error_code'] == 'reviewer_separation_required', outcome
-                assert outcome['next_action'] == {'hint': 'request_independent_task_validator'}
-            else:
+        if not executor_can_review:
+            async with Client(host) as executor_client:
+                refused = await executor_client.call_tool('okto_pulse_submit_task_validation', validation, raise_on_error=False)
                 assert refused.is_error and 'card.validation.submit' in str(refused), refused.content
             assert await snapshot(factory) == handed_off
 
@@ -194,12 +189,26 @@ async def test_executor_and_reviewer_handoff_preserves_report_and_grant_boundari
             assert conclusions['conclusions'][-1]['delivery_manifest']['records'][0]['id'] == record_id
             assert conclusions['conclusions'][-1]['author_id'] == 'executor'
             assert await snapshot(factory) == handed_off
-            reviewed = payload(await reviewer_client.call_tool('okto_pulse_submit_task_validation', validation, raise_on_error=False))
+
+        validator = 'executor' if executor_can_review else 'reviewer'
+        identity = validator
+        async with Client(host) as validation_client:
+            reviewed = payload(await validation_client.call_tool('okto_pulse_submit_task_validation', validation, raise_on_error=False))
         completed = await snapshot(factory)
         assert completed['status'] == ('done' if recommendation == 'approve' else 'rejected'), reviewed
         assert len(completed['validations']) == 1
-        assert completed['validations'][0]['reviewer_id'] == 'reviewer'
+        assert completed['validations'][0]['reviewer_id'] == validator
         assert completed['validations'][0]['recommendation'] == recommendation
+        decision = completed['validations'][0]['reviewer_separation']
+        assert decision == reviewed['reviewer_separation']
+        assert decision['allowed'] is True
+        assert decision['mode'] == 'warn'
+        assert decision['source'] == 'legacy_board_settings'
+        assert decision['warning'] is executor_can_review
+        assert decision['conflicts'] == (
+            ['card_assignee:task', 'card_creator:task', 'card_executor:task']
+            if executor_can_review else []
+        )
         assert completed['conclusions'][:len(handed_off['conclusions'])] == handed_off['conclusions']
         assert completed['records'] == handed_off['records']
         assert bool(completed['rejections']) == (recommendation == 'reject')
@@ -232,7 +241,7 @@ async def test_executor_and_reviewer_handoff_preserves_report_and_grant_boundari
                     assert (await observer.get(Card, 'task')).current_rejection_id is None
                 # DEI-T42: a new accepted source execution supersedes the old
                 # proof after authorized rework. Source attestation is fixture
-                # input; MCP authorizes the new report and independent review.
+                # input; MCP authorizes the new report and task validation.
                 async with factory() as source_writer:
                     await advance_source(source_writer)
                 stale_report = adopted.request('complete')
@@ -279,9 +288,9 @@ async def test_executor_and_reviewer_handoff_preserves_report_and_grant_boundari
             assert next_review['version'] == completed['version']
             assert next_review['validations'] == completed['validations']
             assert next_review['conclusions'][:len(completed['conclusions'])] == completed['conclusions']
-            identity = 'reviewer'
-            async with Client(host) as reviewer_client:
-                payload(await reviewer_client.call_tool('okto_pulse_submit_task_validation', {
+            identity = validator
+            async with Client(host) as validation_client:
+                payload(await validation_client.call_tool('okto_pulse_submit_task_validation', {
                     **validation, 'recommendation': 'approve', 'idempotency_key': 'review-after-rework',
                     'expected_subject_version': next_review['version'],
                 }, raise_on_error=False))
@@ -289,8 +298,9 @@ async def test_executor_and_reviewer_handoff_preserves_report_and_grant_boundari
             assert final['status'] == 'done'
             assert len(final['validations']) == 2
             assert final['validations'][0] == completed['validations'][0]
-            assert final['validations'][1]['reviewer_id'] == 'reviewer'
+            assert final['validations'][1]['reviewer_id'] == validator
             assert final['validations'][1]['recommendation'] == 'approve'
+            assert final['validations'][1]['reviewer_separation'] == decision
             assert final['rejections'] == completed['rejections']
             assert final['records'] == next_review['records']
     finally:

@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27037,
-    "MODIFY": 3251,
+    "KEEP": 27011,
+    "MODIFY": 3277,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -18837,7 +18837,7 @@
       "evidence": []
     },
     "files:community:docs/ARCHITECTURE.md": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:docs/BOARD_ERASURE_FIX_2026_09_14.md": {
@@ -19525,7 +19525,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/board/DesignSystemPanel.tsx": {
@@ -24573,7 +24573,7 @@
       "evidence": []
     },
     "files:community:tests/test_af25_docs_truthfulness.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_af25_terms_drift.py": {
@@ -25097,7 +25097,7 @@
       "evidence": []
     },
     "files:community:tests/test_decision_reviews.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_delivery_batch.py": {
@@ -25349,7 +25349,7 @@
       "evidence": []
     },
     "files:community:tests/test_executor_reviewer_handoff.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_external_test_delivery_binding.py": {
@@ -27341,7 +27341,7 @@
       "evidence": []
     },
     "files:community:tests/test_task_review_currentness.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_technical_report_delivery.py": {
@@ -33549,7 +33549,7 @@
       "evidence": []
     },
     "files:core:tests/test_add_business_rule_structured_fr.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_add_test_scenario_structured.py": {
@@ -37917,7 +37917,7 @@
       "evidence": []
     },
     "files:core:tests/test_task_reviewer_separation.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_task_validation_policy.py": {
@@ -48121,7 +48121,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_af25_docs_truthfulness.py#test_dockerfile_uses_community_mcp_host_without_patching_core": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_af25_docs_truthfulness.py#test_release_docs_match_current_dockerfile_claims": {
@@ -51229,7 +51229,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_decision_reviews.py#test_forgery_and_stale_fences_rejected_before_insert": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_decision_reviews.py#test_material_change_and_human_revocation_block_without_erasing_history": {
@@ -52669,7 +52669,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_executor_reviewer_handoff.py#test_executor_and_reviewer_handoff_preserves_report_and_grant_boundaries": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_external_test_delivery_binding.py#test_automatic_association_requires_unique_complete_basis_and_explicit_id_disambiguates": {
@@ -64677,7 +64677,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_task_review_currentness.py#test_review_rechecks_human_policy_changed_after_board_read": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_technical_report_delivery.py#test_signed_specialized_report_delivers_technical_requirement_and_failure_removes_credit": {
@@ -65673,11 +65673,11 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_add_business_rule_structured_fr.py#test_update_api_contract_tr_id_structured_requirement": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_add_business_rule_structured_fr.py#test_update_decision_tr_id_structured_requirement": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_add_test_scenario_structured.py#test_ac_id_persists_ac_id": {
@@ -105017,15 +105017,15 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_task_reviewer_separation.py#test_enforce_allows_an_independent_task_reviewer": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_reviewer_separation.py#test_enforce_fails_closed_before_validation_or_status_mutation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_reviewer_separation.py#test_full_task_context_projects_current_default_decision": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_reviewer_separation.py#test_incompatible_conclusion_is_refused_without_inventing_independence": {
@@ -105037,19 +105037,19 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_task_reviewer_separation.py#test_mcp_enforce_response_projects_action_required_and_remediation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_reviewer_separation.py#test_mcp_resources_describe_task_reviewer_separation_contract": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_reviewer_separation.py#test_native_executor_alone_cannot_review_and_invalid_history_never_writes": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_reviewer_separation.py#test_new_boards_and_default_template_versions_keep_enforce_default": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_reviewer_separation.py#test_off_and_warn_modes_persist_transparent_decision": {
@@ -105057,11 +105057,11 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_task_reviewer_separation.py#test_settings_patch_uses_current_creation_default": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_reviewer_separation.py#test_task_decision_evaluates_creator_assignee_and_executor_conflicts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_validation_policy.py#test_cards_of_the_same_spec_follow_live_policy_changes": {
@@ -107653,15 +107653,15 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#DEFAULT_TEMPLATE_SETTINGS::50": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#DefaultBoardConfigPanel:DefaultBoardConfigPanel:207": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#GateMode::45": {

@@ -11,7 +11,7 @@ Design invariants:
 * ``BoardCreate.settings`` is a PARTIAL override merged over the template via
   ``BoardGovernanceService.merge_settings_patch`` (TR3);
 * no active template → effective settings fall back to the supplied override (or
-  forward-safe new-board defaults, including reviewer separation ``enforce``),
+  forward-safe new-board defaults, including reviewer separation ``warn``),
   with NO snapshot and NO error (AC11);
 * there is at most ONE active template per scope, enforced inside the caller's
   transaction (AC-single-active);
@@ -315,9 +315,8 @@ class DefaultBoardConfigurationService:
         snapshot_meta records the applied template + override summary.
         Without one: effective = normalized override (or the forward-safe new
         board defaults) and snapshot_meta is ``None`` (graceful fallback,
-        AC11). New boards default reviewer separation to ``enforce`` even when
-        no template has been configured; an explicit ``off``/``warn`` override
-        is preserved.
+        AC11). New boards default reviewer separation to ``warn`` even when
+        no template has been configured. Explicit overrides are preserved.
         """
         template = await self.resolve_active(scope)
         if template is None:
@@ -793,8 +792,8 @@ class DefaultBoardConfigurationService:
         ``activate=True`` immediately activates it (single-active enforced).
         All callers provide a closed complete immutable revision pin.
 
-        New template versions default reviewer separation to ``enforce``. This
-        does not change any existing Board policy.
+        New template versions default reviewer separation to ``warn``.
+        Existing Boards retain their stored policy.
         """
         validated_payload = await self.prepare_version_settings(
             settings_payload=settings_payload, actor_kind=actor_kind, scope=scope,

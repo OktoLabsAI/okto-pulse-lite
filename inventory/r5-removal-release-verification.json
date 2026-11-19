@@ -124,6 +124,25 @@
         "same_failing_cases": 12
       }
     },
+    "reviewer_policy_reconciliation": {
+      "inherits_delta": ["M03", "M04", "M08", "R02"],
+      "native_board_and_review_cases_passed": 56,
+      "native_handoff_and_lite_attribution_cases_passed": 9,
+      "currentness_and_decision_review_cases_passed": 20,
+      "frontend_cases_passed": 209,
+      "frontend_contract_files_verified": 80,
+      "frontend_tree_sha256": "6041ad2210bf5f6d763b6694453688a7e79bc6aa7a28ce7dc681629a4e8c2a75",
+      "af25_documentation_cases_passed": 4,
+      "structured_requirement_cases_passed": 15,
+      "first_broad_pytest_runs": {
+        "community": {"passed": 285, "stopped_at": "tests/test_af25_docs_truthfulness.py::test_dockerfile_uses_community_mcp_host_without_patching_core"},
+        "core": {"passed": 82, "stopped_at": "upstream/core/tests/test_add_business_rule_structured_fr.py::test_update_api_contract_tr_id_structured_requirement"}
+      },
+      "second_broad_pytest_runs": {
+        "community": {"passed": 336, "stopped_at": "tests/test_af33_capstone_community_readiness.py::test_af33_community_readme_matches_core_capstone_matrix"},
+        "core": {"passed": 179, "stopped_at": "upstream/core/tests/test_af03_llm_provider_bridge_cache.py::test_af03_inventoried_bridges_have_no_local_cache_and_keep_reset_wrapper"}
+      }
+    },
     "source_boundary_audit": {
       "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
       "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
@@ -185,7 +204,6 @@
   "remaining": [
     "Run the tagged container gate where a Docker daemon is available.",
     "Verify the installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
-    "Reconcile nine inherited native reviewer cases with the authorized R5 transitions and the relocated resource paths.",
     "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
   ]
 }
