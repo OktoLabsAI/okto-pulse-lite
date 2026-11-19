@@ -31,6 +31,12 @@ GUIDELINE_UI_DELTA_SYMBOLS = {
     "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx": {
         "<module>", "GuidelineRevisionEditor", "PolicyTargetIcon", "SemanticMetricCard", "SystemConfidenceCard",
     },
+    "frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx": {
+        "<module>", "parseEnvelope", "GuidelinePolicyTransfer",
+    },
+    "frontend/src/services/policy-governance-api.ts": {
+        "<module>", "PolicyGovernanceApi",
+    },
     "frontend/src/components/guidelines/guidelineEditorShared.ts": {
         "<module>", "GUIDELINE_ENTITY_TYPES",
     },
@@ -170,16 +176,21 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/api/me.py"): ("M14/R04", "Describe the local operator projection while retaining the REST response schema."),
     ("community", "src/okto_pulse/community/api/ideations.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Ideation transitions."),
     ("community", "src/okto_pulse/community/api/refinements.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Refinement transitions."),
-    ("community", "src/okto_pulse/community/api/policy_governance.py"): ("A1-13", "Remove metric definitions from the public revision request and keep native history responses."),
+    ("community", "src/okto_pulse/community/api/policy_governance.py"): ("A1-13", "Close revision and import requests to metric authoring while retaining native history and export responses."),
+    ("core", "src/okto_pulse/core/application/use_cases/guideline_import_export.py"): ("A1-13", "Reject imports containing metric definitions and preserve local metrics on a same-identity text import."),
+    ("community", "frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx"): ("A1-13", "Restrict import to context-only v3 packages and retain export of legacy definitions."),
+    ("community", "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx"): ("A1-13", "Verify historical export and rejection of a mixed file selection before any import request."),
+    ("community", "frontend/src/services/policy-governance-api.ts"): ("A1-13", "Use the context-only import request type and the full historical export response type."),
     ("community", "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx"): ("A1-13", "Display legacy metric definitions as read-only and preserve guideline text revision authoring."),
     ("community", "frontend/src/components/guidelines/guidelineEditorShared.ts"): ("A1-13", "Remove entity choices that were specific to editing custom metric definitions."),
     ("community", "frontend/src/components/guidelines/semanticMetricEditorModel.ts"): ("A1-13", "Remove metric draft helpers and keep confidence and legacy metric key validation."),
     ("community", "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx"): ("A1-13", "Verify read-only metrics and the preserved text revision workflow."),
-    ("community", "frontend/src/types/policy-governance.ts"): ("A1-13", "Remove metrics from the revision patch type and retain the historical read model."),
-    ("community", "frontend/src/services/policy-governance-api.test.ts"): ("A1-13", "Check the preserved conflict projection with a text revision patch."),
+    ("community", "frontend/src/types/policy-governance.ts"): ("A1-13", "Restrict authoring types for revisions and import and retain the historical read model."),
+    ("community", "frontend/src/services/policy-governance-api.test.ts"): ("A1-13", "Check text revisions and the context-only import wire contract."),
     ("community", "tests/fixtures/guideline_revision_editor_contract.json"): ("A1-13", "Exercise a text-only revision carrying forward legacy metrics."),
     ("community", "tests/test_skb_b04_guideline_lifecycle_persistence.py"): ("A1-13", "Verify REST revisions retain legacy metrics across database reconnection."),
-    ("community", "tests/test_skb_b13_policy_governance_rest.py"): ("A1-13", "Verify the revision schema rejects metric definition requests and preserves historical rows."),
+    ("community", "tests/test_skb_b12_guideline_import_export_persistence.py"): ("A1-13", "Check atomic text import and historical metric readback after SQLite reconnection."),
+    ("community", "tests/test_skb_b13_policy_governance_rest.py"): ("A1-13", "Verify metric authoring is rejected in revision and import requests while export retains the metric schema."),
     ("core", "src/okto_pulse/core/services/reviewer_separation.py"): ("M04/M08/R02", "Keep attribution and use advisory warning modes."),
     ("core", "src/okto_pulse/core/services/board_governance.py"): ("M03/R02", "Allow repeat Q&A authorship while preserving stored settings."),
     ("core", "src/okto_pulse/core/models/schemas.py"): ("M03/M08/R02", "Use Lite reviewer and Q&A defaults; continue decoding legacy values."),
@@ -516,6 +527,7 @@ def apply_source_delta(entry: dict) -> None:
             "api_routes:community:POST:/api/v1/ideations/{ideation_id}/move",
             "api_routes:community:POST:/api/v1/refinements/{refinement_id}/move",
             "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+            "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/import",
         }
     ):
         entry.update(disposition="MODIFY", authority=semantic[0], justification=semantic[1])

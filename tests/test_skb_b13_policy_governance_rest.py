@@ -16,6 +16,7 @@ from pulse_lite.api.deps import get_unit_of_work
 from pulse_lite.api.policy_governance import (
     CorePolicyGovernanceFacade,
     GuidelineExportV3Request,
+    GuidelineImportV3Request,
     GuidelineImpactItemPageResponse,
     GuidelineRevisionPageResponse,
     PolicyErrorEnvelope,
@@ -573,8 +574,33 @@ def test_import_v3_schema_is_recursively_closed_before_core_or_uow() -> None:
     assert response.status_code == 400
     assert response.json()["detail"]["code"] == "validation_failed"
     with pytest.raises(ValueError):
-        GuidelineExportV3Request.model_validate(payload)
+        GuidelineImportV3Request.model_validate(payload)
     assert facade.calls == []
+
+
+def test_import_v3_rejects_metric_definitions_before_uow_and_keeps_export_schema() -> None:
+    app = FastAPI()
+    app.include_router(router, prefix="/api/v1")
+
+    async def unexpected_uow():
+        raise AssertionError("The metric-bearing package must fail before the UoW opens.")
+
+    app.dependency_overrides[get_unit_of_work] = unexpected_uow
+    client = TestClient(app)
+    payload = _metric_v3_envelope()
+    assert GuidelineExportV3Request.model_validate(payload).guidelines[0].revisions[0].metrics
+    for dry_run in (False, True):
+        response = client.post(
+            "/api/v1/boards/board-b13/guidelines/import",
+            params={"dry_run": str(dry_run).lower()},
+            json=payload,
+        )
+        assert response.status_code == 400, response.text
+        assert response.json()["detail"]["code"] == "validation_failed"
+
+    schema = client.get("/openapi.json").json()["components"]["schemas"]
+    assert schema["GuidelineImportRevisionV3"]["properties"]["metrics"]["maxItems"] == 0
+    assert "maxItems" not in schema["GuidelineExportRevisionV3"]["properties"]["metrics"]
 
 
 def test_export_preserves_required_nullable_fields_for_import_roundtrip() -> None:
@@ -602,7 +628,7 @@ def test_export_preserves_required_nullable_fields_for_import_roundtrip() -> Non
     assert projected["guidelines"][0]["identity"]["board_id"] is None
     assert projected["guidelines"][0]["retirement"] is None
     assert projected["guidelines"][0]["revisions"][0]["parent_revision_id"] is None
-    GuidelineExportV3Request.model_validate(projected)
+    GuidelineImportV3Request.model_validate(projected)
 
 
 @pytest.mark.parametrize(
@@ -1552,31 +1578,6 @@ def test_import_and_export_require_capabilities_before_uow_access() -> None:
     assert exported.status_code == imported.status_code == 403
     assert exported.json()["detail"]["code"] == "permission_denied"
     assert imported.json()["detail"]["code"] == "permission_denied"
-
-    create_only = Principal(
-        subject="limited-b13",
-        realm_id=LOCAL_REALM_ID,
-        claims={
-            "permissions": {
-                "guidelines": {"revisions": {"create": True}},
-                "spec": {"entity": {"edit_fields": True}},
-            }
-        },
-    )
-    blocking_app = FastAPI()
-    blocking_app.include_router(router, prefix="/api/v1")
-    blocking_app.dependency_overrides[require_principal] = lambda: create_only
-    blocking_app.dependency_overrides[get_unit_of_work] = override_uow
-    blocking = TestClient(
-        blocking_app,
-        raise_server_exceptions=False,
-    ).post(
-        "/api/v1/boards/board-b13/guidelines/import",
-        json=_metric_v3_envelope(),
-    )
-    assert blocking.status_code == 403
-    assert blocking.json()["detail"]["code"] == "permission_denied"
-
 
 def test_every_governance_success_schema_is_recursively_closed_and_exact() -> None:
     app = FastAPI()

@@ -1,0 +1,36 @@
+{
+  "authority": "A1-13",
+  "acceptance": "A90",
+  "status": "PARTIAL",
+  "schema_diff": "r5-guideline-import-schema-diff.json",
+  "backend": {
+    "passed": 61,
+    "suite_files": [
+      "tests/test_skb_b12_guideline_import_export_persistence.py",
+      "tests/test_skb_b13_policy_governance_rest.py"
+    ],
+    "mixed_batch_refused_before_write_in_dry_run_and_commit": true,
+    "historical_metrics_and_revision_preserved_after_same_id_text_import_and_sqlite_reconnect": true,
+    "new_context_only_guideline_persisted_without_metrics": true,
+    "log_sha256": "7badac250cb311a18725dd5b226a4a4d2150c2f1ca28cfb5e9960e49812a9a08"
+  },
+  "frontend": {
+    "passed": 42,
+    "suite_files": [
+      "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+      "frontend/src/services/policy-governance-api.test.ts",
+      "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"
+    ],
+    "log_sha256": "fca655b7c988de57ceb8c9fccdc4f44795d3fd2166600890790149fef2731571",
+    "packaged_files_verified": 79,
+    "packaged_tree_sha256": "25eb2cf612a1506a14d471217801076e55009d8961c1b0e483a84d10770c3577"
+  },
+  "installed_wheel": {
+    "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "0684df7be6336618ccba596a8e14164cdee833c7949a3c2676fbf5e8095885d2",
+    "served_spa_and_verified_import_export_schemas": true,
+    "rejected_metric_package_and_appended_text_revision_after_read_only_dry_run": true,
+    "log_sha256": "41692ebd751f501896f8d6f234e1f7093bc3a276662bcf14adef3ebaddfd7b42"
+  },
+  "remaining": "Board-level override authoring, legacy adoption compatibility and browser comparison"
+}

@@ -152,7 +152,7 @@ class PolicyGovernanceRoute(APIRoute):
                 if board_id is not None:
                     validate_community_board_id(board_id)
                 if preflight_import_envelope:
-                    GuidelineExportV3Request.model_validate_json(await request.body())
+                    GuidelineImportV3Request.model_validate_json(await request.body())
                 return await original(request)
             except (RequestValidationError, ValidationError):
                 from core.application.use_cases.base import (
@@ -1017,6 +1017,20 @@ class GuidelineExportV3Request(_ClosedModel):
     source_board_id: BoardId | None
     content_digest: str = Field(pattern=r"^[0-9a-f]{64}$")
     guidelines: list[GuidelineExportAggregateV3]
+
+
+class GuidelineImportRevisionV3(GuidelineExportRevisionV3):
+    metrics: list[GuidelineExportMetricV3] = Field(
+        max_length=0, description="Empty in guideline imports. Legacy definitions are available in exports."
+    )
+
+
+class GuidelineImportAggregateV3(GuidelineExportAggregateV3):
+    revisions: list[GuidelineImportRevisionV3]
+
+
+class GuidelineImportV3Request(GuidelineExportV3Request):
+    guidelines: list[GuidelineImportAggregateV3]
 
 
 class GuidelineImportResultResponse(_ClosedModel):
@@ -2045,7 +2059,7 @@ async def export_guideline_policy_v3(
 )
 async def import_guideline_policy_v3(
     board_id: BoardId,
-    envelope: GuidelineExportV3Request,
+    envelope: GuidelineImportV3Request,
     dry_run: bool = Query(default=False),
     principal: Principal = Depends(require_principal),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),

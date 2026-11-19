@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from importlib.resources import files
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import AsyncMock
 
 import pytest
+from fastapi import FastAPI
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy import delete, func, select, text, update
 from sqlalchemy.exc import IntegrityError
 
@@ -17,6 +20,7 @@ import core.infra.database as database_module
 from pulse_lite.adapters.current_relational_schema import (
     StorageFormatError, current_schema_contract, initialize_current_schema,
 )
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.sqlalchemy_database import (
     get_engine,
     get_session_factory,
@@ -41,6 +45,10 @@ from pulse_lite.adapters.sqlalchemy_models import (
     SemanticGuidelineBindingConfigurationRow,
     SemanticGuidelineRevisionRow,
 )
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.policy_governance import router as policy_governance_router
 from core.domain.guideline_import_export import (
     GuidelineBindingMaterialization,
     GuidelineExportAggregate,
@@ -48,8 +56,10 @@ from core.domain.guideline_import_export import (
     GuidelineExportRevision,
     GuidelineExportSnapshot,
     build_guideline_export_v3,
+    guideline_export_payload,
     plan_guideline_import,
 )
+from core.ports.authentication import Principal
 from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     Guideline,
@@ -68,6 +78,10 @@ from core.ports.guideline_policy import (
     GuidelinePolicyDigestConflict,
     GuidelinePolicyRevisionConflict,
     GuidelinePolicySubjectConflict,
+)
+from core.ports.relational_application import (
+    register_relational_application_adapter,
+    reset_relational_application_adapter_for_tests,
 )
 
 
@@ -572,6 +586,95 @@ async def _seed_target_board() -> None:
             )
         )
         await session.commit()
+
+
+@pytest.mark.asyncio
+async def test_lite_text_import_preserves_existing_metric_definitions(tmp_path: Path) -> None:
+    await _fresh_database(tmp_path / "lite-guideline-import.sqlite3", full_schema=True)
+    old = _source_revision(
+        revision_id=REVISION_1_ID, revision_number=1,
+        semantic_version="1.0.0", parent_revision_id=None,
+    )
+    seed = _import_plan(_source_aggregate(revisions=(old,), with_bindings=False))
+    async with get_session_factory()() as session:
+        session.add(Board(realm_id="local", id=BOARD_ID, name="Import test", owner_id=TARGET_OWNER_ID))
+        await session.flush()
+        await CommunitySqlAlchemyGuidelinePolicy(session).apply_guideline_import_plan(
+            seed, imported_by=TARGET_OWNER_ID, imported_at=NOW + timedelta(days=2),
+            import_digest=seed.import_digest,
+        )
+        await session.commit()
+
+    app = FastAPI()
+    app.include_router(policy_governance_router)
+    app.dependency_overrides[require_principal] = lambda: Principal(
+        subject=TARGET_OWNER_ID,
+        realm_id="local",
+        claims={"permissions": {
+            "spec": {"entity": {"edit_fields": True}},
+            "guidelines": {"read": True, "revisions": {"read": True, "create": True}, "metrics": {"author": True}},
+        }},
+    )
+
+    async def uow_dependency():
+        register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+        try:
+            async with get_session_factory()() as session, CommunityUnitOfWork(session, realm_id="local") as uow:
+                yield uow
+        finally:
+            reset_relational_application_adapter_for_tests()
+
+    app.dependency_overrides[get_unit_of_work] = uow_dependency
+    root = f"/boards/{BOARD_ID}/guidelines"
+    replacement = replace(old, content="Update the guideline prose.", metrics=(), revision_digest=None)
+    new_guideline = replace(
+        replacement, guideline_id="new-context-only", revision_id="new-context-revision", revision_digest=None,
+    )
+    text_aggregates = tuple(
+        _source_aggregate(revisions=(revision,), with_bindings=False)
+        for revision in (replacement, new_guideline)
+    )
+
+    def envelope(aggregates):
+        return guideline_export_payload(build_guideline_export_v3(
+            GuidelineExportSnapshot(aggregates=aggregates, source_board_id=None),
+            exported_at=NOW + timedelta(days=3),
+        ))
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        exported = await client.get(f"{root}/export")
+        assert exported.status_code == 200, exported.text
+        original, = exported.json()["guidelines"]
+        assert original["revisions"][0]["metrics"]
+
+        mixed = envelope((text_aggregates[1], _source_aggregate(revisions=(old,), with_bindings=False)))
+        for dry_run in ("true", "false"):
+            rejected = await client.post(f"{root}/import", params={"dry_run": dry_run}, json=mixed)
+            assert rejected.status_code == 400, rejected.text
+            assert rejected.json()["detail"]["code"] == "validation_failed"
+        assert (await client.get(f"{root}/export")).json()["guidelines"] == [original]
+
+        payload = envelope(text_aggregates)
+        preview = await client.post(f"{root}/import", params={"dry_run": "true"}, json=payload)
+        assert preview.status_code == 200, preview.text
+        assert preview.json()["transaction_status"] == "dry_run"
+        assert (await client.get(f"{root}/export")).json()["guidelines"] == [original]
+
+        committed = await client.post(f"{root}/import", json=payload)
+        assert committed.status_code == 200, committed.text
+        assert committed.json()["transaction_status"] == "committed"
+        assert committed.json()["overwritten_row_count"] == 0
+
+        await get_engine().dispose()
+        after = await client.get(f"{root}/export")
+        assert after.status_code == 200, after.text
+        by_id = {item["identity"]["guideline_id"]: item for item in after.json()["guidelines"]}
+        first, latest = by_id[GUIDELINE_ID]["revisions"]
+        assert first == original["revisions"][0]
+        assert latest["parent_revision_id"] == first["revision_id"]
+        assert latest["content"] == replacement.content
+        assert latest["metrics"] == first["metrics"]
+        assert by_id["new-context-only"]["revisions"][0]["metrics"] == []
 
 
 @pytest.mark.asyncio

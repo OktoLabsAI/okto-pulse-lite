@@ -243,7 +243,7 @@ export interface PolicyGovernanceApi {
   ): Promise<Policy.GuidelineExportEnvelopeV3>;
   importGuidelinePolicy(
     boardId: string,
-    envelope: Policy.GuidelineExportEnvelopeV3,
+    envelope: Policy.GuidelineImportEnvelopeV3,
     options?: { dryRun?: boolean; signal?: AbortSignal },
   ): Promise<Policy.GuidelineImportResult>;
   listGuidelineRevisions(

@@ -469,73 +469,25 @@ describe('GuidelinesPanel immutable policy import/export', () => {
     });
   });
 
-  it('requires metric-author authority only when the envelope contains semantic metrics', async () => {
+  it.each([false, true])('rejects an entire selection with a legacy metric file (metric author %s)', async (hasLegacyAuthority) => {
     permissionState.allowed = new Set(['guidelines.revisions.create']);
-    const semanticEnvelope = envelopeWithMetrics([METRIC]);
+    if (hasLegacyAuthority) permissionState.allowed.add('guidelines.metrics.author');
+    const files = [
+      new File([JSON.stringify(envelopeWithMetrics([]))], 'context-only.json', { type: 'application/json' }),
+      new File([JSON.stringify(envelopeWithMetrics([METRIC]))], 'legacy-metrics.json', { type: 'application/json' }),
+    ];
 
     render(<GuidelinesPanel boardId="b1" onClose={() => {}} />);
     fireEvent.change(await screen.findByTestId('guidelines-import-input'), {
-      target: {
-        files: [new File(
-          [JSON.stringify(semanticEnvelope)],
-          'semantic.json',
-          { type: 'application/json' },
-        )],
-      },
+      target: { files },
     });
 
     await waitFor(() => {
       expect(toastMock.error).toHaveBeenCalledWith(
-        'Importing semantic metrics requires guidelines.metrics.author.',
+        'The selected files include legacy custom metrics. Select a context-only guideline export to import.',
       );
     });
     expect(policyApiMock.importGuidelinePolicy).not.toHaveBeenCalled();
-  });
-
-  it('imports semantic metrics when metric-author authority is granted', async () => {
-    const semanticEnvelope = envelopeWithMetrics([METRIC]);
-    policyApiMock.importGuidelinePolicy
-      .mockResolvedValueOnce({
-        transaction_status: 'dry_run',
-        created_count: 1,
-        skip_identical_count: 0,
-        conflict_count: 0,
-        overwritten_row_count: 0,
-        dry_run: true,
-      })
-      .mockResolvedValueOnce({
-        transaction_status: 'committed',
-        created_count: 1,
-        skip_identical_count: 0,
-        conflict_count: 0,
-        overwritten_row_count: 0,
-        dry_run: false,
-      });
-
-    render(<GuidelinesPanel boardId="b1" onClose={() => {}} />);
-    fireEvent.change(await screen.findByTestId('guidelines-import-input'), {
-      target: {
-        files: [new File(
-          [JSON.stringify(semanticEnvelope)],
-          'semantic.json',
-          { type: 'application/json' },
-        )],
-      },
-    });
-
-    await waitFor(() => {
-      expect(policyApiMock.importGuidelinePolicy).toHaveBeenNthCalledWith(
-        1,
-        'b1',
-        semanticEnvelope,
-        { dryRun: true },
-      );
-      expect(policyApiMock.importGuidelinePolicy).toHaveBeenNthCalledWith(
-        2,
-        'b1',
-        semanticEnvelope,
-      );
-    });
   });
 
   it('fails closed when an imported semantic metric cannot be classified', async () => {

@@ -908,6 +908,14 @@ export interface GuidelineExportEnvelopeV3 {
   guidelines: GuidelineExportAggregateV3[];
 }
 
+interface GuidelineImportAggregateV3 extends Omit<GuidelineExportAggregateV3, 'revisions'> {
+  revisions: (Omit<GuidelineExportRevisionV3, 'metrics'> & { metrics: [] })[];
+}
+
+export interface GuidelineImportEnvelopeV3 extends Omit<GuidelineExportEnvelopeV3, 'guidelines'> {
+  guidelines: GuidelineImportAggregateV3[];
+}
+
 export interface GuidelineImportResult {
   transaction_status: GuidelineImportTransactionStatus;
   created_count: number;

@@ -1,0 +1,166 @@
+{
+  "operation": "POST /api/v1/boards/{board_id}/guidelines/import",
+  "before_request_schema": {
+    "$ref": "#/components/schemas/GuidelineExportV3Request-Input"
+  },
+  "after_request_schema": {
+    "$ref": "#/components/schemas/GuidelineImportV3Request"
+  },
+  "before_revision_metrics": {
+    "items": {
+      "properties": {
+        "metric_id": {
+          "type": "string",
+          "maxLength": 64,
+          "title": "Metric Id"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Code"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description"
+        },
+        "evaluation_rubric": {
+          "type": "string",
+          "title": "Evaluation Rubric"
+        },
+        "target_entity_types": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "ideation",
+              "refinement",
+              "spec",
+              "sprint",
+              "card",
+              "test_scenario"
+            ],
+            "title": "PolicyEntityType"
+          },
+          "type": "array",
+          "title": "Target Entity Types"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "minimum",
+            "maximum"
+          ],
+          "title": "GuidelineMetricDirection"
+        },
+        "default_threshold": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Default Threshold"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "metric_id",
+        "code",
+        "title",
+        "description",
+        "evaluation_rubric",
+        "target_entity_types",
+        "direction",
+        "default_threshold"
+      ],
+      "title": "GuidelineExportMetricV3"
+    },
+    "type": "array",
+    "title": "Metrics"
+  },
+  "after_revision_metrics": {
+    "items": {
+      "properties": {
+        "metric_id": {
+          "type": "string",
+          "maxLength": 64,
+          "title": "Metric Id"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Code"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description"
+        },
+        "evaluation_rubric": {
+          "type": "string",
+          "title": "Evaluation Rubric"
+        },
+        "target_entity_types": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "ideation",
+              "refinement",
+              "spec",
+              "sprint",
+              "card",
+              "test_scenario"
+            ],
+            "title": "PolicyEntityType"
+          },
+          "type": "array",
+          "title": "Target Entity Types"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "minimum",
+            "maximum"
+          ],
+          "title": "GuidelineMetricDirection"
+        },
+        "default_threshold": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Default Threshold"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "metric_id",
+        "code",
+        "title",
+        "description",
+        "evaluation_rubric",
+        "target_entity_types",
+        "direction",
+        "default_threshold"
+      ],
+      "title": "GuidelineExportMetricV3"
+    },
+    "type": "array",
+    "maxItems": 0,
+    "title": "Metrics",
+    "description": "Empty in guideline imports. Legacy definitions are available in exports."
+  },
+  "export_schema_matches_baseline": true,
+  "validation_error": {
+    "http_status": 400,
+    "code": "validation_failed"
+  }
+}

@@ -1147,8 +1147,10 @@ update, but is never adopted automatically.
    preview before confirming.
 
 **Remove from board** stops future application while preserving revision, binding,
-Activity and KG lineage. Import uses a dry-run before commit and never
-overwrites a different revision with the same identity and version.
+Activity and KG lineage. Import accepts context-only v3 guideline packages and
+checks them before commit. A text import into an existing guideline carries
+forward its legacy metric definitions. Export includes those definitions for
+audit.
 
 ### Policy Compliance
 

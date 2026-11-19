@@ -37,9 +37,19 @@ rejected patch, title-only publication, unchanged metrics and original
 revision after reconnection, and exact idempotent replay. The focused
 suites passed 59 backend and 26 frontend tests. The installed wheel served
 the rebuilt SPA, advertised the closed schema and passed the REST
-rejection, revision creation and replay probes. A90 remains partial
-pending import and board-level override restrictions.
+rejection, revision creation and replay probes.
 [Guideline revision evidence](inventory/r5-a1-guideline-revision-verification.json).
+
+The v3 import checkpoint rejects packages with custom metric definitions
+before the unit of work opens. Exports retain the original schema.
+Context-only imports preserve local definitions on a same-ID update and
+retain the original immutable revision. The SQLite test verifies mixed
+package rejection, dry-run, append and readback after reconnection. The
+focused suites passed 61 backend and 42 frontend tests. The installed wheel
+served the SPA and verified the split schemas, rejection of a legacy
+package, an effect-free dry-run and text import. A90 remains partial
+pending board-level override restrictions and browser comparison.
+[Guideline import evidence](inventory/r5-a1-guideline-import-verification.json).
 
 The installed Lite listener passed the read probe with a key carrying a
 legacy board-read denial. Both listeners used their default loopback binds on

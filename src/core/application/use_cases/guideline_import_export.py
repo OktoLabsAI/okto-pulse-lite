@@ -24,13 +24,13 @@ from typing import Any
 
 from core.application.use_cases.base import (
     ActorContext,
+    CommandValidationError,
     EntityNotFoundError,
 )
 from core.application.use_cases.board_access import (
     load_accessible_board,
 )
 from core.application.use_cases.policy_governance import (
-    METRICS_AUTHOR,
     REVISIONS_CREATE,
     REVISIONS_READ,
     _require_capability,
@@ -191,9 +191,9 @@ def _version_existing_guideline_ids(
 ) -> GuidelineExportEnvelope:
     """Append the imported head as a new immutable local revision on ID match.
 
-    The destination history remains authoritative. The imported head supplies
-    the complete content, policies, tags, and custom metric definitions for one
-    new revision. Retired identities retain the governed fail-closed behavior.
+    The imported head supplies the title, content and tags. The destination
+    keeps its history and carries its current metric definitions forward.
+    Retired identities retain the governed fail-closed behavior.
     """
 
     existing_by_id = {
@@ -219,7 +219,7 @@ def _version_existing_guideline_ids(
             title=imported_head.title,
             content=imported_head.content,
             tags=imported_head.tags,
-            metrics=imported_head.metrics,
+            metrics=previous.metrics,
         ) or GuidelineVersionBump.PATCH
         semantic_version = str(
             SemanticVersion.parse(previous.semantic_version).minimum_successor(bump)
@@ -246,7 +246,7 @@ def _version_existing_guideline_ids(
             semantic_version=semantic_version,
             title=imported_head.title,
             content=imported_head.content,
-            metrics=imported_head.metrics,
+            metrics=previous.metrics,
             created_by=target_owner_id,
             created_at=created_at,
             parent_revision_id=previous.revision_id,
@@ -421,7 +421,7 @@ class ImportGuidelinePolicyUseCase:
             for aggregate in envelope.guidelines
             for exported_revision in aggregate.revisions
         ):
-            _require_capability(actor, METRICS_AUTHOR)
+            raise CommandValidationError("guideline_import_custom_metrics_read_only")
         # The board parameter supplies the permission context for the UI route,
         # but it is never an import destination. Guideline identities are always
         # normalized to global and imported binding histories stay inert.

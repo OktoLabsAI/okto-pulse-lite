@@ -2,8 +2,8 @@
   "total_inventory": 30289,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27149,
-    "MODIFY": 3137,
+    "KEEP": 27136,
+    "MODIFY": 3150,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1285,7 +1285,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/import": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions": {
@@ -19957,7 +19957,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx": {
@@ -19981,7 +19981,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/__tests__/defaultGuidelineRefs.test.ts": {
@@ -22017,7 +22017,7 @@
       "evidence": []
     },
     "files:community:frontend/src/services/policy-governance-api.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/services/research-decisions-api.test.ts": {
@@ -27089,7 +27089,7 @@
       "evidence": []
     },
     "files:community:tests/test_skb_b12_guideline_import_export_persistence.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_skb_b13_policy_governance_rest.py": {
@@ -38329,7 +38329,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/defaultGuidelineRefs.test.ts": {
@@ -109389,7 +109389,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx#AGGREGATE_KEYS::30": {
@@ -109417,7 +109417,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx#GuidelinePolicyTransfer:GuidelinePolicyTransfer:1164": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx#GuidelinePolicyTransferProps::15": {
@@ -109581,15 +109581,15 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx#ENVELOPE::46": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx#METRIC::56": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/defaultGuidelineRefs.test.ts#<module>::1": {
@@ -118013,11 +118013,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/services/policy-governance-api.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/services/policy-governance-api.ts#PolicyGovernanceApi:PolicyGovernanceApi:236": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/services/policy-governance-api.ts#PolicyGovernanceApiError:PolicyGovernanceApiError:23": {

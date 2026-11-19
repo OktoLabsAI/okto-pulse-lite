@@ -170,7 +170,8 @@ describe('policy-governance-api', () => {
     const exported = await api.exportGuidelinePolicy('board/1', {
       guidelineIds: ['guide/1', 'guide-2'],
     });
-    await api.importGuidelinePolicy('board/2', exported, {
+    expect(exported).toEqual(envelope);
+    await api.importGuidelinePolicy('board/2', { ...envelope, guidelines: [] }, {
       dryRun: true,
     });
 

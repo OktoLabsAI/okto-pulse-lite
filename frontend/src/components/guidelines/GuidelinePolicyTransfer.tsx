@@ -9,6 +9,7 @@ import {
 } from '@/services/policy-governance-api';
 import type {
   GuidelineExportEnvelopeV3,
+  GuidelineImportEnvelopeV3,
   GuidelineImportResult,
 } from '@/types/policy-governance';
 
@@ -1051,12 +1052,15 @@ function validateEnvelope(
   };
 }
 
-function parseEnvelope(raw: string): {
-  envelope: GuidelineExportEnvelopeV3;
-  containsSemanticMetrics: boolean;
-} {
+function parseImportEnvelope(raw: string): GuidelineImportEnvelopeV3 {
   try {
-    return validateEnvelope(JSON.parse(raw) as unknown);
+    const parsed = validateEnvelope(JSON.parse(raw) as unknown);
+    if (parsed.containsSemanticMetrics) {
+      throw new Error(
+        'The selected files include legacy custom metrics. Select a context-only guideline export to import.',
+      );
+    }
+    return parsed.envelope as GuidelineImportEnvelopeV3;
   } catch (error) {
     if (error instanceof SyntaxError) {
       throw new Error('Select a guideline-export/v3 JSON file.');
@@ -1178,8 +1182,6 @@ export function GuidelinePolicyTransfer({
     authorityReady && permissions.has('guidelines.revisions.read');
   const canImport =
     authorityReady && permissions.has('guidelines.revisions.create');
-  const canAuthorMetrics =
-    authorityReady && permissions.has('guidelines.metrics.author');
 
   const exportPolicy = async () => {
     if (!canExport || busy) return;
@@ -1205,29 +1207,21 @@ export function GuidelinePolicyTransfer({
     setBusy('import');
     setStatus(null);
     try {
-      const parsedFiles = await Promise.all(
-        files.map(async (file) => parseEnvelope(await file.text())),
+      const envelopes = await Promise.all(
+        files.map(async (file) => parseImportEnvelope(await file.text())),
       );
-      if (
-        parsedFiles.some((parsed) => parsed.containsSemanticMetrics)
-        && !canAuthorMetrics
-      ) {
-        throw new Error(
-          'Importing semantic metrics requires guidelines.metrics.author.',
-        );
-      }
       // Validate every selected document before the first commit.
-      for (const parsed of parsedFiles) {
+      for (const envelope of envelopes) {
         validateDryRun(await api.importGuidelinePolicy(
           boardId,
-          parsed.envelope,
+          envelope,
           { dryRun: true },
         ));
       }
       const results: GuidelineImportResult[] = [];
-      for (const parsed of parsedFiles) {
+      for (const envelope of envelopes) {
         results.push(validateCommittedImport(
-          await api.importGuidelinePolicy(boardId, parsed.envelope),
+          await api.importGuidelinePolicy(boardId, envelope),
         ));
       }
       const created = results.reduce(
@@ -1275,7 +1269,7 @@ export function GuidelinePolicyTransfer({
         onClick={() => fileInputRef.current?.click()}
         title={
           canImport
-            ? 'Dry-run and import immutable semantic guideline policy'
+            ? 'Dry-run and import context-only guidelines'
             : 'Requires guidelines.revisions.create'
         }
         className="inline-flex items-center gap-1 rounded-md border border-gray-300 px-2.5 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
