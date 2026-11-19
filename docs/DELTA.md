@@ -76,6 +76,14 @@ new 409 file. It compares every predecessor schema definition and table
 fingerprint and checks the source bytes before publishing the verified copy.
 The legacy delivery evidence ledger keeps its original shape and semantics.
 
+The installed and restored format 411 files have all 1,043 original SQLite
+definitions and 15 additive objects across formats 409, 410 and 411. The
+verification exercised each explicit copy upgrade, compared the complete
+schema and predecessor table fingerprints, and measured unchanged source
+bytes. The installed CLI refused a disposable copy of the original format
+408 home, which still contained only the untouched database.
+[SQLite schema and copy-upgrade evidence](../inventory/r5-installed-sqlite-preservation.json).
+
 `pulse-lite storage restore-copy` verifies a full backup's files and current
 SQLite schema before publishing a new home. It resolves registered
 attachments from the captured board and upload layout and writes their new

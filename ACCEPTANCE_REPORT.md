@@ -334,6 +334,16 @@ ownership rows and zero findings or documentation discrepancies. Its
 isolated smoke verified source and installed bytes, restart, restoration
 of 1,681 files and preservation of the unmarked test store.
 
+A66 passed on the same installed wheel. Starting against a disposable copy
+of the actual Community format 408 database returned `STORE_INCOMPATIBLE`
+with exit code 2. The home still contained only `data/pulse.db` with the
+original SHA-256. The explicit 408 → 409 → 410 → 411 upgrades wrote fresh
+copies and verified the source bytes, predecessor definitions and every
+predecessor table fingerprint at each step. The installed and restored
+format 411 files preserve all 1,043 baseline objects exactly and contain
+15 additive objects recorded by name and matrix authority.
+[Installed SQLite preservation evidence](inventory/r5-installed-sqlite-preservation.json).
+
 A39 passed all 40 SQLite, revision and lock tests. The run exercised write
 reservations, rollback and release on cancellation, real SQLite contention,
 typed retry responses and exactly-once recovery, HTTP write transaction
@@ -354,6 +364,11 @@ contains all 424 published baseline operations and two additive scope-progress
 reads. The Guidelines export operation is identical after resolving its model
 references, including its historical metric payload. The import uses separate
 input components for the authorized restriction on authoring custom metrics.
+The focused Core suite passed 42 tests for the relocated KG resources,
+contextual code evidence guidance and MCP declarations, commit coordination
+and consolidation. The native contextual tool family still has the 26 entries
+declared in the pinned Core. Its native registry checks and the installed
+Lite public MCP smoke cover their respective surfaces.
 The cross-surface A92 audit remains open.
 
 The Knowledge search and proposal handlers now use the Core application's
@@ -574,7 +589,7 @@ tests passed, including rollback and concurrent replay.
 | A41–A47 | [Installed listener](inventory/lite-ancestry-wheel-verification.json), 19 inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence](tests/test_skm_spec_dependency_persistence.py), [Spec authoring](tests/test_lite_mcp_specs.py), [Spec child authoring](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), [native conversations](tests/test_lite_mcp_messages.py), [Card authoring](tests/test_lite_mcp_cards.py), [Knowledge search and proposals](tests/test_lite_mcp_knowledge.py), [retirement](tests/test_lite_mcp_retire.py), [project administration](tests/test_lite_mcp_projects.py), [resource authoring](tests/test_lite_mcp_resources.py), crosswalk and schema diffs | A41–A43 passed. The smoke checked the advertised schemas and authenticated a native project read on all three launches. Field-level preservation coverage remains in progress. |
 | A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress](tests/test_lite_mcp_progress.py), [corrective Bugs](tests/test_lite_mcp_corrections.py) and [native completion](tests/test_lite_completion.py) | The isolated host verifies atomic report and guide, shared scenarios and corrective Bugs. REST verifies scope extension in the active Spec edition and completion from current results. The tests include advisory and blocking boards, stale results and unassigned criteria. Final release acceptance remains pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Eighteen paired cases passed on each server. Twenty-six of 32 capture pairs are pixel-identical. The six differences cover reviewer policy, Help and About. Full visual and interaction coverage remains pending. |
-| A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
+| A66 | [Installed SQLite refusal and verified copy chain](inventory/r5-installed-sqlite-preservation.json) | Pass. The disposable baseline database and its home stayed byte-for-byte and structurally unchanged. |
 | A67–A68 | [External wheel installation](inventory/lite-ancestry-wheel-verification.json), test evidence and preservation coverage | A67 passed. Release-wide test coverage remains pending under A68. |
 
 The source change matrix and coverage file track DEFAULT KEEP. A row with
