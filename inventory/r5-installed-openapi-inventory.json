@@ -1,0 +1,132 @@
+{
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "4ce8865e",
+  "wheel_sha256": "26aedf3cbfe7c16f67d75aedb09079fec019e155366f7f8d4cf8b96d5ee91e10",
+  "scope": "OpenAPI registration in an isolated test home. Application lifespan and handlers were not invoked.",
+  "baseline_openapi_sha256": "8ebddd5f40f2ecd649619d24fb3ff1f40865e561ba54110cf93d531305e9e0da",
+  "installed_openapi_sha256": "6e5bef282b9ea7d834330a638cd947e769a4f79d4676d31a40324937e4a35e3e",
+  "baseline_count": 424,
+  "installed_count": 426,
+  "removed": [],
+  "added": [
+    [
+      "GET",
+      "/api/v1/boards/{board_id}/scope-progress"
+    ],
+    [
+      "GET",
+      "/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress"
+    ]
+  ],
+  "changed_operations": [
+    [
+      "GET",
+      "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload"
+    ],
+    [
+      "GET",
+      "/api/v1/boards/{board_id}/guidelines/export"
+    ],
+    [
+      "GET",
+      "/api/v1/me/permissions"
+    ],
+    [
+      "POST",
+      "/api/v1/boards/{board_id}/guidelines/import"
+    ]
+  ],
+  "removed_components": [
+    "GuidelineExportAggregateV3-Input",
+    "GuidelineExportAggregateV3-Output",
+    "GuidelineExportRevisionV3-Input",
+    "GuidelineExportRevisionV3-Output",
+    "GuidelineExportV3Request-Input",
+    "GuidelineExportV3Request-Output",
+    "GuidelineMetricRequest"
+  ],
+  "changed_components": [
+    "BoardSettings",
+    "CardMove",
+    "DeliveryReportMove",
+    "GuidelineRevisionPatchRequest",
+    "LineagePathStep",
+    "PreviewGuidelineImpactRequest",
+    "SpecValidationConclusionResponse"
+  ],
+  "guideline_export": {
+    "operation_equivalent_with_resolved_references": true,
+    "resolved_operation_sha256": "816d6ea8f835a90feeaaf048a4c9558cabdd0668ccee679bde689ba4c155cbdc",
+    "export_retains_legacy_metrics": true,
+    "import_uses_separate_input_components": true
+  },
+  "component_property_diff": {
+    "BoardSettings": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "allow_agent_self_answering",
+        "reviewer_separation_mode"
+      ]
+    },
+    "CardMove": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "completeness",
+        "completeness_justification",
+        "conclusion"
+      ]
+    },
+    "DeliveryReportMove": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "completeness",
+        "completeness_justification",
+        "conclusion"
+      ]
+    },
+    "GuidelineRevisionPatchRequest": {
+      "added": [],
+      "removed": [
+        "metrics"
+      ],
+      "changed": []
+    },
+    "LineagePathStep": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "relation"
+      ]
+    },
+    "PreviewGuidelineImpactRequest": {
+      "added": [],
+      "removed": [
+        "proposed_metric_threshold_overrides"
+      ],
+      "changed": []
+    },
+    "SpecValidationConclusionResponse": {
+      "added": [],
+      "removed": [],
+      "changed": [
+        "spec_status"
+      ]
+    }
+  },
+  "candidate_added_components": [
+    "BoardScopeProgressResponse",
+    "BoardSpecProgressView",
+    "GuidelineExportAggregateV3",
+    "GuidelineExportRevisionV3",
+    "GuidelineExportV3Request",
+    "GuidelineImportAggregateV3",
+    "GuidelineImportRevisionV3",
+    "GuidelineImportV3Request",
+    "ScopeProgressItemView",
+    "ScopeProgressMetric",
+    "ScopeProgressResponse"
+  ]
+}

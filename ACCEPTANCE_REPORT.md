@@ -349,6 +349,13 @@ the regression-consumability guard. The worker fixture verifies that graph
 durability finishes off the event loop before cancellation is propagated
 and while the write lease remains held. Both modules passed all five cases.
 
+The [installed OpenAPI inventory](inventory/r5-installed-openapi-inventory.json)
+contains all 424 published baseline operations and two additive scope-progress
+reads. The Guidelines export operation is identical after resolving its model
+references, including its historical metric payload. The import uses separate
+input components for the authorized restriction on authoring custom metrics.
+The cross-surface A92 audit remains open.
+
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private
 registry accesses, and the provenance audit found four fewer bridges.

@@ -90,4 +90,4 @@ A88,"Mockup HTML/artefatos suportados mantêm editor, preview seguro e vínculo 
 A89,"Guidelines mantêm CRUD, versões, escopos, associação e resolução de precedência.",PASS,inventory/r5-guidelines-parity-verification.json
 A90,"Definição de **métricas customizáveis associadas a guidelines** deixa de existir na UI e em contratos novos, sem remover métricas nativas ou dados legados sem política.",PASS,inventory/r5-a1-guideline-revision-verification.json; inventory/r5-a1-guideline-import-verification.json; inventory/r5-a1-guideline-overrides-verification.json
 A91,"Design System mantém CRUD, conteúdo estruturado, versões, associação e aplicação nos mockups.",PASS,inventory/r5-a1-design-resources-verification.json
-A92,Diff de UI/REST/MCP/storage e testes demonstram nenhuma remoção colateral fora da matriz.,PENDING,
+A92,Diff de UI/REST/MCP/storage e testes demonstram nenhuma remoção colateral fora da matriz.,PENDING,inventory/r5-installed-openapi-inventory.json
