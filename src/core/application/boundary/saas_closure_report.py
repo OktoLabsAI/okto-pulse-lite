@@ -530,6 +530,7 @@ def build_saas_closure_report(
             "conformance_matrix_ok": matrix.ok,
             "distribution_report_ok": distribution.ok,
             "singleton_gate_status": singleton.status,
+            "singleton_gate_scanned_file_count": singleton.evidence["scanned_file_count"],
             "af35_s5_ok": af35.ok,
             "rebuild_storage_violation_count": len(rebuild_violations),
         },

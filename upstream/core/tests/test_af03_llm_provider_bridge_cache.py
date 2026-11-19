@@ -42,11 +42,6 @@ INVENTORIED_PROVIDER_BRIDGE_MODULES = (
 )
 
 
-def _module_rel_path(module) -> str:
-    path = Path(module.__file__).resolve().as_posix()
-    return "okto_pulse/" + path.rsplit("/okto_pulse/", 1)[1]
-
-
 def _module_level_names(tree: ast.Module) -> set[str]:
     names: set[str] = set()
     for node in tree.body:
@@ -124,7 +119,7 @@ def test_af03_inventoried_bridges_have_no_local_cache_and_keep_reset_wrapper():
 
         assert callable(module.reset_bridge_cache)
         module.reset_bridge_cache()
-        rel_files.append(_module_rel_path(module))
+        rel_files.append(module_name.replace(".", "/") + ".py")
 
         source = Path(module.__file__).read_text(encoding="utf-8")
         module_names = _module_level_names(ast.parse(source))
@@ -135,6 +130,7 @@ def test_af03_inventoried_bridges_have_no_local_cache_and_keep_reset_wrapper():
     )
 
     assert report.status == "passed"
+    assert report.evidence["scanned_file_count"] == len(rel_files)
     assert report.evidence["new_singletons"] == []
 
 

@@ -129,11 +129,20 @@
       "native_board_and_review_cases_passed": 56,
       "native_handoff_and_lite_attribution_cases_passed": 9,
       "currentness_and_decision_review_cases_passed": 20,
+      "lite_lifecycle_completion_and_messages_cases_passed": 7,
       "frontend_cases_passed": 209,
       "frontend_contract_files_verified": 80,
       "frontend_tree_sha256": "6041ad2210bf5f6d763b6694453688a7e79bc6aa7a28ce7dc681629a4e8c2a75",
       "af25_documentation_cases_passed": 4,
       "structured_requirement_cases_passed": 15,
+      "installed_runtime_smoke": {
+        "wheel_sha256": "64c6558b296139530476d9e66b1fa509d2d89460d7c34e1f3baaa40e5d982300",
+        "payload_sha256": "dcf8ffcb901306c3b2cdfbe2fc8c0e9430bb8dc740e31b2f23ffbd325438b892",
+        "passed": true,
+        "startup_timeout_seconds": 240,
+        "restored_backup_files": 1681,
+        "preserved_incompatible_test_store": true
+      },
       "first_broad_pytest_runs": {
         "community": {"passed": 285, "stopped_at": "tests/test_af25_docs_truthfulness.py::test_dockerfile_uses_community_mcp_host_without_patching_core"},
         "core": {"passed": 82, "stopped_at": "upstream/core/tests/test_add_business_rule_structured_fr.py::test_update_api_contract_tr_id_structured_requirement"}
@@ -141,6 +150,28 @@
       "second_broad_pytest_runs": {
         "community": {"passed": 336, "stopped_at": "tests/test_af33_capstone_community_readiness.py::test_af33_community_readme_matches_core_capstone_matrix"},
         "core": {"passed": 179, "stopped_at": "upstream/core/tests/test_af03_llm_provider_bridge_cache.py::test_af03_inventoried_bridges_have_no_local_cache_and_keep_reset_wrapper"}
+      }
+    },
+    "singleton_gate_source_reconciliation": {
+      "previous_source_layout_could_skip_relocated_core": true,
+      "source_files_scanned": 893,
+      "singleton_findings": 0,
+      "singleton_and_bridge_cases_passed": 17,
+      "af33_cases_passed": 5,
+      "f16_source_cases_passed": 1,
+      "installed_f16": {
+        "ok": true,
+        "singleton_gate_scanned_file_count": 893,
+        "ownership_rows": 9626,
+        "findings": 0,
+        "documentation_findings": 0
+      },
+      "audited_wheel_provenance": {
+        "wheel_sha256": "8dc43da0b1ecdc76c47e530e46a58080feef60343702a6505491993a05c74f86",
+        "payload_sha256": "52b7fb3be20d875d23e88f621a7951c00b092aadbb4ac7562bf99fd8c7c80861",
+        "source_members": 1466,
+        "installed_members": 1470,
+        "locked_install_hash_check_and_pip_check_passed": true
       }
     },
     "source_boundary_audit": {
@@ -204,6 +235,7 @@
   "remaining": [
     "Run the tagged container gate where a Docker daemon is available.",
     "Verify the installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
+    "Reconcile mandatory assessor separation in blocking semantic Guidelines assessments with A48 while preserving confidence, attribution, and currentness checks.",
     "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
   ]
 }

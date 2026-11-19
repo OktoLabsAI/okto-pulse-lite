@@ -5,6 +5,7 @@ from pathlib import Path
 from pulse_lite.saas_closure import (
     build_community_saas_closure_report,
 )
+from core.application.boundary.repository_checkout import repository_package_path
 from core.application.boundary.saas_closure_report import (
     render_saas_closure_readme,
     validate_saas_closure_readmes,
@@ -31,6 +32,10 @@ def test_f16_real_core_community_closure_is_terminal() -> None:
     assert report.evidence["distribution_report_ok"] is True
     assert report.evidence["conformance_matrix_ok"] is True
     assert report.evidence["singleton_gate_status"] == "passed"
+    core_package = repository_package_path(CORE_REPO, "core")
+    assert report.evidence["singleton_gate_scanned_file_count"] == sum(
+        1 for path in core_package.rglob("*.py") if path.is_file()
+    ) > 0
     assert report.evidence["rebuild_storage_violation_count"] == 0
 
     expected = render_saas_closure_readme(report)

@@ -241,6 +241,23 @@ stopping at the AF33 paired README fixture (336 Community tests passed)
 and the AF03 singleton path fixture (179 Core tests passed). A92 and
 the full suite remain open.
 
+The AF03 failure exposed that the singleton checker still pointed to the
+old namespace and could pass without scanning the relocated Core. The
+corrected check scanned 893 Python files with zero singleton findings.
+It now fails on empty and incomplete scans, preserves legacy finding keys,
+and reports the scanned count in F16. Seventeen focused singleton and
+bridge cases and five AF33 Core contract cases passed. F16 on the
+installed wheel also examined 893 Core files and returned zero findings
+and zero documentation divergences across its 9,626 ownership rows.
+
+The wheel containing the rebuilt frontend passed the installed runtime smoke. It retained its
+board and project across restart and restored a 1,681-file test backup to
+a separate home. The incompatible test store was preserved byte for byte.
+
+A48 remains partial. Task and Decision reviews now have same-agent
+coverage, while the blocking semantic Guidelines admission rule still
+requires a separate assessor.
+
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private
 registry accesses, and the provenance audit found four fewer bridges.

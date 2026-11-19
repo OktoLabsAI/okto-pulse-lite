@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27011,
-    "MODIFY": 3277,
+    "KEEP": 27003,
+    "MODIFY": 3285,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -24613,7 +24613,7 @@
       "evidence": []
     },
     "files:community:tests/test_af33_capstone_community_readiness.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_af35_s1_community_adapters.py": {
@@ -33573,7 +33573,7 @@
       "evidence": []
     },
     "files:core:tests/test_af03_llm_provider_bridge_cache.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af04_core_test_suite_import_gate.py": {
@@ -34489,7 +34489,7 @@
       "evidence": []
     },
     "files:core:tests/test_conformance_suite_15.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_consolidation_dependency_fairness.py": {
@@ -48325,7 +48325,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_af33_capstone_community_readiness.py#test_af33_community_adapters_cover_capstone_swap_surfaces": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_af33_capstone_community_readiness.py#test_af33_community_reach_ins_are_ledgered_with_withdrawal_criteria": {
@@ -48333,11 +48333,11 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_af33_capstone_community_readiness.py#test_af33_community_readme_matches_core_capstone_matrix": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_af33_capstone_community_readiness.py#test_af33_community_readme_mismatch_fails_closed": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_af33_capstone_community_readiness.py#test_af33_new_private_core_bypass_fails_closed": {
@@ -65829,7 +65829,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af03_llm_provider_bridge_cache.py#test_af03_inventoried_bridges_have_no_local_cache_and_keep_reset_wrapper": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af04_core_test_suite_import_gate.py#test_af04_boundary_gate_import_smoke_does_not_load_community_package": {
@@ -73317,7 +73317,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_conformance_suite_15.py#test_anti_singleton_clean_tree_passes": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_conformance_suite_15.py#test_anti_singleton_ledger_carries_register_before_remove_metadata": {

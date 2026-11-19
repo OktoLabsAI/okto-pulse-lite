@@ -81,6 +81,15 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_af03_llm_provider_bridge_cache.py": {
+        "test_af03_inventoried_bridges_have_no_local_cache_and_keep_reset_wrapper",
+    },
+    "tests/test_af33_capstone_community_readiness.py": {
+        "test_af33_community_readme_matches_core_capstone_matrix",
+        "test_af33_community_readme_mismatch_fails_closed",
+        "test_af33_community_adapters_cover_capstone_swap_surfaces",
+    },
+    "tests/test_conformance_suite_15.py": {"test_anti_singleton_clean_tree_passes"},
     "tests/test_task_reviewer_separation.py": {
         "test_enforce_allows_an_independent_task_reviewer",
         "test_enforce_fails_closed_before_validation_or_status_mutation",
@@ -294,6 +303,9 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/boundary/layer_resolver.py"): ("M01/R07", "Classify relocated Core files and modules by the original layer rules."),
     ("core", "src/okto_pulse/core/application/boundary/repository_checkout.py"): ("M01/R07", "Resolve package paths in monorepo and paired source trees."),
     ("core", "src/okto_pulse/core/application/boundary/saas_closure_report.py"): ("M01/R07", "Audit the source and the selected Lite wheel in both distribution ownership and Core conformance."),
+    ("core", "src/okto_pulse/core/application/boundary/singleton_gate.py"): ("M01/R07", "Audit the relocated Core tree with stable finding keys and refuse incomplete scans."),
+    ("core", "tests/test_af03_llm_provider_bridge_cache.py"): ("M01/R07", "Verify all registered bridge modules are scanned in the relocated Core package."),
+    ("core", "tests/test_conformance_suite_15.py"): ("M01/R07", "Verify the singleton gate scans both Core layouts and refuses incomplete coverage."),
     ("core", "src/okto_pulse/core/application/boundary/distribution_dependency_ownership.py"): ("M01/R07/A1-10/R08", "Audit the merged distribution and verify the owning package for each dependency, including the Mermaid parser and Lite host validator."),
     ("core", "src/okto_pulse/core/application/boundary/dependency_conformance.py"): ("M01/R07", "Recognize the Lite manifest, lock and wheel while enforcing the same restrictions on Core imports."),
     ("core", "src/okto_pulse/core/application/boundary/conformance_matrix.py"): ("M01/R07", "Project the audited package ownership and the relocated Core layer findings."),
@@ -428,6 +440,7 @@ FILE_DELTAS = {
     ("community", "tests/test_task_review_currentness.py"): ("M04/M08/R02", "Verify a concurrent policy update governs the persisted reviewer attribution."),
     ("community", "tests/test_decision_reviews.py"): ("M04/M08/R02", "Verify authors can record attributed Decision observations and keep the version and source fences."),
     ("community", "tests/test_af25_docs_truthfulness.py"): ("M01/R07", "Verify the relocated MCP host and keep the Core image patch guard."),
+    ("community", "tests/test_af33_capstone_community_readiness.py"): ("M01/R07", "Compare the preserved Core contract and resolve historical inventory paths against the Lite adapters."),
     ("community", "docs/ARCHITECTURE.md"): ("M01/R07", "Record the current unified package import audit."),
     ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04/A1-13", "Document Lite operations, local agent credentials, board assignment and read-only guideline metric definitions."),
     ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): ("M14/R04", "Verify normal board settings remain reachable after removing the preset menu."),

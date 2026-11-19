@@ -68,8 +68,8 @@ class AntiSingletonGateInput:
 
 
 def _default_source_root() -> Path:
-    # src/core/application/boundary/singleton_gate.py -> src/
-    return Path(__file__).resolve().parents[4]
+    core = Path(__file__).resolve().parents[2]
+    return core.parents[1] if core.parent.name == "okto_pulse" else core.parent
 
 
 def _is_contextvar(value: ast.expr | None) -> bool:
@@ -312,19 +312,31 @@ class AntiSingletonGate:
     def run(self, gate_input: AntiSingletonGateInput | None = None) -> GateReport:
         gate_input = gate_input or AntiSingletonGateInput()
         root = gate_input.source_root or _default_source_root()
-        core = root / "okto_pulse" / "core"
+        core = root / "core"
+        if not core.is_dir():
+            core = root / "okto_pulse" / "core"
         baseline = set(BASELINE_SINGLETONS) | set(gate_input.extra_baseline)
+        requested = set(gate_input.only_files)
+        missing = requested.copy()
+        unreadable: list[str] = []
+        scanned = 0
 
         occurrences: list[SingletonOccurrence] = []
         for py in sorted(core.rglob("*.py")):
             rel = py.relative_to(root).as_posix()
-            if gate_input.only_files and rel not in gate_input.only_files:
+            # Keep the ledger keys stable for findings from either checkout layout.
+            ledger_path = f"okto_pulse/core/{py.relative_to(core).as_posix()}"
+            selected = requested.intersection((rel, ledger_path))
+            if requested and not selected:
                 continue
+            missing.difference_update(selected)
             try:
                 tree = ast.parse(py.read_text(encoding="utf-8"))
-            except (SyntaxError, UnicodeDecodeError):
+            except (OSError, SyntaxError, UnicodeDecodeError):
+                unreadable.append(rel)
                 continue
-            occurrences.extend(_scan_module(rel, tree))
+            scanned += 1
+            occurrences.extend(_scan_module(ledger_path, tree))
 
         new_singletons = [o for o in occurrences if o.key not in baseline]
         missing_runtime_ledger = _missing_runtime_ledger_entries(occurrences, baseline)
@@ -350,7 +362,24 @@ class AntiSingletonGate:
             ],
             "missing_runtime_ledger": missing_runtime_ledger,
             "scanned_root": core.relative_to(root).as_posix(),
+            "scanned_file_count": scanned,
         }
+
+        if not scanned or missing or unreadable:
+            return GateReport(
+                gate_id=self.gate_id,
+                subject="core module-global singletons",
+                status="blocking",
+                severity="high",
+                owner="okto-pulse-core/architecture",
+                evidence={
+                    **evidence,
+                    "error": "incomplete_source_scan",
+                    "missing_files": sorted(missing),
+                    "unreadable_files": unreadable,
+                },
+                remediation_hint="Provide the complete Core source tree and valid file selectors.",
+            )
 
         if missing_runtime_ledger:
             return GateReport(

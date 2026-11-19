@@ -39,8 +39,40 @@ from core.application.boundary.singleton_gate import (
 def test_anti_singleton_clean_tree_passes() -> None:
     report = AntiSingletonGate().run()
     assert report.status == "passed"
+    assert report.evidence["scanned_file_count"] > 0
     assert report.evidence["new_singletons"] == []
     assert set(report.evidence["ledger"]) == set(SINGLETON_LEDGER)
+
+
+def test_anti_singleton_scans_lite_sources_and_refuses_missing_selectors(tmp_path) -> None:
+    core = tmp_path / "core"
+    core.mkdir()
+    (core / "probe.py").write_text(
+        "from contextvars import ContextVar\n_unregistered = ContextVar('unregistered')\n",
+        encoding="utf-8",
+    )
+    gate = AntiSingletonGate()
+
+    report = gate.run(AntiSingletonGateInput(source_root=tmp_path))
+    assert report.status == "blocking"
+    assert report.evidence["scanned_root"] == "core"
+    assert report.evidence["scanned_file_count"] == 1
+    assert report.evidence["error"] == "new_singleton"
+    assert report.evidence["new_singletons"][0]["file"] == "okto_pulse/core/probe.py"
+
+    partial = gate.run(AntiSingletonGateInput(
+        source_root=tmp_path,
+        only_files=("okto_pulse/core/probe.py", "core/absent.py"),
+    ))
+    assert partial.status == "blocking"
+    assert partial.evidence["error"] == "incomplete_source_scan"
+    assert partial.evidence["scanned_file_count"] == 1
+    assert partial.evidence["missing_files"] == ["core/absent.py"]
+
+    empty = gate.run(AntiSingletonGateInput(source_root=tmp_path / "absent"))
+    assert empty.status == "blocking"
+    assert empty.evidence["error"] == "incomplete_source_scan"
+    assert empty.evidence["scanned_file_count"] == 0
 
 
 def test_anti_singleton_ledger_carries_register_before_remove_metadata() -> None:

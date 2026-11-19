@@ -32,6 +32,8 @@ def _resolve_core_root() -> Path:
 
 def _core_capstone_document() -> str:
     core_root = _resolve_core_root()
+    if core_root == COMMUNITY_ROOT:
+        core_root = core_root / "upstream" / "core"
     readme = (core_root / "README.md").read_text(encoding="utf-8")
     assert "(docs/ARCHITECTURE-OVERVIEW.md)" in readme
     return (core_root / "docs" / "ARCHITECTURE-OVERVIEW.md").read_text(encoding="utf-8")
@@ -114,7 +116,7 @@ def test_af33_community_adapters_cover_capstone_swap_surfaces() -> None:
         rel for rel in adapter_files if not (COMMUNITY_ROOT / rel).exists()
     ]
     community_inventory_paths = {
-        "src/" + entry.current_module
+        "src/pulse_lite/" + entry.current_module.removeprefix("okto_pulse/community/")
         for entry in build_adapter_inventory()
         if entry.current_module.startswith("okto_pulse/community/adapters/")
     }
