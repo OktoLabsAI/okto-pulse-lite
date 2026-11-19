@@ -340,6 +340,15 @@ refused a second init under a live local lock before creating the ownership
 marker or composing storage.
 [Installed release verification](inventory/r5-removal-release-verification.json).
 
+The `43e339e2` Linux `local-runtime` image built successfully and passed the
+live SPA, REST and authenticated MCP smoke. The build copies the required MCP
+contracts into the wheel stage, and the installed image contains 38 packaged
+schema files. The cold run reached `healthy` in 197.8 seconds with the image's
+240-second startup grace. The release poll allows 300 seconds. The one-time
+credential check, liveness probe and crash/log checks passed. Node is absent
+from the runtime path.
+[Container verification](inventory/r5-docker-runtime-verification.json).
+
 A66 passed on the `ce398c2b` installed wheel. Starting against a disposable copy
 of the actual Community format 408 database returned `STORE_INCOMPATIBLE`
 with exit code 2. The home still contained only `data/pulse.db` with the

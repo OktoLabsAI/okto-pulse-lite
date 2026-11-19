@@ -59,6 +59,12 @@ Knowledge search and proposal citation checks use the existing application
 graph boundary and its typed runtime ports.
 [Source audit evidence](../inventory/r5-removal-release-verification.json).
 
+The Docker wheel stage includes `contracts/migration` so Linux builds package
+the same MCP contracts. The liveness probe allows 240 seconds for cold init
+and startup, and the release poll allows 300 seconds. The fresh image passed
+the UI, REST, MCP and one-time credential checks using a disposable store.
+[Container runtime evidence](../inventory/r5-docker-runtime-verification.json).
+
 The new CLI defaults to `~/.pulse-lite` and accepts `--home` on `init` and
 `serve`. It claims the store under the existing process lock and verifies
 that its storage paths stay inside the selected home. An unmarked SQLite

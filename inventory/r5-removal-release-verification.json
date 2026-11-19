@@ -399,8 +399,9 @@
     "sqlite_preservation": "inventory/r5-installed-sqlite-preservation.json",
     "grafx_catalog_preservation": "inventory/r5-installed-grafx-preservation.json"
   },
+  "local_container_runtime": "inventory/r5-docker-runtime-verification.json",
   "remaining": [
-    "Run the tagged container gate where a Docker daemon is available.",
+    "The tag-triggered image scan, attestation and signing steps remain outside the local runtime verification.",
     "Complete the remaining installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
     "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
   ]

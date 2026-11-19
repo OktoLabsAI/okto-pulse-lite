@@ -1,0 +1,30 @@
+{
+  "source_commit": "43e339e2",
+  "build_target": "local-runtime",
+  "image_tag": "okto-pulse-lite:r5-validation-43e339e2",
+  "image_id": "sha256:683f18e84e4a48f3988272206cf6a3e92b7a601924aadce2b0f305c1c5cadfff",
+  "scope": "Local image build and live smoke on loopback with disposable tmpfs for data and credential handoff.",
+  "build_inputs": {"wheel_contracts_copied": "contracts/migration", "pulse_distributions": ["okto-pulse-lite==0.4.3"]},
+  "cold_start": {
+    "original_image_start_period_seconds": 20,
+    "original_image_outcome": "unhealthy before listener startup",
+    "diagnostic_run_healthy_observed_seconds": 173.6,
+    "image_start_period_seconds": 240,
+    "release_workflow_deadline_seconds": 300,
+    "healthy_observed_seconds": 197.8,
+    "used_image_health_defaults": true,
+    "release_wait_step_yaml_and_bash_parse": true
+  },
+  "verified_runtime": {
+    "health_spa_and_rest": true,
+    "reveal_once_bootstrap_key": true,
+    "authenticated_mcp_project_read": true,
+    "mcp_tools": 19,
+    "mcp_resources": 8,
+    "packaged_input_schemas": 19,
+    "packaged_output_schemas": 19,
+    "node_on_runtime_path": false,
+    "crash_or_resource_leak_pattern_found": false,
+    "smoke_exit_code": 0
+  }
+}
