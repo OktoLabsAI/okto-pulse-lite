@@ -17,7 +17,7 @@ A15,board settings sem perda de campos não removidos,PARTIAL,GATE_MATRIX.csv; f
 A16,"gates editáveis, persistentes e efetivos",PENDING,
 A17,duas policies diferentes decidem de forma diferente,PENDING,
 A18,guidelines CRUD/revisões/escopos,PENDING,
-A19,guidelines entram no contexto,PENDING,
+A19,guidelines entram no contexto,PARTIAL,tests/test_lineage_query_transport.py verifies the board context binding before MCP registration
 A20,design system CRUD e vinculação,PARTIAL,tests/test_spec_lineage_design_system_conformance.py; UI_PRESERVATION_REPORT.md
 A21,mockup aplica versão correta do design system,PENDING,
 A22,Help e About intactos.,CHECKPOINT,UI_PRESERVATION_REPORT.md

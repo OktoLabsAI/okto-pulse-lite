@@ -331,7 +331,7 @@ def output_for() -> dict:
         },
         "pulse_list": {"items": array(entity), "next_cursor": nullable(CURSOR), "total_hint": nullable(REVISION)},
         "pulse_read": {
-            "result": {"anyOf": [entity, ref("LineageResponse"), ref("BoardSettings"), ref("LiteOperationalResource")]},
+            "result": {"anyOf": [entity, ref("LineageResponse"), ref("LiteBoardContext"), ref("LiteOperationalResource")]},
             "revision": {"anyOf": [REVISION, IDENTIFIER]},
             "provenance": array(ref("LiteEntityReference")),
         },
@@ -479,9 +479,14 @@ def draft_examples() -> dict:
 
 def main() -> None:
     from jsonschema import Draft202012Validator
+    from pulse_lite.inbound.lite_mcp_context import LiteBoardContext
 
     baseline = read_json(INVENTORY / "baseline-openapi.json")["components"]["schemas"]
     models = convert_refs(baseline) | lite_models()
+    board_context = LiteBoardContext.model_json_schema(mode="serialization")
+    for name, model in board_context.pop("$defs").items():
+        models.setdefault(name, model)
+    models["LiteBoardContext"] = board_context
     resource_schema = read_json(CONTRACTS / "operational-resource.schema.json")
     models["LiteOperationalResource"] = {
         key: value for key, value in resource_schema.items() if key not in {"$schema", "$id"}

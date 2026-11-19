@@ -73,6 +73,11 @@ board access. A transport test compares the lineage page, direction and
 checkpoint serves the original catalog while MCP transport registration is
 pending.
 
+The board context binding reads the effective settings, pinned guideline
+revisions and design system link from the same database snapshot. It returns
+the guideline selection reason and content digest and invalidates guideline
+pagination when the context changes.
+
 The scope progress projection counts criterion completion and current
 scenario passes independently. Its tests cover orphan criteria, missing Card
 criteria, shared scenarios, stale results and denominator changes. Atomic

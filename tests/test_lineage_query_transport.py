@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -12,6 +13,7 @@ from pulse_lite.adapters.lite_operational_resources import operational_resources
 from pulse_lite.api.auth_deps import require_user
 from pulse_lite.api.deps import get_unit_of_work
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from pulse_lite.inbound.lite_mcp_context import read_board_context
 from pulse_lite.inbound.lite_mcp_read import read_guide, read_lineage
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.kg.interfaces.graph_errors import GraphQueryTimeout
@@ -141,3 +143,59 @@ async def test_lite_read_guides_uses_same_versioned_content_with_board_access(ap
     api.actor.permissions.remove("board.read")
     with pytest.raises(PermissionDeniedError):
         await read_guide(board_id="board", target_id=guide.uri, actor=api.actor, uow=api.uow)
+
+
+@pytest.mark.asyncio
+async def test_lite_board_context_preserves_effective_policies_and_exact_resource_revisions(api):
+    api.actor.permissions.append("design_system.board_link.read")
+    board = await api.uow.boards.get("board")
+    board.settings.update(allow_agent_self_answering=False, reviewer_separation_mode="enforce")
+    api.uow.begin_consistent_read = AsyncMock()
+    api.uow.services.design_systems = SimpleNamespace(
+        get_board_effective_design_system=AsyncMock(return_value={
+            "source": "board_link", "design_system_id": "design", "version": 2,
+            "pinned_version": 2, "catalog_version": 3, "version_is_current": False,
+            "title": "Interface definitions", "status": "active", "scope": "global",
+            "exists": True, "gate_mode": "blocking",
+        }),
+    )
+    guidelines = [
+        {
+            "guideline": {
+                "id": f"guide-{index}", "version": index,
+                "title": "Write clear actions", "content": "Match the user workflow.",
+                "revision_id": f"exact-r{index}", "revision_digest": str(index) * 64,
+            },
+            "scope": "global", "source_kind": "native", "priority": index,
+            "binding_revision": 5, "enforcement": "blocking",
+        }
+        for index in (1, 2)
+    ]
+    api.uow.services.guidelines = SimpleNamespace(
+        get_board_guidelines=AsyncMock(return_value=guidelines),
+    )
+    arguments = {"board_id": "board", "actor": api.actor, "uow": api.uow, "limit": 1}
+    first = await read_board_context(**arguments)
+    _output_validator().validate(first)
+    document = first["result"]
+    assert document["policy"]["allow_agent_self_answering"] is True
+    assert document["policy"]["reviewer_separation_mode"] == "warn"
+    assert document["design_system"]["effective"]["pinned_version"] == 2
+    assert document["design_system"]["effective"]["catalog_version"] == 3
+    assert document["design_system"]["mandate"] is True
+    guideline = document["effective_guidelines"][0]
+    assert guideline["content_ref"] == "exact-r1"
+    assert guideline["content_sha256"] == sha256(b"Match the user workflow.").hexdigest()
+    cursor = document["next_cursor"]
+    second = await read_board_context(**arguments, cursor=cursor)
+    _output_validator().validate(second)
+    assert second["revision"] == first["revision"]
+    assert second["result"]["effective_guidelines"][0]["content_ref"] == "exact-r2"
+    assert second["result"]["next_cursor"] is None
+
+    guidelines[1]["guideline"]["content"] = "A new revision changed the workflow."
+    with pytest.raises(ValueError, match="context_cursor_stale"):
+        await read_board_context(**arguments, cursor=cursor)
+    api.actor.permissions.remove("design_system.board_link.read")
+    with pytest.raises(PermissionDeniedError):
+        await read_board_context(**arguments)

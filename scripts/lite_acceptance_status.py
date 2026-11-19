@@ -15,6 +15,7 @@ CHECKPOINTS = {
     6: ("CHECKPOINT", "UI_PRESERVATION_REPORT.md; frontend/tests/visual/r5-preservation.spec.ts"),
     9: ("PARTIAL", "tests/test_spec_lineage_error_contract.py; tests/test_lineage_query_transport.py"),
     15: ("PARTIAL", "GATE_MATRIX.csv; frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"),
+    19: ("PARTIAL", "tests/test_lineage_query_transport.py verifies the board context binding before MCP registration"),
     20: ("PARTIAL", "tests/test_spec_lineage_design_system_conformance.py; UI_PRESERVATION_REPORT.md"),
     22: ("CHECKPOINT", "UI_PRESERVATION_REPORT.md"),
     23: ("PARTIAL", "tests/test_spec_c_knowledge_workspace_backend.py"),

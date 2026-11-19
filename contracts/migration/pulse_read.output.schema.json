@@ -88,7 +88,7 @@
               "$ref": "#/$defs/LineageResponse"
             },
             {
-              "$ref": "#/$defs/BoardSettings"
+              "$ref": "#/$defs/LiteBoardContext"
             },
             {
               "$ref": "#/$defs/LiteOperationalResource"
@@ -3208,6 +3208,31 @@
         "text"
       ]
     },
+    "GuidelineBindingProvenance": {
+      "description": "Structurally verifiable origin of a binding revision.",
+      "enum": [
+        "native",
+        "default_materialization"
+      ],
+      "title": "GuidelineBindingProvenance",
+      "type": "string"
+    },
+    "GuidelineEnforcement": {
+      "type": "string",
+      "enum": [
+        "advisory",
+        "blocking"
+      ],
+      "title": "GuidelineEnforcement"
+    },
+    "GuidelineScope": {
+      "type": "string",
+      "enum": [
+        "global",
+        "inline"
+      ],
+      "title": "GuidelineScope"
+    },
     "IdeationComplexity": {
       "type": "string",
       "enum": [
@@ -4777,6 +4802,226 @@
       ],
       "title": "LineageScope"
     },
+    "LiteBoardContext": {
+      "additionalProperties": false,
+      "properties": {
+        "board_id": {
+          "title": "Board Id",
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/BoardSettings"
+        },
+        "effective_guidelines": {
+          "items": {
+            "$ref": "#/$defs/LiteGuidelineContext"
+          },
+          "maxItems": 100,
+          "title": "Effective Guidelines",
+          "type": "array"
+        },
+        "design_system": {
+          "$ref": "#/$defs/LiteDesignSystemContext"
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Cursor"
+        }
+      },
+      "required": [
+        "board_id",
+        "policy",
+        "effective_guidelines",
+        "design_system",
+        "next_cursor"
+      ],
+      "title": "LiteBoardContext",
+      "type": "object"
+    },
+    "LiteDesignSystemContext": {
+      "additionalProperties": false,
+      "properties": {
+        "board_id": {
+          "title": "Board Id",
+          "type": "string"
+        },
+        "effective": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LiteDesignSystemReference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "configured": {
+          "title": "Configured",
+          "type": "boolean"
+        },
+        "resolvable": {
+          "title": "Resolvable",
+          "type": "boolean"
+        },
+        "mandate": {
+          "title": "Mandate",
+          "type": "boolean"
+        },
+        "gate_mode": {
+          "title": "Gate Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "board_id",
+        "effective",
+        "configured",
+        "resolvable",
+        "mandate",
+        "gate_mode"
+      ],
+      "title": "LiteDesignSystemContext",
+      "type": "object"
+    },
+    "LiteDesignSystemReference": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": [
+            "board_link",
+            "default_snapshot"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "design_system_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Design System Id"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        },
+        "pinned_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pinned Version"
+        },
+        "catalog_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Catalog Version"
+        },
+        "version_is_current": {
+          "title": "Version Is Current",
+          "type": "boolean"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Title"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Status"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scope"
+        },
+        "exists": {
+          "title": "Exists",
+          "type": "boolean"
+        },
+        "configured": {
+          "title": "Configured",
+          "type": "boolean"
+        },
+        "resolvable": {
+          "title": "Resolvable",
+          "type": "boolean"
+        },
+        "mandate": {
+          "title": "Mandate",
+          "type": "boolean"
+        },
+        "gate_mode": {
+          "title": "Gate Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "design_system_id",
+        "version",
+        "pinned_version",
+        "catalog_version",
+        "version_is_current",
+        "title",
+        "status",
+        "scope",
+        "exists",
+        "configured",
+        "resolvable",
+        "mandate",
+        "gate_mode"
+      ],
+      "title": "LiteDesignSystemReference",
+      "type": "object"
+    },
     "LiteEntityReference": {
       "type": "object",
       "properties": {
@@ -4829,6 +5074,77 @@
         "details",
         "retryable"
       ]
+    },
+    "LiteGuidelineContext": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "scope": {
+          "$ref": "#/$defs/GuidelineScope"
+        },
+        "source": {
+          "$ref": "#/$defs/GuidelineBindingProvenance"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "integer"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "content_ref": {
+          "title": "Content Ref",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "revision_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Revision Digest",
+          "type": "string"
+        },
+        "binding_revision": {
+          "minimum": 1,
+          "title": "Binding Revision",
+          "type": "integer"
+        },
+        "enforcement": {
+          "$ref": "#/$defs/GuidelineEnforcement"
+        },
+        "reason": {
+          "const": "active_board_binding",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "scope",
+        "source",
+        "priority",
+        "title",
+        "content_ref",
+        "content_sha256",
+        "revision_digest",
+        "binding_revision",
+        "enforcement",
+        "reason"
+      ],
+      "title": "LiteGuidelineContext",
+      "type": "object"
     },
     "LiteOperationalResource": {
       "type": "object",
