@@ -125,6 +125,19 @@ cases passed their respective expectations. Twenty focused backend
 tests passed. A88 passed in the corrected wheel.
 [Mockup ancestry evidence](inventory/r5-a1-mockup-ancestry-verification.json).
 
+The corrected distribution passed A33–A38, A40–A43, A65 and A67. The offline
+install used one wheel in an external virtual environment. One CLI process
+served the SPA, REST and MCP with Node absent from PATH. Startup, restart
+and startup from a restored copy retained both board identifiers and the
+same public contract. The CLI refused the incompatible fixture without
+changing it. The full backup verified 1,681 files and included the upload
+fixture. The live catalog advertised exactly nineteen tools and eight
+resources. All advertised tool schemas matched the repository, and
+Draft 2020-12 validation passed all 39 schema files. All 19 valid
+inputs and 19 error outputs were accepted. All 19 invalid inputs were
+rejected. The focused resource and transport suite passed nine tests.
+[Installed wheel and contract evidence](inventory/lite-ancestry-wheel-verification.json).
+
 The installed Lite listener passed the read probe with a key carrying a
 legacy board-read denial. Both listeners used their default loopback binds on
 initial startup, restart and startup from a restored copy. The HTTP regression
@@ -174,12 +187,12 @@ tests passed, including rollback and concurrent replay.
 | A01 | Both tag objects, commit IDs and tree hashes resolved from the upstream repositories | Pass |
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
-| A33–A40 | [External wheel](inventory/lite-restore-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized, restarted and restored outside the checkout. Verified backup, attachment rebinding on the copied database and explicit 408 → 409 → 410 → 411 copies. Release-wide recovery acceptance remains pending. |
-| A41–A47 | [Installed listener](inventory/lite-public-wheel-smoke.json), 19 inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence](tests/test_skm_spec_dependency_persistence.py), [Spec authoring](tests/test_lite_mcp_specs.py), [Spec child authoring](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), [native conversations](tests/test_lite_mcp_messages.py), [Card authoring](tests/test_lite_mcp_cards.py), [Knowledge search and proposals](tests/test_lite_mcp_knowledge.py), [retirement](tests/test_lite_mcp_retire.py), [project administration](tests/test_lite_mcp_projects.py), [resource authoring](tests/test_lite_mcp_resources.py), crosswalk and schema diffs | The installed CLI publishes nineteen operations and eight guides. The smoke checks the advertised schemas and authenticates a native project read on all three launches. Native tests cover optimistic revisions and replay. Final field-level preservation acceptance remains pending. |
+| A33–A40 | [Installed wheel and recovery](inventory/lite-ancestry-wheel-verification.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py) | A33–A38 and A40 passed. The CLI initialized, restarted and restored outside the checkout and refused the incompatible fixture. General SQLite revision and lock coverage remains tracked under A39. |
+| A41–A47 | [Installed listener](inventory/lite-ancestry-wheel-verification.json), 19 inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence](tests/test_skm_spec_dependency_persistence.py), [Spec authoring](tests/test_lite_mcp_specs.py), [Spec child authoring](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), [native conversations](tests/test_lite_mcp_messages.py), [Card authoring](tests/test_lite_mcp_cards.py), [Knowledge search and proposals](tests/test_lite_mcp_knowledge.py), [retirement](tests/test_lite_mcp_retire.py), [project administration](tests/test_lite_mcp_projects.py), [resource authoring](tests/test_lite_mcp_resources.py), crosswalk and schema diffs | A41–A43 passed. The smoke checked the advertised schemas and authenticated a native project read on all three launches. Field-level preservation coverage remains in progress. |
 | A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress](tests/test_lite_mcp_progress.py), [corrective Bugs](tests/test_lite_mcp_corrections.py) and [native completion](tests/test_lite_completion.py) | The isolated host verifies atomic report and guide, shared scenarios and corrective Bugs. REST verifies scope extension in the active Spec edition and completion from current results. The tests include advisory and blocking boards, stale results and unassigned criteria. Final release acceptance remains pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Eighteen paired cases passed on each server. Twenty-six of 32 capture pairs are pixel-identical. The six differences cover reviewer policy, Help and About. Full visual and interaction coverage remains pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
-| A67–A68 | [External wheel installation](inventory/lite-help-wheel-verification.json), test evidence and preservation coverage | External installation, startup, restart and restore passed with the updated UI. Release-wide test coverage remains pending. |
+| A67–A68 | [External wheel installation](inventory/lite-ancestry-wheel-verification.json), test evidence and preservation coverage | A67 passed. Release-wide test coverage remains pending under A68. |
 
 The source change matrix and coverage file track DEFAULT KEEP. A row with
 empty evidence records a pending verification. The stock baseline Vitest run

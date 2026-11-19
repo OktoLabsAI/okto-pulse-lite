@@ -1,0 +1,67 @@
+{
+  "source_commit": "81935a7a",
+  "wheel": {
+    "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "d298c0d0a7c1c2a1c31edef409a8b26c9ec66555f1517b670e77319dc90005f9",
+    "tracked_python_projects": [
+      "pyproject.toml"
+    ],
+    "build_artifacts": 1,
+    "distributions_in_wheel": 1,
+    "core_and_lite_imported_from_external_installation": true,
+    "locked_dependencies_installed_offline": true,
+    "packaged_core_service_matches_source": true,
+    "node_available_on_smoke_path": false
+  },
+  "acceptance": [
+    "A33",
+    "A34",
+    "A35",
+    "A36",
+    "A37",
+    "A38",
+    "A40",
+    "A41",
+    "A42",
+    "A43",
+    "A65",
+    "A67"
+  ],
+  "installed_smoke": {
+    "script": "scripts/smoke_lite_wheel.py",
+    "version": "pulse-lite 0.4.3",
+    "ui_html_sha256": "4870ed2a6d60b8374e61b6f1f44c9e022ceb368e5252c5d2d1ab2206ba877552",
+    "exact_tool_catalog": 19,
+    "exact_operational_resources": 8,
+    "advertised_tool_inputs_and_outputs_match_committed_schemas": true,
+    "authenticated_project_read_on_initial_restart_and_restore": true,
+    "project_creation_and_graph_ready": true,
+    "repeated_serve_kept_board_ids_and_distribution_payload": true,
+    "explicit_init": true,
+    "unmarked_incompatible_store_byte_identical_after_refusal": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_restore_started_successfully": true,
+    "verified_full_backup_files": 1681,
+    "operator_topic_survived_restart_and_restore": true
+  },
+  "schema_audit": {
+    "draft": "2020-12",
+    "valid_schema_files": 39,
+    "valid_input_examples": 19,
+    "invalid_input_examples_rejected": 19,
+    "valid_error_output_examples": 19,
+    "compact_input_schema_bytes": {
+      "upstream_0_4_3": 183303,
+      "installed_lite": 195071
+    }
+  },
+  "focused_tests": {
+    "passed": 9,
+    "files": [
+      "tests/test_lite_mcp_host.py",
+      "tests/test_lite_operational_resources.py"
+    ]
+  },
+  "original_stores_used": false
+}
