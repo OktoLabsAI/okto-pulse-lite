@@ -1,0 +1,30 @@
+{
+  "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "wheel_sha256": "c0e4be2e8f2ad9545de75ee6f13b7a21b10d5bd2076b16a99adb4b7f8c739ab0",
+  "installed_smoke": {
+    "starter_graph_activated_and_read_after_fresh_start": true,
+    "starter_graph_activated_and_read_after_restart": true,
+    "starter_graph_activated_and_read_from_restored_copy": true,
+    "full_backup_files_verified": 844,
+    "preserved_unmarked_store": true,
+    "log_sha256": "cf04bd85f4f97fd00ea6f6c27f206aa5b20b2aeb95294d93b4419d457ff76b0a"
+  },
+  "failed_startup_probe": {
+    "pending_board_retained_after_fault": true,
+    "retry_reused_board_and_single_agent": true,
+    "retry_activated_and_read_graph": true,
+    "pending_record_removed_after_success": true,
+    "log_sha256": "2ce03eebaf7aa041758839717e3c149023c44a4382c8b0ad39ee5a193f41da1e"
+  },
+  "regressions": {
+    "starter_seed_cli_and_activation_tests_passed": 64,
+    "log_sha256": "8ac3e37bc90d693fd602e9f8395558ea7a8f0d83385e3a2a5ebb2f3453dbbaa1",
+    "earlier_native_schema_and_route_tests_passed": 112,
+    "earlier_native_log_sha256": "e493675f5cf55a195a343f33a172346529ff1a444065b21012876b781498619c"
+  },
+  "playwright": {
+    "candidate_tests_passed": 20,
+    "fresh_graph_empty_state_rendered_on_desktop_and_mobile": true,
+    "log_sha256": "586b97a99862c46b042f2169c114454a82d0712a59a1e264b9bf0b29ffec5e33"
+  }
+}

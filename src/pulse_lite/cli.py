@@ -679,7 +679,11 @@ def _init_local_data(args, settings):
         close_all_graphs_on_shutdown,
     )
     from pulse_lite.auth import LocalAuthProvider
-    from pulse_lite.seed import seed_community_defaults
+    from pulse_lite.seed import (
+        complete_seed_board_graph,
+        pending_seed_board_graph,
+        seed_community_defaults,
+    )
     from sqlalchemy import text as sa_text
 
     configure_settings(settings)
@@ -765,13 +769,14 @@ def _init_local_data(args, settings):
                         raise RuntimeError("seed_primary_credential_not_delivered")
                 else:
                     print("\n  Already initialized (seed exists).")
-                    # Fetch the default board for KG bootstrap
-                    board_result = await db.execute(
-                        sa_text("SELECT id FROM boards ORDER BY created_at, id LIMIT 1")
-                    )
-                    board_row = board_result.mappings().first()
-                    if board_row:
-                        board_id = board_row["id"]
+                    board_id = await pending_seed_board_graph(db)
+                    if board_id is None:
+                        board_result = await db.execute(
+                            sa_text("SELECT id FROM boards ORDER BY created_at, id LIMIT 1")
+                        )
+                        board_row = board_result.mappings().first()
+                        if board_row:
+                            board_id = board_row["id"]
 
             # Bootstrap the board Knowledge Graph so the graph schema and
             # vector indexes are ready before the first agent call.  Both the
@@ -779,6 +784,8 @@ def _init_local_data(args, settings):
             # this says nothing about which engine stores the board.
             if board_id:
                 _kg_token, _kg_ver = await _bootstrap_board_graph(board_id)
+                async with session_factory() as db:
+                    await complete_seed_board_graph(db, board_id)
                 print(f"  Knowledge Graph: {_kg_token} (schema {_kg_ver})")
 
             # Materialize the Global Discovery graph (``global/discovery.lbug``)

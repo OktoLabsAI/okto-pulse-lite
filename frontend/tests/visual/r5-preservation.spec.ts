@@ -147,6 +147,9 @@ for (const [variant, viewport] of Object.entries(viewports)) {
           if (expectLiteHelp) await expect(page.getByRole('heading', { name: 'Welcome to Pulse Lite' })).toBeVisible();
         } else if (entry === 'Analytics') {
           await expect(page.getByText('Conversion Funnel', { exact: true })).toBeVisible();
+        } else if (entry === 'Knowledge Graph' && expectLiteHelp) {
+          await expect(page.getByRole('heading', { name: /Knowledge Graph/i }).first()).toBeVisible();
+          await expect(page.getByTestId('kg-empty-yet')).toBeVisible();
         } else {
           await expect(page.getByRole('heading', { name: new RegExp(entry, 'i') }).first()).toBeVisible();
         }

@@ -759,7 +759,7 @@ architecture:community:src/okto_pulse/community/api/validation_cycles.py,communi
 architecture:community:src/okto_pulse/community/api/validation_observability.py,community,src/okto_pulse/community/api/validation_observability.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/app.py,community,src/okto_pulse/community/app.py,,MODIFY,M01,Preserve published OpenAPI component IDs after internal module relocation.
 architecture:community:src/okto_pulse/community/auth.py,community,src/okto_pulse/community/auth.py,,MODIFY,M14/R04,Identify the authenticated local operator independently from enrolled agents.
-architecture:community:src/okto_pulse/community/cli.py,community,src/okto_pulse/community/cli.py,,MODIFY,M01/M12,"Add the Lite command, home selection, safe startup and SQLite backup."
+architecture:community:src/okto_pulse/community/cli.py,community,src/okto_pulse/community/cli.py,,MODIFY,M01/M11/M12,"Add the Lite command, home selection and backup. Complete pending starter graph setup during init."
 architecture:community:src/okto_pulse/community/commands/__init__.py,community,src/okto_pulse/community/commands/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/commands/code_traceability_diagnostics.py,community,src/okto_pulse/community/commands/code_traceability_diagnostics.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/commands/status.py,community,src/okto_pulse/community/commands/status.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -769,11 +769,11 @@ architecture:community:src/okto_pulse/community/inbound/__init__.py,community,sr
 architecture:community:src/okto_pulse/community/inbound/physical_identity.py,community,src/okto_pulse/community/inbound/physical_identity.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/inbound/rest_adapter.py,community,src/okto_pulse/community/inbound/rest_adapter.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/local_secrets.py,community,src/okto_pulse/community/local_secrets.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-architecture:community:src/okto_pulse/community/main.py,community,src/okto_pulse/community/main.py,,MODIFY,M12/M14,Require the Lite store guard and compose active-key authentication for local MCP.
+architecture:community:src/okto_pulse/community/main.py,community,src/okto_pulse/community/main.py,,MODIFY,M11/M12/M14,Bootstrap the initial Board graph under Lite data-home ownership and compose active-key authentication for local MCP.
 architecture:community:src/okto_pulse/community/metrics_limits.py,community,src/okto_pulse/community/metrics_limits.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/runtime.py,community,src/okto_pulse/community/runtime.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/saas_closure.py,community,src/okto_pulse/community/saas_closure.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-architecture:community:src/okto_pulse/community/seed.py,community,src/okto_pulse/community/seed.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+architecture:community:src/okto_pulse/community/seed.py,community,src/okto_pulse/community/seed.py,,MODIFY,M11/M12,Commit the initial graph bootstrap intent alongside the starter Board.
 architecture:community:src/okto_pulse/community/serve_lock.py,community,src/okto_pulse/community/serve_lock.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/services/entity_export_renderer.py,community,src/okto_pulse/community/services/entity_export_renderer.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/services/entity_export_rich_media.py,community,src/okto_pulse/community/services/entity_export_rich_media.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -5967,7 +5967,7 @@ files:community:src/okto_pulse/community/api/validation_observability.py,communi
 files:community:src/okto_pulse/community/app.py,community,src/okto_pulse/community/app.py,,MODIFY,M01,Preserve published OpenAPI component IDs after internal module relocation.
 files:community:src/okto_pulse/community/auth.py,community,src/okto_pulse/community/auth.py,,MODIFY,M14/R04,Identify the authenticated local operator independently from enrolled agents.
 files:community:src/okto_pulse/community/banner.txt,community,src/okto_pulse/community/banner.txt,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:community:src/okto_pulse/community/cli.py,community,src/okto_pulse/community/cli.py,,MODIFY,M01/M12,"Add the Lite command, home selection, safe startup and SQLite backup."
+files:community:src/okto_pulse/community/cli.py,community,src/okto_pulse/community/cli.py,,MODIFY,M01/M11/M12,"Add the Lite command, home selection and backup. Complete pending starter graph setup during init."
 files:community:src/okto_pulse/community/commands/__init__.py,community,src/okto_pulse/community/commands/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/commands/code_traceability_diagnostics.py,community,src/okto_pulse/community/commands/code_traceability_diagnostics.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/commands/status.py,community,src/okto_pulse/community/commands/status.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -6056,13 +6056,13 @@ files:community:src/okto_pulse/community/inbound/__init__.py,community,src/okto_
 files:community:src/okto_pulse/community/inbound/physical_identity.py,community,src/okto_pulse/community/inbound/physical_identity.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/inbound/rest_adapter.py,community,src/okto_pulse/community/inbound/rest_adapter.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/local_secrets.py,community,src/okto_pulse/community/local_secrets.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:community:src/okto_pulse/community/main.py,community,src/okto_pulse/community/main.py,,MODIFY,M12/M14,Require the Lite store guard and compose active-key authentication for local MCP.
+files:community:src/okto_pulse/community/main.py,community,src/okto_pulse/community/main.py,,MODIFY,M11/M12/M14,Bootstrap the initial Board graph under Lite data-home ownership and compose active-key authentication for local MCP.
 files:community:src/okto_pulse/community/metrics_limits.py,community,src/okto_pulse/community/metrics_limits.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/resources/contracts/semantic-guideline-assessment-v2.openapi.json,community,src/okto_pulse/community/resources/contracts/semantic-guideline-assessment-v2.openapi.json,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/resources/operational/workflows/kg.md,community,src/okto_pulse/community/resources/operational/workflows/kg.md,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/runtime.py,community,src/okto_pulse/community/runtime.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/saas_closure.py,community,src/okto_pulse/community/saas_closure.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:community:src/okto_pulse/community/seed.py,community,src/okto_pulse/community/seed.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+files:community:src/okto_pulse/community/seed.py,community,src/okto_pulse/community/seed.py,,MODIFY,M11/M12,Commit the initial graph bootstrap intent alongside the starter Board.
 files:community:src/okto_pulse/community/serve_lock.py,community,src/okto_pulse/community/serve_lock.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/services/entity_export_renderer.py,community,src/okto_pulse/community/services/entity_export_renderer.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/services/entity_export_rich_media.py,community,src/okto_pulse/community/services/entity_export_rich_media.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -6214,7 +6214,7 @@ files:community:tests/test_card_validation_config_read.py,community,tests/test_c
 files:community:tests/test_checklist_frozen_gate_characterization.py,community,tests/test_checklist_frozen_gate_characterization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_checklist_routes_contract.py,community,tests/test_checklist_routes_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_clean_break_guideline_routes.py,community,tests/test_clean_break_guideline_routes.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_cli_init.py,community,tests/test_cli_init.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_cli_init.py,community,tests/test_cli_init.py,,MODIFY,M01/M12,Run the native graph bootstrap assertions against the relocated CLI and a valid isolated Lite home.
 files:community:tests/test_cli_init_lock_capability.py,community,tests/test_cli_init_lock_capability.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_cli_issue_closeout.py,community,tests/test_cli_issue_closeout.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_cli_removed_maintenance.py,community,tests/test_cli_removed_maintenance.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6730,7 +6730,7 @@ files:community:tests/test_s06_runtime_provider_composition.py,community,tests/t
 files:community:tests/test_scenario_readiness_currentness.py,community,tests/test_scenario_readiness_currentness.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_scenario_verification_method.py,community,tests/test_scenario_verification_method.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_schema_lifecycle_reentry.py,community,tests/test_schema_lifecycle_reentry.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_seed_demo.py,community,tests/test_seed_demo.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_seed_demo.py,community,tests/test_seed_demo.py,,MODIFY,M11/M12,Verify that starter graph setup survives a restart or cancelled seed commit.
 files:community:tests/test_semantic_subject_concurrent_qa_answers.py,community,tests/test_semantic_subject_concurrent_qa_answers.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_serve_lock.py,community,tests/test_serve_lock.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_shutdown_signal_ownership.py,community,tests/test_shutdown_signal_ownership.py,,KEEP,DEFAULT KEEP,Baseline preservation

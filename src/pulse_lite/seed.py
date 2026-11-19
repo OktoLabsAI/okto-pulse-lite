@@ -13,6 +13,7 @@ from core.domain.realm import LOCAL_REALM_ID
 from core.services.application_agents import credential_marker, hash_api_key
 
 PrimaryCommitSink = Callable[[SimpleNamespace, SimpleNamespace, str], None]
+_PENDING_GRAPH_KEY = "lite.seed.pending_board_graph"
 
 
 async def seed_community_defaults(
@@ -93,6 +94,15 @@ async def seed_community_defaults(
             "granted_by": "local-user",
         },
     )
+    # Commit the startup intent alongside the Board. A lost process or an
+    # interrupted native bootstrap can then retry without seeding another key.
+    await db.execute(
+        sa_text(
+            "INSERT INTO app_settings (key, value) VALUES (:key, :board_id) "
+            "ON CONFLICT (key) DO UPDATE SET value = excluded.value"
+        ),
+        {"key": _PENDING_GRAPH_KEY, "board_id": board_id},
+    )
 
     board = SimpleNamespace(id=board_id, name=board_name)
     agent = SimpleNamespace(id=agent_id, name=agent_name)
@@ -116,3 +126,22 @@ async def seed_community_defaults(
         agent,
         api_key,
     )
+
+
+async def pending_seed_board_graph(db: AsyncSession) -> str | None:
+    result = await db.execute(
+        sa_text(
+            "SELECT boards.id FROM app_settings JOIN boards ON boards.id = app_settings.value "
+            "WHERE app_settings.key = :key AND boards.realm_id = :realm"
+        ),
+        {"key": _PENDING_GRAPH_KEY, "realm": LOCAL_REALM_ID},
+    )
+    return result.scalar_one_or_none()
+
+
+async def complete_seed_board_graph(db: AsyncSession, board_id: str) -> None:
+    await db.execute(
+        sa_text("DELETE FROM app_settings WHERE key = :key AND value = :board_id"),
+        {"key": _PENDING_GRAPH_KEY, "board_id": board_id},
+    )
+    await db.commit()

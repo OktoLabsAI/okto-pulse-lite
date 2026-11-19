@@ -298,6 +298,16 @@ operator authority directly. Board ownership, realm boundaries and share
 types still constrain each operation. The REST response keeps the same fields
 and reports a null preset name for the local operator.
 
+## Starter Knowledge Graph
+
+First boot records the starter Board and its pending graph initialization in
+the same SQLite transaction. Serve runs the edition's existing routed schema
+initializer before the API finishes startup and clears the pending record
+after success. An interrupted boot can resume with the original Board
+and agent key. Explicit init also completes pending starter initialization.
+This startup change applies to the recorded starter Board. Graph reads
+and ordinary Board activation still use the existing route.
+
 ## Help and About
 
 The local Quickstart documents `pulse-lite serve`, fresh data homes and

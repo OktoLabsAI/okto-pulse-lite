@@ -36,7 +36,7 @@ async def _seed_factory(tmp_path, name: str):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("old_toggle", [None, "0", "1"])
 async def test_seed_only_my_board_and_agent_is_idempotent(tmp_path, monkeypatch, old_toggle):
-    from pulse_lite.seed import seed_community_defaults
+    from pulse_lite.seed import complete_seed_board_graph, pending_seed_board_graph, seed_community_defaults
 
     if old_toggle is None:
         monkeypatch.delenv("OKTO_PULSE_SKIP_DEMO_SEED", raising=False)
@@ -54,6 +54,15 @@ async def test_seed_only_my_board_and_agent_is_idempotent(tmp_path, monkeypatch,
             for table in ("specs", "cards", "consolidation_audit"):
                 assert (await db.execute(sa_text(f"SELECT count(*) FROM {table}"))).scalar_one() == 0
             assert (await db.execute(sa_text("SELECT count(*) FROM agent_boards"))).scalar_one() == 1
+        # Pending work survives a process/session boundary and duplicate seed.
+        async with factory() as db:
+            assert await pending_seed_board_graph(db) == first[0].id
+            await complete_seed_board_graph(db, "different-board")
+            assert await pending_seed_board_graph(db) == first[0].id
+            await complete_seed_board_graph(db, first[0].id)
+        async with factory() as db:
+            assert await seed_community_defaults(db) is None
+            assert await pending_seed_board_graph(db) is None
     finally:
         await engine.dispose()
 
@@ -104,9 +113,11 @@ async def test_primary_commit_delivers_key_despite_cancellation(
                     sa_text("SELECT api_key, api_key_hash FROM agents LIMIT 1")
                 )
             ).mappings().one()
+            pending_graph_id = await seed_mod.pending_seed_board_graph(db)
 
         assert board_count == 1
         assert len(delivered) == 1
+        assert pending_graph_id == delivered[0][0]
         assert delivered[0][2].startswith("dash_")
         assert agent_row["api_key"].startswith("sha256:")
         assert agent_row["api_key_hash"]

@@ -100,3 +100,10 @@ board graph activation, so this run verifies the entry point only.
 [Lite captures](output/playwright/r5-operator-candidate).
 [Pixel measurements](inventory/visual-comparison-lite-operator.json).
 [Source audit](inventory/ui-preservation-source.json).
+
+After restoring starter graph initialization, the candidate passed all
+20 Playwright cases. The Knowledge Graph cases now wait for the empty
+state from a successful graph read on desktop and mobile. The earlier
+baseline cold-start graph captures are retained as evidence of its HTTP
+503 condition. [Updated Lite captures](output/playwright/r5-board-graph-candidate).
+[Installed graph evidence](inventory/lite-starter-graph-verification.json).

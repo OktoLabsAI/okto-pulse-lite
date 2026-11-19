@@ -119,9 +119,13 @@ def test_init_registers_community_kg_before_seed_and_fails_closed(
 
     class Settings:
         def __init__(self):
-            self.data_dir = str(tmp_path / "pulse")
-            self.upload_dir = str(tmp_path / "pulse" / "uploads")
-            self.database_url = "sqlite+aiosqlite:///:memory:"
+            home = tmp_path / "pulse"
+            home.mkdir(exist_ok=True)
+            self.data_dir = str(home)
+            self.upload_dir = str(home / "uploads")
+            self.kg_base_dir = str(home / "graphs")
+            self.metrics_dir = str(home / "metrics")
+            self.database_url = f"sqlite+aiosqlite:///{(home / 'data' / 'pulse.db').as_posix()}"
             self.mcp_port = 8101
 
     async def fake_init_db():
@@ -1437,7 +1441,7 @@ def test_the_init_board_graph_path_names_no_concrete_backend() -> None:
 def test_the_init_module_no_longer_imports_the_board_graph_file_resolver() -> None:
     # The module-wide statement: the concrete resolver is not reachable from the
     # CLI at all any more, so no other command can quietly reintroduce it here.
-    source = (REPO_SRC / "okto_pulse" / "community" / "cli.py").read_text(
+    source = (REPO_SRC / "pulse_lite" / "cli.py").read_text(
         encoding="utf-8"
     )
     assert "board_kuzu_path" not in source

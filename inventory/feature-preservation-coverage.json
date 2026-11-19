@@ -2,8 +2,8 @@
   "total_inventory": 30274,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27180,
-    "MODIFY": 3092,
+    "KEEP": 27178,
+    "MODIFY": 3094,
     "REMOVE": 2,
     "UNDECIDED_BLOCKING": 0
   },
@@ -24869,7 +24869,7 @@
       "evidence": []
     },
     "files:community:tests/test_cli_init.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_cli_init_lock_capability.py": {
@@ -26933,7 +26933,7 @@
       "evidence": []
     },
     "files:community:tests/test_seed_demo.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_semantic_subject_concurrent_qa_answers.py": {

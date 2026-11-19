@@ -26,8 +26,19 @@ board-access regressions passed alongside 79 targeted frontend tests. The
 broader run passed 99 cases. Eight SQL query-count assertions reproduced with
 the same observed counts at the previous R5 commit. The paired browser run
 observed HTTP 503 on board graph activation in both versions. The readiness
-query budgets and functional browser graph acceptance remain open.
+query budgets remain open.
 [Local access evidence](inventory/lite-local-operator-verification.json).
+
+A fresh Lite installation now initializes the starter Board's native
+graph. The wheel verifies HTTP 200 for activation and the graph read
+after the first serve, restart and restoration of a full backup. An
+injected failure before the graph bootstrap leaves one Board, one agent
+and a pending initialization record. The next serve initializes that
+same Board and clears the record. Twenty Playwright cases passed in the
+installed candidate, including the graph's rendered empty state on
+desktop and mobile. This verifies the starter Board path. Native reads
+and recovery for the remaining graph cases require further evidence.
+[Starter graph evidence](inventory/lite-starter-graph-verification.json).
 
 | Scope | Evidence | Result |
 |---|---|---|

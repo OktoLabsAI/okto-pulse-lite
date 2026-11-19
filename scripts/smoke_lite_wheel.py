@@ -110,6 +110,12 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                 with opener.open(url + "/api/v1/boards", timeout=10) as response:
                     board_ids = sorted(board["id"] for board in json.load(response))
                 assert board_ids, "First startup did not seed a board"
+                activation = Request(f"{url}/api/v1/boards/{board_ids[0]}/runtime/activate", method="POST")
+                with opener.open(activation, timeout=30) as response:
+                    assert json.load(response) == {"board_id": board_ids[0], "state": "ready"}
+                with opener.open(f"{url}/api/v1/kg/boards/{board_ids[0]}/graph", timeout=20) as response:
+                    graph = json.load(response)
+                    assert graph["nodes"] == [] and graph["edges"] == []
                 if credential is None:
                     legacy_flags = {
                         "board": {"read": False, "admin": {"create": False}},
@@ -171,6 +177,7 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                     "boards": board_ids, "html_sha256": hashlib.sha256(html).hexdigest(),
                     "tools": len(registry["tools"]), "resources": len(registry["resources"]),
                     "authenticated_project_read": registry["authenticated_project_read"],
+                    "board_graph_ready": True,
                     "local_operator_topic_persisted": True,
                 }
             finally:
