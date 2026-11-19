@@ -13,15 +13,16 @@ the additional preservation cases.
 |---|---|---|
 | A01 | Both tag objects, commit IDs and tree hashes resolved from the upstream repositories | Pass |
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
-| A06–A32 | Build, upstream suites and preservation spec against the disposable Community baseline | Baseline evidence collected. Candidate verification pending. |
-| A33–A40 | [Single installed wheel](inventory/local-wheel-smoke.json), startup, restart, legacy-store refusal and SQLite recovery hashes | Packaging checkpoint passed. Complete graph and file backup, migrations and final candidate verification remain pending. |
-| A41–A47 | Baseline MCP and REST schemas, 19 proposed inputs and outputs, crosswalk and schema diffs | Candidate bindings, final validation and concurrency evidence pending. |
-| A48–A58 | Core reviewer and Q&A policy tests, lifecycle, independent progress, corrects and atomic reports | Reviewer and Q&A policy tested in isolation. End-to-end workflow and progress remain pending. |
-| A59–A65 | Baseline screenshots and Playwright smoke | Candidate screenshots, visual comparison, persistence and wheel verification pending. |
+| A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
+| A33–A40 | [External wheel](inventory/local-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), native graph fingerprints | Initialized and restarted outside the checkout. Verified backup and isolated restart. Relocation of persisted absolute references and final migrations remain pending. |
+| A41–A47 | Baseline MCP and REST schemas, 19 proposed inputs and outputs, read bindings for lineage and guides, crosswalk and schema diffs | The original catalog is still served. Final Lite registration, schema and concurrency evidence remain pending. |
+| A48–A58 | Reviewer and Q&A policy, REST Ideation and Refinement lifecycle, independent progress projection tests | A local user completed the discovery path and retained the original Refinement gates. Spec lifecycle, corrective Bugs and atomic progress reports remain pending. |
+| A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Selected views compared at both sizes. Full visual coverage and final wheel verification remain pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
 | A67–A68 | [External wheel installation](inventory/local-wheel-smoke.json), test evidence and preservation coverage | External installation passed at the packaging checkpoint. Final test coverage remains pending. |
 
 The source change matrix and coverage file track DEFAULT KEEP. A row with
 empty evidence records a pending verification. The stock baseline Vitest run
-reported 3 failures and 3,102 passes. Baseline runtime introspection did not
-execute any tool or open an application store.
+reported 3 failures and 3,102 passes. At the R5 collection checkpoint, Pytest
+discovered 15,674 Core and 7,752 Community tests. Collection does not establish
+passing behavior across those suites.

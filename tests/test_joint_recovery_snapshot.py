@@ -122,6 +122,31 @@ def test_joint_roundtrip_preserves_wal_history_and_both_graph_scopes(sources, tm
     assert (artifact.directory / "manifest.json").read_bytes() == before
 
 
+def test_lite_full_backup_keeps_native_graphs_and_committed_sqlite(sources):
+    from pulse_lite.adapters.lite_home_backup import create_home_backup
+
+    sql, graphs, recovery, home, corpora = sources
+    graph_paths = [Path(graph.database.path).relative_to(home) for graph in graphs]
+    for graph in graphs:
+        graph.database.close()
+    attachment = Path(asyncio.run(CommunityFileSystemStorage(str(home / "uploads")).save(
+        "board-one", "example.bin", b"attachment\x00\xff",
+    )))
+
+    snapshot = create_home_backup(home, sql, home / "kg", recovery, snapshot_id="lite")
+    root = Path(snapshot["directory"])
+    encoded = (root / "manifest.json").read_bytes()
+    assert hashlib.sha256(encoded).hexdigest() == snapshot["manifest_sha256"]
+    files = json.loads(encoded)["sha256"]
+    assert files[attachment.relative_to(home).as_posix()] == hashlib.sha256(attachment.read_bytes()).hexdigest()
+    for name, checksum in files.items():
+        assert hashlib.sha256((root / "home" / name).read_bytes()).hexdigest() == checksum
+    for path, corpus in zip(graph_paths, corpora, strict=True):
+        assert export_generation("grafx", root / "home" / path, scope=corpus.schema.scope).fingerprint == corpus.fingerprint
+    with sqlite3.connect(root / "home" / sql.name) as restored:
+        assert restored.execute("SELECT * FROM history").fetchall() == [("current-history", b"\x00\x0a\xff")]
+
+
 @pytest.mark.parametrize("when", ["before_first", "after_first", "aba", "external"])
 def test_graph_commit_refuses_entire_set_and_releases_sql_reservation(sources, monkeypatch, when):
     sql, graphs, recovery, _, _ = sources

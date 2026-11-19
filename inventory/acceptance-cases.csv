@@ -7,7 +7,7 @@ A05,cada remoção tem justificativa/efeito e testes de ausência.,PENDING,
 A06,cinco abas idênticas,CHECKPOINT,UI_PRESERVATION_REPORT.md; frontend/tests/visual/r5-preservation.spec.ts
 A07,stories CRUD,PENDING,
 A08,ideation/refinement/spec/task CRUD,PENDING,
-A09,modal de lineage acessível,PARTIAL,tests/test_spec_lineage_error_contract.py; inventory/transplant-runtime-comparison.json
+A09,modal de lineage acessível,PARTIAL,tests/test_spec_lineage_error_contract.py; tests/test_lineage_query_transport.py
 A10,`precedes` persistido e renderizado,PENDING,
 A11,modos lineage/dependencies,PENDING,
 A12,graph navigation + minimap + status,PENDING,
@@ -38,9 +38,9 @@ A36,`src/pulse_lite` interno,CHECKPOINT,inventory/local-wheel-smoke.json
 A37,UI+API+MCP no processo instalado,CHECKPOINT,inventory/local-wheel-smoke.json
 A38,`serve` auto-init idempotente,CHECKPOINT,inventory/local-wheel-smoke.json
 A39,SQLite/revisions/locks,CHECKPOINT,inventory/local-wheel-smoke.json
-A40,backup/recusa de stores incompatíveis.,PARTIAL,inventory/local-wheel-smoke.json; docs/INSTALL_LITE.md
+A40,backup/recusa de stores incompatíveis.,PARTIAL,inventory/offline-backup-wheel-smoke.json; tests/test_joint_recovery_snapshot.py; docs/INSTALL_LITE.md
 A41,19 tools exatamente,PENDING,inventory/local-wheel-smoke.json records the original transport count
-A42,8 resources exatamente,PARTIAL,tests/test_lite_operational_resources.py verifies the provider before transport integration
+A42,8 resources exatamente,PARTIAL,tests/test_lite_operational_resources.py; tests/test_lineage_query_transport.py
 A43,todos os schemas JSON validam,PARTIAL,contracts/migration/validated-examples.json
 A44,tool crosswalk sem órfão,PARTIAL,MCP_TOOL_CROSSWALK.csv
 A45,UI tem acesso a serviços não expostos no MCP,PENDING,

@@ -33,5 +33,12 @@ directory and a new snapshot ID.
 pulse-lite storage backup --home /path/to/pulse-lite-home --output /path/to/backups --snapshot-id before-upgrade
 ```
 
-This command captures SQLite together with its committed WAL state. Native
-graph data, uploaded files and other local artifacts have separate storage.
+This command captures SQLite together with its committed WAL state. Stop Pulse
+Lite and add `--full` to include the native graph, uploaded files and the rest
+of the data home. Use a private output directory outside both product data
+homes. The full backup contains configuration and may include credentials.
+
+A full backup includes a `home/` directory and a checksum manifest. Keep the
+printed manifest SHA-256 alongside your recovery records. SQLite rows may
+contain absolute paths to attachments. Recovery to a different path for
+stores with those references requires an explicit path migration.

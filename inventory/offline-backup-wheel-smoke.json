@@ -1,0 +1,18 @@
+{
+  "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "tested_wheel_sha256": "6149ba7e241c6f0ee5ed09d48da67a6af966cf2f087c86edd83dfdc2498edc1a",
+  "python": "3.11.14",
+  "external_install": true,
+  "node_excluded_from_runtime_path": true,
+  "runtime_catalog": { "tools": 290, "resources": 54 },
+  "packaged_spa_html_sha256": "f4dcdb380a733e6d60cb0c6871dcfee2ca59e37d84526f25fa24603fc287a271",
+  "serve_and_restart_kept_board_identity": true,
+  "refused_unmarked_sqlite_fixture_without_modifying_it": true,
+  "verified_sqlite_backup": true,
+  "refused_full_backup_while_server_running": true,
+  "refused_reusing_snapshot_id": true,
+  "verified_full_backup_manifest_and_files": true,
+  "booted_isolated_copy_with_same_board_and_fixture_file": true,
+  "native_graphs": "Separate integration test reopened board and global native graphs from the backup and verified both logical fingerprints.",
+  "attachment_path_relocation": "Pending for stores with persisted absolute file paths."
+}

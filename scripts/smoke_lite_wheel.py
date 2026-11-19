@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import signal
 import socket
 import sqlite3
@@ -73,16 +74,18 @@ def smoke(python: Path, workdir: Path) -> dict:
         return result.stderr if expect else result.stdout
 
     home = workdir / "serve-home"
+    backups = workdir / "backups"
+    backups.mkdir()
     opener = build_opener(ProxyHandler({}))
 
-    def serve(attempt: int) -> dict:
+    def serve(attempt: int, selected_home: Path = home) -> dict:
         api_port, mcp_port = port(), port()
         while api_port == mcp_port:
             mcp_port = port()
         url = f"http://127.0.0.1:{api_port}"
         log = workdir / f"serve-{attempt}.log"
         args = [
-            str(python), "-I", "-m", "pulse_lite.cli", "serve", "--home", str(home),
+            str(python), "-I", "-m", "pulse_lite.cli", "serve", "--home", str(selected_home),
             "--api-port", str(api_port), "--mcp-port", str(mcp_port), "--accept-terms",
         ]
         kwargs = (
@@ -101,6 +104,13 @@ def smoke(python: Path, workdir: Path) -> dict:
                     board_ids = sorted(board["id"] for board in json.load(response))
                 assert board_ids, "First startup did not seed a board"
                 registry = mcp(opener, f"http://127.0.0.1:{mcp_port}/mcp")
+                if attempt == 1:
+                    refused = cli(
+                        "storage", "backup", "--home", str(selected_home), "--output", str(backups),
+                        "--snapshot-id", "active", "--full", expect=2,
+                    )
+                    assert "offline recovery" in refused
+                    assert not (backups / "active").exists()
                 return {
                     "boards": board_ids, "html_sha256": hashlib.sha256(html).hexdigest(),
                     "tools": len(registry["tools"]), "resources": len(registry["resources"]),
@@ -136,16 +146,38 @@ def smoke(python: Path, workdir: Path) -> dict:
     assert database.read_bytes() == before
     assert sorted(path.name for path in previous.iterdir()) == ["data"]
 
-    backups = workdir / "backups"
-    backups.mkdir()
     recovery = json.loads(cli(
         "storage", "backup", "--home", str(home), "--output", str(backups), "--snapshot-id", "first",
     ))
     tree = Path(recovery["directory"])
     for file, attribute in (("manifest.json", "manifest_sha256"), ("database.sqlite3", "database_sha256")):
         assert hashlib.sha256((tree / file).read_bytes()).hexdigest() == recovery[attribute]
+    local_file = home / "uploads" / "local-smoke-fixture.bin"
+    local_file.write_bytes(b"example local artifact\x00\xff")
+    full_command = (
+        "storage", "backup", "--home", str(home), "--output", str(backups),
+        "--snapshot-id", "complete", "--full",
+    )
+    recovery = json.loads(cli(*full_command))
+    tree = Path(recovery["directory"])
+    encoded = (tree / "manifest.json").read_bytes()
+    assert hashlib.sha256(encoded).hexdigest() == recovery["manifest_sha256"]
+    complete = json.loads(encoded)
+    for file, checksum in complete["sha256"].items():
+        with (tree / "home" / file).open("rb") as reader:
+            assert hashlib.file_digest(reader, "sha256").hexdigest() == checksum
+    assert complete["sha256"][complete["database"]] == recovery["database_sha256"]
+    assert "uploads/local-smoke-fixture.bin" in complete["sha256"]
+    assert "already in use" in cli(*full_command, expect=2)
+    assert (tree / "manifest.json").read_bytes() == encoded
+    recovered_home = workdir / "recovered-home"
+    shutil.copytree(tree / "home", recovered_home)
+    assert serve(3, recovered_home) == first
+    assert (recovered_home / "uploads" / local_file.name).read_bytes() == local_file.read_bytes()
     return {"version": version, "runtime": first, "restart": True, "init": True,
-            "preserved_unmarked_store": True, "sqlite_backup_verified": True}
+            "preserved_unmarked_store": True, "sqlite_backup_verified": True,
+            "full_backup_verified": True, "full_backup_restored": True,
+            "backup_source_files": len(complete["sha256"])}
 
 
 def main() -> None:

@@ -1310,10 +1310,11 @@ def main():
         help='Existing receipt directory for format 406 conversion; defaults to the configured data directory/evidence')
     storage_upgrade.add_argument('--json', action='store_true', help='Print the preservation receipt as JSON')
     storage_upgrade.set_defaults(func=cmd_storage_upgrade)
-    storage_backup = storage_commands.add_parser("backup", help="Capture a verified SQLite recovery snapshot")
+    storage_backup = storage_commands.add_parser("backup", help="Capture a verified recovery snapshot")
     storage_backup.add_argument("--home", type=Path, help="Pulse Lite data directory")
     storage_backup.add_argument("--output", type=Path, required=True, help="Private recovery directory")
     storage_backup.add_argument("--snapshot-id", required=True, help="New backup name")
+    storage_backup.add_argument("--full", action="store_true", help="Also capture the graph and local files while Pulse Lite is stopped")
     storage_backup.set_defaults(func=cmd_storage_backup)
 
     # init
@@ -1613,11 +1614,20 @@ def cmd_storage_backup(args) -> None:
         raise IncompatibleDataHomeError("STORE_INCOMPATIBLE: initialize the Pulse Lite store before backing it up.")
     try:
         require_current_database_file(settings.database_url, current_schema_contract())
+        if args.full:
+            from pulse_lite.adapters.lite_home_backup import create_home_backup
+
+            result = create_home_backup(
+                home, database, Path(settings.kg_base_dir).resolve(),
+                args.output.expanduser(), snapshot_id=args.snapshot_id,
+            )
+            print(json.dumps(result))
+            return
         snapshot = create_sqlite_recovery_snapshot(
             database, args.output.expanduser(), snapshot_id=args.snapshot_id,
         )
     except (OSError, RuntimeError, ValueError) as exc:
-        print(f"Cannot back up SQLite storage: {exc}", file=sys.stderr)
+        print(f"Cannot back up Pulse Lite storage: {exc}", file=sys.stderr)
         raise SystemExit(2) from exc
     print(json.dumps({
         "directory": str(snapshot.directory), "manifest_sha256": snapshot.manifest_sha256,
