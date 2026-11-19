@@ -6,7 +6,7 @@ A04,mudanças só em entradas MODIFY/REMOVE,PARTIAL,CHANGE_MATRIX.csv; inventory
 A05,cada remoção tem justificativa/efeito e testes de ausência.,PARTIAL,inventory/r5-removal-release-verification.json
 A06,cinco abas idênticas,CHECKPOINT,UI_PRESERVATION_REPORT.md; frontend/tests/visual/r5-preservation.spec.ts
 A07,stories CRUD,PASS,inventory/r5-kanban-preservation-verification.json; tests/test_lite_mcp_discovery.py
-A08,ideation/refinement/spec/task CRUD,PARTIAL,tests/test_lite_mcp_discovery.py; tests/test_lite_completion.py; tests/test_lite_mcp_specs.py
+A08,ideation/refinement/spec/task CRUD,PASS,inventory/r5-a08-crud-verification.json
 A09,modal de lineage acessível,PASS,inventory/r5-a1-lineage-verification.json
 A10,`precedes` persistido e renderizado,PASS,inventory/r5-a1-lineage-verification.json; tests/test_skm_spec_dependency_persistence.py
 A11,modos lineage/dependencies,PASS,inventory/r5-a1-lineage-verification.json

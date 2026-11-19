@@ -518,6 +518,13 @@ FILE_DELTAS = {
     ("core", "tests/test_r01a_stories_uow.py"): (
         "M02/R08/K17", "Verify that the retained Topic REST action archives and restores the same persisted Topic.",
     ),
+    **{
+        ("core", f"tests/{name}"): (
+            "M01/R07", "Bind the REST fixture to the registered unit of work and retain the original CRUD assertions.",
+        )
+        for name in ("test_r01a_cards_crud_uow.py", "test_r01a_ideations_uow.py",
+                     "test_r01a_refinements_uow.py", "test_r01a_spec_crud_uow.py")
+    },
     ("core", "tests/test_af23_allowed_transitions.py"): (
         "M03/M04/M08/R01/A1-06", "Verify the ordered Review transitions for an authorized board agent.",
     ),
@@ -655,7 +662,7 @@ FILE_DELTAS = {
     ("community", "uv.lock"): ("M01/R07", "Resolve the single distribution and retain the pinned runtime dependency versions."),
     ("community", "build.sh"): ("M01/R07", "Build one wheel and verify the packaged frontend."),
     ("community", ".github/workflows/ci.yml"): ("M01/R07", "Validate the merged sources and run F16 from the installed Lite wheel."),
-    ("community", ".github/workflows/release.yml"): ("M01/R07/M02/R08", "Gate the Lite wheel and image on the same tag, including installed F16 and the Lite MCP contract."),
+    ("community", ".github/workflows/release.yml"): ("M01/M02/M12/R07/R08", "Gate the Lite wheel and image on the same tag, including installed F16, the Lite MCP contract and cold startup."),
     ("community", "tests/test_release_artifact_gate.py"): ("M01/R07", "Keep the historical paired probes under test and qualify the current distribution through the single-wheel workflow."),
     ("community", "tests/test_global_discovery_recovery_installed_e2e.py"): ("M01/R07", "Pin the native registry to the measured Core v0.4.3 inventory for installed recovery verification."),
     ("community", "tests/test_a1_cold_start_registry_injection.py"): ("M01/R07", "Check runtime registry injection in the relocated startup module and preserve the paired probe guard."),
@@ -698,7 +705,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/services/main.py"): ("M01/M05/R08", "Expose execution-scope validation through SpecService in the existing write transaction."),
     ("community", "scripts/build-community-release.sh"): ("M01/R07", "Route the former release build command to the single Lite wheel builder."),
     ("community", ".dockerignore"): ("M01/R07", "Use the monorepo build context and exclude local runtime data and development dependencies."),
-    ("community", "Dockerfile"): ("M01/R07", "Build and install the unified distribution with the required MCP schemas."),
+    ("community", "Dockerfile"): ("M01/M12/R07", "Build the unified distribution with the required MCP schemas and allow cold initialization before liveness enforcement."),
     ("community", "docker-compose.yml"): ("M01/M12", "Build from this repository and use a distinct Lite data volume."),
     ("community", "docker-compose.prod.yml"): ("M01/M12/R07", "Select the Lite distribution and a separate volume for PyPI-based containers."),
     ("community", ".gitattributes"): ("M01", "Keep packaged frontend bytes stable after the directory move."),

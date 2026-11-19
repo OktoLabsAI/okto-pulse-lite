@@ -23,7 +23,8 @@ from pulse_lite.api import cards as cards_api
 from pulse_lite.api.cards import router as cards_router
 from pulse_lite.api.deps import get_unit_of_work
 from pulse_lite.api.auth_deps import require_user
-from core.infra.database import get_db, get_session_factory
+from core.infra.database import get_session_factory
+from core.runtime_registry import resolve_unit_of_work_factory
 
 USER = "r01a-fu4-s1-user"
 PREFIX = "/api/v1/cards"
@@ -36,11 +37,11 @@ def client():
     app.include_router(cards_router, prefix=PREFIX)
     session_factory = get_session_factory()
 
-    async def _override_db():
+    async def _override_uow():
         async with session_factory() as session:
-            yield session
+            yield resolve_unit_of_work_factory().wrap(session)
 
-    app.dependency_overrides[get_db] = _override_db
+    app.dependency_overrides[get_unit_of_work] = _override_uow
     app.dependency_overrides[require_user] = lambda: USER
     return TestClient(app)
 

@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26828,
-    "MODIFY": 3460,
+    "KEEP": 26824,
+    "MODIFY": 3464,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -36837,7 +36837,7 @@
       "evidence": []
     },
     "files:core:tests/test_r01a_cards_crud_uow.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_r01a_cards_knowledge_activity_uow.py": {
@@ -36865,7 +36865,7 @@
       "evidence": []
     },
     "files:core:tests/test_r01a_ideations_uow.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_r01a_kg_routes_boost_uow.py": {
@@ -36925,7 +36925,7 @@
       "evidence": []
     },
     "files:core:tests/test_r01a_refinements_uow.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_r01a_relational_consumer_inventory.py": {
@@ -36941,7 +36941,7 @@
       "evidence": []
     },
     "files:core:tests/test_r01a_spec_crud_uow.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_r01a_specs_card_scenario_linking_uow.py": {

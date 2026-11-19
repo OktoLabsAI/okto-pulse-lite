@@ -4179,7 +4179,7 @@ files:community:.github/pull_request_template.md,community,.github/pull_request_
 files:community:.github/workflows/ci.yml,community,.github/workflows/ci.yml,,MODIFY,M01/R07,Validate the merged sources and run F16 from the installed Lite wheel.
 files:community:.github/workflows/claude-code-review.yml,community,.github/workflows/claude-code-review.yml,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/workflows/claude.yml,community,.github/workflows/claude.yml,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:.github/workflows/release.yml,community,.github/workflows/release.yml,,MODIFY,M01/R07/M02/R08,"Gate the Lite wheel and image on the same tag, including installed F16 and the Lite MCP contract."
+files:community:.github/workflows/release.yml,community,.github/workflows/release.yml,,MODIFY,M01/M02/M12/R07/R08,"Gate the Lite wheel and image on the same tag, including installed F16, the Lite MCP contract and cold startup."
 files:community:.gitignore,community,.gitignore,,MODIFY,M01,Apply the frontend asset rules at the new package path.
 files:community:.playwright-cli/card-E2E-0-4-3-Implement-isolated-delivery-classifier-complete.md,community,.playwright-cli/card-E2E-0-4-3-Implement-isolated-delivery-classifier-complete.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.playwright-cli/page-2026-10-08T21-22-08-728Z.yml,community,.playwright-cli/page-2026-10-08T21-22-08-728Z.yml,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -4697,7 +4697,7 @@ files:community:CHANGELOG.md,community,CHANGELOG.md,,KEEP,DEFAULT KEEP,Baseline 
 files:community:CLA.md,community,CLA.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:CLAUDE.md,community,CLAUDE.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:CONTRIBUTING.md,community,CONTRIBUTING.md,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:Dockerfile,community,Dockerfile,,MODIFY,M01/R07,Build and install the unified distribution with the required MCP schemas.
+files:community:Dockerfile,community,Dockerfile,,MODIFY,M01/M12/R07,Build the unified distribution with the required MCP schemas and allow cold initialization before liveness enforcement.
 files:community:LICENSE,community,LICENSE,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:README.md,community,README.md,,MODIFY,M01,"Link to the Lite install instructions, preserve upstream reference material and publish the monorepo F16 projection."
 files:community:SECURITY.md,community,SECURITY.md,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9206,14 +9206,14 @@ files:core:tests/test_r01a_architecture_diagram_uow.py,core,tests/test_r01a_arch
 files:core:tests/test_r01a_architecture_parent_uow.py,core,tests/test_r01a_architecture_parent_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_boards_uow.py,core,tests/test_r01a_boards_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_cards_bug_test_linking_uow.py,core,tests/test_r01a_cards_bug_test_linking_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r01a_cards_crud_uow.py,core,tests/test_r01a_cards_crud_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r01a_cards_crud_uow.py,core,tests/test_r01a_cards_crud_uow.py,,MODIFY,M01/R07,Bind the REST fixture to the registered unit of work and retain the original CRUD assertions.
 files:core:tests/test_r01a_cards_knowledge_activity_uow.py,core,tests/test_r01a_cards_knowledge_activity_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_cards_lifecycle_uow.py,core,tests/test_r01a_cards_lifecycle_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_dead_letter_mcp_tool.py,core,tests/test_r01a_dead_letter_mcp_tool.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_dead_letter_uow_endpoint.py,core,tests/test_r01a_dead_letter_uow_endpoint.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_discovery_uow.py,core,tests/test_r01a_discovery_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_guidelines_uow.py,core,tests/test_r01a_guidelines_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r01a_ideations_uow.py,core,tests/test_r01a_ideations_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r01a_ideations_uow.py,core,tests/test_r01a_ideations_uow.py,,MODIFY,M01/R07,Bind the REST fixture to the registered unit of work and retain the original CRUD assertions.
 files:core:tests/test_r01a_kg_routes_boost_uow.py,core,tests/test_r01a_kg_routes_boost_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_kg_routes_light_uow.py,core,tests/test_r01a_kg_routes_light_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_kg_routes_pending_uow.py,core,tests/test_r01a_kg_routes_pending_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9228,11 +9228,11 @@ files:core:tests/test_r01a_mcp_kg_inspector_cluster.py,core,tests/test_r01a_mcp_
 files:core:tests/test_r01a_mcp_kg_query_uow.py,core,tests/test_r01a_mcp_kg_query_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_mcp_refinement_uow.py,core,tests/test_r01a_mcp_refinement_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_mcp_spec_uow.py,core,tests/test_r01a_mcp_spec_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r01a_refinements_uow.py,core,tests/test_r01a_refinements_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r01a_refinements_uow.py,core,tests/test_r01a_refinements_uow.py,,MODIFY,M01/R07,Bind the REST fixture to the registered unit of work and retain the original CRUD assertions.
 files:core:tests/test_r01a_relational_consumer_inventory.py,core,tests/test_r01a_relational_consumer_inventory.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_relational_ratchet_gate.py,core,tests/test_r01a_relational_ratchet_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_rest_batch_uow.py,core,tests/test_r01a_rest_batch_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r01a_spec_crud_uow.py,core,tests/test_r01a_spec_crud_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r01a_spec_crud_uow.py,core,tests/test_r01a_spec_crud_uow.py,,MODIFY,M01/R07,Bind the REST fixture to the registered unit of work and retain the original CRUD assertions.
 files:core:tests/test_r01a_specs_card_scenario_linking_uow.py,core,tests/test_r01a_specs_card_scenario_linking_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_specs_ir_or_linking_uow.py,core,tests/test_r01a_specs_ir_or_linking_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py,core,tests/test_r01a_specs_knowledge_qa_eval_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation

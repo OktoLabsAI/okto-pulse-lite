@@ -430,7 +430,16 @@ settings rows in order. M03/R02 removed the self-answering control, and the
 approved self-answering and reviewer defaults account for the schema delta.
 The Board Settings, default configuration and Header suites passed all 115
 tests on a serial rerun after one test timed out in the concurrent run.
+The corresponding native settings, reviewer attribution and Board template
+suite also passed all 30 tests.
 [Installed settings evidence](inventory/r5-installed-board-settings-preservation.json).
+
+A08 passed. The retained REST routers exercised the four CRUD operations for
+Ideation, Refinement, Spec and Task with disposable SQLite databases. The
+native Task create cases covered both approved and in-progress Specs, with
+implicit or explicit planning status. The authoring and retirement checks
+also exercised the Lite MCP transport. The two runs passed 59 and 4 tests.
+[CRUD verification](inventory/r5-a08-crud-verification.json).
 
 A81–A83 passed on the installed wheel. REST and MCP rejected Ideation and
 Refinement completion with the Resource Gate reason, and the Spec start with

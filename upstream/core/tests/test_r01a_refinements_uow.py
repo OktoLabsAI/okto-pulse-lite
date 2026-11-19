@@ -43,7 +43,8 @@ from pulse_lite.api.deps import get_unit_of_work
 from pulse_lite.api.refinements import router as refinements_router
 from pulse_lite.api.auth_deps import get_realm_id, require_user
 from core.domain.realm import LOCAL_REALM_ID
-from core.infra.database import get_db, get_session_factory
+from core.infra.database import get_session_factory
+from core.runtime_registry import resolve_unit_of_work_factory
 from knowledge_governance_test_data import valid_governance_metadata
 
 USER = "r01a-fu6-s3-user"
@@ -78,11 +79,11 @@ def client():
     app.include_router(refinements_router, prefix=PREFIX)
     session_factory = get_session_factory()
 
-    async def _override_db():
+    async def _override_uow():
         async with session_factory() as session:
-            yield session
+            yield resolve_unit_of_work_factory().wrap(session)
 
-    app.dependency_overrides[get_db] = _override_db
+    app.dependency_overrides[get_unit_of_work] = _override_uow
     app.dependency_overrides[require_user] = lambda: USER
     app.dependency_overrides[get_realm_id] = lambda: LOCAL_REALM_ID
     return TestClient(app)
