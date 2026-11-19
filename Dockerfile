@@ -61,7 +61,7 @@ FROM local-install AS local-runtime
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')" \
  && python -c "import os,sys; sys.exit(0 if any('all-MiniLM' in p for p,_,_ in os.walk(os.environ['HF_HOME'])) else 1)"
 EXPOSE 8100 8101
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=240s --retries=3 \
     CMD curl -fsS http://127.0.0.1:8100/health || exit 1
 VOLUME ["/data"]
 CMD ["pulse-lite", "serve"]
@@ -74,7 +74,7 @@ FROM pypi-install AS pypi-runtime
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')" \
  && python -c "import os,sys; sys.exit(0 if any('all-MiniLM' in p for p,_,_ in os.walk(os.environ['HF_HOME'])) else 1)"
 EXPOSE 8100 8101
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=240s --retries=3 \
     CMD curl -fsS http://127.0.0.1:8100/health || exit 1
 VOLUME ["/data"]
 CMD ["pulse-lite", "serve"]
