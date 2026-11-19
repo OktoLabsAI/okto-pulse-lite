@@ -1,20 +1,14 @@
 # Project resources
 
-Use `pulse_read` with `target_type: context` for the effective guidelines and
-design system pin.
+Use `pulse_read` with `target_type: context` for effective guidelines and the
+design system pin. Create boards with `pulse_project_save` and a unique
+request ID. The `project` profile returns the edit revision. Adopt guidelines
+with the impact receipt and digest. A null design system link restores the
+snapshotted default.
 
-Create a board with `pulse_project_save` and a unique request ID. Read the
-`project` profile for the edit revision. Adopt a guideline on an existing
-board with its native impact receipt and digest. A null design system link
-restores any snapshotted default.
-
-Use `pulse_resource_save` for KB, architecture diagrams, HTML mockups and
-Card attachments. For new architecture diagrams, prefer an item with
-`format: "mermaid"` and editable Mermaid text as `adapter_payload`. Link
-the architecture resource to its parent, and record relevant decisions and
-documentation in the design description. The Architecture tab renders a
-visual preview. Excalidraw scenes use `format: "excalidraw_json"` and their
-existing editor and import workflow.
-
-For the current revision and a reusable content reference, read the
-`native` resource profile with its parent scope and resource type.
+Use `pulse_resource_save` for KB, diagrams, HTML mockups and Card attachments.
+Link new architecture diagrams to their parent with `format: "mermaid"` and
+Mermaid text as `adapter_payload`. Record decisions in the description. The
+Architecture tab previews Mermaid and retains the Excalidraw editor/import
+(`format: "excalidraw_json"`). The scoped `native` profile returns the revision
+and reusable content reference.
