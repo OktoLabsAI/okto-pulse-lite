@@ -1095,7 +1095,7 @@ class TestAppendOnlyHistory:
             )
             assert result2["outcome"] == "success"
 
-            # Open a new Draft edition, then return to Approved for submission.
+            # The new edition freezes its Checklist when it enters Review.
             await _move_spec(
                 service,
                 db,
@@ -1114,7 +1114,9 @@ class TestAppendOnlyHistory:
             snapshot_identity = (
                 BOARD_ID, SPEC_ID, spec.edition, "spec", "spec_validation",
             )
-            assert await db.get(ChecklistValidationBindingSnapshotRow, snapshot_identity) is None
+            review_snapshot = await db.get(ChecklistValidationBindingSnapshotRow, snapshot_identity)
+            assert review_snapshot is not None
+            review_digest = review_snapshot.binding_digest
             await _move_spec(
                 service,
                 db,
@@ -1125,6 +1127,7 @@ class TestAppendOnlyHistory:
             frozen = await db.get(ChecklistValidationBindingSnapshotRow, snapshot_identity)
             assert frozen is not None
             assert frozen.spec_edition == spec.edition
+            assert frozen.binding_digest == review_digest
 
             # Third submission: fails again (reject)
             result3 = await _submit_spec_validation(

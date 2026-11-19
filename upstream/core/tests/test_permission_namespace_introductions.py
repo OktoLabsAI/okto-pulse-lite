@@ -12,6 +12,7 @@ from core.domain.permissions import (
     PERMISSION_INTRODUCTION_MANIFESTS,
     PermissionSet,
     get_builtin_presets,
+    resolve_permissions,
 )
 
 
@@ -87,7 +88,9 @@ def test_spec_review_validation_preserves_the_existing_validator_authority() -> 
     assert not PermissionSet(_flags(leaf)).has(leaf)
     assert PermissionSet(_flags(leaf, authority)).has(leaf)
     for preset in get_builtin_presets():
-        assert PermissionSet(preset["flags"]).has(leaf) is (preset["name"] in {"Full Control", "Validator"})
+        effective = resolve_permissions(None, preset["flags"], None)
+        assert not effective.owner_review_required
+        assert effective.has(leaf) is (preset["name"] in {"Full Control", "Validator"})
 
 
 def test_builtin_grant_matrix_matches_effective_policy() -> None:

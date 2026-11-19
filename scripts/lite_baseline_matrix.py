@@ -87,10 +87,35 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_af16_rebuild_audit_generation.py": {
+        "test_af16_kg_health_current_generation_does_not_recreate_tempdir",
+        "test_af16_rest_mcp_health_wire_generation_through_artifact_store",
+    },
+    "tests/test_af21_public_facades.py": {
+        "test_ts_72c34282_public_service_facades_import_internals_lazily_only",
+    },
+    "tests/test_af22_actor_query_scope.py": {
+        "test_scope_contract_is_transport_and_persistence_free",
+        "test_query_scope_policy_gate_accepts_current_tree",
+    },
+    "tests/test_f09_graph_neutral_ports.py": {
+        "test_f09_public_core_graph_signatures_are_backend_neutral",
+        "test_f09_concrete_core_wrappers_are_physically_removed",
+        "test_f09_core_schema_contract_contains_no_ddl",
+    },
+    "tests/test_af41_runtime_dependency_ownership.py": {
+        "test_af41_community_lock_tracks_mcp_serving_runtime_as_direct_deps",
+        "test_fastmcp2_authlib_contract_excludes_vulnerable_versions",
+    },
+    "tests/test_architecture_start_transition.py": {
+        "test_removing_only_test_card_invalidates_previously_complete_approved_plan",
+    },
     "tests/test_permission_namespace_introductions.py": {"test_new_namespace_manifests_are_ordered_and_registered"},
     "tests/test_code_traceability_settings_permissions.py": {"test_code_traceability_permission_generation_is_fail_closed"},
     "tests/test_spec_planning_lint_parity.py": {"test_native_lint_readiness_and_public_promotions"},
-    "tests/test_spec_validation_lifecycle_gate.py": {"test_review_status_rejects_submit"},
+    "tests/test_spec_validation_lifecycle_gate.py": {
+        "test_review_status_rejects_submit", "test_multiple_submissions_append",
+    },
     "tests/test_af04_core_test_suite_import_gate.py": {
         "test_af04_checked_out_core_and_community_modules_win_over_site_packages",
         "test_af04_boundary_gate_import_smoke_does_not_load_community_package",
@@ -288,6 +313,22 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    **{
+        ("core", f"tests/{name}"): ("M01/R07", "Inspect the actual checked-out package while preserving the original boundary assertions.")
+        for name in (
+            "repository_checkout_testing.py", "test_af16_rebuild_audit_generation.py",
+            "test_af21_public_facades.py", "test_af22_actor_query_scope.py", "test_f09_graph_neutral_ports.py",
+        )
+    },
+    ("core", "src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py"): (
+        "M01/R07", "Scan the relocated Core package with the original rule set and fail the gate if no production files are found.",
+    ),
+    ("community", "tests/test_af41_runtime_dependency_ownership.py"): (
+        "M01/R07", "Check direct dependencies and minimum versions against the renamed single distribution.",
+    ),
+    ("community", "tests/test_architecture_start_transition.py"): (
+        "M08/A1-06/A1-07", "Check the native blocker for a scenario with no linked active delivery cards.",
+    ),
     **{
         ("core", f"src/okto_pulse/core/{path}"): SPEC_VALIDATION_DELTA
         for path in (

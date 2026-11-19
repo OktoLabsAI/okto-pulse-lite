@@ -19,9 +19,10 @@ from core.infra.database import get_session_factory
 from sqlalchemy_test_models import Board
 from core.services import BoardService
 from core.services.main import _board_scope_clauses
+from repository_checkout_testing import core_source_for
 
 
-CORE_ROOT = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+CORE_ROOT = core_source_for(Path(__file__).resolve().parents[1])
 
 
 def _new_id(prefix: str) -> str:
@@ -215,7 +216,7 @@ def test_board_scope_clauses_preserve_owner_only_none() -> None:
 
 
 def test_query_scope_policy_gate_accepts_current_tree() -> None:
-    assert run_query_scope_policy_gate(CORE_ROOT.parents[2]) == ()
+    assert run_query_scope_policy_gate(CORE_ROOT) == ()
 
 
 def test_query_scope_policy_gate_blocks_non_owner_none() -> None:

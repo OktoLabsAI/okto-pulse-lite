@@ -34,8 +34,9 @@ def test_af41_community_declares_mcp_serving_runtime_dependencies() -> None:
 
 
 def test_af41_community_lock_tracks_mcp_serving_runtime_as_direct_deps() -> None:
+    project = tomllib.loads((COMMUNITY_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     lock = tomllib.loads((COMMUNITY_ROOT / "uv.lock").read_text(encoding="utf-8"))
-    package = next(pkg for pkg in lock["package"] if pkg["name"] == "okto-pulse")
+    package = next(pkg for pkg in lock["package"] if pkg["name"] == project["project"]["name"])
 
     direct = {dep["name"] for dep in package.get("dependencies", [])}
     metadata = {
@@ -63,7 +64,7 @@ def test_fastmcp2_authlib_contract_excludes_vulnerable_versions() -> None:
 
     lock = tomllib.loads((COMMUNITY_ROOT / "uv.lock").read_text(encoding="utf-8"))
     authlib_package = next(pkg for pkg in lock["package"] if pkg["name"] == "authlib")
-    pulse_package = next(pkg for pkg in lock["package"] if pkg["name"] == "okto-pulse")
+    pulse_package = next(pkg for pkg in lock["package"] if pkg["name"] == pyproject["project"]["name"])
     direct = {dep["name"] for dep in pulse_package.get("dependencies", [])}
 
     assert Version(authlib_package["version"]) >= Version("1.9.1")

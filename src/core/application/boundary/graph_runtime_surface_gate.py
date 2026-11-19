@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 
 from .report import GateReport
+from .repository_checkout import repository_package_path
 
 
 @dataclass(frozen=True)
@@ -123,11 +124,18 @@ class GraphRuntimeSurfaceGate:
 
     def run(self, data: GraphRuntimeSurfaceGateInput | None = None) -> GateReport:
         data = data or GraphRuntimeSurfaceGateInput()
-        root = self._source_root(data.source_root)
-        files, excluded = self._scan_targets(root)
+        core_root = self._core_root(data.source_root)
+        files, excluded = self._scan_targets(core_root)
         violations: list[dict[str, object]] = []
-        for file_path in files:
-            violations.extend(self._scan_file(file_path))
+        if not files:
+            violations.append({
+                "file": core_root.as_posix(),
+                "line": 0,
+                "term": "<source_unavailable>",
+                "detail": "No production Core files were found.",
+            })
+        for file_path, relative in files:
+            violations.extend(self._scan_file(file_path, relative))
 
         evidence = {
             "forbidden_import_roots": sorted(self._FORBIDDEN_IMPORT_ROOTS),
@@ -138,7 +146,7 @@ class GraphRuntimeSurfaceGate:
             "forbidden_terms": [
                 label for label, _pattern in self._FORBIDDEN_LITERAL_PATTERNS
             ],
-            "scanned_files": [self._rel(path) for path in files],
+            "scanned_files": [relative for _, relative in files],
             "excluded_governance_files": excluded,
             "compatibility_allowlist": [],
             "compatibility_ledger": [],
@@ -169,8 +177,7 @@ class GraphRuntimeSurfaceGate:
             evidence=evidence,
         )
 
-    def _scan_file(self, file_path: Path) -> list[dict[str, object]]:
-        rel = self._rel(file_path)
+    def _scan_file(self, file_path: Path, rel: str) -> list[dict[str, object]]:
         try:
             source = file_path.read_text(encoding="utf-8")
         except OSError as exc:
@@ -255,34 +262,28 @@ class GraphRuntimeSurfaceGate:
             if fragment in normalized:
                 record(node, fragment, "backend_identifier")
 
-    def _source_root(self, source_root: Path | None) -> Path:
-        root = Path(source_root or Path(__file__).resolve().parents[4])
-        if (root / "okto_pulse" / "core").exists():
-            return root
-        if (root / "src" / "okto_pulse" / "core").exists():
-            return root / "src"
-        return root
+    @staticmethod
+    def _core_root(source_root: Path | None) -> Path:
+        if source_root is None:
+            return Path(__file__).resolve().parents[2]
+        root = Path(source_root)
+        return next(
+            (package for package in (root / "core", root / "okto_pulse" / "core") if package.is_dir()),
+            repository_package_path(root, "core"),
+        )
 
-    def _scan_targets(self, source_root: Path) -> tuple[list[Path], list[str]]:
-        core_root = source_root / "okto_pulse" / "core"
-        targets: list[Path] = []
+    def _scan_targets(self, core_root: Path) -> tuple[list[tuple[Path, str]], list[str]]:
+        targets: list[tuple[Path, str]] = []
         excluded: list[str] = []
-        for path in sorted(core_root.rglob("*.py")) if core_root.exists() else []:
-            rel = self._rel(path)
+        for path in sorted(core_root.rglob("*.py")):
+            rel = (Path("okto_pulse/core") / path.relative_to(core_root)).as_posix()
             if rel in self._EXCLUDED_FILES or any(
                 rel.startswith(prefix) for prefix in self._EXCLUDED_PREFIXES
             ):
                 excluded.append(rel)
                 continue
-            targets.append(path)
+            targets.append((path, rel))
         return targets, excluded
-
-    @staticmethod
-    def _rel(path: Path) -> str:
-        parts = path.parts
-        if "okto_pulse" in parts:
-            return Path(*parts[parts.index("okto_pulse"):]).as_posix()
-        return path.as_posix()
 
 
 __all__ = [

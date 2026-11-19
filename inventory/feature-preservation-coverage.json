@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26967,
-    "MODIFY": 3321,
+    "KEEP": 26949,
+    "MODIFY": 3339,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -24625,7 +24625,7 @@
       "evidence": []
     },
     "files:community:tests/test_af41_runtime_dependency_ownership.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_af41_serving_boundary.py": {
@@ -24713,7 +24713,7 @@
       "evidence": []
     },
     "files:community:tests/test_architecture_start_transition.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_attachment_storage_compensation.py": {
@@ -33369,7 +33369,7 @@
       "evidence": []
     },
     "files:core:tests/repository_checkout_testing.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/semantic_spec_testing.py": {
@@ -33605,7 +33605,7 @@
       "evidence": []
     },
     "files:core:tests/test_af16_rebuild_audit_generation.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af16_rebuild_audit_storage_gate.py": {
@@ -33621,11 +33621,11 @@
       "evidence": []
     },
     "files:core:tests/test_af21_public_facades.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af22_actor_query_scope.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af23_allowed_transitions.py": {
@@ -35017,7 +35017,7 @@
       "evidence": []
     },
     "files:core:tests/test_f09_graph_neutral_ports.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_f10_worker_processor_boundary.py": {
@@ -48373,11 +48373,11 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_af41_runtime_dependency_ownership.py#test_af41_community_lock_tracks_mcp_serving_runtime_as_direct_deps": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_af41_runtime_dependency_ownership.py#test_fastmcp2_authlib_contract_excludes_vulnerable_versions": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_af41_runtime_dependency_ownership.py#test_fastmcp_jwt_import_works_with_patched_authlib": {
@@ -48889,7 +48889,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_architecture_start_transition.py#test_removing_only_test_card_invalidates_previously_complete_approved_plan": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_architecture_start_transition.py#test_task_approvals_do_not_replace_spec_integrated_verification": {
@@ -66009,7 +66009,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af16_rebuild_audit_generation.py#test_af16_kg_health_current_generation_does_not_recreate_tempdir": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af16_rebuild_audit_generation.py#test_af16_kg_health_reads_current_generation_from_in_memory_store": {
@@ -66021,7 +66021,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af16_rebuild_audit_generation.py#test_af16_rest_mcp_health_wire_generation_through_artifact_store": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af16_rebuild_audit_storage_gate.py#test_af16_rebuild_audit_storage_gate_blocks_core_tempdir": {
@@ -66113,7 +66113,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af21_public_facades.py#test_ts_72c34282_public_service_facades_import_internals_lazily_only": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af21_public_facades.py#test_ts_a87cad8b_docs_do_not_bless_private_modules_as_public_api": {
@@ -66161,7 +66161,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af22_actor_query_scope.py#test_query_scope_policy_gate_accepts_current_tree": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af22_actor_query_scope.py#test_query_scope_policy_gate_blocks_non_owner_none": {
@@ -66169,7 +66169,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af22_actor_query_scope.py#test_scope_contract_is_transport_and_persistence_free": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af23_allowed_transitions.py#test_card_read_model_and_mutation_admission_share_every_typed_edge": {
@@ -77857,7 +77857,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_f09_graph_neutral_ports.py#test_f09_concrete_core_wrappers_are_physically_removed": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_f09_graph_neutral_ports.py#test_f09_consumer_inventory_is_zero_and_has_no_allowance": {
@@ -77865,11 +77865,11 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_f09_graph_neutral_ports.py#test_f09_core_schema_contract_contains_no_ddl": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_f09_graph_neutral_ports.py#test_f09_public_core_graph_signatures_are_backend_neutral": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_f09_graph_neutral_ports.py#test_f09_transactions_return_materialized_core_results": {

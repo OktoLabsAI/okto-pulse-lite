@@ -3324,7 +3324,8 @@ def get_builtin_presets() -> list[dict[str, Any]]:
             *_RETIRED_TRANSITION_PERMISSION_LEAVES,
             *_RETIRED_STATE_PERMISSION_LEAVES,
         ):
-            _delete_permission_value(definition["flags"], flag_path)
+            if flag_path not in ALL_FLAGS:
+                _delete_permission_value(definition["flags"], flag_path)
     return definitions
 
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from core.application.boundary.repository_checkout import (
+    repository_package_path,
     resolve_repository_checkout,
 )
 
@@ -19,7 +20,13 @@ def community_repo_for(core_repo: str | Path) -> Path:
 
 
 def community_source_for(core_repo: str | Path) -> Path:
-    return community_repo_for(core_repo) / "src" / "okto_pulse" / "community"
+    return repository_package_path(community_repo_for(core_repo), "community")
 
 
-__all__ = ["community_repo_for", "community_source_for"]
+def core_source_for(anchor: str | Path) -> Path:
+    checkout = resolve_repository_checkout("core", anchor_repo=anchor)
+    assert checkout is not None
+    return repository_package_path(checkout.repo_root, "core")
+
+
+__all__ = ["community_repo_for", "community_source_for", "core_source_for"]

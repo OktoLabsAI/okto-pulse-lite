@@ -6,7 +6,7 @@ import inspect
 from pathlib import Path
 from typing import Any
 
-from repository_checkout_testing import community_repo_for
+from repository_checkout_testing import community_repo_for, core_source_for
 
 
 CORE_ROOT = Path(__file__).resolve().parents[1]
@@ -131,12 +131,13 @@ def test_ts_72c34282_public_facade_signatures_do_not_expose_orm_internals() -> N
 
 
 def test_ts_72c34282_public_service_facades_import_internals_lazily_only() -> None:
+    source = core_source_for(CORE_ROOT)
     for rel_path in (
-        "src/core/services/application_kg.py",
-        "src/core/services/application_agents.py",
-        "src/core/mcp/__init__.py",
+        "services/application_kg.py",
+        "services/application_agents.py",
+        "mcp/__init__.py",
     ):
-        tree = ast.parse((CORE_ROOT / rel_path).read_text(encoding="utf-8"))
+        tree = ast.parse((source / rel_path).read_text(encoding="utf-8"))
         for node in tree.body:
             if isinstance(node, ast.ImportFrom):
                 module = node.module or ""

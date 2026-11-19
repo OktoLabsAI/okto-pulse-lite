@@ -18,7 +18,10 @@ from core.kg.rebuild_generation import (
 )
 from sqlalchemy_test_models import Board
 from core.services.kg_health_service import get_kg_health
-from repository_checkout_testing import community_source_for
+from repository_checkout_testing import community_source_for, core_source_for
+
+
+REPO_ANCHOR = Path(__file__).resolve().parents[1]
 
 
 class _UnavailableRebuildAuditStore:
@@ -166,12 +169,7 @@ async def test_af16_kg_health_surfaces_unavailable_generation_store(
 
 def test_af16_kg_health_current_generation_does_not_recreate_tempdir() -> None:
     source = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
-        / "services"
-        / "kg_health_service.py"
+        core_source_for(REPO_ANCHOR) / "services" / "kg_health_service.py"
     ).read_text(encoding="utf-8")
 
     assert 'Path(tempfile.gettempdir()) / "okto_pulse_kg_rebuild"' not in source
@@ -180,9 +178,8 @@ def test_af16_kg_health_current_generation_does_not_recreate_tempdir() -> None:
 
 
 def test_af16_rest_mcp_health_wire_generation_through_artifact_store() -> None:
-    repo_root = Path(__file__).resolve().parents[1]
-    core_root = repo_root / "src" / "okto_pulse" / "core"
-    community_root = community_source_for(repo_root)
+    core_root = core_source_for(REPO_ANCHOR)
+    community_root = community_source_for(REPO_ANCHOR)
 
     # Concrete generation access belongs to the health authority and to the
     # health service. Online REST/MCP transports delegate through

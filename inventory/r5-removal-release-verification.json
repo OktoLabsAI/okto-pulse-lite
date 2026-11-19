@@ -218,10 +218,42 @@
       "semantic_policy_registry_cases_passed": 18,
       "blocking_guideline_api_cases_passed": 3,
       "frontend_gate_cases_passed": 3,
+      "frontend_spec_validation_cases_passed": 104,
       "start_before_configured_validation_blocked": true,
       "low_confidence_audited_without_promotion": true,
       "identical_replay_and_stale_head_verified": true,
-      "started_with_validation_enabled_and_without_approval": true
+      "started_with_validation_enabled_and_without_approval": true,
+      "installed_wheel": {
+        "source_commit": "b8d73243",
+        "wheel_sha256": "fae476023b0cc80bf46e85533c4bc641cd5f68a7c321f59e04110e67575b499e",
+        "payload_sha256": "c91051efe166ee12572fa96ef959130c1d3f2f07a3eafb14ef8b4f9d1abcca15",
+        "source_members": 1466,
+        "installed_members": 1470,
+        "frontend_tree_sha256": "a3e66ec8f35fa00d1ddfda191659301087cfa52138926edcaa72c0193e03b5aa",
+        "locked_install_hash_check_and_pip_check_passed": true,
+        "f16_ownership_rows": 9634,
+        "f16_findings": 0,
+        "f16_documentation_findings": 0,
+        "singleton_gate_scanned_file_count": 893,
+        "tools": 19,
+        "resources": 8,
+        "restart": true,
+        "full_backup_restored": true,
+        "backup_source_files": 1681,
+        "preserved_unmarked_store": true
+      }
+    },
+    "monorepo_boundary_test_reconciliation": {
+      "prior_core_full_run": {"passed_before_cutoff": 260, "failed": 6},
+      "prior_community_full_run": {"passed_before_cutoff": 568, "failed": 4},
+      "generation_facade_and_query_scope_core_cases_passed": 24,
+      "graph_boundary_and_permissions_core_cases_passed": 38,
+      "community_followup_cases_passed": 8,
+      "production_graph_scan_files": 806,
+      "empty_core_graph_scan_is_rejected": true,
+      "built_in_presets_resolved": 6,
+      "preset_cleanup_preserves_active_draft_to_evaluating_flag": true,
+      "full_suite_reruns": "in_progress"
     },
     "source_boundary_audit": {
       "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",

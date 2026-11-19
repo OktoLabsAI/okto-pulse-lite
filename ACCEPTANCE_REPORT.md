@@ -285,7 +285,26 @@ a stale validation head was rejected. The same integration verified that REST
 and MCP blocked an early start. The 24 REST and native MCP lint cases passed
 from Review and Approved. Three REST cases verified that a blocking Guideline
 was frozen at entry into Review and required current passing evidence.
-The native Spec modal exposed the validation form in both statuses.
+The native Spec modal exposed the validation form in both statuses. All
+104 frontend validation tests passed and the rebuild synchronized 80
+packaged files. The installed wheel for `b8d73243` passed byte provenance,
+the F16 audit with 9,634 ownership rows and zero findings, and the
+isolated boot, restart, backup and restore smoke tests. It exposed 19
+MCP tools and eight MCP resources.
+
+The broader runs before the checkout and preset corrections stopped
+with six Core failures after 260 passes and four Community failures after
+568 passes. The Core oracles now inspect the relocated package, and the
+graph boundary scan rejects missing production sources. The Community
+follow-up passed eight cases covering dependency ownership, the concurrent
+architecture edit, scenario access and Spec validation history. The
+architecture test exposed a preset regression. Built-in role documents now
+retain the active Draft-to-evaluation grant when cleaning retired keys.
+The focused Core suites passed 24 checkout, generation and query-scope cases
+and 38 graph boundary and permission cases. The boundary scan inspected 806
+production files and rejected an empty directory. All six built-in presets
+resolved with the corrected registry. The full Core and Community reruns
+are in progress.
 
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private

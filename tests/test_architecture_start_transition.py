@@ -230,7 +230,8 @@ async def test_removing_only_test_card_invalidates_previously_complete_approved_
             await SpecService(db).require_execution_contract_ready(spec)
         before = await classification.snapshot(db)
         blocked = await client.post('/api/v1/specs/spec/move', json={'status': 'in_progress'})
-        assert blocked.status_code == 400 and 'have no linked test cards' in blocked.text, blocked.text
+        assert blocked.status_code == 400, blocked.text
+        assert 'have no linked active cards' in blocked.json()['detail']
         assert await classification.snapshot(db) == before
 
 

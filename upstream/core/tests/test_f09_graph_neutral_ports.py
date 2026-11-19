@@ -15,10 +15,10 @@ from core.kg.interfaces.registry import KGProviderRegistry
 from core.kg.schema_import_classification_gate import (
     run_kg_schema_import_classification_gate,
 )
+from repository_checkout_testing import core_source_for
 
 
-CORE_ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ROOT = CORE_ROOT / "src" / "okto_pulse" / "core"
+SOURCE_ROOT = core_source_for(Path(__file__).resolve().parents[1])
 PUBLIC_GRAPH_CONTRACTS = (
     *sorted((SOURCE_ROOT / "kg" / "interfaces").glob("*.py")),
     SOURCE_ROOT / "ports" / "global_outbox.py",
@@ -60,7 +60,7 @@ def test_f09_public_core_graph_signatures_are_backend_neutral() -> None:
             if words & FORBIDDEN_NAMES or any(
                 fragment in normalized for fragment in FORBIDDEN_FRAGMENTS
             ):
-                violations.append(f"{path.relative_to(CORE_ROOT)}:{line}:{token}")
+                violations.append(f"{path.relative_to(SOURCE_ROOT)}:{line}:{token}")
     assert violations == []
 
 
