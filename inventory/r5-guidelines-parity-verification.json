@@ -1,0 +1,207 @@
+{
+  "authority": [
+    "A1-12",
+    "A18",
+    "A19",
+    "A89"
+  ],
+  "upstream": {
+    "tag": "v0.4.3",
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "shipped_frontend": true
+  },
+  "lite_wheel_sha256": "a1cb90d870c76ad96462d964bb164276648a1ea8c120c10e7f6d91a664811dab",
+  "frontend_tree_sha256": "267d5b9d1f187534755840e566f0422c693cd6f3b299b7cce9b96d2c60409327",
+  "isolation": "Two disposable SQLite homes and the installed runtimes on loopback. No browser route interception.",
+  "paired_fixture_before_and_after_restart": {
+    "original": [
+      {
+        "priority": 0,
+        "scope": "inline",
+        "source": "native",
+        "enforce": "advisory",
+        "binding": 1,
+        "title": "Local recovery precedence",
+        "version": 1,
+        "semver": "1.0.0",
+        "tags": [
+          "parity",
+          "recovery"
+        ],
+        "body": "Use the recovery point specified for this board."
+      },
+      {
+        "priority": 1,
+        "scope": "global",
+        "source": "native",
+        "enforce": "advisory",
+        "binding": 2,
+        "title": "Recovery guidance clarified",
+        "version": 2,
+        "semver": "1.0.1",
+        "tags": [
+          "parity",
+          "recovery"
+        ],
+        "body": "Record the recovery point and the result of the retry."
+      }
+    ],
+    "inherited": [
+      {
+        "priority": 1,
+        "scope": "global",
+        "source": "default_materialization",
+        "enforce": "advisory",
+        "binding": 1,
+        "title": "Recovery guidance",
+        "version": 1,
+        "semver": "1.0.0",
+        "tags": [
+          "parity",
+          "recovery"
+        ],
+        "body": "Record the recovery point before retrying."
+      }
+    ],
+    "oldRevisionBody": "Record the recovery point before retrying.",
+    "retired": "retired"
+  },
+  "default_unlink": {
+    "tagged": {
+      "http_status": 409,
+      "reason": "guideline_unlink_binding_append_conflict",
+      "active_count": 1,
+      "binding_history": [
+        {
+          "binding_revision": 1,
+          "state": "active",
+          "pinned_revision": 1,
+          "origin": "default_materialization",
+          "template_version": 1,
+          "has_unlink_authority": false
+        }
+      ]
+    },
+    "lite": {
+      "http_status": 204,
+      "active_count": 0,
+      "binding_history": [
+        {
+          "binding_revision": 1,
+          "state": "active",
+          "pinned_revision": 1,
+          "origin": "default_materialization",
+          "template_version": 1,
+          "has_unlink_authority": false
+        },
+        {
+          "binding_revision": 2,
+          "state": "unlinked",
+          "pinned_revision": 1,
+          "origin": "default_materialization",
+          "template_version": 1,
+          "has_unlink_authority": true
+        }
+      ],
+      "each_history_row_retains_exact_prior_pin_and_template_proof": true
+    }
+  },
+  "lite_mcp_effective_context": {
+    "matches_rest_before_and_after_restart": true,
+    "unassigned_board_rejected": "NOT_FOUND",
+    "boards": {
+      "board": {
+        "native_content_hashes_verified": true,
+        "page_count_at_limit_one": 2,
+        "ordered_bindings": [
+          {
+            "revision": 1,
+            "scope": "inline",
+            "source": "native",
+            "priority": 0,
+            "title": "Local recovery precedence",
+            "content_sha256": "799dc8172d2b7e1b0da430d9576e61d8457de47cdd567f5d7479656dfe8e115a",
+            "binding_revision": 1,
+            "reason": "active_board_binding"
+          },
+          {
+            "revision": 2,
+            "scope": "global",
+            "source": "native",
+            "priority": 1,
+            "title": "Recovery guidance clarified",
+            "content_sha256": "60785847d6c3c3733b9eef21a94727d5168464fe21be4ba651814b6949b99542",
+            "binding_revision": 2,
+            "reason": "active_board_binding"
+          }
+        ]
+      },
+      "defaultBoard": {
+        "native_content_hashes_verified": true,
+        "page_count_at_limit_one": 1,
+        "ordered_bindings": [
+          {
+            "revision": 1,
+            "scope": "global",
+            "source": "default_materialization",
+            "priority": 1,
+            "title": "Recovery guidance",
+            "content_sha256": "85e92cde37107e761a3e6abc6c84a5ac2013487cabe8f7407a18f79c5a22a8a8",
+            "binding_revision": 1,
+            "reason": "active_board_binding"
+          }
+        ]
+      },
+      "unlinkedBoard": {
+        "native_content_hashes_verified": true,
+        "page_count_at_limit_one": 1,
+        "ordered_bindings": []
+      }
+    }
+  },
+  "openapi": {
+    "operations_on_both": 17,
+    "identical_operation_objects": 15,
+    "approved_import_export_schema_split": [
+      "GET /api/v1/boards/{board_id}/guidelines/export",
+      "POST /api/v1/boards/{board_id}/guidelines/import"
+    ],
+    "unchanged_by_default_unlink_fix": true,
+    "separate_approved_a1_13_request_changes": [
+      "GuidelineRevisionPatchRequest.metrics",
+      "PreviewGuidelineImpactRequest.proposed_metric_threshold_overrides"
+    ]
+  },
+  "tests": {
+    "tagged_backend": 74,
+    "lite_backend": 78,
+    "lite_frontend": 85,
+    "chromium_each_runtime": 2,
+    "browser_spec": "frontend/tests/e2e/installed-guidelines-parity.spec.ts",
+    "unlink_storage_regression": "tests/test_skb_b11_default_guideline_community.py",
+    "unlink_response_regression": "frontend/src/services/__tests__/api.guidelineUnlink.test.ts"
+  },
+  "screenshots": {
+    "tagged": [
+      {
+        "path": "output/playwright/r5-guidelines-parity/baseline/guideline-board.png",
+        "sha256": "ecc3e03f6462a50d04b4acfa264a68ed6d4b861c52e7b77d6214760843d66090"
+      },
+      {
+        "path": "output/playwright/r5-guidelines-parity/baseline/guideline-default.png",
+        "sha256": "a80de4bb8b633d75c43154aac6e9a9c77359ae7b86ee18fb989f15de2143fad1"
+      }
+    ],
+    "lite": [
+      {
+        "path": "output/playwright/r5-guidelines-parity/lite/guideline-board.png",
+        "sha256": "ecc3e03f6462a50d04b4acfa264a68ed6d4b861c52e7b77d6214760843d66090"
+      },
+      {
+        "path": "output/playwright/r5-guidelines-parity/lite/guideline-default.png",
+        "sha256": "bee260baa80910eb2f5e351f14cf097755125145ba73d586c1301a58e517985b"
+      }
+    ]
+  }
+}

@@ -197,7 +197,16 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/analytics/BoardDashboard.tsx"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "src/okto_pulse/community/api/router.py"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "frontend/src/components/specs/SpecCoveragePanel.tsx"): SCOPED_DELIVERY_PROGRESS_DELTA,
-    ("community", "frontend/src/services/api.ts"): SCOPED_DELIVERY_PROGRESS_DELTA,
+    ("community", "frontend/src/services/api.ts"): (
+        "M05/A1-05/A1-12",
+        "Expose recorded progress and report the actual outcome of guideline unlink requests.",
+    ),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_guideline_policy.py"): (
+        "A1-12", "Preserve a default binding's existing template proof when appending an unlink.",
+    ),
+    ("community", "tests/test_skb_b11_default_guideline_community.py"): (
+        "A1-12", "Verify the default pin and its provenance remain in history after unlink.",
+    ),
     ("community", "src/okto_pulse/community/api/auth_deps.py"): CODE_ATTESTATION_DELTA,
     ("community", "src/okto_pulse/community/api/deps.py"): CODE_ATTESTATION_DELTA,
     ("community", "src/okto_pulse/community/api/code_traceability.py"): CODE_ATTESTATION_DELTA,

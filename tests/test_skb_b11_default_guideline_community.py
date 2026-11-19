@@ -597,6 +597,29 @@ async def test_b11_materialization_keeps_exact_pin_and_rolls_back_partial_batch(
                       for column in GuidelineBoardBindingRow.__table__.columns}
 
         async with get_session_factory()() as session:
+            service = GuidelineService(session)
+            assert await service.unlink_guideline_from_board(
+                "board-b11-exact", guideline_id, owner_id=OWNER_ID,
+            )
+            await session.commit()
+
+        async with get_session_factory()() as session:
+            bindings = list(await session.scalars(
+                select(GuidelineBoardBindingRow)
+                .where(GuidelineBoardBindingRow.board_id == "board-b11-exact")
+                .order_by(GuidelineBoardBindingRow.binding_revision)
+            ))
+            assert [binding.state for binding in bindings] == ["active", "unlinked"]
+            assert [binding.binding_revision for binding in bindings] == [1, 2]
+            for binding in bindings:
+                assert binding.revision_id == revision_1.revision_id
+                assert binding.binding_origin == "default_materialization"
+                assert binding.materialized_template_id == template.id
+                assert binding.materialized_template_version == template.version
+                assert binding.materialized_revision_number == revision_1.revision_number
+            assert await GuidelineService(session).get_board_guidelines("board-b11-exact") == []
+
+        async with get_session_factory()() as session:
             session.add(Board(id="board-forged-proof", name="Forged proof",
                               owner_id=OWNER_ID, realm_id="local",
                               default_config_snapshot={"template_id": template.id,

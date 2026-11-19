@@ -84,6 +84,24 @@ schemas matched the pinned OpenAPI. Focused runs passed 28 baseline backend,
 36 Lite backend and 53 frontend tests.
 [Paired Knowledge and Resources verification](inventory/r5-knowledge-resources-verification.json).
 
+A18, A19 and A89 passed. The paired Chromium runs created global and
+inline Guidelines, set a default for new boards and published a revision.
+Explicit adoption advanced one board to version 1.0.1, with its inline
+rule still first. The new board retained the default at version 1.0.0.
+Both runtimes retained exact revision content and the catalog retirement
+record after restart. The pinned release returned HTTP 409 on removal of
+an inherited binding and displayed a success notice. Lite returned HTTP
+204 and appended an unlink revision with the original pin and template
+provenance. The panel now reports a failed request as an error.
+
+An assigned Lite agent read the effective context in binding order with
+one item per page. Each resolved content digest matched REST. An
+unassigned agent could not read the board context. The context and binding
+history matched after restart. Focused suites passed 74 pinned backend,
+78 Lite backend and 85 frontend tests. Two Chromium cases passed on each
+runtime.
+[Paired Guidelines verification](inventory/r5-guidelines-parity-verification.json).
+
 The A1-13 revision checkpoint keeps legacy guideline metric definitions
 available for inspection and omits authoring controls from the editor.
 The closed REST patch accepts title, content and tags. Attempts to write

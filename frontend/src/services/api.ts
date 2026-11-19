@@ -2567,7 +2567,7 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
     },
 
     async unlinkGuidelineFromBoard(boardId: string, guidelineId: string): Promise<void> {
-      await apiClient.fetch(`/boards/${boardId}/guidelines/${guidelineId}`, { method: 'DELETE' });
+      await apiClient.fetchJson<void>(`/boards/${boardId}/guidelines/${guidelineId}`, { method: 'DELETE' });
     },
 
 

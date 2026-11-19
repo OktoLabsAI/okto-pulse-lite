@@ -16,8 +16,8 @@ A14,ausência de escrita ao abrir diagrama.,PASS,inventory/r5-a1-lineage-verific
 A15,board settings sem perda de campos não removidos,PARTIAL,GATE_MATRIX.csv; frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx
 A16,"gates editáveis, persistentes e efetivos",PARTIAL,inventory/r5-gate-policy-verification.json
 A17,duas policies diferentes decidem de forma diferente,PASS,inventory/r5-gate-policy-verification.json
-A18,guidelines CRUD/revisões/escopos,PENDING,
-A19,guidelines entram no contexto,PARTIAL,tests/test_lineage_query_transport.py verifies the board context binding before MCP registration
+A18,guidelines CRUD/revisões/escopos,PASS,inventory/r5-guidelines-parity-verification.json
+A19,guidelines entram no contexto,PASS,inventory/r5-guidelines-parity-verification.json
 A20,design system CRUD e vinculação,PASS,inventory/r5-a1-design-resources-verification.json
 A21,mockup aplica versão correta do design system,PASS,inventory/r5-a1-design-resources-verification.json
 A22,Help e About intactos.,CHECKPOINT,UI_PRESERVATION_REPORT.md
@@ -87,7 +87,7 @@ A85,"Mermaid arquitetural pode ser criado, renderizado e reeditado a partir do f
 A86,Erro de Mermaid não destrói resource anteriormente válido.,PASS,inventory/r5-a1-mermaid-verification.json
 A87,"Lineage/dependencies/`precedes` preservados em sua UI e motor original, independentes de Mermaid.",PASS,inventory/r5-a1-lineage-verification.json
 A88,"Mockup HTML/artefatos suportados mantêm editor, preview seguro e vínculo à entidade.",PASS,inventory/r5-a1-design-resources-verification.json; inventory/r5-a1-mockup-ancestry-verification.json
-A89,"Guidelines mantêm CRUD, versões, escopos, associação e resolução de precedência.",PENDING,
+A89,"Guidelines mantêm CRUD, versões, escopos, associação e resolução de precedência.",PASS,inventory/r5-guidelines-parity-verification.json
 A90,"Definição de **métricas customizáveis associadas a guidelines** deixa de existir na UI e em contratos novos, sem remover métricas nativas ou dados legados sem política.",PASS,inventory/r5-a1-guideline-revision-verification.json; inventory/r5-a1-guideline-import-verification.json; inventory/r5-a1-guideline-overrides-verification.json
 A91,"Design System mantém CRUD, conteúdo estruturado, versões, associação e aplicação nos mockups.",PASS,inventory/r5-a1-design-resources-verification.json
 A92,Diff de UI/REST/MCP/storage e testes demonstram nenhuma remoção colateral fora da matriz.,PENDING,

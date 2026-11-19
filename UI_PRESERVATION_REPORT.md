@@ -179,3 +179,13 @@ state from a successful graph read on desktop and mobile. The earlier
 baseline cold-start graph captures are retained as evidence of its HTTP
 503 condition. [Updated Lite captures](output/playwright/r5-board-graph-candidate).
 [Installed graph evidence](inventory/lite-starter-graph-verification.json).
+
+The paired Guidelines runs exercised the original catalog and board
+panels. The first capture in each pair shows the adopted global revision
+with the inline rule at priority 0. The second shows the default revision
+still pinned on a separate board after restart. Removing an inherited
+binding now clears its row following HTTP 204. The panel uses the native
+error response to report a failed removal.
+[Tagged captures](output/playwright/r5-guidelines-parity/baseline).
+[Lite captures](output/playwright/r5-guidelines-parity/lite).
+[Paired Guidelines verification](inventory/r5-guidelines-parity-verification.json).

@@ -122,6 +122,17 @@ returned by the service. When the service reports blocked dependencies, the
 existing link still opens the Dependencies tab.
 [Installed gate and restart verification](../inventory/r5-gate-policy-verification.json).
 
+## Guideline board association
+
+Removing a default-materialized Guideline from a board appends an unlink
+binding with the existing template ID, template version and pinned Guideline
+revision. The original binding remains in history. The tagged server rejected
+the append because those fields were missing on the new row. The UI now
+reports a successful unlink after HTTP 204 and uses its existing error state
+for unsuccessful responses. The original route, schema and validation guards
+apply.
+[Paired Guideline verification](../inventory/r5-guidelines-parity-verification.json).
+
 ## MCP preparation and progress
 
 Eight versioned guide bodies, their byte budgets and content hashes are in

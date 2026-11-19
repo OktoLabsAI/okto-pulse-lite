@@ -5132,6 +5132,10 @@ class CommunitySqlAlchemyGuidelinePolicy:
             source_revision_digest=current_row.revision_digest,
             impact_unlink_id=unlink_id,
         )
+        # An unlink inherits the previous binding's materialization proof.
+        binding_row.materialized_revision_number = current_row.materialized_revision_number
+        binding_row.materialized_template_id = current_row.materialized_template_id
+        binding_row.materialized_template_version = current_row.materialized_template_version
         semantic_binding_row = _semantic_binding_row(mutation.binding)
         self._session.add_all([binding_row, semantic_binding_row])
         try:
