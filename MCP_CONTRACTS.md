@@ -43,6 +43,27 @@ and conflict checks cover both endpoints. The integration test checks replay,
 conflicting arguments, concurrent writers, graph direction and tombstones in
 SQLite. See [the persistence test](tests/test_skm_spec_dependency_persistence.py).
 
+## Corrective Bugs
+
+To add a `corrects` relation, send the Bug as `source` and its native origin
+Card as `target`. Use the Bug guide's `revision` as `expected_revision`.
+`criterion_ids` and `scenario_ids` identify pending work to take on. For that
+assignment, the Bug needs a criterion of its own and both endpoints need to
+be in the same Spec in progress. The operation checks authority at both Cards
+when assigning work or removing a link.
+
+A delegated implementation criterion has one effective owner. Its authored
+Card link remains in the Spec. An existing corrective link must release its
+claim before another Bug can take it on. A shared scenario contributes a single result
+to the Spec and to each relevant Card's guide. `pulse_next` on the original
+Card includes the active `related_bug`. The source-lineage path includes the
+relation ID.
+
+Removal requires a reason. The write keeps the link history and refuses to
+detach a currently completed delegated implementation criterion. Both
+operations preserve Card status. Retry the same request ID and body to recover
+the committed response.
+
 ## Progress and next actions
 
 `pulse_next` returns the current target lifecycle, native transition
@@ -63,7 +84,7 @@ The Card retains its lifecycle state. A completed Card can receive the first
 result of a scenario whose creation history follows the Card's completion.
 Semantic changes invalidate prior scenario results. Editorial changes and
 unrelated scope additions preserve results for the affected scope. The
-native completion gate integration and corrective ownership are tracked in the
+native completion gate integration is tracked in the
 [acceptance report](ACCEPTANCE_REPORT.md).
 
 ## Spec child authoring

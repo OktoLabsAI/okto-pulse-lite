@@ -4,9 +4,10 @@ from dataclasses import asdict
 import hashlib
 import json
 import re
+from typing import get_args
 from core.ports.analytics_foundation import require_utc_datetime
 from core.ports.lineage_query import (
-    LineageQuery, LineageSnapshot, MAX_LINEAGE_BYTES, MAX_LINEAGE_EDGES, MAX_LINEAGE_NODES,
+    LineageQuery, LineageRelationKind, LineageSnapshot, MAX_LINEAGE_BYTES, MAX_LINEAGE_EDGES, MAX_LINEAGE_NODES,
 )
 
 
@@ -22,8 +23,10 @@ def project_lineage(query: LineageQuery, snapshot: LineageSnapshot) -> dict:
     if (len(nodes) != len(snapshot.nodes) or len(nodes) > MAX_LINEAGE_NODES
             or len(snapshot.relations) > MAX_LINEAGE_EDGES or query.subject_ref not in nodes):
         raise ValueError('lineage_source_invalid')
-    allowed = {'precedes', 'derived_from', 'belongs_to', 'originates_bug', 'feeds_ideation', 'amendment_of', 'affects', 'regression_test'}
-    relations = sorted(set(snapshot.relations), key=lambda edge: (edge.source_ref, edge.target_ref, edge.relation, edge.provenance_ref))
+    allowed = get_args(LineageRelationKind)
+    relations = sorted(set(snapshot.relations), key=lambda edge: (
+        edge.relation != 'corrects', edge.source_ref, edge.target_ref, edge.relation, edge.provenance_ref,
+    ))
     adjacent = {}
     for edge in relations:
         if (edge.source_ref not in nodes or edge.target_ref not in nodes

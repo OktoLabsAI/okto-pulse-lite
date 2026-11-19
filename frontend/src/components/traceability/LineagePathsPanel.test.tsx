@@ -34,6 +34,24 @@ it('separates partial amendment association from whole-Spec supersedence', async
   expect(screen.queryByRole('button', { name: /execute|start|repair/i })).not.toBeInTheDocument();
 });
 
+it('shows a corrective Bug and the declared source of its link', async () => {
+  api.getSourceLineage.mockResolvedValue({
+    ...base, subject_ref: 'card:original',
+    items: [{
+      subject_ref: 'card:fix', entity_type: 'bug', title: 'Correct regression', status: 'not_started', depth: 1,
+      path: [{
+        source_ref: 'card:fix', target_ref: 'card:original', relation: 'corrects', direction: 'incoming',
+        provenance_ref: 'corrective_link:fix',
+      }],
+    }],
+  } satisfies SourceLineageResponse);
+  render(<LineagePathsPanel {...props} subjectRef="card:original" />);
+  expect(await screen.findByText(/Correct regression · bug · not_started/)).toBeInTheDocument();
+  fireEvent.click(screen.getByText('Show lineage path'));
+  expect(screen.getByText(/card:fix.*corrects.*card:original/)).toBeVisible();
+  expect(screen.getByText(/Declared source: corrective_link:fix/)).toBeVisible();
+});
+
 it('expands beyond three hops and offers explicit continuation from the frontier', async () => {
   render(<LineagePathsPanel {...props} />);
   fireEvent.click(await screen.findByRole('button', { name: 'Explore more hops' }));

@@ -2,6 +2,7 @@
 from typing import Literal
 from pydantic import Field
 from core.models.spec_coverage_query import Closed, Freshness
+from core.ports.lineage_query import LineageRelationKind
 
 
 class LineageRequest(Closed):
@@ -16,7 +17,7 @@ class LineageRequest(Closed):
 class LineagePathStep(Closed):
     source_ref: str
     target_ref: str
-    relation: Literal['precedes', 'derived_from', 'belongs_to', 'originates_bug', 'feeds_ideation', 'amendment_of', 'affects', 'regression_test']
+    relation: LineageRelationKind
     provenance_ref: str
     direction: Literal['incoming', 'outgoing']
 

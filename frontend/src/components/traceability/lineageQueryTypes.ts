@@ -3,7 +3,7 @@ export interface LineageQuery {
 }
 export interface LineagePathStep {
   source_ref: string; target_ref: string; provenance_ref: string;
-  relation: 'precedes' | 'derived_from' | 'belongs_to' | 'originates_bug' | 'feeds_ideation' | 'amendment_of' | 'affects' | 'regression_test';
+  relation: 'precedes' | 'derived_from' | 'belongs_to' | 'originates_bug' | 'feeds_ideation' | 'amendment_of' | 'affects' | 'regression_test' | 'corrects';
   direction: 'incoming' | 'outgoing';
 }
 export interface SourceLineageResponse {

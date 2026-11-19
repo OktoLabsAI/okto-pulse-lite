@@ -7,8 +7,10 @@ import json
 from sqlalchemy import or_, select
 from sqlalchemy.orm import aliased
 from pulse_lite.adapters.sqlalchemy_models import (
-    AmendmentHotfixRevision, Card, CardDependency, Ideation, Refinement, Spec, SpecDependency, Story, StoryIdeationLink,
+    AmendmentHotfixRevision, Card, CardDependency, Ideation, LiteCorrectiveLinkRow,
+    Refinement, Spec, SpecDependency, Story, StoryIdeationLink,
 )
+from core.domain.enums import CardStatus
 from core.kg.interfaces.graph_errors import GraphQueryTimeout
 from core.ports.lineage_query import (
     LineageNode, LineageRelation, LineageSnapshot, MAX_LINEAGE_EDGES, MAX_LINEAGE_NODES,
@@ -163,6 +165,10 @@ async def _collect(db, query):
                         source, target = f'{family}:{prerequisite}', f'{family}:{dependent}'
                         pending.update((source, target))
                         edges.add(LineageRelation(source, target, 'precedes', f'dependency:{dependency_id}'))
+            if family == 'card':
+                bugs = {row['id'] for row in rows if _text(row['card_type']) == 'bug'}
+                if bugs:
+                    edges.update(await _correction_relations(db, query.board_id, bugs))
         specs = {ref[5:] for ref in nodes if ref.startswith('spec:')} - amendments_checked
         if specs:
             amendments_checked.update(specs)
@@ -208,6 +214,27 @@ async def _dependency_relations(db, board_id, family, seeds):
     if len(rows) > MAX_LINEAGE_EDGES:
         raise ValueError('lineage_source_edge_bound')
     return rows
+
+
+async def _correction_relations(db, board_id, bug_ids):
+    bug = aliased(Card, name='lineage_corrective_bug')
+    origin = aliased(Card, name='lineage_correction_origin')
+    link = LiteCorrectiveLinkRow
+    rows = (await db.execute(
+        select(link.id, link.bug_id, link.origin_id).join(bug, bug.id == link.bug_id)
+        .join(origin, origin.id == link.origin_id)
+        .where(
+            link.board_id == board_id, link.bug_id.in_(bug_ids), link.removed_at.is_(None),
+            bug.origin_task_id == origin.id, bug.board_id == board_id, origin.board_id == board_id,
+            bug.spec_id == link.spec_id, origin.spec_id == link.spec_id,
+            bug.archived.is_(False), origin.archived.is_(False),
+            bug.status != CardStatus.CANCELLED, origin.status != CardStatus.CANCELLED,
+        ).limit(MAX_LINEAGE_EDGES + 1)
+    )).all()
+    if len(rows) > MAX_LINEAGE_EDGES:
+        raise ValueError('lineage_source_edge_bound')
+    return {LineageRelation(f'card:{bug_id}', f'card:{origin_id}', 'corrects', f'corrective_link:{identity}')
+            for identity, bug_id, origin_id in rows}
 
 
 async def read_lineage_snapshot(db, query, *, timeout_ms):

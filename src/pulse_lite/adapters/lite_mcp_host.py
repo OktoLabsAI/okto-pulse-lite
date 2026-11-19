@@ -223,7 +223,7 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
         ("pulse_list", "List work within a board in bounded pages.", _list, True, False),
         ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),
         ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),
-        ("pulse_relation_save", "Add or remove a precedence relation between Specs.", save_relation, False, False),
+        ("pulse_relation_save", "Add or remove Spec precedence and corrective Bug links.", save_relation, False, True),
         ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),
         ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),
         ("pulse_requirement_save", "Create or edit a typed requirement in a Draft Spec.", save_requirement, False, True),

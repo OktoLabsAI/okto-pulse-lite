@@ -31,6 +31,22 @@
                 "add",
                 "remove"
               ]
+            },
+            "criterion_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            },
+            "scenario_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
             }
           },
           "additionalProperties": false,

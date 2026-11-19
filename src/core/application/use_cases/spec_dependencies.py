@@ -173,6 +173,7 @@ class AddSpecDependencyUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> AddSpecDependencyResult:
         source = await _require_actor_board_spec(
             uow, command.spec_id, actor, write=True
@@ -201,7 +202,8 @@ class AddSpecDependencyUseCase:
             expected_spec_status=source.status,
             authorized_target_snapshot=target,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return AddSpecDependencyResult(receipt)
 
 
@@ -230,6 +232,7 @@ class RemoveSpecDependencyUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> RemoveSpecDependencyResult:
         source = await _require_actor_board_spec(
             uow, command.spec_id, actor, write=True
@@ -259,7 +262,8 @@ class RemoveSpecDependencyUseCase:
             expected_spec_status=source.status,
             **pair,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return RemoveSpecDependencyResult(receipt)
 
 

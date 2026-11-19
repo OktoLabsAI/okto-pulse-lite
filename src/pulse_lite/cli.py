@@ -1303,7 +1303,9 @@ def main():
 
     sub_storage = subparsers.add_parser('storage', help='Explicit storage operations; startup never converts data')
     storage_commands = sub_storage.add_subparsers(dest='storage_command', required=True)
-    storage_upgrade = storage_commands.add_parser('upgrade-copy', help='Create a verified copy: format 405 to 406, 406 to 407, 407 to 408, or 408 to 409')
+    storage_upgrade = storage_commands.add_parser(
+        'upgrade-copy', help='Create a verified copy of format 405, 406, 407, 408 or 409 in the next format',
+    )
     storage_upgrade.add_argument('--source-db', type=Path, required=True)
     storage_upgrade.add_argument('--output-db', type=Path, required=True, help='New file; existing files are never replaced')
     storage_upgrade.add_argument('--evidence-root', type=Path,
@@ -1638,9 +1640,9 @@ def cmd_storage_upgrade(args):
         from pulse_lite.adapters.current_relational_schema import _read_without_side_effects
         with _read_without_side_effects(args.source_db.expanduser().resolve()) as source:
             version = source.execute('PRAGMA main.user_version').fetchone()[0]
-        if version == 408:
+        if version in {408, 409}:
             from pulse_lite.adapters.lite_progress_storage_upgrade import upgrade_lite_progress_copy
-            result = upgrade_lite_progress_copy(args.source_db, args.output_db)
+            result = upgrade_lite_progress_copy(args.source_db, args.output_db, source_version=version)
         elif version == 407:
             from pulse_lite.adapters.amendment_storage_upgrade import upgrade_amendment_copy
             result = upgrade_amendment_copy(args.source_db, args.output_db)

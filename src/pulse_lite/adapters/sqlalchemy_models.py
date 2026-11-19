@@ -10884,6 +10884,63 @@ class LiteProgressResultRow(Base):
     reported_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
 
 
+class LiteCorrectiveLinkRow(Base):
+    """Explicit corrective work over a Bug's native origin, with removal history."""
+
+    __tablename__ = "lite_corrective_links"
+    __table_args__ = (
+        CheckConstraint("bug_id != origin_id", name="ck_lite_corrective_distinct_cards"),
+        CheckConstraint(
+            "(removed_at IS NULL AND removal_reason IS NULL AND removed_by IS NULL) OR "
+            "(removed_at IS NOT NULL AND removal_reason IS NOT NULL "
+            "AND length(trim(removal_reason)) > 0 AND removed_by IS NOT NULL)",
+            name="ck_lite_corrective_removal",
+        ),
+        Index("ux_lite_corrective_bug_active", "bug_id", unique=True, sqlite_where=text("removed_at IS NULL")),
+        Index("ix_lite_corrective_origin", "board_id", "origin_id"),
+        Index("ix_lite_corrective_spec", "board_id", "spec_id"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    board_id: Mapped[str] = mapped_column(ForeignKey("boards.id", ondelete="CASCADE"), nullable=False)
+    spec_id: Mapped[str] = mapped_column(ForeignKey("specs.id", ondelete="CASCADE"), nullable=False)
+    bug_id: Mapped[str] = mapped_column(ForeignKey("cards.id", ondelete="CASCADE"), nullable=False)
+    origin_id: Mapped[str] = mapped_column(ForeignKey("cards.id", ondelete="CASCADE"), nullable=False)
+    criterion_ids: Mapped[list] = mapped_column(JSON, nullable=False)
+    scenario_ids: Mapped[list] = mapped_column(JSON, nullable=False)
+    created_by: Mapped[str] = mapped_column(String(255), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+    removed_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    removed_by: Mapped[str | None] = mapped_column(String(255))
+    removal_reason: Mapped[str | None] = mapped_column(Text)
+
+
+event.listen(
+    LiteCorrectiveLinkRow.__table__, "after_create",
+    DDL("""CREATE TRIGGER trg_lite_corrective_scope_insert
+BEFORE INSERT ON lite_corrective_links
+WHEN NOT EXISTS (
+    SELECT 1 FROM cards bug
+    JOIN cards origin ON origin.id = NEW.origin_id
+    JOIN specs spec ON spec.id = NEW.spec_id
+    WHERE bug.id = NEW.bug_id AND bug.card_type = 'bug' AND bug.origin_task_id = origin.id
+      AND bug.board_id = NEW.board_id AND origin.board_id = NEW.board_id AND spec.board_id = NEW.board_id
+      AND bug.spec_id = NEW.spec_id AND origin.spec_id = NEW.spec_id
+)
+BEGIN SELECT RAISE(ABORT, 'lite_corrective_scope_invalid'); END""").execute_if(dialect="sqlite"),
+)
+event.listen(
+    LiteCorrectiveLinkRow.__table__, "after_create",
+    DDL("""CREATE TRIGGER trg_lite_corrective_history_update
+BEFORE UPDATE ON lite_corrective_links
+WHEN OLD.removed_at IS NOT NULL OR NEW.removed_at IS NULL
+  OR OLD.id IS NOT NEW.id OR OLD.board_id IS NOT NEW.board_id OR OLD.spec_id IS NOT NEW.spec_id
+  OR OLD.bug_id IS NOT NEW.bug_id OR OLD.origin_id IS NOT NEW.origin_id
+  OR OLD.criterion_ids IS NOT NEW.criterion_ids OR OLD.scenario_ids IS NOT NEW.scenario_ids
+  OR OLD.created_by IS NOT NEW.created_by OR OLD.created_at IS NOT NEW.created_at
+BEGIN SELECT RAISE(ABORT, 'lite_corrective_history_immutable'); END""").execute_if(dialect="sqlite"),
+)
+
+
 _LITE_PROGRESS_SCOPE_GUARD = """
 WHEN NOT EXISTS (SELECT 1 FROM specs WHERE id=NEW.spec_id AND board_id=NEW.board_id)
   OR (NEW.card_id IS NOT NULL AND NOT EXISTS (

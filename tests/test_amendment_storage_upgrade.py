@@ -10,7 +10,7 @@ from pulse_lite.adapters.current_relational_schema import (
     APPLICATION_ID, StorageFormatError, current_schema_contract, inspect_current_schema,
 )
 from pulse_lite.adapters.historical_relational_schema import (
-    FORMAT408_SHA256, historical_schema_contract, inspect_historical_schema,
+    FORMAT408_SHA256, FORMAT409_SHA256, historical_schema_contract, inspect_historical_schema,
 )
 from pulse_lite.adapters.sqlite_verification_currentness import install_verification_currentness_functions
 from pulse_lite.adapters.storage_upgrade_v043 import StorageUpgradeError, _table_fingerprint
@@ -115,7 +115,7 @@ def test_lite_progress_copy_preserves_every_existing_object_and_row(source, tmp_
     assert report["source_schema_sha256"] == FORMAT408_SHA256
     assert not report["installation_switched"]
     with closing(sqlite3.connect(output)) as db, closing(sqlite3.connect(original)) as old:
-        assert not inspect_current_schema(db.cursor(), current_schema_contract())
+        assert not inspect_historical_schema(db.cursor(), version=409)
         assert set(report["preserved_tables"]) == {
             row[1] for row in historical_schema_contract(408).objects if row[0] == "table"
         }
@@ -125,6 +125,26 @@ def test_lite_progress_copy_preserves_every_existing_object_and_row(source, tmp_
         assert db.execute("SELECT count(*) FROM lite_progress_results").fetchone() == (0,)
     with pytest.raises(StorageUpgradeError, match="unused_output_file_required"):
         upgrade_lite_progress_copy(original, output)
+
+    # A live Lite-format source may already contain durable progress and receipts.
+    with closing(sqlite3.connect(output)) as source409:
+        source409.execute(
+            "INSERT INTO lite_mutation_receipts VALUES ('b','agent','author','pulse_report_progress',"
+            "'report',?, '{}', CURRENT_TIMESTAMP)", ("a" * 64,),
+        )
+        source409.commit()
+    before = output.read_bytes()
+    destination = tmp_path / "corrections410.db"
+    report = upgrade_lite_progress_copy(output, destination, source_version=409)
+    assert output.read_bytes() == before
+    assert report["target_schema_version"] == 410
+    assert report["source_schema_sha256"] == FORMAT409_SHA256
+    with closing(sqlite3.connect(destination)) as db, closing(sqlite3.connect(output)) as old:
+        assert not inspect_current_schema(db.cursor(), current_schema_contract())
+        assert db.execute("SELECT count(*) FROM lite_corrective_links").fetchone() == (0,)
+        assert db.execute("SELECT count(*) FROM lite_mutation_receipts").fetchone() == (1,)
+        for table in report["preserved_tables"]:
+            assert _table_fingerprint(db, table) == _table_fingerprint(old, table)
 
 
 def test_populated_signed_history_receipts_and_waiver_are_preserved(legacy_source, tmp_path):

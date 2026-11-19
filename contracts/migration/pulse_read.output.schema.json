@@ -5273,17 +5273,17 @@
       "title": "LineageItem"
     },
     "LineagePathStep": {
+      "additionalProperties": false,
       "properties": {
         "source_ref": {
-          "type": "string",
-          "title": "Source Ref"
+          "title": "Source Ref",
+          "type": "string"
         },
         "target_ref": {
-          "type": "string",
-          "title": "Target Ref"
+          "title": "Target Ref",
+          "type": "string"
         },
         "relation": {
-          "type": "string",
           "enum": [
             "precedes",
             "derived_from",
@@ -5292,25 +5292,25 @@
             "feeds_ideation",
             "amendment_of",
             "affects",
-            "regression_test"
+            "regression_test",
+            "corrects"
           ],
-          "title": "Relation"
+          "title": "Relation",
+          "type": "string"
         },
         "provenance_ref": {
-          "type": "string",
-          "title": "Provenance Ref"
+          "title": "Provenance Ref",
+          "type": "string"
         },
         "direction": {
-          "type": "string",
           "enum": [
             "incoming",
             "outgoing"
           ],
-          "title": "Direction"
+          "title": "Direction",
+          "type": "string"
         }
       },
-      "additionalProperties": false,
-      "type": "object",
       "required": [
         "source_ref",
         "target_ref",
@@ -5318,7 +5318,8 @@
         "provenance_ref",
         "direction"
       ],
-      "title": "LineagePathStep"
+      "title": "LineagePathStep",
+      "type": "object"
     },
     "LineageResponse": {
       "properties": {

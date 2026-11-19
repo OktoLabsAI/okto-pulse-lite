@@ -53,7 +53,7 @@ A51,mesma Spec aceita novo escopo em andamento,PENDING,
 A52,recalcula percentuais sem apagar progressos,PARTIAL,tests/test_lite_scope_progress.py
 A53,cenário compartilhado contado uma vez,PARTIAL,tests/test_lite_scope_progress.py
 A54,resultados stale não aprovam,PARTIAL,tests/test_lite_scope_progress.py
-A55,Bug corrects não reabre automaticamente original,PENDING,
+A55,Bug corrects não reabre automaticamente original,CHECKPOINT,tests/test_lite_mcp_corrections.py
 A56,report + next atômico,PENDING,
 A57,Card sem critérios aparece como pendência,PARTIAL,tests/test_lite_scope_progress.py
 A58,Spec com critérios órfãos não obtém conclusão falsa.,PARTIAL,tests/test_lite_scope_progress.py

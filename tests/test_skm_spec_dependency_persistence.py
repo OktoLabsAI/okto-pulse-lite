@@ -522,8 +522,10 @@ async def test_lite_spec_precedence_uses_the_native_graph_revision_and_receipts(
             assert denied.isError and denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
             actor.permissions = permissions
 
-            unsupported = await save({**add, "relation_type": "corrects"})
+            unsupported = await save({**add, "relation_type": "unsupported"})
             assert unsupported.isError and unsupported.structuredContent["error"]["code"] == "UNSUPPORTED_ACTION"
+            invalid_correction = await save({**add, "relation_type": "corrects"})
+            assert invalid_correction.structuredContent["error"]["code"] == "VALIDATION_ERROR"
 
             missing_target = await save({**add, "source": {"type": "spec", "id": "hidden-spec"}})
             assert missing_target.isError and missing_target.structuredContent["error"]["code"] == "NOT_FOUND"

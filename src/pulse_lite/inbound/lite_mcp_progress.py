@@ -8,7 +8,7 @@ from typing import Any
 from core.application.lite_scope_progress import AuthoredProgressScope
 from core.application.use_cases.allowed_transitions import ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase
 from core.application.use_cases.authorization import PermissionRequirement, require_all
-from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.mutation_permissions import entity_state
 from core.domain.delivery_inventory import delivery_digest
@@ -189,6 +189,17 @@ async def _guide(
     }
     if target.spec is not None:
         payload["spec_revision"] = target.spec.version
+        if card_id is not None and card_id in scope.card_ids:
+            for bug_id, status in await uow.lite_progress.related_bugs(
+                board_id=board_id, spec_id=target.spec.id, origin_id=card_id,
+            ):
+                try:
+                    await require_all(actor, PermissionRequirement("card.entity.read", entity="card", state=status.value),
+                                      uow=uow, board_id=board_id)
+                except PermissionDeniedError:
+                    continue
+                payload["related_bug"] = {"type": "bug", "id": bug_id}
+                break
     identity = delivery_digest({"board": board_id, "guide": payload, "pending": pending})
     offset = 0
     if cursor is not None:

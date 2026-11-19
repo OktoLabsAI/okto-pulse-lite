@@ -10,6 +10,7 @@ from core.application.use_cases.spec_dependencies import (
     RemoveSpecDependencyUseCase,
 )
 from core.repositories import PulseUnitOfWork
+from pulse_lite.inbound.lite_mcp_corrections import save_correction
 
 
 class UnsupportedRelation(ValueError):
@@ -20,6 +21,8 @@ async def save_relation(arguments: dict, actor: ActorContext, uow: PulseUnitOfWo
     source = arguments["source"]
     target = arguments["target"]
     operation = arguments["operation"]
+    if arguments["relation_type"] == "corrects":
+        return await save_correction(arguments, actor, uow)
     if arguments["relation_type"] != "precedes" or source["type"] != "spec" or target["type"] != "spec":
         raise UnsupportedRelation("relation_binding_unavailable")
 
@@ -36,10 +39,12 @@ async def save_relation(arguments: dict, actor: ActorContext, uow: PulseUnitOfWo
     }
     await uow.begin_write()
     if operation == "add":
-        result = await AddSpecDependencyUseCase().execute(AddSpecDependencyCommand(**scope), actor=actor, uow=uow)
+        result = await AddSpecDependencyUseCase().execute(
+            AddSpecDependencyCommand(**scope), actor=actor, uow=uow, commit_changes=False,
+        )
     else:
         command = RemoveSpecDependencyCommand(**scope, dependency_id=None, reason=arguments["reason"])
-        result = await RemoveSpecDependencyUseCase().execute(command, actor=actor, uow=uow)
+        result = await RemoveSpecDependencyUseCase().execute(command, actor=actor, uow=uow, commit_changes=False)
     return {
         "relation": {
             "id": result.receipt.dependency.id,

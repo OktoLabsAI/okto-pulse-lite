@@ -46,6 +46,28 @@
       "minLength": 1,
       "maxLength": 2000,
       "pattern": "\\S"
+    },
+    "criterion_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "scenario_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true
     }
   },
   "additionalProperties": false,
@@ -108,6 +130,96 @@
               "reason"
             ]
           }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "relation_type": {
+            "const": "corrects"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "properties": {
+              "type": {
+                "const": "bug"
+              }
+            }
+          },
+          "target": {
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "card",
+                  "task",
+                  "test",
+                  "bug"
+                ]
+              }
+            }
+          },
+          "expected_revision": {
+            "minimum": 1
+          }
+        },
+        "not": {
+          "required": [
+            "expected_edition"
+          ]
+        },
+        "if": {
+          "properties": {
+            "operation": {
+              "const": "remove"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "reason"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "criterion_ids"
+                ]
+              },
+              {
+                "required": [
+                  "scenario_ids"
+                ]
+              }
+            ]
+          }
+        },
+        "else": {
+          "not": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "criterion_ids"
+              ]
+            },
+            {
+              "required": [
+                "scenario_ids"
+              ]
+            }
+          ]
         }
       }
     }

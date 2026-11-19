@@ -189,6 +189,8 @@ def input_for(models: dict, tools: dict) -> dict:
         "request_id": IDENTIFIER | {"pattern": r"\S"},
         "expected_edition": {"type": "integer", "minimum": 1},
         "reason": TEXT | {"maxLength": SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH, "pattern": r"\S"},
+        "criterion_ids": array(IDENTIFIER, minItems=1, maxItems=100, uniqueItems=True),
+        "scenario_ids": array(IDENTIFIER, minItems=1, maxItems=100, uniqueItems=True),
     }, "board_id", "source", "target", "relation_type", "operation", "request_id", "expected_revision", allOf=[
         {
             "if": {"properties": {
@@ -203,6 +205,24 @@ def input_for(models: dict, tools: dict) -> dict:
                 "then": {"required": ["reason"]},
                 "else": {"not": {"required": ["reason"]}},
             },
+        },
+        {
+            "if": {"properties": {"relation_type": constant("corrects")}},
+            "then": {
+                "properties": {
+                    "source": {"properties": {"type": constant("bug")}},
+                    "target": {"properties": {"type": choices("card", "task", "test", "bug")}},
+                    "expected_revision": {"minimum": 1},
+                },
+                "not": {"required": ["expected_edition"]},
+                "if": {"properties": {"operation": constant("remove")}},
+                "then": {
+                    "required": ["reason"],
+                    "not": {"anyOf": [{"required": ["criterion_ids"]}, {"required": ["scenario_ids"]}]},
+                },
+                "else": {"not": {"required": ["reason"]}},
+            },
+            "else": {"not": {"anyOf": [{"required": ["criterion_ids"]}, {"required": ["scenario_ids"]}]}},
         },
     ])
     resource_variants = []
@@ -589,6 +609,7 @@ def output_for() -> dict:
                 "id": IDENTIFIER,
                 "source": ref("LiteEntityReference"), "target": ref("LiteEntityReference"),
                 "type": IDENTIFIER, "operation": choices("add", "remove"),
+                "criterion_ids": array(IDENTIFIER), "scenario_ids": array(IDENTIFIER),
             }, "source", "target", "type", "operation"),
             "revision": REVISION, "graph_impacts": array(ref("LiteEntityReference")),
         },
@@ -712,6 +733,7 @@ def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
     from core.models.knowledge_propagation import KnowledgeRelevanceLinkRequest
+    from core.models.lineage_query import LineagePathStep
     from core.models.schemas import IdeationSummary
     from pulse_lite.inbound.lite_mcp_context import LiteBoardContext
     from pulse_lite.inbound.lite_mcp_list import LiteWorkListItem
@@ -725,6 +747,7 @@ def main() -> None:
         for name, definition in projected.pop("$defs", {}).items():
             models.setdefault(name, definition)
         models.setdefault(model.__name__, projected)
+    models["LineagePathStep"] = LineagePathStep.model_json_schema(mode="serialization")
     resource_schema = read_json(CONTRACTS / "operational-resource.schema.json")
     models["LiteOperationalResource"] = {
         key: value for key, value in resource_schema.items() if key not in {"$schema", "$id"}

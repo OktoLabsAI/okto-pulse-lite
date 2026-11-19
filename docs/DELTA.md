@@ -111,7 +111,7 @@ native Core dependency service. It preserves the prerequisite-to-dependent
 graph direction, checks the dependent Spec revision and edition and uses the
 same SQLite ledger, audit trail and graph read model as the preserved REST
 surface. Endpoint-based removal resolves the active edge inside the native
-transaction. Card relations and `corrects` still require bindings.
+transaction. Other Card relations still require bindings.
 
 The Lite host exposes the independent scope metrics through `pulse_next`
 and implements `pulse_report_progress` on the verified format 409 store.
@@ -148,3 +148,15 @@ edits to the same writer. Creation with a predecessor uses the native
 decision supersession use case and requires the separate supersession
 permission. Both tools commit the Spec revision, its history and the receipt
 together after response validation.
+
+`pulse_relation_save` records `corrects` for a Bug and its existing same-Spec
+origin. The progress projection preserves the authored origin and criterion
+links. It assigns delegated criteria to one effective owner and shares
+scenario results across the affected Cards under one Spec result. The write
+advances both active endpoint revisions, keeps removal history and never
+changes lifecycle state. The existing source-lineage panel shows the
+corrective edge and the ID of the record that declared it.
+
+Storage format 410 adds the corrective link table. The explicit 409 → 410
+copy preserves every source row, including Lite progress and mutation
+receipts. The source database remains available with its original format.

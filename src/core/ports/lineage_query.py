@@ -8,7 +8,10 @@ from core.ports.spec_coverage_query import SpecCoverageQuery
 MAX_LINEAGE_NODES = 2000
 MAX_LINEAGE_EDGES = 10000
 MAX_LINEAGE_BYTES = 512 * 1024
-LineageRelationKind = Literal['precedes', 'derived_from', 'belongs_to', 'originates_bug', 'feeds_ideation', 'amendment_of', 'affects', 'regression_test']
+LineageRelationKind = Literal[
+    'precedes', 'derived_from', 'belongs_to', 'originates_bug', 'feeds_ideation',
+    'amendment_of', 'affects', 'regression_test', 'corrects',
+]
 
 
 @dataclass(frozen=True, slots=True)

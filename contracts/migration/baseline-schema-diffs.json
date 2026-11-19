@@ -471,12 +471,14 @@
       "depends_on_id"
     ],
     "new_envelope_names": [
+      "criterion_ids",
       "expected_edition",
       "expected_revision",
       "operation",
       "reason",
       "relation_type",
       "request_id",
+      "scenario_ids",
       "source",
       "target"
     ],
@@ -1312,12 +1314,14 @@
       "spec_id"
     ],
     "new_envelope_names": [
+      "criterion_ids",
       "expected_edition",
       "expected_revision",
       "operation",
       "reason",
       "relation_type",
       "request_id",
+      "scenario_ids",
       "source",
       "target"
     ],
@@ -10877,12 +10881,14 @@
       "story_id"
     ],
     "new_envelope_names": [
+      "criterion_ids",
       "expected_edition",
       "expected_revision",
       "operation",
       "reason",
       "relation_type",
       "request_id",
+      "scenario_ids",
       "source",
       "target"
     ],
@@ -10931,12 +10937,14 @@
       "target_type"
     ],
     "new_envelope_names": [
+      "criterion_ids",
       "expected_edition",
       "expected_revision",
       "operation",
       "reason",
       "relation_type",
       "request_id",
+      "scenario_ids",
       "source",
       "target"
     ],
@@ -17211,12 +17219,14 @@
       "depends_on_id"
     ],
     "new_envelope_names": [
+      "criterion_ids",
       "expected_edition",
       "expected_revision",
       "operation",
       "reason",
       "relation_type",
       "request_id",
+      "scenario_ids",
       "source",
       "target"
     ],
@@ -17277,11 +17287,13 @@
       "spec_id"
     ],
     "new_envelope_names": [
+      "criterion_ids",
       "expected_edition",
       "expected_revision",
       "operation",
       "relation_type",
       "request_id",
+      "scenario_ids",
       "source",
       "target"
     ],

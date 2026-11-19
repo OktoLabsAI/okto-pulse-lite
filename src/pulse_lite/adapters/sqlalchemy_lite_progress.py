@@ -1,6 +1,8 @@
-"""Transaction-bound Lite progress records and technical mutation receipts."""
+"""Transaction-bound Lite progress, corrective work and mutation receipts."""
 
+from dataclasses import replace
 from datetime import datetime, timezone
+from uuid import uuid4
 
 from sqlalchemy import func, select, update
 from sqlalchemy.dialects.sqlite import insert
@@ -11,7 +13,9 @@ from core.application.use_cases.base import ActorContext
 from core.domain.enums import CardStatus
 from core.domain.scope_progress import ScopeProgress
 from core.events.types import CardMoved, StructuredSpecEntityCreated
-from pulse_lite.adapters.sqlalchemy_models import Card, DomainEventRow, LiteMutationReceiptRow, LiteProgressResultRow, Spec
+from pulse_lite.adapters.sqlalchemy_models import (
+    Card, DomainEventRow, LiteCorrectiveLinkRow, LiteMutationReceiptRow, LiteProgressResultRow, Spec,
+)
 
 
 class LiteMutationConflict(ValueError):
@@ -52,7 +56,9 @@ class CommunityLiteProgressStore:
         )
         return {(row.kind, row.item_id): row for row in rows}
 
-    async def authored_scope(self, *, board_id: str, spec_id: str) -> AuthoredProgressScope | None:
+    async def authored_scope(
+        self, *, board_id: str, spec_id: str, include_corrections: bool = True,
+    ) -> AuthoredProgressScope | None:
         spec = (
             await self.session.execute(
                 select(Spec.acceptance_criteria, Spec.test_scenarios).where(
@@ -65,13 +71,68 @@ class CommunityLiteProgressStore:
         cards = await self.session.execute(
             select(Card.id, Card.test_scenario_ids).where(*self._active_cards(board_id, spec_id))
         )
-        return resolve_authored_progress_scope(
+        scope = resolve_authored_progress_scope(
             board_id=board_id,
             spec_id=spec_id,
             criteria=spec.acceptance_criteria or [],
             scenarios=spec.test_scenarios or [],
             card_scenarios={identity: links or [] for identity, links in cards},
         )
+        if not include_corrections:
+            return scope
+        corrections = await self.corrective_links(board_id=board_id, spec_id=spec_id)
+        criteria, scenarios = dict(scope.criteria), dict(scope.scenarios)
+        for link in corrections:
+            if not {link.bug_id, link.origin_id} <= scope.card_ids:
+                continue
+            for identity in link.criterion_ids:
+                item = scope.criteria.get(identity)
+                if item and item.card_ids == {link.origin_id}:
+                    criteria[identity] = replace(item, card_ids=frozenset({link.bug_id}))
+            for identity in link.scenario_ids:
+                authored, effective = scope.scenarios.get(identity), scenarios.get(identity)
+                if authored and link.origin_id in authored.card_ids:
+                    scenarios[identity] = replace(effective, card_ids=effective.card_ids | {link.bug_id})
+        return replace(scope, criteria=criteria, scenarios=scenarios)
+
+    async def corrective_links(self, *, board_id: str, spec_id: str) -> list[LiteCorrectiveLinkRow]:
+        return list(await self.session.scalars(
+            select(LiteCorrectiveLinkRow).where(
+                LiteCorrectiveLinkRow.board_id == board_id,
+                LiteCorrectiveLinkRow.spec_id == spec_id,
+                LiteCorrectiveLinkRow.removed_at.is_(None),
+            ).order_by(LiteCorrectiveLinkRow.created_at, LiteCorrectiveLinkRow.id)
+        ))
+
+    def add_corrective_link(
+        self, *, actor: ActorContext, board_id: str, spec_id: str, bug_id: str, origin_id: str,
+        criterion_ids: list[str], scenario_ids: list[str],
+    ) -> LiteCorrectiveLinkRow:
+        link = LiteCorrectiveLinkRow(
+            id=str(uuid4()), board_id=board_id, spec_id=spec_id, bug_id=bug_id, origin_id=origin_id,
+            criterion_ids=criterion_ids, scenario_ids=scenario_ids,
+            created_by=actor.actor_id, created_at=datetime.now(timezone.utc),
+        )
+        self.session.add(link)
+        return link
+
+    @staticmethod
+    def remove_corrective_link(link: LiteCorrectiveLinkRow, *, actor: ActorContext, reason: str) -> None:
+        link.removed_at = datetime.now(timezone.utc)
+        link.removed_by = actor.actor_id
+        link.removal_reason = reason
+
+    async def related_bugs(self, *, board_id: str, spec_id: str, origin_id: str) -> list[tuple[str, CardStatus]]:
+        return list((await self.session.execute(
+            select(Card.id, Card.status).join(LiteCorrectiveLinkRow, LiteCorrectiveLinkRow.bug_id == Card.id).where(
+                *self._active_cards(board_id, spec_id),
+                LiteCorrectiveLinkRow.board_id == board_id,
+                LiteCorrectiveLinkRow.spec_id == spec_id,
+                LiteCorrectiveLinkRow.origin_id == origin_id,
+                LiteCorrectiveLinkRow.removed_at.is_(None),
+                Card.origin_task_id == origin_id,
+            ).order_by(LiteCorrectiveLinkRow.created_at.desc(), LiteCorrectiveLinkRow.id)
+        )).tuples())
 
     async def active_card_states(self, *, board_id: str, spec_id: str) -> tuple[CardStatus, ...]:
         return tuple(await self.session.scalars(

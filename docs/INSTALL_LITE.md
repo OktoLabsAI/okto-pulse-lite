@@ -45,7 +45,8 @@ stores with those references requires an explicit path migration.
 
 The SQLite conversion command accepts only supported source schemas and
 creates a new database file for each step. For a schema at version 405, run
-405 → 406, then 406 → 407, then 407 → 408. Pass the output of each step as
+405 → 406, 406 → 407, 407 → 408, 408 → 409 and 409 → 410. Pass the output of
+each step as
 the source of the next step. Keep each output path distinct.
 
 ```sh
