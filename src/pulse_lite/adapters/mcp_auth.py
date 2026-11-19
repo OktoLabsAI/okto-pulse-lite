@@ -9,6 +9,9 @@ authentication behaviour by delegating to the canonical
 ``None`` for absent/invalid/inactive) and returning the port's canonical
 ``AgentAuthSession`` DTO.
 
+The Lite listener uses the same active key lookup and requests an identity-only
+session so that stored permission presets are irrelevant to its authorization.
+
 R06 also moves the concrete KG ``AuthContext`` bridge here from core. The bridge
 still delegates board ACL to the public ``application_agents`` facade so
 envelopes and ACL semantics remain unchanged, but the concrete runtime ownership
@@ -68,9 +71,11 @@ class CommunityMcpAuthenticator:
         *,
         session_factory: Callable[[], Any],
         session_scope_factory: Callable[[], Any] | None = None,
+        include_permissions: bool = True,
     ) -> None:
         self._session_factory = session_factory
         self._session_scope_factory = session_scope_factory or session_factory
+        self._include_permissions = include_permissions
 
     async def authenticate(self, credential: McpCredential | None) -> AuthSession | None:
         # Fail-closed: no credential / empty value -> unauthenticated (no raise).
@@ -78,6 +83,13 @@ class CommunityMcpAuthenticator:
             return None
         try:
             async with self._session_scope_factory() as db:
+                if not self._include_permissions:
+                    from pulse_lite.adapters.relational_application import CommunityAgentAuthenticationGateway
+
+                    return await CommunityAgentAuthenticationGateway(db).authenticate_agent_by_api_key(
+                        credential.value, credential_source=credential.source, include_permissions=False,
+                    )
+
                 from core.services.application_agents import (
                     authenticate_agent_by_api_key,
                 )
@@ -106,9 +118,11 @@ def make_community_mcp_authenticator(
     *,
     session_factory: Callable[[], Any] | None = None,
     session_scope_factory: Callable[[], Any] | None = None,
+    include_permissions: bool = True,
 ) -> CommunityMcpAuthenticator:
     """Composition factory — binds the canonical ``McpAuthenticator`` to the
-    Community async session factory.
+    Community async session factory. Lite requests an identity-only session
+    and applies its fixed workflow permissions after authenticating the key.
 
     The public relational runtime facade is imported HERE (lazily), never at
     module top, so ``core`` never imports ``community``. When ``session_factory``
@@ -121,6 +135,7 @@ def make_community_mcp_authenticator(
     return CommunityMcpAuthenticator(
         session_factory=session_factory,
         session_scope_factory=session_scope_factory,
+        include_permissions=include_permissions,
     )
 
 

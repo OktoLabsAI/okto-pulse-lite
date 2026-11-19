@@ -7,6 +7,7 @@ import pytest
 
 from core.application.use_cases.base import ActorContext
 from core.domain.realm import RealmScope
+from core.ports.authentication import Principal
 from core.ports.relational_application import register_relational_application_adapter
 from pulse_lite.adapters.composition import configure_community_kg_registry
 from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
@@ -14,12 +15,13 @@ from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
-from pulse_lite.adapters.sqlalchemy_models import Board, Ideation, LiteMutationReceiptRow, Topic
+from pulse_lite.adapters.sqlalchemy_models import Agent, AgentBoard, Board, Ideation, LiteMutationReceiptRow, Topic
 from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.api import stories as story_api
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_discovery
+from pulse_lite.inbound.lite_mcp_access import local_mcp_actor, resolve_granted_board
 
 
 @pytest.mark.asyncio
@@ -35,20 +37,14 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
     configure_community_kg_registry(factory, settings=settings)
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     uow_factory = CommunityUnitOfWorkFactory(factory)
-    permissions = [
-        "board.read", "topic.entity.read", "ideation.move.draft_to_evaluating", "ideation.move.evaluating_to_done",
-        "story.move.draft_to_triage", "story.move.triage_to_ready", "story.links.ideation",
-        *(f"{kind}.entity.{action}" for kind in ("story", "ideation", "refinement")
-          for action in ("read", "create", "edit_fields", "label")),
-    ]
-    owner = ActorContext("owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
-                         permissions=permissions)
+    executor = local_mcp_actor(Principal("executor", realm_id="local", actor_kind="agent"))
     viewer = ActorContext("viewer", "mcp", actor_kind="agent", board_id="work", realm_id="local",
                           permissions=["board.read", "story.entity.read"])
-    current_actor = owner
+    current_actor = executor
 
     async def resolve_actor(board_id):
-        return current_actor if board_id == "work" else None
+        async with open_uow(current_actor) as uow:
+            return await resolve_granted_board(uow, current_actor, board_id)
 
     def open_uow(actor):
         return uow_factory(actor=actor)
@@ -70,11 +66,16 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                     "require_full_context_for_critical_actions": False, "skip_cognitive_consolidation": True,
                 }),
                 Board(id="foreign", name="Other board", owner_id="elsewhere", realm_id="local"),
+                Agent(id="executor", name="Executor", created_by="issuer", api_key="executor-marker", api_key_hash="executor-hash",
+                      permission_flags={"story": {"entity": {"create": False}}}),
+                Agent(id="viewer", name="Viewer", created_by="issuer", api_key="viewer-marker", api_key_hash="viewer-hash"),
             ])
             await session.flush()
             session.add_all([
                 Topic(id="other-topic", board_id="foreign", name="Hidden", created_by="elsewhere"),
                 Ideation(id="other-idea", board_id="foreign", title="Hidden", created_by="elsewhere"),
+                AgentBoard(agent_id="executor", board_id="work", granted_by="owner"),
+                AgentBoard(agent_id="viewer", board_id="work", granted_by="owner"),
             ])
 
         async with (Client(build_lite_mcp_host(resolve_actor, open_uow)) as mcp,
@@ -110,7 +111,7 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             current_actor = viewer
             await expect_error("POLICY_BLOCKED", "pulse_discovery_save", kind="story",
                                request_id="story", patch=story_patch)
-            current_actor = owner
+            current_actor = executor
             rejected = await expect_error(
                 "POLICY_BLOCKED", "pulse_discovery_save", kind="story",
                 request_id="foreign-topic", patch={**story_patch, "topic_id": "other-topic"},
@@ -118,7 +119,7 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             assert rejected["reason"] == "discovery_save_rejected"
             story = await save("story", "story", story_patch)
             story_id = story["entity"]["id"]
-            assert story["entity"]["created_by"] == "owner" and story["entity"]["status"] == "draft"
+            assert story["entity"]["created_by"] == executor.actor_id and story["entity"]["status"] == "draft"
             assert story == await save("story", "story", story_patch)
 
             story_url = f"/stories/{story_id}"
@@ -213,7 +214,7 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                 assert (await call("pulse_discovery_save", **edit)).isError
             async with factory() as session:
                 assert await session.get(LiteMutationReceiptRow, (
-                    "work", "agent", "owner", "pulse_discovery_save", "refinement-edit",
+                    "work", "agent", executor.actor_id, "pulse_discovery_save", "refinement-edit",
                 )) is None
             before_retry = await success("pulse_read", target_type="refinement", target_id=refinement_id, profile="full")
             assert before_retry["result"]["description"] == original_description

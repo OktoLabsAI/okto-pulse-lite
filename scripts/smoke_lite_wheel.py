@@ -57,8 +57,6 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
         PATH=os.defpath,
         KG_EMBEDDING_MODE="stub",
         KG_CLEANUP_ENABLED="false",
-        HOST="127.0.0.1",
-        MCP_HOST="127.0.0.1",
         OKTO_PULSE_NO_BANNER="1",
         PYTHONIOENCODING="utf-8",
     )
@@ -113,12 +111,16 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                     board_ids = sorted(board["id"] for board in json.load(response))
                 assert board_ids, "First startup did not seed a board"
                 if credential is None:
+                    legacy_flags = {"board": {"read": False, "admin": {"create": False}}}
                     enrollment = Request(
-                        url + "/api/v1/agents", b'{"name":"Disposable MCP smoke"}',
+                        url + "/api/v1/agents", json.dumps({
+                            "name": "Disposable MCP smoke", "permission_flags": legacy_flags,
+                        }).encode("utf-8"),
                         {"Content-Type": "application/json"}, method="POST",
                     )
                     with opener.open(enrollment, timeout=10) as response:
                         agent = json.load(response)
+                    assert agent["agent"]["permission_flags"] == legacy_flags
                     grant = Request(f"{url}/api/v1/agents/{agent['agent']['id']}/boards/{board_ids[0]}", method="POST")
                     with opener.open(grant, timeout=10) as response:
                         assert response.status == 201

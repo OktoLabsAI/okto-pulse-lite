@@ -6,7 +6,6 @@ from contextlib import contextmanager
 
 from core.application.use_cases.authorization import PermissionRequirement, decide_authorization, require_all
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
-from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.code_traceability_kg_access import (
     EvaluateCodeTraceabilityKGReadAccessUseCase,
     require_code_traceability_safe_arbitrary_query,
@@ -22,6 +21,7 @@ from core.kg.tier_power import TierPowerError, execute_natural_query
 from core.ports.kg_query_policy import KGQueryPolicy
 from core.repositories import PulseUnitOfWork
 from core.services.application_kg import query_global
+from pulse_lite.inbound.lite_mcp_access import resolve_granted_board
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_progress import _accessible_board, _load_target_entity, _target
 
@@ -81,18 +81,6 @@ def _graph_revision(row: dict) -> str:
     return f"sha256:{fingerprint}"
 
 
-async def _resolve_granted_board(uow: PulseUnitOfWork, actor: ActorContext, board_id: str) -> ActorContext | None:
-    grants = uow.services.agent_authentication
-    resolved = await grants.resolve_agent_permission_context(actor.actor_id, board_id=board_id)
-    if resolved is None:
-        return None
-    scoped = ActorContext(
-        actor.actor_id, actor.source, actor_name=actor.actor_name, actor_kind=actor.actor_kind,
-        board_id=board_id, realm_scope=actor.realm_scope, realm_id=actor.realm_id, permissions=resolved.permissions,
-    )
-    return scoped if await load_accessible_board(uow, board_id, scoped) else None
-
-
 async def _global_hits(uow: PulseUnitOfWork, actor: ActorContext, query: str, terms: list[str]) -> list[dict]:
     permission = PermissionRequirement("kg.query.global")
     await require_all(actor, permission, uow=uow)
@@ -100,7 +88,7 @@ async def _global_hits(uow: PulseUnitOfWork, actor: ActorContext, query: str, te
     boards = await grants.list_accessible_board_ids_for_agent(actor.actor_id)
     allowed = []
     for identity in sorted(set(boards)):
-        scoped = await _resolve_granted_board(uow, actor, identity)
+        scoped = await resolve_granted_board(uow, actor, identity)
         if scoped and all(decide_authorization(scoped, requirement).allowed
                           for requirement in (PermissionRequirement("board.read"), permission)):
             allowed.append(identity)
@@ -220,7 +208,7 @@ async def search_knowledge(arguments: dict, actor: ActorContext, uow: PulseUnitO
     if scope and scope["type"] in _RESOURCE_SCOPES and board_id is None:
         kind = "card" if scope["type"] in _CARD_SCOPES else scope["type"]
         entity = await _load_target_entity(uow, kind, scope["id"])
-        if entity is None or (scoped := await _resolve_granted_board(uow, actor, entity.board_id)) is None:
+        if entity is None or (scoped := await resolve_granted_board(uow, actor, entity.board_id)) is None:
             raise EntityNotFoundError(kind, scope["id"])
         actor, board_id = scoped, entity.board_id
 

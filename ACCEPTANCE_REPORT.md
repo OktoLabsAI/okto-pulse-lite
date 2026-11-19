@@ -9,6 +9,16 @@ requirements individually. A checkpoint result covers the behavior and build
 identified in its evidence. The release requires the final candidate run and
 the additional preservation cases.
 
+The installed Lite listener passed the read probe with a key carrying a
+legacy board-read denial. Both listeners used their default loopback binds on
+initial startup, restart and startup from a restored copy. The HTTP regression
+covers missing credentials, missing board assignments and cross-realm
+requests. The focused run passed 28 cases. Its project fixture resolved the
+human's test permissions through the inherited agent lookup, then passed
+along with the discovery workflow after binding the test owner to the board.
+The inherited permission controls in the REST/UI are part of the pending R04
+work. [Installed checkpoint](inventory/lite-local-mcp-access-verification.json).
+
 | Scope | Evidence | Result |
 |---|---|---|
 | A01 | Both tag objects, commit IDs and tree hashes resolved from the upstream repositories | Pass |

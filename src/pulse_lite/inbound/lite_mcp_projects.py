@@ -28,9 +28,9 @@ from core.services.default_board_configuration import DefaultBoardConfigurationE
 from core.services.design_system import DesignSystemError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.inbound.lite_mcp_access import resolve_granted_board
 from pulse_lite.inbound.lite_mcp_context import effective_board_policy
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
-from pulse_lite.inbound.lite_mcp_knowledge import _resolve_granted_board
 from pulse_lite.inbound.lite_mcp_progress import _accessible_board
 
 
@@ -148,11 +148,11 @@ async def save_project(arguments: dict, actor: ActorContext, uow: CommunityUnitO
         await require_all(actor, PermissionRequirement("board.admin.create"), uow=uow)
         board_id = str(uuid5(_PROJECT_ID_NAMESPACE, delivery_digest([actor.realm_id, actor.actor_id, request_id])))
         board = await uow.boards.get(board_id)
-        scoped = await _resolve_granted_board(uow, actor, board_id) if board is not None else None
+        scoped = await resolve_granted_board(uow, actor, board_id) if board is not None else None
         if board is not None and scoped is None:
             raise EntityNotFoundError("board", board_id)
     else:
-        scoped = await _resolve_granted_board(uow, actor, board_id)
+        scoped = await resolve_granted_board(uow, actor, board_id)
         if scoped is None:
             raise EntityNotFoundError("board", board_id)
         board = await _accessible_board(board_id, scoped, uow)
@@ -185,7 +185,7 @@ async def save_project(arguments: dict, actor: ActorContext, uow: CommunityUnitO
             )
             await uow.services.agents.grant_board_access(actor.actor_id, board_id, granted_by=actor.actor_id)
             await uow.synchronize()
-            scoped = await _resolve_granted_board(uow, actor, board_id)
+            scoped = await resolve_granted_board(uow, actor, board_id)
             if scoped is None:
                 raise EntityNotFoundError("board", board_id)
             board = await _accessible_board(board_id, scoped, uow)

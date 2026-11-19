@@ -8,8 +8,8 @@ from core.application.use_cases.base import ActorContext
 from core.application.use_cases.boards_crud import UpdateBoardCommand, UpdateBoardUseCase
 from core.application.use_cases.policy_governance import PreviewGuidelineImpactCommand, PreviewGuidelineImpactUseCase
 from core.domain.guideline_policy import GuidelineEnforcement
-from core.domain.permissions import PERMISSION_REGISTRY
 from core.models.schemas import BoardUpdate, GuidelineCreate
+from core.ports.authentication import Principal
 from core.ports.relational_application import register_relational_application_adapter
 from pulse_lite.adapters.composition import configure_community_kg_registry
 from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
@@ -20,7 +20,7 @@ from pulse_lite.adapters.sqlalchemy_database import configure_community_database
 from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Agent, AgentBoard, Board, ChecklistBindingRow
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.config import CommunitySettings
-from pulse_lite.inbound.lite_mcp_knowledge import _resolve_granted_board
+from pulse_lite.inbound.lite_mcp_access import local_mcp_actor, resolve_granted_board
 
 
 @pytest.mark.asyncio
@@ -35,23 +35,24 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
     register_relational_application_adapter(CommunityRelationalApplicationAdapter(enable_lite_progress_completion=True))
     uows = CommunityUnitOfWorkFactory(runtime.session_factory)
     owner = ActorContext("human", "rest", realm_id="local", permissions=["board.read", "board.admin.edit"])
-    agent = ActorContext("creator", "mcp", actor_kind="agent", realm_id="local", permissions=["*"])
+    agent = local_mcp_actor(Principal(
+        "creator", realm_id="local", actor_kind="agent", claims={"agent_name": "Executor"},
+    ))
+    legacy_flags = {"board": {"admin": {"create": False, "edit": False}}}
 
     async def resolve_global():
-        async with uows(actor=agent) as uow:
-            resolved = await uow.services.agent_authentication.resolve_agent_permission_context(agent.actor_id)
-            return ActorContext(agent.actor_id, "mcp", actor_kind="agent", realm_id="local", permissions=resolved.permissions)
+        return agent
 
     async def authorize(board_id):
         async with uows(actor=agent) as uow:
-            return await _resolve_granted_board(uow, agent, board_id)
+            return await resolve_granted_board(uow, agent, board_id)
 
     try:
         await initialize_current_schema(runtime.engine, current_schema_contract())
         async with runtime.session_factory.begin() as session:
             session.add_all([
                 Agent(id="creator", name="Executor", created_by="human", api_key="test-marker", api_key_hash="test-hash",
-                      permission_flags=PERMISSION_REGISTRY),
+                      permission_flags=legacy_flags),
                 Board(id="foreign", name="Another owner's project", owner_id="someone", realm_id="local"),
             ])
             await session.flush()
@@ -121,10 +122,14 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
             assert not edited["effective_policy"]["require_task_validation"]
             assert (await read())["revision"] == edited["revision"]
 
-            async with uows(actor=owner) as uow:
+            board_owner = ActorContext(
+                owner.actor_id, "rest", actor_kind="human", board_id=board_id,
+                realm_scope=owner.realm_scope, permissions=owner.permissions,
+            )
+            async with uows(actor=board_owner) as uow:
                 await UpdateBoardUseCase().execute(
                     UpdateBoardCommand(board_id, BoardUpdate(description="Direct native edit")),
-                    actor=owner, uow=uow,
+                    actor=board_owner, uow=uow,
                 )
             stale = await call(**{**edit, "request_id": "stale"}, error="CONFLICT")
             assert stale["reason"] == "project_revision_changed"
@@ -154,6 +159,7 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
                 ActivityLog.board_id == board_id, ActivityLog.action == "board_created",
             ))).one()
             assert (audit.actor_id, audit.actor_type) == ("creator", "agent")
+            assert (await session.get(Agent, "creator")).permission_flags == legacy_flags
             assert set((await session.scalars(select(Board.name))).all()) == {"Another owner's project", "Edited", "Valid"}
     finally:
         await runtime.engine.dispose()

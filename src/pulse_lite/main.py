@@ -1277,6 +1277,7 @@ def create_community_app():
             make_community_mcp_authenticator(
                 session_factory=_rc_session_factory,
                 session_scope_factory=_cancel_safe_rc_scope,
+                include_permissions=False,
             )
         )
         register_scheduler_control_for_mcp(scheduler_control)

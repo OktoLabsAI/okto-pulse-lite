@@ -157,12 +157,19 @@ def test_ts_75846b3a_valid_key_authenticates_without_touching_last_used(
         session = await auth.authenticate(
             McpCredential(source="x_api_key_header", value="valid-key-abc")
         )
+        lite_auth = make_community_mcp_authenticator(
+            session_factory=_db_mod.get_session_factory(), include_permissions=False,
+        )
+        lite_session = await lite_auth.authenticate(
+            McpCredential(source="x_api_key_header", value="valid-key-abc")
+        )
         after = await _reload_last_used(agent_id)
         await _db_mod.get_engine().dispose()
-        return agent_id, session, before, after
+        return agent_id, session, lite_session, before, after
 
-    agent_id, session, before, after = asyncio.run(drive())
+    agent_id, session, lite_session, before, after = asyncio.run(drive())
     assert session is not None
+    assert lite_session.agent_id == agent_id and lite_session.permissions == ()
     assert session.agent_id == agent_id
     assert session.agent_name == "Test Agent"
     assert session.is_active is True

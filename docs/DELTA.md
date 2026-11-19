@@ -227,8 +227,8 @@ dependency graph advance the dependent Card's revision for both tools.
 
 `pulse_knowledge_search` reuses the native canonical graph and global
 discovery index for semantic search and the Knowledge Workspace reader
-for an explicit entity scope. The global path resolves current board grants
-and applies effective board permissions before search. The per-board query
+for an explicit entity scope. The global path filters search to the key's
+current board assignments in the local realm. The per-board query
 requests source details for its ranked hits using an existing graph.
 The shared graph query budget clamps the remainder to the configured
 timeout even when monotonic clock arithmetic rounds up at admission.
@@ -276,6 +276,17 @@ admission and trace sink. The active catalog publishes the 19 Lite operations
 and eight guides. The REST API and the Lite operations call the same Core
 services. The installed smoke verifies the catalog after startup, restart and
 restoration of a new data home. [Wheel evidence](../inventory/lite-public-wheel-smoke.json).
+
+The API and MCP listeners bind to loopback by default. Public Lite tool calls
+require an active locally issued API key. The board assignment alone
+determines which boards that key can access through MCP. Each assigned key
+receives the same workflow operations.
+Project edits also require the board owner to match the key's issuing owner
+or the agent itself. Project creation assigns the new board to the caller.
+Unscoped Knowledge search queries only boards assigned to the key in the
+local realm. Native lifecycle, content and concurrency checks still apply.
+Existing credentials and board assignments are reused. The inherited REST and
+human administration surfaces retain the stored presets and permission records.
 
 ## Help and About
 

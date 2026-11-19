@@ -23,7 +23,7 @@ from core.domain.spec_dependency import SpecDependencyOperationError
 from core.inbound.spec_dependency_error import (
     SpecDependencyErrorCategory, project_spec_dependency_error, spec_dependency_error_category,
 )
-from core.mcp import resolve_board_actor_for_mcp, resolve_global_actor_for_mcp
+from core.mcp import get_authenticated_principal_for_mcp
 from core.ports.mcp_trace import McpTraceSink
 from core.ports.traceability import TraceabilityReadError
 from core.repositories import PulseUnitOfWork
@@ -37,6 +37,7 @@ from pulse_lite.adapters.mcp_host import (
 )
 from pulse_lite.adapters.mcp_trace_middleware import install_trace_sink
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
+from pulse_lite.inbound.lite_mcp_access import local_mcp_actor, resolve_granted_board
 from pulse_lite.inbound.lite_mcp_cards import save_card
 from pulse_lite.inbound.lite_mcp_context import read_board_context
 from pulse_lite.inbound.lite_mcp_discovery import save_discovery
@@ -324,8 +325,18 @@ def build_lite_mcp_asgi_app(
     def open_uow(actor: ActorContext) -> AsyncContextManager[PulseUnitOfWork]:
         return resolve_unit_of_work_factory()(actor=actor)
 
+    async def resolve_global_actor() -> ActorContext | None:
+        return local_mcp_actor(await get_authenticated_principal_for_mcp())
+
+    async def resolve_board_actor(board_id: str) -> ActorContext | None:
+        actor = await resolve_global_actor()
+        if actor is None:
+            return None
+        async with open_uow(actor) as uow:
+            return await resolve_granted_board(uow, actor, board_id)
+
     host = build_lite_mcp_host(
-        resolve_board_actor_for_mcp, open_uow, resolve_global_actor=resolve_global_actor_for_mcp,
+        resolve_board_actor, open_uow, resolve_global_actor=resolve_global_actor,
         admission_policy=admission_policy or McpAdmissionPolicy(),
     )
     install_trace_sink(host, trace_sink)

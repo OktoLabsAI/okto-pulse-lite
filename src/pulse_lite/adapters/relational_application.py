@@ -370,7 +370,7 @@ class CommunityAgentAuthenticationGateway:
         self._permission_policy = permission_policy or CommunityPermissionPolicyAdapter()
 
     async def authenticate_agent_by_api_key(
-        self, api_key: str, *, credential_source: str
+        self, api_key: str, *, credential_source: str, include_permissions: bool = True
     ) -> AgentAuthSession | None:
         key_hash = hashlib.sha256(api_key.encode()).hexdigest()
         result = await self._session.execute(
@@ -382,16 +382,19 @@ class CommunityAgentAuthenticationGateway:
         agent = result.scalar_one_or_none()
         if agent is None:
             return None
-        context = await self.resolve_agent_permission_context(agent.id)
-        if context is None:
-            return None
+        permissions = ()
+        if include_permissions:
+            context = await self.resolve_agent_permission_context(agent.id)
+            if context is None:
+                return None
+            permissions = context.permissions
         return AgentAuthSession(
             agent_id=agent.id,
             agent_name=agent.name,
             is_active=True,
             description=agent.description,
             objective=agent.objective,
-            permissions=context.permissions,
+            permissions=permissions,
             created_at=agent.created_at,
             last_used_at=agent.last_used_at,
             metadata={

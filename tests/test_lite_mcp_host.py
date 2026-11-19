@@ -124,12 +124,12 @@ async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
 
 
 def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
-    identity = AgentAuthSession("alice", "Alice", True, metadata={"realm_id": "local"})
+    identity = AgentAuthSession("alice", "Alice", True, metadata={"realm_id": "local"}, permissions=())
     board = SimpleNamespace(
         id="board-1", owner_id="owner", realm_id="local", settings={},
         updated_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
     )
-    grant = SimpleNamespace(agent_id="alice", agent_name="Alice", permissions=["board.read", "kg.query.global"])
+    tenant_board = SimpleNamespace(id="tenant-board", owner_id="owner", realm_id="other")
     executed = []
 
     async def authenticate(credential):
@@ -138,11 +138,11 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         return None
 
     async def has_access(agent_id, board_id):
-        return agent_id == identity.agent_id and board_id == board.id
+        return agent_id == identity.agent_id and board_id in {board.id, tenant_board.id}
 
     async def lookup_board(board_id):
         executed.append(board_id)
-        return board if board_id == board.id else None
+        return {board.id: board, tenant_board.id: tenant_board}.get(board_id)
 
     @asynccontextmanager
     async def open_uow(*, actor):
@@ -151,7 +151,6 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
             services=SimpleNamespace(agent_authentication=SimpleNamespace(
                 agent_has_board_access=has_access,
                 list_accessible_board_ids_for_agent=AsyncMock(return_value=[]),
-                resolve_agent_permission_context=AsyncMock(return_value=grant),
             )),
             boards=SimpleNamespace(get=lookup_board),
             commit=AsyncMock(),
@@ -201,7 +200,7 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         for refused in (call(board.id, 3, with_key=False), call("board-2", 4, with_key=True)):
             assert refused["isError"]
             assert refused["structuredContent"]["error"]["code"] == "NOT_FOUND"
-        assert executed == [board.id]
+        assert executed == [board.id, board.id]
         next_board = call(board.id, 5, with_key=True, name="pulse_next", arguments={
             "target_type": "board", "target_id": board.id,
         })
@@ -219,7 +218,10 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         assert busy["isError"]
         assert busy["structuredContent"]["error"]["retryable"] is True
         assert busy["structuredContent"]["error"]["details"]["reason"] == "persistence_busy"
-        assert executed == [board.id, board.id]
+        assert executed == [board.id] * 5
+        cross_realm = call(tenant_board.id, 12, with_key=True)
+        assert cross_realm["structuredContent"]["error"]["code"] == "NOT_FOUND"
+        assert executed[-1] == tenant_board.id
         query = {"query": "Delivery"}
         anonymous = call(None, 8, with_key=False, name="pulse_knowledge_search", arguments=query)
         assert anonymous["isError"]

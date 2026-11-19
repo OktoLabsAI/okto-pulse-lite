@@ -15,6 +15,8 @@ from core.mcp.server import (
     register_mcp_authenticator,
     register_scheduler_control_for_mcp,
 )
+from core.ports.authentication import Principal
+from core.ports.mcp_auth import principal_from_auth_session
 
 
 async def get_authenticated_agent_for_mcp() -> Any:
@@ -22,6 +24,14 @@ async def get_authenticated_agent_for_mcp() -> Any:
     from core.mcp.server import _get_authenticated_agent
 
     return await _get_authenticated_agent()
+
+
+async def get_authenticated_principal_for_mcp() -> Principal | None:
+    """Resolve the request credential to an identity before applying edition policy."""
+    from core.mcp.server import _authenticate_mcp_session, active_api_key_credential
+
+    session = await _authenticate_mcp_session(active_api_key_credential())
+    return principal_from_auth_session(session)
 
 
 async def resolve_board_actor_for_mcp(board_id: str) -> ActorContext | None:
@@ -96,6 +106,7 @@ __all__ = [
     "freeze_resource_catalog",
     "freeze_instruction_providers",
     "get_authenticated_agent_for_mcp",
+    "get_authenticated_principal_for_mcp",
     "has_instruction_provider",
     "invalidate_agent_cache",
     "mcp",

@@ -159,8 +159,9 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
             assert {row["source_ref"]["type"] for row in resources["hits"]} == {"architecture", "mockup"}
 
             grouped = await search({"query": "Delivery"})
-            assert [row["source_ref"]["id"] for row in grouped["hits"]] == ["knowledge-visible"]
-            assert grouped["hits"][0]["board_id"] == BOARD_ID
+            assert {(row["board_id"], row["source_ref"]["id"]) for row in grouped["hits"]} == {
+                (BOARD_ID, "knowledge-visible"), ("restricted", "knowledge-visible"),
+            }
             native = await search({"scope": {"type": "board", "id": BOARD_ID}, "query": "Delivery rule"})
             assert [row["source_ref"]["id"] for row in native["hits"]] == ["knowledge-visible"]
             assert "after checking the durable state" in native["hits"][0]["excerpt"]
@@ -213,6 +214,8 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
                 assert len(rows) == 2
                 historical = next(row for row in rows if row.proposal_id == "maintenance-record")
                 assert historical.plan == {"old": True} and historical.created_by == "original"
+                legacy_grant = (await session.scalars(select(AgentBoard).where(AgentBoard.board_id == "restricted"))).one()
+                assert legacy_grant.permission_overrides == {"kg": {"query": {"global": False}}}
 
             current_actor = ActorContext("agent", "mcp", actor_kind="agent", board_id=BOARD_ID, realm_id="local",
                                          permissions=["board.read", "spec.entity.read"])
