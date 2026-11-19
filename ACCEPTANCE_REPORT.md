@@ -24,10 +24,13 @@ after seeding agent permissions that denied topic creation. The existing
 capability response schema continues to serve the UI. The project and
 board-access regressions passed alongside 79 targeted frontend tests. The
 broader run passed 99 cases. Eight SQL query-count assertions reproduced with
-the same observed counts at the previous R5 commit. The paired browser run
-observed HTTP 503 on board graph activation in both versions. The readiness
-query budgets remain open.
+the same observed counts at the previous R5 commit and in the pinned v0.4.3
+Python baseline. The baseline control used a fresh store and verified the
+Python source and test blobs against the tags. These eight assertions remain
+failing in the validation environment. The paired browser run observed HTTP
+503 on board graph activation in both versions before the Lite fixes below.
 [Local access evidence](inventory/lite-local-operator-verification.json).
+[Readiness control](inventory/lite-readiness-baseline-control.json).
 
 A fresh Lite installation now initializes the starter Board's native
 graph. The wheel verifies HTTP 200 for activation and the graph read
