@@ -369,8 +369,7 @@ def test_literal_governance_routes_are_registered_before_legacy_param_routes() -
     source = (
         Path(__file__).resolve().parents[1]
         / "src"
-        / "okto_pulse"
-        / "community"
+        / "pulse_lite"
         / "api"
         / "router.py"
     ).read_text(encoding="utf-8")
@@ -393,20 +392,25 @@ def test_revision_editor_shared_wire_contract() -> None:
     )
     assert response.status_code == 201, response.text
     assert response.json() == fixture["response"]
-    assert facade.calls[-1][1]["patch"]["metrics"] == fixture["request"]["patch"]["metrics"]
+    assert facade.calls[-1][1]["patch"] == {
+        **fixture["request"]["patch"], "content": None, "tags": None,
+    }
 
+    schemas = client.get("/openapi.json").json()["components"]["schemas"]
+    assert set(schemas["GuidelineRevisionPatchRequest"]["properties"]) == {
+        "title", "content", "tags",
+    }
     before = len(facade.calls)
-    invalid = client.post(
-        "/api/v1/boards/board-b13/guidelines/guide-1/revisions",
-        json={
-            "expected_head_revision": 1,
-            "version_bump": "minor",
-            "content": {"title": "Architecture", "body": "Use ports"},
-            "metrics": fixture["request"]["patch"]["metrics"],
-        },
-    )
-    assert invalid.status_code == 400
-    assert invalid.json()["detail"]["code"] == "validation_failed"
+    for metrics in (fixture["response"]["revision"]["metrics"], [], None):
+        invalid = client.post(
+            "/api/v1/boards/board-b13/guidelines/guide-1/revisions",
+            json={
+                **fixture["request"],
+                "patch": {**fixture["request"]["patch"], "metrics": metrics},
+            },
+        )
+        assert invalid.status_code == 400
+        assert invalid.json()["detail"]["code"] == "validation_failed"
     assert len(facade.calls) == before
 
 
@@ -444,7 +448,6 @@ def test_revision_projection_and_closed_body_plumb_to_one_facade() -> None:
         "title": "Second revision",
         "content": None,
         "tags": None,
-        "metrics": None,
     }
 
     unknown = client.post(
@@ -1197,38 +1200,7 @@ def test_revision_storage_boundaries_reject_boundary_plus_one_before_facade() ->
     assert len(facade.calls) == 1
 
 
-def test_metric_and_priority_storage_boundaries_are_closed_at_rest() -> None:
-    facade = _Facade()
-    client, _ = _client(facade)
-    revision_route = "/api/v1/boards/board-b13/guidelines/guideline-b13/revisions"
-    metric = {
-        "metric_id": "m" * 64,
-        "code": "architecture_segregation",
-        "title": "Architecture segregation",
-        "description": "A bounded semantic metric.",
-        "evaluation_rubric": "Score segregation from 0 to 100.",
-        "target_entity_types": ["spec"],
-        "direction": "minimum",
-        "default_threshold": 80,
-    }
-    accepted_metric = client.post(
-        revision_route,
-        json={
-            "idempotency_key": "metric:boundary",
-            "patch": {"metrics": [metric]},
-        },
-    )
-    rejected_metric = client.post(
-        revision_route,
-        json={
-            "idempotency_key": "metric:boundary:invalid",
-            "patch": {"metrics": [{**metric, "metric_id": "m" * 65}]},
-        },
-    )
-    assert accepted_metric.status_code == 201
-    assert rejected_metric.status_code == 400
-    assert len(facade.calls) == 1
-
+def test_priority_storage_boundaries_are_closed_at_rest() -> None:
     impact_facade = _Facade(EntityNotFoundError("guideline", "guideline-b13"))
     impact_client, _ = _client(impact_facade)
     impact_route = "/api/v1/boards/board-b13/guidelines/guideline-b13/impact-previews"

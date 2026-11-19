@@ -1,13 +1,3 @@
-import type { PolicyEntityType } from '@/types/policy-governance';
-
-export const GUIDELINE_ENTITY_TYPES: readonly PolicyEntityType[] = [
-  'ideation',
-  'refinement',
-  'spec',
-  'card',
-  'test_scenario',
-];
-
 let fallbackId = 0;
 
 export function createGuidelineClientId(prefix: string): string {

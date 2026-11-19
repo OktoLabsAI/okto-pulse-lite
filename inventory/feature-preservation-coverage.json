@@ -2,8 +2,8 @@
   "total_inventory": 30289,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27186,
-    "MODIFY": 3100,
+    "KEEP": 27149,
+    "MODIFY": 3137,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1301,7 +1301,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/ideations": {
@@ -19961,7 +19961,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/GuidelinesPanel.tsx": {
@@ -19973,7 +19973,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": {
@@ -19997,7 +19997,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/guidelineEditorShared.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/guidelineImpactModel.ts": {
@@ -20009,7 +20009,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/help/ContextualHelpLink.tsx": {
@@ -22013,7 +22013,7 @@
       "evidence": []
     },
     "files:community:frontend/src/services/policy-governance-api.test.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/services/policy-governance-api.ts": {
@@ -22113,7 +22113,7 @@
       "evidence": []
     },
     "files:community:frontend/src/types/policy-governance.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/types/requirement-verification.ts": {
@@ -24373,7 +24373,7 @@
       "evidence": []
     },
     "files:community:tests/fixtures/guideline_revision_editor_contract.json": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/fixtures/m_pulse_7_acceptance_gate_v3.json": {
@@ -27049,7 +27049,7 @@
       "evidence": []
     },
     "files:community:tests/test_skb_b04_guideline_lifecycle_persistence.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_skb_b07_policy_compliance_persistence.py": {
@@ -27093,7 +27093,7 @@
       "evidence": []
     },
     "files:community:tests/test_skb_b13_policy_governance_rest.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_skb_b14_binding_materialization.py": {
@@ -38321,7 +38321,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": {
@@ -39233,7 +39233,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/services/policy-governance-api.test.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/services/research-decisions-api.test.ts": {
@@ -109497,7 +109497,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#AdoptedGuidelineRevision:AdoptedGuidelineRevision:61": {
@@ -109505,7 +109505,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditorProps:GuidelineRevisionEditorProps:73": {
@@ -109521,7 +109521,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#PolicyTargetIcon::114": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#REVISION_PAGE_SIZE::59": {
@@ -109533,11 +109533,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#SemanticMetricCard::185": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#SystemConfidenceCard::128": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#<module>::1": {
@@ -109573,7 +109573,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx#<module>::1": {
@@ -109621,11 +109621,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#GUIDELINE_ENTITY_TYPES:GUIDELINE_ENTITY_TYPES:3": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#createGuidelineClientId:createGuidelineClientId:13": {
@@ -109697,7 +109697,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#DEFAULT_CONFIDENCE_THRESHOLD:DEFAULT_CONFIDENCE_THRESHOLD:12": {
@@ -109705,7 +109705,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#DEFAULT_CUSTOM_METRIC_THRESHOLD:DEFAULT_CUSTOM_METRIC_THRESHOLD:13": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#METRIC_CODE_MAX_LENGTH:METRIC_CODE_MAX_LENGTH:15": {
@@ -109717,11 +109717,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SEMANTIC_SCORE_MAX:SEMANTIC_SCORE_MAX:11": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SEMANTIC_SCORE_MIN:SEMANTIC_SCORE_MIN:10": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SYSTEM_CONFIDENCE_METRIC:SYSTEM_CONFIDENCE_METRIC:49": {
@@ -109729,7 +109729,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SemanticMetricDraft:SemanticMetricDraft:27": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SystemConfidenceMetric:SystemConfidenceMetric:40": {
@@ -109737,7 +109737,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#canonicalSemanticMetrics:canonicalSemanticMetrics:188": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#isValidCustomMetricCode:isValidCustomMetricCode:17": {
@@ -109745,27 +109745,27 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#newSemanticMetricDraft:newSemanticMetricDraft:75": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricDraftToInput:semanticMetricDraftToInput:107": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricToDraft:semanticMetricToDraft:90": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#suggestMetricCode:suggestMetricCode:60": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDraft:validateSemanticMetricDraft:125": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDrafts:validateSemanticMetricDrafts:170": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/ContextualHelpLink.tsx#<module>::1": {
@@ -118009,7 +118009,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/services/policy-governance-api.test.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/services/policy-governance-api.ts#<module>::1": {
@@ -120401,7 +120401,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#AdoptGuidelineRevisionRequest:AdoptGuidelineRevisionRequest:818": {
@@ -120413,7 +120413,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#CreateGuidelineRevisionRequest:CreateGuidelineRevisionRequest:682": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#CreateGuidelineRevisionResponse:CreateGuidelineRevisionResponse:693": {
@@ -120541,7 +120541,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetric:GuidelineMetric:136": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetricAssessmentResult:GuidelineMetricAssessmentResult:140": {
@@ -120553,7 +120553,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetricInput:GuidelineMetricInput:125": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetricThresholdOverrides:GuidelineMetricThresholdOverrides:138": {

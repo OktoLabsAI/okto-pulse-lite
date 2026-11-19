@@ -24,6 +24,23 @@ ADDENDUM_GATE_AUTHORITIES = {
     "spec_dependencies": "A1-06/A1-07",
     "human_control_required": "A1-06/A1-07",
 }
+GUIDELINE_UI_DELTA_SYMBOLS = {
+    "frontend/src/types/policy-governance.ts": {
+        "<module>", "CreateGuidelineRevisionRequest", "GuidelineMetric", "GuidelineMetricInput",
+    },
+    "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx": {
+        "<module>", "GuidelineRevisionEditor", "PolicyTargetIcon", "SemanticMetricCard", "SystemConfidenceCard",
+    },
+    "frontend/src/components/guidelines/guidelineEditorShared.ts": {
+        "<module>", "GUIDELINE_ENTITY_TYPES",
+    },
+    "frontend/src/components/guidelines/semanticMetricEditorModel.ts": {
+        "<module>", "SEMANTIC_SCORE_MIN", "SEMANTIC_SCORE_MAX", "DEFAULT_CUSTOM_METRIC_THRESHOLD",
+        "SemanticMetricDraft", "suggestMetricCode", "newSemanticMetricDraft", "semanticMetricToDraft",
+        "semanticMetricDraftToInput", "validateSemanticMetricDraft", "validateSemanticMetricDrafts",
+        "canonicalSemanticMetrics",
+    },
+}
 MCP_GROUPS = {
     "pulse_project_save": ("link_board_design_system", "unlink_board_design_system", "unlink_guideline_from_board"),
     "pulse_list": (
@@ -153,6 +170,16 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/api/me.py"): ("M14/R04", "Describe the local operator projection while retaining the REST response schema."),
     ("community", "src/okto_pulse/community/api/ideations.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Ideation transitions."),
     ("community", "src/okto_pulse/community/api/refinements.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Refinement transitions."),
+    ("community", "src/okto_pulse/community/api/policy_governance.py"): ("A1-13", "Remove metric definitions from the public revision request and keep native history responses."),
+    ("community", "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx"): ("A1-13", "Display legacy metric definitions as read-only and preserve guideline text revision authoring."),
+    ("community", "frontend/src/components/guidelines/guidelineEditorShared.ts"): ("A1-13", "Remove entity choices that were specific to editing custom metric definitions."),
+    ("community", "frontend/src/components/guidelines/semanticMetricEditorModel.ts"): ("A1-13", "Remove metric draft helpers and keep confidence and legacy metric key validation."),
+    ("community", "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx"): ("A1-13", "Verify read-only metrics and the preserved text revision workflow."),
+    ("community", "frontend/src/types/policy-governance.ts"): ("A1-13", "Remove metrics from the revision patch type and retain the historical read model."),
+    ("community", "frontend/src/services/policy-governance-api.test.ts"): ("A1-13", "Check the preserved conflict projection with a text revision patch."),
+    ("community", "tests/fixtures/guideline_revision_editor_contract.json"): ("A1-13", "Exercise a text-only revision carrying forward legacy metrics."),
+    ("community", "tests/test_skb_b04_guideline_lifecycle_persistence.py"): ("A1-13", "Verify REST revisions retain legacy metrics across database reconnection."),
+    ("community", "tests/test_skb_b13_policy_governance_rest.py"): ("A1-13", "Verify the revision schema rejects metric definition requests and preserves historical rows."),
     ("core", "src/okto_pulse/core/services/reviewer_separation.py"): ("M04/M08/R02", "Keep attribution and use advisory warning modes."),
     ("core", "src/okto_pulse/core/services/board_governance.py"): ("M03/R02", "Allow repeat Q&A authorship while preserving stored settings."),
     ("core", "src/okto_pulse/core/models/schemas.py"): ("M03/M08/R02", "Use Lite reviewer and Q&A defaults; continue decoding legacy values."),
@@ -210,10 +237,10 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/layout/AgentsModal.tsx"): ("M14/R04", "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors."),
     ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),
     ("community", "frontend/src/components/layout/Header.tsx"): ("M13/M14/R04", "Update About and remove the former agent preset menu item. Keep the board and other settings."),
-    ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04", "Document Lite operations, local agent credentials and board assignment."),
+    ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04/A1-13", "Document Lite operations, local agent credentials, board assignment and read-only guideline metric definitions."),
     ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): ("M14/R04", "Verify normal board settings remain reachable after removing the preset menu."),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"): ("M14/R04", "Verify the checklist remains reachable through the local operator's board."),
-    ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M14/R04", "Verify guideline authority follows the local operator's board access."),
+    ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M14/R04/A1-13", "Verify local board access guidance and read-only guideline metric definitions."),
 }
 
 
@@ -474,6 +501,9 @@ def apply_source_delta(entry: dict) -> None:
     if entry["disposition"] != "KEEP":
         return
     edition, path = entry["repository"], entry["path"]
+    if entry["id"].startswith("ui_components:") and path in GUIDELINE_UI_DELTA_SYMBOLS:
+        if entry["symbol"] not in GUIDELINE_UI_DELTA_SYMBOLS[path]:
+            return
     semantic = FILE_DELTAS.get((edition, path))
     moved = (
         path.startswith("src/okto_pulse/core/") if edition == "core"
@@ -485,6 +515,7 @@ def apply_source_delta(entry: dict) -> None:
             "api_routes:community:GET:/api/v1/me/permissions",
             "api_routes:community:POST:/api/v1/ideations/{ideation_id}/move",
             "api_routes:community:POST:/api/v1/refinements/{refinement_id}/move",
+            "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
         }
     ):
         entry.update(disposition="MODIFY", authority=semantic[0], justification=semantic[1])

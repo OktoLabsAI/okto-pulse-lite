@@ -3,21 +3,7 @@
     "idempotency_key": "revision-editor-contract",
     "declared_semantic_version": "1.1.0",
     "patch": {
-      "metrics": [
-        {
-          "metric_id": "metric-hexagonal",
-          "code": "hexagonal_conformance",
-          "title": "Hexagonal conformance",
-          "description": "Separation of domain, application, ports and adapters.",
-          "evaluation_rubric": "0: infrastructure in domain; 80: boundaries respected; 100: independently verified.",
-          "target_entity_types": [
-            "spec",
-            "card"
-          ],
-          "direction": "minimum",
-          "default_threshold": 80
-        }
-      ]
+      "title": "Hexagonal architecture"
     }
   },
   "response": {

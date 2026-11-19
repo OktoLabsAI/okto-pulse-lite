@@ -29,6 +29,18 @@ Sixteen focused regressions passed. A81 still requires browser and full
 gate coverage.
 [Resource Gate evidence](inventory/r5-a1-resource-gate-verification.json).
 
+The A1-13 revision checkpoint keeps legacy guideline metric definitions
+available for inspection and omits authoring controls from the editor.
+The closed REST patch accepts title, content and tags. Attempts to write
+metric definitions return HTTP 400. The native SQLite test covers a
+rejected patch, title-only publication, unchanged metrics and original
+revision after reconnection, and exact idempotent replay. The focused
+suites passed 59 backend and 26 frontend tests. The installed wheel served
+the rebuilt SPA, advertised the closed schema and passed the REST
+rejection, revision creation and replay probes. A90 remains partial
+pending import and board-level override restrictions.
+[Guideline revision evidence](inventory/r5-a1-guideline-revision-verification.json).
+
 The installed Lite listener passed the read probe with a key carrying a
 legacy board-read denial. Both listeners used their default loopback binds on
 initial startup, restart and startup from a restored copy. The HTTP regression

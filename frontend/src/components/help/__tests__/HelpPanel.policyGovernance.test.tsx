@@ -51,7 +51,7 @@ describe('HelpPanel Policy Governance guide', () => {
 
     expect(heading).toBeInTheDocument();
     expect(dialog).toHaveTextContent(
-      /custom metrics that evaluators score from 0 to 100/i,
+      /legacy custom metrics with scoring rubrics/i,
     );
     expect(dialog).toHaveTextContent(
       /This context-only form is valid/i,
@@ -60,10 +60,10 @@ describe('HelpPanel Policy Governance guide', () => {
       /Choose Advisory or Blocking/i,
     );
     expect(dialog).toHaveTextContent(
-      /does not expose policy classes, codes, Facts, predicates, or operators/i,
+      /displays existing custom metric definitions as read-only records/i,
     );
     expect(dialog).toHaveTextContent(
-      /stable metric identity is managed as read-only technical metadata/i,
+      /new text revisions carry forward existing definitions/i,
     );
     expect(dialog).toHaveTextContent(
       /current head is fenced against concurrent edits/i,
@@ -79,7 +79,7 @@ describe('HelpPanel Policy Governance guide', () => {
     expect(dialog).toHaveTextContent(
       /checks the local operator's access to the board and applies its configured guideline policy/i,
     );
-    expect(dialog).toHaveTextContent(/guidelines\.metrics\.author/i);
+    expect(dialog).not.toHaveTextContent(/guidelines\.metrics\.author/i);
     expect(dialog).toHaveTextContent(/guidelines\.assessments\.read/i);
     expect(dialog).toHaveTextContent(
       /Agents cannot create it through MCP/i,
@@ -89,7 +89,7 @@ describe('HelpPanel Policy Governance guide', () => {
     ).toBeInTheDocument();
   });
 
-  it('opens semantic metric authoring and board-configuration guidance', () => {
+  it('opens semantic metric history and board-configuration guidance', () => {
     render(
       <HelpPanel
         initialSectionId="semantic-guideline-metrics"
@@ -99,7 +99,7 @@ describe('HelpPanel Policy Governance guide', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Help Guide' });
     expect(screen.getByRole('heading', {
-      name: 'Semantic guideline metrics — Authoring and board configuration',
+      name: 'Semantic guideline metrics — History and board configuration',
     })).toBeInTheDocument();
     expect(dialog).toHaveTextContent(
       /Confidence is fixed and system-owned/i,

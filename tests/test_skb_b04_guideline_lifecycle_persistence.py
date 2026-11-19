@@ -6,6 +6,8 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from fastapi import FastAPI
+from httpx import ASGITransport, AsyncClient
 import pytest
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.exc import IntegrityError
@@ -31,6 +33,10 @@ from pulse_lite.adapters.sqlalchemy_guideline_policy import (
 from pulse_lite.adapters.sqlalchemy_kg_governance import (
     CommunitySqlAlchemyKGGovernanceStore,
 )
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.policy_governance import router as policy_governance_router
 from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     BoardGuideline,
@@ -65,6 +71,7 @@ from core.ports.guideline_policy import (
     GuidelineRevisionNoopReplay,
     GuidelineRevisionReplay,
 )
+from core.ports.authentication import Principal
 from core.ports.default_board_configuration import (
     register_default_board_configuration_store,
     reset_default_board_configuration_store_for_tests,
@@ -942,6 +949,82 @@ async def test_b04_native_restart_reuses_revision_and_inline_binding(
                 )
                 == 0
             )
+
+
+@pytest.mark.asyncio
+async def test_lite_revision_rest_keeps_legacy_metrics_after_reconnect(tmp_path: Path) -> None:
+    await _fresh_database(tmp_path / "lite-legacy-metrics.sqlite3")
+    now = datetime(2026, 7, 29, 19, 0, tzinfo=timezone.utc)
+    board_id, guideline_id = "board-lite-metrics", "guideline-lite-metrics"
+    prior = _revision(
+        guideline_id=guideline_id, revision_id="original-metrics-id",
+        number=1, semantic_version="1.0.0", at=now, parent_revision_id=None,
+    )
+    async with get_session_factory()() as session:
+        session.add(Board(realm_id="local", id=board_id, name="Legacy metrics", owner_id=prior.created_by))
+        adapter = CommunitySqlAlchemyGuidelinePolicy(session)
+        await adapter.create_guideline(
+            guideline=Guideline(
+                guideline_id=guideline_id, owner_id=prior.created_by,
+                scope=GuidelineScope.INLINE, board_id=board_id, created_at=now,
+            ),
+            initial_revision=prior,
+            initial_head=_head(prior, at=now + timedelta(seconds=1)),
+            idempotency_key="legacy-metric-seed",
+            request_digest="8" * 64,
+        )
+        await session.commit()
+
+    app = FastAPI()
+    app.include_router(policy_governance_router)
+    app.dependency_overrides[require_principal] = lambda: Principal(
+        subject=prior.created_by,
+        realm_id="local",
+        claims={"permissions": {
+            "spec": {"entity": {"read": True, "edit_fields": True}},
+            "guidelines": {"read": True, "revisions": {"read": True, "create": True}, "metrics": {"author": False}},
+        }},
+    )
+
+    async def uow_dependency():
+        register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+        try:
+            async with get_session_factory()() as session, CommunityUnitOfWork(session, realm_id="local") as uow:
+                yield uow
+        finally:
+            reset_relational_application_adapter_for_tests()
+
+    app.dependency_overrides[get_unit_of_work] = uow_dependency
+    route = f"/boards/{board_id}/guidelines/{guideline_id}/revisions"
+    payload = {
+        "idempotency_key": "update-guideline-title",
+        "declared_semantic_version": "1.0.1",
+        "patch": {"title": "A revised title"},
+    }
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        original_response = await client.get(f"{route}/{prior.revision_id}")
+        assert original_response.status_code == 200, original_response.text
+        original = original_response.json()["revision"]
+        invalid = await client.post(route, json={**payload, "patch": {**payload["patch"], "metrics": []}})
+        assert invalid.status_code == 400, invalid.text
+        created = await client.post(route, json=payload)
+        assert created.status_code == 201, created.text
+        revision = created.json()["revision"]
+        assert revision["revision_number"] == 2
+        assert revision["metrics"] == original["metrics"]
+
+        await get_engine().dispose()
+        after = await client.get(f"{route}/{revision['revision_id']}")
+        assert after.status_code == 200, after.text
+        stored = after.json()["revision"]
+        assert datetime.fromisoformat(stored["created_at"]) == datetime.fromisoformat(revision["created_at"])
+        assert {**stored, "created_at": revision["created_at"]} == revision
+        previous = await client.get(f"{route}/{prior.revision_id}")
+        assert previous.status_code == 200, previous.text
+        assert previous.json()["revision"] == original
+        replay = await client.post(route, json=payload)
+        assert replay.status_code == 201, replay.text
+        assert replay.json()["revision"] == revision
 
 
 @pytest.mark.asyncio

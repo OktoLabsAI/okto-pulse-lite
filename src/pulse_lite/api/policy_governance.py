@@ -585,24 +585,6 @@ class GuidelineMetricDirection(str, Enum):
     MAXIMUM = "maximum"
 
 
-class GuidelineMetricRequest(_ClosedModel):
-    metric_id: str = Field(
-        min_length=1,
-        max_length=POLICY_METRIC_ID_MAX_LENGTH,
-    )
-    code: str = Field(
-        min_length=1,
-        max_length=POLICY_METRIC_CODE_MAX_LENGTH,
-        pattern=_METRIC_CODE_PATTERN,
-    )
-    title: str = Field(min_length=1, max_length=500)
-    description: str = Field(min_length=1)
-    evaluation_rubric: str = Field(min_length=1)
-    target_entity_types: list[PolicyEntityType] = Field(min_length=1)
-    direction: GuidelineMetricDirection
-    default_threshold: int = Field(ge=0, le=100)
-
-
 class GuidelineRevisionPatchRequest(_ClosedModel):
     title: str | None = Field(
         default=None,
@@ -611,14 +593,10 @@ class GuidelineRevisionPatchRequest(_ClosedModel):
     )
     content: str | None = Field(default=None, min_length=1)
     tags: list[str] | None = None
-    metrics: list[GuidelineMetricRequest] | None = None
 
     @model_validator(mode="after")
     def require_change(self) -> GuidelineRevisionPatchRequest:
-        if all(
-            value is None
-            for value in (self.title, self.content, self.tags, self.metrics)
-        ):
+        if self.title is None and self.content is None and self.tags is None:
             raise ValueError("guideline_revision_patch_empty")
         return self
 
@@ -1457,22 +1435,6 @@ _SEMANTIC_OPERATION_TYPES: dict[str, tuple[str, str, str]] = {
 }
 
 
-def _domain_metric(payload: dict[str, Any]) -> object:
-    policy = import_module("core.domain.guideline_policy")
-    return policy.GuidelineMetric(
-        metric_id=payload["metric_id"],
-        code=payload["code"],
-        title=payload["title"],
-        description=payload["description"],
-        evaluation_rubric=payload["evaluation_rubric"],
-        target_entity_types=tuple(
-            policy.PolicyEntityType(item) for item in payload["target_entity_types"]
-        ),
-        direction=policy.GuidelineMetricDirection(payload["direction"]),
-        default_threshold=payload["default_threshold"],
-    )
-
-
 def _semantic_evidence(payload: dict[str, Any]) -> object:
     quality = import_module("core.domain.quality_assessment")
     return quality.EvidenceRef(**payload)
@@ -1690,11 +1652,6 @@ def _adapt_values(
             title=patch.get("title"),
             content=patch.get("content"),
             tags=(tuple(patch["tags"]) if patch.get("tags") is not None else None),
-            metrics=(
-                tuple(_domain_metric(item) for item in patch["metrics"])
-                if patch.get("metrics") is not None
-                else None
-            ),
         )
     if operation == "list_impact_items":
         guideline_id = adapted.pop("guideline_id")

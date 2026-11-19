@@ -1109,8 +1109,8 @@ permissions, read **Policy Governance** in this Help guide.
 
 Policy Governance turns reusable guideline prose into optional, explainable
 semantic assessments. A guideline always provides context to people and
-agents. Authors may also define custom metrics that evaluators score from 0 to
-100 using a written rubric.
+agents. Published revisions can contain legacy custom metrics with scoring
+rubrics and archived assessment results.
 
 ### Revisions and semantic versions
 
@@ -1118,9 +1118,8 @@ Published guideline revisions are immutable. Editing creates a successor and
 the author selects the semantic-version impact:
 
 - **Patch** — compatible wording or metadata correction
-- **Minor** — a compatible semantic metric expansion
-- **Major** — metric meaning, target, direction, or another incompatible
-  assessment contract changes
+- **Minor** — a compatible addition to the guideline
+- **Major** — an incompatible change to the guideline's meaning
 
 The current head is fenced against concurrent edits, and the server rejects a
 selected bump below the minimum required by the change. Use **Retire** or
@@ -1129,14 +1128,10 @@ selected bump below the minimum required by the change. Use **Retire** or
 ### Context and semantic metrics
 
 A guideline can contain prose only. This **context-only** form is valid and
-still helps people and agents without creating a scored policy gate. Add
-semantic metrics only when the guideline defines a quality that can be judged
-consistently from evidence.
-
-The active authoring interface intentionally does not expose policy classes,
-codes, Facts, predicates, or operators. Authors describe the quality in plain
-language and provide a concrete scoring rubric; stable metric identity is
-managed as read-only technical metadata.
+helps people and agents without creating a scored policy gate. In Pulse Lite,
+the revision editor updates guideline text and displays existing custom metric
+definitions as read-only records. New text revisions carry forward existing
+definitions.
 
 ### Add to board, review impact and adopt
 
@@ -1203,7 +1198,6 @@ waiver-event history is append-only.
 | Area | Capability group |
 |------|------------------|
 | Revisions | \`guidelines.revisions.*\` |
-| Metric authoring | \`guidelines.metrics.author\` |
 | Impact and adoption | \`guidelines.impact.preview\`, \`guidelines.adoption.manage\` |
 | Assessments | \`guidelines.assessments.read\`, \`guidelines.assessments.record\` |
 | Waivers | \`guidelines.waiver.*\` |
@@ -1235,11 +1229,10 @@ evaluation, transition reliance or waiver operations.
       title: 'Semantic guideline metrics',
       icon: <ListChecks size={16} />,
       content: `
-## Semantic guideline metrics — Authoring and board configuration
+## Semantic guideline metrics — History and board configuration
 
-Use semantic metrics when a guideline describes a quality that requires
-judgment, such as architectural fit, evidence strength, or user-value clarity.
-Keep the guideline context-only when prose is sufficient.
+Review the definitions and results stored with historical revisions when a
+guideline already uses semantic metrics.
 
 ### Confidence is fixed and system-owned
 
@@ -1252,7 +1245,7 @@ The board's **minimum confidence** is a currentness safeguard. A blocking
 binding cannot pass from an assessment below that value, even when its metric
 scores pass.
 
-### What authors configure
+### Reading a historical metric
 
 Each custom metric contains:
 
@@ -1266,8 +1259,8 @@ Each custom metric contains:
 | **Default threshold** | Guideline-wide passing value from 0 to 100 |
 
 Metric order is preserved in every revision. The technical Metric ID and
-stable key support history, findings, and board overrides; they are shown
-read-only under **Technical details**.
+stable key support history, findings, and board overrides. The revision editor
+displays both alongside the rubric, targets and threshold.
 
 Good rubrics identify observable evidence and anchor score ranges. For example:
 "0–39: no user outcome is stated; 40–69: outcome exists but is not measurable;
@@ -1277,8 +1270,7 @@ evidence also covers trade-offs and failure cases."
 ### Context-only revisions
 
 A revision with no custom metrics remains available as context to all entities.
-It produces no scored metric result and creates no blocking behavior. Add a
-metric in a later immutable revision when the team is ready to evaluate it.
+It produces no scored metric result and creates no blocking behavior.
 
 ### Board-specific behavior
 

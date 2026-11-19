@@ -7,18 +7,8 @@ import {
 } from 'react';
 import {
   Archive,
-  ArrowDown,
-  ArrowUp,
-  Check,
   CircleGauge,
-  FileText,
-  FlaskConical,
   History,
-  Lightbulb,
-  Plus,
-  Search,
-  SquareKanban,
-  Trash2,
   X,
 } from 'lucide-react';
 
@@ -32,6 +22,7 @@ import {
 } from '@/services/policy-governance-api';
 import type { Guideline } from '@/types';
 import type {
+  GuidelineMetric,
   GuidelineRevisionDetail,
   GuidelineLifecycleStatus,
   GuidelineVersionBump,
@@ -39,22 +30,8 @@ import type {
   RetireGuidelineRequest,
 } from '@/types/policy-governance';
 
-import {
-  SYSTEM_CONFIDENCE_METRIC,
-  canonicalSemanticMetrics,
-  newSemanticMetricDraft,
-  semanticMetricDraftToInput,
-  semanticMetricToDraft,
-  suggestMetricCode,
-  validateSemanticMetricDraft,
-  validateSemanticMetricDrafts,
-  type SemanticMetricDraft,
-} from './semanticMetricEditorModel';
-
-import {
-  GUIDELINE_ENTITY_TYPES,
-  createGuidelineClientId,
-} from './guidelineEditorShared';
+import { SYSTEM_CONFIDENCE_METRIC } from './semanticMetricEditorModel';
+import { createGuidelineClientId } from './guidelineEditorShared';
 
 const REVISION_PAGE_SIZE = 10;
 
@@ -111,20 +88,6 @@ const POLICY_TARGET_LABELS: Readonly<Record<PolicyEntityType, string>> = {
   test_scenario: 'Test scenario',
 };
 
-function PolicyTargetIcon({
-  target,
-  size = 18,
-}: {
-  target: PolicyEntityType;
-  size?: number;
-}) {
-  if (target === 'ideation') return <Lightbulb size={size} />;
-  if (target === 'refinement') return <Search size={size} />;
-  if (target === 'spec') return <FileText size={size} />;
-  if (target === 'test_scenario') return <FlaskConical size={size} />;
-  return <SquareKanban size={size} />;
-}
-
 function SystemConfidenceCard() {
   return (
     <article
@@ -173,8 +136,7 @@ function SystemConfidenceCard() {
             Board threshold
           </div>
           <p className="mt-1 text-xs text-gray-600 dark:text-gray-300">
-            Configured when this guideline is added to a board. It is not part
-            of the editable custom metric list.
+            Configured when this guideline is added to a board.
           </p>
         </div>
       </div>
@@ -182,285 +144,31 @@ function SystemConfidenceCard() {
   );
 }
 
-function SemanticMetricCard({
-  metric,
-  index,
-  disabled,
-  onChange,
-  onRemove,
-}: {
-  metric: SemanticMetricDraft;
-  index: number;
-  disabled: boolean;
-  onChange: (next: SemanticMetricDraft) => void;
-  onRemove: () => void;
-}) {
-  const validationError = validateSemanticMetricDraft(metric);
-  const toggleTarget = (target: PolicyEntityType) => {
-    onChange({
-      ...metric,
-      targetEntityTypes: metric.targetEntityTypes.includes(target)
-        ? metric.targetEntityTypes.filter((item) => item !== target)
-        : [...metric.targetEntityTypes, target],
-    });
-  };
-
+function LegacyMetricCard({ metric }: { metric: GuidelineMetric }) {
   return (
-    <article
-      className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900"
-      data-testid={`semantic-metric-editor-${index}`}
-    >
-      <div className="flex items-start justify-between gap-3">
+    <article className="rounded-xl border border-gray-200 bg-white p-4 text-xs text-gray-700 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
+      <h4 className="text-sm font-semibold text-gray-900 dark:text-white">
+        {metric.title}
+      </h4>
+      <p className="mt-1">{metric.description}</p>
+      <dl className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
-          <div className="text-sm font-semibold text-gray-900 dark:text-white">
-            Custom metric {index + 1}
-          </div>
-          <p className="mt-0.5 text-[11px] text-gray-500">
-            Describe one semantic quality that an evaluator can score from 0
-            to 100.
-          </p>
+          <dt className="font-semibold">Evaluation rubric</dt>
+          <dd className="whitespace-pre-wrap">{metric.evaluation_rubric}</dd>
         </div>
-        <button
-          type="button"
-          aria-label={`Remove custom metric ${index + 1}`}
-          disabled={disabled}
-          onClick={onRemove}
-          className="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-30 dark:hover:bg-red-500/10"
-        >
-          <Trash2 size={15} aria-hidden="true" />
-        </button>
-      </div>
-
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <label className="text-xs font-medium text-gray-700 dark:text-gray-200">
-          Metric title
-          <input
-            value={metric.title}
-            disabled={disabled}
-            onChange={(event) => {
-              const title = event.target.value;
-              onChange({
-                ...metric,
-                title,
-                code: metric.originalCode === null
-                  ? suggestMetricCode(title)
-                  : metric.code,
-              });
-            }}
-            placeholder="e.g. User value clarity"
-            className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
-          />
-        </label>
-        <label className="text-xs font-medium text-gray-700 dark:text-gray-200">
-          Description
-          <input
-            value={metric.description}
-            disabled={disabled}
-            onChange={(event) =>
-              onChange({ ...metric, description: event.target.value })
-            }
-            placeholder="What this score communicates"
-            className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
-          />
-        </label>
-      </div>
-
-      <label className="mt-4 block text-xs font-medium text-gray-700 dark:text-gray-200">
-        Evaluation rubric
-        <textarea
-          aria-label="Evaluation rubric"
-          value={metric.evaluationRubric}
-          disabled={disabled}
-          onChange={(event) =>
-            onChange({ ...metric, evaluationRubric: event.target.value })
-          }
-          rows={4}
-          placeholder="Explain what low, medium, and high scores mean. Include the evidence an evaluator should consider."
-          className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm leading-relaxed text-gray-900 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
-        />
-        <span className="mt-1 block text-[11px] font-normal text-gray-500">
-          A concrete rubric makes human and AI evaluations more consistent and
-          traceable.
-        </span>
-      </label>
-
-      <fieldset className="mt-4">
-        <legend className="text-xs font-semibold text-gray-700 dark:text-gray-200">
-          Evaluated entities
-        </legend>
-        <p className="mb-2 mt-0.5 text-[11px] text-gray-500">
-          Select every entity type for which this metric is meaningful.
-        </p>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {GUIDELINE_ENTITY_TYPES.map((target) => {
-            const selected = metric.targetEntityTypes.includes(target);
-            return (
-              <button
-                key={target}
-                type="button"
-                aria-pressed={selected}
-                aria-label={`${selected ? 'Remove' : 'Add'} ${POLICY_TARGET_LABELS[target]} metric target`}
-                disabled={disabled}
-                onClick={() => toggleTarget(target)}
-                className={`group flex min-h-20 items-center gap-3 rounded-lg border p-3 text-left transition ${
-                  selected
-                    ? 'border-blue-500 bg-blue-50 text-blue-900 ring-1 ring-blue-500 dark:border-blue-400 dark:bg-blue-500/15 dark:text-blue-100'
-                    : 'border-gray-200 bg-white text-gray-700 hover:border-blue-300 hover:bg-blue-50/50 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200 dark:hover:border-blue-500/60 dark:hover:bg-blue-500/10'
-                } disabled:cursor-not-allowed disabled:opacity-40`}
-              >
-                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
-                  selected
-                    ? 'bg-blue-600 text-white dark:bg-blue-500'
-                    : 'bg-gray-100 text-gray-500 group-hover:text-blue-600 dark:bg-gray-800 dark:text-gray-300'
-                }`}>
-                  <PolicyTargetIcon target={target} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold">
-                    {POLICY_TARGET_LABELS[target]}
-                  </span>
-                  <span className="mt-0.5 block text-[11px] opacity-70">
-                    Score this entity
-                  </span>
-                </span>
-                {selected && <Check size={16} aria-hidden="true" />}
-              </button>
-            );
-          })}
+        <div>
+          <dt className="font-semibold">Evaluated entities</dt>
+          <dd>{metric.target_entity_types.map((target) => POLICY_TARGET_LABELS[target] ?? target).join(', ')}</dd>
         </div>
-      </fieldset>
-
-      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
-        <fieldset>
-          <legend className="text-xs font-semibold text-gray-700 dark:text-gray-200">
-            Passing direction
-          </legend>
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            {([
-              {
-                value: 'minimum' as const,
-                label: 'Higher is better',
-                description: 'Pass at or above the threshold',
-                icon: ArrowUp,
-              },
-              {
-                value: 'maximum' as const,
-                label: 'Lower is better',
-                description: 'Pass at or below the threshold',
-                icon: ArrowDown,
-              },
-            ]).map((option) => {
-              const selected = metric.direction === option.value;
-              const Icon = option.icon;
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  aria-pressed={selected}
-                  disabled={disabled}
-                  onClick={() => onChange({
-                    ...metric,
-                    direction: option.value,
-                  })}
-                  className={`flex items-center gap-3 rounded-lg border p-3 text-left ${
-                    selected
-                      ? 'border-violet-500 bg-violet-50 ring-1 ring-violet-500 dark:border-violet-400 dark:bg-violet-500/15'
-                      : 'border-gray-200 hover:border-violet-300 dark:border-gray-700 dark:hover:border-violet-500/60'
-                  } disabled:opacity-40`}
-                >
-                  <Icon
-                    size={18}
-                    className={selected
-                      ? 'text-violet-700 dark:text-violet-200'
-                      : 'text-gray-400'}
-                    aria-hidden="true"
-                  />
-                  <span>
-                    <span className="block text-xs font-semibold text-gray-900 dark:text-white">
-                      {option.label}
-                    </span>
-                    <span className="mt-0.5 block text-[10px] text-gray-500">
-                      {option.description}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
-
-        <label className="text-xs font-semibold text-gray-700 dark:text-gray-200">
-          Default passing threshold
-          <div className="mt-2 rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-950/60">
-            <div className="flex items-center gap-3">
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={1}
-                value={metric.defaultThreshold}
-                disabled={disabled}
-                onChange={(event) => onChange({
-                  ...metric,
-                  defaultThreshold: event.target.value,
-                })}
-                aria-label={`Custom metric ${index + 1} default threshold`}
-                className="min-w-0 flex-1 accent-violet-600"
-              />
-              <input
-                type="number"
-                aria-label={`Custom metric ${index + 1} default threshold value`}
-                min={0}
-                max={100}
-                step={1}
-                value={metric.defaultThreshold}
-                disabled={disabled}
-                onChange={(event) => onChange({
-                  ...metric,
-                  defaultThreshold: event.target.value,
-                })}
-                className="w-20 rounded-md border border-gray-300 bg-white px-2 py-1.5 text-center text-sm font-semibold text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
-              />
-            </div>
-            <p className="mt-2 text-[10px] font-normal text-gray-500">
-              Boards can override this value when adopting the guideline.
-            </p>
-          </div>
-        </label>
-      </div>
-
-      <details className="mt-4 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-950/50">
-        <summary className="cursor-pointer text-xs font-semibold text-gray-700 dark:text-gray-200">
-          Technical details
-        </summary>
-        <dl className="mt-3 grid gap-3 md:grid-cols-2">
-          <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">
-              Metric ID
-            </dt>
-            <dd className="mt-1 break-all font-mono text-xs text-gray-700 dark:text-gray-200">
-              {metric.metricId}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">
-              Stable metric key
-            </dt>
-            <dd className="mt-1 break-all font-mono text-xs text-gray-700 dark:text-gray-200">
-              {metric.code || 'Generated from the title'}
-            </dd>
-          </div>
-        </dl>
-      </details>
-
-      {validationError && (
-        <p
-          role="alert"
-          className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
-        >
-          {validationError}
-        </p>
-      )}
+        <div>
+          <dt className="font-semibold">Default passing threshold</dt>
+          <dd>{metric.direction === 'minimum' ? 'At least' : 'At most'} {metric.default_threshold}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold">Metric ID and key</dt>
+          <dd className="break-all font-mono">{metric.metric_id} · {metric.code}</dd>
+        </div>
+      </dl>
     </article>
   );
 }
@@ -666,8 +374,6 @@ export function GuidelineRevisionEditor({
     && permissions.has('guidelines.revisions.read');
   const canCreateRevision =
     canRead && permissions.has('guidelines.revisions.create');
-  const canAuthorMetrics =
-    canCreateRevision && permissions.has('guidelines.metrics.author');
   const canRetire =
     canRead && permissions.has('guidelines.revisions.retire');
   const authorityError = permissions.error
@@ -695,7 +401,6 @@ export function GuidelineRevisionEditor({
   const [retirementOpen, setRetirementOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
-  const [metrics, setMetrics] = useState<SemanticMetricDraft[]>([]);
   const [versionBump, setVersionBump] =
     useState<GuidelineVersionBump>('patch');
   const [currentHeadRevision, setCurrentHeadRevision] =
@@ -718,7 +423,6 @@ export function GuidelineRevisionEditor({
   const resetDraft = useCallback((revision: GuidelineRevisionDetail) => {
     setTitle(revision.title);
     setContent(revision.content);
-    setMetrics(revision.metrics.map(semanticMetricToDraft));
     setVersionBump('patch');
     setMutationError(null);
   }, []);
@@ -815,55 +519,19 @@ export function GuidelineRevisionEditor({
     return () => window.clearTimeout(timeout);
   }, [initialSection, latest, loading]);
 
-  const draftMetricInputs = useMemo(() => {
-    try {
-      return metrics.map(semanticMetricDraftToInput);
-    } catch {
-      return null;
-    }
-  }, [metrics]);
-
-  const currentMetricInputs = useMemo(
-    () => latest?.metrics ?? [],
-    [latest],
-  );
-
-  const metricsChanged = useMemo(
-    () => Boolean(
-      draftMetricInputs
-      && JSON.stringify(canonicalSemanticMetrics(draftMetricInputs))
-        !== JSON.stringify(canonicalSemanticMetrics(currentMetricInputs)),
-    ),
-    [currentMetricInputs, draftMetricInputs],
-  );
-
   const changeSummary = useMemo(() => {
     if (!latest) return [];
     const changes: string[] = [];
     if (title.trim() !== latest.title) changes.push('title');
     if (content.trim() !== latest.content) changes.push('body');
-    if (metricsChanged) changes.push('semantic metrics');
     return changes;
-  }, [
-    content,
-    latest,
-    metricsChanged,
-    title,
-  ]);
-
-  const metricError = useMemo(
-    () => validateSemanticMetricDrafts(metrics),
-    [metrics],
-  );
+  }, [content, latest, title]);
 
   const saveRevision = async () => {
     if (
       !latest
       || currentHeadRevision === null
-      || !draftMetricInputs
-      || metricError
       || !canCreateRevision
-      || (metricsChanged && !canAuthorMetrics)
       || !title.trim()
       || !content.trim()
       || changeSummary.length === 0
@@ -878,8 +546,6 @@ export function GuidelineRevisionEditor({
       const patch = {
         ...(title.trim() !== latest.title ? { title: title.trim() } : {}),
         ...(content.trim() !== latest.content ? { content: content.trim() } : {}),
-        // An unchanged set must be omitted: supplying metrics requires author authority.
-        ...(metricsChanged ? { metrics: draftMetricInputs } : {}),
       };
       const declaredVersion = nextSemanticVersion(latest.semantic_version, versionBump);
       const fingerprint = JSON.stringify([latest.revision_id, declaredVersion, patch]);
@@ -1011,14 +677,6 @@ export function GuidelineRevisionEditor({
         : latest.semantic_version !== adoptedRevision.semanticVersion
     ),
   );
-
-  const updateMetric = (index: number, next: SemanticMetricDraft) => {
-    setMetrics((current) =>
-      current.map((metric, currentIndex) =>
-        currentIndex === index ? next : metric,
-      ),
-    );
-  };
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/55 p-4">
@@ -1338,90 +996,39 @@ export function GuidelineRevisionEditor({
                   aria-labelledby="guideline-semantic-metrics-title"
                   className="scroll-mt-6 focus:outline-none"
                 >
-                  {canCreateRevision && !canAuthorMetrics && (
-                    <div
-                      role="status"
-                      data-testid="semantic-metrics-readonly"
-                      className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
-                    >
-                      Semantic metrics are read-only. You may still create a
-                      text-only revision that preserves the current metrics.
-                      Changing metrics requires{' '}
-                      <code>guidelines.metrics.author</code> and its historical
-                      authority <code>spec.entity.edit_fields</code>.
-                    </div>
-                  )}
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3
-                        id="guideline-semantic-metrics-title"
-                        className="text-base font-semibold text-gray-900 dark:text-white"
-                      >
-                        Semantic metrics
-                      </h3>
-                      <p className="mt-1 text-xs text-gray-500">
-                        Define qualities that humans and agents score from 0 to
-                        100. Board-level enforcement is configured during
-                        adoption.
-                      </p>
-                      <ContextualHelpLink
-                        sectionId="semantic-guideline-metrics"
-                        className="mt-2 text-[11px]"
-                        testId="semantic-metrics-help"
-                      >
-                        How semantic metrics work
-                      </ContextualHelpLink>
-                    </div>
-                    <button
-                      type="button"
-                      data-testid="add-semantic-metric"
-                      disabled={busy || !canAuthorMetrics}
-                      title={
-                        canAuthorMetrics
-                          ? 'Add a custom semantic metric'
-                          : 'Requires guidelines.metrics.author and spec.entity.edit_fields'
-                      }
-                      onClick={() => setMetrics((current) => [
-                        ...current,
-                        newSemanticMetricDraft(),
-                      ])}
-                      className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-40"
-                    >
-                      <Plus size={13} />
-                      Add custom metric
-                    </button>
-                  </div>
-
+                  <h3
+                    id="guideline-semantic-metrics-title"
+                    className="text-base font-semibold text-gray-900 dark:text-white"
+                  >
+                    Semantic metrics
+                  </h3>
+                  <ContextualHelpLink
+                    sectionId="semantic-guideline-metrics"
+                    className="mt-2 text-[11px]"
+                    testId="semantic-metrics-help"
+                  >
+                    How semantic metrics work
+                  </ContextualHelpLink>
                   <div className="mt-3 space-y-3">
                     <SystemConfidenceCard />
-                    {metrics.length === 0 ? (
+                    {latest.metrics.length > 0 ? (
+                      <>
+                        <p className="text-xs text-gray-500" data-testid="semantic-metrics-readonly">
+                          Custom metrics on this revision are read-only.
+                        </p>
+                        {latest.metrics.map((metric) => (
+                          <LegacyMetricCard key={metric.metric_id} metric={metric} />
+                        ))}
+                      </>
+                    ) : (
                       <div className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-sm text-gray-500 dark:border-gray-700">
                         <strong className="block text-gray-700 dark:text-gray-200">
                           Context-only guideline
                         </strong>
                         <span className="mt-1 block">
-                          This revision has no custom semantic metrics.
-                          Confidence remains system-owned assessment metadata
-                          and is configured at board adoption.
+                          This revision provides guideline context without custom metrics.
                         </span>
                       </div>
-                    ) : (
-                      metrics.map((metric, index) => (
-                        <SemanticMetricCard
-                          key={metric.localId}
-                          metric={metric}
-                          index={index}
-                          disabled={busy || !canAuthorMetrics}
-                          onChange={(next) => updateMetric(index, next)}
-                          onRemove={() =>
-                            setMetrics((current) =>
-                              current.filter(
-                                (_, currentIndex) => currentIndex !== index,
-                              ),
-                            )
-                          }
-                        />
-                      ))
                     )}
                   </div>
                 </section>
@@ -1444,11 +1051,6 @@ export function GuidelineRevisionEditor({
                   ) : (
                     <p className="mt-2 text-sm text-gray-500">
                       No changes from v{latest.semantic_version}.
-                    </p>
-                  )}
-                  {metricError && (
-                    <p className="mt-2 text-xs text-amber-700 dark:text-amber-300">
-                      {metricError}
                     </p>
                   )}
                   {mutationError && (
@@ -1474,10 +1076,8 @@ export function GuidelineRevisionEditor({
                       disabled={
                         busy
                         || !canCreateRevision
-                        || (metricsChanged && !canAuthorMetrics)
                         || currentHeadRevision === null
                         || changeSummary.length === 0
-                        || Boolean(metricError)
                         || !title.trim()
                         || !content.trim()
                       }

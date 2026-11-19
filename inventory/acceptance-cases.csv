@@ -88,6 +88,6 @@ A86,Erro de Mermaid não destrói resource anteriormente válido.,PENDING,
 A87,"Lineage/dependencies/`precedes` preservados em sua UI e motor original, independentes de Mermaid.",PENDING,
 A88,"Mockup HTML/artefatos suportados mantêm editor, preview seguro e vínculo à entidade.",PENDING,
 A89,"Guidelines mantêm CRUD, versões, escopos, associação e resolução de precedência.",PENDING,
-A90,"Definição de **métricas customizáveis associadas a guidelines** deixa de existir na UI e em contratos novos, sem remover métricas nativas ou dados legados sem política.",PENDING,
+A90,"Definição de **métricas customizáveis associadas a guidelines** deixa de existir na UI e em contratos novos, sem remover métricas nativas ou dados legados sem política.",PARTIAL,inventory/r5-a1-guideline-revision-verification.json
 A91,"Design System mantém CRUD, conteúdo estruturado, versões, associação e aplicação nos mockups.",PENDING,
 A92,Diff de UI/REST/MCP/storage e testes demonstram nenhuma remoção colateral fora da matriz.,PENDING,

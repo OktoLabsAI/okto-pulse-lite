@@ -46,11 +46,6 @@ vi.mock('@/hooks/usePermissions', () => ({
 
 import { GuidelineRevisionEditor } from '../GuidelineRevisionEditor';
 import { PolicyGovernanceApiError } from '@/services/policy-governance-api';
-import {
-  newSemanticMetricDraft,
-  validateSemanticMetricDraft,
-  validateSemanticMetricDrafts,
-} from '../semanticMetricEditorModel';
 
 const guideline = {
   id: 'guideline-1',
@@ -160,7 +155,7 @@ function renderEditor(
   );
 }
 
-describe('GuidelineRevisionEditor semantic authoring', () => {
+describe('GuidelineRevisionEditor', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     permissionState.isLoading = false;
@@ -181,173 +176,22 @@ describe('GuidelineRevisionEditor semantic authoring', () => {
     });
   });
 
-  it('shows fixed Confidence and removes deterministic authoring controls', async () => {
-    renderEditor(revision([metric]));
+  it('shows fixed Confidence and all legacy metrics without exposing authoring', async () => {
+    const historical = revision([{ ...metric, target_entity_types: ['spec', 'card'] }]);
+    renderEditor(historical);
 
     expect(await screen.findByText('Semantic metrics')).toBeInTheDocument();
-    expect(screen.getByTestId('system-confidence-metric')).toHaveTextContent(
-      'Confidence',
-    );
-    expect(screen.getByTestId('system-confidence-metric')).toHaveTextContent(
-      'System-owned',
-    );
-    expect(screen.getByText('metric-1')).toBeInTheDocument();
-    expect(screen.queryByText('Policy class')).not.toBeInTheDocument();
-    expect(screen.queryByText('Deterministic predicates')).not.toBeInTheDocument();
-    expect(screen.queryByText('Operator')).not.toBeInTheDocument();
-    expect(screen.queryByText('Code')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Add Sprint metric target' })).not.toBeInTheDocument();
-  });
-
-  it('refuses an unsupported wire target without offering conversion or writing', async () => {
-    const invalid = { ...metric, target_entity_types: ['sprint'] } as unknown as GuidelineMetric;
-    renderEditor(revision([invalid]));
-    await screen.findByText('Metric entity type is unsupported.');
-    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'New title' } });
-    expect(screen.getByTestId('create-guideline-revision')).toBeDisabled();
-    expect(screen.queryByRole('button', { name: /historical Sprint/ })).not.toBeInTheDocument();
+    expect(screen.getByTestId('system-confidence-metric')).toHaveTextContent('System-owned');
+    expect(screen.getByTestId('semantic-metrics-readonly')).toBeInTheDocument();
+    expect(screen.getByText(metric.title)).toBeInTheDocument();
+    expect(screen.getByText(metric.description)).toBeInTheDocument();
+    expect(screen.getByText(metric.evaluation_rubric)).toBeInTheDocument();
+    expect(screen.getByText('Spec, Card')).toBeInTheDocument();
+    expect(screen.getByText('At least 70')).toBeInTheDocument();
+    expect(screen.getByText('metric-1 · evidence_strength')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /\b(?:add|remove)\b.*metric/i })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Metric title')).not.toBeInTheDocument();
     expect(policyApiMock.createGuidelineRevision).not.toHaveBeenCalled();
-  });
-
-  it('removes a native target with explicit version bump and preserves the loaded revision', async () => {
-    const historical = revision([{ ...metric, target_entity_types: ['spec', 'card'] }]);
-    const original = JSON.stringify(historical);
-    renderEditor(historical);
-    const remove = await screen.findByRole('button', { name: 'Remove Card metric target' });
-    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'New title' } });
-    expect(screen.getByTestId('create-guideline-revision')).toBeEnabled();
-    expect(policyApiMock.createGuidelineRevision).not.toHaveBeenCalled();
-    fireEvent.click(remove);
-    fireEvent.change(screen.getByLabelText('Version bump'), { target: { value: 'major' } });
-    expect(screen.getByTestId('create-guideline-revision')).toBeEnabled();
-    fireEvent.click(screen.getByTestId('create-guideline-revision'));
-    await waitFor(() => expect(policyApiMock.createGuidelineRevision).toHaveBeenCalledTimes(1));
-    expect(policyApiMock.createGuidelineRevision.mock.calls[0][2].patch.metrics[0].target_entity_types).toEqual(['spec']);
-    expect(JSON.stringify(historical)).toBe(original);
-  });
-
-  it('does not grant metric authoring authority to remove a native target', async () => {
-    grant('guidelines.revisions.read', 'guidelines.revisions.create');
-    renderEditor(revision([{ ...metric, target_entity_types: ['card'] }]));
-    expect(await screen.findByRole('button', { name: 'Remove Card metric target' })).toBeDisabled();
-    expect(screen.getByTestId('create-guideline-revision')).toBeDisabled();
-    expect(policyApiMock.createGuidelineRevision).not.toHaveBeenCalled();
-  });
-
-  it('creates a semantic revision using the native REST patch', async () => {
-    renderEditor();
-    await screen.findByText('Context-only guideline');
-
-    fireEvent.click(screen.getByTestId('add-semantic-metric'));
-    fireEvent.change(screen.getByLabelText('Metric title'), {
-      target: { value: 'User value clarity' },
-    });
-    fireEvent.change(screen.getByLabelText('Description'), {
-      target: { value: 'How clearly the user outcome is defined.' },
-    });
-    fireEvent.change(screen.getByLabelText('Evaluation rubric'), {
-      target: {
-        value: '0 has no outcome; 70 has a measurable outcome; 100 has traceable evidence.',
-      },
-    });
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Add Spec metric target' }),
-    );
-    fireEvent.click(
-      screen.getByRole('button', { name: /Lower is better/i }),
-    );
-    fireEvent.change(
-      screen.getByLabelText('Custom metric 1 default threshold value'),
-      { target: { value: '30' } },
-    );
-    fireEvent.change(screen.getByLabelText('Version bump'), {
-      target: { value: 'minor' },
-    });
-
-    const create = screen.getByTestId('create-guideline-revision');
-    expect(create).toBeEnabled();
-    fireEvent.click(create);
-
-    await waitFor(() => {
-      expect(policyApiMock.createGuidelineRevision).toHaveBeenCalledTimes(1);
-    });
-    expect(policyApiMock.createGuidelineRevision.mock.calls[0][0])
-      .toBe('board-1');
-    expect(policyApiMock.createGuidelineRevision.mock.calls[0][1])
-      .toBe(guideline.id);
-    const request = policyApiMock.createGuidelineRevision.mock.calls[0][2];
-    expect(request).toEqual({
-      idempotency_key: expect.any(String),
-      declared_semantic_version: '1.2.0',
-      patch: { metrics: expect.any(Array) },
-    });
-    expect(request.patch.metrics).toEqual([
-      expect.objectContaining({
-        code: 'user_value_clarity',
-        title: 'User value clarity',
-        description: 'How clearly the user outcome is defined.',
-        evaluation_rubric:
-          '0 has no outcome; 70 has a measurable outcome; 100 has traceable evidence.',
-        target_entity_types: ['spec'],
-        direction: 'maximum',
-        default_threshold: 30,
-      }),
-    ]);
-    expect(request.patch.metrics).not.toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ code: 'confidence' }),
-      ]),
-    );
-    expect(request).not.toHaveProperty('expected_head_revision');
-    expect(request).not.toHaveProperty('version_bump');
-    expect(request.patch).not.toHaveProperty('tags');
-    expect(await screen.findByText('Created v1.2.0 · Minor bump.')).toBeInTheDocument();
-  });
-
-  it('publishes an empty metrics array when returning to context-only', async () => {
-    renderEditor(revision([metric]));
-    await screen.findByTestId('semantic-metric-editor-0');
-
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Remove custom metric 1' }),
-    );
-    fireEvent.click(screen.getByTestId('create-guideline-revision'));
-
-    await waitFor(() => {
-      expect(policyApiMock.createGuidelineRevision).toHaveBeenCalledWith(
-        'board-1',
-        guideline.id,
-        {
-          idempotency_key: expect.any(String),
-          declared_semantic_version: '1.1.1',
-          patch: { metrics: [] },
-        },
-      );
-    });
-  });
-
-  it('matches Core metric-code syntax and case-insensitive reservations', () => {
-    const draft = {
-      ...newSemanticMetricDraft(),
-      metricId: 'metric-1',
-      title: 'Traceability',
-      code: 'Traceability.v2:API-check',
-      description: 'Rates traceability.',
-      evaluationRubric: '0 is absent; 100 is complete.',
-      targetEntityTypes: ['spec' as const],
-    };
-    expect(validateSemanticMetricDraft(draft)).toBeNull();
-
-    const reserved = { ...draft, metricId: 'metric-2', code: 'Confidence' };
-    expect(validateSemanticMetricDraft(reserved)).toMatch(/system-owned/i);
-
-    const duplicate = {
-      ...draft,
-      metricId: 'metric-2',
-      code: 'traceability.V2:api-CHECK',
-    };
-    expect(validateSemanticMetricDrafts([draft, duplicate]))
-      .toMatch(/keys must be unique/i);
   });
 
   it('keeps edits and the idempotency key on retry, but changes the key for a new payload', async () => {
@@ -400,21 +244,6 @@ describe('GuidelineRevisionEditor semantic authoring', () => {
     expect(screen.queryByText(/Created v/)).not.toBeInTheDocument();
   });
 
-  it('rejects a threshold outside 0..100', async () => {
-    renderEditor(revision([metric]));
-    await screen.findByTestId('semantic-metric-editor-0');
-
-    fireEvent.change(
-      screen.getByLabelText('Custom metric 1 default threshold value'),
-      { target: { value: '101' } },
-    );
-
-    expect(
-      screen.getAllByText(/whole number from 0 to 100/i).length,
-    ).toBeGreaterThan(0);
-    expect(screen.getByTestId('create-guideline-revision')).toBeDisabled();
-  });
-
   it('opens the dedicated semantic help from the editor', async () => {
     const listener = vi.fn();
     window.addEventListener(CONTEXTUAL_HELP_EVENT, listener);
@@ -437,7 +266,7 @@ describe('GuidelineRevisionEditor semantic authoring', () => {
 
     expect(await screen.findByText(/Revision history is read-only/i))
       .toBeInTheDocument();
-    expect(screen.getByTestId('add-semantic-metric')).toBeDisabled();
+    expect(screen.queryByTestId('add-semantic-metric')).not.toBeInTheDocument();
     expect(screen.getByTestId('create-guideline-revision')).toBeDisabled();
   });
 
@@ -448,16 +277,9 @@ describe('GuidelineRevisionEditor semantic authoring', () => {
     );
     renderEditor(revision([metric]));
 
-    expect(
-      await screen.findByTestId('semantic-metrics-readonly'),
-    ).toHaveTextContent(
-      /guidelines\.metrics\.author.*spec\.entity\.edit_fields/s,
-    );
-    expect(screen.getByTestId('add-semantic-metric')).toBeDisabled();
-    expect(screen.getByLabelText('Metric title')).toBeDisabled();
-    expect(
-      screen.getByRole('button', { name: 'Remove custom metric 1' }),
-    ).toBeDisabled();
+    expect(await screen.findByTestId('semantic-metrics-readonly')).toBeInTheDocument();
+    expect(screen.getByText(metric.title)).toBeInTheDocument();
+    expect(screen.queryByLabelText('Metric title')).not.toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('Guideline body'), {
       target: {
@@ -481,22 +303,4 @@ describe('GuidelineRevisionEditor semantic authoring', () => {
     });
   });
 
-  it('fails closed when metric-author authority is lost after editing metrics', async () => {
-    renderEditor(revision([metric]));
-    await screen.findByTestId('semantic-metric-editor-0');
-
-    fireEvent.change(screen.getByLabelText('Metric title'), {
-      target: { value: 'Changed evidence strength' },
-    });
-    permissionState.allowed.delete('guidelines.metrics.author');
-    fireEvent.change(screen.getByLabelText('Guideline body'), {
-      target: { value: 'Trigger an authority-aware rerender.' },
-    });
-
-    expect(
-      await screen.findByTestId('semantic-metrics-readonly'),
-    ).toBeInTheDocument();
-    expect(screen.getByTestId('create-guideline-revision')).toBeDisabled();
-    expect(policyApiMock.createGuidelineRevision).not.toHaveBeenCalled();
-  });
 });

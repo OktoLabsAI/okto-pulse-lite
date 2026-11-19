@@ -122,7 +122,7 @@ export type NonEmptyArray<T> = [T, ...T[]];
 
 export type GuidelineMetricDirection = 'minimum' | 'maximum';
 
-export interface GuidelineMetricInput {
+export interface GuidelineMetric {
   metric_id: string;
   code: string;
   title: string;
@@ -132,8 +132,6 @@ export interface GuidelineMetricInput {
   direction: GuidelineMetricDirection;
   default_threshold: number;
 }
-
-export type GuidelineMetric = GuidelineMetricInput;
 
 export type GuidelineMetricThresholdOverrides = Record<string, number>;
 
@@ -686,7 +684,6 @@ export interface CreateGuidelineRevisionRequest {
     title?: string;
     content?: string;
     tags?: string[];
-    metrics?: GuidelineMetricInput[];
   };
 }
 

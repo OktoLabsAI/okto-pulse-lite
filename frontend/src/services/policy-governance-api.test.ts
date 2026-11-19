@@ -404,7 +404,6 @@ describe('policy-governance-api', () => {
         patch: {
           title: 'Breaking',
           content: 'Changes established meaning.',
-          metrics: [],
         },
       })
       .catch((caught: unknown) => caught);
