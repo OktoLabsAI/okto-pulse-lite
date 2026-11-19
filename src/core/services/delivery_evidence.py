@@ -14,6 +14,7 @@ from core.application.delivery_errors import DeliveryGateBlocked
 from core.ports.relational_application import (
     require_relational_application_adapter,
 )
+from core.services.lite_completion import completion_store, require_lite_completion
 
 
 def delivery_store(session: object):
@@ -60,6 +61,10 @@ async def require_spec_delivery(
     ``advisory`` the aggregated verdict is surfaced through the rollup read
     without blocking the transition.
     """
+    lite = completion_store(session)
+    if lite is not None:
+        await require_lite_completion(lite, spec=spec, board=board)
+        return
     if resolve_delivery_gate_mode(board) != "blocking":
         return
     if getattr(spec, "skip_delivery_evidence", False):
@@ -102,6 +107,10 @@ async def require_card_delivery(
     The shared factual assessment accepts current proof before DONE; Card
     lifecycle remains separate from the proposed transition.
     """
+    lite = completion_store(session)
+    if lite is not None and getattr(card, "spec_id", None) == getattr(spec, "id", None):
+        await require_lite_completion(lite, spec=spec, board=board, card=card)
+        return
     if resolve_delivery_gate_mode(board) != "blocking":
         return
     raw_type = getattr(card, "card_type", None)

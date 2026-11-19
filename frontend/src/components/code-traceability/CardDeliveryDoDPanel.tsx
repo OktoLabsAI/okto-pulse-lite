@@ -21,6 +21,9 @@ interface Props {
   onChanged?: () => void; onStage?: (draft: CardDeliveryBatchDraft) => void; onOpenTests?: () => void;
   reportRequest?: { status: 'validation' | 'done'; requestId: string };
   onReportClosed?: () => void;
+  onProgressTransition?: (status: 'validation' | 'done') => Promise<boolean>;
+  transitionBusy?: boolean;
+  transitionError?: string | null;
 }
 const titles: Record<TaskDeliveryState, string> = {
   updating_or_unknown: 'Delivery not confirmed', needs_attention: 'Needs attention', optional_or_waived: 'Not required', verification_failed: 'Verification failed',
@@ -29,7 +32,8 @@ const titles: Record<TaskDeliveryState, string> = {
 };
 
 export function CardDeliveryDoDPanel({ boardId, card, spec, active = true, revision = 0, refreshRequest = 0, canWaiver = false,
-  canProgress = false, onChanged, onOpenTests, focusDiagnosis, focusRecordId, onOpenReadinessCard, reportRequest, onReportClosed }: Props) {
+  canProgress = false, onChanged, onOpenTests, focusDiagnosis, focusRecordId, onOpenReadinessCard, reportRequest, onReportClosed,
+  onProgressTransition, transitionBusy, transitionError }: Props) {
   const projection = useTaskDelivery(boardId, card.spec_id, card.id, active, revision, refreshRequest);
   const [details, setDetails] = useState(Boolean(focusDiagnosis || focusRecordId));
   const [form, setForm] = useState<'progress' | 'delivery_report' | null>(null);
@@ -102,6 +106,18 @@ export function CardDeliveryDoDPanel({ boardId, card, spec, active = true, revis
         {!form && (projection.error ? <button type="button" className="btn btn-primary" onClick={projection.retry}>Retry delivery assessment</button>
           : action && action.kind !== 'open_details' && (action.owner !== 'user' || canProgress || action.kind === 'retry')
             ? <button ref={button} type="button" className="btn btn-primary" onClick={primary}>{action.label}</button> : null)}
+        {form === 'delivery_report' && onProgressTransition && <div className="space-y-2">
+          <button type="button" className="btn btn-secondary" disabled={transitionBusy} onClick={async () => {
+            if (await onProgressTransition(reportStatus)) {
+              setForm(null);
+              onReportClosed?.();
+              projection.refresh();
+            }
+          }}>
+            {reportStatus === 'done' ? 'Complete using recorded progress' : 'Move to Validation using recorded progress'}
+          </button>
+          {transitionError && <p role="alert">{transitionError}</p>}
+        </div>}
         {form && summary && <HumanTaskSubmissionForm key={`${card.id}:${form}:${correction?.submissionId ?? ''}`} boardId={boardId} cardId={card.id} summary={summary}
           correction={form === 'progress' ? correction : undefined}
           action={form} requestedStatus={reportStatus} active={active && details && current}

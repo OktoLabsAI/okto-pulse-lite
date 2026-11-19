@@ -798,10 +798,10 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
 
       <SettingsSection
         title="Task Validation Gate"
-        description="Controls the gate before execution work can be completed."
+        description="Controls validation before completion and the thresholds for execution reviews."
         icon={<Shield size={12} />}
       >
-        <SettingRow label="Require task validation" description="Tasks must pass validation before moving to Done.">
+        <SettingRow label="Require task validation" description="Tasks and Bugs need current passing scenario results before moving to Done.">
           <SettingsToggle
             checked={settings.require_task_validation}
             onChange={() => onChange({ require_task_validation: !settings.require_task_validation })}
@@ -1136,12 +1136,12 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
 
       <SettingsSection
         title="Delivery Evidence Gate"
-        description="Requires accepted delivery proof before a task or a Spec can be completed. Test cards authenticate via passed scenarios and stay exempt."
+        description="Controls whether current implementation and validation results are required to complete a Card or Spec."
         icon={<Shield size={12} />}
       >
         <SettingRow
           label="Enforcement mode"
-          description="Governs both card → Done and Spec → Done. Default: Blocking."
+          description="Applies to Cards and Specs. Blocking is the default."
         >
           {null}
         </SettingRow>
@@ -1155,9 +1155,9 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
               resolveDeliveryGateMode(settings.delivery_evidence_gate) === mode;
             const titles: Record<'advisory' | 'blocking', string> = {
               advisory:
-                'The coverage verdict is shown on the card and the Spec rollup without blocking completion.',
+                'Progress is shown in the completion guide. Other configured gates still apply.',
               blocking:
-                'Card → Done and Spec → Done are rejected with delivery_evidence_incomplete until every obligation has accepted proof or a human waiver.',
+                'Completion requires current results for the active implementation and validation scope.',
             };
             return (
               <button

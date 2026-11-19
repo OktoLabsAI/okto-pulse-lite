@@ -1100,7 +1100,7 @@ def create_community_app():
         register_relational_application_adapter,
     )
 
-    register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter(enable_lite_progress_completion=True))
     from pulse_lite.adapters.relational_effects import (
         register_community_relational_effects,
     )

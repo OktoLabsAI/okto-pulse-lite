@@ -48,15 +48,15 @@ A46,erros tipados e idempotência,PENDING,
 A47,concorrência otimista.,PENDING,
 A48,autor=avaliador permitido,PARTIAL,tests/test_lite_reviewer_attribution.py; tests/test_lite_ideation_lifecycle.py
 A49,sem aprovação humana obrigatória,PARTIAL,tests/test_lite_ideation_lifecycle.py
-A50,gates estruturais ainda bloqueiam quando configurados,PENDING,
+A50,gates estruturais ainda bloqueiam quando configurados,CHECKPOINT,tests/test_lite_completion.py
 A51,mesma Spec aceita novo escopo em andamento,PENDING,
 A52,recalcula percentuais sem apagar progressos,PARTIAL,tests/test_lite_scope_progress.py
 A53,cenário compartilhado contado uma vez,PARTIAL,tests/test_lite_scope_progress.py
-A54,resultados stale não aprovam,PARTIAL,tests/test_lite_scope_progress.py
+A54,resultados stale não aprovam,CHECKPOINT,tests/test_lite_completion.py
 A55,Bug corrects não reabre automaticamente original,CHECKPOINT,tests/test_lite_mcp_corrections.py
 A56,report + next atômico,PENDING,
-A57,Card sem critérios aparece como pendência,PARTIAL,tests/test_lite_scope_progress.py
-A58,Spec com critérios órfãos não obtém conclusão falsa.,PARTIAL,tests/test_lite_scope_progress.py
+A57,Card sem critérios aparece como pendência,CHECKPOINT,tests/test_lite_completion.py
+A58,Spec com critérios órfãos não obtém conclusão falsa.,CHECKPOINT,tests/test_lite_completion.py
 A59,interface desktop comparada baseline por screenshots,CHECKPOINT,inventory/visual-comparison.json
 A60,mobile comparado,CHECKPOINT,inventory/visual-comparison.json
 A61,no unauthorized UI removal,PARTIAL,CHANGE_MATRIX.csv; inventory/visual-comparison.json

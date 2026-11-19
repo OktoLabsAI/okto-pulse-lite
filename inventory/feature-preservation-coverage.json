@@ -2,8 +2,8 @@
   "total_inventory": 30274,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27268,
-    "MODIFY": 3004,
+    "KEEP": 27235,
+    "MODIFY": 3037,
     "REMOVE": 2,
     "UNDECIDED_BLOCKING": 0
   },
@@ -6853,7 +6853,7 @@
       "evidence": []
     },
     "board_setting:require_task_validation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "board_setting:require_test_task_for_bug": {
@@ -19517,7 +19517,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/code-traceability/CardLedgerPanel.tsx": {
@@ -20069,7 +20069,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/kanban/CardModal.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/kanban/CardResourcesPanel.tsx": {
@@ -107797,15 +107797,15 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#CardDeliveryDoDPanel:CardDeliveryDoDPanel:31": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#Props::15": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/CardLedgerPanel.tsx#<module>::1": {
@@ -110109,111 +110109,111 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ActivityTab::4537": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#BugWorkflowRemediationPanel::202": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardLineagePanel::2845": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModalProps::323": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardReferencesTab::136": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardTestsTab::132": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardValidationTab::140": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ChoiceBoardRenderer::4625": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CommentsTab::4773": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#DependenciesSection::3550": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ExecutionReportsPanel:ExecutionReportsPanel:2996": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#LinkedSpecItemsSection::3457": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#Md::4555": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#MentionInput::4560": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#QATab::3698": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#SeenByIndicator::3678": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#SeenMap::3676": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#SeenRecord::3675": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TEST_EVIDENCE_FIELDS::145": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TaskValidationHierarchySnapshot::333": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TestEvidenceTab:TestEvidenceTab:3198": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TestScenariosSection::3337": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationHistoryMetric::3915": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationMetricInput::3847": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationsTab::3970": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/CardResourcesPanel.tsx#<module>::1": {

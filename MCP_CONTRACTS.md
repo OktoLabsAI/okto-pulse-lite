@@ -83,9 +83,19 @@ request body and `request_id` to recover the original response.
 The Card retains its lifecycle state. A completed Card can receive the first
 result of a scenario whose creation history follows the Card's completion.
 Semantic changes invalidate prior scenario results. Editorial changes and
-unrelated scope additions preserve results for the affected scope. The
-native completion gate integration is tracked in the
-[acceptance report](ACCEPTANCE_REPORT.md).
+unrelated scope additions preserve results for the affected scope.
+
+The completion guide and native Done transition evaluate current scope
+results under the same board policy. Blocking delivery policy requires
+current results. Advisory delivery policy keeps its pending items visible.
+A configured task validation gate still requires current passing scenarios,
+and a blocking missing-link policy still enforces structure. The Card guide's
+revision combines its native version with progress changes. Progress reports
+and corrective links preserve the separate guideline subject version.
+
+The existing Delivery panel offers a native transition using recorded
+progress. Operators can still submit a detailed execution report. The board
+impact evidence policy applies when it requires an execution report.
 
 ## Spec child authoring
 

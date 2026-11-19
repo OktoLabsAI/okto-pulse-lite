@@ -10884,6 +10884,16 @@ class LiteProgressResultRow(Base):
     reported_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
 
 
+class LiteCardProgressRevisionRow(Base):
+    """Progress increments are independent of the Card's semantic version."""
+
+    __tablename__ = "lite_card_progress_revisions"
+    __table_args__ = (CheckConstraint("increments > 0", name="ck_lite_card_progress_increments"),)
+
+    card_id: Mapped[str] = mapped_column(ForeignKey("cards.id", ondelete="CASCADE"), primary_key=True)
+    increments: Mapped[int] = mapped_column(BigInteger, nullable=False)
+
+
 class LiteCorrectiveLinkRow(Base):
     """Explicit corrective work over a Bug's native origin, with removal history."""
 

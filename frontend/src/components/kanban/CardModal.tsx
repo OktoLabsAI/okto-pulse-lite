@@ -336,6 +336,15 @@ interface TaskValidationHierarchySnapshot {
   config: ResolvedTaskValidationThresholds;
 }
 
+interface CardMoveDetails {
+  conclusion?: string;
+  metrics?: { completeness: number; completeness_justification: string; drift: number; drift_justification: string };
+  cancellationReason?: string;
+  impactEvidence?: ImpactEvidence;
+  deliverySelection?: DeliverySelectionInput;
+  batch?: CardDeliveryBatchDraft;
+  useProgress?: boolean;
+}
 export function CardModal({
   boardId,
   onClose,
@@ -1228,7 +1237,9 @@ export function CardModal({
     },
   );
 
-  const handleStatusChange = async (status: CardStatus, conclusion?: string, metrics?: { completeness: number; completeness_justification: string; drift: number; drift_justification: string }, cancellationReason?: string, impactEvidence?: ImpactEvidence, deliverySelection?: DeliverySelectionInput, batch?: CardDeliveryBatchDraft): Promise<boolean> => {
+  const handleStatusChange = async (status: CardStatus, {
+    conclusion, metrics, cancellationReason, impactEvidence, deliverySelection, batch, useProgress,
+  }: CardMoveDetails = {}): Promise<boolean> => {
     if (!card || conclusionSubmitting.current || (!batch && status === card.status)) return false;
     // Rejected is consequence-only. Even if a rolling-upgrade server were to
     // project a stale manual edge, the client must never invoke it.
@@ -1248,7 +1259,7 @@ export function CardModal({
     // Human Spec delivery uses one audited application command. Technical
     // receipt selection and assessment scores belong to the agent workflow.
     if (card.spec_id && ['normal', 'bug', 'test'].includes(card.card_type || 'normal')
-      && ['validation', 'done'].includes(status) && !conclusion) {
+      && ['validation', 'done'].includes(status) && !conclusion && !useProgress) {
       setActiveTab('delivery');
       if (card.status !== 'in_progress') {
         toast.error('Review the task in Delivery. A new delivery report requires In Progress; existing validation remains authoritative.');
@@ -1258,7 +1269,7 @@ export function CardModal({
       return false;
     }
     // Legacy reports for cards outside a Spec.
-    if (requiresExecutionReport(status) && !conclusion) {
+    if (requiresExecutionReport(status) && !conclusion && !useProgress) {
       setConclusionTargetStatus(status);
       setShowConclusionPrompt(true);
       resetConclusionPrompt();
@@ -1267,6 +1278,7 @@ export function CardModal({
 
     setMovingStatus(status);
     conclusionSubmitting.current = true;
+    setConclusionGateError(null);
     policyTransitionAuthority.clearRejection();
     try {
       if (reportLearningPending && conclusion) throw new Error('Complete or remove the Learning before submitting this report.');
@@ -1948,6 +1960,9 @@ export function CardModal({
                     refreshRequest={deliveryRefreshRequest}
                     reportRequest={humanReportRequest?.cardId === card.id ? humanReportRequest : undefined}
                     onReportClosed={() => setHumanReportRequest(undefined)}
+                    onProgressTransition={(status) => handleStatusChange(status, { useProgress: true })}
+                    transitionBusy={movingStatus !== null}
+                    transitionError={conclusionGateError}
                     boardId={card.board_id}
                     card={{ id: card.id, card_type: card.card_type || 'normal', spec_id: card.spec_id, title: card.title }}
                     spec={fullSpec}
@@ -2781,12 +2796,18 @@ export function CardModal({
               <button
                 onClick={async () => {
                   setConclusionGateError(null);
-                  const ok = await handleStatusChange(conclusionTargetStatus, conclusionDraft.trim(), {
-                    completeness: conclusionCompleteness,
-                    completeness_justification: conclusionCompletenessJustification.trim(),
-                    drift: conclusionDrift,
-                    drift_justification: conclusionDriftJustification.trim(),
-                  }, undefined, conclusionDeliverySelection?.reuse_impact ? undefined : buildImpactEvidencePayload(conclusionImpactDraft), conclusionDeliverySelection, conclusionBatchMode ? conclusionBatch : undefined);
+                  const ok = await handleStatusChange(conclusionTargetStatus, {
+                    conclusion: conclusionDraft.trim(),
+                    metrics: {
+                      completeness: conclusionCompleteness,
+                      completeness_justification: conclusionCompletenessJustification.trim(),
+                      drift: conclusionDrift,
+                      drift_justification: conclusionDriftJustification.trim(),
+                    },
+                    impactEvidence: conclusionDeliverySelection?.reuse_impact ? undefined : buildImpactEvidencePayload(conclusionImpactDraft),
+                    deliverySelection: conclusionDeliverySelection,
+                    batch: conclusionBatchMode ? conclusionBatch : undefined,
+                  });
                   // AC-16: only a successful move closes the prompt — a gate
                   // rejection keeps every typed row intact.
                   if (ok) setShowConclusionPrompt(false);
@@ -2833,7 +2854,7 @@ export function CardModal({
           entityLabel="card"
           onConfirm={(reason) => {
             setShowCancelDialog(false);
-            handleStatusChange('cancelled', undefined, undefined, reason);
+            handleStatusChange('cancelled', { cancellationReason: reason });
           }}
           onCancel={() => setShowCancelDialog(false)}
         />

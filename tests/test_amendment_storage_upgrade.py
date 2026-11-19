@@ -140,9 +140,19 @@ def test_lite_progress_copy_preserves_every_existing_object_and_row(source, tmp_
     assert report["target_schema_version"] == 410
     assert report["source_schema_sha256"] == FORMAT409_SHA256
     with closing(sqlite3.connect(destination)) as db, closing(sqlite3.connect(output)) as old:
-        assert not inspect_current_schema(db.cursor(), current_schema_contract())
+        assert not inspect_historical_schema(db.cursor(), version=410)
         assert db.execute("SELECT count(*) FROM lite_corrective_links").fetchone() == (0,)
         assert db.execute("SELECT count(*) FROM lite_mutation_receipts").fetchone() == (1,)
+        for table in report["preserved_tables"]:
+            assert _table_fingerprint(db, table) == _table_fingerprint(old, table)
+    before = destination.read_bytes()
+    latest = tmp_path / "progress411.db"
+    report = upgrade_lite_progress_copy(destination, latest, source_version=410)
+    assert destination.read_bytes() == before
+    assert report["target_schema_version"] == 411
+    with closing(sqlite3.connect(latest)) as db, closing(sqlite3.connect(destination)) as old:
+        assert not inspect_current_schema(db.cursor(), current_schema_contract())
+        assert db.execute("SELECT count(*) FROM lite_card_progress_revisions").fetchone() == (0,)
         for table in report["preserved_tables"]:
             assert _table_fingerprint(db, table) == _table_fingerprint(old, table)
 

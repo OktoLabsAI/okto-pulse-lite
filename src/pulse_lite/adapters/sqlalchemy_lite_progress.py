@@ -4,17 +4,18 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, literal, select
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.application.lite_scope_progress import AuthoredProgressScope, ProgressObservation, resolve_authored_progress_scope
 from core.application.use_cases.base import ActorContext
-from core.domain.enums import CardStatus
+from core.domain.enums import CardStatus, CardType
 from core.domain.scope_progress import ScopeProgress
 from core.events.types import CardMoved, StructuredSpecEntityCreated
 from pulse_lite.adapters.sqlalchemy_models import (
-    Card, DomainEventRow, LiteCorrectiveLinkRow, LiteMutationReceiptRow, LiteProgressResultRow, Spec,
+    Card, DomainEventRow, LiteCardProgressRevisionRow, LiteCorrectiveLinkRow,
+    LiteMutationReceiptRow, LiteProgressResultRow, Spec,
 )
 
 
@@ -25,6 +26,14 @@ class LiteMutationConflict(ValueError):
 class CommunityLiteProgressStore:
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
+
+    async def card_revision(self, *, board_id: str, card_id: str) -> int | None:
+        revision = Card.policy_version + func.coalesce(LiteCardProgressRevisionRow.increments, 0)
+        return await self.session.scalar(
+            select(revision).select_from(Card).outerjoin(
+                LiteCardProgressRevisionRow, LiteCardProgressRevisionRow.card_id == Card.id,
+            ).where(Card.board_id == board_id, Card.id == card_id)
+        )
 
     async def recall(
         self, *, actor: ActorContext, board_id: str, operation: str, request_id: str, request_digest: str,
@@ -69,14 +78,18 @@ class CommunityLiteProgressStore:
         if spec is None:
             return None
         cards = await self.session.execute(
-            select(Card.id, Card.test_scenario_ids).where(*self._active_cards(board_id, spec_id))
+            select(Card.id, Card.test_scenario_ids, Card.card_type).where(*self._active_cards(board_id, spec_id))
         )
+        card_rows = cards.all()
         scope = resolve_authored_progress_scope(
             board_id=board_id,
             spec_id=spec_id,
             criteria=spec.acceptance_criteria or [],
             scenarios=spec.test_scenarios or [],
-            card_scenarios={identity: links or [] for identity, links in cards},
+            card_scenarios={identity: links or [] for identity, links, _ in card_rows},
+            implementation_card_ids=frozenset(
+                identity for identity, _, card_type in card_rows if card_type != CardType.TEST
+            ),
         )
         if not include_corrections:
             return scope
@@ -214,25 +227,27 @@ class CommunityLiteProgressStore:
     async def advance_card_revision(
         self, *, board_id: str, spec_id: str, card_id: str, expected_revision: int,
     ) -> int:
-        revision = await self.session.scalar(
-            update(Card).where(
-                Card.id == card_id,
-                Card.board_id == board_id,
-                Card.spec_id == spec_id,
-                Card.policy_version == expected_revision,
-                Card.archived.is_(False),
-            ).values(policy_version=Card.policy_version + 1).returning(Card.policy_version)
+        revisions = LiteCardProgressRevisionRow
+        revision = Card.policy_version + func.coalesce(revisions.increments, 0)
+        source = select(Card.id, literal(1)).outerjoin(revisions, revisions.card_id == Card.id).where(
+            Card.id == card_id, Card.board_id == board_id, Card.spec_id == spec_id,
+            Card.archived.is_(False), revision == expected_revision,
         )
-        if revision is None:
+        updated = await self.session.scalar(self._advance_revisions(source).returning(revisions.card_id))
+        if updated is None:
             raise LiteMutationConflict("card_revision_changed")
-        return revision
+        return expected_revision + 1
+
+    @staticmethod
+    def _advance_revisions(source):
+        revisions = LiteCardProgressRevisionRow
+        return insert(revisions).from_select(("card_id", "increments"), source).on_conflict_do_update(
+            index_elements=[revisions.card_id], set_={"increments": revisions.increments + 1},
+        )
 
     async def advance_related_card_revisions(
         self, *, board_id: str, spec_id: str, card_ids: frozenset[str],
     ) -> None:
         if card_ids:
-            await self.session.execute(
-                update(Card).where(
-                    *self._active_cards(board_id, spec_id), Card.id.in_(card_ids),
-                ).values(policy_version=Card.policy_version + 1)
-            )
+            source = select(Card.id, literal(1)).where(*self._active_cards(board_id, spec_id), Card.id.in_(card_ids))
+            await self.session.execute(self._advance_revisions(source))

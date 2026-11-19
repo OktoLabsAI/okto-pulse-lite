@@ -169,6 +169,12 @@ def test_legacy_upgrade_retains405_and_runtime043_requires_explicit_copy(tmp_pat
     conversion410 = upgrade_lite_progress_copy(runtime409, runtime410, source_version=409)
     assert conversion410['source_database_unchanged'] and conversion410['target_schema_version'] == 410
     with closing(sqlite3.connect(runtime410)) as current:
+        with pytest.raises(StorageFormatError, match='version'):
+            inspect_runtime(current.cursor(), runtime_contract())
+    runtime411 = tmp_path / 'format411.sqlite3'
+    conversion411 = upgrade_lite_progress_copy(runtime410, runtime411, source_version=410)
+    assert conversion411['source_database_unchanged'] and conversion411['target_schema_version'] == 411
+    with closing(sqlite3.connect(runtime411)) as current:
         assert inspect_runtime(current.cursor(), runtime_contract()) is False
     assert assess_readiness_rollback(path,backup)['restore_allowed_without_preservation_plan']
     # The legacy preflight never claims that restoring405 over406 is safe.

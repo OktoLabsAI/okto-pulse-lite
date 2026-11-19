@@ -92,7 +92,10 @@ POLICY_DELTAS = {
         "M08/R03", "Preserve a configured ambiguity threshold and its result. Remove formal receipt dependency.",
     ),
     "delivery_evidence_gate": (
-        "M08/R03/R05", "Keep the gate and result status. Remove obligations specific to formal collection or receipts.",
+        "M05/M08/R03/R05", "Enforce current scope results in blocking mode. Keep advisory results visible and formal evidence optional.",
+    ),
+    "require_task_validation": (
+        "M08/R01", "Require current passing scenario results when configured. Keep review thresholds for optional execution reviews.",
     ),
     "require_test_task_for_bug": (
         "M07/M08/R06", "Stop using a Test Card as a mandatory step. Preserve Test Cards and their scenario validation.",
@@ -132,10 +135,14 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/models/schemas.py"): ("M03/M08/R02", "Use Lite reviewer and Q&A defaults; continue decoding legacy values."),
     ("core", "src/okto_pulse/core/domain/sdlc_registry.py"): ("M03/M04/R01", "Allow an Ideation to enter evaluation directly and return to draft."),
     ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01", "Add permissions for the new Ideation edges in a separate generation."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M03/M08/R06", "Allow an active Task, Test or Bug to satisfy scenario linkage for planning coverage."),
+    ("core", "src/okto_pulse/core/services/main.py"): ("M03/M05/M07/M08/R01/R05/R06", "Use current scope for native completion, preserve optional reports and retain planning linkage and regression gates."),
+    ("core", "src/okto_pulse/core/services/delivery_evidence.py"): ("M05/M08/R03/R05", "Use current scope results for Lite completion and keep evidence recording and projections."),
+    ("core", "src/okto_pulse/core/services/delivery_readiness_lifecycle.py"): ("M05/M08", "Evaluate the same progress gate in native completion readiness."),
     ("core", "src/okto_pulse/core/services/bug_regression_scenarios.py"): ("M07/M08/R06", "Allow direct eligible regression scenarios while preserving fresh validation and scope."),
-    ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M08/R06", "Project the same direct regression evidence check used on writes."),
-    ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): ("M08/R02", "Adjust only the author-separation controls and guidance."),
+    ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M05/M07/M08/R06", "Project the same native progress and regression gates used on writes."),
+    ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): ("M05/M08/R01/R02", "Describe progress validation and preserve author separation guidance."),
+    ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M05/M08/R05", "Allow a native transition using recorded progress in the existing Delivery panel."),
+    ("community", "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"): ("M05/M08/R05", "Keep the delivery report and offer a native transition using recorded progress."),
     ("community", "frontend/src/components/board/reviewerSeparationSettings.ts"): ("M08/R02", "Display the historical enforce setting as advisory."),
     ("community", "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"): ("M08/R02", "Test the updated author-separation controls."),
     ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): ("M08/R02", "Test versioned author attribution settings."),
@@ -285,7 +292,10 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
                 "service_reference_candidates": json.dumps(code_references[name]),
                 "test_reference_candidates": json.dumps(tests[name]),
                 "disposition": "KEEP" if authority == "DEFAULT KEEP" else "MODIFY",
-                "authority": authority, "resulting_rule": resulting_rule, "test_evidence": "",
+                "authority": authority, "resulting_rule": resulting_rule,
+                "test_evidence": "tests/test_lite_completion.py" if field in {
+                    "delivery_evidence_gate", "require_task_validation",
+                } else "",
             })
             reference = schema.get("$ref", "").removeprefix("#/components/schemas/")
             if reference not in ancestors and schemas.get(reference, {}).get("properties"):

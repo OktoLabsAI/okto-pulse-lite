@@ -4352,10 +4352,19 @@ class CardService:
         return None
 
     async def _has_direct_bug_regression(self, card: ApplicationRecord, *, require_passed: bool) -> bool:
-        if not getattr(card, "test_scenario_ids", None) or not card.spec_id or not card.origin_task_id:
+        from core.services.lite_completion import completion_store, lite_bug_regression_ready
+
+        if not card.spec_id or not card.origin_task_id:
+            return False
+        lite = completion_store(self.db)
+        if lite is None and not getattr(card, "test_scenario_ids", None):
             return False
         spec = await _application_get(self.db, "spec", card.spec_id)
         origin_task = await _application_get(self.db, "card", card.origin_task_id)
+        if lite is not None:
+            return await lite_bug_regression_ready(
+                lite, bug=card, spec=spec, origin=origin_task, require_passed=require_passed,
+            )
         return direct_regression_scenario_ready(
             bug_card=card, spec=spec, origin_task=origin_task, require_passed=require_passed,
         )
@@ -6210,6 +6219,11 @@ class CardService:
         Shared with readiness; never append a report, mutate status or fence.
         Other completion gates remain in their native order in move_card.
         """
+        from core.services.lite_completion import completion_store
+
+        if card.spec_id and completion_store(self.db) is not None:
+            # The same progress gate is evaluated with the other delivery gates.
+            return
         old_status = card.status
         board_settings = (board.settings or {}) if board else {}
         skip_global = board_settings.get("skip_test_coverage_global", False)
@@ -6383,9 +6397,12 @@ class CardService:
         if not card:
             return None
 
-        if data.status == CardStatus.DONE and card.spec_id and str(
-            getattr(card.card_type, "value", card.card_type or "normal")
-        ) in {"normal", "bug"}:
+        from core.services.lite_completion import completion_store
+
+        lite_delivery = bool(card.spec_id and completion_store(self.db) is not None)
+        if data.status == CardStatus.DONE and card.spec_id and (
+            lite_delivery or str(getattr(card.card_type, "value", card.card_type or "normal")) in {"normal", "bug"}
+        ):
             # Serialize completion with delivery/source mutations before reading
             # policy or proof. A report batch may already hold this same fence.
             from core.ports.relational_application import (
@@ -6397,6 +6414,7 @@ class CardService:
                 require_relational_application_adapter().spec_dependencies(self.db), self.db,
             ).acquire_lifecycle_write_fence(board_id=card.board_id)
             card = await _application_refresh(self.db, card)
+            lite_delivery = lite_delivery and bool(card.spec_id)
 
         learning_submission = getattr(data, 'learning_submission', None)
         learning_initial = learning_record = learning_capture_basis = None
@@ -7052,10 +7070,21 @@ class CardService:
         ):
             report_target = "Validation"
 
+        if lite_delivery and report_target:
+            from core.services.impact_evidence import resolve_impact_evidence_mode
+
+            impact_mode, _ = resolve_impact_evidence_mode(board)
+            report_fields = (
+                "conclusion", "completeness", "completeness_justification", "drift", "drift_justification",
+                "impact_evidence", "delivery_selection", "learning_submission",
+            )
+            if impact_mode != "require" and all(getattr(data, field, None) is None for field in report_fields):
+                report_target = None
+
         if data.delivery_selection is not None and not report_target:
             raise ValueError("delivery_selection_requires_execution_report")
 
-        # Require an execution report before handoff to Validation/Done.
+        # Preserve the detailed execution report workflow whenever selected.
         if report_target:
             if not data.conclusion or not data.conclusion.strip():
                 raise ValueError(
@@ -11957,10 +11986,13 @@ class SpecService:
             self.spec_decomposition_verdict(spec, board).require_allowed(target="validated")
         if data.status == SpecStatus.DONE:
             from core.services.delivery_evidence import require_spec_delivery
+            from core.services.lite_completion import completion_store
 
             _delivery_board = await _application_get(
                 self.db, "board", spec.board_id
             )
+            if completion_store(self.db) is not None:
+                await self.validate_completion_gates(spec, _delivery_board)
             await require_spec_delivery(
                 self.db, spec, for_update=True, board=_delivery_board
             )

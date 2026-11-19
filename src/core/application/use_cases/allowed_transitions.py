@@ -1205,10 +1205,14 @@ class ListAllowedTransitionsUseCase:
             )
             dependency_blockers_truncated = dependency_readiness.blockers_truncated
         pending_scenarios: list[PendingScenario] = []
+        from core.services.lite_completion import completion_store, require_lite_completion
+
+        lite = completion_store(services.cards.db) if target == CardStatus.DONE and spec is not None else None
         if (
             target == CardStatus.DONE
             and card_type == CardType.TEST
             and not bool(board_settings.get("skip_test_coverage_global", False))
+            and lite is None
         ):
             from core.services.main import (
                 scenario_has_authenticated_required_evidence,
@@ -1271,7 +1275,7 @@ class ListAllowedTransitionsUseCase:
                         )
                     )
         validation_required = False
-        if target == CardStatus.DONE:
+        if target == CardStatus.DONE and lite is None:
             config = await services.cards.validation_config_for_card(
                 card, spec=spec, board_settings=board_settings,
             )
@@ -1365,6 +1369,8 @@ class ListAllowedTransitionsUseCase:
                     board,
                     read_only_preview=True,
                 )
+                if lite is not None:
+                    await require_lite_completion(lite, spec=spec, board=board, card=card)
                 await services.resource_gate.validate_or_raise_entity_completion(
                     card.board_id,
                     "card",

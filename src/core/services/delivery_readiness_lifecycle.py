@@ -18,6 +18,7 @@ from core.services.critical_context_guard import CriticalAction, CriticalContext
 from core.services.code_traceability_gate import CodeTraceabilityGateEvaluation
 from core.services.resource_gate_contracts import ResourceGateViolation
 from core.services.impact_evidence import resolve_impact_evidence_mode
+from core.services.lite_completion import completion_store, require_lite_completion
 
 
 class DeliveryReadinessLifecycleService:
@@ -104,6 +105,9 @@ class DeliveryReadinessLifecycleService:
             else:
                 self.services.specs.validate_transition_source_context(spec, SpecStatus.DONE)
                 await self.services.specs.validate_completion_gates(spec, board, read_only_preview=True)
+            store = completion_store(self.context)
+            if store is not None:
+                await require_lite_completion(store, spec=spec, board=board, card=subject if card else None)
         except CompletionInfrastructureUnavailable:
             return result('not_evaluated', ('native_completion_infrastructure_unavailable',))
         except GateContractError as exc:

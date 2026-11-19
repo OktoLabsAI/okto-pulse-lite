@@ -26,6 +26,7 @@ class AuthoredProgressScope:
     card_ids: frozenset[str]
     criteria: Mapping[str, ProgressSubject]
     scenarios: Mapping[str, ProgressSubject]
+    implementation_card_ids: frozenset[str] | None = None
 
     def project(
         self, observations: Mapping[tuple[str, str], ProgressObservation], *, card_id: str | None = None,
@@ -51,12 +52,14 @@ class AuthoredProgressScope:
 
         return project_scope_progress(
             criteria=criteria, scenarios=scenarios, active_card_ids=self.card_ids, card_id=card_id,
+            implementation_card_ids=self.implementation_card_ids,
         )
 
 
 def resolve_authored_progress_scope(
     *, board_id: str, spec_id: str, criteria: Sequence[dict], scenarios: Sequence[dict],
     card_scenarios: Mapping[str, Sequence[str]],
+    implementation_card_ids: frozenset[str] | None = None,
 ) -> AuthoredProgressScope:
     """Use the authored criterion links and both native directions of scenario links."""
     card_ids = frozenset(card_scenarios)
@@ -92,4 +95,4 @@ def resolve_authored_progress_scope(
         links = card_ids.intersection(row.get("linked_task_ids") or ())
         scenario_subjects[identity] = ProgressSubject(links.union(scenario_cards.get(identity, ())), digest)
 
-    return AuthoredProgressScope(card_ids, criterion_subjects, scenario_subjects)
+    return AuthoredProgressScope(card_ids, criterion_subjects, scenario_subjects, implementation_card_ids)

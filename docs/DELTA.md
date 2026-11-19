@@ -160,3 +160,16 @@ corrective edge and the ID of the record that declared it.
 Storage format 410 adds the corrective link table. The explicit 409 → 410
 copy preserves every source row, including Lite progress and mutation
 receipts. The source database remains available with its original format.
+
+Lite completion evaluates the current result heads under the existing
+delivery, task validation and linkage policies. It shares the evaluator
+between guides, native completion and the lifecycle preview. Test Cards
+use validation scope. Corrective Bugs can satisfy the configured regression
+gate with a current eligible scenario recorded after the Bug was created.
+The native resource, guideline, lineage and dependency gates remain active.
+
+The Delivery panel can request a native transition using recorded progress.
+The existing report and evidence flows stay available, including configured
+impact evidence requirements. Format 411 keeps the progress revision
+separate from the semantic version used by the guideline engine. A 410
+source stays intact when preparing a verified 411 copy.

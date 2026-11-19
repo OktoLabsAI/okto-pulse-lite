@@ -98,6 +98,7 @@ def project_scope_progress(
     scenarios: Iterable[ScenarioProgress],
     active_card_ids: Iterable[str],
     card_id: str | None = None,
+    implementation_card_ids: Iterable[str] | None = None,
 ) -> ScopeProgress:
     """Project explicit current results without changing the underlying scope."""
     active_cards = frozenset(active_card_ids)
@@ -141,6 +142,8 @@ def project_scope_progress(
         else:
             completed += 1
     selected_cards = active_cards if card_id is None else frozenset({card_id})
+    if implementation_card_ids is not None:
+        selected_cards = selected_cards.intersection(implementation_card_ids)
     for identifier in sorted(selected_cards - cards_with_criteria):
         pending.append(ScopePending(
             f"card:{identifier}:no_criteria", "card_without_criteria",

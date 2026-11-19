@@ -14,9 +14,9 @@ the additional preservation cases.
 | A01 | Both tag objects, commit IDs and tree hashes resolved from the upstream repositories | Pass |
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
-| A33–A40 | [External wheel](inventory/local-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized and restarted outside the checkout. Verified backup, isolated restart and explicit 408 → 409 → 410 copies. Relocation of persisted absolute references and final recovery acceptance remain pending. |
+| A33–A40 | [External wheel](inventory/local-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized and restarted outside the checkout. Verified backup, isolated restart and explicit 408 → 409 → 410 → 411 copies. Relocation of persisted absolute references and final recovery acceptance remain pending. |
 | A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence tests](tests/test_skm_spec_dependency_persistence.py), [Spec authoring tests](tests/test_lite_mcp_spec_children.py), crosswalk and schema diffs | The isolated host verifies nine operations and eight guides. Spec precedence, progress reports and Spec child authoring use optimistic revisions and replay. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
-| A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress projection](tests/test_lite_scope_progress.py), [REST/MCP scope integration](tests/test_lite_mcp_progress.py) and [corrective Bug integration](tests/test_lite_mcp_corrections.py) | The isolated host verifies atomic report and guide, shared scenarios, stale observations, scope recalculation and corrective Bugs. The original lifecycle and authored links are preserved. REST adds criteria and draft scenarios in the same active Spec edition and the UI sends the guarded scenario request. Native completion gate integration and final release acceptance remain pending. |
+| A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress](tests/test_lite_mcp_progress.py), [corrective Bugs](tests/test_lite_mcp_corrections.py) and [native completion](tests/test_lite_completion.py) | The isolated host verifies atomic report and guide, shared scenarios and corrective Bugs. REST verifies scope extension in the active Spec edition and completion from current results. The tests include advisory and blocking boards, stale results and unassigned criteria. Final release acceptance remains pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Selected views compared at both sizes. Full visual coverage and final wheel verification remain pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
 | A67–A68 | [External wheel installation](inventory/local-wheel-smoke.json), test evidence and preservation coverage | External installation passed at the packaging checkpoint. Final test coverage remains pending. |
@@ -130,3 +130,22 @@ denominators, permission checks, rollback, retry and removal history. The
 source-lineage projection and existing panel show the active link's
 provenance. The installed wheel exercised corrective progress and verified
 the 409 → 410 CLI copy against an unchanged source file.
+
+The native completion checkpoint exercised the existing REST move endpoints
+for Task, Test, Bug and Spec and the MCP completion preview. A blocking board
+rejects stale results and an unassigned criterion. An advisory board keeps
+missing criteria visible. The Task, Test and corrective Bug complete from
+current progress, and the Spec completes after the required Card transitions.
+The fixture verifies that progress writes preserve the native guideline
+subject version. No formal execution report is needed for the tested policy.
+
+The storage suite passed 73 tests and the frontend suite passed 127. The
+production frontend build verified 79 packaged files. The external wheel
+repeated the native completion integration, contained the Delivery action
+and verified the 410 → 411 copy against unchanged source bytes. The wider
+Python regression run passed 39 tests and reported two failures in signed
+delivery evidence admission, before the completion gate ran. Both failing
+test IDs reproduced with the same admission error at `355d1e8a`. The
+existing delivery-evidence projection continues to report its historical
+ledger coverage. The Lite progress result is available through the
+completion guide and native transition checks.

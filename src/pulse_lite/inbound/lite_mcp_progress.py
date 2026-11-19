@@ -13,6 +13,7 @@ from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.mutation_permissions import entity_state
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
+from core.services.lite_completion import evaluate_completion
 from pulse_lite.adapters.lite_operational_resources import operational_resources
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
@@ -28,6 +29,9 @@ _PENDING_REASONS = {
     "criterion_pending": "The current criterion has no completed result.",
     "card_without_criteria": "The Card has no active implementation criterion.",
     "card_without_spec": "The Card does not belong to a Spec.",
+    "spec_without_criteria": "The Spec has no active implementation criterion.",
+    "card_without_scenarios": "This Card requires a linked validation scenario.",
+    "scenario_link_missing": "This declared scenario link cannot be resolved.",
     "scenario_failed": "The latest scenario result failed.",
     "scenario_blocked": "The latest scenario result is blocked.",
     "scenario_not_run": "The current scenario has no recorded result.",
@@ -45,6 +49,7 @@ class _Target:
     kind: str
     native_kind: str
     spec: Any | None
+    progress_revision: int | None = None
 
     @property
     def status(self) -> str:
@@ -52,8 +57,8 @@ class _Target:
 
     @property
     def revision(self) -> int:
-        if self.native_kind == "card":
-            return self.entity.policy_version
+        if self.progress_revision is not None:
+            return self.progress_revision
         version = getattr(self.entity, "version", None)
         if version is not None:
             return version
@@ -96,7 +101,10 @@ async def _target(
             await require_all(actor, PermissionRequirement(
                 "spec.entity.read", entity="spec", state=entity_state(spec),
             ), uow=uow, board_id=board_id)
-        return _Target(board, entity, card_kind, native_kind, spec)
+        revision = await uow.lite_progress.card_revision(board_id=board_id, card_id=identity)
+        if revision is None:
+            raise EntityNotFoundError(kind, identity)
+        return _Target(board, entity, card_kind, native_kind, spec, progress_revision=revision)
     return _Target(board, entity, kind, native_kind, entity if native_kind == "spec" else None)
 
 
@@ -104,12 +112,12 @@ def _metric(metric: ProgressMetric) -> dict:
     return {**asdict(metric), "percent": metric.percent}
 
 
-def _pending(item: ScopePending, target: dict) -> dict:
+def _pending(item: ScopePending, target: dict, *, blocking: bool) -> dict:
     source = dict(type=item.source_type, id=item.source_id)
     if source["type"] == "card" and source["id"] == target["id"]:
         source = target
     return {
-        "id": item.id, "kind": item.kind, "source_ref": source, "blocking": True,
+        "id": item.id, "kind": item.kind, "source_ref": source, "blocking": blocking,
         "reason": _PENDING_REASONS[item.kind], "next_action": item.next_action,
     }
 
@@ -125,6 +133,7 @@ async def _guide(
     revision = target.revision if revision is None else revision
     policy = effective_board_policy(target.board).model_dump(mode="json")
     progress = ScopeProgress(ProgressMetric(0, 0), ProgressMetric(0, 0), ())
+    completion = None
     card_id = entity_id if target.native_kind == "card" else None
     if target.spec is not None:
         spec_id = target.spec.id
@@ -140,12 +149,30 @@ async def _guide(
             ), uow=uow, board_id=board_id)
         if card_id is None or card_id in scope.card_ids:
             progress = await uow.lite_progress.project(scope, board_id=board_id, spec_id=spec_id, card_id=card_id)
+            completion = evaluate_completion(
+                progress, scope, spec=target.spec, board=target.board,
+                card=target.entity if card_id is not None else None,
+            )
     elif card_id is not None:
         progress = ScopeProgress(progress.implementation, progress.validation, (
             ScopePending(f"card:{card_id}:no_spec", "card_without_spec", "card", card_id, "link_spec"),
         ))
-    pending = [_pending(item, reference) for item in progress.pending]
+    blockers = set(completion.blockers if completion else progress.pending)
+    pending = [_pending(item, reference, blocking=item in blockers)
+               for item in (completion.pending if completion else progress.pending)]
     gates, recommended = [], []
+    if completion is not None:
+        gates.append({
+            "id": f"{target.native_kind}.done.scope_progress", "enabled": completion.enforced,
+            "severity": "blocking" if completion.enforced else "advisory",
+            "scope": reference, "revision": revision,
+            "evaluation_reason": (
+                "Current scope has blocking progress items." if blockers else
+                "Current scope satisfies the configured progress requirements." if completion.enforced else
+                "Progress is advisory for this scope."
+            ),
+            "result": "fail" if blockers else ("pass" if completion.enforced else "skipped"),
+        })
     if target.native_kind != "board":
         preview = await ListAllowedTransitionsUseCase().execute(
             ListAllowedTransitionsCommand(board_id, target.native_kind, entity_id=entity_id),
@@ -160,7 +187,7 @@ async def _guide(
                     "blocking": True, "reason": transition.blocked_reason, "next_action": "resolve_gate",
                 })
             elif transition.to_status in _NEXT_STATES and (
-                transition.to_status != "done" or not progress.pending
+                transition.to_status != "done" or not blockers
             ):
                 recommended.append(action)
             gated = bool(transition.blocked_reason or transition.policy_compliance or transition.gate != "none")

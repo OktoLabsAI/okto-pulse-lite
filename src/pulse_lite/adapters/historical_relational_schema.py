@@ -11,6 +11,7 @@ FORMAT405_SHA256 = "9f69fa459c17edd0f0ff2537445fe4d8dc6ed61ff610ccd819b2aa55fb0c
 FORMAT407_SHA256 = "0d30bff9f25fa2135290bd7bfb79dea0fb8ee125a61704fb099b2ffee2bae25e"
 FORMAT408_SHA256 = "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6"
 FORMAT409_SHA256 = "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4"
+FORMAT410_SHA256 = "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988"
 FORMAT406_NEW_TABLES = frozenset({"task_requirement_decisions", "task_requirement_decision_operations"})
 
 
@@ -25,7 +26,10 @@ def _load_historical_contract(version: int, expected_digest: str) -> RelationalS
 
 
 def historical_schema_contract(version=406):
-    digests = {406: FORMAT406_SHA256, 407: FORMAT407_SHA256, 408: FORMAT408_SHA256, 409: FORMAT409_SHA256}
+    digests = {
+        406: FORMAT406_SHA256, 407: FORMAT407_SHA256, 408: FORMAT408_SHA256,
+        409: FORMAT409_SHA256, 410: FORMAT410_SHA256,
+    }
     if version in digests:
         return _load_historical_contract(version, digests[version])
     if version == 405:

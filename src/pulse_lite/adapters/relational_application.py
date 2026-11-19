@@ -543,8 +543,10 @@ class CommunityRelationalApplicationAdapter:
         *,
         quality_authority_resolver: AuthorityDigestResolver | None = None,
         quality_input_digest_resolver: InputDigestResolver | None = None,
+        enable_lite_progress_completion: bool = False,
     ) -> None:
         self._permission_policy = permission_policy or CommunityPermissionPolicyAdapter()
+        self._enable_lite_progress_completion = enable_lite_progress_completion
         self._quality_authority_resolver = (
             quality_authority_resolver or resolve_quality_assessment_authority
         )
@@ -641,6 +643,13 @@ class CommunityRelationalApplicationAdapter:
         from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
 
         return CommunityDeliveryEvidenceStore(session)
+
+    def lite_progress_completion(self, session: AsyncSession):
+        if not self._enable_lite_progress_completion:
+            return None
+        from .sqlalchemy_lite_progress import CommunityLiteProgressStore
+
+        return CommunityLiteProgressStore(session)
 
     def delivery_readiness_read(self, session: AsyncSession):
         from sqlalchemy.ext.asyncio import AsyncConnection

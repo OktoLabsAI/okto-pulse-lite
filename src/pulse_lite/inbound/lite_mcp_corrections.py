@@ -87,7 +87,7 @@ async def save_correction(arguments: dict, actor: ActorContext, uow: CommunityUn
     replay = await store.recall(**key)
     if replay is not None:
         return replay
-    if bug.policy_version != expected:
+    if await store.card_revision(board_id=board_id, card_id=bug.id) != expected:
         raise LiteMutationConflict("card_revision_changed")
     if operation == "add":
         if link is not None:

@@ -3572,15 +3572,15 @@ class CardMove(BaseModel):
     delivery_selection: DeliverySelectionInput | None = None
     conclusion: str | None = Field(
         None,
-        description="Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes.",
+        description="Resumo do relatorio de execucao ao mover para 'validation' ou 'done'.",
     )
     completeness: int | None = Field(
         None,
-        description="0-100: quanto do trabalho planejado foi implementado (obrigatorio em validation/done).",
+        description="0-100: quanto do trabalho planejado foi implementado, quando houver relatorio de execucao.",
     )
     completeness_justification: str | None = Field(
         None,
-        description="Justificativa para o score de completeness (obrigatorio em validation/done).",
+        description="Justificativa para a pontuacao de completude do relatorio de execucao.",
     )
     drift: int | None = Field(
         None,

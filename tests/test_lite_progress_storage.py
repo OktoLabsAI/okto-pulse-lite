@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from core.application.use_cases.base import ActorContext
 from core.domain.enums import SpecStatus
 from core.domain.realm import RealmScope
-from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
+from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_models import Base, Board, Card, LiteMutationReceiptRow, Spec
 from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
@@ -82,7 +82,8 @@ async def test_lite_progress_result_revision_and_receipt_commit_or_rollback_toge
         with pytest.raises(LiteMutationConflict, match="request_id_reused"):
             await submit("d" * 64)
         async with factory() as session:
-            assert (await session.get(Card, "card")).policy_version == 2
+            assert (await session.get(Card, "card")).policy_version == 1
+            assert await CommunityLiteProgressStore(session).card_revision(board_id="board", card_id="card") == 2
 
         with pytest.raises(IntegrityError, match="lite_progress_scope_invalid"):
             async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:

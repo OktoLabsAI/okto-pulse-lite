@@ -23,6 +23,7 @@ from .storage_upgrade_v043 import StorageUpgradeError, _source_state, _table_fin
 _COPY_STEPS = {
     408: (409, frozenset({"lite_mutation_receipts", "lite_progress_results"})),
     409: (410, frozenset({"lite_corrective_links"})),
+    410: (411, frozenset({"lite_card_progress_revisions"})),
 }
 
 

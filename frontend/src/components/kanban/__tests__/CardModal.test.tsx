@@ -3030,6 +3030,18 @@ describe('human delivery from Card status', () => {
     await waitFor(() => expect(screen.queryByRole('form', { name: 'Delivery report' })).not.toBeInTheDocument());
   });
 
+  it('can use the recorded progress for a native transition from the delivery form', async () => {
+    const card = await prepareHumanReport();
+    apiMock.moveCard.mockResolvedValue({ ...card, status: 'validation' });
+    fireEvent.click(screen.getByRole('button', { name: 'Move to Validation using recorded progress' }));
+    await waitFor(() => expect(apiMock.moveCard).toHaveBeenCalledTimes(1));
+    const [id, payload] = apiMock.moveCard.mock.calls[0];
+    expect(id).toBe(card.id);
+    expect(JSON.parse(JSON.stringify(payload))).toEqual({ status: 'validation' });
+    expect(apiMock.submitHumanTask).not.toHaveBeenCalled();
+    await waitFor(() => expect(screen.queryByRole('form', { name: 'Delivery report' })).not.toBeInTheDocument());
+  });
+
   it('refreshes Delivery from the modal header without replacing a human draft or collapsing Details', async () => {
     const card = await prepareHumanReport();
     const input = screen.getByLabelText('What was delivered or changed?');
