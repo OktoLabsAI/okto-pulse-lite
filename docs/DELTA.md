@@ -276,3 +276,11 @@ admission and trace sink. The active catalog publishes the 19 Lite operations
 and eight guides. The REST API and the Lite operations call the same Core
 services. The installed smoke verifies the catalog after startup, restart and
 restoration of a new data home. [Wheel evidence](../inventory/lite-public-wheel-smoke.json).
+
+## Help and About
+
+The local Quickstart documents `pulse-lite serve`, fresh data homes and
+the reveal-once Agent connection flow. The Agents & MCP topic points to the
+eight guides and describes the public catalog of 19 operations using the active
+tool names. About displays the Lite edition and packaged application version
+alongside the inherited Grafx attribution, license and notices.

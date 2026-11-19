@@ -256,7 +256,9 @@ describe('Header Board settings resource automation', () => {
       fireEvent.click(screen.getByRole('button', { name: entry }));
       expect(screen.getByText('Powered by Okto Grafx')).toBeInTheDocument();
       if (entry === 'About') {
-        expect(screen.getByText('Community Edition — v' + __APP_VERSION__)).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: /^Pulse Lite$/ })).toBeInTheDocument();
+        expect(screen.getByText('Local edition · v' + __APP_VERSION__)).toBeInTheDocument();
+        expect(screen.getByText('License — Elastic License 2.0')).toBeInTheDocument();
       }
     },
   );
@@ -489,9 +491,10 @@ describe('Header Board settings resource automation', () => {
     renderOpenHeader();
 
     expect(screen.getByText('Agent Governance')).toBeInTheDocument();
-    expect(screen.getByRole('switch', { name: 'Allow agent self-answering' })).toHaveAttribute('aria-checked', 'false');
+    expect(screen.queryByRole('switch', { name: 'Allow agent self-answering' })).not.toBeInTheDocument();
     expect(screen.getByRole('switch', { name: 'Require full context for critical actions' })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByTestId('reviewer-separation-mode-enforce')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('reviewer-separation-mode-warn')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByTestId('reviewer-separation-mode-enforce')).not.toBeInTheDocument();
 
     const warning = await screen.findByTestId('board-context-warning');
     expect(warning).toHaveTextContent('Board description is empty');
@@ -502,33 +505,35 @@ describe('Header Board settings resource automation', () => {
   it('persists the independent reviewer policy through the board update flow', async () => {
     renderOpenHeader();
 
-    fireEvent.click(screen.getByTestId('reviewer-separation-mode-warn'));
+    fireEvent.click(screen.getByTestId('reviewer-separation-mode-off'));
 
     await waitFor(() => expect(apiMock.updateBoard).toHaveBeenCalledTimes(1));
     expect(apiMock.updateBoard).toHaveBeenCalledWith(
       'board-1',
       expect.objectContaining({
         settings: expect.objectContaining({
-          reviewer_separation_mode: 'warn',
+          reviewer_separation_mode: 'off',
         }),
       }),
     );
   });
 
-  it('persists agent self-answering through the existing board update flow', async () => {
+  it('preserves historical self-answering settings when another policy changes', async () => {
+    boardState.currentBoard = boardWith({ allow_agent_self_answering: false });
     renderOpenHeader();
 
-    fireEvent.click(screen.getByTestId('toggle-agent-self-answering'));
+    fireEvent.click(screen.getByTestId('toggle-full-context-critical-actions'));
 
     await waitFor(() => expect(apiMock.updateBoard).toHaveBeenCalledTimes(1));
     expect(apiMock.updateBoard).toHaveBeenCalledWith(
       'board-1',
       expect.objectContaining({
         settings: expect.objectContaining({
-          allow_agent_self_answering: true,
+          require_full_context_for_critical_actions: false,
         }),
       }),
     );
+    expect(apiMock.updateBoard.mock.calls[0][1].settings).not.toHaveProperty('allow_agent_self_answering', true);
     expect(apiMock.updateBoard.mock.calls[0][1].settings).not.toHaveProperty('qa_require_role_separation');
   });
 

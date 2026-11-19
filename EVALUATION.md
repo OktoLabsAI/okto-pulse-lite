@@ -28,3 +28,5 @@ three failures.
 
 Tool calls, token cost, model completion, guidance correctness, latency and
 error rate remain pending for the three local model scenarios in the plan.
+The available Hugging Face cache contains a MiniLM embedding model. A
+generative model was unavailable in the validation environment.

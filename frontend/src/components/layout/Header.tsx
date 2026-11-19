@@ -112,6 +112,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
     'board.share.leave',
   ].some((flag) => permissions.has(flag));
   const { theme, toggle: toggleTheme } = useTheme();
+  const isLiteEdition = typeof __AUTH_MODE__ === 'undefined' || __AUTH_MODE__ !== 'clerk';
   const api = useDashboardApi();
   const [showSettings, setShowSettings] = useState(false);
   const [boardSettingsTab, setBoardSettingsTab] = useState<'board' | 'global'>('board');
@@ -788,10 +789,10 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
             <div className="flex flex-col items-center px-8 pt-8 pb-6">
               <img src={pulseIcon} alt="Okto Pulse" className="w-[160px] h-[160px] object-contain" />
               <h2 className="text-xl font-bold text-surface-900 dark:text-white mt-4 font-display">
-                Okto Pulse
+                {isLiteEdition ? 'Pulse Lite' : 'Okto Pulse'}
               </h2>
               <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                Community Edition — v{__APP_VERSION__}
+                {isLiteEdition ? 'Local edition · v' : 'Community Edition — v'}{__APP_VERSION__}
               </p>
               <GrafxBranding className="mt-3" />
               <p className="text-[11px] text-surface-400 dark:text-surface-500 mt-0.5">

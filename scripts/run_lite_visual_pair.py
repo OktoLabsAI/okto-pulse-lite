@@ -52,7 +52,10 @@ def run_server(repo: Path, work: Path, screenshots: Path, python: Path, *, basel
             frontend = repo / "frontend"
             browser_env = os.environ.copy()
             browser_env.pop("CI", None)
-            browser_env.update(E2E_BASE_URL=base, PULSE_R5_SCREENSHOTS=str(screenshots))
+            browser_env.update(
+                E2E_BASE_URL=base, PULSE_R5_SCREENSHOTS=str(screenshots),
+                PULSE_R5_EXPECT_LITE_HELP="0" if baseline else "1",
+            )
             node = shutil.which("node")
             if node is None:
                 raise RuntimeError("Node is required to run the browser tests")

@@ -330,6 +330,7 @@ byte-preserving refusal of an incompatible SQLite fixture. See
 home at a new path. A native attachment test verifies rebinding to the
 copied object, the original database and backup database bytes, checksum
 failure and refusal to overwrite an existing home. Fifty-two focused
-tests passed. The external wheel ran that fixture and restarted from a
-home created by the restore command.
+tests passed. A separate combined run passed 73 tests, including the native
+Grafx and SQLite recovery snapshots. The external wheel ran the attachment
+fixture and restarted from a home created by the restore command.
 [Installed restore evidence](inventory/lite-restore-wheel-smoke.json).

@@ -3,6 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 const screenshots = process.env.PULSE_R5_SCREENSHOTS;
+const expectLiteHelp = process.env.PULSE_R5_EXPECT_LITE_HELP === '1';
 const stages = ['Stories', 'Ideations', 'Refinements', 'Specs', 'Tasks'];
 const viewports = {
   desktop: { width: 1440, height: 1000 },
@@ -107,8 +108,18 @@ for (const [variant, viewport] of Object.entries(viewports)) {
           return;
         } else if (entry === 'About') {
           await expect(page.getByText('Elastic License 2.0', { exact: false }).first()).toBeVisible();
+          if (expectLiteHelp) {
+            await expect(page.getByRole('heading', { name: 'Pulse Lite', exact: true })).toBeVisible();
+            await expect(page.getByText(/Local edition · v\d+\.\d+\.\d+/)).toBeVisible();
+          }
         } else if (entry === 'Help') {
           await expect(page.getByRole('button', { name: 'Close help', exact: true })).toBeVisible();
+          if (variant === 'mobile') {
+            await page.getByRole('combobox', { name: 'Help topic' }).selectOption({ label: 'Quickstart' });
+          } else {
+            await page.getByRole('button', { name: 'Quickstart', exact: true }).click();
+          }
+          if (expectLiteHelp) await expect(page.getByRole('heading', { name: 'Welcome to Pulse Lite' })).toBeVisible();
         } else if (entry === 'Analytics') {
           await expect(page.getByText('Conversion Funnel', { exact: true })).toBeVisible();
         } else {
