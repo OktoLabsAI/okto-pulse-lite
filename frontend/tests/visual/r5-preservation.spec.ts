@@ -12,8 +12,16 @@ const viewports = {
 async function capture(page: Page, name: string) {
   if (screenshots) {
     await mkdir(screenshots, { recursive: true });
+    await page.evaluate(() => window.scrollTo(0, window.scrollY));
     await page.screenshot({ path: path.join(screenshots, name + '.png'), animations: 'disabled' });
   }
+}
+
+async function settleEmptyBoard(page: Page) {
+  await expect(page.getByRole('group', { name: 'Board views' })).toBeVisible();
+  await expect(page.getByText('No topics yet', { exact: true })).toBeVisible();
+  const notice = page.getByRole('button', { name: 'Dismiss notification', exact: true }).first();
+  if (await notice.isVisible()) await notice.click({ timeout: 3_000 });
 }
 
 async function openBoard(page: Page) {
@@ -28,11 +36,8 @@ async function openBoard(page: Page) {
   await page.goto('/');
   const dismiss = page.getByRole('button', { name: 'Not now', exact: true });
   if (await dismiss.isVisible()) await dismiss.click();
-  const navigation = page.getByRole('group', { name: 'Board views' });
-  await expect(navigation).toBeVisible();
-  const notice = page.getByRole('button', { name: 'Dismiss notification', exact: true }).first();
-  if (await notice.isVisible()) await notice.click({ timeout: 3_000 });
-  return navigation;
+  await settleEmptyBoard(page);
+  return page.getByRole('group', { name: 'Board views' });
 }
 
 async function openMenu(page: Page) {
@@ -54,8 +59,25 @@ for (const [variant, viewport] of Object.entries(viewports)) {
         if (variant === 'mobile') await button.press('Enter');
         else await button.click();
         await expect(button).toHaveAttribute('aria-pressed', 'true');
+        const loading = stage === 'Tasks' ? 'cards' : stage.toLowerCase();
+        await expect(page.getByText(`Loading ${loading}...`, { exact: true })).toHaveCount(0);
         await capture(page, `${variant}-${stage.toLowerCase()}`);
       }
+    });
+
+    test('keyboard theme toggle persists across reload', async ({ page }) => {
+      await openBoard(page);
+      await openMenu(page);
+      await page.getByRole('button', { name: 'Dark Mode', exact: true }).press('Enter');
+      await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+      await page.reload();
+      await settleEmptyBoard(page);
+      await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+      await capture(page, `${variant}-dark-board`);
+      await openMenu(page);
+      await capture(page, `${variant}-dark-header-menu`);
+      await page.getByRole('button', { name: 'Light Mode', exact: true }).press('Enter');
+      await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
     });
 
     for (const [entry, panel] of [
@@ -87,6 +109,8 @@ for (const [variant, viewport] of Object.entries(viewports)) {
           await expect(page.getByText('Elastic License 2.0', { exact: false }).first()).toBeVisible();
         } else if (entry === 'Help') {
           await expect(page.getByRole('button', { name: 'Close help', exact: true })).toBeVisible();
+        } else if (entry === 'Analytics') {
+          await expect(page.getByText('Conversion Funnel', { exact: true })).toBeVisible();
         } else {
           await expect(page.getByRole('heading', { name: new RegExp(entry, 'i') }).first()).toBeVisible();
         }

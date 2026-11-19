@@ -55,3 +55,19 @@ All 26 focused frontend tests for the lineage modal and its API client passed
 on R5. They cover the dependency overlay, branch lanes, Bug regression edges
 and directional routing. The packaged browser test verifies opening a linked
 Task detail.
+
+The paired run on the pinned server and the installed Lite listener passed
+18 Playwright cases on each server. It covers keyboard theme switching and
+persistence across reload at desktop and mobile widths. Twenty-seven of
+32 captures are pixel-identical. The two reviewer-policy captures show the
+approved control changes. Three other captures differ in the Tasks, Knowledge
+Graph and Design System views. The pair runner uses fresh data homes and
+waits for the Analytics funnel before capture.
+[Baseline captures](output/playwright/r5-public-baseline-ready).
+[Lite captures](output/playwright/r5-public-candidate-ready).
+[Pixel measurements](inventory/visual-comparison-public.json).
+
+The focused Analytics runs passed 111 frontend tests and 42 backend tests.
+They cover panel routing, coverage, delivery, Board dashboards, flow-health
+surfaces and the SQLite API contracts. Remaining browser evidence includes
+populated entity details and the full set of canvas and drilldown interactions.
