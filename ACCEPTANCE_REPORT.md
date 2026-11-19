@@ -119,4 +119,5 @@ checked decision supersession, permission and scope denials, rollback after
 response validation, exact replay and preservation of the predecessor.
 The expanded source suite passed 74 tests. One inherited graph materialization
 case failed when its connectivity probe reached the deadline during
-consolidation.
+consolidation. The same case passed in separate runs on the R5 checkpoint
+and on the detached comparison at `2758f3af`.
