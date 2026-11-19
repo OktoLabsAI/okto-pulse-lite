@@ -53,7 +53,45 @@
         "questions",
         "discussion",
         "lifecycle",
-        "project"
+        "project",
+        "native"
+      ]
+    },
+    "scope_ref": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "story",
+            "ideation",
+            "refinement",
+            "spec",
+            "card",
+            "task",
+            "test",
+            "bug"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "resource_type": {
+      "type": "string",
+      "enum": [
+        "knowledge",
+        "diagram",
+        "mockup",
+        "attachment"
       ]
     }
   },
@@ -63,6 +101,45 @@
     "target_type"
   ],
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "native"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "const": "resource"
+          }
+        },
+        "required": [
+          "scope_ref",
+          "resource_type"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "scope_ref"
+              ]
+            },
+            {
+              "required": [
+                "resource_type"
+              ]
+            }
+          ]
+        }
+      }
+    },
     {
       "if": {
         "properties": {
@@ -233,7 +310,11 @@
         ],
         "properties": {
           "profile": {
-            "const": "full"
+            "type": "string",
+            "enum": [
+              "full",
+              "native"
+            ]
           }
         },
         "not": {

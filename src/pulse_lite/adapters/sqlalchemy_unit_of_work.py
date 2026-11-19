@@ -273,6 +273,7 @@ class CommunityUnitOfWork:
         self.ideations = CommunityIdeationRepository(session, self.realm_scope)
         self.specs = CommunitySpecRepository(session, self.realm_scope)
         self.services = build_application_service_catalog(session)
+        self._staged_attachment_uploads: list[Any] = []
         from .sqlalchemy_lite_knowledge import CommunityLiteKnowledgeStore
         from .sqlalchemy_lite_progress import CommunityLiteProgressStore
 
@@ -320,6 +321,11 @@ class CommunityUnitOfWork:
                 )
                 if active_transaction:
                     await self.rollback()
+                for attachment in self._staged_attachment_uploads:
+                    # A cancelled commit may already have reached SQLite.
+                    # Never discard a file owned by a committed row.
+                    if await self.services.attachments.get_attachment(attachment.id) is None:
+                        await self.services.attachments.discard_uploaded_attachment(attachment)
             finally:
                 await self.close()
 
@@ -348,9 +354,13 @@ class CommunityUnitOfWork:
             self._session, board_id=board_id, spec_id=spec_id, can=can,
         )
 
+    def stage_attachment_upload(self, attachment: Any) -> None:
+        self._staged_attachment_uploads.append(attachment)
+
     async def commit(self) -> None:
         try:
             await self._application_persistence.commit(self._session)
+            self._staged_attachment_uploads.clear()
         except StaleDataError as exc:
             # A versioned subject row (Ideation/Refinement/Spec) changed
             # underneath this unit of work: the ORM UPDATE/DELETE matched zero

@@ -314,7 +314,8 @@ class CreateArchitectureUseCase:
     ``to_response`` then ``commit(uow)`` — the legacy project-then-commit order."""
 
     async def execute(
-        self, command: CreateArchitectureCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: CreateArchitectureCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> CreateArchitectureResult:
         parent = await _resolve_accessible_parent(
             uow,
@@ -331,7 +332,8 @@ class CreateArchitectureUseCase:
             command.parent_type, command.parent_id, command.data, actor.actor_id
         )
         response = repo.to_response(design)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return CreateArchitectureResult(response)
 
 
@@ -462,7 +464,8 @@ class UpdateArchitectureDesignUseCase:
     project-then-commit order."""
 
     async def execute(
-        self, command: UpdateArchitectureDesignCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: UpdateArchitectureDesignCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> UpdateArchitectureDesignResult:
         await _resolve_mutable_design(
             uow,
@@ -473,7 +476,8 @@ class UpdateArchitectureDesignUseCase:
         repo = uow.services.architecture_designs
         design = await repo.update(command.design_id, command.data, actor.actor_id)
         response = repo.to_response(design)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return UpdateArchitectureDesignResult(response)
 
 

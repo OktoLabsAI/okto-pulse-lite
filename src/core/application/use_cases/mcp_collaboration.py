@@ -7,6 +7,7 @@ Work path so wrappers do not open ``get_db_for_mcp`` directly.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
@@ -61,7 +62,7 @@ async def _log_card_activity(
         action=action,
         actor_type="agent",
         actor_id=actor.actor_id,
-        actor_name=actor.actor_name,
+        actor_name=actor.actor_name or actor.actor_id,
         details=details,
     )
 
@@ -961,6 +962,7 @@ class McpUploadAttachmentUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        stage_upload: Callable[[Any], None] | None = None,
     ) -> McpPayloadResult:
 
         card = await _get_card_in_scope(
@@ -1012,7 +1014,10 @@ class McpUploadAttachmentUseCase:
                 actor,
                 {"filename": filename, "size": len(command.content)},
             )
-            await commit(uow)
+            if stage_upload is None:
+                await commit(uow)
+            else:
+                stage_upload(attachment)
         except BaseException as exc:
             try:
                 await service.discard_uploaded_attachment(attachment)

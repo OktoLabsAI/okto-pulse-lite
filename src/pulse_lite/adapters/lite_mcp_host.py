@@ -48,6 +48,7 @@ from pulse_lite.inbound.lite_mcp_progress import next_progress, report_progress
 from pulse_lite.inbound.lite_mcp_projects import read_project, save_project
 from pulse_lite.inbound.lite_mcp_read import read_dependencies, read_entity, read_guide, read_lineage
 from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
+from pulse_lite.inbound.lite_mcp_resources import read_resource, save_resource
 from pulse_lite.inbound.lite_mcp_retire import read_lifecycle, retire_work
 from pulse_lite.inbound.lite_mcp_spec_children import save_criterion, save_decision, save_requirement, save_scenario
 from pulse_lite.inbound.lite_mcp_transition import save_transition
@@ -115,6 +116,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         return await read_lineage(**scope, **page, target_id=target_id)
     if target == "lineage" and profile == "dependencies":
         return await read_dependencies(**scope, target_id=target_id)
+    if target == "resource" and profile == "native":
+        return await read_resource(arguments, actor, uow)
     if target == "resource" and profile in {None, "full"} and "cursor" not in arguments:
         return await read_guide(**scope, target_id=target_id)
     if target == "knowledge_proposal" and profile in {None, "full"}:
@@ -249,6 +252,7 @@ def build_lite_mcp_host(
     host = FastMCP("Pulse Lite", mask_error_details=True, strict_input_validation=False)
     for name, description, handler, read_only, commit_on_success in (
         ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
+        ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
         ("pulse_read", "Read a board-scoped entity, context, lineage or guide.", _read, True, False),
         ("pulse_list", "List work within a board in bounded pages.", _list, True, False),
         ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),

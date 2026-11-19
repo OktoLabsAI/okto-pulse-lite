@@ -31,6 +31,12 @@ QUESTION_SCOPE_TYPES = ("ideation", "refinement", "spec", *CARD_SCOPE_TYPES)
 KNOWLEDGE_SCOPE_TYPES = ("board", "story", *QUESTION_SCOPE_TYPES)
 KNOWLEDGE_SOURCE_TYPES = (*KNOWLEDGE_SCOPE_TYPES, "knowledge_base", "architecture", "mockup", "decision", "kg_node")
 LIFECYCLE_SCOPE_TYPES = ("story", *QUESTION_SCOPE_TYPES)
+RESOURCE_PARENT_TYPES = {
+    "knowledge": ("ideation", "refinement", "spec"),
+    "diagram": ("ideation", "refinement", "spec"),
+    "mockup": ("story", "ideation", "refinement", "spec"),
+    "attachment": CARD_SCOPE_TYPES,
+}
 
 
 def ref(name: str) -> dict:
@@ -186,6 +192,90 @@ def project_save_input(models: dict) -> dict:
             }, minProperties=1),
         }, "request_id", "board_id", "expected_revision", "patch"),
     ]}
+
+
+def resource_scope(*kinds: str) -> dict:
+    return closed({"type": choices(*kinds), "id": IDENTIFIER}, "type", "id")
+
+
+def resource_content_ref(kind: dict, scope: dict) -> dict:
+    return closed({
+        "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+        "scope_ref": scope, "type": kind, "id": IDENTIFIER, "revision": SHA256,
+    }, "board_id", "scope_ref", "type", "id", "revision")
+
+
+def resource_save_input(models: dict) -> dict:
+    from core.services.architecture import SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT
+    from pulse_lite.inbound.lite_mcp_resources import MAX_ATTACHMENT_BYTES
+
+    nonblank = TEXT | {"pattern": r"\S"}
+    title = nonblank | {"maxLength": 500}
+    mime = IDENTIFIER | {"pattern": r"^[\w.+-]+/[\w.+-]+$"}
+    knowledge = {
+        "title": title, "description": nullable({"type": "string"}), "mime_type": mime, "governance_metadata": {},
+    }
+    architecture = {
+        key: field for key, field in models["ArchitectureDesignUpdate"]["properties"].items()
+        if key in {"entities", "interfaces", "change_summary", "architecture_warning_acknowledgement"}
+    } | {"title": title, "global_description": nonblank}
+    diagram_fields = models["ArchitectureDiagram"]["properties"]
+    diagram = closed({
+        **{key: diagram_fields[key] for key in (
+            "id", "title", "diagram_type", "format", "is_conceptual", "connectivity_justifications",
+            "adapter_payload", "description", "order_index",
+        )},
+        "format": constant(SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT),
+        "adapter_payload": {"type": "object", "required": ["elements"], "properties": {"elements": array({"type": "object"})}},
+    }, "title", "format", "adapter_payload")
+    mockup = {
+        "title": title, "description": nonblank, "screen_type": IDENTIFIER,
+        "design_system_ref": IDENTIFIER, "design_system_version": {"type": "integer", "minimum": 1},
+        "design_system_evidence": {},
+    }
+    families = {
+        "knowledge": (knowledge, ("title",), nonblank | {"maxLength": 262144}),
+        "diagram": (architecture, ("title", "global_description"), array(diagram, minItems=1, maxItems=25)),
+        "mockup": (mockup, ("title",), nonblank | {"maxLength": 262144}),
+        "attachment": ({"filename": nonblank, "mime_type": mime}, ("filename", "mime_type"),
+                       TEXT | {"maxLength": 4 * ((MAX_ATTACHMENT_BYTES + 2) // 3)}),
+    }
+    variants = []
+    for kind, (fields, required, content) in families.items():
+        scope = resource_scope(*RESOURCE_PARENT_TYPES[kind])
+        shared = {
+            "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+            "scope_ref": scope, "resource_type": constant(kind), "request_id": IDENTIFIER | {"pattern": r"\S"},
+        }
+        choices_of_content = {"content": content, "content_ref": resource_content_ref(constant(kind), scope)}
+        create_fields = {key: value for key, value in fields.items() if key != "change_summary"}
+        for contents_name, contents in choices_of_content.items():
+            variants.append(closed({
+                **shared, contents_name: contents, "patch": closed(create_fields, *required),
+            }, *shared, contents_name, "patch"))
+        if kind == "attachment":
+            continue
+        edit = {**shared, "resource_id": IDENTIFIER, "expected_revision": SHA256}
+        partial = closed(fields, minProperties=1)
+        variants.append(closed({**edit, "patch": partial}, *edit, "patch"))
+        for contents_name, contents in choices_of_content.items():
+            variants.append(closed({**edit, contents_name: contents, "patch": partial}, *edit, contents_name))
+    return {"type": "object", "oneOf": variants}
+
+
+def resource_save_output() -> dict:
+    kind = choices(*RESOURCE_PARENT_TYPES)
+    scope = resource_scope("story", *QUESTION_SCOPE_TYPES)
+    return {
+        "resource": closed({
+            "type": kind, "id": IDENTIFIER, "scope_ref": scope, "title": IDENTIFIER | {"maxLength": 500},
+            "description": nullable({"type": "string"}),
+        }, "type", "id", "scope_ref", "title", "description"),
+        "revision": SHA256,
+        "preview": closed({
+            "content_ref": resource_content_ref(kind, scope), "mime_type": IDENTIFIER, "hash": SHA256,
+        }, "content_ref", "mime_type", "hash"),
+    }
 
 
 def input_for(models: dict, tools: dict) -> dict:
@@ -412,22 +502,6 @@ def input_for(models: dict, tools: dict) -> dict:
             "else": {"not": {"anyOf": [{"required": ["criterion_ids"]}, {"required": ["scenario_ids"]}]}},
         },
     ])
-    resource_variants = []
-    for kind, model in (
-        ("knowledge", "SpecKnowledgeCreate"), ("diagram", "ArchitectureDesignCreate"),
-        ("mockup", "ScreenMockup"), ("attachment", None),
-    ):
-        patch = dto(model, patch=True) if model else closed({"filename": TEXT, "mime_type": IDENTIFIER})
-        for rule in ("content", "content_ref"):
-            fields = {**board, "scope_ref": ref("LiteEntityReference"),
-                      "resource_type": constant(kind), rule: TEXT, "patch": patch, **request}
-            required = ("board_id", "scope_ref", "resource_type", rule, "request_id")
-            resource_variants.append(closed(fields, *required))
-            resource_variants.append(closed(
-                {**fields, "resource_id": IDENTIFIER, "expected_revision": REVISION},
-                *required, "resource_id", "expected_revision",
-            ))
-
     retire_variants = []
     for entity_types, actions in (
         (("story",), ("archive", "retire", "restore")),
@@ -510,8 +584,18 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal"),
-            "profile": choices("summary", "full", "effective", "dependencies", "questions", "discussion", "lifecycle", "project"),
+            "profile": choices("summary", "full", "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native"),
+            "scope_ref": resource_scope("story", *QUESTION_SCOPE_TYPES),
+            "resource_type": choices(*RESOURCE_PARENT_TYPES),
         }, "board_id", "target_type", allOf=[
+            {
+                "if": {"properties": {"profile": constant("native")}, "required": ["profile"]},
+                "then": {
+                    "properties": {"target_type": constant("resource")},
+                    "required": ["scope_ref", "resource_type"],
+                },
+                "else": {"not": {"anyOf": [{"required": ["scope_ref"]}, {"required": ["resource_type"]}]}},
+            },
             {
                 "if": {"properties": {"profile": constant("project")}, "required": ["profile"]},
                 "then": {"properties": {"target_type": constant("board")}},
@@ -554,7 +638,7 @@ def input_for(models: dict, tools: dict) -> dict:
             {
                 "if": {"properties": {"target_type": constant("resource")}, "required": ["target_type"]},
                 "then": {
-                    "required": ["target_id"], "properties": {"profile": constant("full")},
+                    "required": ["target_id"], "properties": {"profile": choices("full", "native")},
                     "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
                 },
             },
@@ -628,7 +712,7 @@ def input_for(models: dict, tools: dict) -> dict:
             "scenario_results": array(ref("LiteScenarioResult"), minItems=1, maxItems=100),
         }, "board_id", "card_id", "request_id", "expected_revision", "expected_spec_revision",
             anyOf=[{"required": [field]} for field in ("criterion_results", "scenario_results", "summary")]),
-        "pulse_resource_save": {"oneOf": resource_variants},
+        "pulse_resource_save": resource_save_input(models),
         "pulse_relation_save": relation,
         "pulse_decision_save": versioned_spec_child(
             "decision_id", closed(decision_fields, "title", "rationale"),
@@ -886,6 +970,7 @@ def output_for() -> dict:
             "result": {"anyOf": [
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"),
+                closed(resource_save_output(), "resource", "revision", "preview"),
                 closed({"board": ref("BoardSummary"), "effective_policy": ref("BoardSettings")}, "board", "effective_policy"),
                 *(ref(name) for name in (
                     "BoardSummary", "StorySummary", "IdeationSummary", "RefinementSummary", "SpecSummary", "CardSummary",
@@ -920,10 +1005,7 @@ def output_for() -> dict:
             }, "criteria", "scenarios"),
             "card_revision": REVISION, "next": next_guide,
         },
-        "pulse_resource_save": {
-            "resource": resource, "revision": REVISION,
-            "preview": closed({"content_ref": TEXT, "mime_type": IDENTIFIER, "hash": IDENTIFIER}),
-        },
+        "pulse_resource_save": resource_save_output(),
         "pulse_relation_save": {
             "relation": closed({
                 "id": IDENTIFIER,
@@ -1040,7 +1122,8 @@ def draft_examples() -> dict:
             **card, "expected_spec_revision": 3, "criterion_results": [{"criterion_id": "criterion-1", "status": "done"}],
         },
         "pulse_resource_save": {
-            **board, **request, "scope_ref": target, "resource_type": "attachment", "content_ref": "attachment-1",
+            **board, **request, "scope_ref": target, "resource_type": "knowledge", "content": "Project notes",
+            "patch": {"title": "Notes"},
         },
         "pulse_relation_save": {
             **board, **request, "expected_revision": 2, "source": target, "target": {"type": "spec", "id": "spec-2"},

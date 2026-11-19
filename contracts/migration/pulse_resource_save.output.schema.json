@@ -7,37 +7,145 @@
       "type": "object",
       "properties": {
         "resource": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/SpecKnowledgeResponse"
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "knowledge",
+                "diagram",
+                "mockup",
+                "attachment"
+              ]
             },
-            {
-              "$ref": "#/$defs/IdeationKnowledgeResponse"
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
             },
-            {
-              "$ref": "#/$defs/RefinementKnowledgeResponse"
+            "scope_ref": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "story",
+                    "ideation",
+                    "refinement",
+                    "spec",
+                    "card",
+                    "task",
+                    "test",
+                    "bug"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "id"
+              ]
             },
-            {
-              "$ref": "#/$defs/ArchitectureDesignResponse"
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
             },
-            {
-              "$ref": "#/$defs/ScreenMockup"
-            },
-            {
-              "$ref": "#/$defs/AttachmentResponse"
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "scope_ref",
+            "title",
+            "description"
           ]
         },
         "revision": {
-          "type": "integer",
-          "minimum": 0
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
         },
         "preview": {
           "type": "object",
           "properties": {
             "content_ref": {
-              "type": "string",
-              "minLength": 1
+              "type": "object",
+              "properties": {
+                "board_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 36
+                },
+                "scope_ref": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "story",
+                        "ideation",
+                        "refinement",
+                        "spec",
+                        "card",
+                        "task",
+                        "test",
+                        "bug"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "knowledge",
+                    "diagram",
+                    "mockup",
+                    "attachment"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "board_id",
+                "scope_ref",
+                "type",
+                "id",
+                "revision"
+              ]
             },
             "mime_type": {
               "type": "string",
@@ -46,11 +154,15 @@
             },
             "hash": {
               "type": "string",
-              "minLength": 1,
-              "maxLength": 255
+              "pattern": "^[0-9a-f]{64}$"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "required": [
+            "content_ref",
+            "mime_type",
+            "hash"
+          ]
         }
       },
       "additionalProperties": false,
@@ -74,800 +186,6 @@
     }
   ],
   "$defs": {
-    "ArchitectureDesignResponse": {
-      "properties": {
-        "title": {
-          "type": "string",
-          "maxLength": 500,
-          "minLength": 1,
-          "title": "Title"
-        },
-        "global_description": {
-          "type": "string",
-          "minLength": 1,
-          "title": "Global Description"
-        },
-        "entities": {
-          "items": {
-            "$ref": "#/$defs/ArchitectureEntity"
-          },
-          "type": "array",
-          "title": "Entities"
-        },
-        "interfaces": {
-          "items": {
-            "$ref": "#/$defs/ArchitectureInterface"
-          },
-          "type": "array",
-          "title": "Interfaces"
-        },
-        "diagrams": {
-          "items": {
-            "$ref": "#/$defs/ArchitectureDiagram"
-          },
-          "type": "array",
-          "title": "Diagrams"
-        },
-        "source_ref": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Ref"
-        },
-        "source_version": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Version"
-        },
-        "source_design_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Design Id"
-        },
-        "stale": {
-          "type": "boolean",
-          "title": "Stale",
-          "default": false
-        },
-        "breaking_change_flag": {
-          "type": "boolean",
-          "title": "Breaking Change Flag",
-          "default": false
-        },
-        "requires_arch_review": {
-          "type": "boolean",
-          "title": "Requires Arch Review",
-          "default": false
-        },
-        "id": {
-          "type": "string",
-          "title": "Id"
-        },
-        "board_id": {
-          "type": "string",
-          "title": "Board Id"
-        },
-        "parent_type": {
-          "type": "string",
-          "enum": [
-            "ideation",
-            "refinement",
-            "spec",
-            "card"
-          ],
-          "title": "Parent Type"
-        },
-        "parent_id": {
-          "type": "string",
-          "title": "Parent Id"
-        },
-        "version": {
-          "type": "integer",
-          "title": "Version"
-        },
-        "created_by": {
-          "type": "string",
-          "title": "Created By"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time",
-          "title": "Created At"
-        },
-        "updated_at": {
-          "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
-        }
-      },
-      "type": "object",
-      "required": [
-        "title",
-        "global_description",
-        "id",
-        "board_id",
-        "parent_type",
-        "parent_id",
-        "version",
-        "created_by",
-        "created_at",
-        "updated_at"
-      ],
-      "title": "ArchitectureDesignResponse",
-      "description": "Full Architecture Design response."
-    },
-    "ArchitectureDiagram": {
-      "properties": {
-        "id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Id"
-        },
-        "title": {
-          "type": "string",
-          "maxLength": 255,
-          "minLength": 1,
-          "title": "Title"
-        },
-        "diagram_type": {
-          "type": "string",
-          "enum": [
-            "context",
-            "container",
-            "component",
-            "sequence",
-            "deployment",
-            "data_flow",
-            "other"
-          ],
-          "title": "Diagram Type",
-          "default": "other"
-        },
-        "format": {
-          "type": "string",
-          "enum": [
-            "excalidraw_json",
-            "mermaid",
-            "svg",
-            "plantuml",
-            "c4",
-            "raw"
-          ],
-          "title": "Format",
-          "default": "excalidraw_json"
-        },
-        "is_conceptual": {
-          "type": "boolean",
-          "title": "Is Conceptual",
-          "default": false
-        },
-        "connectivity_justifications": {
-          "anyOf": [
-            {
-              "additionalProperties": {
-                "type": "string"
-              },
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Connectivity Justifications"
-        },
-        "adapter_payload_ref": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Adapter Payload Ref"
-        },
-        "adapter_payload": {
-          "anyOf": [
-            {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            {
-              "items": {},
-              "type": "array"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Adapter Payload"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Description"
-        },
-        "order_index": {
-          "type": "integer",
-          "title": "Order Index",
-          "default": 0
-        },
-        "content_hash": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Content Hash"
-        },
-        "preview_ref": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Preview Ref"
-        },
-        "render_metadata": {
-          "anyOf": [
-            {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Render Metadata"
-        },
-        "size_bytes": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Size Bytes"
-        },
-        "source_diagram_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Diagram Id"
-        },
-        "source_payload_ref": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Payload Ref"
-        }
-      },
-      "type": "object",
-      "required": [
-        "title"
-      ],
-      "title": "ArchitectureDiagram",
-      "description": "Diagram metadata embedded in the architecture envelope."
-    },
-    "ArchitectureEntity": {
-      "properties": {
-        "id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Id"
-        },
-        "name": {
-          "type": "string",
-          "maxLength": 255,
-          "minLength": 1,
-          "title": "Name"
-        },
-        "entity_type": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Entity Type"
-        },
-        "responsibility": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Responsibility"
-        },
-        "boundaries": {
-          "items": {
-            "type": "string",
-            "minLength": 1,
-            "pattern": "\\S"
-          },
-          "type": "array",
-          "title": "Boundaries"
-        },
-        "technologies": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array",
-          "title": "Technologies"
-        },
-        "relationships": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array",
-          "title": "Relationships"
-        },
-        "notes": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Notes"
-        }
-      },
-      "type": "object",
-      "required": [
-        "name"
-      ],
-      "title": "ArchitectureEntity",
-      "description": "Structured architecture entity description."
-    },
-    "ArchitectureInterface": {
-      "properties": {
-        "id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Id"
-        },
-        "name": {
-          "type": "string",
-          "maxLength": 255,
-          "minLength": 1,
-          "title": "Name"
-        },
-        "endpoint": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Endpoint"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Description"
-        },
-        "participants": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array",
-          "title": "Participants"
-        },
-        "direction": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Direction"
-        },
-        "protocol": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Protocol"
-        },
-        "contract_type": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Contract Type"
-        },
-        "request_schema": {
-          "anyOf": [
-            {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Request Schema"
-        },
-        "response_schema": {
-          "anyOf": [
-            {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Response Schema"
-        },
-        "event_schema": {
-          "anyOf": [
-            {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Event Schema"
-        },
-        "error_contract": {
-          "anyOf": [
-            {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            {
-              "items": {
-                "additionalProperties": true,
-                "type": "object"
-              },
-              "type": "array"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Error Contract"
-        },
-        "schema_ref": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Schema Ref"
-        },
-        "notes": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Notes"
-        }
-      },
-      "type": "object",
-      "required": [
-        "name"
-      ],
-      "title": "ArchitectureInterface",
-      "description": "Structured architecture interface or contract boundary."
-    },
-    "AttachmentResponse": {
-      "properties": {
-        "id": {
-          "type": "string",
-          "title": "Id"
-        },
-        "card_id": {
-          "type": "string",
-          "title": "Card Id"
-        },
-        "filename": {
-          "type": "string",
-          "title": "Filename"
-        },
-        "original_filename": {
-          "type": "string",
-          "title": "Original Filename"
-        },
-        "mime_type": {
-          "type": "string",
-          "title": "Mime Type"
-        },
-        "size": {
-          "type": "integer",
-          "title": "Size"
-        },
-        "uploaded_by": {
-          "type": "string",
-          "title": "Uploaded By"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time",
-          "title": "Created At"
-        }
-      },
-      "type": "object",
-      "required": [
-        "id",
-        "card_id",
-        "filename",
-        "original_filename",
-        "mime_type",
-        "size",
-        "uploaded_by",
-        "created_at"
-      ],
-      "title": "AttachmentResponse",
-      "description": "Schema for attachment response."
-    },
-    "IdeationKnowledgeResponse": {
-      "properties": {
-        "governance_metadata": {
-          "anyOf": [
-            {},
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Governance Metadata"
-        },
-        "id": {
-          "type": "string",
-          "title": "Id"
-        },
-        "ideation_id": {
-          "type": "string",
-          "title": "Ideation Id"
-        },
-        "title": {
-          "type": "string",
-          "title": "Title"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Description"
-        },
-        "content": {
-          "type": "string",
-          "title": "Content"
-        },
-        "mime_type": {
-          "type": "string",
-          "title": "Mime Type"
-        },
-        "source_type": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Type"
-        },
-        "source_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Id"
-        },
-        "source_title": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Title"
-        },
-        "source_version": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Version"
-        },
-        "source_kb_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Kb Id"
-        },
-        "root_source_kb_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Root Source Kb Id"
-        },
-        "immediate_parent_kb_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Immediate Parent Kb Id"
-        },
-        "content_hash": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Content Hash"
-        },
-        "created_by": {
-          "type": "string",
-          "title": "Created By"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time",
-          "title": "Created At"
-        },
-        "updated_at": {
-          "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
-        },
-        "governance": {
-          "additionalProperties": true,
-          "type": "object",
-          "title": "Governance",
-          "readOnly": true
-        }
-      },
-      "type": "object",
-      "required": [
-        "id",
-        "ideation_id",
-        "title",
-        "description",
-        "content",
-        "mime_type",
-        "created_by",
-        "created_at",
-        "updated_at",
-        "governance"
-      ],
-      "title": "IdeationKnowledgeResponse",
-      "description": "Full ideation knowledge base item response."
-    },
     "LiteError": {
       "type": "object",
       "properties": {
@@ -900,468 +218,6 @@
         "details",
         "retryable"
       ]
-    },
-    "MockupAnnotation": {
-      "properties": {
-        "id": {
-          "type": "string",
-          "title": "Id"
-        },
-        "text": {
-          "type": "string",
-          "title": "Text"
-        },
-        "author_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Author Id"
-        }
-      },
-      "type": "object",
-      "required": [
-        "id",
-        "text"
-      ],
-      "title": "MockupAnnotation",
-      "description": "A design note attached to a screen."
-    },
-    "RefinementKnowledgeResponse": {
-      "properties": {
-        "governance_metadata": {
-          "anyOf": [
-            {},
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Governance Metadata"
-        },
-        "id": {
-          "type": "string",
-          "title": "Id"
-        },
-        "refinement_id": {
-          "type": "string",
-          "title": "Refinement Id"
-        },
-        "title": {
-          "type": "string",
-          "title": "Title"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Description"
-        },
-        "content": {
-          "type": "string",
-          "title": "Content"
-        },
-        "mime_type": {
-          "type": "string",
-          "title": "Mime Type"
-        },
-        "source_type": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Type"
-        },
-        "source_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Id"
-        },
-        "source_title": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Title"
-        },
-        "source_version": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Version"
-        },
-        "source_kb_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Kb Id"
-        },
-        "root_source_kb_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Root Source Kb Id"
-        },
-        "immediate_parent_kb_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Immediate Parent Kb Id"
-        },
-        "content_hash": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Content Hash"
-        },
-        "created_by": {
-          "type": "string",
-          "title": "Created By"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time",
-          "title": "Created At"
-        },
-        "updated_at": {
-          "type": "string",
-          "format": "date-time",
-          "title": "Updated At"
-        },
-        "governance": {
-          "additionalProperties": true,
-          "type": "object",
-          "title": "Governance",
-          "readOnly": true
-        }
-      },
-      "type": "object",
-      "required": [
-        "id",
-        "refinement_id",
-        "title",
-        "description",
-        "content",
-        "mime_type",
-        "created_by",
-        "created_at",
-        "updated_at",
-        "governance"
-      ],
-      "title": "RefinementKnowledgeResponse",
-      "description": "Full refinement knowledge base item response."
-    },
-    "ScreenMockup": {
-      "properties": {
-        "id": {
-          "type": "string",
-          "title": "Id"
-        },
-        "title": {
-          "type": "string",
-          "title": "Title"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Description"
-        },
-        "screen_type": {
-          "type": "string",
-          "title": "Screen Type",
-          "default": "page"
-        },
-        "html_content": {
-          "type": "string",
-          "title": "Html Content",
-          "default": ""
-        },
-        "annotations": {
-          "anyOf": [
-            {
-              "items": {
-                "$ref": "#/$defs/MockupAnnotation"
-              },
-              "type": "array"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Annotations"
-        },
-        "order": {
-          "type": "integer",
-          "title": "Order",
-          "default": 0
-        },
-        "design_system_ref": {
-          "anyOf": [
-            {
-              "additionalProperties": true,
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Design System Ref"
-        },
-        "design_system_evidence": {
-          "anyOf": [
-            {},
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Design System Evidence"
-        }
-      },
-      "type": "object",
-      "required": [
-        "id",
-        "title"
-      ],
-      "title": "ScreenMockup",
-      "description": "A single screen/view in the mockup set. Contains HTML+Tailwind content."
-    },
-    "SpecKnowledgeResponse": {
-      "properties": {
-        "governance_metadata": {
-          "anyOf": [
-            {},
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Governance Metadata"
-        },
-        "id": {
-          "type": "string",
-          "title": "Id"
-        },
-        "spec_id": {
-          "type": "string",
-          "title": "Spec Id"
-        },
-        "title": {
-          "type": "string",
-          "title": "Title"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Description"
-        },
-        "content": {
-          "type": "string",
-          "title": "Content"
-        },
-        "mime_type": {
-          "type": "string",
-          "title": "Mime Type"
-        },
-        "source_type": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Type"
-        },
-        "source_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Id"
-        },
-        "source_title": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Title"
-        },
-        "source_version": {
-          "anyOf": [
-            {
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Version"
-        },
-        "source_kb_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Source Kb Id"
-        },
-        "root_source_kb_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Root Source Kb Id"
-        },
-        "immediate_parent_kb_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Immediate Parent Kb Id"
-        },
-        "content_hash": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Content Hash"
-        },
-        "created_by": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Created By"
-        },
-        "created_at": {
-          "anyOf": [
-            {
-              "type": "string",
-              "format": "date-time"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Created At"
-        },
-        "updated_at": {
-          "anyOf": [
-            {
-              "type": "string",
-              "format": "date-time"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Updated At"
-        },
-        "governance": {
-          "additionalProperties": true,
-          "type": "object",
-          "title": "Governance",
-          "readOnly": true
-        }
-      },
-      "type": "object",
-      "required": [
-        "id",
-        "spec_id",
-        "title",
-        "description",
-        "content",
-        "mime_type",
-        "governance"
-      ],
-      "title": "SpecKnowledgeResponse",
-      "description": "Full knowledge base item response."
     }
   }
 }

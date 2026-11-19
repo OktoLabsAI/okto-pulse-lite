@@ -46,6 +46,7 @@ async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
             "pulse_criterion_save", "pulse_scenario_save", "pulse_requirement_save", "pulse_decision_save",
             "pulse_transition", "pulse_discovery_save", "pulse_message_post", "pulse_spec_save",
             "pulse_card_save", "pulse_knowledge_search", "pulse_knowledge_propose", "pulse_retire", "pulse_project_save",
+            "pulse_resource_save",
         }
         assert listed["pulse_relation_save"].annotations.readOnlyHint is False
         schema_directory = Path(__file__).resolve().parents[1] / "contracts" / "migration"

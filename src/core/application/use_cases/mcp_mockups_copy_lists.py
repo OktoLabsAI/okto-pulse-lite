@@ -489,6 +489,7 @@ class McpAddScreenMockupUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpPayloadResult:
         await require_authorization(
             actor,
@@ -555,7 +556,8 @@ class McpAddScreenMockupUseCase:
             update_class,
             **authored_base,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpPayloadResult(
             {
                 "success": True,
@@ -573,6 +575,7 @@ class McpUpdateScreenMockupUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpPayloadResult:
         await require_authorization(
             actor,
@@ -636,7 +639,8 @@ class McpUpdateScreenMockupUseCase:
             update_class,
             **authored_base,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpPayloadResult(
             {
                 "success": True,

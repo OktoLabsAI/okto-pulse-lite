@@ -310,8 +310,11 @@
         "type": "spec",
         "id": "spec-1"
       },
-      "resource_type": "attachment",
-      "content_ref": "attachment-1"
+      "resource_type": "knowledge",
+      "content": "Project notes",
+      "patch": {
+        "title": "Notes"
+      }
     },
     "invalid_input": {
       "board_id": "board-1",
@@ -320,8 +323,11 @@
         "type": "spec",
         "id": "spec-1"
       },
-      "resource_type": "attachment",
-      "content_ref": "attachment-1",
+      "resource_type": "knowledge",
+      "content": "Project notes",
+      "patch": {
+        "title": "Notes"
+      },
       "unexpected_field": true
     },
     "valid_error_output": {

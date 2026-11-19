@@ -1,11 +1,14 @@
 # Project resources
 
-Read `pulse_read` with `target_type: context` for effective guidelines and the
-design system pin. Use their revisions when creating resources. The project
-UI supports rich resource editing and preview.
+Use `pulse_read` with `target_type: context` for the effective guidelines and
+design system pin.
 
-Create a board with `pulse_project_save` and a unique request ID. To edit,
-read the board with the `project` profile and send its revision with the
-patch. For a new guideline binding on an existing board, preview its impact
-in the project UI and submit the native preview receipt and digest. A null
-design system removes the explicit link and restores any snapshotted default.
+Create a board with `pulse_project_save` and a unique request ID. Read the
+`project` profile for the edit revision. Adopt a guideline on an existing
+board with its native impact receipt and digest. A null design system link
+restores any snapshotted default.
+
+Use `pulse_resource_save` for KB, Excalidraw, HTML mockups and Card attachments.
+Put Mermaid in a Markdown KB item. For the current revision and a reusable
+content reference, read the `native` resource profile with its parent scope
+and resource type. Open rich previews in the project UI.
