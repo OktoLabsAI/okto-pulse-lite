@@ -15,9 +15,17 @@ The fingerprint is a declared source observation. The investigation service
 validates and persists claims under the Board and request, and lookup returns
 the recorded observation and currentness. The service opens no repository.
 The manifest entry count is part of the declared source state and appears in
-the original Code Evidence panel. The census of a standalone Code Metrics
-catalog remains open. A70 requires test evidence for any applicable original
-calculations.
+the original Code Evidence panel. The native `SourceContextRoleCountsV2`
+projection counts qualifying Evidence as current implementation, existing
+scaffold, existing constraint or reference pattern.
+
+Standalone repository lines-of-code and cyclomatic-complexity catalogs
+are `NOT_IN_BASELINE` within the checked surfaces. A Git search of both
+tags covered Core sources, Community REST and persistence, the frontend
+and documentation. The route census found KG, readiness and local
+telemetry metrics. The Code Evidence DTOs and investigation service carry
+declared source observations and evidence counts. A70 remains open for
+broader comparison of the native metrics and their original fixtures.
 
 | Upstream access | R5 destination |
 | --- | --- |
@@ -31,6 +39,10 @@ code traceability contracts, Project Structure model and research decisions.
 The 50 Community cases cover Code Evidence REST and storage, Project
 Structure writes and research decision transport. See the
 [suite names and hashes](../inventory/r5-addendum-baseline-tests.json).
+
+The same Community suite passed all 50 cases on the R5 checkout. One source
+inspection required the module's relocated path. Its forbidden-operation
+checks remained in place.
 
 Pending evidence includes an installed brownfield scenario that captures the
 original and Lite Code Evidence, Project Structure and decision panels and

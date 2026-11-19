@@ -151,6 +151,8 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py"): ("M14/R04", "Resolve the local operator independently from enrolled agents while checking board membership."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py"): ("M14/R04", "Use local operator authority for assessment evidence while checking board membership."),
     ("community", "src/okto_pulse/community/api/me.py"): ("M14/R04", "Describe the local operator projection while retaining the REST response schema."),
+    ("community", "src/okto_pulse/community/api/ideations.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Ideation transitions."),
+    ("community", "src/okto_pulse/community/api/refinements.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Refinement transitions."),
     ("core", "src/okto_pulse/core/services/reviewer_separation.py"): ("M04/M08/R02", "Keep attribution and use advisory warning modes."),
     ("core", "src/okto_pulse/core/services/board_governance.py"): ("M03/R02", "Allow repeat Q&A authorship while preserving stored settings."),
     ("core", "src/okto_pulse/core/models/schemas.py"): ("M03/M08/R02", "Use Lite reviewer and Q&A defaults; continue decoding legacy values."),
@@ -423,7 +425,7 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
                     "Remove mandatory human and identity admission conditions. Retain historical decisions."
                     if is_human else "Preserve the deterministic gate and decision contract."
                 ),
-                "test_evidence": "",
+                "test_evidence": "inventory/r5-a1-resource-gate-verification.json" if gate == "resource_gate" else "",
             })
     for row in rows:
         if row["id"].startswith("gate_contract:") and row["setting"] in ADDENDUM_GATE_AUTHORITIES:
@@ -479,7 +481,11 @@ def apply_source_delta(entry: dict) -> None:
     )
     if semantic and (
         entry["id"].startswith(("files:", "architecture:", "ui_components:", "frontend_test_files:"))
-        or entry["id"] == "api_routes:community:GET:/api/v1/me/permissions"
+        or entry["id"] in {
+            "api_routes:community:GET:/api/v1/me/permissions",
+            "api_routes:community:POST:/api/v1/ideations/{ideation_id}/move",
+            "api_routes:community:POST:/api/v1/refinements/{refinement_id}/move",
+        }
     ):
         entry.update(disposition="MODIFY", authority=semantic[0], justification=semantic[1])
     elif moved and entry["id"].startswith(("files:", "architecture:")):

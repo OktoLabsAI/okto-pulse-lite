@@ -125,6 +125,7 @@ from core.application.errors import (
     QASelfAnsweringNotAllowedError,
 )
 from core.ports.application_persistence import PAGE_OFFSET_MAX
+from core.services.resource_gate_contracts import ResourceGateError
 
 router = APIRouter()
 
@@ -366,8 +367,6 @@ async def move_ideation(
 ):
     """Change ideation status."""
     # Thin REST adapter (spec #09): delegate to the transport-free use case.
-    # AmbiguityGateError → 400 and a missing ideation → 404 are preserved exactly;
-    # any other error propagates unchanged (legacy behavior).
     try:
         result = await MoveIdeationUseCase().execute(
             MoveIdeationCommand(ideation_id, data),
@@ -381,6 +380,8 @@ async def move_ideation(
     except PolicyTransitionRejected as e:
         raise RESTAdapterContract.http_error(e) from e
     except LifecycleTransitionConflictError as e:
+        raise RESTAdapterContract.http_error(e) from e
+    except ResourceGateError as e:
         raise RESTAdapterContract.http_error(e) from e
     except (AmbiguityGateError, EntityNotFoundError, PendingQuestionsError) as e:
         raise RESTAdapterContract.http_error(

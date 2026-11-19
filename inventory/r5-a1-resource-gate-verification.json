@@ -1,0 +1,24 @@
+{
+  "authority": "M08/A1-06",
+  "acceptance": "A81",
+  "candidate": {
+    "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "wheel_sha256": "32bb52320f4271f953e2eb9d58cca894a3632a2bed498a8ed06171467ade9b62",
+    "isolated_home": true,
+    "ideation_blocked_http_status": 409,
+    "ideation_state_preserved": true,
+    "refinement_completed_with_inherited_resource_na": true,
+    "log_sha256": "243a404e5cff949353268cc356e834d5ef456f7adf7bb1b2943774bc858f44f1"
+  },
+  "regressions": {
+    "passed": 16,
+    "blocked_ideation_and_refinement_match_rest_and_mcp": true,
+    "blocked_lifecycle_state_and_revision_preserved": true,
+    "suite_files": [
+      "tests/test_lite_completion.py",
+      "tests/test_lineage_dependency_graph.py"
+    ],
+    "log_sha256": "c816d118fecd441e7844aa9db9d5e612cc644abdfa3725318a8d919998ae253b"
+  },
+  "remaining": "Installed browser coverage and evidence for the full native gate set"
+}

@@ -2,8 +2,8 @@
   "total_inventory": 30289,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27188,
-    "MODIFY": 3098,
+    "KEEP": 27186,
+    "MODIFY": 3100,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1521,7 +1521,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/ideations/{ideation_id}/move": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/ideations/{ideation_id}/qa": {
@@ -1621,7 +1621,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/move": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/qa": {

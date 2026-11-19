@@ -79,7 +79,7 @@ A77,Critério órfão e scenario não validado impedem false-positive de conclus
 A78,Scenario compartilhado conta apenas uma vez na Spec.,PENDING,
 A79,Mudança relevante de escopo/revisão invalida resultados stale e recalcula indicadores corretamente.,PENDING,
 A80,"`pulse_next` e `pulse_report_progress` mantêm idempotência, atomicidade, revisão e razões de bloqueio.",PENDING,
-A81,"Gates de Ideation, Refinement e Spec permanecem em serviço e na UI.",PENDING,
+A81,"Gates de Ideation, Refinement e Spec permanecem em serviço e na UI.",PARTIAL,inventory/r5-a1-resource-gate-verification.json
 A82,Gates de Task/Test/Bug/Delivery são configuráveis por board e bloqueiam transições indevidas.,PENDING,
 A83,"Duas políticas diferentes produzem resultados determinísticos distintos, persistidos após restart.",PENDING,
 A84,"Resources e KB mantêm CRUD, edição, preview, escopo, versão e links existentes.",PENDING,

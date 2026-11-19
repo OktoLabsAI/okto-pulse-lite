@@ -15,6 +15,7 @@ from sqlalchemy import event, insert, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+from pulse_lite.adapters import sqlalchemy_code_traceability
 from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
@@ -2197,14 +2198,7 @@ def test_transaction_bound_stores_persist_only_submitted_attestations(
 
 
 def test_adapter_source_has_no_local_code_acquisition_capability() -> None:
-    source = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "community"
-        / "adapters"
-        / "sqlalchemy_code_traceability.py"
-    ).read_text(encoding="utf-8")
+    source = Path(sqlalchemy_code_traceability.__file__).read_text(encoding="utf-8")
     forbidden = (
         "subprocess",
         "GitPython",

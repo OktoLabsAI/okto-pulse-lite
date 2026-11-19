@@ -34,7 +34,7 @@ from pulse_lite.adapters.sqlalchemy_models import (
 from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
 from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from pulse_lite.api import cards as cards_api, specs as specs_api
+from pulse_lite.api import cards as cards_api, ideations as ideations_api, refinements as refinements_api, specs as specs_api
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_transition
 
@@ -72,8 +72,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         "story.entity.read", "story.move.draft_to_triage", "story.move.triage_to_ready",
         "ideation.entity.read", "ideation.move.draft_to_evaluating", "ideation.move.evaluating_to_draft",
         "ideation.move.evaluating_to_cancelled", "ideation.move.cancelled_to_draft",
+        "ideation.move.evaluating_to_done",
         "refinement.entity.read", "refinement.move.draft_to_review",
-        "refinement.move.review_to_cancelled", "refinement.move.cancelled_to_draft",
+        "refinement.move.review_to_cancelled", "refinement.move.cancelled_to_draft", "refinement.move.review_to_done",
     ]
     agents = {
         board: ActorContext("owner", "mcp", actor_kind="agent", board_id=board, realm_id="local",
@@ -101,7 +102,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         async with open_uow(ActorContext("owner", "rest", actor_kind="user", realm_id="local")) as uow:
             yield uow
 
-    for module, prefix in ((cards_api, "/cards"), (specs_api, "")):
+    for module, prefix in ((cards_api, "/cards"), (ideations_api, ""), (refinements_api, ""), (specs_api, "")):
         app.include_router(module.router, prefix=prefix)
         app.dependency_overrides[module.require_user] = lambda: "owner"
         app.dependency_overrides[module.get_unit_of_work] = rest_uow
@@ -278,6 +279,21 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             story_ready = await transition("story", "story", "complete", "triage-complete")
             assert story_ready.structuredContent["state"] == "ready"
             for kind, identity in (("ideation", "idea"), ("refinement", "plan")):
+                before = await guide(kind, identity)
+                blocked_rest = await rest.post(f"/{kind}s/{identity}/move", json={"status": "done"})
+                assert blocked_rest.status_code == 409, blocked_rest.text
+                detail = blocked_rest.json()["detail"]
+                assert detail["error"] == "resource_gate_missing_resources"
+                assert detail["details"]["phase"] == f"{kind}_done"
+                assert {item["resource_type"] for item in detail["details"]["blocking_resources"]} == {
+                    "architecture", "mockup",
+                }
+                denied = await transition(kind, identity, "complete", f"missing-resources-{identity}")
+                assert denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+                assert denied.structuredContent["error"]["details"]["reason"] == detail["error"]
+                after = await guide(kind, identity)
+                assert after["lifecycle"] == before["lifecycle"]
+                assert after["transition_revision"] == before["transition_revision"]
                 denied = await transition(kind, identity, "cancel", f"missing-{identity}")
                 assert denied.structuredContent["error"]["code"] == "VALIDATION_ERROR"
                 cancelled = await transition(kind, identity, "cancel", f"cancel-{identity}", reason="Revisit scope")

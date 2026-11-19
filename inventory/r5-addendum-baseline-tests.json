@@ -20,6 +20,26 @@
     ],
     "log_sha256": "de8a6d623ee4c81cd7abc4da74145ee0f955361618b6e8c2e455b287e1cc8814"
   },
+  "frontend": {
+    "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "passed": 115,
+    "suite_files": [
+      "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx",
+      "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx",
+      "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+      "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+      "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx",
+      "frontend/src/components/specs/__tests__/MockupsTab.designsystem.test.tsx"
+    ],
+    "log_sha256": "300b0265801a72bc6908349d01bc2d3f87157efb05022c7c582e2a1426210234"
+  },
+  "lite_comparison": {
+    "same_suite_as": "community",
+    "passed": 50,
+    "initial_failure": "The inherited source check referenced the old package path before it was updated to inspect the active adapter.",
+    "initial_log_sha256": "69f52769b1c61343efa3d763f659a9d5b29333021799596c0b21ebce09b6a534",
+    "log_sha256": "ec733f1bb6b9cdb60769ddc5780dd8308de98af65a95b97a182934af3303e782"
+  },
   "isolated_stores": true,
-  "scope": "Upstream evidence for selected A1-01 to A1-04 contracts"
+  "scope": "Selected upstream code intelligence, architecture, guidelines, design system and mockup contracts"
 }

@@ -165,6 +165,7 @@ from core.ports.research_decision_ledger import (
 )
 from core.repositories import PulseUnitOfWork
 from core.services.architecture import ArchitectureDesignSelectionError
+from core.services.resource_gate_contracts import ResourceGateError
 from core.services.research_decision_ledger import (
     ResearchDecisionConflictError,
     ResearchDecisionValidationError,
@@ -546,7 +547,7 @@ async def move_refinement(
         raise RESTAdapterContract.http_error(e) from e
     except LifecycleTransitionConflictError as e:
         raise RESTAdapterContract.http_error(e) from e
-    except PendingQuestionsError as e:
+    except (PendingQuestionsError, ResourceGateError) as e:
         raise RESTAdapterContract.http_error(e) from e
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))

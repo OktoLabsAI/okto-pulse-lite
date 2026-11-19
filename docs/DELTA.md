@@ -337,3 +337,13 @@ and safe preview must precede a committed replacement. The acceptance covers
 create, edit, readback, malformed input and the existing Excalidraw path.
 The SDLC lineage contract remains under A1-11.
 [Addendum crosswalk](../inventory/r5-addendum-crosswalk.csv).
+
+## Resource Gate transition errors
+
+The native Ideation and Refinement transition routes project a Resource Gate
+rejection as HTTP 409 through the shared REST adapter. The response gives
+the gate code, message and details, including each missing resource when
+applicable. The previous Ideation route let that exception reach HTTP 500.
+The Refinement route reduced it to a generic HTTP 400 string. The gate still
+uses native rules and inheritance. A blocked transition keeps the original
+state and revision.

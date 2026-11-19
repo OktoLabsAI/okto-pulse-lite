@@ -14,10 +14,20 @@ the additional preservation cases.
 The [R5-A1 crosswalk](inventory/r5-addendum-crosswalk.csv) ties the 15
 addendum entries to pinned symbols, consumers and test targets. The first
 pinned run passed 78 Core and 50 Community tests for code traceability,
-project structure and decision history. The baseline run establishes the
-upstream contracts for those suites. Lite parity runs, browser captures,
-and A69–A92 acceptance remain pending.
+project structure and decision history. The pinned frontend passed 115
+additional cases across architecture, guidelines, Design System and
+mockups. The same 50 Community cases passed on Lite after adapting a
+source inspection to the moved adapter. Full Lite parity, browser
+captures and A69–A92 acceptance remain pending.
 [Code intelligence baseline and test scope](docs/CODE_INTELLIGENCE_PRESERVATION.md).
+
+The A1-06 native Resource Gate checkpoint exercises blocked Ideation and
+Refinement completion over REST and Lite MCP, including unchanged lifecycle
+state and revision. The installed wheel returns a typed HTTP 409 for the
+Ideation and completes a Refinement when its ancestor has valid N/A records.
+Sixteen focused regressions passed. A81 still requires browser and full
+gate coverage.
+[Resource Gate evidence](inventory/r5-a1-resource-gate-verification.json).
 
 The installed Lite listener passed the read probe with a key carrying a
 legacy board-read denial. Both listeners used their default loopback binds on
