@@ -1,9 +1,9 @@
 """KG-37: a fresh technical R7 observation cannot overwrite owned history."""
 import pytest
 
-from okto_pulse.community.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
-from okto_pulse.core.kg.connectivity_guard import CANONICAL_LEARNING_WORKING_ONLY_REASON
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore, record_cognitive_working_only_hold
+from pulse_lite.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
+from core.kg.connectivity_guard import CANONICAL_LEARNING_WORKING_ONLY_REASON
+from core.kg.rebuild_audit import CognitiveConsolidationItemStore, record_cognitive_working_only_hold
 
 
 @pytest.mark.parametrize('status', ['pending', 'in_progress', 'skipped', 'consolidated'])

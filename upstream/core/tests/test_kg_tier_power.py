@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from okto_pulse.core.kg.tier_power import (
+from core.kg.tier_power import (
     TierPowerError,
     _apply_canonical_projection,
     _auto_bound_var_length_path,
@@ -20,7 +20,7 @@ from okto_pulse.core.kg.tier_power import (
     validate_cypher_read_only,
 )
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.interfaces.registry import reset_registry_for_tests
+from core.kg.interfaces.registry import reset_registry_for_tests
 
 
 @pytest.fixture(autouse=True)
@@ -207,7 +207,7 @@ class TestSafetyRails:
         assert result["working_omitted_count_source"] == "not_observable"
 
     def test_runtime_pair_is_used_for_canonical_omission_metrics(self):
-        from okto_pulse.core.kg.tier_power import execute_cypher_read_only
+        from core.kg.tier_power import execute_cypher_read_only
 
         class PairExecutor:
             primary = ""
@@ -261,7 +261,7 @@ class TestSafetyRails:
         assert result["omitted_layer_counts"] == {"working": 1}
 
     def test_cypher_rewrite_filters_named_nodes_before_executor(self):
-        from okto_pulse.core.kg.tier_power import execute_cypher_read_only
+        from core.kg.tier_power import execute_cypher_read_only
 
         class FakeExecutor:
             seen = ""
@@ -282,7 +282,7 @@ class TestSafetyRails:
         assert result["canonical_filter_mode"] == "cypher_rewrite"
 
     def test_cypher_rewrite_preserves_existing_where_with_clause_spacing(self):
-        from okto_pulse.core.kg.tier_power import execute_cypher_read_only
+        from core.kg.tier_power import execute_cypher_read_only
 
         class FakeExecutor:
             seen = ""
@@ -305,7 +305,7 @@ class TestSafetyRails:
         )
 
     def test_cypher_rewrite_preserves_starts_with_operator(self):
-        from okto_pulse.core.kg.tier_power import execute_cypher_read_only
+        from core.kg.tier_power import execute_cypher_read_only
 
         class FakeExecutor:
             seen = ""
@@ -328,7 +328,7 @@ class TestSafetyRails:
         )
 
     def test_cypher_rewrite_fails_closed_for_anonymous_nodes(self):
-        from okto_pulse.core.kg.tier_power import execute_cypher_read_only
+        from core.kg.tier_power import execute_cypher_read_only
 
         with pytest.raises(TierPowerError) as exc:
             execute_cypher_read_only("board-x", "MATCH (:Spec) RETURN count(*)")
@@ -336,7 +336,7 @@ class TestSafetyRails:
         assert exc.value.code == "canonical_filter_unenforceable"
 
     def test_cypher_rewrite_fails_closed_for_variable_length_paths(self):
-        from okto_pulse.core.kg.tier_power import execute_cypher_read_only
+        from core.kg.tier_power import execute_cypher_read_only
 
         with pytest.raises(TierPowerError) as exc:
             execute_cypher_read_only("board-x", "MATCH p=(a)-[*]->(b) RETURN p")
@@ -344,7 +344,7 @@ class TestSafetyRails:
         assert exc.value.code == "canonical_filter_unenforceable"
 
     def test_cypher_rewrite_can_include_working_without_filter(self):
-        from okto_pulse.core.kg.tier_power import execute_cypher_read_only
+        from core.kg.tier_power import execute_cypher_read_only
 
         class FakeExecutor:
             seen = ""
@@ -434,12 +434,12 @@ class TestSchemaInfo:
 class TestNLQuery:
     @pytest.fixture
     def real_board(self, tmp_path):
-        from okto_pulse.community.adapters.routed_graph_composition import (
+        from pulse_lite.adapters.routed_graph_composition import (
             build_community_routed_graph_composition,
         )
-        from okto_pulse.community.config import CommunitySettings
-        from okto_pulse.core.kg.async_bridge import run_async_blocking
-        from okto_pulse.core.kg.interfaces.registry import get_kg_registry
+        from pulse_lite.config import CommunitySettings
+        from core.kg.async_bridge import run_async_blocking
+        from core.kg.interfaces.registry import get_kg_registry
 
         bundle = build_community_routed_graph_composition(settings=CommunitySettings(
             data_dir=str(tmp_path), kg_base_dir=str(tmp_path / "boards"),
@@ -460,9 +460,9 @@ class TestNLQuery:
         assert "total_matches" in result
 
     def test_query_exact_fallback_finds_bug_without_vector_index_hit(self, real_board):
-        from okto_pulse.core.kg.async_bridge import run_async_blocking
-        from okto_pulse.core.kg.guarded_write import guarded_board_write
-        from okto_pulse.core.kg.interfaces.registry import get_kg_registry
+        from core.kg.async_bridge import run_async_blocking
+        from core.kg.guarded_write import guarded_board_write
+        from core.kg.interfaces.registry import get_kg_registry
 
         board_id = real_board
 
@@ -499,7 +499,7 @@ class TestNLQuery:
 class TestMCPRegistration:
     def test_power_tools_registered(self):
         import inspect
-        from okto_pulse.core.mcp import kg_power_tools
+        from core.mcp import kg_power_tools
         src = inspect.getsource(kg_power_tools.register_kg_power_tools)
         # Product queries remain; the F4 maintenance report is retired.
         assert src.count("@mcp.tool()") == 5

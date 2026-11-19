@@ -6,11 +6,11 @@ import pytest
 from sqlalchemy import event, insert
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_discovery_execution import CommunitySqlAlchemyDiscoveryExecutionReader
-from okto_pulse.community.adapters.sqlalchemy_discovery_selector import CommunitySqlAlchemyDiscoverySelectorReader
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, Card, Spec
-from okto_pulse.core.discovery_intent_catalog import DEFAULT_DISCOVERY_INTENTS
-from okto_pulse.core.services import discovery_executor
+from pulse_lite.adapters.sqlalchemy_discovery_execution import CommunitySqlAlchemyDiscoveryExecutionReader
+from pulse_lite.adapters.sqlalchemy_discovery_selector import CommunitySqlAlchemyDiscoverySelectorReader
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, Card, Spec
+from core.discovery_intent_catalog import DEFAULT_DISCOVERY_INTENTS
+from core.services import discovery_executor
 
 
 @pytest.mark.asyncio

@@ -8,7 +8,7 @@ public API of the FCC-07C packaging ownership gate
 (:func:`run_community_packaging_audit` / :func:`audit_community_manifest`) over
 synthetic, deterministic ``tmp_path`` fixtures.
 
-The core NEVER imports ``okto_pulse.community`` — every Community manifest enters
+The core NEVER imports ``pulse_lite`` — every Community manifest enters
 ONLY as a parameterizable file read, exactly as the production module does.
 
 Classification authority is the FCC-07A ``MatrixClassification`` enum
@@ -23,20 +23,20 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.community_packaging_audit import (
+from core.application.boundary.community_packaging_audit import (
     DIAG_COMMUNITY_DEPENDENCY_NOT_DECLARED,
     audit_community_manifest,
     project_dependency_audit_evidence,
     run_community_packaging_audit,
 )
-from okto_pulse.core.application.boundary.dependency_conformance import (
+from core.application.boundary.dependency_conformance import (
     audit_dependency_conformance,
 )
-from okto_pulse.core.application.boundary.dependency_ledger import (
+from core.application.boundary.dependency_ledger import (
     build_dependency_ledger,
     normalize_token,
 )
-from okto_pulse.core.application.boundary.packaging_ownership_gate import (
+from core.application.boundary.packaging_ownership_gate import (
     PackagingOwnershipGateInput,
     run_packaging_ownership_gate,
 )

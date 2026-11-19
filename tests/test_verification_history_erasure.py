@@ -5,11 +5,11 @@ from sqlalchemy import delete, insert, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import create_async_engine
 
-import okto_pulse.community.app as _community_app  # noqa: F401
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import CommunitySqlAlchemyKGGovernanceStore, BoardRelationalErasureError
-from okto_pulse.community.adapters.sqlalchemy_models import (
+import pulse_lite.app as _community_app  # noqa: F401
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_kg_governance import CommunitySqlAlchemyKGGovernanceStore, BoardRelationalErasureError
+from pulse_lite.adapters.sqlalchemy_models import (
     Board, BoardErasurePermit, VerificationAcceptanceRow as Acceptance,
     VerificationBasisHeadRow as Head, VerificationReservationRow as Reservation,
     VerificationScenarioStateRow as State,

@@ -6,11 +6,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.boundary import capstone_conformance as capstone_mod
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary import capstone_conformance as capstone_mod
+from core.application.boundary.adapter_readiness_inventory import (
     build_adapter_inventory,
 )
-from okto_pulse.core.application.boundary.capstone_conformance import (
+from core.application.boundary.capstone_conformance import (
     CAPSTONE_OWNERSHIP_MATRIX,
     REQUIRED_SWAP_TARGETS,
     audit_capstone_ledgers,
@@ -20,7 +20,7 @@ from okto_pulse.core.application.boundary.capstone_conformance import (
     render_capstone_ownership_matrix,
     validate_capstone_readme_sync,
 )
-from okto_pulse.core.application.boundary.dependency_ledger import (
+from core.application.boundary.dependency_ledger import (
     build_dependency_ledger,
 )
 from repository_checkout_testing import community_repo_for
@@ -77,7 +77,7 @@ def test_af33_core_concrete_adapter_imports_fail_closed(tmp_path: Path) -> None:
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
         "import importlib\n"
-        "import okto_pulse.community.adapters\n"
+        "import pulse_lite.adapters\n"
         "from apscheduler.schedulers.asyncio import AsyncIOScheduler\n"
         "graph = importlib.import_module('ladybug')\n",
         encoding="utf-8",
@@ -90,7 +90,7 @@ def test_af33_core_concrete_adapter_imports_fail_closed(tmp_path: Path) -> None:
         (violation.code, violation.detail)
         for violation in report.violations
     ] == [
-        ("core_concrete_adapter_import", "okto_pulse.community.adapters"),
+        ("core_concrete_adapter_import", "pulse_lite.adapters"),
         ("core_concrete_adapter_import", "apscheduler.schedulers.asyncio"),
         ("core_concrete_adapter_import", "ladybug"),
     ]
@@ -106,9 +106,9 @@ def test_af33_ledgers_require_owner_source_coverage_and_removal() -> None:
         oracles_required=(),
     )
     bad_reach_in = {
-        "file_path": "src/okto_pulse/community/adapters/rogue.py",
+        "file_path": "src/pulse_lite/adapters/rogue.py",
         "scope": "<module>",
-        "module": "okto_pulse.core.models.db",
+        "module": "core.models.db",
         "symbols": ("Card",),
         "category": "private_core_import",
         "owner": "",
@@ -137,7 +137,7 @@ def test_af33_ledgers_require_owner_source_coverage_and_removal() -> None:
         ),
         (
             "community_reach_in_ledger_missing_field",
-            "src/okto_pulse/community/adapters/rogue.py:<module>",
+            "src/pulse_lite/adapters/rogue.py:<module>",
             "owner",
         ),
     }

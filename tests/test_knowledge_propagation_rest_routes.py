@@ -6,25 +6,25 @@ from typing import Any
 import pytest
 from fastapi import FastAPI
 
-from okto_pulse.community.api import boards as boards_api
-from okto_pulse.community.api import cards as cards_api
-from okto_pulse.community.api import refinements as refinements_api
-from okto_pulse.community.api import ideations as ideations_api
-from okto_pulse.core.application.use_cases import EntityNotFoundError
-from okto_pulse.core.domain.knowledge_selection import (
+from pulse_lite.api import boards as boards_api
+from pulse_lite.api import cards as cards_api
+from pulse_lite.api import refinements as refinements_api
+from pulse_lite.api import ideations as ideations_api
+from core.application.use_cases import EntityNotFoundError
+from core.domain.knowledge_selection import (
     KnowledgeAssignmentState,
     KnowledgeOriginClass,
     KnowledgePropagationMode,
     KnowledgeSelectionState,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.models import CardCreate
-from okto_pulse.core.models.knowledge_propagation import (
+from core.domain.realm import LOCAL_REALM_ID
+from core.models import CardCreate
+from core.models.knowledge_propagation import (
     DeriveIdeationSpecRequest,
     DeriveSpecKnowledgeRequest,
     KnowledgeAssignmentReplaceRequest,
 )
-from okto_pulse.core.ports.authentication import Principal
+from core.ports.authentication import Principal
 
 
 def _v2_envelope() -> dict[str, Any]:

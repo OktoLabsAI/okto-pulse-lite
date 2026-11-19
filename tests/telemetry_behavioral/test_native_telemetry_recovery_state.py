@@ -1,7 +1,7 @@
 """Refuse legacy outcome reconstruction before touching a persisted state."""
 import json
 import pytest
-from okto_pulse.community.adapters.telemetry_state import load_state, save_state
+from pulse_lite.adapters.telemetry_state import load_state, save_state
 
 
 @pytest.mark.parametrize("state", [

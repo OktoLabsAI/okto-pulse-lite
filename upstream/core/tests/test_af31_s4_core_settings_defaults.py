@@ -5,15 +5,15 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.core_settings_defaults_gate import (
+from core.application.boundary.core_settings_defaults_gate import (
     CoreSettingDefaultEntry,
     build_core_settings_inventory,
     run_core_settings_defaults_gate,
 )
-from okto_pulse.core.infra.config import CoreSettings
+from core.infra.config import CoreSettings
 
 
-CORE_SRC_ROOT = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+CORE_SRC_ROOT = Path(__file__).resolve().parents[3] / "src" / "core"
 CORE_CONFIG_SOURCE = (CORE_SRC_ROOT / "infra" / "config.py").read_text(
     encoding="utf-8"
 )
@@ -116,8 +116,8 @@ def _core_imports_community_modules() -> list[str]:
             elif isinstance(node, ast.ImportFrom) and node.module:
                 imported_modules.append(node.module)
             if any(
-                module == "okto_pulse.community"
-                or module.startswith("okto_pulse.community.")
+                module == "pulse_lite"
+                or module.startswith("pulse_lite.")
                 for module in imported_modules
             ):
                 offenders.append(path.relative_to(CORE_SRC_ROOT).as_posix())

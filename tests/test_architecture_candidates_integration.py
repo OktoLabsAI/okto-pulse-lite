@@ -11,25 +11,25 @@ from sqlalchemy import event, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_architecture_persistence import (
+from pulse_lite.adapters.sqlalchemy_architecture_persistence import (
     CommunitySqlAlchemyArchitecturePersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArchitectureDesign, Base, Board, Ideation, Refinement, Spec,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession, install_policy_subject_versioning,
 )
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import (
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import (
     CommunitySqlAlchemyResourceGateAdapter,
 )
-from okto_pulse.core.ports.architecture_persistence import (
+from core.ports.architecture_persistence import (
     register_architecture_persistence_port,
 )
-from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
-from okto_pulse.core.services.architecture_candidates import load_spec_architecture_candidates
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.services.resource_lineage import (
+from core.ports.relational_services import register_resource_gate_adapter_factory
+from core.services.architecture_candidates import load_spec_architecture_candidates
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.services.resource_lineage import (
     LineageEntityRef, ResolvedResourceLineageService, ResourceLineageError,
 )
 
@@ -71,8 +71,8 @@ async def adopted_context(tmp_path, request):
     engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'candidates.sqlite'}")
     try:
         if getattr(request, "param", None) == "native_schema":
-            from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-            from okto_pulse.community.adapters.sqlalchemy_database import install_community_sqlite_pragmas
+            from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+            from pulse_lite.adapters.sqlalchemy_database import install_community_sqlite_pragmas
             install_community_sqlite_pragmas(engine)
             await initialize_current_schema(engine, current_schema_contract())
         else:

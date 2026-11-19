@@ -7,18 +7,18 @@ from pathlib import Path
 import pytest
 
 import json
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     StorageFormatError,
     current_schema_contract,
     initialize_current_schema,
 )
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 from test_current_relational_schema import snapshot
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     configure_community_database,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES,
     GLOBAL_DISCOVERY_SOURCE_TRIGGER_MANIFEST_VERSION,
     spec_dependency_sqlite_trigger_manifest,

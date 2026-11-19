@@ -2,7 +2,7 @@
 
 Covers the closed E-IMP3 scope: registering and running the focused pytest
 suites of the FCC-07E runner through an INJECTABLE
-:class:`~okto_pulse.core.application.boundary.community_smoke.CommandRunner`
+:class:`~core.application.boundary.community_smoke.CommandRunner`
 (the #12 pattern) and mapping each result into the FCC-07E-IMP1 contract.
 
 The teeth are real and deterministic — NO real pytest is ever spawned (a fake
@@ -19,7 +19,7 @@ CommandRunner returns deterministic exit codes):
   dependency-conformance / fake-registry-guard / community-wiring /
   composition-smoke), and every default suite names test files that REALLY exist;
 * the enum is ``success | blocked | skipped`` (never passed/blocking) and no
-  ``okto_pulse.community`` import is needed.
+  ``pulse_lite`` import is needed.
 """
 
 from __future__ import annotations
@@ -29,9 +29,9 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.application.boundary.final_clean_core_focused_suites as _mod
-from okto_pulse.core.application.boundary.community_smoke import CommandResult
-from okto_pulse.core.application.boundary.final_clean_core_focused_suites import (
+import core.application.boundary.final_clean_core_focused_suites as _mod
+from core.application.boundary.community_smoke import CommandResult
+from core.application.boundary.final_clean_core_focused_suites import (
     DEFAULT_FOCUSED_SUITES,
     REQUIRED_SUITE_GATE_IDS,
     FocusedSuite,
@@ -262,7 +262,7 @@ def test_run_final_clean_core_quick_blocks_on_failed_suite():
 
 
 def test_quick_run_can_concatenate_injected_gate_and_command_rows():
-    from okto_pulse.core.application.boundary.final_clean_core_runner import (
+    from core.application.boundary.final_clean_core_runner import (
         RunnerCommandResult,
         RunnerGateResult,
     )
@@ -292,11 +292,11 @@ def test_module_does_not_import_community():
             imported.extend(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
             imported.append(node.module)
-    assert not any(name.startswith("okto_pulse.community") for name in imported), imported
+    assert not any(name.startswith("pulse_lite") for name in imported), imported
 
 
 def test_exported_from_boundary_package():
-    import okto_pulse.core.application.boundary as boundary
+    import core.application.boundary as boundary
 
     for name in (
         "FocusedSuite",

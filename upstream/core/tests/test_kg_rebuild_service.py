@@ -13,13 +13,13 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.recovery_execution import (
+from core.kg.recovery_execution import (
     issue_recovery_execution_capability,
 )
-from okto_pulse.core.kg.rebuild_confirmation import (
+from core.kg.rebuild_confirmation import (
     RebuildConfirmationStore,
 )
-from okto_pulse.core.kg.rebuild_service import (
+from core.kg.rebuild_service import (
     KGRebuildService,
     RebuildBlockReason,
     RebuildLeaseCleanupError,
@@ -31,22 +31,22 @@ from okto_pulse.core.kg.rebuild_service import (
     get_rebuild_run_samples,
     reset_rebuild_run_counter,
 )
-from okto_pulse.core.kg.rebuild_service import (
+from core.kg.rebuild_service import (
     _RebuildLeaseHeartbeat,
     _cleanup_rebuild_leases,
     _release_writer_or_prove_relinquished,
 )
-from okto_pulse.core.kg.rebuild_sources import (
+from core.kg.rebuild_sources import (
     KGRebuildSourceManifest,
     RebuildSourceEnumerator,
 )
-from okto_pulse.core.kg.safe_write_lifecycle import (
+from core.kg.safe_write_lifecycle import (
     HealthProbe,
     KGSafeWriteLifecycle,
     LifecycleStepResult,
     LockOwnerProbe,
 )
-from okto_pulse.core.kg.single_writer_lock import (
+from core.kg.single_writer_lock import (
     KGAdministrativeOperationReservation,
     KGSingleWriterLock,
 )
@@ -639,7 +639,7 @@ def test_capability_loss_after_confirmation_consume_creates_resumable_receipt(
     assert replay.outcome == RebuildOutcome.CONFIRMATION_REQUIRED.value
     assert replay.reason == RebuildBlockReason.CONFIRMATION_INVALID.value
 
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_service import (
         list_rebuild_confirmation_receipts,
     )
 
@@ -666,9 +666,9 @@ def test_capability_loss_after_confirmation_consume_creates_resumable_receipt(
 def test_verified_active_receipt_loader_owns_schema_and_run_binding(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.kg.rebuild_audit import confirmation_fingerprint
-    from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_audit import confirmation_fingerprint
+    from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+    from core.kg.rebuild_service import (
         RebuildConfirmationReceiptIntegrityError,
         load_verified_rebuild_confirmation_receipt,
         rebuild_active_confirmation_receipt_key,
@@ -740,7 +740,7 @@ def test_verified_active_receipt_loader_owns_schema_and_run_binding(
 def test_verified_active_receipt_loader_rejects_history_without_active(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_service import (
         RebuildConfirmationReceiptIntegrityError,
         load_verified_rebuild_confirmation_receipt,
         rebuild_confirmation_receipt_key,
@@ -763,7 +763,7 @@ def test_verified_active_receipt_loader_rejects_history_without_active(
 
 
 def test_verified_active_receipt_loader_wraps_unverifiable_history_absence() -> None:
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_service import (
         RebuildConfirmationReceiptIntegrityError,
         load_verified_rebuild_confirmation_receipt,
     )
@@ -790,8 +790,8 @@ def test_verified_active_receipt_loader_wraps_unverifiable_history_absence() -> 
 def test_verified_terminal_active_receipt_requires_exact_history(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.kg.rebuild_audit import confirmation_fingerprint
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_audit import confirmation_fingerprint
+    from core.kg.rebuild_service import (
         RebuildConfirmationReceiptIntegrityError,
         load_verified_rebuild_confirmation_receipt,
         rebuild_active_confirmation_receipt_key,
@@ -869,7 +869,7 @@ def test_verified_terminal_active_receipt_requires_exact_history(
             board_id="b1",
         )
 
-    from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+    from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 
     closed_audit = {
         "run_id": receipt["run_id"],
@@ -935,8 +935,8 @@ def test_verified_terminal_active_receipt_requires_exact_history(
 
 
 def test_verified_authorized_active_receipt_wraps_history_read_error() -> None:
-    from okto_pulse.core.kg.rebuild_audit import confirmation_fingerprint
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_audit import confirmation_fingerprint
+    from core.kg.rebuild_service import (
         RebuildConfirmationReceiptIntegrityError,
         load_verified_rebuild_confirmation_receipt,
         rebuild_operation_run_id,
@@ -980,8 +980,8 @@ def test_verified_authorized_active_receipt_wraps_history_read_error() -> None:
 
 
 def test_closed_reconciliation_classifier_requires_clean_or_compensated_f06() -> None:
-    from okto_pulse.core.kg.rebuild_audit import confirmation_fingerprint
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_audit import confirmation_fingerprint
+    from core.kg.rebuild_service import (
         ClosedRebuildReconciliation,
         classify_closed_rebuild_reconciliation,
         rebuild_operation_run_id,
@@ -1163,7 +1163,7 @@ def test_authorized_resume_routes_manifest_failure_to_compensation_lane(
         )
     assert stopped.reason == RebuildBlockReason.LEASE_LOST.value
 
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_service import (
         list_rebuild_confirmation_receipts,
     )
 
@@ -1174,7 +1174,7 @@ def test_authorized_resume_routes_manifest_failure_to_compensation_lane(
     # A transient audit is not itself an irreversible terminal effect.  In
     # particular, writer/capability loss before report, promotion, or event
     # publication must not suppress governed compensation after source drift.
-    from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+    from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 
     service.artifact_store.write_json_atomic(
         RebuildAuditKey(
@@ -1629,7 +1629,7 @@ def test_run_acquires_lock_with_admin_lane_true(tmp_path: Path):
 
     def step(req: RebuildStepInput) -> RebuildStepResult:
         # Snapshot lock state during the step.
-        from okto_pulse.core.kg.rebuild_service import logger  # noqa
+        from core.kg.rebuild_service import logger  # noqa
 
         observed["manifest_during_step"] = service.single_writer_lock.inspect(
             board_id=req.board_id
@@ -1756,8 +1756,8 @@ def test_run_binds_runtime_write_lock_port_for_raw_heartbeat(
     from dataclasses import replace
     from threading import Event, current_thread
 
-    from okto_pulse.core.ports.coordination import register_coordination_providers
-    from okto_pulse.core.runtime_context import (
+    from core.ports.coordination import register_coordination_providers
+    from core.runtime_context import (
         runtime_value_scope,
         snapshot_runtime_values,
     )
@@ -1814,11 +1814,11 @@ def test_run_delegates_admin_lease_to_real_worker_guard_and_rebinds_fence(
     from dataclasses import replace
     from time import sleep
 
-    from okto_pulse.core.kg.guarded_write import (
+    from core.kg.guarded_write import (
         GuardedWriteError,
         guarded_board_write,
     )
-    from okto_pulse.core.kg.write_barrier import (
+    from core.kg.write_barrier import (
         BarrierMode,
         WriteLifecycleViolation,
         get_barrier_mode,
@@ -2108,7 +2108,7 @@ def test_reacquired_writer_b_is_not_released_when_heartbeat_join_times_out(
 ) -> None:
     from dataclasses import replace
 
-    import okto_pulse.core.kg.write_barrier as write_barrier_module
+    import core.kg.write_barrier as write_barrier_module
 
     class _Fatal(BaseException):
         pass
@@ -2481,11 +2481,11 @@ def _build_service_with_kg024(
     orphan_scan_provider=None,
     source_rows=None,
 ):
-    from okto_pulse.core.kg.rebuild_generation import (
+    from core.kg.rebuild_generation import (
         KGGenerationPromotionGuard,
         KGGenerationRepository,
     )
-    from okto_pulse.core.kg.rebuild_report import (
+    from core.kg.rebuild_report import (
         RebuildReportStore,
         RebuildReportTerminalStateGuard,
     )
@@ -2527,7 +2527,7 @@ def _build_service_with_kg024(
 
 
 def test_completed_run_persists_report_and_promotes_generation(tmp_path: Path):
-    from okto_pulse.core.kg.rebuild_report import (
+    from core.kg.rebuild_report import (
         get_persist_count,
         get_report_count,
         get_terminal_count,
@@ -2647,7 +2647,7 @@ def test_completed_terminal_replay_fails_closed_when_current_pointer_drifted(
     completed = service.run(confirmation_id=confirmation_id, **common)
     assert completed.outcome == RebuildOutcome.COMPLETED.value
 
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_service import (
         list_rebuild_confirmation_receipts,
     )
 
@@ -2804,12 +2804,12 @@ def test_real_terminal_handler_retries_marker_without_republishing_event(
 ) -> None:
     from dataclasses import replace
 
-    from okto_pulse.core.kg.rebuild_audit import (
+    from core.kg.rebuild_audit import (
         CognitivePendingMarker,
         KGRebuiltEventPublisher,
         build_kg_rebuilt_event_handler,
     )
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_service import (
         list_rebuild_confirmation_receipts,
     )
 
@@ -2983,8 +2983,8 @@ def test_source_drift_after_terminal_effects_requires_reconciliation_not_compens
     report_before = report_store.inspect_for_run(board_id="b1", run_id=partial.run_id)
     assert report_before is not None
 
-    from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+    from core.kg.rebuild_service import (
         list_rebuild_confirmation_receipts,
     )
 
@@ -3062,8 +3062,8 @@ def test_source_drift_reconciles_each_partial_terminal_cut_without_compensation(
     from dataclasses import replace
     from types import SimpleNamespace
 
-    from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+    from core.kg.rebuild_service import (
         list_rebuild_confirmation_receipts,
     )
 
@@ -3260,8 +3260,8 @@ def test_terminal_rebuild_effects_remain_under_board_writer_fence(
 def test_terminal_orphan_scan_losing_writer_blocks_report_promotion_and_event(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.kg.orphan_integrity import OrphanScanReport
-    from okto_pulse.core.kg.rebuild_report import get_persist_count
+    from core.kg.orphan_integrity import OrphanScanReport
+    from core.kg.rebuild_report import get_persist_count
 
     events: list[dict] = []
     lock_holder: dict[str, KGSingleWriterLock] = {}
@@ -3336,8 +3336,8 @@ def test_post_audit_reservation_loss_never_recreates_receipt_after_erasure_purge
 ) -> None:
     from dataclasses import replace
 
-    from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+    from core.kg.rebuild_service import (
         list_rebuild_confirmation_receipts,
         rebuild_active_confirmation_receipt_key,
     )
@@ -3435,7 +3435,7 @@ def test_reservation_loss_before_terminal_audit_performs_no_board_audit_io(
 ) -> None:
     from dataclasses import replace
 
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_service import (
         list_rebuild_confirmation_receipts,
     )
 
@@ -3526,8 +3526,8 @@ def test_archive_history_reproves_fences_inside_artifact_transaction(
 ) -> None:
     from dataclasses import replace
 
-    from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+    from core.kg.rebuild_service import (
         rebuild_active_confirmation_receipt_key,
         rebuild_confirmation_receipt_key,
     )
@@ -3821,11 +3821,11 @@ def test_partial_kg024_terminal_bundle_fails_closed(
 def test_completed_run_with_remaining_orphans_blocks_clean_success(tmp_path: Path):
     """KG-ZO-02.3: clean rebuild success requires zero non-allowlisted orphans."""
 
-    from okto_pulse.core.kg.orphan_integrity import (
+    from core.kg.orphan_integrity import (
         OrphanNodeSample,
         OrphanScanReport,
     )
-    from okto_pulse.core.kg.rebuild_report import get_terminal_count
+    from core.kg.rebuild_report import get_terminal_count
 
     def _step(req):
         return RebuildStepResult(
@@ -3926,7 +3926,7 @@ def test_report_persist_failure_blocks_promotion_and_preserves_previous(
     """br_82deef11: report fails -> outcome=report_persist_failed and the
     repository pointer must NOT advance."""
 
-    from okto_pulse.core.kg.rebuild_report import (
+    from core.kg.rebuild_report import (
         RebuildReportStore,
         ReportPersistOutcome,
         ReportPersistResult,
@@ -4092,11 +4092,11 @@ def test_e2e_no_raw_confirmation_id_in_any_audit_file(tmp_path: Path):
     confirmation_id NEVER appears; the canonical fingerprint DOES."""
 
     from dataclasses import replace as dc_replace
-    from okto_pulse.core.kg.rebuild_audit import (
+    from core.kg.rebuild_audit import (
         ConfirmationConsumptionAuditRecorder,
         confirmation_fingerprint,
     )
-    from okto_pulse.core.kg.rebuild_confirmation import (
+    from core.kg.rebuild_confirmation import (
         RebuildConfirmationStore as _Store,
     )
 

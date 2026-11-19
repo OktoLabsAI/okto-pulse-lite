@@ -18,11 +18,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import analytics as analytics_api
-from okto_pulse.community.api.analytics import router as analytics_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api import analytics as analytics_api
+from pulse_lite.api.analytics import router as analytics_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from core.infra.database import get_db, get_session_factory
 
 USER = "r01a-fu2b-user"
 OTHER = "r01a-fu2b-other"
@@ -96,13 +96,13 @@ async def test_overview_accepts_date_filters() -> None:
 
 @pytest.mark.asyncio
 async def test_overview_use_case_matches_compute_overview() -> None:
-    from okto_pulse.core.application.use_cases import (
+    from core.application.use_cases import (
         AnalyticsOverviewCommand,
         AnalyticsOverviewUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import ActorContext
+    from core.application.use_cases.base import ActorContext
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
-    from okto_pulse.core.services.analytics_service import compute_overview
+    from core.services.analytics_service import compute_overview
 
     await _seed_board(USER, "fu2b-golden")
     async with get_session_factory()() as db:
@@ -147,14 +147,14 @@ def test_moved_helpers_reexported_for_remaining_endpoints() -> None:
     import ast
     from pathlib import Path
 
-    from okto_pulse.core.services import analytics_service
+    from core.services import analytics_service
 
     tree = ast.parse(Path(analytics_api.__file__).read_text(encoding="utf-8"))
     reexported = [
         alias.name
         for node in ast.walk(tree)
         if isinstance(node, ast.ImportFrom)
-        and node.module == "okto_pulse.core.services.analytics_service"
+        and node.module == "core.services.analytics_service"
         for alias in node.names
         if alias.name.startswith("_")
     ]
@@ -167,24 +167,24 @@ def test_moved_helpers_reexported_for_remaining_endpoints() -> None:
 
 def test_analytics_service_has_no_api_dependency() -> None:
     """Clean Core structural guard (FU2b rework, val_5b1fe35f): the analytics
-    service layer must NOT import the HTTP adapter — no ``okto_pulse.community.api``
+    service layer must NOT import the HTTP adapter — no ``pulse_lite.api``
     import (top-level OR lazy) anywhere in analytics_service.py. The velocity
     family + ``_load_lifecycle_moves`` now live in the service, so the previous
     service→api coupling is gone and must not reappear."""
     import ast
     from pathlib import Path
 
-    from okto_pulse.core.services import analytics_service
+    from core.services import analytics_service
 
     tree = ast.parse(Path(analytics_service.__file__).read_text(encoding="utf-8"))
     offenders: list[tuple[int, str]] = []
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and (node.module or "").startswith(
-            "okto_pulse.community.api"
+            "pulse_lite.api"
         ):
             offenders.append((node.lineno, node.module))
         if isinstance(node, ast.Import):
             for alias in node.names:
-                if alias.name.startswith("okto_pulse.community.api"):
+                if alias.name.startswith("pulse_lite.api"):
                     offenders.append((node.lineno, alias.name))
     assert offenders == [], offenders

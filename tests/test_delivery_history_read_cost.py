@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import event
 
 from test_delivery_progress import db as progress_db, command, record
-from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery
+from core.models.delivery_evidence import DeliveryEvidenceReadQuery
 
 db = progress_db
 

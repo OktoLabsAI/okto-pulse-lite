@@ -12,7 +12,7 @@ direct schema imports.
 
 from __future__ import annotations
 
-from okto_pulse.core.kg.schema_import_classification_gate import (
+from core.kg.schema_import_classification_gate import (
     run_kg_schema_import_classification_gate as run_gate,
 )
 
@@ -33,7 +33,7 @@ def test_canonical_table_has_all_fields_real_core():
 
 def test_synthetic_importer_entries_have_required_fields(tmp_path):
     (tmp_path / "consumer.py").write_text(
-        "from okto_pulse.core.kg.schema import open_board_connection\n",
+        "from core.kg.schema import open_board_connection\n",
         encoding="utf-8",
     )
     report = run_gate(tmp_path)
@@ -113,7 +113,7 @@ def test_recounted_refs_present_real_core():
 
 def test_open_board_connection_consumer_is_blocked(tmp_path):
     (tmp_path / "consumer.py").write_text(
-        "from okto_pulse.core.kg.schema import open_board_connection\n"
+        "from core.kg.schema import open_board_connection\n"
         "def f(bid):\n    return open_board_connection(bid)\n",
         encoding="utf-8",
     )
@@ -129,10 +129,10 @@ def test_open_board_connection_consumer_is_blocked(tmp_path):
 
 def test_path_and_lifecycle_symbols_target_correct_ports(tmp_path):
     (tmp_path / "p.py").write_text(
-        "from okto_pulse.core.kg.schema import board_kuzu_path\n", encoding="utf-8"
+        "from core.kg.schema import board_kuzu_path\n", encoding="utf-8"
     )
     (tmp_path / "l.py").write_text(
-        "from okto_pulse.core.kg.schema import close_all_connections\n", encoding="utf-8"
+        "from core.kg.schema import close_all_connections\n", encoding="utf-8"
     )
     report = run_gate(tmp_path)
     p = next(i for i in report.importers if i.file == "p.py")
@@ -143,7 +143,7 @@ def test_path_and_lifecycle_symbols_target_correct_ports(tmp_path):
 
 def test_read_only_schema_constants_are_non_blocking(tmp_path):
     (tmp_path / "c.py").write_text(
-        "from okto_pulse.core.kg.schema import NODE_TYPES\n", encoding="utf-8"
+        "from core.kg.schema import NODE_TYPES\n", encoding="utf-8"
     )
     report = run_gate(tmp_path)
     entry = next(i for i in report.importers if i.file == "c.py")
@@ -157,12 +157,12 @@ def test_embedded_and_migration_paths_are_blocked_after_runtime_move(tmp_path):
     embedded = tmp_path / "kg" / "providers" / "embedded"
     embedded.mkdir(parents=True)
     (embedded / "adapter.py").write_text(
-        "from okto_pulse.core.kg.schema import open_board_connection, _open_kuzu_db\n",
+        "from core.kg.schema import open_board_connection, _open_kuzu_db\n",
         encoding="utf-8",
     )
     dedup = tmp_path / "kg"
     (dedup / "dedup_migration.py").write_text(
-        "from okto_pulse.core.kg.schema import open_board_connection\n", encoding="utf-8"
+        "from core.kg.schema import open_board_connection\n", encoding="utf-8"
     )
     report = run_gate(tmp_path)
     adapter = next(
@@ -178,7 +178,7 @@ def test_embedded_and_migration_paths_are_blocked_after_runtime_move(tmp_path):
 
 def test_module_wildcard_import_is_blocked(tmp_path):
     (tmp_path / "wild.py").write_text(
-        "from okto_pulse.core.kg import schema\n"
+        "from core.kg import schema\n"
         "def f(bid):\n    return schema.open_board_connection(bid)\n",
         encoding="utf-8",
     )

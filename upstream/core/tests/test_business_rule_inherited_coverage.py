@@ -5,11 +5,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.services.analytics_service import spec_coverage_summary
-from okto_pulse.core.services.business_rule_coverage import inherited_business_rule_task_ids
-from okto_pulse.core.services.coverage_traceability_read_model import _derived_links
-from okto_pulse.core.ports.coverage_traceability import CoverageObligationType
-from okto_pulse.core.services import main
+from core.services.analytics_service import spec_coverage_summary
+from core.services.business_rule_coverage import inherited_business_rule_task_ids
+from core.services.coverage_traceability_read_model import _derived_links
+from core.ports.coverage_traceability import CoverageObligationType
+from core.services import main
 from test_implementation_responsibility import split_population, card
 
 

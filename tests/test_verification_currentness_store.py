@@ -10,29 +10,29 @@ import pytest_asyncio
 from sqlalchemy import delete, event, func, insert, select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, Base, Board, Spec, VerificationAcceptanceRow as Acceptance,
     VerificationBasisHeadRow as Head, VerificationReservationRow as Reservation,
     VerificationScenarioStateRow as State,
 )
-from okto_pulse.community.adapters.sqlalchemy_verification_currentness import (
+from pulse_lite.adapters.sqlalchemy_verification_currentness import (
     CommunityVerificationCurrentnessStore as Store,
     CommunityVerificationReservationPort as ReservationPort,
 )
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier,
     CommunityTestVerificationReportIssuer,
 )
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.verification_currentness import (
+from core.domain.enums import SpecStatus
+from core.domain.realm import RealmScope
+from core.domain.verification_currentness import (
     MAX_VERIFICATION_COUNTER, VerificationCurrentnessError, VerificationScope,
     VerificationHistoryCursor, VerificationHistoryQuery,
     canonical_scenario_sha256, result_from_authenticated_evidence,
 )
-from okto_pulse.core.ports.test_evidence import TestVerificationReportRequest as ReportRequest
-from okto_pulse.core.ports.verification_currentness import VerificationReservationRequest
-from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+from core.ports.test_evidence import TestVerificationReportRequest as ReportRequest
+from core.ports.verification_currentness import VerificationReservationRequest
+from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
 from verification_report_fixtures import report
 
 
@@ -111,7 +111,7 @@ async def authority(tmp_path):
 
 @pytest_asyncio.fixture
 async def history_authority(authority):
-    from okto_pulse.community.adapters.sqlite_verification_currentness import (
+    from pulse_lite.adapters.sqlite_verification_currentness import (
         install_verification_currentness_functions, install_verification_currentness_triggers,
     )
 
@@ -298,7 +298,7 @@ async def test_current_snapshot_cannot_upgrade_after_concurrent_commit(authority
     """The Delivery read must stay repeatable; mutation admission owns the fix."""
     import sqlite3
     from sqlalchemy.exc import OperationalError
-    from okto_pulse.community.adapters.sqlalchemy_spec_dependency import CommunitySqlAlchemySpecDependency
+    from pulse_lite.adapters.sqlalchemy_spec_dependency import CommunitySqlAlchemySpecDependency
 
     await authority.publish(await authority.issue())
     async with authority.factory() as session:
@@ -326,11 +326,11 @@ async def test_mcp_spec_move_admits_writer_before_currentness_read(authority):
     import sqlite3
     from sqlalchemy import text
     from sqlalchemy.exc import OperationalError
-    from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-    from okto_pulse.community.adapters.sqlalchemy_spec_dependency import CommunitySqlAlchemySpecDependency
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.mcp_spec_crud import McpMoveSpecCommand, McpMoveSpecUseCase
+    from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+    from pulse_lite.adapters.sqlalchemy_spec_dependency import CommunitySqlAlchemySpecDependency
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.mcp_spec_crud import McpMoveSpecCommand, McpMoveSpecUseCase
 
     await authority.publish(await authority.issue())
     competing_write_codes = []
@@ -403,7 +403,7 @@ async def test_history_reauthenticates_persisted_payload_and_fails_explicitly(au
 @pytest.mark.asyncio
 @pytest.mark.parametrize("bound", ["MAX_FACTS", "MAX_SCENARIOS"])
 async def test_history_capacity_never_becomes_empty_success(authority, monkeypatch, bound):
-    import okto_pulse.community.adapters.sqlalchemy_verification_currentness as adapter
+    import pulse_lite.adapters.sqlalchemy_verification_currentness as adapter
 
     await authority.publish(await authority.issue())
     monkeypatch.setattr(adapter, bound, 0)
@@ -583,7 +583,7 @@ async def test_reader_uses_head_index_and_explicit_history_ids_not_all_history(a
 
 @pytest.mark.asyncio
 async def test_bounds_and_missing_requested_history_are_explicitly_incomplete(authority, monkeypatch):
-    from okto_pulse.community.adapters import sqlalchemy_verification_currentness as module
+    from pulse_lite.adapters import sqlalchemy_verification_currentness as module
 
     assert module.MAX_SCENARIOS == 5000 and module.MAX_FACTS == 20000
     await authority.publish(await authority.issue("a"))
@@ -670,12 +670,12 @@ async def test_complete_source_set_keeps_different_companion_revisions_independe
 @pytest.fixture
 def native_owner(authority, monkeypatch):
     """Keep real scope, receipt, storage and transaction owners; isolate guideline policy."""
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-    from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.ports import test_evidence, verification_currentness
-    from okto_pulse.core.services import main
+    from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+    from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from core.application.use_cases.base import ActorContext
+    from core.ports import test_evidence, verification_currentness
+    from core.services import main
 
     adapter = CommunitySqlAlchemyApplicationPersistence()
     monkeypatch.setattr(main, "get_application_persistence_port", lambda: adapter)
@@ -778,12 +778,12 @@ async def test_shared_owner_new_failure_preserves_other_basis_without_manual_res
 async def test_result_publication_retains_state_permissions_authentication_and_locked_spec_guard(
     authority, native_owner,
 ):
-    from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-    from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-    from okto_pulse.core.application.use_cases.spec_crud import SetTestScenarioStatusCommand, SetTestScenarioStatusUseCase
-    from okto_pulse.core.domain.permissions import PermissionSet
-    from okto_pulse.core.services.test_scenario_lifecycle import (
+    from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from core.application.use_cases.base import ActorContext, PermissionDeniedError
+    from core.application.use_cases.spec_crud import SetTestScenarioStatusCommand, SetTestScenarioStatusUseCase
+    from core.domain.permissions import PermissionSet
+    from core.services.test_scenario_lifecycle import (
         StatusNotMutableError, is_test_scenario_status_transition_allowed,
     )
 
@@ -842,16 +842,16 @@ async def test_missing_generation_is_not_created_by_reservation_or_read(authorit
 
 @pytest.mark.asyncio
 async def test_composed_runtime_admits_and_publishes_through_real_use_cases(authority, tmp_path, monkeypatch):
-    from okto_pulse.community.adapters import sqlalchemy_database
-    from okto_pulse.community.adapters.relational_effects import register_community_relational_effects
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork, CommunityUnitOfWorkFactory
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.spec_crud import (
+    from pulse_lite.adapters import sqlalchemy_database
+    from pulse_lite.adapters.relational_effects import register_community_relational_effects
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork, CommunityUnitOfWorkFactory
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.spec_crud import (
         AdmitTestVerificationReportCommand, AdmitTestVerificationReportUseCase,
         SetTestScenarioStatusCommand, SetTestScenarioStatusUseCase,
     )
-    from okto_pulse.core.domain.permissions import PermissionSet
-    from okto_pulse.core.services.main import GuidelineService
+    from core.domain.permissions import PermissionSet
+    from core.services.main import GuidelineService
 
     factory = sqlalchemy_database.build_community_session_factory(authority.engine)
     monkeypatch.setattr(sqlalchemy_database, "get_session_factory", lambda: factory)
@@ -883,7 +883,7 @@ async def test_composed_runtime_admits_and_publishes_through_real_use_cases(auth
 
     # The real MCP response must retain the acceptance identity, so the agent
     # can associate Delivery without another read or a guessed receipt lookup.
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     async def authenticated_agent(board_id):
         assert board_id == "board"

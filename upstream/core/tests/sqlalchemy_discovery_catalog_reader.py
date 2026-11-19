@@ -9,7 +9,7 @@ from sqlalchemy_test_models import (
     DiscoverySavedSearch,
     DiscoverySearchHistory,
 )
-from okto_pulse.core.ports.discovery_catalog import (
+from core.ports.discovery_catalog import (
     DiscoveryIntentRecord,
     DiscoverySavedSearchRecord,
     DiscoverySearchHistoryRecord,

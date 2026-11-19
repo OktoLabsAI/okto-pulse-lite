@@ -22,3 +22,51 @@ initialization, tools and resources. Both servers used new local stores.
 See [runtime comparison](../inventory/transplant-runtime-comparison.json).
 This establishes the integration checkpoint before the distribution and
 behavior changes.
+
+## Local wheel and startup
+
+`src/core` and `src/pulse_lite` now ship in one wheel. The mechanical
+namespace changes are recorded in [module-relocation.csv](../inventory/module-relocation.csv).
+The installed wheel retained the baseline's OpenAPI, including the 12
+component IDs whose names otherwise changed with their module names.
+The packaged SPA, API and MCP ran outside the checkout without Node on the
+runtime path.
+
+The new CLI defaults to `~/.pulse-lite` and accepts `--home` on `init` and
+`serve`. It claims the store under the existing process lock and verifies
+that its storage paths stay inside the selected home. An unmarked SQLite
+fixture was refused and its bytes stayed unchanged. Initialization, restart
+and SQLite backup passed the [installed wheel smoke](../inventory/local-wheel-smoke.json).
+
+## Reviewer attribution and Q&A
+
+Board settings retain the historical fields. A saved reviewer mode of
+`enforce` now resolves to an advisory warning, and new boards default to
+`warn`. Review records retain author, assignee and executor attribution
+and reject malformed conclusion history. Q&A permits one actor to ask and
+answer. Board settings show the applicable warning choices and remove the
+self-answering opt-in control. This implements part of the R02 delta.
+
+Ideations can move directly from Draft to Evaluating and return to Draft for
+revision. The original Review path and the completion gates remain available.
+The transition permissions use a new introduction generation, keeping the
+historical permission fingerprint.
+
+Spec planning coverage accepts a scenario linked to an active Task, Test or
+Bug. The regression gate accepts eligible direct Bug scenario links or a
+regression Test Card. For direct links, completion requires a conforming pass
+recorded after Bug creation. These paths keep the underlying configuration,
+scope checks and existing Test Card flows.
+
+## MCP preparation and progress
+
+Eight versioned guide bodies, their byte budgets and content hashes are in
+`src/pulse_lite/resources/lite`. The resource provider lists manifest metadata
+and reads the guide body on demand. Transport registration and the
+`pulse_read` fallback remain pending. The wheel at this checkpoint serves the
+original catalog.
+
+The scope progress projection counts criterion completion and current
+scenario passes independently. Its tests cover orphan criteria, missing Card
+criteria, shared scenarios, stale results and denominator changes. Atomic
+reporting and the application and transport bindings remain pending.

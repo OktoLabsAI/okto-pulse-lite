@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.domain.guideline_import_export import (
+from core.domain.guideline_import_export import (
     GUIDELINE_EXPORT_CONTRACT_VERSION,
     ExistingGuidelineRevision,
     GuidelineBindingMaterialization,
@@ -29,7 +29,7 @@ from okto_pulse.core.domain.guideline_import_export import (
     parse_guideline_export,
     plan_guideline_import,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     Guideline,
     GuidelineBindingProvenance,

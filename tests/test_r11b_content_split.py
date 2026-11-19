@@ -9,15 +9,15 @@ from __future__ import annotations
 
 import pytest
 
-import okto_pulse.core.mcp.server as srv
-from okto_pulse.community.adapters.resources import (
+import core.mcp.server as srv
+from pulse_lite.adapters.resources import (
     COMMUNITY_RESOURCE_PRECEDENCE,
     _COMMUNITY_REPLACEMENT_TABLE,
     _OPERATIONAL_DIR,
     build_community_resource_catalog,
     register_and_freeze_community_resource_catalog,
 )
-from okto_pulse.core.ports.mcp_resources import (
+from core.ports.mcp_resources import (
     McpResourceCatalogError,
     McpResourceSpec,
     StaticMcpResourceCatalog,
@@ -150,7 +150,7 @@ def test_ts_328960e4_byte_equivalence_replacement_equals_today(
 # ts_5b73ba44 (TS05) — payload budget uses the EFFECTIVE winning catalog.
 # ===========================================================================
 def test_ts_5b73ba44_payload_snapshot_uses_effective_catalog(active_runtime_registry):
-    from okto_pulse.core.mcp import payload_budget
+    from core.mcp import payload_budget
 
     register_and_freeze_community_resource_catalog(active_runtime_registry)
     eff = srv.effective_resource_catalog()

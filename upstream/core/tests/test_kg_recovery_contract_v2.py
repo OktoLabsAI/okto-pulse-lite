@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import uuid
 
-from okto_pulse.core.application.processors.dead_letter import build_attempt_entry
-from okto_pulse.core.kg.interfaces.audit_repository import AuditWriteContention
-from okto_pulse.core.ports.kg_operational import classify_kg_recovery_failure
+from core.application.processors.dead_letter import build_attempt_entry
+from core.kg.interfaces.audit_repository import AuditWriteContention
+from core.ports.kg_operational import classify_kg_recovery_failure
 
 
 def test_recovery_classifier_has_three_fail_closed_classes():

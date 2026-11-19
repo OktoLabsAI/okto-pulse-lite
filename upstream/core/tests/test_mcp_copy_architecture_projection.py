@@ -22,16 +22,16 @@ from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.copy_projection import (
+from core.infra.database import get_session_factory
+from core.mcp import server as mcp_server
+from core.mcp.copy_projection import (
     COPY_SUPPORTED_PROFILES,
     project_copy_architecture_response,
     resolve_copy_profile,
 )
-from okto_pulse.core.mcp.projection_envelope import (
+from core.mcp.projection_envelope import (
     ENVELOPE_METADATA_KEYS,
     _stable_payload_bytes,
 )

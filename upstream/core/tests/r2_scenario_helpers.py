@@ -13,31 +13,31 @@ from __future__ import annotations
 
 import uuid
 
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     _apply_graph_node_create,
     add_edge_candidate,
     begin_consolidation,
     commit_consolidation,
     propose_reconciliation,
 )
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
+from core.kg.blocking_io import run_blocking_graph_io
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     BeginConsolidationRequest,
     CommitConsolidationRequest,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.source_maturity import (
     GRAPH_LAYER_CANONICAL,
     MATURITY_CANONICAL_ELIGIBLE,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
-from okto_pulse.core.application.processors.consolidation import (
+from core.kg.transaction import TransactionOrchestrator
+from core.application.processors.consolidation import (
     _worker_edge_to_candidate,
     _worker_node_to_candidate,
 )
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.deterministic_kg import DeterministicWorker
 from sqlalchemy_test_models import Board, Card, Spec
 
 USER_ID = "user-r2-scenarios"
@@ -50,8 +50,8 @@ async def health_with_completed_probes(db_factory, board_id):
     Health's production latency budget remains unchanged. These scenarios test
     parity semantics, not whether a cold Grafx handle opens within 350 ms.
     """
-    from okto_pulse.core.services.application_kg import drain_kg_health_probes
-    from okto_pulse.core.services.kg_health_service import get_kg_health
+    from core.services.application_kg import drain_kg_health_probes
+    from core.services.kg_health_service import get_kg_health
 
     async with db_factory() as db:
         initial = await get_kg_health(board_id, db)

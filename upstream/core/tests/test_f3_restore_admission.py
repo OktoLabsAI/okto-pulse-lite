@@ -4,8 +4,8 @@ from uuid import uuid4
 import pytest
 
 from sqlalchemy_test_models import Board, Card, CardStatus, CardType, Spec, SpecStatus
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.services.main import ArchiveService, CardOperationError, CardService
+from core.infra.database import get_session_factory
+from core.services.main import ArchiveService, CardOperationError, CardService
 
 
 @pytest.mark.asyncio

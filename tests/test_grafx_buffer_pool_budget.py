@@ -6,17 +6,17 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.community.adapters.grafx_database_pool import (
+from pulse_lite.adapters.grafx_database_pool import (
     CommunityGrafxDatabasePool,
     GrafxDatabasePoolError,
 )
-from okto_pulse.community.adapters.routed_board_graph_composition import (
+from pulse_lite.adapters.routed_board_graph_composition import (
     build_community_routed_board_graph_composition,
 )
-from okto_pulse.community.adapters.routed_graph_composition import (
+from pulse_lite.adapters.routed_graph_composition import (
     build_community_routed_graph_composition,
 )
-from okto_pulse.community.config import CommunitySettings
+from pulse_lite.config import CommunitySettings
 
 
 MIB = 1024 * 1024

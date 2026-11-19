@@ -1,0 +1,85 @@
+"""Endpoints for the currently authenticated user/agent.
+
+Exposes effective permissions for frontend gating (`GET /me/permissions`).
+Backend still enforces authorization — this endpoint only lets the frontend
+reflect the same intent in UI (hide/disable buttons that would be rejected
+anyway). Missing and inaccessible boards share the same 404 envelope.
+"""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel, Field
+
+from pulse_lite.api.auth_deps import get_realm_id, require_user
+from pulse_lite.api.deps import get_unit_of_work
+from core.application.use_cases.permission_presets import (
+    GetMyPermissionsCommand,
+    GetMyPermissionsUseCase,
+)
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.application.use_cases.base import EntityNotFoundError
+from core.ports.permission_policy import permission_introduction_manifests
+from core.repositories import PulseUnitOfWork
+
+router = APIRouter()
+
+
+class PermissionsResponse(BaseModel):
+    board_id: str
+    preset_name: str | None
+    flags: dict
+    introduced_historical_authorities: dict[str, str] = Field(default_factory=dict)
+    owner_review_required: bool = False
+    review_reason: str | None = None
+
+    model_config = {"from_attributes": True}
+
+
+@router.get("/me/permissions", response_model=PermissionsResponse)
+async def get_my_permissions(
+    board_id: str = Query(..., description="Board to resolve permissions against"),
+    user_id: str = Depends(require_user),
+    realm_id: str | None = Depends(get_realm_id),
+    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+) -> PermissionsResponse:
+    """Return the authenticated user's effective permission flags for a board.
+
+    Flags are resolved via ``resolve_permissions(agent_flags, preset_flags,
+    board_overrides)`` — the exact same path used by runtime permission
+    checks. Board overrides that restrict flags (ceiling model) appear as
+    ``False``.
+
+    Only native flags and preset lineage are resolved. Missing introduced
+    permissions remain fail-closed. The explicit local Full Control sentinel
+    remains available for agents without a preset or direct override.
+    """
+    try:
+        result = await GetMyPermissionsUseCase().execute(
+            GetMyPermissionsCommand(board_id=board_id),
+            actor=RESTAdapterContract.actor(
+                user_id,
+                realm_id=realm_id,
+                board_id=board_id,
+            ),
+            uow=uow,
+        )
+    except EntityNotFoundError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Board not found",
+        ) from exc
+    permissions = result.permissions
+    introduced_historical_authorities = {
+        leaf: authority
+        for manifest in permission_introduction_manifests()
+        for leaf, authority in manifest.historical_authorities
+    }
+    return PermissionsResponse(
+        board_id=permissions.board_id,
+        preset_name=permissions.preset_name,
+        flags=permissions.flags,
+        introduced_historical_authorities=introduced_historical_authorities,
+        owner_review_required=permissions.owner_review_required,
+        review_reason=permissions.review_reason,
+    )

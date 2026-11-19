@@ -14,9 +14,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.cards import router as cards_router
-from okto_pulse.community.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.cards import router as cards_router
+from pulse_lite.api.deps import get_unit_of_work
 
 
 @pytest.fixture

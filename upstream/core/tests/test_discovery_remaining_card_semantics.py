@@ -10,9 +10,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.discovery_intent_catalog import DEFAULT_DISCOVERY_INTENTS
-from okto_pulse.core.domain.enums import CardPriority, CardStatus
-from okto_pulse.core.ports.discovery_execution import (
+from core.discovery_intent_catalog import DEFAULT_DISCOVERY_INTENTS
+from core.domain.enums import CardPriority, CardStatus
+from core.ports.discovery_execution import (
     DiscoveryActivityFact,
     DiscoveryCardFact,
     DiscoveryDependencyFact,
@@ -21,7 +21,7 @@ from okto_pulse.core.ports.discovery_execution import (
     DiscoveryMentionFact,
     DiscoverySpecFact,
 )
-from okto_pulse.core.services import discovery_executor
+from core.services import discovery_executor
 
 
 BOARD = "semantic-board"
@@ -303,7 +303,7 @@ async def test_retired_sprint_intent_is_not_silently_reinterpreted(reader):
 
 @pytest.mark.asyncio
 async def test_old_active_catalog_row_is_hidden_without_mutating_history(monkeypatch):
-    from okto_pulse.core.services import discovery_catalog_reader as catalog
+    from core.services import discovery_catalog_reader as catalog
 
     old = SimpleNamespace(id="old", name="blockers_current_sprint", active=True)
     current = SimpleNamespace(id="new", name="blocked_cards", active=True)

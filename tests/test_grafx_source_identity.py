@@ -3,7 +3,7 @@
 # ruff: noqa: F811
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
+from core.kg.interfaces.graph_errors import GraphError
 
 from test_grafx_graph_transaction import BOARD_ID, _provider, fence, grafx_database  # noqa: F401
 

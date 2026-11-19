@@ -1,7 +1,7 @@
 """Source absence is semantic; incomplete source reads never authorize prune."""
 import pytest
 
-from okto_pulse.core.domain.card_scenario_references import analyze_card_scenario_references
+from core.domain.card_scenario_references import analyze_card_scenario_references
 
 
 def analyze(**changes):

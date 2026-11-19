@@ -4,28 +4,28 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import pytest
 import pytest_asyncio
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArtifactDeletionTombstone,
     Board,
     ConsolidationQueue,
     KGTakedownStateEvent,
     Spec,
 )
-from okto_pulse.core.ports.stale_sweep import (
+from core.ports.stale_sweep import (
     StaleSweepBatchRequest,
     StaleSweepCandidate,
     StaleSweepClaimConflict,
@@ -35,7 +35,7 @@ from okto_pulse.core.ports.stale_sweep import (
     register_stale_sweep_port,
     reset_stale_sweep_port_for_tests,
 )
-from okto_pulse.core.ports.consolidation import (
+from core.ports.consolidation import (
     register_consolidation_persistence_port,
     reset_consolidation_persistence_port_for_tests,
 )
@@ -696,9 +696,9 @@ async def test_real_processor_resumes_bounded_checkpoint_before_final_coordinato
     from contextlib import asynccontextmanager
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.processors import consolidation
-    from okto_pulse.core.kg import canonical_stale_reconciler as reconciler
-    from okto_pulse.core.kg.canonical_stale_reconciler import StaleSweepPage
+    from core.application.processors import consolidation
+    from core.kg import canonical_stale_reconciler as reconciler
+    from core.kg.canonical_stale_reconciler import StaleSweepPage
 
     factory, adapter = sweep_db
     pending = _claimed_sweep(budget=1)
@@ -816,7 +816,7 @@ async def test_stale_sweep_keyset_query_executes_on_grafx(
     import okto_grafx
     from types import SimpleNamespace
 
-    from okto_pulse.core.kg import canonical_stale_reconciler as reconciler
+    from core.kg import canonical_stale_reconciler as reconciler
 
     database = okto_grafx.connect(tmp_path / "stale-query")
     request.addfinalizer(database.close)

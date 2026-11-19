@@ -22,11 +22,11 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, declarative_base, mapped_column, relationship
 
-from okto_pulse.core.domain.amendment_eligibility import (
+from core.domain.amendment_eligibility import (
     AmendmentLineageState,
     AmendmentRevisionStatus,
 )
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     BugSeverity,
     CardPriority,
     CardStatus,

@@ -1,7 +1,7 @@
 """Projection-loss recovery from an admitted capture, without resubmission."""
 import pytest
 
-from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
 from test_learning_materialization_worker import (
     runtime as _runtime, independent_gates as _independent_gates,
     graph_runtime as _graph_runtime, work_store as _work_store, deliver_capture_events,

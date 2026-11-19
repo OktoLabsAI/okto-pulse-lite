@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     REQUIRED_ADAPTER_KEYS,
     build_adapter_inventory,
 )
-from okto_pulse.core.application.boundary.source_read_consumer_gate import (
+from core.application.boundary.source_read_consumer_gate import (
     ALLOWED_INGESTION_SQLITE_SUFFIXES,
 )
 from repository_checkout_testing import community_repo_for
@@ -33,7 +33,7 @@ def test_rebuild_ingestion_adapter_is_registered_as_community_owned() -> None:
     assert entry.owner == "okto-pulse-community/kg"
     assert entry.current_module == _COMMUNITY_MODULE
     assert entry.port_ref == (
-        "okto_pulse.core.application.rebuild_ports."
+        "core.application.rebuild_ports."
         "RebuildIngestionPort/StepAdapterFactory"
     )
     assert entry.status == "ready"

@@ -14,20 +14,20 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.audit_dtos import (
+from core.kg.interfaces.audit_dtos import (
     ConsolidationAuditData,
     NodeRefData,
     OutboxEventData,
 )
-from okto_pulse.core.kg.interfaces.audit_repository import AuditRepository
-from okto_pulse.core.kg.interfaces.registry import (
+from core.kg.interfaces.audit_repository import AuditRepository
+from core.kg.interfaces.registry import (
     get_kg_registry,
     reset_registry_for_tests,
 )
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.interfaces.session_store import SessionStore
-from okto_pulse.core.kg.providers.testing.memory import InMemorySessionStore
-from okto_pulse.core.kg.providers.testing.memory_audit_repo import InMemoryAuditRepository
+from core.kg.interfaces.session_store import SessionStore
+from core.kg.providers.testing.memory import InMemorySessionStore
+from core.kg.providers.testing.memory_audit_repo import InMemoryAuditRepository
 
 
 @pytest.fixture(autouse=True)
@@ -305,7 +305,7 @@ class TestAuditRepositoryCRUD:
 
     @pytest.mark.asyncio
     async def test_primitive_forwards_caller_owned_relational_context(self):
-        from okto_pulse.core.kg.primitives import _commit_audit_records
+        from core.kg.primitives import _commit_audit_records
 
         class CapturingAuditRepository(InMemoryAuditRepository):
             transaction_context = None
@@ -363,7 +363,7 @@ class TestAuditRepositoryCRUD:
     def test_commit_only_adapter_does_not_satisfy_core_protocol(self):
         from dataclasses import replace
 
-        from okto_pulse.core.kg.interfaces.registry import configure_kg_registry
+        from core.kg.interfaces.registry import configure_kg_registry
 
         class CommitOnlyAuditRepository:
             async def commit_consolidation_records(
@@ -392,14 +392,14 @@ class TestBackwardCompat:
     """ts_94dad97f — AC-8, AC-9."""
 
     def test_session_manager_backward_compat(self):
-        from okto_pulse.core.kg.session_manager import get_session_manager
+        from core.kg.session_manager import get_session_manager
 
         mgr = get_session_manager()
         assert mgr.default_ttl_seconds > 0
 
     @pytest.mark.asyncio
     async def test_session_manager_delegates_to_registry(self):
-        from okto_pulse.core.kg.session_manager import get_session_manager, reset_session_manager_for_tests
+        from core.kg.session_manager import get_session_manager, reset_session_manager_for_tests
 
         reset_session_manager_for_tests()
         mgr = get_session_manager()

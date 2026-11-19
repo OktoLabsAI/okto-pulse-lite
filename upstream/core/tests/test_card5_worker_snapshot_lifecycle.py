@@ -11,8 +11,8 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.ports.consolidation import ConsolidationQueueRecord
+from core.application.processors import consolidation
+from core.ports.consolidation import ConsolidationQueueRecord
 
 
 def _entry() -> ConsolidationQueueRecord:
@@ -78,7 +78,7 @@ def _patch_worker_shell(monkeypatch, *, lifecycle_calls: list[str]) -> None:
 
 @pytest.mark.asyncio
 async def test_source_snapshot_incomplete_skips_graph_lifecycle(monkeypatch):
-    from okto_pulse.core.kg import canonical_stale_reconciler
+    from core.kg import canonical_stale_reconciler
 
     lifecycle_calls: list[str] = []
 
@@ -113,7 +113,7 @@ async def test_source_snapshot_incomplete_skips_graph_lifecycle(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_partial_type_failure_keeps_graph_lifecycle(monkeypatch):
-    from okto_pulse.core.kg import canonical_stale_reconciler
+    from core.kg import canonical_stale_reconciler
 
     lifecycle_calls: list[str] = []
 
@@ -151,7 +151,7 @@ async def test_partial_type_failure_keeps_graph_lifecycle(monkeypatch):
 async def test_exception_after_graph_callback_runs_lifecycle_before_reraise(
     monkeypatch,
 ):
-    from okto_pulse.core.kg import canonical_stale_reconciler
+    from core.kg import canonical_stale_reconciler
 
     lifecycle_calls: list[str] = []
 
@@ -182,7 +182,7 @@ async def test_exception_after_graph_callback_runs_lifecycle_before_reraise(
 async def test_cancelled_graph_scan_drains_before_lifecycle_and_reraise(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import canonical_stale_reconciler
+    from core.kg import canonical_stale_reconciler
 
     event_loop_thread = threading.get_ident()
     events: list[str] = []

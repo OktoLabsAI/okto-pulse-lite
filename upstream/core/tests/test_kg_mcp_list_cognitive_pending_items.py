@@ -29,7 +29,7 @@ from typing import Any, Callable
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemListOutcome,
     CognitiveItemListReasonCode,
@@ -42,8 +42,8 @@ from okto_pulse.core.kg.rebuild_audit import (
     require_rebuild_audit_artifact_store,
     reset_list_counter,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
-from okto_pulse.core.mcp.kg_tools import register_kg_tools
+from core.kg.rebuild_generation import generate_kg_generation_id
+from core.mcp.kg_tools import register_kg_tools
 
 
 BOARD = "board-kg03-2"
@@ -616,7 +616,7 @@ def test_exact_permission_denial_short_circuits_before_storage_read(
     def _unexpected_store():
         raise AssertionError("artifact store must not open before authorization")
 
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
 
     monkeypatch.setattr(
         kg_tools,

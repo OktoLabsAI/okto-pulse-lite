@@ -15,9 +15,9 @@ from pathlib import Path
 import pytest
 from kg_registry_testing import configure_real_graph_test_kg_registry
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.primitives import KGPrimitiveError
-from okto_pulse.core.ports.kg_subtype_registry import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.primitives import KGPrimitiveError
+from core.ports.kg_subtype_registry import (
     SubtypeDeclaration,
     require_node_subtype_registry,
 )

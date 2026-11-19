@@ -4,9 +4,9 @@ from dataclasses import replace
 import pytest
 
 from test_kg_decision_declared_relationships import spec
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
-from okto_pulse.core.kg.connectivity_guard import KGNodeConnectivityGuard
-from okto_pulse.core.kg.primitives import _validated_deterministic_spec_decision_grants
+from core.application.processors.deterministic_kg import DeterministicWorker
+from core.kg.connectivity_guard import KGNodeConnectivityGuard
+from core.kg.primitives import _validated_deterministic_spec_decision_grants
 
 
 def batch():

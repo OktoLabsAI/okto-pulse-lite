@@ -13,12 +13,12 @@ from test_code_traceability_persistence import _attestation_bundle
 from test_delivery_inline_execution import command as inline_command
 from test_delivery_report import setup
 from test_delivery_execution_sets import native_verifier as native_verifier
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Spec, CardDeliveryEvidenceRecordRow as Record
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec, CardDeliveryEvidenceRecordRow as Record
 from test_evidence_v2_adapter import SCENARIO
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.human_task_submission import SubmitHumanTaskUseCase
-from okto_pulse.core.models.human_task_submission import HumanTaskSubmissionCommand
-from okto_pulse.core.models.schemas import CardMove
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.human_task_submission import SubmitHumanTaskUseCase
+from core.models.human_task_submission import HumanTaskSubmissionCommand
+from core.models.schemas import CardMove
 
 pytestmark = [pytest.mark.asyncio, pytest.mark.usefixtures('native_verifier')]
 
@@ -26,27 +26,27 @@ pytestmark = [pytest.mark.asyncio, pytest.mark.usefixtures('native_verifier')]
 @pytest_asyncio.fixture
 async def db(tmp_path):
     """Exercise human delivery with the installed format's native state writers."""
-    from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-    from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-    from okto_pulse.core.domain.execution_contract import new_execution_contract
-    from okto_pulse.core.ports.verification_currentness import (
+    from core.domain.architecture_adoption import ArchitectureAdoptionScope
+    from core.domain.delivery_inventory import COLLECTIONS
+    from core.domain.execution_contract import new_execution_contract
+    from core.ports.verification_currentness import (
         register_verification_currentness_store_factory,
         reset_verification_currentness_store_factory_for_tests,
     )
 
-    from okto_pulse.community.adapters.current_relational_schema import (
+    from pulse_lite.adapters.current_relational_schema import (
         current_schema_contract,
         initialize_current_schema,
     )
-    from okto_pulse.community.adapters.sqlalchemy_database import (
+    from pulse_lite.adapters.sqlalchemy_database import (
         build_community_engine,
         build_community_session_factory,
         install_community_sqlite_pragmas,
     )
-    from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import (
+    from pulse_lite.adapters.sqlalchemy_delivery_evidence import (
         CommunityDeliveryEvidenceStore,
     )
-    from okto_pulse.community.adapters.sqlalchemy_verification_currentness import (
+    from pulse_lite.adapters.sqlalchemy_verification_currentness import (
         CommunityVerificationCurrentnessStore,
     )
 
@@ -93,31 +93,31 @@ async def db(tmp_path):
 @pytest_asyncio.fixture
 async def composed(db):
     """Admit source proof through the native writer, including its SQL guards."""
-    from okto_pulse.core.application.use_cases.code_traceability import (
+    from core.application.use_cases.code_traceability import (
         SubmitImplementationTargetExecutionUseCase,
     )
-    from okto_pulse.core.application.use_cases.delivery_evidence import (
+    from core.application.use_cases.delivery_evidence import (
         RecordCardDeliveryEvidenceUseCase,
     )
-    from okto_pulse.core.domain.code_traceability import (
+    from core.domain.code_traceability import (
         code_investigation_observation_sha256_v2,
     )
-    from okto_pulse.core.services.code_investigation import (
+    from core.services.code_investigation import (
         CodeInvestigationService,
         selector_scope_digest_for_card_targets,
     )
-    from okto_pulse.core.services.implementation_targets import (
+    from core.services.implementation_targets import (
         ImplementationTargetService,
     )
 
-    from okto_pulse.community.adapters.sqlalchemy_code_traceability import (
+    from pulse_lite.adapters.sqlalchemy_code_traceability import (
         CommunitySqlAlchemyCodeInvestigationStore,
         CommunitySqlAlchemyCodeTraceabilityStore,
     )
-    from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+    from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
         CommunitySqlAlchemyDomainEventPublisher,
     )
-    from okto_pulse.community.adapters.sqlalchemy_models import ImplementationTargetRow
+    from pulse_lite.adapters.sqlalchemy_models import ImplementationTargetRow
 
     _, session, store = db
     now = datetime.now(UTC)
@@ -161,7 +161,7 @@ async def composed(db):
         boards=SimpleNamespace(get_board=board), cards=SimpleNamespace(get_card=card),
         publish_domain_event=publish,
         agents=SimpleNamespace(agent_has_board_access=AsyncMock(return_value=True)))
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
     transaction = CommunityUnitOfWork(session)
     uow = SimpleNamespace(services=services, commit=AsyncMock(side_effect=transaction.commit),
         begin_write=transaction.begin_write, rollback=AsyncMock(side_effect=transaction.rollback))
@@ -180,9 +180,9 @@ async def test_human_report_reuses_existing_assessment_without_new_technical_cla
     }]))
     seed.add(Card(id='test', board_id='b', spec_id='s', card_type='test', status='not_started',
         title='Verify parser', position=1, created_by='owner', test_scenario_ids=['scenario']))
-    from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
-    from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-    from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+    from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
+    from core.domain.guideline_policy import PolicyEntityType
+    from core.domain.quality_canonicalization import canonical_sha256
     await seed.flush()
     await CommunitySqlAlchemySemanticGuidelineAssessment(seed).record_semantic_subject_mutation(
         board_id='b', entity_type=PolicyEntityType.CARD, subject_id='c', actor_id='owner',
@@ -191,7 +191,7 @@ async def test_human_report_reuses_existing_assessment_without_new_technical_cla
     await seed.commit()
     proof = inline_command().model_dump()
     proof['entries'][0]['bindings'] = [dict(obligation_ref=ref, contribution='complete') for ref in ('fr:fr', 'ac:ac')]
-    from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand
+    from core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand
     technical = await origin.execute(CardDeliveryEvidenceBatchCommand.model_validate(proof), actor=agent, uow=composed[1])
     proof_id = technical['entries'][0]['id']
     session, uow, _ = await setup(db)
@@ -199,12 +199,12 @@ async def test_human_report_reuses_existing_assessment_without_new_technical_cla
         if requested_status == 'done':
             # Compose the native cognitive provider even for this isolated
             # delivery fixture. No live Board setting is changed.
-            from okto_pulse.community.adapters.composition import configure_community_kg_registry
-            from okto_pulse.community.config import CommunitySettings
-            from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-            from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-            from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
-            from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
+            from pulse_lite.adapters.composition import configure_community_kg_registry
+            from pulse_lite.config import CommunitySettings
+            from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+            from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+            from core.ports.relational_services import register_resource_gate_adapter_factory
+            from core.ports.knowledge_propagation import register_knowledge_propagation_port
             register_resource_gate_adapter_factory(CommunitySqlAlchemyResourceGateAdapter)
             register_knowledge_propagation_port(CommunitySqlAlchemyKnowledgePropagationStore(async_sessionmaker(session.bind)))
             configure_community_kg_registry(async_sessionmaker(session.bind), settings=CommunitySettings(
@@ -230,9 +230,9 @@ async def test_human_report_reuses_existing_assessment_without_new_technical_cla
         await session.commit()
         card = await session.get(Card, 'c')
         before = card.policy_version
-        from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope
-        from okto_pulse.core.domain.effective_delivery_coverage import EvaluatedDeliverySnapshot
-        from okto_pulse.core.domain.delivery_assessment import aggregate_delivery_metrics
+        from core.domain.delivery_evidence import CardDeliveryScope
+        from core.domain.effective_delivery_coverage import EvaluatedDeliverySnapshot
+        from core.domain.delivery_assessment import aggregate_delivery_metrics
         snapshot = await uow.services.delivery_evidence.load_card_snapshot(CardDeliveryScope('b', 'c', 's', 1))
         assert snapshot.effective_context.native_verification.complete
         assessed = EvaluatedDeliverySnapshot(snapshot).obligations(card_id='c', card_type='normal')

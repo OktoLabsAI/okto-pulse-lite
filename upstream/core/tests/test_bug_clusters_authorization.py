@@ -5,10 +5,10 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
-from okto_pulse.core.application.use_cases.bug_clusters import BugClustersCommand, BugClustersUseCase
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.ports.bug_clusters import BugClustersQuery
+from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
+from core.application.use_cases.bug_clusters import BugClustersCommand, BugClustersUseCase
+from core.domain.realm import LOCAL_REALM_ID
+from core.ports.bug_clusters import BugClustersQuery
 
 
 def context(flags, *, realm=LOCAL_REALM_ID):

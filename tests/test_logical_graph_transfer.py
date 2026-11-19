@@ -7,7 +7,7 @@ from collections.abc import Iterator, Sequence
 from pathlib import Path
 
 import pytest
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     CandidateCertificate,
     LogicalCounts,
     LogicalNode,
@@ -21,11 +21,11 @@ from okto_pulse.core.kg.logical_transfer import (
     fingerprint_graph,
 )
 
-from okto_pulse.community.adapters import logical_graph_file
-from okto_pulse.community.adapters.logical_graph_file import (
+from pulse_lite.adapters import logical_graph_file
+from pulse_lite.adapters.logical_graph_file import (
     publish_logical_graph_file,
 )
-from okto_pulse.community.adapters.logical_graph_transfer import (
+from pulse_lite.adapters.logical_graph_transfer import (
     LogicalGraphFileSnapshotSource,
     backup_logical_graph_file,
     restore_logical_graph_file,

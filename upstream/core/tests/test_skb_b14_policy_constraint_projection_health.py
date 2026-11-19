@@ -8,15 +8,15 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.kg.health_state import HealthState
-from okto_pulse.core.ports.kg_health import (
+from core.kg.health_state import HealthState
+from core.ports.kg_health import (
     KGHealthQueueSnapshot,
     register_kg_health_read_port,
 )
-from okto_pulse.core.services.kg_health_readiness_service import (
+from core.services.kg_health_readiness_service import (
     build_health_readiness,
 )
-from okto_pulse.core.services.kg_health_service import (
+from core.services.kg_health_service import (
     _build_policy_constraint_projection_health,
     get_kg_health,
 )

@@ -25,56 +25,56 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_architecture_persistence import (
+from pulse_lite.adapters.sqlalchemy_architecture_persistence import (
     CommunitySqlAlchemyArchitecturePersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_design_system import (
+from pulse_lite.adapters.sqlalchemy_design_system import (
     CommunitySqlAlchemyDesignSystemStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArchitectureDesign,
     Board,
     Ideation,
     Refinement,
 )
-from okto_pulse.community.adapters.sqlalchemy_spec_resource_propagation import (
+from pulse_lite.adapters.sqlalchemy_spec_resource_propagation import (
     CommunitySqlAlchemySpecResourcePropagationStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWorkFactory,
 )
-from okto_pulse.community.api.auth_deps import require_principal, require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.design_systems import router as design_system_router
-from okto_pulse.community.api.refinements import router as refinement_router
-from okto_pulse.core.domain.enums import IdeationStatus
-from okto_pulse.core.domain.permissions import get_builtin_presets
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.ports.architecture_persistence import (
+from pulse_lite.api.auth_deps import require_principal, require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.design_systems import router as design_system_router
+from pulse_lite.api.refinements import router as refinement_router
+from core.domain.enums import IdeationStatus
+from core.domain.permissions import get_builtin_presets
+from core.mcp import server as mcp_server
+from core.ports.architecture_persistence import (
     register_architecture_persistence_port,
 )
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.design_system import (
+from core.ports.authentication import Principal
+from core.ports.design_system import (
     DesignSystemRecord,
     register_design_system_store,
 )
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.ports.domain_event_delivery import (
     register_domain_event_publisher,
 )
-from okto_pulse.core.ports.spec_resource_propagation import (
+from core.ports.spec_resource_propagation import (
     register_spec_resource_propagation_store,
 )
-from okto_pulse.core.runtime_registry import register_unit_of_work_factory
+from core.runtime_registry import register_unit_of_work_factory
 
 
 BOARD_ID = "ts-9c7f3ee0-board"

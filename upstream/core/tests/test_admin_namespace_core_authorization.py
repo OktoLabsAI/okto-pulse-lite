@@ -10,18 +10,18 @@ from typing import Any, Awaitable, Callable
 
 import pytest
 
-from okto_pulse.core.application.use_cases import agent_crud, boards_crud
-from okto_pulse.core.application.use_cases import (
+from core.application.use_cases import agent_crud, boards_crud
+from core.application.use_cases import (
     mcp_admin_validation_analytics,
     mcp_board_crud,
 )
-from okto_pulse.core.application.use_cases.admin_catalog import (
+from core.application.use_cases.admin_catalog import (
     CreateDesignSystemUseCase,
     DefaultBoardConfigCommand,
     DesignSystemCommand,
     SetDefaultDesignSystemUseCase,
 )
-from okto_pulse.core.application.use_cases.agent_crud import (
+from core.application.use_cases.agent_crud import (
     CreateAgentCommand,
     CreateAgentUseCase,
     GetAgentCommand,
@@ -31,15 +31,15 @@ from okto_pulse.core.application.use_cases.agent_crud import (
     ListAgentsForUserCommand,
     ListAgentsForUserUseCase,
 )
-from okto_pulse.core.application.use_cases.authorization import (
+from core.application.use_cases.authorization import (
     PermissionRequirement,
     decide_authorization,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.boards_crud import (
+from core.application.use_cases.boards_crud import (
     RevokeBoardShareCommand,
     RevokeBoardShareUseCase,
     ShareBoardCommand,
@@ -47,7 +47,7 @@ from okto_pulse.core.application.use_cases.boards_crud import (
     UpdateBoardCommand,
     UpdateBoardUseCase,
 )
-from okto_pulse.core.application.use_cases.import_export import (
+from core.application.use_cases.import_export import (
     ImportBoardConfigCommand,
     ImportBoardConfigUseCase,
     ImportDesignSystemsCommand,
@@ -55,17 +55,17 @@ from okto_pulse.core.application.use_cases.import_export import (
     ImportPresetsCommand,
     ImportPresetsUseCase,
 )
-from okto_pulse.core.application.use_cases.list_boards_for_agent import (
+from core.application.use_cases.list_boards_for_agent import (
     ListBoardsForAgentCommand,
     ListBoardsForAgentUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_admin_validation_analytics import (
+from core.application.use_cases.mcp_admin_validation_analytics import (
     McpCreateDesignSystemCommand,
     McpCreateDesignSystemUseCase,
     McpSetDefaultDesignSystemCommand,
     McpSetDefaultDesignSystemUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_board_crud import (
+from core.application.use_cases.mcp_board_crud import (
     McpCreateDefaultBoardConfigVersionCommand,
     McpCreateDefaultBoardConfigVersionUseCase,
     McpLinkBoardDesignSystemCommand,
@@ -73,16 +73,16 @@ from okto_pulse.core.application.use_cases.mcp_board_crud import (
     McpListBoardMembersCommand,
     McpListBoardMembersUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_profile_activity import (
+from core.application.use_cases.mcp_profile_activity import (
     McpListAgentsCommand,
     McpListAgentsUseCase,
 )
-from okto_pulse.core.application.use_cases.permission_presets import (
+from core.application.use_cases.permission_presets import (
     CreatePermissionPresetCommand,
     CreatePermissionPresetUseCase,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.models.schemas import BoardUpdate
+from core.domain.realm import RealmScope
+from core.models.schemas import BoardUpdate
 
 
 class _ServiceSpy:
@@ -651,7 +651,7 @@ async def test_revoke_share_selects_revoke_or_leave_before_writer(
 async def test_mcp_adapter_projects_core_denial_without_writer(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     async def _agent_context(_board_id: str) -> SimpleNamespace:
         return SimpleNamespace(

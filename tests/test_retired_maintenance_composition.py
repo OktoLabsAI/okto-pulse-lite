@@ -13,21 +13,21 @@ import sys
 import pytest
 from sqlalchemy import create_engine
 
-from okto_pulse.core import configure_settings
-from okto_pulse.core.runtime_context import (
+from core import configure_settings
+from core.runtime_context import (
     RuntimeValueRegistry,
     resolve_runtime_value,
     runtime_value_scope,
 )
-from okto_pulse.community.adapters.composition import configure_community_kg_registry
-from okto_pulse.community.adapters.sqlalchemy_models import KGCurationProposal
-from okto_pulse.community.config import CommunitySettings
+from pulse_lite.adapters.composition import configure_community_kg_registry
+from pulse_lite.adapters.sqlalchemy_models import KGCurationProposal
+from pulse_lite.config import CommunitySettings
 
 
 @pytest.mark.parametrize("module", [
-    "okto_pulse.community.commands.materialize_legacy_fr_ac",
-    "okto_pulse.community.adapters.sqlalchemy_spec_materialization",
-    "okto_pulse.community.adapters.sqlalchemy_kg_curation_proposals",
+    "pulse_lite.commands.materialize_legacy_fr_ac",
+    "pulse_lite.adapters.sqlalchemy_spec_materialization",
+    "pulse_lite.adapters.sqlalchemy_kg_curation_proposals",
 ])
 def test_retired_maintenance_modules_are_absent(module):
     assert importlib.util.find_spec(module) is None
@@ -103,12 +103,12 @@ def test_installed_legacy_materializer_module_is_unavailable_before_data_access(
         env.pop(key, None)
     env.update(DATA_DIR=str(tmp_path), KG_BASE_DIR=str(tmp_path / "graph"))
     result = subprocess.run(
-        [sys.executable, "-m", "okto_pulse.community.commands.materialize_legacy_fr_ac",
+        [sys.executable, "-m", "pulse_lite.commands.materialize_legacy_fr_ac",
          *arguments],
         cwd=tmp_path, env=env, capture_output=True, text=True, timeout=30,
     )
     assert result.returncode == 1
-    assert "No module named okto_pulse.community.commands.materialize_legacy_fr_ac" in result.stderr
+    assert "No module named pulse_lite.commands.materialize_legacy_fr_ac" in result.stderr
     assert not result.stdout
     assert {p.relative_to(tmp_path): (p.read_bytes(), p.stat().st_mtime_ns)
             for p in tmp_path.rglob("*") if p.is_file()} == before

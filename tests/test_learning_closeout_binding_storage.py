@@ -6,10 +6,10 @@ import pytest
 from sqlalchemy import JSON, inspect
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     StorageFormatError, current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Card
+from pulse_lite.adapters.sqlalchemy_models import Card
 from test_current_relational_schema import snapshot
 from test_kb_governance_metadata_storage import native_kb_database
 

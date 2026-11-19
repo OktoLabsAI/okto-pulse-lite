@@ -16,7 +16,7 @@ import dataclasses
 
 import pytest
 
-from okto_pulse.community.adapters.logical_transfer_schema import (
+from pulse_lite.adapters.logical_transfer_schema import (
     BOARD_CENSUS,
     GLOBAL_CENSUS,
     SchemaDerivationError,

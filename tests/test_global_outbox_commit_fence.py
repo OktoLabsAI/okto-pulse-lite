@@ -9,24 +9,24 @@ import pytest
 from sqlalchemy import event, select
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
-from okto_pulse.community.adapters.coordination import CommunityLocalWriteLockPort
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.coordination import CommunityLocalWriteLockPort
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract,
     initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import install_community_sqlite_pragmas
-from okto_pulse.community.adapters.sqlalchemy_global_outbox import CommunitySqlAlchemyGlobalOutboxStore
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_database import install_community_sqlite_pragmas
+from pulse_lite.adapters.sqlalchemy_global_outbox import CommunitySqlAlchemyGlobalOutboxStore
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     GlobalDiscoveryDeliveryLedger,
     GlobalUpdateOutbox,
 )
-from okto_pulse.core.kg.global_discovery_writer import (
+from core.kg.global_discovery_writer import (
     GLOBAL_DISCOVERY_WRITER_SCOPE,
     GlobalDiscoveryWriterFenceLost,
     GlobalDiscoveryWriterLease,
 )
-from okto_pulse.core.ports.coordination import register_coordination_providers
+from core.ports.coordination import register_coordination_providers
 
 
 @pytest.mark.asyncio

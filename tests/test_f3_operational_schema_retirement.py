@@ -1,8 +1,8 @@
 """Current metadata and native initialization cannot expose Sprint storage."""
 import pytest
 from sqlalchemy.ext.asyncio import create_async_engine
-from okto_pulse.community.adapters import sqlalchemy_models as live
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters import sqlalchemy_models as live
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
 
 def test_operational_metadata_has_no_sprint_mappers_or_relations():
     assert not any("sprint" in name.lower() for name in live.Base.metadata.tables)

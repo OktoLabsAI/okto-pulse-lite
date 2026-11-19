@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from fastapi.testclient import TestClient
 import pytest
 
-from okto_pulse.core.ports.runtime_workers import (
+from core.ports.runtime_workers import (
     RuntimeWorkerRegistry,
     RuntimeWorkerSpec,
     WorkerDrainIncomplete,
@@ -19,11 +19,11 @@ def test_lifespan_retains_host_until_explicit_completion_observer_settles(
     monkeypatch: pytest.MonkeyPatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    from okto_pulse.community import app as app_mod
-    from okto_pulse.core.infra import auth as auth_mod
-    from okto_pulse.core.infra import database as database_mod
-    from okto_pulse.core.infra import storage as storage_mod
-    from okto_pulse.core.infra.config import configure_settings, get_settings
+    from pulse_lite import app as app_mod
+    from core.infra import auth as auth_mod
+    from core.infra import database as database_mod
+    from core.infra import storage as storage_mod
+    from core.infra.config import configure_settings, get_settings
 
     close_calls: list[str] = []
 
@@ -58,7 +58,7 @@ def test_lifespan_retains_host_until_explicit_completion_observer_settles(
     async def _cleanup_observer():
         close_calls.append("cleanup_drained")
 
-    from okto_pulse.community.adapters import sqlalchemy_database as community_database
+    from pulse_lite.adapters import sqlalchemy_database as community_database
     monkeypatch.setattr(community_database, "observe_community_retained_cleanup", _cleanup_observer)
 
     async def _stop(_handle: object) -> None:
@@ -111,7 +111,7 @@ def test_lifespan_retains_host_until_explicit_completion_observer_settles(
         release_graph.wait()
         close_calls.append("graph_terminal")
 
-    from okto_pulse.community.adapters import kg_shutdown
+    from pulse_lite.adapters import kg_shutdown
     monkeypatch.setattr(app_mod, "init_db", _noop_init_db)
     monkeypatch.setattr(kg_shutdown, "close_all_graphs_on_shutdown", _close_graph)
 
@@ -122,7 +122,7 @@ def test_lifespan_retains_host_until_explicit_completion_observer_settles(
         debug=False,
     )
     try:
-        with caplog.at_level("CRITICAL", logger="okto_pulse.community.app"):
+        with caplog.at_level("CRITICAL", logger="pulse_lite.app"):
             app = app_mod.create_app(
                 settings,
                 object(),

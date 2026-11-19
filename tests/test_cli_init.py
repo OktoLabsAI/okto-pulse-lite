@@ -40,7 +40,7 @@ def test_init_subparser_has_agents_and_bootstrap_handoff_flags():
             sys.executable,
             "-c",
             "import sys; sys.path.insert(0, r'{}'); "
-            "from okto_pulse.community.cli import main; main()".format(str(REPO_SRC)),
+            "from pulse_lite.cli import main; main()".format(str(REPO_SRC)),
             "init",
             "--help",
         ],
@@ -61,7 +61,7 @@ def test_api_key_subparser_exposes_optional_handoff_file():
             sys.executable,
             "-c",
             "import sys; sys.path.insert(0, r'{}'); "
-            "from okto_pulse.community.cli import main; main()".format(str(REPO_SRC)),
+            "from pulse_lite.cli import main; main()".format(str(REPO_SRC)),
             "api-key",
             "--help",
         ],
@@ -85,7 +85,7 @@ def test_init_subparser_no_args_shows_help(tmp_path):
             sys.executable,
             "-c",
             "import sys; sys.path.insert(0, r'{}'); "
-            "from okto_pulse.community.cli import main; main()".format(str(REPO_SRC)),
+            "from pulse_lite.cli import main; main()".format(str(REPO_SRC)),
         ],
         capture_output=True,
         text=True,
@@ -101,17 +101,17 @@ def test_init_registers_community_kg_before_seed_and_fails_closed(
     tmp_path, monkeypatch, capsys
 ):
     """KG composition is registered before seeding."""
-    import okto_pulse.core as core
-    import okto_pulse.community.adapters.composition as composition
-    import okto_pulse.community.adapters.kg_shutdown as kg_shutdown
-    import okto_pulse.community.adapters.relational_schema_lifecycle as lifecycle
-    import okto_pulse.community.adapters.sqlalchemy_database as database
-    import okto_pulse.community.auth as community_auth
-    import okto_pulse.community.cli as cli
-    import okto_pulse.community.config as community_config
-    import okto_pulse.community.main as community_main
-    import okto_pulse.community.seed as community_seed
-    import okto_pulse.core.services.application_kg as application_kg
+    import core as core
+    import pulse_lite.adapters.composition as composition
+    import pulse_lite.adapters.kg_shutdown as kg_shutdown
+    import pulse_lite.adapters.relational_schema_lifecycle as lifecycle
+    import pulse_lite.adapters.sqlalchemy_database as database
+    import pulse_lite.auth as community_auth
+    import pulse_lite.cli as cli
+    import pulse_lite.config as community_config
+    import pulse_lite.main as community_main
+    import pulse_lite.seed as community_seed
+    import core.services.application_kg as application_kg
 
     events: list[str] = []
     factory = lambda: _FakeSession([])  # noqa: E731 - identity asserted below
@@ -238,10 +238,10 @@ def test_init_real_engine_closes_wals_and_reopens_every_graph_strictly_offline(
     """First boot is durable without WAL replay recovery or an HF download."""
 
     import okto_grafx
-    from okto_pulse.community.adapters.graph_backend_binding import (
+    from pulse_lite.adapters.graph_backend_binding import (
         CommunityGraphBackendBindingStore,
     )
-    from okto_pulse.community.adapters.graph_route_resolver import (
+    from pulse_lite.adapters.graph_route_resolver import (
         CommunityGraphRouteResolver,
     )
 
@@ -291,7 +291,7 @@ def test_init_real_engine_closes_wals_and_reopens_every_graph_strictly_offline(
         [
             sys.executable,
             "-m",
-            "okto_pulse.community.cli",
+            "pulse_lite.cli",
             "init",
             "--bootstrap-key-handoff",
             str(handoff_path),
@@ -352,7 +352,7 @@ def test_init_real_engine_closes_wals_and_reopens_every_graph_strictly_offline(
             route.active_path, page_size=route.page_size
         ) as database:
             node_count = database.execute("MATCH (n) RETURN count(n)").rows[0][0]
-            from okto_pulse.community.adapters.grafx_schema_manifest import (
+            from pulse_lite.adapters.grafx_schema_manifest import (
                 PULSE_GRAFX_SCHEMA_MANIFEST,
             )
 
@@ -404,11 +404,11 @@ class _FakeSession:
 
 
 def _patch_mcp_export_runtime(monkeypatch, rows):
-    import okto_pulse.core as core
-    import okto_pulse.community.adapters.composition as composition
-    import okto_pulse.community.adapters.relational_schema_lifecycle as lifecycle
-    import okto_pulse.community.adapters.sqlalchemy_database as database
-    import okto_pulse.community.cli as cli
+    import core as core
+    import pulse_lite.adapters.composition as composition
+    import pulse_lite.adapters.relational_schema_lifecycle as lifecycle
+    import pulse_lite.adapters.sqlalchemy_database as database
+    import pulse_lite.cli as cli
 
     async def fake_init_db():
         return None
@@ -438,7 +438,7 @@ def _patch_mcp_export_runtime(monkeypatch, rows):
 def test_mcp_export_uses_only_freshly_revealed_credentials(
     tmp_path, monkeypatch, capsys
 ):
-    from okto_pulse.community.cli import _generate_mcp_json
+    from pulse_lite.cli import _generate_mcp_json
 
     rows = [
         SimpleNamespace(name="Deferred Agent", api_key="sha256:deadbeef"),
@@ -468,7 +468,7 @@ def test_mcp_export_uses_only_freshly_revealed_credentials(
 def test_af14_ts6_mcp_export_marker_only_writes_no_config(
     tmp_path, monkeypatch, capsys
 ):
-    from okto_pulse.community.cli import _generate_mcp_json
+    from pulse_lite.cli import _generate_mcp_json
 
     rows = [SimpleNamespace(name="Deferred Agent", api_key="sha256:deadbeef")]
     _patch_mcp_export_runtime(monkeypatch, rows)
@@ -485,8 +485,8 @@ def test_af14_ts6_mcp_export_marker_only_writes_no_config(
 def test_af14_ts6_api_key_cli_never_recovers_reveal_once_marker(
     tmp_path, monkeypatch, capsys
 ):
-    import okto_pulse.community.config as community_config
-    from okto_pulse.community.cli import cmd_api_key
+    import pulse_lite.config as community_config
+    from pulse_lite.cli import cmd_api_key
 
     # A realistic database marker is deliberately irrelevant to this command:
     # release automation must receive the secret directly from the init call
@@ -520,8 +520,8 @@ def test_af14_ts6_api_key_cli_never_recovers_reveal_once_marker(
 def test_api_key_cli_refuses_database_plaintext_without_handoff(
     tmp_path, monkeypatch, capsys
 ):
-    import okto_pulse.community.config as community_config
-    from okto_pulse.community.cli import cmd_api_key
+    import pulse_lite.config as community_config
+    from pulse_lite.cli import cmd_api_key
 
     data_dir = tmp_path / "pulse-data"
     db_dir = data_dir / "data"
@@ -565,12 +565,12 @@ def test_api_key_cli_refuses_database_plaintext_without_handoff(
 # msg_424bda2a9a5c44d5b3a8e52efd9d5a6e + durable INV-E2 marker contract).
 # ---------------------------------------------------------------------------
 
-import okto_pulse.core.services.application_kg as _application_kg  # noqa: E402
-import okto_pulse.community.cli as _cli  # noqa: E402
-from okto_pulse.core.kg.global_discovery_writer import (  # noqa: E402
+import core.services.application_kg as _application_kg  # noqa: E402
+import pulse_lite.cli as _cli  # noqa: E402
+from core.kg.global_discovery_writer import (  # noqa: E402
     GlobalDiscoveryWriterLease as _WriterLease,
 )
-from okto_pulse.core.kg.interfaces.graph_runtime_store import (  # noqa: E402
+from core.kg.interfaces.graph_runtime_store import (  # noqa: E402
     GraphRuntimeObservationState as _ObsState,
 )
 
@@ -1101,8 +1101,8 @@ def _board_observation(
 ):
     from datetime import UTC, datetime
 
-    from okto_pulse.core.kg.interfaces.graph_runtime_store import GraphRuntimeState
-    from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
+    from core.kg.interfaces.graph_runtime_store import GraphRuntimeState
+    from core.kg.interfaces.storage_ref import StorageRef
 
     return GraphRuntimeState.from_observation(
         board_id=board_id,
@@ -1126,7 +1126,7 @@ class _ReadableBoardGraphRuntime:
     """
 
     def graph_state(self, board_id: str, *, generation: object = None) -> object:
-        from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+        from core.kg.interfaces.graph_runtime_store import (
             GraphRuntimeObservationState,
         )
 
@@ -1150,7 +1150,7 @@ class _PassiveGraphSchema:
 def _install_registry(monkeypatch, *, schema_manager, runtime_store):
     """Point the init diagnosis at doubles through the registered ports."""
 
-    from okto_pulse.community import cli as community_cli
+    from pulse_lite import cli as community_cli
 
     def initialize_board_route(board_id: str) -> None:
         schema_manager._calls.append(f"initialize_board_route:{board_id}")
@@ -1166,7 +1166,7 @@ def _install_registry(monkeypatch, *, schema_manager, runtime_store):
     def _resolve():
         return registry
 
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     monkeypatch.setattr(
         application_kg, "get_current_provider_registry", _resolve, raising=True
@@ -1185,7 +1185,7 @@ def test_a_readable_board_graph_is_reported_by_its_shared_storage_reference(
 
     import asyncio
 
-    from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+    from core.kg.interfaces.graph_runtime_store import (
         GraphRuntimeObservationState,
     )
 
@@ -1230,7 +1230,7 @@ def test_a_board_graph_that_is_not_readable_ends_init_before_it_claims_success(
 ) -> None:
     import asyncio
 
-    from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+    from core.kg.interfaces.graph_runtime_store import (
         GraphRuntimeObservationState,
     )
 
@@ -1270,8 +1270,8 @@ def test_a_legacy_adapter_reporting_only_absence_is_not_upgraded_to_a_failure_fr
 
     import asyncio
 
-    from okto_pulse.core.kg.interfaces.graph_runtime_store import GraphRuntimeState
-    from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
+    from core.kg.interfaces.graph_runtime_store import GraphRuntimeState
+    from core.kg.interfaces.storage_ref import StorageRef
 
     calls: list[str] = []
     legacy = GraphRuntimeState(
@@ -1302,8 +1302,8 @@ def test_a_legacy_adapter_reporting_presence_still_completes(
 ) -> None:
     import asyncio
 
-    from okto_pulse.core.kg.interfaces.graph_runtime_store import GraphRuntimeState
-    from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
+    from core.kg.interfaces.graph_runtime_store import GraphRuntimeState
+    from core.kg.interfaces.storage_ref import StorageRef
 
     calls: list[str] = []
     legacy = GraphRuntimeState(
@@ -1350,7 +1350,7 @@ def test_a_backend_error_during_the_diagnosis_is_not_turned_into_success(
 
     import asyncio
 
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphUnavailable
+    from core.kg.interfaces.graph_errors import GraphUnavailable
 
     calls: list[str] = []
     cli = _install_registry(
@@ -1382,7 +1382,7 @@ def test_the_init_board_graph_path_names_no_concrete_backend() -> None:
     import ast
     import inspect
 
-    from okto_pulse.community import cli as community_cli
+    from pulse_lite import cli as community_cli
 
     forbidden_substring = "kuzu"
     forbidden_names = {"board_kuzu_path"}

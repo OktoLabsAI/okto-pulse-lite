@@ -5,10 +5,10 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.ports.bug_clusters import (
+from core.ports.bug_clusters import (
     BugClusterAssociation, BugClustersQuery, BugClustersSnapshot, ClusterBugFact,
 )
-from okto_pulse.core.services.bug_clusters import project_bug_clusters
+from core.services.bug_clusters import project_bug_clusters
 
 NOW = datetime(2026, 10, 1, tzinfo=timezone.utc)
 
@@ -186,7 +186,7 @@ def test_inconsistent_or_foreign_inventory_is_rejected(changes):
 
 
 def test_payload_budget_bounds_nested_arrays_not_only_rows(monkeypatch):
-    import okto_pulse.core.services.bug_clusters as reducer
+    import core.services.bug_clusters as reducer
     state = snapshot(associations=(association(), association("two", target_ref="target:two")))
     request = query(limit=1)
     page = project_bug_clusters(request, state)
@@ -201,8 +201,8 @@ def test_payload_budget_bounds_nested_arrays_not_only_rows(monkeypatch):
 
 
 def test_reopened_bug_duration_spans_creation_to_latest_done_not_recovery_episode():
-    from okto_pulse.core.kg.source_projection_metadata import latest_resolution_time
-    from okto_pulse.core.ports.consolidation import CardLifecycleTransition
+    from core.kg.source_projection_metadata import latest_resolution_time
+    from core.ports.consolidation import CardLifecycleTransition
 
     created = NOW - timedelta(days=4)
     first = CardLifecycleTransition("first", NOW - timedelta(days=3), "in_progress", "done")

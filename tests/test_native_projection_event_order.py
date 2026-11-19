@@ -4,10 +4,10 @@ from datetime import datetime, timezone
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-from okto_pulse.core.events.types import SpecVersionBumped
-from okto_pulse.community.adapters.sqlalchemy_models import ConsolidationQueue, Spec
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+from core.events.types import SpecVersionBumped
+from pulse_lite.adapters.sqlalchemy_models import ConsolidationQueue, Spec
 
 from test_projection_materialized_parity import materialize, relationship_set, source, OWNED_RULES
 

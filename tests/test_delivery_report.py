@@ -12,16 +12,16 @@ from sqlalchemy.ext.asyncio import async_sessionmaker
 from test_delivery_progress import db as _db
 from test_delivery_inline_execution import composed as _composed, command as inline_command
 from test_delivery_reused_impact import register_report_adapters
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, CardDeliveryEvidenceRecordRow as Record, DomainEventRow
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.services.main import CardService
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
-from okto_pulse.core.application.use_cases.mutation_permissions import transition_permission_requirement
-from okto_pulse.core.models.delivery_evidence import card_delivery_command
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, CardDeliveryEvidenceRecordRow as Record, DomainEventRow
+from core.domain.realm import RealmScope
+from core.services.main import CardService
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
+from core.application.use_cases.mutation_permissions import transition_permission_requirement
+from core.models.delivery_evidence import card_delivery_command
 
 db = _db
 composed = _composed
@@ -178,9 +178,9 @@ async def test_report_rejection_cannot_leave_batch_or_outbox_after_outer_commit(
 
 @pytest.mark.asyncio
 async def test_inline_execution_and_its_events_rollback_when_report_is_rejected(composed):
-    from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeInvestigationStore, CommunitySqlAlchemyCodeTraceabilityStore
-    from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventPublisher
-    from okto_pulse.community.adapters.sqlalchemy_models import ImplementationTargetExecutionRecordRow
+    from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeInvestigationStore, CommunitySqlAlchemyCodeTraceabilityStore
+    from pulse_lite.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventPublisher
+    from pulse_lite.adapters.sqlalchemy_models import ImplementationTargetExecutionRecordRow
     seed, original_uow, use_case, original_actor = composed
     session, uow, actor = await setup((seed.bind, seed, original_uow.services.delivery_evidence), require_impact=True)
     try:
@@ -209,7 +209,7 @@ async def test_inline_execution_and_its_events_rollback_when_report_is_rejected(
 @pytest.mark.parametrize("transport", ["rest", "mcp"])
 @pytest.mark.parametrize("reject", [False, True])
 async def test_canonical_transports_compose_and_preserve_report_gate(db, monkeypatch, transport, reject):
-    from okto_pulse.core.application.use_cases import delivery_evidence as app
+    from core.application.use_cases import delivery_evidence as app
     session, uow, _ = await setup(db, require_impact=reject)
     # Principal admission is fixture-owned here; separate tests above enforce
     # the real per-operation permission decision, including on replay.
@@ -218,8 +218,8 @@ async def test_canonical_transports_compose_and_preserve_report_gate(db, monkeyp
     try:
         if transport == "rest":
             from test_code_traceability_rest import _projection_rest_app
-            from okto_pulse.community.api import code_traceability as api
-            from okto_pulse.core.ports.authentication import Principal
+            from pulse_lite.api import code_traceability as api
+            from core.ports.authentication import Principal
             api_app = _projection_rest_app(uow)
             api_app.dependency_overrides[api.require_principal] = lambda: Principal(subject="owner", realm_id="local", actor_kind="human")
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=api_app), base_url="http://test") as client:
@@ -227,8 +227,8 @@ async def test_canonical_transports_compose_and_preserve_report_gate(db, monkeyp
             assert response.status_code == (409 if reject else 200), response.text
             result = response.json()["detail"] if reject else response.json()
         else:
-            from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-            from okto_pulse.core.mcp.code_traceability_tools import register_code_traceability_tools
+            from core.mcp.catalog import CoreMcpCatalog
+            from core.mcp.code_traceability_tools import register_code_traceability_tools
 
             @asynccontextmanager
             async def scope(**_):

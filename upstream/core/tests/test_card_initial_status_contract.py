@@ -3,8 +3,8 @@
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.enums import CardStatus
-from okto_pulse.core.models.schemas import CardCreate
+from core.domain.enums import CardStatus
+from core.models.schemas import CardCreate
 
 
 @pytest.mark.parametrize("card_type", ["normal", "test", "bug"])

@@ -4,11 +4,11 @@ import json
 
 import pytest
 
-from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, assess_test_delivery, aggregate_delivery_metrics
-from okto_pulse.core.domain.delivery_diagnostics import DiagnosticIntegrityError
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceInput
-from okto_pulse.core.ports.delivery_readiness import ReadinessScenarioProcedure
-from okto_pulse.core.services.delivery_readiness_diagnostics import (
+from core.domain.delivery_assessment import assess_obligation_delivery, assess_test_delivery, aggregate_delivery_metrics
+from core.domain.delivery_diagnostics import DiagnosticIntegrityError
+from core.models.delivery_evidence import CardDeliveryEvidenceInput
+from core.ports.delivery_readiness import ReadinessScenarioProcedure
+from core.services.delivery_readiness_diagnostics import (
     DiagnosticOwner, compose_delivery_diagnostics, render_diagnostic_action, render_diagnostic_issue,
 )
 from test_delivery_obligation_assessment import snapshot, with_facts
@@ -53,7 +53,7 @@ def test_exact_expected_observed_bases_and_no_second_evaluation(monkeypatch):
     before = aggregate_delivery_metrics(assessment)
     def forbidden(*args, **kwargs):
         pytest.fail('diagnostic composition re-evaluated proof')
-    monkeypatch.setattr('okto_pulse.core.domain.effective_delivery_coverage.evaluate_effective_facts', forbidden)
+    monkeypatch.setattr('core.domain.effective_delivery_coverage.evaluate_effective_facts', forbidden)
     projection = compose_delivery_diagnostics(assessment, value)
     cause, detail = find(projection, 'verification_base_mismatch')
     assert cause.origin.expected_bases == ((run.sources[0].source_ref, 'c' * 40),)
@@ -172,8 +172,8 @@ def test_owners_are_explicit_visible_facts_never_the_evidence_author():
 
 @pytest.mark.parametrize('status', ['failed', 'conflict', 'revoked', 'inspection_pending', 'inconclusive', 'aborted'])
 def test_scope_decision_uses_its_native_inspection_not_a_fictitious_test(status):
-    from okto_pulse.core.domain.decision_verification import DecisionVerificationPlan, DecisionVerification
-    from okto_pulse.core.domain.decision_review import DecisionInspectionState
+    from core.domain.decision_verification import DecisionVerificationPlan, DecisionVerification
+    from core.domain.decision_review import DecisionInspectionState
     value = snapshot()
     context = value.effective_context
     binding = replace(value.obligations[0].binding, obligation_ref='decision:choice')
@@ -191,7 +191,7 @@ def test_scope_decision_uses_its_native_inspection_not_a_fictitious_test(status)
     assert any(f.text == 'Scope decision is coherent' for d in projection.details for f in d.expected)
     assert any(e.kind == 'inspection' and e.id == 'review' for d in projection.details for e in d.evidence_refs)
     assert all(status in c.native_reason_codes for c in projection.graph.causes)
-    from okto_pulse.core.domain.delivery_assessment import ReadinessIntegrityError
+    from core.domain.delivery_assessment import ReadinessIntegrityError
     unknown = replace(value, effective_context=replace(value.effective_context,
         decision_inspections=(DecisionInspectionState('choice', 'd' * 64, 'unmapped_status', ('review',)),)))
     with pytest.raises(ReadinessIntegrityError, match='readiness_native_reason_unmapped'):
@@ -199,7 +199,7 @@ def test_scope_decision_uses_its_native_inspection_not_a_fictitious_test(status)
 
 
 def test_registered_observation_text_remains_data_with_no_inferred_code_span():
-    from okto_pulse.core.domain.delivery_verification import VerificationObservationFact
+    from core.domain.delivery_verification import VerificationObservationFact
     value = with_facts(snapshot(), tests=())
     context = value.effective_context
     native = context.native_verification
@@ -243,7 +243,7 @@ def test_D02_shared_revoked_execution_groups_five_native_obligations_and_records
 
 
 def test_native_detail_summary_bounds_each_array_and_preserves_exact_totals():
-    from okto_pulse.core.models.delivery_readiness import ReadinessFact
+    from core.models.delivery_readiness import ReadinessFact
     value = with_facts(snapshot(), tests=())
     projection = compose_delivery_diagnostics(assess_obligation_delivery(value), value)
     cause, detail = find(projection, 'verification_association_missing')
@@ -254,7 +254,7 @@ def test_native_detail_summary_bounds_each_array_and_preserves_exact_totals():
 
 
 def test_decision_obligation_dependency_disappears_when_existing_proof_is_associated():
-    from okto_pulse.core.domain.decision_verification import DecisionVerificationPlan, DecisionVerification
+    from core.domain.decision_verification import DecisionVerificationPlan, DecisionVerification
     value = snapshot()
     context = value.effective_context
     binding = replace(value.obligations[0].binding, obligation_ref='fr:feature')
@@ -306,7 +306,7 @@ def test_external_guidance_includes_only_its_authored_procedure_and_exact_evalua
     metrics = aggregate_delivery_metrics(assessment)
     def forbidden(*args, **kwargs):
         pytest.fail('guidance composition must not reevaluate or execute proof')
-    monkeypatch.setattr('okto_pulse.core.domain.effective_delivery_coverage.evaluate_effective_facts', forbidden)
+    monkeypatch.setattr('core.domain.effective_delivery_coverage.evaluate_effective_facts', forbidden)
     unrelated = replace(procedures[0], id='unrelated', notes='Do not disclose unrelated procedure')
     projection = compose_delivery_diagnostics(assessment, value, procedures=(*procedures, unrelated),
         permissions={'spec.tests.execute': True})

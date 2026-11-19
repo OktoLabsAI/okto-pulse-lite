@@ -15,7 +15,7 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.application.use_cases import (
+from core.application.use_cases import (
     EvaluateBugCognitiveClosureCommand,
     EvaluateBugCognitiveClosureUseCase,
     EvaluateCognitiveReadinessCommand,
@@ -23,8 +23,8 @@ from okto_pulse.core.application.use_cases import (
     ListCognitiveReadinessItemsCommand,
     ListCognitiveReadinessItemsUseCase,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from core.application.use_cases.base import ActorContext
+from core.domain.realm import LOCAL_REALM_ID
 from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
 ACTOR = ActorContext("fu3-mcp-agent", "mcp", realm_id=LOCAL_REALM_ID)
 
@@ -44,17 +44,17 @@ def _board() -> str:
 
 
 def _uowf():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     return SQLAlchemyUnitOfWorkFactory(get_session_factory())
 
 
 def _service():
-    from okto_pulse.core.kg.cognitive_readiness import CognitiveReadinessService
+    from core.kg.cognitive_readiness import CognitiveReadinessService
     from memory_rebuild_audit_storage import (
         InMemoryRebuildAuditArtifactStore,
     )
-    from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
+    from core.kg.rebuild_audit import CognitiveConsolidationItemStore
 
     return CognitiveReadinessService(
         CognitiveConsolidationItemStore(
@@ -64,7 +64,7 @@ def _service():
 
 
 async def _seed_board(board_id: str) -> None:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import Board
 
     async with get_session_factory()() as db:
@@ -85,8 +85,8 @@ async def _seed_board(board_id: str) -> None:
 
 @pytest.mark.asyncio
 async def test_evaluate_cognitive_readiness_parity() -> None:
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.services.main import cognitive_enforcement_active
+    from core.infra.database import get_session_factory
+    from core.services.main import cognitive_enforcement_active
 
     board_id = _board()
     await _seed_board(board_id)
@@ -111,9 +111,9 @@ async def test_evaluate_cognitive_readiness_parity() -> None:
 
 @pytest.mark.asyncio
 async def test_list_cognitive_readiness_items_parity() -> None:
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.kg.cognitive_action_center import CognitiveActionCenterReadModel
-    from okto_pulse.core.services.main import cognitive_enforcement_active
+    from core.infra.database import get_session_factory
+    from core.kg.cognitive_action_center import CognitiveActionCenterReadModel
+    from core.services.main import cognitive_enforcement_active
 
     board_id = _board()
     await _seed_board(board_id)
@@ -140,10 +140,10 @@ async def test_evaluate_bug_cognitive_closure_context_aware_fail_closed() -> Non
     """A direct policy call without context preserves the bounded legacy error;
     the transport use case assembles canonical context and reports the more
     precise missing source blocker without trusting caller evidence."""
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.kg.bug_cognitive_closure import evaluate_bug_cognitive_closure
-    from okto_pulse.core.kg.cognitive_readiness import CognitiveReadinessError
-    from okto_pulse.core.ports.bug_cognitive_context import (
+    from core.infra.database import get_session_factory
+    from core.kg.bug_cognitive_closure import evaluate_bug_cognitive_closure
+    from core.kg.cognitive_readiness import CognitiveReadinessError
+    from core.ports.bug_cognitive_context import (
         BugCognitiveContext,
         register_bug_cognitive_context_assembler,
     )
@@ -191,7 +191,7 @@ def test_migrated_cognitive_tools_have_no_get_db_for_mcp() -> None:
     import ast
     from pathlib import Path
 
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     tree = ast.parse(Path(mcp_server.__file__).read_text(encoding="utf-8"))
     tools = {
@@ -209,9 +209,9 @@ def test_migrated_cognitive_tools_have_no_get_db_for_mcp() -> None:
 @pytest.mark.asyncio
 async def test_enforcement_helper_extracted_and_delegated() -> None:
     """The server helper delegates to the transport-free reader (4 callers intact)."""
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.mcp import server as mcp_server
-    from okto_pulse.core.services.main import cognitive_enforcement_active
+    from core.infra.database import get_session_factory
+    from core.mcp import server as mcp_server
+    from core.services.main import cognitive_enforcement_active
 
     board_id = _board()
     await _seed_board(board_id)

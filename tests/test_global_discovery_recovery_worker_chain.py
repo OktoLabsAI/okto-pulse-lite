@@ -32,14 +32,14 @@ from pathlib import Path
 import pytest
 from sqlalchemy import create_engine, select
 
-from okto_pulse.community.adapters.coordination import CommunityLocalWriteLockPort
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+from pulse_lite.adapters.coordination import CommunityLocalWriteLockPort
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     CommunityRecoveryWorker,
     RecoveryDispatchStage,
     RecoveryPendingAncestryError,
     _RECOVERY_WRITER_LEASE_SECONDS,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
     GlobalDiscoveryRecoveryAttempt,
@@ -47,11 +47,11 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     GlobalDiscoveryRecoverySlot,
     GlobalDiscoveryRecoveryTransition,
 )
-from okto_pulse.core.kg.global_discovery_recovery import (
+from core.kg.global_discovery_recovery import (
     GlobalDiscoveryRecoveryWorkerInputStore,
     GlobalDiscoveryRecoveryWorkerInputs,
 )
-from okto_pulse.core.kg.global_discovery_recovery_control import (
+from core.kg.global_discovery_recovery_control import (
     RecoveryPreparationCommand,
     RecoveryPreparedResult,
     RecoveryProgressCounts,
@@ -61,33 +61,33 @@ from okto_pulse.core.kg.global_discovery_recovery_control import (
     RecoveryTerminalOutcome,
     RecoveryWorkerResult,
 )
-from okto_pulse.core.ports.coordination import (
+from core.ports.coordination import (
     CoordinationProviderMissing,
     get_write_lock_port,
     register_coordination_providers,
 )
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.ports.global_discovery_recovery_control import (
     recovery_attempt_id,
 )
-from okto_pulse.community.adapters.global_discovery_layout import (
+from pulse_lite.adapters.global_discovery_layout import (
     read_active_generation,
 )
-from okto_pulse.core.kg.global_discovery_writer import (
+from core.kg.global_discovery_writer import (
     GLOBAL_DISCOVERY_WRITER_SCOPE,
 )
-from okto_pulse.core.kg.single_writer_lock import (
+from core.kg.single_writer_lock import (
     GLOBAL_DISCOVERY_WRITER_ARTIFACT_ID,
 )
 
-from okto_pulse.community.adapters.global_discovery_recovery import (
+from pulse_lite.adapters.global_discovery_recovery import (
     CommunityGlobalDiscoveryRecoveryError,
 )
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.interfaces.graph_transaction import GraphStatementResult
 
 from test_global_discovery_recovery_adapter import (  # noqa: E402
     _SCHEMA,
 )
-from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+from core.kg.interfaces.global_discovery_recovery import (
     GlobalDiscoveryBoardSeed,
     GlobalDiscoveryDigestSeed,
 )
@@ -121,7 +121,7 @@ def _two_seeds():
     """Two NON-identical board seeds so a board-ID-only rebuild mutant (that
     materializes ids but drops digests/links) dies on exact counts equality."""
 
-    from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+    from core.kg.interfaces.global_discovery_recovery import (
         GlobalDiscoveryBoardSeed,
         GlobalDiscoveryDigestSeed,
     )
@@ -152,7 +152,7 @@ def _two_real_seeds():
     legacy graph schema width (384-dim DOUBLE array), so the PRODUCTION runtime can
     materialize them into actual graph/WAL bytes."""
 
-    from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+    from core.kg.interfaces.global_discovery_recovery import (
         GlobalDiscoveryBoardSeed,
         GlobalDiscoveryDigestSeed,
     )
@@ -415,7 +415,7 @@ def _lease_from_fence(physical_fence_check):
     """Recover the exact ``GlobalDiscoveryWriterLease`` the physical fence closure
     guards, WITHOUT monkeypatching acquisition — by inspecting the real closure."""
 
-    from okto_pulse.core.kg.global_discovery_writer import GlobalDiscoveryWriterLease
+    from core.kg.global_discovery_writer import GlobalDiscoveryWriterLease
 
     seen: list[object] = []
     stack = [physical_fence_check]
@@ -457,7 +457,7 @@ def _deadline_from_fence(physical_fence_check):
 
 
 def _active_guard_lease():
-    from okto_pulse.core.kg.global_discovery_writer import _active_lease
+    from core.kg.global_discovery_writer import _active_lease
 
     return _active_lease.get()
 
@@ -476,10 +476,10 @@ def _assert_exact_acquire_contract(recording_port, *, owner_id):
     """R6.1: the production lock was acquired EXACTLY once for this owner with the
     complete exact kwargs map."""
 
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg.global_discovery_writer import (
         GLOBAL_DISCOVERY_WRITER_SCOPE,
     )
-    from okto_pulse.core.kg.single_writer_lock import (
+    from core.kg.single_writer_lock import (
         GLOBAL_DISCOVERY_WRITER_ARTIFACT_ID,
     )
 
@@ -543,7 +543,7 @@ def _kg_base_dir_configured(base_dir: Path):
 
     from types import SimpleNamespace
 
-    from okto_pulse.core.kg.interfaces.registry import (
+    from core.kg.interfaces.registry import (
         KGProviderRegistry,
         capture_registry_state_for_tests,
         configure_kg_registry,
@@ -1323,7 +1323,7 @@ core_src = sys.argv[10]
 # import — never rely on inherited PYTHONPATH or an installed distribution.
 # Editable environments may already expose these exact roots through a ``.pth``
 # file *after* site-packages.  Merely skipping an existing entry would then let
-# an older installed ``okto_pulse.core`` win before the checkout.  Remove every
+# an older installed ``core`` win before the checkout.  Remove every
 # occurrence first and reinsert the roots at the front, matching the suite's
 # repository-checkout activation contract.
 for root in (core_src, community_src):
@@ -1333,8 +1333,8 @@ for root in (core_src, community_src):
         sys.path.insert(0, root)
 sys.path.insert(0, tests_dir)
 
-import okto_pulse.community.adapters.global_discovery_recovery as production_mod
-import okto_pulse.core.kg.global_discovery_recovery_control as core_mod
+import pulse_lite.adapters.global_discovery_recovery as production_mod
+import core.kg.global_discovery_recovery_control as core_mod
 import test_global_discovery_recovery_worker_chain as t
 
 # R8-B7.9: BOTH the community AND the core modules MUST belong to the expected
@@ -1355,8 +1355,8 @@ core_file = str(core_path)
 test_file = str(test_path)
 
 from pathlib import Path
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.core.infra.config import configure_settings
+from pulse_lite.config import CommunitySettings
+from core.infra.config import configure_settings
 
 configure_settings(CommunitySettings())
 mode = sys.argv[2]
@@ -1477,7 +1477,7 @@ def _claim_from_fence(physical_fence_check):
     closures (analogous to ``_lease_from_fence``).  Binds the fence's dispatch
     claim check to the EXACT dispatch_id/claim_token/worker_id authority."""
 
-    from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+    from pulse_lite.adapters.global_discovery_recovery_worker import (
         RecoveryDispatchClaim,
     )
 

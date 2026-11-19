@@ -10,23 +10,23 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.kg.guarded_write import (
+from core.application.processors import consolidation
+from core.domain.permissions import PermissionSet
+from core.kg.guarded_write import (
     GuardedWriteError,
     guarded_board_write,
     revalidate_active_board_write_lease,
 )
-from okto_pulse.core.kg.interfaces.graph_lifecycle import (
+from core.kg.interfaces.graph_lifecycle import (
     GraphLifecycleStepResult,
 )
-from okto_pulse.core.kg.projection_removals import DeferredProjectionProgress
-from okto_pulse.core.kg.safe_write_lifecycle import (
+from core.kg.projection_removals import DeferredProjectionProgress
+from core.kg.safe_write_lifecycle import (
     KGSafeWriteLifecycle,
     LockOwnerProbe,
 )
-from okto_pulse.core.kg.single_writer_lock import LockAcquisition
-from okto_pulse.core.kg.write_barrier import (
+from core.kg.single_writer_lock import LockAcquisition
+from core.kg.write_barrier import (
     BarrierMode,
     get_barrier_mode,
     get_unguarded_count,
@@ -430,7 +430,7 @@ def test_guarded_write_renew_failure_prevents_ack() -> None:
 def test_missing_lifecycle_remains_typed_when_lock_release_raises(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import guarded_write
+    from core.kg import guarded_write
 
     events: list[str] = []
 
@@ -464,7 +464,7 @@ def test_missing_lifecycle_remains_typed_when_lock_release_raises(
 def test_lifecycle_resolution_failure_releases_lock_and_remains_typed(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import guarded_write
+    from core.kg import guarded_write
 
     events: list[str] = []
     writer_lock = _WriterLock(events)
@@ -494,7 +494,7 @@ def test_lifecycle_resolution_failure_releases_lock_and_remains_typed(
 async def test_kg_begin_and_commit_deny_board_before_any_write(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
 
     events: list[str] = []
     catalog = _Catalog()
@@ -590,8 +590,8 @@ async def _registered_guarded_commit(
     *,
     fail_first_flush: bool,
 ):
-    from okto_pulse.core.application import use_cases
-    from okto_pulse.core.mcp import kg_tools
+    from core.application import use_cases
+    from core.mcp import kg_tools
 
     events: list[str] = []
     writer_lock = _WriterLock(events)
@@ -735,7 +735,7 @@ async def test_mcp_lifecycle_failure_is_typed_and_compensated_before_release(
 async def test_power_and_export_tools_deny_board_before_provider_access(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_export_tools, kg_power_tools
+    from core.mcp import kg_export_tools, kg_power_tools
 
     denied: list[str] = []
 
@@ -817,7 +817,7 @@ async def test_power_and_export_tools_deny_board_before_provider_access(
 async def test_power_tool_honors_effective_board_permission_override(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_power_tools
+    from core.mcp import kg_power_tools
 
     provider_called = False
 
@@ -864,7 +864,7 @@ async def test_power_tool_honors_effective_board_permission_override(
 async def test_power_tool_requires_board_read_even_when_specific_flag_is_granted(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_power_tools
+    from core.mcp import kg_power_tools
 
     provider_called = False
 
@@ -914,7 +914,7 @@ async def test_power_tool_requires_board_read_even_when_specific_flag_is_granted
 async def test_session_begin_honors_effective_board_permission_override(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
 
     events: list[str] = []
 
@@ -963,8 +963,8 @@ async def test_session_begin_honors_effective_board_permission_override(
 async def test_export_honors_effective_board_read_override(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import graph_export
-    from okto_pulse.core.mcp import kg_export_tools
+    from core.kg import graph_export
+    from core.mcp import kg_export_tools
 
     events: list[str] = []
 
@@ -1004,7 +1004,7 @@ async def test_export_honors_effective_board_read_override(
 async def test_intent_query_honors_board_read_override_before_service_access(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_query_tools
+    from core.mcp import kg_query_tools
 
     events: list[str] = []
 
@@ -1056,7 +1056,7 @@ async def test_intent_query_honors_board_read_override_before_service_access(
 async def test_intent_query_honors_specific_override_before_service_access(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_query_tools
+    from core.mcp import kg_query_tools
 
     async def _user_boards(*_args, **_kwargs):
         return SimpleNamespace(id="agent-restricted"), ["board-restricted"]
@@ -1111,7 +1111,7 @@ async def test_intent_query_honors_specific_override_before_service_access(
 async def test_global_intent_query_filters_effective_board_read_overrides(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_query_tools
+    from core.mcp import kg_query_tools
 
     events: list[str] = []
 
@@ -1185,7 +1185,7 @@ async def test_global_intent_query_filters_effective_board_read_overrides(
 async def test_schema_info_global_is_static_and_internal_option_is_absent(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_power_tools
+    from core.mcp import kg_power_tools
 
     calls: list[tuple[str, bool]] = []
 
@@ -1241,7 +1241,7 @@ async def test_schema_info_global_is_static_and_internal_option_is_absent(
 def test_global_schema_contract_does_not_open_graph_store(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import tier_power
+    from core.kg import tier_power
 
     class _GraphStore:
         def get_schema_info(self, *_args, **_kwargs):
@@ -1249,7 +1249,7 @@ def test_global_schema_contract_does_not_open_graph_store(
 
     # get_schema_info imports the registry getter inside its body, so patch the
     # defining module used by that import rather than relying on a pseudo board.
-    from okto_pulse.core.kg.interfaces import registry
+    from core.kg.interfaces import registry
 
     monkeypatch.setattr(
         registry,
@@ -1263,7 +1263,7 @@ def test_global_schema_contract_does_not_open_graph_store(
 
 
 def test_server_injects_board_acl_into_every_registered_kg_family() -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     tree = ast.parse(Path(server.__file__).read_text(encoding="utf-8"))
     for registration in (

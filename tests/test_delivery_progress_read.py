@@ -4,8 +4,8 @@ import pytest
 from sqlalchemy import update
 
 from test_delivery_progress import db as progress_db, command, record
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery, CardDeliveryEvidenceCommand
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from core.models.delivery_evidence import DeliveryEvidenceReadQuery, CardDeliveryEvidenceCommand
 
 
 db = progress_db
@@ -93,11 +93,11 @@ async def test_rest_mcp_read_parity_and_no_cache(db, monkeypatch, view):
     from unittest.mock import AsyncMock
     import httpx
     from test_code_traceability_rest import _projection_rest_app
-    from okto_pulse.community.api import code_traceability as api
-    from okto_pulse.core.application.use_cases import delivery_evidence as app
-    from okto_pulse.core.ports.authentication import Principal
-    from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-    from okto_pulse.core.mcp.code_traceability_tools import register_code_traceability_tools
+    from pulse_lite.api import code_traceability as api
+    from core.application.use_cases import delivery_evidence as app
+    from core.ports.authentication import Principal
+    from core.mcp.catalog import CoreMcpCatalog
+    from core.mcp.code_traceability_tools import register_code_traceability_tools
 
     _, session, store = db
     await record(store, command())

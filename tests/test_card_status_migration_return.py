@@ -3,32 +3,32 @@
 import pytest
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.card_status_migration_read import (
+from pulse_lite.adapters.card_status_migration_read import (
     CommunityCardStatusMigrationRead,
 )
-from okto_pulse.community.adapters.legacy_card_status_normalization import (
+from pulse_lite.adapters.legacy_card_status_normalization import (
     normalize_legacy_card_status,
 )
-from okto_pulse.community.adapters.relational_effects import (
+from pulse_lite.adapters.relational_effects import (
     register_community_relational_effects,
 )
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract,
     initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import ActivityLog, Board, Card
-from okto_pulse.core.domain.enums import CardStatus, CardType
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.ports.relational_application import (
+from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Board, Card
+from core.domain.enums import CardStatus, CardType
+from core.models.schemas import CardMove
+from core.ports.relational_application import (
     register_relational_application_adapter,
 )
-from okto_pulse.core.services.main import CardOperationError, CardService
+from core.services.main import CardOperationError, CardService
 
 
 @pytest.mark.asyncio

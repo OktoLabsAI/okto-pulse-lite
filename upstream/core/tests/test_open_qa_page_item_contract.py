@@ -5,8 +5,8 @@ from __future__ import annotations
 import pytest
 from pydantic import TypeAdapter, ValidationError
 
-from okto_pulse.core.application.use_cases.entity_pagination import SURFACES
-from okto_pulse.core.models.schemas import (
+from core.application.use_cases.entity_pagination import SURFACES
+from core.models.schemas import (
     CardPageItem,
     CardSummary,
     IdeationPageItem,

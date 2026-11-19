@@ -6,34 +6,34 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.bug_cognitive_context import CommunityBugCognitiveContextAssembler
-from okto_pulse.community.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_verification_currentness import (
+from pulse_lite.adapters.bug_cognitive_context import CommunityBugCognitiveContextAssembler
+from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec
+from pulse_lite.adapters.sqlalchemy_verification_currentness import (
     CommunityVerificationCurrentnessStore, CommunityVerificationReservationPort,
 )
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityTestVerificationReportIssuer, CommunityTestEvidenceWriteVerifier,
 )
-from okto_pulse.core.application.kg_operations import CoreKnowledgeGraphOperations
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase, LEARNING_CAPTURE_CREATE_PERMISSIONS
-from okto_pulse.core.ports.bug_cognitive_context import register_bug_cognitive_context_assembler, reset_bug_cognitive_context_ports_for_tests
-from okto_pulse.core.ports.kg_cognitive_source import register_cognitive_source_store, reset_cognitive_source_store_for_tests
-from okto_pulse.core.ports.learning_capture import CreateLearningCapture
-from okto_pulse.core.ports.permission_policy import set_permission_flag
-from okto_pulse.core.domain.verification_currentness import (
+from core.application.kg_operations import CoreKnowledgeGraphOperations
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.learning_capture import StageLearningCaptureUseCase, LEARNING_CAPTURE_CREATE_PERMISSIONS
+from core.ports.bug_cognitive_context import register_bug_cognitive_context_assembler, reset_bug_cognitive_context_ports_for_tests
+from core.ports.kg_cognitive_source import register_cognitive_source_store, reset_cognitive_source_store_for_tests
+from core.ports.learning_capture import CreateLearningCapture
+from core.ports.permission_policy import set_permission_flag
+from core.domain.verification_currentness import (
     VerificationScope, canonical_scenario_sha256, result_from_authenticated_evidence,
 )
-from okto_pulse.core.ports.verification_currentness import (
+from core.ports.verification_currentness import (
     VerificationReservationRequest, register_verification_currentness_store_factory,
     reset_verification_currentness_store_factory_for_tests,
 )
-from okto_pulse.core.ports.test_evidence import (
+from core.ports.test_evidence import (
     TestVerificationReportRequest as ReportRequest, register_test_evidence_write_verifier,
     reset_test_evidence_write_verifier_for_tests,
 )
-from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
 from test_bug_cognitive_context_adapter import _runtime, _seed_full_context, _CanonicalBugReader
 from verification_report_fixtures import report
 
@@ -52,11 +52,11 @@ async def runtime(tmp_path):
     store = CommunitySqlAlchemyCognitiveSourceStore(factory)
     register_bug_cognitive_context_assembler(assembler)
     register_cognitive_source_store(store)
-    from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventPublisher
-    from okto_pulse.core.ports.domain_event_delivery import register_domain_event_publisher
-    from okto_pulse.core.events.bus import register_handler
-    from okto_pulse.core.events.handlers.learning_capture import LearningCaptureMaterializationEnqueuer
-    from okto_pulse.core.events.types import LearningCaptureAdmitted
+    from pulse_lite.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventPublisher
+    from core.ports.domain_event_delivery import register_domain_event_publisher
+    from core.events.bus import register_handler
+    from core.events.handlers.learning_capture import LearningCaptureMaterializationEnqueuer
+    from core.events.types import LearningCaptureAdmitted
     register_domain_event_publisher(CommunitySqlAlchemyDomainEventPublisher())
     register_handler(LearningCaptureAdmitted.event_type)(LearningCaptureMaterializationEnqueuer)
     try:
@@ -135,7 +135,7 @@ async def test_capture_persists_before_done_replays_in_same_uow_and_conflicts_wi
     assert records[0].payload['content'] == request.content
     assert records[0].evidence_refs == ('spec:spec-bug-context:test_scenario:scenario-regression',)
     from sqlalchemy import select
-    from okto_pulse.community.adapters.sqlalchemy_models import DomainEventRow
+    from pulse_lite.adapters.sqlalchemy_models import DomainEventRow
     async with factory() as session:
         events = (await session.scalars(select(DomainEventRow))).all()
         assert len(events) == 1 and events[0].event_type == 'learning.capture_admitted.v1'
@@ -150,7 +150,7 @@ async def test_capture_rollback_leaves_no_durable_record(runtime):
         await session.rollback()
     assert await store.enumerate(BOARD) == ()
     from sqlalchemy import select
-    from okto_pulse.community.adapters.sqlalchemy_models import DomainEventRow
+    from pulse_lite.adapters.sqlalchemy_models import DomainEventRow
     async with factory() as session:
         assert (await session.scalars(select(DomainEventRow))).all() == []
 
@@ -170,7 +170,7 @@ async def test_concurrent_same_capture_request_commits_one_source(runtime):
 
 @pytest.mark.parametrize('damage', ['board', 'realm', 'missing_bug'])
 async def test_capture_denies_scope_mismatch_before_staging(runtime, damage):
-    from okto_pulse.core.application.use_cases.base import EntityNotFoundError
+    from core.application.use_cases.base import EntityNotFoundError
     factory, _, store, request = runtime
     principal = actor()
     if damage == 'board':

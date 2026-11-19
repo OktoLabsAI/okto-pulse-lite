@@ -14,18 +14,18 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from okto_pulse.core.kg.interfaces.cognitive_pending_work import (
+from core.kg.interfaces.cognitive_pending_work import (
     CognitivePendingRecordRef,
     CognitivePendingWorkProvider,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import (
+from core.kg.interfaces.rebuild_audit_storage import (
     AtomicConsumeOutcome,
     RebuildAuditArtifactStore,
     RebuildAuditArtifactStoreResolver,
     RebuildAuditKey,
     RebuildAuditObservationBudget,
 )
-from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
+from core.kg.interfaces.storage_ref import StorageRef
 
 
 class InMemoryRebuildAuditArtifactStore(RebuildAuditArtifactStore):
@@ -309,7 +309,7 @@ class InMemoryRebuildAuditArtifactStore(RebuildAuditArtifactStore):
         scope_storage_refs: Sequence[StorageRef],
         base_storage_ref_hint: StorageRef | None = None,
     ) -> Mapping[str, Any]:
-        from okto_pulse.core.kg.quarantine import (
+        from core.kg.quarantine import (
             MANIFEST_FILENAME,
             QUARANTINE_DIRNAME,
             QuarantineError,
@@ -366,7 +366,7 @@ class InMemoryRebuildAuditArtifactStore(RebuildAuditArtifactStore):
                 "files_moved": files_moved,
             }
             manifest_path = quarantine_dir / MANIFEST_FILENAME
-            from okto_pulse.core.kg import quarantine as quarantine_module
+            from core.kg import quarantine as quarantine_module
 
             with manifest_path.open("w", encoding="utf-8") as fh:
                 quarantine_module.json.dump(manifest, fh, indent=2)
@@ -417,7 +417,7 @@ class InMemoryRebuildAuditArtifactStore(RebuildAuditArtifactStore):
         active_after_iso: str | None = None,
         base_storage_ref_hint: StorageRef | None = None,
     ) -> Sequence[Mapping[str, Any]]:
-        from okto_pulse.core.kg.quarantine import MANIFEST_FILENAME, QUARANTINE_DIRNAME
+        from core.kg.quarantine import MANIFEST_FILENAME, QUARANTINE_DIRNAME
 
         root = self._quarantine_base(base_storage_ref_hint, ()) / QUARANTINE_DIRNAME
         if not root.exists():
@@ -449,7 +449,7 @@ class InMemoryRebuildAuditArtifactStore(RebuildAuditArtifactStore):
         quarantine_id: str,
         base_storage_ref_hint: StorageRef | None = None,
     ) -> Mapping[str, Any] | None:
-        from okto_pulse.core.kg.quarantine import MANIFEST_FILENAME, QUARANTINE_DIRNAME
+        from core.kg.quarantine import MANIFEST_FILENAME, QUARANTINE_DIRNAME
 
         path = (
             self._quarantine_base(base_storage_ref_hint, ())

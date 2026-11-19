@@ -8,11 +8,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import primitives
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg import primitives
+from core.kg.interfaces.graph_transaction import (
     SpecLineageParentIntent,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AbortConsolidationRequest,
     AddNodeCandidateRequest,
     CommitConsolidationRequest,
@@ -138,7 +138,7 @@ async def test_deferred_retry_restages_relational_without_replaying_graph(
     monkeypatch.setattr(primitives, "_append_cognitive_source_records", _append)
     monkeypatch.setattr(primitives, "_commit_audit_records", _audit)
     monkeypatch.setattr(
-        "okto_pulse.core.kg.write_barrier.require_write_token",
+        "core.kg.write_barrier.require_write_token",
         lambda _board_id: None,
     )
 

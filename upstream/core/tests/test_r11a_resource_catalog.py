@@ -2,7 +2,7 @@
 
 Scenario mapping (spec ts_ ids):
   ts_d36fb3e6 (TS01) — the core contracts import in ISOLATION with NO cycle:
-       importing resource_catalog pulls neither okto_pulse.community nor the MCP
+       importing resource_catalog pulls neither pulse_lite nor the MCP
        server / FastMCP. + Protocol/DTO conformance (fixed per type).
   ts_c8545186 (TS02) — the registry uses the EFFECTIVE catalog as authority;
        _RESOURCE_REGISTRY is an IMMUTABLE derived projection; FREEZE is
@@ -21,7 +21,7 @@ import sys
 
 import pytest
 
-from okto_pulse.core.ports.mcp_resources import (
+from core.ports.mcp_resources import (
     CompositeMcpResourceCatalog,
     McpResourceCatalog,
     McpResourceSpec,
@@ -33,7 +33,7 @@ from okto_pulse.core.ports.mcp_resources import (
 
 @pytest.fixture(autouse=True)
 def _reset_catalog():
-    from okto_pulse.core.mcp import server as srv
+    from core.mcp import server as srv
 
     srv.reset_resource_catalog_for_tests()
     yield
@@ -53,12 +53,12 @@ def _op_spec(uri, content, kind="operational", edition="community"):
 def test_ts_d36fb3e6_contracts_import_without_cycle():
     code = (
         "import sys\n"
-        "import okto_pulse.core.ports.mcp_resources as rc\n"
-        "from okto_pulse.core.ports.mcp_resources import (McpResourceSpec, "
+        "import core.ports.mcp_resources as rc\n"
+        "from core.ports.mcp_resources import (McpResourceSpec, "
         "McpResourceCatalog, CompositeMcpResourceCatalog, StaticMcpResourceCatalog)\n"
-        "bad = [m for m in sys.modules if m.startswith('okto_pulse.community')]\n"
+        "bad = [m for m in sys.modules if m.startswith('pulse_lite')]\n"
         "assert bad == [], bad\n"
-        "assert 'okto_pulse.core.mcp.server' not in sys.modules\n"
+        "assert 'core.mcp.server' not in sys.modules\n"
         "assert 'fastmcp' not in sys.modules and 'mcp.server' not in sys.modules\n"
         "print('PURE_OK')\n"
     )
@@ -96,7 +96,7 @@ def test_ts_d36fb3e6_conformance_fixed_per_type():
 # ts_c8545186 (TS02) — effective catalog authority + projection + freeze.
 # ===========================================================================
 def test_ts_c8545186_effective_catalog_is_authority_projection_and_freeze():
-    from okto_pulse.core.mcp import server as srv
+    from core.mcp import server as srv
 
     cat = srv.effective_resource_catalog()
     specs = cat.specs()
@@ -126,8 +126,8 @@ def test_ts_c8545186_effective_catalog_is_authority_projection_and_freeze():
 # ts_5b8f32e1 (TS04) — payload budget + link integrity over effective catalog.
 # ===========================================================================
 def test_ts_5b8f32e1_budget_and_link_integrity_over_effective_catalog():
-    from okto_pulse.core.mcp import payload_budget
-    from okto_pulse.core.mcp import server as srv
+    from core.mcp import payload_budget
+    from core.mcp import server as srv
 
     cat = srv.effective_resource_catalog()
 

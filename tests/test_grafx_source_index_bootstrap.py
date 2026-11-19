@@ -2,9 +2,9 @@
 import okto_grafx
 import pytest
 from okto_grafx import Timestamp
-from okto_pulse.community.adapters import grafx_schema_bootstrap as bootstrap
-from okto_pulse.community.adapters.grafx_source_indexes import GrafxSourceIndexResult
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
+from pulse_lite.adapters import grafx_schema_bootstrap as bootstrap
+from pulse_lite.adapters.grafx_source_indexes import GrafxSourceIndexResult
+from core.kg.interfaces.graph_errors import GraphError
 
 
 def test_existing_board_adds_missing_source_indexes_without_restamping(tmp_path, monkeypatch):

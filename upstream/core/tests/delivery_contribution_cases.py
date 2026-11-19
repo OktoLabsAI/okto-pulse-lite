@@ -2,8 +2,8 @@
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
-from okto_pulse.core.domain.enums import CardStatus
-from okto_pulse.core.ports.analytics_foundation import (
+from core.domain.enums import CardStatus
+from core.ports.analytics_foundation import (
     AnalyticsFilterClause, AnalyticsFoundationQuery, AnalyticsUtcWindow,
 )
 

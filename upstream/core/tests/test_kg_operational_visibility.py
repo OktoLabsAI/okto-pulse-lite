@@ -22,25 +22,25 @@ import uuid
 import pytest
 import pytest_asyncio
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitivePendingMarker,
     require_rebuild_audit_artifact_store,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
-from okto_pulse.core.mcp.kg_tools import register_kg_tools
+from core.kg.rebuild_generation import generate_kg_generation_id
+from core.mcp.kg_tools import register_kg_tools
 from sqlalchemy_test_models import (
     Board,
     CanonicalDebt,
     ConsolidationDeadLetter,
 )
-from okto_pulse.core.services.canonical_debt_service import (
+from core.services.canonical_debt_service import (
     list_canonical_debt,
     upsert_canonical_debt,
 )
-from okto_pulse.core.services.dead_letter_inspector_service import (
+from core.services.dead_letter_inspector_service import (
     list_dead_letter_rows,
 )
-from okto_pulse.core.services.kg_health_service import get_kg_health
+from core.services.kg_health_service import get_kg_health
 
 
 # ---------------------------------------------------------------------------

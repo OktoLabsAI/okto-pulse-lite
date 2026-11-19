@@ -6,9 +6,9 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.guideline_policy import PolicyCurrentness
-from okto_pulse.core.domain.guideline_semantic_assessment import SemanticAssessmentContractError
-from okto_pulse.core.domain.guideline_semantic_currentness import (
+from core.domain.guideline_policy import PolicyCurrentness
+from core.domain.guideline_semantic_assessment import SemanticAssessmentContractError
+from core.domain.guideline_semantic_currentness import (
     SemanticAssessmentCurrentnessReason,
     assess_native_semantic_assessment_fences,
     native_semantic_assessment_snapshot,

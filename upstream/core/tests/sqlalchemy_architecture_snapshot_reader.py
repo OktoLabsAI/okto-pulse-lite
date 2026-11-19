@@ -3,7 +3,7 @@
 from sqlalchemy import func, select
 
 from sqlalchemy_test_models import ArchitectureDesign
-from okto_pulse.core.ports.architecture_snapshot import (
+from core.ports.architecture_snapshot import (
     ArchitectureSnapshot,
     ArchitectureSnapshotPage,
 )

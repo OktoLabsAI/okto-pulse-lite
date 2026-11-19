@@ -1,10 +1,10 @@
 """Native policy inventory preserves current subjects and Board isolation."""
 import pytest
-from okto_pulse.community.adapters.sqlalchemy_database import get_session_factory
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import CommunitySqlAlchemyGuidelinePolicy
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Ideation, Refinement, Spec
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from pulse_lite.adapters.sqlalchemy_database import get_session_factory
+from pulse_lite.adapters.sqlalchemy_guideline_policy import CommunitySqlAlchemyGuidelinePolicy
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Ideation, Refinement, Spec
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 from test_skb_b08_guideline_impact_persistence import _fresh_database
 
 BOARD = "board-f3-policy-history"

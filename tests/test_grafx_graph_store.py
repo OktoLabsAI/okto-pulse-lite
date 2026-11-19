@@ -12,22 +12,22 @@ import okto_grafx
 import pytest
 from okto_grafx import Timestamp
 from okto_grafx.errors import GrafxLeaseTimeout, GrafxStorageError
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphLockContention,
     GraphUnavailable,
 )
-from okto_pulse.core.kg.interfaces.graph_store import (
+from core.kg.interfaces.graph_store import (
     QueryFilters,
     SemanticGraphStore,
 )
-from okto_pulse.core.kg.kg_service import _as_iso_timestamp
-from okto_pulse.core.kg.schema_contract import SCHEMA_VERSION
+from core.kg.kg_service import _as_iso_timestamp
+from core.kg.schema_contract import SCHEMA_VERSION
 
-from okto_pulse.community.adapters.grafx_graph_store import (
+from pulse_lite.adapters.grafx_graph_store import (
     CommunityGrafxGraphStore,
     _normalize_value,
 )
-from okto_pulse.community.adapters.grafx_schema_manifest import (
+from pulse_lite.adapters.grafx_schema_manifest import (
     PULSE_GRAFX_SCHEMA_MANIFEST,
 )
 
@@ -646,7 +646,7 @@ def test_backend_failure_is_mapped_without_leaking_a_grafx_exception() -> None:
         store.get_schema_version(BOARD_ID)
 
     assert raised.value.__cause__ is failure
-    assert type(raised.value).__module__.startswith("okto_pulse.core")
+    assert type(raised.value).__module__.startswith("core")
     assert "private backend path" not in str(raised.value)
 
 

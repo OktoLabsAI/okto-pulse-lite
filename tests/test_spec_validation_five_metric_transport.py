@@ -11,11 +11,11 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from okto_pulse.community.api import specs
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.application.use_cases import ListSpecValidationsUseCase
-from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
-from okto_pulse.core.application.use_cases.submit_spec_validation import (
+from pulse_lite.api import specs
+from pulse_lite.api.auth_deps import require_user
+from core.application.use_cases import ListSpecValidationsUseCase
+from core.domain.spec_planning import SpecPlanningManifest
+from core.application.use_cases.submit_spec_validation import (
     SubmitSpecValidationUseCase,
 )
 
@@ -250,8 +250,8 @@ def test_history_preserves_native_previous_edition(
         "pinpoints": _canonical_submit_payload()["pinpoints"],
         "recommendation": "approve",
     }
-    from okto_pulse.core.domain.spec_validation import SpecValidationPinpoint
-    from okto_pulse.core.domain.guideline_semantic_v2 import AnchorSnapshot, SemanticAnchorAvailability
+    from core.domain.spec_validation import SpecValidationPinpoint
+    from core.domain.guideline_semantic_v2 import AnchorSnapshot, SemanticAnchorAvailability
     current["pinpoints"] = [SpecValidationPinpoint.from_dict(item).seal(AnchorSnapshot(
         label="Availability", excerpt="Original requirement", source_version="7",
         availability_at_seal=SemanticAnchorAvailability.AVAILABLE,

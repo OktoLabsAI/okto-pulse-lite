@@ -13,34 +13,34 @@ from uuid import uuid4
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, Board, DomainEventRow, Spec, SpecHistory,
     SpecValidationOperationReceiptRow, SemanticGuidelineAssessmentV2Row,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
     CommunitySqlAlchemySemanticGuidelineAssessment,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import (
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import (
     CommunitySqlAlchemySemanticGuidelineAssessmentV2,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.domain.guideline_policy import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.domain.guideline_policy import (
     GuidelineEnforcement, GuidelineMetric, GuidelineMetricDirection,
     GuidelineRevision, PolicyEntityType,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import SemanticAssessmentAssessor
-from okto_pulse.core.domain.guideline_semantic_v2 import (
+from core.domain.guideline_semantic_assessment import SemanticAssessmentAssessor
+from core.domain.guideline_semantic_v2 import (
     AnchorSnapshot, SemanticAnchorAvailability, SemanticAssessmentRequestV2,
     SemanticMetricAssessmentV2, SemanticPinpointKind, SemanticPinpointV2,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef, FindingAnchorType, FindingSeverity, UnboundFindingAnchor,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
-from okto_pulse.core.mcp import server
-from okto_pulse.core.services.main import SpecService
+from core.domain.quality_canonicalization import canonical_sha256
+from core.domain.realm import RealmScope
+from core.domain.spec_planning import SpecPlanningManifest
+from core.mcp import server
+from core.services.main import SpecService
 from test_skb3_semantic_guideline_persistence import _native_guideline_binding
 from test_spec_planning_lint_parity import (
     composition_client, db_factory, current_manifest, _validation_payload, _record_lint,

@@ -4,9 +4,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.models.schemas import BoardSettings, BoardUpdate
-from okto_pulse.core.services.board_governance import BoardGovernanceService
-from okto_pulse.core.services.main import _board_cognitive_readiness_policy
+from core.models.schemas import BoardSettings, BoardUpdate
+from core.services.board_governance import BoardGovernanceService
+from core.services.main import _board_cognitive_readiness_policy
 
 
 @pytest.mark.parametrize("policy", ["blocking", "advisory", "BLOCKING", "unknown", None])
@@ -39,7 +39,7 @@ def test_unsupported_patch_does_not_author_policy(attempt):
 @pytest.mark.asyncio
 async def test_board_service_roundtrip_keeps_existing_blocking_policy(db_factory):
     from sqlalchemy_test_models import Board
-    from okto_pulse.core.services.main import BoardService
+    from core.services.main import BoardService
     from test_board_governance_settings import USER_ID, _create_board
 
     async with db_factory() as db:

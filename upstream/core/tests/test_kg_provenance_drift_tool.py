@@ -1,11 +1,11 @@
 """F4: the detailed repair report and exclusive implementation are absent."""
 import importlib.util
 
-from okto_pulse.core.mcp import kg_power_tools, server
+from core.mcp import kg_power_tools, server
 
 
 def test_provenance_report_is_not_a_hidden_python_fallback():
-    assert importlib.util.find_spec("okto_pulse.core.kg.provenance_drift") is None
+    assert importlib.util.find_spec("core.kg.provenance_drift") is None
     assert not hasattr(server, "okto_pulse_kg_provenance_drift")
 
     class Catalog:

@@ -9,7 +9,7 @@ from uuid import UUID
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     GraphNodePropertyBeforeImage,
     LearningBugAssociationReceipt,
     ProjectionActiveSetIntent,
@@ -18,12 +18,12 @@ from okto_pulse.core.kg.interfaces.graph_transaction import (
     SpecLineageEdgeSnapshot,
     SpecLineageReconciliationReceipt,
 )
-from okto_pulse.core.kg.projection_journal_records import (
+from core.kg.projection_journal_records import (
     ProjectionJournalRecordsError,
     graph_write_records_from_payload,
     graph_write_records_to_payload,
 )
-from okto_pulse.core.kg.transaction import GraphWriteRecord
+from core.kg.transaction import GraphWriteRecord
 
 
 def test_graph_write_before_images_round_trip_through_json() -> None:

@@ -6,11 +6,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import task_requirement_decisions as routes
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from pulse_lite.api import task_requirement_decisions as routes
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from core.ports.authentication import Principal
+from core.domain.realm import LOCAL_REALM_ID
 
 
 FLAGS = ['spec.entity.read', 'card.entity.read', 'code_traceability.evidence.read',

@@ -23,11 +23,11 @@ from typing import get_args
 
 import pytest
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 from sqlalchemy_test_models import Board, SpecStatus
-from okto_pulse.core.services import resource_gate, resource_lineage, spec_resource_propagation
-from okto_pulse.core.services.design_system import DesignSystemService
+from core.services import resource_gate, resource_lineage, spec_resource_propagation
+from core.services.design_system import DesignSystemService
 
 CANONICAL = ("architecture", "mockup", "knowledge_base")
 USER_ID = "rg-no-ds-user"
@@ -45,7 +45,7 @@ def test_resource_type_registries_are_exactly_three_canonical():
     assert resource_lineage.RESOURCE_TYPES == CANONICAL
     assert spec_resource_propagation.SUPPORTED_RESOURCE_TYPES == ("knowledge_base", "architecture", "mockup")
     # Literal static typing (the union of allowed resource_type values)
-    from okto_pulse.community.api import resource_gate as api_resource_gate
+    from pulse_lite.api import resource_gate as api_resource_gate
 
     assert set(get_args(resource_gate.ResourceType)) == set(CANONICAL)
     assert set(get_args(resource_lineage.ResourceType)) == set(CANONICAL)
@@ -90,7 +90,7 @@ async def _board_with_design_system(db):
 
 @pytest.mark.asyncio
 async def test_runtime_resource_gate_summary_excludes_design_system():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import Spec
 
     async with get_session_factory()() as db:
@@ -118,7 +118,7 @@ async def test_runtime_resource_gate_summary_excludes_design_system():
 
 @pytest.mark.asyncio
 async def test_runtime_resource_coverage_keys_exclude_design_system():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import Spec
 
     async with get_session_factory()() as db:
@@ -188,7 +188,7 @@ def _resource_type_registry_literals(core_dir) -> list[tuple[str, list[str]]]:
 
 
 def test_census_no_resource_type_registry_lists_design_system():
-    import okto_pulse.core as core_pkg
+    import core as core_pkg
 
     core_dir = pathlib.Path(core_pkg.__file__).parent
     registries = _resource_type_registry_literals(core_dir)

@@ -10,19 +10,19 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.kg.projection_journal_records import graph_write_records_to_payload
-from okto_pulse.core.kg.transaction import GraphWriteRecord
-from okto_pulse.core.services import main as main_services
-from okto_pulse.core.ports import consolidation as consolidation_ports
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors import consolidation
+from core.kg.projection_journal_records import graph_write_records_to_payload
+from core.kg.transaction import GraphWriteRecord
+from core.services import main as main_services
+from core.ports import consolidation as consolidation_ports
+from core.application.processors.consolidation import (
     ConsolidationProcessor,
     _process_queue_entry,
 )
-from okto_pulse.core.kg.board_rebuild_adapter import (
+from core.kg.board_rebuild_adapter import (
     DETERMINISTIC_SOURCE_ARTIFACT_TYPES,
 )
-from okto_pulse.core.ports.consolidation import (
+from core.ports.consolidation import (
     ConsolidationClaimScope,
     ConsolidationProjectionInputs,
     ConsolidationQueueRecord,
@@ -927,7 +927,7 @@ def _patch_graph_write_shell(monkeypatch, *, lifecycle_calls: list[str]) -> None
 async def test_stale_reconcile_branches_before_artifact_load(monkeypatch):
     """The governed-delete lane reconciles by source ref, never by deleted row."""
 
-    from okto_pulse.core.kg import canonical_stale_reconciler
+    from core.kg import canonical_stale_reconciler
 
     entry = _valid_reconcile_entry(status="claimed", claim_token="claim-g1")
     store = _MemoryConsolidationStore((entry,))
@@ -1077,7 +1077,7 @@ def test_stale_reconcile_empty_retry_cannot_ack_prior_partial_graph_failure():
 
 @pytest.mark.asyncio
 async def test_incomplete_stale_reconcile_is_not_acknowledged(monkeypatch):
-    from okto_pulse.core.kg import canonical_stale_reconciler
+    from core.kg import canonical_stale_reconciler
 
     entry = _valid_reconcile_entry()
     store = _MemoryConsolidationStore((entry,))
@@ -1112,7 +1112,7 @@ async def test_incomplete_stale_reconcile_is_not_acknowledged(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_lost_claim_is_neutral_before_stale_reconcile_write(monkeypatch):
-    from okto_pulse.core.kg import canonical_stale_reconciler
+    from core.kg import canonical_stale_reconciler
 
     entry = _valid_reconcile_entry()
     store = _MemoryConsolidationStore((entry,), fence_result=False)
@@ -1145,7 +1145,7 @@ async def test_lost_claim_is_neutral_before_stale_reconcile_write(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_stale_reconcile_claim_cas_runs_after_graph_writer(monkeypatch):
-    from okto_pulse.core.kg import canonical_stale_reconciler
+    from core.kg import canonical_stale_reconciler
 
     entry = _valid_reconcile_entry(status="claimed", claim_token="claim-order")
     store = _MemoryConsolidationStore((entry,))
@@ -1733,7 +1733,7 @@ async def test_ordinary_batch_refuses_durable_exact_disposition(monkeypatch) -> 
 async def test_exact_batch_skips_global_claim_and_post_commit_maintenance(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.services import queue_health_service
+    from core.services import queue_health_service
 
     entry = _exact_rebuild_entry(entry_id="card4-exact-no-maintenance")
     source = entry.source

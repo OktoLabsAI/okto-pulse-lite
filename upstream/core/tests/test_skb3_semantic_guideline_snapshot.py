@@ -4,15 +4,15 @@ from copy import deepcopy
 
 import pytest
 
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-from okto_pulse.core.domain.guideline_semantic_snapshot import (
+from core.domain.guideline_policy import PolicyEntityType
+from core.domain.guideline_semantic_snapshot import (
     SEMANTIC_POLICY_ARTIFACT_FIELD_MANIFEST_V1,
     SEMANTIC_POLICY_SUBJECT_SNAPSHOT_VERSION,
     SemanticPolicySubjectSnapshotError,
     semantic_policy_subject_content_digest_v1,
     semantic_policy_subject_snapshot_v1,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+from core.domain.quality_canonicalization import canonical_sha256
 
 
 _DIGEST_A = "a" * 64

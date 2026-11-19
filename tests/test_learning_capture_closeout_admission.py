@@ -4,10 +4,10 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec
-from okto_pulse.core.application.learning_capture import revalidate_learning_capture_for_closeout
-from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
-from okto_pulse.core.ports.test_evidence import (
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec
+from core.application.learning_capture import revalidate_learning_capture_for_closeout
+from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+from core.ports.test_evidence import (
     TestEvidenceWriteVerification as EvidenceVerification,
     register_test_evidence_write_verifier,
 )

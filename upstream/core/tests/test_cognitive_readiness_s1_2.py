@@ -16,23 +16,23 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.cognitive_readiness import (
+from core.kg.cognitive_readiness import (
     CognitiveReadinessError,
     CognitiveReadinessService,
     ReadinessTier,
     compose_readiness,
     validate_skip_reason,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItem,
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     CognitivePendingOutcomeType,
     compute_cognitive_item_id,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 from sqlalchemy_test_models import Board, ConsolidationDeadLetter
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.canonical_debt_service import upsert_canonical_debt
 
 from datetime import datetime, timedelta, timezone
 

@@ -20,12 +20,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from okto_pulse.core.infra.config import CoreSettings  # noqa: E402
-from okto_pulse.core.telemetry import failure_state as fs  # noqa: E402
-from okto_pulse.core.telemetry import publish_health as ph  # noqa: E402
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION  # noqa: E402
-from okto_pulse.core.telemetry.service import TelemetryService  # noqa: E402
-from okto_pulse.core.telemetry.publish_health_source_registry import (  # noqa: E402
+from core.infra.config import CoreSettings  # noqa: E402
+from core.telemetry import failure_state as fs  # noqa: E402
+from core.telemetry import publish_health as ph  # noqa: E402
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION  # noqa: E402
+from core.telemetry.service import TelemetryService  # noqa: E402
+from core.telemetry.publish_health_source_registry import (  # noqa: E402
     register_external_source_provider,
 )
 

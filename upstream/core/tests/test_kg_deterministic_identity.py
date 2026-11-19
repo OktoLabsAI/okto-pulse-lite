@@ -19,8 +19,8 @@ from pathlib import Path
 import pytest
 from kg_registry_testing import configure_real_graph_test_kg_registry
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.node_identity import derive_natural_key, mint_node_id
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.node_identity import derive_natural_key, mint_node_id
 
 from test_kg_dedup_nc8 import (  # noqa: F401  (fixture reuse)
     _bootstrap_test_board,
@@ -248,12 +248,12 @@ async def test_replay_reuses_already_materialized_deterministic_id(
 async def test_supersede_mints_generation_plus_one_deterministically(
     identity_tempdir, monkeypatch
 ):
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         BeginConsolidationRequest,
         CommitConsolidationRequest,
         KGNodeType,
@@ -389,13 +389,13 @@ async def test_supersede_mints_generation_plus_one_deterministically(
 
 async def test_supersede_missing_source_stays_blocked(identity_tempdir, monkeypatch):
     """A target id alone cannot launder an unresolved source into provenance."""
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         KGPrimitiveError,
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         BeginConsolidationRequest,
         CommitConsolidationRequest,
         KGNodeType,

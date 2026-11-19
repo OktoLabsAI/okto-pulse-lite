@@ -9,24 +9,24 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 import pytest
 
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.policy_governance import (
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.policy_governance import (
     RecordSemanticGuidelineAssessmentV2Request,
     _adapt_semantic_values,
     get_policy_governance_facade,
     router,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.mcp.policy_governance_tools import (
+from core.domain.realm import LOCAL_REALM_ID
+from core.mcp.policy_governance_tools import (
     SemanticMetricAssessmentV2Input,
 )
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.semantic_subject_projection import (
+from core.ports.authentication import Principal
+from core.ports.semantic_subject_projection import (
     SemanticAssessmentV2CapabilitySnapshot,
     SemanticAssessmentV2WriterUnavailable,
 )
-from okto_pulse.core.services.governance_observability import (
+from core.services.governance_observability import (
     METRIC_SEMANTIC_ASSESSMENT_WRITES,
     get_governance_metric_samples,
     reset_governance_metric_samples,
@@ -330,7 +330,7 @@ def test_current_route_accepts_native_v2_projection() -> None:
 
 def test_current_response_rejects_predecessor_contract_and_missing_discriminator() -> None:
     from pydantic import ValidationError
-    from okto_pulse.community.api.policy_governance import CurrentSemanticAssessmentResponse
+    from pulse_lite.api.policy_governance import CurrentSemanticAssessmentResponse
 
     for payload in ({"contract_version": "v1", "assessment": {}}, {"assessment": {}}):
         with pytest.raises(ValidationError):

@@ -13,7 +13,7 @@ import pytest
 from sqlalchemy import create_engine, event, func, insert, select, update
 from sqlalchemy.exc import OperationalError, SQLAlchemyError
 
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     CommunityRecoveryPreparationPoller,
     RecoveryDispatchClaimConflict,
     RecoveryDispatchStage,
@@ -21,13 +21,13 @@ from okto_pulse.community.adapters.global_discovery_recovery_worker import (
     SQLAlchemyRecoveryRunStore,
     _PreparationProgressTracker,
 )
-from okto_pulse.community.adapters.global_discovery_recovery import (
+from pulse_lite.adapters.global_discovery_recovery import (
     CommunityPreparedRecoveryRevoker,
 )
-from okto_pulse.community.adapters.rebuild_audit_storage import (
+from pulse_lite.adapters.rebuild_audit_storage import (
     CommunityFileSystemRebuildAuditArtifactStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
     GlobalDiscoveryRecoveryAttempt,
@@ -35,7 +35,7 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     GlobalDiscoveryRecoverySlot,
     GlobalDiscoveryRecoveryTransition,
 )
-from okto_pulse.core.kg.global_discovery_recovery_control import (
+from core.kg.global_discovery_recovery_control import (
     RecoveryConfirmationState,
     RecoveryPreparationCommand,
     RecoveryPreparedResult,
@@ -46,16 +46,16 @@ from okto_pulse.core.kg.global_discovery_recovery_control import (
     RecoveryTerminalOutcome,
     RecoveryWorkerResult,
 )
-from okto_pulse.core.kg.global_discovery_recovery import (
+from core.kg.global_discovery_recovery import (
     GlobalDiscoveryRecoveryPreparedInputStore,
     GlobalDiscoveryRecoveryService,
     GlobalDiscoveryRecoveryWorkerInputStore,
 )
-from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+from core.kg.interfaces.global_discovery_recovery import (
     GlobalDiscoveryArtifactSnapshot,
     GlobalDiscoveryBoardSeed,
 )
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.ports.global_discovery_recovery_control import (
     GlobalDiscoveryBoardInventory,
     GlobalDiscoveryRecoveryPreparationService,
 )

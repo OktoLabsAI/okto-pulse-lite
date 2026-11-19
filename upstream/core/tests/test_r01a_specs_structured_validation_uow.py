@@ -20,11 +20,11 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
-from okto_pulse.community.api import specs as specs_api
-from okto_pulse.community.api.specs import router as specs_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api import specs as specs_api
+from pulse_lite.api.specs import router as specs_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from core.infra.database import get_db, get_session_factory
 
 USER = "r01a-fu3b-s1-user"
 OTHER = "r01a-fu3b-s1-other"
@@ -48,7 +48,7 @@ _BUSINESS_RULE = {
 
 
 async def _allow_permissions(db, user_id, board_id):
-    from okto_pulse.core.domain.permissions import resolve_permissions
+    from core.domain.permissions import resolve_permissions
 
     return resolve_permissions(None, None, None)
 
@@ -58,7 +58,7 @@ def client(monkeypatch):
     # The structured-entity + validation flows resolve permissions inside the use
     # case via services.main.resolve_user_permissions — patch the canonical home.
     monkeypatch.setattr(
-        "okto_pulse.core.services.main.resolve_user_permissions", _allow_permissions
+        "core.services.main.resolve_user_permissions", _allow_permissions
     )
     app = FastAPI()
     app.include_router(specs_router, prefix=PREFIX)
@@ -75,8 +75,8 @@ def client(monkeypatch):
 
 async def _seed_spec(owner: str = USER) -> str:
     from sqlalchemy_test_models import Board
-    from okto_pulse.core.models.schemas import SpecCreate
-    from okto_pulse.core.services import SpecService
+    from core.models.schemas import SpecCreate
+    from core.services import SpecService
 
     bid = f"board-fu3bs1-{uuid.uuid4().hex[:8]}"
     async with get_session_factory()() as db:
@@ -233,13 +233,13 @@ async def test_legacy_validation_history_requires_entity_and_validation_reads(
     monkeypatch,
     permission_flags: dict,
 ) -> None:
-    from okto_pulse.core.domain.permissions import PermissionSet
+    from core.domain.permissions import PermissionSet
 
     async def _restricted_permissions(db, user_id, board_id):
         return PermissionSet({"spec": permission_flags})
 
     monkeypatch.setattr(
-        "okto_pulse.core.services.main.resolve_user_permissions",
+        "core.services.main.resolve_user_permissions",
         _restricted_permissions,
     )
     spec_id = await _seed_spec()
@@ -274,11 +274,11 @@ async def test_validation_read_and_submit_foreign_board_fail_closed_without_audi
 
 @pytest.mark.asyncio
 async def test_run_structured_use_case_raises_for_missing_spec() -> None:
-    from okto_pulse.core.application.use_cases import (
+    from core.application.use_cases import (
         RunStructuredSpecEntityCommand,
         RunStructuredSpecEntityUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )

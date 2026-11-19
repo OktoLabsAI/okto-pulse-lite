@@ -5,14 +5,14 @@ from datetime import timedelta
 import orjson
 import pytest
 
-from okto_pulse.core.services import persisted_delivery_readiness as projection
-from okto_pulse.core.domain.delivery_assessment import aggregate_delivery_metrics
-from okto_pulse.core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact
-from okto_pulse.core.domain.effective_delivery_coverage import EvaluatedDeliverySnapshot
-from okto_pulse.core.services.persisted_delivery_readiness import (
+from core.services import persisted_delivery_readiness as projection
+from core.domain.delivery_assessment import aggregate_delivery_metrics
+from core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact
+from core.domain.effective_delivery_coverage import EvaluatedDeliverySnapshot
+from core.services.persisted_delivery_readiness import (
     ReadinessSourceDelta, build_readiness_generation,
 )
-from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness
+from core.services.delivery_readiness import EvaluatedDeliveryReadiness
 from test_delivery_obligation_assessment import snapshot, with_facts
 from test_delivery_readiness_access import batch
 from test_delivery_evidence_domain import BINDING
@@ -62,7 +62,7 @@ def test_generation_captures_default_task_requirement_without_changing_canonical
 
 @pytest.mark.parametrize('decision', ['optional', 'waived'])
 def test_captured_test_requirement_survives_inconclusive_proof_without_granting_credit(decision, monkeypatch):
-    from okto_pulse.core.domain.task_requirement_decision import (
+    from core.domain.task_requirement_decision import (
         TaskRequirementScope, TaskRequirementDecisionRecord, resolve_task_requirement,
     )
     source = _source()

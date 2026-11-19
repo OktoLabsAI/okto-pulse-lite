@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import json
-from okto_pulse.core import __version__
+from core import __version__
 
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.manifest import (
+from core.mcp import server
+from core.mcp.manifest import (
     build_server_manifest,
     tool_inventory_document,
     tool_inventory_sha256,

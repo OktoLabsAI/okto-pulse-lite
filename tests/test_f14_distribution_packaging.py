@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary.distribution_dependency_ownership import (
+from core.application.boundary.distribution_dependency_ownership import (
     COMMUNITY_DISTRIBUTION,
     audit_distribution_dependencies,
 )
@@ -112,7 +112,7 @@ for edition, checkout in zip(('core', 'community'), sys.argv[1:]):
     assert expected and expected == actual, f'installed {edition} differs from checkout'
 
 # Check storage isolation before application composition can access storage.
-from okto_pulse.community.config import CommunitySettings
+from pulse_lite.config import CommunitySettings
 import os
 settings = CommunitySettings()
 root = Path(os.environ["DATA_DIR"]).resolve()
@@ -120,7 +120,7 @@ assert Path(settings.data_dir).resolve() == root
 assert settings.database_url == f"sqlite+aiosqlite:///{root / 'data' / 'pulse.db'}"
 for value in (settings.kg_base_dir, settings.upload_dir, settings.metrics_dir):
     assert Path(value).resolve().is_relative_to(root)
-from okto_pulse.community.main import app
+from pulse_lite.main import app
 
 metadata = requires("okto-pulse") or []
 for dependency in ("fastapi", "sqlalchemy", "aiosqlite", "anyio", "httpx"):

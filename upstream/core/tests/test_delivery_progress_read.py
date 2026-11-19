@@ -4,9 +4,9 @@ from unittest.mock import AsyncMock
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.delivery_evidence import GetDeliveryEvidenceUseCase
-from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.delivery_evidence import GetDeliveryEvidenceUseCase
+from core.models.delivery_evidence import DeliveryEvidenceReadQuery
 
 
 @pytest.mark.parametrize("patch", [{"cursor": "abc"}, {"record_id": "id"}, {"limit": 1},

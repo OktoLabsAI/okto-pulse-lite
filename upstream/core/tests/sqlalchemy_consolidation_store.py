@@ -21,17 +21,17 @@ from sqlalchemy_test_models import (
     Spec,
     Story,
 )
-from okto_pulse.core.ports.consolidation import (
+from core.ports.consolidation import (
     CardLifecycleTransition,
     ConsolidationPoisonRow,
     ConsolidationProjectionInputs,
     ConsolidationQueueRecord,
 )
-from okto_pulse.core.ports.reconcile_intent import (
+from core.ports.reconcile_intent import (
     ReconcileIntentCreate,
     ReconcileIntentReceipt,
 )
-from okto_pulse.core.ports.tombstone import (
+from core.ports.tombstone import (
     DeletionTombstoneAdvance,
     DeletionTombstoneReceipt,
 )

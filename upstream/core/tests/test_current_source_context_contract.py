@@ -3,7 +3,7 @@ from copy import deepcopy
 
 import pytest
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeTraceabilityContractError,
     DeliveryContext,
     RefinementDeliveryContextProvenance,
@@ -11,7 +11,7 @@ from okto_pulse.core.domain.code_traceability import (
     build_source_context_summary_v2,
     parse_refinement_source_context_manifest_v2,
 )
-from okto_pulse.core.domain.mcp_permission_registry import MCP_TOOL_PERMISSION_POLICIES
+from core.domain.mcp_permission_registry import MCP_TOOL_PERMISSION_POLICIES
 
 
 @pytest.mark.parametrize('obsolete', ['classification_fence', 'classification_state', 'uncategorized_legacy_count'])

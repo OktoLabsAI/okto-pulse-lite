@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.services.main import CardService
+from core.services.main import CardService
 
 
 def _board() -> SimpleNamespace:

@@ -3,9 +3,9 @@
 
 import pytest
 
-from okto_pulse.community.adapters import joint_recovery_snapshot as joint
-from okto_pulse.community.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from pulse_lite.adapters import joint_recovery_snapshot as joint
+from pulse_lite.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 import test_joint_recovery_snapshot as recovery
 
 sources = recovery.sources

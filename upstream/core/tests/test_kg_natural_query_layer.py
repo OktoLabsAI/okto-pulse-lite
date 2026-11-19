@@ -26,7 +26,7 @@ import tempfile
 
 import pytest
 
-from okto_pulse.core.kg.tier_power import (
+from core.kg.tier_power import (
     TierPowerError,
     _apply_graph_layer_to_natural_results,
     _classify_natural_layer,

@@ -27,10 +27,10 @@ from sqlalchemy import delete
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_r1i2_"))
 
-from okto_pulse.core.kg.embedding import get_embedding_provider
-from okto_pulse.core.kg.global_discovery import metrics as gdm
-from okto_pulse.core.kg.global_discovery import layer_parity
-from okto_pulse.core.kg.global_discovery.layer_parity import (
+from core.kg.embedding import get_embedding_provider
+from core.kg.global_discovery import metrics as gdm
+from core.kg.global_discovery import layer_parity
+from core.kg.global_discovery.layer_parity import (
     PARITY_EVALUATED,
     PARITY_NOT_EVALUATED,
     PARITY_STATUS_AVAILABLE,
@@ -39,7 +39,7 @@ from okto_pulse.core.kg.global_discovery.layer_parity import (
     detect_digest_layer_mismatches,
     evaluate_digest_layer_mismatch_inputs,
 )
-from okto_pulse.core.application.processors.global_outbox import (
+from core.application.processors.global_outbox import (
     DIGESTED_NODE_TYPES,
     GlobalOutboxProcessor,
 )
@@ -49,10 +49,10 @@ from global_graph_testing import (
     execute_global_write,
     reset_global_discovery_runtime_for_tests,
 )
-from okto_pulse.core.kg.kg_service import get_kg_service
+from core.kg.kg_service import get_kg_service
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
 from sqlalchemy_test_models import Board, GlobalUpdateOutbox, KuzuNodeRef
-from okto_pulse.core.services.kg_health_service import get_kg_health
+from core.services.kg_health_service import get_kg_health
 from kg_registry_testing import (
     RealBoardCypherExecutorForTests,
     configure_test_kg_registry,
@@ -78,7 +78,7 @@ def _bootstrap_global():
     from coordination_fakes import FakeWriteLockPort
     from global_graph_testing import global_discovery_writer_scope
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,
@@ -248,7 +248,7 @@ async def _health_with_parity_probe_ready(db_factory, board_id):
     endpoint returns fail-safe projections. Kick the probes, drain the pool
     through the public lifecycle facade, then read the completed results so
     the asserts below judge the parity logic, not probe warm-up."""
-    from okto_pulse.core.services.application_kg import drain_kg_health_probes
+    from core.services.application_kg import drain_kg_health_probes
 
     async with db_factory() as db:
         await get_kg_health(board_id, db)
@@ -261,7 +261,7 @@ async def _health_until_mismatch_cleared(db_factory, board_id):
     """Re-read health after a reconcile: kick the probes again (the global
     write advanced the materialization generation, bypassing stale caches),
     drain, then read."""
-    from okto_pulse.core.services.application_kg import drain_kg_health_probes
+    from core.services.application_kg import drain_kg_health_probes
 
     async with db_factory() as db:
         await get_kg_health(board_id, db)
@@ -307,8 +307,8 @@ def test_collector_uses_board_type_for_mixed_duplicate_rows_and_skips_ghosts(
     monkeypatch,
 ):
     """Global digest type/cache corruption never selects the source label."""
-    from okto_pulse.core.kg import interfaces as interfaces_module
-    from okto_pulse.core.application.processors import (
+    from core.kg import interfaces as interfaces_module
+    from core.application.processors import (
         global_outbox as outbox_module,
     )
 
@@ -497,8 +497,8 @@ async def test_health_surfaces_mismatch_with_fields_then_clears(db_factory):
 
 @pytest.mark.asyncio
 async def test_mismatch_does_not_override_canonical_debt(db_factory):
-    from okto_pulse.core.kg.canonical_learning_partition import PARTITION_TARGET_STATUS
-    from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+    from core.kg.canonical_learning_partition import PARTITION_TARGET_STATUS
+    from core.services.canonical_debt_service import upsert_canonical_debt
 
     board_id = await _new_board(db_factory)
     await _make_stale_canonical_digest(db_factory, board_id)  # a real mismatch

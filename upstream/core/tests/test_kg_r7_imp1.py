@@ -25,12 +25,12 @@ import uuid
 import pytest
 import pytest_asyncio
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.connectivity_guard import (
     CANONICAL_LEARNING_MIXED_DEFERRED_REASON,
     CANONICAL_LEARNING_WORKING_ONLY_REASON,
 )
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     KGPrimitiveError,
     _apply_graph_node_create,
     add_edge_candidate,
@@ -39,11 +39,11 @@ from okto_pulse.core.kg.primitives import (
     commit_consolidation,
     propose_reconciliation,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     record_cognitive_working_only_hold,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     AddNodeCandidateRequest,
     BeginConsolidationRequest,
@@ -54,7 +54,7 @@ from okto_pulse.core.kg.schemas import (
     NodeCandidate,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.source_maturity import (
     GRAPH_LAYER_CANONICAL,
     GRAPH_LAYER_WORKING,
     MATURITY_CANONICAL_ELIGIBLE,
@@ -124,7 +124,7 @@ def _seed_node(
 
 def _seed_bug(board_id: str, *, graph_layer: str) -> str:
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
 
     bug_id = f"r7bug_{uuid.uuid4().hex[:12]}"
     maturity = (
@@ -160,7 +160,7 @@ def _seed_connected_learning(board_id: str, source_ref: str) -> None:
     for a provenance-only Learning is therefore an existing connected node that
     a later consolidation dedups onto."""
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
 
     learning_id = f"r7learn_{uuid.uuid4().hex[:12]}"
     entity_id = f"r7ent_{uuid.uuid4().hex[:12]}"
@@ -596,9 +596,9 @@ async def test_working_only_hold_persists_real_payload_to_store(
 def test_mcp_commit_dispatch_persists_hold(tmp_path):
     """The MCP commit tool's catch hook routes an R7 hold KGPrimitiveError into
     the cognitive pending ledger (never CanonicalDebt/DLQ)."""
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
     from kg_registry_testing import configure_test_kg_registry
-    from okto_pulse.community.adapters.rebuild_audit_storage import (
+    from pulse_lite.adapters.rebuild_audit_storage import (
         CommunityFileSystemRebuildAuditArtifactStore,
     )
 

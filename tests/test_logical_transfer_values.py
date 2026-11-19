@@ -9,12 +9,12 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.community.adapters.logical_transfer_values import (
+from pulse_lite.adapters.logical_transfer_values import (
     require_projected_columns,
     require_representable,
     scalar_to_logical,
 )
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LOGICAL_NULL,
     LogicalPropertyDef,
     LogicalSchemaError,
@@ -120,7 +120,7 @@ class TestDerivationRefusesAMissingPrimaryKey:
     """The PRIMARY KEY marker is derived, never guessed from column order."""
 
     def parse(self, ddl: str):
-        from okto_pulse.community.adapters.logical_transfer_schema import (
+        from pulse_lite.adapters.logical_transfer_schema import (
             _parse_node_table,
             _primary_key,
         )
@@ -138,7 +138,7 @@ class TestDerivationRefusesAMissingPrimaryKey:
         )
 
     def test_a_ddl_without_a_primary_key_is_refused(self) -> None:
-        from okto_pulse.community.adapters.logical_transfer_schema import (
+        from pulse_lite.adapters.logical_transfer_schema import (
             SchemaDerivationError,
         )
 
@@ -147,7 +147,7 @@ class TestDerivationRefusesAMissingPrimaryKey:
         assert "PRIMARY KEY" in str(caught.value)
 
     def test_two_primary_keys_are_refused(self) -> None:
-        from okto_pulse.community.adapters.logical_transfer_schema import (
+        from pulse_lite.adapters.logical_transfer_schema import (
             SchemaDerivationError,
         )
 
@@ -161,7 +161,7 @@ class TestVectorPropertyToSpaceIsDerivedNotGuessed:
     """VECTOR_INDEXES names WHICH column is the vector; the type does not."""
 
     def derive(self, monkeypatch, node_ddl=None, vector_indexes=None):
-        from okto_pulse.community.adapters import logical_transfer_schema as mod
+        from pulse_lite.adapters import logical_transfer_schema as mod
 
         if node_ddl is not None:
             monkeypatch.setattr(mod, "NODE_DDL", node_ddl)
@@ -170,7 +170,7 @@ class TestVectorPropertyToSpaceIsDerivedNotGuessed:
         return mod.global_logical_schema()
 
     def test_a_renamed_vector_column_is_refused(self, monkeypatch) -> None:
-        from okto_pulse.community.adapters.logical_transfer_schema import (
+        from pulse_lite.adapters.logical_transfer_schema import (
             SchemaDerivationError,
         )
 
@@ -189,7 +189,7 @@ class TestVectorPropertyToSpaceIsDerivedNotGuessed:
         assert "embedding" in str(caught.value)
 
     def test_a_second_vector_column_is_refused(self, monkeypatch) -> None:
-        from okto_pulse.community.adapters.logical_transfer_schema import (
+        from pulse_lite.adapters.logical_transfer_schema import (
             SchemaDerivationError,
         )
 
@@ -205,7 +205,7 @@ class TestVectorPropertyToSpaceIsDerivedNotGuessed:
             )
 
     def test_a_vector_column_with_no_entry_is_refused(self, monkeypatch) -> None:
-        from okto_pulse.community.adapters.logical_transfer_schema import (
+        from pulse_lite.adapters.logical_transfer_schema import (
             SchemaDerivationError,
         )
 
@@ -217,7 +217,7 @@ class TestVectorPropertyToSpaceIsDerivedNotGuessed:
         assert "no VECTOR_INDEXES entry" in str(caught.value)
 
     def test_an_entry_with_no_ddl_is_refused(self, monkeypatch) -> None:
-        from okto_pulse.community.adapters.logical_transfer_schema import (
+        from pulse_lite.adapters.logical_transfer_schema import (
             SchemaDerivationError,
         )
 

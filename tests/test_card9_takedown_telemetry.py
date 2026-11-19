@@ -14,24 +14,24 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_ledger import (
+from pulse_lite.adapters.sqlalchemy_delivery_ledger import (
     CommunitySqlAlchemyDeliveryLedger,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArtifactDeletionTombstone,
     Board,
     ConsolidationQueue,
     KGTakedownStateEvent,
 )
-from okto_pulse.community.adapters.sqlalchemy_takedown_telemetry import (
+from pulse_lite.adapters.sqlalchemy_takedown_telemetry import (
     CommunitySqlAlchemyTakedownTelemetry,
     stage_takedown_transition,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DeliveryAttemptEnvelope,
     DeliveryAttemptOutcome,
     DeliveryAttemptResult,
@@ -39,8 +39,8 @@ from okto_pulse.core.ports.delivery_ledger import (
     DeliveryTransferRequest,
     build_delivery_key,
 )
-from okto_pulse.core.ports.reconcile_intent import ReconcileIntentCreate
-from okto_pulse.core.ports.takedown_telemetry import (
+from core.ports.reconcile_intent import ReconcileIntentCreate
+from core.ports.takedown_telemetry import (
     TakedownSloEvaluationStatus,
     TakedownState,
     TakedownTelemetryQuery,

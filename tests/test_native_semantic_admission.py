@@ -5,17 +5,17 @@ from dataclasses import replace
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_models import (
     SemanticGuidelineAssessmentV2Row, SemanticGuidelineMetricResultV2Row,
     SemanticGuidelineFindingV2Row, DomainEventRow,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
-from okto_pulse.core.domain.guideline_semantic_assessment import SemanticAssessmentInadmissibleError
-from okto_pulse.core.domain.guideline_policy import GuidelineMetricDirection
-from okto_pulse.core.ports.guideline_policy import GuidelinePolicyDigestConflict, GuidelinePolicySubjectConflict
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
+from core.domain.guideline_semantic_assessment import SemanticAssessmentInadmissibleError
+from core.domain.guideline_policy import GuidelineMetricDirection
+from core.ports.guideline_policy import GuidelinePolicyDigestConflict, GuidelinePolicySubjectConflict
 from test_skb31_semantic_pinpoint_v2_persistence import _engine, _request, _pinpoint
 from test_skb3_semantic_guideline_persistence import _seed_semantic_authority
 
@@ -95,7 +95,7 @@ async def test_native_assessment_rejects_non_exact_metrics_and_stale_fences(tmp_
     (70, 76, ["pass", "fail"]), (71, 74, ["pass", "pass"]),
 ])
 async def test_native_thresholds_are_conjunctive_and_preserve_complete_evidence(tmp_path, first_score, second_score, outcomes):
-    from okto_pulse.core.domain.guideline_semantic_projection import project_semantic_assessment, SemanticGuidelineProjection
+    from core.domain.guideline_semantic_projection import project_semantic_assessment, SemanticGuidelineProjection
 
     engine = _engine(tmp_path / "native-thresholds.db")
     factory = build_community_session_factory(engine)

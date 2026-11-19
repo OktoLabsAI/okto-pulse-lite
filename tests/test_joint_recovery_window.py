@@ -8,8 +8,8 @@ import sys
 
 import pytest
 
-from okto_pulse.community import serve_lock
-from okto_pulse.community.adapters import joint_recovery_snapshot as joint
+from pulse_lite import serve_lock
+from pulse_lite.adapters import joint_recovery_snapshot as joint
 from test_graph_binding_publication_window import child as publication_attempt
 import test_joint_recovery_snapshot as recovery
 from logical_transfer_matrix_support import export_generation
@@ -21,7 +21,7 @@ stored_sources = recovery.stored_sources
 def _start(root):
     script = """
 import sys
-from okto_pulse.community import serve_lock
+from pulse_lite import serve_lock
 serve_lock._ACQUIRE_MUTEX_TIMEOUT_SECONDS = 0.05
 try:
     with serve_lock.ServeInstanceLock(sys.argv[1]).acquire():

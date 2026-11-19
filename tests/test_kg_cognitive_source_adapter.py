@@ -13,17 +13,17 @@ from sqlalchemy import event, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory, install_community_sqlite_pragmas
-from okto_pulse.community.adapters.sqlalchemy_kg_cognitive_source import (
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory, install_community_sqlite_pragmas
+from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import (
     CommunitySqlAlchemyCognitiveSourceStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     KGCognitiveSource,
     KGCognitiveSourceRevision,
 )
-from okto_pulse.core.ports.kg_cognitive_source import (
+from core.ports.kg_cognitive_source import (
     CognitiveSourceConflict,
     CognitiveSourceError,
     CognitiveSourceRecord,
@@ -779,7 +779,7 @@ async def test_enumerate_returns_full_revision_history_and_validates_fingerprint
         await session.rollback()
     assert await adapter.enumerate(BOARD) == tuple(history)
     # Exercise the reader's independent integrity check without weakening DDL.
-    from okto_pulse.community.adapters import sqlalchemy_kg_cognitive_source as module
+    from pulse_lite.adapters import sqlalchemy_kg_cognitive_source as module
     original = module._load_revision_rows
     async def corrupt(*args, **kwargs):
         rows = await original(*args, **kwargs)
@@ -793,7 +793,7 @@ async def test_enumerate_returns_full_revision_history_and_validates_fingerprint
 
 @pytest.mark.parametrize("stored_fingerprint", ["", None, "0" * 64])
 def test_revision_decoder_refuses_missing_or_wrong_storage_fingerprint(stored_fingerprint):
-    from okto_pulse.community.adapters.sqlalchemy_kg_cognitive_source import _revision_record
+    from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import _revision_record
 
     base = _new_pending_base("invalid-digest")
     row = KGCognitiveSourceRevision(
@@ -808,8 +808,8 @@ def test_revision_decoder_refuses_missing_or_wrong_storage_fingerprint(stored_fi
 async def test_enumeration_hashes_each_revision_once_without_trusting_storage(
     store, monkeypatch,
 ):
-    from okto_pulse.community.adapters import sqlalchemy_kg_cognitive_source as adapter_module
-    from okto_pulse.core.ports import kg_cognitive_source as policy
+    from pulse_lite.adapters import sqlalchemy_kg_cognitive_source as adapter_module
+    from core.ports import kg_cognitive_source as policy
 
     adapter, factory = store
     await adapter.append(_record("hash-once", title="zero"))
@@ -850,8 +850,8 @@ async def test_enumeration_hashes_each_revision_once_without_trusting_storage(
 
 
 async def test_latest_verified_matches_full_digest_and_scopes_generations(store):
-    from okto_pulse.core.kg.rebuild_sources import cognitive_durable_digest_from_rows
-    from okto_pulse.core.ports.kg_cognitive_source import LatestVerifiedCognitiveSourceReader
+    from core.kg.rebuild_sources import cognitive_durable_digest_from_rows
+    from core.ports.kg_cognitive_source import LatestVerifiedCognitiveSourceReader
 
     adapter, _ = store
     assert isinstance(adapter, LatestVerifiedCognitiveSourceReader)
@@ -876,7 +876,7 @@ async def test_latest_verified_matches_full_digest_and_scopes_generations(store)
 
 async def test_latest_verified_audits_history_once_and_constructs_only_heads(store, monkeypatch):
     from collections import Counter
-    from okto_pulse.core.ports import kg_cognitive_source as policy
+    from core.ports import kg_cognitive_source as policy
 
     adapter, _ = store
     for revision, title in enumerate(("zero", "one", "two")):
@@ -899,7 +899,7 @@ async def test_latest_verified_audits_history_once_and_constructs_only_heads(sto
 
 @pytest.mark.parametrize("method", ["enumerate", "enumerate_latest_verified"])
 async def test_missing_revision_storage_never_returns_partial_history(store, method):
-    from okto_pulse.community.adapters.current_relational_schema import StorageFormatError
+    from pulse_lite.adapters.current_relational_schema import StorageFormatError
     adapter, factory = store
     await adapter.append(_record("native-base"))
     async with factory() as session:
@@ -914,7 +914,7 @@ async def test_missing_revision_storage_never_returns_partial_history(store, met
 
 @pytest.mark.parametrize("fingerprint", ["", None, "0" * 64])
 async def test_latest_verified_refuses_invalid_historical_digest(store, monkeypatch, fingerprint):
-    from okto_pulse.community.adapters import sqlalchemy_kg_cognitive_source as module
+    from pulse_lite.adapters import sqlalchemy_kg_cognitive_source as module
 
     adapter, _ = store
     for revision in range(3):
@@ -932,7 +932,7 @@ async def test_latest_verified_refuses_invalid_historical_digest(store, monkeypa
 
 
 async def test_latest_verified_refuses_divergent_duplicate_revision(store, monkeypatch):
-    from okto_pulse.community.adapters import sqlalchemy_kg_cognitive_source as module
+    from pulse_lite.adapters import sqlalchemy_kg_cognitive_source as module
 
     adapter, _ = store
     for revision in range(3):
@@ -1301,7 +1301,7 @@ async def test_rematerialized_node_is_idempotent_once_core_restores_the_birth(st
     fingerprint and resolves a no-growth retry.
     """
 
-    from okto_pulse.core.ports.kg_cognitive_source import restore_sealed_birth_fields
+    from core.ports.kg_cognitive_source import restore_sealed_birth_fields
 
     adapter, factory = store
     original = _record("decision_rematerialized", title="Assertion v1")

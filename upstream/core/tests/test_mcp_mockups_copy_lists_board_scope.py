@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import hashlib
 import json
@@ -14,12 +14,12 @@ import pytest
 from sqlalchemy import func, select
 
 from mcp_runtime_testing import register_mcp_test_runtime
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.mcp_mockups_copy_lists import (
+from core.application.use_cases.mcp_mockups_copy_lists import (
     McpAddScreenMockupUseCase,
     McpAnnotateMockupUseCase,
     McpCopyMockupsToCardCommand,
@@ -39,7 +39,7 @@ from okto_pulse.core.application.use_cases.mcp_mockups_copy_lists import (
     McpScreenMockupCommand,
     McpUpdateScreenMockupUseCase,
 )
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,

@@ -3,8 +3,8 @@ from __future__ import annotations
 import asyncio
 import logging
 
-from okto_pulse.community.main import _metrics_publish_cycle
-from okto_pulse.core.infra.config import CoreSettings
+from pulse_lite.main import _metrics_publish_cycle
+from core.infra.config import CoreSettings
 
 
 def test_scheduler_cycle_publishes_delta_and_product_snapshot() -> None:
@@ -40,7 +40,7 @@ def test_scheduler_cycle_runs_snapshot_when_delta_raises(caplog) -> None:
             calls.append("product_snapshot")
             return {"sent": True, "batch_seq": 9}
 
-    caplog.set_level(logging.WARNING, logger="okto_pulse.community.metrics")
+    caplog.set_level(logging.WARNING, logger="pulse_lite.metrics")
     delta, snapshot = asyncio.run(
         _metrics_publish_cycle(CoreSettings(), sender=Sender())
     )
@@ -67,7 +67,7 @@ def test_scheduler_cycle_preserves_delta_when_snapshot_raises(caplog) -> None:
             calls.append("product_snapshot")
             raise ValueError("sensitive-payload")
 
-    caplog.set_level(logging.WARNING, logger="okto_pulse.community.metrics")
+    caplog.set_level(logging.WARNING, logger="pulse_lite.metrics")
     delta, snapshot = asyncio.run(
         _metrics_publish_cycle(CoreSettings(), sender=Sender())
     )

@@ -8,11 +8,11 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.application.learning_supersedence import stage_learning_scope_replacement
-from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
-from okto_pulse.core.domain.learning_materialization import CapturedLearningProjection
-from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
-from okto_pulse.core.ports.learning_capture import LearningCaptureIntent
+from core.application.learning_supersedence import stage_learning_scope_replacement
+from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+from core.domain.learning_materialization import CapturedLearningProjection
+from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+from core.ports.learning_capture import LearningCaptureIntent
 from test_learning_capture_writer import BOARD, actor, uow
 from test_learning_reuse_materialization import add_second_bug, stage_reuse, associations, graph_rows
 from test_learning_materialization_worker import (
@@ -66,7 +66,7 @@ async def test_worker_does_not_recreate_replaced_scope_but_restores_uncovered_or
     replaced, = [item for item in items if item.reason == 'learning_materialization_scope_replaced']
     assert replaced.status == 'consolidated' and replaced.outcome_type == 'no_action_required'
     assert replaced.evidence_refs == () and replaced.reason_code is None and replaced.actor is None
-    from okto_pulse.core.kg.cognitive_readiness import compose_readiness
+    from core.kg.cognitive_readiness import compose_readiness
     def readiness(**changes):
         return compose_readiness(**(dict(artifact_id=replaced.artifact_id, technical_dlq=False,
             canonical_debt_open=False, cognitive_items=[replaced]) | changes))

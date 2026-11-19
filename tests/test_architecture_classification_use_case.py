@@ -12,10 +12,10 @@ import pytest_asyncio
 from sqlalchemy import event, func, select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArchitectureCandidateDecisionRow,
     ArchitectureClassificationReceiptRow,
     ArchitectureDesign,
@@ -24,33 +24,33 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     Spec,
     SpecHistory,
 )
-from okto_pulse.community.adapters.sqlalchemy_structured_spec import (
+from pulse_lite.adapters.sqlalchemy_structured_spec import (
     CommunitySqlAlchemyStructuredSpecStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.application.use_cases.architecture_classification import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.application.use_cases.architecture_classification import (
     ClassifyArchitectureCandidatesCommand,
     ClassifyArchitectureCandidatesUseCase,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
     PermissionDeniedError,
 )
-from okto_pulse.core.domain.architecture_classification import (
+from core.domain.architecture_classification import (
     ArchitectureClassificationBatch,
     ArchitectureClassificationError,
 )
-from okto_pulse.core.domain.human_validation_cycle import SubjectEditRequiresDraftError
-from okto_pulse.core.domain.permissions import ALL_FLAGS
-from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-from okto_pulse.core.events.registry import register_handler
-from okto_pulse.core.ports.domain_event_delivery import register_domain_event_publisher
-from okto_pulse.core.ports.permission_policy import PermissionSet, set_permission_flag
-from okto_pulse.core.ports.structured_spec import register_structured_spec_store
+from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
+from core.domain.permissions import ALL_FLAGS
+from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+from core.events.registry import register_handler
+from core.ports.domain_event_delivery import register_domain_event_publisher
+from core.ports.permission_policy import PermissionSet, set_permission_flag
+from core.ports.structured_spec import register_structured_spec_store
 
 import test_architecture_candidates_integration as candidate_fixtures
 from test_architecture_candidates_integration import design, read
@@ -500,10 +500,10 @@ async def test_stale_classification_after_other_writer_ir_edit_preserves_committ
     classified_context, tmp_path,
 ):
     from types import SimpleNamespace
-    from okto_pulse.core.domain.realm import RealmScope
-    from okto_pulse.community.adapters.relational_effects import register_community_relational_effects
-    from okto_pulse.core.domain.permissions import get_builtin_presets, resolve_permissions
-    from okto_pulse.core.services.spec_structured_entities import StructuredSpecEntityCommand, StructuredSpecEntityService
+    from core.domain.realm import RealmScope
+    from pulse_lite.adapters.relational_effects import register_community_relational_effects
+    from core.domain.permissions import get_builtin_presets, resolve_permissions
+    from core.services.spec_structured_entities import StructuredSpecEntityCommand, StructuredSpecEntityService
 
     db = classified_context
     register_community_relational_effects(settings=SimpleNamespace(

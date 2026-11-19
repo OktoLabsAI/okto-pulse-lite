@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime, UTC
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
+from core.domain.guideline_policy import PolicyEntityType
+from core.domain.quality_canonicalization import canonical_sha256
 from native_subject_testing import record_native_subject_authority
 
 import pytest
@@ -20,16 +20,16 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import CardMove, SpecUpdate
-from okto_pulse.core.ports.test_evidence import (
+from core.models.schemas import CardMove, SpecUpdate
+from core.ports.test_evidence import (
     TestEvidenceWriteVerification as EvidenceWriteVerification,
     register_test_evidence_write_verifier,
     reset_test_evidence_write_verifier_for_tests,
 )
-from okto_pulse.core.services.gate_contracts import GateContractError
-from okto_pulse.core.services.main import CardService, SpecService
-from okto_pulse.core.services.resource_gate import ResourceGateService
-from okto_pulse.core.services.test_scenario_lifecycle import (
+from core.services.gate_contracts import GateContractError
+from core.services.main import CardService, SpecService
+from core.services.resource_gate import ResourceGateService
+from core.services.test_scenario_lifecycle import (
     compute_execution_attestation_sha256,
     compute_test_scenario_semantic_sha256,
 )
@@ -97,7 +97,7 @@ def _evidence(
         "provenance": {
             "producer": "okto-pulse-community",
             "producer_version": "0.3.0",
-            "adapter": "okto_pulse.community.adapters.test_evidence",
+            "adapter": "pulse_lite.adapters.test_evidence",
             "environment": "pytest",
         },
     }

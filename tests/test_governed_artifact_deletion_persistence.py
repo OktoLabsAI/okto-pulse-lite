@@ -6,11 +6,11 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES,
     GLOBAL_DISCOVERY_SOURCE_TRIGGER_MANIFEST_VERSION,
     ArtifactDeletionTombstone,
@@ -19,8 +19,8 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     ConsolidationDeadLetter,
     ConsolidationQueue,
 )
-from okto_pulse.core.ports.reconcile_intent import ReconcileIntentCreate
-from okto_pulse.core.ports.tombstone import DeletionTombstoneAdvance
+from core.ports.reconcile_intent import ReconcileIntentCreate
+from core.ports.tombstone import DeletionTombstoneAdvance
 
 
 async def _database(tmp_path):

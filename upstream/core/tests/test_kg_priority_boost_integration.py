@@ -23,7 +23,7 @@ from kg_schema_testing import (
     open_materialized_board_connection,
     open_board_connection,
 )
-from okto_pulse.core.kg.scoring import (
+from core.kg.scoring import (
     _compute_relevance,
     _fetch_node_inputs,
     _recompute_relevance,

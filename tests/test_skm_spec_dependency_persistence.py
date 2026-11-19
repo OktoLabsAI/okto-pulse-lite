@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy import event, func, select, text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
@@ -16,14 +16,14 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
     statement_budget,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog,
     ArtifactDeletionTombstone,
     Base,
@@ -35,24 +35,24 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     SpecDependencyOperation,
     SpecHistory,
 )
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import (
+from pulse_lite.adapters.sqlalchemy_kg_governance import (
     CommunitySqlAlchemyKGGovernanceStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_spec_dependency import (
+from pulse_lite.adapters.sqlalchemy_spec_dependency import (
     CommunitySqlAlchemySpecDependency,
 )
-from okto_pulse.community.adapters.sqlalchemy_traceability_read_model import (
+from pulse_lite.adapters.sqlalchemy_traceability_read_model import (
     build_traceability_report,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWork,
 )
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.spec_dependency import (
+from core.domain.enums import SpecStatus
+from core.domain.realm import RealmScope
+from core.domain.spec_dependency import (
     SpecDependencyDirection,
     SpecDependencyLifecycleFilter,
     SpecDependencyLineageFilter,
@@ -60,13 +60,13 @@ from okto_pulse.core.domain.spec_dependency import (
     SpecDependencyOperationError,
     SpecDependencySatisfactionFilter,
 )
-from okto_pulse.core.ports.application_persistence import (
+from core.ports.application_persistence import (
     register_application_persistence_port,
 )
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.ports.domain_event_delivery import (
     register_domain_event_publisher,
 )
-from okto_pulse.core.services.spec_dependency import SpecDependencyService
+from core.services.spec_dependency import SpecDependencyService
 
 
 BOARD_ID = "board-skm"
@@ -103,10 +103,10 @@ async def _database(path: Path):
         sync_session_class=CommunitySemanticSession,
         expire_on_commit=False,
     )
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-    from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
-    from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-    from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+    from core.ports.knowledge_propagation import register_knowledge_propagation_port
+    from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+    from core.ports.relational_services import register_resource_gate_adapter_factory
 
     register_knowledge_propagation_port(CommunitySqlAlchemyKnowledgePropagationStore(factory))
     register_resource_gate_adapter_factory(CommunitySqlAlchemyResourceGateAdapter)

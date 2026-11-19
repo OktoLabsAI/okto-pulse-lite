@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import logging
 
-from okto_pulse.core.observability.materialization_health import (
+from core.observability.materialization_health import (
     materialization_observability_snapshot,
     record_first_write_acknowledged,
     record_materialization_classification,

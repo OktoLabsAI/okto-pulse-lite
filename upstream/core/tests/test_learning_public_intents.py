@@ -3,9 +3,9 @@ from copy import deepcopy
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.learning_submission import LearningSubmission, learning_submission_request_digest
-from okto_pulse.core.models.learning_capture import LearningCaptureCreateRequest
-from okto_pulse.core.models.schemas import CardMove
+from core.domain.learning_submission import LearningSubmission, learning_submission_request_digest
+from core.models.learning_capture import LearningCaptureCreateRequest
+from core.models.schemas import CardMove
 
 
 def body():
@@ -52,7 +52,7 @@ def test_public_schema_rejects_implicit_scope_or_client_authority(damage):
 
 
 def test_absent_intent_preserves_create_and_the_existing_compound_digest():
-    from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+    from core.domain.quality_canonicalization import canonical_sha256
     request = LearningCaptureCreateRequest(**body())
     assert request.command('bug').intent.kind == 'create'
     move = CardMove(status='validation', learning_submission={key: item for key, item in body().items() if key != 'board_id'})

@@ -18,12 +18,12 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.mcp.server as core_srv
-from okto_pulse.community.adapters.resources import (
+import core.mcp.server as core_srv
+from pulse_lite.adapters.resources import (
     build_community_resource_catalog,
     register_and_freeze_community_resource_catalog,
 )
-from okto_pulse.core.ports.mcp_resources import McpResourceCatalog
+from core.ports.mcp_resources import McpResourceCatalog
 
 
 @pytest.fixture(autouse=True)
@@ -61,8 +61,8 @@ def test_ts_4a74634e_community_catalog_built_via_core_contracts():
             names = (
                 [a.name for a in node.names] if isinstance(node, ast.Import) else []
             )
-            if (mod and mod.startswith("okto_pulse.community")) or any(
-                n.startswith("okto_pulse.community") for n in names
+            if (mod and mod.startswith("pulse_lite")) or any(
+                n.startswith("pulse_lite") for n in names
             ):
                 offenders.append(py.name)
     assert offenders == [], offenders
@@ -132,7 +132,7 @@ def test_ts_2a2d4e73_golden_replay_combined_lifespan_freeze(active_runtime_regis
     assert all(len(s.read()) > 0 for s in cat.specs())
 
     # Frozen after composition: a late injection raises (fail-closed).
-    from okto_pulse.core.ports.mcp_resources import (
+    from core.ports.mcp_resources import (
         McpResourceSpec,
         StaticMcpResourceCatalog,
     )

@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from okto_pulse.core.application.boundary import (
+from core.application.boundary import (
     DEFAULT_FOCUSED_SUITES,
     CommunityRebuildReinstallSmokeAdapter,
     CommunitySmokeInput,

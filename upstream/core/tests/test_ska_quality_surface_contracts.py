@@ -6,18 +6,18 @@ from datetime import datetime, timezone
 import pytest
 from pydantic import TypeAdapter, ValidationError
 
-from okto_pulse.core.domain.enums import IdeationStatus
-from okto_pulse.core.domain.quality_assessment import QualityPageCursor
-from okto_pulse.core.models.quality_assessment import (
+from core.domain.enums import IdeationStatus
+from core.domain.quality_assessment import QualityPageCursor
+from core.models.quality_assessment import (
     QualityFindingInput,
     decode_quality_cursor,
     encode_quality_cursor,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     IdeationPageItem,
     QualityAssessmentSummary,
 )
-from okto_pulse.core.services.ska_observability import (
+from core.services.ska_observability import (
     METRIC_PROJECTION_QUERIES_TOTAL,
     METRIC_VALIDATION_EXTERNAL_COGNITION_UOW_DURATION_SECONDS,
     SkaMetricEvent,

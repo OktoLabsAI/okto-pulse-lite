@@ -4,11 +4,11 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from okto_pulse.community.adapters.sqlalchemy_discovery_execution import (
+from pulse_lite.adapters.sqlalchemy_discovery_execution import (
     CommunitySqlAlchemyDiscoveryExecutionReader,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Card
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_models import Base, Card
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
 

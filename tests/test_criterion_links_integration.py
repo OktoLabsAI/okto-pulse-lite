@@ -5,9 +5,9 @@ from copy import deepcopy
 import httpx
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 
 import test_verification_start_transition as verification
 

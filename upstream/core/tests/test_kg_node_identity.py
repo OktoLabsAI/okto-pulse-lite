@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from okto_pulse.core.kg.node_identity import derive_natural_key, mint_node_id
+from core.kg.node_identity import derive_natural_key, mint_node_id
 
 BOARD = "2cd4d5ac-054c-4fa7-bc77-bdab3213322e"
 
@@ -92,7 +92,7 @@ class TestEndToEndRecipe:
         assert via_ref != via_content
 
     def test_purity_no_io_imports(self):
-        import okto_pulse.core.kg.node_identity as mod
+        import core.kg.node_identity as mod
 
         # stdlib-only, no I/O modules (TR1) — auditable by module surface.
         forbidden = {"os", "io", "sqlalchemy", "requests", "pathlib"}

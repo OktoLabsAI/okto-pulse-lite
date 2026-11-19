@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 
-from okto_pulse.core.ports.permission_policy import (
+from core.ports.permission_policy import (
     PermissionPresetLineageNode,
     SKA_PERMISSION_INTRODUCTION_V1,
     builtin_permission_presets,

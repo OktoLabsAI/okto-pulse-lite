@@ -4,16 +4,16 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import kg_exploration as exploration
-from okto_pulse.community.api.router import api_router
+from pulse_lite.api import kg_exploration as exploration
+from pulse_lite.api.router import api_router
 
 
 def test_retired_writers_have_no_internal_port_or_adapter_fallback():
-    from okto_pulse.core.kg.interfaces.ranked_graph_search import RankedGraphSearch
-    from okto_pulse.core.kg.interfaces.graph_observations import GraphHistory
-    from okto_pulse.community.adapters.grafx_ranked_search import CommunityGrafxRankedSearch
-    from okto_pulse.community.adapters.grafx_observations import CommunityGrafxHistory
-    from okto_pulse.community.adapters.routed_graph_exploration import (
+    from core.kg.interfaces.ranked_graph_search import RankedGraphSearch
+    from core.kg.interfaces.graph_observations import GraphHistory
+    from pulse_lite.adapters.grafx_ranked_search import CommunityGrafxRankedSearch
+    from pulse_lite.adapters.grafx_observations import CommunityGrafxHistory
+    from pulse_lite.adapters.routed_graph_exploration import (
         CommunityRoutedRankedSearch, CommunityRoutedObservations,
     )
 

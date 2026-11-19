@@ -11,14 +11,14 @@ from types import SimpleNamespace
 from spec_validation_fixtures import native_validation
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters import sqlalchemy_quality_assessment
-from okto_pulse.community.adapters import sqlalchemy_validation_cycle
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters import sqlalchemy_quality_assessment
+from pulse_lite.adapters import sqlalchemy_validation_cycle
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
     Guideline,
@@ -39,43 +39,43 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     SemanticGuidelineWaiverRow,
     Spec,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlite_validation_revisions import install_validation_revision_triggers
-from okto_pulse.community.adapters.sqlalchemy_quality_assessment import (
+from pulse_lite.adapters.sqlite_validation_revisions import install_validation_revision_triggers
+from pulse_lite.adapters.sqlalchemy_quality_assessment import (
     CommunitySqlAlchemyQualityAssessmentPreflightReader,
 )
-from okto_pulse.community.adapters.sqlalchemy_quality_assessment_lifecycle import (
+from pulse_lite.adapters.sqlalchemy_quality_assessment_lifecycle import (
     CommunitySqlAlchemyQualityAssessmentLifecycle,
 )
-from okto_pulse.community.adapters.sqlalchemy_validation_cycle import (
+from pulse_lite.adapters.sqlalchemy_validation_cycle import (
     CommunitySqlAlchemyValidationCycleReader,
     _spec_remaining_actions,
 )
-from okto_pulse.core.domain.enums import IdeationStatus, RefinementStatus, SpecStatus
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.enums import IdeationStatus, RefinementStatus, SpecStatus
+from core.domain.quality_assessment import (
     AssessmentSubjectRef,
     AssessmentSubjectType,
 )
-from okto_pulse.core.domain.quality_assessment_lifecycle import (
+from core.domain.quality_assessment_lifecycle import (
     AssessmentLifecycleAction,
     AssessmentLifecycleSubjectSnapshot,
     AssessmentLifecycleTransition,
 )
-from okto_pulse.core.services.quality_assessment_lifecycle import (
+from core.services.quality_assessment_lifecycle import (
     QualityAssessmentLifecycleService,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.validation_cycle import (
+from core.domain.realm import RealmScope
+from core.domain.validation_cycle import (
     ValidationCycleResultType,
     ValidationCycleSubjectRef,
 )
-from okto_pulse.core.models.validation_cycle import (
+from core.models.validation_cycle import (
     project_validation_cycle,
     project_validation_technical_audit,
 )
-from okto_pulse.core.ports.validation_cycle import (
+from core.ports.validation_cycle import (
     ValidationCycleReadAccessDenied,
     ValidationCycleResultNotFound,
     ValidationCycleSubjectNotFound,
@@ -446,14 +446,14 @@ async def test_cycle_exposes_current_manifest_and_hides_it_without_validation_re
 
 @pytest.mark.parametrize("only_decomposition", [False, True])
 async def test_planning_read_keeps_providers_and_does_not_write(cycle_rig, monkeypatch, only_decomposition):
-    from okto_pulse.core.composition import isolated_runtime_provider_scope
-    from okto_pulse.core.runtime_context import current_runtime_values
-    from okto_pulse.core.ports.application_persistence import register_application_persistence_port
-    from okto_pulse.core.ports.relational_application import register_relational_application_adapter
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-    from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
-    from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+    from core.composition import isolated_runtime_provider_scope
+    from core.runtime_context import current_runtime_values
+    from core.ports.application_persistence import register_application_persistence_port
+    from core.ports.relational_application import register_relational_application_adapter
+    from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from core.ports.relational_services import register_resource_gate_adapter_factory
+    from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
 
     statements = []
     commits = []
@@ -498,7 +498,7 @@ async def test_planning_read_keeps_providers_and_does_not_write(cycle_rig, monke
     assert result.validation_summary.verdict in {'not_validated', 'unavailable'}
     assert project_validation_cycle(result)['validation_summary'] == result.validation_summary.to_dict()
     assert 'validation_summary' not in project_validation_cycle(before)
-    from okto_pulse.community.api.validation_cycles import SpecValidationCycleResponse
+    from pulse_lite.api.validation_cycles import SpecValidationCycleResponse
     assert SpecValidationCycleResponse.model_validate(project_validation_cycle(result)).validation_summary.edition == result.edition
     assert components["spec_validation"].native_result == (None if only_decomposition else "missing")
     if only_decomposition:
@@ -525,8 +525,8 @@ async def test_planning_read_keeps_providers_and_does_not_write(cycle_rig, monke
 
 async def test_workspace_metadata_is_bounded_and_tracks_card_changes_without_spec_version(cycle_rig):
     from sqlalchemy import text
-    from okto_pulse.core.domain.workspace_revisions import WorkspaceRevisionsQuery
-    from okto_pulse.community.adapters.sqlalchemy_models import Card
+    from core.domain.workspace_revisions import WorkspaceRevisionsQuery
+    from pulse_lite.adapters.sqlalchemy_models import Card
 
     async with cycle_rig.factory() as session:
         session.add(Card(id="workspace-card", board_id=BOARD_ID, spec_id="spec-cycle-00",
@@ -560,8 +560,8 @@ async def test_workspace_metadata_is_bounded_and_tracks_card_changes_without_spe
 @pytest.mark.parametrize("kind", ["spec", "card"])
 async def test_workspace_collection_detects_unknown_insert_edit_delete_and_rollback(cycle_rig, kind):
     from sqlalchemy import text
-    from okto_pulse.core.domain.workspace_revisions import WorkspaceRevisionsQuery
-    from okto_pulse.community.adapters.sqlalchemy_models import Card
+    from core.domain.workspace_revisions import WorkspaceRevisionsQuery
+    from pulse_lite.adapters.sqlalchemy_models import Card
 
     reader = CommunitySqlAlchemyValidationCycleReader(cycle_rig.factory)
     query = WorkspaceRevisionsQuery(board_id=BOARD_ID, subjects=[
@@ -603,8 +603,8 @@ async def test_workspace_collection_detects_unknown_insert_edit_delete_and_rollb
 @pytest.mark.parametrize("kind", ["spec", "card"])
 async def test_workspace_collection_requires_entity_read_and_existing_metadata(cycle_rig, monkeypatch, kind):
     from sqlalchemy import text
-    from okto_pulse.core.domain.workspace_revisions import WorkspaceRevisionsQuery
-    from okto_pulse.core.ports.validation_cycle import WorkspaceRevisionsUnavailable
+    from core.domain.workspace_revisions import WorkspaceRevisionsQuery
+    from core.ports.validation_cycle import WorkspaceRevisionsUnavailable
 
     reader = CommunitySqlAlchemyValidationCycleReader(cycle_rig.factory)
     query = WorkspaceRevisionsQuery(board_id=BOARD_ID, subjects=[
@@ -625,7 +625,7 @@ async def test_workspace_collection_requires_entity_read_and_existing_metadata(c
 
 
 async def test_workspace_metadata_reauthorizes_and_hides_foreign_subjects(cycle_rig, monkeypatch):
-    from okto_pulse.core.domain.workspace_revisions import WorkspaceRevisionsQuery
+    from core.domain.workspace_revisions import WorkspaceRevisionsQuery
 
     reader = CommunitySqlAlchemyValidationCycleReader(cycle_rig.factory)
     query = WorkspaceRevisionsQuery(board_id=BOARD_ID, subjects=[
@@ -648,7 +648,7 @@ async def test_workspace_metadata_reauthorizes_and_hides_foreign_subjects(cycle_
 
 async def test_workspace_authority_and_subject_tokens_share_a_snapshot(cycle_rig, monkeypatch):
     from sqlalchemy import text
-    from okto_pulse.core.domain.workspace_revisions import WorkspaceRevisionsQuery
+    from core.domain.workspace_revisions import WorkspaceRevisionsQuery
 
     async with cycle_rig.engine.connect() as connection:
         await connection.exec_driver_sql("PRAGMA journal_mode=WAL")
@@ -686,8 +686,8 @@ async def test_workspace_authority_and_subject_tokens_share_a_snapshot(cycle_rig
 
 async def test_workspace_missing_revision_fails_closed(cycle_rig):
     from sqlalchemy import text
-    from okto_pulse.core.domain.workspace_revisions import WorkspaceRevisionsQuery
-    from okto_pulse.core.ports.validation_cycle import WorkspaceRevisionsUnavailable
+    from core.domain.workspace_revisions import WorkspaceRevisionsQuery
+    from core.ports.validation_cycle import WorkspaceRevisionsUnavailable
 
     async with cycle_rig.engine.begin() as connection:
         # Deliberate damaged-store fixture; normal runtime guards forbid this.
@@ -726,7 +726,7 @@ async def test_single_and_batch_cycle_enforce_requested_board_and_realm(cycle_ri
 
 
 async def test_cycle_manifest_shares_snapshot_with_results_during_concurrent_card_write(cycle_rig, monkeypatch):
-    from okto_pulse.community.adapters.sqlalchemy_models import Card
+    from pulse_lite.adapters.sqlalchemy_models import Card
 
     async with cycle_rig.engine.connect() as connection:
         await connection.exec_driver_sql("PRAGMA journal_mode=WAL")

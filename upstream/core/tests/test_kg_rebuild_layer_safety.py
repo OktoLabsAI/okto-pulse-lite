@@ -15,9 +15,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import okto_pulse.core.kg.rebuild_service as rebuild_service
-from okto_pulse.core.kg.board_rebuild_adapter import _expected_layers_from_sources
-from okto_pulse.core.kg.rebuild_service import (
+import core.kg.rebuild_service as rebuild_service
+from core.kg.board_rebuild_adapter import _expected_layers_from_sources
+from core.kg.rebuild_service import (
     RebuildBlockReason,
     RebuildOutcome,
     RebuildStepResult,

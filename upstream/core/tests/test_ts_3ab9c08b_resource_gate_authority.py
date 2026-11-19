@@ -3,15 +3,15 @@
 from __future__ import annotations
 
 import uuid
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import pytest
 
-from okto_pulse.core.services.resource_gate import (
+from core.services.resource_gate import (
     ResourceGateService,
     ResourceGateViolation,
 )
-from okto_pulse.core.services.resource_gate_authority import (
+from core.services.resource_gate_authority import (
     resource_gate_authority_policy,
 )
 from sqlalchemy_test_models import (

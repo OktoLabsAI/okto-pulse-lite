@@ -7,7 +7,7 @@ final S5 ledger.
 
 from __future__ import annotations
 
-from okto_pulse.core.application.boundary.af35_s3_rest_residual_manifest import (
+from core.application.boundary.af35_s3_rest_residual_manifest import (
     AF35S3RestManifestEntry,
     AF35_S3_REST_MANIFEST_SCHEMA_VERSION,
     AF35_S3_REST_RESIDUAL_TAXONOMY,
@@ -127,7 +127,7 @@ def test_migrated_clean_target_blocks_reintroduced_rest_coupling(tmp_path) -> No
     api.mkdir()
     (api / "clean.py").write_text(
         "from fastapi import Depends\n"
-        "from okto_pulse.core.infra.database import get_db\n"
+        "from core.infra.database import get_db\n"
         "def route(db=Depends(get_db)):\n"
         "    return {'ok': True}\n",
         encoding="utf-8",
@@ -159,7 +159,7 @@ def test_unmanifested_rest_residue_fails_closed(tmp_path) -> None:
     api.mkdir()
     (api / "unknown.py").write_text(
         "from fastapi import Depends\n"
-        "from okto_pulse.core.infra.database import get_db\n"
+        "from core.infra.database import get_db\n"
         "def route(db=Depends(get_db)):\n"
         "    return {'ok': True}\n",
         encoding="utf-8",
@@ -181,7 +181,7 @@ def test_count_gate_catches_extra_occurrence_beyond_manifest(tmp_path) -> None:
     api.mkdir()
     (api / "deferred.py").write_text(
         "from fastapi import Depends\n"
-        "from okto_pulse.core.infra.database import get_db\n"
+        "from core.infra.database import get_db\n"
         "def first(db=Depends(get_db)):\n"
         "    return db\n"
         "def second(db=Depends(get_db)):\n"
@@ -211,7 +211,7 @@ def test_stale_allowance_for_removed_residue_is_blocking(tmp_path) -> None:
     api.mkdir()
     (api / "deferred.py").write_text(
         "from fastapi import Depends\n"
-        "from okto_pulse.core.infra.database import get_db\n"
+        "from core.infra.database import get_db\n"
         "def only(db=Depends(get_db)):\n"
         "    return db\n",
         encoding="utf-8",

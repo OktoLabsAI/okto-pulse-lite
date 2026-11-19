@@ -6,14 +6,14 @@ from sqlalchemy import select, update
 
 from test_delivery_progress import command
 from test_projection_materialized_parity import materialize, relationship_set
-from okto_pulse.community.adapters.logical_transfer_factories import make_grafx_logical_source
-from okto_pulse.community.adapters.sqlalchemy_analytics_read import CommunitySqlAlchemyAnalyticsReader
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec, ConsolidationQueue
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.ports.analytics_read import register_analytics_read_port
-from okto_pulse.core.services.analytics_service import compute_velocity, compute_funnel
+from pulse_lite.adapters.logical_transfer_factories import make_grafx_logical_source
+from pulse_lite.adapters.sqlalchemy_analytics_read import CommunitySqlAlchemyAnalyticsReader
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec, ConsolidationQueue
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.domain.execution_contract import new_execution_contract
+from core.ports.analytics_read import register_analytics_read_port
+from core.services.analytics_service import compute_velocity, compute_funnel
 
 
 def node_facts(graph):

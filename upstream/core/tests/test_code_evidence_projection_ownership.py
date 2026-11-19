@@ -1,8 +1,8 @@
 """Closed Evidence ownership must not become prefix or writer authority."""
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
-from okto_pulse.core.ports.code_evidence_projection import (
+from core.application.processors.deterministic_kg import DeterministicWorker
+from core.ports.code_evidence_projection import (
     CODE_EVIDENCE_LINK_FAMILY as FAMILY, CODE_EVIDENCE_LINK_RULE,
     CODE_TRACEABILITY_SPEC_ENDPOINTS,
 )
@@ -67,7 +67,7 @@ def test_partial_target_source_cannot_authorize_retraction(case):
 
 def test_target_evidence_family_is_exact_and_empty_source_retracts_only_links():
     from test_code_traceability_events_kg import _target
-    from okto_pulse.core.ports.code_evidence_projection import (
+    from core.ports.code_evidence_projection import (
         TARGET_EVIDENCE_NAMESPACE, traceability_relationship_family,
     )
     family = traceability_relationship_family(TARGET_EVIDENCE_NAMESPACE)

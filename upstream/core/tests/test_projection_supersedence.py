@@ -3,12 +3,12 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LOGICAL_NULL, LogicalNode, LogicalNodeType, LogicalPropertyDef, LogicalRelation,
     LogicalRelationLayout, LogicalSchema, LogicalTimestamp,
 )
-from okto_pulse.core.kg.node_identity import derive_natural_key, mint_node_id
-from okto_pulse.core.ports.projection_effects import (
+from core.kg.node_identity import derive_natural_key, mint_node_id
+from core.ports.projection_effects import (
     ProjectionPropertyEffect, ProjectionPropertyEffects, observe_bug_projection_supersedence,
 )
 

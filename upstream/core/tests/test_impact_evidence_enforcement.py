@@ -12,13 +12,13 @@ from sqlalchemy import select
 from sqlalchemy_test_models import ActivityLog, Board, Spec
 from test_card_lifecycle import BOARD_ID, USER_ID, _seed_board
 
-from okto_pulse.core.domain.enums import CardStatus, SpecStatus
-from okto_pulse.core.models.schemas import BoardSettings, CardCreate, CardMove
-from okto_pulse.core.services.impact_evidence import (
+from core.domain.enums import CardStatus, SpecStatus
+from core.models.schemas import BoardSettings, CardCreate, CardMove
+from core.services.impact_evidence import (
     IMPACT_EVIDENCE_MODES,
     resolve_impact_evidence_mode,
 )
-from okto_pulse.core.services.main import CardOperationError, CardService
+from core.services.main import CardOperationError, CardService
 
 pytestmark = pytest.mark.asyncio
 
@@ -59,7 +59,7 @@ async def _card_in_progress(db_factory, *, mode: object = None):
         )
         specs[0].status = SpecStatus.IN_PROGRESS
         specs[0].require_task_validation = False
-        from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+        from core.domain.architecture_adoption import ArchitectureAdoptionScope
         specs[0].architecture_adoption = ArchitectureAdoptionScope(
             board_id=BOARD_ID, spec_id=specs[0].id,
             adopted_in_edition=specs[0].edition, actor_id=USER_ID,
@@ -281,13 +281,13 @@ async def test_require_exemptions_inherited_from_report_target(db_factory, monke
 
     from test_card_lifecycle import _mark_all_resources_na
 
-    from okto_pulse.core.domain.enums import CardType
+    from core.domain.enums import CardType
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
     from dataclasses import replace
-    from okto_pulse.core.domain.delivery_evidence import DeliveryScope
+    from core.domain.delivery_evidence import DeliveryScope
     from test_delivery_obligation_assessment import snapshot as verified_snapshot
-    from okto_pulse.core.services import delivery_evidence as delivery_service
+    from core.services import delivery_evidence as delivery_service
 
     await _seed_board(db_factory)
     async with db_factory() as db:
@@ -304,7 +304,7 @@ async def test_require_exemptions_inherited_from_report_target(db_factory, monke
         )
         specs[0].status = SpecStatus.IN_PROGRESS
         specs[0].require_task_validation = False
-        from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+        from core.domain.architecture_adoption import ArchitectureAdoptionScope
         specs[0].architecture_adoption = ArchitectureAdoptionScope(
             board_id=BOARD_ID, spec_id=specs[0].id,
             adopted_in_edition=specs[0].edition, actor_id=USER_ID,
@@ -391,11 +391,11 @@ async def test_require_exemptions_inherited_from_report_target(db_factory, monke
         await _mark_all_resources_na(db, "card", exec_card_id)
         # This direct-service fixture supplies the native writer's semantic head.
         from datetime import datetime, timezone
-        from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+        from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
             CommunitySqlAlchemySemanticGuidelineAssessment,
         )
-        from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-        from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+        from core.domain.guideline_policy import PolicyEntityType
+        from core.domain.quality_canonicalization import canonical_sha256
 
         await db.flush()
         await CommunitySqlAlchemySemanticGuidelineAssessment(db).record_semantic_subject_mutation(
@@ -441,7 +441,7 @@ async def test_require_exemptions_inherited_from_report_target(db_factory, monke
 
 def test_stored_and_authored_policy_share_one_closed_contract():
     from copy import deepcopy
-    from okto_pulse.core.services.board_governance import BoardGovernanceService
+    from core.services.board_governance import BoardGovernanceService
 
     raw = {"impact_evidence_mode": "banana"}
     original = deepcopy(raw)

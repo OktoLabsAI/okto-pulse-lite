@@ -5,12 +5,12 @@ import pytest
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 from sqlalchemy.exc import IntegrityError
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     TaskRequirementDecisionOperationRow as Operation, TaskRequirementDecisionRow as Decision,
     BoardErasurePermit,
 )
-from okto_pulse.community.adapters.sqlalchemy_task_requirement_decisions import CommunityTaskRequirementDecisionStore
-from okto_pulse.core.domain.task_requirement_decision import TaskRequirementScope, TaskRequirementDecisionRecord
+from pulse_lite.adapters.sqlalchemy_task_requirement_decisions import CommunityTaskRequirementDecisionStore
+from core.domain.task_requirement_decision import TaskRequirementScope, TaskRequirementDecisionRecord
 
 
 def decision(identity='a', **changes):

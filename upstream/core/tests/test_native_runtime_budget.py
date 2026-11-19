@@ -5,15 +5,15 @@ from types import MappingProxyType
 import pytest
 
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.interfaces import reset_registry_for_tests
-from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+from core.kg.interfaces import reset_registry_for_tests
+from core.kg.interfaces.graph_runtime_store import (
     GraphRuntimeBudgetSnapshot,
     GraphRuntimeStore,
 )
-from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+from core.kg.providers.testing.memory_graph_store import (
     InMemoryGraphRuntimeStore,
 )
-from okto_pulse.core.services.kg_health_service import _build_native_runtime_budget
+from core.services.kg_health_service import _build_native_runtime_budget
 
 
 @pytest.fixture(autouse=True)

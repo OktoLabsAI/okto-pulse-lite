@@ -17,35 +17,35 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.community.api.boards import create_board as rest_create_board
-from okto_pulse.community.api.ideations import move_ideation as rest_move_ideation
-from okto_pulse.core.application.golden_inbound_replay import (
+from pulse_lite.api.boards import create_board as rest_create_board
+from pulse_lite.api.ideations import move_ideation as rest_move_ideation
+from core.application.golden_inbound_replay import (
     FlowOutcome,
     GoldenInboundReplay,
     capture_outcome,
 )
-from okto_pulse.core.application.use_cases import (
+from core.application.use_cases import (
     ActorContext,
     CommandValidationError,
     EntityNotFoundError,
 )
-from okto_pulse.core.inbound.mcp_adapter import MCPAdapterContract
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.mcp import server as mcp_server
+from core.inbound.mcp_adapter import MCPAdapterContract
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.infra.database import get_session_factory
+from core.mcp import server as mcp_server
 from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWork
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
-from okto_pulse.core.models import BoardCreate, IdeationMove
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.domain.human_validation_cycle import (
+from core.runtime_registry import resolve_unit_of_work_factory
+from core.models import BoardCreate, IdeationMove
+from core.domain.realm import LOCAL_REALM_ID
+from core.domain.human_validation_cycle import (
     LifecycleTransitionConflictError,
 )
-from okto_pulse.core.ports.authentication import Principal
+from core.ports.authentication import Principal
 from sqlalchemy_test_models import Board, Ideation, IdeationStatus
-from okto_pulse.core.services import BoardService
-from okto_pulse.core.services.board_governance import BoardGovernanceService
-from okto_pulse.core.services.main import AmbiguityGateError
-from okto_pulse.core.services.resource_gate import ResourceGateError
+from core.services import BoardService
+from core.services.board_governance import BoardGovernanceService
+from core.services.main import AmbiguityGateError
+from core.services.resource_gate import ResourceGateError
 
 from fastapi import HTTPException
 
@@ -404,7 +404,7 @@ async def test_mcp_move_ideation_preserves_resource_gate_code(db_factory, _stub_
         details={"entity_type": "ideation", "entity_id": ideation_id},
     )
     with patch(
-        "okto_pulse.core.application.use_cases.MoveIdeationUseCase.execute",
+        "core.application.use_cases.MoveIdeationUseCase.execute",
         AsyncMock(side_effect=gate_error),
     ):
         result = await _call_tool(

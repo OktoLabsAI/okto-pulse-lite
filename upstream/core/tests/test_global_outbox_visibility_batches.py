@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors.global_outbox import (
+from core.application.processors.global_outbox import (
     DIGEST_VISIBILITY_BATCH_SIZE,
     GlobalOutboxProcessor,
 )

@@ -24,7 +24,7 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.kg.canonical_learning_partition import (
+from core.kg.canonical_learning_partition import (
     HISTORICAL_DEBT_REASON,
     PARTITION_TARGET_STATUS,
     SOURCE_ABSENT_DEBT_REASON,
@@ -35,16 +35,16 @@ from okto_pulse.core.kg.canonical_learning_partition import (
     run_canonical_learning_partition_maintenance,
     upsert_canonical_learning_debt,
 )
-from okto_pulse.core.kg.canonical_partition_integrity import canonical_debt_exclusions
-from okto_pulse.core.kg.primitives import _apply_graph_node_create
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.canonical_partition_integrity import canonical_debt_exclusions
+from core.kg.primitives import _apply_graph_node_create
+from core.kg.source_maturity import (
     GRAPH_LAYER_CANONICAL,
     GRAPH_LAYER_WORKING,
     MATURITY_CANONICAL_ELIGIBLE,
     MATURITY_WORKING_IMMATURE,
 )
 from sqlalchemy_test_models import Board
-from okto_pulse.core.services.canonical_debt_service import (
+from core.services.canonical_debt_service import (
     OPEN_STATES,
     list_canonical_debt,
 )
@@ -110,8 +110,8 @@ def _seed_learning_validating_bug(
 ) -> tuple[str, str]:
     """Materialize a canonical Learning that validates a Bug at ``bug_layer``."""
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
-    from okto_pulse.core.kg.cognitive_source_ref_resolver import strip_concept_suffix
+    from core.kg.transaction import TransactionOrchestrator
+    from core.kg.cognitive_source_ref_resolver import strip_concept_suffix
 
     learning_id = f"r7l_{uuid.uuid4().hex[:12]}"
     bug_id = f"r7b_{uuid.uuid4().hex[:12]}"
@@ -150,8 +150,8 @@ def _seed_learning_validating_bug(
 def _add_canonical_bug_validates(board_id: str, learning_id: str) -> str:
     """Give an EXISTING Learning a validates edge to a fresh CANONICAL Bug."""
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
-    from okto_pulse.core.kg.cognitive_source_ref_resolver import strip_concept_suffix
+    from core.kg.transaction import TransactionOrchestrator
+    from core.kg.cognitive_source_ref_resolver import strip_concept_suffix
 
     bug_id = f"r7cb_{uuid.uuid4().hex[:12]}"
     with open_board_connection(board_id) as (_db, kconn):
@@ -185,7 +185,7 @@ def _add_canonical_bug_validates(board_id: str, learning_id: str) -> str:
 def _seed_provenance_learning(board_id: str, source_ref: str) -> str:
     """Canonical Learning connected to an Entity by belongs_to, NOT bug-derived."""
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
 
     learning_id = f"r7pl_{uuid.uuid4().hex[:12]}"
     entity_id = f"r7pe_{uuid.uuid4().hex[:12]}"

@@ -1,7 +1,7 @@
 """Source identities cannot be synthesized from positions or old ID aliases."""
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.deterministic_kg import DeterministicWorker
 
 
 FAMILIES = [

@@ -12,13 +12,13 @@ from __future__ import annotations
 
 import pytest
 
-import okto_pulse.core.mcp.server as srv
-from okto_pulse.community.adapters.resources import (
+import core.mcp.server as srv
+from pulse_lite.adapters.resources import (
     _COMMUNITY_REPLACEMENT_TABLE,
     _OPERATIONAL_DIR,
     register_and_freeze_community_resource_catalog,
 )
-from okto_pulse.core.ports.mcp_resources import (
+from core.ports.mcp_resources import (
     catalog_link_integrity,
     catalog_uri_conflicts,
     scan_forbidden_terms,
@@ -35,7 +35,7 @@ def _reset_catalog():
 def test_ts04_consolidated_golden_replay_effective_community_catalog(
     active_runtime_registry,
 ):
-    from okto_pulse.core.mcp import payload_budget
+    from core.mcp import payload_budget
 
     common = {s.uri: s.read() for s in srv.effective_resource_catalog().specs()}
     baseline_uris = set(common)

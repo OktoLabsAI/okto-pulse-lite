@@ -4,14 +4,14 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
-from okto_pulse.core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact, DeliveryRecordRejection
-from okto_pulse.core.domain.effective_delivery_coverage import EffectiveDeliveryContext
-from okto_pulse.core.domain.enums import CardType
+from core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
+from core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact, DeliveryRecordRejection
+from core.domain.effective_delivery_coverage import EffectiveDeliveryContext
+from core.domain.enums import CardType
 from test_delivery_evidence_domain import SNAPSHOT, BINDING
 from test_effective_delivery_coverage import case, planned_scenarios
 from test_delivery_verification_facts import NOW, RUN, SOURCE
-from okto_pulse.core.domain.delivery_verification import NativeVerificationPopulation
+from core.domain.delivery_verification import NativeVerificationPopulation
 
 
 def snapshot():
@@ -197,7 +197,7 @@ def test_M23_near_equivalent_record_never_borrows_verification(change):
     if change == 'scope':
         different = replace(different, scopes=(replace(different.scopes[0], scope_sha256='d' * 64),))
     value = with_facts(value, implementations=(*value.effective_context.implementations, different))
-    from okto_pulse.core.domain.effective_delivery_coverage import evaluate_effective_facts
+    from core.domain.effective_delivery_coverage import evaluate_effective_facts
     checks = evaluate_effective_facts(value, require_lifecycle=False).scenario_checks
     assert not any(check.implementation_id == 'different-proof' and check.satisfied for check in checks)
     metrics = aggregate_delivery_metrics(assess_obligation_delivery(value))
@@ -250,8 +250,8 @@ def test_native_fallback_card_obligation_is_calculable_without_artificial_test()
 @pytest.mark.parametrize('status,state,percent', [('verified', 'satisfied', 100), ('failed', 'failed', 0),
     ('conflict', 'conflict', 0), ('unavailable', 'unknown', None), ('revoked', 'stale', 0)])
 def test_decision_reuses_native_inspection_without_invented_implementation(status, state, percent):
-    from okto_pulse.core.domain.decision_verification import DecisionVerificationPlan, DecisionVerification
-    from okto_pulse.core.domain.decision_review import DecisionInspectionState
+    from core.domain.decision_verification import DecisionVerificationPlan, DecisionVerification
+    from core.domain.decision_review import DecisionInspectionState
     value = snapshot()
     context = value.effective_context
     binding = replace(BINDING, obligation_ref='decision:choice')

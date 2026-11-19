@@ -4,15 +4,15 @@ from unittest.mock import AsyncMock
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models.delivery_evidence import (
+from core.models.delivery_evidence import (
     CardDeliveryEvidenceBatchCommand,
     CardDeliveryEvidenceCommand,
     card_delivery_command,
 )
-from okto_pulse.core.application.use_cases.delivery_evidence import (
+from core.application.use_cases.delivery_evidence import (
     RecordCardDeliveryEvidenceUseCase,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
@@ -94,7 +94,7 @@ def test_aggregate_link_and_byte_limits_apply_to_entire_batch():
     ],
 )
 def test_grouping_cannot_borrow_another_card_types_authority(card_type, kind):
-    from okto_pulse.core.domain.delivery_evidence import (
+    from core.domain.delivery_evidence import (
         require_delivery_entry_card_type,
     )
 
@@ -170,7 +170,7 @@ async def test_all_subactions_are_authorized_before_any_store_call():
 
 @pytest.mark.asyncio
 async def test_authorized_batch_commits_once_and_replay_rechecks_authority(monkeypatch):
-    from okto_pulse.core.application.use_cases import delivery_evidence as app
+    from core.application.use_cases import delivery_evidence as app
 
     store = SimpleNamespace(
         record_card=AsyncMock(

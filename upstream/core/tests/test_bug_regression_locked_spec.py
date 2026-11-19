@@ -9,7 +9,7 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.orm.attributes import flag_modified
 
-from okto_pulse.core.domain.amendment_eligibility import (
+from core.domain.amendment_eligibility import (
     AmendmentLineageState,
     AmendmentRevisionStatus,
 )
@@ -24,12 +24,12 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.services.amendment_revision import AmendmentRevisionService
-from okto_pulse.core.services.bug_regression_preview import (
+from core.models.schemas import CardMove
+from core.services.amendment_revision import AmendmentRevisionService
+from core.services.bug_regression_preview import (
     BugRegressionScenarioPreviewService,
 )
-from okto_pulse.core.services.bug_regression_observability import (
+from core.services.bug_regression_observability import (
     BUG_REGRESSION_DECISION_EVENT_TYPE,
     METRIC_SEMANTIC_GAP_TOTAL,
     METRIC_UNRELATED_REJECTED_TOTAL,
@@ -37,7 +37,7 @@ from okto_pulse.core.services.bug_regression_observability import (
     get_bug_regression_metric_samples,
     reset_bug_regression_observability_for_tests,
 )
-from okto_pulse.core.services.main import CardOperationError, CardService
+from core.services.main import CardOperationError, CardService
 
 
 pytestmark = pytest.mark.asyncio
@@ -47,7 +47,7 @@ USER_ID = "bug-regression-agent"
 
 async def test_bug_gate_allows_existing_scenario_with_new_test_card():
     """A locked spec can reuse an existing scenario if the test card is new."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     board_id = f"bug-gate-board-{uuid.uuid4().hex[:8]}"
@@ -132,7 +132,7 @@ async def test_bug_gate_allows_existing_scenario_with_new_test_card():
 
 async def test_native_bug_start_requires_new_regression_test_task():
     """Native Bug start requires its eligible regression test."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     board_id = f"hotfix-gate-board-{uuid.uuid4().hex[:8]}"
@@ -214,7 +214,7 @@ async def test_native_bug_start_requires_new_regression_test_task():
 
 async def test_native_bug_start_refuses_missing_regression_test_task():
     """Missing regression work blocks native Bug start."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     board_id = f"hotfix-no-bypass-board-{uuid.uuid4().hex[:8]}"
@@ -277,7 +277,7 @@ async def test_native_bug_start_refuses_missing_regression_test_task():
 
 async def test_bug_gate_rejects_same_spec_unrelated_scenario():
     """Same-spec membership alone cannot satisfy the regression gate."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     reset_bug_regression_observability_for_tests()
     factory = get_session_factory()
@@ -395,7 +395,7 @@ async def test_bug_gate_rejects_same_spec_unrelated_scenario():
 
 async def test_bug_gate_rejects_cross_spec_scenario_reference():
     """A test task cannot satisfy a bug by referencing another spec's scenario."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     board_id = f"bug-cross-spec-board-{uuid.uuid4().hex[:8]}"
@@ -496,7 +496,7 @@ async def test_bug_gate_rejects_cross_spec_scenario_reference():
 
 async def test_bug_gate_rejects_pre_bug_test_card_even_when_scenario_eligible():
     """Fresh regression evidence is still required after eligibility passes."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     board_id = f"bug-stale-test-board-{uuid.uuid4().hex[:8]}"
@@ -579,7 +579,7 @@ async def test_bug_gate_rejects_pre_bug_test_card_even_when_scenario_eligible():
 
 async def test_bug_gate_path_a_preserves_locked_spec_canonical_content():
     """Path A can move the bug without unlocking or mutating canonical scenario fields."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     board_id = f"bug-preserve-board-{uuid.uuid4().hex[:8]}"
@@ -673,7 +673,7 @@ async def test_bug_gate_path_a_preserves_locked_spec_canonical_content():
 
 async def test_done_spec_bug_without_regression_still_blocked():
     """Removing execution lanes does not remove the regression evidence gate."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     board_id = f"hotfix-missing-board-{uuid.uuid4().hex[:8]}"
@@ -737,7 +737,7 @@ async def test_done_spec_bug_without_regression_still_blocked():
 
 async def test_post_closure_bug_executes_preserving_spec_and_lineage():
     """Valid post-delivery regression needs no lane mutation or reopening."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     board_id = f"hotfix-flow-board-{uuid.uuid4().hex[:8]}"
@@ -910,7 +910,7 @@ async def test_bug_gate_path_b_full_lineage_blocks_coverage_pending_and_preview_
     # artifact + authoritative task membership) is NOT closure-ready in
     # production: coverage_confirmed is hardcoded False (ADJ-B), so the gate
     # blocks coverage_pending. The preview must agree (ADJ-D parity).
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -941,7 +941,7 @@ async def test_bug_gate_path_b_full_lineage_blocks_coverage_pending_and_preview_
 async def test_bug_gate_path_b_draft_amendment_blocks_blocked_status():
     # The TS1 (ts_cc824ace) behaviour at the gate: a draft amendment with
     # complete lineage stays blocked (blocked_amendment_status), fail-closed.
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -989,7 +989,7 @@ async def test_confirm_amendment_coverage_enables_gate_allow():
     # End-to-end G2: a bound validator attestation written via the validator-only
     # writer flips the bug gate from coverage_pending (BLOCK) to path_b_ready
     # (ALLOW); the preview agrees (ADJ-D parity).
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -1022,7 +1022,7 @@ async def test_confirm_amendment_coverage_enables_gate_allow():
 
 
 async def test_confirm_rejects_foreign_artifact_binding():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -1041,7 +1041,7 @@ async def test_confirm_rejects_foreign_artifact_binding():
 
 
 async def test_confirm_rejects_unmet_preconditions():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -1077,7 +1077,7 @@ async def test_create_strips_reserved_coverage_confirmation_key():
     # NON-FORGEABILITY: a generic create can never inject the coverage attestation
     # (it is stripped); only confirm_amendment_coverage may write it. Other
     # validation_metadata is preserved.
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     forged = {
@@ -1106,7 +1106,7 @@ async def test_create_strips_reserved_coverage_confirmation_key():
 async def test_native_cross_spec_regression_requires_amendment():
     # AC1: a cross-Spec regression without amendment lineage is refused.
     # The Bug stays not_started with missing_amendment_revision.
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     suffix = uuid.uuid4().hex[:8]

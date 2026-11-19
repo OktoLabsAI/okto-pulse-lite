@@ -9,15 +9,15 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.auth_context import AuthContext
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.kg.interfaces.registry import (
+from core.kg.interfaces.auth_context import AuthContext
+from core.domain.realm import RealmScope
+from core.kg.interfaces.registry import (
     get_kg_registry,
     reset_registry_for_tests,
 )
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.providers.testing.memory import InMemorySessionStore
-from okto_pulse.core.kg.providers.testing.memory_audit_repo import InMemoryAuditRepository
+from core.kg.providers.testing.memory import InMemorySessionStore
+from core.kg.providers.testing.memory_audit_repo import InMemoryAuditRepository
 
 
 @pytest.fixture(autouse=True)
@@ -131,8 +131,8 @@ class TestE2EInMemoryProviders:
             audit_repo=audit_repo,
         )
 
-        from okto_pulse.core.kg.schemas import BeginConsolidationRequest
-        from okto_pulse.core.kg.primitives import begin_consolidation
+        from core.kg.schemas import BeginConsolidationRequest
+        from core.kg.primitives import begin_consolidation
 
         req = BeginConsolidationRequest(
             board_id="test-board",
@@ -158,12 +158,12 @@ class TestE2EInMemoryProviders:
             audit_repo=audit_repo,
         )
 
-        from okto_pulse.core.kg.schemas import (
+        from core.kg.schemas import (
             AddNodeCandidateRequest,
             BeginConsolidationRequest,
             NodeCandidate,
         )
-        from okto_pulse.core.kg.primitives import (
+        from core.kg.primitives import (
             add_node_candidate,
             begin_consolidation,
         )
@@ -205,11 +205,11 @@ class TestE2EInMemoryProviders:
             audit_repo=audit_repo,
         )
 
-        from okto_pulse.core.kg.schemas import (
+        from core.kg.schemas import (
             AbortConsolidationRequest,
             BeginConsolidationRequest,
         )
-        from okto_pulse.core.kg.primitives import (
+        from core.kg.primitives import (
             abort_consolidation,
             begin_consolidation,
         )
@@ -244,13 +244,13 @@ class TestE2EInMemoryProviders:
         )
 
         from datetime import datetime, timezone
-        from okto_pulse.core.kg.interfaces.audit_dtos import (
+        from core.kg.interfaces.audit_dtos import (
             ConsolidationAuditData,
             OutboxEventData,
         )
-        from okto_pulse.core.kg.session_manager import compute_content_hash
-        from okto_pulse.core.kg.schemas import BeginConsolidationRequest
-        from okto_pulse.core.kg.primitives import begin_consolidation
+        from core.kg.session_manager import compute_content_hash
+        from core.kg.schemas import BeginConsolidationRequest
+        from core.kg.primitives import begin_consolidation
 
         content = "same content"
         h = compute_content_hash(content, "art-4", "test-board")
@@ -288,8 +288,8 @@ class TestE2EInMemoryProviders:
         session_store = InMemorySessionStore(default_ttl_seconds=0)
         configure_test_kg_registry(session_store=session_store)
 
-        from okto_pulse.core.kg.schemas import BeginConsolidationRequest
-        from okto_pulse.core.kg.primitives import begin_consolidation
+        from core.kg.schemas import BeginConsolidationRequest
+        from core.kg.primitives import begin_consolidation
         import asyncio
 
         await begin_consolidation(

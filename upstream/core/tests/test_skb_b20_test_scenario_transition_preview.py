@@ -7,12 +7,12 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.allowed_transitions import (
+from core.application.use_cases.allowed_transitions import (
     AllowedTransition,
     ListAllowedTransitionsUseCase,
     _TestScenarioTransitionEntity,
 )
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     SpecStatus,
     TestScenarioStatus as ScenarioStatus,
 )

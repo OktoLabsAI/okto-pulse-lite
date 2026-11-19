@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.connectivity_guard import (
     CONNECTIVITY_ERROR_CODE,
     SAFE_CONNECTIVITY_METRIC_LABELS,
     InMemoryConnectivityMetricSink,

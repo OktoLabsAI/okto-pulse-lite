@@ -25,7 +25,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     ACTIVE_ITEM_STATUSES,
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
@@ -41,7 +41,7 @@ from okto_pulse.core.kg.rebuild_audit import (
     reset_materialized_counter,
     reset_pending_counter,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
+from core.kg.rebuild_generation import generate_kg_generation_id
 
 
 BOARD = "board-kg03-1"

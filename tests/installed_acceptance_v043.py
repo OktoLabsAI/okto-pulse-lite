@@ -512,7 +512,7 @@ class InstalledJourney:
             and value['status'] == 'in_progress', 'Existing QA edition/status changed')
         scenario = [s for s in value['test_scenarios'] if s['id'] == SCENARIO]
         require(len(scenario) == 1 and scenario[0]['verification_method'] == 'demonstration', 'QA demonstration contract changed')
-        from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+        from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
         actual = compute_test_scenario_semantic_sha256(board_id=BOARD, spec_id=SPEC,
             scenario=scenario[0], acceptance_criteria=value['acceptance_criteria']).removeprefix('sha256:')
         require(actual == self.c['scenario_sha256'], 'Native scenario semantic contract changed')
@@ -713,7 +713,7 @@ class InstalledJourney:
             'result': status}
         # Normalize only the native typed representation (e.g. ISO timestamp
         # precision), never the factual observation or its outcome.
-        from okto_pulse.core.domain.verification_report import parse_verification_report
+        from core.domain.verification_report import parse_verification_report
         report = parse_verification_report(report).model_dump(mode='json')
         self.j.save(label + '-report.json', report)
         response = self.rest.request(label + '-issue', self.scenario_path + '/evidence/reports', 'POST', {'report': report})
@@ -756,7 +756,7 @@ class InstalledJourney:
         result, request = observed['result'], observed['request']
         record = self.ledger(base['normal_card_id'])[result['submission_id']]
         receipt = record['payload']['human_submission']['receipt']
-        from okto_pulse.core.models.human_task_submission import HumanTaskSubmissionCommand
+        from core.models.human_task_submission import HumanTaskSubmissionCommand
         intent = HumanTaskSubmissionCommand(board_id=BOARD, card_id=base['normal_card_id'], spec_id=SPEC, **request)
         require(receipt['id'] == result['receipt_id'] and receipt['submission_id'] == result['submission_id']
             and receipt['board_id'] == BOARD and receipt['card_id'] == base['normal_card_id']

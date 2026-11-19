@@ -11,9 +11,9 @@ from fastapi import HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
-from okto_pulse.community.api import stories as stories_api
-from okto_pulse.core.application.use_cases import stories_crud
-from okto_pulse.core.mcp import server as mcp_server
+from pulse_lite.api import stories as stories_api
+from core.application.use_cases import stories_crud
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,
@@ -25,7 +25,7 @@ from sqlalchemy_test_models import (
     StoryStatus,
     Topic,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     ScreenMockup,
     StoryLinkCreate,
     StoryConversionRequest,
@@ -35,10 +35,10 @@ from okto_pulse.core.models.schemas import (
     TopicMergeRequest,
     TopicUpdate,
 )
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
-from okto_pulse.core.services.analytics_service import compute_funnel
-from okto_pulse.core.services.main import InvalidTopicMergeError, StoryService, TopicNotEmptyError
-from okto_pulse.core.services.traceability import build_lineage_graph
+from core.runtime_registry import resolve_unit_of_work_factory
+from core.services.analytics_service import compute_funnel
+from core.services.main import InvalidTopicMergeError, StoryService, TopicNotEmptyError
+from core.services.traceability import build_lineage_graph
 
 
 def _id(prefix: str) -> str:
@@ -913,7 +913,7 @@ async def test_story_rest_and_mcp_workflow_keeps_standalone_ideation(db_factory)
         assert funnel["stories"] == 0
         assert funnel["story_conversion_pct"] == 0.0
 
-    from okto_pulse.community.api.router import api_router
+    from pulse_lite.api.router import api_router
 
     paths = _route_paths(api_router.routes)
     assert not any(path.endswith("/boards/{board_id}/stories/convert") for path in paths)

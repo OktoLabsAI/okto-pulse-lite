@@ -18,21 +18,21 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-import okto_pulse.community.app as _community_app  # noqa: F401
-import okto_pulse.community.api.deps as deps
-from okto_pulse.community.adapters.sqlalchemy_database import (
+import pulse_lite.app as _community_app  # noqa: F401
+import pulse_lite.api.deps as deps
+from pulse_lite.adapters.sqlalchemy_database import (
     install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_models import Base
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWork,
     CommunityUnitOfWorkFactory,
 )
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.core.ports.authentication import Principal
+from pulse_lite.api.auth_deps import require_principal
+from core.ports.authentication import Principal
 
 BEGIN_IMMEDIATE = "BEGIN IMMEDIATE"
 WRITE_METHODS = ("POST", "PUT", "PATCH", "DELETE")

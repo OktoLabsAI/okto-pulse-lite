@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import primitives, transaction
+from core.kg import primitives, transaction
 
 
 @pytest.mark.parametrize("failure", ["primitive", "backend"])

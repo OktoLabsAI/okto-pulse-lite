@@ -15,9 +15,9 @@ from sqlalchemy import select, update, insert, event
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     CardDeliveryEvidenceRecordRow,
     Spec,
@@ -29,23 +29,23 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     CodeInvestigationRequestRow,
     CodeInvestigationReceiptRevocationRow,
 )
-from okto_pulse.community.adapters.sqlalchemy_code_traceability import (
+from pulse_lite.adapters.sqlalchemy_code_traceability import (
     _receipt_row,
     _request_row,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import (
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import (
     CommunityDeliveryEvidenceStore,
 )
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.test_evidence import (
     CommunityTestEvidenceWriteVerifier,
 )
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand, DeliveryEvidenceCommand
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.execution_contract import new_execution_contract
+from core.domain.delivery_inventory import COLLECTIONS
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand, DeliveryEvidenceCommand
+from core.domain.code_traceability import (
     code_investigation_observation_sha256_v2,
 )
-from okto_pulse.core.ports.test_evidence import (
+from core.ports.test_evidence import (
     register_test_evidence_write_verifier,
     reset_test_evidence_write_verifier_for_tests,
 )
@@ -61,10 +61,10 @@ from test_evidence_v2_adapter import (
 
 async def reserve_verification(session, scenario_id=SCENARIO['id'], *, actor_id=ACTOR_ID, actor_kind='agent'):
     """Allocate native authority before a controlled, genuinely signed test run."""
-    from okto_pulse.community.adapters.sqlalchemy_verification_currentness import CommunityVerificationReservationPort
-    from okto_pulse.core.domain.verification_currentness import VerificationScope, canonical_scenario_sha256
-    from okto_pulse.core.ports.verification_currentness import VerificationReservationRequest
-    from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+    from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationReservationPort
+    from core.domain.verification_currentness import VerificationScope, canonical_scenario_sha256
+    from core.ports.verification_currentness import VerificationReservationRequest
+    from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
     spec = await session.get(Spec, SPEC_ID, populate_existing=True)
     scenario = next(s for s in spec.test_scenarios if s['id'] == scenario_id)
     digest = canonical_scenario_sha256(compute_test_scenario_semantic_sha256(board_id=BOARD_ID,
@@ -78,8 +78,8 @@ async def reserve_verification(session, scenario_id=SCENARIO['id'], *, actor_id=
 
 async def publish_verification(session, evidence, status, *, actor_id=ACTOR_ID, actor_kind='agent'):
     """Use native publication and its summary decision; never seed a passing head."""
-    from okto_pulse.community.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
-    from okto_pulse.core.domain.verification_currentness import result_from_authenticated_evidence
+    from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
+    from core.domain.verification_currentness import result_from_authenticated_evidence
     result = result_from_authenticated_evidence(evidence, actor_id=actor_id, actor_kind=actor_kind)
     spec = await session.get(Spec, SPEC_ID, populate_existing=True)
     accepted = await CommunityVerificationCurrentnessStore(session).publish(result, evidence=evidence,
@@ -94,9 +94,9 @@ async def publish_verification(session, evidence, status, *, actor_id=ACTOR_ID, 
 
 async def issue_runner_verification(session, tmp_path, *, source_ref, revision, outcome='passed',
                                     companions=(), executed_at='2026-07-14T15:00:00Z'):
-    from okto_pulse.community.adapters.test_evidence import (CommunityEvidenceLedger,
+    from pulse_lite.adapters.test_evidence import (CommunityEvidenceLedger,
         _persist_inline_manifest, _execute_validated_manifest_and_build_evidence_v2, ProductExecutionObservation)
-    from okto_pulse.community.adapters.external_test_runner import SCHEMA
+    from pulse_lite.adapters.external_test_runner import SCHEMA
     context = await reserve_verification(session)
     evidence_ledger = CommunityEvidenceLedger(evidence_root=tmp_path / 'evidence')
     register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=evidence_ledger))
@@ -124,18 +124,18 @@ async def ledger(tmp_path, request):
     native_bug = native_lifecycle or getattr(request, "param", None) == "native_bug"
     native_schema = native_bug or getattr(request, "param", None) == "native_schema"
     if native_schema:
-        from okto_pulse.community.adapters.sqlalchemy_database import build_community_engine, install_community_sqlite_pragmas
+        from pulse_lite.adapters.sqlalchemy_database import build_community_engine, install_community_sqlite_pragmas
         engine = build_community_engine(f"sqlite+aiosqlite:///{tmp_path / 'delivery.sqlite'}")
         install_community_sqlite_pragmas(engine)
     else:
         engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'delivery.sqlite'}")
-        from okto_pulse.community.adapters.sqlite_verification_currentness import (
+        from pulse_lite.adapters.sqlite_verification_currentness import (
             install_verification_currentness_functions, install_verification_currentness_triggers)
         @event.listens_for(engine.sync_engine, 'connect')
         def verification_functions(connection, _):
             install_verification_currentness_functions(connection)
     if native_schema:
-        from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+        from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
         await initialize_current_schema(engine, current_schema_contract())
     async with engine.begin() as conn:
         if not native_schema:
@@ -177,8 +177,8 @@ async def ledger(tmp_path, request):
     observation_time = (datetime.now(timezone.utc).isoformat()
                         if native_schema and not native_bug else "2026-07-14T15:00:00Z")
     open_request, consumed, receipt, head, workspace = _attestation_bundle(now, subject_id="task")
-    from okto_pulse.community.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
-    from okto_pulse.core.ports.verification_currentness import (
+    from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
+    from core.ports.verification_currentness import (
         register_verification_currentness_store_factory, reset_verification_currentness_store_factory_for_tests)
     register_verification_currentness_store_factory(CommunityVerificationCurrentnessStore)
     await session.execute(
@@ -228,7 +228,7 @@ async def ledger(tmp_path, request):
         observation_sha256=observation,
     )
     if native_schema:
-        from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeInvestigationStore
+        from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeInvestigationStore
         investigation = CommunitySqlAlchemyCodeInvestigationStore(session)
         await investigation.create_request(replace(open_request, board_id=BOARD_ID))
         await investigation.consume_request_append_receipt_and_advance_head(
@@ -371,7 +371,7 @@ async def test_spec_ledger_rejects_proof_rows_at_storage_boundary(ledger, kind):
 
 @pytest.mark.asyncio
 async def test_test_record_without_outcome_cannot_borrow_live_scenario_result(ledger):
-    from okto_pulse.core.domain.delivery_evidence import DeliveryScope
+    from core.domain.delivery_evidence import DeliveryScope
 
     session, store, _ = ledger
     implementation = await record(store, command())
@@ -517,11 +517,11 @@ async def test_gate_accepts_chain_valid_proof_recorded_before_done(ledger):
     accept chain-valid proof (accepted committed execution) before the DONE
     status lands, otherwise record-then-complete deadlocks.
     """
-    from okto_pulse.core.services.delivery_evidence import require_card_delivery
-    from okto_pulse.community.adapters.relational_application import (
+    from core.services.delivery_evidence import require_card_delivery
+    from pulse_lite.adapters.relational_application import (
         CommunityRelationalApplicationAdapter,
     )
-    from okto_pulse.core.ports.relational_application import (
+    from core.ports.relational_application import (
         register_relational_application_adapter,
     )
 
@@ -570,9 +570,9 @@ async def test_gate_accepts_chain_valid_proof_recorded_before_done(ledger):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("ledger", ["native_schema"], indirect=True)
 async def test_test_card_done_requires_current_cross_card_delivery_verification(ledger):
-    from okto_pulse.core.services.delivery_evidence import require_card_delivery
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-    from okto_pulse.core.ports.relational_application import register_relational_application_adapter
+    from core.services.delivery_evidence import require_card_delivery
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from core.ports.relational_application import register_relational_application_adapter
 
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     session, store, _ = ledger
@@ -606,8 +606,8 @@ async def test_waiver_is_human_scoped_phase_specific_revocable_and_preserves_don
     session, store, _ = ledger
     await session.execute(update(Spec).values(status="done"))
     # Native human-only Spec exceptions, with real authorization before writes.
-    from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-    from okto_pulse.core.application.use_cases.delivery_evidence import RecordDeliveryEvidenceUseCase
+    from core.application.use_cases.base import ActorContext, PermissionDeniedError
+    from core.application.use_cases.delivery_evidence import RecordDeliveryEvidenceUseCase
     uow = SimpleNamespace(services=SimpleNamespace(delivery_evidence=store), commit=session.commit)
     async def authorized(data, *, human=True, granted=True):
         actor = ActorContext(actor_id="owner" if human else "agent-1",
@@ -667,8 +667,8 @@ async def test_rejects_cross_scope_stale_version_unknown_obligation_and_replay_c
 async def test_core_use_case_denies_before_persistence_and_agents_cannot_waive(
     monkeypatch,
 ):
-    from okto_pulse.core.application.use_cases import delivery_evidence as app
-    from okto_pulse.core.application.use_cases.base import PermissionDeniedError
+    from core.application.use_cases import delivery_evidence as app
+    from core.application.use_cases.base import PermissionDeniedError
 
     store = SimpleNamespace(record=AsyncMock(), record_card=AsyncMock())
     uow = SimpleNamespace(services=SimpleNamespace(delivery_evidence=store), begin_write=AsyncMock())
@@ -750,11 +750,11 @@ async def test_old_signed_test_cannot_be_associated_with_newer_source_observatio
 @pytest.mark.asyncio
 @pytest.mark.parametrize("ledger", [None, "native_schema"], indirect=True)
 async def test_rest_roundtrip_closed_schema_and_domain_errors(ledger, monkeypatch):
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
     from test_code_traceability_rest import _projection_rest_app
-    from okto_pulse.core.application.use_cases import delivery_evidence as app
-    from okto_pulse.community.api import code_traceability as api
-    from okto_pulse.core.ports.authentication import Principal
+    from core.application.use_cases import delivery_evidence as app
+    from pulse_lite.api import code_traceability as api
+    from core.ports.authentication import Principal
 
     session, store, _ = ledger
     transaction = CommunityUnitOfWork(session)
@@ -815,9 +815,9 @@ async def test_legacy_spec_proof_writer_rejects_invisible_bindings(
 ):
     """DEI-T53/F09: the old DTO must not accept proof omitted by the rollup."""
     from test_code_traceability_rest import _projection_rest_app
-    from okto_pulse.core.application.use_cases import delivery_evidence as app
-    from okto_pulse.community.api import code_traceability as api
-    from okto_pulse.core.ports.authentication import Principal
+    from core.application.use_cases import delivery_evidence as app
+    from pulse_lite.api import code_traceability as api
+    from core.ports.authentication import Principal
 
     session, store, _ = ledger
     before = {
@@ -862,8 +862,8 @@ async def test_legacy_spec_proof_writer_rejects_invisible_bindings(
 @pytest.mark.parametrize("ledger", [None, "native_schema"], indirect=True)
 async def test_direct_legacy_writer_cannot_bypass_closed_transport(ledger, monkeypatch, kind):
     """DEI-T53: both the public use case and persistence seam reject old writers."""
-    from okto_pulse.core.application.use_cases import delivery_evidence as app
-    from okto_pulse.core.application.use_cases.base import ActorContext
+    from core.application.use_cases import delivery_evidence as app
+    from core.application.use_cases.base import ActorContext
 
     session, store, _ = ledger
     obsolete = DeliveryEvidenceCommand.model_construct(
@@ -894,10 +894,10 @@ async def test_direct_legacy_writer_cannot_bypass_closed_transport(ledger, monke
 async def test_mcp_runs_same_store_closed_inputs_permissions_and_explicit_errors(
     ledger, monkeypatch
 ):
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-    from okto_pulse.core.application.use_cases import delivery_evidence as app
-    from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-    from okto_pulse.core.mcp.code_traceability_tools import (
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from core.application.use_cases import delivery_evidence as app
+    from core.mcp.catalog import CoreMcpCatalog
+    from core.mcp.code_traceability_tools import (
         register_code_traceability_tools,
     )
 
@@ -997,13 +997,13 @@ async def test_spec_level_skip_overrides_the_spec_done_gate(ledger):
     The gate returns early while the rollup projection keeps returning the
     truthful incomplete verdict — the override is posture, not verdict.
     """
-    from okto_pulse.core.services.delivery_evidence import (
+    from core.services.delivery_evidence import (
         require_spec_delivery,
     )
-    from okto_pulse.community.adapters.relational_application import (
+    from pulse_lite.adapters.relational_application import (
         CommunityRelationalApplicationAdapter,
     )
-    from okto_pulse.core.ports.relational_application import (
+    from core.ports.relational_application import (
         register_relational_application_adapter,
     )
 
@@ -1048,9 +1048,9 @@ async def test_projection_lists_receipts_of_in_progress_cards(ledger):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("for_update", [False, True])
 async def test_spec_gate_refuses_mismatched_edition_through_public_snapshot_port(ledger, for_update):
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-    from okto_pulse.core.ports.relational_application import register_relational_application_adapter
-    from okto_pulse.core.services.delivery_evidence import require_spec_delivery
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from core.ports.relational_application import register_relational_application_adapter
+    from core.services.delivery_evidence import require_spec_delivery
 
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     session, store, _ = ledger

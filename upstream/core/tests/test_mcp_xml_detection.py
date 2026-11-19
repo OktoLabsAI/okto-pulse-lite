@@ -28,7 +28,7 @@ import pytest
     ],
 )
 def test_detect_true_for_parameter_tags(value: str) -> None:
-    from okto_pulse.core.mcp.server import _detect_nested_parameter_xml
+    from core.mcp.server import _detect_nested_parameter_xml
 
     assert _detect_nested_parameter_xml(value) is True
 
@@ -45,7 +45,7 @@ def test_detect_true_for_parameter_tags(value: str) -> None:
     ],
 )
 def test_detect_true_for_function_calls_invoke_tags(value: str) -> None:
-    from okto_pulse.core.mcp.server import _detect_nested_parameter_xml
+    from core.mcp.server import _detect_nested_parameter_xml
 
     assert _detect_nested_parameter_xml(value) is True
 
@@ -59,13 +59,13 @@ def test_detect_true_for_function_calls_invoke_tags(value: str) -> None:
     ],
 )
 def test_detect_true_for_antml_prefix_tags(value: str) -> None:
-    from okto_pulse.core.mcp.server import _detect_nested_parameter_xml
+    from core.mcp.server import _detect_nested_parameter_xml
 
     assert _detect_nested_parameter_xml(value) is True
 
 
 def test_detect_true_case_insensitive() -> None:
-    from okto_pulse.core.mcp.server import _detect_nested_parameter_xml
+    from core.mcp.server import _detect_nested_parameter_xml
 
     assert _detect_nested_parameter_xml("<PARAMETER>") is True
     assert _detect_nested_parameter_xml("<Function_Calls>") is True
@@ -86,7 +86,7 @@ def test_detect_true_case_insensitive() -> None:
     ],
 )
 def test_detect_false_for_html_escape(value: str) -> None:
-    from okto_pulse.core.mcp.server import _detect_nested_parameter_xml
+    from core.mcp.server import _detect_nested_parameter_xml
 
     assert _detect_nested_parameter_xml(value) is False
 
@@ -101,7 +101,7 @@ def test_detect_false_for_html_escape(value: str) -> None:
     ],
 )
 def test_detect_false_for_natural_language_prose(value: str) -> None:
-    from okto_pulse.core.mcp.server import _detect_nested_parameter_xml
+    from core.mcp.server import _detect_nested_parameter_xml
 
     assert _detect_nested_parameter_xml(value) is False
 
@@ -116,7 +116,7 @@ def test_detect_false_for_natural_language_prose(value: str) -> None:
     ],
 )
 def test_detect_false_for_clean_strings(value: str) -> None:
-    from okto_pulse.core.mcp.server import _detect_nested_parameter_xml
+    from core.mcp.server import _detect_nested_parameter_xml
 
     assert _detect_nested_parameter_xml(value) is False
 
@@ -136,13 +136,13 @@ def test_detect_false_for_clean_strings(value: str) -> None:
     ],
 )
 def test_detect_safe_with_none_empty_whitespace(value: object) -> None:
-    from okto_pulse.core.mcp.server import _detect_nested_parameter_xml
+    from core.mcp.server import _detect_nested_parameter_xml
 
     assert _detect_nested_parameter_xml(value) is False  # type: ignore[arg-type]
 
 
 def test_detect_safe_with_non_string_input() -> None:
-    from okto_pulse.core.mcp.server import _detect_nested_parameter_xml
+    from core.mcp.server import _detect_nested_parameter_xml
 
     assert _detect_nested_parameter_xml(123) is False  # type: ignore[arg-type]
     assert _detect_nested_parameter_xml(["<parameter>"]) is False  # type: ignore[arg-type]
@@ -156,7 +156,7 @@ def test_detect_safe_with_non_string_input() -> None:
 
 @pytest.mark.asyncio
 async def test_decorator_emits_log_on_suspicious_arg(caplog: pytest.LogCaptureFixture) -> None:
-    from okto_pulse.core.mcp.server import _xml_safety_log_decorator
+    from core.mcp.server import _xml_safety_log_decorator
 
     sentinel = "ok-result"
 
@@ -180,7 +180,7 @@ async def test_decorator_emits_log_on_suspicious_arg(caplog: pytest.LogCaptureFi
 
 @pytest.mark.asyncio
 async def test_decorator_silent_with_clean_args(caplog: pytest.LogCaptureFixture) -> None:
-    from okto_pulse.core.mcp.server import _xml_safety_log_decorator
+    from core.mcp.server import _xml_safety_log_decorator
 
     sentinel = {"status": "ok", "n": 42}
 
@@ -199,7 +199,7 @@ async def test_decorator_silent_with_clean_args(caplog: pytest.LogCaptureFixture
 
 
 def test_decorator_preserves_signature() -> None:
-    from okto_pulse.core.mcp.server import _xml_safety_log_decorator
+    from core.mcp.server import _xml_safety_log_decorator
 
     async def original_tool(**kwargs):
         """Original docstring."""
@@ -214,7 +214,7 @@ def test_decorator_preserves_signature() -> None:
 
 @pytest.mark.asyncio
 async def test_decorator_does_not_alter_return_value() -> None:
-    from okto_pulse.core.mcp.server import _xml_safety_log_decorator
+    from core.mcp.server import _xml_safety_log_decorator
 
     payload = {"complex": [1, 2, 3], "nested": {"k": "v"}}
 
@@ -230,8 +230,8 @@ async def test_decorator_does_not_alter_return_value() -> None:
 
 @pytest.mark.asyncio
 async def test_common_mcp_wrapper_projects_core_permission_denials() -> None:
-    from okto_pulse.core.application.use_cases.base import PermissionDeniedError
-    from okto_pulse.core.mcp.server import _xml_safety_log_decorator
+    from core.application.use_cases.base import PermissionDeniedError
+    from core.mcp.server import _xml_safety_log_decorator
 
     detail = {
         "error": "permission_denied",
@@ -257,13 +257,13 @@ def test_inventory_all_tools_decorated_via_counter() -> None:
     `@mcp.tool()` call. By import time the counter must reflect 100% of
     registered tools (>= 160 at the time of the spec; test allows growth).
     """
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     assert mcp_server._XML_SAFETY_DECORATED_COUNT >= 160
 
 
 def test_mcp_tool_is_patched() -> None:
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     assert getattr(mcp_server.mcp.tool, "_xml_safety_patched", False) is True
 
@@ -272,7 +272,7 @@ def test_mcp_tool_is_patched() -> None:
 async def test_mcp_tool_patch_is_rebound_for_each_runtime_clone() -> None:
     """A catalog snapshot keeps XML safety without sharing clone mutations."""
 
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     source = mcp_server.mcp.resolve()
     clone = source.clone_for_runtime()

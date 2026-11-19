@@ -12,7 +12,7 @@ import pytest
 from pydantic import ValidationError
 from sqlalchemy import func, select, text
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Card,
     KnowledgeAssignmentRecord,
     KnowledgeMutationAttemptRecord,
@@ -22,23 +22,23 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     KnowledgeTombstoneRecord,
     Spec,
 )
-from okto_pulse.core.application.use_cases.mcp_spec_crud import (
+from core.application.use_cases.mcp_spec_crud import (
     McpDeriveSpecCommand,
 )
-from okto_pulse.core.domain.knowledge_selection import (
+from core.domain.knowledge_selection import (
     KnowledgePropagationMode,
     KnowledgeSelection,
     KnowledgeTargetType,
 )
-from okto_pulse.core.models.knowledge_propagation import (
+from core.models.knowledge_propagation import (
     DeriveSpecKnowledgeRequest,
 )
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.ports.knowledge_propagation import (
     KnowledgeParentKey,
     KnowledgeParentType,
     KnowledgeScopeLookup,
 )
-from okto_pulse.core.services.knowledge_propagation import (
+from core.services.knowledge_propagation import (
     KnowledgeCreationPreflightCommand,
     KnowledgeMutationCommand,
     KnowledgePropagationService,

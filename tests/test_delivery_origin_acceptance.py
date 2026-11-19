@@ -4,14 +4,14 @@ from datetime import datetime, timezone
 import pytest
 from sqlalchemy import insert, select, update
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     CodeInvestigationReceiptRevocationRow as Revocation,
     CodeInvestigationReceiptRow as Receipt,
     CodeInvestigationRequestRow as Request,
     ImplementationTargetRow as Target,
     ImplementationTargetExecutionRecordRow as Execution,
 )
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand, DeliveryBatchEntryError
+from core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand, DeliveryBatchEntryError
 from test_delivery_inline_execution import composed as _composed, db as _db, command, counts
 from test_delivery_execution_sets import composite_batch, seed_scope, native_verifier as _native_verifier
 
@@ -59,13 +59,13 @@ async def test_origin_refusal_rolls_back_preceding_progress_in_mixed_batch(compo
         assert (await session.get(Revocation, 'revoke-origin')) is not None
 
     if invalidity != 'revoked_receipt':
-        from okto_pulse.core.domain.code_traceability import (
+        from core.domain.code_traceability import (
             CodeInvestigationSelectorScopeMismatch, CodeInvestigationTrustLevel,
         )
-        from okto_pulse.core.models.code_traceability import ImplementationTargetResolutionSubmission
-        from okto_pulse.core.services.code_investigation import CodeInvestigationService
-        from okto_pulse.core.services.implementation_targets import ImplementationTargetService
-        from okto_pulse.community.adapters.sqlalchemy_models import ImplementationTargetResolutionRow
+        from core.models.code_traceability import ImplementationTargetResolutionSubmission
+        from core.services.code_investigation import CodeInvestigationService
+        from core.services.implementation_targets import ImplementationTargetService
+        from pulse_lite.adapters.sqlalchemy_models import ImplementationTargetResolutionRow
 
         resolution = ImplementationTargetResolutionSubmission(
             board_id='b', card_id='c',

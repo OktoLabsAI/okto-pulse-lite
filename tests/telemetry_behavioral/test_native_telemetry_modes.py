@@ -4,11 +4,11 @@ import sys
 
 import pytest
 
-from okto_pulse.community import cli
-from okto_pulse.community.adapters.telemetry_state import load_state, save_state
-from okto_pulse.community.adapters.telemetry_runtime import resolve_telemetry_config
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.telemetry.settings import record_consent
+from pulse_lite import cli
+from pulse_lite.adapters.telemetry_state import load_state, save_state
+from pulse_lite.adapters.telemetry_runtime import resolve_telemetry_config
+from core.infra.config import CoreSettings
+from core.telemetry.settings import record_consent
 from telemetry_behavioral.test_telemetry_local_first import _metrics_client
 
 

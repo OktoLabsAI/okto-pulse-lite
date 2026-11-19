@@ -5,12 +5,12 @@ from sqlalchemy import update
 
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_authorization import ACTOR, setup
-from okto_pulse.community.adapters.readiness_projection_worker import ReadinessProjectionProcessor
-from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader, CommunityReadinessClock
-from okto_pulse.community.adapters.worker_runners import TrackedBlockingExecution
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.core.ports.delivery_readiness import ReadinessActor
-from okto_pulse.core.services.delivery_readiness import DeliveryReadinessService
+from pulse_lite.adapters.readiness_projection_worker import ReadinessProjectionProcessor
+from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader, CommunityReadinessClock
+from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
+from pulse_lite.adapters.sqlalchemy_models import Card
+from core.ports.delivery_readiness import ReadinessActor
+from core.services.delivery_readiness import DeliveryReadinessService
 
 
 ledger = delivery.ledger

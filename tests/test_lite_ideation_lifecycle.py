@@ -1,0 +1,74 @@
+from core.domain.enums import IdeationStatus
+from core.domain.pending_qa import planning_qa_transition_requires_answers
+from core.domain.permissions import (
+    LITE_IDEATION_PERMISSION_INTRODUCTION_V1,
+    SDLC_TRANSITION_PERMISSION_INTRODUCTION_V1,
+)
+from core.domain.sdlc_registry import transition_contracts, transition_map, transition_permission_flag
+
+
+def test_ideation_can_enter_evaluation_and_return_to_draft():
+    moves = transition_map("ideation")
+    assert IdeationStatus.EVALUATING in moves[IdeationStatus.DRAFT]
+    assert IdeationStatus.DRAFT in moves[IdeationStatus.EVALUATING]
+    assert IdeationStatus.REVIEW in moves[IdeationStatus.DRAFT]
+    assert planning_qa_transition_requires_answers("ideation", IdeationStatus.EVALUATING)
+
+
+def test_ideation_completion_reuses_structural_gates():
+    edge = next(item for item in transition_contracts("ideation", "evaluating") if item.to_status == "done")
+    assert edge.gate == "ideation_done"
+    assert {"ambiguity_gate_ready", "resource_gate_ready"} <= set(edge.preconditions)
+    assert edge.policy_compliance
+
+
+def test_new_transitions_use_a_separate_permission_generation():
+    introduced = LITE_IDEATION_PERMISSION_INTRODUCTION_V1
+    expected = {
+        transition_permission_flag("ideation", "draft", "evaluating"),
+        transition_permission_flag("ideation", "evaluating", "draft"),
+    }
+    assert set(introduced.leaves) == expected
+    assert set(introduced.leaves).isdisjoint(SDLC_TRANSITION_PERMISSION_INTRODUCTION_V1.leaves)
+    assert set(dict(introduced.preset_grants)["Spec"]) == expected
+
+
+def test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    from pulse_lite.main import create_community_app
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("DATA_DIR", str(tmp_path / "pulse-home"))
+    monkeypatch.setenv("KG_EMBEDDING_MODE", "stub")
+    monkeypatch.setenv("KG_CLEANUP_ENABLED", "false")
+    for key in ("DATABASE_URL", "KG_BASE_DIR", "UPLOAD_DIR", "METRICS_DIR"):
+        monkeypatch.delenv(key, raising=False)
+
+    def checked(response, status=200):
+        assert response.status_code == status, response.text
+        return response.json()
+
+    with TestClient(create_community_app()) as client:
+        board = checked(client.post("/api/v1/boards", json={
+            "name": "Lifecycle test", "settings": {
+                "allow_agent_self_answering": False,
+                "require_full_context_for_critical_actions": False,
+            },
+        }), 201)
+        target = checked(client.post(f"/api/v1/boards/{board['id']}/ideations", json={
+            "title": "Show current model results",
+        }), 201)
+        path = f"/api/v1/ideations/{target['id']}"
+        question = checked(client.post(path + "/qa", json={"question": "Which results qualify?"}), 201)
+        answered = checked(client.post(
+            path + f"/qa/{question['id']}/answer",
+            json={"answer": "Results for the current revision"},
+        ))
+        assert answered["answered_at"]
+        response = checked(client.post(path + "/move", json={"status": "evaluating"}))
+        assert response["status"] == "evaluating"
+        reopened = checked(client.post(path + "/move", json={"status": "draft"}))
+        assert reopened["status"] == "draft"
+        assert reopened["edition"] == target["edition"] + 1
+        qa = checked(client.get(path + "/qa"))
+        assert [item["id"] for item in qa] == [question["id"]]

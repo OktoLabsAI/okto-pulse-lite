@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy import String, inspect, select, update
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     StorageFormatError, current_schema_contract, initialize_current_schema,
 )
 from test_current_relational_schema import snapshot

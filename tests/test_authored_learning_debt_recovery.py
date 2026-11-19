@@ -1,13 +1,13 @@
 """KG7.5: authored recovery discharges only its demonstrated technical debt."""
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_canonical_debt import CommunitySqlAlchemyCanonicalDebtStore
-from okto_pulse.core.kg.canonical_learning_partition import (
+from pulse_lite.adapters.sqlalchemy_canonical_debt import CommunitySqlAlchemyCanonicalDebtStore
+from core.kg.canonical_learning_partition import (
     HISTORICAL_DEBT_REASON, PARTITION_TARGET_STATUS, _stable_content_hash,
 )
-from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
-from okto_pulse.core.ports.canonical_debt import register_canonical_debt_store
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+from core.ports.canonical_debt import register_canonical_debt_store
+from core.services.canonical_debt_service import upsert_canonical_debt
 from test_learning_materialization_worker import (
     runtime as _runtime, independent_gates as _independent_gates,
     graph_runtime as _graph_runtime, work_store as _work_store, deliver_capture_events,
@@ -74,7 +74,7 @@ async def test_recovered_authored_projection_closes_its_technical_debt(graph_run
 
 @pytest.mark.asyncio
 async def test_debt_reconciliation_rolls_back_with_failed_relational_ack(graph_runtime, monkeypatch):
-    from okto_pulse.core.ports.consolidation import get_consolidation_persistence_port
+    from core.ports.consolidation import get_consolidation_persistence_port
     runtime, capture, selection, persister = graph_runtime
     factory, _, source_store, _ = runtime
     debts = CommunitySqlAlchemyCanonicalDebtStore()

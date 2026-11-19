@@ -35,7 +35,7 @@ def test_fresh_bootstrap_has_generation_on_all_node_types(kg_tempdir):
 
 
 def test_native_generation_is_read_without_converting_incomplete_nodes(kg_tempdir):
-    from okto_pulse.core.kg.primitives import KGPrimitiveError, _node_generation
+    from core.kg.primitives import KGPrimitiveError, _node_generation
 
     board_id = str(uuid.uuid4())
     bootstrap_board_graph(board_id)
@@ -56,7 +56,7 @@ def test_native_generation_is_read_without_converting_incomplete_nodes(kg_tempdi
 @pytest.mark.parametrize("rows", [[], [[]], [[None]], [[-1]], [[True]], [["0"]], [[0.5]]])
 def test_incomplete_generation_never_becomes_a_successor_identity(rows):
     from types import SimpleNamespace
-    from okto_pulse.core.kg.primitives import KGPrimitiveError, _node_generation
+    from core.kg.primitives import KGPrimitiveError, _node_generation
 
     class ReadOnlyScope:
         def execute(self, statement, parameters):
@@ -70,7 +70,7 @@ def test_incomplete_generation_never_becomes_a_successor_identity(rows):
 
 
 def test_generation_read_failure_is_not_interpreted_as_zero():
-    from okto_pulse.core.kg.primitives import KGPrimitiveError, _node_generation
+    from core.kg.primitives import KGPrimitiveError, _node_generation
 
     class UnavailableScope:
         def execute(self, _statement, _parameters):

@@ -6,7 +6,7 @@ import ast
 import importlib
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     REQUIRED_EVIDENCE,
     build_adapter_inventory,
 )
@@ -17,7 +17,7 @@ CORE_ROOT = Path(__file__).resolve().parents[1]
 SRC_ROOT = CORE_ROOT / "src"
 COMMUNITY_ROOT = community_repo_for(CORE_ROOT)
 COMMUNITY_SRC_ROOT = COMMUNITY_ROOT / "src"
-CONTRACT_MODULE = "okto_pulse.core.application.rebuild_ports"
+CONTRACT_MODULE = "core.application.rebuild_ports"
 
 _TARGET_KEYS = {
     "board_source_store": {
@@ -73,7 +73,7 @@ def test_fcc02a_rebuild_contract_module_is_pure_and_importable() -> None:
         "sqlite3",
         "sqlalchemy",
         "pathlib",
-        "okto_pulse.community",
+        "pulse_lite",
     }
     for forbidden in forbidden_imports:
         assert all(forbidden not in name for name in imported_names)

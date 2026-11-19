@@ -14,7 +14,7 @@ from unittest.mock import AsyncMock
 import pytest
 from sqlalchemy import event, func, select, update
 from sqlalchemy.exc import IntegrityError
-from okto_pulse.core.kg.board_source_store import (SPEC_CONTENT_COLUMNS, canonical_content_hash, projected_root_content_hash)
+from core.kg.board_source_store import (SPEC_CONTENT_COLUMNS, canonical_content_hash, projected_root_content_hash)
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -24,15 +24,15 @@ from sqlalchemy.ext.asyncio import (
 
 # Import the service before requirement_lint's port module.  Core's broad
 # services package exports otherwise make direct cold imports order-sensitive.
-from okto_pulse.core.services.quality_assessment import QualityAssessmentService
-from okto_pulse.core.application.domain_event_delivery import (
+from core.services.quality_assessment import QualityAssessmentService
+from core.application.domain_event_delivery import (
     event_from_stored,
 )
 
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog,
     Board,
     DomainEventHandlerExecution,
@@ -52,33 +52,33 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     SpecHistory,
     SpecQAItem,
 )
-from okto_pulse.community.adapters.sqlalchemy_quality_assessment import (
+from pulse_lite.adapters.sqlalchemy_quality_assessment import (
     CommunitySqlAlchemyQualityAssessment,
     CommunitySqlAlchemyQualityAssessmentPreflightReader,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_database import (
     install_community_sqlite_pragmas,
 )
-from okto_pulse.community.api.quality_summary_projection import (
+from pulse_lite.api.quality_summary_projection import (
     load_quality_summaries_for_page,
     quality_summary_field,
 )
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.enums import (
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.realm import RealmScope
+from core.domain.execution_contract import new_execution_contract
+from core.domain.enums import (
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentAnchorCatalog,
     AssessmentAuthoritySnapshot,
     AssessmentDigestSet,
@@ -101,14 +101,14 @@ from okto_pulse.core.domain.quality_assessment import (
     QualityFindingDraft,
     ScoreDirection,
 )
-from okto_pulse.core.domain.quality_canonicalization import (
+from core.domain.quality_canonicalization import (
     SEMANTIC_FIELD_MANIFEST_V1,
     canonical_sha256,
     clarification_digest_v1,
     semantic_content_digest_v1,
 )
-from okto_pulse.core.domain.requirement_lint import RequirementLocale
-from okto_pulse.core.ports.quality_assessment import (
+from core.domain.requirement_lint import RequirementLocale
+from core.ports.quality_assessment import (
     AssessmentAuthorityConflict,
     AssessmentHeadRevisionConflict,
     AssessmentIdempotencyConflict,
@@ -121,8 +121,8 @@ from okto_pulse.core.ports.quality_assessment import (
     QualityAssessmentPersistencePort,
     QualityAssessmentPersistenceError,
 )
-from okto_pulse.core.ports.domain_event_delivery import StoredDomainEvent
-from okto_pulse.core.services.ska_observability import (
+from core.ports.domain_event_delivery import StoredDomainEvent
+from core.services.ska_observability import (
     reset_ska_metric_samples_for_tests,
     ska_metric_samples,
 )
@@ -160,7 +160,7 @@ def _quality_adapter_isolated_from_semantic_listeners():
     always reinstalled, so isolation is deterministic in any suite order.
     """
 
-    from okto_pulse.community.adapters import (
+    from pulse_lite.adapters import (
         sqlalchemy_policy_subject_versioning as _psv,
     )
 
@@ -250,7 +250,7 @@ def _lint_bundle(
 ):
     # Native external assessment input. These adapter tests inject authority and
     # input resolution; they do not qualify the external preflight use case.
-    from okto_pulse.core.domain.requirement_lint import external_requirement_lint_digests_v1
+    from core.domain.requirement_lint import external_requirement_lint_digests_v1
     payload = _spec_payload() if payload is None else payload
     digests = external_requirement_lint_digests_v1(
         content_digest=semantic_content_digest_v1(AssessmentSubjectType.SPEC, payload),
@@ -1401,7 +1401,7 @@ async def _seed_projection_receipt(rig, *, edition=1):
 
 @pytest.mark.parametrize("change", ["none", "version", "clarification", "policy", "edition"])
 async def test_native_projection_and_rebuild_share_edition_selector_and_immutable_history(rig, change):
-    from okto_pulse.community.adapters.board_source_reader import (
+    from pulse_lite.adapters.board_source_reader import (
         CommunityBoardSourceReader, _current_quality_head_fingerprints,
     )
     database_path = await _seed_projection_receipt(rig)

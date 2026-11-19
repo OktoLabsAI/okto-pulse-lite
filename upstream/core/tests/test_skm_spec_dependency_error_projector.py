@@ -6,15 +6,15 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.application.use_cases.spec_dependencies import (
+from core.application.use_cases.spec_dependencies import (
     AddSpecDependencyUseCase,
 )
-from okto_pulse.core.domain.spec_dependency import (
+from core.domain.spec_dependency import (
     SPEC_DEPENDENCY_CURSOR_MAX_LENGTH,
     SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH,
     SpecDependencyOperationError,
 )
-from okto_pulse.core.inbound.spec_dependency_error import (
+from core.inbound.spec_dependency_error import (
     SPEC_DEPENDENCY_PUBLIC_ERROR_CODES,
     project_spec_dependency_error,
     spec_dependency_http_status,
@@ -114,7 +114,7 @@ def test_unknown_code_and_exception_collapse_to_same_safe_internal_error() -> No
 
 
 def test_mcp_dependency_error_payload_uses_the_shared_projector() -> None:
-    from okto_pulse.core.mcp.server import _spec_dependency_error_payload
+    from core.mcp.server import _spec_dependency_error_payload
 
     secret = "raw database exception DO-NOT-LEAK"
     payload = json.loads(
@@ -149,7 +149,7 @@ def test_mcp_dependency_error_payload_uses_the_shared_projector() -> None:
 
 
 def test_mcp_dependency_tools_publish_shared_core_input_bounds() -> None:
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     remove_properties = mcp_server.mcp._tool_manager._tools[
         "okto_pulse_remove_spec_dependency"
@@ -186,7 +186,7 @@ class _UowFactory:
 
 @pytest.mark.asyncio
 async def test_mcp_dependency_tool_fails_closed_for_unexpected_exception() -> None:
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     secret = "driver failure password=DO-NOT-LEAK"
     context = SimpleNamespace(

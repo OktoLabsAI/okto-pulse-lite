@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.quarantine import (
+from core.kg.quarantine import (
     DEFAULT_RETENTION_DAYS,
     KGQuarantineService,
     MANIFEST_FILENAME,
@@ -29,7 +29,7 @@ from okto_pulse.core.kg.quarantine import (
     get_quarantine_counter_samples,
     reset_quarantine_counter,
 )
-from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
+from core.kg.interfaces.storage_ref import StorageRef
 
 
 def _storage_ref(path: Path) -> StorageRef:
@@ -448,7 +448,7 @@ def test_manifest_failed_preserves_evidence_as_partial(
     src = _make_file(kg_root / "boards" / "b1" / "graph.lbug", "important-evidence")
 
     # Force json.dump to raise so the manifest write fails.
-    import okto_pulse.core.kg.quarantine as module
+    import core.kg.quarantine as module
 
     def boom_dump(*args, **kwargs):
         raise OSError("simulated disk full during manifest write")
@@ -492,7 +492,7 @@ def _initialize_real_global_storage():
         global_discovery_writer_scope,
     )
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,
@@ -523,7 +523,7 @@ def test_purge_global_discovery_storage_goes_through_quarantine():
     """val_79e6f555 regression: purge_global_discovery_storage MUST move the
     global discovery storage (primary + sidecars) to quarantine first."""
     import global_graph_testing as gd_schema
-    import okto_pulse.core.kg.quarantine as quarantine_module
+    import core.kg.quarantine as quarantine_module
 
     composition = _initialize_real_global_storage()
     active = _global_active_path(composition)
@@ -563,8 +563,8 @@ def test_rebuild_from_scratch_quarantines_discovery_before_drop():
     (c) NO ``discovery_backup_*`` artifact exists, (d) bootstrap
     re-materializes a fresh graph.
     """
-    import okto_pulse.core.kg.global_discovery.clustering as clustering
-    import okto_pulse.core.kg.quarantine as quarantine_module
+    import core.kg.global_discovery.clustering as clustering
+    import core.kg.quarantine as quarantine_module
 
     composition = _initialize_real_global_storage()
     active = _global_active_path(composition)
@@ -611,7 +611,7 @@ def test_purge_global_discovery_aborts_when_quarantine_fails():
     take the artifacts, the routed purge reports failure and the live global
     storage stays intact — it is never dropped un-quarantined."""
     import global_graph_testing as gd_schema
-    import okto_pulse.core.kg.quarantine as quarantine_module
+    import core.kg.quarantine as quarantine_module
 
     composition = _initialize_real_global_storage()
     active = _global_active_path(composition)

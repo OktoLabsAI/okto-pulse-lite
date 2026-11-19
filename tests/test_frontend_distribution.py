@@ -11,10 +11,10 @@ import pytest
 
 def test_windows_checkout_preserves_packaged_asset_bytes(tmp_path):
     """Git must not change the bytes authenticated by the SPA manifest."""
-    from okto_pulse.community.adapters.frontend_distribution import require_compatible_frontend
+    from pulse_lite.adapters.frontend_distribution import require_compatible_frontend
 
     repo = Path(__file__).resolve().parents[1]
-    relative = Path("src/okto_pulse/community/frontend_dist")
+    relative = Path("src/pulse_lite/frontend_dist")
     bundle = tmp_path / relative
     bundle.parent.mkdir(parents=True)
     shutil.copytree(repo / relative, bundle)
@@ -37,10 +37,10 @@ def test_windows_checkout_preserves_packaged_asset_bytes(tmp_path):
 
 def test_tracked_frontend_bytes_match_the_distribution_manifest(tmp_path):
     """Changing attributes must also migrate previously normalized Git blobs."""
-    from okto_pulse.community.adapters.frontend_distribution import require_compatible_frontend
+    from pulse_lite.adapters.frontend_distribution import require_compatible_frontend
 
     repo = Path(__file__).resolve().parents[1]
-    relative = Path("src/okto_pulse/community/frontend_dist")
+    relative = Path("src/pulse_lite/frontend_dist")
     manifest_name = "pulse-frontend-contract.json"
     manifest = json.loads((repo / relative / manifest_name).read_text(encoding="utf-8"))
     names = [manifest_name, *(entry["path"] for entry in manifest["files"])]
@@ -54,7 +54,7 @@ def test_tracked_frontend_bytes_match_the_distribution_manifest(tmp_path):
 
 
 def test_incompatible_frontend_refuses_before_runtime_state(tmp_path, monkeypatch):
-    from okto_pulse.community import main
+    from pulse_lite import main
 
     (tmp_path / "index.html").write_text("<html>old frontend</html>", encoding="utf-8")
     (tmp_path / "pulse-frontend-contract.json").write_text(json.dumps({
@@ -68,8 +68,8 @@ def test_incompatible_frontend_refuses_before_runtime_state(tmp_path, monkeypatc
 
 
 def _bundle(root):
-    from okto_pulse.community import __version__
-    from okto_pulse.community.adapters.distribution_compatibility import EXPECTED_CORE_CONTRACT
+    from pulse_lite import __version__
+    from pulse_lite.adapters.distribution_compatibility import EXPECTED_CORE_CONTRACT
 
     content = b"<html>qualified frontend</html>"
     (root / "index.html").write_bytes(content)
@@ -85,8 +85,8 @@ def _write(root, manifest):
 
 
 def test_valid_frontend_is_read_only_and_packaged_bundle_is_admitted(tmp_path):
-    from okto_pulse.community.main import FRONTEND_DIR
-    from okto_pulse.community.adapters.frontend_distribution import require_compatible_frontend
+    from pulse_lite.main import FRONTEND_DIR
+    from pulse_lite.adapters.frontend_distribution import require_compatible_frontend
 
     _bundle(tmp_path)
     before = {path.name: path.read_bytes() for path in tmp_path.iterdir()}
@@ -110,7 +110,7 @@ def test_valid_frontend_is_read_only_and_packaged_bundle_is_admitted(tmp_path):
     ("oversized_asset", "frontend_asset_budget_exceeded"),
 ])
 def test_incompatible_artifacts_are_refused_without_repair(tmp_path, damage, reason):
-    from okto_pulse.community.adapters.frontend_distribution import require_compatible_frontend
+    from pulse_lite.adapters.frontend_distribution import require_compatible_frontend
 
     manifest = _bundle(tmp_path)
     if damage == "release":

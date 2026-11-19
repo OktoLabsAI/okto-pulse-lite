@@ -6,12 +6,12 @@ import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.guidelines import router as guidelines_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
+from pulse_lite.api.guidelines import router as guidelines_router
+from pulse_lite.api import auth_deps as _auth_mod
+from pulse_lite.api.deps import get_unit_of_work
+from core.infra.database import get_session_factory
+from core.ports.authentication import Principal
+from core.runtime_registry import resolve_unit_of_work_factory
 from sqlalchemy_test_models import Board
 
 

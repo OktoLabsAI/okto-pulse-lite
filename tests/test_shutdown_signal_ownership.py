@@ -6,7 +6,7 @@ import pytest
 
 @pytest.mark.asyncio
 async def test_sigint_handler_is_owned_and_prior_handler_restored():
-    from okto_pulse.community import main
+    from pulse_lite import main
 
     previous = signal.getsignal(signal.SIGINT)
     calls = []

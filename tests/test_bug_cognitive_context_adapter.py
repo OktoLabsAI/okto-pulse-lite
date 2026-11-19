@@ -6,21 +6,21 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.bug_cognitive_context import (
+from pulse_lite.adapters.bug_cognitive_context import (
     CommunityBugCognitiveContextAssembler,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_engine,
     build_community_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     AmendmentHotfixRevision,
     Board,
     Card,
     Comment,
     Spec,
 )
-from okto_pulse.core.kg.bug_cognitive_closure import classify_bug_evidence
+from core.kg.bug_cognitive_closure import classify_bug_evidence
 
 
 class _CanonicalBugReader:
@@ -44,7 +44,7 @@ async def test_semantic_write_snapshot_serializes_related_evidence_until_caller_
     engine, factory = await _runtime(tmp_path / 'semantic-serialized.db')
     graph = _CanonicalBugReader(fail=True)
     assembler = CommunityBugCognitiveContextAssembler(graph)
-    from okto_pulse.core.ports.bug_cognitive_context import BugSemanticWriteSnapshotReader
+    from core.ports.bug_cognitive_context import BugSemanticWriteSnapshotReader
     assert isinstance(assembler, BugSemanticWriteSnapshotReader)
     try:
         await _seed_full_context(factory)
@@ -279,7 +279,7 @@ async def test_semantic_snapshot_never_loads_foreign_or_missing_bug(tmp_path, bo
 
 
 async def _runtime(path: Path):  # noqa: ANN202
-    from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+    from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
     engine = build_community_engine(f"sqlite+aiosqlite:///{path}")
     await initialize_current_schema(engine, current_schema_contract())
     return engine, build_community_session_factory(engine)
@@ -287,9 +287,9 @@ async def _runtime(path: Path):  # noqa: ANN202
 
 async def _seed_full_context(session_factory) -> None:  # noqa: ANN001
     from datetime import datetime, timezone
-    from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-    from okto_pulse.core.domain.execution_contract import new_execution_contract
-    from okto_pulse.core.services.test_scenario_lifecycle import (
+    from core.domain.architecture_adoption import ArchitectureAdoptionScope
+    from core.domain.execution_contract import new_execution_contract
+    from core.services.test_scenario_lifecycle import (
         compute_execution_attestation_sha256,
         compute_test_scenario_semantic_sha256,
     )

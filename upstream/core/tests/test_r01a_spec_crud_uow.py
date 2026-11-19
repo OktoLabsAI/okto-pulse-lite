@@ -19,12 +19,12 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import specs as specs_api
-from okto_pulse.community.api.specs import router as specs_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import get_realm_id, require_user
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api import specs as specs_api
+from pulse_lite.api.specs import router as specs_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import get_realm_id, require_user
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
 
 USER = "r01a-fu3a-user"
 OTHER = "r01a-fu3a-other"
@@ -69,8 +69,8 @@ async def _seed_board(owner: str = USER) -> str:
 
 
 async def _seed_spec(board_id: str, owner: str = USER) -> str:
-    from okto_pulse.core.models.schemas import SpecCreate
-    from okto_pulse.core.services import SpecService
+    from core.models.schemas import SpecCreate
+    from core.services import SpecService
 
     async with get_session_factory()() as db:
         spec = await SpecService(db).create_spec(
@@ -86,7 +86,7 @@ async def _seed_spec(board_id: str, owner: str = USER) -> str:
 
 
 async def _spec_exists(spec_id: str) -> bool:
-    from okto_pulse.core.services import SpecService
+    from core.services import SpecService
 
     async with get_session_factory()() as db:
         return await SpecService(db).get_spec(spec_id) is not None
@@ -188,7 +188,7 @@ async def test_update_spec_403_when_permission_denied() -> None:
     board_id = await _seed_board()
     spec_id = await _seed_spec(board_id)
     with patch(
-        "okto_pulse.core.domain.permissions.check_permission",
+        "core.domain.permissions.check_permission",
         return_value="permission_denied: spec.integration_requirements.create",
     ):
         resp = _client().patch(f"{PREFIX}/specs/{spec_id}", json=_IR_CHANGE)
@@ -198,20 +198,20 @@ async def test_update_spec_403_when_permission_denied() -> None:
 
 @pytest.mark.asyncio
 async def test_update_spec_permission_use_case_raises_permission_denied() -> None:
-    from okto_pulse.core.application.use_cases import (
+    from core.application.use_cases import (
         PermissionDeniedError,
         UpdateSpecCommand,
         UpdateSpecUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.models.schemas import SpecUpdate
+    from core.application.use_cases.base import ActorContext
+    from core.models.schemas import SpecUpdate
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
     board_id = await _seed_board()
     spec_id = await _seed_spec(board_id)
     actor = ActorContext(USER, "rest", realm_id=LOCAL_REALM_ID)
     uowf = SQLAlchemyUnitOfWorkFactory(get_session_factory())
     with patch(
-        "okto_pulse.core.domain.permissions.check_permission",
+        "core.domain.permissions.check_permission",
         return_value="permission_denied",
     ):
         with pytest.raises(PermissionDeniedError):
@@ -296,18 +296,18 @@ def test_spec_crud_endpoints_take_uow_not_raw_session() -> None:
 
 
 def test_spec_crud_use_case_module_has_no_api_or_session_in_public_surface() -> None:
-    """Clean Core: the use case module imports no okto_pulse.community.api and exposes
+    """Clean Core: the use case module imports no pulse_lite.api and exposes
     no AsyncSession/select/get_db in its source."""
     import ast
     from pathlib import Path
 
-    from okto_pulse.core.application.use_cases import spec_crud
+    from core.application.use_cases import spec_crud
 
     src = Path(spec_crud.__file__).read_text(encoding="utf-8")
     tree = ast.parse(src)
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom):
-            assert not (node.module or "").startswith("okto_pulse.community.api"), node.module
+            assert not (node.module or "").startswith("pulse_lite.api"), node.module
     names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
     assert "AsyncSession" not in names
     assert "get_db" not in names

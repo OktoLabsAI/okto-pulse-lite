@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.global_discovery_layout import (
+from pulse_lite.adapters.global_discovery_layout import (
     GlobalDiscoveryLayoutError,
     active_pointer_path,
     generation_graph_path,
@@ -13,11 +13,11 @@ from okto_pulse.community.adapters.global_discovery_layout import (
     switch_active_generation,
     write_generation_manifest,
 )
-from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+from core.kg.interfaces.global_discovery_recovery import (
     GlobalDiscoveryBoardSeed,
     GlobalDiscoveryDigestSeed,
 )
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.interfaces.graph_transaction import GraphStatementResult
 
 
 _SCHEMA = ("Board", "DecisionDigest", "CONTAINS_DECISION")
@@ -214,7 +214,7 @@ def test_active_pointer_rejects_unsafe_generation_id_before_path_resolution(tmp_
 
 
 def test_community_workflow_adds_candidate_before_similarity_and_proposal(active_runtime_registry):
-    from okto_pulse.community.adapters.resources import register_and_freeze_community_resource_catalog
+    from pulse_lite.adapters.resources import register_and_freeze_community_resource_catalog
     transaction = register_and_freeze_community_resource_catalog(active_runtime_registry)
     frozen, _ = transaction.require_frozen_projection()
     workflow = next(spec.read() for spec in frozen.specs() if spec.uri == "okto-pulse://workflows/kg")
@@ -229,10 +229,10 @@ def test_community_workflow_adds_candidate_before_similarity_and_proposal(active
 
 
 def test_community_artifact_store_persists_global_recovery_status(tmp_path):
-    from okto_pulse.community.adapters.rebuild_audit_storage import (
+    from pulse_lite.adapters.rebuild_audit_storage import (
         CommunityFileSystemRebuildAuditArtifactStore,
     )
-    from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+    from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 
     store = CommunityFileSystemRebuildAuditArtifactStore(tmp_path)
     key = RebuildAuditKey(
@@ -278,8 +278,8 @@ def _coherent_adopt_state() -> dict:
 def _write_adoption_journal(live: Path, run_id: str, phase: str, *, fsync=True):
     """Write a nonterminal adoption journal to disk for the given run/phase."""
 
-    import okto_pulse.community.adapters.global_discovery_recovery as rec_mod
-    from okto_pulse.core.ports.global_discovery_recovery_control import (
+    import pulse_lite.adapters.global_discovery_recovery as rec_mod
+    from core.ports.global_discovery_recovery_control import (
         recovery_attempt_id,
     )
 
@@ -323,7 +323,7 @@ class _CloseErrorAdoptRuntime:
         self.close_calls = 0
 
     def list_schema_objects(self):
-        from okto_pulse.core.kg.interfaces.graph_errors import GraphCorruption
+        from core.kg.interfaces.graph_errors import GraphCorruption
 
         raise GraphCorruption("synthetic corrupt adoption copy")
 
@@ -337,8 +337,8 @@ def _patch_fsync_directory_true(monkeypatch):
     """Pin every directory-fsync boundary True so an injected/inherited false is
     isolated (Windows dir fsync is naturally False)."""
 
-    import okto_pulse.community.adapters.global_discovery_layout as layout_mod
-    import okto_pulse.community.adapters.global_discovery_recovery as rec_mod
+    import pulse_lite.adapters.global_discovery_layout as layout_mod
+    import pulse_lite.adapters.global_discovery_recovery as rec_mod
 
     monkeypatch.setattr(layout_mod, "fsync_directory", lambda _p: True)
     monkeypatch.setattr(rec_mod, "fsync_directory", lambda _p: True)
@@ -401,7 +401,7 @@ def _publish_real_generation(live: Path, generation_id: str) -> str:
     """Publish a real, internally-consistent active generation (manifest +
     pointer) and return its true manifest SHA."""
 
-    from okto_pulse.community.adapters.global_discovery_layout import generation_dir
+    from pulse_lite.adapters.global_discovery_layout import generation_dir
 
     gdir = generation_dir(live, generation_id)
     gdir.mkdir(parents=True, exist_ok=True)
@@ -434,7 +434,7 @@ class _HoldClearLive(_UnreadableLiveRuntime):
             raise RuntimeError("hold-clear")
         # Mirror the real runtime: physically clear the durable marker so a
         # marker-absent second reconcile is a true idempotent no-op.
-        from okto_pulse.community.adapters.global_discovery_bootstrap_marker import (
+        from pulse_lite.adapters.global_discovery_bootstrap_marker import (
             clear_bootstrap_marker,
         )
 

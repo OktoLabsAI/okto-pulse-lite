@@ -3,9 +3,9 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from okto_pulse.community.adapters import content_ingestion as adapter_module
-from okto_pulse.community.adapters.content_ingestion import CommunityContentIngestionResolver
-from okto_pulse.core.ports.content_ingestion import ContentIngestionError
+from pulse_lite.adapters import content_ingestion as adapter_module
+from pulse_lite.adapters.content_ingestion import CommunityContentIngestionResolver
+from core.ports.content_ingestion import ContentIngestionError
 
 
 @pytest.mark.asyncio

@@ -701,14 +701,14 @@ describe('DefaultBoardConfigPanel', () => {
     expect(apiMock.createDefaultBoardConfigVersion).not.toHaveBeenCalled();
   });
 
-  it('versions the independent reviewer policy in Global Default', async () => {
+  it('versions the reviewer attribution setting in Global Default', async () => {
     render(<DefaultBoardConfigPanel boardId="b1" />);
 
-    expect(await screen.findByTestId('reviewer-separation-mode-enforce')).toHaveAttribute(
+    expect(await screen.findByTestId('reviewer-separation-mode-warn')).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    fireEvent.click(screen.getByTestId('reviewer-separation-mode-warn'));
+    fireEvent.click(screen.getByTestId('reviewer-separation-mode-off'));
 
     expect(apiMock.createDefaultBoardConfigVersion).not.toHaveBeenCalled();
     expect(screen.getByTestId('dbc-template-dirty')).toBeInTheDocument();
@@ -718,7 +718,7 @@ describe('DefaultBoardConfigPanel', () => {
     expect(apiMock.createDefaultBoardConfigVersion).toHaveBeenCalledWith(expect.objectContaining({
       activate: true,
       settings_payload: expect.objectContaining({
-        reviewer_separation_mode: 'warn',
+        reviewer_separation_mode: 'off',
       }),
     }));
   });

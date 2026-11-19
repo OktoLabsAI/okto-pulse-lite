@@ -9,16 +9,16 @@ import pytest
 from fastapi import HTTPException
 from fastapi.params import Depends
 
-import okto_pulse.community.api.kg_routes as kg_routes
-import okto_pulse.community.adapters.kg_events as community_kg_events
-import okto_pulse.core.application.kg_events_hub as kg_events_hub
-from okto_pulse.community.adapters.kg_events import poll_community_kg_events
-from okto_pulse.community.api.kg_routes import (
+import pulse_lite.api.kg_routes as kg_routes
+import pulse_lite.adapters.kg_events as community_kg_events
+import core.application.kg_events_hub as kg_events_hub
+from pulse_lite.adapters.kg_events import poll_community_kg_events
+from pulse_lite.api.kg_routes import (
     poll_kg_events,
     require_kg_stream_board_actor,
     stream_kg_events,
 )
-from okto_pulse.core.ports.kg_events import KGEventsPoll, KGOutboxEvent
+from core.ports.kg_events import KGEventsPoll, KGOutboxEvent
 
 
 class _Reader:

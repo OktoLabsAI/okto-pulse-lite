@@ -11,13 +11,13 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.semantic_assessment_v2_capabilities import (
+from pulse_lite.adapters.semantic_assessment_v2_capabilities import (
     CommunitySemanticAssessmentV2Capabilities,
 )
-from okto_pulse.community.adapters.current_schema_guards import (
+from pulse_lite.adapters.current_schema_guards import (
     semantic_pinpoint_v2_sqlite_trigger_manifest,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Ideation,
     Refinement,
     SemanticGuidelineAssessmentV2Row,
@@ -25,26 +25,26 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     SemanticGuidelineMetricResultV2Row,
     Spec,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import (
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import (
     ASSESSMENT_CONTRACT_V2,
     FINDING_CONTRACT_V2,
     METRIC_RESULT_CONTRACT_V2,
     CommunitySqlAlchemySemanticGuidelineAssessmentV2,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_subject_projection import (
+from pulse_lite.adapters.sqlalchemy_semantic_subject_projection import (
     CommunitySqlAlchemySemanticSubjectProjection,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
     CommunitySqlAlchemySemanticGuidelineAssessment,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     PolicyEntityType,
     PolicySubjectRef,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentAssessor,
 )
-from okto_pulse.core.domain.guideline_semantic_v2 import (
+from core.domain.guideline_semantic_v2 import (
     AnchorSnapshot,
     SemanticAnchorAvailability,
     SemanticAssessmentRequestV2,
@@ -52,18 +52,18 @@ from okto_pulse.core.domain.guideline_semantic_v2 import (
     SemanticPinpointKind,
     SemanticPinpointV2,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef,
     FindingAnchorType,
     FindingSeverity,
     UnboundFindingAnchor,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.ports.guideline_policy import (
+from core.domain.quality_canonicalization import canonical_sha256
+from core.ports.guideline_policy import (
     GuidelinePolicyEditionConflict,
     GuidelinePolicyIdempotencyConflict,
 )
-from okto_pulse.core.ports.semantic_subject_projection import (
+from core.ports.semantic_subject_projection import (
     SemanticAssessmentV2PersistencePort,
     SemanticAssessmentV2ReadPort,
     SemanticFindingV2ReadPort,
@@ -73,13 +73,13 @@ from okto_pulse.core.ports.semantic_subject_projection import (
     SemanticSubjectProjectionRequest,
 )
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract,
 )
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory,
     install_community_sqlite_pragmas,
 )
@@ -211,8 +211,8 @@ def test_native_finding_read_signature_matches_public_port(method):
 
 @pytest.mark.asyncio
 async def test_native_finding_read_preserves_sealed_identity_and_board_scope(tmp_path):
-    from okto_pulse.core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
-    from okto_pulse.core.ports.guideline_policy import GuidelinePolicyDigestConflict
+    from core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
+    from core.ports.guideline_policy import GuidelinePolicyDigestConflict
 
     engine = _engine(tmp_path / "native-finding-read.db")
     factory = build_community_session_factory(engine)
@@ -270,8 +270,8 @@ def test_v2_read_adapter_signature_matches_public_core_port(method) -> None:
 @pytest.mark.asyncio
 async def test_native_history_keyset_filters_board_and_preserves_previous_edition(tmp_path, monkeypatch):
     from datetime import datetime
-    from okto_pulse.core.domain.guideline_semantic_assessment import SemanticAssessmentState
-    from okto_pulse.community.adapters import sqlalchemy_semantic_guideline_v2 as module
+    from core.domain.guideline_semantic_assessment import SemanticAssessmentState
+    from pulse_lite.adapters import sqlalchemy_semantic_guideline_v2 as module
 
     engine = _engine(tmp_path / "native-semantic-history.db")
     factory = build_community_session_factory(engine)
@@ -566,11 +566,11 @@ async def test_native_receipt_identity_and_replay_are_board_scoped(tmp_path):
 async def test_board_erasure_removes_v2_findings_before_releasing_permit(tmp_path):
     from sqlalchemy import delete, func
     from sqlalchemy.exc import IntegrityError
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_models import (
         Board,
         BoardErasurePermit,
     )
-    from okto_pulse.community.adapters.sqlalchemy_kg_governance import (
+    from pulse_lite.adapters.sqlalchemy_kg_governance import (
         CommunitySqlAlchemyKGGovernanceStore,
     )
 

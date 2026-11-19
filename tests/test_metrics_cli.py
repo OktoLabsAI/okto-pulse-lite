@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 import pytest
 
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.community.cli import cmd_metrics, main
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from pulse_lite.config import CommunitySettings
+from pulse_lite.cli import cmd_metrics, main
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
 
 
 @pytest.fixture(autouse=True)
@@ -133,7 +133,7 @@ def test_metrics_cli_disable_export_and_purge(
     caplog,
 ) -> None:
     monkeypatch.setenv("DATA_DIR", str(tmp_path / "pulse-data"))
-    caplog.set_level("INFO", logger="okto_pulse.community.metrics.cli")
+    caplog.set_level("INFO", logger="pulse_lite.metrics.cli")
 
     cmd_metrics(Args(metrics_command="disable"))
     state = json.loads(capsys.readouterr().out)

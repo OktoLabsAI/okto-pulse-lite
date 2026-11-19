@@ -6,12 +6,12 @@ import sqlite3
 from types import SimpleNamespace
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCorruption
+from core.kg.interfaces.graph_errors import GraphCorruption
 
-from okto_pulse.community.adapters.graph_backend_binding import (
+from pulse_lite.adapters.graph_backend_binding import (
     BINDING_PUBLICATION_MUTEX_FILENAME, CommunityGraphBackendBindingStore,
 )
-from okto_pulse.community.adapters.recovery_graph_inventory import (
+from pulse_lite.adapters.recovery_graph_inventory import (
     read_recovery_graph_inventory, recovery_graph_inventory_from_manifest,
     require_recovery_graph_selection,
 )

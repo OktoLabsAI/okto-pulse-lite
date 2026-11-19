@@ -1,6 +1,6 @@
 """F4: no public stale-parity report or manual demotion capability."""
 import pytest
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 
 STALE_TOOL = "okto_pulse_kg_stale_canonical_parity_list"
 

@@ -2,16 +2,16 @@
 
 from importlib.metadata import version
 
-from okto_pulse.core import (
+from core import (
     register_package_version_provider,
     reset_package_version_provider_for_tests,
 )
-from okto_pulse.core.ports.package_version import MappingPackageVersionProvider
-from okto_pulse.community.adapters.package_version import (
+from core.ports.package_version import MappingPackageVersionProvider
+from pulse_lite.adapters.package_version import (
     ImportlibMetadataVersionProvider,
     default_core_version,
 )
-from okto_pulse.community.config import CommunitySettings
+from pulse_lite.config import CommunitySettings
 
 
 def test_installed_identity_and_unknown_distribution():

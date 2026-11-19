@@ -4,9 +4,9 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy import delete, insert, select, update
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.community.adapters.board_source_reader import CommunityBoardSourceReader
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, Card, Spec, ConsolidationQueue
+from core.application.processors.consolidation import ConsolidationProcessor
+from pulse_lite.adapters.board_source_reader import CommunityBoardSourceReader
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, Card, Spec, ConsolidationQueue
 from test_code_traceability_kg_rebuild_e2e import seed_complete_traceability_source
 from test_projection_materialized_parity import materialize, relationship_set
 

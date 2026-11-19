@@ -7,10 +7,10 @@ from unittest.mock import AsyncMock
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.application.use_cases import human_task_submission as use_cases
-from okto_pulse.core.application.use_cases.base import PermissionDeniedError
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand
-from okto_pulse.core.models.human_task_submission import (
+from core.application.use_cases import human_task_submission as use_cases
+from core.application.use_cases.base import PermissionDeniedError
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand
+from core.models.human_task_submission import (
     HumanSubmissionReceipt, HumanTaskSubmissionCommand, HumanTaskSubmissionInput,
     canonical_submission_json, submission_digest,
 )

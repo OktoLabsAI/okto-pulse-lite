@@ -8,17 +8,17 @@ from pathlib import Path
 import okto_grafx
 import pytest
 from okto_grafx import Timestamp
-from okto_pulse.core.kg import cypher_templates as tpl
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from core.kg import cypher_templates as tpl
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
 
-from okto_pulse.community.adapters.grafx_ordered_indexes import (
+from pulse_lite.adapters.grafx_ordered_indexes import (
     ensure_pulse_grafx_ordered_page_indexes,
     pulse_ordered_page_index_name,
 )
-from okto_pulse.community.adapters.grafx_schema_bootstrap import (
+from pulse_lite.adapters.grafx_schema_bootstrap import (
     ensure_current_grafx_board_schema,
 )
-from okto_pulse.community.adapters.grafx_schema_manifest import (
+from pulse_lite.adapters.grafx_schema_manifest import (
     PULSE_GRAFX_SCHEMA_MANIFEST,
 )
 

@@ -13,16 +13,16 @@ import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_authorization import ACTOR, setup
 from test_delivery_readiness_batch import statements
 from test_code_traceability_rest import _projection_rest_app
-from okto_pulse.community.api import code_traceability as api
-from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import CommunityReadinessClock
-from okto_pulse.community.adapters.readiness_projection_worker import ReadinessProjectionProcessor
-from okto_pulse.community.adapters.worker_runners import TrackedBlockingExecution
-from okto_pulse.community.adapters.sqlalchemy_models import AgentBoard, ReadinessGenerationRow
-from okto_pulse.core.application.service_catalog import build_application_service_catalog
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.mcp.code_traceability_tools import register_code_traceability_tools
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
+from pulse_lite.api import code_traceability as api
+from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityReadinessClock
+from pulse_lite.adapters.readiness_projection_worker import ReadinessProjectionProcessor
+from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
+from pulse_lite.adapters.sqlalchemy_models import AgentBoard, ReadinessGenerationRow
+from core.application.service_catalog import build_application_service_catalog
+from core.mcp.catalog import CoreMcpCatalog
+from core.mcp.code_traceability_tools import register_code_traceability_tools
+from core.ports.authentication import Principal
+from core.ports.permission_policy import registered_permission_flags
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]
@@ -32,7 +32,7 @@ async def surfaces(session, monkeypatch, *, persisted=False, tool_name=None):
     await setup(session)
     now = datetime.now(timezone.utc)
     monkeypatch.setattr(CommunityReadinessClock, 'now', lambda self: now)
-    monkeypatch.setattr('okto_pulse.core.get_settings', lambda: SimpleNamespace(
+    monkeypatch.setattr('core.get_settings', lambda: SimpleNamespace(
         guideline_policy_cursor_signing_key='readiness-test-installation-key-000000000'))
     uow = SimpleNamespace(services=build_application_service_catalog(session), commit=AsyncMock())
     rest = _projection_rest_app(uow)
@@ -68,7 +68,7 @@ async def test_persisted_rest_reads_published_generation_with_current_authorizat
     await session.commit()
     worker = ReadinessProjectionProcessor(session.bind, TrackedBlockingExecution())
     assert await worker.process_once() == 1
-    import okto_pulse.community.api.code_traceability as rest_module
+    import pulse_lite.api.code_traceability as rest_module
 
     def redundant_native_walk(*_args, **_kwargs):
         raise AssertionError('persisted_rest_reconverted_json_native_projection')
@@ -117,9 +117,9 @@ async def test_incompatible_persisted_generation_is_unavailable_without_actions(
 
 
 async def test_persisted_rest_and_mcp_never_enter_source_evaluator_or_diagnostics(ledger, monkeypatch):
-    from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader
-    from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-    from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness
+    from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader
+    from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+    from core.services.delivery_readiness import EvaluatedDeliveryReadiness
 
     session, store, _ = ledger
     rest, tool, uow = await surfaces(session, monkeypatch, persisted=True)
@@ -329,7 +329,7 @@ async def test_P08_board_summary_matches_authorized_native_details_without_write
     with monkeypatch.context() as isolated:
         def forbidden_evaluator(*_args, **_kwargs):
             raise AssertionError('summary_get_must_not_evaluate_source')
-        isolated.setattr('okto_pulse.core.services.delivery_readiness.EvaluatedDeliveryReadiness',
+        isolated.setattr('core.services.delivery_readiness.EvaluatedDeliveryReadiness',
             forbidden_evaluator)
         with statements(session.bind) as sql:
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=rest), base_url='http://test') as client:

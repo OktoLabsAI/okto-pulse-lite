@@ -12,23 +12,23 @@ from sqlalchemy import delete, event, func, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import create_async_engine
 
-import okto_pulse.community.app as _community_app  # noqa: F401
+import pulse_lite.app as _community_app  # noqa: F401
 
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     CommunityDatabaseRuntime,
     build_community_session_factory,
     get_engine,
     get_session_factory,
 )
-from okto_pulse.core.ports.relational_runtime import configure_database_runtime
-from okto_pulse.core.domain.guideline_lifecycle import guideline_revision_content_digest_v2
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import (
+from core.ports.relational_runtime import configure_database_runtime
+from core.domain.guideline_lifecycle import guideline_revision_content_digest_v2
+from pulse_lite.adapters.sqlalchemy_guideline_policy import (
     CommunitySqlAlchemyGuidelinePolicy,
 )
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import (
+from pulse_lite.adapters.sqlalchemy_kg_governance import (
     CommunitySqlAlchemyKGGovernanceStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
     Guideline as GuidelineIdentityRow,
@@ -36,7 +36,7 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     GuidelineHeadRow,
     GuidelineRevisionRow,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     Guideline,
     GuidelineEnforcement,
@@ -44,7 +44,7 @@ from okto_pulse.core.domain.guideline_policy import (
     GuidelineRevision,
     GuidelineScope,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelinePolicyBindingConflict,
     GuidelinePolicyDigestConflict,
     GuidelinePolicyHeadConflict,
@@ -68,7 +68,7 @@ async def _fresh_database(path: Path) -> None:
         await connection.run_sync(Base.metadata.create_all)
         # Isolated policy storage seam: use current policy DDL, without running
         # a converter. Adoption/impact authority is qualified by full-schema suites.
-        definitions = json.loads(files("okto_pulse.community.adapters").joinpath(
+        definitions = json.loads(files("pulse_lite.adapters").joinpath(
             "current_relational_objects.json").read_text(encoding="utf-8"))
         for item in definitions:
             if item["name"].startswith(("trg_guideline_policy_", "trg_guideline_revision_noop_")):

@@ -4,10 +4,10 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy import insert, select, update
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.ports.code_traceability import TargetOverlapQuery
-from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Card, Spec, ConsolidationQueue
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.ports.code_traceability import TargetOverlapQuery
+from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
+from pulse_lite.adapters.sqlalchemy_models import Base, Card, Spec, ConsolidationQueue
 from test_code_traceability_kg_rebuild_e2e import seed_complete_traceability_source
 from test_projection_materialized_parity import materialize, relationship_set
 from test_skb3_semantic_guideline_persistence import semantic_relational_application_adapter  # noqa: F401
@@ -91,8 +91,8 @@ async def test_overlap_retracts_after_current_resolution_is_invalidated(tmp_path
                         artifact_type="implementation_target", artifact_id=identity, source="state_transition"))
                     await session.commit()
                 if fail_cleanup and replay == 0 and identity == "target-1":
-                    from okto_pulse.community.adapters.grafx_graph_transaction import _GrafxTransactionScope
-                    from okto_pulse.community.adapters.sqlalchemy_models import ConsolidationAudit
+                    from pulse_lite.adapters.grafx_graph_transaction import _GrafxTransactionScope
+                    from pulse_lite.adapters.sqlalchemy_models import ConsolidationAudit
                     before_failure = relationship_set(graph)
                     async with factory() as session:
                         audits = (await session.scalars(select(ConsolidationAudit.session_id))).all()
@@ -137,14 +137,14 @@ async def test_overlap_retracts_after_current_resolution_is_invalidated(tmp_path
     pytest.param("revoked", False, id="revoked"),
 ])
 async def test_update_event_preserves_disappeared_pair_owner_and_replays_exactly(tmp_path, monkeypatch, lifecycle, fail_publish):
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.code_traceability import UpdateImplementationTargetUseCase
-    from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-    from okto_pulse.core.events.types import ImplementationTargetUpdated, ImplementationTargetRevoked
-    from okto_pulse.core.models.code_traceability import ImplementationTargetUpdateInput
-    from okto_pulse.core.services.implementation_targets import ImplementationTargetService
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-    from okto_pulse.community.adapters.sqlalchemy_models import DomainEventRow
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.code_traceability import UpdateImplementationTargetUseCase
+    from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+    from core.events.types import ImplementationTargetUpdated, ImplementationTargetRevoked
+    from core.models.code_traceability import ImplementationTargetUpdateInput
+    from core.services.implementation_targets import ImplementationTargetService
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from pulse_lite.adapters.sqlalchemy_models import DomainEventRow
 
     event_class = ImplementationTargetRevoked if lifecycle == "revoked" else ImplementationTargetUpdated
     targets = Base.metadata.tables["implementation_targets"]
@@ -171,7 +171,7 @@ async def test_update_event_preserves_disappeared_pair_owner_and_replays_exactly
             target_id="target-2", expected_revision=1, lifecycle_status=lifecycle,
             intent="Revise the implementation intent", change_reason="Current scope changed")
         if fail_publish:
-            from okto_pulse.core.application.service_catalog import CoreApplicationServiceCatalog
+            from core.application.service_catalog import CoreApplicationServiceCatalog
             original_publish = CoreApplicationServiceCatalog.publish_domain_event
             reached = []
             async def reject_after_staging(catalog, event):

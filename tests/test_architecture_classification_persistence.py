@@ -9,18 +9,18 @@ import pytest
 from sqlalchemy import event, func, select, text
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArchitectureCandidateDecisionRow,
     ArchitectureClassificationReceiptRow,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_structured_spec import (
+from pulse_lite.adapters.sqlalchemy_structured_spec import (
     CommunitySqlAlchemyStructuredSpecStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.ports.architecture_classification import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.ports.architecture_classification import (
     ArchitectureClassificationPersistenceState as State,
     ArchitectureClassificationReceipt,
     ArchitectureDecisionRecord,

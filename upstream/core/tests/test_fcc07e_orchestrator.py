@@ -24,39 +24,39 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-import okto_pulse.core.application.boundary.final_clean_core_orchestrator as _orch_mod
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+import core.application.boundary.final_clean_core_orchestrator as _orch_mod
+from core.application.boundary.adapter_readiness_inventory import (
     AdapterEvidence,
 )
-from okto_pulse.core.application.boundary.community_packaging_audit import (
+from core.application.boundary.community_packaging_audit import (
     DependencyAuditEvidenceRow,
     DependencyAuditProjection,
 )
-from okto_pulse.core.application.boundary.conformance_matrix import (
+from core.application.boundary.conformance_matrix import (
     ConformanceMatrixReport,
 )
-from okto_pulse.core.application.boundary.final_clean_core_orchestrator import (
+from core.application.boundary.final_clean_core_orchestrator import (
     GATE_FCC07A,
     GATE_FCC07B,
     GATE_FCC07C,
     GATE_FCC07D,
     orchestrate_final_clean_core,
 )
-from okto_pulse.core.application.boundary.packaging_ownership_gate import (
+from core.application.boundary.packaging_ownership_gate import (
     PackagingOwnershipReport,
     PackagingOwnershipRow,
 )
-from okto_pulse.core.application.boundary.readiness_aggregator import (
+from core.application.boundary.readiness_aggregator import (
     ReadinessAggregateReport,
     ReadinessAggregateRow,
 )
-from okto_pulse.core.application.boundary.removal_evidence_binding import (
+from core.application.boundary.removal_evidence_binding import (
     RemovalEvidenceBinding,
 )
-from okto_pulse.core.application.boundary.runtime_composition_guard import (
+from core.application.boundary.runtime_composition_guard import (
     RuntimeCompositionGuardReport,
 )
-from okto_pulse.core.application.boundary.testing_provider_policy import ProviderVerdict
+from core.application.boundary.testing_provider_policy import ProviderVerdict
 
 ORCH_PY = Path(_orch_mod.__file__).resolve()
 
@@ -162,7 +162,7 @@ def fake_guard(
 
 def _violation(provider_key: str) -> ProviderVerdict:
     return ProviderVerdict(
-        module="okto_pulse.core.kg.providers.testing.memory_graph_store",
+        module="core.kg.providers.testing.memory_graph_store",
         classification="violation",
         reason="test-only provider in production",
         provider_key=provider_key,
@@ -459,7 +459,7 @@ def test_reports_accept_zero_arg_callables():
 
 
 def test_command_results_failure_blocks_even_with_clean_gates():
-    from okto_pulse.core.application.boundary.final_clean_core_runner import (
+    from core.application.boundary.final_clean_core_runner import (
         RunnerCommandResult,
     )
 
@@ -498,11 +498,11 @@ def test_orchestrator_module_does_not_import_community():
             imported.extend(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
             imported.append(node.module)
-    assert not any(name.startswith("okto_pulse.community") for name in imported), imported
+    assert not any(name.startswith("pulse_lite") for name in imported), imported
 
 
 def test_orchestrator_exported_from_boundary_package():
-    import okto_pulse.core.application.boundary as boundary
+    import core.application.boundary as boundary
 
     assert "orchestrate_final_clean_core" in boundary.__all__
     assert boundary.orchestrate_final_clean_core is orchestrate_final_clean_core

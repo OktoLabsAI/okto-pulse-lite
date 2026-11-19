@@ -20,8 +20,8 @@ import inspect
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.embedding import describe_embedding_provider
-from okto_pulse.core.kg.interfaces.llm import (
+from core.kg.interfaces.embedding import describe_embedding_provider
+from core.kg.interfaces.llm import (
     LLM_FAILURE_REASONS,
     LLM_INVALID_RESPONSE,
     LLM_OK,
@@ -209,7 +209,7 @@ def test_ts_06896ae7_import_gate_no_concrete_provider():
     """O módulo comum LLMProvider não importa vendor SDK, sentence_transformers,
     CrossEncoder/SentenceTransformer concreto, requests de provider ou settings
     Community-local."""
-    import okto_pulse.core.kg.interfaces.llm as llm_module
+    import core.kg.interfaces.llm as llm_module
 
     imported = _imported_module_names(llm_module)
     for mod in imported:
@@ -228,8 +228,8 @@ def test_ts_06896ae7_import_gate_no_concrete_provider():
 
     # Importar o contrato não deve, por si só, carregar sentence_transformers.
     import sys
-    sys.modules.pop("okto_pulse.core.kg.interfaces.llm", None)
-    importlib.import_module("okto_pulse.core.kg.interfaces.llm")
+    sys.modules.pop("core.kg.interfaces.llm", None)
+    importlib.import_module("core.kg.interfaces.llm")
     # (sentence_transformers pode estar carregado por outra suite; o gate real
     #  é o AST acima — este passo só garante import limpo sem efeito colateral.)
 
@@ -255,7 +255,7 @@ class _FakeMetaProvider:
 def test_ts_b161c1d3_metadata_preserves_provider_description():
     """A descrição observável dos providers atuais permanece equivalente e é
     obtida por metadata/capabilities, não por isinstance contra classe concreta."""
-    from okto_pulse.core.kg.providers.testing.embedding import (
+    from core.kg.providers.testing.embedding import (
         TestingStubEmbeddingProvider,
     )
 
@@ -290,7 +290,7 @@ def test_ts_b161c1d3_metadata_preserves_provider_description():
 
 
 def test_technical_provider_settings_surface_is_retired():
-    from okto_pulse.community.api import kg_routes
+    from pulse_lite.api import kg_routes
 
     for name in ("_describe_embedding_provider", "get_global_kg_settings", "get_settings", "update_settings", "historical_progress_endpoint"):
         assert not hasattr(kg_routes, name)

@@ -22,7 +22,7 @@ from sqlalchemy_test_models import (
     Board,
     Ideation,
 )
-from okto_pulse.core.services.architecture import (
+from core.services.architecture import (
     PROPAGATION_REVALIDATION_MISSING_RUN,
     PROPAGATION_REVALIDATION_VERSION_INCOMPATIBLE,
     PROPAGATION_VERDICT_CURRENT,

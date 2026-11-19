@@ -6,36 +6,36 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 from sqlalchemy import select, text, update
 
 from test_skb_b08_guideline_impact_persistence import _fresh_database
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     get_engine,
     get_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import (
+from pulse_lite.adapters.sqlalchemy_guideline_policy import (
     CommunitySqlAlchemyGuidelinePolicy,
     _impact_receipt_row,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     GuidelineImpactAdoptionRow,
     GuidelineImpactItemRow,
     Spec,
 )
-from okto_pulse.core.domain.guideline_compliance import (
+from core.domain.guideline_compliance import (
     PolicyImpactPageCursor,
     PolicyProjection,
 )
-from okto_pulse.core.domain.guideline_impact import (
+from core.domain.guideline_impact import (
     GuidelineImpactPreviewCommand,
     impact_fence_from_receipt,
     plan_guideline_adoption,
     plan_guideline_impact_preview,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     Guideline,
     GuidelineEnforcement,
     GuidelineHead,
@@ -47,7 +47,7 @@ from okto_pulse.core.domain.guideline_policy import (
     PolicyEntityType,
     PolicySubjectRef,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelineImpactPreviewReplay,
     GuidelineImpactListQuery,
     GuidelinePolicyCasConflict,

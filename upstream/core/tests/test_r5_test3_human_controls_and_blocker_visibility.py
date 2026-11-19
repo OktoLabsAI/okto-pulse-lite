@@ -15,7 +15,7 @@ drive the REAL MCP evaluate/list tools over a seeded skip + open debt / DLQ.
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.permissions import PermissionSet
+from core.domain.permissions import PermissionSet
 
 from mcp_runtime_testing import register_mcp_test_runtime
 
@@ -34,22 +34,22 @@ from sqlalchemy import select
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_r5t3_"))
 
-import okto_pulse.community.api.cognitive_action_center as ac_api
-from okto_pulse.community.api.cognitive_action_center import (
+import pulse_lite.api.cognitive_action_center as ac_api
+from pulse_lite.api.cognitive_action_center import (
     CognitiveClearRequest,
     CognitiveSkipRequest,
     clear_cognitive_skip_endpoint,
     record_cognitive_skip_endpoint,
 )
-from okto_pulse.core.kg.cognitive_readiness import CognitiveReadinessService
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.cognitive_readiness import CognitiveReadinessService
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
     require_rebuild_audit_artifact_store,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-from okto_pulse.core.mcp import server as mcp_server
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,
@@ -57,8 +57,8 @@ from sqlalchemy_test_models import (
     Ideation,
     IdeationStatus,
 )
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
-from okto_pulse.core.services.main import IdeationService
+from core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.main import IdeationService
 
 USER_ID = "r5-test3-human"
 UUID_A = "aaaaaaaa-3333-4333-8333-aaaaaaaaaaaa"
@@ -84,7 +84,7 @@ class _Ctx:
 
 
 async def _mcp(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \

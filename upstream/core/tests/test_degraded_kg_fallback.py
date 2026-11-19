@@ -155,7 +155,7 @@ def test_ts_bfb501d5_ideations_references_without_duplication():
 
 
 def test_ts_22ba3c22_degraded_predicate_matches_backpressure():
-    from okto_pulse.core.kg.backpressure import _RISK_STATE_HARD_REJECT
+    from core.kg.backpressure import _RISK_STATE_HARD_REJECT
 
     expected = {getattr(s, "value", s) for s in _RISK_STATE_HARD_REJECT}
     assert expected == {"recovery_needed", "quarantined"}, (
@@ -203,7 +203,7 @@ def test_ts_dc56000c_files_remain_valid_resources():
         m = re.match(r"^---\n(.*?)\n---", content, re.DOTALL)
         assert m and 'version: "1.0"' in m.group(1), f"{md.name} frontmatter broken"
 
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     registered = {entry[0]: entry[1] for entry in _srv._RESOURCE_REGISTRY}
     for uri in ("okto-pulse://workflows/kg", "okto-pulse://workflows/ideations"):

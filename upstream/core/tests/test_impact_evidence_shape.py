@@ -4,7 +4,7 @@ read tolerance and projections (FR-1..FR-4, FR-9; TR-1/TR-2/TR-7)."""
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     CardMove,
     ConclusionEntry,
     ConclusionEntrySummary,
@@ -31,7 +31,7 @@ _VALID_BLOCK = {
     "files": [
         {
             "repo": "core",
-            "path": "src/okto_pulse/core/models/schemas.py",
+            "path": "src/core/models/schemas.py",
             "change_kind": "modified",
         }
     ],
@@ -41,7 +41,7 @@ _VALID_BLOCK = {
             "kind": "class",
             "action": "created",
             "repo": "core",
-            "file": "src/okto_pulse/core/models/schemas.py",
+            "file": "src/core/models/schemas.py",
         }
     ],
     "surfaces": [{"kind": "mcp_tool", "identifier": "okto_pulse_move_card"}],
@@ -63,7 +63,7 @@ def test_round_trip_preserves_submitted_block():
     block = ImpactEvidence.model_validate(_VALID_BLOCK)
     dumped = block.model_dump(exclude_none=True)
     assert dumped["schema_version"] == 1
-    assert dumped["files"][0]["path"] == "src/okto_pulse/core/models/schemas.py"
+    assert dumped["files"][0]["path"] == "src/core/models/schemas.py"
     assert dumped["symbols"][0]["file"].endswith("schemas.py")
     assert dumped["tests"][0]["scenario_id"] == "ts_1"
     assert block.is_minimally_populated()

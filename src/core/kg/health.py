@@ -1,0 +1,330 @@
+"""Pipeline health checks — shared between the CLI and any future /health endpoint.
+
+The pipeline runs in five stages, mirrored by five checks:
+
+1. ``consolidation_queue`` — SQLite row per pending artifact. Healthy when
+   ``status='pending' | 'claimed'`` count is zero (worker drained everything).
+2. ``graph`` — per-board graph backend graph. Healthy when at least one node exists
+   across the 11 node types (otherwise "unpopulated").
+3. ``graph_node_refs`` — SQLite mirror of the graph backend writes. Healthy when the
+   mirror count matches the graph backend node count (detects partial/aborted writes).
+4. ``global_update_outbox`` — SQLite transactional outbox feeding the global
+   discovery meta-graph. Healthy when ``pending`` == 0 and ``dead_letter`` == 0.
+5. ``global_discovery`` — global graph backend meta-graph. Healthy when
+   ``DecisionDigest`` count for the given board matches the per-board
+   digestable-nodes count (the types listed in
+   :data:`core.application.processors.global_outbox.DIGESTED_NODE_TYPES`).
+
+Each check returns a :class:`LayerHealth` dataclass with the same shape so
+the CLI table renderer and the JSON emitter both consume the same payload.
+The functions are intentionally pure (no writes, no side effects) — they can
+be called against a read replica, during a live request, or from the CLI.
+"""
+
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass, field
+from typing import Any
+
+from core.kg.global_discovery.metrics import (
+    get_missing_embedding_skipped_count,
+)
+from core.application.processors.global_outbox import DIGESTED_NODE_TYPES
+from core.kg.interfaces import get_kg_registry
+from core.kg.schema_contract import NODE_TYPES
+from core.ports.kg_operational import (
+    get_kg_operational_read_model_port,
+)
+
+logger = logging.getLogger("okto_pulse.kg.health")
+
+DEAD_LETTER_RETRY_SENTINEL = -1
+MAX_OUTBOX_RETRIES = 5
+
+
+@dataclass(frozen=True)
+class LayerHealth:
+    """Snapshot of one pipeline layer's health.
+
+    Attributes:
+        layer: stable identifier — one of
+            ``queue`` | ``graph`` | ``graph_node_refs`` | ``outbox`` | ``global``.
+        healthy: boolean summary. The CLI renders a green/red glyph from this.
+        counts: layer-specific integer buckets (e.g. ``{"pending": 0, "claimed": 0}``).
+            Always populated so the CLI table does not have to special-case empties.
+        details: one-line human-readable explanation for the CLI table.
+    """
+
+    layer: str
+    healthy: bool
+    counts: dict[str, int] = field(default_factory=dict)
+    details: str = ""
+
+
+async def check_queue(context: Any, board_id: str) -> LayerHealth:
+    """Inspect the ``consolidation_queue`` for a given board.
+
+    Healthy when no ``pending`` or ``claimed`` rows remain. ``failed`` is a
+    warning, not a fatal — the worker may retry on the next tick, but an
+    operator should still see it in the CLI output.
+    """
+    buckets: dict[str, int] = {
+        "pending": 0,
+        "claimed": 0,
+        "done": 0,
+        "failed": 0,
+        "paused": 0,
+    }
+    rows = await get_kg_operational_read_model_port().queue_status_counts(
+        context,
+        board_id=board_id,
+    )
+    for status, count in rows.items():
+        buckets[status] = int(count)
+
+    backlog = buckets["pending"] + buckets["claimed"]
+    healthy = backlog == 0 and buckets["failed"] == 0
+
+    if backlog == 0 and buckets["failed"] == 0:
+        details = f"{buckets['done']} done, 0 pending"
+    elif backlog > 0:
+        details = f"{backlog} not yet drained (pending={buckets['pending']} claimed={buckets['claimed']})"
+    else:
+        details = f"{buckets['failed']} failed row(s) — inspect consolidation_queue"
+
+    return LayerHealth(
+        layer="queue",
+        healthy=healthy,
+        counts=buckets,
+        details=details,
+    )
+
+
+def check_graph(board_id: str) -> LayerHealth:
+    """Open the per-board graph backend graph and count nodes per type.
+
+    Healthy when at least one node exists across all node types — a
+    bootstrapped-but-empty graph returns ``healthy=False`` with
+    ``details="no nodes committed yet"`` so the operator can distinguish an
+    un-consolidated board from a broken one.
+
+    When the ``.graph`` directory does not exist yet the layer is reported
+    unhealthy with a distinct ``details`` string — the CLI uses this branch
+    to advise running ``okto-pulse init`` / waiting for the first
+    consolidation before the check is meaningful.
+    """
+    state = get_kg_registry().graph_runtime_store.graph_state(board_id)
+    if not state.exists:
+        return LayerHealth(
+            layer="graph",
+            healthy=False,
+            counts={"total": 0},
+            details=f"graph not bootstrapped ({state.status})",
+        )
+
+    counts: dict[str, int] = {node_type: 0 for node_type in NODE_TYPES}
+    total = 0
+    try:
+        cypher = get_kg_registry().cypher_executor
+        for node_type in NODE_TYPES:
+            try:
+                result = cypher.execute_read_only(
+                    board_id,
+                    f"MATCH (n:{node_type}) RETURN count(n) AS c",
+                    max_rows=1,
+                )
+                rows = result.get("rows", [])
+                if not rows:
+                    continue
+                row = rows[0]
+                value = row[0] if isinstance(row, (list, tuple)) else row
+                counts[node_type] = int(value)
+                total += int(value)
+            except Exception as exc:
+                logger.warning(
+                    "health.graph.count_failed board=%s type=%s err=%s",
+                    board_id, node_type, exc,
+                    extra={"event": "health.graph.count_failed", "board_id": board_id},
+                )
+    except Exception as exc:
+        return LayerHealth(
+            layer="graph",
+            healthy=False,
+            counts={"total": 0},
+            details=f"failed to open graph: {exc}",
+        )
+
+    counts["total"] = total
+    if total == 0:
+        return LayerHealth(
+            layer="graph",
+            healthy=False,
+            counts=counts,
+            details="no nodes committed yet",
+        )
+
+    populated_types = [f"{t}={c}" for t, c in counts.items() if t != "total" and c > 0]
+    return LayerHealth(
+        layer="graph",
+        healthy=True,
+        counts=counts,
+        details=f"{total} nodes ({', '.join(populated_types) or 'none'})",
+    )
+
+
+async def check_graph_node_refs(
+    context: Any,
+    board_id: str,
+    graph_total: int | None = None,
+) -> LayerHealth:
+    """Count persisted graph references and compare to the graph node count.
+
+    The mirror is written in the same SQLite transaction as the audit row at
+    commit_consolidation, so a mismatch points to a partial write or a
+    silently-aborted session. Pass ``graph_total`` to avoid a second graph backend
+    scan when :func:`check_graph` already ran.
+    """
+    by_op: dict[str, int] = {"add": 0, "update": 0, "supersede": 0}
+    rows = await get_kg_operational_read_model_port().graph_node_ref_operation_counts(
+        context,
+        board_id=board_id,
+    )
+    for op, count in rows.items():
+        by_op[op] = int(count)
+    # graph backend node count = add+update net of supersede (supersede replaces, not deletes).
+    # The mirror is append-only so we compare against total rows.
+    total_rows = sum(by_op.values())
+
+    counts = dict(by_op)
+    counts["total"] = total_rows
+
+    if graph_total is None:
+        healthy = True
+        details = f"{total_rows} ref rows (add={by_op['add']} update={by_op['update']} supersede={by_op['supersede']})"
+    else:
+        # add - supersede ≈ graph backend live nodes; allow equality when supersede is 0.
+        expected = by_op["add"] - by_op["supersede"]
+        healthy = expected == graph_total
+        details = (
+            f"{total_rows} ref rows, expected_live={expected}, graph_live={graph_total} "
+            f"{'ok' if healthy else 'MISMATCH'}"
+        )
+
+    return LayerHealth(
+        layer="graph_node_refs",
+        healthy=healthy,
+        counts=counts,
+        details=details,
+    )
+
+
+async def check_outbox(context: Any, board_id: str) -> LayerHealth:
+    """Inspect ``global_update_outbox`` for a board.
+
+    Buckets:
+      - ``pending`` — ``processed_at IS NULL`` and ``0 <= retry_count < MAX_RETRIES``.
+        The outbox worker will drain these on its next tick.
+      - ``dead_letter`` — ``retry_count >= MAX_RETRIES`` or ``retry_count == -1``
+        (sentinel set by the worker when it gave up).
+      - ``processed`` — ``processed_at IS NOT NULL``. Informational only.
+
+    Healthy when ``pending == 0`` AND ``dead_letter == 0``.
+    """
+    outbox = await get_kg_operational_read_model_port().global_outbox_counts(
+        context,
+        board_id=board_id,
+        max_retries=MAX_OUTBOX_RETRIES,
+        dead_letter_retry_sentinel=DEAD_LETTER_RETRY_SENTINEL,
+    )
+
+    counts = {
+        "pending": int(outbox.pending),
+        "dead_letter": int(outbox.dead_letter),
+        "processed": int(outbox.processed),
+    }
+    healthy = counts["pending"] == 0 and counts["dead_letter"] == 0
+    if healthy:
+        details = f"{counts['processed']} processed, 0 pending"
+    elif counts["pending"] > 0 and counts["dead_letter"] == 0:
+        details = f"{counts['pending']} pending — worker will retry"
+    else:
+        details = (
+            f"{counts['dead_letter']} dead-lettered event(s) — inspect last_error"
+        )
+
+    return LayerHealth(
+        layer="outbox",
+        healthy=healthy,
+        counts=counts,
+        details=details,
+    )
+
+
+def check_global(board_id: str) -> LayerHealth:
+    """Count ``DecisionDigest`` rows in the global meta-graph for this board.
+
+    Healthy when the count is > 0 and the global graph backend file is openable. Does
+    NOT compare against the per-board graph backend count — the outbox may legitimately
+    lag the per-board writes briefly. For strict equality checks use
+    :func:`check_outbox` (pending=0) combined with this.
+    """
+    try:
+        global_runtime = get_kg_registry().require_global_discovery_runtime()
+    except Exception as exc:
+        return LayerHealth(
+            layer="global",
+            healthy=False,
+            counts={"digests": 0},
+            details=f"global discovery runtime unavailable: {exc}",
+        )
+
+    try:
+        qr = global_runtime.execute(
+            "MATCH (d:DecisionDigest {board_id: $bid}) RETURN count(d) AS c",
+            {"bid": board_id},
+        )
+        row = qr.rows[0] if qr.rows else None
+        digests = int(row[0]) if row is not None else 0
+    except Exception as exc:
+        return LayerHealth(
+            layer="global",
+            healthy=False,
+            counts={"digests": 0},
+            details=f"failed to query global graph: {exc}",
+        )
+
+    # Spec 849d6292 (FR8/AC8): surface the digested-type count (aligned to
+    # VECTOR_INDEX_TYPES via DIGESTED_NODE_TYPES) and the missing-embedding skip
+    # count (or_a921cc64) so operators see WHY a node is not globally
+    # searchable. Missing embeddings are an observed availability gap; this
+    # diagnostic does not prescribe data conversion or a maintenance operation.
+    skipped = get_missing_embedding_skipped_count(board_id=board_id)
+    counts = {
+        "digests": digests,
+        "digested_types": len(DIGESTED_NODE_TYPES),
+        "missing_embedding_skipped": skipped,
+    }
+    skip_note = (
+        f"; {skipped} eligible node(s) skipped for missing embedding "
+        f"(embedding unavailable; excluded from global discovery)"
+        if skipped else ""
+    )
+    if digests == 0:
+        details = (
+            f"no DecisionDigest synced for this board yet{skip_note}"
+            if skipped
+            else "no DecisionDigest synced for this board yet"
+        )
+        return LayerHealth(
+            layer="global",
+            healthy=False,
+            counts=counts,
+            details=details,
+        )
+    return LayerHealth(
+        layer="global",
+        healthy=True,
+        counts=counts,
+        details=f"{digests} digests synced{skip_note}",
+    )

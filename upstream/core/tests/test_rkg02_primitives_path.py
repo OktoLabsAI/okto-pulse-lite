@@ -13,11 +13,11 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.connectivity_guard import (
     KGNodeConnectivityGuard,
     KGNodeRef,
 )
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     _candidate_has_known_bug_source,
     _existing_refs_for_edge_endpoints,
     _graph_canonical_bug_probe,

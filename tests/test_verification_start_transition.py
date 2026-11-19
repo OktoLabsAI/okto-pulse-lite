@@ -5,8 +5,8 @@ import httpx
 import pytest
 from sqlalchemy import update
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec
-from okto_pulse.core.domain.requirement_verification import requirement_verification_digest
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec
+from core.domain.requirement_verification import requirement_verification_digest
 
 import test_architecture_start_transition as start
 
@@ -67,7 +67,7 @@ async def patch_requirement(client, db, kind, identity, payload):
 @pytest.mark.parametrize('qualification', [None, {'mode': 'none'}, {'mode': 'explicit', 'required_profiles': []}])
 async def test_active_operational_obligation_cannot_be_dispensed_by_qualification_edit(adopted_context, tmp_path, qualification):
     """AC-VER-17: even the author cannot waive an active OR through metadata."""
-    from okto_pulse.core.domain.realm import RealmScope
+    from core.domain.realm import RealmScope
 
     db = adopted_context
     db.info['realm_scope'] = RealmScope.local()
@@ -100,9 +100,9 @@ async def test_active_operational_obligation_cannot_be_dispensed_by_qualificatio
 @pytest.mark.parametrize('disposition', ['not_applicable', 'revoked'])
 async def test_read_only_user_cannot_dispense_active_ir_or_replace_its_cause(adopted_context, tmp_path, disposition):
     """ADV-09: actual Board sharing never turns read access into a waiver."""
-    from okto_pulse.community.adapters.sqlalchemy_models import BoardShare
-    from okto_pulse.community.api.auth_deps import require_user
-    from okto_pulse.core.domain.realm import RealmScope
+    from pulse_lite.adapters.sqlalchemy_models import BoardShare
+    from pulse_lite.api.auth_deps import require_user
+    from core.domain.realm import RealmScope
 
     db = adopted_context
     db.info['realm_scope'] = RealmScope.local()
@@ -137,10 +137,10 @@ async def test_read_only_user_cannot_dispense_active_ir_or_replace_its_cause(ado
 @pytest.mark.asyncio
 async def test_cancelled_sole_ir_implementer_stays_pending_until_authorized_reallocation(adopted_context, tmp_path):
     """ADV-15: cancellation removes implementation capacity, never the IR."""
-    from okto_pulse.community.api.cards import router as cards_router
-    from okto_pulse.core.domain.realm import RealmScope
-    from okto_pulse.core.domain.requirement_verification import RequirementVerification
-    from okto_pulse.core.services.main import SpecService
+    from pulse_lite.api.cards import router as cards_router
+    from core.domain.realm import RealmScope
+    from core.domain.requirement_verification import RequirementVerification
+    from core.services.main import SpecService
 
     db = adopted_context
     db.info['realm_scope'] = RealmScope.local()
@@ -297,8 +297,8 @@ def semantic_evaluation(corrected, reason):
 async def test_latency_and_alert_cannot_inherit_only_functional_http_success(adopted_context, tmp_path):
     """AC-VER-12: actual authorship, review and start keep dimensions separate."""
     from sqlalchemy import delete
-    from okto_pulse.core.domain.realm import RealmScope
-    from okto_pulse.core.services.main import SpecService
+    from core.domain.realm import RealmScope
+    from core.services.main import SpecService
 
     db = adopted_context
     db.info['realm_scope'] = RealmScope.local()
@@ -429,7 +429,7 @@ async def test_semantic_review_is_distinct_from_structural_readiness(classified_
 @pytest.mark.asyncio
 async def test_existing_functional_and_new_technical_criteria_share_authoring_and_history(classified_context, tmp_path):
     from sqlalchemy import select, func
-    from okto_pulse.community.adapters.sqlalchemy_models import SpecHistory
+    from pulse_lite.adapters.sqlalchemy_models import SpecHistory
     db = classified_context
     app, _, _ = await four_profiles(db, tmp_path)
     spec = await db.get(Spec, 'spec', populate_existing=True)

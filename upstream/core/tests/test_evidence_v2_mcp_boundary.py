@@ -8,16 +8,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-from okto_pulse.core.application.use_cases.spec_crud import (
+from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.application.use_cases.spec_crud import (
     ExecuteTestScenarioEvidenceCommand,
     ExecuteTestScenarioEvidenceUseCase,
     SetTestScenarioStatusCommand,
     SetTestScenarioStatusUseCase,
 )
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.ports.test_evidence import (
+from core.domain.enums import SpecStatus
+from core.domain.permissions import PermissionSet
+from core.ports.test_evidence import (
     TestEvidenceLedgerBusyError as LedgerBusyError,
     TestEvidenceExecutionResult as EvidenceExecutionResult,
     TestEvidenceWriteVerification as EvidenceWriteVerification,
@@ -26,10 +26,10 @@ from okto_pulse.core.ports.test_evidence import (
     reset_test_evidence_execution_issuer_for_tests,
     reset_test_evidence_write_verifier_for_tests,
 )
-from okto_pulse.core.services.test_scenario_lifecycle import (
+from core.services.test_scenario_lifecycle import (
     compute_test_scenario_semantic_sha256,
 )
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 
 
 def _evidence_execute_permissions() -> PermissionSet:
@@ -58,7 +58,7 @@ class _Issuer:
 @pytest.mark.asyncio
 @pytest.mark.parametrize("phase", ["publication", "verification", "mixed_failure"])
 async def test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario(monkeypatch, phase):
-    from okto_pulse.core.mcp.outcome import coerce_mcp_tool_outcome
+    from core.mcp.outcome import coerce_mcp_tool_outcome
 
     class Issuer(_Issuer):
         async def execute(self, request):

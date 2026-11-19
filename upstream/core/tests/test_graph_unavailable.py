@@ -28,11 +28,11 @@ import uuid
 
 import pytest
 
-import okto_pulse.core.mcp.kg_query_tools as kqt
-from okto_pulse.core.kg import graph_availability as ga
-from okto_pulse.core.kg.backpressure import _RISK_STATE_HARD_REJECT
-from okto_pulse.core.kg.cache import clear_cache
-from okto_pulse.core.kg.kg_service import (
+import core.mcp.kg_query_tools as kqt
+from core.kg import graph_availability as ga
+from core.kg.backpressure import _RISK_STATE_HARD_REJECT
+from core.kg.cache import clear_cache
+from core.kg.kg_service import (
     KGToolError,
     _get_graph_store,
     reset_kg_service_for_tests,
@@ -43,10 +43,10 @@ from kg_schema_testing import (
     close_all_connections,
     reset_bootstrap_cache_for_tests,
 )
-from okto_pulse.core.kg.interfaces import get_kg_registry
+from core.kg.interfaces import get_kg_registry
 from kg_registry_testing import configure_real_graph_test_kg_registry
 
-from okto_pulse.core.kg.interfaces.graph_errors import GraphUnavailable
+from core.kg.interfaces.graph_errors import GraphUnavailable
 
 
 # --------------------------------------------------------------------------- #
@@ -181,7 +181,7 @@ def test_ts_e9f925d9_code_registered_and_single_shared_predicate():
     assert ga._RISK_STATE_HARD_REJECT is _RISK_STATE_HARD_REJECT
     src = inspect.getsource(ga)
     assert (
-        "from okto_pulse.core.kg.backpressure import _RISK_STATE_HARD_REJECT" in src
+        "from core.kg.backpressure import _RISK_STATE_HARD_REJECT" in src
     ), "the helper must import the predicate, not redefine it"
 
     # derive_graph_state always yields a hard-reject member, defaulting to the
@@ -332,7 +332,7 @@ def test_ts_d4c8031f_full_cypher_family_graph_unavailable(
 def test_is_graph_unavailable_error_is_narrow():
     """The classifier recognizes exactly the adapter's typed unavailability and
     nothing else (TR3) — no message sniffing, no sibling graph error."""
-    from okto_pulse.core.kg.interfaces.graph_errors import (
+    from core.kg.interfaces.graph_errors import (
         GraphError,
         GraphInvalidQuery,
     )
@@ -354,7 +354,7 @@ def test_is_graph_unavailable_error_is_narrow():
 def test_graph_unavailable_metric_emitted(open_failure_board, monkeypatch):
     """OR or_0a8b78be: every graph_unavailable surfacing is counted via
     emit_tool_metrics(error_code="graph_unavailable") on BOTH read paths."""
-    import okto_pulse.core.kg.cache as cache_module
+    import core.kg.cache as cache_module
 
     calls: list = []
     real_emit = cache_module.emit_tool_metrics

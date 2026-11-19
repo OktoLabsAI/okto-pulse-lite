@@ -4,7 +4,7 @@ import pytest
 
 from sqlalchemy_test_models import Board, Card, Spec
 from native_projection_test_support import prepare_projection
-from okto_pulse.community.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
+from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
 
 
 @pytest.mark.asyncio
@@ -69,8 +69,8 @@ async def test_bug_proxy_uses_only_children_assigned_to_its_origin(db_factory):
 @pytest.mark.asyncio
 async def test_unavailable_origin_does_not_authorize_an_empty_proxy_snapshot():
     from types import SimpleNamespace
-    from okto_pulse.core.application.processors.bug_origin_proxy_projection import prepare_bug_origin_proxy
-    from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+    from core.application.processors.bug_origin_proxy_projection import prepare_bug_origin_proxy
+    from core.application.processors.deterministic_kg import DeterministicWorker
     card = SimpleNamespace(id='bug', card_type='bug', origin_task_id='origin')
     result = DeterministicWorker().process_card({'id': 'bug', 'card_type': 'bug', 'origin_task_id': 'origin'})
     async def unavailable(*args, **kwargs):

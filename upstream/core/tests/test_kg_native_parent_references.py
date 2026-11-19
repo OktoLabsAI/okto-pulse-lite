@@ -2,7 +2,7 @@
 
 import pytest
 
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     _cross_session_entity_source_prefix,
     _is_cross_session_entity_ref,
 )

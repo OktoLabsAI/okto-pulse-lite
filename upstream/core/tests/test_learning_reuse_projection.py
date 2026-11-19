@@ -3,8 +3,8 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.application.learning_capture import resolve_learning_capture_projection
-from okto_pulse.core.domain.learning_materialization import CapturedLearningProjection
+from core.application.learning_capture import resolve_learning_capture_projection
+from core.domain.learning_materialization import CapturedLearningProjection
 from test_learning_materialization_projection import projection, literal
 
 

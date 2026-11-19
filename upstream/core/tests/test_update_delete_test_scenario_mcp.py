@@ -18,9 +18,9 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Card, CardType, Spec, SpecStatus
-from okto_pulse.core.services.main import SpecService
+from core.services.main import SpecService
 
 pytestmark = pytest.mark.asyncio
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 
 from sqlalchemy_test_models import (
@@ -14,11 +14,11 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.architecture import (
+from core.services.architecture import (
     ArchitectureDesignRepository,
     ArchitectureFindingRunStore,
 )
-from okto_pulse.core.services.resource_gate import (
+from core.services.resource_gate import (
     ResourceGateService,
     ResourceGateViolation,
 )
@@ -194,7 +194,7 @@ async def test_update_with_externalized_diagram_refs_rehydrates_for_critique(
             return original(payload)
 
         monkeypatch.setattr(repo, "critique_payload", spy)
-        from okto_pulse.core.services.architecture import (
+        from core.services.architecture import (
             ArchitectureWarningAcknowledgementRequired,
         )
 

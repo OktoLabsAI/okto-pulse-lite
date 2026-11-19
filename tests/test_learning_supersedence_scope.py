@@ -40,7 +40,7 @@ async def test_generic_supersedence_hides_all_origins_and_is_not_a_scoped_replac
     SQL history is deliberately not altered by this isolated graph experiment.
     """
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
     runtime, original, selected, persister = graph_runtime
     factory, _, store, _ = runtime
     assert await persister.persist_authored_learning(BOARD, 'bug-context', selected)

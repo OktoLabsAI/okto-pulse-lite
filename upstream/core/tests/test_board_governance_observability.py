@@ -8,7 +8,7 @@ import pytest
 
 
 def test_governance_metric_rejects_unsafe_extra_payload_keys():
-    from okto_pulse.core.services.governance_observability import (
+    from core.services.governance_observability import (
         GovernanceAuditPayloadError,
         emit_governance_metric,
         get_governance_metric_samples,
@@ -47,7 +47,7 @@ def test_governance_metric_rejects_unsafe_extra_payload_keys():
 
 
 def test_governance_metric_rejects_free_form_label_values():
-    from okto_pulse.core.services.governance_observability import (
+    from core.services.governance_observability import (
         GovernanceAuditPayloadError,
         GovernanceMetricEvent,
         reset_governance_metric_samples,
@@ -71,7 +71,7 @@ def test_governance_metric_rejects_free_form_label_values():
 
 
 def test_governance_metric_emit_can_swallow_violation_after_counting_it():
-    from okto_pulse.core.services.governance_observability import (
+    from core.services.governance_observability import (
         emit_governance_metric,
         get_governance_metric_samples,
         reset_governance_metric_samples,
@@ -105,11 +105,11 @@ def test_governance_metric_emit_can_swallow_violation_after_counting_it():
 
 
 def test_context_fingerprint_is_audit_metadata_not_metric_label():
-    from okto_pulse.core.services.critical_context_guard import (
+    from core.services.critical_context_guard import (
         CriticalAction,
         CriticalContextDecision,
     )
-    from okto_pulse.core.services.governance_observability import (
+    from core.services.governance_observability import (
         emit_governance_metric,
         get_governance_metric_samples,
         reset_governance_metric_samples,
@@ -144,11 +144,11 @@ def test_context_fingerprint_is_audit_metadata_not_metric_label():
 
 
 def test_full_context_failure_and_latency_metric_labels_are_safe():
-    from okto_pulse.core.services.critical_context_guard import (
+    from core.services.critical_context_guard import (
         CriticalAction,
         CriticalContextDecision,
     )
-    from okto_pulse.core.services.governance_observability import (
+    from core.services.governance_observability import (
         emit_governance_metric,
         get_governance_metric_samples,
         reset_governance_metric_samples,
@@ -187,12 +187,12 @@ def test_full_context_failure_and_latency_metric_labels_are_safe():
 @pytest.mark.asyncio
 async def test_board_setting_change_records_safe_metric_sample(db_factory):
     from sqlalchemy_test_models import Board
-    from okto_pulse.core.models.schemas import BoardUpdate
-    from okto_pulse.core.services.governance_observability import (
+    from core.models.schemas import BoardUpdate
+    from core.services.governance_observability import (
         get_governance_metric_samples,
         reset_governance_metric_samples,
     )
-    from okto_pulse.core.services.main import BoardService
+    from core.services.main import BoardService
 
     board_id = f"bg-observability-board-{uuid.uuid4().hex[:8]}"
     user_id = "bg-observability-user"
@@ -240,11 +240,11 @@ async def test_board_setting_change_records_safe_metric_sample(db_factory):
 @pytest.mark.asyncio
 async def test_empty_board_guidelines_emit_missing_context_warning_metric(db_factory):
     from sqlalchemy_test_models import Board
-    from okto_pulse.core.services.governance_observability import (
+    from core.services.governance_observability import (
         get_governance_metric_samples,
         reset_governance_metric_samples,
     )
-    from okto_pulse.core.services.main import GuidelineService
+    from core.services.main import GuidelineService
 
     board_id = f"bg-board-{uuid.uuid4().hex[:8]}"
     user_id = "bg-observability-user"
@@ -285,12 +285,12 @@ async def test_empty_board_guidelines_emit_missing_context_warning_metric(db_fac
 @pytest.mark.asyncio
 async def test_empty_board_description_update_emits_missing_context_warning_metric(db_factory):
     from sqlalchemy_test_models import Board
-    from okto_pulse.core.models.schemas import BoardUpdate
-    from okto_pulse.core.services.governance_observability import (
+    from core.models.schemas import BoardUpdate
+    from core.services.governance_observability import (
         get_governance_metric_samples,
         reset_governance_metric_samples,
     )
-    from okto_pulse.core.services.main import BoardService
+    from core.services.main import BoardService
 
     board_id = f"bg-board-{uuid.uuid4().hex[:8]}"
     user_id = "bg-observability-user"

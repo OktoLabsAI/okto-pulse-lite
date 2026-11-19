@@ -18,23 +18,23 @@ from __future__ import annotations
 
 import pytest
 
-import okto_pulse.core.kg.rebuild_service as rebuild_service
-from okto_pulse.core.kg.board_rebuild_adapter import (
+import core.kg.rebuild_service as rebuild_service
+from core.kg.board_rebuild_adapter import (
     _DETERMINISTIC_SOURCE_ARTIFACT_TYPES,
     _expected_layers_from_sources,
 )
-from okto_pulse.core.kg.rebuild_service import (
+from core.kg.rebuild_service import (
     RebuildStepResult,
     _verify_materialized_layers,
 )
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.source_maturity import (
     CANONICAL_ARTIFACT_TYPES,
     REBUILD_ARTIFACT_TYPES,
     WORKING_ARTIFACT_TYPES,
     classify_source_for_kg,
 )
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
-from okto_pulse.core.application.rebuild_ports import SourceUnavailableError
+from core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.rebuild_ports import SourceUnavailableError
 
 AMD = "amendment_hotfix_revision"
 
@@ -212,11 +212,11 @@ def test_board_source_store_enumerates_amendment(tmp_path):
         Spec,
         SpecStatus,
     )
-    from okto_pulse.core.domain.amendment_eligibility import (
+    from core.domain.amendment_eligibility import (
         AmendmentLineageState,
         AmendmentRevisionStatus,
     )
-    from okto_pulse.community.adapters.board_source_reader import BoardSourceStore
+    from pulse_lite.adapters.board_source_reader import BoardSourceStore
 
     db_path, engine = _temp_pulse_db(tmp_path)
     board_id = "board-amd"
@@ -251,11 +251,11 @@ def test_board_source_store_enumerates_amendment(tmp_path):
 def test_board_source_store_amendment_working_when_not_done(tmp_path):
     from sqlalchemy.orm import Session
     from sqlalchemy_test_models import AmendmentHotfixRevision, Board
-    from okto_pulse.core.domain.amendment_eligibility import (
+    from core.domain.amendment_eligibility import (
         AmendmentLineageState,
         AmendmentRevisionStatus,
     )
-    from okto_pulse.community.adapters.board_source_reader import BoardSourceStore
+    from pulse_lite.adapters.board_source_reader import BoardSourceStore
 
     db_path, engine = _temp_pulse_db(tmp_path)
     board_id = "board-amd2"
@@ -281,7 +281,7 @@ def test_board_without_amendment_table_is_incomplete_fail_closed(tmp_path):
     from sqlalchemy import text
     from sqlalchemy.orm import Session
     from sqlalchemy_test_models import Board
-    from okto_pulse.community.adapters.board_source_reader import BoardSourceStore
+    from pulse_lite.adapters.board_source_reader import BoardSourceStore
 
     db_path, engine = _temp_pulse_db(tmp_path)
     board_id = "board-legacy"
@@ -313,11 +313,11 @@ def _hash_for_amendment(tmp_path, tag, **fields):
     """Enumerate ONE amendment (isolated db) and return its content_hash."""
     from sqlalchemy.orm import Session
     from sqlalchemy_test_models import AmendmentHotfixRevision, Board
-    from okto_pulse.core.domain.amendment_eligibility import (
+    from core.domain.amendment_eligibility import (
         AmendmentLineageState,
         AmendmentRevisionStatus,
     )
-    from okto_pulse.community.adapters.board_source_reader import BoardSourceStore
+    from pulse_lite.adapters.board_source_reader import BoardSourceStore
 
     sub = tmp_path / tag
     sub.mkdir()
@@ -375,7 +375,7 @@ def test_amendment_source_is_really_enqueued_not_filtered(tmp_path):
 
     from sqlalchemy.orm import Session
     from sqlalchemy_test_models import Board
-    from okto_pulse.community.adapters.board_rebuild_ingestion import (
+    from pulse_lite.adapters.board_rebuild_ingestion import (
         BoardRebuildIngestionAdapter,
     )
 

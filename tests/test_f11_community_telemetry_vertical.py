@@ -7,29 +7,29 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import metrics as metrics_api
-from okto_pulse.community.adapters.telemetry_composition import (
+from pulse_lite.api import metrics as metrics_api
+from pulse_lite.adapters.telemetry_composition import (
     register_community_telemetry_runtime,
 )
-from okto_pulse.community.adapters.telemetry_port import CommunityTelemetryService
-from okto_pulse.community.adapters.telemetry_sender import (
+from pulse_lite.adapters.telemetry_port import CommunityTelemetryService
+from pulse_lite.adapters.telemetry_sender import (
     get_or_create_install_id,
     install_id_path,
 )
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
-from okto_pulse.core.telemetry.effect_config_registry import (
+from core.infra.config import CoreSettings
+from core.ports.authentication import Principal
+from core.ports.permission_policy import registered_permission_flags
+from core.telemetry.effect_config_registry import (
     reset_telemetry_effect_config_provider_for_tests,
 )
-from okto_pulse.core.telemetry.event_store_registry import (
+from core.telemetry.event_store_registry import (
     reset_telemetry_event_store_factory_for_tests,
 )
-from okto_pulse.core.telemetry.telemetry_port_registry import (
+from core.telemetry.telemetry_port_registry import (
     get_telemetry_port,
     reset_telemetry_port_factory_for_tests,
 )
-from okto_pulse.core.telemetry.telemetry_state_registry import (
+from core.telemetry.telemetry_state_registry import (
     reset_telemetry_state_carrier_for_tests,
 )
 
@@ -60,7 +60,7 @@ def test_f11_composition_fails_closed_then_registers_community_facade(
     register_community_telemetry_runtime()
     service = get_telemetry_port(settings)
     assert type(service).__name__ == "CommunityTelemetryService"
-    assert type(service).__module__ == "okto_pulse.community.adapters.telemetry_port"
+    assert type(service).__module__ == "pulse_lite.adapters.telemetry_port"
     _reset()
 
 

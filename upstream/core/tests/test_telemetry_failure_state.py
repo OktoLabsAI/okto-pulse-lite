@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.telemetry.failure_state import (
+from core.telemetry.failure_state import (
     CONSENT_BLOCKED,
     CONSENT_GRANTED,
     CONSENT_UNKNOWN,
@@ -22,7 +22,7 @@ from okto_pulse.core.telemetry.failure_state import (
     redact_secret_keys,
     write_failure_state,
 )
-from okto_pulse.core.telemetry.settings import load_state, save_state
+from core.telemetry.settings import load_state, save_state
 
 # A native state with explicit outcome and cursor fields.
 _NATIVE_STATE = {

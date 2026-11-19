@@ -9,12 +9,12 @@ from dataclasses import replace
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.community.adapters.sqlalchemy_models import DomainEventRow
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
-from okto_pulse.core.ports.kg_cognitive_source import CognitiveSourceRecord
-from okto_pulse.core.ports.learning_capture import LearningCaptureIntent, LearningCaptureTargetConflict
-from okto_pulse.core.ports.permission_policy import set_permission_flag
+from pulse_lite.adapters.sqlalchemy_models import DomainEventRow
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+from core.ports.kg_cognitive_source import CognitiveSourceRecord
+from core.ports.learning_capture import LearningCaptureIntent, LearningCaptureTargetConflict
+from core.ports.permission_policy import set_permission_flag
 from test_learning_capture_writer import BOARD, runtime as _runtime, actor, uow
 
 runtime = _runtime

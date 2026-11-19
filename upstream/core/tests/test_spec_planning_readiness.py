@@ -4,12 +4,12 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.domain.spec_evaluation import evaluate_spec_decomposition
-from okto_pulse.core.domain.spec_planning_readiness import (
+from core.domain.spec_evaluation import evaluate_spec_decomposition
+from core.domain.spec_planning_readiness import (
     PLANNING_COMPONENTS, SpecPlanningComponent, SpecPlanningReadiness,
     build_spec_validation_summary,
 )
-from okto_pulse.core.services.spec_planning_readiness import (
+from core.services.spec_planning_readiness import (
     PLANNING_COVERAGE_CHECKS, read_spec_planning_readiness, require_planning_coverage,
     count_effective_planning_exceptions,
 )
@@ -156,8 +156,8 @@ def test_aggregate_refuses_an_incomplete_component_census():
 ])
 async def test_policy_projection_preserves_native_judgment(case, state, mode):
     from test_skb3_semantic_policy_transition_gate import _binding_snapshot, _transition_snapshot
-    from okto_pulse.core.domain.guideline_policy import GuidelineEnforcement
-    from okto_pulse.core.domain.guideline_semantic_transition import evaluate_policy_transition
+    from core.domain.guideline_policy import GuidelineEnforcement
+    from core.domain.guideline_semantic_transition import evaluate_policy_transition
 
     binding = _binding_snapshot(
         score=40 if case.endswith("fail") else 90,
@@ -243,14 +243,14 @@ async def test_coverage_hides_native_diagnostics_without_component_read(field, p
 @pytest.mark.parametrize("skip", ["none", "spec", "board"])
 @pytest.mark.parametrize("projection", ["complete", "unavailable", "incomplete"])
 async def test_code_evidence_summary_preserves_native_integrity_even_with_skip(monkeypatch, skip, projection):
-    from okto_pulse.core.domain.code_traceability import (
+    from core.domain.code_traceability import (
         CodeTraceabilityContext, CodeTraceabilityContractError, CodeTraceabilitySubjectType,
         CodeTraceabilityProjectionProfile, CodeTraceabilityContextScope, CodeTraceabilityOmittedContent,
         CODE_TRACEABILITY_CONTEXT_COLLECTION_LIMITS,
     )
-    from okto_pulse.core.ports import relational_application
-    from okto_pulse.core.ports.relational_application import RelationalApplicationAdapterMissing
-    from okto_pulse.core.services.main import CardService
+    from core.ports import relational_application
+    from core.ports.relational_application import RelationalApplicationAdapterMissing
+    from core.services.main import CardService
 
     inputs = rig()
     inputs["spec"].version = 1

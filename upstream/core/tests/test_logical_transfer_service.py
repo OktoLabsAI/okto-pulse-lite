@@ -14,7 +14,7 @@ from logical_transfer_testing import (
     sample_relations,
     sample_schema,
 )
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     TRANSFER_PHASES,
     CandidateCertificate,
     CertificationRefusedError,
@@ -278,7 +278,7 @@ class TestCertification:
         assert "vector" in str(caught.value)
 
     def test_a_divergent_schema_is_refused(self) -> None:
-        from okto_pulse.core.kg.logical_transfer import (
+        from core.kg.logical_transfer import (
             LogicalNodeType,
             LogicalPropertyDef,
             LogicalSchema,

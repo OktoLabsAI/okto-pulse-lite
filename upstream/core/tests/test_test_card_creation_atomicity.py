@@ -6,8 +6,8 @@ import pytest
 from sqlalchemy import select
 
 from sqlalchemy_test_models import ActivityLog, Board, Card, DomainEventRow, Spec, SpecStatus
-from okto_pulse.core.models.schemas import CardCreate
-from okto_pulse.core.services.main import CardService
+from core.models.schemas import CardCreate
+from core.services.main import CardService
 
 USER_ID = 'atomic-creation-owner'
 

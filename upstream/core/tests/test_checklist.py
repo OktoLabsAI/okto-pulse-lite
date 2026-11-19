@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.domain.checklist import (
+from core.domain.checklist import (
     CHECKLIST_STALE_REASON_ORDER,
     SPECIFY_CHECKLIST_ITEM_IDS,
     SPECIFY_CHECKLIST_ITEM_ID_SET,
@@ -38,14 +38,14 @@ from okto_pulse.core.domain.checklist import (
     evaluate_checklist_gate,
     require_specify_checklist_item,
 )
-from okto_pulse.core.domain.quality_canonicalization import (
+from core.domain.quality_canonicalization import (
     normative_manifest_digest_v1,
 )
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.application.use_cases.allowed_transitions import (
+from core.domain.enums import SpecStatus
+from core.application.use_cases.allowed_transitions import (
     ListAllowedTransitionsUseCase,
 )
-from okto_pulse.core.ports.checklist import (
+from core.ports.checklist import (
     ChecklistBindingConflict,
     ChecklistContentDigestConflict,
     ChecklistHeadRevisionConflict,
@@ -57,7 +57,7 @@ from okto_pulse.core.ports.checklist import (
     ChecklistSpecVersionConflict,
     ChecklistTemplateConflict,
 )
-from okto_pulse.core.services.checklist import (
+from core.services.checklist import (
     ChecklistConflictError,
     ChecklistService,
     ChecklistValidationError,

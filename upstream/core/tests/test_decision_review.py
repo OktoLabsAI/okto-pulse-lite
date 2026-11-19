@@ -4,9 +4,9 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.decision_review import DecisionReviewFact, resolve_decision_inspection
-from okto_pulse.core.models.decision_review import DecisionReviewEntry
-from okto_pulse.core.services.reviewer_separation import evaluate_decision_reviewer_separation
+from core.domain.decision_review import DecisionReviewFact, resolve_decision_inspection
+from core.models.decision_review import DecisionReviewEntry
+from core.services.reviewer_separation import evaluate_decision_reviewer_separation
 
 
 def test_conflicts_require_explicit_reconciliation_not_latest_passing():
@@ -53,8 +53,8 @@ def test_scope_executor_cannot_review_with_enforced_separation():
 def test_inspection_basis_preserves_observation_time_with_canonical_timezone():
     from datetime import datetime, timedelta, timezone
     from test_delivery_obligation_assessment import snapshot, with_facts
-    from okto_pulse.core.domain.decision_review import decision_inspection_basis
-    from okto_pulse.core.domain.decision_verification import DecisionVerificationPlan, DecisionVerification
+    from core.domain.decision_review import decision_inspection_basis
+    from core.domain.decision_verification import DecisionVerificationPlan, DecisionVerification
     value = snapshot()
     row = replace(value.effective_context.inventory.rows[0], family='decision',
         decision_plan=DecisionVerificationPlan('choice', DecisionVerification(inspection={

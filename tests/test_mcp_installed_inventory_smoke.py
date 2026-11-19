@@ -7,14 +7,14 @@ from importlib.metadata import version
 
 import pytest
 from fastmcp import Client
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.manifest import tool_inventory_document, tool_inventory_sha256
-from okto_pulse.core import __version__ as core_version
-from okto_pulse.community import __version__ as community_version
-from okto_pulse.core.mcp.ska_tool_manifest import build_ska_tool_manifest
+from core.mcp import server
+from core.mcp.manifest import tool_inventory_document, tool_inventory_sha256
+from core import __version__ as core_version
+from pulse_lite import __version__ as community_version
+from core.mcp.ska_tool_manifest import build_ska_tool_manifest
 
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.community.adapters.resources import (
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.adapters.resources import (
     register_and_freeze_community_resource_catalog,
 )
 

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors.global_outbox import GlobalOutboxProcessor
+from core.application.processors.global_outbox import GlobalOutboxProcessor
 
 
 BOARD = "board-alpha"

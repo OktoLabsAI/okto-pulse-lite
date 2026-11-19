@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
+from core.application.use_cases.base import ActorContext
 from kg_schema_testing import (
     bootstrap_board_graph,
     close_all_connections,
@@ -23,7 +23,7 @@ from kg_schema_testing import (
 
 
 def _get_metrics(board_id: str):
-    from okto_pulse.community.api.kg_routes import get_kg_metrics
+    from pulse_lite.api.kg_routes import get_kg_metrics
     import asyncio
 
     return asyncio.run(

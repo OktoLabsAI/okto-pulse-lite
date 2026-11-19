@@ -5,22 +5,22 @@ from types import SimpleNamespace
 import pytest
 
 import test_delivery_evidence_integration as delivery
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-from okto_pulse.community.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
-from okto_pulse.core.ports.application_persistence import register_application_persistence_port
-from okto_pulse.core.ports.amendment_revision import register_amendment_revision_store
-from okto_pulse.core.services.amendment_revision import AmendmentRevisionService
-from okto_pulse.core.services.amendment_coverage import current_coverage_basis
-from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, assess_delivery_gate
-from okto_pulse.core.domain.delivery_evidence import DeliveryScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.enums import CardStatus, SpecStatus
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.core.ports.delivery_readiness import ReadinessReadError
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec
+from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader
+from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+from pulse_lite.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
+from core.ports.application_persistence import register_application_persistence_port
+from core.ports.amendment_revision import register_amendment_revision_store
+from core.services.amendment_revision import AmendmentRevisionService
+from core.services.amendment_coverage import current_coverage_basis
+from core.domain.delivery_assessment import assess_obligation_delivery, assess_delivery_gate
+from core.domain.delivery_evidence import DeliveryScope
+from core.domain.execution_contract import new_execution_contract
+from core.domain.realm import RealmScope
+from core.domain.enums import CardStatus, SpecStatus
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from core.ports.delivery_readiness import ReadinessReadError
 
 ledger = delivery.ledger
 pytestmark = pytest.mark.asyncio
@@ -192,12 +192,12 @@ def _read_attribution_in_spawn(database, evidence_root):
     import asyncio
     from sqlalchemy import event
     from sqlalchemy.ext.asyncio import create_async_engine
-    from okto_pulse.community.adapters.readiness_projection_worker import _projection_verifier_scope
-    from okto_pulse.community.adapters.worker_runners import TrackedBlockingExecution
-    from okto_pulse.core.ports.test_evidence import (
+    from pulse_lite.adapters.readiness_projection_worker import _projection_verifier_scope
+    from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
+    from core.ports.test_evidence import (
         resolve_test_evidence_execution_issuer, resolve_test_verification_report_issuer,
     )
-    from okto_pulse.core.ports.verification_currentness import resolve_verification_reservation_port
+    from core.ports.verification_currentness import resolve_verification_reservation_port
 
     async def read():
         engine = create_async_engine(f'sqlite+aiosqlite:///{database}')

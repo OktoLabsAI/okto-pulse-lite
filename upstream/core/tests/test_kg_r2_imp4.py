@@ -20,31 +20,31 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_r2i4_"))
 
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     add_edge_candidate,
     begin_consolidation,
     commit_consolidation,
     propose_reconciliation,
 )
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
+from core.kg.blocking_io import run_blocking_graph_io
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     BeginConsolidationRequest,
     CommitConsolidationRequest,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.kg.source_maturity import GRAPH_LAYER_CANONICAL
-from okto_pulse.core.kg.stale_canonical_parity import (
+from core.kg.source_maturity import GRAPH_LAYER_CANONICAL
+from core.kg.stale_canonical_parity import (
     GD_EVALUATED,
     GD_NOT_EVALUATED,
     list_stale_canonical_parity,
 )
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors.consolidation import (
     _worker_edge_to_candidate,
     _worker_node_to_candidate,
 )
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.deterministic_kg import DeterministicWorker
 from sqlalchemy_test_models import Board, Spec
 from r2_scenario_helpers import health_with_completed_probes
 from kg_registry_testing import (
@@ -224,8 +224,8 @@ async def test_health_surfaces_stale_canonical_parity_with_fields(db_factory):
 
 @pytest.mark.asyncio
 async def test_stale_parity_distinct_and_does_not_mask_canonical_debt(db_factory):
-    from okto_pulse.core.kg.canonical_learning_partition import PARTITION_TARGET_STATUS
-    from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+    from core.kg.canonical_learning_partition import PARTITION_TARGET_STATUS
+    from core.services.canonical_debt_service import upsert_canonical_debt
 
     board_id = await _new_board(db_factory)
     await _make_stale_spec(db_factory, board_id)  # a real stale_canonical_parity
@@ -254,7 +254,7 @@ async def test_gd_evaluation_is_safe_when_unavailable(db_factory, monkeypatch):
     board_id = await _new_board(db_factory)
     await _make_stale_spec(db_factory, board_id)
 
-    import okto_pulse.core.kg.global_discovery.layer_parity as lp
+    import core.kg.global_discovery.layer_parity as lp
 
     async def _boom(db, *, board_id, blocking_execution=None):
         del blocking_execution
@@ -273,8 +273,8 @@ async def test_gd_evaluation_is_safe_when_unavailable(db_factory, monkeypatch):
 async def test_gd_unavailable_result_is_not_collapsed_to_evaluated_empty(
     monkeypatch,
 ):
-    import okto_pulse.core.kg.global_discovery.layer_parity as lp
-    import okto_pulse.core.kg.stale_canonical_parity as stale_module
+    import core.kg.global_discovery.layer_parity as lp
+    import core.kg.stale_canonical_parity as stale_module
 
     board_item = {
         "node_id": "stale-node",

@@ -8,11 +8,11 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.rebuild_audit_storage import (
+from pulse_lite.adapters.rebuild_audit_storage import (
     CommunityFileSystemRebuildAuditArtifactStore,
 )
-from okto_pulse.community.adapters.storage import CommunityFileSystemStorage
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from pulse_lite.adapters.storage import CommunityFileSystemStorage
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 
 
 @pytest.mark.asyncio
@@ -48,7 +48,7 @@ async def test_attachment_purge_fences_a_racing_save(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community.adapters import storage as storage_module
+    from pulse_lite.adapters import storage as storage_module
 
     storage = CommunityFileSystemStorage(str(tmp_path / "uploads"))
     await storage.save("board-target", "existing.txt", b"existing")
@@ -345,7 +345,7 @@ def test_rebuild_artifact_purge_deletes_receipt_active_last(
     expected_active: bool,
     expected_histories: set[str],
 ) -> None:
-    from okto_pulse.community.adapters import rebuild_audit_storage as storage_module
+    from pulse_lite.adapters import rebuild_audit_storage as storage_module
 
     store = CommunityFileSystemRebuildAuditArtifactStore(tmp_path)
     board_id = "board-target"
@@ -411,7 +411,7 @@ def test_rebuild_artifact_purge_removes_all_other_targets_before_receipt_active(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community.adapters import rebuild_audit_storage as storage_module
+    from pulse_lite.adapters import rebuild_audit_storage as storage_module
 
     store = CommunityFileSystemRebuildAuditArtifactStore(tmp_path)
     board_id = "board-target"

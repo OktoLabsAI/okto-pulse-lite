@@ -8,40 +8,40 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 # Registers every ORM model on Base.metadata so init_db builds the full schema.
-import okto_pulse.community.app as _core_app  # noqa: F401
-import okto_pulse.core.infra.database as _db_mod
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import (
+import pulse_lite.app as _core_app  # noqa: F401
+import core.infra.database as _db_mod
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import (
     CommunitySqlAlchemyResourceGateAdapter,
 )
-from okto_pulse.core.ports.relational_services import (
+from core.ports.relational_services import (
     register_resource_gate_adapter_factory,
 )
-from okto_pulse.core.services.resource_gate import ResourceGateService
-from okto_pulse.community.adapters.sqlalchemy_runtime_settings_service import (
+from core.services.resource_gate import ResourceGateService
+from pulse_lite.adapters.sqlalchemy_runtime_settings_service import (
     AppSetting as CommunityAppSetting,
     _load_persisted_rows as load_startup_settings,
 )
-from okto_pulse.community.adapters.sqlalchemy_traceability_read_model import (
+from pulse_lite.adapters.sqlalchemy_traceability_read_model import (
     build_traceability_report as community_build_traceability_report,
 )
-from okto_pulse.community.adapters.core_import_boundary import (
+from pulse_lite.adapters.core_import_boundary import (
     audit_community_core_import_boundary,
 )
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+from pulse_lite.adapters.relational_schema_lifecycle import (
     register_community_relational_schema_lifecycle,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Spec
+from pulse_lite.adapters.sqlalchemy_models import Board, Spec
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
 def _temp_session_factory(tmp_path):
-    import okto_pulse.core.infra.config as _config
-    from okto_pulse.community.config import CommunitySettings
+    import core.infra.config as _config
+    from pulse_lite.config import CommunitySettings
 
     saved_data = os.environ.get("DATA_DIR")
     saved_kg = os.environ.get("KG_BASE_DIR")
@@ -75,10 +75,10 @@ def test_af35_s1_community_adapters_round_trip_real_sqlalchemy(
 ):
     register_resource_gate_adapter_factory(CommunitySqlAlchemyResourceGateAdapter)
     sf = _temp_session_factory
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import (
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
         CommunitySqlAlchemyKnowledgePropagationStore,
     )
-    from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
+    from core.ports.knowledge_propagation import register_knowledge_propagation_port
     register_knowledge_propagation_port(CommunitySqlAlchemyKnowledgePropagationStore(sf))
     board_id = "af35-s1-board"
     spec_id = "af35-s1-spec"

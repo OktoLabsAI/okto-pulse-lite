@@ -7,16 +7,16 @@ from types import SimpleNamespace
 
 import pytest
 
-import okto_pulse.core.application.use_cases.research_decision_ledger as rdl_uc
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.research_decision_ledger import (
+import core.application.use_cases.research_decision_ledger as rdl_uc
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.research_decision_ledger import (
     GetResearchDecisionHeadCommand,
     GetResearchDecisionHeadUseCase,
     WriteResearchDecisionCommand,
     WriteResearchDecisionUseCase,
 )
-from okto_pulse.core.domain.enums import RefinementStatus
-from okto_pulse.core.domain.research_decision_ledger import (
+from core.domain.enums import RefinementStatus
+from core.domain.research_decision_ledger import (
     ResearchDecisionAnchor,
     ResearchDecisionAnchorType,
     ResearchDecisionCommitResult,

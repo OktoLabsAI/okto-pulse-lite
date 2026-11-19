@@ -6,11 +6,11 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.mcp import server
-from okto_pulse.core.models.bug_clusters import BugClustersRequest
-from okto_pulse.core.ports.bug_clusters import BugClustersSnapshot
-from okto_pulse.core.services.bug_clusters import project_bug_clusters
+from core.domain.realm import LOCAL_REALM_ID
+from core.mcp import server
+from core.models.bug_clusters import BugClustersRequest
+from core.ports.bug_clusters import BugClustersSnapshot
+from core.services.bug_clusters import project_bug_clusters
 
 
 @pytest.fixture

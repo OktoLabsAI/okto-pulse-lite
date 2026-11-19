@@ -25,11 +25,11 @@ from datetime import datetime, timezone
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.kg.interfaces.graph_store import QueryFilters
-from okto_pulse.core.kg.interfaces.registry import get_kg_registry
+from core.kg.interfaces.graph_store import QueryFilters
+from core.kg.interfaces.registry import get_kg_registry
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.application.processors.consolidation import _process_queue_entry
-from okto_pulse.core.application.processors.dead_letter import route_to_dead_letter
+from core.application.processors.consolidation import _process_queue_entry
+from core.application.processors.dead_letter import route_to_dead_letter
 from sqlalchemy_test_models import (
     Board,
     ConsolidationDeadLetter,
@@ -37,7 +37,7 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.connectivity_dlq_reprocess_service import (
+from core.services.connectivity_dlq_reprocess_service import (
     CONNECTIVITY_GUARD_SIGNATURE,
     check_reprocess_preconditions,
     diagnose_connectivity_guard_dlq,

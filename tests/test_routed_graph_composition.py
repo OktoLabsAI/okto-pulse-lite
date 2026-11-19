@@ -9,11 +9,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters import graph_operation_guards as kg_runtime
-from okto_pulse.community.adapters.board_rebuild_ingestion import (
+from pulse_lite.adapters import graph_operation_guards as kg_runtime
+from pulse_lite.adapters.board_rebuild_ingestion import (
     CommunityBoardRebuildIngestionAdapter,
 )
-from okto_pulse.community.adapters.routed_graph_composition import (
+from pulse_lite.adapters.routed_graph_composition import (
     CommunityInitializingGraphSchemaManager,
     build_community_routed_graph_composition,
 )
@@ -127,7 +127,7 @@ def test_explicit_rebuild_rematerializes_the_same_grafx_binding(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     monkeypatch.setattr(
         kg_runtime,

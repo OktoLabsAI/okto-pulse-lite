@@ -33,11 +33,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.router import api_router
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.kg.rebuild_audit import (
+from pulse_lite.api.router import api_router
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from core.domain.realm import LOCAL_REALM_ID
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemListOutcome,
     CognitiveItemListReasonCode,
@@ -50,8 +50,8 @@ from okto_pulse.core.kg.rebuild_audit import (
     require_rebuild_audit_artifact_store,
     reset_list_counter,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
-from okto_pulse.core.ports.authentication import Principal
+from core.kg.rebuild_generation import generate_kg_generation_id
+from core.ports.authentication import Principal
 
 
 BOARD = "board-kg03-4"

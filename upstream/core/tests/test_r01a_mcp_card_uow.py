@@ -34,10 +34,10 @@ import pytest
 from sqlalchemy import event, inspect, select
 from sqlalchemy.orm import Session
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.domain.enums import CardPriority, CardStatus
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.models.schemas import CardResponse
+from core.mcp import server as mcp_server
+from core.domain.enums import CardPriority, CardStatus
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.models.schemas import CardResponse
 from sqlalchemy_test_models import ActivityLog, Board, Card, Spec, SpecStatus
 
 BOARD_A = "r01a-mcpcard-a"
@@ -58,12 +58,12 @@ _TOOL_USE_CASE = {
 
 @pytest.fixture(autouse=True)
 def native_knowledge_port(_knowledge_propagation_empty_test_port, request):
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import (
+    from core.infra.database import get_session_factory
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
         CommunitySqlAlchemyKnowledgePropagationStore,
     )
-    from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
-    from okto_pulse.core.domain.realm import RealmScope
+    from core.ports.knowledge_propagation import register_knowledge_propagation_port
+    from core.domain.realm import RealmScope
 
     factory = get_session_factory()
     previous_info = dict(factory.kw.get("info", {}))
@@ -126,7 +126,7 @@ def _auth():
 
 @pytest.fixture
 async def _seed():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -161,7 +161,7 @@ async def _seed():
 
 
 async def _call(tool_name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     tool = await mcp_server.mcp.get_tool(tool_name)
@@ -175,7 +175,7 @@ async def _create_card(spec_id: str, **over) -> dict:
 
 
 async def _activity_rows(card_id: str, action: str) -> list:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         res = await db.execute(
@@ -232,8 +232,8 @@ def test_card_response_projects_policy_version_as_subject_version() -> None:
 
 @pytest.mark.asyncio
 async def test_move_card_refreshes_inside_transaction_before_commit() -> None:
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.mcp_card_crud import (
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.mcp_card_crud import (
         McpMoveCardCommand,
         McpMoveCardUseCase,
     )
@@ -326,7 +326,7 @@ async def test_card_reads_expose_same_subject_version(_seed) -> None:
         profile="full",
     )
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         persisted = await db.get(Card, card_id)
@@ -340,7 +340,7 @@ async def test_move_card_returns_committed_subject_version(_seed) -> None:
     spec_id, _ = _seed
     card_id = (await _create_card(spec_id))["card"]["id"]
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         before = (await db.get(Card, card_id)).policy_version
@@ -386,7 +386,7 @@ async def test_move_tool_rejects_started_without_mutating_card(_seed) -> None:
     )
     assert payload["error"] == "card_move_target_status_invalid"
     assert "started" not in payload["allowed_statuses"]
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         assert (await db.get(Card, card_id)).status is CardStatus.NOT_STARTED
@@ -397,10 +397,10 @@ async def test_move_tool_rejects_started_without_mutating_card(_seed) -> None:
 
 @pytest.mark.asyncio
 async def test_move_tool_forwards_typed_delivery_selection_to_report_writer(_seed):
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope
-    from okto_pulse.core.domain.delivery_selection import seal_delivery_selection
-    from okto_pulse.core.services import delivery_evidence as delivery_service
+    from core.infra.database import get_session_factory
+    from core.domain.delivery_evidence import CardDeliveryScope
+    from core.domain.delivery_selection import seal_delivery_selection
+    from core.services import delivery_evidence as delivery_service
     spec_id, _ = _seed
     card_id = (await _create_card(spec_id))["card"]["id"]
     async with get_session_factory()() as session:
@@ -545,7 +545,7 @@ async def test_create_card_backlinks_scenario(_seed):
     )
     card_id = created["card"]["id"]
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         spec = await db.get(Spec, spec_id)

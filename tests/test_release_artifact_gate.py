@@ -20,8 +20,8 @@ GATE = REPO / "scripts" / "release_artifact_gate.py"
 
 def test_installed_recovery_e2e_inventory_matches_live_release_catalog() -> None:
     """Catch inventory drift before the expensive opt-in recovery run starts."""
-    from okto_pulse.core.mcp import server
-    from okto_pulse.core.mcp.manifest import tool_inventory_document, tool_inventory_sha256
+    from core.mcp import server
+    from core.mcp.manifest import tool_inventory_document, tool_inventory_sha256
 
     source = REPO / "tests/test_global_discovery_recovery_installed_e2e.py"
     pins = {
@@ -49,8 +49,8 @@ def test_ts24_release_harness_freezes_installed_inventory_and_provenance() -> No
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
 
-    from okto_pulse.core.mcp import server as core_mcp_server
-    from okto_pulse.core.mcp.manifest import build_server_manifest
+    from core.mcp import server as core_mcp_server
+    from core.mcp.manifest import build_server_manifest
 
     tool_inventory = build_server_manifest(
         core_mcp_server.mcp,
@@ -74,7 +74,7 @@ def test_ts24_release_harness_freezes_installed_inventory_and_provenance() -> No
     assert module.EXPECTED_TOOL_ALIAS_COUNT == live_alias_count == 0
     assert module.EXPECTED_RESOURCE_COUNT == live_resource_count == 54
     resource_manifest = json.loads(
-        (module.CORE_REPO / "src/okto_pulse/core/mcp/resources/ska_resource_manifest.json")
+        (module.CORE_REPO / "src/core/mcp/resources/ska_resource_manifest.json")
         .read_text(encoding="utf-8")
     )
     assert resource_manifest["resource_count"] == 22

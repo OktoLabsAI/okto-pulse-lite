@@ -10,20 +10,20 @@ import time
 import pytest
 from sqlalchemy import create_engine, func, insert, select, update
 
-import okto_pulse.community.adapters.global_discovery_recovery_worker as worker_module
-import okto_pulse.community.adapters.sqlalchemy_models as models
-import okto_pulse.core.ports.global_discovery_recovery_control as recovery_contract
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+import pulse_lite.adapters.global_discovery_recovery_worker as worker_module
+import pulse_lite.adapters.sqlalchemy_models as models
+import core.ports.global_discovery_recovery_control as recovery_contract
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     CommunityDurableRecoveryInputProvider,
 )
-from okto_pulse.community.adapters.rebuild_audit_storage import (
+from pulse_lite.adapters.rebuild_audit_storage import (
     CommunityFileSystemRebuildAuditArtifactStore,
 )
-from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+from core.kg.interfaces.global_discovery_recovery import (
     GlobalDiscoveryBoardSeed,
     GlobalDiscoveryDigestSeed,
 )
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.ports.global_discovery_recovery_control import (
     GlobalDiscoveryRecoveryWorkerInputStore,
     GlobalDiscoveryRecoveryWorkerInputs,
 )

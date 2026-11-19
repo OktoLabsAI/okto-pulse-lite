@@ -7,11 +7,11 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.rebuild_ports import BoardSourceSnapshot
-from okto_pulse.core.kg import canonical_stale_reconciler as reconciler
-from okto_pulse.core.kg import interfaces
-from okto_pulse.core.kg.interfaces import SourceUnavailableError
-from okto_pulse.core.kg.stale_canonical_parity import detect_board_graph_stale
+from core.application.rebuild_ports import BoardSourceSnapshot
+from core.kg import canonical_stale_reconciler as reconciler
+from core.kg import interfaces
+from core.kg.interfaces import SourceUnavailableError
+from core.kg.stale_canonical_parity import detect_board_graph_stale
 
 
 @dataclass

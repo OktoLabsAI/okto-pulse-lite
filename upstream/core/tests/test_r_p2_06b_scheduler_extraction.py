@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.ports.scheduler import (
+from core.ports.scheduler import (
     JobSpec,
     SchedulerJobSnapshot,
     SchedulerResult,
@@ -61,9 +61,9 @@ def test_settings_service_does_not_reach_singleton_or_adapter():
 
 # --- app: composition preserved on app.state ---------------------------------
 def test_create_app_preserves_composition_on_app_state(monkeypatch):
-    from okto_pulse.community import app as app_mod
-    from okto_pulse.core.composition import RuntimeComposition
-    from okto_pulse.core.infra.config import (
+    from pulse_lite import app as app_mod
+    from core.composition import RuntimeComposition
+    from core.infra.config import (
         CoreSettings,
         configure_settings,
         get_settings,

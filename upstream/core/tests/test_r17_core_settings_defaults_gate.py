@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary.conformance_suite import ConformanceSuite
-from okto_pulse.core.application.boundary.core_settings_defaults_gate import (
+from core.application.boundary.conformance_suite import ConformanceSuite
+from core.application.boundary.core_settings_defaults_gate import (
     COMMUNITY_PARITY_FIELDS,
     KG_RUNTIME_KNOBS,
     CoreSettingDefaultEntry,
@@ -21,19 +21,18 @@ from okto_pulse.core.application.boundary.core_settings_defaults_gate import (
     run_core_settings_defaults_gate,
     run_public_config_stability_gate,
 )
-from okto_pulse.core.infra.config import CoreSettings
+from core.infra.config import CoreSettings
 
 _community_config = pytest.importorskip(
-    "okto_pulse.community.config",
+    "pulse_lite.config",
     reason="AF-04 R17 conformance requires CommunitySettings parity surface.",
 )
 CommunitySettings = _community_config.CommunitySettings
 
 
 _CONFIG_SOURCE = (
-    Path(__file__).resolve().parents[1]
+    Path(__file__).resolve().parents[3]
     / "src"
-    / "okto_pulse"
     / "core"
     / "infra"
     / "config.py"

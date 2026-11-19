@@ -10,13 +10,13 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import create_engine, func, select
 
-import okto_pulse.community.adapters.sqlalchemy_models as models
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+import pulse_lite.adapters.sqlalchemy_models as models
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     RecoveryDispatchStage,
     RecoveryPreparedRevokerUnavailable,
     SQLAlchemyRecoveryRunStore,
 )
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.ports.global_discovery_recovery_control import (
     RecoveryPreparationCommand,
     RecoveryControlPlane,
     RecoveryPreparedResult,

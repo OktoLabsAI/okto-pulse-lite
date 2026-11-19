@@ -1,9 +1,9 @@
 """Retired Sprint wire DTOs and list fields must not remain public contracts."""
 import pytest
 
-from okto_pulse.core import models
-from okto_pulse.core.models import schemas
-from okto_pulse.core.inbound import enum_error_envelope
+from core import models
+from core.models import schemas
+from core.inbound import enum_error_envelope
 
 
 @pytest.mark.parametrize('name', [

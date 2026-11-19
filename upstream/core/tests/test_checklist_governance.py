@@ -5,13 +5,13 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.checklist import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.checklist import (
     UpdateChecklistBindingCommand,
     UpdateChecklistBindingUseCase,
 )
-from okto_pulse.core.application.use_cases.create_board import CreateBoardUseCase
-from okto_pulse.core.domain.checklist import (
+from core.application.use_cases.create_board import CreateBoardUseCase
+from core.domain.checklist import (
     SPECIFY_CHECKLIST_TEMPLATE_VERSION,
     ChecklistContractError,
     ChecklistMode,

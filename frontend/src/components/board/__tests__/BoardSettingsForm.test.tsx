@@ -103,13 +103,15 @@ describe('BoardSettingsForm — coverage overrides', () => {
   });
 });
 
-describe('BoardSettingsForm — independent reviewer policy', () => {
-  it('renders the persisted mode and offers all three policies', () => {
+describe('BoardSettingsForm — reviewer attribution', () => {
+  it('shows a legacy enforce setting as a warning and offers both advisory modes', () => {
     render(<BoardSettingsForm settings={baseSettings} onChange={vi.fn()} />);
 
     const group = screen.getByTestId('reviewer-separation-mode');
-    expect(group.querySelectorAll('button')).toHaveLength(3);
-    expect(screen.getByTestId('reviewer-separation-mode-enforce')).toHaveAttribute(
+    expect(group.querySelectorAll('button')).toHaveLength(2);
+    expect(screen.queryByTestId('reviewer-separation-mode-enforce')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('toggle-agent-self-answering')).not.toBeInTheDocument();
+    expect(screen.getByTestId('reviewer-separation-mode-warn')).toHaveAttribute(
       'aria-pressed',
       'true',
     );
@@ -119,9 +121,9 @@ describe('BoardSettingsForm — independent reviewer policy', () => {
     const onChange = vi.fn();
     render(<BoardSettingsForm settings={baseSettings} onChange={onChange} />);
 
-    fireEvent.click(screen.getByTestId('reviewer-separation-mode-warn'));
+    fireEvent.click(screen.getByTestId('reviewer-separation-mode-off'));
 
-    expect(onChange).toHaveBeenCalledWith({ reviewer_separation_mode: 'warn' });
+    expect(onChange).toHaveBeenCalledWith({ reviewer_separation_mode: 'off' });
   });
 
   it('uses the creation default and refuses an unknown policy', () => {
@@ -131,7 +133,7 @@ describe('BoardSettingsForm — independent reviewer policy', () => {
         onChange={vi.fn()}
       />,
     );
-    expect(screen.getByTestId('reviewer-separation-mode-enforce')).toHaveAttribute(
+    expect(screen.getByTestId('reviewer-separation-mode-warn')).toHaveAttribute(
       'aria-pressed',
       'true',
     );

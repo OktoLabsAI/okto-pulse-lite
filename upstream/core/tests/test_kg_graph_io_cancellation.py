@@ -9,20 +9,20 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import primitives
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg import primitives
+from core.kg.interfaces.graph_transaction import (
     GraphNodePropertyBeforeImage,
     SpecLineageParentIntent,
 )
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     _run_cancellation_atomic,
     _run_graph_io,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     CommitConsolidationRequest,
     SessionStatus,
 )
-from okto_pulse.core.kg.transaction import GraphWriteRecord
+from core.kg.transaction import GraphWriteRecord
 
 
 @pytest.mark.asyncio
@@ -185,7 +185,7 @@ async def test_commit_consolidation_drains_graph_audit_and_session_finalization(
     monkeypatch.setattr(primitives, "_run_graph_io", graph_io)
     monkeypatch.setattr(primitives, "_commit_audit_records", commit_audit)
 
-    from okto_pulse.core.kg import write_barrier
+    from core.kg import write_barrier
 
     monkeypatch.setattr(write_barrier, "require_write_token", lambda _board: None)
 
@@ -323,7 +323,7 @@ async def test_audit_staging_failure_requests_graph_compensation_and_keeps_sessi
     )
     monkeypatch.setattr(primitives, "_commit_audit_records", stage_audit)
 
-    from okto_pulse.core.kg import write_barrier
+    from core.kg import write_barrier
 
     monkeypatch.setattr(write_barrier, "require_write_token", lambda _board: None)
 
@@ -481,7 +481,7 @@ async def test_commit_consolidation_remains_cancellable_while_waiting_for_sessio
     )
     monkeypatch.setattr(primitives, "_run_graph_io", graph_io)
 
-    from okto_pulse.core.kg import write_barrier
+    from core.kg import write_barrier
 
     monkeypatch.setattr(write_barrier, "require_write_token", lambda _board: None)
 
@@ -564,7 +564,7 @@ async def test_commit_does_not_inspect_orm_pending_change_collections(
     )
     monkeypatch.setattr(primitives, "_run_graph_io", graph_io)
 
-    from okto_pulse.core.kg import write_barrier
+    from core.kg import write_barrier
 
     monkeypatch.setattr(write_barrier, "require_write_token", lambda _board: None)
 

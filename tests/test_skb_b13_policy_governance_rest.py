@@ -11,9 +11,9 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.policy_governance import (
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.policy_governance import (
     CorePolicyGovernanceFacade,
     GuidelineExportV3Request,
     GuidelineImpactItemPageResponse,
@@ -27,57 +27,57 @@ from okto_pulse.community.api.policy_governance import (
     get_policy_governance_facade,
     router,
 )
-from okto_pulse.community.auth import LocalAuthProvider
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.application.use_cases.base import (
+from pulse_lite.auth import LocalAuthProvider
+from pulse_lite.config import CommunitySettings
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.application.use_cases.base import (
     CommandValidationError,
     ConflictError,
     EntityNotFoundError,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.policy_governance import (
+from core.application.use_cases.policy_governance import (
     GuidelineRevisionUnderBump,
     PreviewGuidelineImpactResult,
 )
-from okto_pulse.core.domain.guideline_compliance import PolicyProjection
-from okto_pulse.core.domain.guideline_compliance import (
+from core.domain.guideline_compliance import PolicyProjection
+from core.domain.guideline_compliance import (
     GuidelineRevisionListItem,
     GuidelineRevisionProjectionPage,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     GuidelineEnforcement,
     GuidelineImpactReceipt,
     GuidelineRevisionPageCursor,
     guideline_impact_digest_v2,
 )
-from okto_pulse.core.domain.guideline_lifecycle import GuidelineVersionBump
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.inbound.guideline_policy_cursor import (
+from core.domain.guideline_lifecycle import GuidelineVersionBump
+from core.domain.realm import LOCAL_REALM_ID
+from core.inbound.guideline_policy_cursor import (
     GuidelinePolicyCursorConfigurationError,
     policy_cursor_codec_from_settings,
 )
-from okto_pulse.core.infra.config import (
+from core.infra.config import (
     CoreSettings,
     configure_settings,
     get_settings,
     reset_settings_for_tests,
 )
-from okto_pulse.core.infra.auth import (
+from core.infra.auth import (
     configure_auth,
     get_auth_provider,
     reset_auth_for_tests,
 )
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.authentication import (
+from core.ports.authentication import Principal
+from core.ports.authentication import (
     AuthorizationDenied,
     MissingCredential,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelinePolicyAdapterMissing,
     GuidelinePolicyCasConflict,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelinePolicyIdempotencyConflict,
     GuidelineRevisionListQuery,
 )
@@ -279,14 +279,14 @@ def _minimal_v3_envelope() -> dict:
 
 
 def _metric_v3_envelope() -> dict:
-    from okto_pulse.core.domain.guideline_import_export import (
+    from core.domain.guideline_import_export import (
         GuidelineExportAggregate,
         GuidelineExportRevision,
         GuidelineExportSnapshot,
         build_guideline_export_v3,
         guideline_export_payload,
     )
-    from okto_pulse.core.domain.guideline_policy import (
+    from core.domain.guideline_policy import (
         Guideline,
         GuidelineHead,
         GuidelineMetric,
@@ -699,7 +699,7 @@ def test_real_uow_dependency_failure_is_bounded_and_canonical(
     # factory elsewhere let the request reach the endpoint body, whose own
     # 503 (facade/cursor sources) is generic — masking this test's actual
     # target, the deps -> HTTPException -> governed canonical envelope path.
-    from okto_pulse.community.api import deps as _deps
+    from pulse_lite.api import deps as _deps
 
     def _missing_provider(*, preferred=None):
         del preferred
@@ -735,7 +735,7 @@ def test_real_uow_dependency_failure_is_bounded_and_canonical(
 
 
 def test_canonical_endpoint_http_exception_is_not_double_wrapped() -> None:
-    from okto_pulse.core.inbound.guideline_policy_error import (
+    from core.inbound.guideline_policy_error import (
         project_guideline_policy_error,
     )
 
@@ -837,7 +837,7 @@ def test_missing_cursor_secret_fails_closed_as_503() -> None:
 async def test_non_paginated_facade_does_not_require_cursor_secret(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import okto_pulse.community.api.policy_governance as module
+    import pulse_lite.api.policy_governance as module
 
     class Command:
         def __init__(self, **values):
@@ -850,7 +850,7 @@ async def test_non_paginated_facade_does_not_require_cursor_secret(
     real_import = module.import_module
 
     def import_for_test(name: str):
-        if name == "okto_pulse.core.application.use_cases.policy_governance":
+        if name == "core.application.use_cases.policy_governance":
             return SimpleNamespace(
                 GetGuidelineRevisionCommand=Command,
                 GetGuidelineRevisionUseCase=UseCase,
@@ -1090,10 +1090,10 @@ async def test_local_auth_materializes_canonical_full_control_permissions() -> N
     )
     permissions = actor.permissions
     assert isinstance(permissions, dict)
-    from okto_pulse.core.application.use_cases.policy_governance import (
+    from core.application.use_cases.policy_governance import (
         POLICY_GOVERNANCE_CAPABILITIES,
     )
-    from okto_pulse.core.domain.permissions import PermissionSet
+    from core.domain.permissions import PermissionSet
 
     effective = PermissionSet(permissions)
     assert all(
@@ -1307,10 +1307,10 @@ def test_import_board_ids_enforce_community_physical_boundary(
 def test_import_accepts_36_character_board_ids_through_rest(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import (
+    from core.application.use_cases import (
         guideline_import_export as import_use_cases,
     )
-    from okto_pulse.core.domain.guideline_import_export import (
+    from core.domain.guideline_import_export import (
         GuidelineImportResult,
         GuidelineImportTransactionStatus,
     )

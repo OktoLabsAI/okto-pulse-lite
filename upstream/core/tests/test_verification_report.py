@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 
-from okto_pulse.core.domain.verification_report import parse_verification_report, require_verification_report_context
+from core.domain.verification_report import parse_verification_report, require_verification_report_context
 
 
 SOURCE = {'reference': 'repo:component', 'revision': 'commit-1', 'sha256': 'a' * 64}
@@ -83,7 +83,7 @@ def test_nonconclusive_observation_remains_distinct_and_cannot_be_passing(outcom
     value['observations'][0]['outcome'] = outcome
     report = parse_verification_report(value)
     assert report.result == outcome and report.observations[0].outcome == outcome
-    from okto_pulse.core.domain.verification_report import verification_report_scenario_status
+    from core.domain.verification_report import verification_report_scenario_status
     assert verification_report_scenario_status(report) == 'ready'
     require_verification_report_context(report, method='inspection', status='ready', criterion_ids=('ac-1',))
     with pytest.raises(ValueError):
@@ -104,7 +104,7 @@ def test_current_method_result_and_entire_criterion_scope_are_required():
 
 @pytest.mark.parametrize('outcome', ['failed', 'inconclusive', 'aborted', 'unavailable'])
 def test_criterion_projection_requires_every_observation_to_pass(outcome):
-    from okto_pulse.core.domain.verification_report import verification_report_passing_criteria
+    from core.domain.verification_report import verification_report_passing_criteria
     value = payload()
     first = value['observations'][0]
     value['observations'] += [
@@ -128,8 +128,8 @@ def test_aggregate_limit_applies_even_when_individual_observations_fit():
 
 @pytest.mark.parametrize('method', ['inspection', 'static_analysis', 'demonstration'])
 def test_specialized_evidence_requires_its_own_method_and_never_automated_status(method):
-    from okto_pulse.core.domain.verification_report import require_evidence_method_binding
-    from okto_pulse.core.services.test_scenario_lifecycle import validate_test_scenario_evidence
+    from core.domain.verification_report import require_evidence_method_binding
+    from core.services.test_scenario_lifecycle import validate_test_scenario_evidence
     evidence = {'evidence_class': 'verification_report', 'verification_report': payload(method),
         'report_author_id': 'actor', 'scenario_sha256': 'sha256:' + 'a' * 64,
         'execution_receipt': 'ev2r.' + 'b' * 32 + '.' + 'c' * 64}
@@ -149,7 +149,7 @@ def test_specialized_evidence_requires_its_own_method_and_never_automated_status
 @pytest.mark.parametrize('method', ['inspection', 'static_analysis', 'demonstration'])
 def test_scenario_roundtrip_preserves_signed_report_json(method):
     import json
-    from okto_pulse.core.models.schemas import TestScenarioEvidence, TestScenarioWrite
+    from core.models.schemas import TestScenarioEvidence, TestScenarioWrite
 
     report = parse_verification_report(payload(method)).model_dump(mode='json')
     envelope = {

@@ -8,15 +8,15 @@ from httpx import ASGITransport, AsyncClient
 import pytest
 import pytest_asyncio
 
-from okto_pulse.community.api import analytics
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCorruption, GraphQueryTimeout
-from okto_pulse.core.ports.bug_clusters import BugClustersSnapshot, ClusterBugFact, BugClusterAssociation
-from okto_pulse.core.services.bug_clusters import project_bug_clusters
+from pulse_lite.api import analytics
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.application.use_cases.base import ActorContext
+from core.domain.realm import LOCAL_REALM_ID
+from core.kg.interfaces.graph_errors import GraphCorruption, GraphQueryTimeout
+from core.ports.bug_clusters import BugClustersSnapshot, ClusterBugFact, BugClusterAssociation
+from core.services.bug_clusters import project_bug_clusters
 
 
 @pytest_asyncio.fixture

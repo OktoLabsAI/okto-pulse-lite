@@ -5,12 +5,12 @@ import json
 
 import pytest
 
-from okto_pulse.core.ports.learning_capture import validate_learning_capture_payload
-from okto_pulse.core.ports.cognitive_projection import (
+from core.ports.learning_capture import validate_learning_capture_payload
+from core.ports.cognitive_projection import (
     compare_cognitive_projection, cognitive_projection_source_node,
     validate_cognitive_projection_sources, observe_cognitive_restoration,
 )
-from okto_pulse.core.ports.kg_cognitive_source import (
+from core.ports.kg_cognitive_source import (
     CognitiveSourceRecord, canonical_cognitive_source_fingerprint,
     register_cognitive_source_store, reset_cognitive_source_store_for_tests,
 )
@@ -57,7 +57,7 @@ def test_restoration_reports_pending_capture_without_a_literal_candidate():
 
 def test_existing_canonical_technical_node_does_not_qualify_a_capture_as_replayed():
     from test_cognitive_replay_qualification import durable, SCHEMA as recovery_schema
-    from okto_pulse.core.ports.cognitive_projection import qualify_cognitive_replay
+    from core.ports.cognitive_projection import qualify_cognitive_replay
     legacy = durable()
     legacy.update(node_type='Learning', node_id='old')
     present = cognitive_projection_source_node(schema=recovery_schema, board_id='board', record=legacy)
@@ -122,7 +122,7 @@ def test_utf8_aggregate_limit_is_not_character_count():
 
 
 def test_legacy_replay_reports_capture_and_never_touches_graph(monkeypatch):
-    from okto_pulse.core.kg import canonical_cognitive_preservation as replay
+    from core.kg import canonical_cognitive_preservation as replay
     from test_kg_cognitive_replay import _MemoryStore
     source = capture_record()
     store = _MemoryStore()
@@ -143,7 +143,7 @@ def test_legacy_replay_reports_capture_and_never_touches_graph(monkeypatch):
 
 
 def test_legacy_replay_keeps_malformed_capture_as_failure():
-    from okto_pulse.core.kg import canonical_cognitive_preservation as replay
+    from core.kg import canonical_cognitive_preservation as replay
     from test_kg_cognitive_replay import _MemoryStore
     source = capture_record()
     source['payload']['content'] = ' '

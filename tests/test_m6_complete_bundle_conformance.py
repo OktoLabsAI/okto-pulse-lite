@@ -18,19 +18,19 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
-from okto_pulse.core.infra.config import configure_settings
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
-from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+from core.infra.config import configure_settings
+from core.kg.interfaces.graph_errors import GraphError
+from core.kg.interfaces.graph_runtime_store import (
     GraphRuntimeObservationState,
 )
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.ports.global_discovery_recovery_control import (
     GlobalDiscoveryWriterLease,
 )
 
-from okto_pulse.community.adapters.composition import (
+from pulse_lite.adapters.composition import (
     build_community_kg_composition,
 )
-from okto_pulse.community.config import CommunitySettings
+from pulse_lite.config import CommunitySettings
 
 _EMBEDDING = [1.0, *([0.0] * 383)]
 
@@ -90,7 +90,7 @@ async def _run_complete_bundle(
     backend: str,
     monkeypatch: pytest.MonkeyPatch,
 ) -> _ConformanceOutcome:
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     settings = _settings(root, backend)
     configure_settings(settings)

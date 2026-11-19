@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
-from okto_pulse.community.adapters.composition import build_community_embedding
-from okto_pulse.community.adapters.embedding import (
+from pulse_lite.adapters.composition import build_community_embedding
+from pulse_lite.adapters.embedding import (
     COMMUNITY_DEFAULT_EMBEDDING_DIM,
     COMMUNITY_DEFAULT_EMBEDDING_MODEL,
     COMMUNITY_DEFAULT_EMBEDDING_MODE,
 )
-from okto_pulse.community.adapters.telemetry_effect_config import (
+from pulse_lite.adapters.telemetry_effect_config import (
     COMMUNITY_DEFAULT_METRICS_BEACON_URL,
 )
-from okto_pulse.community.config import CommunitySettings
+from pulse_lite.config import CommunitySettings
 
 
 def test_af31_s4_community_derives_empty_and_legacy_upload_defaults(

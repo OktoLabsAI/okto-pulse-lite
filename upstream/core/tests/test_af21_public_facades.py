@@ -13,13 +13,13 @@ CORE_ROOT = Path(__file__).resolve().parents[1]
 COMMUNITY_ROOT = community_repo_for(CORE_ROOT)
 
 PUBLIC_FACADE_SYMBOLS: dict[str, tuple[str, ...]] = {
-    "okto_pulse.core.services.application_agents": (
+    "core.services.application_agents": (
         "authenticate_agent_by_api_key",
         "credential_marker",
         "hash_api_key",
         "list_accessible_board_ids_for_agent",
     ),
-    "okto_pulse.core.mcp": (
+    "core.mcp": (
         "build_mcp_asgi_app",
         "effective_resource_catalog",
         "freeze_resource_catalog",
@@ -29,11 +29,11 @@ PUBLIC_FACADE_SYMBOLS: dict[str, tuple[str, ...]] = {
         "register_mcp_authenticator",
         "register_scheduler_control_for_mcp",
     ),
-    "okto_pulse.core.ports.runtime_workers": (
+    "core.ports.runtime_workers": (
         "RuntimeWorkerRegistry",
         "RuntimeWorkerSpec",
     ),
-    "okto_pulse.core.ports.relational_runtime": (
+    "core.ports.relational_runtime": (
         "close_db",
         "configure_database_runtime",
         "get_engine",
@@ -42,13 +42,13 @@ PUBLIC_FACADE_SYMBOLS: dict[str, tuple[str, ...]] = {
         "is_database_runtime_configured",
         "resolve_sqlite_database_path",
     ),
-    "okto_pulse.core.ports.telemetry": (
+    "core.ports.telemetry": (
         "TelemetryEventStore",
         "TelemetryPort",
         "TelemetrySink",
         "TelemetryStateStore",
     ),
-    "okto_pulse.core.services.application_kg": (
+    "core.services.application_kg": (
         "configure_provider_registry",
         "create_consolidation_processor",
         "create_deterministic_worker",
@@ -63,8 +63,8 @@ FORBIDDEN_SIGNATURE_TERMS = (
     "AsyncSession",
     "SQLAlchemy",
     "sqlalchemy",
-    "okto_pulse.core.infra.database",
-    "okto_pulse.core.models.db",
+    "core.infra.database",
+    "core.models.db",
 )
 
 
@@ -82,9 +82,9 @@ def test_ts_72c34282_public_facade_symbols_are_importable() -> None:
 
 
 def test_af41_provider_seams_stay_public_while_legacy_runner_stays_private() -> None:
-    import okto_pulse.core as core
-    import okto_pulse.core.mcp as core_mcp
-    import okto_pulse.core.ports as core_ports
+    import core as core
+    import core.mcp as core_mcp
+    import core.ports as core_ports
 
     public_provider_seams = {
         core_mcp: (
@@ -132,19 +132,19 @@ def test_ts_72c34282_public_facade_signatures_do_not_expose_orm_internals() -> N
 
 def test_ts_72c34282_public_service_facades_import_internals_lazily_only() -> None:
     for rel_path in (
-        "src/okto_pulse/core/services/application_kg.py",
-        "src/okto_pulse/core/services/application_agents.py",
-        "src/okto_pulse/core/mcp/__init__.py",
+        "src/core/services/application_kg.py",
+        "src/core/services/application_agents.py",
+        "src/core/mcp/__init__.py",
     ):
         tree = ast.parse((CORE_ROOT / rel_path).read_text(encoding="utf-8"))
         for node in tree.body:
             if isinstance(node, ast.ImportFrom):
                 module = node.module or ""
                 assert module not in {
-                    "okto_pulse.core.infra.database",
-                    "okto_pulse.core.models.db",
-                    "okto_pulse.core.kg.interfaces.registry",
-                    "okto_pulse.core.kg.governance",
+                    "core.infra.database",
+                    "core.models.db",
+                    "core.kg.interfaces.registry",
+                    "core.kg.governance",
                 }, f"{rel_path} imports {module} at module load"
 
 
@@ -156,10 +156,10 @@ def test_ts_a87cad8b_docs_do_not_bless_private_modules_as_public_api() -> None:
         "community CLAUDE": COMMUNITY_ROOT / "CLAUDE.md",
     }
     private_terms = (
-        "from okto_pulse.core.infra.database import",
-        "from okto_pulse.core.models.db import",
-        "from okto_pulse.core.kg.interfaces.registry import",
-        "from okto_pulse.core.mcp.server import",
+        "from core.infra.database import",
+        "from core.models.db import",
+        "from core.kg.interfaces.registry import",
+        "from core.mcp.server import",
     )
 
     offenders: list[str] = []
@@ -182,9 +182,9 @@ def test_ts_a87cad8b_docs_name_the_enforced_af21_boundary() -> None:
         COMMUNITY_ROOT / "docs" / "ARCHITECTURE.md"
     ).read_text(encoding="utf-8")
 
-    assert "okto_pulse.core.services.application_kg" in core_architecture
-    assert "okto_pulse.core.services.application_agents" in core_architecture
-    assert "okto_pulse.core.mcp.build_mcp_asgi_app" in core_architecture
-    assert "okto_pulse.core.ports.runtime_workers" in core_architecture
+    assert "core.services.application_kg" in core_architecture
+    assert "core.services.application_agents" in core_architecture
+    assert "core.mcp.build_mcp_asgi_app" in core_architecture
+    assert "core.ports.runtime_workers" in core_architecture
     assert "Community Core Reach-In Ledger" in community_architecture
     assert "audit_community_core_import_boundary" in community_architecture

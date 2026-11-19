@@ -6,7 +6,7 @@ from typing import Any, Mapping, Sequence
 
 import pytest
 
-from okto_pulse.core.ports.kg_operational import (
+from core.ports.kg_operational import (
     KGCanonicalDebtSignal,
     KGDeadLetterSignal,
     KGOperationalProviderMissing,
@@ -165,7 +165,7 @@ def _reset_ports(_register_test_kg_operational_read_model_port):
 
 @pytest.mark.asyncio
 async def test_missing_kg_operational_read_model_fails_closed() -> None:
-    from okto_pulse.core.kg.dashboard_readers import list_all_board_ids
+    from core.kg.dashboard_readers import list_all_board_ids
 
     with pytest.raises(KGOperationalProviderMissing) as exc:
         await list_all_board_ids(object())
@@ -175,7 +175,7 @@ async def test_missing_kg_operational_read_model_fails_closed() -> None:
 
 @pytest.mark.asyncio
 async def test_dashboard_readers_delegate_to_registered_read_model() -> None:
-    from okto_pulse.core.kg.dashboard_readers import (
+    from core.kg.dashboard_readers import (
         list_all_board_ids,
         list_consolidation_audit,
     )
@@ -195,7 +195,7 @@ async def test_dashboard_readers_delegate_to_registered_read_model() -> None:
 
 @pytest.mark.asyncio
 async def test_health_checks_use_operational_read_model_counts() -> None:
-    from okto_pulse.core.kg.health import (
+    from core.kg.health import (
         check_graph_node_refs,
         check_outbox,
         check_queue,
@@ -219,7 +219,7 @@ async def test_health_checks_use_operational_read_model_counts() -> None:
 
 @pytest.mark.asyncio
 async def test_cognitive_readiness_uses_port_signals_for_technical_precedence() -> None:
-    from okto_pulse.core.kg.cognitive_readiness import (
+    from core.kg.cognitive_readiness import (
         CognitiveReadinessService,
         ReadinessTier,
     )
@@ -239,12 +239,12 @@ async def test_cognitive_readiness_uses_port_signals_for_technical_precedence() 
 
 @pytest.mark.asyncio
 async def test_cognitive_action_center_gathers_debt_and_dlq_via_port() -> None:
-    from okto_pulse.core.kg.cognitive_action_center import (
+    from core.kg.cognitive_action_center import (
         CognitiveActionCenterReadModel,
         SIGNAL_DLQ,
         SIGNAL_OPEN_CANONICAL_DEBT,
     )
-    from okto_pulse.core.kg.cognitive_readiness import CognitiveReadinessService
+    from core.kg.cognitive_readiness import CognitiveReadinessService
 
     port = _ReadModel()
     register_kg_operational_ports(read_model=port)
@@ -262,7 +262,7 @@ async def test_cognitive_action_center_gathers_debt_and_dlq_via_port() -> None:
 async def test_dead_letter_helper_delegates_queue_transition_to_port() -> None:
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.processors.dead_letter import (
+    from core.application.processors.dead_letter import (
         list_dead_letter,
         route_to_dead_letter,
     )
@@ -305,7 +305,7 @@ async def test_dead_letter_helper_delegates_queue_transition_to_port() -> None:
 
 @pytest.mark.asyncio
 async def test_commit_events_delegate_outbox_write_to_audit_port() -> None:
-    from okto_pulse.core.kg.workers.commit_events import (
+    from core.kg.workers.commit_events import (
         EVENT_TYPE_BOARD_CLEARED,
         EVENT_TYPE_SESSION_COMMITTED,
         emit_board_cleared,
@@ -344,7 +344,7 @@ async def test_commit_events_delegate_outbox_write_to_audit_port() -> None:
 
 
 def test_migrated_core_kg_reader_modules_do_not_import_sqlalchemy_or_models() -> None:
-    root = Path("src/okto_pulse/core/kg")
+    root = Path("src/core/kg")
     targets = [
         root / "dashboard_readers.py",
         root / "health.py",
@@ -357,13 +357,13 @@ def test_migrated_core_kg_reader_modules_do_not_import_sqlalchemy_or_models() ->
             if isinstance(node, ast.ImportFrom):
                 module = node.module or ""
                 assert not module.startswith("sqlalchemy"), str(path)
-                assert module != "okto_pulse.core.models.db", str(path)
+                assert module != "core.models.db", str(path)
             if isinstance(node, ast.Name):
                 assert node.id not in {"AsyncSession", "select", "flag_modified"}, str(path)
 
 
 def test_migrated_worker_helpers_do_not_import_sqlalchemy_or_models() -> None:
-    root = Path("src/okto_pulse/core")
+    root = Path("src/core")
     targets = [
         root / "application/processors/dead_letter.py",
         root / "kg/workers/commit_events.py",
@@ -381,6 +381,6 @@ def test_migrated_worker_helpers_do_not_import_sqlalchemy_or_models() -> None:
             if isinstance(node, ast.ImportFrom):
                 module = node.module or ""
                 assert not module.startswith("sqlalchemy"), str(path)
-                assert module != "okto_pulse.core.models.db", str(path)
+                assert module != "core.models.db", str(path)
             if isinstance(node, ast.Name):
                 assert node.id not in forbidden_names, str(path)

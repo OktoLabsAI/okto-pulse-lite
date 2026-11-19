@@ -6,13 +6,13 @@ from unittest.mock import AsyncMock
 import pytest
 
 from test_e2e043_source_context import native_source_factory as _native_source_factory
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     bind_semantic_subject_actor,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.enums import CardStatus
-from okto_pulse.core.services.main import CardService
+from core.application.use_cases.base import ActorContext
+from core.domain.enums import CardStatus
+from core.services.main import CardService
 
 native_source_factory = _native_source_factory
 
@@ -24,10 +24,10 @@ def _bind(db):
 
 
 async def _seed(factory):
-    from okto_pulse.community.adapters.sqlalchemy_critical_context import (
+    from pulse_lite.adapters.sqlalchemy_critical_context import (
         CommunitySqlAlchemyCriticalContextReader,
     )
-    from okto_pulse.core.ports.critical_context import (
+    from core.ports.critical_context import (
         register_critical_context_read_port,
     )
 

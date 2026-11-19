@@ -4,8 +4,8 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact
-from okto_pulse.core.domain.effective_delivery_coverage import evaluate_effective_delivery_coverage
+from core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact
+from core.domain.effective_delivery_coverage import evaluate_effective_delivery_coverage
 from test_delivery_evidence_domain import SNAPSHOT
 from test_effective_delivery_coverage import case, planned_scenarios
 

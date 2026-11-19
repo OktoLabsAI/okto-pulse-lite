@@ -30,14 +30,14 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import select
 
-from okto_pulse.community.api.kg_health import KGHealthResponse
+from pulse_lite.api.kg_health import KGHealthResponse
 from kg_schema_testing import (
     LAST_RECOMPUTED_COLUMNS,
     NODE_TYPES,
     SCHEMA_VERSION,
     COMMON_NODE_COLUMNS,
 )
-from okto_pulse.core.kg.scoring import (
+from core.kg.scoring import (
     SEVERITY_BOOST_BY_LEVEL,
     _persist_score,
     _recompute_relevance,
@@ -46,8 +46,8 @@ from okto_pulse.core.kg.scoring import (
     _resolve_severity_boost,
     reset_contradict_warn_counters,
 )
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
-from okto_pulse.core.application.processors.consolidation import _card_to_dict
+from core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.application.processors.consolidation import _card_to_dict
 from sqlalchemy_test_models import (
     Board,
     BugSeverity,
@@ -55,7 +55,7 @@ from sqlalchemy_test_models import (
     CardType,
     KGTickRun,
 )
-from okto_pulse.core.services.kg_health_service import (
+from core.services.kg_health_service import (
     HEALTH_SCHEMA_VERSION,
     get_kg_health,
 )
@@ -113,7 +113,7 @@ def test_ts29_common_node_columns_include_last_recomputed_at():
 
 
 def test_ts29_eleven_current_node_manifests_declare_recomputed_at():
-    from okto_pulse.community.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
+    from pulse_lite.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
     assert len(NODE_TYPES) == 11
     for table in PULSE_GRAFX_SCHEMA_MANIFEST.nodes:
         assert ("last_recomputed_at", "STRING") in {
@@ -520,7 +520,7 @@ def test_ts36_mcp_tool_kg_health_does_not_redeclare_response_shape():
     """okto_pulse_kg_health (Ideação #5) calls get_kg_health and json.dumps
     the dict — extending the dict adds fields automatically. Asserts the
     decorator body imports get_kg_health and serialises whatever it returns."""
-    import okto_pulse.core.mcp.server as mcp_server
+    import core.mcp.server as mcp_server
 
     src = inspect.getsource(mcp_server)
     assert "okto_pulse_kg_health" in src
@@ -682,7 +682,7 @@ def test_impl_a_bug_no_priority_no_severity_falls_to_zero():
 
 def test_kg_hit_flushed_event_class_registered():
     """KGHitFlushed appears in EVENT_TYPES (17 → 18) and resolves by type."""
-    from okto_pulse.core.events.types import (
+    from core.events.types import (
         EVENT_TYPES,
         KGHitFlushed,
         resolve_event_class,
@@ -706,7 +706,7 @@ def test_kg_hit_flushed_event_class_registered():
 
 def test_kg_hit_flushed_payload_for_storage_excludes_envelope():
     """payload_for_storage emits only event-specific fields."""
-    from okto_pulse.core.events.types import KGHitFlushed
+    from core.events.types import KGHitFlushed
 
     event = KGHitFlushed(
         board_id="b-1",
@@ -729,8 +729,8 @@ def test_kg_hit_flushed_payload_for_storage_excludes_envelope():
 
 def test_kg_hit_recompute_handler_registered_for_event_type():
     """Handler registers itself with EventBus for kg.hit_flushed."""
-    from okto_pulse.core.events.bus import _registry
-    from okto_pulse.core.events.handlers.kg_hit_recompute import (
+    from core.events.bus import _registry
+    from core.events.handlers.kg_hit_recompute import (
         KGHitRecomputeHandler,
     )
 
@@ -744,10 +744,10 @@ def test_emit_hit_flushed_event_swallows_missing_session_factory():
     import asyncio
     from unittest.mock import patch
 
-    from okto_pulse.core.kg.kg_service import _emit_hit_flushed_event
+    from core.kg.kg_service import _emit_hit_flushed_event
 
     with patch(
-        "okto_pulse.core.infra.database.get_session_factory",
+        "core.infra.database.get_session_factory",
         side_effect=AssertionError("DB not initialised"),
     ):
         # Should not raise — the publish is fire-and-forget.
@@ -765,7 +765,7 @@ async def test_emit_hit_flushed_event_persists_domain_event_row(
 ):
     """Helper writes a domain_events row + handler executions per registered handler."""
     from sqlalchemy import select as _select
-    from okto_pulse.core.kg.kg_service import _emit_hit_flushed_event
+    from core.kg.kg_service import _emit_hit_flushed_event
     from sqlalchemy_test_models import (
         DomainEventHandlerExecution,
         DomainEventRow,
@@ -825,7 +825,7 @@ async def test_emit_hit_flushed_event_persists_domain_event_row(
 
 def test_impl_c_card_priority_changed_event_class_registered():
     """CardPriorityChanged registered with class lookup + 5-field payload."""
-    from okto_pulse.core.events.types import (
+    from core.events.types import (
         CardPriorityChanged,
         EVENT_TYPES,
         resolve_event_class,
@@ -855,7 +855,7 @@ def test_impl_c_card_priority_changed_event_class_registered():
 
 def test_impl_c_card_severity_changed_event_class_registered():
     """CardSeverityChanged registered analogously to CardPriorityChanged."""
-    from okto_pulse.core.events.types import (
+    from core.events.types import (
         CardSeverityChanged,
         EVENT_TYPES,
         resolve_event_class,
@@ -868,8 +868,8 @@ def test_impl_c_card_severity_changed_event_class_registered():
 
 def test_impl_c_card_boost_handlers_registered():
     """Both Card{Priority,Severity}ChangedHandler classes wired to bus."""
-    from okto_pulse.core.events.bus import _registry
-    from okto_pulse.core.events.handlers.card_boost_recompute import (
+    from core.events.bus import _registry
+    from core.events.handlers.card_boost_recompute import (
         CardPriorityChangedHandler,
         CardSeverityChangedHandler,
         DECISION_AUDIT_DELTA,
@@ -887,8 +887,8 @@ def test_impl_c_decision_audit_delta_matches_priority_step():
     PRIORITY_BOOST_BY_LEVEL: none/low=0.0, medium=0.05, high=0.10, very_high
     =0.15, critical=0.20. Smallest non-zero gap is medium - low = 0.05.
     """
-    from okto_pulse.core.kg.scoring import PRIORITY_BOOST_BY_LEVEL
-    from okto_pulse.core.events.handlers.card_boost_recompute import (
+    from core.kg.scoring import PRIORITY_BOOST_BY_LEVEL
+    from core.events.handlers.card_boost_recompute import (
         DECISION_AUDIT_DELTA,
     )
 
@@ -900,10 +900,10 @@ def test_impl_c_decision_audit_delta_matches_priority_step():
 
 def test_impl_c_root_entity_id_matches_persisted_identity_policy():
     """The handler must target the graph id, not the worker candidate id."""
-    from okto_pulse.core.events.handlers.card_boost_recompute import (
+    from core.events.handlers.card_boost_recompute import (
         _root_entity_id,
     )
-    from okto_pulse.core.kg.node_identity import derive_natural_key, mint_node_id
+    from core.kg.node_identity import derive_natural_key, mint_node_id
 
     board_id = "board-impl-c"
     card_id = "abcdef12-3456-7890-abcd-ef1234567890"
@@ -920,7 +920,7 @@ def test_impl_c_root_entity_id_matches_persisted_identity_policy():
 def test_impl_c_resolves_active_root_by_source_ref_and_layer():
     from types import SimpleNamespace
 
-    from okto_pulse.core.events.handlers.card_boost_recompute import (
+    from core.events.handlers.card_boost_recompute import (
         _resolve_root_node,
         _root_entity_id,
     )
@@ -955,7 +955,7 @@ def test_impl_c_resolves_active_root_by_source_ref_and_layer():
 def test_impl_c_decision_audit_inherits_layer_and_never_strands_on_edge_failure():
     from types import SimpleNamespace
 
-    from okto_pulse.core.events.handlers.card_boost_recompute import (
+    from core.events.handlers.card_boost_recompute import (
         _emit_boost_decision_node,
     )
 
@@ -1004,7 +1004,7 @@ def test_impl_c_decision_audit_inherits_layer_and_never_strands_on_edge_failure(
 def test_impl_c_boost_audit_identity_is_unique_and_replay_idempotent():
     from types import SimpleNamespace
 
-    from okto_pulse.core.events.handlers.card_boost_recompute import (
+    from core.events.handlers.card_boost_recompute import (
         _emit_boost_decision_node,
     )
 
@@ -1081,7 +1081,7 @@ def test_impl_c_boost_audit_identity_is_unique_and_replay_idempotent():
 
 def test_impl_c_node_type_resolution():
     """Bug card_type maps to Bug node; everything else maps to Entity."""
-    from okto_pulse.core.events.handlers.card_boost_recompute import (
+    from core.events.handlers.card_boost_recompute import (
         _resolve_node_type,
     )
 
@@ -1098,14 +1098,14 @@ async def test_impl_c_update_card_emits_priority_change_event(
 ):
     """CardService.update_card with new priority emits CardPriorityChanged."""
     from sqlalchemy import select as _select
-    from okto_pulse.core.services.main import CardService
+    from core.services.main import CardService
     from sqlalchemy_test_models import (
         Card,
         CardPriority,
         DomainEventHandlerExecution,
         DomainEventRow,
     )
-    from okto_pulse.core.models.schemas import CardUpdate
+    from core.models.schemas import CardUpdate
 
     async with db_factory() as session:
         await session.execute(DomainEventHandlerExecution.__table__.delete())
@@ -1171,14 +1171,14 @@ async def test_impl_c_update_card_no_priority_change_no_event(
 ):
     """Updating fields other than priority must NOT emit CardPriorityChanged."""
     from sqlalchemy import select as _select
-    from okto_pulse.core.services.main import CardService
+    from core.services.main import CardService
     from sqlalchemy_test_models import (
         Card,
         CardPriority,
         DomainEventHandlerExecution,
         DomainEventRow,
     )
-    from okto_pulse.core.models.schemas import CardUpdate
+    from core.models.schemas import CardUpdate
 
     async with db_factory() as session:
         await session.execute(DomainEventHandlerExecution.__table__.delete())
@@ -1238,7 +1238,7 @@ async def test_impl_c_severity_event_only_for_bug_cards(
 ):
     """Non-bug cards must not emit CardSeverityChanged even when severity set."""
     from sqlalchemy import select as _select
-    from okto_pulse.core.services.main import CardService
+    from core.services.main import CardService
     from sqlalchemy_test_models import (
         BugSeverity,
         Card,
@@ -1246,7 +1246,7 @@ async def test_impl_c_severity_event_only_for_bug_cards(
         DomainEventHandlerExecution,
         DomainEventRow,
     )
-    from okto_pulse.core.models.schemas import CardUpdate
+    from core.models.schemas import CardUpdate
 
     async with db_factory() as session:
         await session.execute(DomainEventHandlerExecution.__table__.delete())
@@ -1334,7 +1334,7 @@ def test_impl_c_frozen_on_insert_doc_updated_to_mutable_semantics():
     Asserts the new docstring carries the IMPL-C wording so a future revert
     is caught at test time."""
     import inspect
-    from okto_pulse.core.kg.scoring import _compute_relevance
+    from core.kg.scoring import _compute_relevance
 
     src = inspect.getsource(_compute_relevance)
     assert "Ideação #4, IMPL-C" in src or "IMPL-C" in src
@@ -1348,7 +1348,7 @@ def test_impl_c_frozen_on_insert_doc_updated_to_mutable_semantics():
 
 def test_impl_d_kg_daily_tick_event_class_registered():
     """KGDailyTick is registered in the current event registry."""
-    from okto_pulse.core.events.types import (
+    from core.events.types import (
         EVENT_TYPES,
         KGDailyTick,
         resolve_event_class,
@@ -1366,8 +1366,8 @@ def test_impl_d_kg_daily_tick_event_class_registered():
 
 def test_impl_d_kg_daily_tick_handler_registered():
     """KGDailyTickHandler decorated for kg.tick.daily."""
-    from okto_pulse.core.events.bus import _registry
-    from okto_pulse.core.events.handlers.kg_decay_tick import (
+    from core.events.bus import _registry
+    from core.events.handlers.kg_decay_tick import (
         KGDailyTickHandler,
         KG_DECAY_TICK_BATCH_SIZE,
         KG_DECAY_TICK_STALENESS_DAYS,
@@ -1392,7 +1392,7 @@ def test_impl_d_apscheduler_dependency_installed():
 
 def test_impl_d_emit_daily_tick_callable_exists():
     """The lifespan callback exists and is module-level (APScheduler-friendly)."""
-    from okto_pulse.community.app import emit_daily_tick
+    from pulse_lite.app import emit_daily_tick
 
     assert callable(emit_daily_tick)
 
@@ -1400,7 +1400,7 @@ def test_impl_d_emit_daily_tick_callable_exists():
 @pytest.mark.asyncio
 async def test_impl_d_persist_tick_run_inserts_row(db_factory):
     """_persist_tick_run inserts the canonical KGTickRun row."""
-    from okto_pulse.core.events.handlers.kg_decay_tick import _persist_tick_run
+    from core.events.handlers.kg_decay_tick import _persist_tick_run
 
     started = datetime.now(timezone.utc) - timedelta(seconds=10)
     completed = datetime.now(timezone.utc)
@@ -1447,7 +1447,7 @@ async def test_impl_d_run_daily_tick_emits_log_and_persists(
     short-circuits and total_recomputed stays at zero — proves the
     bookkeeping path independent of Kùzu state.
     """
-    from okto_pulse.core.events.handlers.kg_decay_tick import _run_daily_tick
+    from core.events.handlers.kg_decay_tick import _run_daily_tick
 
     async with db_factory() as session:
         await session.execute(KGTickRun.__table__.delete())
@@ -1484,7 +1484,7 @@ async def test_impl_d_kg_health_reflects_tick_run_after_handler(
     kg_rel_board,
 ):
     """After _run_daily_tick completes, kg_health surfaces the new state."""
-    from okto_pulse.core.events.handlers.kg_decay_tick import _run_daily_tick
+    from core.events.handlers.kg_decay_tick import _run_daily_tick
 
     async with db_factory() as session:
         await session.execute(KGTickRun.__table__.delete())
@@ -1516,7 +1516,7 @@ async def test_impl_d_kg_health_reflects_tick_run_after_handler(
 
 def test_impl_e_uuid_like_predicate_strict():
     """_is_uuid_like accepts canonical 36-char UUIDs only."""
-    from okto_pulse.core.mcp.kg_power_tools import _is_uuid_like
+    from core.mcp.kg_power_tools import _is_uuid_like
 
     assert _is_uuid_like("12345678-1234-1234-1234-123456789012")
     assert _is_uuid_like("ABCDEF01-2345-6789-abcd-ef0123456789")
@@ -1529,7 +1529,7 @@ def test_impl_e_uuid_like_predicate_strict():
 
 def test_impl_e_extract_node_ids_explicit_id_column():
     """RETURN n.id → column 'n.id' (or 'id' alias) is detected directly."""
-    from okto_pulse.core.mcp.kg_power_tools import (
+    from core.mcp.kg_power_tools import (
         _extract_node_ids_from_cypher_result,
     )
 
@@ -1548,7 +1548,7 @@ def test_impl_e_extract_node_ids_explicit_id_column():
 
 def test_impl_e_extract_node_ids_with_node_type_column():
     """RETURN labels(n), n.id pairs the labels column with node_type."""
-    from okto_pulse.core.mcp.kg_power_tools import (
+    from core.mcp.kg_power_tools import (
         _extract_node_ids_from_cypher_result,
     )
 
@@ -1566,7 +1566,7 @@ def test_impl_e_extract_node_ids_with_node_type_column():
 
 def test_impl_e_extract_node_ids_uuid_scan_fallback():
     """When no id column is named, scan each row for a UUID-like scalar."""
-    from okto_pulse.core.mcp.kg_power_tools import (
+    from core.mcp.kg_power_tools import (
         _extract_node_ids_from_cypher_result,
     )
 
@@ -1583,7 +1583,7 @@ def test_impl_e_extract_node_ids_uuid_scan_fallback():
 
 def test_impl_e_extract_node_ids_aggregations_yield_nothing():
     """RETURN count(n) provides no per-row id — counter stays untouched."""
-    from okto_pulse.core.mcp.kg_power_tools import (
+    from core.mcp.kg_power_tools import (
         _extract_node_ids_from_cypher_result,
     )
 
@@ -1597,7 +1597,7 @@ def test_impl_e_extract_node_ids_aggregations_yield_nothing():
 
 def test_impl_e_extract_node_ids_dedupes_repeated_pairs():
     """Repeated (node_type, node_id) pairs collapse to one increment."""
-    from okto_pulse.core.mcp.kg_power_tools import (
+    from core.mcp.kg_power_tools import (
         _extract_node_ids_from_cypher_result,
     )
 
@@ -1667,7 +1667,7 @@ def test_doc_g_agent_instructions_describes_tick_health_fields():
 
 def test_doc_g_scoring_module_docstring_v033_paragraph():
     """scoring.py module docstring carries the v0.3.3 entry-points paragraph."""
-    import okto_pulse.core.kg.scoring as scoring_mod
+    import core.kg.scoring as scoring_mod
 
     doc = scoring_mod.__doc__ or ""
     assert "v0.3.3" in doc
@@ -1684,10 +1684,10 @@ def test_doc_g_scoring_module_docstring_v033_paragraph():
 def test_doc_g_drift_review_invariants_preserved():
     """Drift review: the four invariants from KE-G hold post-IMPL-A..F."""
     import inspect
-    from okto_pulse.core.kg import cypher_templates as tpl
+    from core.kg import cypher_templates as tpl
 
     grafx_graph_store = pytest.importorskip(
-        "okto_pulse.community.adapters.grafx_graph_store"
+        "pulse_lite.adapters.grafx_graph_store"
     )
 
     # (1) BR4 — cypher_templates retain ORDER BY <var>.relevance_score DESC.
@@ -1711,7 +1711,7 @@ def test_doc_g_drift_review_invariants_preserved():
     assert "apply_decay_reorder" in src_store
 
     # (3) Tick handler updates last_recomputed_at, NOT last_queried_at.
-    from okto_pulse.core.events.handlers import kg_decay_tick
+    from core.events.handlers import kg_decay_tick
 
     tick_src = inspect.getsource(kg_decay_tick)
     # The tick funnels through _recompute_relevance_batch which uses
@@ -1720,7 +1720,7 @@ def test_doc_g_drift_review_invariants_preserved():
     assert "last_queried_at" not in tick_src
 
     # (4) record_query_hit remains the only writer of last_queried_at.
-    from okto_pulse.core.kg import kg_service
+    from core.kg import kg_service
 
     svc_src = inspect.getsource(kg_service)
     # Reads (RETURN ... n.last_queried_at) are fine; the assignment shape
@@ -1739,7 +1739,7 @@ def test_doc_g_drift_review_invariants_preserved():
 
 def test_doc_g_three_event_driven_entry_points_documented():
     """The KE-G narrative (3 entry points + on-read truth) is in scoring docs."""
-    import okto_pulse.core.kg.scoring as scoring_mod
+    import core.kg.scoring as scoring_mod
 
     doc = scoring_mod.__doc__ or ""
     # Three entry points
@@ -1759,7 +1759,7 @@ async def test_ts42_nodes_with_stale_score_pre_tick_in_summary(
     kg_rel_board,
 ):
     """AC41 / TS42: tick summary reports nodes_with_stale_score_pre_tick."""
-    from okto_pulse.core.events.handlers.kg_decay_tick import _run_daily_tick
+    from core.events.handlers.kg_decay_tick import _run_daily_tick
 
     async with db_factory() as session:
         await session.execute(KGTickRun.__table__.delete())

@@ -6,14 +6,14 @@ import pytest
 from sqlalchemy import JSON, text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from pulse_lite.adapters.sqlalchemy_models import (
     ProjectStructureMutationReceiptRow,
 )
-from okto_pulse.community.adapters.sqlalchemy_structured_spec import (
+from pulse_lite.adapters.sqlalchemy_structured_spec import (
     CommunitySqlAlchemyStructuredSpecStore,
 )
-from okto_pulse.core.ports.structured_spec import (
+from core.ports.structured_spec import (
     ProjectStructureMutationPersistenceState,
     ProjectStructureMutationReceipt,
     StructuredSpecRecord,

@@ -6,20 +6,20 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.community.adapters import sqlalchemy_analytics_evidence
-from okto_pulse.community.adapters.sqlalchemy_analytics_evidence import (
+from pulse_lite.adapters import sqlalchemy_analytics_evidence
+from pulse_lite.adapters.sqlalchemy_analytics_evidence import (
     CommunitySqlAlchemyBoardKgAnalyticsEvidence,
     _cognitive_snapshot_id,
     _decode_board_kg_cursor,
     _encode_board_kg_cursor,
 )
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItem
-from okto_pulse.core.ports.analytics_foundation import (
+from core.kg.rebuild_audit import CognitiveConsolidationItem
+from core.ports.analytics_foundation import (
     AnalyticsFoundationQuery,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.ports.board_kg_analytics import BoardKgAnalyticsQuery
-from okto_pulse.core.ports.board_kg_analytics import (
+from core.ports.board_kg_analytics import BoardKgAnalyticsQuery
+from core.ports.board_kg_analytics import (
     BoardKgAnalyticsResultState,
     BoardKgHealthState,
 )

@@ -9,7 +9,7 @@ import uuid
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.domain.refinement_source_compatibility import (
+from core.domain.refinement_source_compatibility import (
     FIELD,
     MAX_HISTORY_ROWS,
     MAX_NEUTRAL_AUDITS,
@@ -17,9 +17,9 @@ from okto_pulse.core.domain.refinement_source_compatibility import (
     refinement_source_digest,
     resolve_source_compatibility,
 )
-from okto_pulse.core.domain.enums import IdeationStatus, RefinementStatus
-from okto_pulse.core.models.schemas import RefinementMove
-from okto_pulse.core.services.main import RefinementService
+from core.domain.enums import IdeationStatus, RefinementStatus
+from core.models.schemas import RefinementMove
+from core.services.main import RefinementService
 
 
 def _subject():
@@ -307,8 +307,8 @@ def test_previous_edition_audits_cannot_invalidate_a_new_source_baseline():
 )
 async def test_compatible_receipt_still_requires_current_native_authority(case):
     from test_code_traceability_gate import _accepted, _evidence, _head
-    from okto_pulse.core.domain import code_traceability as domain
-    from okto_pulse.core.services.code_traceability_gate import (
+    from core.domain import code_traceability as domain
+    from core.services.code_traceability_gate import (
         CodeTraceabilityGateEvaluator,
         CodeTraceabilityGatePhase,
         CodeTraceabilitySettings,
@@ -375,23 +375,23 @@ async def test_compatible_receipt_still_requires_current_native_authority(case):
 @pytest.fixture
 async def native_source_factory(tmp_path):
     from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
-    from okto_pulse.community.adapters.sqlalchemy_models import Base
-    from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+    from pulse_lite.adapters.sqlalchemy_models import Base
+    from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
         CommunitySemanticSession,
     )
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+    from pulse_lite.adapters.sqlalchemy_application_persistence import (
         CommunitySqlAlchemyApplicationPersistence,
     )
-    from okto_pulse.community.adapters.relational_application import (
+    from pulse_lite.adapters.relational_application import (
         CommunityRelationalApplicationAdapter,
     )
-    from okto_pulse.core.ports.application_persistence import (
+    from core.ports.application_persistence import (
         register_application_persistence_port,
     )
-    from okto_pulse.core.ports.relational_application import (
+    from core.ports.relational_application import (
         register_relational_application_adapter,
     )
-    from okto_pulse.core.domain.realm import RealmScope
+    from core.domain.realm import RealmScope
 
     engine = create_async_engine(
         f"sqlite+aiosqlite:///{tmp_path / 'native-source-context.db'}"
@@ -418,7 +418,7 @@ async def test_native_lifecycle_records_actual_version_and_freezes_compatible_co
     native_source_factory,
     audit_count,
 ):
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_models import (
         Board,
         Ideation,
         Refinement,
@@ -427,11 +427,11 @@ async def test_native_lifecycle_records_actual_version_and_freezes_compatible_co
         ResourceNotApplicable,
         QualityAssessmentReceiptRow,
     )
-    from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+    from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
         bind_semantic_subject_actor,
     )
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.ports.application_persistence import (
+    from core.application.use_cases.base import ActorContext
+    from core.ports.application_persistence import (
         get_application_persistence_port,
     )
 
@@ -500,13 +500,13 @@ async def test_native_lifecycle_records_actual_version_and_freezes_compatible_co
         StableIds,
         challenge_policy,
     )
-    from okto_pulse.core.services.code_investigation import (
+    from core.services.code_investigation import (
         CodeInvestigationService,
         required_capabilities_for_subject,
         selector_scope_digest_for_subject,
     )
-    from okto_pulse.core.domain import code_traceability as domain
-    from okto_pulse.community.adapters.relational_application import (
+    from core.domain import code_traceability as domain
+    from pulse_lite.adapters.relational_application import (
         CommunityRelationalApplicationAdapter,
     )
 
@@ -536,8 +536,8 @@ async def test_native_lifecycle_records_actual_version_and_freezes_compatible_co
             request_key="fixture-request",
             receipt_key="fixture-receipt",
         )
-        from okto_pulse.core.services.code_evidence import CodeEvidenceService
-        from okto_pulse.core.models.code_traceability import CodeEvidenceSelectorInput
+        from core.services.code_evidence import CodeEvidenceService
+        from core.models.code_traceability import CodeEvidenceSelectorInput
 
         submission = evidence_submission(
             receipt_id=accepted.receipt.id, idempotency_key="native-source-evidence"
@@ -571,16 +571,16 @@ async def test_native_lifecycle_records_actual_version_and_freezes_compatible_co
         )
         assert evidence.evidence.parent_version == 1
         await db.commit()
-    from okto_pulse.core.application.use_cases.quality_assessment import (
+    from core.application.use_cases.quality_assessment import (
         RecordAmbiguityAssessmentCommand,
         RecordAmbiguityAssessmentUseCase,
     )
-    from okto_pulse.core.domain.quality_assessment import AssessmentSubjectType
-    from okto_pulse.core.domain.realm import RealmScope
-    from okto_pulse.community.adapters.sqlalchemy_quality_assessment import (
+    from core.domain.quality_assessment import AssessmentSubjectType
+    from core.domain.realm import RealmScope
+    from pulse_lite.adapters.sqlalchemy_quality_assessment import (
         CommunitySqlAlchemyQualityAssessmentPreflightReader,
     )
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import (
         CommunityUnitOfWorkFactory,
     )
 
@@ -627,10 +627,10 @@ async def test_native_lifecycle_records_actual_version_and_freezes_compatible_co
                 if index not in (0, 1, audit_count - 1):
                     continue
                 async with db_factory() as db:
-                    from okto_pulse.core.ports.code_traceability import (
+                    from core.ports.code_traceability import (
                         CodeTraceabilityProjectionQuery,
                     )
-                    from okto_pulse.core.services.code_traceability_gate import (
+                    from core.services.code_traceability_gate import (
                         CodeTraceabilityGateEvaluator,
                         CodeTraceabilityGatePhase,
                         CodeTraceabilitySettings,
@@ -775,7 +775,7 @@ async def test_native_lifecycle_records_actual_version_and_freezes_compatible_co
         await get_application_persistence_port().commit(db)
         reopened_version = reopened.version
     async with db_factory() as db:
-        from okto_pulse.core.ports.code_traceability import (
+        from core.ports.code_traceability import (
             CodeTraceabilityProjectionQuery,
         )
 

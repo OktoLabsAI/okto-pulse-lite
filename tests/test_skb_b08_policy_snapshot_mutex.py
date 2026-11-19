@@ -6,20 +6,20 @@ import asyncio
 from pathlib import Path
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
-import okto_pulse.core.infra.database as database_module
-from okto_pulse.community.adapters.sqlalchemy_database import (
+import core.infra.database as database_module
+from pulse_lite.adapters.sqlalchemy_database import (
     get_engine,
     get_session_factory,
 )
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     initialize_current_schema, current_schema_contract,
 )
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import (
+from pulse_lite.adapters.sqlalchemy_guideline_policy import (
     CommunitySqlAlchemyGuidelinePolicy,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Spec
+from pulse_lite.adapters.sqlalchemy_models import Board, Spec
 
 
 @pytest.mark.asyncio

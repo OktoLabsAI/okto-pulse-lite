@@ -5,8 +5,8 @@ from typing import get_args
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.mcp.server import _project_api_contracts
-from okto_pulse.core.models.schemas import ApiContract, DecisionStatus
+from core.mcp.server import _project_api_contracts
+from core.models.schemas import ApiContract, DecisionStatus
 
 
 @pytest.mark.parametrize("kind", ["in_process", "grpc", "event"])

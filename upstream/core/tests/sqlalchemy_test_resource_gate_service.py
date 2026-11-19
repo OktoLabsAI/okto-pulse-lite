@@ -14,7 +14,7 @@ from sqlalchemy import func, select, true, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from okto_pulse.core.domain.enums import CardStatus, CardType
+from core.domain.enums import CardStatus, CardType
 from sqlalchemy_test_models import (
     ArchitectureDesign,
     Card,
@@ -26,19 +26,19 @@ from sqlalchemy_test_models import (
     Spec,
     SpecKnowledgeBase,
 )
-from okto_pulse.core.services.resource_gate_contracts import (
+from core.services.resource_gate_contracts import (
     ENTITY_TYPES,
     RESOURCE_TYPES,
     ResourceGateError,
     ResourceGateNotFound,
 )
-from okto_pulse.core.services.architecture import (
+from core.services.architecture import (
     ArchitectureDesignRepository,
 )
-from okto_pulse.core.services.resource_lineage import (
+from core.services.resource_lineage import (
     LineageEntityRef,
 )
-from okto_pulse.core.domain.knowledge_fingerprint import (
+from core.domain.knowledge_fingerprint import (
     resolve_knowledge_content_sha256,
 )
 

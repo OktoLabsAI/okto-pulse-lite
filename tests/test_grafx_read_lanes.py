@@ -6,9 +6,9 @@ from types import SimpleNamespace
 
 import pytest
 from okto_grafx.errors import GrafxLeaseTimeout
-from okto_pulse.community.adapters.grafx_read_lanes import GrafxReadLanes
-from okto_pulse.community.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
-from okto_pulse.community.adapters.grafx_graph_store import CommunityGrafxGraphStore
+from pulse_lite.adapters.grafx_read_lanes import GrafxReadLanes
+from pulse_lite.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
+from pulse_lite.adapters.grafx_graph_store import CommunityGrafxGraphStore
 
 
 def test_prefers_idle_lane_after_peer_finishes_instead_of_round_robin_busy_lane():
@@ -129,7 +129,7 @@ def test_failed_open_releases_the_scheduling_charge():
 
 
 def test_composition_scope_passes_selected_lane_and_releases_on_resolution_failure():
-    from okto_pulse.community.adapters.routed_board_graph_composition import _GrafxBoardAccess
+    from pulse_lite.adapters.routed_board_graph_composition import _GrafxBoardAccess
     access = _GrafxBoardAccess(SimpleNamespace(), SimpleNamespace(), SimpleNamespace(),
         configured_page_size=8192, connect=None,
         read_pools=(SimpleNamespace(read_only=True), SimpleNamespace(read_only=True)))
@@ -169,7 +169,7 @@ def test_base_exception_does_not_leak_board_state():
 async def test_schema_reads_charge_lane_through_admission_and_cleanup(
     monkeypatch, operation, failure,
 ):
-    from okto_pulse.community.adapters import grafx_graph_schema_manager as module
+    from pulse_lite.adapters import grafx_graph_schema_manager as module
 
     lanes = GrafxReadLanes(2)
     database = SimpleNamespace(identity=SimpleNamespace(page_size=8192))

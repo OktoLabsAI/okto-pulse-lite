@@ -6,9 +6,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.kg import primitives, transaction
-from okto_pulse.core.kg.projection_removals import (
+from core.application.processors import consolidation
+from core.kg import primitives, transaction
+from core.kg.projection_removals import (
     DeferredProjectionProgress,
     GraphRemovalProgress,
 )

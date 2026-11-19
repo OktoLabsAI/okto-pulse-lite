@@ -1,0 +1,160 @@
+"""Exercise an installed wheel from a new directory outside the source tree."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import socket
+import sqlite3
+import subprocess
+import time
+from urllib.error import URLError
+from urllib.request import ProxyHandler, build_opener
+
+from compare_lite_transplant_runtime import mcp
+
+
+def port() -> int:
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        return listener.getsockname()[1]
+
+
+def read(path: Path) -> str:
+    return re.sub(r"dash_[a-zA-Z0-9]+", "[local test key]", path.read_text(encoding="utf-8", errors="replace"))
+
+
+def wait_for_api(process: subprocess.Popen, opener, url: str, log: Path) -> None:
+    deadline = time.monotonic() + 90
+    while time.monotonic() < deadline:
+        if process.poll() is not None:
+            raise RuntimeError(f"Installed application exited:\n{read(log)}")
+        try:
+            with opener.open(url + "/health", timeout=2) as response:
+                if json.load(response)["status"] == "healthy":
+                    return
+        except (OSError, URLError):
+            time.sleep(0.5)
+    raise TimeoutError(f"Installed server did not become healthy:\n{read(log)}")
+
+
+def smoke(python: Path, workdir: Path) -> dict:
+    scripts = python.parent
+    executable = scripts / ("pulse-lite.exe" if os.name == "nt" else "pulse-lite")
+    environment = os.environ.copy()
+    for key in (
+        "DATA_DIR", "DATABASE_URL", "KG_BASE_DIR", "UPLOAD_DIR", "METRICS_DIR",
+        "PYTHONPATH", "PORT", "MCP_PORT", "PUBLIC_API_PORT", "PUBLIC_MCP_PORT",
+        "PUBLIC_HOST", "HOST", "MCP_HOST",
+    ):
+        environment.pop(key, None)
+    environment.update(
+        PATH=os.defpath,
+        KG_EMBEDDING_MODE="stub",
+        KG_CLEANUP_ENABLED="false",
+        OKTO_PULSE_NO_BANNER="1",
+        PYTHONIOENCODING="utf-8",
+    )
+    workdir.mkdir(parents=True, exist_ok=False)
+
+    def cli(*arguments: str, expect: int = 0) -> str:
+        result = subprocess.run(
+            [str(executable), *arguments], cwd=workdir, env=environment, capture_output=True,
+            text=True, encoding="utf-8", timeout=120,
+        )
+        if result.returncode != expect:
+            detail = re.sub(r"dash_[a-zA-Z0-9]+", "[local test key]", result.stderr)
+            raise RuntimeError(f"{arguments[0]} exited with {result.returncode}:\n{detail}")
+        return result.stderr if expect else result.stdout
+
+    home = workdir / "serve-home"
+    opener = build_opener(ProxyHandler({}))
+
+    def serve(attempt: int) -> dict:
+        api_port, mcp_port = port(), port()
+        while api_port == mcp_port:
+            mcp_port = port()
+        url = f"http://127.0.0.1:{api_port}"
+        log = workdir / f"serve-{attempt}.log"
+        args = [
+            str(python), "-I", "-m", "pulse_lite.cli", "serve", "--home", str(home),
+            "--api-port", str(api_port), "--mcp-port", str(mcp_port), "--accept-terms",
+        ]
+        kwargs = (
+            {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
+            if os.name == "nt" else {"start_new_session": True}
+        )
+        with log.open("wb") as output:
+            process = subprocess.Popen(args, cwd=workdir, env=environment, stdout=output,
+                                       stderr=subprocess.STDOUT, **kwargs)
+            try:
+                wait_for_api(process, opener, url, log)
+                with opener.open(url, timeout=10) as response:
+                    html = response.read()
+                assert b"Okto Pulse" in html, "Packaged SPA was not served"
+                with opener.open(url + "/api/v1/boards", timeout=10) as response:
+                    board_ids = sorted(board["id"] for board in json.load(response))
+                assert board_ids, "First startup did not seed a board"
+                registry = mcp(opener, f"http://127.0.0.1:{mcp_port}/mcp")
+                return {
+                    "boards": board_ids, "html_sha256": hashlib.sha256(html).hexdigest(),
+                    "tools": len(registry["tools"]), "resources": len(registry["resources"]),
+                }
+            finally:
+                if process.poll() is None:
+                    process.send_signal(signal.CTRL_BREAK_EVENT if os.name == "nt" else signal.SIGINT)
+                    try:
+                        process.wait(timeout=45)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait()
+                        raise RuntimeError("Installed app did not shut down gracefully")
+
+    version = cli("--version").strip()
+    first, second = serve(1), serve(2)
+    assert first == second, "Restart changed board identity or distribution payload"
+    assert (home / ".pulse-lite-store.json").is_file()
+    assert (home / "data" / "pulse.db").is_file()
+    init_home = workdir / "init-home"
+    cli("init", "--home", str(init_home))
+    assert (init_home / ".pulse-lite-store.json").is_file()
+
+    previous = workdir / "old-home"
+    database = previous / "data" / "pulse.db"
+    database.parent.mkdir(parents=True)
+    with sqlite3.connect(database) as connection:
+        connection.execute("CREATE TABLE untouched(value TEXT)")
+        connection.execute("INSERT INTO untouched VALUES ('original')")
+    before = database.read_bytes()
+    refusal = cli("serve", "--home", str(previous), expect=2)
+    assert "STORE_INCOMPATIBLE" in refusal
+    assert database.read_bytes() == before
+    assert sorted(path.name for path in previous.iterdir()) == ["data"]
+
+    backups = workdir / "backups"
+    backups.mkdir()
+    recovery = json.loads(cli(
+        "storage", "backup", "--home", str(home), "--output", str(backups), "--snapshot-id", "first",
+    ))
+    tree = Path(recovery["directory"])
+    for file, attribute in (("manifest.json", "manifest_sha256"), ("database.sqlite3", "database_sha256")):
+        assert hashlib.sha256((tree / file).read_bytes()).hexdigest() == recovery[attribute]
+    return {"version": version, "runtime": first, "restart": True, "init": True,
+            "preserved_unmarked_store": True, "sqlite_backup_verified": True}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--python", type=Path, required=True)
+    parser.add_argument("--workdir", type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(smoke(args.python.resolve(strict=True), args.workdir.resolve()), indent=2))
+
+
+if __name__ == "__main__":
+    main()

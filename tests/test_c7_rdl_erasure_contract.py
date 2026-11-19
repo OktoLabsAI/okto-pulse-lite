@@ -27,27 +27,27 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-import okto_pulse.core.services.main as main_services
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+import core.services.main as main_services
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import (
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_kg_governance import (
     CommunitySqlAlchemyKGGovernanceStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_quality_assessment_lifecycle import (
+from pulse_lite.adapters.sqlalchemy_quality_assessment_lifecycle import (
     CommunitySqlAlchemyQualityAssessmentLifecycle,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog,
     Base,
     Board,
@@ -76,63 +76,63 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     ResearchDecisionSnapshotRow,
     Spec,
 )
-from okto_pulse.community.adapters.sqlalchemy_research_decision_ledger import (
+from pulse_lite.adapters.sqlalchemy_research_decision_ledger import (
     CommunitySqlAlchemyResearchDecisionLedger,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWork,
 )
-from okto_pulse.core.application.kg_operations import (
+from core.application.kg_operations import (
     CoreKnowledgeGraphOperations,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.boards_crud import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.boards_crud import (
     DeleteBoardCommand,
     DeleteBoardUseCase,
 )
-from okto_pulse.core.application.use_cases.refinements_crud import (
+from core.application.use_cases.refinements_crud import (
     DeleteRefinementCommand,
     DeleteRefinementUseCase,
 )
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.quality_assessment import AssessmentSubjectType
-from okto_pulse.core.domain.quality_assessment_lifecycle import (
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
+from core.domain.quality_assessment import AssessmentSubjectType
+from core.domain.quality_assessment_lifecycle import (
     AssessmentPurgeResource,
 )
-from okto_pulse.core.domain.research_decision_ledger import (
+from core.domain.research_decision_ledger import (
     RefinementLedgerContext,
     ResearchDecisionAnchor,
     ResearchDecisionAnchorType,
     ResearchDecisionContent,
     ResearchDecisionStatus,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.application_persistence import (
+from core.domain.realm import RealmScope
+from core.ports.application_persistence import (
     register_application_persistence_port,
 )
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.ports.domain_event_delivery import (
     register_domain_event_publisher,
 )
-from okto_pulse.core.ports.kg_governance import (
+from core.ports.kg_governance import (
     register_kg_governance_store,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     register_relational_application_adapter,
 )
-from okto_pulse.core.services.main import (
+from core.services.main import (
     ArchiveService,
     GovernedArtifactDeletionReceipt,
 )
-from okto_pulse.core.services.quality_assessment_lifecycle import (
+from core.services.quality_assessment_lifecycle import (
     QualityAssessmentLifecycleService,
 )
-from okto_pulse.core.services.research_decision_ledger import (
+from core.services.research_decision_ledger import (
     AppendResearchDecisionCommand,
     ResearchDecisionLedgerService,
 )

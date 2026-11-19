@@ -9,9 +9,9 @@ from pydantic import ValidationError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from okto_grafx.runtime.config import DatabaseConfig
-from okto_pulse.community.adapters import sqlalchemy_runtime_settings_service as service
-from okto_pulse.community.adapters.grafx_database_pool import CommunityGrafxDatabasePool
-from okto_pulse.community.adapters.grafx_settings_catalog import (
+from pulse_lite.adapters import sqlalchemy_runtime_settings_service as service
+from pulse_lite.adapters.grafx_database_pool import CommunityGrafxDatabasePool
+from pulse_lite.adapters.grafx_settings_catalog import (
     ALIASES,
     DEFAULTS,
     EDITABLE,
@@ -20,8 +20,8 @@ from okto_pulse.community.adapters.grafx_settings_catalog import (
     settings_catalog,
     validate_options,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import AppSetting
-from okto_pulse.community.config import CommunitySettings, validate_grafx_page_size, validate_grafx_read_participants
+from pulse_lite.adapters.sqlalchemy_models import AppSetting
+from pulse_lite.config import CommunitySettings, validate_grafx_page_size, validate_grafx_read_participants
 
 
 def test_every_native_config_option_has_one_reviewed_ui_policy_and_help():
@@ -229,7 +229,7 @@ def test_native_pool_receives_query_limits(tmp_path):
 
 @pytest.mark.parametrize("readers", [1, 2, 8])
 def test_all_editable_options_reach_composed_writer_and_reader_lanes(tmp_path, readers):
-    from okto_pulse.community.adapters.routed_graph_composition import (
+    from pulse_lite.adapters.routed_graph_composition import (
         build_community_routed_graph_composition,
     )
 
@@ -269,7 +269,7 @@ def test_all_editable_options_reach_composed_writer_and_reader_lanes(tmp_path, r
 def test_app_recomposes_graph_after_hydrating_saved_settings_before_seed():
     import ast
     from pathlib import Path
-    import okto_pulse.community.main as main
+    import pulse_lite.main as main
 
     tree = ast.parse(Path(main.__file__).read_text(encoding="utf-8"))
     lifespan = next(

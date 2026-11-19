@@ -3,22 +3,22 @@
 import pytest
 from sqlalchemy import event
 
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_structured_spec import (
+from pulse_lite.adapters.sqlalchemy_structured_spec import (
     CommunitySqlAlchemyStructuredSpecStore,
 )
-from okto_pulse.core.ports.application_persistence import (
+from core.ports.application_persistence import (
     register_application_persistence_port,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.permission_policy import (
+from core.domain.realm import RealmScope
+from core.ports.permission_policy import (
     builtin_permission_presets,
     resolve_effective_permissions,
 )
-from okto_pulse.core.ports.structured_spec import register_structured_spec_store
-from okto_pulse.core.services.spec_structured_entities import (
+from core.ports.structured_spec import register_structured_spec_store
+from core.services.spec_structured_entities import (
     PreparedIntegrationRequirementCreates,
     StructuredSpecEntityCommand,
     StructuredSpecEntityService,

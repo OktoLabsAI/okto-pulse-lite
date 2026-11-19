@@ -26,20 +26,20 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import delete
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     ConsolidationDeadLetter,
     ConsolidationQueue,
     GlobalUpdateOutbox,
 )
-from okto_pulse.core.services.queue_health_service import (
+from core.services.queue_health_service import (
     ActiveQueueSnapshotContractError,
     _validate_active_queue_snapshot,
     classify_active_queue,
     get_active_queue_drilldown,
 )
-from okto_pulse.core.ports.queue_health import ActiveQueueStorageSnapshot
+from core.ports.queue_health import ActiveQueueStorageSnapshot
 
 USER_ID = "r6-imp2-user"
 BOARD_PREFIX = "r6imp2-board"
@@ -86,7 +86,7 @@ class _Ctx:
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -288,7 +288,7 @@ async def test_drilldown_uses_source_worker_and_worst_source_action(
     db_factory,
     monkeypatch,
 ):
-    from okto_pulse.core.services import queue_health_service as qhs
+    from core.services import queue_health_service as qhs
 
     board = _id(BOARD_PREFIX)
     async with db_factory() as db:
@@ -335,7 +335,7 @@ async def test_drilldown_uses_source_worker_and_worst_source_action(
 
 @pytest.mark.asyncio
 async def test_kg_health_surfaces_active_queue_issue_and_counts(db_factory):
-    from okto_pulse.core.services.kg_health_service import get_kg_health
+    from core.services.kg_health_service import get_kg_health
 
     board = _id(BOARD_PREFIX)
     async with db_factory() as db:

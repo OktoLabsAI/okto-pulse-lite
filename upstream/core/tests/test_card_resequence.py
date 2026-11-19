@@ -13,7 +13,7 @@ from __future__ import annotations
 import uuid
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy import select
 
 pytestmark = pytest.mark.asyncio
@@ -112,8 +112,8 @@ async def _snapshot(db_factory, board_id: str) -> dict[str, tuple[str, int, bool
 
 
 async def test_positional_move_resequences_both_columns(db_factory) -> None:
-    from okto_pulse.core.models.schemas import CardMove
-    from okto_pulse.core.services.main import CardService
+    from core.models.schemas import CardMove
+    from core.services.main import CardService
     from sqlalchemy_test_models import CardStatus
 
     ids = await _seed_board(db_factory)
@@ -138,8 +138,8 @@ async def test_positional_move_resequences_both_columns(db_factory) -> None:
 
 
 async def test_minus_one_and_none_append_to_end_of_active_range(db_factory) -> None:
-    from okto_pulse.core.models.schemas import CardMove
-    from okto_pulse.core.services.main import CardService
+    from core.models.schemas import CardMove
+    from core.services.main import CardService
     from sqlalchemy_test_models import CardStatus
 
     ids = await _seed_board(db_factory)
@@ -164,8 +164,8 @@ async def test_minus_one_and_none_append_to_end_of_active_range(db_factory) -> N
 
 
 async def test_position_below_minus_one_is_rejected_without_writes(db_factory) -> None:
-    from okto_pulse.core.models.schemas import CardMove
-    from okto_pulse.core.services.main import CardService
+    from core.models.schemas import CardMove
+    from core.services.main import CardService
     from sqlalchemy_test_models import CardStatus
 
     ids = await _seed_board(db_factory)
@@ -179,7 +179,7 @@ async def test_position_below_minus_one_is_rejected_without_writes(db_factory) -
 
 
 async def test_batch_prevalidation_is_atomic(db_factory) -> None:
-    from okto_pulse.core.services.main import CardService, ColumnResequenceOp
+    from core.services.main import CardService, ColumnResequenceOp
     from sqlalchemy_test_models import CardStatus
 
     ids = await _seed_board(db_factory)
@@ -216,7 +216,7 @@ async def test_batch_prevalidation_is_atomic(db_factory) -> None:
 
 
 async def test_archive_and_restore_keep_columns_dense(db_factory) -> None:
-    from okto_pulse.core.services.main import CardService
+    from core.services.main import CardService
     from sqlalchemy_test_models import Card, CardStatus
 
     ids = await _seed_board(db_factory)
@@ -258,8 +258,8 @@ async def test_archive_and_restore_keep_columns_dense(db_factory) -> None:
 
 
 async def test_same_column_reposition_is_dense_and_ordered(db_factory) -> None:
-    from okto_pulse.core.models.schemas import CardMove
-    from okto_pulse.core.services.main import CardService
+    from core.models.schemas import CardMove
+    from core.services.main import CardService
     from sqlalchemy_test_models import CardStatus
 
     ids = await _seed_board(db_factory)

@@ -3,9 +3,9 @@
 import pytest
 from okto_grafx import connect
 
-from okto_pulse.community.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
-from okto_pulse.community.adapters.grafx_relationship_layout import resolve_relationship_table
+from pulse_lite.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from pulse_lite.adapters.grafx_relationship_layout import resolve_relationship_table
 
 
 @pytest.mark.parametrize("codec", ["pure", "numpy"])

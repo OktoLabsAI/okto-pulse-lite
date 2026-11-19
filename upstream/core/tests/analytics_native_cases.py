@@ -2,7 +2,7 @@
 
 from datetime import datetime, timedelta, timezone
 
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     CardStatus,
     CardType,
     IdeationStatus,
@@ -10,7 +10,7 @@ from okto_pulse.core.domain.enums import (
     SpecStatus,
     StoryStatus,
 )
-from okto_pulse.core.ports.analytics_read import AnalyticsFact
+from core.ports.analytics_read import AnalyticsFact
 from spec_validation_fixtures import native_validation
 from task_validation_native_fixtures import native_entry
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract,
     initialize_current_schema,
 )

@@ -8,15 +8,15 @@ import pytest
 from fastapi import HTTPException
 
 import test_delivery_evidence_integration as delivery
-from okto_pulse.community.api import cards, specs, code_traceability
-from okto_pulse.core.application import use_cases
-from okto_pulse.core.domain.delivery_assessment import assess_delivery_gate, assess_obligation_delivery
-from okto_pulse.core.domain.delivery_evidence import DeliveryScope
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.code_traceability_tools import _error_outcome
-from okto_pulse.core.models.schemas import CardMove, SpecMove
-from okto_pulse.core.ports.delivery_readiness import ReadinessReadError
-from okto_pulse.core.application.delivery_errors import DeliveryGateBlocked
+from pulse_lite.api import cards, specs, code_traceability
+from core.application import use_cases
+from core.domain.delivery_assessment import assess_delivery_gate, assess_obligation_delivery
+from core.domain.delivery_evidence import DeliveryScope
+from core.mcp import server
+from core.mcp.code_traceability_tools import _error_outcome
+from core.models.schemas import CardMove, SpecMove
+from core.ports.delivery_readiness import ReadinessReadError
+from core.application.delivery_errors import DeliveryGateBlocked
 
 ledger = delivery.ledger
 

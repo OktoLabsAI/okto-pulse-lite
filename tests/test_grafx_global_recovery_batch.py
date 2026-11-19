@@ -5,12 +5,12 @@ from types import SimpleNamespace
 
 import pytest
 from test_grafx_global_discovery_providers import _DatabaseSlot, _runtime, _board_seed
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
-from okto_pulse.community.adapters.grafx_global_recovery_batch import (
+from core.kg.interfaces.graph_errors import GraphError
+from pulse_lite.adapters.grafx_global_recovery_batch import (
     create_recovery_digest_batch,
     RECOVERY_DIGEST_BATCH_SIZE,
 )
-from okto_pulse.community.adapters.grafx_global_discovery_recovery import (
+from pulse_lite.adapters.grafx_global_discovery_recovery import (
     CommunityGrafxGlobalDiscoveryRecovery,
 )
 
@@ -173,7 +173,7 @@ def test_unproved_commit_report_is_not_acknowledged(candidate, monkeypatch):
 def test_materializer_uses_bounded_batches_instead_of_per_digest_commits(
     candidate, monkeypatch
 ):
-    import okto_pulse.community.adapters.grafx_global_discovery_recovery as module
+    import pulse_lite.adapters.grafx_global_discovery_recovery as module
 
     runtime, database = candidate
     seed = _board_seed("board", "s0")
@@ -208,11 +208,11 @@ def test_failure_after_durable_prefix_never_promotes_or_changes_live(
     tmp_path, monkeypatch
 ):
     import okto_grafx
-    import okto_pulse.community.adapters.grafx_global_discovery_recovery as module
-    from okto_pulse.community.adapters.grafx_global_discovery_runtime import (
+    import pulse_lite.adapters.grafx_global_discovery_recovery as module
+    from pulse_lite.adapters.grafx_global_discovery_runtime import (
         CommunityGrafxGlobalDiscoveryRuntime,
     )
-    from okto_pulse.community.adapters.global_discovery_layout import (
+    from pulse_lite.adapters.global_discovery_layout import (
         active_pointer_path,
     )
     from test_grafx_global_discovery_providers import _tree_bytes
@@ -265,7 +265,7 @@ def test_failure_after_durable_prefix_never_promotes_or_changes_live(
 @pytest.mark.parametrize("option", ["max_transaction_rows", "max_result_rows"])
 def test_small_native_budget_retains_original_recovery_capability(candidate, option):
     import okto_grafx
-    from okto_pulse.community.adapters.grafx_global_discovery_runtime import (
+    from pulse_lite.adapters.grafx_global_discovery_runtime import (
         CommunityGrafxGlobalDiscoveryRuntime,
     )
 

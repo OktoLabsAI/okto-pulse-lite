@@ -5,11 +5,11 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.models.delivery_readiness import DeliveryMetric
-from okto_pulse.core.models.delivery_summary import TaskRequirementSummary
-from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness
-from okto_pulse.core.services.persisted_delivery_readiness import build_readiness_generation
-from okto_pulse.core.services.task_delivery_summary import build_task_delivery_summary, present_task_delivery_summary
+from core.models.delivery_readiness import DeliveryMetric
+from core.models.delivery_summary import TaskRequirementSummary
+from core.services.delivery_readiness import EvaluatedDeliveryReadiness
+from core.services.persisted_delivery_readiness import build_readiness_generation
+from core.services.task_delivery_summary import build_task_delivery_summary, present_task_delivery_summary
 from test_delivery_obligation_assessment import snapshot
 from test_delivery_readiness_access import batch
 

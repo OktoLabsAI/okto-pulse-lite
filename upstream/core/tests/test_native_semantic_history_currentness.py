@@ -4,16 +4,16 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.guideline_policy import PolicyCurrentness, PolicyEntityType, PolicySubjectSnapshot
-from okto_pulse.core.domain.guideline_semantic_assessment import SemanticAssessmentContractError, SemanticMetricOutcome
-from okto_pulse.core.domain.guideline_semantic_currentness import assess_native_semantic_assessment_currentness
+from core.domain.guideline_policy import PolicyCurrentness, PolicyEntityType, PolicySubjectSnapshot
+from core.domain.guideline_semantic_assessment import SemanticAssessmentContractError, SemanticMetricOutcome
+from core.domain.guideline_semantic_currentness import assess_native_semantic_assessment_currentness
 from test_skb31_semantic_guideline_v2_findings import _receipt, _result, _pinpoint, _subject, NOW
 from test_skb3_semantic_guideline_application import _binding, _revision
 
 
 @pytest.mark.parametrize("reason", ["policy_set_changed", "binding_head_changed", "input_digest_changed"])
 def test_predecessor_currentness_reasons_are_not_native_values(reason):
-    from okto_pulse.core.domain.guideline_semantic_currentness import SemanticAssessmentCurrentnessReason
+    from core.domain.guideline_semantic_currentness import SemanticAssessmentCurrentnessReason
     with pytest.raises(ValueError):
         SemanticAssessmentCurrentnessReason(reason)
 

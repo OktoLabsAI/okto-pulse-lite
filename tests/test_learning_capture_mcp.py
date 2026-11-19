@@ -8,8 +8,8 @@ from types import SimpleNamespace
 import pytest
 
 import test_learning_capture_writer as writer
-from okto_pulse.core.mcp import server
-from okto_pulse.core.ports.permission_policy import set_permission_flag
+from core.mcp import server
+from core.ports.permission_policy import set_permission_flag
 
 runtime = writer.runtime
 
@@ -79,7 +79,7 @@ async def test_mcp_missing_auth_and_bug_do_not_write_or_leak(mcp_capture, monkey
     assert 'error' in denied
     missing = json.loads(await read(board_id=writer.BOARD, bug_id='missing'))
     assert missing['code'] == 'bug_not_found'
-    from okto_pulse.core.application.kg_operations import CoreKnowledgeGraphOperations
+    from core.application.kg_operations import CoreKnowledgeGraphOperations
     async def failed(*args, **kwargs):
         raise RuntimeError('sensitive provider path')
     monkeypatch.setattr(CoreKnowledgeGraphOperations, 'get_learning_capture_source', failed)

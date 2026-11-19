@@ -14,12 +14,12 @@ from __future__ import annotations
 
 import textwrap
 
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     STORAGE_PROVIDER_ORACLE_OPS,
     StorageProviderReadinessEvidence,
     evaluate_storage_provider_readiness,
 )
-from okto_pulse.core.application.boundary.storage_bypass_gate import (
+from core.application.boundary.storage_bypass_gate import (
     KIND_FILE_RESPONSE,
     KIND_OPEN,
     KIND_PATHLIB_IO,
@@ -135,7 +135,7 @@ def test_gate_passes_storageprovider_variant(tmp_path):
         tmp_path,
         "attachments_clean.py",
         """
-        from okto_pulse.core.infra.storage import get_storage_provider
+        from core.infra.storage import get_storage_provider
 
         async def download(attachment):
             storage = get_storage_provider()
@@ -157,7 +157,7 @@ def test_gate_allowlist_ratchet_only_shrinks():
 def test_occurrence_allowlist_survives_line_shift(tmp_path):
     root = _write(
         tmp_path,
-        "src/okto_pulse/core/mcp/server.py",
+        "src/core/mcp/server.py",
         """
         def _load_bundled_text(relative_path):
             # Line shifts and comments are diagnostics only.
@@ -180,7 +180,7 @@ def test_occurrence_allowlist_survives_line_shift(tmp_path):
 def test_occurrence_allowlist_rejects_semantic_call_change(tmp_path):
     root = _write(
         tmp_path,
-        "src/okto_pulse/core/mcp/server.py",
+        "src/core/mcp/server.py",
         """
         def _load_bundled_text(relative_path):
             resource = relative_path
@@ -194,7 +194,7 @@ def test_occurrence_allowlist_rejects_semantic_call_change(tmp_path):
     violation = next(
         v for v in report.violations if v.enclosing_qualname == "_load_bundled_text"
     )
-    assert violation.file == "src/okto_pulse/core/mcp/server.py"
+    assert violation.file == "src/core/mcp/server.py"
     assert violation.line > 0
     assert violation.key() not in STORAGE_BYPASS_OCCURRENCE_ALLOWLIST
 
@@ -202,7 +202,7 @@ def test_occurrence_allowlist_rejects_semantic_call_change(tmp_path):
 def test_occurrence_fingerprint_distinguishes_identical_calls_by_scope(tmp_path):
     root = _write(
         tmp_path,
-        "src/okto_pulse/core/mcp/server.py",
+        "src/core/mcp/server.py",
         """
         def _load_bundled_text(relative_path):
             resource = relative_path
@@ -307,7 +307,7 @@ def test_generic_evaluate_adapter_readiness_storage_entry_blocks_until_complete(
     fail-closed (the path the scenario names, ``evaluate_adapter_readiness`` for the
     filesystem_storage_provider entry): an omitted oracle keeps it not-ready and
     cites the missing field; complete evidence makes the port ready."""
-    from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+    from core.application.boundary.adapter_readiness_inventory import (
         AdapterEvidence,
         build_adapter_inventory,
         evaluate_adapter_readiness,

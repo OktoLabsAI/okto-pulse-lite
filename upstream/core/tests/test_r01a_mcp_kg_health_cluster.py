@@ -26,8 +26,8 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.ports.scheduler import SchedulerJobSnapshot
+from core.mcp import server as mcp_server
+from core.ports.scheduler import SchedulerJobSnapshot
 
 HEALTH_TOOL = "okto_pulse_kg_health"
 READINESS_TOOL = "okto_pulse_kg_health_readiness"
@@ -72,7 +72,7 @@ def _stub_ctx(*, ct_read: bool = True):
 
 
 async def _call(tool_name: str, *, scheduler_control=None, **kwargs) -> str:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(
         get_session_factory(),
@@ -83,7 +83,7 @@ async def _call(tool_name: str, *, scheduler_control=None, **kwargs) -> str:
 
 
 async def _seed_board(board_id: str) -> None:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import Board
 
     factory = get_session_factory()
@@ -95,9 +95,9 @@ async def _seed_board(board_id: str) -> None:
 
 async def _expected_health(board_id: str, profile: str) -> dict:
     """Recompute the tool's expected output straight from the reader + projection."""
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.mcp.kg_query_safety import KGHealthMCPProjection
-    from okto_pulse.core.services.kg_health_service import BoardNotFoundError, get_kg_health
+    from core.infra.database import get_session_factory
+    from core.mcp.kg_query_safety import KGHealthMCPProjection
+    from core.services.kg_health_service import BoardNotFoundError, get_kg_health
 
     async with get_session_factory()() as db:
         try:
@@ -109,12 +109,12 @@ async def _expected_health(board_id: str, profile: str) -> dict:
 
 
 async def _expected_readiness(board_id: str, profile: str) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.services.kg_health_readiness_service import (
+    from core.infra.database import get_session_factory
+    from core.services.kg_health_readiness_service import (
         InvalidProfileError,
         build_health_readiness,
     )
-    from okto_pulse.core.services.kg_health_service import BoardNotFoundError
+    from core.services.kg_health_service import BoardNotFoundError
 
     async with get_session_factory()() as db:
         try:
@@ -122,7 +122,7 @@ async def _expected_readiness(board_id: str, profile: str) -> dict:
                 board_id, db, profile=profile, surface="mcp",
             )
         except InvalidProfileError:
-            from okto_pulse.core.mcp.projection_envelope import (
+            from core.mcp.projection_envelope import (
                 unsupported_projection_error,
             )
 
@@ -151,7 +151,7 @@ def _key_shape(obj):
 @pytest.mark.asyncio
 async def test_kg_health_uses_mcp_registered_scheduler_control() -> None:
     """Request-less MCP health uses the edition-owned scheduler adapter."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import KGTickRun
 
     board_id = f"fu4-scheduler-{uuid.uuid4().hex[:8]}"
@@ -300,13 +300,13 @@ async def test_kg_health_readiness_denies_without_ct_authority() -> None:
 @pytest.mark.asyncio
 async def test_kg_health_auth_gates_before_use_case() -> None:
     """ctx None → unchanged _auth_error() envelope and the use case never runs."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     expected = mcp_server._auth_error()
 
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=None)), patch(
-        "okto_pulse.core.application.use_cases.kg_health.GetKgHealthUseCase.execute",
+        "core.application.use_cases.kg_health.GetKgHealthUseCase.execute",
         AsyncMock(side_effect=AssertionError("use case must not run when auth fails")),
     ):
         tool = await mcp_server.mcp.get_tool(HEALTH_TOOL)

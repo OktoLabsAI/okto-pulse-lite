@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CODE_TRACEABILITY_CONTEXT_COLLECTION_LIMITS,
     CodeEvidenceBaselinePresence, CodeEvidenceBaselineProvenance,
     CodeEvidenceSourceRole, CodeEvidenceSpecLink, CodeEvidenceSpecRelationType,
@@ -13,8 +13,8 @@ from okto_pulse.core.domain.code_traceability import (
     SpecDeliveryContextProvenance, build_source_context_summary_v2,
     source_context_evidence_item_v2,
 )
-from okto_pulse.core.models.schemas import CodeTraceabilitySettings
-from okto_pulse.core.services.code_traceability_gate import CodeTraceabilityGateEvaluator
+from core.models.schemas import CodeTraceabilitySettings
+from core.services.code_traceability_gate import CodeTraceabilityGateEvaluator
 from test_code_traceability_application import NOW
 from test_code_traceability_gate import _accepted, _evidence
 

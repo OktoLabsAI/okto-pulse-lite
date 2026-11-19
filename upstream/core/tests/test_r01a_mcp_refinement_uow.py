@@ -6,7 +6,7 @@ service construction onto the MCP UnitOfWork + the transport-free
 
 Consolidated proofs:
 - AST: all 14 migrated refinement tools strangled (no ``get_db_for_mcp``).
-- AST purity: ``mcp_refinement_crud`` imports neither ``okto_pulse.core.mcp`` nor a
+- AST purity: ``mcp_refinement_crud`` imports neither ``core.mcp`` nor a
   ``server.py`` helper.
 - AST: the Q&A mutations carry the activity-log ATOMICALLY in the use case (3
   ``_log_activity`` in the module, none in the adapter tools).
@@ -26,7 +26,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,
@@ -90,14 +90,14 @@ def test_all_migrated_refinement_tools_strangled():
 
 
 def test_mcp_refinement_crud_is_transport_free():
-    from okto_pulse.core.application.use_cases import mcp_refinement_crud
+    from core.application.use_cases import mcp_refinement_crud
 
     src = Path(mcp_refinement_crud.__file__).read_text(encoding="utf-8")
     bad = [
         (getattr(n, "module", None))
         for n in ast.walk(ast.parse(src))
         if isinstance(n, (ast.Import, ast.ImportFrom))
-        and (getattr(n, "module", None) or "").startswith("okto_pulse.core.mcp")
+        and (getattr(n, "module", None) or "").startswith("core.mcp")
     ]
     assert not bad, (
         f"mcp_refinement_crud must not import the MCP transport package: {bad}"
@@ -112,7 +112,7 @@ def test_qa_activity_log_is_atomic_in_use_case():
         "delete_refinement_question",
     ):
         assert "_log_activity" not in blocks[nm], f"{nm} must not log in the adapter"
-    from okto_pulse.core.application.use_cases import mcp_refinement_crud
+    from core.application.use_cases import mcp_refinement_crud
 
     crud = Path(mcp_refinement_crud.__file__).read_text(encoding="utf-8")
     assert crud.count("_log_activity(") == 3, "expected 3 atomic Q&A activity logs"
@@ -146,7 +146,7 @@ def _auth():
 async def _seed():
     """Board + a DONE ideation + a draft refinement on it (seeded directly to avoid the
     create-flow snapshot requirement)."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -180,7 +180,7 @@ async def _seed():
 
 
 async def _call(tool: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     t = await mcp_server.mcp.get_tool(tool)
@@ -228,7 +228,7 @@ async def test_refinement_context_projects_traceability_and_refuses_retired_prof
 @pytest.fixture
 async def _create_parent_ideations():
     """DONE parents on the authorized board and on a different board."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -256,7 +256,7 @@ async def _create_parent_ideations():
 
 
 async def _refinement_count() -> int:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         return int(await db.scalar(select(func.count()).select_from(Refinement)) or 0)
@@ -265,7 +265,7 @@ async def _refinement_count() -> int:
 @pytest.fixture
 async def _board_scope_graph(_seed):
     """Same-board and foreign refinement graphs with every by-id child type."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         local = await db.get(Refinement, _seed)
@@ -355,7 +355,7 @@ async def _board_scope_graph(_seed):
 
 
 async def _refinement_graph_state(graph: dict[str, dict[str, str]]) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     foreign = graph["foreign"]
     async with get_session_factory()() as db:
@@ -390,7 +390,7 @@ async def _refinement_graph_state(graph: dict[str, dict[str, str]]) -> dict:
 
 @pytest.mark.asyncio
 async def test_create_refinement_same_board_succeeds(_create_parent_ideations):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     local_ideation_id, _ = _create_parent_ideations
     created = await _call(
@@ -537,7 +537,7 @@ async def test_move_to_draft_projects_new_refinement_edition(_seed):
 
 @pytest.mark.asyncio
 async def test_delete_refinement_cascades_derived_specs(_seed):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -770,11 +770,11 @@ async def test_refinement_missing_parent_matrix_is_not_found_and_zero_write(
 async def test_refinement_direct_use_cases_compare_actor_and_command_board(
     _board_scope_graph,
 ):
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )
-    from okto_pulse.core.application.use_cases.mcp_refinement_crud import (
+    from core.application.use_cases.mcp_refinement_crud import (
         McpAskRefinementChoiceQuestionCommand,
         McpAskRefinementChoiceQuestionUseCase,
         McpGetRefinementCommand,
@@ -784,9 +784,9 @@ async def test_refinement_direct_use_cases_compare_actor_and_command_board(
         McpUpdateRefinementCommand,
         McpUpdateRefinementUseCase,
     )
-    from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.models.schemas import (
+    from core.domain.realm import LOCAL_REALM_ID
+    from core.infra.database import get_session_factory
+    from core.models.schemas import (
         RefinementQACreate,
         RefinementQAChoiceOption,
         RefinementUpdate,
@@ -976,7 +976,7 @@ async def test_knowledge_add_get_roundtrip(_seed):
     )
     assert rejected["code"] == "knowledge_governance_invalid_metadata"
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async def kb_count() -> int:
         async with get_session_factory()() as db:

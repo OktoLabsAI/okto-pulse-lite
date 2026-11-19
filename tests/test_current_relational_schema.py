@@ -11,17 +11,17 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     APPLICATION_ID, SCHEMA_VERSION, StorageFormatError,
     current_schema_contract, initialize_current_schema, require_current_database_file,
 )
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+from pulse_lite.adapters.relational_schema_lifecycle import (
     CommunityRelationalSchemaLifecycleOrchestrator,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     CommunityDatabaseRuntime, build_community_engine, build_community_session_factory, install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, DiscoveryIntent, PermissionPreset
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, DiscoveryIntent, PermissionPreset
 
 
 @pytest.fixture(scope="module")
@@ -318,7 +318,7 @@ def test_non_database_file_is_preserved(tmp_path, contract):
 
 @pytest.mark.asyncio
 async def test_current_catalog_seed_is_repeatable_and_preserves_user_choices(tmp_path, contract, monkeypatch):
-    from okto_pulse.community.adapters import current_data_seeds, permission_preset_reconciliation, card_status_permission_reconciliation
+    from pulse_lite.adapters import current_data_seeds, permission_preset_reconciliation, card_status_permission_reconciliation
 
     engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'catalogs.db'}")
     sessions = build_community_session_factory(engine)

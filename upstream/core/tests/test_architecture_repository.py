@@ -24,8 +24,8 @@ from sqlalchemy_test_models import (
     Refinement,
     Spec,
 )
-from okto_pulse.core.models.schemas import ArchitectureDesignCreate, ArchitectureDesignUpdate
-from okto_pulse.core.services.architecture import (
+from core.models.schemas import ArchitectureDesignCreate, ArchitectureDesignUpdate
+from core.services.architecture import (
     CardArchitectureReadOnlyError,
     ArchitectureDesignRepository,
     ArchitecturePropagationBlocked,
@@ -33,7 +33,7 @@ from okto_pulse.core.services.architecture import (
     ArchitectureWarningAcknowledgementRequired,
     ArchitectureVersionConflict,
 )
-from okto_pulse.core.services.architecture_observability import (
+from core.services.architecture_observability import (
     METRIC_FINDING_RUN_PERSIST_TOTAL,
     METRIC_WARNING_ACK_TOTAL,
     assert_architecture_metric_payload_is_safe,
@@ -49,7 +49,7 @@ USER_ID = "architecture-repository-user"
 @pytest.mark.parametrize("conflict", ["authored_version", "persistence_fence"])
 @pytest.mark.parametrize("operation", ["update", "delete"])
 async def test_conflicting_write_has_no_content_history_or_event_effects(db_factory, monkeypatch, conflict, operation):
-    from okto_pulse.core.ports.architecture_persistence import get_architecture_persistence_port
+    from core.ports.architecture_persistence import get_architecture_persistence_port
 
     _, ideation_id = await _seed_ideation(db_factory)
     async with db_factory() as db:

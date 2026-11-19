@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.ports.kg_governance import BoardErasureJobFact
+from core.ports.kg_governance import BoardErasureJobFact
 
 
 class _Store:
@@ -44,7 +44,7 @@ class _Lease:
 
 @pytest.mark.asyncio
 async def test_board_erasure_processor_completes_a_persisted_job(monkeypatch) -> None:
-    from okto_pulse.core.application.processors import board_erasure as module
+    from core.application.processors import board_erasure as module
 
     job = BoardErasureJobFact(
         board_id="board-redrive",
@@ -93,7 +93,7 @@ async def test_board_erasure_processor_completes_a_persisted_job(monkeypatch) ->
 async def test_board_erasure_processor_keeps_job_after_external_failure(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.application.processors import board_erasure as module
+    from core.application.processors import board_erasure as module
 
     job = BoardErasureJobFact(
         board_id="board-redrive-failure",

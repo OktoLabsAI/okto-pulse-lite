@@ -4,7 +4,7 @@ import ast
 import importlib.util
 from pathlib import Path
 
-from okto_pulse.community.adapters.core_import_boundary import (
+from pulse_lite.adapters.core_import_boundary import (
     AF42_PRIVATE_REACH_IN_BASELINE,
     COMMUNITY_CORE_REACH_IN_LEDGER,
     CORE_IMPORT_GOVERNED_REACH_IN,
@@ -19,7 +19,7 @@ from okto_pulse.community.adapters.core_import_boundary import (
     CoreReachInLedgerEntry,
     audit_community_core_import_boundary,
 )
-from okto_pulse.core.application.boundary.public_contract_manifest import (
+from core.application.boundary.public_contract_manifest import (
     PUBLIC_CORE_CONTRACT_SURFACES as CORE_PUBLIC_CORE_CONTRACT_SURFACES,
 )
 
@@ -32,16 +32,16 @@ def test_public_allowlist_is_sourced_from_installed_core_manifest() -> None:
     community_local = tuple(
         item
         for item in PUBLIC_CORE_IMPORT_ALLOWLIST
-        if item.startswith("okto_pulse.community.")
+        if item.startswith("pulse_lite.")
     )
     effective_core = tuple(
         item
         for item in PUBLIC_CORE_IMPORT_ALLOWLIST
-        if item.startswith("okto_pulse.core.")
+        if item.startswith("core.")
     )
     assert set(community_local) == {
-        "okto_pulse.community.api.auth_deps",
-        "okto_pulse.community.app",
+        "pulse_lite.api.auth_deps",
+        "pulse_lite.app",
     }
     assert effective_core == CORE_PUBLIC_CORE_CONTRACT_SURFACES
 
@@ -49,7 +49,7 @@ def test_public_allowlist_is_sourced_from_installed_core_manifest() -> None:
 def _ledger_entry(
     file_path: str,
     *,
-    module: str = "okto_pulse.core.models.db",
+    module: str = "core.models.db",
     symbols: tuple[str, ...] = ("Card",),
     scope: str = "<module>",
     category: str = "private_namespace_import",
@@ -112,25 +112,25 @@ def test_board_kg_analytics_adapter_uses_only_the_public_analytics_facade() -> N
     )
     source = adapter.read_text(encoding="utf-8")
 
-    assert "okto_pulse.core.services.board_kg_analytics" in source
-    assert "okto_pulse.core.kg.query_contract" not in source
-    assert "okto_pulse.core.services.kg_health_service" not in source
+    assert "core.services.board_kg_analytics" in source
+    assert "core.kg.query_contract" not in source
+    assert "core.services.kg_health_service" not in source
 
 
 def test_af42_full_inventory_classifies_every_core_import(tmp_path: Path) -> None:
     adapter = tmp_path / "src" / "okto_pulse" / "community" / "adapter.py"
     adapter.parent.mkdir(parents=True)
     adapter.write_text(
-        "from okto_pulse.core.ports.runtime_workers import RuntimeWorkerRegistry\n"
-        "from okto_pulse.core import CoreSettings\n"
-        "from okto_pulse.core.models.db import Card\n",
+        "from core.ports.runtime_workers import RuntimeWorkerRegistry\n"
+        "from core import CoreSettings\n"
+        "from core.models.db import Card\n",
         encoding="utf-8",
     )
 
     report = audit_community_core_import_boundary(
         tmp_path,
         ledger=(
-            _ledger_entry("src/okto_pulse/community/adapter.py", symbols=("Card",)),
+            _ledger_entry("src/pulse_lite/adapter.py", symbols=("Card",)),
         ),
         private_reach_in_baseline=1,
     )
@@ -147,13 +147,13 @@ def test_af42_full_inventory_classifies_every_core_import(tmp_path: Path) -> Non
         CORE_IMPORT_PUBLIC_CONTRACT: 2,
     }
     assert by_module[
-        ("okto_pulse.core.ports.runtime_workers", ("RuntimeWorkerRegistry",))
+        ("core.ports.runtime_workers", ("RuntimeWorkerRegistry",))
     ] == CORE_IMPORT_PUBLIC_CONTRACT
     assert by_module[
-        ("okto_pulse.core", ("CoreSettings",))
+        ("core", ("CoreSettings",))
     ] == CORE_IMPORT_PUBLIC_CONTRACT
     assert by_module[
-        ("okto_pulse.core.models.db", ("Card",))
+        ("core.models.db", ("Card",))
     ] == CORE_IMPORT_GOVERNED_REACH_IN
 
 
@@ -161,14 +161,14 @@ def test_af42_governed_baseline_growth_fails_closed(tmp_path: Path) -> None:
     adapter = tmp_path / "src" / "okto_pulse" / "community" / "adapter.py"
     adapter.parent.mkdir(parents=True)
     adapter.write_text(
-        "from okto_pulse.core.models.db import Card\n",
+        "from core.models.db import Card\n",
         encoding="utf-8",
     )
 
     report = audit_community_core_import_boundary(
         tmp_path,
         ledger=(
-            _ledger_entry("src/okto_pulse/community/adapter.py", symbols=("Card",)),
+            _ledger_entry("src/pulse_lite/adapter.py", symbols=("Card",)),
         ),
         private_reach_in_baseline=0,
     )
@@ -197,7 +197,7 @@ def test_af42_stale_or_incomplete_ledger_blocks_validation(tmp_path: Path) -> No
     stale_report = audit_community_core_import_boundary(
         tmp_path / "stale",
         ledger=(
-            _ledger_entry("src/okto_pulse/community/missing.py", symbols=("Card",)),
+            _ledger_entry("src/pulse_lite/missing.py", symbols=("Card",)),
         ),
         private_reach_in_baseline=1,
     )
@@ -206,14 +206,14 @@ def test_af42_stale_or_incomplete_ledger_blocks_validation(tmp_path: Path) -> No
     adapter = incomplete_root / "src" / "okto_pulse" / "community" / "adapter.py"
     adapter.parent.mkdir(parents=True)
     adapter.write_text(
-        "from okto_pulse.core.models.db import Card\n",
+        "from core.models.db import Card\n",
         encoding="utf-8",
     )
     incomplete_report = audit_community_core_import_boundary(
         incomplete_root,
         ledger=(
             _ledger_entry(
-                "src/okto_pulse/community/adapter.py",
+                "src/pulse_lite/adapter.py",
                 symbols=("Card",),
                 withdrawal_criterion="",
             ),
@@ -232,9 +232,9 @@ def test_af42_stale_or_incomplete_ledger_blocks_validation(tmp_path: Path) -> No
 def test_ts_33e252d6_ledger_entries_have_withdrawal_criteria() -> None:
     assert COMMUNITY_CORE_REACH_IN_LEDGER == ()
     for entry in COMMUNITY_CORE_REACH_IN_LEDGER:
-        assert entry.file_path.startswith("src/okto_pulse/community/")
+        assert entry.file_path.startswith("src/pulse_lite/")
         assert entry.scope
-        assert entry.module.startswith("okto_pulse.core.")
+        assert entry.module.startswith("core.")
         assert entry.symbols
         assert entry.owner and entry.owner != "unknown"
         assert entry.reason
@@ -247,7 +247,7 @@ def test_ts_7cc90963_new_private_core_import_fails_closed(tmp_path: Path) -> Non
     rogue = tmp_path / "src" / "okto_pulse" / "community" / "rogue.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
-        "from okto_pulse.core.models.db import Card\n",
+        "from core.models.db import Card\n",
         encoding="utf-8",
     )
 
@@ -260,9 +260,9 @@ def test_ts_7cc90963_new_private_core_import_fails_closed(tmp_path: Path) -> Non
     assert report["stale_ledger"] == []
     assert report["violations"] == [
         {
-            "file_path": "src/okto_pulse/community/rogue.py",
+            "file_path": "src/pulse_lite/rogue.py",
             "scope": "<module>",
-            "module": "okto_pulse.core.models.db",
+            "module": "core.models.db",
             "symbols": ("Card",),
             "line": 1,
             "category": "private_namespace_import",
@@ -282,8 +282,8 @@ def test_ts_7cc90963_public_core_ports_are_not_private_reach_ins(
     allowed = tmp_path / "src" / "okto_pulse" / "community" / "adapter.py"
     allowed.parent.mkdir(parents=True)
     allowed.write_text(
-        "from okto_pulse.core.ports.runtime_workers import RuntimeWorkerRegistry\n"
-        "from okto_pulse.core.services import application_kg\n",
+        "from core.ports.runtime_workers import RuntimeWorkerRegistry\n"
+        "from core.services import application_kg\n",
         encoding="utf-8",
     )
 
@@ -308,14 +308,14 @@ def test_ts_7cc90963_get_kg_registry_package_reexport_fails_closed(
     rogue = tmp_path / "src" / "okto_pulse" / "community" / "kg_adapter.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
-        "from okto_pulse.core.kg.interfaces import get_kg_registry\n",
+        "from core.kg.interfaces import get_kg_registry\n",
         encoding="utf-8",
     )
 
     report = audit_community_core_import_boundary(tmp_path, ledger=())
 
     assert report["ok"] is False
-    assert report["violations"][0]["module"] == "okto_pulse.core.kg.interfaces"
+    assert report["violations"][0]["module"] == "core.kg.interfaces"
     assert report["violations"][0]["symbols"] == ("get_kg_registry",)
 
 
@@ -325,14 +325,14 @@ def test_ts_7cc90963_core_services_reexported_service_fails_closed(
     rogue = tmp_path / "src" / "okto_pulse" / "community" / "seed.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
-        "from okto_pulse.core.services import AgentService\n",
+        "from core.services import AgentService\n",
         encoding="utf-8",
     )
 
     report = audit_community_core_import_boundary(tmp_path, ledger=())
 
     assert report["ok"] is False
-    assert report["violations"][0]["module"] == "okto_pulse.core.services"
+    assert report["violations"][0]["module"] == "core.services"
     assert report["violations"][0]["symbols"] == ("AgentService",)
 
 
@@ -342,9 +342,9 @@ def test_ts_7cc90963_private_submodule_via_parent_package_fails_closed(
     rogue = tmp_path / "src" / "okto_pulse" / "community" / "migrator.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
-        "from okto_pulse.core.infra import database as _database\n"
-        "from okto_pulse.core.kg.workers import consolidation\n"
-        "from okto_pulse.core.mcp import server\n",
+        "from core.infra import database as _database\n"
+        "from core.kg.workers import consolidation\n"
+        "from core.mcp import server\n",
         encoding="utf-8",
     )
 
@@ -355,9 +355,9 @@ def test_ts_7cc90963_private_submodule_via_parent_package_fails_closed(
         (violation["module"], violation["symbols"])
         for violation in report["violations"]
     ] == [
-        ("okto_pulse.core.infra", ("database",)),
-        ("okto_pulse.core.kg.workers", ("consolidation",)),
-        ("okto_pulse.core.mcp", ("server",)),
+        ("core.infra", ("database",)),
+        ("core.kg.workers", ("consolidation",)),
+        ("core.mcp", ("server",)),
     ]
 
 
@@ -367,14 +367,14 @@ def test_ts_7cc90963_core_infra_database_reexports_fail_closed(
     rogue = tmp_path / "src" / "okto_pulse" / "community" / "startup.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
-        "from okto_pulse.core.infra import get_engine, init_db\n",
+        "from core.infra import get_engine, init_db\n",
         encoding="utf-8",
     )
 
     report = audit_community_core_import_boundary(tmp_path, ledger=())
 
     assert report["ok"] is False
-    assert report["violations"][0]["module"] == "okto_pulse.core.infra"
+    assert report["violations"][0]["module"] == "core.infra"
     assert report["violations"][0]["symbols"] == ("get_engine", "init_db")
 
 
@@ -382,14 +382,14 @@ def test_af28_private_core_symbol_import_fails_closed(tmp_path: Path) -> None:
     rogue = tmp_path / "src" / "okto_pulse" / "community" / "kg_adapter.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
-        "from okto_pulse.core.kg.tier_power import _normalize_unicode\n",
+        "from core.kg.tier_power import _normalize_unicode\n",
         encoding="utf-8",
     )
 
     report = audit_community_core_import_boundary(tmp_path, ledger=())
 
     assert report["ok"] is False
-    assert report["violations"][0]["module"] == "okto_pulse.core.kg.tier_power"
+    assert report["violations"][0]["module"] == "core.kg.tier_power"
     assert report["violations"][0]["symbols"] == ("_normalize_unicode",)
 
 
@@ -397,7 +397,7 @@ def test_af28_core_global_discovery_ddl_import_fails_closed(tmp_path: Path) -> N
     rogue = tmp_path / "src" / "okto_pulse" / "community" / "global_adapter.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
-        "from okto_pulse.core.kg.global_discovery.schema import NODE_DDL, VECTOR_INDEXES\n",
+        "from core.kg.global_discovery.schema import NODE_DDL, VECTOR_INDEXES\n",
         encoding="utf-8",
     )
 
@@ -405,7 +405,7 @@ def test_af28_core_global_discovery_ddl_import_fails_closed(tmp_path: Path) -> N
 
     assert report["ok"] is False
     assert report["violations"][0]["module"] == (
-        "okto_pulse.core.kg.global_discovery.schema"
+        "core.kg.global_discovery.schema"
     )
     assert report["violations"][0]["symbols"] == ("NODE_DDL", "VECTOR_INDEXES")
 
@@ -416,8 +416,8 @@ def test_af42_private_mcp_server_and_kg_worker_imports_fail_closed(
     rogue = tmp_path / "src" / "okto_pulse" / "community" / "worker.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
-        "from okto_pulse.core.mcp.server import run_mcp_server\n"
-        "from okto_pulse.core.kg.workers.deterministic_worker import run_worker\n",
+        "from core.mcp.server import run_mcp_server\n"
+        "from core.kg.workers.deterministic_worker import run_worker\n",
         encoding="utf-8",
     )
 
@@ -428,8 +428,8 @@ def test_af42_private_mcp_server_and_kg_worker_imports_fail_closed(
         (violation["module"], violation["symbols"])
         for violation in report["violations"]
     ] == [
-        ("okto_pulse.core.mcp.server", ("run_mcp_server",)),
-        ("okto_pulse.core.kg.workers.deterministic_worker", ("run_worker",)),
+        ("core.mcp.server", ("run_mcp_server",)),
+        ("core.kg.workers.deterministic_worker", ("run_worker",)),
     ]
     assert {
         entry["classification"] for entry in report["full_inventory"]
@@ -440,7 +440,7 @@ def test_af28_dynamic_private_getattr_fails_closed(tmp_path: Path) -> None:
     rogue = tmp_path / "src" / "okto_pulse" / "community" / "dynamic_adapter.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
-        "from okto_pulse.core.kg import tier_power as tp\n"
+        "from core.kg import tier_power as tp\n"
         "fn = getattr(tp, '_normalize_unicode')\n",
         encoding="utf-8",
     )
@@ -448,7 +448,7 @@ def test_af28_dynamic_private_getattr_fails_closed(tmp_path: Path) -> None:
     report = audit_community_core_import_boundary(tmp_path, ledger=())
 
     assert report["ok"] is False
-    assert report["violations"][0]["module"] == "okto_pulse.core.kg.tier_power"
+    assert report["violations"][0]["module"] == "core.kg.tier_power"
     assert report["violations"][0]["symbols"] == ("_normalize_unicode",)
 
 
@@ -457,7 +457,7 @@ def test_af28_dynamic_private_import_module_fails_closed(tmp_path: Path) -> None
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
         "import importlib\n"
-        "mod = importlib.import_module('okto_pulse.core.kg._private_runtime')\n",
+        "mod = importlib.import_module('core.kg._private_runtime')\n",
         encoding="utf-8",
     )
 
@@ -465,7 +465,7 @@ def test_af28_dynamic_private_import_module_fails_closed(tmp_path: Path) -> None
 
     assert report["ok"] is False
     assert report["violations"][0]["module"] == (
-        "okto_pulse.core.kg._private_runtime"
+        "core.kg._private_runtime"
     )
 
 
@@ -476,9 +476,9 @@ def test_af28_s2_dynamic_internal_access_reports_structured_violations(
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
         "import importlib\n"
-        "from okto_pulse.core.infra import database as _database\n"
+        "from core.infra import database as _database\n"
         "step_id = '_migrate_legacy'\n"
-        "mod = importlib.import_module('okto_pulse.core.infra.database')\n"
+        "mod = importlib.import_module('core.infra.database')\n"
         "fn = getattr(_database, step_id)\n",
         encoding="utf-8",
     )
@@ -491,17 +491,17 @@ def test_af28_s2_dynamic_internal_access_reports_structured_violations(
         for violation in report["violations"]
     ] == [
         (
-            "okto_pulse.core.infra",
+            "core.infra",
             ("database",),
             "private_namespace_import",
         ),
         (
-            "okto_pulse.core.infra.database",
+            "core.infra.database",
             ("*",),
             "dynamic_import_module",
         ),
         (
-            "okto_pulse.core.infra.database",
+            "core.infra.database",
             ("<dynamic:step_id>",),
             "dynamic_getattr",
         ),
@@ -522,13 +522,13 @@ def test_af28_s2_tracked_af30_getattrs_and_broad_allowlist_fail_closed() -> None
 
     allowlist_report = audit_community_core_import_boundary(
         REPO_ROOT,
-        public_allowlist=("okto_pulse.core.kg",),
+        public_allowlist=("core.kg",),
     )
 
     assert allowlist_report["ok"] is False
     assert allowlist_report["invalid_allowlist_entries"] == (
         {
-            "module": "okto_pulse.core.kg",
+            "module": "core.kg",
             "category": "invalid_public_core_allowlist",
             "reason": "broad_or_private_public_allowlist",
             "remediation_hint": (
@@ -541,7 +541,7 @@ def test_af28_s2_tracked_af30_getattrs_and_broad_allowlist_fail_closed() -> None
 
 
 def test_ts_7cc90963_core_infra_database_reexport_guard_matches_core() -> None:
-    spec = importlib.util.find_spec("okto_pulse.core.infra")
+    spec = importlib.util.find_spec("core.infra")
     assert spec is not None
     assert spec.origin is not None
 
@@ -550,12 +550,12 @@ def test_ts_7cc90963_core_infra_database_reexport_guard_matches_core() -> None:
     for node in tree.body:
         if (
             isinstance(node, ast.ImportFrom)
-            and node.module == "okto_pulse.core.infra.database"
+            and node.module == "core.infra.database"
         ):
             database_reexports.update(alias.name for alias in node.names)
 
     guarded_reexports = dict(PRIVATE_CORE_REEXPORT_SYMBOL_IMPORTS)[
-        "okto_pulse.core.infra"
+        "core.infra"
     ]
 
     assert database_reexports == set()

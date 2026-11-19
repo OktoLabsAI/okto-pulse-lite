@@ -3,11 +3,11 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
-from okto_pulse.core.domain.datetime_utils import (
+from core.domain.datetime_utils import (
     isoformat_utc,
     normalize_utc_datetime,
 )
-from okto_pulse.core.mcp.cancellation_projection import project_cancellation
+from core.mcp.cancellation_projection import project_cancellation
 
 
 def test_legacy_naive_cancellation_timestamp_projects_as_explicit_utc():

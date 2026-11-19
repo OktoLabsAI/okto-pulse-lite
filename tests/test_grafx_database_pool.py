@@ -16,12 +16,12 @@ from typing import Any
 
 import okto_grafx
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphUnavailable,
 )
 
-from okto_pulse.community.adapters.grafx_database_pool import (
+from pulse_lite.adapters.grafx_database_pool import (
     CommunityGrafxDatabasePool,
     GrafxDatabaseLease,
     GrafxDatabasePoolError,
@@ -31,7 +31,7 @@ PAGE_SIZE = 8192
 
 
 def test_existing_lease_deadline_refuses_before_pin_or_open(tmp_path):
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout
+    from core.kg.interfaces.graph_errors import GraphQueryTimeout
     connector = _Connector()
     pool = CommunityGrafxDatabasePool(tmp_path, connect=connector)
     path = tmp_path / 'deadline'
@@ -48,7 +48,7 @@ def test_existing_lease_deadline_refuses_before_pin_or_open(tmp_path):
 
 
 def test_existing_lease_lock_contention_is_bounded_without_late_acquisition(tmp_path):
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout
+    from core.kg.interfaces.graph_errors import GraphQueryTimeout
     connector = _Connector()
     pool = CommunityGrafxDatabasePool(tmp_path, connect=connector)
     path = tmp_path / 'contended'

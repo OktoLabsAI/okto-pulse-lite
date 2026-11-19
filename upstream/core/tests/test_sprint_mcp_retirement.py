@@ -5,16 +5,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.mcp_collaboration import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.mcp_collaboration import (
     McpAskQuestionCommand,
     McpAskQuestionUseCase,
 )
-from okto_pulse.core.domain.mcp_permission_registry import (
+from core.domain.mcp_permission_registry import (
     MCP_TOOL_PERMISSION_POLICIES,
 )
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.tool_family_registry import REGISTRY
+from core.mcp import server
+from core.mcp.tool_family_registry import REGISTRY
 
 
 RETIRED = (
@@ -90,8 +90,8 @@ async def test_retired_resources_absent_and_surviving_work_remains_discoverable(
 
 def test_dedicated_sprint_mcp_use_cases_are_not_shipped_or_exported():
     from importlib.util import find_spec
-    from okto_pulse.core.application import use_cases
+    from core.application import use_cases
 
-    assert find_spec("okto_pulse.core.application.use_cases.mcp_sprint_crud") is None
+    assert find_spec("core.application.use_cases.mcp_sprint_crud") is None
     assert not [name for name in dir(use_cases) if name.startswith("Mcp") and "Sprint" in name]
     assert not [name for name in use_cases.__all__ if name.startswith("Mcp") and "Sprint" in name]

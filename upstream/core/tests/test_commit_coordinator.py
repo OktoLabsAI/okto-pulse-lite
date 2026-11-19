@@ -14,14 +14,14 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.commit_coordinator import (
+from core.kg.commit_coordinator import (
     JITTER_MAX_MS,
     RETRY_BACKOFFS_MS,
     acquire_commit_lock,
     reset_commit_coordinator_for_tests,
     run_with_commit_lock_and_retry,
 )
-from okto_pulse.core.kg.interfaces.graph_errors import GraphLockContention
+from core.kg.interfaces.graph_errors import GraphLockContention
 
 
 @pytest.fixture(autouse=True)
@@ -220,7 +220,7 @@ def _read_instructions() -> str:
     # Combined agent-facing doc surface: the slim index plus the lazily-loaded
     # resources. Post-0.2.1, KG commit-concurrency guidance lives in
     # resources/workflows/kg.md, not the index.
-    base = Path(__file__).resolve().parent.parent / "src/okto_pulse/core/mcp"
+    base = Path(__file__).resolve().parent.parent / "src/core/mcp"
     parts = [(base / "agent_instructions.md").read_text(encoding="utf-8")]
     res = base / "resources"
     if res.is_dir():

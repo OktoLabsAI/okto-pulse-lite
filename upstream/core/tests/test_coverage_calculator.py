@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.services.coverage_calculator import (
+from core.services.coverage_calculator import (
     CoverageDimensionInput,
     compute_objective_coverage,
     compute_spec_objective_coverage,
     spec_saturation_envelope_from_coverage,
 )
-from okto_pulse.core.services.analytics_service import spec_saturation_envelope
+from core.services.analytics_service import spec_saturation_envelope
 
 
 def test_objective_coverage_is_equal_weighted_across_active_dimensions():

@@ -3,20 +3,20 @@
 from __future__ import annotations
 
 
-from okto_pulse.core.application.boundary.conformance_suite import (
+from core.application.boundary.conformance_suite import (
     AXES,
     ConformanceSuite,
     scheduler_signal_conformance,
     settings_split_conformance,
 )
-from okto_pulse.core.application.boundary.port_conformance import (
+from core.application.boundary.port_conformance import (
     PortConformanceGate,
     _protocol_members,
 )
-from okto_pulse.core.application.boundary.scheduler_control_symbol_gate import (
+from core.application.boundary.scheduler_control_symbol_gate import (
     SchedulerControlSymbolGate,
 )
-from okto_pulse.core.application.boundary.singleton_gate import (
+from core.application.boundary.singleton_gate import (
     SINGLETON_LEDGER,
     AntiSingletonGate,
     AntiSingletonGateInput,
@@ -174,7 +174,7 @@ def test_port_conformance_passes_for_four_protocols() -> None:
 
 def test_port_conformance_detects_nonconformant_class() -> None:
     # the structural check has teeth: a class missing methods is not the port.
-    from okto_pulse.core.ports.scheduler import SchedulerControl as SC
+    from core.ports.scheduler import SchedulerControl as SC
 
     class _Broken:
         def is_available(self) -> bool:
@@ -243,7 +243,7 @@ def test_conformance_settings_split_blocks_on_monolith(tmp_path) -> None:
     svc.parent.mkdir(parents=True)
     svc.write_text(
         "def _maybe_reschedule_tick(values):\n"
-        "    from okto_pulse.core.kg.scheduler_singleton import get_scheduler\n"
+        "    from core.kg.scheduler_singleton import get_scheduler\n"
         "    get_scheduler()\n",
         encoding="utf-8",
     )

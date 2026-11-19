@@ -6,12 +6,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors.consolidation import (
     _card_to_dict,
     _resolve_missing_link_candidates,
     _spec_to_dict,
 )
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     EmittedNode,
     MissingLinkCandidate,
     WORKER_VERSION,

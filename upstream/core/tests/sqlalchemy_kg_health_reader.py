@@ -8,7 +8,7 @@ from sqlalchemy_test_models import (
     Board, CanonicalDebt, ConsolidationAudit, ConsolidationDeadLetter,
     ConsolidationQueue, KGTickRun, KuzuNodeRef,
 )
-from okto_pulse.core.ports.kg_health import KGHealthQueueSnapshot, KGTickRunFact
+from core.ports.kg_health import KGHealthQueueSnapshot, KGTickRunFact
 
 
 class TestSqlAlchemyKGHealthReader:

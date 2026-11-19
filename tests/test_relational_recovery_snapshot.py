@@ -8,8 +8,8 @@ import sqlite3
 import pytest
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters import relational_recovery_snapshot as snapshots
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, require_current_database_file
+from pulse_lite.adapters import relational_recovery_snapshot as snapshots
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, require_current_database_file
 import current_storage_test_support as relational
 
 database = relational.database

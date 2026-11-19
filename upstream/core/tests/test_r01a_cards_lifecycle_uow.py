@@ -30,12 +30,12 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import cards as cards_api
-from okto_pulse.community.api.cards import router as cards_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from pulse_lite.api import cards as cards_api
+from pulse_lite.api.cards import router as cards_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from core.infra.database import get_db, get_session_factory
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from task_validation_native_fixtures import native_entry
 
 USER = "r01a-fu4-s2-user"
@@ -496,7 +496,7 @@ async def test_submit_validation_exact_retry_replays_after_done(
 ) -> None:
     from sqlalchemy_test_models import Card, CardStatus
 
-    from okto_pulse.core.services.main import CardService
+    from core.services.main import CardService
 
     async def _no_completion_blockers(self, *, card, board):
         return ()
@@ -597,12 +597,12 @@ async def test_delete_validation_404_missing_card(client) -> None:
 
 @pytest.mark.asyncio
 async def test_move_card_use_case_raises_for_missing_card() -> None:
-    from okto_pulse.core.application.use_cases import MoveCardCommand, MoveCardUseCase
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases import MoveCardCommand, MoveCardUseCase
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )
-    from okto_pulse.core.models.schemas import CardMove
+    from core.models.schemas import CardMove
     from sqlalchemy_test_models import CardStatus
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
 

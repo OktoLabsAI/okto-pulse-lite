@@ -29,7 +29,7 @@ from r2_scenario_helpers import (
     set_spec_status,
 )
 
-from okto_pulse.core.kg.canonical_stale_reconciler import reconcile_stale_canonical
+from core.kg.canonical_stale_reconciler import reconcile_stale_canonical
 
 
 @pytest.fixture(autouse=True)

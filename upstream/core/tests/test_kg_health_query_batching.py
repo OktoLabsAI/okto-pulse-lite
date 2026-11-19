@@ -3,11 +3,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import interfaces, schema_contract
-from okto_pulse.core.kg.interfaces.cypher_executor import (
+from core.kg import interfaces, schema_contract
+from core.kg.interfaces.cypher_executor import (
     CypherExecutor, ReadOnlyBatchCypherExecutor,
 )
-from okto_pulse.core.services import kg_health_service as health
+from core.services import kg_health_service as health
 
 
 class Scalar:

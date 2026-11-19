@@ -15,9 +15,9 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.ports.telemetry import TelemetryPort
-from okto_pulse.core.telemetry.telemetry_port_registry import (
+from core.infra.config import CoreSettings
+from core.ports.telemetry import TelemetryPort
+from core.telemetry.telemetry_port_registry import (
     get_telemetry_port,
     register_telemetry_port_factory,
     reset_telemetry_port_factory_for_tests,
@@ -90,20 +90,20 @@ def test_registered_factory_short_circuits_fail_closed(tmp_path, caplog):
 
 def test_factory_conformance_isinstance_and_exercise(tmp_path):
     """A registered factory must produce a TelemetryPort-conformant object."""
-    from okto_pulse.core.telemetry.event_store_registry import (
+    from core.telemetry.event_store_registry import (
         register_telemetry_event_store_factory,
         reset_telemetry_event_store_factory_for_tests,
     )
-    from okto_pulse.core.telemetry.product_aggregator_registry import (
+    from core.telemetry.product_aggregator_registry import (
         register_product_aggregator_factory,
         reset_product_aggregator_factory_for_tests,
     )
-    from okto_pulse.core.telemetry.publish_health_source_registry import (
+    from core.telemetry.publish_health_source_registry import (
         register_external_source_provider,
         reset_external_source_provider_for_tests,
     )
-    from okto_pulse.core.telemetry.service import TelemetryService
-    from okto_pulse.core.ports.telemetry import ProductState, PRODUCT_METRIC_KEYS
+    from core.telemetry.service import TelemetryService
+    from core.ports.telemetry import ProductState, PRODUCT_METRIC_KEYS
 
     class _NullStore:
         def append_event(self, e): ...
@@ -167,15 +167,15 @@ def test_factory_conformance_isinstance_and_exercise(tmp_path):
 # ===========================================================================
 def test_pass2_all_registries_are_fail_closed(tmp_path, caplog):
     """R10-E Pass 2: ALL four registries raise RuntimeError without a factory."""
-    from okto_pulse.core.telemetry.event_store_registry import (
+    from core.telemetry.event_store_registry import (
         get_telemetry_event_store,
         reset_telemetry_event_store_factory_for_tests,
     )
-    from okto_pulse.core.telemetry.product_aggregator_registry import (
+    from core.telemetry.product_aggregator_registry import (
         get_product_aggregator,
         reset_product_aggregator_factory_for_tests,
     )
-    from okto_pulse.core.telemetry.sender_registry import (
+    from core.telemetry.sender_registry import (
         get_telemetry_sender,
         reset_telemetry_sender_factory_for_tests,
     )
@@ -205,7 +205,7 @@ def test_pass2_all_registries_are_fail_closed(tmp_path, caplog):
 # ===========================================================================
 def test_pass2_singleton_gate_baseline_still_covers_all_four_factories():
     """The four factory globals are baselined (not flagged as new singletons)."""
-    from okto_pulse.core.application.boundary.singleton_gate import AntiSingletonGate
+    from core.application.boundary.singleton_gate import AntiSingletonGate
 
     sg = AntiSingletonGate().run()
     new_names = {n["name"] for n in sg.evidence["new_singletons"]}

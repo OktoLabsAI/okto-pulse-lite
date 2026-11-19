@@ -9,15 +9,15 @@ from sqlalchemy import delete, event, insert, select, text, update
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.readiness_invalidation_schema import install_readiness_invalidation_triggers
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.readiness_invalidation_schema import install_readiness_invalidation_triggers
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory, install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlite_verification_currentness import (
+from pulse_lite.adapters.sqlite_verification_currentness import (
     install_verification_currentness_functions, install_verification_currentness_triggers, scenario_facts,
 )
-from okto_pulse.core.domain.verification_currentness import MAX_VERIFICATION_COUNTER, VerificationCurrentnessError
+from core.domain.verification_currentness import MAX_VERIFICATION_COUNTER, VerificationCurrentnessError
 import test_verification_currentness_store as existing
 from test_verification_currentness_store import Acceptance, Reservation, Spec, State
 

@@ -6,11 +6,11 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.use_cases.entity_pagination import (
+from core.application.use_cases.entity_pagination import (
     EntityPageService,
     group_count_entities,
 )
-from okto_pulse.core.ports.application_persistence import (
+from core.ports.application_persistence import (
     ApplicationFilter,
     ApplicationGroupCount,
     ApplicationGroupCountQuery,

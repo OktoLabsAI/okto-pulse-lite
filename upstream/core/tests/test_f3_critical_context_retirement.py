@@ -5,9 +5,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.mutation_permissions import card_update_permission_requirements
-from okto_pulse.core.services.board_governance import BoardGovernanceService
-from okto_pulse.core.services.critical_context_guard import (
+from core.application.use_cases.mutation_permissions import card_update_permission_requirements
+from core.services.board_governance import BoardGovernanceService
+from core.services.critical_context_guard import (
     FullContextCriticalActionGuard, build_default_full_context_resolvers,
 )
 

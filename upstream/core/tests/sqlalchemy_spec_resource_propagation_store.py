@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm.attributes import flag_modified
 
 from sqlalchemy_test_models import ActivityLog, Board, Card, Spec
-from okto_pulse.core.ports.spec_resource_propagation import (
+from core.ports.spec_resource_propagation import (
     ResourcePropagationBoardFact,
     ResourcePropagationCardRecord,
     ResourcePropagationSpecFact,

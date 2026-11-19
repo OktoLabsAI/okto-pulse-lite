@@ -8,7 +8,7 @@ from dataclasses import replace
 import pytest
 from okto_grafx import Transaction, connect
 from okto_grafx.errors import GrafxQueryError
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LOGICAL_NULL,
     LogicalNodeType,
     LogicalPropertyDef,
@@ -17,7 +17,7 @@ from okto_pulse.core.kg.logical_transfer import (
     LogicalSchemaError,
 )
 
-from okto_pulse.community.adapters.logical_transfer_grafx import (
+from pulse_lite.adapters.logical_transfer_grafx import (
     CommunityGrafxLogicalSnapshotSource,
     _EndpointMap,
 )

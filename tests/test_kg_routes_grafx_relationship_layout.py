@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.community.api import kg_routes
+from pulse_lite.api import kg_routes
 
 
 def test_relation_pairs_keep_order_and_distinct_layouts_without_duplicates():
@@ -17,7 +17,7 @@ def test_relation_pairs_keep_order_and_distinct_layouts_without_duplicates():
 
 
 def test_real_contract_supersedes_layout_is_visited_once():
-    from okto_pulse.core.kg.schema_contract import MULTI_REL_TYPES, REL_TYPES
+    from core.kg.schema_contract import MULTI_REL_TYPES, REL_TYPES
 
     pairs = kg_routes._relation_pairs(REL_TYPES, MULTI_REL_TYPES)
     assert pairs.count(("supersedes", "Decision", "Decision")) == 1
@@ -268,7 +268,7 @@ def test_edge_counts_sum_physical_endpoint_tables_by_logical_name(monkeypatch) -
 
 @pytest.mark.parametrize("batched", [False, True])
 def test_duplicate_schema_layout_does_not_inflate_census(monkeypatch, batched):
-    from okto_pulse.core.kg import schema_contract
+    from core.kg import schema_contract
 
     monkeypatch.setattr(schema_contract, "REL_TYPES", [("supersedes", "Decision", "Decision")])
     monkeypatch.setattr(schema_contract, "MULTI_REL_TYPES", [

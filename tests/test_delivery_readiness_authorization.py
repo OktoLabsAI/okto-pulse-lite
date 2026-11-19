@@ -8,14 +8,14 @@ from sqlalchemy import delete, select, update
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_batch import reader, statements
 from test_delivery_readiness_verification import prepare_reports
-from okto_pulse.community.adapters.relational_application import CommunityAgentAuthenticationGateway
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader
-from okto_pulse.community.adapters.sqlalchemy_models import Agent, AgentBoard, BoardShare, Card, PermissionPreset, Spec
-from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
-from okto_pulse.core.ports.delivery_readiness import ReadinessAccessDenied, ReadinessActor, ReadinessReadError
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
-from okto_pulse.core.services.delivery_readiness import compose_authorized_delivery_diagnostics, EvaluatedDeliveryReadiness
+from pulse_lite.adapters.relational_application import CommunityAgentAuthenticationGateway
+from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader
+from pulse_lite.adapters.sqlalchemy_models import Agent, AgentBoard, BoardShare, Card, PermissionPreset, Spec
+from core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
+from core.ports.delivery_readiness import ReadinessAccessDenied, ReadinessActor, ReadinessReadError
+from core.ports.permission_policy import registered_permission_flags
+from core.services.delivery_readiness import compose_authorized_delivery_diagnostics, EvaluatedDeliveryReadiness
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]
@@ -24,15 +24,15 @@ ACTOR = ReadinessActor('readiness-agent', 'agent', 'local', delivery.BOARD_ID)
 
 async def setup(session):
     # The reader now composes real Core completion checks through native ports.
-    from okto_pulse.core.ports.application_persistence import register_application_persistence_port
-    from okto_pulse.core.ports.relational_application import register_relational_application_adapter
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from core.ports.application_persistence import register_application_persistence_port
+    from core.ports.relational_application import register_relational_application_adapter
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
     register_application_persistence_port(CommunitySqlAlchemyApplicationPersistence())
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     # These fixtures exercise an already advancing Spec, so supply the same
     # native frozen source identity required by move_spec. Tests of absent or
     # corrupt provenance override it explicitly after setup.
-    from okto_pulse.core.domain.code_traceability import (
+    from core.domain.code_traceability import (
         DeliveryContext, DirectSpecDeliveryContextProvenance, build_direct_spec_source_context_manifest,
     )
     provenance = DirectSpecDeliveryContextProvenance(value=DeliveryContext.BROWNFIELD,
@@ -66,7 +66,7 @@ async def read(session, *, actor=ACTOR, kind=CommunityDeliveryReadinessReader, *
 async def test_S10_capacity_is_authorized_unknown_with_native_detail(ledger, monkeypatch, card_id):
     session, _, _ = ledger
     await setup(session)
-    monkeypatch.setattr('okto_pulse.community.adapters.sqlalchemy_delivery_readiness.MAX_CARDS', 1)
+    monkeypatch.setattr('pulse_lite.adapters.sqlalchemy_delivery_readiness.MAX_CARDS', 1)
     with statements(session.bind) as sql:
         result = await read(session, card_id=card_id)
     assert result.access.actor_id == ACTOR.actor_id
@@ -86,7 +86,7 @@ async def test_S10_capacity_is_authorized_unknown_with_native_detail(ledger, mon
 async def test_capacity_never_hides_foreign_card_or_revoked_grant(ledger, monkeypatch):
     session, _, _ = ledger
     await setup(session)
-    monkeypatch.setattr('okto_pulse.community.adapters.sqlalchemy_delivery_readiness.MAX_CARDS', 1)
+    monkeypatch.setattr('pulse_lite.adapters.sqlalchemy_delivery_readiness.MAX_CARDS', 1)
     with pytest.raises(ReadinessReadError, match='readiness_scope_mismatch'):
         await read(session, card_id='foreign')
     await session.execute(delete(AgentBoard).where(AgentBoard.agent_id == ACTOR.actor_id))
@@ -157,7 +157,7 @@ async def test_persisted_access_matches_human_agent_policy_inheritance(ledger):
 async def test_native_spec_gate_is_evaluated_in_authorized_snapshot_without_writes(ledger, realm_id):
     session, _, _ = ledger
     await setup(session)
-    from okto_pulse.community.adapters.sqlalchemy_models import Board
+    from pulse_lite.adapters.sqlalchemy_models import Board
     await session.execute(update(Board).where(Board.id == delivery.BOARD_ID).values(realm_id=realm_id))
     actor = replace(ACTOR, realm_id=realm_id)
     await session.execute(update(Spec).where(Spec.id == delivery.SPEC_ID).values(
@@ -289,7 +289,7 @@ async def test_concurrent_grant_revocation_retries_authority_and_never_returns_o
 
 @pytest.mark.parametrize('native_gate', [False, True])
 async def test_authority_batch_query_count_is_independent_of_card_count(ledger, native_gate, caplog):
-    caplog.set_level('DEBUG', logger='okto_pulse.community.adapters.sqlalchemy_delivery_readiness')
+    caplog.set_level('DEBUG', logger='pulse_lite.adapters.sqlalchemy_delivery_readiness')
     session, _, _ = ledger
     await setup(session)
     if native_gate:
@@ -356,9 +356,9 @@ async def test_native_task_validation_gate_preserves_complete_proof(ledger, stat
 
 @pytest.mark.parametrize('case', ['empty_links', 'missing_scenario', 'ready', 'tampered'])
 async def test_native_test_card_admission_matches_readiness_without_writes(ledger, case):
-    from okto_pulse.community.adapters.sqlalchemy_models import Board
-    from okto_pulse.core.services.main import CardService
-    from okto_pulse.core.services.gate_contracts import GateContractError
+    from pulse_lite.adapters.sqlalchemy_models import Board
+    from core.services.main import CardService
+    from core.services.gate_contracts import GateContractError
     session, _, evidence = ledger
     await setup(session)
     await session.execute(update(Card).where(Card.id == 'test').values(status='in_progress'))
@@ -402,8 +402,8 @@ async def test_human_permissions_match_native_user_resolution_even_when_its_crea
 @pytest.mark.parametrize('outcome', ['passed', 'failed'])
 @pytest.mark.parametrize('associated', [False, True])
 async def test_authenticated_test_outcome_can_finish_execution_without_requiring_pass(ledger, tmp_path, outcome, associated):
-    from okto_pulse.community.adapters.sqlalchemy_models import Board
-    from okto_pulse.core.services.main import CardService
+    from pulse_lite.adapters.sqlalchemy_models import Board
+    from core.services.main import CardService
     session, store, refs, implementation, scenarios = await prepare_reports(ledger, tmp_path, 'inspection', [outcome])
     if associated:
         await delivery.record(store, delivery.command('test', scenario_id=scenarios[0]['id'],
@@ -430,10 +430,10 @@ async def test_authenticated_test_outcome_can_finish_execution_without_requiring
 
 @pytest.mark.parametrize('dependency_status', ['in_progress', 'done', 'cancelled'])
 async def test_native_card_dependency_block_is_read_only_and_preserves_proof(ledger, dependency_status):
-    from okto_pulse.community.adapters.sqlalchemy_models import Board, CardDependency
-    from okto_pulse.core.domain.enums import CardStatus
-    from okto_pulse.core.services.main import CardService
-    from okto_pulse.core.services.card_errors import CardOperationError
+    from pulse_lite.adapters.sqlalchemy_models import Board, CardDependency
+    from core.domain.enums import CardStatus
+    from core.services.main import CardService
+    from core.services.card_errors import CardOperationError
     session, store, _ = ledger
     await setup(session)
     implementation = await delivery.record(store, delivery.command())
@@ -465,7 +465,7 @@ async def test_native_card_dependency_block_is_read_only_and_preserves_proof(led
 
 @pytest.mark.parametrize('mode', ['advisory', 'blocking'])
 async def test_native_card_reference_gate_preserves_human_policy_and_proof(ledger, mode):
-    from okto_pulse.community.adapters.sqlalchemy_models import Board
+    from pulse_lite.adapters.sqlalchemy_models import Board
     session, store, _ = ledger
     await setup(session)
     implementation = await delivery.record(store, delivery.command())

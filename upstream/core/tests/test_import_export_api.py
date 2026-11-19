@@ -19,19 +19,19 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import require_principal, require_user
-from okto_pulse.community.api.default_board_config import (
+from pulse_lite.api.auth_deps import require_principal, require_user
+from pulse_lite.api.default_board_config import (
     router as default_board_config_router,
 )
-from okto_pulse.community.api.design_systems import router as design_systems_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.guidelines import router as guidelines_router
-from okto_pulse.community.api.presets import router as presets_router
-from okto_pulse.community.api.policy_governance import router as policy_governance_router
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
+from pulse_lite.api.design_systems import router as design_systems_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.guidelines import router as guidelines_router
+from pulse_lite.api.presets import router as presets_router
+from pulse_lite.api.policy_governance import router as policy_governance_router
+from core.infra.database import get_session_factory
+from core.ports.authentication import Principal
+from core.ports.permission_policy import registered_permission_flags
+from core.runtime_registry import resolve_unit_of_work_factory
 from sqlalchemy_test_models import Board
 
 PREFIX = "/api/v1"

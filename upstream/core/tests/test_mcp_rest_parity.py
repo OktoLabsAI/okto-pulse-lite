@@ -39,7 +39,7 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.analytics_service import (
+from core.services.analytics_service import (
     aggregate_spec_validation_gate,
     aggregate_task_validation_gate,
     classify_spec_violation,
@@ -668,7 +668,7 @@ class TestDelegationContract:
         # transport-free use cases, which call the typed analytics catalog.
         # The delegation contract moved from the HTTP adapter to the application
         # (use case) + service layers — assert it there, not in api/analytics.py.
-        from okto_pulse.core.application.use_cases import analytics_helpers
+        from core.application.use_cases import analytics_helpers
 
         uc_src = inspect.getsource(analytics_helpers)
         for capability in (
@@ -684,14 +684,14 @@ class TestDelegationContract:
                 f"analytics use cases missing catalog delegation: {capability}"
             )
         assert ".analytics.sprint" not in uc_src
-        from okto_pulse.core.services import analytics_service
+        from core.services import analytics_service
 
         svc_src = inspect.getsource(analytics_service)
         for fn in ("aggregate_task_validation_gate", "aggregate_spec_validation_gate"):
             assert fn in svc_src, f"analytics service missing gate aggregator: {fn}"
 
     def test_mcp_server_delegates_analytics_to_use_cases(self):
-        from okto_pulse.core.mcp import server as mcp_mod
+        from core.mcp import server as mcp_mod
 
         src = inspect.getsource(mcp_mod)
         for symbol in (
@@ -704,7 +704,7 @@ class TestDelegationContract:
                 f"MCP server missing analytics use-case delegation: {symbol}"
             )
 
-        from okto_pulse.core.application.use_cases import mcp_admin_validation_analytics
+        from core.application.use_cases import mcp_admin_validation_analytics
 
         uc_src = inspect.getsource(mcp_admin_validation_analytics)
         for capability in (".analytics.mcp_board_analytics", ".analytics.blockers"):
@@ -715,13 +715,13 @@ class TestDelegationContract:
     def test_mcp_re_exports_decisions_helpers(self):
         """D-8 — MCP server re-exports filter_decisions_by_status + decisions_stats
         from the service (backwards compat shim)."""
-        from okto_pulse.core.mcp import server as mcp_mod
+        from core.mcp import server as mcp_mod
 
         assert hasattr(mcp_mod, "_filter_decisions_by_status")
         assert hasattr(mcp_mod, "_decisions_stats")
 
     def test_mcp_re_exports_spec_coverage(self):
-        from okto_pulse.core.mcp import server as mcp_mod
+        from core.mcp import server as mcp_mod
 
         assert hasattr(mcp_mod, "_spec_coverage")
 
@@ -733,8 +733,8 @@ class TestDelegationContract:
         # api/architecture.py (mirrors the analytics delegation fix above). The MCP
         # architecture tools are not yet migrated, so they still reference the
         # typed UoW service catalog in mcp/server.py.
-        from okto_pulse.core.application.use_cases import architecture_crud
-        from okto_pulse.core.mcp import server as mcp_mod
+        from core.application.use_cases import architecture_crud
+        from core.mcp import server as mcp_mod
 
         uc_src = inspect.getsource(architecture_crud)
         mcp_src = inspect.getsource(mcp_mod)

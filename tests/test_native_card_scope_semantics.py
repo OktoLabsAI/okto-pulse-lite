@@ -5,9 +5,9 @@ import pytest
 from sqlalchemy import update
 
 import test_delivery_evidence_integration as delivery
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec, CardDeliveryEvidenceRecordRow
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope, implementation_binding_ready
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec, CardDeliveryEvidenceRecordRow
+from core.domain.delivery_inventory import COLLECTIONS
+from core.domain.delivery_evidence import CardDeliveryScope, implementation_binding_ready
 
 ledger = delivery.ledger
 

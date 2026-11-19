@@ -9,29 +9,29 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from okto_pulse.core.kg.interfaces.quarantine_restore import (
+from core.kg.interfaces.quarantine_restore import (
     QuarantineRestoreError,
     RestoreFileEntry,
     RestorePlan,
     RestoreReport,
 )
 
-import okto_pulse.community.adapters.routed_quarantine_restore as routed_module
-from okto_pulse.community.adapters.composition import (
+import pulse_lite.adapters.routed_quarantine_restore as routed_module
+from pulse_lite.adapters.composition import (
     _apply_quarantine_restore,
     build_community_routed_quarantine_restore,
 )
-from okto_pulse.community.adapters.grafx_board_storage import (
+from pulse_lite.adapters.grafx_board_storage import (
     _authenticated_manifest,
     _canonical_sha256,
 )
-from okto_pulse.community.adapters.graph_backend_binding import (
+from pulse_lite.adapters.graph_backend_binding import (
     CommunityGraphBackendBindingStore,
 )
-from okto_pulse.community.adapters.graph_route_resolver import (
+from pulse_lite.adapters.graph_route_resolver import (
     CommunityGraphRouteResolver,
 )
-from okto_pulse.community.adapters.routed_quarantine_restore import (
+from pulse_lite.adapters.routed_quarantine_restore import (
     CommunityGrafxSnapshotRestoreFactory,
     CommunityRoutedQuarantineRestore,
 )

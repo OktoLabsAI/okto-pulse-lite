@@ -11,27 +11,27 @@ from sqlalchemy import event, func, select
 from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.relational_effects import (
+from pulse_lite.adapters.relational_effects import (
     CommunitySqlAlchemyRelationalEffects,
 )
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArtifactDeletionTombstone,
     Board,
     ConsolidationDeadLetter,
     ConsolidationQueue,
 )
-from okto_pulse.core.ports.relational_effects import ConsolidationQueueUpsert
-from okto_pulse.core.ports.reconcile_intent import ReconcileIntentCreate
-from okto_pulse.core.ports.tombstone import DeletionTombstoneAdvance
+from core.ports.relational_effects import ConsolidationQueueUpsert
+from core.ports.reconcile_intent import ReconcileIntentCreate
+from core.ports.tombstone import DeletionTombstoneAdvance
 
 
 async def _database(tmp_path):

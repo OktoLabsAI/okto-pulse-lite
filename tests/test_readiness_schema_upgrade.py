@@ -10,10 +10,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     APPLICATION_ID, StorageFormatError,
 )
-from okto_pulse.community.adapters.readiness_schema_upgrade import (
+from pulse_lite.adapters.readiness_schema_upgrade import (
     PREDECESSOR_SHA256, PREDECESSOR_VERSION, READINESS_V401_SHA256,
     READINESS_V401_VERSION, READINESS_V402_SHA256, READINESS_V402_VERSION,
     READINESS_V403_SHA256, READINESS_V403_VERSION,
@@ -26,7 +26,7 @@ from okto_pulse.community.adapters.readiness_schema_upgrade import (
     READINESS_SOURCE_FENCE_VERSION as GLOBAL_DISCOVERY_SOURCE_FENCE_VERSION,
     READINESS_SOURCE_TRIGGER_MANIFEST_VERSION as GLOBAL_DISCOVERY_SOURCE_TRIGGER_MANIFEST_VERSION,
 )
-from okto_pulse.community.adapters.readiness_rollback_assessment import (
+from pulse_lite.adapters.readiness_rollback_assessment import (
     assess_readiness_rollback, source_inventory,
 )
 
@@ -101,8 +101,8 @@ def test_upgrade_preserves_source_rows_and_leaves_verified_backup(tmp_path):
 
 
 def test_legacy_target_cannot_silently_follow_new_model_changes(tmp_path, monkeypatch):
-    import okto_pulse.community.adapters.readiness_schema_upgrade as upgrade
-    from okto_pulse.community.adapters.current_relational_schema import RelationalSchemaContract
+    import pulse_lite.adapters.readiness_schema_upgrade as upgrade
+    from pulse_lite.adapters.current_relational_schema import RelationalSchemaContract
     path = tmp_path / 'pulse.sqlite3'
     _predecessor(path)
     target = current_schema_contract()
@@ -118,12 +118,12 @@ def test_legacy_target_cannot_silently_follow_new_model_changes(tmp_path, monkey
 
 
 def test_legacy_upgrade_retains405_and_runtime043_requires_explicit_copy(tmp_path):
-    from okto_pulse.community.adapters.current_relational_schema import (
+    from pulse_lite.adapters.current_relational_schema import (
         current_schema_contract as runtime_contract, inspect_current_schema as inspect_runtime,
     )
-    from okto_pulse.community.adapters.storage_upgrade_v043 import upgrade_copy_v043
-    from okto_pulse.community.adapters.historical_relational_schema import inspect_historical_schema
-    from okto_pulse.community.adapters.verification_storage_upgrade import upgrade_verification_copy
+    from pulse_lite.adapters.storage_upgrade_v043 import upgrade_copy_v043
+    from pulse_lite.adapters.historical_relational_schema import inspect_historical_schema
+    from pulse_lite.adapters.verification_storage_upgrade import upgrade_verification_copy
     path, output = tmp_path/'legacy.sqlite3', tmp_path/'runtime.sqlite3'
     _v401_predecessor(path)
     backup = upgrade_readiness_schema(path)
@@ -151,7 +151,7 @@ def test_legacy_upgrade_retains405_and_runtime043_requires_explicit_copy(tmp_pat
     with closing(sqlite3.connect(newest)) as current:
         with pytest.raises(StorageFormatError, match='version'):
             inspect_runtime(current.cursor(), runtime_contract())
-    from okto_pulse.community.adapters.amendment_storage_upgrade import upgrade_amendment_copy
+    from pulse_lite.adapters.amendment_storage_upgrade import upgrade_amendment_copy
     runtime408 = tmp_path / 'format408.sqlite3'
     conversion408 = upgrade_amendment_copy(newest, runtime408)
     assert conversion408['source_database_unchanged'] and conversion408['target_schema_version'] == 408
@@ -181,7 +181,7 @@ def test_insufficient_backup_space_refuses_before_lock_backup_or_ddl(tmp_path, m
     path = tmp_path / "pulse.sqlite3"
     _predecessor(path)
     monkeypatch.setattr(
-        "okto_pulse.community.adapters.readiness_schema_upgrade.shutil.disk_usage",
+        "pulse_lite.adapters.readiness_schema_upgrade.shutil.disk_usage",
         lambda _path: SimpleNamespace(free=0),
     )
     with pytest.raises(StorageFormatError, match="insufficient_backup_space"):
@@ -213,7 +213,7 @@ def test_ddl_failure_rolls_back_to_the_exact_predecessor(tmp_path, monkeypatch):
     _predecessor(path)
     def fail_after_tables(_connection):
         raise RuntimeError("injected_trigger_failure")
-    monkeypatch.setattr('okto_pulse.community.adapters.readiness_schema_upgrade.install_readiness_invalidation_triggers',
+    monkeypatch.setattr('pulse_lite.adapters.readiness_schema_upgrade.install_readiness_invalidation_triggers',
         fail_after_tables)
     with pytest.raises(RuntimeError, match="injected_trigger_failure"):
         upgrade_readiness_schema(path)
@@ -295,7 +295,7 @@ def test_v401_ddl_failure_keeps_exact_predecessor(tmp_path, monkeypatch):
         raise RuntimeError("injected_v401_ddl_failure")
 
     monkeypatch.setattr(
-        'okto_pulse.community.adapters.readiness_schema_upgrade.CreateTable', fail_ddl)
+        'pulse_lite.adapters.readiness_schema_upgrade.CreateTable', fail_ddl)
     with pytest.raises(RuntimeError, match="injected_v401_ddl_failure"):
         upgrade_readiness_schema(path)
     with closing(sqlite3.connect(path)) as source:
@@ -410,7 +410,7 @@ def test_v401_partial_trigger_ddl_failure_restores_exact_predecessor(
                 raise RuntimeError("injected_partial_trigger_ddl")
 
     monkeypatch.setattr(
-        "okto_pulse.community.adapters.readiness_schema_upgrade."
+        "pulse_lite.adapters.readiness_schema_upgrade."
         "install_readiness_invalidation_triggers", fail_during_trigger_install,
     )
     with pytest.raises(RuntimeError, match="injected_partial_trigger_ddl"):

@@ -8,16 +8,16 @@ import pytest
 from pydantic import ValidationError
 from sqlalchemy import select
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.refinements_crud import (
+from core.application.use_cases.refinements_crud import (
     SetRefinementAmbiguityGateSkipCommand,
     SetRefinementAmbiguityGateSkipUseCase,
 )
-from okto_pulse.core.models.schemas import RefinementAmbiguityGateSkipUpdate
-from okto_pulse.core.services.main import RefinementService
+from core.models.schemas import RefinementAmbiguityGateSkipUpdate
+from core.services.main import RefinementService
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,

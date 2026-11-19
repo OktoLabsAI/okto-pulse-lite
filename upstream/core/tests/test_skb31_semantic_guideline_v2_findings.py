@@ -5,16 +5,16 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import datetime, timezone
 
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     GuidelineMetricDirection,
     PolicyEntityType,
     PolicySubjectRef,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_semantic_assessment import (
     SemanticMetricOutcome,
     SemanticThresholdSource,
 )
-from okto_pulse.core.domain.guideline_semantic_findings_v2 import (
+from core.domain.guideline_semantic_findings_v2 import (
     SEMANTIC_WAIVER_FINDING_IDENTITY_MISMATCH,
     SemanticAssessmentReceiptProjectionV2,
     SemanticMetricWaiverAnchorV2,
@@ -22,14 +22,14 @@ from okto_pulse.core.domain.guideline_semantic_findings_v2 import (
     evaluate_semantic_waiver_applicability_v2,
     project_semantic_metric_findings_v2,
 )
-from okto_pulse.core.domain.guideline_semantic_v2 import (
+from core.domain.guideline_semantic_v2 import (
     AnchorSnapshot,
     SemanticAnchorAvailability,
     SemanticMetricResultV2,
     SemanticPinpointKind,
     SemanticPinpointV2,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef,
     FindingAnchorType,
     FindingSeverity,

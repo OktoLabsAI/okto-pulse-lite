@@ -33,7 +33,7 @@ from typing import Any, Callable
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     CognitiveItemUpdateOutcome,
@@ -44,8 +44,8 @@ from okto_pulse.core.kg.rebuild_audit import (
     require_rebuild_audit_artifact_store,
     reset_update_counter,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
-from okto_pulse.core.mcp.kg_tools import register_kg_tools
+from core.kg.rebuild_generation import generate_kg_generation_id
+from core.mcp.kg_tools import register_kg_tools
 
 
 BOARD = "board-kg03a-3"
@@ -367,7 +367,7 @@ def test_counter_label_set_unchanged_after_kg03a3(
     ``(board_id, target_status, outcome, reason_code)``. KG-03A.3 must
     not introduce a parallel counter or add labels."""
 
-    from okto_pulse.core.kg.rebuild_audit import get_update_counter_labels
+    from core.kg.rebuild_audit import get_update_counter_labels
     assert get_update_counter_labels() == (
         "board_id",
         "target_status",
@@ -600,7 +600,7 @@ def test_rejected_metadata_does_not_leak_to_ledger_or_counter(
     by the guard MUST NOT mutate the ledger AND MUST NOT add new counter
     label dimensions."""
 
-    from okto_pulse.core.kg.rebuild_audit import get_update_counter_labels
+    from core.kg.rebuild_audit import get_update_counter_labels
 
     gen, items = _seed(isolated_base_dir)
     kwargs = _consolidated_kwargs(items[0].item_id, gen)

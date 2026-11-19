@@ -7,19 +7,19 @@ import uuid
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     DeterministicWorker,
     EmittedNode,
 )
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors.consolidation import (
     ConsolidationProcessor,
 )
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.kg.connectivity_guard import KGNodeConnectivityGuard
+from core.kg.connectivity_guard import KGNodeConnectivityGuard
 from kg_schema_testing import bootstrap_board_graph
 from sqlalchemy_test_models import (
     Board,

@@ -8,13 +8,13 @@ import hashlib
 
 import pytest
 
-from okto_pulse.core.domain.knowledge_selection import (
+from core.domain.knowledge_selection import (
     KnowledgeAssignment,
     KnowledgeSelection,
     KnowledgeSelectionState,
 )
-from okto_pulse.core.domain.resource_revision import ResourceRevisionStamp
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.domain.resource_revision import ResourceRevisionStamp
+from core.ports.knowledge_propagation import (
     KnowledgeLocalAttachment,
     KnowledgeMutationKind,
     KnowledgeMutationLedgerEntry,

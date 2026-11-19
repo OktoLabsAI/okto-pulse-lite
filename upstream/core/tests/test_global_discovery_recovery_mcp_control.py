@@ -8,8 +8,8 @@ import pytest
 def test_public_composition_facade_resolves_only_recovery_dependencies(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import interfaces as kg_interfaces
-    from okto_pulse.core.ports import global_discovery_recovery_control as facade
+    from core.kg import interfaces as kg_interfaces
+    from core.ports import global_discovery_recovery_control as facade
 
     recovery = object()
     artifact_store = object()

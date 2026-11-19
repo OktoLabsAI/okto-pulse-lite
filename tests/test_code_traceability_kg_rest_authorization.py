@@ -10,9 +10,9 @@ from unittest.mock import AsyncMock
 import pytest
 from fastapi import HTTPException
 
-from okto_pulse.community.api import kg_routes
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.permissions import PermissionSet
+from pulse_lite.api import kg_routes
+from core.application.use_cases.base import ActorContext
+from core.domain.permissions import PermissionSet
 
 
 BOARD_ID = "board-ct-rest"
@@ -22,14 +22,14 @@ CT_ID = "ct-node"
 
 @pytest.fixture(autouse=True)
 def query_policy_boundary(monkeypatch):
-    from okto_pulse.community.adapters.grafx_query_execution import CommunityGraphQueryExecution
-    from okto_pulse.community.api import kg_routes
+    from pulse_lite.adapters.grafx_query_execution import CommunityGraphQueryExecution
+    from pulse_lite.api import kg_routes
     execution = CommunityGraphQueryExecution()
     monkeypatch.setattr(kg_routes, 'resolve_graph_query_execution', lambda: execution)
     # CT authorization remains real; the scoped settings reader is covered by
     # test_kg_query_policy_transports, not these graph-confidentiality fixtures.
-    from okto_pulse.core.application.use_cases.kg_query_policy import ReadKGQueryPolicyUseCase
-    from okto_pulse.core.ports.kg_query_policy import KGQueryPolicy
+    from core.application.use_cases.kg_query_policy import ReadKGQueryPolicyUseCase
+    from core.ports.kg_query_policy import KGQueryPolicy
     monkeypatch.setattr(ReadKGQueryPolicyUseCase, "execute", AsyncMock(return_value=KGQueryPolicy()))
 
 
@@ -274,7 +274,7 @@ async def test_native_query_refusal_is_structured_and_never_bypasses_auth(
 ):
     import json
     from okto_grafx import errors
-    from okto_pulse.community.adapters.grafx_error_mapping import map_grafx_error
+    from pulse_lite.adapters.grafx_error_mapping import map_grafx_error
 
     calls = []
     original = getattr(errors, native_name)("private query payload must not leak")

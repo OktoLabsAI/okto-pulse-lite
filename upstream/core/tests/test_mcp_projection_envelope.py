@@ -18,7 +18,7 @@ import copy
 import json
 import pytest
 
-from okto_pulse.core.mcp.projection_envelope import (
+from core.mcp.projection_envelope import (
     DEFAULT_PROFILE,
     ENVELOPE_METADATA_KEYS,
     OUTCOME_ERROR,
@@ -317,7 +317,7 @@ def test_follow_up_entries_are_normalized_and_invalid_dropped():
 
 
 def test_projection_profiles_resource_registered_and_readable():
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     uris = {entry[0] for entry in _srv._RESOURCE_REGISTRY}
     assert "okto-pulse://reference/projection-profiles" in uris

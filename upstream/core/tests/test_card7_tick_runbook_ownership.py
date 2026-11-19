@@ -4,15 +4,15 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.application.global_outbox_dead_letter import (
+from core.application.global_outbox_dead_letter import (
     GlobalOutboxDeadLetterError,
     GlobalOutboxDeadLetterOperations,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DeliveryAttemptEnvelope,
     DeliveryMaintenanceReceipt,
 )
-from okto_pulse.core.ports.global_outbox import GlobalOutboxEventRecord
+from core.ports.global_outbox import GlobalOutboxEventRecord
 
 
 NOW = datetime(2026, 7, 21, 12, 0, tzinfo=timezone.utc)
@@ -52,7 +52,7 @@ async def test_tick_runs_watchdog_then_redrive_after_failed_graph_scope(
     monkeypatch: pytest.MonkeyPatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    from okto_pulse.core.events.handlers import kg_decay_tick
+    from core.events.handlers import kg_decay_tick
 
     order: list[str] = []
     ledger = _TickLedger(order)
@@ -106,9 +106,9 @@ async def test_tick_runs_watchdog_then_redrive_after_failed_graph_scope(
 async def test_redrive_has_more_publishes_one_deterministic_bounded_continuation(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core import events
-    from okto_pulse.core.events.handlers import kg_decay_tick
-    from okto_pulse.core.events.types import KGDeliveryRedriveTick
+    from core import events
+    from core.events.handlers import kg_decay_tick
+    from core.events.types import KGDeliveryRedriveTick
 
     class Ledger:
         async def redrive_delivery_debt(
@@ -165,8 +165,8 @@ async def test_redrive_has_more_publishes_one_deterministic_bounded_continuation
 async def test_dedicated_redrive_handler_never_repeats_graph_decay(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.events.handlers import kg_decay_tick
-    from okto_pulse.core.events.types import KGDeliveryRedriveTick
+    from core.events.handlers import kg_decay_tick
+    from core.events.types import KGDeliveryRedriveTick
 
     calls: list[tuple[object, int]] = []
 
@@ -205,8 +205,8 @@ async def test_dedicated_redrive_handler_never_repeats_graph_decay(
 async def test_dedicated_redrive_handler_fails_closed_without_ledger_port(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.events.handlers import kg_decay_tick
-    from okto_pulse.core.events.types import KGDeliveryRedriveTick
+    from core.events.handlers import kg_decay_tick
+    from core.events.types import KGDeliveryRedriveTick
 
     def missing_port():
         raise RuntimeError("delivery_ledger_port_not_configured")
@@ -234,7 +234,7 @@ async def test_dedicated_redrive_handler_fails_closed_without_ledger_port(
 async def test_tick_skips_delivery_maintenance_only_when_port_is_not_registered(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.events.handlers import kg_decay_tick
+    from core.events.handlers import kg_decay_tick
 
     async def graph_ok(_fn, _board_id, *_args, **_kwargs):
         return (0, 0)
@@ -263,8 +263,8 @@ async def test_tick_skips_delivery_maintenance_only_when_port_is_not_registered(
 async def test_delivery_maintenance_failure_escapes_handler_for_uow_rollback(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.events.handlers import kg_decay_tick
-    from okto_pulse.core.events.types import KGDailyTick
+    from core.events.handlers import kg_decay_tick
+    from core.events.types import KGDailyTick
 
     persist_calls = 0
 
@@ -399,9 +399,9 @@ class _RecoveryStore:
 async def test_global_recovery_defers_governed_attempt_and_requeues_eligible_legacy(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.kg_operations import CoreKnowledgeGraphOperations
-    from okto_pulse.core.kg import canonical_demotion_global_sync as sync_module
-    from okto_pulse.core.ports import global_outbox as outbox_module
+    from core.application.kg_operations import CoreKnowledgeGraphOperations
+    from core.kg import canonical_demotion_global_sync as sync_module
+    from core.ports import global_outbox as outbox_module
 
     governed = _governed_row("governed-recovery")
     legacy = _outbox_row("legacy-recovery")

@@ -19,9 +19,9 @@ from datetime import datetime, timezone
 
 import pytest
 from pydantic import ValidationError
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+from core.domain.quality_canonicalization import canonical_sha256
 from native_subject_testing import record_native_subject_authority
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy import select
 
 from sqlalchemy_test_models import (
@@ -35,17 +35,17 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import CardCreate, CardMove, CardUpdate
-from okto_pulse.core.services import main as main_service
-from okto_pulse.core.services.main import (
+from core.models.schemas import CardCreate, CardMove, CardUpdate
+from core.services import main as main_service
+from core.services.main import (
     CardOperationError,
     CardResourceReadOnlyError,
     CardService,
 )
-from okto_pulse.core.services.knowledge_propagation import (
+from core.services.knowledge_propagation import (
     KnowledgePropagationServiceError,
 )
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.services.resource_gate import ResourceGateService
 
 
 BOARD_ID = "card-lifecycle-board-001"
@@ -55,11 +55,11 @@ USER_ID = AGENT_ID
 
 async def _record_card_fixture_state(db, card, status):
     """Seal explicit fixture state; the test persistence double has no authority writer."""
-    from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+    from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
         CommunitySqlAlchemySemanticGuidelineAssessment,
     )
-    from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-    from okto_pulse.core.ports.application_persistence import get_application_persistence_port
+    from core.domain.guideline_policy import PolicyEntityType
+    from core.ports.application_persistence import get_application_persistence_port
     await get_application_persistence_port().flush(db)
     await CommunitySqlAlchemySemanticGuidelineAssessment(db).record_semantic_subject_mutation(
         board_id=BOARD_ID, entity_type=PolicyEntityType.CARD, subject_id=card.id,

@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeEvidenceSpecRelationType,
     CodeEvidenceType,
     CodeTraceabilityLifecycleStatus,
@@ -14,14 +14,14 @@ from okto_pulse.core.domain.code_traceability import (
     ImplementationTargetExecutionDisposition,
     ImplementationTargetResolutionState,
 )
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     AnalyticsExclusion,
     AnalyticsExclusionSummary,
     AnalyticsFoundationQuery,
     AnalyticsPopulationScope,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.ports.coverage_traceability import (
+from core.ports.coverage_traceability import (
     CodeEvidenceExecutionFact,
     CodeEvidenceMatrixState,
     CodeEvidenceResolutionFact,
@@ -42,7 +42,7 @@ from okto_pulse.core.ports.coverage_traceability import (
     CoverageSkipState,
     CoverageTypeProjection,
 )
-from okto_pulse.core.services.coverage_traceability import (
+from core.services.coverage_traceability import (
     CoverageTraceabilityService,
 )
 

@@ -9,11 +9,11 @@ functional cluster families (REST/MCP/service/worker), is reproducible
 
 from __future__ import annotations
 
-from okto_pulse.core.repositories.relational_boundary_gate import (
+from core.repositories.relational_boundary_gate import (
     default_core_path,
     run_relational_boundary_gate,
 )
-from okto_pulse.core.repositories.relational_consumer_inventory import (
+from core.repositories.relational_consumer_inventory import (
     RELATIONAL_CONSUMER_INVENTORY_SCHEMA_VERSION,
     STATUS_BASELINE,
     build_relational_consumer_inventory,
@@ -40,17 +40,17 @@ def _synthetic_inv(tmp_path):
     fixtures = {
         "api/rest.py": (
             "from fastapi import Depends\n"
-            "from okto_pulse.core.infra.database import get_db\n"
+            "from core.infra.database import get_db\n"
             "def route(db=Depends(get_db)):\n"
             "    return db\n"
         ),
         "mcp/tool.py": (
-            "from okto_pulse.core.infra.database import get_db_for_mcp\n"
+            "from core.infra.database import get_db_for_mcp\n"
             "x = get_db_for_mcp\n"
         ),
         "services/flow.py": (
             "from sqlalchemy import select\n"
-            "from okto_pulse.core.models.db import Board\n"
+            "from core.models.db import Board\n"
             "x = (select, Board)\n"
         ),
         "kg/workers/job.py": (

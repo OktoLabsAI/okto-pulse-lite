@@ -26,15 +26,15 @@ from sqlalchemy_test_models import (
     DefaultBoardConfigurationAudit,
     Guideline,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     BoardCreate,
     BoardResponse,
     BoardSettings,
     CodeTraceabilitySettings,
     GuidelineCreate,
 )
-from okto_pulse.core.services.board_governance import BoardGovernanceService
-from okto_pulse.core.services.default_board_configuration import (
+from core.services.board_governance import BoardGovernanceService
+from core.services.default_board_configuration import (
     BOARD_EVENT_APPLIED,
     BOARD_EVENT_FALLBACK,
     EVENT_ACTIVATED,
@@ -43,7 +43,7 @@ from okto_pulse.core.services.default_board_configuration import (
     DefaultBoardConfigurationError,
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.main import BoardService, GuidelineService
+from core.services.main import BoardService, GuidelineService
 
 pytestmark = pytest.mark.asyncio
 
@@ -88,7 +88,7 @@ async def _audit_events(db, template_id: str) -> list[str]:
 
 
 async def test_create_board_without_template_uses_defaults_no_snapshot():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await BoardService(db).create_board(
@@ -112,7 +112,7 @@ async def test_create_board_without_template_uses_defaults_no_snapshot():
 
 
 async def test_create_board_applies_active_template_and_persists_snapshot():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -142,7 +142,7 @@ async def test_create_board_applies_active_template_and_persists_snapshot():
 
 
 async def test_spec_checklist_default_is_versioned_snapshotted_and_inherited():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -175,7 +175,7 @@ async def test_spec_checklist_default_is_versioned_snapshotted_and_inherited():
 
 
 async def test_spec_checklist_default_rejects_unknown_modes():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         with pytest.raises(DefaultBoardConfigurationError) as exc:
@@ -193,7 +193,7 @@ async def test_spec_checklist_default_rejects_unknown_modes():
 
 
 async def test_partial_override_wins_and_records_override_summary():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -226,7 +226,7 @@ async def test_partial_override_wins_and_records_override_summary():
 
 
 async def test_template_change_after_creation_does_not_mutate_existing_board():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -258,7 +258,7 @@ async def test_template_change_after_creation_does_not_mutate_existing_board():
 
 
 async def test_single_active_per_scope_enforced():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -293,7 +293,7 @@ async def test_single_active_per_scope_enforced():
 
 
 async def test_global_audit_events_reconstituible_by_query():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -315,7 +315,7 @@ async def test_global_audit_events_reconstituible_by_query():
 
 
 async def test_activate_second_template_audits_supersede_of_first():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -336,7 +336,7 @@ async def test_activate_second_template_audits_supersede_of_first():
 
 
 async def test_snapshot_outside_board_settings_and_not_masked_by_boardsettings():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -365,7 +365,7 @@ async def test_snapshot_outside_board_settings_and_not_masked_by_boardsettings()
 
 
 async def test_create_version_rejects_invalid_settings_payload():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -377,7 +377,7 @@ async def test_create_version_rejects_invalid_settings_payload():
 
 
 async def test_resolve_active_none_when_no_active_template():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -395,7 +395,7 @@ async def test_ts_dcd56041_template_changes_preserve_boards_created_without_temp
     """ts_dcd56041 (TR4/TR5): activating a new template version does NOT mutate any
     existing board; a snapshot board reports its ORIGINAL applied version and a
     board created without a template reports no_template_snapshot without mutation."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -453,7 +453,7 @@ async def test_ts_3312f7bd_bootstrap_fallback_no_template_no_error():
     """ts_3312f7bd (TR11/AC11): with NO template ever created (bootstrap), creating
     a board without explicit settings succeeds with forward-safe defaults, no
     snapshot, and a non-error fallback audit signal."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         # Bootstrap: no DefaultBoardConfiguration has ever been created.
@@ -474,7 +474,7 @@ async def test_ts_3312f7bd_bootstrap_fallback_no_template_no_error():
 async def test_tr11_board_response_contract_exposes_default_config_snapshot():
     """TR11: the create_board response contract carries default_config_snapshot —
     null for the fallback path and the snapshot dict for an applied template."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     assert "default_config_snapshot" in BoardResponse.model_fields
 
@@ -533,7 +533,7 @@ def _default_ref(guideline: Guideline, *, priority: int = 0) -> dict:
 
 
 async def _authoritative_bindings(db, board_id: str):
-    from okto_pulse.core.ports.relational_application import (
+    from core.ports.relational_application import (
         require_relational_application_adapter,
     )
 
@@ -547,7 +547,7 @@ async def _authoritative_bindings(db, board_id: str):
 async def test_ts_cdb70cc0_inline_guideline_default_blocks_activation():
     """ts_cdb70cc0 (part 1): a template whose guideline defaults include an inline
     guideline (no guideline_id) fails activation fail-closed and is NOT activated."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -567,7 +567,7 @@ async def test_ts_cdb70cc0_inline_guideline_default_blocks_activation():
 
 
 async def test_default_guideline_non_global_blocks_activation():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -594,7 +594,7 @@ async def test_default_guideline_non_global_blocks_activation():
 
 
 async def test_default_guideline_not_found_blocks_activation():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -619,7 +619,7 @@ async def test_default_guideline_not_found_blocks_activation():
 
 async def test_ts_cdb70cc0_valid_template_materializes_global_board_guidelines():
     """An active template materializes exact authoritative global bindings."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -645,7 +645,7 @@ async def test_ts_cdb70cc0_valid_template_materializes_global_board_guidelines()
 
 
 async def test_materialize_default_guidelines_is_idempotent_and_unique():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -666,7 +666,7 @@ async def test_materialize_default_guidelines_is_idempotent_and_unique():
 
 
 async def test_no_active_template_materializes_no_guidelines():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -686,7 +686,7 @@ async def test_ts_d3363274_adapter_failure_rolls_back_board_creation():
     """ts_d3363274 (TR2/TR7): an adapter failure during materialization aborts with
     default_materialization_failed and leaves NO partially-created board/link/
     snapshot — proven from a fresh session the caller would use."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     board_name = f"rb-{uuid.uuid4().hex[:8]}"
@@ -726,9 +726,9 @@ async def test_ts_d45c1602_umbrella_applies_both_defaults_without_parallel_store
     """ts_d45c1602 (TR10/br_53d6de87): guideline AND design-system defaults are both
     applied through the umbrella service in the same create_board flow, with the
     design system recorded inside default_config_snapshot (no parallel store)."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
-    from okto_pulse.core.services.design_system import DesignSystemService
+    from core.services.design_system import DesignSystemService
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)
@@ -764,7 +764,7 @@ async def test_ts_d45c1602_umbrella_applies_both_defaults_without_parallel_store
 
 
 async def test_design_system_default_invalid_gate_mode_blocks_activation():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DefaultBoardConfigurationService(db)

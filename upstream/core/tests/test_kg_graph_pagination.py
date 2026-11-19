@@ -25,9 +25,9 @@ from fastapi.testclient import TestClient
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from okto_pulse.community.api import kg_routes
-from okto_pulse.community.api.kg_routes import router as kg_router
-from okto_pulse.core.application.use_cases import ActorContext
+from pulse_lite.api import kg_routes
+from pulse_lite.api.kg_routes import router as kg_router
+from core.application.use_cases import ActorContext
 
 
 SEED_BOARD = "board-s8-pagination"
@@ -519,8 +519,8 @@ class TestCrossPageEdges:
     conectados como se fossem órfãos."""
 
     def test_fetch_edges_includes_edges_with_one_endpoint_in_page(self, monkeypatch):
-        from okto_pulse.community.api import kg_routes
-        from okto_pulse.core.kg.interfaces.registry import get_kg_registry
+        from pulse_lite.api import kg_routes
+        from core.kg.interfaces.registry import get_kg_registry
 
         class _CypherExecutor:
             def execute_read_only(self, _board_id, query, _params=None, **_kwargs):

@@ -2,27 +2,27 @@
 
 from __future__ import annotations
 
-from okto_pulse.core.kg.interfaces.registry import KGProviderRegistry
+from core.kg.interfaces.registry import KGProviderRegistry
 
 
 def build_testing_kg_registry() -> KGProviderRegistry:
     """Build in-memory contract fakes without exposing them from production wiring."""
 
-    from okto_pulse.core.kg.providers.testing.embedding import (
+    from core.kg.providers.testing.embedding import (
         build_testing_embedding_provider,
     )
-    from okto_pulse.core.kg.providers.testing.memory import (
+    from core.kg.providers.testing.memory import (
         InMemoryCacheBackend,
         InMemorySessionStore,
         InMemoryTokenBucket,
     )
-    from okto_pulse.core.kg.providers.testing.memory_board_source_reader import (
+    from core.kg.providers.testing.memory_board_source_reader import (
         InMemoryBoardSourceReader,
     )
-    from okto_pulse.core.kg.providers.testing.memory_global_discovery_runtime import (
+    from core.kg.providers.testing.memory_global_discovery_runtime import (
         InMemoryGlobalDiscoveryRuntime,
     )
-    from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+    from core.kg.providers.testing.memory_graph_store import (
         InMemoryCypherExecutor,
         InMemoryGraphLifecycle,
         InMemoryGraphRuntimeStore,
@@ -35,7 +35,7 @@ def build_testing_kg_registry() -> KGProviderRegistry:
         InMemoryRebuildAuditArtifactStore,
         InMemoryRebuildAuditArtifactStoreResolver,
     )
-    from okto_pulse.core.kg.providers.testing.settings_config import SettingsKGConfig
+    from core.kg.providers.testing.settings_config import SettingsKGConfig
 
     config = SettingsKGConfig()
     graph_store = InMemoryGraphStore()

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg import cypher_templates
-from okto_pulse.core.kg.interfaces.graph_store import QueryFilters
-from okto_pulse.core.kg.kg_service import KGService
-from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+from core.kg import cypher_templates
+from core.kg.interfaces.graph_store import QueryFilters
+from core.kg.kg_service import KGService
+from core.kg.providers.testing.memory_graph_store import (
     InMemoryGraphStore,
 )
 
@@ -60,7 +60,7 @@ def test_decision_history_service_projects_source_artifact_ref(monkeypatch) -> N
                 ]
             ]
 
-    import okto_pulse.core.kg.kg_service as kg_service_module
+    import core.kg.kg_service as kg_service_module
 
     monkeypatch.setattr(kg_service_module, "_get_graph_store", lambda: FakeStore())
 
@@ -90,7 +90,7 @@ def test_decision_history_service_rejects_seven_column_store(
                 ]
             ]
 
-    import okto_pulse.core.kg.kg_service as kg_service_module
+    import core.kg.kg_service as kg_service_module
 
     monkeypatch.setattr(kg_service_module, "_get_graph_store", lambda: LegacyStore())
 
@@ -98,7 +98,7 @@ def test_decision_history_service_rejects_seven_column_store(
         KGService().get_decision_history("board", "legacy", use_semantic=False)
 
 def test_decision_history_rejects_a_mixed_result_before_returning_partial_history(monkeypatch):
-    import okto_pulse.core.kg.kg_service as kg_service_module
+    import core.kg.kg_service as kg_service_module
 
     current = ["decision", "Title", "Content", None, 0.9, 0.8, None, "spec:s:decision:d"]
     class MixedStore:

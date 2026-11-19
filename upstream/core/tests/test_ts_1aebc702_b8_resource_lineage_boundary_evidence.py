@@ -20,20 +20,20 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.domain.knowledge_selection import (
+from core.domain.knowledge_selection import (
     KnowledgeAssignment,
     KnowledgePropagationContractError,
 )
-from okto_pulse.core.domain.resource_revision import (
+from core.domain.resource_revision import (
     ResourceRevisionStamp as CanonicalResourceRevisionStamp,
 )
-from okto_pulse.core.repositories.core_orm_import_gate import (
+from core.repositories.core_orm_import_gate import (
     run_core_orm_import_gate,
 )
-from okto_pulse.core.services import (
+from core.services import (
     ResourceRevisionStamp as PublicResourceRevisionStamp,
 )
-from okto_pulse.core.services.resource_lineage import (
+from core.services.resource_lineage import (
     ResourceRevisionStamp as LineageResourceRevisionStamp,
 )
 

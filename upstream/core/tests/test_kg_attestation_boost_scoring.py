@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.scoring import (
+from core.kg.scoring import (
     ATTESTATION_BOOST_CAP,
     _apply_decay_reorder,
     _compute_relevance,
@@ -168,7 +168,7 @@ def test_s5_null_attestation_reads_as_one_in_recompute(kg_board):
 
 def test_s5_find_by_topic_orders_by_attestation_on_read(kg_board):
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.kg.interfaces.graph_store import QueryFilters
+    from core.kg.interfaces.graph_store import QueryFilters
 
     conn_ctx = open_board_connection(kg_board)
     with conn_ctx as (_kdb, kconn):

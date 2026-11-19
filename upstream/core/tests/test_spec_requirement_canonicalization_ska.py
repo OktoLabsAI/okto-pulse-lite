@@ -6,7 +6,7 @@ import copy
 
 import pytest
 
-from okto_pulse.core.services.spec_entity_canonicalization import (
+from core.services.spec_entity_canonicalization import (
     DuplicateSpecChildIdError,
     canonicalize_spec_requirement_fields,
 )

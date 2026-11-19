@@ -19,14 +19,14 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import agents as agents_api
-from okto_pulse.community.api.agents import router as agents_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
+from pulse_lite.api import agents as agents_api
+from pulse_lite.api.agents import router as agents_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_principal
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
+from core.ports.authentication import Principal
+from core.ports.permission_policy import registered_permission_flags
 
 USER = "r01a-fu1-user"
 OTHER = "r01a-fu1-other"
@@ -63,8 +63,8 @@ def _client(user: str = USER) -> TestClient:
 
 
 async def _seed_agent(owner: str = USER) -> str:
-    from okto_pulse.core.models import AgentCreate
-    from okto_pulse.core.services import AgentService
+    from core.models import AgentCreate
+    from core.services import AgentService
 
     async with get_session_factory()() as db:
         agent, _key = await AgentService(db).create_agent(
@@ -85,14 +85,14 @@ async def _seed_board(owner: str = USER) -> str:
 
 
 async def _agent_exists(agent_id: str) -> bool:
-    from okto_pulse.core.services import AgentService
+    from core.services import AgentService
 
     async with get_session_factory()() as db:
         return await AgentService(db).get_agent(agent_id) is not None
 
 
 async def _has_access(agent_id: str, board_id: str) -> bool:
-    from okto_pulse.core.services import AgentService
+    from core.services import AgentService
 
     async with get_session_factory()() as db:
         return await AgentService(db).agent_has_board_access(agent_id, board_id)
@@ -194,7 +194,7 @@ async def test_regenerate_key_returns_new_key_and_404_for_non_owner() -> None:
 @pytest.mark.asyncio
 async def test_delete_agent_204_persists_and_does_not_invalidate() -> None:
     agent_id = await _seed_agent()
-    with patch("okto_pulse.core.mcp.server.invalidate_agent_cache") as mock_inval:
+    with patch("core.mcp.server.invalidate_agent_cache") as mock_inval:
         resp = _client().delete(f"/api/v1/agents/{agent_id}")
     assert resp.status_code == 204, resp.text
     assert not await _agent_exists(agent_id)
@@ -216,7 +216,7 @@ async def test_delete_agent_404_for_non_owner() -> None:
 async def test_grant_board_access_201_persists_and_no_invalidate() -> None:
     agent_id = await _seed_agent()
     board_id = await _seed_board()
-    with patch("okto_pulse.core.mcp.server.invalidate_agent_cache") as mock_inval:
+    with patch("core.mcp.server.invalidate_agent_cache") as mock_inval:
         resp = _client().post(f"/api/v1/agents/{agent_id}/boards/{board_id}")
     assert resp.status_code == 201, resp.text
     assert await _has_access(agent_id, board_id)
@@ -258,7 +258,7 @@ async def test_revoke_board_access_204_and_no_invalidate() -> None:
     board_id = await _seed_board()
     client = _client()
     client.post(f"/api/v1/agents/{agent_id}/boards/{board_id}")
-    with patch("okto_pulse.core.mcp.server.invalidate_agent_cache") as mock_inval:
+    with patch("core.mcp.server.invalidate_agent_cache") as mock_inval:
         resp = client.delete(f"/api/v1/agents/{agent_id}/boards/{board_id}")
     assert resp.status_code == 204, resp.text
     assert not await _has_access(agent_id, board_id)
@@ -312,7 +312,7 @@ def test_all_agents_endpoints_take_uow_not_raw_session() -> None:
 
 
 def test_agents_module_is_fully_strangled_in_inventory() -> None:
-    from okto_pulse.core.repositories.relational_consumer_inventory import (
+    from core.repositories.relational_consumer_inventory import (
         build_relational_consumer_inventory,
     )
 

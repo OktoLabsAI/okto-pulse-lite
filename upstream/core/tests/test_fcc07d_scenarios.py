@@ -9,11 +9,11 @@ commented with its ``ts_id``:
   ``test_only_allowed``, and a locally-named ``Fake*`` class is not blocked by
   name (AC2, AC5).
 * ``ts_1cb40a02`` — the core validates only the INJECTED Community wiring report,
-  never importing ``okto_pulse.community``; no test-only provider is registered as
+  never importing ``pulse_lite``; no test-only provider is registered as
   a productive fallback (AC4).
 
 The guard operates over a GENUINE test-only namespace: ``InMemoryEventBus`` lives
-under ``okto_pulse.core.kg.providers.testing`` (the single-source-of-truth
+under ``core.kg.providers.testing`` (the single-source-of-truth
 ``TESTING_PROVIDER_PREFIX``), so the teeth are real, not hand-built strings.
 """
 
@@ -22,19 +22,19 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.conformance_matrix import (
+from core.application.boundary.conformance_matrix import (
     TESTING_PROVIDER_PREFIX,
 )
-from okto_pulse.core.application.boundary.runtime_composition_guard import (
+from core.application.boundary.runtime_composition_guard import (
     RuntimeProviderObservation,
     validate_injected_providers,
     validate_runtime_composition_providers,
 )
-from okto_pulse.core.application.boundary.testing_provider_policy import (
+from core.application.boundary.testing_provider_policy import (
     classify_provider,
 )
-from okto_pulse.core.composition import RuntimeComposition
-from okto_pulse.core.kg.providers.testing.memory_event_bus import InMemoryEventBus
+from core.composition import RuntimeComposition
+from core.kg.providers.testing.memory_event_bus import InMemoryEventBus
 
 _THIS_FILE = Path(__file__).resolve()
 _VIOLATION_SCHEMA = {
@@ -165,13 +165,13 @@ def test_ts_3ca8fa0c_sanctioned_testing_providers_usable_in_test_context():
 #   repo; the core sees only an INJECTED report of the resulting composition.
 # WHEN the FCC07D guard evaluates the productive composition.
 # THEN no test-only-namespace provider is registered as a productive fallback, and
-#   the core validates the injected report WITHOUT importing okto_pulse.community.
+#   the core validates the injected report WITHOUT importing pulse_lite.
 # =========================================================================== #
 def _community_wiring_observations() -> list[RuntimeProviderObservation]:
     """An injected report standing in for the Community productive composition:
     every provider is a production/community-namespace module (NONE under the
     test-only prefix) — what a correct Community wiring must yield."""
-    base = "okto_pulse.community.kg.providers"
+    base = "pulse_lite.kg.providers"
     return [
         RuntimeProviderObservation(
             provider_key=key,
@@ -214,7 +214,7 @@ def test_ts_1cb40a02_community_wiring_has_no_production_fake_fallback():
     assert smuggled_report.overall_status == "blocked"
     assert any(v.provider_key == "graph_store" for v in smuggled_report.violations)
 
-    # AC4 invariant — the core never imports okto_pulse.community: neither this
+    # AC4 invariant — the core never imports pulse_lite: neither this
     # scenario module nor the guard it drives has any such import.
     tree = ast.parse(_THIS_FILE.read_text(encoding="utf-8"))
     imported: list[str] = []
@@ -223,4 +223,4 @@ def test_ts_1cb40a02_community_wiring_has_no_production_fake_fallback():
             imported.extend(a.name for a in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
             imported.append(node.module)
-    assert not any(name.startswith("okto_pulse.community") for name in imported)
+    assert not any(name.startswith("pulse_lite") for name in imported)

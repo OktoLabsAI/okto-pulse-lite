@@ -4,8 +4,8 @@ import inspect
 
 from fastapi.params import Depends
 
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.kg_routes import (
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.kg_routes import (
     require_kg_stream_board_actor,
     stream_kg_events,
 )

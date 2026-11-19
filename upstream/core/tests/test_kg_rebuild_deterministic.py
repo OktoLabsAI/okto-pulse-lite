@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_deterministic import (
+from core.kg.rebuild_deterministic import (
     DeterministicStructuralRebuilder,
     EXCLUDED_HASH_FIELDS,
     HashMismatchReason,
@@ -379,7 +379,7 @@ def test_rebuilder_includes_working_artifacts_and_filters_decision_rows() -> Non
 
 
 def test_rebuilder_step_adapter_returns_rebuild_step_result() -> None:
-    from okto_pulse.core.kg.rebuild_service import (
+    from core.kg.rebuild_service import (
         RebuildStepResult,
     )
 
@@ -433,7 +433,7 @@ def test_adapter_fails_closed_without_sources_payload() -> None:
     ok=True empty graph. The adapter must fail-closed with
     ``ok=False, detail="source_payload_required"``."""
 
-    from okto_pulse.core.kg.rebuild_service import RebuildStepInput
+    from core.kg.rebuild_service import RebuildStepInput
 
     rebuilder = DeterministicStructuralRebuilder()
     adapter = rebuilder.as_rebuild_step_adapter()  # no resolver
@@ -460,7 +460,7 @@ def test_adapter_uses_source_resolver_when_provided() -> None:
     """val_ebffe9ce issue 1: with a ``source_resolver`` wired, the
     adapter materialises the resolved sources deterministically."""
 
-    from okto_pulse.core.kg.rebuild_service import RebuildStepInput
+    from core.kg.rebuild_service import RebuildStepInput
 
     resolved: list = [_row(), _row("s2", "v2", "h2")]
 
@@ -494,7 +494,7 @@ def test_adapter_source_resolver_exception_fails_closed() -> None:
     empty rebuild — it must return ok=False with a typed detail so
     KGRebuildService finalises on the FAILED path."""
 
-    from okto_pulse.core.kg.rebuild_service import RebuildStepInput
+    from core.kg.rebuild_service import RebuildStepInput
 
     def _boom(_req):
         raise RuntimeError("manifest_io_error")
@@ -523,7 +523,7 @@ def test_adapter_empty_source_list_from_resolver_is_deterministic() -> None:
     is ok=True with an empty deterministic hash so the report records
     the run; only the missing-payload path is fail-closed."""
 
-    from okto_pulse.core.kg.rebuild_service import RebuildStepInput
+    from core.kg.rebuild_service import RebuildStepInput
 
     rebuilder = DeterministicStructuralRebuilder()
     adapter = rebuilder.as_rebuild_step_adapter(
@@ -557,7 +557,7 @@ def test_compare_hashes_coerces_arbitrary_reason_hint_to_unknown() -> None:
     input; the counter label must stay closed (OR or_a938f80b). Any
     value outside ``HashMismatchReason`` becomes ``unknown``."""
 
-    from okto_pulse.core.kg.rebuild_deterministic import (
+    from core.kg.rebuild_deterministic import (
         get_structural_hash_mismatch_samples,
     )
 

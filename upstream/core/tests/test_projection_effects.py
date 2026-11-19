@@ -5,10 +5,10 @@ from dataclasses import asdict
 
 import pytest
 
-from okto_pulse.core.application.projection_effects import capture_projection_property_effects
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphNodePropertyBeforeImage
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
-from okto_pulse.core.ports.projection_effects import (
+from core.application.projection_effects import capture_projection_property_effects
+from core.kg.interfaces.graph_transaction import GraphNodePropertyBeforeImage
+from core.kg.transaction import TransactionOrchestrator
+from core.ports.projection_effects import (
     ProjectionPropertyEffect, ProjectionPropertyEffects, validated_projection_effect_extension,
 )
 

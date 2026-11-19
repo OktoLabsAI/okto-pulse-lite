@@ -5,8 +5,8 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
-from okto_pulse.community.api import kg_exploration as api
-from okto_pulse.core.kg.interfaces.graph_errors import GraphUnavailable
+from pulse_lite.api import kg_exploration as api
+from core.kg.interfaces.graph_errors import GraphUnavailable
 from graph_observation_fixtures import prepare_fixture_index, enable_fixture_history, routed_fixture_database
 from test_grafx_ranked_search import ranked  # noqa: F401
 from test_grafx_graph_store import BOARD_ID, real_store  # noqa: F401
@@ -25,7 +25,7 @@ def client(monkeypatch):
     )
 
     monkeypatch.setattr(api, "get_kg_registry", lambda: registry)
-    from okto_pulse.core.ports.kg_query_policy import KGQueryPolicy
+    from core.ports.kg_query_policy import KGQueryPolicy
     monkeypatch.setattr(api.ReadKGQueryPolicyUseCase, "execute", AsyncMock(return_value=KGQueryPolicy()))
     monkeypatch.setattr(api.kg, "_require_kg_operation", AsyncMock())
     monkeypatch.setattr(
@@ -200,12 +200,12 @@ def test_history_requires_audit_permission_before_native_access(client, monkeypa
 def test_real_routed_reads_preserve_preexisting_history_and_index(
     client, tmp_path, monkeypatch
 ):
-    from okto_pulse.community.adapters.routed_graph_composition import (
+    from pulse_lite.adapters.routed_graph_composition import (
         build_community_routed_graph_composition,
     )
-    from okto_pulse.community.config import CommunitySettings
-    from okto_pulse.core.kg.guarded_write import guarded_board_write
-    from okto_pulse.core.kg.safe_write_lifecycle import (
+    from pulse_lite.config import CommunitySettings
+    from core.kg.guarded_write import guarded_board_write
+    from core.kg.safe_write_lifecycle import (
         KGSafeWriteLifecycle,
         LockOwnerProbe,
     )

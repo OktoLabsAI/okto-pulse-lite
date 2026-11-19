@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import fields
 from importlib.util import find_spec
 
-import okto_pulse.core.domain.guideline_semantic_transition as public_gate
-from okto_pulse.core.domain.guideline_semantic_transition import (
+import core.domain.guideline_semantic_transition as public_gate
+from core.domain.guideline_semantic_transition import (
     PolicyTransitionDecision,
     PolicyTransitionDiagnosticCode,
     PolicyTransitionReasonCode,
@@ -19,7 +19,7 @@ def test_native_gate_has_no_compatibility_import_path() -> None:
         public_gate.POLICY_TRANSITION_CONTRACT_VERSION
         == "semantic-policy-transition/v2"
     )
-    assert find_spec("okto_pulse.core.domain.guideline_policy_transition") is None
+    assert find_spec("core.domain.guideline_policy_transition") is None
 
 
 def test_transition_contract_has_no_executable_rule_fields_or_states() -> None:

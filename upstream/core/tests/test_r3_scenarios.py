@@ -45,13 +45,13 @@ from sqlalchemy_test_models import (
     SpecStatus,
 )
 from knowledge_governance_test_data import valid_governance_metadata
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.services.resource_gate import ResourceGateService
 
 
 @pytest.fixture(autouse=True)
 def native_checklists(monkeypatch):
-    from okto_pulse.core.ports.relational_application import require_relational_application_adapter
-    from okto_pulse.community.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
+    from core.ports.relational_application import require_relational_application_adapter
+    from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
 
     monkeypatch.setattr(
         require_relational_application_adapter(), "checklists", CommunitySqlAlchemyChecklist,
@@ -354,7 +354,7 @@ async def test_ts_7cc0dcf9_no_auto_na_and_no_provenance_loss(db_factory):
 async def test_ts_e59fe6ad_derive_spec_from_refinement_still_propagates(db_factory):
     """ts_e59fe6ad: the existing derive_spec_from_refinement path is unchanged —
     it still propagates the refinement's resources into the derived spec."""
-    from okto_pulse.core.services.main import RefinementService
+    from core.services.main import RefinementService
 
     board_id = await new_board(db_factory)
     ref = await seed_refinement(
@@ -500,8 +500,8 @@ async def test_governance_metadata_survives_ideation_refinement_spec_card_chain(
         ).scalars().all()
         assert derived == []
         spec = await db.get(Spec, spec_id)
-        from okto_pulse.community.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
-        from okto_pulse.core.domain.checklist import ChecklistTargetType, ChecklistPhase
+        from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
+        from core.domain.checklist import ChecklistTargetType, ChecklistPhase
         await CommunitySqlAlchemyChecklist(db).freeze_validation_binding(
             board_id=board_id, spec_id=spec_id, spec_edition=spec.edition,
             target_type=ChecklistTargetType.SPEC, phase=ChecklistPhase.SPEC_VALIDATION,
@@ -729,7 +729,7 @@ async def test_ts_2e4169c2_native_mockups_fall_back_or_actionable_error(db_facto
     assert empty.get("reason") == "no_resource_required" and "error" not in empty
 
     # (c) the structured actionable error shape (provided-but-unresolvable).
-    from okto_pulse.core.mcp.server import _effective_empty_copy_response
+    from core.mcp.server import _effective_empty_copy_response
     import json
 
     err = json.loads(

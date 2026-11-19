@@ -20,13 +20,13 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_r2i3_"))
 
-from okto_pulse.core.kg.canonical_debt_replay import (
+from core.kg.canonical_debt_replay import (
     replay_canonical_debt_by_maturity,
 )
-from okto_pulse.core.kg.interfaces import get_kg_registry
+from core.kg.interfaces import get_kg_registry
 from kg_schema_testing import bootstrap_board_graph
 from sqlalchemy_test_models import Board, Spec
-from okto_pulse.core.services.canonical_debt_service import (
+from core.services.canonical_debt_service import (
     list_canonical_debt,
     upsert_canonical_debt,
 )
@@ -80,7 +80,7 @@ def _spec_source(board_id, spec_id) -> dict:
 async def _open_debt_count(db_factory, board_id) -> int:
     async with db_factory() as db:
         res = await list_canonical_debt(db, board_id=board_id, limit=200)
-    from okto_pulse.core.services.canonical_debt_service import OPEN_STATES
+    from core.services.canonical_debt_service import OPEN_STATES
     return sum(1 for r in res.items if str(r.get("canonical_state") or "") in OPEN_STATES)
 
 
@@ -158,10 +158,10 @@ async def test_replay_does_not_close_on_hash_mismatch(db_factory):
 
 @pytest.mark.asyncio
 async def test_replay_does_not_touch_cognitive_pending(db_factory, _tmp_rebuild_dir):
-    from okto_pulse.core.kg.connectivity_guard import (
+    from core.kg.connectivity_guard import (
         CANONICAL_LEARNING_WORKING_ONLY_REASON,
     )
-    from okto_pulse.core.kg.rebuild_audit import (
+    from core.kg.rebuild_audit import (
         CognitiveConsolidationItemStore,
         record_cognitive_working_only_hold,
     )
@@ -204,7 +204,7 @@ async def test_replay_does_not_touch_cognitive_pending(db_factory, _tmp_rebuild_
 @pytest.mark.asyncio
 async def test_worker_post_commit_chain_triggers_replay(db_factory):
     """ts_110b573e: a real worker batch commits then replays canonical debt."""
-    from okto_pulse.core.application.processors.consolidation import (
+    from core.application.processors.consolidation import (
         ConsolidationProcessor,
     )
     from sqlalchemy_test_models import ConsolidationQueue

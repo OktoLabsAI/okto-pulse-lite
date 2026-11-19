@@ -1,9 +1,9 @@
 """Removed legacy classification has no REST route or relational storage."""
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base, GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES,
 )
-from okto_pulse.community.api.code_traceability import router
-from okto_pulse.community.api.code_traceability import CodeInvestigationReceiptBody
+from pulse_lite.api.code_traceability import router
+from pulse_lite.api.code_traceability import CodeInvestigationReceiptBody
 from pydantic import ValidationError
 import pytest
 from datetime import datetime, timezone

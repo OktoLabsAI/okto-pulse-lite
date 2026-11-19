@@ -4,11 +4,11 @@ from copy import deepcopy
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     CardDeliveryEvidenceRecordRow as Record,
     ImplementationTargetRow as Target,
 )
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand
 from test_delivery_net_impact import composed as _composed, db as _db, delta, A, B, C
 
 composed = _composed

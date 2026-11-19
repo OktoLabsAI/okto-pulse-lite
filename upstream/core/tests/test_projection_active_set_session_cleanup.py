@@ -12,16 +12,16 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     ProjectionActiveSetIntent,
     ProjectionActiveSetReconciliationError,
     ProjectionNodeRef,
 )
-from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+from core.kg.providers.testing.memory_graph_store import (
     InMemoryGraphStore,
     _InMemoryGraphTransactionScope,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from core.kg.transaction import TransactionOrchestrator
 
 BOARD_ID = "board-projection-cleanup"
 SESSION_ID = "session-under-compensation"

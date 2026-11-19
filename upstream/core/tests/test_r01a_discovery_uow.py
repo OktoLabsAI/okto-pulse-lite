@@ -26,11 +26,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import discovery as discovery_api
-from okto_pulse.community.api.discovery import router as discovery_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api import discovery as discovery_api
+from pulse_lite.api.discovery import router as discovery_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from core.infra.database import get_db, get_session_factory
 
 USER = "r01a-fu7-s4-user"
 OTHER_USER = "r01a-fu7-s4-other"
@@ -267,9 +267,9 @@ async def test_execute_intent_inactive_intent_404(client) -> None:
 
 @pytest.mark.asyncio
 async def test_execute_use_case_raises_for_missing_intent() -> None:
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.base import EntityNotFoundError
-    from okto_pulse.core.application.use_cases.discovery_crud import (
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.base import EntityNotFoundError
+    from core.application.use_cases.discovery_crud import (
         ExecuteDiscoveryIntentCommand,
         ExecuteDiscoveryIntentUseCase,
     )
@@ -287,8 +287,8 @@ async def test_execute_use_case_raises_for_missing_intent() -> None:
 
 @pytest.mark.asyncio
 async def test_list_intents_use_case_returns_active_only() -> None:
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.discovery_crud import (
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.discovery_crud import (
         ListDiscoveryIntentsCommand,
         ListDiscoveryIntentsUseCase,
     )

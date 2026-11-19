@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.ports.knowledge_propagation import (
     KnowledgeMutationAttempt,
     KnowledgeMutationKind,
     KnowledgeMutationLedgerEntry,

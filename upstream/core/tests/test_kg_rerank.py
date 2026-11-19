@@ -13,20 +13,20 @@ from dataclasses import dataclass
 
 import pytest
 
-from okto_pulse.core.kg.hybrid_search import (
+from core.kg.hybrid_search import (
     INTENT_CONTRADICTION_CHECK,
     kg_search_hybrid,
 )
-from okto_pulse.core.kg.hybrid_search.hybrid import (
+from core.kg.hybrid_search.hybrid import (
     VectorSeed,
 )
-from okto_pulse.core.kg.rerank import (
+from core.kg.rerank import (
     NoopReranker,
     TokenOverlapReranker,
     get_reranker,
     reset_reranker_cache,
 )
-from okto_pulse.core.kg.rerank.llm import LLMReranker, build_default_prompt
+from core.kg.rerank.llm import LLMReranker, build_default_prompt
 
 
 @dataclass(frozen=True)
@@ -215,7 +215,7 @@ def test_cross_encoder_without_edition_factory_falls_back_to_token_overlap():
     If no edition registers a cross_encoder factory, the strategy degrades to the
     deterministic token-overlap fallback without importing sentence_transformers.
     """
-    from okto_pulse.core.kg.rerank.factory import reset_cross_encoder_factory
+    from core.kg.rerank.factory import reset_cross_encoder_factory
 
     reset_reranker_cache()
     reset_cross_encoder_factory()

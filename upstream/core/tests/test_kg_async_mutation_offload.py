@@ -10,20 +10,20 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.rebuild_ports import BoardSourceSnapshot
-from okto_pulse.core.kg.guarded_write import (
+from core.application.rebuild_ports import BoardSourceSnapshot
+from core.kg.guarded_write import (
     guarded_board_write as _real_guarded_board_write,
     revalidate_active_board_write_lease,
 )
-from okto_pulse.core.kg.interfaces.graph_lifecycle import (
+from core.kg.interfaces.graph_lifecycle import (
     GraphLifecycleStepResult,
 )
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
-from okto_pulse.core.kg.safe_write_lifecycle import (
+from core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.safe_write_lifecycle import (
     KGSafeWriteLifecycle,
     LockOwnerProbe,
 )
-from okto_pulse.core.kg.single_writer_lock import LockAcquisition
+from core.kg.single_writer_lock import LockAcquisition
 
 
 class _WriterLock:
@@ -116,7 +116,7 @@ async def test_cancellation_decay_keeps_loop_responsive_and_lease_visible(
     monkeypatch: pytest.MonkeyPatch,
     action: str,
 ) -> None:
-    from okto_pulse.core.events.handlers import cancellation_decay as handler
+    from core.events.handlers import cancellation_decay as handler
 
     board_id = "board-decay-offload"
     event_loop_thread = threading.get_ident()
@@ -167,7 +167,7 @@ async def test_cancellation_decay_keeps_loop_responsive_and_lease_visible(
 async def test_card_boost_keeps_loop_responsive_and_lease_visible(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.events.handlers import card_boost_recompute as handler
+    from core.events.handlers import card_boost_recompute as handler
 
     board_id = "board-card-boost-offload"
     event_loop_thread = threading.get_ident()
@@ -244,7 +244,7 @@ async def test_card_boost_keeps_loop_responsive_and_lease_visible(
 async def test_stale_reconcile_offloads_snapshot_and_graph_only(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import canonical_stale_reconciler as reconciler
+    from core.kg import canonical_stale_reconciler as reconciler
 
     board_id = "board-stale-reconcile-offload"
     event_loop_thread = threading.get_ident()

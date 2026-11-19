@@ -6,32 +6,32 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.card_crud import (
+from core.application.use_cases.card_crud import (
     UpdateCardCommand,
     UpdateCardUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_card_crud import (
+from core.application.use_cases.mcp_card_crud import (
     McpUpdateCardCommand,
     McpUpdateCardUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_mockups_copy_lists import (
+from core.application.use_cases.mcp_mockups_copy_lists import (
     McpCopyMockupsToCardCommand,
     McpCopyMockupsToCardUseCase,
 )
-from okto_pulse.core.application.use_cases.mutation_permissions import (
+from core.application.use_cases.mutation_permissions import (
     card_create_permission_requirement,
     card_update_permission_requirements,
 )
-from okto_pulse.core.application.use_cases.submit_spec_validation import (
+from core.application.use_cases.submit_spec_validation import (
     SubmitSpecValidationCommand,
     SubmitSpecValidationUseCase,
 )
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.domain.enums import CardType
+from core.domain.permissions import PermissionSet
+from core.domain.enums import CardType
 from spec_planning_fixtures import manifest_payload
 
 

@@ -14,9 +14,9 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from kg_registry_testing import configure_real_graph_and_data_test_kg_registry
-from okto_pulse.core.kg.embedding import get_embedding_provider
-from okto_pulse.core.kg.providers.testing.embedding import TestingStubEmbeddingProvider
-from okto_pulse.core.kg.primitives import (
+from core.kg.embedding import get_embedding_provider
+from core.kg.providers.testing.embedding import TestingStubEmbeddingProvider
+from core.kg.primitives import (
     KGPrimitiveError,
     abort_consolidation,
     add_edge_candidate,
@@ -27,7 +27,7 @@ from okto_pulse.core.kg.primitives import (
     get_similar_nodes,
     propose_reconciliation,
 )
-from okto_pulse.core.kg.reconciliation import (
+from core.kg.reconciliation import (
     ExistingNodeSummary,
     reconcile_candidate,
     reconcile_session,
@@ -43,7 +43,7 @@ from kg_schema_testing import (
     open_board_connection,
     physical_relationship_table,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AbortConsolidationRequest,
     AddEdgeCandidateRequest,
     AddNodeCandidateRequest,
@@ -57,8 +57,8 @@ from okto_pulse.core.kg.schemas import (
     ProposeReconciliationRequest,
     ReconciliationOperation,
 )
-from okto_pulse.core.kg.session_manager import get_session_manager
-from okto_pulse.core.application.processors import SessionCleanupProcessor
+from core.kg.session_manager import get_session_manager
+from core.application.processors import SessionCleanupProcessor
 from sqlalchemy import text
 from sqlalchemy_test_models import Board
 
@@ -977,7 +977,7 @@ class TestAuditRowSchema:
             learning_title="Audit learning",
         )
 
-        from okto_pulse.core.infra.database import get_engine
+        from core.infra.database import get_engine
 
         async with get_engine().begin() as conn:
             r = await conn.execute(
@@ -1024,7 +1024,7 @@ class TestAuditRowSchema:
             learning_title="Audit learning",
         )
 
-        from okto_pulse.core.infra.database import get_engine
+        from core.infra.database import get_engine
 
         async with get_engine().begin() as conn:
             r = await conn.execute(
@@ -1046,7 +1046,7 @@ class TestAuditRowSchema:
             learning_title="Outbox learning",
         )
 
-        from okto_pulse.core.infra.database import get_engine
+        from core.infra.database import get_engine
 
         async with get_engine().begin() as conn:
             r = await conn.execute(

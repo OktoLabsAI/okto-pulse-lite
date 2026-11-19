@@ -7,37 +7,37 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.events.handlers.cognitive_extraction import (
+from core.events.handlers.cognitive_extraction import (
     CognitiveExtractionHandler,
 )
-from okto_pulse.core.events.types import CardMoved, SpecMoved
-from okto_pulse.core.kg.agent.extractors import (
+from core.events.types import CardMoved, SpecMoved
+from core.kg.agent.extractors import (
     extract_alternatives,
     extract_assumptions,
 )
-from okto_pulse.core.kg.agent.heuristics import LLMVerdict
-from okto_pulse.core.kg.agent.heuristics.contradiction import (
+from core.kg.agent.heuristics import LLMVerdict
+from core.kg.agent.heuristics.contradiction import (
     DecisionNeighbor,
     DecisionNode,
 )
-from okto_pulse.core.kg.agent.heuristics.contradiction import (
+from core.kg.agent.heuristics.contradiction import (
     run_contradiction_heuristic,
 )
-from okto_pulse.core.kg.agent.heuristics.llm_provider_bridges import (
+from core.kg.agent.heuristics.llm_provider_bridges import (
     make_heuristic_llm,
     reset_bridge_cache as reset_heuristic_bridge_cache,
 )
-from okto_pulse.core.kg.grounding import (
+from core.kg.grounding import (
     Claim,
     score_semantic_grounding,
     verify_grounding,
 )
-from okto_pulse.core.kg.grounding.llm_provider_bridges import (
+from core.kg.grounding.llm_provider_bridges import (
     make_extractor_fn,
     make_grounder_fn,
     reset_bridge_cache as reset_grounding_bridge_cache,
 )
-from okto_pulse.core.kg.interfaces.llm import (
+from core.kg.interfaces.llm import (
     LLM_PROVIDER_ABSENT,
     LLM_PROVIDER_ERROR,
     LLM_TIMEOUT,
@@ -417,16 +417,16 @@ def _ledger_boundary_spies(monkeypatch):
         raise AssertionError("worker persistence invoked inside the event drain!")
 
     monkeypatch.setattr(
-        "okto_pulse.core.kg.cognitive_closeout_production."
+        "core.kg.cognitive_closeout_production."
         "open_cognitive_closeout_pending",
         _rec_open,
     )
     monkeypatch.setattr(
-        "okto_pulse.core.kg.primitives._apply_graph_node_create",
+        "core.kg.primitives._apply_graph_node_create",
         _guard_node_write,
     )
     monkeypatch.setattr(
-        "okto_pulse.core.kg.cognitive_closeout_production.run_cognitive_closeout",
+        "core.kg.cognitive_closeout_production.run_cognitive_closeout",
         _guard_worker,
         raising=False,
     )
@@ -475,7 +475,7 @@ async def test_ts_6c2adf69_non_done_transition_opens_nothing(
 async def test_spec_transition_forwards_hash_without_inventing_bug_capture(
     monkeypatch,
 ):
-    from okto_pulse.core.ports.domain_event_delivery import (
+    from core.ports.domain_event_delivery import (
         CognitiveCardFacts,
         CognitiveSpecFacts,
         register_domain_event_fact_reader,
@@ -510,7 +510,7 @@ async def test_spec_transition_forwards_hash_without_inventing_bug_capture(
 
     register_domain_event_fact_reader(_FactReader())
     monkeypatch.setattr(
-        "okto_pulse.core.kg.cognitive_closeout_production."
+        "core.kg.cognitive_closeout_production."
         "open_cognitive_closeout_pending",
         _record_open,
     )
@@ -565,7 +565,7 @@ async def test_tr_r13d_secret_safe_closeout_truncates_and_hides_creds(
         ),
     )
     with caplog.at_level(
-        logging.DEBUG, logger="okto_pulse.core.events.cognitive_extraction"
+        logging.DEBUG, logger="core.events.cognitive_extraction"
     ):
         await handler.handle(_bug_moved(card_id="card-x"), sess)
     blob = " ".join(r.getMessage() for r in caplog.records)

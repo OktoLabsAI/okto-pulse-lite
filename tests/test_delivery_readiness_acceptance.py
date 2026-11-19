@@ -9,14 +9,14 @@ import test_delivery_evidence_integration as delivery
 import test_multicard_delivery_integration as multi
 from test_delivery_readiness_batch import Clock, read, reader, statements
 from test_native_delivery_currentness import advance_source
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Card, Spec, CardDeliveryEvidenceRecordRow as Record, CodeInvestigationReceiptRow as Receipt,
     VerificationAcceptanceRow as Acceptance, VerificationScenarioStateRow as ScenarioState,
 )
-from okto_pulse.core.domain.delivery_assessment import (
+from core.domain.delivery_assessment import (
     assess_obligation_delivery, assess_test_delivery, aggregate_delivery_metrics,
 )
-from okto_pulse.core.services.delivery_readiness_diagnostics import compose_delivery_diagnostics
+from core.services.delivery_readiness_diagnostics import compose_delivery_diagnostics
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]
@@ -82,14 +82,14 @@ async def test_V22_V24_current_delivery_is_not_invalidated_by_unrelated_head_or_
 
 async def test_V18_one_authenticated_result_verifies_two_compatible_implementations(ledger, tmp_path):
     from verification_report_fixtures import report, bind_report_sources
-    from okto_pulse.community.adapters.test_evidence import (
+    from pulse_lite.adapters.test_evidence import (
         CommunityEvidenceLedger, CommunityTestVerificationReportIssuer,
         CommunityTestEvidenceWriteVerifier,
     )
-    from okto_pulse.core.ports.test_evidence import (
+    from core.ports.test_evidence import (
         TestVerificationReportRequest as ReportRequest, register_test_evidence_write_verifier,
     )
-    from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+    from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
 
     session, store = await multi.setup(ledger)
     spec = await session.get(Spec, delivery.SPEC_ID)

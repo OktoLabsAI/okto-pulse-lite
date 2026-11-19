@@ -7,10 +7,10 @@ import sys
 from filelock import FileLock
 import pytest
 
-from okto_pulse.core.ports import relational_runtime as core_runtime
-from okto_pulse.community.adapters import sqlalchemy_database as db
-from okto_pulse.community.adapters import relational_schema_lifecycle as lifecycle
-from okto_pulse.community.adapters.relational_schema_lifecycle import register_community_relational_schema_lifecycle
+from core.ports import relational_runtime as core_runtime
+from pulse_lite.adapters import sqlalchemy_database as db
+from pulse_lite.adapters import relational_schema_lifecycle as lifecycle
+from pulse_lite.adapters.relational_schema_lifecycle import register_community_relational_schema_lifecycle
 from test_sqlalchemy_database_lifecycle_lock import _Runtime
 
 

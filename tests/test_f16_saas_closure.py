@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.community.saas_closure import (
+from pulse_lite.saas_closure import (
     build_community_saas_closure_report,
 )
-from okto_pulse.core.application.boundary.saas_closure_report import (
+from core.application.boundary.saas_closure_report import (
     render_saas_closure_readme,
     validate_saas_closure_readmes,
 )

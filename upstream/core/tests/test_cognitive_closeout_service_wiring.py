@@ -9,18 +9,18 @@ from types import SimpleNamespace
 
 import pytest
 from native_subject_testing import record_native_subject_authority
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy import select
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     DeliveryContext,
     DirectSpecDeliveryContextProvenance,
 )
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.kg.rebuild_audit import CognitivePendingMarker
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
-from okto_pulse.core.kg.rebuild_audit import require_rebuild_audit_artifact_store
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
+from core.infra.database import get_session_factory
+from core.kg.rebuild_audit import CognitivePendingMarker
+from core.kg.rebuild_audit import CognitiveConsolidationItemStore
+from core.kg.rebuild_audit import require_rebuild_audit_artifact_store
+from core.kg.rebuild_generation import generate_kg_generation_id
 from sqlalchemy_test_models import (
     Board,
     Card,
@@ -30,16 +30,16 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import CardMove, SpecMove
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
-from okto_pulse.core.services import main as main_service
-from okto_pulse.core.services.main import (
+from core.models.schemas import CardMove, SpecMove
+from core.services.canonical_debt_service import upsert_canonical_debt
+from core.services import main as main_service
+from core.services.main import (
     CardService,
     SpecService,
     _board_cognitive_readiness_policy,
     _cognitive_readiness_blocking_active,
 )
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.services.resource_gate import ResourceGateService
 
 
 USER_ID = "ccg-service-wiring-agent"
@@ -503,7 +503,7 @@ def accepted_card_delivery(monkeypatch):
 
 def _enable_global_blocking_flag(monkeypatch: pytest.MonkeyPatch) -> None:
     """Flip the default-OFF global feature flag on the cached settings instance."""
-    from okto_pulse.core.infra import config as config_mod
+    from core.infra import config as config_mod
 
     settings = config_mod.get_settings()
     monkeypatch.setattr(
@@ -777,7 +777,7 @@ async def test_blocking_active_fails_closed_when_source_ref_resolution_errors(
     )
     _enable_global_blocking_flag(monkeypatch)
 
-    import okto_pulse.core.kg.cognitive_closeout_gate as ccg_mod
+    import core.kg.cognitive_closeout_gate as ccg_mod
 
     def _boom_resolve(**_kwargs):
         raise RuntimeError("source ref backend down")

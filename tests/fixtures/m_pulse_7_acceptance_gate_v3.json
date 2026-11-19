@@ -20,10 +20,10 @@
     "projection_owner_slots": 64,
     "bootstrap_projection_edges": 128,
     "schema_authority": {
-      "node_types_source": "okto_pulse.core.kg.schema_contract.NODE_TYPES",
+      "node_types_source": "core.kg.schema_contract.NODE_TYPES",
       "node_type_count": 11,
       "node_types_sha256": "de3ee8aec849842834e1f3b102ccda01920fa450f57bf3a0702b876567779d9b",
-      "relationship_layout_source": "okto_pulse.community.adapters.grafx_relationship_layout.PULSE_RELATIONSHIP_LAYOUT.entries",
+      "relationship_layout_source": "pulse_lite.adapters.grafx_relationship_layout.PULSE_RELATIONSHIP_LAYOUT.entries",
       "relationship_layout_count": 69,
       "logical_relationship_type_count": 16,
       "relationship_layouts_sha256": "aceb580af84b5602f1c88ca2585614a18993736f8ba931df5bfab1fbb66e5f20"
@@ -169,7 +169,7 @@
   "mutation_surface_inventory": [
     {
       "protocol": "SemanticGraphStore",
-      "qualified_name": "okto_pulse.core.kg.interfaces.graph_store.SemanticGraphStore",
+      "qualified_name": "core.kg.interfaces.graph_store.SemanticGraphStore",
       "included_methods": {
         "create_node": "create_node",
         "create_edge": "create_edge",
@@ -208,7 +208,7 @@
     },
     {
       "protocol": "GraphTransactionScope",
-      "qualified_name": "okto_pulse.core.kg.interfaces.graph_transaction.GraphTransactionScope",
+      "qualified_name": "core.kg.interfaces.graph_transaction.GraphTransactionScope",
       "included_methods": {
         "create_node": "create_node",
         "create_edge": "create_edge",
@@ -264,10 +264,10 @@
     {
       "method": "replace_with_source_deleted_tombstone",
       "family": "replace_with_source_deleted_tombstone",
-      "caller": "okto_pulse.core.kg.canonical_stale_reconciler",
+      "caller": "core.kg.canonical_stale_reconciler",
       "implementations": [
-        "okto_pulse.community.adapters.kuzu_graph_transaction._KuzuTransactionScope.replace_with_source_deleted_tombstone",
-        "okto_pulse.community.adapters.grafx_graph_transaction._GrafxTransactionScope.replace_with_source_deleted_tombstone"
+        "pulse_lite.adapters.kuzu_graph_transaction._KuzuTransactionScope.replace_with_source_deleted_tombstone",
+        "pulse_lite.adapters.grafx_graph_transaction._GrafxTransactionScope.replace_with_source_deleted_tombstone"
       ],
       "justification": "The productive optional capability has the same logical arguments and fail-closed Boolean result in both Board transaction adapters."
     }

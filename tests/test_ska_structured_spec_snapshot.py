@@ -5,7 +5,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_structured_spec import _record
+from pulse_lite.adapters.sqlalchemy_structured_spec import _record
 
 
 def test_structured_spec_projection_preserves_null_empty_and_authored_fields() -> None:

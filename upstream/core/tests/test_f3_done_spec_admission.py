@@ -5,19 +5,19 @@ import pytest
 from sqlalchemy import event
 
 from sqlalchemy_test_models import Attachment, Board, Card, CardDependency, CardStatus, CardType, Spec, SpecStatus
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.models.schemas import CardCreate, CardMove, CardUpdate
-from okto_pulse.core.services.main import AttachmentService, CardOperationError, CardService, SpecService
-from okto_pulse.core.application.use_cases.allowed_transitions import ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
-from okto_pulse.core.application.use_cases.architecture_crud import CopyArchitectureFromSpecToCardCommand, CopyArchitectureFromSpecToCardUseCase
-from okto_pulse.core.application.use_cases.knowledge_propagation import (
+from core.infra.database import get_session_factory
+from core.models.schemas import CardCreate, CardMove, CardUpdate
+from core.services.main import AttachmentService, CardOperationError, CardService, SpecService
+from core.application.use_cases.allowed_transitions import ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase
+from core.application.use_cases.base import ActorContext
+from core.runtime_registry import resolve_unit_of_work_factory
+from core.application.use_cases.architecture_crud import CopyArchitectureFromSpecToCardCommand, CopyArchitectureFromSpecToCardUseCase
+from core.application.use_cases.knowledge_propagation import (
     DropCardKnowledgeAssignmentsCommand, DropCardKnowledgeAssignmentsUseCase,
     RefreshCardKnowledgeAssignmentsCommand, RefreshCardKnowledgeAssignmentsUseCase,
     ReplaceCardKnowledgeAssignmentsCommand, ReplaceCardKnowledgeAssignmentsUseCase,
 )
-from okto_pulse.core.models.knowledge_propagation import (
+from core.models.knowledge_propagation import (
     KnowledgeAssignmentDropRequest, KnowledgeAssignmentRefreshRequest, KnowledgeAssignmentReplaceRequest,
 )
 
@@ -28,8 +28,8 @@ from okto_pulse.core.models.knowledge_propagation import (
 async def test_done_spec_normative_content_requires_revision_before_any_write(has_validation, operation):
     """BASE T24: a post-delivery correction cannot rewrite normative history."""
     from copy import deepcopy
-    from okto_pulse.core.domain.human_validation_cycle import SubjectEditRequiresDraftError
-    from okto_pulse.core.models.schemas import SpecUpdate
+    from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
+    from core.models.schemas import SpecUpdate
 
     suffix = uuid4().hex
     board_id, spec_id = f'board-{suffix}', f'spec-{suffix}'
@@ -104,7 +104,7 @@ async def test_done_spec_blocks_normal_content_without_writes(operation, monkeyp
         card_id = f"card-{suffix}"
         def forbidden_storage():
             raise AssertionError("Storage reached before content admission")
-        monkeypatch.setattr("okto_pulse.core.services.main.get_storage_provider", forbidden_storage)
+        monkeypatch.setattr("core.services.main.get_storage_provider", forbidden_storage)
         try:
             with pytest.raises(CardOperationError) as error:
                 if operation == "create":
@@ -196,10 +196,10 @@ async def test_done_spec_preserves_bug_and_test_content(card_type):
 
 @pytest.mark.asyncio
 async def test_done_spec_normal_card_keeps_collaboration_and_reads():
-    from okto_pulse.core.models.schemas import QACreate, QAAnswer, CommentCreate
-    from okto_pulse.core.ports.application_persistence import get_application_persistence_port
-    from okto_pulse.core.services.main import QAService, CommentService
-    from okto_pulse.core.services.board_governance import QASelfAnsweringNotAllowedError
+    from core.models.schemas import QACreate, QAAnswer, CommentCreate
+    from core.ports.application_persistence import get_application_persistence_port
+    from core.services.main import QAService, CommentService
+    from core.services.board_governance import QASelfAnsweringNotAllowedError
 
     suffix = uuid4().hex[:8]
     board_id, spec_id, card_id, owner = f"board-{suffix}", f"spec-{suffix}", f"card-{suffix}", "f3-owner"

@@ -214,7 +214,7 @@ def test_load_resource_file_missing_returns_empty() -> None:
     """_load_resource_file() must return '' (not raise) for a non-existent path."""
     # Import the function directly; the module-level side effects are skipped
     # because we only import the helpers, not run FastMCP.
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     # 2026-07-12: the old _resources_cache dict was removed in the loader
     # refactor (_load_bundled_text reads the immutable package directly) —
@@ -234,7 +234,7 @@ def test_resource_registry_contains_all_uris() -> None:
     """The EFFECTIVE resource catalog (the authority) must declare all expected
     URIs. R11-C: consumes ``effective_resource_catalog().specs()`` rather than
     ``_RESOURCE_REGISTRY`` (which is only its derived, read-only projection)."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     catalog_uris = {s.uri for s in _srv.effective_resource_catalog().specs()}
     for expected_uri in EXPECTED_URIS:
@@ -255,7 +255,7 @@ def test_resource_registry_paths_exist() -> None:
     deterministic loader. R11-C: catalog-aware ``read()`` non-empty replaces the
     old path-exists check (it also covers content-based / overlay specs that have
     no filesystem path)."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     for spec in _srv.effective_resource_catalog().specs():
         assert len(spec.read()) > 0, (
@@ -274,7 +274,7 @@ def test_uri_in_effective_catalog(uri: str) -> None:
     """R11-C: each expected okto-pulse:// URI is SERVED by the effective resource
     catalog (the authority), not asserted against server.py source text — the
     catalog is the single source of truth after the R11-A/B refactor."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     catalog_uris = {s.uri for s in _srv.effective_resource_catalog().specs()}
     assert uri in catalog_uris, (
@@ -293,7 +293,7 @@ def test_load_resource_file_cache_idempotent() -> None:
     2026-07-12: object-identity (`is`) dropped — the loader refactor removed
     the _resources_cache dict; resources are immutable package files, so the
     stable contract is content equality across calls."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     path = "workflows/stories.md"
     first = _srv._load_resource_file(path)
@@ -306,7 +306,7 @@ def test_load_resource_file_cache_idempotent() -> None:
 
 def test_related_context_resources_require_typed_artifact_references() -> None:
     """Workflow examples must match the boundary's typed-anchor contract."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     specs = _srv._load_resource_file("workflows/specs.md")
     refinements = _srv._load_resource_file("workflows/refinements.md")
@@ -328,7 +328,7 @@ def test_test_scenario_resource_documents_write_omission_and_raw_legacy_filter()
     None
 ):
     """Agent guidance must match the asymmetric write/read type contract."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     tool_docs = _srv._load_resource_file("reference/tool-docs/test-scenario.md")
     update_section = tool_docs.split("## `okto_pulse_update_test_scenario`", 1)[
@@ -350,7 +350,7 @@ def test_test_scenario_resource_documents_write_omission_and_raw_legacy_filter()
 
 def test_guideline_resources_match_governed_lifecycle_and_priority_semantics() -> None:
     """Guard semantic guidance that checksums alone cannot validate."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     guideline = _srv._load_resource_file("reference/tool-docs/guideline.md")
     board = _srv._load_resource_file("reference/tool-docs/board.md")
@@ -381,7 +381,7 @@ def test_guideline_resources_match_governed_lifecycle_and_priority_semantics() -
 
 def test_spec_quality_guidance_routes_lifecycle_without_contract_duplication() -> None:
     """Spec workflow owns status routing; Quality keeps shared mechanics."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     specs = _srv._load_resource_file("workflows/specs.md")
     quality = _srv._load_resource_file("reference/quality-assessments.md")
@@ -430,7 +430,7 @@ def test_spec_quality_guidance_routes_lifecycle_without_contract_duplication() -
 
 def test_ideation_and_refinement_quality_guidance_uses_lifecycle_results() -> None:
     """Human ambiguity guidance must describe Current/Previous by edition."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     ideations = _srv._load_resource_file("workflows/ideations.md")
     refinements = _srv._load_resource_file("workflows/refinements.md")
@@ -454,7 +454,7 @@ def test_ideation_and_refinement_quality_guidance_uses_lifecycle_results() -> No
 
 def test_stage3_resources_document_canonical_constraint_id_discovery() -> None:
     """Stage 3 must not force clients to guess worker-local constraint ids."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     specs = _srv._load_resource_file("workflows/specs.md")
     kg_workflow = _srv._load_resource_file("workflows/kg.md")
@@ -469,7 +469,7 @@ def test_stage3_resources_document_canonical_constraint_id_discovery() -> None:
 
 
 def test_spec_validation_mcp_schema_is_canonical_and_pinpoints_are_closed() -> None:
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     parameters = _srv.mcp._tool_manager._tools[
         "okto_pulse_submit_spec_validation"
@@ -526,7 +526,7 @@ def test_spec_validation_mcp_schema_is_canonical_and_pinpoints_are_closed() -> N
 
 def test_spec_validation_resources_publish_the_calibrated_evaluator_method() -> None:
     """Five scores must remain reproducible instead of threshold-shaped guesses."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     specs = _srv._load_resource_file("workflows/specs.md")
     gates = _srv._load_resource_file("reference/spec_gates.md")
@@ -607,7 +607,7 @@ def test_initial_footprint_under_budget() -> None:
     weaken the closed-schema assertions above to reduce the measured cost.
     """
     tiktoken = pytest.importorskip("tiktoken")
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     enc = tiktoken.get_encoding("cl100k_base")
 
@@ -647,7 +647,7 @@ def test_smoke_no_broken_resource_links_in_docstrings() -> None:
     under that URI, so an agent following the link gets nothing back. This
     smoke fails CI naming the offending tool and the broken URI.
     """
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     catalogued: set[str] = {s.uri for s in _srv.effective_resource_catalog().specs()}
     assert catalogued, "No resources in the effective catalog — catalog import broken."
@@ -670,7 +670,7 @@ def test_smoke_detects_synthetic_broken_link() -> None:
     artificially patched with a broken URI. Confirms the smoke is wired
     correctly (does not silently pass when the linkage is bad).
     """
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     catalogued = {s.uri for s in _srv.effective_resource_catalog().specs()}
     fake_uri = "okto-pulse://workflows/__definitely_missing__"
@@ -684,7 +684,7 @@ def test_smoke_detects_synthetic_broken_link() -> None:
     )
 
 def test_scenario_evidence_guidance_uses_current_taxonomy_without_legacy_readers() -> None:
-    from okto_pulse.core.services.test_scenario_lifecycle import EVIDENCE_CLASSES
+    from core.services.test_scenario_lifecycle import EVIDENCE_CLASSES
 
     body = (RESOURCES_DIR / "reference/tool-docs/test-scenario.md").read_text(
         encoding="utf-8"
@@ -703,7 +703,7 @@ def test_scenario_evidence_guidance_uses_current_taxonomy_without_legacy_readers
 
 def test_served_resources_reference_only_live_tools_and_resource_uris() -> None:
     import asyncio
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     catalog = server.effective_resource_catalog().specs()
     uris = {spec.uri for spec in catalog}
@@ -728,7 +728,7 @@ def test_served_resources_reference_only_live_tools_and_resource_uris() -> None:
 
 
 def test_served_guidance_has_no_sprint_or_automatic_migration_instructions() -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     for spec in server.effective_resource_catalog().specs():
         body = spec.read().lower()

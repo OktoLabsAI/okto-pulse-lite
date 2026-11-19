@@ -252,7 +252,7 @@ def test_ac6_edited_files_valid_registered_resources() -> None:
         )
 
     # URIs still resolve to the edited files in the live registry.
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     registered = {entry[0]: entry[1] for entry in _srv._RESOURCE_REGISTRY}
     for uri, (_path, rel, _version) in edited.items():
@@ -289,7 +289,7 @@ _PATH_B_RESOURCE_URIS = (
 
 
 def test_ac7_exposed_path_b_resources_serve_reconciled_content() -> None:
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     registry = {uri: rel for uri, rel, _ in _srv._RESOURCE_REGISTRY}
 
@@ -334,7 +334,7 @@ def test_ac8_every_registered_resource_serves_nonempty_content() -> None:
     ``resources/*.md`` file surfaces here as an empty served body (the loader maps
     a missing file to ``""``). Run against the installed package in the release
     gate, this also pins that the docs the agent reads were actually shipped."""
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     empty = [
         spec.uri
@@ -397,7 +397,7 @@ def _historical_closure_section(cards_md: str) -> str:
 
 
 def test_ac9_historical_closure_checklist_enforces_path_b_without_bypass() -> None:
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     registry = {uri: rel for uri, rel, _ in _srv._RESOURCE_REGISTRY}
     # Read the EXPOSED resource (registry + loader), not the raw file.
@@ -461,7 +461,7 @@ def _confirm_contract_reconciled(section: str) -> bool:
 
 
 def test_bug03_confirm_contract_served_carries_consumability_preflight() -> None:
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     registry = {uri: rel for uri, rel, _ in _srv._RESOURCE_REGISTRY}
 
@@ -502,7 +502,7 @@ def test_bug03_no_rest_twin_of_confirm_coverage() -> None:
     # lifecycle ONLY — there is NO REST endpoint for coverage confirmation, so
     # MCP/tool-docs are the canonical (and only) surface. A future REST twin would
     # add a route whose path contains "coverage" or "confirm"; assert none exists.
-    import okto_pulse.community.api.amendment_revisions as amendment_api
+    import pulse_lite.api.amendment_revisions as amendment_api
 
     api = _read(Path(amendment_api.__file__))
     route_lines = [ln for ln in api.splitlines() if "@router." in ln]

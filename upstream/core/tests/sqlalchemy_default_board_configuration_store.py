@@ -11,7 +11,7 @@ from sqlalchemy_test_models import (
     DesignSystem,
     Guideline,
 )
-from okto_pulse.core.ports.default_board_configuration import (
+from core.ports.default_board_configuration import (
     DefaultBoardTemplateAudit,
     DefaultBoardTemplateRecord,
     DefaultDesignSystemFact,
@@ -63,10 +63,10 @@ class TestSqlAlchemyDefaultBoardConfigurationStore:
         revision_number: int | None = None,
     ) -> DefaultGuidelineFact | None:
         try:
-            from okto_pulse.core.ports.guideline_policy import (
+            from core.ports.guideline_policy import (
                 GuidelineRevisionListQuery,
             )
-            from okto_pulse.core.ports.relational_application import (
+            from core.ports.relational_application import (
                 require_relational_application_adapter,
             )
 

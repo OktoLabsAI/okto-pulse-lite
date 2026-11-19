@@ -6,7 +6,7 @@ import dataclasses
 
 import pytest
 
-from okto_pulse.core.kg.retrieve_critic import (
+from core.kg.retrieve_critic import (
     Adequacy,
     CriticAction,
     CriticDecision,

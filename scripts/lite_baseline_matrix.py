@@ -111,6 +111,36 @@ POLICY_DELTAS = {
     ),
 }
 
+FILE_DELTAS = {
+    ("community", "pyproject.toml"): ("M01/R07", "Merge package metadata, dependencies, entry points and wheel contents."),
+    ("community", "uv.lock"): ("M01/R07", "Resolve the single distribution and retain the pinned runtime dependency versions."),
+    ("community", "build.sh"): ("M01/R07", "Build one wheel and verify the packaged frontend."),
+    ("community", "Dockerfile"): ("M01/R07", "Build and install the unified distribution."),
+    ("community", "docker-compose.yml"): ("M01/M12", "Build from this repository and use a distinct Lite data volume."),
+    ("community", ".gitattributes"): ("M01", "Keep packaged frontend bytes stable after the directory move."),
+    ("community", ".gitignore"): ("M01", "Apply the frontend asset rules at the new package path."),
+    ("community", "README.md"): ("M01", "Link to the Lite install instructions and preserve upstream reference material."),
+    ("community", "frontend/scripts/sync-frontend-dist.mjs"): ("M01", "Use the new embedded frontend path."),
+    ("community", "frontend/scripts/write-frontend-contract.mjs"): ("M01", "Load compatibility metadata from the relocated package."),
+    ("community", "src/okto_pulse/community/data_home.py"): ("M12", "Claim new Lite stores and refuse unmarked stores before mutations."),
+    ("community", "src/okto_pulse/community/config.py"): ("M01/M12", "Resolve the new data home and bundled distribution version."),
+    ("community", "src/okto_pulse/community/cli.py"): ("M01/M12", "Add the Lite command, home selection, safe startup and SQLite backup."),
+    ("community", "src/okto_pulse/community/app.py"): ("M01", "Preserve published OpenAPI component IDs after internal module relocation."),
+    ("community", "src/okto_pulse/community/main.py"): ("M12", "Require the Lite store guard for direct local startup."),
+    ("core", "src/okto_pulse/core/services/reviewer_separation.py"): ("M04/M08/R02", "Keep attribution and use advisory warning modes."),
+    ("core", "src/okto_pulse/core/services/board_governance.py"): ("M03/R02", "Allow repeat Q&A authorship while preserving stored settings."),
+    ("core", "src/okto_pulse/core/models/schemas.py"): ("M03/M08/R02", "Use Lite reviewer and Q&A defaults; continue decoding legacy values."),
+    ("core", "src/okto_pulse/core/domain/sdlc_registry.py"): ("M03/M04/R01", "Allow an Ideation to enter evaluation directly and return to draft."),
+    ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01", "Add permissions for the new Ideation edges in a separate generation."),
+    ("core", "src/okto_pulse/core/services/main.py"): ("M03/M08/R06", "Allow an active Task, Test or Bug to satisfy scenario linkage for planning coverage."),
+    ("core", "src/okto_pulse/core/services/bug_regression_scenarios.py"): ("M07/M08/R06", "Allow direct eligible regression scenarios while preserving fresh validation and scope."),
+    ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M08/R06", "Project the same direct regression evidence check used on writes."),
+    ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): ("M08/R02", "Adjust only the author-separation controls and guidance."),
+    ("community", "frontend/src/components/board/reviewerSeparationSettings.ts"): ("M08/R02", "Display the historical enforce setting as advisory."),
+    ("community", "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"): ("M08/R02", "Test the updated author-separation controls."),
+    ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): ("M08/R02", "Test versioned author attribution settings."),
+}
+
 
 def read_csv(path: Path) -> list[dict]:
     with path.open(encoding="utf-8", newline="") as stream:
@@ -121,7 +151,35 @@ def read_json(path: Path) -> dict:
     return json.loads(path.read_bytes())
 
 
-def crosswalk(routes: list[dict]) -> list[dict]:
+def referenced_use_cases(snapshots: Path, rows: list[dict], *, edition: str) -> dict[str, set[str]]:
+    directory = snapshots / ("okto-pulse-core" if edition == "core" else "okto-pulse")
+    parsed = {}
+    evidence = {}
+    for row in rows:
+        source = directory / row["path"]
+        if source.suffix != ".py" or not source.is_file():
+            continue
+        if source not in parsed:
+            module = ast.parse(source.read_bytes(), filename=row["path"])
+            parsed[source] = [
+                node for node in ast.walk(module) if isinstance(node, (ast.AsyncFunctionDef, ast.FunctionDef))
+            ]
+        line = int(row["line"])
+        symbol = row["handler"].split(".")[-1]
+        for node in parsed[source]:
+            first_line = min((item.lineno for item in node.decorator_list), default=node.lineno)
+            if node.name != symbol or not first_line <= line <= node.lineno:
+                continue
+            evidence[row["id"]] = {
+                item.id for item in ast.walk(node) if isinstance(item, ast.Name) and item.id.endswith("UseCase")
+            } | {
+                item.attr for item in ast.walk(node) if isinstance(item, ast.Attribute) and item.attr.endswith("UseCase")
+            }
+            break
+    return evidence
+
+
+def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
     mcp_mapping = {}
     for destination, names in MCP_GROUPS.items():
         for name in names:
@@ -131,6 +189,12 @@ def crosswalk(routes: list[dict]) -> list[dict]:
     if set(mcp_mapping) & FORMAL_REMOVALS.keys():
         raise ValueError("A removed operation cannot also be a Lite operation")
     tools = read_csv(INVENTORY / "mcp_tools.csv")
+    used_by_tool = referenced_use_cases(snapshots, tools, edition="core")
+    used_by_route = referenced_use_cases(snapshots, routes, edition="community")
+    routes_by_use_case = defaultdict(list)
+    for route_id, symbols in used_by_route.items():
+        for symbol in symbols:
+            routes_by_use_case[symbol].append(route_id)
     known = {row["name"].removeprefix("okto_pulse_") for row in tools}
     if unknown := (mcp_mapping.keys() | FORMAL_REMOVALS.keys()) - known:
         raise ValueError(f"Unknown baseline tools: {sorted(unknown)}")
@@ -155,11 +219,15 @@ def crosswalk(routes: list[dict]) -> list[dict]:
             route["id"] for route in routes
             if route["handler"] in {name, name.replace("kg_", "", 1)} or route["handler"] == row["handler"]
         ]
+        use_cases = used_by_tool.get(row["id"], set())
+        shared_routes = sorted({route for symbol in use_cases for route in routes_by_use_case[symbol]})
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,
             "justification": justification, "origin_path": row["path"], "origin_line": row["line"],
             "schema_baseline": row["schema"], "rest_name_match_candidates": json.dumps(matches),
+            "source_use_cases": json.dumps(sorted(use_cases)),
+            "rest_shared_use_case_routes": json.dumps(shared_routes),
             "contract_verification": "PENDING implementation and equivalence tests",
         })
     write_csv(ROOT / "MCP_TOOL_CROSSWALK.csv", " ".join(rows[0]), rows)
@@ -293,6 +361,24 @@ def bind_api_clients(routes: list[dict]) -> None:
     write_csv(INVENTORY / "api_routes.csv", " ".join(routes[0]), routes)
 
 
+def apply_source_delta(entry: dict) -> None:
+    if entry["disposition"] != "KEEP":
+        return
+    edition, path = entry["repository"], entry["path"]
+    semantic = FILE_DELTAS.get((edition, path))
+    moved = (
+        path.startswith("src/okto_pulse/core/") if edition == "core"
+        else path.startswith("src/okto_pulse/community/")
+    )
+    if semantic and entry["id"].startswith(("files:", "architecture:", "ui_components:")):
+        entry.update(disposition="MODIFY", authority=semantic[0], justification=semantic[1])
+    elif moved and entry["id"].startswith(("files:", "architecture:")):
+        entry.update(
+            disposition="MODIFY", authority="M01",
+            justification="Relocate the package and resolve names. Preserve the behavior, data and public contracts.",
+        )
+
+
 def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], resources: list[dict]) -> None:
     matrix = read_csv(INVENTORY / "SOURCE_CHANGE_MATRIX.csv")
     fields = tuple(matrix[0])
@@ -318,6 +404,8 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
                 "symbol": row.get("symbol") or row.get("handler") or row.get("old_tool") or row["setting"],
                 "disposition": disposition(row), "authority": authority(row), "justification": justification,
             })
+    for row in matrix:
+        apply_source_delta(row)
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
         raise ValueError("Duplicate surface in change matrix")
@@ -342,7 +430,7 @@ def main() -> None:
     args = parser.parse_args()
     routes = read_csv(INVENTORY / "api_routes.csv")
     bind_api_clients(routes)
-    tools = crosswalk(routes)
+    tools = crosswalk(routes, args.snapshots)
     schemas = read_json(INVENTORY / "baseline-openapi.json")["components"]["schemas"]
     settings = board_settings_matrix(schemas, args.snapshots)
     write_matrix(routes, tools, settings, resource_inventory())

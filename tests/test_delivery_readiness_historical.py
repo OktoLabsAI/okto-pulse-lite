@@ -5,9 +5,9 @@ from sqlalchemy import select, update
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_authorization import ACTOR, read, setup
 from test_delivery_readiness_batch import statements
-from okto_pulse.community.adapters.sqlalchemy_models import AgentBoard, Card, Spec
-from okto_pulse.core.ports.delivery_readiness import ReadinessActor, ReadinessReadError
-from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness
+from pulse_lite.adapters.sqlalchemy_models import AgentBoard, Card, Spec
+from core.ports.delivery_readiness import ReadinessActor, ReadinessReadError
+from core.services.delivery_readiness import EvaluatedDeliveryReadiness
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]

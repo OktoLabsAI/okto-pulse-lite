@@ -21,20 +21,20 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import delete
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     DefaultBoardConfiguration,
     DefaultBoardConfigurationAudit,
 )
-from okto_pulse.core.models.schemas import BoardCreate, BoardSettings
-from okto_pulse.core.services.default_board_config_api import DefaultBoardConfigApiService
-from okto_pulse.core.services.default_board_configuration import (
+from core.models.schemas import BoardCreate, BoardSettings
+from core.services.default_board_config_api import DefaultBoardConfigApiService
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationError,
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.main import BoardService
-from okto_pulse.core.domain.permissions import ALL_FLAGS
+from core.services.main import BoardService
+from core.domain.permissions import ALL_FLAGS
 
 pytestmark = pytest.mark.asyncio
 
@@ -72,7 +72,7 @@ async def _isolate_committed_global_templates(db_factory):
 async def _call(name: str, **kwargs) -> dict:
     from unittest.mock import AsyncMock, patch
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -98,7 +98,7 @@ async def _seed_versions_and_board(db):
 
 
 async def test_ts_dc86816b_admin_surface_active_history_and_diff():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         v1, v2, board = await _seed_versions_and_board(db)
@@ -131,7 +131,7 @@ async def test_ts_dc86816b_admin_surface_active_history_and_diff():
 
 
 async def test_get_active_none_when_no_template():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         active = await DefaultBoardConfigApiService(db).get_active()
@@ -145,7 +145,7 @@ async def test_get_active_none_when_no_template():
 
 
 async def test_get_active_rejects_corrupt_persisted_checklist_mode():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         db.add(
@@ -169,7 +169,7 @@ async def test_get_active_rejects_corrupt_persisted_checklist_mode():
 
 
 async def test_diff_native_board_without_template_reports_no_snapshot():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         # board created with no active template -> no applied template snapshot.
@@ -208,10 +208,10 @@ async def test_empty_snapshot_is_distinct_from_absent_and_not_comparable():
 async def test_ts_a0d901b3_snapshot_presence_and_empty_template_exact_oracles(
     monkeypatch,
 ):
-    from okto_pulse.core.ports.default_board_configuration import (
+    from core.ports.default_board_configuration import (
         DefaultBoardTemplateRecord,
     )
-    from okto_pulse.core.services import default_board_configuration as module
+    from core.services import default_board_configuration as module
 
     empty_template = DefaultBoardTemplateRecord(
         id="template-empty",
@@ -289,7 +289,7 @@ async def test_ts_a0d901b3_snapshot_presence_and_empty_template_exact_oracles(
 
 
 async def test_mcp_twin_active_versions_and_diff():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         v1, v2, board = await _seed_versions_and_board(db)
@@ -312,7 +312,7 @@ async def test_mcp_twin_active_versions_and_diff():
 
 
 async def test_mcp_version_history_uses_bounded_adjacent_pages():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await BoardService(db).create_board(
@@ -382,7 +382,7 @@ async def test_mcp_version_history_uses_bounded_adjacent_pages():
 
 
 async def test_mcp_twin_create_and_activate_version():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await BoardService(db).create_board(

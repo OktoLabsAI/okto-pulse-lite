@@ -4,8 +4,8 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.guideline_policy import GuidelineEnforcement
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_policy import GuidelineEnforcement
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentAssessor, SemanticAssessmentInadmissibleError,
     validate_semantic_assessment_admissibility,
 )

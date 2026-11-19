@@ -12,25 +12,25 @@ from guideline_native_fixtures import append_revision, retire_guideline
 
 import pytest
 
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     BoardCreate,
     BoardSettings,
     GuidelineCreate,
 )
-from okto_pulse.core.ports.default_board_configuration import (
+from core.ports.default_board_configuration import (
     DEFAULT_GUIDELINE_REF_NATIVE_FIELDS,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     require_relational_application_adapter,
 )
-from okto_pulse.core.services.default_board_config_api import (
+from core.services.default_board_config_api import (
     DefaultBoardConfigApiService,
 )
-from okto_pulse.core.services.default_board_configuration import (
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationError,
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.main import BoardService, GuidelineService
+from core.services.main import BoardService, GuidelineService
 
 pytestmark = pytest.mark.asyncio
 
@@ -73,7 +73,7 @@ def _native_ref(guideline, *, priority: int | None = None) -> dict:
 
 
 async def test_native_write_persists_only_the_closed_exact_pin():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         guideline = await _guideline(db, "Closed native ref")
@@ -93,7 +93,7 @@ async def test_native_write_persists_only_the_closed_exact_pin():
 
 
 async def test_native_incomplete_unknown_and_duplicate_refs_write_nothing():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         scope = _scope()
@@ -140,7 +140,7 @@ async def test_native_incomplete_unknown_and_duplicate_refs_write_nothing():
 
 
 async def test_candidates_separate_current_head_from_template_default_pin():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         scope = _scope()
@@ -193,7 +193,7 @@ async def test_candidates_separate_current_head_from_template_default_pin():
 
 
 async def test_copy_on_write_and_board_materialization_never_drift():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         service = DefaultBoardConfigurationService(db)
@@ -257,7 +257,7 @@ async def test_copy_on_write_and_board_materialization_never_drift():
 
 
 async def test_retired_candidate_keeps_historical_default_pin_visible():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         scope = _scope()

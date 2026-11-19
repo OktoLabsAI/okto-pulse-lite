@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from filelock import FileLock
 
-from okto_pulse.community.adapters import sqlalchemy_database as database
+from pulse_lite.adapters import sqlalchemy_database as database
 
 
 class _Runtime:

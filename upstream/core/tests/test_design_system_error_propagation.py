@@ -25,15 +25,15 @@ from fastapi import Depends, FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.testclient import TestClient
 
-from okto_pulse.core.kg.kg_service import KGToolError
-from okto_pulse.core.services.amendment_revision_api import AmendmentRevisionApiError
-from okto_pulse.core.services.bug_regression_preview import (
+from core.kg.kg_service import KGToolError
+from core.services.amendment_revision_api import AmendmentRevisionApiError
+from core.services.bug_regression_preview import (
     BugRegressionScenarioPreviewError,
 )
-from okto_pulse.core.services.default_board_configuration import (
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationError,
 )
-from okto_pulse.core.services.design_system import DesignSystemError
+from core.services.design_system import DesignSystemError
 
 # Every structured error that is a @dataclass Exception raised through REST/MCP routes.
 _STRUCTURED_ERRORS = [

@@ -14,7 +14,7 @@ import uuid
 import pytest
 
 from sqlalchemy_test_models import Board, Ideation
-from okto_pulse.core.services.architecture import (
+from core.services.architecture import (
     ALLOWED_NODE_ICON_NAMES,
     REQUIRED_LINKED_NODE_FIELDS,
     ArchitectureDesignRepository,
@@ -230,7 +230,7 @@ def test_semantic_registry_covers_spec_entity_type_examples() -> None:
     examples = schema.get("entity_type_examples") or []
     # Every example in the spec contract must resolve to either a direct mapping
     # or a family fallback (database_table -> database, etc.).
-    from okto_pulse.core.services.architecture import _resolve_semantic_canonical, _semantic_registry_key
+    from core.services.architecture import _resolve_semantic_canonical, _semantic_registry_key
 
     for entity_type in examples:
         key = _semantic_registry_key(entity_type)

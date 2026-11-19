@@ -3,11 +3,11 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     AnalyticsFoundationQuery,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.services.flow_health_read_model import (
+from core.services.flow_health_read_model import (
     build_flow_health_projection,
 )
 

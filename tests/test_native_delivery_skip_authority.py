@@ -6,14 +6,14 @@ from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 import test_delivery_evidence_integration as delivery
-from okto_pulse.community.adapters.sqlalchemy_models import BoardShare, Spec, SpecHistory
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-from okto_pulse.core.application.use_cases.spec_crud import UpdateSpecCommand, UpdateSpecUseCase
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.human_validation_cycle import SubjectEditRequiresDraftError
-from okto_pulse.core.models.schemas import SpecUpdate
+from pulse_lite.adapters.sqlalchemy_models import BoardShare, Spec, SpecHistory
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.application.use_cases.spec_crud import UpdateSpecCommand, UpdateSpecUseCase
+from core.domain.realm import RealmScope
+from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
+from core.models.schemas import SpecUpdate
 
 ledger = delivery.ledger
 
@@ -33,11 +33,11 @@ async def test_skip_requires_existing_board_write_authority_and_preserves_facts(
     await seed.close()
     sessions = async_sessionmaker(seed.bind, sync_session_class=CommunitySemanticSession,
         expire_on_commit=False, info={"realm_scope": RealmScope.local()})
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-    from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+    from core.ports.knowledge_propagation import register_knowledge_propagation_port
     register_knowledge_propagation_port(CommunitySqlAlchemyKnowledgePropagationStore(sessions))
-    from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-    from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
+    from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+    from core.ports.relational_services import register_resource_gate_adapter_factory
     register_resource_gate_adapter_factory(CommunitySqlAlchemyResourceGateAdapter)
     factory = CommunityUnitOfWorkFactory(sessions)
     actor = ActorContext(actor_id=identity, actor_kind="user", source="rest",

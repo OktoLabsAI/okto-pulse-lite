@@ -5,8 +5,8 @@ import pytest
 from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError
 
-from okto_pulse.community.adapters.sqlalchemy_models import KGCognitiveSourceRevision
-from okto_pulse.core.ports.kg_cognitive_source import (
+from pulse_lite.adapters.sqlalchemy_models import KGCognitiveSourceRevision
+from core.ports.kg_cognitive_source import (
     CognitiveSourceConflict, FingerprintCognitiveSourceReader,
 )
 from test_kg_cognitive_source_adapter import BOARD, _record, store as _store
@@ -60,7 +60,7 @@ async def test_selecting_birth_does_not_hide_corrupt_later_revision(store, monke
                 KGCognitiveSourceRevision.id == revision_id).values(payload={'content': 'tampered'}))
         await session.rollback()
     # Simulate a corrupt read independently of the enforced write protection.
-    from okto_pulse.community.adapters import sqlalchemy_kg_cognitive_source as module
+    from pulse_lite.adapters import sqlalchemy_kg_cognitive_source as module
     original = module._load_revision_rows
     async def corrupt(*args, **kwargs):
         rows = await original(*args, **kwargs)

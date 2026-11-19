@@ -7,13 +7,13 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters import board_source_reader as reader_module
-from okto_pulse.community.adapters.board_source_reader import (
+from pulse_lite.adapters import board_source_reader as reader_module
+from pulse_lite.adapters.board_source_reader import (
     CommunityBoardSourceReader,
     _REQUIRED_SOURCE_COLUMNS,
 )
-from okto_pulse.core.application.rebuild_ports import BoardSourceSnapshot
-from okto_pulse.core.kg.interfaces.board_source_reader import (
+from core.application.rebuild_ports import BoardSourceSnapshot
+from core.kg.interfaces.board_source_reader import (
     SourceReadFailure,
     SourceUnavailableError,
 )

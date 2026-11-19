@@ -5,15 +5,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeTraceabilityLifecycleStatus,
     ImplementationTargetResolutionState,
 )
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     AnalyticsFoundationQuery,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.services.coverage_traceability_read_model import (
+from core.services.coverage_traceability_read_model import (
     build_coverage_traceability_projection,
 )
 

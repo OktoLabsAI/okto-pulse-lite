@@ -3,7 +3,7 @@
 from sqlalchemy import select
 
 from sqlalchemy_test_models import Card, Spec
-from okto_pulse.core.ports.parent_artifact import ParentArtifactRecord
+from core.ports.parent_artifact import ParentArtifactRecord
 
 
 class TestSqlAlchemyParentArtifactReader:

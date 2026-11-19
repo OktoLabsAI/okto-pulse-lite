@@ -4,7 +4,7 @@ import hashlib
 
 import pytest
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeEvidenceSelectorKind,
     CodeEvidenceSubmissionFailed,
     CodeEvidenceType,
@@ -12,16 +12,16 @@ from okto_pulse.core.domain.code_traceability import (
     CodeInvestigationTrustLevel,
     CodeTraceabilitySubjectType,
 )
-from okto_pulse.core.models.code_traceability import (
+from core.models.code_traceability import (
     CodeEvidenceSelectorInput,
     CodeEvidenceSubmission,
 )
-from okto_pulse.core.services.code_evidence import CodeEvidenceService
-from okto_pulse.core.services.code_evidence_sanitization import (
+from core.services.code_evidence import CodeEvidenceService
+from core.services.code_evidence_sanitization import (
     sanitize_code_evidence_excerpt,
     sanitize_code_evidence_submission,
 )
-from okto_pulse.core.services.code_investigation import (
+from core.services.code_investigation import (
     CodeInvestigationService,
     required_capabilities_for_subject,
     selector_scope_digest_for_subject,

@@ -2,9 +2,9 @@
 
 from sqlalchemy import select
 
-from okto_pulse.core.domain.enums import CardStatus, SpecStatus
+from core.domain.enums import CardStatus, SpecStatus
 from sqlalchemy_test_models import Card, ConsolidationDeadLetter, Spec
-from okto_pulse.core.ports.cognitive_effectiveness import (
+from core.ports.cognitive_effectiveness import (
     CognitiveDlqFact,
     CognitiveDoneCardFact,
     CognitiveDoneSpecFact,

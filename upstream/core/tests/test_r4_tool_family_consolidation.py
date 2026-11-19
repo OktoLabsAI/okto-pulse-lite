@@ -12,7 +12,7 @@ the six heterogeneous families are kept separate with a rejected_reason.
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.permissions import PermissionSet
+from core.domain.permissions import PermissionSet
 
 from mcp_runtime_testing import register_mcp_test_runtime
 
@@ -24,9 +24,9 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.tool_family_registry import (
+from core.infra.database import get_session_factory
+from core.mcp import server as mcp_server
+from core.mcp.tool_family_registry import (
     REGISTRY,
     ConsolidationMode,
     ToolFamilyRegistry,
@@ -138,7 +138,7 @@ def test_registry_resolves_only_current_tools():
 
 @pytest.mark.asyncio
 async def test_removed_family_aliases_have_no_handler_or_policy(monkeypatch):
-    from okto_pulse.core.domain.mcp_permission_registry import MCP_TOOL_PERMISSION_POLICIES
+    from core.domain.mcp_permission_registry import MCP_TOOL_PERMISSION_POLICIES
     def forbidden(*args, **kwargs):
         pytest.fail("removed alias reached runtime")
     monkeypatch.setattr(mcp_server, "_get_agent_ctx", forbidden)

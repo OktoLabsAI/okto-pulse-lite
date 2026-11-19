@@ -43,7 +43,7 @@ def test_release_notes_document_implemented_terms_and_metric_guarantees() -> Non
 
 
 def test_af42_boundary_oracle_matches_executable_report() -> None:
-    from okto_pulse.community.adapters.core_import_boundary import (
+    from pulse_lite.adapters.core_import_boundary import (
         AF42_PRIVATE_REACH_IN_BASELINE,
         CORE_IMPORT_GOVERNED_REACH_IN,
         CORE_IMPORT_PUBLIC_CONTRACT,

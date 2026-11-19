@@ -9,8 +9,8 @@ from fastapi import FastAPI
 import httpx
 import pytest
 
-from okto_pulse.community.adapters.external_test_runner import profile_root, register_profile
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.external_test_runner import profile_root, register_profile
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger,
     CommunityHttpManifestExecutor,
     CommunityTestEvidenceError,
@@ -18,9 +18,9 @@ from okto_pulse.community.adapters.test_evidence import (
     CommunityTestEvidenceWriteVerifier,
     CommunityTestVerificationReportIssuer,
 )
-from okto_pulse.core.domain.verification_currentness import VerificationContext
-from okto_pulse.core.models.schemas import TestScenarioEvidence as Evidence
-from okto_pulse.core.ports.test_evidence import (
+from core.domain.verification_currentness import VerificationContext
+from core.models.schemas import TestScenarioEvidence as Evidence
+from core.ports.test_evidence import (
     TestEvidenceExecutionRequest as ExecutionRequest,
     TestVerificationReportRequest as ReportRequest,
 )

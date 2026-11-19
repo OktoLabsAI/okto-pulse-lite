@@ -14,17 +14,17 @@ from sqlalchemy import event, func, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import Session
 
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
     Ideation,
     IdeationQAItem,
     Refinement,
 )
-from okto_pulse.community.adapters import sqlalchemy_policy_subject_versioning as psv
+from pulse_lite.adapters import sqlalchemy_policy_subject_versioning as psv
 
 
 @pytest.mark.asyncio
@@ -238,9 +238,9 @@ def test_bootstrap_order_produces_identical_guard_result(tmp_path: Path) -> None
         from sqlalchemy import event
         from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
         from sqlalchemy.orm import Session
-        from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-        from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, Ideation
-        from okto_pulse.community.adapters import sqlalchemy_policy_subject_versioning as psv
+        from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+        from pulse_lite.adapters.sqlalchemy_models import Base, Board, Ideation
+        from pulse_lite.adapters import sqlalchemy_policy_subject_versioning as psv
 
         async def main(order):
             engine = create_async_engine("sqlite+aiosqlite:///:memory:")

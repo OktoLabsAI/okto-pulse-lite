@@ -3,24 +3,24 @@ import json
 
 import pytest
 
-from okto_pulse.core.domain.delivery_assessment import assess_delivery_gate, assess_obligation_delivery
-from okto_pulse.core.domain.delivery_diagnostics import DiagnosticIntegrityError
-from okto_pulse.core.inbound.delivery_readiness_error import project_readiness_error
-from okto_pulse.core.inbound.mcp_adapter import MCPAdapterContract
-from okto_pulse.core.mcp.code_traceability_tools import _error_outcome
-from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery
-from okto_pulse.core.models.delivery_report import DeliveryReportRejected
-from okto_pulse.core.ports.delivery_readiness import ReadinessAccessDenied, ReadinessReadError
-from okto_pulse.core.application.delivery_errors import DeliveryGateBlocked
+from core.domain.delivery_assessment import assess_delivery_gate, assess_obligation_delivery
+from core.domain.delivery_diagnostics import DiagnosticIntegrityError
+from core.inbound.delivery_readiness_error import project_readiness_error
+from core.inbound.mcp_adapter import MCPAdapterContract
+from core.mcp.code_traceability_tools import _error_outcome
+from core.models.delivery_evidence import DeliveryEvidenceReadQuery
+from core.models.delivery_report import DeliveryReportRejected
+from core.ports.delivery_readiness import ReadinessAccessDenied, ReadinessReadError
+from core.application.delivery_errors import DeliveryGateBlocked
 from test_delivery_obligation_assessment import snapshot, with_facts
 
 
 def test_edition_error_contracts_are_public_without_exposing_service_internals():
-    from okto_pulse.core.application.boundary.public_contract_manifest import is_public_core_contract
+    from core.application.boundary.public_contract_manifest import is_public_core_contract
     assert is_public_core_contract(DeliveryGateBlocked.__module__ + '.DeliveryGateBlocked')
     assert is_public_core_contract(project_readiness_error.__module__ + '.project_readiness_error')
     assert is_public_core_contract(project_readiness_error.__module__ + '.READINESS_ERRORS')
-    assert not is_public_core_contract('okto_pulse.core.services.delivery_evidence.delivery_store')
+    assert not is_public_core_contract('core.services.delivery_evidence.delivery_store')
 
 
 @pytest.mark.parametrize('card_id', [None, 'ui'])

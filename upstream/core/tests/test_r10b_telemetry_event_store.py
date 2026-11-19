@@ -31,15 +31,15 @@ from typing import Any, Iterable
 
 import pytest
 
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.ports.telemetry import TelemetryEventStore, TelemetryStateStore
-from okto_pulse.core.telemetry.event_store_registry import (
+from core.infra.config import CoreSettings
+from core.ports.telemetry import TelemetryEventStore, TelemetryStateStore
+from core.telemetry.event_store_registry import (
     get_telemetry_event_store,
     register_telemetry_event_store_factory,
     reset_telemetry_event_store_factory_for_tests,
 )
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
-from okto_pulse.core.telemetry.service import TelemetryService
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from core.telemetry.service import TelemetryService
 
 
 # ---------------------------------------------------------------------------
@@ -325,10 +325,10 @@ def _settings(tmp_path: Path, **overrides) -> CoreSettings:
 def test_ts01_port_pure_import_and_separation():
     code = (
         "import sys\n"
-        "from okto_pulse.core.ports import TelemetryEventStore, TelemetryStateStore\n"
+        "from core.ports import TelemetryEventStore, TelemetryStateStore\n"
         "heavy = [m for m in ("
-        "'okto_pulse.core.telemetry.service','okto_pulse.core.telemetry.store',"
-        "'okto_pulse.core.telemetry.sender','requests','sqlite3') "
+        "'core.telemetry.service','core.telemetry.store',"
+        "'core.telemetry.sender','requests','sqlite3') "
         "if m in sys.modules]\n"
         "assert heavy == [], heavy\n"
         "print('PURE_OK')\n"
@@ -633,7 +633,7 @@ def test_ts09_registry_is_fail_closed(tmp_path, caplog):
 def test_ts09_ownership_gate_is_clean_fulfilled(tmp_path):
     """R10-E Pass 2 fulfilled: real core has ZERO LocalTelemetryStore references
     (class removed); gate passes with empty allowlist."""
-    from okto_pulse.core.application.boundary.telemetry_store_ownership_gate import (
+    from core.application.boundary.telemetry_store_ownership_gate import (
         LEDGERED_STORE_FALLBACK,
         run_telemetry_store_ownership_gate,
     )
@@ -653,12 +653,12 @@ def test_ts09_ownership_gate_is_clean_fulfilled(tmp_path):
     svc = tmp_path / "telemetry"
     svc.mkdir(parents=True)
     (svc / "service.py").write_text(
-        "from okto_pulse.core.telemetry.store import LocalTelemetryStore\n"
+        "from core.telemetry.store import LocalTelemetryStore\n"
         "def store():\n    return LocalTelemetryStore('/m', 30)\n",
         encoding="utf-8",
     )
     (svc / "sender.py").write_text(
-        "from okto_pulse.core.telemetry.store import LocalTelemetryStore as LTS\n"
+        "from core.telemetry.store import LocalTelemetryStore as LTS\n"
         "S = LTS\nT = S\nx = T('/m', 30)\n",
         encoding="utf-8",
     )

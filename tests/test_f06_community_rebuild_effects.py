@@ -8,12 +8,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.board_rebuild_ingestion import (
+from pulse_lite.adapters.board_rebuild_ingestion import (
     CommunityBoardRebuildIngestionAdapter,
     exact_rebuild_reservation_lineage_id,
 )
-from okto_pulse.community.adapters.rebuild_effects import CommunityRebuildEffects
-from okto_pulse.core.application.rebuild_processor import (
+from pulse_lite.adapters.rebuild_effects import CommunityRebuildEffects
+from core.application.rebuild_processor import (
     CompensationAction,
     CompensationCommand,
     RebuildCheckpoint,
@@ -22,12 +22,12 @@ from okto_pulse.core.application.rebuild_processor import (
     RebuildOutcomeCode,
     RebuildState,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-from okto_pulse.core.kg.rebuild_service import RebuildStepInput
-from okto_pulse.core.ports.policy_constraint_projection import (
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.kg.rebuild_service import RebuildStepInput
+from core.ports.policy_constraint_projection import (
     PolicyConstraintProjectionResult,
 )
-from okto_pulse.core.ports.consolidation import (
+from core.ports.consolidation import (
     build_exact_consolidation_compensation_binding,
 )
 
@@ -119,7 +119,7 @@ def test_checkpoint_format_refusal_does_not_rewrite_artifacts(tmp_path, fault):
 def test_f06_production_composition_injects_durable_artifact_store(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.community.adapters.composition import (
+    from pulse_lite.adapters.composition import (
         _apply_rebuild_audit_storage,
         _apply_rebuild_ingestion,
     )
@@ -138,7 +138,7 @@ def test_f06_production_composition_injects_durable_artifact_store(
 def test_quarantine_restore_composition_fences_distinct_data_and_kg_roots(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.community.adapters.composition import _apply_quarantine_restore
+    from pulse_lite.adapters.composition import _apply_quarantine_restore
 
     kg_root = (tmp_path / "kg").resolve()
     data_root = (tmp_path / "data").resolve()
@@ -359,7 +359,7 @@ def test_f06_recovery_failure_compensates_checkpoint_without_resolving_sources(
 def test_f06_effect_receipt_and_checkpoint_replay_survive_adapter_recreation(
     monkeypatch, tmp_path: Path
 ) -> None:
-    from okto_pulse.core.kg import canonical_cognitive_preservation as cognitive
+    from core.kg import canonical_cognitive_preservation as cognitive
 
     calls = {"snapshot": 0}
 
@@ -418,7 +418,7 @@ def test_f06_enqueue_crash_keeps_prepared_dlq_baseline_on_replay(
     monkeypatch,
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     class _CrashAfterAdmission(BaseException):
         pass
@@ -559,7 +559,7 @@ def test_restore_refuses_durable_replay_failure_and_replays_failure_receipt(
     replay_summary,
     expected_error,
 ) -> None:
-    from okto_pulse.core.kg import canonical_cognitive_preservation as cognitive
+    from core.kg import canonical_cognitive_preservation as cognitive
 
     monkeypatch.setattr(
         cognitive,
@@ -598,8 +598,8 @@ def test_restore_refuses_durable_replay_failure_and_replays_failure_receipt(
 def test_f06_every_concrete_effect_replays_without_duplicate_side_effect(
     monkeypatch, tmp_path: Path
 ) -> None:
-    from okto_pulse.core.kg import canonical_cognitive_preservation as cognitive
-    from okto_pulse.core.services import application_kg
+    from core.kg import canonical_cognitive_preservation as cognitive
+    from core.services import application_kg
 
     calls = {"snapshot": 0, "quarantine": 0, "enqueue": 0, "restore": 0}
     restored_nodes: list[dict] = []
@@ -894,8 +894,8 @@ def test_f06_quarantine_compensation_uses_governed_restore_capability(
 def test_f06_build_step_uses_core_processor_and_typed_effects(
     monkeypatch, tmp_path: Path
 ) -> None:
-    from okto_pulse.core.kg import canonical_cognitive_preservation as cognitive
-    from okto_pulse.core.services import application_kg
+    from core.kg import canonical_cognitive_preservation as cognitive
+    from core.services import application_kg
 
     monkeypatch.setattr(
         cognitive,
@@ -1075,8 +1075,8 @@ def test_f06_build_step_uses_core_processor_and_typed_effects(
 def test_f06_policy_constraint_rebuild_failure_is_fail_closed(
     monkeypatch, tmp_path: Path
 ) -> None:
-    from okto_pulse.core.kg import canonical_cognitive_preservation as cognitive
-    from okto_pulse.core.services import application_kg
+    from core.kg import canonical_cognitive_preservation as cognitive
+    from core.services import application_kg
 
     monkeypatch.setattr(
         cognitive,

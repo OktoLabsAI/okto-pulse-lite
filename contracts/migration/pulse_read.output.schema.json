@@ -91,8 +91,7 @@
               "$ref": "#/$defs/BoardSettings"
             },
             {
-              "type": "string",
-              "minLength": 1
+              "$ref": "#/$defs/LiteOperationalResource"
             }
           ]
         },
@@ -4821,6 +4820,61 @@
         "details",
         "retryable"
       ]
+    },
+    "LiteOperationalResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "uri",
+        "version",
+        "sha256",
+        "content_bytes",
+        "token_budget",
+        "mime_type",
+        "content"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "bootstrap",
+            "discovery",
+            "specification",
+            "execution",
+            "progress",
+            "project-resources",
+            "knowledge",
+            "recovery"
+          ]
+        },
+        "uri": {
+          "type": "string",
+          "pattern": "^pulse-lite://guides/(bootstrap|discovery|specification|execution|progress|project-resources|knowledge|recovery)$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "token_budget": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mime_type": {
+          "const": "text/markdown"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     },
     "MissingLinkContext": {
       "properties": {

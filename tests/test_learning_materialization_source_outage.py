@@ -2,9 +2,9 @@
 import pytest
 from sqlalchemy.exc import OperationalError
 
-from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
-from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
-from okto_pulse.core.ports.kg_cognitive_source import CognitiveSourceConflict
+from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+from core.ports.kg_cognitive_source import CognitiveSourceConflict
 from test_learning_capture_writer import BOARD, actor, uow, runtime as _runtime
 from test_learning_materialization_worker import work_store as _work_store, deliver_capture_events
 from test_learning_materialization_worker import graph_runtime as _graph_runtime, independent_gates as _independent_gates
@@ -18,7 +18,7 @@ independent_gates = _independent_gates
 @pytest.mark.asyncio
 @pytest.mark.parametrize('failure', ['operational', 'integrity'])
 async def test_worker_distinguishes_source_outage_from_integrity(runtime, work_store, monkeypatch, failure):
-    from okto_pulse.community.adapters import sqlalchemy_kg_cognitive_source as adapter
+    from pulse_lite.adapters import sqlalchemy_kg_cognitive_source as adapter
     factory, _, source_store, request = runtime
     store, discovery = work_store
     async with factory() as session:
@@ -75,8 +75,8 @@ async def test_transient_append_failure_compensates_then_worker_retries(graph_ru
 @pytest.mark.asyncio
 async def test_unavailable_projection_probe_does_not_attempt_graph_repair(graph_runtime, work_store, monkeypatch):
     from unittest.mock import AsyncMock
-    from okto_pulse.core.kg.cognitive_closeout_production import ConsolidationPipelinePersister
-    from okto_pulse.core.kg.interfaces import get_kg_registry
+    from core.kg.cognitive_closeout_production import ConsolidationPipelinePersister
+    from core.kg.interfaces import get_kg_registry
     runtime, _, _, _ = graph_runtime
     factory, _, source_store, _ = runtime
     store, discovery = work_store
@@ -106,8 +106,8 @@ async def test_unavailable_projection_probe_does_not_attempt_graph_repair(graph_
 async def test_missing_native_source_records_never_generate_retrospective_learning(
         runtime, work_store, monkeypatch, tmp_path, missing):
     from unittest.mock import AsyncMock
-    from okto_pulse.community.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
-    from okto_pulse.core.kg.cognitive_closeout_production import ConsolidationPipelinePersister
+    from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
+    from core.kg.cognitive_closeout_production import ConsolidationPipelinePersister
     from test_bug_cognitive_context_adapter import _runtime
 
     factory, assembler, source_store, request = runtime

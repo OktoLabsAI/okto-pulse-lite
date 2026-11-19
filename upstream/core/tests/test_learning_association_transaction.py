@@ -3,11 +3,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from core.kg.interfaces.graph_transaction import (
     LearningBugAssociationReceipt, ProjectionEdgeBeforeImage,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from core.kg.transaction import TransactionOrchestrator
 
 
 def test_missing_capability_does_not_fall_back_to_global_supersedence():

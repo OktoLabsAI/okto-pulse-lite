@@ -8,18 +8,18 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.kg_events import CommunityKGEventsReader
-from okto_pulse.community.adapters.kg_operational import (
+from pulse_lite.adapters.kg_events import CommunityKGEventsReader
+from pulse_lite.adapters.kg_operational import (
     CommunitySqlAlchemyKGOperationalReadModel,
     CommunitySqlAlchemyKGWorkerQueue,
 )
-from okto_pulse.community.adapters.sqlalchemy_canonical_debt import (
+from pulse_lite.adapters.sqlalchemy_canonical_debt import (
     CommunitySqlAlchemyCanonicalDebtStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_global_outbox import (
+from pulse_lite.adapters.sqlalchemy_global_outbox import (
     CommunitySqlAlchemyGlobalOutboxStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     CanonicalDebt,
     ConsolidationAudit,
@@ -28,7 +28,7 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     DomainEventRow,
     GlobalUpdateOutbox,
 )
-from okto_pulse.community.adapters.sqlalchemy_queue_health import (
+from pulse_lite.adapters.sqlalchemy_queue_health import (
     CommunitySqlAlchemyQueueHealthReader,
 )
 

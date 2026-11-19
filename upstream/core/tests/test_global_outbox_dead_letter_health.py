@@ -9,11 +9,11 @@ import pytest
 
 from sqlalchemy_test_models import Board, GlobalUpdateOutbox
 
-from okto_pulse.core.services.kg_health_readiness_service import (
+from core.services.kg_health_readiness_service import (
     build_health_readiness,
 )
-from okto_pulse.core.services.kg_health_service import get_kg_health
-from okto_pulse.core.services.queue_health_service import (
+from core.services.kg_health_service import get_kg_health
+from core.services.queue_health_service import (
     get_active_queue_drilldown,
     get_global_outbox_dead_letter_drilldown,
 )

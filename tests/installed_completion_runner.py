@@ -16,7 +16,7 @@ import pytest  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import test_completion_authenticated_delivery as scenario  # noqa: E402
-from okto_pulse.core.runtime_context import RuntimeValueRegistry, runtime_value_scope  # noqa: E402
+from core.runtime_context import RuntimeValueRegistry, runtime_value_scope  # noqa: E402
 
 
 async def run(root):

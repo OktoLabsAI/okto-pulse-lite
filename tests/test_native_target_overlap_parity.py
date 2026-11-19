@@ -3,9 +3,9 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy import select, update
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.community.adapters.board_source_reader import CommunityBoardSourceReader
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, Spec, Card, ConsolidationQueue
+from core.application.processors.consolidation import ConsolidationProcessor
+from pulse_lite.adapters.board_source_reader import CommunityBoardSourceReader
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, Spec, Card, ConsolidationQueue
 from test_native_target_overlap_projection import seed_overlapping_targets
 from test_projection_materialized_parity import materialize, relationship_set
 

@@ -5,13 +5,13 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.kg.health_state import HealthState, MetricStatus
-from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+from core.kg.health_state import HealthState, MetricStatus
+from core.kg.interfaces.graph_runtime_store import (
     GraphRuntimeObservationState,
     GraphRuntimeState,
 )
-from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
-from okto_pulse.core.kg.materialization_health import (
+from core.kg.interfaces.storage_ref import StorageRef
+from core.kg.materialization_health import (
     BoardHealthCensus,
     CensusStatus,
     HealthProbeDeadline,

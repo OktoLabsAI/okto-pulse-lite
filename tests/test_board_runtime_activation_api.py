@@ -8,12 +8,12 @@ import pytest_asyncio
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 
-from okto_pulse.community.api import boards
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_read_unit_of_work, get_unit_of_work
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
-from okto_pulse.core.kg.guarded_write import GuardedWriteError
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable, GraphCorruption
+from pulse_lite.api import boards
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_read_unit_of_work, get_unit_of_work
+from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
+from core.kg.guarded_write import GuardedWriteError
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable, GraphCorruption
 
 
 @pytest_asyncio.fixture
@@ -83,7 +83,7 @@ async def test_activation_cancellation_is_not_converted_to_ready_or_unavailable(
     ('acquire_writer', 'acquire_writer'), ('secret-token', None),
 ])
 async def test_observation_busy_has_explicit_retry_contract_and_then_recovers(api, caplog, phase, logged_phase):
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphActivationBusy
+    from core.kg.interfaces.graph_errors import GraphActivationBusy
     caplog.set_level('INFO', logger=boards.__name__)
     api.execute.side_effect = [
         GraphActivationBusy('private storage path', details={'owner_token': 'secret-token', 'phase': phase}),
@@ -109,7 +109,7 @@ async def test_observation_busy_has_explicit_retry_contract_and_then_recovers(ap
 
 @pytest.mark.asyncio
 async def test_arbitrary_timeout_has_no_automatic_retry_contract(api):
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout
+    from core.kg.interfaces.graph_errors import GraphQueryTimeout
     api.execute.side_effect = GraphQueryTimeout('unknown phase')
     response = await api.client.post('/boards/board/runtime/activate')
     assert response.status_code == 503
@@ -168,11 +168,11 @@ async def wal_activation(tmp_path, monkeypatch):
     """Real REST dependency/WAL, representative read and simulated graph wait."""
     from sqlalchemy import event
     from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-    from okto_pulse.community.adapters.sqlalchemy_database import install_community_sqlite_pragmas
-    from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-    from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-    from okto_pulse.core.ports.authentication import Principal
+    from pulse_lite.adapters.sqlalchemy_database import install_community_sqlite_pragmas
+    from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+    from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+    from core.ports.authentication import Principal
 
     engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'activation.db'}")
     install_community_sqlite_pragmas(engine)

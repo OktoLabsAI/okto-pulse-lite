@@ -2,12 +2,12 @@
 import pytest
 import okto_grafx
 from okto_grafx import Timestamp
-from okto_pulse.core.kg.logical_transfer import LogicalSchemaError, schema_digest
-from okto_pulse.community.adapters.grafx_schema_bootstrap import ensure_current_grafx_board_schema
-from okto_pulse.community.adapters.grafx_recovery_contracts import (
+from core.kg.logical_transfer import LogicalSchemaError, schema_digest
+from pulse_lite.adapters.grafx_schema_bootstrap import ensure_current_grafx_board_schema
+from pulse_lite.adapters.grafx_recovery_contracts import (
     grafx_recovery_contract, make_grafx_recovery_logical_sink,
 )
-from okto_pulse.community.adapters.logical_transfer_factories import logical_transfer_scope
+from pulse_lite.adapters.logical_transfer_factories import logical_transfer_scope
 
 
 def files(path):

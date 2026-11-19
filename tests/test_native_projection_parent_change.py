@@ -4,12 +4,12 @@ import asyncio
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-from okto_pulse.core.events.types import CardScenarioProjectionChanged
-from okto_pulse.core.ports.card_projection import CARD_CHILD_FAMILIES, CARD_PARENT_RULE, CARD_SCENARIO_RULES
-from okto_pulse.community.adapters.sqlalchemy_models import Card, ConsolidationQueue, Spec
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+from core.events.types import CardScenarioProjectionChanged
+from core.ports.card_projection import CARD_CHILD_FAMILIES, CARD_PARENT_RULE, CARD_SCENARIO_RULES
+from pulse_lite.adapters.sqlalchemy_models import Card, ConsolidationQueue, Spec
 
 from test_projection_materialized_parity import materialize, relationship_set, source
 

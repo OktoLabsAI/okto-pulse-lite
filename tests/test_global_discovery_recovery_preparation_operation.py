@@ -18,35 +18,35 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-import okto_pulse.core.infra.database as database_module
-import okto_pulse.community.adapters.global_discovery_recovery_preparation as preparation_module
+import core.infra.database as database_module
+import pulse_lite.adapters.global_discovery_recovery_preparation as preparation_module
 
-from okto_pulse.community.adapters.global_discovery_recovery import (
+from pulse_lite.adapters.global_discovery_recovery import (
     CommunityRecoverySnapshotFingerprint,
     CommunityRelationalRecoverySnapshotFingerprint,
 )
-from okto_pulse.community.adapters.global_discovery_recovery_preparation import (
+from pulse_lite.adapters.global_discovery_recovery_preparation import (
     CommunityGlobalDiscoveryRecoveryPreparationOperation,
 )
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     RecoveryPreparationRetryableError,
     RecoveryPreparationTerminalError,
 )
-from okto_pulse.community.adapters.rebuild_audit_storage import (
+from pulse_lite.adapters.rebuild_audit_storage import (
     CommunityFileSystemRebuildAuditArtifactStore,
 )
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+from pulse_lite.adapters.relational_schema_lifecycle import (
     register_community_relational_schema_lifecycle,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     build_community_unit_of_work_factory,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+from core.domain.realm import LOCAL_REALM_ID
+from core.kg.interfaces.global_discovery_recovery import (
     GlobalDiscoveryArtifactSnapshot,
     GlobalDiscoveryBoardSeed,
 )
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.ports.global_discovery_recovery_control import (
     CognitivePendingOverlaySnapshot,
     CognitivePendingOverlaySnapshotService,
     GlobalDiscoveryPreparedRevocationService,
@@ -54,7 +54,7 @@ from okto_pulse.core.ports.global_discovery_recovery_control import (
     RecoveryProgressCounts,
     recovery_attempt_id,
 )
-from okto_pulse.core.ports.materialization_health import CensusStatus
+from core.ports.materialization_health import CensusStatus
 
 
 def _initialize_relational_schema(database_path: Path) -> None:
@@ -303,10 +303,10 @@ async def test_materialized_seed_releases_checkout_before_blocked_embedding(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.processors.global_outbox import (
+    from core.application.processors.global_outbox import (
         GlobalOutboxProcessor,
     )
-    from okto_pulse.core.kg import canonical_partition_integrity as partition
+    from core.kg import canonical_partition_integrity as partition
 
     engine = create_async_engine(
         f"sqlite+aiosqlite:///{tmp_path / 'recovery-seed-checkout.db'}",
@@ -366,7 +366,7 @@ async def test_materialized_seed_releases_checkout_before_blocked_embedding(
             return [0.25]
 
     monkeypatch.setattr(
-        "okto_pulse.core.kg.embedding.get_embedding_provider",
+        "core.kg.embedding.get_embedding_provider",
         lambda: _BlockingEmbeddingProvider(),
     )
 

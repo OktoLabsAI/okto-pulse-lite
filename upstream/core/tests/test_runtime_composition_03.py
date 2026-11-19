@@ -14,7 +14,7 @@ from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 
-from okto_pulse.core.composition import (
+from core.composition import (
     ALL_PROVIDER_KEYS,
     REQUIRED_OWNED_PROVIDERS,
     STRICT_RUNTIME_REQUIRED_PROVIDERS,
@@ -110,7 +110,7 @@ def test_kg_registry_deferred_not_required() -> None:
 
 
 def test_create_app_strict_runtime_without_composition_fails_fast() -> None:
-    from okto_pulse.community.app import create_app
+    from pulse_lite.app import create_app
 
     with pytest.raises(RuntimeProviderMissing) as exc:
         create_app(object(), object(), object(), strict_runtime=True)
@@ -119,7 +119,7 @@ def test_create_app_strict_runtime_without_composition_fails_fast() -> None:
 
 
 def test_create_app_strict_runtime_with_incomplete_composition_fails_fast() -> None:
-    from okto_pulse.community.app import create_app
+    from pulse_lite.app import create_app
 
     incomplete = _full_composition(uow_factory=None)
     with pytest.raises(RuntimeProviderMissing) as exc:
@@ -130,7 +130,7 @@ def test_create_app_strict_runtime_with_incomplete_composition_fails_fast() -> N
 def test_create_app_strict_runtime_empty_lifecycle_hooks_fails_before_database(
     monkeypatch,
 ) -> None:
-    from okto_pulse.community import app as app_mod
+    from pulse_lite import app as app_mod
 
     calls: list[str] = []
     monkeypatch.setattr(
@@ -153,8 +153,8 @@ def test_create_app_strict_runtime_empty_lifecycle_hooks_fails_before_database(
 
 
 def test_create_app_runtime_shell_only_skips_database_when_explicit(monkeypatch) -> None:
-    from okto_pulse.community import app as app_mod
-    from okto_pulse.core.infra.config import configure_settings, get_settings
+    from pulse_lite import app as app_mod
+    from core.infra.config import configure_settings, get_settings
 
     calls: list[str] = []
     monkeypatch.setattr(
@@ -191,8 +191,8 @@ def test_create_app_runtime_shell_only_lifespan_avoids_default_side_effects(
     monkeypatch,
     tmp_path,
 ) -> None:
-    from okto_pulse.community import app as app_mod
-    from okto_pulse.core.infra.config import configure_settings, get_settings
+    from pulse_lite import app as app_mod
+    from core.infra.config import configure_settings, get_settings
 
     events: list[str] = []
     side_effects: list[str] = []
@@ -278,8 +278,8 @@ async def test_composition_runtime_runs_lifecycle_hooks_in_order() -> None:
 
 
 def test_composition_module_is_composition_layer() -> None:
-    from okto_pulse.core.application.boundary import ImportBoundaryGate, ImportBoundaryGateInput
-    from okto_pulse.core.application.boundary.layer_resolver import LayerResolver
+    from core.application.boundary import ImportBoundaryGate, ImportBoundaryGateInput
+    from core.application.boundary.layer_resolver import LayerResolver
 
     assert LayerResolver().resolve("okto_pulse/core/composition.py").layer == "composition"
     report = ImportBoundaryGate().run(ImportBoundaryGateInput(mode="blocking"))

@@ -14,23 +14,23 @@ from sqlalchemy.ext.asyncio import async_sessionmaker
 import test_adopted_delivery_report as adopted
 import test_delivery_evidence_integration as delivery
 from test_executor_reviewer_handoff import payload
-from okto_pulse.community.adapters.mcp_auth import make_community_mcp_authenticator
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.mcp_auth import make_community_mcp_authenticator
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.adapters.sqlalchemy_models import (
     Agent, AgentBoard, Base, Card, PermissionPreset, Spec,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.mcp import server
-from okto_pulse.core.ports import McpCredential
-from okto_pulse.core.ports.mcp_resources import freeze_mcp_resource_catalog
-from okto_pulse.core.ports.permission_policy import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from core.domain.realm import RealmScope
+from core.mcp import server
+from core.ports import McpCredential
+from core.ports.mcp_resources import freeze_mcp_resource_catalog
+from core.ports.permission_policy import (
     builtin_permission_presets, flatten_permission_flags,
     registered_permission_flags, set_permission_flag,
 )
-from okto_pulse.core.runtime_registry import register_unit_of_work_factory
-from okto_pulse.core.services.main import AgentService
+from core.runtime_registry import register_unit_of_work_factory
+from core.services.main import AgentService
 
 ledger = delivery.ledger
 
@@ -103,11 +103,11 @@ async def test_pending_operational_remediation_is_authorized_domain_work(
         frozen = freeze_mcp_resource_catalog(server.effective_resource_catalog())
         host = CommunityMcpHostProvider().materialize_catalog(
             server.mcp, resource_catalog=frozen, projection_identity=frozen.identity)
-        from okto_pulse.community.adapters.sqlalchemy_kg_health import CommunitySqlAlchemyKGHealthReader
-        from okto_pulse.core.ports.kg_health import register_kg_health_read_port
-        from okto_pulse.core.application.rebuild_processor import RebuildProcessor
-        from okto_pulse.community.adapters.sqlalchemy_queue_health import CommunitySqlAlchemyQueueHealthReader
-        from okto_pulse.core.ports.queue_health import register_queue_health_read_port
+        from pulse_lite.adapters.sqlalchemy_kg_health import CommunitySqlAlchemyKGHealthReader
+        from core.ports.kg_health import register_kg_health_read_port
+        from core.application.rebuild_processor import RebuildProcessor
+        from pulse_lite.adapters.sqlalchemy_queue_health import CommunitySqlAlchemyQueueHealthReader
+        from core.ports.queue_health import register_queue_health_read_port
         register_queue_health_read_port(CommunitySqlAlchemyQueueHealthReader())
         register_kg_health_read_port(CommunitySqlAlchemyKGHealthReader())
         launch = Mock(side_effect=AssertionError("read must not launch a process"))
@@ -149,7 +149,7 @@ async def test_pending_operational_remediation_is_authorized_domain_work(
             }, raise_on_error=False))
             assert health["board_id"] == delivery.BOARD_ID
             assert health["operator_action"] in {"none", "inspect_telemetry"}
-            from okto_pulse.core.services.kg_health_service import drain_health_probe_runtime
+            from core.services.kg_health_service import drain_health_probe_runtime
             assert await asyncio.to_thread(drain_health_probe_runtime, timeout_s=10.0) == 0
             assert graph_files() == before_graph
             launch.assert_not_called()

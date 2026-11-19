@@ -7,8 +7,8 @@ import time
 import pytest
 from sqlalchemy import event, text
 
-from okto_pulse.community.adapters.materialization_health import CommunitySqlAlchemyMaterializationCensus
-from okto_pulse.core.ports.materialization_health import CensusStatus, HealthProbeDeadline
+from pulse_lite.adapters.materialization_health import CommunitySqlAlchemyMaterializationCensus
+from core.ports.materialization_health import CensusStatus, HealthProbeDeadline
 from test_materialization_health_adapters import _database
 
 

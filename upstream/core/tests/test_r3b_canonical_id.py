@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.services.analytics_service import spec_coverage_summary
+from core.services.analytics_service import spec_coverage_summary
 
 CORE = Path(__file__).resolve().parent.parent / "src" / "okto_pulse" / "core"
 

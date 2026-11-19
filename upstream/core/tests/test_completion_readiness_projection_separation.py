@@ -4,11 +4,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import cognitive_readiness as readiness
-from okto_pulse.core.kg.cognitive_closeout_gate import CognitiveCloseoutGate
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItem
-from okto_pulse.core.ports.kg_operational import KGCanonicalDebtSignal, KGDeadLetterSignal
-from okto_pulse.core.services.main import (
+from core.kg import cognitive_readiness as readiness
+from core.kg.cognitive_closeout_gate import CognitiveCloseoutGate
+from core.kg.rebuild_audit import CognitiveConsolidationItem
+from core.ports.kg_operational import KGCanonicalDebtSignal, KGDeadLetterSignal
+from core.services.main import (
     GovernedCompletionBlocked, _evaluate_cognitive_readiness_or_raise,
 )
 

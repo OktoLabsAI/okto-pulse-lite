@@ -6,21 +6,21 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     DomainEventHandlerExecution,
     DomainEventRow,
 )
-from okto_pulse.community.adapters.sqlalchemy_terminal_debt import (
+from pulse_lite.adapters.sqlalchemy_terminal_debt import (
     CommunitySqlAlchemyPolicyProjectionTerminalDebtReader,
     POLICY_CONSTRAINT_PROJECTION_HANDLER,
     TerminalDebtPolicyProjectionReadError,
 )
-from okto_pulse.core.domain.terminal_debt import (
+from core.domain.terminal_debt import (
     TerminalDebtActionOwner,
     TerminalDebtDomain,
 )
-from okto_pulse.core.ports.terminal_debt import PolicyProjectionTerminalDebtReader
+from core.ports.terminal_debt import PolicyProjectionTerminalDebtReader
 
 
 @pytest.fixture

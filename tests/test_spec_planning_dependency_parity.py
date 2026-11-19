@@ -6,16 +6,16 @@ from unittest.mock import AsyncMock
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, Card, CardType, DomainEventRow, Spec, SpecHistory, SpecStatus,
 )
-from okto_pulse.community.adapters.sqlalchemy_spec_dependency import CommunitySqlAlchemySpecDependency
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
-from okto_pulse.core.mcp import server
-from okto_pulse.core.services.main import SpecService
-from okto_pulse.core.services.spec_dependency import SpecDependencyService
+from pulse_lite.adapters.sqlalchemy_spec_dependency import CommunitySqlAlchemySpecDependency
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.domain.realm import RealmScope
+from core.domain.spec_planning import SpecPlanningManifest
+from core.mcp import server
+from core.services.main import SpecService
+from core.services.spec_dependency import SpecDependencyService
 from test_spec_planning_lint_parity import (
     composition_client, db_factory, current_manifest, _validation_payload, _record_lint,
 )
@@ -27,14 +27,14 @@ __all__ = ['composition_client', 'db_factory']
 
 @pytest.fixture
 def verification_capability(tmp_path):
-    from okto_pulse.community.adapters.sqlalchemy_architecture_persistence import CommunitySqlAlchemyArchitecturePersistence
-    from okto_pulse.community.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
-    from okto_pulse.core.ports.architecture_persistence import register_architecture_persistence_port
-    from okto_pulse.core.ports.structured_spec import register_structured_spec_store
-    from okto_pulse.community.adapters.test_evidence import (
+    from pulse_lite.adapters.sqlalchemy_architecture_persistence import CommunitySqlAlchemyArchitecturePersistence
+    from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
+    from core.ports.architecture_persistence import register_architecture_persistence_port
+    from core.ports.structured_spec import register_structured_spec_store
+    from pulse_lite.adapters.test_evidence import (
         CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier,
     )
-    from okto_pulse.core.ports.test_evidence import (
+    from core.ports.test_evidence import (
         register_test_evidence_write_verifier, resolve_test_evidence_write_verifier,
         reset_test_evidence_write_verifier_for_tests,
     )
@@ -124,8 +124,8 @@ async def test_planning_accepts_pending_predecessor_but_start_waits_for_done(
     await _record_lint(db_factory, board_id, spec_id, findings=())
     async with db_factory() as db:
         spec = await db.get(Spec, spec_id)
-        from okto_pulse.core.ports.delivery_inventory import default_delivery_inventory_policy
-        from okto_pulse.core.ports.test_evidence import supported_test_verification_methods
+        from core.ports.delivery_inventory import default_delivery_inventory_policy
+        from core.ports.test_evidence import supported_test_verification_methods
         fields = ('id', 'board_id', 'spec_id', 'card_type', 'status', 'archived',
                   'test_scenario_ids', 'title', 'description', 'details')
         cards = (await db.execute(select(Card).where(Card.spec_id == spec_id))).scalars().all()

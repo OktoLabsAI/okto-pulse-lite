@@ -4,13 +4,13 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters import sqlalchemy_analytics_evidence
-from okto_pulse.community.api import analytics_transport
-from okto_pulse.community.api.analytics import router
-from okto_pulse.community.api.deps import get_unit_of_work
+from pulse_lite.adapters import sqlalchemy_analytics_evidence
+from pulse_lite.api import analytics_transport
+from pulse_lite.api.analytics import router
+from pulse_lite.api.deps import get_unit_of_work
 
 
 def application():

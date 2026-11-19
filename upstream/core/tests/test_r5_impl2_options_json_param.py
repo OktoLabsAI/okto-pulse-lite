@@ -7,8 +7,8 @@ async def test_native_choice_objects_persist_through_real_handler():
     import uuid
     from unittest.mock import AsyncMock, patch
 
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.infra.database import get_session_factory
+    from core.mcp import server as mcp_server
     from sqlalchemy_test_models import (
         Board,
         Card,

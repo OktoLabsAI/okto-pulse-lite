@@ -6,8 +6,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.application.use_cases import ActorContext
-from okto_pulse.core.domain.realm import RealmScope
+from core.application.use_cases import ActorContext
+from core.domain.realm import RealmScope
 
 
 def _actor(board_id: str) -> ActorContext:
@@ -21,7 +21,7 @@ def _actor(board_id: str) -> ActorContext:
 
 @pytest.mark.asyncio
 async def test_sse_endpoint_rejects_invalid_since(db_factory):
-    from okto_pulse.community.api.kg_routes import stream_kg_events
+    from pulse_lite.api.kg_routes import stream_kg_events
     from fastapi import HTTPException
 
     with pytest.raises(HTTPException) as exc:
@@ -31,7 +31,7 @@ async def test_sse_endpoint_rejects_invalid_since(db_factory):
 
 @pytest.mark.asyncio
 async def test_sse_endpoint_returns_streaming_response(db_factory):
-    from okto_pulse.community.api.kg_routes import stream_kg_events
+    from pulse_lite.api.kg_routes import stream_kg_events
     from fastapi.responses import StreamingResponse
 
     resp = await stream_kg_events(board_id="b1", since=None)
@@ -43,7 +43,7 @@ async def test_sse_endpoint_returns_streaming_response(db_factory):
 @pytest.mark.asyncio
 async def test_sse_endpoint_streams_outbox_events(db_factory):
     """Seed GlobalUpdateOutbox rows and assert the stream emits them."""
-    from okto_pulse.community.api.kg_routes import stream_kg_events
+    from pulse_lite.api.kg_routes import stream_kg_events
     from sqlalchemy_test_models import GlobalUpdateOutbox
 
     factory = db_factory

@@ -3,10 +3,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.enums import CardStatus
-from okto_pulse.core.ports.spec_coverage_query import SpecCoverageGraphFacts
-from okto_pulse.core.services.spec_coverage_graph import build_spec_coverage_graph_scope
-from okto_pulse.core.services.spec_coverage_query import project_spec_coverage
+from core.domain.enums import CardStatus
+from core.ports.spec_coverage_query import SpecCoverageGraphFacts
+from core.services.spec_coverage_graph import build_spec_coverage_graph_scope
+from core.services.spec_coverage_query import project_spec_coverage
 from test_spec_coverage_query import source, QUERY, native_delivery_snapshot
 
 QUERY = replace(QUERY, read_graph=True)

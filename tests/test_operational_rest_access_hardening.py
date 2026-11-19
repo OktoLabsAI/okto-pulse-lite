@@ -9,39 +9,39 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import (
+from pulse_lite.api.auth_deps import (
     get_current_user,
     get_realm_id,
     require_principal,
     require_user,
 )
-from okto_pulse.community.api.cognitive_action_center import (
+from pulse_lite.api.cognitive_action_center import (
     router as cognitive_action_center_router,
 )
-from okto_pulse.community.api.deps import get_unit_of_work
-import okto_pulse.community.api.kg_cognitive_badges as cognitive_badges_api
-import okto_pulse.community.api.kg_cognitive_candidates as cognitive_candidates_api
-import okto_pulse.community.api.kg_cognitive_pending as cognitive_pending_api
-from okto_pulse.community.api.kg_cognitive_badges import (
+from pulse_lite.api.deps import get_unit_of_work
+import pulse_lite.api.kg_cognitive_badges as cognitive_badges_api
+import pulse_lite.api.kg_cognitive_candidates as cognitive_candidates_api
+import pulse_lite.api.kg_cognitive_pending as cognitive_pending_api
+from pulse_lite.api.kg_cognitive_badges import (
     router as cognitive_badges_router,
 )
-from okto_pulse.community.api.kg_cognitive_candidate_commands import (
+from pulse_lite.api.kg_cognitive_candidate_commands import (
     router as cognitive_candidate_commands_router,
 )
-from okto_pulse.community.api.kg_cognitive_candidates import (
+from pulse_lite.api.kg_cognitive_candidates import (
     router as cognitive_candidates_router,
 )
-from okto_pulse.community.api.kg_cognitive_pending import (
+from pulse_lite.api.kg_cognitive_pending import (
     router as cognitive_pending_router,
 )
-from okto_pulse.community.api.kg_health import router as kg_health_router
-from okto_pulse.community.api.kg_routes import router as kg_routes_router
-from okto_pulse.community.api.kg_routes import (
+from pulse_lite.api.kg_health import router as kg_health_router
+from pulse_lite.api.kg_routes import router as kg_routes_router
+from pulse_lite.api.kg_routes import (
     require_kg_board_actor,
     require_kg_board_writer_actor,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.ports.authentication import Principal
+from core.domain.realm import LOCAL_REALM_ID
+from core.ports.authentication import Principal
 
 
 class _Boards:
@@ -164,11 +164,11 @@ OWN_BOARD = SimpleNamespace(id="board-b", owner_id="user-a")
 
 @pytest.mark.parametrize("profile", ["summary", "full"])
 def test_health_readiness_transports_unknown_debt_without_numeric_coercion(monkeypatch, profile):
-    from okto_pulse.core.application.use_cases.kg_health import (
+    from core.application.use_cases.kg_health import (
         GetKgHealthReadinessResult, GetKgHealthReadinessUseCase,
     )
-    from okto_pulse.core.application.use_cases.code_traceability_kg_access import EvaluateCodeTraceabilityKGReadAccessUseCase
-    from okto_pulse.core.domain.code_traceability_kg import (
+    from core.application.use_cases.code_traceability_kg_access import EvaluateCodeTraceabilityKGReadAccessUseCase
+    from core.domain.code_traceability_kg import (
         CODE_TRACEABILITY_KG_READ_PERMISSIONS, code_traceability_kg_read_decision,
     )
 

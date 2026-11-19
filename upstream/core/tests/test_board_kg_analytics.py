@@ -2,19 +2,19 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     AnalyticsExclusionSummary,
     AnalyticsFoundationQuery,
     AnalyticsPopulationScope,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.ports.board_kg_analytics import (
+from core.ports.board_kg_analytics import (
     BoardKgAnalyticsResultState,
     BoardKgCognitiveStatus,
     BoardKgHealthEvidenceSnapshot,
     BoardKgHealthState,
 )
-from okto_pulse.core.services.board_kg_analytics import (
+from core.services.board_kg_analytics import (
     BoardKgAnalyticsService,
     read_board_kg_health_evidence,
     resolve_board_kg_cognitive_status,
@@ -158,7 +158,7 @@ def test_board_scope_mismatch_fails_before_projection():
 async def test_public_health_evidence_facade_returns_strict_board_scoped_contract(
     monkeypatch,
 ):
-    from okto_pulse.core.services import kg_health_service
+    from core.services import kg_health_service
 
     async def fake_health(board_id, context):
         assert board_id == "board-1"
@@ -183,7 +183,7 @@ async def test_public_health_evidence_facade_returns_strict_board_scoped_contrac
 
 @pytest.mark.asyncio
 async def test_public_health_evidence_facade_rejects_cross_board_payload(monkeypatch):
-    from okto_pulse.core.services import kg_health_service
+    from core.services import kg_health_service
 
     async def fake_health(_board_id, _context):
         payload = _health()
@@ -260,7 +260,7 @@ def _readable_health():
 
 @pytest.mark.asyncio
 async def test_partial_telemetry_preserves_independent_component_evidence(monkeypatch):
-    from okto_pulse.core.services import kg_health_service
+    from core.services import kg_health_service
 
     async def health(_board_id, _context):
         return _readable_health()

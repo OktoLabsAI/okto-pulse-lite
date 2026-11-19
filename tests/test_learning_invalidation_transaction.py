@@ -3,8 +3,8 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
-from okto_pulse.core.kg.interfaces.graph_transaction import LearningAssociationInvalidationTransaction
+from core.kg.interfaces.graph_errors import GraphError
+from core.kg.interfaces.graph_transaction import LearningAssociationInvalidationTransaction
 from test_learning_association_transaction import graph as _graph, state, BOARD
 
 graph = _graph

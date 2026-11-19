@@ -6,9 +6,9 @@ from pathlib import Path
 
 from sqlalchemy import create_engine, func, insert, select, update
 
-import okto_pulse.community.adapters.global_discovery_recovery_worker as worker_module
-import okto_pulse.community.adapters.sqlalchemy_models as models
-import okto_pulse.core.ports.global_discovery_recovery_control as recovery_contract
+import pulse_lite.adapters.global_discovery_recovery_worker as worker_module
+import pulse_lite.adapters.sqlalchemy_models as models
+import core.ports.global_discovery_recovery_control as recovery_contract
 
 
 NOW = datetime(2026, 7, 17, 13, 0, tzinfo=timezone.utc)

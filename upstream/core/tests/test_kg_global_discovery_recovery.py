@@ -9,8 +9,8 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from memory_rebuild_audit_storage import InMemoryRebuildAuditArtifactStore
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.global_discovery_recovery import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.global_discovery_recovery import (
     GLOBAL_RECOVERY_SCOPE,
     GlobalDiscoveryBoardInventory,
     GlobalDiscoveryRecoveryError,
@@ -23,29 +23,29 @@ from okto_pulse.core.kg.global_discovery_recovery import (
     empty_global_discovery_recovery_board_seed,
     inventory_from_source_rows,
 )
-from okto_pulse.core.kg.global_discovery_recovery_control import (
+from core.kg.global_discovery_recovery_control import (
     RECOVERY_PREPARED_TTL_SECONDS,
     RecoveryProgressCounts,
     RecoveryRunBinding,
     RecoveryStartCommand,
     recovery_attempt_id,
 )
-from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+from core.kg.interfaces.global_discovery_recovery import (
     GlobalDiscoveryArtifactSnapshot,
     GlobalDiscoveryBoardSeed,
     GlobalDiscoveryCutoverResult,
     GlobalDiscoveryDigestSeed,
     GlobalDiscoveryRecovery,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-from okto_pulse.core.kg.rebuild_sources import cognitive_durable_digest_from_rows
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.kg.rebuild_sources import cognitive_durable_digest_from_rows
+from core.ports.global_discovery_recovery_control import (
     GlobalDiscoveryRecoveryBoardSeedInputService,
     GlobalDiscoveryRecoveryBoardSeedService,
     GlobalDiscoveryRecoveryPreparationService,
 )
-from okto_pulse.core.kg.single_writer_lock import LockAcquisition
-from okto_pulse.core.kg.write_barrier import has_active_global_guard
+from core.kg.single_writer_lock import LockAcquisition
+from core.kg.write_barrier import has_active_global_guard
 
 
 class _Lock:
@@ -326,7 +326,7 @@ def test_empty_recovery_seed_uses_canonical_zero_source_projection(
             return [0.25, 0.75]
 
     monkeypatch.setattr(
-        "okto_pulse.core.kg.embedding.get_embedding_provider",
+        "core.kg.embedding.get_embedding_provider",
         lambda: _EmbeddingProvider(),
     )
 
@@ -349,14 +349,14 @@ def test_empty_recovery_seed_uses_canonical_zero_source_projection(
 async def test_recovery_seed_uses_captured_overlay_without_live_ledger_read(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.processors.global_outbox import (
+    from core.application.processors.global_outbox import (
         GlobalOutboxProcessor,
     )
-    from okto_pulse.core.kg import canonical_partition_integrity as partition
-    from okto_pulse.core.kg.canonical_learning_partition import (
+    from core.kg import canonical_partition_integrity as partition
+    from core.kg.canonical_learning_partition import (
         HISTORICAL_DEBT_REASON,
     )
-    from okto_pulse.core.kg.connectivity_guard import (
+    from core.kg.connectivity_guard import (
         CANONICAL_LEARNING_WORKING_ONLY_REASON,
     )
 
@@ -406,7 +406,7 @@ async def test_recovery_seed_uses_captured_overlay_without_live_ledger_read(
         forbidden_live_overlay,
     )
     monkeypatch.setattr(
-        "okto_pulse.core.kg.embedding.get_embedding_provider",
+        "core.kg.embedding.get_embedding_provider",
         lambda: _EmbeddingProvider(),
     )
 
@@ -1413,8 +1413,8 @@ def test_preflight_manifest_covers_every_board_and_is_hash_bound():
 def test_manifest_refs_are_content_addressed_and_confirmation_ids_are_create_only(
     monkeypatch,
 ):
-    from okto_pulse.core.kg import global_discovery_recovery as recovery_module
-    from okto_pulse.core.kg import rebuild_confirmation as confirmation_module
+    from core.kg import global_discovery_recovery as recovery_module
+    from core.kg import rebuild_confirmation as confirmation_module
 
     service = GlobalDiscoveryRecoveryService(
         recovery=_Recovery(),
@@ -1566,7 +1566,7 @@ def test_active_pointer_fails_closed_without_exact_owner_status(invalid_truth):
 
 
 def test_active_pointer_repair_cas_preserves_a_concurrent_new_owner():
-    from okto_pulse.core.kg.global_discovery_recovery import _canonical_sha256
+    from core.kg.global_discovery_recovery import _canonical_sha256
 
     class InterleavingStore(InMemoryRebuildAuditArtifactStore):
         replacement = None
@@ -2026,7 +2026,7 @@ def test_failed_run_without_receipt_preserves_canonical_failure_truth():
 
 
 def test_proven_prephysical_failure_releases_fence_without_receipt(monkeypatch):
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg.global_discovery_writer import (
         GlobalDiscoveryWriterLease,
     )
 
@@ -2321,7 +2321,7 @@ def test_ambiguous_failed_run_blocks_different_recovery_until_same_run_resumes()
         manifest_ref=str(third_preflight["manifest_ref"]),
         preflight_hash=str(third_preflight["preflight_hash"]),
     )
-    from okto_pulse.core.kg.global_discovery_recovery import _active_run
+    from core.kg.global_discovery_recovery import _active_run
 
     _active_run.clear()  # simulate a fresh process; durable pending still fences
     with pytest.raises(GlobalDiscoveryRecoveryError) as contention:
@@ -2402,8 +2402,8 @@ def test_scope_is_explicitly_global():
 
 
 def test_recovery_registry_slot_fails_closed_when_not_composed():
-    from okto_pulse.core.composition import RuntimeProviderMissing
-    from okto_pulse.core.kg.interfaces.registry import KGProviderRegistry
+    from core.composition import RuntimeProviderMissing
+    from core.kg.interfaces.registry import KGProviderRegistry
 
     with pytest.raises(RuntimeProviderMissing):
         KGProviderRegistry().require_global_discovery_recovery()
@@ -2413,7 +2413,7 @@ def test_workflow_adds_candidate_before_similarity_and_proposal():
     from pathlib import Path
 
     workflow = (
-        Path(__file__).parents[1] / "src/okto_pulse/core/mcp/resources/workflows/kg.md"
+        Path(__file__).parents[1] / "src/core/mcp/resources/workflows/kg.md"
     ).read_text(encoding="utf-8")
     block = workflow.split("**Consolidation workflow:**", 1)[1].split("```", 2)[1]
     add_at = block.index("okto_pulse_kg_add_node_candidate")
@@ -2426,13 +2426,13 @@ def test_workflow_adds_candidate_before_similarity_and_proposal():
 @pytest.mark.asyncio
 async def test_outbox_writer_uses_same_durable_global_fence():
     from coordination_fakes import FakeWriteLockPort
-    from okto_pulse.core.application.processors.global_outbox import (
+    from core.application.processors.global_outbox import (
         GlobalOutboxProcessor,
     )
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg.global_discovery_writer import (
         GlobalDiscoveryWriterLease,
     )
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         get_write_lock_port,
         register_coordination_providers,
     )
@@ -2453,11 +2453,11 @@ async def test_outbox_writer_uses_same_durable_global_fence():
 
 def test_global_writer_guard_rejects_an_expired_exact_fencing_token():
     from coordination_fakes import FakeWriteLockPort
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg.global_discovery_writer import (
         GlobalDiscoveryWriterFenceLost,
         GlobalDiscoveryWriterLease,
     )
-    from okto_pulse.core.kg.single_writer_lock import KGSingleWriterLock
+    from core.kg.single_writer_lock import KGSingleWriterLock
 
     port = FakeWriteLockPort()
     lease = GlobalDiscoveryWriterLease.acquire(
@@ -2489,7 +2489,7 @@ class _OutboxStore:
 
 
 def _outbox_row(event_id: str, error: str):
-    from okto_pulse.core.ports.global_outbox import GlobalOutboxEventRecord
+    from core.ports.global_outbox import GlobalOutboxEventRecord
 
     now = datetime.now(timezone.utc)
     return GlobalOutboxEventRecord(
@@ -2509,9 +2509,9 @@ def _outbox_row(event_id: str, error: str):
 async def test_delivery_requeues_only_global_open_dlq_and_leaves_commit_to_uow(
     monkeypatch,
 ):
-    from okto_pulse.core.application.kg_operations import CoreKnowledgeGraphOperations
-    from okto_pulse.core.kg import canonical_demotion_global_sync as sync_module
-    from okto_pulse.core.ports import global_outbox as outbox_module
+    from core.application.kg_operations import CoreKnowledgeGraphOperations
+    from core.kg import canonical_demotion_global_sync as sync_module
+    from core.ports import global_outbox as outbox_module
 
     global_open = _outbox_row("global", "graph_unavailable: bad WAL")
     memory_pressure = _outbox_row(
@@ -2551,7 +2551,7 @@ async def test_delivery_requeues_only_global_open_dlq_and_leaves_commit_to_uow(
 async def test_uow_seed_input_capture_requires_exact_overlay_coverage(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.kg_operations import CoreKnowledgeGraphOperations
+    from core.application.kg_operations import CoreKnowledgeGraphOperations
 
     relational_context = object()
     calls: list[tuple[object, str, dict[str, str]]] = []
@@ -2605,9 +2605,9 @@ async def test_uow_seed_input_capture_requires_exact_overlay_coverage(
 async def test_delivery_failure_between_dlq_reset_and_enqueue_never_commits(
     monkeypatch,
 ):
-    from okto_pulse.core.application.kg_operations import CoreKnowledgeGraphOperations
-    from okto_pulse.core.kg import canonical_demotion_global_sync as sync_module
-    from okto_pulse.core.ports import global_outbox as outbox_module
+    from core.application.kg_operations import CoreKnowledgeGraphOperations
+    from core.kg import canonical_demotion_global_sync as sync_module
+    from core.ports import global_outbox as outbox_module
 
     row = _outbox_row("global", "graph_corruption: bad WAL")
     store = _OutboxStore([row])

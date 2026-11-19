@@ -6,13 +6,13 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases import policy_governance as policy
-from okto_pulse.core.application.use_cases import semantic_guideline_governance as governance
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType, PolicySubjectRef, PolicySubjectSnapshot
-from okto_pulse.core.domain.guideline_semantic_exceptions import SemanticMetricWaiverEventType
-from okto_pulse.core.domain.quality_assessment import FindingAnchorType, UnboundFindingAnchor
-from okto_pulse.core.ports.guideline_policy import GuidelinePolicySubjectConflict
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases import policy_governance as policy
+from core.application.use_cases import semantic_guideline_governance as governance
+from core.domain.guideline_policy import PolicyEntityType, PolicySubjectRef, PolicySubjectSnapshot
+from core.domain.guideline_semantic_exceptions import SemanticMetricWaiverEventType
+from core.domain.quality_assessment import FindingAnchorType, UnboundFindingAnchor
+from core.ports.guideline_policy import GuidelinePolicySubjectConflict
 from test_skb3_semantic_guideline_application import _Port, _Uow, _binding, _submission, NOW, DIGEST
 
 
@@ -52,7 +52,7 @@ async def test_new_sprint_policy_writes_are_refused_before_commit(operation):
     port, uow, submission, actor = _retired_fixture()
     evidence = submission.metric_results[0].evidence_refs
     common = dict(board_id="board-1", idempotency_key="new-operation")
-    from okto_pulse.core.application.use_cases.semantic_guideline_v2 import (
+    from core.application.use_cases.semantic_guideline_v2 import (
         SealSemanticGuidelineAssessmentV2Command, SealSemanticGuidelineAssessmentV2UseCase,
     )
     from test_skb31_semantic_guideline_v2_application import _draft, _pinpoint
@@ -91,7 +91,7 @@ async def test_new_sprint_policy_writes_are_refused_before_commit(operation):
 
 @pytest.mark.asyncio
 async def test_native_writer_refuses_sprint_without_uow_before_resolving_adapters():
-    from okto_pulse.core.application.use_cases.semantic_guideline_v2 import (
+    from core.application.use_cases.semantic_guideline_v2 import (
         SealSemanticGuidelineAssessmentV2Command, SealSemanticGuidelineAssessmentV2UseCase,
     )
     from test_skb31_semantic_guideline_v2_application import _draft, _pinpoint

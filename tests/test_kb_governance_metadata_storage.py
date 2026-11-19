@@ -7,18 +7,18 @@ import pytest_asyncio
 from sqlalchemy import JSON, inspect, select, update
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     StorageFormatError, current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory, install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board, Ideation, Refinement, Spec,
     IdeationKnowledgeBase, RefinementKnowledgeBase, SpecKnowledgeBase,
 )
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 from test_current_relational_schema import snapshot
 
 KB_MODELS = (IdeationKnowledgeBase, RefinementKnowledgeBase, SpecKnowledgeBase)

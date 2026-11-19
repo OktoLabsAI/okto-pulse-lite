@@ -11,8 +11,8 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.kg.schema_contract import MULTI_REL_TYPES, NODE_TYPES
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from core.kg.schema_contract import MULTI_REL_TYPES, NODE_TYPES
+from core.kg.transaction import TransactionOrchestrator
 
 from kg_schema_testing import (
     bootstrap_board_graph,

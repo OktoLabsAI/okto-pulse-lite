@@ -13,15 +13,15 @@ from threading import Event
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.community.adapters import graph_operation_guards as guards
-from okto_pulse.community.adapters.graph_route_resolver import (
+from pulse_lite.config import CommunitySettings
+from pulse_lite.adapters import graph_operation_guards as guards
+from pulse_lite.adapters.graph_route_resolver import (
     CommunityGraphRouteResolver,
 )
-from okto_pulse.community.adapters.graph_backend_binding import (
+from pulse_lite.adapters.graph_backend_binding import (
     CommunityGraphBackendBindingStore,
 )
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphUnavailable,
     GraphLockContention,
 )
@@ -73,7 +73,7 @@ def test_settings_only_publish_supported_backend_and_constructor_knobs(tmp_path)
         CommunitySettings(
             _env_file=None, data_dir=str(tmp_path), kg_graph_backend="ladybug"
         )
-    from okto_pulse.community.adapters.sqlalchemy_runtime_settings_service import (
+    from pulse_lite.adapters.sqlalchemy_runtime_settings_service import (
         GRAPH_DB_KEYS,
     )
 
@@ -90,10 +90,10 @@ def test_settings_only_publish_supported_backend_and_constructor_knobs(tmp_path)
 
 
 def test_budget_is_a_valid_rest_projection_without_invented_database_limit(tmp_path):
-    from okto_pulse.community.adapters.graph_runtime_budget import (
+    from pulse_lite.adapters.graph_runtime_budget import (
         build_native_runtime_budget_snapshot,
     )
-    from okto_pulse.community.api.kg_health import NativeRuntimeBudget
+    from pulse_lite.api.kg_health import NativeRuntimeBudget
     from dataclasses import fields
 
     settings = CommunitySettings(
@@ -114,7 +114,7 @@ def test_budget_is_a_valid_rest_projection_without_invented_database_limit(tmp_p
 
 @pytest.mark.parametrize("deny", [False, True])
 def test_explicit_privacy_erases_only_board_graph_artifacts_under_fence(tmp_path, deny):
-    from okto_pulse.community.adapters.grafx_board_storage import (
+    from pulse_lite.adapters.grafx_board_storage import (
         grafx_board_privacy_scope,
         erase_grafx_board_privacy_storage,
     )
@@ -221,9 +221,9 @@ class BlockNative(importlib.abc.MetaPathFinder):
         if fullname.split('.')[0] in {'ladybug', 'kuzu'}:
             raise AssertionError('retired native import: '+fullname)
 sys.meta_path.insert(0, BlockNative())
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.community.adapters.routed_graph_composition import build_community_routed_graph_composition
-from okto_pulse.community.main import create_community_app
+from pulse_lite.config import CommunitySettings
+from pulse_lite.adapters.routed_graph_composition import build_community_routed_graph_composition
+from pulse_lite.main import create_community_app
 settings = CommunitySettings(_env_file=None)
 bundle = build_community_routed_graph_composition(settings=settings)
 assert set(bundle.registry_providers()) == {
@@ -233,7 +233,7 @@ assert set(bundle.registry_providers()) == {
     'global_discovery_runtime', 'global_discovery_recovery', 'quarantine_restore',
 }
 assert all(bundle.registry_providers()[name] is not None for name in ('ranked_graph_search', 'graph_history', 'graph_analytics', 'graph_health_observation'))
-from okto_pulse.core.infra.config import configure_settings
+from core.infra.config import configure_settings
 configure_settings(lambda: settings)
 app = create_community_app()
 assert app is not None
@@ -253,7 +253,7 @@ print('grafx-only app composed')
 @pytest.mark.parametrize("artifact", ["graph.lbug", "graph.lbug.wal", "rollout"])
 @pytest.mark.parametrize("mixed", [False, True])
 def test_privacy_refuses_incompatible_storage_before_any_deletion(tmp_path, artifact, mixed):
-    from okto_pulse.community.adapters.grafx_board_storage import (
+    from pulse_lite.adapters.grafx_board_storage import (
         grafx_board_privacy_scope, grafx_board_privacy_storage_present,
         erase_grafx_board_privacy_storage,
     )

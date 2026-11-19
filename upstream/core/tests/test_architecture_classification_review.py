@@ -7,16 +7,16 @@ from datetime import UTC, datetime
 
 import pytest
 
-from okto_pulse.core.domain.architecture_candidates import (
+from core.domain.architecture_candidates import (
     AdoptedArchitectureDesign,
     ArchitectureCandidateIssue,
     project_architecture_candidates,
 )
-from okto_pulse.core.domain.architecture_classification_review import (
+from core.domain.architecture_classification_review import (
     ArchitectureClassificationReadError,
     architecture_classification_review,
 )
-from okto_pulse.core.ports.architecture_classification import ArchitectureDecisionRecord
+from core.ports.architecture_classification import ArchitectureDecisionRecord
 
 
 def sources(*interfaces, revision=1, complete=True):

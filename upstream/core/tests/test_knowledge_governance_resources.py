@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from okto_pulse.core.mcp import server
+from core.mcp import server
 
 
 URI = "okto-pulse://reference/knowledge-governance"

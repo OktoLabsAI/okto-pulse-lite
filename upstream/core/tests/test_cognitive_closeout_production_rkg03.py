@@ -7,7 +7,7 @@ import threading
 
 import pytest
 
-from okto_pulse.core.kg import cognitive_closeout_production as ccp
+from core.kg import cognitive_closeout_production as ccp
 
 U = "11111111-1111-1111-1111-111111111111"
 ANALYSIS_WITH_ALT = (

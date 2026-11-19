@@ -29,24 +29,24 @@ from datetime import datetime, timezone
 
 import pytest
 
-import okto_pulse.core.services.kg_health_service as health_service
+import core.services.kg_health_service as health_service
 from kg_registry_testing import configure_real_graph_test_kg_registry
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.memory_pressure import FailureEvent
-from okto_pulse.core.kg.memory_pressure_collector import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.memory_pressure import FailureEvent
+from core.kg.memory_pressure_collector import (
     clear_board,
     get_failures,
     record_failure,
     record_write_success,
 )
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     KGPrimitiveError,
     RECOVERY_WRITABLE_STATE,
     _resolve_commit_kg_health_state,
     commit_consolidation,
     reset_commit_health_cache_for_tests,
 )
-from okto_pulse.core.kg.schemas import CommitConsolidationRequest
+from core.kg.schemas import CommitConsolidationRequest
 
 from test_kg_primitives_connectivity_guard import (
     _begin_with_learning,
@@ -422,7 +422,7 @@ async def test_resolver_returns_permissive_state_for_empty_graph(
     async with db_factory() as db:
         state = await _resolve_commit_kg_health_state(board_id, db)
     assert state == RECOVERY_WRITABLE_STATE
-    from okto_pulse.core.kg.connectivity_guard import DEGRADED_KG_STATES
+    from core.kg.connectivity_guard import DEGRADED_KG_STATES
 
     assert state not in DEGRADED_KG_STATES
 

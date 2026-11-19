@@ -1,9 +1,9 @@
 """Removed compatibility writers cannot reach the current mutation runtime."""
 import pytest
 
-from okto_pulse.core.application import use_cases
-from okto_pulse.core.domain.mcp_permission_registry import MCP_TOOL_PERMISSION_POLICIES
-from okto_pulse.core.mcp import server
+from core.application import use_cases
+from core.domain.mcp_permission_registry import MCP_TOOL_PERMISSION_POLICIES
+from core.mcp import server
 
 
 @pytest.mark.parametrize('suffix,command', [

@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.delivery_evidence import (
+from core.domain.delivery_evidence import (
     DeliveryBinding,
     DeliveryContribution,
     DeliveryObligation,
@@ -13,12 +13,12 @@ from okto_pulse.core.domain.delivery_evidence import (
     read_delivery_contributions,
     delivery_execution_ids,
 )
-from okto_pulse.core.domain.enums import CardStatus
-from okto_pulse.core.models.delivery_evidence import (
+from core.domain.enums import CardStatus
+from core.models.delivery_evidence import (
     CardDeliveryEvidenceInput,
     CardDeliveryEvidenceBatchInput,
 )
-from okto_pulse.core.services.delivery_evidence import require_card_delivery
+from core.services.delivery_evidence import require_card_delivery
 from test_delivery_evidence_domain import BINDING, IMPLEMENTATION, SNAPSHOT
 
 
@@ -213,7 +213,7 @@ def test_current_storage_resolves_only_explicit_binding_receipts():
 
 @pytest.mark.asyncio
 async def test_card_gate_before_done_uses_the_same_completion_predicate(monkeypatch):
-    from okto_pulse.core.services import delivery_evidence as service
+    from core.services import delivery_evidence as service
     from test_delivery_card_readiness import ready_snapshot
 
     store = SimpleNamespace(load_snapshot=AsyncMock())

@@ -7,30 +7,30 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphCorruption,
 )
-from okto_pulse.core.kg.interfaces.graph_lifecycle import (
+from core.kg.interfaces.graph_lifecycle import (
     GraphHandle,
     GraphLifecycle,
     GraphLifecycleStepResult,
     PurgeReport,
     RebuildReport,
 )
-from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
-from okto_pulse.core.kg.safe_write_lifecycle import (
+from core.kg.interfaces.storage_ref import StorageRef
+from core.kg.safe_write_lifecycle import (
     STEP_CHECKPOINT,
     STEP_CLOSE_REOPEN_PROBE,
     STEP_FLUSH,
     STEP_FSYNC,
 )
 
-from okto_pulse.community.adapters import routed_graph_lifecycle as lifecycle_module
-from okto_pulse.community.adapters.graph_route_resolver import (
+from pulse_lite.adapters import routed_graph_lifecycle as lifecycle_module
+from pulse_lite.adapters.graph_route_resolver import (
     CommunityGraphRouteSnapshot,
 )
-from okto_pulse.community.adapters.routed_graph_lifecycle import (
+from pulse_lite.adapters.routed_graph_lifecycle import (
     CommunityRoutedGraphLifecycle,
 )
 

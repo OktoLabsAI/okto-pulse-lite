@@ -13,14 +13,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import rebuild_audit
-from okto_pulse.core.mcp.kg_query_safety import KGHealthMCPProjection
+from core.kg import rebuild_audit
+from core.mcp.kg_query_safety import KGHealthMCPProjection
 from sqlalchemy_test_models import Board, ConsolidationDeadLetter
-from okto_pulse.core.services.kg_health_readiness_service import (
+from core.services.kg_health_readiness_service import (
     InvalidProfileError,
     build_health_readiness,
 )
-from okto_pulse.core.services.kg_health_service import get_kg_health
+from core.services.kg_health_service import get_kg_health
 
 _DLQ_TOOL = None
 
@@ -134,7 +134,7 @@ async def test_domains_stay_separate_and_invalid_profile_rejected(db_factory):
 
 @pytest.mark.asyncio
 async def test_mcp_health_readiness_tool_exposes_signals(db_factory, monkeypatch):
-    import okto_pulse.core.mcp.server as mcp_server
+    import core.mcp.server as mcp_server
 
     board_id, _aid = await _seed_board_with_dlq(db_factory)
 

@@ -5,10 +5,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.domain.enums import CardStatus, CardType
-from okto_pulse.core.services.main import CardService
-from okto_pulse.core.services.gate_contracts import GateContractError
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.domain.enums import CardStatus, CardType
+from core.services.main import CardService
+from core.services.gate_contracts import GateContractError
+from core.services.resource_gate import ResourceGateService
 from sqlalchemy_test_models import Card
 from test_allowed_transitions_mutation_parity_regressions import USER_ID, _board, _id, _persist
 
@@ -34,7 +34,7 @@ async def test_successful_reviewer_result_does_not_waive_missing_reference(db_fa
                     general_justification='Independent review completed')
         service = CardService(db)
         if unavailable:
-            from okto_pulse.core.services import missing_link_gate
+            from core.services import missing_link_gate
             monkeypatch.setattr(missing_link_gate, 'get_application_persistence_port',
                 lambda: SimpleNamespace(get=AsyncMock(side_effect=RuntimeError('source unavailable'))))
             with pytest.raises(GateContractError) as caught:
@@ -57,6 +57,6 @@ async def test_successful_reviewer_result_does_not_waive_missing_reference(db_fa
         persisted = await db.get(Card, card_id)
         before = deepcopy(persisted.validations)
         # Diagnostics do not rewrite the sealed review or create graph work.
-        from okto_pulse.core.services.missing_link_gate import evaluate_missing_links
+        from core.services.missing_link_gate import evaluate_missing_links
         await evaluate_missing_links(db, subject=persisted, entity_type='card', settings={'missing_link_gate': mode})
         assert persisted.validations == before

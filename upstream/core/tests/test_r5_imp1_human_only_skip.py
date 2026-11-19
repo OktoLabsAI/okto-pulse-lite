@@ -29,13 +29,13 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_r5i1_"))
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-from okto_pulse.core.mcp import server as mcp_server
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Ideation
 
 USER_ID = "user-r5-imp1"
@@ -60,7 +60,7 @@ def _tmp_rebuild_dir(tmp_path, monkeypatch):
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \

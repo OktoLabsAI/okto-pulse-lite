@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary.core_test_suite_import_gate import (
+from core.application.boundary.core_test_suite_import_gate import (
     CoreTestCommunityImportClassification,
     DEFAULT_CORE_TEST_COMMUNITY_RUNTIME_DEPENDENCIES,
     community_runtime_dependency_skip_reason,
@@ -56,12 +56,12 @@ def test_af04_inventory_mode_classifies_every_real_community_import_site():
         (
             "tests/test_kg_board_rebuild_adapter.py",
             "importorskip",
-            "okto_pulse.community.adapters.board_rebuild_ingestion",
+            "pulse_lite.adapters.board_rebuild_ingestion",
         ),
         (
             "tests/test_kg_relevance_dynamic.py",
             "importorskip",
-            "okto_pulse.community.adapters.grafx_graph_store",
+            "pulse_lite.adapters.grafx_graph_store",
         ),
     }.issubset(
         {(site.file, site.import_kind, site.imported) for site in report.sites}
@@ -70,10 +70,10 @@ def test_af04_inventory_mode_classifies_every_real_community_import_site():
 
 def test_af04_gate_blocks_unclassified_indented_imports_and_importorskip(tmp_path: Path):
     (tmp_path / "bad.py").write_text(
-        'TEXT = "from okto_pulse.community.adapters import kg_runtime"\n'
+        'TEXT = "from pulse_lite.adapters import kg_runtime"\n'
         "def uses_community():\n"
-        "    from okto_pulse.community.adapters import kg_runtime\n"
-        "    pytest.importorskip('okto_pulse.community.adapters.grafx_graph_store')\n",
+        "    from pulse_lite.adapters import kg_runtime\n"
+        "    pytest.importorskip('pulse_lite.adapters.grafx_graph_store')\n",
         encoding="utf-8",
     )
 
@@ -81,15 +81,15 @@ def test_af04_gate_blocks_unclassified_indented_imports_and_importorskip(tmp_pat
 
     assert report.status == "blocking"
     assert [(site.line, site.import_kind, site.imported) for site in report.blocking] == [
-        (3, "from", "okto_pulse.community.adapters"),
-        (4, "importorskip", "okto_pulse.community.adapters.grafx_graph_store"),
+        (3, "from", "pulse_lite.adapters"),
+        (4, "importorskip", "pulse_lite.adapters.grafx_graph_store"),
     ]
 
 
 def test_af04_gate_ignores_textual_community_mentions(tmp_path: Path):
     (tmp_path / "text_only.py").write_text(
-        'DOC = "import okto_pulse.community.adapters.kg_runtime"\n'
-        'fixture = "pytest.importorskip(\\"okto_pulse.community.adapters.kg_runtime\\")"\n',
+        'DOC = "import pulse_lite.adapters.kg_runtime"\n'
+        'fixture = "pytest.importorskip(\\"pulse_lite.adapters.kg_runtime\\")"\n',
         encoding="utf-8",
     )
 
@@ -104,19 +104,19 @@ def test_af04_r17_is_the_only_default_allowlisted_conformance_import(tmp_path: P
     tests_dir.mkdir()
     (tests_dir / "test_r17_core_settings_defaults_gate.py").write_text(
         "import pytest\n"
-        "_community_config = pytest.importorskip('okto_pulse.community.config')\n"
+        "_community_config = pytest.importorskip('pulse_lite.config')\n"
         "CommunitySettings = _community_config.CommunitySettings\n",
         encoding="utf-8",
     )
     (tests_dir / "bad.py").write_text(
-        "from okto_pulse.community.config import CommunitySettings\n",
+        "from pulse_lite.config import CommunitySettings\n",
         encoding="utf-8",
     )
     classifications = (
         _classification(
             "tests/test_r17_core_settings_defaults_gate.py",
             "importorskip",
-            "okto_pulse.community.config",
+            "pulse_lite.config",
             1,
             "allowlisted_conformance",
         ),
@@ -168,16 +168,16 @@ def test_af04_runtime_dependency_inventory_marks_whole_modules_and_mixed_nodes()
     assert mixed is None
     assert community_node is not None
     assert community_node.scope == "node"
-    assert community_node.adapter == "okto_pulse.community.adapters.global_discovery_runtime"
+    assert community_node.adapter == "pulse_lite.adapters.global_discovery_runtime"
     assert rkg04_ts2 is not None
     assert rkg04_ts2.scope == "node"
-    assert rkg04_ts2.adapter == "okto_pulse.community.adapters.kg_runtime"
+    assert rkg04_ts2.adapter == "pulse_lite.adapters.kg_runtime"
     assert barrier_bootstrap is not None
     assert barrier_bootstrap.scope == "node"
-    assert barrier_bootstrap.adapter == "okto_pulse.community.adapters.global_discovery_runtime"
+    assert barrier_bootstrap.adapter == "pulse_lite.adapters.global_discovery_runtime"
     assert barrier_purge is not None
     assert barrier_purge.scope == "node"
-    assert barrier_purge.adapter == "okto_pulse.community.adapters.global_discovery_runtime"
+    assert barrier_purge.adapter == "pulse_lite.adapters.global_discovery_runtime"
 
 
 def test_af04_runtime_dependency_skip_reason_is_core_only_and_explicit():
@@ -225,8 +225,8 @@ def test_af04_checked_out_core_and_community_modules_win_over_site_packages():
     except RuntimeError:
         pytest.skip("Community sibling source tree is not checked out")
 
-    core_config = importlib.import_module("okto_pulse.core.infra.config")
-    community_config = importlib.import_module("okto_pulse.community.config")
+    core_config = importlib.import_module("core.infra.config")
+    community_config = importlib.import_module("pulse_lite.config")
     core_origin = Path(core_config.__file__).resolve()
     community_origin = Path(community_config.__file__).resolve()
 
@@ -241,11 +241,11 @@ def test_af04_boundary_gate_import_smoke_does_not_load_community_package():
     env["PYTHONPATH"] = str(CORE_REPO_ROOT / "src")
     code = (
         "import sys; "
-        "from okto_pulse.core.application.boundary.core_test_suite_import_gate "
+        "from core.application.boundary.core_test_suite_import_gate "
         "import scan_core_test_community_imports; "
         "scan_core_test_community_imports('missing-tests-root'); "
-        "bad=[m for m in sys.modules if m == 'okto_pulse.community' "
-        "or m.startswith('okto_pulse.community.')]; "
+        "bad=[m for m in sys.modules if m == 'pulse_lite' "
+        "or m.startswith('pulse_lite.')]; "
         "assert bad == [], bad"
     )
 

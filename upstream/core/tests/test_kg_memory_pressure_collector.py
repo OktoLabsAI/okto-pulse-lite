@@ -16,12 +16,12 @@ from datetime import datetime, timedelta, timezone
 import pytest
 import pytest_asyncio
 
-from okto_pulse.core.kg.memory_pressure import (
+from core.kg.memory_pressure import (
     FailureEvent,
     HighWaterMarkSample,
     MemoryPressureStatus,
 )
-from okto_pulse.core.kg.memory_pressure_collector import (
+from core.kg.memory_pressure_collector import (
     clear_board,
     get_failures,
     get_samples,
@@ -29,7 +29,7 @@ from okto_pulse.core.kg.memory_pressure_collector import (
     record_sample,
 )
 from sqlalchemy_test_models import Board
-from okto_pulse.core.services.kg_health_service import get_kg_health
+from core.services.kg_health_service import get_kg_health
 
 # ---------------------------------------------------------------------------
 # Helpers

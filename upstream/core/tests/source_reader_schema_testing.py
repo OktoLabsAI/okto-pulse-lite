@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 
-from okto_pulse.core.kg.board_source_store import (
+from core.kg.board_source_store import (
     AMENDMENT_CONTENT_COLUMNS,
     CARD_CONTENT_COLUMNS,
     IDEATION_CONTENT_COLUMNS,

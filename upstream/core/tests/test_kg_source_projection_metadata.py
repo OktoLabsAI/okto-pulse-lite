@@ -6,8 +6,8 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.kg.schemas import BeginConsolidationRequest, NodeCandidate
-from okto_pulse.core.kg.source_projection_metadata import SourceProjectionMetadata
+from core.kg.schemas import BeginConsolidationRequest, NodeCandidate
+from core.kg.source_projection_metadata import SourceProjectionMetadata
 
 
 def test_source_chronology_preserves_instant_and_raw_status():
@@ -54,7 +54,7 @@ def test_internal_metadata_survives_session_request_without_entering_wire_contra
 
 @pytest.mark.asyncio
 async def test_non_worker_cannot_submit_internal_attestation():
-    from okto_pulse.core.kg.primitives import KGPrimitiveError, begin_consolidation
+    from core.kg.primitives import KGPrimitiveError, begin_consolidation
 
     node = NodeCandidate(candidate_id="c", node_type="Bug", title="Bug")
     node._source_projection_metadata = SourceProjectionMetadata.from_source(
@@ -70,8 +70,8 @@ async def test_non_worker_cannot_submit_internal_attestation():
 
 
 def test_resolution_uses_last_done_and_clears_on_reopen():
-    from okto_pulse.core.kg.source_projection_metadata import latest_resolution_time
-    from okto_pulse.core.ports.consolidation import CardLifecycleTransition
+    from core.kg.source_projection_metadata import latest_resolution_time
+    from core.ports.consolidation import CardLifecycleTransition
 
     def transition(day, old, new):
         return CardLifecycleTransition(str(day), datetime(2001, 1, day), old, new)
@@ -94,8 +94,8 @@ def test_resolution_uses_last_done_and_clears_on_reopen():
 @pytest.mark.parametrize("status", ["draft", "done"])
 async def test_all_spec_child_families_cannot_borrow_parent_chronology(status):
     from test_kg_spec_children_canonicalization import _full_spec
-    from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
-    from okto_pulse.core.kg.source_projection_metadata import prepare_root_metadata
+    from core.application.processors.deterministic_kg import DeterministicWorker
+    from core.kg.source_projection_metadata import prepare_root_metadata
 
     spec = {
         **_full_spec(status),

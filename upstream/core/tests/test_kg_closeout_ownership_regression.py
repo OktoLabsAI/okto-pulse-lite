@@ -24,8 +24,8 @@ import uuid
 import pytest
 import pytest_asyncio
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.primitives import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.primitives import (
     KGPrimitiveError,
     _apply_graph_node_create,
     add_node_candidate,
@@ -33,7 +33,7 @@ from okto_pulse.core.kg.primitives import (
     commit_consolidation,
     propose_reconciliation,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddNodeCandidateRequest,
     BeginConsolidationRequest,
     CommitConsolidationRequest,
@@ -73,7 +73,7 @@ async def board_handle(board_id, db_factory):
 
 def _seed_entity_root(board_id: str, source_ref: str) -> str:
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
 
     root_id = f"entity_seed_{uuid.uuid4().hex[:12]}"
     with open_board_connection(board_id) as (_db, kconn):

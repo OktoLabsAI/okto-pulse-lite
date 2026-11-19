@@ -6,10 +6,10 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     QualityAssessmentHeadRow,
     ResearchDecisionHeadRow,
 )

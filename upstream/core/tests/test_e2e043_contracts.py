@@ -12,19 +12,19 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ConfigDict, ValidationError, create_model
 
-from okto_pulse.core.mcp import server
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceInput
-from okto_pulse.core.models.quality_assessment import QualityFindingInput
-from okto_pulse.core.domain.quality_assessment import QualityAssessmentContractError
-from okto_pulse.core.domain.quality_taxonomy import require_ambiguity_category
-from okto_pulse.core.services.ambiguity_assessment import AMBIGUITY_SCALE
-from okto_pulse.core.application.use_cases.code_traceability import _require_spec_entity
-from okto_pulse.core.domain.code_traceability import CodeEvidenceLinkInvalid, SpecEntityType
-from okto_pulse.core.domain.enums import TestScenarioStatus as ScenarioStatus
-from okto_pulse.core.models.schemas import TestScenario as Scenario
+from core.mcp import server
+from core.models.delivery_evidence import CardDeliveryEvidenceInput
+from core.models.quality_assessment import QualityFindingInput
+from core.domain.quality_assessment import QualityAssessmentContractError
+from core.domain.quality_taxonomy import require_ambiguity_category
+from core.services.ambiguity_assessment import AMBIGUITY_SCALE
+from core.application.use_cases.code_traceability import _require_spec_entity
+from core.domain.code_traceability import CodeEvidenceLinkInvalid, SpecEntityType
+from core.domain.enums import TestScenarioStatus as ScenarioStatus
+from core.models.schemas import TestScenario as Scenario
 
 
-DOCS = Path(__file__).parents[1] / "src/okto_pulse/core/mcp/resources/reference/tool-docs"
+DOCS = Path(__file__).resolve().parents[3] / "src/core/mcp/resources/reference/tool-docs"
 PATTERN = re.compile(r"<!-- (contract|model)-example: ([a-zA-Z0-9_]+) -->\s*```json\s*(.*?)\s*```", re.S)
 EXAMPLES = [(kind, name, json.loads(body)) for filename in
             ("qa.md", "quality.md", "code-traceability.md", "test-scenario.md")

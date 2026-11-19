@@ -20,24 +20,24 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.bug_cognitive_closure import (
+from core.kg.bug_cognitive_closure import (
     BugCognitiveActionLabel,
     evaluate_bug_cognitive_closure,
 )
-from okto_pulse.core.kg.cognitive_readiness import (
+from core.kg.cognitive_readiness import (
     CognitiveReadinessError,
     CognitiveReadinessService,
 )
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
-from okto_pulse.core.ports.bug_cognitive_context import BugCognitiveContext
-from okto_pulse.core.ports.test_evidence import (
+from core.kg.rebuild_audit import CognitiveConsolidationItemStore
+from core.kg.rebuild_generation import generate_kg_generation_id
+from core.ports.bug_cognitive_context import BugCognitiveContext
+from core.ports.test_evidence import (
     TestEvidenceWriteVerification as EvidenceWriteVerification,
     register_test_evidence_write_verifier,
     reset_test_evidence_write_verifier_for_tests,
 )
 from sqlalchemy_test_models import Board, ConsolidationDeadLetter
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.canonical_debt_service import upsert_canonical_debt
 
 UUID_A = "11111111-1111-1111-1111-111111111111"
 GOOD_EVIDENCE = {"root_cause": "off-by-one", "fix_narrative": "guarded the bound"}
@@ -59,7 +59,7 @@ def _trusted_evidence_verifier():
 
 
 def _verified_scenario(board_id: str) -> dict:
-    from okto_pulse.core.services.test_scenario_lifecycle import (
+    from core.services.test_scenario_lifecycle import (
         compute_execution_attestation_sha256,
         compute_test_scenario_semantic_sha256,
     )
@@ -348,7 +348,7 @@ async def test_ts494731f9_mcp_skip_fail_closes_before_writepath(tmp_path, db_fac
     monkeypatch.setenv("OKTO_PULSE_REBUILD_BASE_DIR", str(tmp_path))
     _seed_bug_pending(_store(tmp_path), board, gen)
 
-    import okto_pulse.core.mcp.server as mcp_server
+    import core.mcp.server as mcp_server
 
     async def _fake_ctx(board_id: str):
         return SimpleNamespace(agent_id="mcp-agent")

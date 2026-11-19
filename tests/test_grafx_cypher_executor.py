@@ -15,9 +15,9 @@ from typing import Any
 import okto_grafx
 import pytest
 from okto_grafx.errors import GrafxLeaseTimeout
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.interfaces.graph_transaction import GraphStatementResult
 
-from okto_pulse.community.adapters.grafx_cypher_executor import (
+from pulse_lite.adapters.grafx_cypher_executor import (
     CommunityGrafxCypherExecutor,
     project_path_sequences,
     pulse_value,
@@ -30,7 +30,7 @@ PATH_QUERY = "MATCH path = (a:Decision)-[r:supersedes]->(b:Decision) RETURN path
 
 
 def test_scalar_page_parameter_conversion_keeps_nested_datetime_and_detachment():
-    from okto_pulse.community.adapters.grafx_graph_transaction import _grafx_query_parameters
+    from pulse_lite.adapters.grafx_graph_transaction import _grafx_query_parameters
 
     ids = [f"id-{i}" for i in range(500)]
     source = {"ids": ids, "nested": [{"at": datetime(2026, 9, 1, tzinfo=UTC)}],
@@ -409,7 +409,7 @@ class TestWriteClassificationFailsClosed:
 
 class TestTheScopeExecute:
     async def _scope(self, database: Any, fence: _RecordingFence) -> Any:
-        from okto_pulse.community.adapters.grafx_graph_transaction import (
+        from pulse_lite.adapters.grafx_graph_transaction import (
             CommunityGrafxGraphTransaction,
         )
 

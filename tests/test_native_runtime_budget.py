@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.community.api.kg_health import NativeRuntimeBudget
-from okto_pulse.community.config import CommunitySettings
+from pulse_lite.api.kg_health import NativeRuntimeBudget
+from pulse_lite.config import CommunitySettings
 
 
 _BUDGET_ENV_VARS = (

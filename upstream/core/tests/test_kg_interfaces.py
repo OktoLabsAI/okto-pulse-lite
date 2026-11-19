@@ -10,11 +10,11 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.cache_backend import CacheBackend
-from okto_pulse.core.kg.interfaces.embedding import EmbeddingProvider
-from okto_pulse.core.kg.interfaces.kg_config import KGConfig
-from okto_pulse.core.kg.interfaces.rate_limiter import RateLimiter
-from okto_pulse.core.kg.interfaces.registry import (
+from core.kg.interfaces.cache_backend import CacheBackend
+from core.kg.interfaces.embedding import EmbeddingProvider
+from core.kg.interfaces.kg_config import KGConfig
+from core.kg.interfaces.rate_limiter import RateLimiter
+from core.kg.interfaces.registry import (
     get_kg_registry,
     reset_registry_for_tests,
 )
@@ -115,14 +115,14 @@ class TestProtocolDuckTyping:
         assert not isinstance(Incomplete(), EmbeddingProvider)
 
     def test_embedded_implementations_satisfy_protocols(self):
-        from okto_pulse.core.kg.providers.testing.memory import InMemoryCacheBackend
-        from okto_pulse.core.kg.providers.testing.memory import InMemoryTokenBucket
+        from core.kg.providers.testing.memory import InMemoryCacheBackend
+        from core.kg.providers.testing.memory import InMemoryTokenBucket
 
         assert isinstance(InMemoryCacheBackend(), CacheBackend)
         assert isinstance(InMemoryTokenBucket(), RateLimiter)
 
     def test_stub_embedding_satisfies_protocol(self):
-        from okto_pulse.core.kg.providers.testing.embedding import (
+        from core.kg.providers.testing.embedding import (
             TestingStubEmbeddingProvider,
         )
 
@@ -145,20 +145,20 @@ class TestRegistryDefaults:
         assert reg.embedding_provider is not None
 
     def test_lazy_init_config_is_settings_based(self):
-        from okto_pulse.core.kg.interfaces import KGConfig
+        from core.kg.interfaces import KGConfig
 
         reg = get_kg_registry()
         assert isinstance(reg.config, KGConfig)
-        assert type(reg.config).__module__.startswith("okto_pulse.community.adapters")
+        assert type(reg.config).__module__.startswith("pulse_lite.adapters")
 
     def test_lazy_init_cache_is_in_memory(self):
-        from okto_pulse.core.kg.providers.testing.memory import InMemoryCacheBackend
+        from core.kg.providers.testing.memory import InMemoryCacheBackend
 
         reg = get_kg_registry()
         assert isinstance(reg.cache_backend, InMemoryCacheBackend)
 
     def test_lazy_init_rate_limiter_is_token_bucket(self):
-        from okto_pulse.core.kg.providers.testing.memory import InMemoryTokenBucket
+        from core.kg.providers.testing.memory import InMemoryTokenBucket
 
         reg = get_kg_registry()
         assert isinstance(reg.rate_limiter, InMemoryTokenBucket)

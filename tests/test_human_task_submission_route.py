@@ -5,12 +5,12 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from okto_pulse.community.api import code_traceability
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.application.use_cases import human_task_submission
-from okto_pulse.core.models.human_task_submission import HumanSubmissionConflict
-from okto_pulse.core.ports.authentication import Principal
+from pulse_lite.api import code_traceability
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from core.application.use_cases import human_task_submission
+from core.models.human_task_submission import HumanSubmissionConflict
+from core.ports.authentication import Principal
 
 
 PATH = "/boards/board/cards/card/human-submissions"

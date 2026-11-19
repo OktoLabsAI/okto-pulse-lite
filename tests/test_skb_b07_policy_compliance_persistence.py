@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from importlib.util import find_spec
 
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentState,
     SemanticMetricOutcome,
 )
 
 
 def test_deterministic_policy_evaluator_module_remains_absent() -> None:
-    assert find_spec("okto_pulse.core.domain.guideline_policy_evaluator") is None
+    assert find_spec("core.domain.guideline_policy_evaluator") is None
 
 
 def test_semantic_assessment_contract_is_the_active_replacement() -> None:

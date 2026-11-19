@@ -7,10 +7,10 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWork,
 )
-from okto_pulse.core.repositories.interfaces.unit_of_work import (
+from core.repositories.interfaces.unit_of_work import (
     ConsistentReadContractError,
 )
 

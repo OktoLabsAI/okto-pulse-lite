@@ -8,13 +8,13 @@ from typing import Any
 import pytest
 from fastapi import HTTPException, Response
 
-from okto_pulse.community.api import specs as specs_api
-from okto_pulse.core.application.errors import (
+from pulse_lite.api import specs as specs_api
+from core.application.errors import (
     ResourceLineageResolutionError,
     SpecLineagePreflightError,
 )
-from okto_pulse.core.models.schemas import SpecCreate, SpecUpdate
-from okto_pulse.core.domain.code_traceability import (
+from core.models.schemas import SpecCreate, SpecUpdate
+from core.domain.code_traceability import (
     CodeDeliveryContextRequired,
     CodeTraceabilityContractError,
 )

@@ -12,11 +12,11 @@ from pathlib import Path
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.ports.permission_policy import PermissionSet, registered_permission_flags, set_permission_flag
-from okto_pulse.core.mcp import server as mcp_server
+from core.ports.permission_policy import PermissionSet, registered_permission_flags, set_permission_flag
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Agent, AgentBoard, Board, PermissionPreset
-from okto_pulse.core.ports import AgentAuthSession, McpCredential
-from okto_pulse.core.services.main import AgentService
+from core.ports import AgentAuthSession, McpCredential
+from core.services.main import AgentService
 
 
 AUTH_BOOTSTRAP_HELPERS = {
@@ -78,7 +78,7 @@ def _opens_direct_get_db_for_mcp(node: ast.AST) -> bool:
 
 
 def test_auth_bootstrap_helpers_do_not_open_direct_mcp_db_sessions() -> None:
-    forbidden_import_modules = {"sqlalchemy", "okto_pulse.core.models.db"}
+    forbidden_import_modules = {"sqlalchemy", "core.models.db"}
     forbidden_names = {"AgentService", "AgentBoard", "PermissionPreset", "select", "sa_select"}
 
     for helper in AUTH_BOOTSTRAP_HELPERS:
@@ -309,7 +309,7 @@ async def test_agent_context_board_and_global_parity(
     )
     assert denied_ctx is None
 
-    from okto_pulse.core.services import application_agents
+    from core.services import application_agents
 
     original_resolver = application_agents.resolve_agent_permission_context
 

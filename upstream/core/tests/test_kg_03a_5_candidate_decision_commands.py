@@ -33,12 +33,12 @@ import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.router import api_router
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.kg.candidate_decision_store import (
+from pulse_lite.api import auth_deps as _auth_mod
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.router import api_router
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_session_factory
+from core.kg.candidate_decision_store import (
     CandidateDecisionAction,
     CandidateDecisionOutcome,
     CandidateDecisionStatus,
@@ -46,15 +46,15 @@ from okto_pulse.core.kg.candidate_decision_store import (
     get_candidate_event_count,
     reset_candidate_counter,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     CognitivePendingMarker,
     CognitivePendingOutcomeType,
     require_rebuild_audit_artifact_store,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
-from okto_pulse.core.ports.authentication import Principal
+from core.kg.rebuild_generation import generate_kg_generation_id
+from core.ports.authentication import Principal
 from sqlalchemy_test_models import (
     Board,
     Ideation,
@@ -62,7 +62,7 @@ from sqlalchemy_test_models import (
     SpecStatus,
 )
 from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWork
-from okto_pulse.core.services.main import SpecService
+from core.services.main import SpecService
 
 
 USER_ID = "kg03a5-rest-user"

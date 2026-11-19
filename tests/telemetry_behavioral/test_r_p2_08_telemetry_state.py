@@ -10,7 +10,7 @@ the DTOs). This suite proves:
   - the 4 persistence helpers (watermark / failure_state load+persist) round-trip
     and never disturb other state keys (codex point 3);
   - GUARD: the telemetry sender does NOT import ``save_state`` / ``load_state``
-    from ``okto_pulse.core.telemetry.settings`` (codex point 4 / guard #1);
+    from ``core.telemetry.settings`` (codex point 4 / guard #1);
   - GUARD: the core telemetry modules no longer carry the local-persistence
     helpers, only the pure projections (guard #2).
 """
@@ -23,10 +23,10 @@ import json
 import pytest
 from pathlib import Path
 
-import okto_pulse.community.adapters.telemetry_sender as sender_mod
-from okto_pulse.community.adapters import telemetry_state as tstate
-from okto_pulse.core.telemetry import failure_state as fs
-from okto_pulse.core.telemetry import watermark as wm
+import pulse_lite.adapters.telemetry_sender as sender_mod
+from pulse_lite.adapters import telemetry_state as tstate
+from core.telemetry import failure_state as fs
+from core.telemetry import watermark as wm
 
 _SENDER_SRC = Path(sender_mod.__file__).read_text(encoding="utf-8")
 
@@ -100,16 +100,16 @@ def test_failure_state_persistence_roundtrip_preserves_other_keys(tmp_path: Path
 def test_sender_does_not_import_core_state_persistence() -> None:
     tree = ast.parse(_SENDER_SRC)
     for node in ast.walk(tree):
-        if isinstance(node, ast.ImportFrom) and node.module == "okto_pulse.core.telemetry.settings":
+        if isinstance(node, ast.ImportFrom) and node.module == "core.telemetry.settings":
             names = {a.name for a in node.names}
             assert "save_state" not in names, "sender imports core save_state"
             assert "load_state" not in names, "sender imports core load_state"
     # ...and it sources save_state from the Community state module instead.
     assert (
-        "from okto_pulse.community.adapters.telemetry_state import save_state"
+        "from pulse_lite.adapters.telemetry_state import save_state"
         in _SENDER_SRC
     )
-    assert sender_mod.save_state.__module__ == "okto_pulse.community.adapters.telemetry_state"
+    assert sender_mod.save_state.__module__ == "pulse_lite.adapters.telemetry_state"
 
 
 # --- GUARD #2: the core keeps only pure projections, no persistence helpers ---

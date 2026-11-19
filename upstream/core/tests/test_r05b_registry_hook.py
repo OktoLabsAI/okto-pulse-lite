@@ -16,17 +16,17 @@ from __future__ import annotations
 
 import pytest
 
-import okto_pulse.core.kg.providers.testing.memory as _cache_mod
-import okto_pulse.core.kg.providers.testing.memory as _rl_mod
-import okto_pulse.core.kg.providers.testing.memory as _ss_mod
-import okto_pulse.core.kg.providers.testing.embedding as _emb_mod
-from okto_pulse.core.kg.interfaces.registry import (
+import core.kg.providers.testing.memory as _cache_mod
+import core.kg.providers.testing.memory as _rl_mod
+import core.kg.providers.testing.memory as _ss_mod
+import core.kg.providers.testing.embedding as _emb_mod
+from core.kg.interfaces.registry import (
     KGProviderRegistry,
     configure_kg_registry,
     get_kg_registry,
     reset_registry_for_tests,
 )
-from okto_pulse.core.kg.rerank.factory import (
+from core.kg.rerank.factory import (
     get_reranker,
     register_cross_encoder_factory,
     reset_cross_encoder_factory,

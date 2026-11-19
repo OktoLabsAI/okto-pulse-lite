@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from filelock import FileLock
 
-from okto_pulse.community import serve_lock
+from pulse_lite import serve_lock
 
 
 def teardown_function() -> None:
@@ -508,7 +508,7 @@ def test_get_active_lock_returns_owner_until_released(tmp_path: Path) -> None:
 def test_identity_probe_confirms_only_matching_live_fresh_v2_lock(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.community.config import CommunitySettings
+    from pulse_lite.config import CommunitySettings
 
     settings = CommunitySettings(data_dir=str(tmp_path / "pulse-data"), _env_file=None)
     lock = serve_lock.acquire_serve_lock(settings)
@@ -675,8 +675,8 @@ async def test_heartbeat_loop_refreshes_lock_periodically(
     """End-to-end: the background loop wakes up and bumps heartbeat_at.
 
     We monkeypatch the interval down to a few ms so the test stays fast."""
-    from okto_pulse.community import main as community_main
-    from okto_pulse.community import serve_lock as _sl
+    from pulse_lite import main as community_main
+    from pulse_lite import serve_lock as _sl
 
     monkeypatch.setattr(_sl, "HEARTBEAT_INTERVAL_SECONDS", 0)  # tightest loop
     # Set TTL very generous so refresh doesn't race against expiry mid-test.

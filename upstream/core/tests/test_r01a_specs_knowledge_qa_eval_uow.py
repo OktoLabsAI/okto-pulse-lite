@@ -26,11 +26,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import specs as specs_api
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.specs import router as specs_router
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api import specs as specs_api
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.specs import router as specs_router
+from pulse_lite.api.auth_deps import require_user
+from core.infra.database import get_db, get_session_factory
 from knowledge_governance_test_data import valid_governance_metadata
 
 USER = "r01a-fu3d-s4-user"
@@ -68,8 +68,8 @@ def client():
 
 async def _seed_spec(owner: str = USER) -> str:
     from sqlalchemy_test_models import Board
-    from okto_pulse.core.models.schemas import SpecCreate
-    from okto_pulse.core.services import SpecService
+    from core.models.schemas import SpecCreate
+    from core.services import SpecService
 
     bid = f"board-fu3ds4-{uuid.uuid4().hex[:8]}"
     async with get_session_factory()() as db:
@@ -343,8 +343,8 @@ async def test_spec_qa_wrong_parent_same_board_fails_closed_without_audit(
 ) -> None:
     from sqlalchemy import func, select
     from sqlalchemy_test_models import ActivityLog, Spec, SpecQAItem
-    from okto_pulse.core.models.schemas import SpecCreate
-    from okto_pulse.core.services import SpecService
+    from core.models.schemas import SpecCreate
+    from core.services import SpecService
 
     requested_spec_id = await _seed_spec()
     async with get_session_factory()() as db:
@@ -494,11 +494,11 @@ async def test_foreign_spec_knowledge_and_evaluations_are_fail_closed(client) ->
 
 @pytest.mark.asyncio
 async def test_get_knowledge_use_case_raises_for_missing() -> None:
-    from okto_pulse.core.application.use_cases import (
+    from core.application.use_cases import (
         GetSpecKnowledgeCommand,
         GetSpecKnowledgeUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
+    from core.application.use_cases.base import ActorContext, EntityNotFoundError
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
     uowf = SQLAlchemyUnitOfWorkFactory(get_session_factory())
     actor = ActorContext(USER, "rest")
@@ -520,7 +520,7 @@ def test_fu3d_s4_endpoints_take_uow_not_raw_session() -> None:
 def test_specs_router_has_no_endpoint_on_get_db() -> None:
     """FU3d-S4 closes api/specs.py: no REGISTERED route endpoint may depend on
     get_db / a raw AsyncSession anymore (helpers are out of scope)."""
-    from okto_pulse.core.infra.database import get_db as _get_db
+    from core.infra.database import get_db as _get_db
 
     checked = 0
     for route in specs_router.routes:

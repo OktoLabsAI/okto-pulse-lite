@@ -45,7 +45,7 @@ def test_mcp_catalog_has_no_direct_database_scope_openers() -> None:
 
 
 def test_mcp_legacy_database_scope_is_physically_removed() -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     assert not hasattr(server, "get_uow_session_for_mcp")
     assert not hasattr(server, "get_db_for_mcp")
@@ -84,8 +84,8 @@ def test_mcp_host_calls_are_absent_from_the_core_catalog() -> None:
 def test_core_catalog_reads_request_credentials_only_through_the_host_port(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import server
-    from okto_pulse.core.ports import McpCredential
+    from core.mcp import server
+    from core.ports import McpCredential
 
     credential = McpCredential(source="x_api_key_header", value="host-only")
 

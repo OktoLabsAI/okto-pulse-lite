@@ -12,14 +12,14 @@ from types import SimpleNamespace
 
 import pytest
 
-import okto_pulse.core.infra.database as database_module
-import okto_pulse.community.adapters.global_discovery_recovery_worker as worker_module
-from okto_pulse.community.adapters.global_discovery_recovery import (
+import core.infra.database as database_module
+import pulse_lite.adapters.global_discovery_recovery_worker as worker_module
+from pulse_lite.adapters.global_discovery_recovery import (
     CommunityGlobalDiscoveryRecoveryError,
     CommunityPreparedRecoveryRevoker,
     CommunityRelationalRecoverySnapshotFingerprint,
 )
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     CommunityDurableRecoveryInputProvider,
     CommunityGlobalDiscoveryRecoveryNativeOperation,
     RecoveryNativeInputs,
@@ -27,27 +27,27 @@ from okto_pulse.community.adapters.global_discovery_recovery_worker import (
     build_community_recovery_runtime,
     synchronous_recovery_database_url,
 )
-from okto_pulse.community.adapters.rebuild_audit_storage import (
+from pulse_lite.adapters.rebuild_audit_storage import (
     CommunityFileSystemRebuildAuditArtifactStore,
 )
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+from pulse_lite.adapters.relational_schema_lifecycle import (
     register_community_relational_schema_lifecycle,
 )
-from okto_pulse.community.adapters.current_schema_guards import (
+from pulse_lite.adapters.current_schema_guards import (
     global_discovery_source_revision_trigger_manifest,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES,
     GLOBAL_DISCOVERY_SOURCE_REVISION_TRIGGER_PREFIX,
     GLOBAL_DISCOVERY_SOURCE_TRIGGER_MANIFEST_VERSION,
 )
-from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+from core.kg.interfaces.global_discovery_recovery import (
     GlobalDiscoveryArtifactSnapshot,
     GlobalDiscoveryBoardSeed,
     GlobalDiscoveryCutoverResult,
     GlobalDiscoveryDigestSeed,
 )
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.ports.global_discovery_recovery_control import (
     GlobalDiscoveryWriterFenceLost,
     GlobalDiscoveryRecoveryWorkerInputStore,
     GlobalDiscoveryRecoveryWorkerInputs,
@@ -810,11 +810,11 @@ def test_writer_lease_renews_while_indivisible_native_call_drains(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.community.adapters.coordination import (
+    from pulse_lite.adapters.coordination import (
         CommunityLocalWriteLockPort,
     )
-    from okto_pulse.core.kg.single_writer_lock import KGSingleWriterLock
-    from okto_pulse.core.ports.coordination import register_coordination_providers
+    from core.kg.single_writer_lock import KGSingleWriterLock
+    from core.ports.coordination import register_coordination_providers
 
     background_renewed = threading.Event()
 
@@ -915,12 +915,12 @@ def test_worker_renewal_exhaustion_after_physical_work_terminalizes_partial(
     never FAILED/native_operation_failed â€” and epoch N+1 is admitted and
     reconciles the fence-lost predecessor."""
 
-    import okto_pulse.community.adapters.coordination as coordination_module
-    from okto_pulse.community.adapters.coordination import (
+    import pulse_lite.adapters.coordination as coordination_module
+    from pulse_lite.adapters.coordination import (
         CommunityLocalWriteLockPort,
     )
-    from okto_pulse.core.kg.single_writer_lock import KGSingleWriterLock
-    from okto_pulse.core.ports.coordination import register_coordination_providers
+    from core.kg.single_writer_lock import KGSingleWriterLock
+    from core.ports.coordination import register_coordination_providers
 
     database_path = tmp_path / "a5r-renewal-exhaustion.sqlite3"
     async_url = f"sqlite+aiosqlite:///{database_path.as_posix()}"
@@ -1313,7 +1313,7 @@ def test_dropped_trigger_refuses_fingerprint_and_restart_without_repair(
     assert time.monotonic() - started < 2.0
     assert refused.value.code == "global_discovery_relational_snapshot_unavailable"
 
-    from okto_pulse.community.adapters.current_relational_schema import StorageFormatError
+    from pulse_lite.adapters.current_relational_schema import StorageFormatError
     from test_current_relational_schema import snapshot
 
     before = snapshot(database_path)
@@ -1356,7 +1356,7 @@ def test_source_revision_fingerprint_is_o1_and_lock_refusal_is_bounded(
 def test_prepared_revoker_checks_the_exact_manifest_binding(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.ports import (
+    from core.ports import (
         global_discovery_recovery_control as recovery_port,
     )
 

@@ -4,9 +4,9 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-from okto_pulse.community.api import kg_routes as kg, kg_exploration as exploration
-from okto_pulse.core.domain.permissions import ALL_FLAGS
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from pulse_lite.api import kg_routes as kg, kg_exploration as exploration
+from core.domain.permissions import ALL_FLAGS
+from core.domain.realm import LOCAL_REALM_ID
 from test_kg_power_rest_authorization import _actor, _permission_set, BOARD_ID
 
 
@@ -14,7 +14,7 @@ from test_kg_power_rest_authorization import _actor, _permission_set, BOARD_ID
 @pytest.mark.parametrize('door', ['cypher', 'search', 'analytics'])
 @pytest.mark.parametrize('requested,expected', [(None, 800), (30000, 800), (12, 12)])
 async def test_rest_reads_persisted_board_deadline(monkeypatch, door, requested, expected):
-    from okto_pulse.community.adapters.grafx_query_execution import CommunityGraphQueryExecution
+    from pulse_lite.adapters.grafx_query_execution import CommunityGraphQueryExecution
     execution = CommunityGraphQueryExecution()
     monkeypatch.setattr(kg, 'resolve_graph_query_execution', lambda: execution)
     actor = _actor(_permission_set({flag: True for flag in ALL_FLAGS}))

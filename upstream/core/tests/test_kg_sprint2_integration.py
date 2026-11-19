@@ -8,19 +8,19 @@ import time
 from dataclasses import dataclass
 
 
-from okto_pulse.core.kg.agent.heuristics import (
+from core.kg.agent.heuristics import (
     LLMVerdict,
     run_contradiction_heuristic,
 )
-from okto_pulse.core.kg.agent.heuristics.contradiction import (
+from core.kg.agent.heuristics.contradiction import (
     DecisionNeighbor,
     DecisionNode,
 )
-from okto_pulse.core.kg.hybrid_search import (
+from core.kg.hybrid_search import (
     INTENT_IMPACT_ANALYSIS,
     kg_search_hybrid,
 )
-from okto_pulse.core.kg.hybrid_search.hybrid import GraphNeighbor, VectorSeed
+from core.kg.hybrid_search.hybrid import GraphNeighbor, VectorSeed
 
 
 # ---------------------------------------------------------------------------

@@ -7,11 +7,11 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.architecture_candidates import (
+from core.application.use_cases.architecture_candidates import (
     GetArchitectureCandidatesCommand, GetArchitectureCandidatesUseCase,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
-from okto_pulse.core.domain.architecture_candidates import project_architecture_candidates
+from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
+from core.domain.architecture_candidates import project_architecture_candidates
 
 
 def context(*, owner="actor", share=None, source="rest", permissions=None, actor_board="board"):
@@ -116,7 +116,7 @@ async def test_denied_board_never_loads_contracts(options, board_id):
 
 @pytest.mark.asyncio
 async def test_mcp_reader_uses_the_same_authorization_and_envelope(monkeypatch):
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     uow, actor = context(source="mcp")
     monkeypatch.setattr(server, "_get_agent_ctx", AsyncMock(return_value=SimpleNamespace(

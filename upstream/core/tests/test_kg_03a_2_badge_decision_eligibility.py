@@ -27,24 +27,24 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.router import api_router
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.kg_cognitive_badges import router as badges_router
-from okto_pulse.core.kg.cognitive_badge_resolver import (
+from pulse_lite.api.router import api_router
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.kg_cognitive_badges import router as badges_router
+from core.kg.cognitive_badge_resolver import (
     CognitiveBadgeReason,
     ELIGIBLE_ENTITY_TYPES,
     INELIGIBLE_ENTITY_TYPES,
     EntityCardType,
     resolve_entity_badges,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitivePendingMarker,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.ports.authentication import Principal
+from core.kg.rebuild_generation import generate_kg_generation_id
+from core.domain.realm import LOCAL_REALM_ID
+from core.ports.authentication import Principal
 
 
 BOARD = "board-kg03a-2"
@@ -337,7 +337,7 @@ def test_module_docstring_no_longer_lists_decision_as_ineligible() -> None:
     for this is cheap and catches future doc drift the next time someone
     edits the eligibility table."""
 
-    from okto_pulse.core.kg import cognitive_badge_resolver
+    from core.kg import cognitive_badge_resolver
     doc = cognitive_badge_resolver.__doc__ or ""
     # The eligibility table must declare decision under ELIGIBLE.
     assert "decision" in doc

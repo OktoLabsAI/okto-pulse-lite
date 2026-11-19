@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-from okto_pulse.core.domain.mcp_permission_registry import (
+from core.domain.mcp_permission_registry import (
     MCP_TOOL_ADMISSION_CLASSES,
     McpAdmissionClass,
     resolve_mcp_tool_admission_class,
 )
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
+from core.mcp import server
+from core.mcp.catalog import CoreMcpCatalog
 
 
 def test_every_live_tool_publishes_closed_core_admission_metadata() -> None:

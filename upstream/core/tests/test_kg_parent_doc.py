@@ -14,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.kg.parent_doc import (
+from core.kg.parent_doc import (
     parse_artifact_ref,
     resolve_parent_artifacts,
 )

@@ -8,11 +8,11 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_database import CommunityDatabaseRuntime
-from okto_pulse.community.adapters import sqlalchemy_unit_of_work as uow_mod
-from okto_pulse.community.adapters.worker_runners import PollingRunner
-from okto_pulse.community.runtime import run_async_server
-from okto_pulse.community.shutdown_ownership import ShutdownOwnership
+from pulse_lite.adapters.sqlalchemy_database import CommunityDatabaseRuntime
+from pulse_lite.adapters import sqlalchemy_unit_of_work as uow_mod
+from pulse_lite.adapters.worker_runners import PollingRunner
+from pulse_lite.runtime import run_async_server
+from pulse_lite.shutdown_ownership import ShutdownOwnership
 
 
 @pytest.mark.asyncio

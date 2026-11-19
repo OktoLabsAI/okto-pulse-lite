@@ -36,12 +36,12 @@ from r2_scenario_helpers import (
     set_spec_status,
 )
 
-from okto_pulse.core.kg.canonical_stale_reconciler import reconcile_stale_canonical
-from okto_pulse.core.kg.canonical_demotion_global_sync import (
+from core.kg.canonical_stale_reconciler import reconcile_stale_canonical
+from core.kg.canonical_demotion_global_sync import (
     enqueue_digest_layer_reconciliation,
 )
-from okto_pulse.core.kg.cypher_templates import layer_filter_clause
-from okto_pulse.core.application.processors.global_outbox import GlobalOutboxProcessor
+from core.kg.cypher_templates import layer_filter_clause
+from core.application.processors.global_outbox import GlobalOutboxProcessor
 from global_graph_testing import (
     bootstrap_global_discovery,
     execute_global_read,
@@ -73,7 +73,7 @@ def _bootstrap_global():
     from coordination_fakes import FakeWriteLockPort
     from global_graph_testing import global_discovery_writer_scope
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,

@@ -8,8 +8,8 @@ import uuid
 
 import httpx
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 from fastapi import Depends, FastAPI
 from sqlalchemy import event, func, select
 from sqlalchemy.ext.asyncio import (
@@ -18,34 +18,34 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-import okto_pulse.community.app as _community_app  # noqa: F401
-from okto_pulse.community.adapters.current_relational_schema import (
+import pulse_lite.app as _community_app  # noqa: F401
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_architecture_persistence import (
+from pulse_lite.adapters.sqlalchemy_architecture_persistence import (
     CommunitySqlAlchemyArchitecturePersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import ArchitectureDesign, Board, Card, Ideation, Refinement, SemanticSubjectVersionEventRow, SemanticSubjectVersionRow, Spec
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_models import ArchitectureDesign, Board, Card, Ideation, Refinement, SemanticSubjectVersionEventRow, SemanticSubjectVersionRow, Spec
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_research_decision_ledger import (
+from pulse_lite.adapters.sqlalchemy_research_decision_ledger import (
     CommunitySqlAlchemyResearchDecisionLedger,
 )
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
     CommunitySqlAlchemySemanticGuidelineAssessment,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWork,
     CommunityUnitOfWorkFactory,
 )
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.guideline_policy import (
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from core.application.use_cases.base import ActorContext
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     GuidelineBindingProvenance,
     GuidelineBindingState,
@@ -55,34 +55,34 @@ from okto_pulse.core.domain.guideline_policy import (
     GuidelineRevision,
     PolicyEntityType,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
-from okto_pulse.core.domain.guideline_semantic_v2 import (
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
+from core.domain.guideline_semantic_v2 import (
     SemanticAssessmentRequestV2, SemanticMetricAssessmentV2,
     SemanticPinpointV2, SemanticPinpointKind, AnchorSnapshot,
     SemanticAnchorAvailability,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentAssessor,
 )
-from okto_pulse.core.domain.enums import RefinementStatus
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.enums import RefinementStatus
+from core.domain.quality_assessment import (
     EvidenceRef,
     FindingAnchorType,
     UnboundFindingAnchor,
 )
-from okto_pulse.core.domain.research_decision_ledger import (
+from core.domain.research_decision_ledger import (
     RefinementLedgerContext,
     ResearchDecisionAnchor,
     ResearchDecisionAnchorType,
     ResearchDecisionContent,
     ResearchDecisionStatus,
 )
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.application_persistence import ApplicationRecord
-from okto_pulse.core.ports.architecture_persistence import (
+from core.ports.authentication import Principal
+from core.ports.application_persistence import ApplicationRecord
+from core.ports.architecture_persistence import (
     register_architecture_persistence_port,
 )
-from okto_pulse.core.services.research_decision_ledger import (
+from core.services.research_decision_ledger import (
     AppendResearchDecisionCommand,
     ResearchDecisionLedgerService,
 )
@@ -132,7 +132,7 @@ async def _database(path):
 
 @pytest.mark.asyncio
 async def test_subject_snapshot_refuses_missing_or_stale_authority_without_writes(tmp_path):
-    from okto_pulse.core.ports.guideline_policy import GuidelinePolicySubjectConflict
+    from core.ports.guideline_policy import GuidelinePolicySubjectConflict
 
     engine, factory = await _database(tmp_path / "authority.db")
     try:
@@ -336,8 +336,8 @@ async def _seed_authority(
         state=GuidelineBindingState.ACTIVE,
         source_kind=GuidelineBindingProvenance.NATIVE,
     )
-    from okto_pulse.core.domain.guideline_policy import Guideline as GuidelineIdentity, GuidelineScope, GuidelineHead
-    from okto_pulse.community.adapters.sqlalchemy_guideline_policy import CommunitySqlAlchemyGuidelinePolicy
+    from core.domain.guideline_policy import Guideline as GuidelineIdentity, GuidelineScope, GuidelineHead
+    from pulse_lite.adapters.sqlalchemy_guideline_policy import CommunitySqlAlchemyGuidelinePolicy
 
     adapter = CommunitySqlAlchemyGuidelinePolicy(session)
     await adapter.create_guideline(
@@ -901,7 +901,7 @@ async def test_real_mcp_update_handler_propagates_actor_to_subject_head(
     tmp_path,
     monkeypatch,
 ):
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     engine, sessions = await _database(tmp_path / "mcp-handler.db")
     async with sessions() as session, session.begin():

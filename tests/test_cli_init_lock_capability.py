@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community import cli, config, serve_lock
+from pulse_lite import cli, config, serve_lock
 
 
 def test_init_refuses_live_runtime_before_composition(tmp_path, monkeypatch, capsys):

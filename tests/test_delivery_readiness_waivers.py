@@ -6,8 +6,8 @@ import pytest
 from pydantic import ValidationError
 
 import test_delivery_evidence_integration as delivery
-from okto_pulse.community.adapters.sqlalchemy_models import DeliveryEvidenceRecordRow
-from okto_pulse.core.domain.delivery_evidence import DeliveryScope
+from pulse_lite.adapters.sqlalchemy_models import DeliveryEvidenceRecordRow
+from core.domain.delivery_evidence import DeliveryScope
 
 ledger = delivery.ledger
 

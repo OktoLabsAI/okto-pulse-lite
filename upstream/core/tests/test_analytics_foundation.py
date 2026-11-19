@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     ANALYTICS_FOUNDATION_CONTRACT_VERSION,
     AnalyticsEvidenceCurrentness,
     AnalyticsExclusion,
@@ -18,7 +18,7 @@ from okto_pulse.core.ports.analytics_foundation import (
     AnalyticsTemporalSemantics,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.services.analytics_foundation import (
+from core.services.analytics_foundation import (
     AnalyticsEvidenceBinding,
     AnalyticsFoundationService,
     AnalyticsLifecycleEvent,

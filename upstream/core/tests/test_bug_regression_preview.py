@@ -14,12 +14,12 @@ import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.cards import router as cards_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.core.infra.database import get_db
+from pulse_lite.api.cards import router as cards_router
+from pulse_lite.api import auth_deps as _auth_mod
+from core.infra.database import get_db
 from sqlalchemy_test_models import Board, BugSeverity, Card, CardStatus, CardType, Spec, SpecStatus
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.services.bug_regression_observability import (
+from core.mcp import server as mcp_server
+from core.services.bug_regression_observability import (
     METRIC_RESOLVE_LATENCY_MS,
     METRIC_RESOLVE_TOTAL,
     METRIC_SEMANTIC_GAP_TOTAL,
@@ -28,7 +28,7 @@ from okto_pulse.core.services.bug_regression_observability import (
     get_bug_regression_metric_samples,
     reset_bug_regression_observability_for_tests,
 )
-from okto_pulse.core.services.bug_regression_preview import BugRegressionScenarioPreviewService
+from core.services.bug_regression_preview import BugRegressionScenarioPreviewService
 
 
 USER_ID = "bug-regression-preview-agent"

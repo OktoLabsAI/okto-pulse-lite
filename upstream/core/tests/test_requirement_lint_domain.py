@@ -4,7 +4,7 @@ def test_builtin_lexicons_cover_es_de_fr() -> None:
     condition patterns (Dado/Cuando/Entonces, Angenommen/Wenn/Dann,
     Etant donne/Quand/Alors) drive condition and observable result."""
 
-    from okto_pulse.core.domain.requirement_lint import (
+    from core.domain.requirement_lint import (
         RequirementLocale,
         detect_requirement_signals,
     )
@@ -49,7 +49,7 @@ def test_unicode_comparators_count_as_symbolic() -> None:
     """S1: ≥/≤/≠ followed by a digit are comparators under EVERY profile,
     including the neutral UNKNOWN one — they are symbols, not language."""
 
-    from okto_pulse.core.domain.requirement_lint import (
+    from core.domain.requirement_lint import (
         RequirementLocale,
         detect_requirement_signals,
     )
@@ -70,7 +70,7 @@ def test_pt_error_inflections_and_compounds() -> None:
     """S2: whole-word matching no longer misses inflections ('rejeitado')
     nor hyphenated compounds ('não-conforme')."""
 
-    from okto_pulse.core.domain.requirement_lint import (
+    from core.domain.requirement_lint import (
         RequirementLocale,
         detect_requirement_signals,
     )
@@ -90,7 +90,7 @@ def test_zero_cardinality_counts_as_comparator() -> None:
     """S4: 'NENHUM payload contém X' is a verifiable count-zero bound; the
     tokens are locale lexicon entries, so the neutral profile stays inert."""
 
-    from okto_pulse.core.domain.requirement_lint import (
+    from core.domain.requirement_lint import (
         RequirementLocale,
         detect_requirement_signals,
     )
@@ -121,7 +121,7 @@ def test_strong_equality_and_bound_exact() -> None:
     counts when it binds a number or enumerable article — the bare adverb
     stays vague (dilution guard)."""
 
-    from okto_pulse.core.domain.requirement_lint import (
+    from core.domain.requirement_lint import (
         RequirementLocale,
         detect_requirement_signals,
     )
@@ -147,7 +147,7 @@ def test_strong_equality_and_bound_exact() -> None:
 def test_ui_state_tokens() -> None:
     """S3: concrete UI states count under their locale."""
 
-    from okto_pulse.core.domain.requirement_lint import (
+    from core.domain.requirement_lint import (
         RequirementLocale,
         detect_requirement_signals,
     )
@@ -167,7 +167,7 @@ def test_code_artifacts_are_neutral_technical_terms() -> None:
     """S7: identifiers, file names and key=value literals are code, not
     prose — they satisfy the technical restriction under every profile."""
 
-    from okto_pulse.core.domain.requirement_lint import (
+    from core.domain.requirement_lint import (
         RequirementLocale,
         detect_requirement_signals,
     )
@@ -195,7 +195,7 @@ def test_error_class_identifiers_signal_error_neutrally() -> None:
     """S7: CamelCase *Error/*Exception classes are error contracts in any
     language."""
 
-    from okto_pulse.core.domain.requirement_lint import (
+    from core.domain.requirement_lint import (
         RequirementLocale,
         detect_requirement_signals,
     )
@@ -212,7 +212,7 @@ def test_dilution_guards_stay_unverifiable() -> None:
     """Panel-vetoed generic verbs must NOT count as verifiable signals:
     'então a operação sucede' stays flagged-worthy."""
 
-    from okto_pulse.core.domain.requirement_lint import (
+    from core.domain.requirement_lint import (
         RequirementLocale,
         detect_requirement_signals,
     )
@@ -231,7 +231,7 @@ def test_manifest_seals_new_signal_families() -> None:
     """The ruleset manifest must seal every new pattern and lexicon family
     so receipts stale when they change."""
 
-    from okto_pulse.core.domain.requirement_lint import (
+    from core.domain.requirement_lint import (
         REQUIREMENT_LINT_RULESET_MANIFEST_V1 as manifest,
     )
 
@@ -254,7 +254,7 @@ def test_proposed_questions_carry_anchored_id_and_requirement_text() -> None:
     contain the flagged item id in parentheses AND the requirement text; long
     texts truncate deterministically at the sealed cap."""
 
-    from okto_pulse.core.domain.requirement_lint import (
+    from core.domain.requirement_lint import (
         QUESTION_ANCHOR_EXCERPT_CAP,
         REQUIREMENT_LINT_RULESET_MANIFEST_V1,
         RequirementEntityType,

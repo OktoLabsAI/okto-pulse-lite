@@ -30,7 +30,7 @@ import uuid
 import pytest
 from sqlalchemy import delete
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     BoardGuideline,
@@ -38,13 +38,13 @@ from sqlalchemy_test_models import (
     DefaultBoardConfigurationAudit,
     Guideline,
 )
-from okto_pulse.core.models.schemas import BoardCreate, BoardSettings, GuidelineCreate
-from okto_pulse.core.services.default_board_config_api import DefaultBoardConfigApiService
-from okto_pulse.core.services.default_board_configuration import (
+from core.models.schemas import BoardCreate, BoardSettings, GuidelineCreate
+from core.services.default_board_config_api import DefaultBoardConfigApiService
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationError,
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.main import BoardService, GuidelineService
+from core.services.main import BoardService, GuidelineService
 
 pytestmark = pytest.mark.asyncio
 
@@ -64,7 +64,7 @@ class _Ctx:
 async def _call(name: str, **kwargs) -> dict:
     from unittest.mock import AsyncMock, patch
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -102,7 +102,7 @@ def _native_ref(guideline, *, priority: int = 0) -> dict:
 
 
 async def test_active_update_creates_new_version_and_keeps_old_intact():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         scope = _scope()
@@ -145,7 +145,7 @@ async def test_active_update_creates_new_version_and_keeps_old_intact():
 
 
 async def test_active_update_each_change_bumps_version():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         scope = _scope()
@@ -190,7 +190,7 @@ async def test_active_update_each_change_bumps_version():
 
 
 async def test_draft_update_mutates_in_place():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         scope = _scope()
@@ -223,7 +223,7 @@ async def test_draft_update_mutates_in_place():
 
 
 async def test_inline_missing_and_boardscoped_refs_rejected_failclosed():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         scope = _scope()
@@ -288,7 +288,7 @@ async def test_inline_missing_and_boardscoped_refs_rejected_failclosed():
 
 
 async def test_default_state_derived_from_template_not_guideline_flag():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     # The Guideline model carries NO authoritative is_default column — the only
     # source of truth for default membership is the umbrella template.
@@ -329,7 +329,7 @@ async def test_default_state_derived_from_template_not_guideline_flag():
 
 
 async def test_mcp_twin_list_candidates_and_update_refs():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     scope = _scope()
     async with get_session_factory()() as db:

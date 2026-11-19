@@ -5,9 +5,9 @@ from types import SimpleNamespace
 
 import pytest
 from okto_grafx import connect
-from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout
-from okto_pulse.community.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
-from okto_pulse.community.adapters import grafx_cypher_executor as module
+from core.kg.interfaces.graph_errors import GraphQueryTimeout
+from pulse_lite.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
+from pulse_lite.adapters import grafx_cypher_executor as module
 
 
 @pytest.mark.parametrize("door", ["scalar", "pair", "batch"])

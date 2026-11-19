@@ -10,12 +10,12 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.community.adapters import mcp_trace_middleware as trace_module
-from okto_pulse.community.adapters.mcp_trace_middleware import (
+from pulse_lite.adapters import mcp_trace_middleware as trace_module
+from pulse_lite.adapters.mcp_trace_middleware import (
     CommunityTraceMiddleware,
     install_trace_sink,
 )
-from okto_pulse.core.ports import McpTraceSink
+from core.ports import McpTraceSink
 
 
 class _RecordingSink:

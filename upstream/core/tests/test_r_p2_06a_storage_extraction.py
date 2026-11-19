@@ -20,8 +20,8 @@ import asyncio
 
 import pytest
 
-from okto_pulse.core.infra import storage as storage_mod
-from okto_pulse.core.infra.storage import (
+from core.infra import storage as storage_mod
+from core.infra.storage import (
     StorageProvider,
     configure_storage,
     get_storage_provider,
@@ -47,13 +47,13 @@ def _reset_storage_registry():
 # --- import audit: no concrete filesystem provider in the core ----------------
 def test_filesystem_storage_provider_not_importable_from_core():
     with pytest.raises(ImportError):
-        from okto_pulse.core.infra.storage import (  # noqa: F401
+        from core.infra.storage import (  # noqa: F401
             FileSystemStorageProvider,
         )
 
 
 def test_core_package_does_not_export_filesystem_storage_provider():
-    import okto_pulse.core as core
+    import core as core
 
     assert "FileSystemStorageProvider" not in core.__all__
     assert not hasattr(core, "FileSystemStorageProvider")

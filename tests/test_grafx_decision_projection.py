@@ -4,8 +4,8 @@ from dataclasses import replace
 import okto_grafx
 import pytest
 
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from core.kg.interfaces.graph_transaction import (
     ProjectionActiveSetIntent, ProjectionActiveSetReconciliationError, ProjectionEdgeRef,
 )
 

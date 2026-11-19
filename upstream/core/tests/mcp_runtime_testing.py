@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from okto_pulse.core.mcp.server import (
+from core.mcp.server import (
     register_mcp_authenticator,
     register_scheduler_control_for_mcp,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     require_relational_application_adapter,
 )
 

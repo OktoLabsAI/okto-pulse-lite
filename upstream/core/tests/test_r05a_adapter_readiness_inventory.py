@@ -26,8 +26,8 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.application.boundary.adapter_readiness_inventory as _inv_mod
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+import core.application.boundary.adapter_readiness_inventory as _inv_mod
+from core.application.boundary.adapter_readiness_inventory import (
     PREDECESSOR_AXES,
     REQUIRED_ADAPTER_KEYS,
     REQUIRED_EVIDENCE,
@@ -37,7 +37,7 @@ from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
     evaluate_removal,
     run_deferred_reconciliation_gate,
 )
-from okto_pulse.core.application.boundary.repository_checkout import (
+from core.application.boundary.repository_checkout import (
     resolve_repository_checkout,
 )
 
@@ -134,7 +134,7 @@ def test_r_p2_01_raw_sqlite_adapters_are_nominally_governed():
     assert source.current_module == "okto_pulse/community/adapters/board_source_reader.py"
     assert source.owner == "okto-pulse-community/kg"
     assert source.port_ref == (
-        "okto_pulse.core.application.rebuild_ports.BoardSourceReader"
+        "core.application.rebuild_ports.BoardSourceReader"
     )
     assert source.status == "ready"
     assert ("moved_by", "R10A") in source.metadata
@@ -144,7 +144,7 @@ def test_r_p2_01_raw_sqlite_adapters_are_nominally_governed():
     assert ingestion.current_module == "okto_pulse/community/adapters/board_rebuild_ingestion.py"
     assert ingestion.owner == "okto-pulse-community/kg"
     assert ingestion.port_ref == (
-        "okto_pulse.core.application.rebuild_ports."
+        "core.application.rebuild_ports."
         "RebuildIngestionPort/StepAdapterFactory"
     )
     assert ingestion.status == "ready"
@@ -236,8 +236,8 @@ def test_ts_a5c3c55c_marker_files_point_to_real_sources_not_self():
     report = run_deferred_reconciliation_gate()
     # The gate aggregates the real canonical sources (not the ledger).
     assert report.canonical_sources == (
-        "okto_pulse.core.composition.DEFERRED_TO_05_PROVIDERS",
-        "okto_pulse.core.application.boundary.composition_gate.DEFERRED_SYMBOLS",
+        "core.composition.DEFERRED_TO_05_PROVIDERS",
+        "core.application.boundary.composition_gate.DEFERRED_SYMBOLS",
     )
     # marker_files NEVER include the ledger we just created (no self-reference).
     self_rel = "okto_pulse/core/application/boundary/adapter_readiness_inventory.py"
@@ -324,13 +324,13 @@ def test_ts_106fe9f2_inventory_moves_nothing_and_imports_no_concretes():
     mods = _module_imports(ast.parse(INV_PY.read_text(encoding="utf-8")))
     forbidden = (
         "sqlalchemy", "sentence_transformers", "torch", "ladybug", "kuzu",
-        "okto_pulse.community",
-        "okto_pulse.core.kg.providers.embedded",
-        "okto_pulse.core.kg.embedding",
-        "okto_pulse.core.infra.storage",
-        "okto_pulse.core.infra.database",
-        "okto_pulse.core.telemetry",
-        "okto_pulse.core.kg.rerank",
+        "pulse_lite",
+        "core.kg.providers.embedded",
+        "core.kg.embedding",
+        "core.infra.storage",
+        "core.infra.database",
+        "core.telemetry",
+        "core.kg.rerank",
     )
     for mod in mods:
         for bad in forbidden:
@@ -343,12 +343,12 @@ def test_ts_106fe9f2_inventory_moves_nothing_and_imports_no_concretes():
 def test_ts_9dbe515a_module_imports_in_isolation(tmp_path):
     code = (
         "import sys\n"
-        "import okto_pulse.core.application.boundary.adapter_readiness_inventory as m\n"
+        "import core.application.boundary.adapter_readiness_inventory as m\n"
         "inv = m.build_adapter_inventory()\n"
         "assert len(inv) >= 1\n"
         "forbidden = (\n"
         "  'sqlalchemy', 'sentence_transformers', 'torch', 'ladybug', 'kuzu',\n"
-        "  'okto_pulse.community', 'okto_pulse.core.kg.providers.embedded',\n"
+        "  'pulse_lite', 'core.kg.providers.embedded',\n"
         ")\n"
         "leaked = [n for n in sys.modules if any(\n"
         "  n == p or n.startswith(p + '.') for p in forbidden)]\n"

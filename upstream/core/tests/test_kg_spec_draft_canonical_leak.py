@@ -20,10 +20,10 @@ import uuid
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.cypher_templates import layer_filter_clause
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.cypher_templates import layer_filter_clause
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.application.processors.consolidation import _process_queue_entry
+from core.application.processors.consolidation import _process_queue_entry
 from sqlalchemy_test_models import Board, ConsolidationQueue, Spec
 
 

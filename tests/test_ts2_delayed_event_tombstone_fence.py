@@ -4,26 +4,26 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.community.adapters.relational_effects import (
+from pulse_lite.adapters.relational_effects import (
     CommunitySqlAlchemyRelationalEffects,
 )
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_engine,
     build_community_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventDeliveryStore,
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArtifactDeletionTombstone,
     Base,
     Board,
@@ -32,19 +32,19 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     DomainEventHandlerExecution,
     Spec,
 )
-from okto_pulse.core.application.domain_event_delivery import (
+from core.application.domain_event_delivery import (
     DomainEventDeliveryProcessor,
 )
-from okto_pulse.core.events.handlers.consolidation_enqueuer import (
+from core.events.handlers.consolidation_enqueuer import (
     ConsolidationEnqueuer,
 )
-from okto_pulse.core.events.types import SpecMoved
-from okto_pulse.core.ports.reconcile_intent import ReconcileIntentCreate
-from okto_pulse.core.ports.relational_effects import (
+from core.events.types import SpecMoved
+from core.ports.reconcile_intent import ReconcileIntentCreate
+from core.ports.relational_effects import (
     register_relational_effects_port,
     reset_relational_effects_port_for_tests,
 )
-from okto_pulse.core.ports.tombstone import DeletionTombstoneAdvance
+from core.ports.tombstone import DeletionTombstoneAdvance
 
 
 NOW = datetime(2026, 7, 21, 12, tzinfo=timezone.utc)

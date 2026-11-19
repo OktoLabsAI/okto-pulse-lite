@@ -6,8 +6,8 @@ import warnings
 
 import pytest
 
-from okto_pulse.core import configure_settings, get_settings
-from okto_pulse.community.adapters import sqlalchemy_runtime_settings_service as service
+from core import configure_settings, get_settings
+from pulse_lite.adapters import sqlalchemy_runtime_settings_service as service
 
 
 @pytest.mark.asyncio

@@ -4,12 +4,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.filesystem_observation import (
+from pulse_lite.adapters.filesystem_observation import (
     FilesystemObservationBudget, FilesystemObservationLimit,
 )
-from okto_pulse.community.adapters.grafx_graph_runtime_store import CommunityGrafxGraphRuntimeStore
+from pulse_lite.adapters.grafx_graph_runtime_store import CommunityGrafxGraphRuntimeStore
 
-from okto_pulse.community.adapters.routed_board_graph_composition import (
+from pulse_lite.adapters.routed_board_graph_composition import (
     build_community_routed_board_graph_composition,
 )
 
@@ -86,7 +86,7 @@ def test_metadata_budget_refuses_expired_or_missing_scope(tmp_path):
 
 
 def test_absence_proof_expiring_during_final_metadata_step_is_discarded(tmp_path, monkeypatch):
-    from okto_pulse.community.adapters import grafx_graph_runtime_store as runtime
+    from pulse_lite.adapters import grafx_graph_runtime_store as runtime
 
     board_root = tmp_path / "boards" / "board"
     board_root.mkdir(parents=True)

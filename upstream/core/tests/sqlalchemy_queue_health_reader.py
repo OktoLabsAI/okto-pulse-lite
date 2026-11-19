@@ -10,14 +10,14 @@ from sqlalchemy_test_models import (
     ConsolidationQueue,
     GlobalUpdateOutbox,
 )
-from okto_pulse.core.ports.queue_health import (
+from core.ports.queue_health import (
     ActiveConsolidationWorkItemSnapshot,
     ActiveQueueStorageSnapshot,
     GlobalOutboxDeadLetterRowSnapshot,
     GlobalOutboxDeadLetterStorageSnapshot,
     QueueHealthStorageSnapshot,
 )
-from okto_pulse.core.domain.code_traceability_kg import (
+from core.domain.code_traceability_kg import (
     CODE_TRACEABILITY_KG_SUBTYPES,
 )
 

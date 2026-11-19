@@ -10,27 +10,27 @@ from fastmcp import Client
 from sqlalchemy import insert, select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from okto_pulse.community.adapters.mcp_auth import make_community_mcp_authenticator
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.mcp_auth import make_community_mcp_authenticator
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.adapters.sqlalchemy_models import (
     Agent, AgentBoard, Board, Card, CardDeliveryEvidenceRecordRow, PermissionPreset,
     QualityAssessmentReceiptRow, Spec,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_quality_assessment import CommunitySqlAlchemyQualityAssessmentPreflightReader
-from okto_pulse.community.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.community.adapters.sqlalchemy_validation_cycle import CommunitySqlAlchemyValidationCycleReader
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.mcp import server
-from okto_pulse.core.ports import McpCredential
-from okto_pulse.core.ports.mcp_resources import freeze_mcp_resource_catalog
-from okto_pulse.core.ports.permission_policy import builtin_permission_presets
-from okto_pulse.core.ports.quality_assessment import register_quality_assessment_preflight_reader
-from okto_pulse.core.ports.structured_spec import register_structured_spec_store
-from okto_pulse.core.ports.validation_cycle import register_validation_cycle_reader
-from okto_pulse.core.runtime_registry import register_unit_of_work_factory
-from okto_pulse.core.services.main import AgentService
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_quality_assessment import CommunitySqlAlchemyQualityAssessmentPreflightReader
+from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from pulse_lite.adapters.sqlalchemy_validation_cycle import CommunitySqlAlchemyValidationCycleReader
+from core.domain.realm import RealmScope
+from core.mcp import server
+from core.ports import McpCredential
+from core.ports.mcp_resources import freeze_mcp_resource_catalog
+from core.ports.permission_policy import builtin_permission_presets
+from core.ports.quality_assessment import register_quality_assessment_preflight_reader
+from core.ports.structured_spec import register_structured_spec_store
+from core.ports.validation_cycle import register_validation_cycle_reader
+from core.runtime_registry import register_unit_of_work_factory
+from core.services.main import AgentService
 
 from test_architecture_start_transition import adopted_context as source_context, complete_start_fixture
 from test_delivery_reused_impact import register_report_adapters
@@ -41,12 +41,12 @@ adopted_context = source_context
 async def seed_external_implementation(db, revision):
     """Fixture for an already-admitted external technical execution receipt."""
     from test_code_traceability_persistence import _attestation_bundle
-    from okto_pulse.community.adapters.sqlalchemy_code_traceability import _receipt_row, _request_row
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_code_traceability import _receipt_row, _request_row
+    from pulse_lite.adapters.sqlalchemy_models import (
         CodeInvestigationRequestRow, CodeInvestigationReceiptRow, CodeInvestigationHeadRow,
         ImplementationTargetRow, ImplementationTargetExecutionRecordRow,
     )
-    from okto_pulse.core.domain.code_traceability import code_investigation_observation_sha256_v2
+    from core.domain.code_traceability import code_investigation_observation_sha256_v2
     now = datetime.now(timezone.utc)
     issued, consumed, receipt, _, workspace = _attestation_bundle(now, subject_id='task')
     workspace = replace(workspace, declared_revision=revision)
@@ -126,9 +126,9 @@ async def test_one_agent_preserves_assessments_and_evidence_through_spec_done(
 ):
     db = adopted_context
     await complete_start_fixture(db, tmp_path)
-    from okto_pulse.community.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
-    from okto_pulse.core.domain.checklist import ChecklistMode
-    from okto_pulse.core.services.checklist import ChecklistService
+    from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
+    from core.domain.checklist import ChecklistMode
+    from core.services.checklist import ChecklistService
 
     checklist = CommunitySqlAlchemyChecklist(db)
     checklist_service = ChecklistService()
@@ -140,10 +140,10 @@ async def test_one_agent_preserves_assessments_and_evidence_through_spec_done(
     register_structured_spec_store(CommunitySqlAlchemyStructuredSpecStore())
     factory = async_sessionmaker(db.bind, sync_session_class=CommunitySemanticSession,
         expire_on_commit=False, info={'realm_scope': RealmScope.local()})
-    from okto_pulse.community.adapters.composition import configure_community_kg_registry
-    from okto_pulse.community.config import CommunitySettings
-    from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-    from okto_pulse.core import configure_settings
+    from pulse_lite.adapters.composition import configure_community_kg_registry
+    from pulse_lite.config import CommunitySettings
+    from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+    from core import configure_settings
     settings = CommunitySettings(
         data_dir=str(tmp_path / 'runtime'), kg_base_dir=str(tmp_path / 'kg'),
         kg_embedding_mode='stub', kg_embedding_dim=8,
@@ -183,9 +183,9 @@ async def test_one_agent_preserves_assessments_and_evidence_through_spec_done(
             is_active=True, preset_id='solo-preset', permission_flags={}))
         db.add(AgentBoard(id='independent-board', agent_id='independent', board_id='board', granted_by='author'))
     from datetime import datetime, timezone
-    from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
-    from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-    from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+    from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
+    from core.domain.guideline_policy import PolicyEntityType
+    from core.domain.quality_canonicalization import canonical_sha256
 
     await db.flush()
     for entity_type, identity in (
@@ -231,11 +231,11 @@ async def test_one_agent_preserves_assessments_and_evidence_through_spec_done(
     import httpx
     from fastapi import FastAPI
     from test_evidence_v2_adapter import _ledger
-    from okto_pulse.community.adapters.test_evidence import (
+    from pulse_lite.adapters.test_evidence import (
         CommunityHttpManifestExecutor, CommunityTestEvidenceExecutionIssuer,
         CommunityTestEvidenceWriteVerifier,
     )
-    from okto_pulse.core.ports.test_evidence import (
+    from core.ports.test_evidence import (
         register_test_evidence_execution_issuer, register_test_evidence_write_verifier,
     )
     project = FastAPI()
@@ -248,7 +248,7 @@ async def test_one_agent_preserves_assessments_and_evidence_through_spec_done(
     evidence_ledger = _ledger(tmp_path / 'external-evidence')
     # Host-authorized external tests run against an immutable Git snapshot.
     # HTTP replay remains below for the stale semantic-association refusal case.
-    from okto_pulse.community.adapters.external_test_runner import register_profile, profile_root
+    from pulse_lite.adapters.external_test_runner import register_profile, profile_root
     project_root = tmp_path / 'procedure-project'
     project_root.mkdir()
     (project_root / 'procedure.py').write_text(
@@ -287,7 +287,7 @@ async def test_one_agent_preserves_assessments_and_evidence_through_spec_done(
         assert resolved.agent_id == 'solo'
         assert not resolved.permissions.owner_review_required
         if late_requirement_link:
-            from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+            from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
             async with factory() as reader:
                 before = await reader.get(Spec, 'spec')
                 before_edition, before_version = before.edition, before.version
@@ -401,7 +401,7 @@ async def test_one_agent_preserves_assessments_and_evidence_through_spec_done(
         refused = await client.call_tool('okto_pulse_move_spec', {**scope, 'status': 'done'}, raise_on_error=False)
         refusal = json.loads(refused.content[0].text)
         assert refused.is_error and refusal['error_code'] == 'cards_incomplete', refusal
-        from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+        from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
         async with factory() as reader:
             pending_projection = await CommunityDeliveryEvidenceStore(reader).projection('board', 'spec')
         assert not pending_projection['allowed']
@@ -481,7 +481,7 @@ async def test_one_agent_preserves_assessments_and_evidence_through_spec_done(
         assert any(receipt.id == lint['result_id'] for receipt in receipts)
 
         if classification_batch_size is not None:
-            from okto_pulse.community.adapters.sqlalchemy_models import ArchitectureCandidateDecisionRow
+            from pulse_lite.adapters.sqlalchemy_models import ArchitectureCandidateDecisionRow
             decisions = list(await reader.scalars(select(ArchitectureCandidateDecisionRow).where(
                 ArchitectureCandidateDecisionRow.spec_id == 'spec')))
             assert len(decisions) == 26

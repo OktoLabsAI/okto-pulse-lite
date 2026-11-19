@@ -13,26 +13,26 @@ from source_reader_schema_testing import (
     create_complete_source_catalog,
     insert_source_board,
 )
-from okto_pulse.core.application.boundary.source_read_consumer_gate import (
+from core.application.boundary.source_read_consumer_gate import (
     SourceReadConsumerGate,
 )
-from okto_pulse.core.kg.board_source_store import (
+from core.kg.board_source_store import (
     REFINEMENT_CONTENT_COLUMNS,
     SPEC_CONTENT_COLUMNS,
     SPEC_SOURCE_MANIFEST_VERSION,
     _canonical_content_hash,
     projected_root_content_hash,
 )
-from okto_pulse.core.kg.interfaces.board_source_reader import (
+from core.kg.interfaces.board_source_reader import (
     BoardSourceSnapshot,
     SourceReadError,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentDigestSet, AssessmentVersionSet,
 )
 
 _board_source_reader = pytest.importorskip(
-    "okto_pulse.community.adapters.board_source_reader",
+    "pulse_lite.adapters.board_source_reader",
     reason="AF-04 Community integration test requires the Community board source reader.",
 )
 CommunityBoardSourceReader = _board_source_reader.CommunityBoardSourceReader
@@ -488,7 +488,7 @@ def test_kg_rebuild_build_source_store_uses_registry_reader() -> None:
 
     configure_test_kg_registry(board_source_reader=_Reader())
 
-    from okto_pulse.core.application.kg_rebuild import build_source_store
+    from core.application.kg_rebuild import build_source_store
 
     assert build_source_store()("b-reg") == [{"artifact_type": "spec", "id": "b-reg"}]
 
@@ -502,7 +502,7 @@ def test_source_read_gate_passes_real_core_and_blocks_direct_consumer(
     target = tmp_path / "src" / "okto_pulse" / "core" / "kg"
     target.mkdir(parents=True)
     (target / "canonical_debt_replay.py").write_text(
-        "from okto_pulse.core.kg.board_source_store import BoardSourceStore\n"
+        "from core.kg.board_source_store import BoardSourceStore\n"
         "def _pulse_db_path():\n"
         "    return 'pulse.db'\n"
         "def f():\n"
@@ -529,7 +529,7 @@ def test_source_read_gate_blocks_all_historical_raw_consumers(
         path = tmp_path / "src" / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(
-            "from okto_pulse.core.kg.board_source_store import BoardSourceStore\n"
+            "from core.kg.board_source_store import BoardSourceStore\n"
             "def _build_source_index():\n"
             "    return BoardSourceStore().fetch('b1')\n",
             encoding="utf-8",
@@ -549,8 +549,8 @@ def test_source_read_gate_discovers_new_raw_source_read_consumer(
     target.mkdir(parents=True)
     (target / "new_canonical_thing.py").write_text(
         "import sqlite3\n"
-        "from okto_pulse.core.db import get_engine\n"
-        "from okto_pulse.core.kg.board_source_store import BoardSourceStore\n"
+        "from core.db import get_engine\n"
+        "from core.kg.board_source_store import BoardSourceStore\n"
         "def _build_source_index():\n"
         "    sqlite3.connect('pulse.db')\n"
         "    BoardSourceStore().fetch('b1')\n"

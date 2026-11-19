@@ -9,19 +9,19 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import allowed_transitions, boards, specs
-from okto_pulse.community.api.auth_deps import get_realm_id, require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.application.use_cases.allowed_transitions import (
+from pulse_lite.api import allowed_transitions, boards, specs
+from pulse_lite.api.auth_deps import get_realm_id, require_user
+from pulse_lite.api.deps import get_unit_of_work
+from core.domain.enums import SpecStatus
+from core.application.use_cases.allowed_transitions import (
     AllowedTransition,
     AllowedTransitionsReadModel,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     EntityNotFoundError,
     PermissionDeniedError,
 )
-from okto_pulse.core.domain.spec_dependency import (
+from core.domain.spec_dependency import (
     SPEC_DEPENDENCY_CURSOR_MAX_LENGTH,
     SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH,
     SpecDependencyBlocker,
@@ -35,7 +35,7 @@ from okto_pulse.core.domain.spec_dependency import (
     SpecDependencyRecord,
     SpecDependencySpecSnapshot,
 )
-from okto_pulse.core.ports.authentication import Principal
+from core.ports.authentication import Principal
 
 
 def _snapshot(

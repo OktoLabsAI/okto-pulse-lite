@@ -2,9 +2,9 @@
 import okto_grafx
 import pytest
 
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
-from okto_pulse.core.kg.interfaces.graph_transaction import ProjectionActiveSetIntent, ProjectionActiveSetReconciliationError
-from okto_pulse.core.ports.spec_projection import spec_relationship_family
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from core.kg.interfaces.graph_transaction import ProjectionActiveSetIntent, ProjectionActiveSetReconciliationError
+from core.ports.spec_projection import spec_relationship_family
 
 
 @pytest.fixture(params=[

@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.domain import guideline_policy
-from okto_pulse.core.domain import guideline_lifecycle
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain import guideline_policy
+from core.domain import guideline_lifecycle
+from core.domain.guideline_policy import (
     GUIDELINE_BINDING_CONFIGURATION_CONTRACT_VERSION,
     GUIDELINE_DOMAIN_CONTRACT_VERSION,
     GUIDELINE_IMPACT_CONTRACT_VERSION,

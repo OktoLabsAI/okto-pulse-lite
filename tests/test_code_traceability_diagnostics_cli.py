@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community import cli
+from pulse_lite import cli
 
-from okto_pulse.community.commands.code_traceability_diagnostics import (
+from pulse_lite.commands.code_traceability_diagnostics import (
     CodeTraceabilityDiagnosticsError,
     diagnose,
     inspect_record,
@@ -145,7 +145,7 @@ def test_cli_diagnostics_use_the_configured_sqlite_database(tmp_path: Path) -> N
 def test_diagnose_applies_open_limit_per_actor_and_ignores_expired(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community.commands import code_traceability_diagnostics as module
+    from pulse_lite.commands import code_traceability_diagnostics as module
 
     connection = _request_database()
     connection.execute("UPDATE code_investigation_requests SET status = 'consumed'")
@@ -207,7 +207,7 @@ def test_cli_exposes_only_persisted_state_diagnostics() -> None:
     command = (
         "import sys; "
         f"sys.path[:0] = [{str(REPO_SRC)!r}, {str(CORE_SRC)!r}]; "
-        "from okto_pulse.community.cli import main; main()"
+        "from pulse_lite.cli import main; main()"
     )
     result = subprocess.run(
         [sys.executable, "-c", command, "code-traceability", "--help"],

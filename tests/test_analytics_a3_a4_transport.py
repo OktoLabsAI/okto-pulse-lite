@@ -3,17 +3,17 @@ from __future__ import annotations
 import pytest
 from fastapi import HTTPException
 
-from okto_pulse.community.api import analytics as analytics_api
-from okto_pulse.community.api.analytics_transport import (
+from pulse_lite.api import analytics as analytics_api
+from pulse_lite.api.analytics_transport import (
     CanonicalCoverageResponseDTO,
     CanonicalFlowHealthResponseDTO,
     FlowHealthSettingsResponseDTO,
 )
-from okto_pulse.core.application.use_cases import (
+from core.application.use_cases import (
     FlowHealthSettingsVersionConflict,
     PermissionDeniedError,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     FlowHealthSettingsRestore,
     FlowHealthSettingsUpdate,
 )

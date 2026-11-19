@@ -2,9 +2,9 @@
 from types import SimpleNamespace
 
 import pytest
-from okto_pulse.core.kg.interfaces import registry
-from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryResourceLimit
-from okto_pulse.core.kg.tier_power import execute_cypher_read_only
+from core.kg.interfaces import registry
+from core.kg.interfaces.graph_errors import GraphQueryResourceLimit
+from core.kg.tier_power import execute_cypher_read_only
 
 
 def test_many_individually_bounded_cells_cannot_exceed_response_budget(monkeypatch):
@@ -21,7 +21,7 @@ def test_many_individually_bounded_cells_cannot_exceed_response_budget(monkeypat
 
 
 def test_small_aggregate_and_server_counts_are_not_rewritten():
-    from okto_pulse.core.kg.query_response_budget import enforce_query_response_budget
+    from core.kg.query_response_budget import enforce_query_response_budget
 
     payload = dict(rows=[[1000000, ['a', 'b']]], columns=['total', 'page'],
                    row_count=1, truncated=True, total_count=1000000)
@@ -30,7 +30,7 @@ def test_small_aggregate_and_server_counts_are_not_rewritten():
 
 
 def test_payload_limit_counts_metadata_and_json_escaping():
-    from okto_pulse.core.kg.query_response_budget import enforce_query_response_budget
+    from core.kg.query_response_budget import enforce_query_response_budget
 
     # A compact Unicode byte count underestimates the escaped MCP data form.
     with pytest.raises(GraphQueryResourceLimit) as failure:
@@ -41,7 +41,7 @@ def test_payload_limit_counts_metadata_and_json_escaping():
 @pytest.mark.asyncio
 async def test_compound_query_envelope_uses_the_same_budget(monkeypatch):
     from contextlib import contextmanager
-    from okto_pulse.core.mcp.kg_power_tools import _run_query_with_deadline
+    from core.mcp.kg_power_tools import _run_query_with_deadline
 
     exited = []
     @contextmanager

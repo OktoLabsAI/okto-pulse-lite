@@ -3,7 +3,7 @@
 This module automates four FCC-07E "final clean core" runner test_scenarios as
 REAL, deterministic pytest tests. Each test is named for its ``ts_id`` and is
 driven entirely through injection/fakes — NO venv, NO pip, NO real pytest, and
-NO ``okto_pulse.community`` import is ever performed. The runner status enum is
+NO ``pulse_lite`` import is ever performed. The runner status enum is
 the contract's ``success | blocked | skipped`` (never ``passed``/``blocking``),
 and the report ``ordering`` is the list of the five sort-key NAMES while the
 ``gates[]`` array is what is sorted by those keys.
@@ -33,26 +33,26 @@ import json
 import random
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     AdapterEvidence,
     AdapterInventoryEntry,
 )
-from okto_pulse.core.application.boundary.community_smoke import (
+from core.application.boundary.community_smoke import (
     CommandResult,
     CommunityRebuildReinstallSmokeGate,
     CoreSmokeInstallGate,
 )
-from okto_pulse.core.application.boundary.final_clean_core_focused_suites import (
+from core.application.boundary.final_clean_core_focused_suites import (
     FocusedSuite,
     run_final_clean_core_quick,
 )
-from okto_pulse.core.application.boundary.final_clean_core_full_smoke import (
+from core.application.boundary.final_clean_core_full_smoke import (
     PrerequisiteCheck,
     SmokeIsolation,
     run_final_clean_core_full_mode,
     run_full_mode_smoke,
 )
-from okto_pulse.core.application.boundary.final_clean_core_orchestrator import (
+from core.application.boundary.final_clean_core_orchestrator import (
     GATE_FCC07B,
     GATE_FCC07C,
     GATE_FCC07D,
@@ -60,25 +60,25 @@ from okto_pulse.core.application.boundary.final_clean_core_orchestrator import (
     map_provider_guard,
     map_readiness,
 )
-from okto_pulse.core.application.boundary.final_clean_core_runner import (
+from core.application.boundary.final_clean_core_runner import (
     ORDERING_KEYS,
     RunnerGateResult,
     render_final_clean_core_report,
     run_final_clean_core,
 )
-from okto_pulse.core.application.boundary.packaging_ownership_gate import (
+from core.application.boundary.packaging_ownership_gate import (
     PackagingOwnershipReport,
     PackagingOwnershipRow,
 )
-from okto_pulse.core.application.boundary.readiness_aggregator import (
+from core.application.boundary.readiness_aggregator import (
     ReadinessAggregateReport,
     aggregate_adapter_readiness,
 )
-from okto_pulse.core.application.boundary.report import GateReport
-from okto_pulse.core.application.boundary.runtime_composition_guard import (
+from core.application.boundary.report import GateReport
+from core.application.boundary.runtime_composition_guard import (
     RuntimeCompositionGuardReport,
 )
-from okto_pulse.core.application.boundary.testing_provider_policy import ProviderVerdict
+from core.application.boundary.testing_provider_policy import ProviderVerdict
 
 
 # =========================================================================== #
@@ -391,7 +391,7 @@ def test_ts_3f432bdf_runner_surfaces_dependency_and_provider_and_pytest_failures
 
     # GIVEN an FCC-07D test-only provider used in production (provider_key +
     # module + composition_path all carried via the verdict -> runner row).
-    d_module = "okto_pulse.core.kg.providers.testing.memory_graph_store"
+    d_module = "core.kg.providers.testing.memory_graph_store"
     d_composition_path = "RuntimeComposition.providers.graph_store"
     d_rows = map_provider_guard(
         _make_guard_report(

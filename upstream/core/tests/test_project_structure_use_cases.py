@@ -6,12 +6,12 @@ from typing import get_args
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     CommandValidationError,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.project_structure import (
+from core.application.use_cases.project_structure import (
     GetCardProjectStructureProjectionCommand,
     GetCardProjectStructureProjectionUseCase,
     GetProjectStructureCommand,
@@ -29,7 +29,7 @@ def _actor() -> ActorContext:
 async def test_spec_read_preserves_authored_empty_and_requires_spec_read(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import project_structure as module
+    from core.application.use_cases import project_structure as module
 
     spec = SimpleNamespace(
         id="spec-1",
@@ -73,7 +73,7 @@ async def test_spec_read_preserves_authored_empty_and_requires_spec_read(
 async def test_card_projection_requires_card_and_spec_read_and_rejects_bug(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import project_structure as module
+    from core.application.use_cases import project_structure as module
 
     card = SimpleNamespace(
         id="bug-1",
@@ -116,7 +116,7 @@ async def test_card_projection_requires_card_and_spec_read_and_rejects_bug(
 async def test_card_projection_fails_closed_when_spec_read_is_denied(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import project_structure as module
+    from core.application.use_cases import project_structure as module
 
     card = SimpleNamespace(
         id="task-1",
@@ -158,7 +158,7 @@ async def test_card_projection_fails_closed_when_spec_read_is_denied(
 async def test_batch_use_case_commits_successful_noop_receipt(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import project_structure as module
+    from core.application.use_cases import project_structure as module
 
     spec = SimpleNamespace(id="spec-1", board_id="board-1")
     applied = SimpleNamespace(success=True, changed_fields=[])
@@ -222,7 +222,7 @@ async def test_batch_use_case_commits_successful_noop_receipt(
 
 
 def test_mcp_contract_exposes_project_structure_and_all_specific_inputs() -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     assert "project_structure_node" in get_args(server.StructuredSpecEntityType)
     operations = set(get_args(server.StructuredSpecOperation))

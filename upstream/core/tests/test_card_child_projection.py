@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.ports.consolidation import ConsolidationProjectionInputs
+from core.ports.consolidation import ConsolidationProjectionInputs
 from native_projection_test_support import spec, prepare_projection
 
 
@@ -49,8 +49,8 @@ async def test_every_declared_child_has_one_typed_card_support(card_type):
 
 @pytest.mark.parametrize('damage', ['missing_collection', 'invalid_collection', 'duplicate_id', 'missing_id'])
 def test_incomplete_child_source_cannot_authorize_any_replacement(damage):
-    from okto_pulse.core.application.processors.card_child_projection import prepare_card_child_projection
-    from okto_pulse.core.application.processors.deterministic_kg import WorkerResult
+    from core.application.processors.card_child_projection import prepare_card_child_projection
+    from core.application.processors.deterministic_kg import WorkerResult
     parent = spec(**{field: [] for field, _section, _kind in CHILDREN})
     parent.functional_requirements = [{'id': 'fr', 'linked_task_ids': ['card-one']}]
     if damage == 'missing_collection':
@@ -70,8 +70,8 @@ def test_incomplete_child_source_cannot_authorize_any_replacement(damage):
 
 
 def test_registry_and_old_new_consumers_cover_all_declared_child_collections():
-    from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-    from okto_pulse.core.ports.card_projection import CARD_CHILD_FAMILIES, CARD_PROJECTION_FIELDS, spec_linked_card_ids
+    from core.domain.delivery_inventory import COLLECTIONS
+    from core.ports.card_projection import CARD_CHILD_FAMILIES, CARD_PROJECTION_FIELDS, spec_linked_card_ids
     assert {family.field for family in CARD_CHILD_FAMILIES} == {field for _prefix, field in COLLECTIONS}
     assert CARD_PROJECTION_FIELDS == {field for field, _section, _kind in CHILDREN}
     for field in CARD_PROJECTION_FIELDS:

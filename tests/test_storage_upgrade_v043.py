@@ -8,13 +8,13 @@ import sqlite3
 
 import pytest
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     APPLICATION_ID, SCHEMA_VERSION, RelationalSchemaContract, StorageFormatError,
     current_schema_contract, require_current_database_file,
 )
-from okto_pulse.community.adapters.historical_relational_schema import historical_schema_contract, inspect_historical_schema
-from okto_pulse.community.adapters import storage_upgrade_v043 as upgrade
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from pulse_lite.adapters.historical_relational_schema import historical_schema_contract, inspect_historical_schema
+from pulse_lite.adapters import storage_upgrade_v043 as upgrade
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 
 @pytest.fixture(scope='session')
@@ -122,7 +122,7 @@ def test_exclusive_publication_refuses_a_racing_output_creator(source, tmp_path,
 
 def test_cli_machine_receipt_has_no_banner_and_keeps_installation_unswitched(source, tmp_path, capsys, monkeypatch):
     import sys
-    from okto_pulse.community.cli import main
+    from pulse_lite.cli import main
     monkeypatch.setattr(sys, 'argv', ['okto-pulse', 'storage', 'upgrade-copy', '--source-db', str(source),
         '--output-db', str(tmp_path/'new.db'), '--json'])
     main()

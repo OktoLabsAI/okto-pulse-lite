@@ -18,13 +18,13 @@ import uuid
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.community.api.amendment_revisions import AmendmentRevisionCreateRequest
-from okto_pulse.core.domain.amendment_eligibility import (
+from pulse_lite.api.amendment_revisions import AmendmentRevisionCreateRequest
+from core.domain.amendment_eligibility import (
     AmendmentLineageState,
     AmendmentRevisionStatus,
 )
-from okto_pulse.core.domain.permissions import ALL_FLAGS
-from okto_pulse.core.mcp import server as mcp_server
+from core.domain.permissions import ALL_FLAGS
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
     AmendmentHotfixRevision,
@@ -36,12 +36,12 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.amendment_revision_api import (
+from core.services.amendment_revision_api import (
     AmendmentRevisionApiError,
     AmendmentRevisionApiService,
     reject_bypass_fields,
 )
-from okto_pulse.core.services.bug_regression_preview import (
+from core.services.bug_regression_preview import (
     BugRegressionScenarioPreviewService,
 )
 
@@ -84,7 +84,7 @@ async def _seed(db, *, spec_status=SpecStatus.DONE):
 
 
 async def test_create_lists_gets_and_associates():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db)
@@ -121,7 +121,7 @@ async def test_create_lists_gets_and_associates():
 
 
 async def test_create_rejects_in_progress_spec():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db, spec_status=SpecStatus.IN_PROGRESS)
@@ -153,7 +153,7 @@ async def _lock_spec(db, spec_id, *, outcome="success", dangling=False):
 async def test_create_accepts_in_progress_content_locked_spec():
     # spec 62cf2d36 fr_0d2f84a1 / ac_b81f927c: in_progress + current_validation_id
     # pointing to an outcome=success validation IS Path-B eligible.
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db, spec_status=SpecStatus.IN_PROGRESS)
@@ -202,7 +202,7 @@ async def test_path_b_docs_distinguish_content_locked_in_progress():
 async def test_create_rejects_in_progress_failed_stale_or_superseded():
     # ac_6e16f722: current_validation_id pointing to a failed validation, or a
     # dangling/stale pointer, is NOT a content lock -> still rejected.
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     for kw in ({"outcome": "failed"}, {"dangling": True}):
         async with get_session_factory()() as db:
@@ -216,7 +216,7 @@ async def test_create_rejects_in_progress_failed_stale_or_superseded():
 
 
 async def test_create_rejects_spec_mismatch_and_bad_status_and_non_bug():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db)
@@ -243,7 +243,7 @@ async def test_create_rejects_spec_mismatch_and_bad_status_and_non_bug():
 
 
 async def test_associate_and_get_reject_foreign_or_empty():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db)
@@ -297,7 +297,7 @@ class _Ctx:
 async def _call(name: str, **kwargs) -> dict:
     from unittest.mock import AsyncMock, patch
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -307,7 +307,7 @@ async def _call(name: str, **kwargs) -> dict:
 
 
 async def test_mcp_twin_create_list_get_associate():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db)
@@ -341,7 +341,7 @@ async def test_mcp_twin_create_list_get_associate():
 
 
 async def test_mcp_twin_returns_structured_error_not_raw_exception():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db, spec_status=SpecStatus.IN_PROGRESS)
@@ -361,7 +361,7 @@ async def test_mcp_create_tool_has_no_bypass_param():
     # literally cannot ask for a gate bypass through the twin.
     import inspect
 
-    from okto_pulse.core.services.amendment_revision_api import BYPASS_FIELD_NAMES
+    from core.services.amendment_revision_api import BYPASS_FIELD_NAMES
 
     tool = await mcp_server.mcp.get_tool("okto_pulse_create_amendment_revision")
     params = set(inspect.signature(tool.fn).parameters)
@@ -460,7 +460,7 @@ async def test_ts_b6d87391_blocked_missing_amendment_exposes_create_action():
     missing_amendment_revision. The resolve payload (API + MCP twin) exposes the
     create_amendment_revision safe action and the reason code — and NOT an
     associate action (no amendment yet) nor any bypass."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_cross_spec_bug(db, amendment_kwargs=None)
@@ -503,7 +503,7 @@ async def test_ts_b6d87391_blocked_draft_amendment_exposes_associate_action():
     the list_for_bug payload exposes BOTH create and associate amendment-lineage
     safe actions, so the agent can complete the existing revision or start a new
     one. Still blocked, still no bypass."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_cross_spec_bug(
@@ -537,7 +537,7 @@ async def test_ts_5b0f1272_lineage_eligible_unconfirmed_is_coverage_pending():
     declares the artifact + authoritative task membership) WITHOUT a validator
     coverage confirmation is coverage_pending — blocking, never closure-ready.
     The safe action is the validator confirmation, never a bypass."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_cross_spec_bug(db, amendment_kwargs={})  # done + complete
@@ -583,7 +583,7 @@ async def _create_and_associate(db, ids):
 
 
 async def test_transition_lifecycle_promotes_to_done_complete_via_agent_surface():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_cross_spec_bug(db, amendment_kwargs=None)
@@ -604,7 +604,7 @@ async def test_transition_lifecycle_promotes_to_done_complete_via_agent_surface(
 
 
 async def test_transition_rejects_unknown_status_and_lineage():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_cross_spec_bug(db, amendment_kwargs=None)
@@ -625,7 +625,7 @@ async def test_transition_rejects_unknown_status_and_lineage():
 
 
 async def test_transition_complete_lineage_requires_artifacts():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_cross_spec_bug(db, amendment_kwargs=None)
@@ -644,7 +644,7 @@ async def test_transition_complete_lineage_requires_artifacts():
 
 
 async def test_transition_cannot_promote_without_complete_lineage():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_cross_spec_bug(db, amendment_kwargs=None)
@@ -659,7 +659,7 @@ async def test_transition_cannot_promote_without_complete_lineage():
 
 
 async def test_transition_terminal_state_cannot_resurrect():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_cross_spec_bug(db, amendment_kwargs=None)
@@ -685,7 +685,7 @@ async def test_terminal_revision_api_is_monotonic_and_returns_typed_409(
     """Every API mutation is blocked after terminality, not only promotion."""
     from sqlalchemy import select
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db)
@@ -791,7 +791,7 @@ async def test_transition_lifecycle_tool_has_no_coverage_or_bypass_param():
     # — it can never carry coverage_confirmation/coverage_confirmed nor a bypass field.
     import inspect
 
-    from okto_pulse.core.services.amendment_revision_api import BYPASS_FIELD_NAMES
+    from core.services.amendment_revision_api import BYPASS_FIELD_NAMES
 
     tool = await mcp_server.mcp.get_tool("okto_pulse_transition_amendment_revision")
     params = set(inspect.signature(tool.fn).parameters)
@@ -801,7 +801,7 @@ async def test_transition_lifecycle_tool_has_no_coverage_or_bypass_param():
 
 
 async def test_mcp_twin_transition_amendment_revision():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_cross_spec_bug(db, amendment_kwargs=None)
@@ -875,7 +875,7 @@ async def _seed_inert_confirm(db):
 
 
 async def test_mcp_confirm_preserves_structured_coverage_not_gate_consumable():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_inert_confirm(db)

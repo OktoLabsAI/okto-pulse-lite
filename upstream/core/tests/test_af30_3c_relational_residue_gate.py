@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary.relational_residue_gate import (
+from core.application.boundary.relational_residue_gate import (
     COMMUNITY_TARGET_FILES,
     run_relational_residue_gate,
 )
@@ -56,7 +56,7 @@ def test_af30_3c_synthetic_final_relational_residues_fail_closed(
     _write(
         community_root,
         community_file,
-        "from okto_pulse.core.infra import database as _database\n"
+        "from core.infra import database as _database\n"
         "def run(step):\n"
         "    return getattr(_database, step.step_id)\n",
     )

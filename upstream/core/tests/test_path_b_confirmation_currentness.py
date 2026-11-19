@@ -1,10 +1,10 @@
 """BASE T23: a persisted confirmation must not stand in for current evidence."""
 import pytest
 
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.services.main import SpecService, CardService, CardOperationError
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.domain.enums import CardStatus
+from core.infra.database import get_session_factory
+from core.services.main import SpecService, CardService, CardOperationError
+from core.models.schemas import CardMove
+from core.domain.enums import CardStatus
 from test_path_b_e2e import (
     USER_ID, _prepare_cross_spec_regression, _coverage_state,
 )
@@ -14,8 +14,8 @@ from test_path_b_e2e import (
 async def test_operational_evidence_reset_invalidates_path_b_readiness():
     async with get_session_factory()() as db:
         ids = await _prepare_cross_spec_regression(db, confirmed=True)
-        from okto_pulse.core.services.amendment_revision import AmendmentRevisionService
-        from okto_pulse.core.services.amendment_coverage import current_amendment_facts
+        from core.services.amendment_revision import AmendmentRevisionService
+        from core.services.amendment_coverage import current_amendment_facts
         rows = await AmendmentRevisionService(db).list_for_bug(
             board_id=ids['board'], original_spec_id=ids['spec'], origin_bug_id=ids['bug'])
         fact = (await current_amendment_facts(db, rows))[0]
@@ -44,7 +44,7 @@ async def test_confirmation_is_bound_to_current_source(mutation):
     from copy import deepcopy
     from sqlalchemy.orm.attributes import flag_modified
     from sqlalchemy_test_models import Spec, Card
-    from okto_pulse.core.services.amendment_revision import AmendmentRevisionService
+    from core.services.amendment_revision import AmendmentRevisionService
 
     async with get_session_factory()() as db:
         ids = await _prepare_cross_spec_regression(db, confirmed=True)

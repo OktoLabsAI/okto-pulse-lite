@@ -4,12 +4,12 @@ import json
 import time
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy import event
 
-from okto_pulse.community.adapters import materialization_health as module
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Spec
-from okto_pulse.core.kg.materialization_health import CensusStatus, HealthProbeDeadline
+from pulse_lite.adapters import materialization_health as module
+from pulse_lite.adapters.sqlalchemy_models import Board, Spec
+from core.kg.materialization_health import CensusStatus, HealthProbeDeadline
 from test_materialization_health_adapters import _database
 
 

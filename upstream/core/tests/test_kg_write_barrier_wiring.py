@@ -21,7 +21,7 @@ import inspect
 
 import pytest
 
-from okto_pulse.core.kg.write_barrier import (
+from core.kg.write_barrier import (
     BarrierMode,
     GLOBAL_DISCOVERY_BOARD_SENTINEL,
     WriteLifecycleViolation,
@@ -46,7 +46,7 @@ def _force_strict_mode():
 
 
 def test_kg_tick_reset_calls_require_write_token():
-    from okto_pulse.core.application import kg_tick
+    from core.application import kg_tick
 
     public_src = inspect.getsource(kg_tick.reset_last_recomputed_at)
     reset_src = inspect.getsource(kg_tick._reset_board_last_recomputed_at)
@@ -62,7 +62,7 @@ def test_outbox_worker_apply_event_calls_require_global_write_token():
     # wired require_global_write_token() here; the old assertion pinned the
     # per-board require_write_token(board_id) by copy-paste and went stale.
     # (The sibling global-write tests below already use the global token.)
-    from okto_pulse.core.application.processors import global_outbox as outbox_worker
+    from core.application.processors import global_outbox as outbox_worker
 
     src = inspect.getsource(outbox_worker.GlobalOutboxProcessor._apply_event)
     assert "require_global_write_token" in src
@@ -70,7 +70,7 @@ def test_outbox_worker_apply_event_calls_require_global_write_token():
 
 
 def test_board_delete_cascade_calls_require_write_token():
-    from okto_pulse.core.kg.global_discovery import clustering
+    from core.kg.global_discovery import clustering
 
     src = inspect.getsource(clustering.board_delete_cascade)
     assert "require_write_token" in src
@@ -105,14 +105,14 @@ def test_bootstrap_global_discovery_helper_owns_durable_writer_lease(monkeypatch
     """The shared fixture enters the same durable writer lane as production."""
     from pathlib import Path
 
-    from okto_pulse.core.composition import RuntimeProviderMissing
-    from okto_pulse.core.kg import interfaces as interfaces_pkg
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.composition import RuntimeProviderMissing
+    from core.kg import interfaces as interfaces_pkg
+    from core.kg.global_discovery_writer import (
         assert_global_discovery_writer_fence,
     )
     import global_graph_testing as schema
-    from okto_pulse.core.kg.interfaces.registry import KGProviderRegistry
-    from okto_pulse.core.kg.write_barrier import require_global_write_token
+    from core.kg.interfaces.registry import KGProviderRegistry
+    from core.kg.write_barrier import require_global_write_token
 
     calls: list[str] = []
 
@@ -143,14 +143,14 @@ def test_bootstrap_global_discovery_helper_owns_durable_writer_lease(monkeypatch
 
 def test_purge_global_discovery_helper_owns_durable_writer_lease(monkeypatch):
     """The test purge helper owns a durable lease and preserves its reason."""
-    from okto_pulse.core.composition import RuntimeProviderMissing
-    from okto_pulse.core.kg import interfaces as interfaces_pkg
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.composition import RuntimeProviderMissing
+    from core.kg import interfaces as interfaces_pkg
+    from core.kg.global_discovery_writer import (
         assert_global_discovery_writer_fence,
     )
     import global_graph_testing as schema
-    from okto_pulse.core.kg.interfaces.registry import KGProviderRegistry
-    from okto_pulse.core.kg.write_barrier import require_global_write_token
+    from core.kg.interfaces.registry import KGProviderRegistry
+    from core.kg.write_barrier import require_global_write_token
 
     calls: list[tuple[str, str]] = []
 
@@ -180,12 +180,12 @@ def test_purge_global_discovery_helper_owns_durable_writer_lease(monkeypatch):
 
 
 def test_execute_global_write_helper_owns_durable_writer_lease(monkeypatch):
-    from okto_pulse.core.kg import interfaces as interfaces_pkg
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg import interfaces as interfaces_pkg
+    from core.kg.global_discovery_writer import (
         assert_global_discovery_writer_fence,
     )
-    from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
-    from okto_pulse.core.kg.interfaces.registry import KGProviderRegistry
+    from core.kg.interfaces.graph_transaction import GraphStatementResult
+    from core.kg.interfaces.registry import KGProviderRegistry
 
     import global_graph_testing as schema
 
@@ -212,7 +212,7 @@ def test_execute_global_write_helper_owns_durable_writer_lease(monkeypatch):
 
 
 def test_gc_orphans_uses_shared_durable_writer_scope():
-    from okto_pulse.core.kg.global_discovery import clustering
+    from core.kg.global_discovery import clustering
 
     src = inspect.getsource(clustering.gc_orphans)
     assert "global_discovery_writer_scope" in src
@@ -256,7 +256,7 @@ def test_transient_global_guard_cannot_replace_durable_writer_ownership(operatio
     Production routed bootstrap/purge refusal is qualified in Community, where
     the physical adapter and route admission live.
     """
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg.global_discovery_writer import (
         GlobalDiscoveryWriterFenceLost,
         assert_global_discovery_writer_fence,
     )
@@ -271,13 +271,13 @@ def test_gc_orphans_acquires_its_own_durable_global_guard(
     dry_run,
     expected_calls,
 ):
-    from okto_pulse.core.kg import interfaces as interfaces_pkg
-    from okto_pulse.core.kg.global_discovery import clustering
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg import interfaces as interfaces_pkg
+    from core.kg.global_discovery import clustering
+    from core.kg.global_discovery_writer import (
         assert_global_discovery_writer_fence,
     )
-    from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
-    from okto_pulse.core.kg.interfaces.registry import KGProviderRegistry
+    from core.kg.interfaces.graph_transaction import GraphStatementResult
+    from core.kg.interfaces.registry import KGProviderRegistry
 
     calls: list[str] = []
 

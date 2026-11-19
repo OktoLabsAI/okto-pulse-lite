@@ -4,12 +4,12 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.router import api_router
-from okto_pulse.core.application.use_cases import operational_rest
-from okto_pulse.core.kg import orphan_integrity
-from okto_pulse.core.mcp import server
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.router import api_router
+from core.application.use_cases import operational_rest
+from core.kg import orphan_integrity
+from core.mcp import server
 
 
 @pytest.mark.parametrize("board", ["missing", "foreign", "owned"])

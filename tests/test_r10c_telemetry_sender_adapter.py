@@ -27,43 +27,43 @@ from pathlib import Path
 import pytest
 import requests
 
-from okto_pulse.community.adapters.telemetry_sender import (
+from pulse_lite.adapters.telemetry_sender import (
     CommunityTelemetryBeaconSender,
     build_community_telemetry_sender,
     payload_digest,
     register_community_telemetry_sender,
 )
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.ports.telemetry import TelemetrySink
-from okto_pulse.core.telemetry import failure_state as fs
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
-from okto_pulse.core.telemetry.sender_registry import (
+from core.infra.config import CoreSettings
+from core.ports.telemetry import TelemetrySink
+from core.telemetry import failure_state as fs
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from core.telemetry.sender_registry import (
     get_telemetry_sender,
     reset_telemetry_sender_factory_for_tests,
 )
-from okto_pulse.community.adapters.telemetry_port import (
+from pulse_lite.adapters.telemetry_port import (
     CommunityTelemetryService as TelemetryService,
 )
-from okto_pulse.community.adapters.telemetry_runtime import resolve_telemetry_config
+from pulse_lite.adapters.telemetry_runtime import resolve_telemetry_config
 
 FIXED_NOW = datetime(2026, 6, 15, 12, 0, 0, tzinfo=timezone.utc)
 
 
 @pytest.fixture(autouse=True)
 def _isolate_factory():
-    from okto_pulse.core.telemetry.event_store_registry import (
+    from core.telemetry.event_store_registry import (
         reset_telemetry_event_store_factory_for_tests,
     )
-    from okto_pulse.core.telemetry.effect_config_registry import (
+    from core.telemetry.effect_config_registry import (
         reset_telemetry_effect_config_provider_for_tests,
     )
-    from okto_pulse.core.telemetry.telemetry_state_registry import (
+    from core.telemetry.telemetry_state_registry import (
         reset_telemetry_state_carrier_for_tests,
     )
-    from okto_pulse.community.adapters.telemetry_effect_config import (
+    from pulse_lite.adapters.telemetry_effect_config import (
         register_community_telemetry_effect_config_provider,
     )
-    from okto_pulse.community.adapters.telemetry_state import (
+    from pulse_lite.adapters.telemetry_state import (
         register_community_telemetry_state_carrier,
     )
 
@@ -152,11 +152,11 @@ def _prepare(
     install_token: str,
     expires_in_hours: float,
 ) -> CoreSettings:
-    import okto_pulse.community.adapters.telemetry_sender as _community_sender_mod
-    from okto_pulse.community.adapters.telemetry_store import (
+    import pulse_lite.adapters.telemetry_sender as _community_sender_mod
+    from pulse_lite.adapters.telemetry_store import (
         register_community_telemetry_event_store,
     )
-    from okto_pulse.core.telemetry.event_store_registry import (
+    from core.telemetry.event_store_registry import (
         reset_telemetry_event_store_factory_for_tests,
     )
 
@@ -278,7 +278,7 @@ def test_ts_b2a15459_reason_code_matrix_preserved(tmp_path, monkeypatch):
     CommunityTelemetryBeaconSender standalone (core base removed)."""
     import requests as _requests
 
-    from okto_pulse.community.adapters.telemetry_sender import (
+    from pulse_lite.adapters.telemetry_sender import (
         CommunityTelemetryBeaconSender,
     )
 
@@ -291,7 +291,7 @@ def test_ts_b2a15459_reason_code_matrix_preserved(tmp_path, monkeypatch):
         return _state(settings)
 
     # disabled: no beacon mode configured.
-    from okto_pulse.core.infra.config import CoreSettings as _CS
+    from core.infra.config import CoreSettings as _CS
 
     _s_disabled = _CS(
         metrics_dir=str(tmp_path / "disabled" / "metrics"), metrics_mode=""
@@ -433,7 +433,7 @@ def test_ts_6f6c03ba_loop_resolves_registered_sender(tmp_path, monkeypatch):
     assert isinstance(resolved, CommunityTelemetryBeaconSender)
 
     # the beacon loop resolves via the registry (not a concrete import).
-    import okto_pulse.community.main as main_mod
+    import pulse_lite.main as main_mod
 
     loop_src = inspect.getsource(main_mod._metrics_beacon_loop)
     cycle_src = inspect.getsource(main_mod._metrics_publish_cycle)
@@ -446,8 +446,8 @@ def test_ts_6f6c03ba_loop_resolves_registered_sender(tmp_path, monkeypatch):
 # ts_ac2738c0 (TS06) — product snapshot via R10-D/R10-B registries (no bypass).
 # ===========================================================================
 def test_ts_ac2738c0_product_snapshot_via_registries_no_bypass(tmp_path, monkeypatch):
-    from okto_pulse.core.ports.telemetry import ProductState
-    from okto_pulse.core.telemetry.product_aggregator_registry import (
+    from core.ports.telemetry import ProductState
+    from core.telemetry.product_aggregator_registry import (
         register_product_aggregator_factory,
         reset_product_aggregator_factory_for_tests,
     )
@@ -487,9 +487,9 @@ def test_ts_ac2738c0_product_snapshot_via_registries_no_bypass(tmp_path, monkeyp
 
 
 def test_composed_root_registers_sender(tmp_path, monkeypatch):
-    import okto_pulse.core.infra.config as _config
-    import okto_pulse.core.kg.interfaces.registry as _reg
-    from okto_pulse.community.adapters.composition import (
+    import core.infra.config as _config
+    import core.kg.interfaces.registry as _reg
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
 
@@ -504,7 +504,7 @@ def test_composed_root_registers_sender(tmp_path, monkeypatch):
         configure_community_kg_registry(None)
         resolved = get_telemetry_sender(CoreSettings(metrics_dir=str(tmp_path / "m")))
         # R10-E: bind at assertion time (robust to sys.modules purges; isinstance stays strict).
-        from okto_pulse.community.adapters.telemetry_sender import (
+        from pulse_lite.adapters.telemetry_sender import (
             CommunityTelemetryBeaconSender,
         )
 
@@ -532,9 +532,9 @@ _FALSE_MOVE_PATTERNS = (
 def test_guard_no_false_move_claims_in_sender_files():
     """R10-E Pass 2: TelemetryBeaconSender removed from core. Community IS the sole
     authoritative sender. Anti-claim guard ensures no stale move-claim language."""
-    import okto_pulse.community.adapters.telemetry_sender as _c
-    import okto_pulse.core.application.boundary.telemetry_sender_ownership_gate as _g
-    import okto_pulse.core.telemetry.sender_registry as _r
+    import pulse_lite.adapters.telemetry_sender as _c
+    import core.application.boundary.telemetry_sender_ownership_gate as _g
+    import core.telemetry.sender_registry as _r
 
     pats = [re.compile(p, re.IGNORECASE) for p in _FALSE_MOVE_PATTERNS]
     offenders: dict[str, list[str]] = {}

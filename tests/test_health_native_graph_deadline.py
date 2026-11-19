@@ -4,10 +4,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.routed_board_graph_composition import (
+from pulse_lite.adapters.routed_board_graph_composition import (
     build_community_routed_board_graph_composition,
 )
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
+from core.kg.interfaces.graph_errors import GraphError
 
 
 @pytest.mark.parametrize("door", ["scalar", "pair", "batch"])

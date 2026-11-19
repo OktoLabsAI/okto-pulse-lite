@@ -5,8 +5,8 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.kg.logical_transfer import LogicalPropertyDef, LogicalNodeType
-from okto_pulse.core.ports.cognitive_projection import observe_cognitive_restoration, cognitive_projection_source_node
+from core.kg.logical_transfer import LogicalPropertyDef, LogicalNodeType
+from core.ports.cognitive_projection import observe_cognitive_restoration, cognitive_projection_source_node
 from test_projection_connectivity import SCHEMA as BASE_SCHEMA
 
 SCHEMA = replace(BASE_SCHEMA, node_types=tuple(LogicalNodeType(kind.name, kind.key,

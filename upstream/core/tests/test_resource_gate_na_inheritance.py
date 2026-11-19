@@ -25,7 +25,7 @@ from sqlalchemy_test_models import (
     Ideation,
     Refinement,
 )
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.services.resource_gate import ResourceGateService
 
 # ---------------------------------------------------------------------------
 # Paths (AC4/AC5/AC6)

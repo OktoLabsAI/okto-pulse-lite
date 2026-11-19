@@ -25,7 +25,7 @@ from unittest.mock import AsyncMock, patch
 from fastapi import HTTPException
 import pytest
 from sqlalchemy import select
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
+from core.runtime_registry import resolve_unit_of_work_factory
 
 pytestmark = pytest.mark.asyncio
 
@@ -146,7 +146,7 @@ async def _create_card(db, board_id: str):
 @pytest.mark.parametrize("retired_value", [False, True])
 async def test_board_settings_refuses_retired_role_separation(retired_value):
     from pydantic import ValidationError
-    from okto_pulse.core.models.schemas import BoardSettings
+    from core.models.schemas import BoardSettings
 
     assert "qa_require_role_separation" not in BoardSettings.model_json_schema()["properties"]
     assert "qa_require_role_separation" not in BoardSettings().model_dump()
@@ -157,8 +157,8 @@ async def test_board_settings_refuses_retired_role_separation(retired_value):
 async def test_ac8_qa_service_flag_off_same_principal_accepted(db_factory):
     """BG-01 — default policy rejects same-principal answers and records safe audit."""
     from sqlalchemy_test_models import ActivityLog, QAItem
-    from okto_pulse.core.models.schemas import QAAnswer
-    from okto_pulse.core.services.main import QAService
+    from core.models.schemas import QAAnswer
+    from core.services.main import QAService
 
     board_id = f"board-ac8-qa-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
@@ -209,8 +209,8 @@ async def test_ac8_qa_service_flag_off_same_principal_accepted(db_factory):
 async def test_ac8_spec_qa_service_flag_off_same_principal_accepted(db_factory):
     """BG-01 — positive opt-in allows same-principal Q&A answers."""
     from sqlalchemy_test_models import SpecQAItem
-    from okto_pulse.core.models.schemas import SpecQAAnswer
-    from okto_pulse.core.services.main import SpecQAService
+    from core.models.schemas import SpecQAAnswer
+    from core.services.main import SpecQAService
 
     board_id = f"board-ac8-spec-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
@@ -247,8 +247,8 @@ async def test_ac9_qa_service_flag_on_same_principal_rejected(db_factory):
     """AC9 — QAService: self-answering disabled, answered_by == asked_by → ValueError with
     self_answering_not_allowed message. REAL service call, not source inspection."""
     from sqlalchemy_test_models import QAItem
-    from okto_pulse.core.models.schemas import QAAnswer
-    from okto_pulse.core.services.main import QAService
+    from core.models.schemas import QAAnswer
+    from core.services.main import QAService
 
     board_id = f"board-ac9-qa-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
@@ -276,8 +276,8 @@ async def test_ac9_qa_service_flag_on_same_principal_rejected(db_factory):
 async def test_ac9_spec_qa_service_flag_on_same_principal_rejected(db_factory):
     """AC9 — SpecQAService: self-answering disabled, answered_by == asked_by → ValueError."""
     from sqlalchemy_test_models import SpecQAItem
-    from okto_pulse.core.models.schemas import SpecQAAnswer
-    from okto_pulse.core.services.main import SpecQAService
+    from core.models.schemas import SpecQAAnswer
+    from core.services.main import SpecQAService
 
     board_id = f"board-ac9-spec-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
@@ -306,8 +306,8 @@ async def test_ac9_spec_qa_service_flag_on_same_principal_rejected(db_factory):
 async def test_ac9_ideation_qa_service_flag_on_same_principal_rejected(db_factory):
     """AC9 — IdeationQAService: self-answering disabled, answered_by == asked_by → ValueError."""
     from sqlalchemy_test_models import IdeationQAItem
-    from okto_pulse.core.models.schemas import IdeationQAAnswer
-    from okto_pulse.core.services.main import IdeationQAService
+    from core.models.schemas import IdeationQAAnswer
+    from core.services.main import IdeationQAService
 
     board_id = f"board-ac9-ideation-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
@@ -336,8 +336,8 @@ async def test_ac9_ideation_qa_service_flag_on_same_principal_rejected(db_factor
 async def test_ac9_refinement_qa_service_flag_on_same_principal_rejected(db_factory):
     """AC9 — RefinementQAService: self-answering disabled, answered_by == asked_by → ValueError."""
     from sqlalchemy_test_models import RefinementQAItem
-    from okto_pulse.core.models.schemas import RefinementQAAnswer
-    from okto_pulse.core.services.main import RefinementQAService
+    from core.models.schemas import RefinementQAAnswer
+    from core.services.main import RefinementQAService
 
     board_id = f"board-ac9-ref-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
@@ -374,8 +374,8 @@ async def test_ac9_refinement_qa_service_flag_on_same_principal_rejected(db_fact
 async def test_ac10_qa_service_flag_on_different_principal_accepted(db_factory):
     """AC10 — QAService: self-answering disabled, answered_by != asked_by → accepted."""
     from sqlalchemy_test_models import QAItem
-    from okto_pulse.core.models.schemas import QAAnswer
-    from okto_pulse.core.services.main import QAService
+    from core.models.schemas import QAAnswer
+    from core.services.main import QAService
 
     board_id = f"board-ac10-qa-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
@@ -402,8 +402,8 @@ async def test_ac10_qa_service_flag_on_different_principal_accepted(db_factory):
 async def test_ac10_spec_qa_service_flag_on_different_principal_accepted(db_factory):
     """AC10 — SpecQAService: self-answering disabled, different principal → accepted."""
     from sqlalchemy_test_models import SpecQAItem
-    from okto_pulse.core.models.schemas import SpecQAAnswer
-    from okto_pulse.core.services.main import SpecQAService
+    from core.models.schemas import SpecQAAnswer
+    from core.services.main import SpecQAService
 
     board_id = f"board-ac10-spec-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
@@ -446,8 +446,8 @@ async def test_ac11_all_active_handlers_reject_same_principal(db_factory):
     from sqlalchemy_test_models import (
         QAItem, SpecQAItem, IdeationQAItem, RefinementQAItem,
     )
-    from okto_pulse.core.models.schemas import QAAnswer, SpecQAAnswer, IdeationQAAnswer, RefinementQAAnswer
-    from okto_pulse.core.services.main import (
+    from core.models.schemas import QAAnswer, SpecQAAnswer, IdeationQAAnswer, RefinementQAAnswer
+    from core.services.main import (
         QAService, SpecQAService, IdeationQAService, RefinementQAService,
     )
 
@@ -503,8 +503,8 @@ async def test_ac11_all_active_handlers_reject_same_principal(db_factory):
 async def test_fr8_error_message_contains_remediation(db_factory):
     """BG-01 — The rejection error cites allow_agent_self_answering remediation."""
     from sqlalchemy_test_models import SpecQAItem
-    from okto_pulse.core.models.schemas import SpecQAAnswer
-    from okto_pulse.core.services.main import SpecQAService
+    from core.models.schemas import SpecQAAnswer
+    from core.services.main import SpecQAService
 
     board_id = f"board-fr8-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
@@ -534,9 +534,9 @@ async def test_fr8_error_message_contains_remediation(db_factory):
 
 async def test_rest_card_qa_answer_returns_typed_self_answering_denial(db_factory):
     """BG-01 — REST wrapper maps policy denial to 403 and commits safe event."""
-    from okto_pulse.community.api.qa import answer_question as answer_card_question
+    from pulse_lite.api.qa import answer_question as answer_card_question
     from sqlalchemy_test_models import ActivityLog, QAItem
-    from okto_pulse.core.models.schemas import QAAnswer
+    from core.models.schemas import QAAnswer
 
     board_id = f"board-rest-self-deny-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
@@ -582,7 +582,7 @@ async def test_rest_card_qa_answer_returns_typed_self_answering_denial(db_factor
 
 async def test_mcp_card_qa_answer_returns_typed_self_answering_denial(db_factory):
     """BG-01 — MCP wrapper returns typed JSON denial and commits safe event."""
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
     from sqlalchemy_test_models import ActivityLog, QAItem
 
     board_id = f"board-mcp-self-deny-{uuid.uuid4().hex[:8]}"

@@ -24,7 +24,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.storage import CommunityFileSystemStorage
+from pulse_lite.adapters.storage import CommunityFileSystemStorage
 
 
 def test_save_load_delete_restore_preserves_bytes_and_path(tmp_path) -> None:
@@ -129,7 +129,7 @@ def test_save_publishes_atomically_and_cleans_failed_temporary(
     tmp_path,
     monkeypatch,
 ) -> None:
-    from okto_pulse.community.adapters import storage as storage_module
+    from pulse_lite.adapters import storage as storage_module
 
     storage = CommunityFileSystemStorage(str(tmp_path / "uploads"))
 

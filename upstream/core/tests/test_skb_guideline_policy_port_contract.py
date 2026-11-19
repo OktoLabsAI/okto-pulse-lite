@@ -8,13 +8,13 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     GuidelineRevisionPageCursor,
     PolicyEntityType,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import SemanticAssessmentState, SemanticMetricOutcome
-from okto_pulse.core.domain.guideline_semantic_exceptions import SemanticMetricWaiverStatus
-from okto_pulse.core.ports.guideline_policy import (
+from core.domain.guideline_semantic_assessment import SemanticAssessmentState, SemanticMetricOutcome
+from core.domain.guideline_semantic_exceptions import SemanticMetricWaiverStatus
+from core.ports.guideline_policy import (
     GuidelineImpactListQuery,
     GuidelinePolicyBindingConflict,
     GuidelinePolicyCasConflict,
@@ -194,8 +194,8 @@ def test_port_is_runtime_checkable_and_framework_free() -> None:
             "fastapi",
             "pydantic",
             "sqlalchemy",
-            "okto_pulse.community",
-            "okto_pulse.core.infra",
+            "pulse_lite",
+            "core.infra",
         )
     )
     source = PORT_PATH.read_text(encoding="utf-8").lower()

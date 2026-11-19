@@ -13,29 +13,29 @@ import pytest
 from sqlalchemy import func, select, update
 
 import test_adopted_delivery_report as adopted
-from okto_pulse.community.app import create_app
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.community.adapters.sqlalchemy_database import configure_community_database
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.app import create_app
+from pulse_lite.config import CommunitySettings
+from pulse_lite.adapters.sqlalchemy_database import configure_community_database
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+from pulse_lite.adapters.sqlalchemy_models import (
     Board, Card, Spec, CanonicalDebt, CardDeliveryEvidenceRecordRow as Record,
     DomainEventRow,
 )
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.test_evidence import (
     CommunityHttpManifestExecutor,
 )
-from okto_pulse.core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
-from okto_pulse.core.kg.cognitive_readiness import CognitiveReadinessService
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-from okto_pulse.core.kg.rebuild_audit import (
+from core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
+from core.kg.cognitive_readiness import CognitiveReadinessService
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItem, CognitiveConsolidationItemStore,
     require_rebuild_audit_artifact_store,
 )
-from okto_pulse.core.models.delivery_evidence import card_delivery_command
+from core.models.delivery_evidence import card_delivery_command
 from datetime import datetime, timezone
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
+from core.domain.guideline_policy import PolicyEntityType
+from core.domain.quality_canonicalization import canonical_sha256
 
 ledger = adopted.ledger
 signed = adopted.contract.signed

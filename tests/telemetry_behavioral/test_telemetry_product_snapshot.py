@@ -13,23 +13,23 @@ import json
 import sqlite3
 from pathlib import Path
 
-from okto_pulse.community.adapters.telemetry_sender import (
+from pulse_lite.adapters.telemetry_sender import (
     CommunityTelemetryBeaconSender,
     payload_digest,
 )
-from okto_pulse.community.adapters.product_telemetry import (
+from pulse_lite.adapters.product_telemetry import (
     CommunityProductTelemetryAggregator,
 )
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.telemetry.era import (
+from core.infra.config import CoreSettings
+from core.telemetry.era import (
     ERA_POST_FIX,
     SEMANTICS_DELTA,
     SEMANTICS_SNAPSHOT,
 )
-from okto_pulse.community.adapters.telemetry_port import (
+from pulse_lite.adapters.telemetry_port import (
     CommunityTelemetryService as TelemetryService,
 )
-from okto_pulse.community.adapters.telemetry_runtime import resolve_telemetry_config
+from pulse_lite.adapters.telemetry_runtime import resolve_telemetry_config
 
 # R10-E PASS 1 alias: tests exercise the Community concrete class.
 TelemetryBeaconSender = CommunityTelemetryBeaconSender

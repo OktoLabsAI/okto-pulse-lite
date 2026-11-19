@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.config_guard import (
+from core.kg.config_guard import (
     ConfigBlockReason,
     ConfigGuardError,
     ConfigGuardErrorCode,

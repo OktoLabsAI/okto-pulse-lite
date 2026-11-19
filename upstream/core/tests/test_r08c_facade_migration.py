@@ -34,11 +34,11 @@ from pathlib import Path
 
 import pytest_asyncio
 
-import okto_pulse.community.app as _core_app  # noqa: F401 (register ORM models)
-import okto_pulse.community.adapters.sqlalchemy_database as _db_mod
-import okto_pulse.core.mcp.server as server
-from okto_pulse.core.services.main import AgentService
-from okto_pulse.core.ports import McpCredential
+import pulse_lite.app as _core_app  # noqa: F401 (register ORM models)
+import pulse_lite.adapters.sqlalchemy_database as _db_mod
+import core.mcp.server as server
+from core.services.main import AgentService
+from core.ports import McpCredential
 
 _HASH = AgentService.hash_api_key
 
@@ -51,7 +51,7 @@ class _HarnessMcpAuthenticator:
         if credential is None:
             return None
         async with self._session_factory() as db:
-            from okto_pulse.core.services.application_agents import (
+            from core.services.application_agents import (
                 authenticate_agent_by_api_key,
             )
 
@@ -66,9 +66,9 @@ class _HarnessMcpAuthenticator:
 async def _seeded():
     """Temp SQLite DB seeded with A1->B1, A2->B2, plus an inactive agent; the MCP
     session factory registered. Restores settings/engine/factory/cache/env."""
-    import okto_pulse.core.infra.config as _config
-    from okto_pulse.core.infra.config import CoreSettings
-    from okto_pulse.core.runtime_context import (
+    import core.infra.config as _config
+    from core.infra.config import CoreSettings
+    from core.runtime_context import (
         capture_runtime_values_for_tests,
         runtime_value_scope,
     )
@@ -103,12 +103,12 @@ async def _seeded():
 
 
 async def _seed(tmp: str) -> None:
-    from okto_pulse.community.adapters.relational_schema_lifecycle import (
+    from pulse_lite.adapters.relational_schema_lifecycle import (
         register_community_relational_schema_lifecycle,
     )
     from sqlalchemy_test_models import Agent, AgentBoard, Board
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
-    from okto_pulse.core.runtime_registry import register_unit_of_work_factory
+    from core.runtime_registry import register_unit_of_work_factory
 
     _db_mod.configure_community_database(
         f"sqlite+aiosqlite:///{Path(tmp) / 'r08c.db'}"
@@ -245,7 +245,7 @@ def test_ts_3e57f597_inventory_of_migrated_call_sites():
 
     # (3) The credential-usage gate inventory classifies every sensitive-symbol
     # finding as allowlisted -> ZERO debt outside the allowlist (AC2).
-    from okto_pulse.core.application.boundary.mcp_credential_usage_gate import (
+    from core.application.boundary.mcp_credential_usage_gate import (
         run_mcp_credential_usage_gate,
     )
 
@@ -264,7 +264,7 @@ def test_ts_3e57f597_inventory_of_migrated_call_sites():
 # TS03 — alias-aware credential-usage gate covering the facades.
 # ===========================================================================
 def test_ts03_gate_alias_aware_real_core_ok_and_blocks_bypass(tmp_path):
-    from okto_pulse.core.application.boundary.mcp_credential_usage_gate import (
+    from core.application.boundary.mcp_credential_usage_gate import (
         SENSITIVE_SYMBOLS,
         run_mcp_credential_usage_gate,
     )
@@ -280,12 +280,12 @@ def test_ts03_gate_alias_aware_real_core_ok_and_blocks_bypass(tmp_path):
     svc = tmp_path / "okto_pulse" / "core" / "services"
     svc.mkdir(parents=True)
     (svc / "rogue.py").write_text(
-        "from okto_pulse.core.mcp.server import _get_agent_ctx as f\n"
+        "from core.mcp.server import _get_agent_ctx as f\n"
         "async def g(b):\n    return await f(b)\n",
         encoding="utf-8",
     )
     (svc / "rogue2.py").write_text(
-        "from okto_pulse.core.mcp.server import _active_api_key as ak\n"
+        "from core.mcp.server import _active_api_key as ak\n"
         "x = ak.get()\n",
         encoding="utf-8",
     )
@@ -300,7 +300,7 @@ def test_ts03_gate_alias_aware_real_core_ok_and_blocks_bypass(tmp_path):
 # TS04 — _active_api_key removed from runtime + singleton baseline.
 # ===========================================================================
 def test_ts04_context_var_removed_and_unledgered():
-    from okto_pulse.core.application.boundary.singleton_gate import (
+    from core.application.boundary.singleton_gate import (
         BASELINE_SINGLETONS,
         SINGLETON_LEDGER,
     )
@@ -337,11 +337,11 @@ async def test_ts05_request_scope_credentials_no_leak(_seeded):
 # TS06 — gates: zero new singletons + purity + credential-usage green.
 # ===========================================================================
 def test_ts06_singleton_purity_credential_gates():
-    from okto_pulse.core.application.boundary.mcp_credential_usage_gate import (
+    from core.application.boundary.mcp_credential_usage_gate import (
         run_mcp_credential_usage_gate,
     )
-    from okto_pulse.core.application.boundary.singleton_gate import AntiSingletonGate
-    from okto_pulse.core.application.purity_gate import run_application_purity_gate
+    from core.application.boundary.singleton_gate import AntiSingletonGate
+    from core.application.purity_gate import run_application_purity_gate
 
     assert run_application_purity_gate().ok is True
     assert run_mcp_credential_usage_gate().ok is True

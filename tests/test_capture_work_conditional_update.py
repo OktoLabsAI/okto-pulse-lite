@@ -1,9 +1,9 @@
 """Conditional work updates preserve changes from another store instance."""
 from uuid import uuid4
 
-from okto_pulse.community.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
-from okto_pulse.core.kg.cognitive_closeout_production import open_cognitive_closeout_pending
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
+from pulse_lite.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
+from core.kg.cognitive_closeout_production import open_cognitive_closeout_pending
+from core.kg.rebuild_audit import CognitiveConsolidationItemStore
 
 
 def test_stale_worker_cannot_overwrite_human_item(tmp_path):

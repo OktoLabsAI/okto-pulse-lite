@@ -5,21 +5,21 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary.cli import main as boundary_cli
-from okto_pulse.core.application.boundary.conformance_matrix import (
+from core.application.boundary.cli import main as boundary_cli
+from core.application.boundary.conformance_matrix import (
     build_conformance_matrix,
 )
-from okto_pulse.core.application.boundary.dependency_conformance import (
+from core.application.boundary.dependency_conformance import (
     audit_dependency_conformance,
 )
-from okto_pulse.core.application.boundary.mcp_runtime_ownership_gate import (
+from core.application.boundary.mcp_runtime_ownership_gate import (
     run_mcp_runtime_ownership_gate,
 )
-from okto_pulse.core.application.boundary.packaging_ownership_gate import (
+from core.application.boundary.packaging_ownership_gate import (
     PackagingOwnershipGate,
     PackagingOwnershipGateInput,
 )
-from okto_pulse.core.application.boundary.wheel_metadata import (
+from core.application.boundary.wheel_metadata import (
     read_distribution_metadata,
 )
 

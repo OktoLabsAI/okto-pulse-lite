@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from pydantic import ValidationError
 import pytest
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeEvidenceBaselinePresence,
     CodeEvidenceBaselineProvenance,
     CodeEvidenceContextOrigin,
@@ -18,21 +18,21 @@ from okto_pulse.core.domain.code_traceability import (
     CodeTraceabilitySubjectType,
     SourceContextEvidenceItemV2,
 )
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.mcp.code_traceability_tools import (
+from core.mcp import server
+from core.mcp.catalog import CoreMcpCatalog
+from core.mcp.code_traceability_tools import (
     _evidence_command,
     _investigation_receipt_command,
     register_code_traceability_tools,
 )
-from okto_pulse.core.models.code_traceability import (
+from core.models.code_traceability import (
     CodeEvidenceSubmission,
     CodeEvidenceSupersessionSubmission,
     CodeInvestigationReceiptSubmission,
     CodeInvestigationToolingInput,
 )
-from okto_pulse.core.models.schemas import CodeTraceabilitySettings
-from okto_pulse.core.services.code_traceability_gate import (
+from core.models.schemas import CodeTraceabilitySettings
+from core.services.code_traceability_gate import (
     CodeTraceabilityGateEvaluator,
 )
 
@@ -242,7 +242,7 @@ async def test_invalid_v1_v2_mix_is_rejected_before_authentication_or_uow() -> N
 
 @pytest.mark.asyncio
 async def test_existing_mcp_handlers_route_all_three_v2_commands(monkeypatch) -> None:
-    from okto_pulse.core.application.use_cases.code_traceability import (
+    from core.application.use_cases.code_traceability import (
             SubmitCodeEvidenceUseCase,
         SubmitCodeInvestigationReceiptUseCase,
         SupersedeCodeEvidenceUseCase,
@@ -345,7 +345,7 @@ def test_mcp_inventory_has_no_legacy_classification_mutation() -> None:
 async def test_mcp_projection_serializes_authored_context_without_classification_overlay(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases.code_traceability import (
+    from core.application.use_cases.code_traceability import (
         GetCodeTraceabilityProjectionUseCase,
     )
 

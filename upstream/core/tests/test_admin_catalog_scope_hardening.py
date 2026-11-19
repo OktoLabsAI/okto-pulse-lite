@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.admin_catalog import (
+from core.application.use_cases.admin_catalog import (
     AssociateAmendmentRevisionCommand,
     AssociateAmendmentRevisionUseCase,
     CreateAmendmentRevisionCommand,
@@ -20,15 +20,15 @@ from okto_pulse.core.application.use_cases.admin_catalog import (
     UpdateScreenMockupCommand,
     UpdateScreenMockupUseCase,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.import_export import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.import_export import (
     ImportDesignSystemsCommand,
     ImportDesignSystemsUseCase,
 )
-from okto_pulse.core.services.amendment_revision_api import (
+from core.services.amendment_revision_api import (
     AmendmentRevisionApiError,
 )
-from okto_pulse.core.services.default_board_configuration import (
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationError,
 )
 

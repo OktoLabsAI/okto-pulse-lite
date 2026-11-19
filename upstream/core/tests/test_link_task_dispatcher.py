@@ -27,13 +27,13 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server
-from okto_pulse.core.domain.human_validation_cycle import (
+from core.mcp import server
+from core.domain.human_validation_cycle import (
     SubjectEditRequiresDraftError,
 )
 from sqlalchemy_test_models import Board, Card, Spec, SpecStatus
-from okto_pulse.core.models.schemas import SpecUpdate
-from okto_pulse.core.services.main import SpecService
+from core.models.schemas import SpecUpdate
+from core.services.main import SpecService
 
 
 # Each tuple is (target_type, requires_spec_id)
@@ -265,7 +265,7 @@ async def test_fr_target_persists_direct_traceability_without_closing_fr_coverag
     assert result["coverage_note"].startswith("Direct FR task link persisted")
 
     async with db_factory() as db:
-        from okto_pulse.core.services.analytics_service import spec_coverage_summary
+        from core.services.analytics_service import spec_coverage_summary
 
         spec = await db.get(Spec, spec_id)
         assert spec.functional_requirements[0]["linked_task_ids"] == [card_id]

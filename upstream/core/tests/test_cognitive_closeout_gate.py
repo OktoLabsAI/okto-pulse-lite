@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.cognitive_closeout_gate import (
+from core.kg.cognitive_closeout_gate import (
     CognitiveCloseoutGate,
     CognitiveCloseoutGateError,
     CognitiveCloseoutOutcome,
@@ -13,7 +13,7 @@ from okto_pulse.core.kg.cognitive_closeout_gate import (
     reset_closeout_gate_samples,
     resolve_cognitive_source_refs,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItem,
     CognitiveItemStatus,
 )
@@ -250,7 +250,7 @@ def test_metric_emission_failure_does_not_change_gate_decision(monkeypatch):
             raise RuntimeError("metric sink unavailable")
 
     monkeypatch.setattr(
-        "okto_pulse.core.kg.cognitive_closeout_gate._closeout_samples",
+        "core.kg.cognitive_closeout_gate._closeout_samples",
         _BrokenSamples(),
     )
     gate = CognitiveCloseoutGate(store=FakeStore())

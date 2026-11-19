@@ -5,11 +5,11 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.application.use_cases.mutation_permissions import (
+from core.application.use_cases.mutation_permissions import (
     transition_permission_requirement,
 )
-from okto_pulse.core.domain.enums import CardStatus
-from okto_pulse.core.domain.permissions import (
+from core.domain.enums import CardStatus
+from core.domain.permissions import (
     ALL_FLAGS,
     DefaultPermissionPolicy,
     PermissionContext,
@@ -18,7 +18,7 @@ from okto_pulse.core.domain.permissions import (
     PermissionSet,
     get_builtin_presets,
 )
-from okto_pulse.core.domain.sdlc_registry import (
+from core.domain.sdlc_registry import (
     SDLC_REGISTRY,
     transition_permission_flag,
     transition_permission_flags,

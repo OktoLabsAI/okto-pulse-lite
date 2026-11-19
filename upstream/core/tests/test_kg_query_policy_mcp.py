@@ -6,10 +6,10 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.mcp import kg_power_tools as api
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core import runtime_registry
+from core.domain.realm import LOCAL_REALM_ID
+from core.mcp import kg_power_tools as api
+from core.mcp.catalog import CoreMcpCatalog
+from core import runtime_registry
 
 
 @pytest.mark.asyncio

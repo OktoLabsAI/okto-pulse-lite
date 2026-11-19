@@ -8,17 +8,17 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors import global_outbox as worker_module
-from okto_pulse.core.application.processors.global_outbox import (
+from core.application.processors import global_outbox as worker_module
+from core.application.processors.global_outbox import (
     GLOBAL_OUTBOX_WRITER_MAX_TTL_SECONDS,
     GLOBAL_OUTBOX_WRITER_TTL_SECONDS,
     GlobalOutboxProcessor,
 )
-from okto_pulse.core.kg.global_discovery_writer import (
+from core.kg.global_discovery_writer import (
     GlobalDiscoveryWriterFenceLost,
     GlobalDiscoveryWriterLease,
 )
-from okto_pulse.core.ports.delivery_ledger import DeliveryAttemptEnvelope
+from core.ports.delivery_ledger import DeliveryAttemptEnvelope
 
 
 @pytest.mark.parametrize("loss_at", ["before_save", "after_save", "after_ledger", None])
@@ -137,10 +137,10 @@ async def test_direct_outbox_graph_io_never_blocks_the_event_loop_thread() -> No
 async def test_process_once_propagates_durable_writer_fence_to_graph_io(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg.global_discovery_writer import (
         assert_global_discovery_writer_fence,
     )
-    from okto_pulse.core.kg.write_barrier import require_global_write_token
+    from core.kg.write_barrier import require_global_write_token
 
     processor = GlobalOutboxProcessor(lambda: None)
     event_loop_thread = threading.get_ident()
@@ -239,7 +239,7 @@ def _install_observed_lease(
     lease: _ObservedWriterLease,
     acquired: dict[str, object],
 ) -> None:
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg.global_discovery_writer import (
         GlobalDiscoveryWriterLease,
     )
 
@@ -315,7 +315,7 @@ async def test_outbox_writer_lease_renews_while_batch_is_running(
 async def test_outbox_writer_renewal_failure_cancels_batch_fail_closed(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg.global_discovery_writer import (
         GlobalDiscoveryWriterFenceLost,
     )
 

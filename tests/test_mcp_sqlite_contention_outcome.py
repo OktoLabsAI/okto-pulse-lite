@@ -11,27 +11,27 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.mcp_host import (
+from pulse_lite.adapters.mcp_host import (
     CommunityMcpHostProvider,
     _transport_tool,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, Base, Board, Card, Comment, CardDeliveryEvidenceRecordRow,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.mcp_collaboration import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.mcp_collaboration import (
     McpAddCommentCommand, McpAddCommentUseCase,
 )
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.mcp.code_traceability_tools import register_code_traceability_tools
-from okto_pulse.core.ports.mcp_resources import (
+from core.domain.permissions import PermissionSet
+from core.mcp.catalog import CoreMcpCatalog
+from core.mcp.code_traceability_tools import register_code_traceability_tools
+from core.ports.mcp_resources import (
     StaticMcpResourceCatalog, freeze_mcp_resource_catalog,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     register_relational_application_adapter, reset_relational_application_adapter_for_tests,
 )
 from test_delivery_progress import db as _delivery_db, command as progress_command

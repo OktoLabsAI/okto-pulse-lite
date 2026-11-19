@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import pytest
 
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-from okto_pulse.core.kg.tier_power import execute_natural_query
+from core.kg.interfaces.registry import get_kg_registry
+from core.kg.tier_power import execute_natural_query
 
 
 def test_temporal_search_uses_latest_source_update_across_projection_recreation(monkeypatch):
@@ -48,8 +48,8 @@ def test_temporal_search_uses_latest_source_update_across_projection_recreation(
 
 @pytest.mark.parametrize("failure", ["no_provider", "read_error", "malformed"])
 def test_temporal_lookup_never_hides_unavailability_as_empty(monkeypatch, failure):
-    from okto_pulse.core.kg import tier_power
-    from okto_pulse.core.kg.interfaces import registry
+    from core.kg import tier_power
+    from core.kg.interfaces import registry
 
     def read(*args, **kwargs):
         if failure == "read_error":

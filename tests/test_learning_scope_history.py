@@ -11,11 +11,11 @@ import pytest
 from sqlalchemy import update
 from sqlalchemy.exc import IntegrityError
 
-from okto_pulse.community.adapters.sqlalchemy_models import KGCognitiveSourceRevision
-from okto_pulse.core.application.learning_supersedence import (
+from pulse_lite.adapters.sqlalchemy_models import KGCognitiveSourceRevision
+from core.application.learning_supersedence import (
     read_learning_scope_replacements, stage_learning_scope_replacement,
 )
-from okto_pulse.core.ports.kg_cognitive_source import CognitiveSourceConflict, TransactionalCognitiveHistoryReader
+from core.ports.kg_cognitive_source import CognitiveSourceConflict, TransactionalCognitiveHistoryReader
 from test_kg_cognitive_source_adapter import BOARD, _record, store as _store
 from test_learning_capture_writer import runtime as _capture_runtime
 
@@ -26,10 +26,10 @@ pytestmark = pytest.mark.asyncio
 
 @pytest.fixture
 async def capture_runtime(base_capture_runtime):
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-    from okto_pulse.community.adapters.sqlalchemy_models import Board
-    from okto_pulse.core.domain.realm import RealmScope
-    from okto_pulse.core.ports.application_persistence import (
+    from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+    from pulse_lite.adapters.sqlalchemy_models import Board
+    from core.domain.realm import RealmScope
+    from core.ports.application_persistence import (
         register_application_persistence_port, reset_application_persistence_port_for_tests,
     )
     factory, assembler, adapter, request = base_capture_runtime
@@ -49,7 +49,7 @@ async def capture_runtime(base_capture_runtime):
 
 @pytest.fixture
 def source_records(monkeypatch):
-    from okto_pulse.core.application.boundary.repository_checkout import resolve_repository_checkout
+    from core.application.boundary.repository_checkout import resolve_repository_checkout
     core = resolve_repository_checkout('core', anchor_repo=Path(__file__).resolve().parents[1])
     import importlib.util
     # Explicit filename loading avoids the same-named Community test module.
@@ -190,7 +190,7 @@ async def test_corrupt_unselected_history_is_not_hidden_by_birth_selection(store
     assert await adapter.enumerate(BOARD) == original_history
 
     # Inject a corrupt read independently of the current immutable-storage guard.
-    from okto_pulse.community.adapters import sqlalchemy_kg_cognitive_source as module
+    from pulse_lite.adapters import sqlalchemy_kg_cognitive_source as module
     original = module._load_revision_rows
 
     async def corrupt(*args, **kwargs):
@@ -209,11 +209,11 @@ async def test_corrupt_unselected_history_is_not_hidden_by_birth_selection(store
 @pytest.mark.parametrize('covered,kind', [(True, 'reuse'), (True, 'supersede'), (False, 'reuse')])
 async def test_new_intent_respects_exact_replaced_bug_and_keeps_other_origins_eligible(capture_runtime, source_records, covered, kind):
     from test_learning_capture_writer import actor, uow
-    from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
-    from okto_pulse.core.ports.learning_capture import LearningCaptureIntent
+    from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+    from core.ports.learning_capture import LearningCaptureIntent
     factory, assembler, adapter, request = capture_runtime
     # Disposable current Done basis; this fixture is not a lifecycle gate proof.
-    from okto_pulse.community.adapters.sqlalchemy_models import Card
+    from pulse_lite.adapters.sqlalchemy_models import Card
     async with factory() as session:
         bug = await session.get(Card, request.bug_id)
         bug.status = 'done'
@@ -223,8 +223,8 @@ async def test_new_intent_respects_exact_replaced_bug_and_keeps_other_origins_el
         expected_source_version=source.source_policy_version)
     previous, claimed, capture, successor = source_records(request.board_id,
         bug_id=request.bug_id if covered else 'another-bug')
-    from okto_pulse.core.domain.learning_materialization import CapturedLearningProjection
-    from okto_pulse.core.ports.learning_capture import LearningCaptureSourceRef
+    from core.domain.learning_materialization import CapturedLearningProjection
+    from core.ports.learning_capture import LearningCaptureSourceRef
     if covered:
         # Admit the historical capture with the real signed source/evidence path;
         # only its literal/claim materialization remains an explicit fixture.
@@ -263,8 +263,8 @@ async def test_new_intent_respects_exact_replaced_bug_and_keeps_other_origins_el
 
 async def test_old_scope_claim_does_not_block_explicit_reassessment_of_current_bug(capture_runtime, source_records):
     from test_learning_capture_writer import actor, uow
-    from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
-    from okto_pulse.core.ports.learning_capture import LearningCaptureIntent
+    from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+    from core.ports.learning_capture import LearningCaptureIntent
     factory, _, adapter, request = capture_runtime
     previous, claimed, capture, successor = source_records(request.board_id, bug_id=request.bug_id)
     assert capture.payload['source']['digest'] != request.expected_source_digest

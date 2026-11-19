@@ -6,18 +6,18 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import select, func
 
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_engine, install_community_sqlite_pragmas, build_community_session_factory
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Spec, SpecHistory, DeliveryEvidenceRecordRow as Record
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.domain.delivery_evidence import DeliveryScope, evaluate_delivery_coverage
-from okto_pulse.core.models.decision_review import DecisionReviewQuery, DecisionReviewCommand
-from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceCommand
-from okto_pulse.community.adapters.test_evidence import CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier
-from okto_pulse.core.ports.test_evidence import register_test_evidence_write_verifier, reset_test_evidence_write_verifier_for_tests
+from pulse_lite.adapters.sqlalchemy_database import build_community_engine, install_community_sqlite_pragmas, build_community_session_factory
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_models import Board, Spec, SpecHistory, DeliveryEvidenceRecordRow as Record
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
+from core.domain.delivery_inventory import COLLECTIONS
+from core.domain.delivery_evidence import DeliveryScope, evaluate_delivery_coverage
+from core.models.decision_review import DecisionReviewQuery, DecisionReviewCommand
+from core.models.delivery_evidence import DeliveryEvidenceCommand
+from pulse_lite.adapters.test_evidence import CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier
+from core.ports.test_evidence import register_test_evidence_write_verifier, reset_test_evidence_write_verifier_for_tests
 
 QUERY = DecisionReviewQuery(board_id='board', spec_id='spec')
 
@@ -89,10 +89,10 @@ async def test_native_scope_review_satisfies_without_cards_and_replays(reviews):
 @pytest.mark.asyncio
 async def test_native_review_agrees_with_coverage_and_does_not_add_implementation_credit(reviews):
     from datetime import datetime, timezone, timedelta
-    from okto_pulse.core.ports.spec_coverage_query import SpecCoverageQuery, SpecCoverageSnapshot
-    from okto_pulse.core.services.spec_coverage_query import project_spec_coverage
-    from okto_pulse.core.ports.analytics_foundation import AnalyticsFoundationQuery, AnalyticsUtcWindow
-    from okto_pulse.core.services.coverage_traceability_read_model import build_coverage_traceability_projection
+    from core.ports.spec_coverage_query import SpecCoverageQuery, SpecCoverageSnapshot
+    from core.services.spec_coverage_query import project_spec_coverage
+    from core.ports.analytics_foundation import AnalyticsFoundationQuery, AnalyticsUtcWindow
+    from core.services.coverage_traceability_read_model import build_coverage_traceability_projection
     session, store = reviews
     spec = await session.get(Spec, 'spec')
     now = datetime.now(timezone.utc)
@@ -280,8 +280,8 @@ async def test_native_obligations_and_inspection_are_and_without_extra_card(ledg
     assert next(r for r in after['rows'] if r['decision_verification_status'])['decision_verification_status'] == 'verified'
     assert len(after['per_card']) == 2  # Existing implementation + Test Card only.
     from datetime import datetime, timezone
-    from okto_pulse.core.ports.spec_coverage_query import SpecCoverageQuery, SpecCoverageSnapshot
-    from okto_pulse.core.services.spec_coverage_query import project_spec_coverage
+    from core.ports.spec_coverage_query import SpecCoverageQuery, SpecCoverageSnapshot
+    from core.services.spec_coverage_query import project_spec_coverage
     snapshot = await store.load_snapshot(DeliveryScope(query.board_id, query.spec_id, 1))
     coverage = project_spec_coverage(SpecCoverageQuery(query.board_id, query.spec_id, 'reviewer'),
         SpecCoverageSnapshot(snapshot.scope, 'reviewer', 'native', datetime.now(timezone.utc), spec, (), True, snapshot))
@@ -290,7 +290,7 @@ async def test_native_obligations_and_inspection_are_and_without_extra_card(ledg
     assert coverage['delivery']['counts']['implementation_proven'] == coverage['delivery']['counts']['obligations']
     # P05 batch reads preserve the combined proof/inspection basis, including
     # native execution observation timestamps and reviewer separation.
-    from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader, CommunityReadinessClock
+    from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader, CommunityReadinessClock
     await session.commit()
     batched = await CommunityDeliveryReadinessReader(session.bind, clock=CommunityReadinessClock()).load(
         board_id=query.board_id, spec_id=query.spec_id)

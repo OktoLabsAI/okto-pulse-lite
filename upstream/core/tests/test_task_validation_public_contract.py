@@ -3,7 +3,7 @@ from copy import deepcopy
 
 import pytest
 
-from okto_pulse.core.models.schemas import TaskValidationSubmit, project_task_validation_public
+from core.models.schemas import TaskValidationSubmit, project_task_validation_public
 
 
 from task_validation_native_fixtures import native_entry

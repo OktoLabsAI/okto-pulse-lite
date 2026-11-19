@@ -40,7 +40,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const frontend = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const repo = path.resolve(frontend, '..');
   const pyproject = await readFile(path.join(repo, 'pyproject.toml'), 'utf8');
-  const adapter = await readFile(path.join(repo, 'src/okto_pulse/community/adapters/distribution_compatibility.py'), 'utf8');
+  const adapter = await readFile(path.join(repo, 'src/pulse_lite/adapters/distribution_compatibility.py'), 'utf8');
   const version = pyproject.match(/^version\s*=\s*["']([^"']+)["']/m)?.[1];
   const core = adapter.match(/^EXPECTED_CORE_CONTRACT\s*=\s*["']([^"']+)["']/m)?.[1];
   if (!version || !core) throw new Error('Community release contract is missing');

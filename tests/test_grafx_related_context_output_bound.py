@@ -3,10 +3,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.grafx_graph_store import (
+from pulse_lite.adapters.grafx_graph_store import (
     CommunityGrafxGraphStore, _NodeView,
 )
-from okto_pulse.core.kg.interfaces.graph_store import QueryFilters
+from core.kg.interfaces.graph_store import QueryFilters
 
 
 def _node(node_id):

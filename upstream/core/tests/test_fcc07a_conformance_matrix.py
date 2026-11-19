@@ -6,21 +6,21 @@ import json
 from pathlib import Path
 from typing import get_args
 
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     REQUIRED_ADAPTER_KEYS,
 )
-from okto_pulse.core.application.boundary.cli import main as boundary_cli_main
-from okto_pulse.core.application.boundary.conformance_matrix import (
+from core.application.boundary.cli import main as boundary_cli_main
+from core.application.boundary.conformance_matrix import (
     MatrixClassification,
     TESTING_PROVIDER_PREFIX,
     SourceImportReference,
     _TOKEN_ADAPTER_HINTS,
     build_conformance_matrix,
 )
-from okto_pulse.core.application.boundary.dependency_conformance import (
+from core.application.boundary.dependency_conformance import (
     audit_dependency_conformance,
 )
-from okto_pulse.core.application.boundary.dependency_ledger import build_dependency_ledger
+from core.application.boundary.dependency_ledger import build_dependency_ledger
 
 FCC07A_RESIDUAL_KEYS = {
     "mcp_auth_context",
@@ -227,7 +227,7 @@ def test_matrix_projects_productive_community_import_from_import_boundary(tmp_pa
     pyproject, src = _repo(
         tmp_path,
         [],
-        {"application/use_case.py": "import okto_pulse.community.adapters\n"},
+        {"application/use_case.py": "import pulse_lite.adapters\n"},
     )
 
     report = build_conformance_matrix(
@@ -242,7 +242,7 @@ def test_matrix_projects_productive_community_import_from_import_boundary(tmp_pa
     row = next(
         row
         for row in report.rows
-        if row.symbol_or_dependency == "okto_pulse.community.adapters"
+        if row.symbol_or_dependency == "pulse_lite.adapters"
     )
     assert row.surface == "source"
     assert row.classification == "community_owned"
@@ -269,7 +269,7 @@ def test_matrix_classifies_sanctioned_test_provider_without_destroying_policy(tm
             ),
             SourceImportReference(
                 imported=imported,
-                location="src/okto_pulse/core/runtime.py:1",
+                location="src/core/runtime.py:1",
                 test_context=False,
             ),
         ),
@@ -278,8 +278,8 @@ def test_matrix_classifies_sanctioned_test_provider_without_destroying_policy(tm
     rows = {row.module: row for row in report.rows if row.symbol_or_dependency == imported}
     assert rows["tests/test_fixture.py:1"].classification == "test_only"
     assert rows["tests/test_fixture.py:1"].severity == "info"
-    assert rows["src/okto_pulse/core/runtime.py:1"].classification == "violation"
-    assert rows["src/okto_pulse/core/runtime.py:1"].severity == "blocking"
+    assert rows["src/core/runtime.py:1"].classification == "violation"
+    assert rows["src/core/runtime.py:1"].severity == "blocking"
 
 
 def test_real_inventory_residual_adapter_keys_have_owner_and_remediation(tmp_path: Path):
@@ -375,7 +375,7 @@ def test_cli_returns_nonzero_when_matrix_has_blocking_findings(
     pyproject, src = _repo(
         tmp_path,
         [],
-        {"application/use_case.py": "import okto_pulse.community.adapters\n"},
+        {"application/use_case.py": "import pulse_lite.adapters\n"},
     )
 
     code = boundary_cli_main(
@@ -399,7 +399,7 @@ def test_cli_returns_nonzero_when_matrix_has_blocking_findings(
     assert code == 1
     assert payload["ok"] is False
     assert any(
-        row["symbol_or_dependency"] == "okto_pulse.community.adapters"
+        row["symbol_or_dependency"] == "pulse_lite.adapters"
         and row["classification"] == "community_owned"
         and row["severity"] == "blocking"
         for row in payload["rows"]

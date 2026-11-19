@@ -34,12 +34,12 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import stories as stories_api
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.stories import router as stories_router
-from okto_pulse.community.api.auth_deps import get_realm_id, require_user
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api import stories as stories_api
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.stories import router as stories_router
+from pulse_lite.api.auth_deps import get_realm_id, require_user
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
 
 USER = "r01a-fu6-s2-user"
 OTHER = "r01a-fu6-s2-other"
@@ -120,8 +120,8 @@ async def _share_board(board_id: str, *, permission: str) -> None:
 async def _seed_topic(
     board_id: str, name: str | None = None, *, user_id: str = USER
 ) -> str:
-    from okto_pulse.core.models.schemas import TopicCreate
-    from okto_pulse.core.services import StoryService
+    from core.models.schemas import TopicCreate
+    from core.services import StoryService
 
     async with get_session_factory()() as db:
         topic = await StoryService(db).create_topic(
@@ -139,8 +139,8 @@ async def _seed_story(
     user_id: str = USER,
 ) -> str:
     from sqlalchemy_test_models import StoryStatus
-    from okto_pulse.core.models.schemas import StoryCreate
-    from okto_pulse.core.services import StoryService
+    from core.models.schemas import StoryCreate
+    from core.services import StoryService
 
     async with get_session_factory()() as db:
         story = await StoryService(db).create_story(
@@ -158,8 +158,8 @@ async def _seed_story(
 
 
 async def _seed_ideation(board_id: str, *, user_id: str = USER) -> str:
-    from okto_pulse.core.models.schemas import IdeationCreate
-    from okto_pulse.core.services import IdeationService
+    from core.models.schemas import IdeationCreate
+    from core.services import IdeationService
 
     async with get_session_factory()() as db:
         ideation = await IdeationService(db).create_ideation(
@@ -498,7 +498,7 @@ async def test_link_story_requires_ready_status_without_converting_draft(client)
     assert "Only ready Stories can be converted" in response.json()["detail"]
     async with get_session_factory()() as db:
         from sqlalchemy_test_models import StoryStatus
-        from okto_pulse.core.services import StoryService
+        from core.services import StoryService
 
         story = await StoryService(db).get_story(sid)
         assert story.status == StoryStatus.DRAFT
@@ -522,7 +522,7 @@ async def test_link_stories_to_ideation_bulk(client) -> None:
 
 @pytest.mark.asyncio
 async def test_bulk_link_preflights_ready_status_before_any_writer(client) -> None:
-    from okto_pulse.core.services import StoryService
+    from core.services import StoryService
 
     board_id = await _seed_board()
     topic_id = await _seed_topic(board_id)
@@ -544,7 +544,7 @@ async def test_bulk_link_preflights_ready_status_before_any_writer(client) -> No
 
 @pytest.mark.asyncio
 async def test_bulk_link_preflights_all_stories_before_any_writer(client) -> None:
-    from okto_pulse.core.services import StoryService
+    from core.services import StoryService
 
     owned_board = await _seed_board()
     owned_topic = await _seed_topic(owned_board)
@@ -575,7 +575,7 @@ async def test_bulk_link_preflights_all_stories_before_any_writer(client) -> Non
 
 @pytest.mark.asyncio
 async def test_bulk_link_preflights_ideation_before_any_story_writer(client) -> None:
-    from okto_pulse.core.services import StoryService
+    from core.services import StoryService
 
     owned_board = await _seed_board()
     owned_topic = await _seed_topic(owned_board)
@@ -626,7 +626,7 @@ async def test_convert_stories_missing_board_404(client) -> None:
 
 @pytest.mark.asyncio
 async def test_removed_conversion_alias_never_calls_writer(client) -> None:
-    from okto_pulse.core.application.use_cases.stories_crud import ConvertStoriesUseCase
+    from core.application.use_cases.stories_crud import ConvertStoriesUseCase
 
     bid = await _seed_board()
     tid = await _seed_topic(bid)
@@ -645,8 +645,8 @@ async def test_removed_conversion_alias_never_calls_writer(client) -> None:
 
 @pytest.mark.asyncio
 async def test_get_story_use_case_raises_for_missing_story() -> None:
-    from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-    from okto_pulse.core.application.use_cases.stories_crud import (
+    from core.application.use_cases.base import ActorContext, EntityNotFoundError
+    from core.application.use_cases.stories_crud import (
         GetStoryCommand,
         GetStoryUseCase,
     )
@@ -671,7 +671,7 @@ def test_fu6_s2_endpoints_take_uow_not_raw_session() -> None:
 def test_stories_router_has_no_endpoint_on_get_db() -> None:
     """FU6-S2 closes api/stories.py: no REGISTERED route endpoint may depend on
     get_db / a raw AsyncSession anymore."""
-    from okto_pulse.core.infra.database import get_db as _get_db
+    from core.infra.database import get_db as _get_db
 
     checked = 0
     for route in stories_router.routes:

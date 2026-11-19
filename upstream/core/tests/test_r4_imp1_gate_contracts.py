@@ -10,7 +10,7 @@ the "no auto-promotion" teeth assert the entity status is UNCHANGED after a bloc
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from test_r4_imp4_gate_readiness import explicit_checklist_policy  # noqa: F401
 
 from mcp_runtime_testing import register_mcp_test_runtime
@@ -21,12 +21,12 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.domain.code_traceability import (
+from core.mcp import server as mcp_server
+from core.domain.code_traceability import (
     DeliveryContext,
     DirectSpecDeliveryContextProvenance,
 )
-from okto_pulse.core.services import main as main_service
+from core.services import main as main_service
 from sqlalchemy_test_models import (
     Board,
     Card,
@@ -35,7 +35,7 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.gate_contracts import (
+from core.services.gate_contracts import (
     GATE_SPEC_VALIDATION,
     GATE_TEST_CARD_COMPLETION,
     GateContractError,
@@ -43,7 +43,7 @@ from okto_pulse.core.services.gate_contracts import (
     spec_validation_gate_error,
     task_validation_unsupported_for_test_card_error,
 )
-from okto_pulse.core.services.main import CardService, SpecService
+from core.services.main import CardService, SpecService
 
 USER_ID = "user-r4-imp1"
 
@@ -83,7 +83,7 @@ class _Ctx:
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -188,7 +188,7 @@ async def test_move_spec_validated_raises_gatecontracterror_at_service(db_factor
     """Service layer raises the typed error (subclass of ValueError, so legacy
     `except ValueError` keeps working)."""
     board_id, spec_id = await _seed_board_spec(db_factory, spec_status=SpecStatus.APPROVED)
-    from okto_pulse.core.models.schemas import SpecMove
+    from core.models.schemas import SpecMove
 
     async with db_factory() as db:
         with pytest.raises(GateContractError) as exc_info:
@@ -249,7 +249,7 @@ async def test_move_card_done_test_card_with_draft_scenario_blocks_with_contract
                     test_scenario_ids=[scenario_id]))
         await db.commit()
 
-    from okto_pulse.core.models.schemas import CardMove
+    from core.models.schemas import CardMove
 
     async with db_factory() as db:
         with pytest.raises(GateContractError) as exc_info:

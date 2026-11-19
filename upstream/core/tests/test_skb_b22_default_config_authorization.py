@@ -8,26 +8,26 @@ import json
 
 import pytest
 
-from okto_pulse.core.application.use_cases.admin_catalog import (
+from core.application.use_cases.admin_catalog import (
     ActivateDefaultBoardConfigVersionUseCase,
     CreateDefaultBoardConfigVersionUseCase,
     DeactivateDefaultBoardConfigVersionUseCase,
     DefaultBoardConfigCommand,
     UpdateDefaultGuidelineRefsUseCase,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.import_export import (
+from core.application.use_cases.import_export import (
     ImportBoardConfigCommand,
     ImportBoardConfigUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_admin_validation_analytics import (
+from core.application.use_cases.mcp_admin_validation_analytics import (
     McpUpdateDefaultGuidelineRefsCommand,
     McpUpdateDefaultGuidelineRefsUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_board_crud import (
+from core.application.use_cases.mcp_board_crud import (
     McpActivateDefaultBoardConfigVersionCommand,
     McpActivateDefaultBoardConfigVersionUseCase,
     McpCreateDefaultBoardConfigVersionCommand,
@@ -35,7 +35,7 @@ from okto_pulse.core.application.use_cases.mcp_board_crud import (
     McpDeactivateDefaultBoardConfigVersionCommand,
     McpDeactivateDefaultBoardConfigVersionUseCase,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from core.domain.realm import LOCAL_REALM_ID
 
 pytestmark = pytest.mark.asyncio
 
@@ -348,7 +348,7 @@ async def test_adoption_grant_allows_changed_refs_and_commits() -> None:
 async def test_mcp_explicit_ref_update_denial_is_json_and_precedes_writer(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     calls = {"provider": 0}
 

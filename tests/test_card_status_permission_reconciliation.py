@@ -6,25 +6,25 @@ import pytest
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.card_status_permission_reconciliation import (
+from pulse_lite.adapters.card_status_permission_reconciliation import (
     reconcile_card_status_permission_documents,
 )
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.legacy_card_status_normalization import normalize_legacy_card_status
-from okto_pulse.community.adapters.permission_preset_reconciliation import (
+from pulse_lite.adapters.legacy_card_status_normalization import normalize_legacy_card_status
+from pulse_lite.adapters.permission_preset_reconciliation import (
     reconcile_community_permission_presets,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_models import (
     Agent, AgentBoard, Board, Card, PermissionIntroductionAudit, PermissionPreset,
 )
-from okto_pulse.core.application.use_cases.authorization import require_card_return_to_planning_authorization
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.domain.enums import CardStatus
-from okto_pulse.core.domain.permissions import PermissionPresetLineageNode
-from okto_pulse.core.ports.permission_policy import get_permission_flag, resolve_agent_permission_facts
+from core.application.use_cases.authorization import require_card_return_to_planning_authorization
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.domain.enums import CardStatus
+from core.domain.permissions import PermissionPresetLineageNode
+from core.ports.permission_policy import get_permission_flag, resolve_agent_permission_facts
 
 
 @pytest.mark.asyncio

@@ -4,9 +4,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-from okto_pulse.core.events.types import SpecSemanticChanged, CardScenarioProjectionChanged
-from okto_pulse.core.ports.card_projection import scenario_linked_card_ids, CARD_PROJECTION_FIELDS
+from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+from core.events.types import SpecSemanticChanged, CardScenarioProjectionChanged
+from core.ports.card_projection import scenario_linked_card_ids, CARD_PROJECTION_FIELDS
 
 
 def test_removed_and_added_references_survive_as_bounded_event_metadata():
@@ -22,7 +22,7 @@ def test_removed_and_added_references_survive_as_bounded_event_metadata():
 @pytest.mark.asyncio
 @pytest.mark.parametrize('field', sorted(CARD_PROJECTION_FIELDS))
 async def test_spec_change_invalidates_card_side_consumers_and_old_links_with_board_fence(monkeypatch, field):
-    from okto_pulse.core.ports import application_persistence
+    from core.ports import application_persistence
     queries = []
     async def read(context, query):
         queries.append(query)
@@ -63,8 +63,8 @@ def test_direct_card_mutation_invalidates_both_parents_without_duplicates(old, n
 async def test_real_scenario_unlink_retains_removed_card_in_outbox(db_factory):
     from sqlalchemy import select
     from sqlalchemy_test_models import Board, Spec, Card, DomainEventRow
-    from okto_pulse.core.services.main import SpecService
-    from okto_pulse.core.ports.application_persistence import get_application_persistence_port
+    from core.services.main import SpecService
+    from core.ports.application_persistence import get_application_persistence_port
     async with db_factory() as db:
         db.add(Board(id='board-invalidation', name='Board', owner_id='owner'))
         db.add(Spec(id='spec-invalidation', board_id='board-invalidation', title='Spec', status='draft',
@@ -91,7 +91,7 @@ async def test_real_structured_child_unlink_retains_last_consumer(db_factory):
     from sqlalchemy import select
     from sqlalchemy_test_models import Card, Spec, DomainEventRow
     from test_spec_structured_entities import _seed_spec, _payload_for, _permission_set
-    from okto_pulse.core.services.spec_structured_entities import (
+    from core.services.spec_structured_entities import (
         StructuredSpecEntityService, StructuredSpecEntityCommand,
     )
     async with db_factory() as db:
@@ -119,9 +119,9 @@ async def test_real_structured_child_unlink_retains_last_consumer(db_factory):
 async def test_real_card_update_emits_one_durable_invalidation_and_no_event_for_noop(db_factory):
     from sqlalchemy import select
     from sqlalchemy_test_models import Board, Spec, Card, DomainEventRow
-    from okto_pulse.core.services.main import CardService
-    from okto_pulse.core.models.schemas import CardUpdate
-    from okto_pulse.core.ports.application_persistence import get_application_persistence_port
+    from core.services.main import CardService
+    from core.models.schemas import CardUpdate
+    from core.ports.application_persistence import get_application_persistence_port
     async with db_factory() as db:
         db.add(Board(id='board-card-change', name='Board', owner_id='owner'))
         db.add(Spec(id='spec-card-change', board_id='board-card-change', title='Spec', status='draft',
@@ -146,7 +146,7 @@ async def test_real_card_update_emits_one_durable_invalidation_and_no_event_for_
 async def test_real_scenario_deletion_reenqueues_both_reference_sources_after_cascade(db_factory):
     from sqlalchemy import select
     from sqlalchemy_test_models import Board, Spec, Card, DomainEventRow
-    from okto_pulse.core.services.main import SpecService
+    from core.services.main import SpecService
     async with db_factory() as db:
         db.add(Board(id='board-scenario-delete', name='Board', owner_id='owner'))
         db.add(Spec(id='spec-scenario-delete', board_id='board-scenario-delete', title='Spec',

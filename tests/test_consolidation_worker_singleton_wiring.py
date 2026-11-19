@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from okto_pulse.core.application.runtime_workers import signal_runtime_worker
-from okto_pulse.core.composition import RuntimeComposition, runtime_composition_scope
-from okto_pulse.core.ports.runtime_workers import (
+from core.application.runtime_workers import signal_runtime_worker
+from core.composition import RuntimeComposition, runtime_composition_scope
+from core.ports.runtime_workers import (
     RuntimeWorkerRegistry,
     RuntimeWorkerSpec,
 )
@@ -73,7 +73,7 @@ def test_signal_outside_app_scope_is_a_noop() -> None:
 
 
 def test_runner_state_is_not_module_global() -> None:
-    import okto_pulse.core.application.processors.consolidation as module
+    import core.application.processors.consolidation as module
 
     assert not hasattr(module, "_singleton")
     assert not hasattr(module, "get_consolidation_worker")

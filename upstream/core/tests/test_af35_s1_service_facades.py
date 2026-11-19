@@ -10,7 +10,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-from okto_pulse.core.repositories.core_orm_import_gate import (
+from core.repositories.core_orm_import_gate import (
     CORE_ORM_IMPORT_ALLOWLIST,
     run_core_orm_import_gate,
 )
@@ -18,9 +18,9 @@ from okto_pulse.core.repositories.core_orm_import_gate import (
 ROOT = Path(__file__).resolve().parents[1]
 
 SERVICE_MODULES = (
-    ROOT / "src/okto_pulse/core/services/resource_gate.py",
-    ROOT / "src/okto_pulse/core/services/traceability.py",
-    ROOT / "src/okto_pulse/core/services/settings_service.py",
+    ROOT / "src/core/services/resource_gate.py",
+    ROOT / "src/core/services/traceability.py",
+    ROOT / "src/core/services/settings_service.py",
 )
 
 FORBIDDEN_NAMES = {"AsyncSession", "select", "flag_modified", "get_db"}
@@ -37,7 +37,7 @@ def test_af35_s1_service_facades_have_no_direct_relational_symbols() -> None:
         for node in ast.walk(tree):
             if isinstance(node, ast.ImportFrom):
                 assert not (node.module or "").startswith("sqlalchemy"), path.name
-                assert node.module != "okto_pulse.core.models.db", path.name
+                assert node.module != "core.models.db", path.name
             elif isinstance(node, ast.Import):
                 assert all(
                     not alias.name.startswith("sqlalchemy")
@@ -49,7 +49,7 @@ def test_af35_s1_service_facades_have_no_direct_relational_symbols() -> None:
 
 def test_af35_s1_relational_bodies_are_explicit_repository_adapters() -> None:
     assert CORE_ORM_IMPORT_ALLOWLIST == {}
-    assert not (ROOT / "src/okto_pulse/core/repositories/sqlalchemy").exists()
+    assert not (ROOT / "src/core/repositories/sqlalchemy").exists()
 
     for service in SERVICE_MODULES:
         rel = service.relative_to(ROOT).as_posix()

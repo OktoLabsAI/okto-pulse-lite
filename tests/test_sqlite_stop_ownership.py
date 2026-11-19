@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy.dialects.sqlite.aiosqlite import AsyncAdapt_aiosqlite_connection
 from sqlalchemy.util import greenlet_spawn
 from types import SimpleNamespace
-from okto_pulse.community.adapters.sqlalchemy_database import _install_aiosqlite_stop_guard, install_community_sqlite_pragmas
+from pulse_lite.adapters.sqlalchemy_database import _install_aiosqlite_stop_guard, install_community_sqlite_pragmas
 
 
 async def connection_with_counter():

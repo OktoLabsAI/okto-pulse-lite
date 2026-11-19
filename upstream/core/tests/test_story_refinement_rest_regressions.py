@@ -8,12 +8,12 @@ import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.refinements import router as refinements_router
-from okto_pulse.community.api.stories import router as stories_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
+from pulse_lite.api.refinements import router as refinements_router
+from pulse_lite.api.stories import router as stories_router
+from pulse_lite.api import auth_deps as _auth_mod
+from pulse_lite.api.deps import get_unit_of_work
+from core.infra.database import get_session_factory
+from core.runtime_registry import resolve_unit_of_work_factory
 from sqlalchemy_test_models import Board, Ideation, IdeationStatus, Story, StoryStatus, Topic
 
 

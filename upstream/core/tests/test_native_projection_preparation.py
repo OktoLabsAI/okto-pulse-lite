@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation as live
+from core.application.processors import consolidation as live
 from native_projection_test_support import spec, persistence, prepare_projection
 
 

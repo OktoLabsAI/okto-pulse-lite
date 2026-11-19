@@ -23,14 +23,14 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from native_subject_testing import record_native_subject_authority
 
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.kg.rebuild_audit import (
+from core.infra.database import get_session_factory
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     CognitivePendingMarker,
     require_rebuild_audit_artifact_store,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
+from core.kg.rebuild_generation import generate_kg_generation_id
 from sqlalchemy_test_models import (
     Board,
     DomainEventRow,
@@ -41,9 +41,9 @@ from sqlalchemy_test_models import (
     RefinementSnapshot,
     RefinementStatus,
 )
-from okto_pulse.core.models.schemas import RefinementMove
-from okto_pulse.core.services.main import RefinementService
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.models.schemas import RefinementMove
+from core.services.main import RefinementService
+from core.services.resource_gate import ResourceGateService
 
 
 USER_ID = "refinement-cog-guard-agent"
@@ -327,7 +327,7 @@ async def test_done_revalidates_traceability_after_relational_fence(
     _, _, refinement_id = seeded_refinement
 
     with patch(
-        "okto_pulse.core.services.main.evaluate_code_traceability_transition",
+        "core.services.main.evaluate_code_traceability_transition",
         new_callable=AsyncMock,
     ) as evaluate:
         result, exc = await _move_to_done(refinement_id)
@@ -420,7 +420,7 @@ async def test_blocked_done_via_unavailable_response_preserves_state(
 
     _, _, refinement_id = seeded_refinement
 
-    from okto_pulse.core.kg.refinement_cognitive_guard import (
+    from core.kg.refinement_cognitive_guard import (
         RefinementGuardReason,
         RefinementGuardResult,
     )

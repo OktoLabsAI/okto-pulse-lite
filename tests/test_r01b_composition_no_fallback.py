@@ -19,11 +19,11 @@ def test_ac3_community_app_registers_community_uow_factory(tmp_path, monkeypatch
     monkeypatch.setenv("DATA_DIR", str(tmp_path / "data"))
     monkeypatch.setenv("KG_BASE_DIR", str(tmp_path / "kg"))
     monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{tmp_path / 'native.db'}")
-    import okto_pulse.community.main as m
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+    import pulse_lite.main as m
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import (
         CommunityUnitOfWorkFactory,
     )
-    from okto_pulse.core.composition import RuntimeComposition
+    from core.composition import RuntimeComposition
 
     composition = m.create_community_app().state.runtime_composition
     assert isinstance(composition, RuntimeComposition)
@@ -38,7 +38,7 @@ def test_ac3_community_app_registers_community_uow_factory(tmp_path, monkeypatch
 
 
 def test_ac3_seam_requires_uow_without_relational_fallbacks():
-    from okto_pulse.core.composition import (
+    from core.composition import (
         REQUIRED_OWNED_PROVIDERS,
         RuntimeComposition,
         RuntimeProviderMissing,

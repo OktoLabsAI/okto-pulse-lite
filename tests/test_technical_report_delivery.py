@@ -5,17 +5,17 @@ from copy import deepcopy
 import pytest
 from sqlalchemy import select, update
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow, Spec
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow, Spec
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier, CommunityTestVerificationReportIssuer,
 )
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.ports.test_evidence import (
+from core.domain.delivery_inventory import COLLECTIONS
+from core.domain.execution_contract import new_execution_contract
+from core.ports.test_evidence import (
     TestVerificationReportRequest as ReportRequest, register_test_evidence_write_verifier,
 )
-from okto_pulse.core.services.delivery_evidence import require_spec_delivery
-from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+from core.services.delivery_evidence import require_spec_delivery
+from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
 
 import test_delivery_evidence_integration as delivery
 from test_delivery_reused_impact import register_report_adapters

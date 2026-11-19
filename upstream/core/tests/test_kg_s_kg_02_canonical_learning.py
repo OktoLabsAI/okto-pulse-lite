@@ -2,13 +2,13 @@
 
 Real publication/worker coverage remains in test_kg_r7_imp5.py.
 """
-from okto_pulse.core.kg.canonical_partition_integrity import (
+from core.kg.canonical_partition_integrity import (
     CLASSIFICATION_CANONICAL_LEARNING_RESOLVED, CLASSIFICATION_INVALID_ORPHAN_LEARNING,
     CLASSIFICATION_MISSING_SOURCE, CLASSIFICATION_UNRESOLVED_SOURCE,
     CLASSIFICATION_WEAK_PROVENANCE, classify_canonical_learning,
 )
-from okto_pulse.core.kg.cognitive_policy import LEARNING_RELATES_TO_TARGETS
-from okto_pulse.core.kg.source_maturity import GRAPH_LAYER_CANONICAL, GRAPH_LAYER_WORKING
+from core.kg.cognitive_policy import LEARNING_RELATES_TO_TARGETS
+from core.kg.source_maturity import GRAPH_LAYER_CANONICAL, GRAPH_LAYER_WORKING
 
 def test_classifier_consumes_skg01_taxonomy_not_redefined():
     # The classifier must canonize for EXACTLY the seven S-KG-01 endpoints and no

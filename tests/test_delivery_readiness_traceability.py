@@ -7,11 +7,11 @@ from sqlalchemy import update
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_authorization import setup, read, ACTOR
 from test_delivery_readiness_batch import statements
-from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card
-from okto_pulse.core.domain.code_traceability import CodeTraceabilitySubjectType
-from okto_pulse.core.services.main import evaluate_code_traceability_transition
-from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness
+from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
+from pulse_lite.adapters.sqlalchemy_models import Board, Card
+from core.domain.code_traceability import CodeTraceabilitySubjectType
+from core.services.main import evaluate_code_traceability_transition
+from core.services.delivery_readiness import EvaluatedDeliveryReadiness
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]

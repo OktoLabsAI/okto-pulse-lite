@@ -8,13 +8,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import (
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import (
     CommunitySqlAlchemyResourceGateAdapter,
 )
-from okto_pulse.community.adapters.sqlalchemy_traceability_read_model import (
+from pulse_lite.adapters.sqlalchemy_traceability_read_model import (
     _artifact_refs,
 )
-from okto_pulse.core.domain.knowledge_fingerprint import (
+from core.domain.knowledge_fingerprint import (
     knowledge_content_sha256,
 )
 
@@ -360,7 +360,7 @@ async def test_relational_kb_survives_downstream_reprojection() -> None:
     user-visible bug. This is the end-to-end guard.
     """
 
-    from okto_pulse.core.services.knowledge_governance_projection import (
+    from core.services.knowledge_governance_projection import (
         serialize_knowledge_base,
     )
 

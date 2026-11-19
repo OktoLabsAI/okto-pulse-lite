@@ -5,9 +5,9 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import GraphUnavailable
+from core.kg.interfaces.graph_errors import GraphUnavailable
 
-from okto_pulse.community.api.kg_health import (
+from pulse_lite.api.kg_health import (
     KGHealthResponse,
     GraphStorageRoute,
     _graph_storage_route,
@@ -163,7 +163,7 @@ def test_retired_backend_is_unavailable_without_opening_or_converting(tmp_path):
 
 def test_storage_footprint_uses_native_field_and_refuses_retired_alias():
     from pydantic import ValidationError
-    from okto_pulse.community.api.kg_health import StorageFootprintProxy
+    from pulse_lite.api.kg_health import StorageFootprintProxy
 
     native = {"graph_primary_bytes": 123, "description": "disk", "tooltip": "disk"}
     assert StorageFootprintProxy.model_validate(native).model_dump()["graph_primary_bytes"] == 123

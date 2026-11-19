@@ -44,16 +44,16 @@ from starlette.applications import Starlette
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 
-import okto_pulse.community.app as _core_app  # noqa: F401  (register ORM models)
-import okto_pulse.community.adapters.sqlalchemy_database as _db_mod
-import okto_pulse.core.mcp.server as server
-from okto_pulse.core.services.main import AgentService
+import pulse_lite.app as _core_app  # noqa: F401  (register ORM models)
+import pulse_lite.adapters.sqlalchemy_database as _db_mod
+import core.mcp.server as server
+from core.services.main import AgentService
 
 _HASH = AgentService.hash_api_key
 
 
 def _create_mcp_auth_factory():
-    bridge = pytest.importorskip("okto_pulse.community.adapters.mcp_auth")
+    bridge = pytest.importorskip("pulse_lite.adapters.mcp_auth")
     return bridge.create_mcp_auth_factory
 
 
@@ -62,10 +62,10 @@ async def _harness_env():
     """Isolate settings / db engine+factory / registry / permission cache / env.
     The DB + ASGI requests are created INSIDE each test's single asyncio.run so the
     aiosqlite engine and the requests share one event loop."""
-    import okto_pulse.core.infra.config as _config
-    from okto_pulse.core.infra.config import CoreSettings
-    from okto_pulse.core.kg.interfaces import registry as _reg
-    from okto_pulse.core.runtime_context import (
+    import core.infra.config as _config
+    from core.infra.config import CoreSettings
+    from core.kg.interfaces import registry as _reg
+    from core.runtime_context import (
         capture_runtime_values_for_tests,
         runtime_value_scope,
     )
@@ -105,15 +105,15 @@ async def _harness_env():
 async def _seed(tmp: str) -> None:
     """Create the DB, register the MCP session factory, seed agents + boards, and
     register the AuthContext factory bound to the REAL server agent/db providers."""
-    from okto_pulse.community.adapters.relational_schema_lifecycle import (
+    from pulse_lite.adapters.relational_schema_lifecycle import (
         register_community_relational_schema_lifecycle,
     )
     from kg_registry_testing import configure_test_kg_registry
     from sqlalchemy_test_models import Agent, AgentBoard, Board, PermissionPreset
     from native_permission_fixtures import native_permission_flags
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
-    from okto_pulse.core.runtime_registry import register_unit_of_work_factory
-    from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+    from core.runtime_registry import register_unit_of_work_factory
+    from core.domain.realm import LOCAL_REALM_ID
 
     _db_mod.configure_community_database(
         f"sqlite+aiosqlite:///{Path(tmp) / 'r08d.db'}"
@@ -123,7 +123,7 @@ async def _seed(tmp: str) -> None:
     session_factory = _db_mod.get_session_factory()
     register_unit_of_work_factory(SQLAlchemyUnitOfWorkFactory(session_factory))
 
-    bridge = pytest.importorskip("okto_pulse.community.adapters.mcp_auth")
+    bridge = pytest.importorskip("pulse_lite.adapters.mcp_auth")
     register_mcp_test_runtime(
         session_factory,
         mcp_authenticator=bridge.make_community_mcp_authenticator(
@@ -314,7 +314,7 @@ async def test_ts_f7f329c5_no_board_access_403_no_privilege_escalation(_harness_
 # TS03 (ts_722a1f06) — agent lifecycle via the REAL AgentService.
 # ===========================================================================
 async def test_ts_722a1f06_agent_lifecycle_reveal_once_hash_lookup(_harness_env):
-    from okto_pulse.core.models.schemas import AgentCreate, AgentResponse
+    from core.models.schemas import AgentCreate, AgentResponse
 
     async def scenario():
         await _seed(_harness_env)
@@ -409,11 +409,11 @@ async def test_ts_336479f7_overlapping_concurrency_no_identity_leak(_harness_env
 # TS06 (ts_54bec4d3) — purity + credential-usage + singleton gates (evidence).
 # ===========================================================================
 def test_ts_54bec4d3_purity_and_singleton_gates():
-    from okto_pulse.core.application.boundary.mcp_credential_usage_gate import (
+    from core.application.boundary.mcp_credential_usage_gate import (
         run_mcp_credential_usage_gate,
     )
-    from okto_pulse.core.application.boundary.singleton_gate import AntiSingletonGate
-    from okto_pulse.core.application.purity_gate import run_application_purity_gate
+    from core.application.boundary.singleton_gate import AntiSingletonGate
+    from core.application.purity_gate import run_application_purity_gate
 
     # ApplicationPurityGate: no app-layer module imports the forbidden symbols.
     purity = run_application_purity_gate()

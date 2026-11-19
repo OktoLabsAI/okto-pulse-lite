@@ -4,8 +4,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.processors.consolidation import _enqueue_superseded_spec_consumers
-from okto_pulse.core.ports import application_persistence, relational_effects
+from core.application.processors.consolidation import _enqueue_superseded_spec_consumers
+from core.ports import application_persistence, relational_effects
 
 
 @pytest.mark.asyncio

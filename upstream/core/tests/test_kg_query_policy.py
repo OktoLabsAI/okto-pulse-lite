@@ -6,11 +6,11 @@ from unittest.mock import AsyncMock
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-from okto_pulse.core.application.use_cases.kg_query_policy import ReadKGQueryPolicyUseCase
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.ports.kg_query_policy import KGQueryPolicy, query_row_limit
-from okto_pulse.core.models.schemas import BoardSettings
+from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.application.use_cases.kg_query_policy import ReadKGQueryPolicyUseCase
+from core.domain.realm import LOCAL_REALM_ID
+from core.ports.kg_query_policy import KGQueryPolicy, query_row_limit
+from core.models.schemas import BoardSettings
 
 
 def test_defaults_and_per_call_reduction():

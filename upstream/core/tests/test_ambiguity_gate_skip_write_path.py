@@ -15,17 +15,17 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from okto_pulse.community.api.ideations import router as ideations_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api.ideations import router as ideations_router
+from pulse_lite.api import auth_deps as _auth_mod
+from core.infra.database import get_db, get_session_factory
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,
     Ideation,
     IdeationStatus,
 )
-from okto_pulse.core.models.schemas import IdeationUpdate
-from okto_pulse.core.services.main import IdeationService
+from core.models.schemas import IdeationUpdate
+from core.services.main import IdeationService
 
 USER_ID = "ambiguity-skip-user"
 SKIP_ACTION = "ideation.ambiguity_gate_skip_updated"

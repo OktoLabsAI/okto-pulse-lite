@@ -22,36 +22,36 @@ from sqlalchemy import delete
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_r2i5_"))
 
-from okto_pulse.core.kg.canonical_stale_reconciler import reconcile_stale_canonical
-from okto_pulse.core.kg.canonical_demotion_global_sync import (
+from core.kg.canonical_stale_reconciler import reconcile_stale_canonical
+from core.kg.canonical_demotion_global_sync import (
     enqueue_digest_layer_reconciliation,
 )
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.application.processors.global_outbox import GlobalOutboxProcessor
+from core.kg.blocking_io import run_blocking_graph_io
+from core.application.processors.global_outbox import GlobalOutboxProcessor
 from global_graph_testing import (
     bootstrap_global_discovery,
     execute_global_read,
     reset_global_discovery_runtime_for_tests,
 )
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     add_edge_candidate,
     begin_consolidation,
     commit_consolidation,
     propose_reconciliation,
 )
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     BeginConsolidationRequest,
     CommitConsolidationRequest,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.kg.source_maturity import GRAPH_LAYER_CANONICAL
-from okto_pulse.core.application.processors.consolidation import (
+from core.kg.source_maturity import GRAPH_LAYER_CANONICAL
+from core.application.processors.consolidation import (
     _worker_edge_to_candidate,
     _worker_node_to_candidate,
 )
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.deterministic_kg import DeterministicWorker
 from sqlalchemy_test_models import (
     Board,
     GlobalUpdateOutbox,
@@ -86,7 +86,7 @@ def _bootstrap_global():
     from coordination_fakes import FakeWriteLockPort
     from global_graph_testing import global_discovery_writer_scope
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,
@@ -263,7 +263,7 @@ def _query_ids(board_id, layer):
     """Deterministic canonical/all selection using the SAME fail-closed
     layer_filter_clause that query_global applies (avoids embedding-similarity
     flakiness; this is the exact filter that decides what query_global can return)."""
-    from okto_pulse.core.kg.cypher_templates import layer_filter_clause
+    from core.kg.cypher_templates import layer_filter_clause
 
     cypher = (
         "MATCH (b:Board)-[:CONTAINS_DECISION]->(d:DecisionDigest) "

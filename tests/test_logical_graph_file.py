@@ -6,7 +6,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     ArtifactIntegrityError,
     LogicalNode,
     LogicalNodeType,
@@ -18,7 +18,7 @@ from okto_pulse.core.kg.logical_transfer import (
     count_graph,
 )
 
-from okto_pulse.community.adapters import logical_graph_file
+from pulse_lite.adapters import logical_graph_file
 
 
 def _schema() -> LogicalSchema:

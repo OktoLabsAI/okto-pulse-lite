@@ -10,26 +10,26 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.agents import router as agents_router
-from okto_pulse.community.api.auth_deps import (
+from pulse_lite.api.agents import router as agents_router
+from pulse_lite.api.auth_deps import (
     get_realm_id,
     require_principal,
     require_user,
 )
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.me import router as me_router
-from okto_pulse.community.api.resource_gate import router as resource_gate_router
-from okto_pulse.core.application.use_cases.agent_crud import (
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.me import router as me_router
+from pulse_lite.api.resource_gate import router as resource_gate_router
+from core.application.use_cases.agent_crud import (
     GrantBoardAccessCommand,
     GrantBoardAccessUseCase,
     RevokeBoardAccessCommand,
     RevokeBoardAccessUseCase,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
 )
-from okto_pulse.core.application.use_cases.operational_rest import (
+from core.application.use_cases.operational_rest import (
     BoardNotFoundError,
     ClearResourceNotApplicableCommand,
     ClearResourceNotApplicableUseCase,
@@ -42,16 +42,16 @@ from okto_pulse.core.application.use_cases.operational_rest import (
     UpdateResourceGateBoardSettingsCommand,
     UpdateResourceGateBoardSettingsUseCase,
 )
-from okto_pulse.core.application.use_cases.permission_presets import (
+from core.application.use_cases.permission_presets import (
     GetMyPermissionsCommand,
     GetMyPermissionsUseCase,
 )
-from okto_pulse.core.application.use_cases.update_board_overrides import (
+from core.application.use_cases.update_board_overrides import (
     UpdateBoardOverridesCommand,
     UpdateBoardOverridesUseCase,
 )
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
+from core.ports.authentication import Principal
+from core.ports.permission_policy import registered_permission_flags
 
 
 BOARD_A = "board-a"
@@ -588,7 +588,7 @@ def test_rest_update_overrides_owned_board_missing_grant_preserves_404() -> None
     uow = _resource_uow(board=_board())
     uow.services.agents.update_board_overrides.return_value = None
 
-    with patch("okto_pulse.core.mcp.invalidate_agent_cache") as invalidate:
+    with patch("core.mcp.invalidate_agent_cache") as invalidate:
         response = _client(uow).patch(
             f"/api/v1/agents/agent-a/boards/{BOARD_A}",
             json={"permission_overrides": {}},
@@ -604,7 +604,7 @@ def test_rest_update_overrides_owned_board_missing_grant_preserves_404() -> None
 def test_rest_update_overrides_owned_agent_and_board_succeeds() -> None:
     uow = _resource_uow(board=_board())
 
-    with patch("okto_pulse.core.mcp.invalidate_agent_cache") as invalidate:
+    with patch("core.mcp.invalidate_agent_cache") as invalidate:
         response = _client(uow).patch(
             f"/api/v1/agents/agent-a/boards/{BOARD_A}",
             json={"permission_overrides": {}},

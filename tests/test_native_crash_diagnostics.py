@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import logging
 
-import okto_pulse.community.main as main_module
+import pulse_lite.main as main_module
 
 
 def test_native_crash_diagnostics_enable_all_threads(monkeypatch) -> None:
@@ -33,7 +33,7 @@ def test_native_crash_diagnostics_are_best_effort(
 
     with caplog.at_level(
         logging.WARNING,
-        logger="okto_pulse.community.native_diagnostics",
+        logger="pulse_lite.native_diagnostics",
     ):
         main_module._enable_native_crash_diagnostics()
 

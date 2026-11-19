@@ -1,8 +1,8 @@
 """KG4.4/KG7.5: a present projection does not prove the source is still current."""
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+from pulse_lite.adapters.sqlalchemy_models import Card
+from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
 from test_learning_materialization_worker import (
     runtime as _runtime, independent_gates as _independent_gates,
     graph_runtime as _graph_runtime, work_store as _work_store, deliver_capture_events,
@@ -51,7 +51,7 @@ async def test_present_graph_cannot_hide_a_changed_authored_source_basis(graph_r
 
 @pytest.mark.asyncio
 async def test_source_inspection_cannot_overwrite_a_concurrent_substantive_hold(graph_runtime, work_store, monkeypatch):
-    from okto_pulse.core.application import learning_materialization_worker
+    from core.application import learning_materialization_worker
     runtime, _, _, _ = graph_runtime
     factory, _, sources, _ = runtime
     store, discovery = work_store

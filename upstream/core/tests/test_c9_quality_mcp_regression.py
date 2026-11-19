@@ -15,14 +15,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases import quality_assessment as quality_uc
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.quality_assessment import (
+from core.application.use_cases import quality_assessment as quality_uc
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.quality_assessment import (
     GetQualityAssessmentReceiptResult,
     ListQualityReceiptFindingsCommand,
     QualityAssessmentReadUseCases,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentCurrentness,
     AssessmentDigestSet,
     AssessmentKind,
@@ -44,32 +44,32 @@ from okto_pulse.core.domain.quality_assessment import (
     QualityAssessmentContractError,
     ScoreDirection,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.inbound.quality_assessment_error import (
+from core.domain.realm import RealmScope
+from core.inbound.quality_assessment_error import (
     project_quality_assessment_error,
 )
-from okto_pulse.core.inbound.ska_contract_error import (
+from core.inbound.ska_contract_error import (
     project_ska_contract_error,
 )
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.ska_resource_manifest import (
+from core.mcp import server
+from core.mcp.ska_resource_manifest import (
     build_ska_resource_manifest,
     checked_in_manifest_path,
     verify_checked_in_manifest,
 )
-from okto_pulse.core.models.quality_assessment import (
+from core.models.quality_assessment import (
     decode_quality_cursor,
     project_current_quality_assessment,
     project_quality_keyset_page,
     project_quality_receipt_currentness,
     project_quality_receipt_view,
 )
-from okto_pulse.core.ports import quality_assessment as quality_ports
-from okto_pulse.core.ports.quality_assessment import (
+from core.ports import quality_assessment as quality_ports
+from core.ports.quality_assessment import (
     AssessmentHeadRevisionConflict,
     QualityAssessmentReadContext,
 )
-from okto_pulse.core.services.quality_assessment import (
+from core.services.quality_assessment import (
     CurrentAssessmentView,
     QualityAssessmentConflictError,
     QualityAssessmentForbiddenError,

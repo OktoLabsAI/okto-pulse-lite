@@ -6,8 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_consolidation import _canonical_node_refs_sha256, _EXACT_NODE_REFS_DIGEST_DOMAIN
-from okto_pulse.core.ports.projection_findings import ProjectionFindingSnapshot, ProjectionReferenceFinding
+from pulse_lite.adapters.sqlalchemy_consolidation import _canonical_node_refs_sha256, _EXACT_NODE_REFS_DIGEST_DOMAIN
+from core.ports.projection_findings import ProjectionFindingSnapshot, ProjectionReferenceFinding
 
 
 def audit():

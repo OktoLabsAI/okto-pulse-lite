@@ -14,25 +14,25 @@ import pytest
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_entity_export import (
+from pulse_lite.adapters.sqlalchemy_entity_export import (
     CommunityEntityExportLimitError,
     CommunityEntityExportRequestError,
     CommunitySqlAlchemyEntityExportReader,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import ArchitectureDesign, ArchitectureDiagramPayload, Board, Card, CardDependency, Ideation, Refinement, Spec, SpecQAItem, Story, Topic
-from okto_pulse.community.adapters.sqlalchemy_models import Base
-from okto_pulse.community.api import entity_exports as api
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work_factory
-from okto_pulse.community.services.entity_export_renderer import (
+from pulse_lite.adapters.sqlalchemy_models import ArchitectureDesign, ArchitectureDiagramPayload, Board, Card, CardDependency, Ideation, Refinement, Spec, SpecQAItem, Story, Topic
+from pulse_lite.adapters.sqlalchemy_models import Base
+from pulse_lite.api import entity_exports as api
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work_factory
+from pulse_lite.services.entity_export_renderer import (
     render_entity_export_html,
     render_entity_export_markdown,
 )
-from okto_pulse.core.application.use_cases import EntityNotFoundError
-from okto_pulse.core.domain.entity_export import (
+from core.application.use_cases import EntityNotFoundError
+from core.domain.entity_export import (
     EntityExportBundle,
     EntityExportDisclosure,
     EntityExportHistoryScope,
@@ -44,8 +44,8 @@ from okto_pulse.core.domain.entity_export import (
     EntityExportSubjectSnapshot,
     EntityExportType,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.authentication import Principal
+from core.domain.realm import RealmScope
+from core.ports.authentication import Principal
 
 
 _NOW = datetime(2026, 8, 13, 12, 0, tzinfo=timezone.utc)
@@ -1098,7 +1098,7 @@ async def test_reader_counts_and_emits_only_human_reportable_support_records() -
 
 
 def test_human_projection_removes_validation_storage_noise() -> None:
-    from okto_pulse.community.adapters.sqlalchemy_entity_export import (
+    from pulse_lite.adapters.sqlalchemy_entity_export import (
         _definitions,
         _human_row_payload,
     )

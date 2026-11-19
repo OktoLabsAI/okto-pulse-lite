@@ -16,22 +16,22 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.application.golden_inbound_replay import (
+from core.application.golden_inbound_replay import (
     GoldenInboundReplay,
     capture_outcome,
 )
-from okto_pulse.core.application.use_cases import (
+from core.application.use_cases import (
     ActorContext,
     CreateBoardCommand,
     CreateBoardUseCase,
 )
-from okto_pulse.core.models import BoardCreate
-from okto_pulse.core.repositories import (
+from core.models import BoardCreate
+from core.repositories import (
     run_relational_boundary_gate,
 )
 from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
-from okto_pulse.core.services import BoardService
-from okto_pulse.core.services.board_governance import BoardGovernanceService
+from core.services import BoardService
+from core.services.board_governance import BoardGovernanceService
 
 ACTOR = "strangler04-actor"
 
@@ -119,7 +119,7 @@ def test_migrated_use_cases_pass_relational_gate():
 def test_gate_blocks_direct_relational_coupling(tmp_path):
     (tmp_path / "leaky_use_case.py").write_text(
         "from sqlalchemy.ext.asyncio import AsyncSession\n"
-        "from okto_pulse.core.models.db import Board\n"
+        "from core.models.db import Board\n"
         "\n"
         "async def migrated(db: AsyncSession):\n"
         "    return Board\n",

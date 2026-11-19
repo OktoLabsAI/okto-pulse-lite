@@ -5,7 +5,7 @@ from typing import Any
 from sqlalchemy import select
 
 from sqlalchemy_test_models import Card, Spec
-from okto_pulse.core.ports.discovery_selector import (
+from core.ports.discovery_selector import (
     SelectorCardFact,
     SelectorSpecFact,
 )

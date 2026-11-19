@@ -7,8 +7,8 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_models import GlobalUpdateOutbox
-from okto_pulse.community.adapters.sqlalchemy_queue_health import (
+from pulse_lite.adapters.sqlalchemy_models import GlobalUpdateOutbox
+from pulse_lite.adapters.sqlalchemy_queue_health import (
     CommunitySqlAlchemyQueueHealthReader,
 )
 

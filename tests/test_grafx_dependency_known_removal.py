@@ -4,10 +4,10 @@ from dataclasses import replace
 import okto_grafx
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     ProjectionLogicalEdgeRef, ProjectionRemovalOnlyIntent, ProjectionActiveSetReconciliationError,
 )
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
 
 RULE = 'precedes/spec_dependency/old@v2.0'
 

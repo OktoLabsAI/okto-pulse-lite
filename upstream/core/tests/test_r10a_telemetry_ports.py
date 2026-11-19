@@ -28,7 +28,7 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.ports import (
+from core.ports import (
     HEALTH_REPORT_FIELDS,
     HealthReport,
     ProductAggregationPort,
@@ -132,21 +132,21 @@ def _telemetry_service():
     _SimpleFileEventStore as the factory so record_event / summary work in
     core tests without importing community adapters.
     """
-    import okto_pulse.core.infra.config as _config
-    from okto_pulse.core.infra.config import CoreSettings
-    from okto_pulse.core.telemetry.event_store_registry import (
+    import core.infra.config as _config
+    from core.infra.config import CoreSettings
+    from core.telemetry.event_store_registry import (
         register_telemetry_event_store_factory,
         reset_telemetry_event_store_factory_for_tests,
     )
-    from okto_pulse.core.telemetry.publish_health_source_registry import (
+    from core.telemetry.publish_health_source_registry import (
         register_external_source_provider,
         reset_external_source_provider_for_tests,
     )
-    from okto_pulse.core.runtime_context import (
+    from core.runtime_context import (
         capture_runtime_values_for_tests,
         restore_runtime_values_for_tests,
     )
-    from okto_pulse.core.telemetry.service import TelemetryService
+    from core.telemetry.service import TelemetryService
 
     saved_runtime = capture_runtime_values_for_tests()
     with tempfile.TemporaryDirectory() as tmp:
@@ -175,13 +175,13 @@ def _telemetry_service():
 def test_ts_16fde17c_contracts_import_without_runtime():
     code = (
         "import sys\n"
-        "import okto_pulse.core.ports as p\n"
-        "from okto_pulse.core.ports import (TelemetryPort, TelemetrySink, "
+        "import core.ports as p\n"
+        "from core.ports import (TelemetryPort, TelemetrySink, "
         "TelemetryStateStore, PublishHealthSource, ProductAggregationPort, "
         "TelemetryResult, TelemetryState, HealthReport, ProductState)\n"
         "heavy = [m for m in ("
-        "'okto_pulse.core.telemetry.service','okto_pulse.core.telemetry.store',"
-        "'okto_pulse.core.telemetry.sender','okto_pulse.core.telemetry.product',"
+        "'core.telemetry.service','core.telemetry.store',"
+        "'core.telemetry.sender','core.telemetry.product',"
         "'requests','sqlite3') if m in sys.modules]\n"
         "assert heavy == [], heavy\n"
         "print('PURE_OK')\n"
@@ -224,7 +224,7 @@ def test_ts_9c9eea2e_protocol_conformance_and_dto_mirror(_telemetry_service):
     assert TelemetryResult.from_dict(real).to_dict() == real
 
     # HealthReport mirrors a REAL PublishHealth.to_dict (the pure resolver).
-    from okto_pulse.core.telemetry import publish_health as ph
+    from core.telemetry import publish_health as ph
 
     dto = ph.resolve_publish_health(
         {"status": "ok", "publish_enabled": True,
@@ -257,7 +257,7 @@ def test_ts_9c9eea2e_provider_protocols_are_runtime_checkable():
 # ts_afca2df9 (TS03, negative) — alias-aware import gate blocks bypass.
 # ===========================================================================
 def test_ts_afca2df9_import_gate_blocks_aliased_bypass(tmp_path):
-    from okto_pulse.core.application.boundary.telemetry_import_gate import (
+    from core.application.boundary.telemetry_import_gate import (
         run_telemetry_import_gate,
     )
 
@@ -269,7 +269,7 @@ def test_ts_afca2df9_import_gate_blocks_aliased_bypass(tmp_path):
     svc_dir = tmp_path / "services"
     svc_dir.mkdir(parents=True)
     (svc_dir / "rogue.py").write_text(
-        "from okto_pulse.core.telemetry.service import TelemetryService as TS\n"
+        "from core.telemetry.service import TelemetryService as TS\n"
         "def f():\n    return TS(None)\n",
         encoding="utf-8",
     )
@@ -278,7 +278,7 @@ def test_ts_afca2df9_import_gate_blocks_aliased_bypass(tmp_path):
     # still tests multi-file detection (rogue.py already covers the alias path;
     # rogue2.py here tests assignment-chain bypass with TelemetryService).
     (svc_dir / "rogue2.py").write_text(
-        "from okto_pulse.core.telemetry.service import TelemetryService\n"
+        "from core.telemetry.service import TelemetryService\n"
         "Svc = TelemetryService\nx = Svc(None)\n",
         encoding="utf-8",
     )
@@ -286,7 +286,7 @@ def test_ts_afca2df9_import_gate_blocks_aliased_bypass(tmp_path):
     tel = tmp_path / "telemetry"
     tel.mkdir(parents=True)
     (tel / "internal.py").write_text(
-        "from okto_pulse.core.telemetry.service import TelemetryService\n"
+        "from core.telemetry.service import TelemetryService\n"
         "y = TelemetryService(None)\n",
         encoding="utf-8",
     )
@@ -302,7 +302,7 @@ def test_ts_afca2df9_import_gate_blocks_aliased_bypass(tmp_path):
 # ts_f93a8b2b (TS04, negative) — event-schema gate detects phantom.
 # ===========================================================================
 def test_ts_f93a8b2b_event_schema_gate_detects_phantom():
-    from okto_pulse.core.telemetry.event_schema_gate import (
+    from core.telemetry.event_schema_gate import (
         run_telemetry_event_schema_gate,
         validate_event_call,
     )
@@ -328,7 +328,7 @@ def test_ts_f93a8b2b_event_schema_gate_detects_phantom():
 def test_ts_f93a8b2b_ast_scanner_blocks_rogue_record_event_call(tmp_path):
     # AC4/TS04: an AST SCANNER (not just the runtime helper) detects rogue
     # record_event(...) calls in a source tree.
-    from okto_pulse.core.telemetry.event_schema_gate import (
+    from core.telemetry.event_schema_gate import (
         OUT_OF_SCHEMA_PAYLOAD_KEY,
         PHANTOM_EVENT_TYPE,
         scan_record_event_calls,
@@ -363,9 +363,9 @@ def test_ts_f93a8b2b_ast_scanner_blocks_rogue_record_event_call(tmp_path):
     assert dyn_report.advisory_count >= 1
 
     # The REAL core scans clean (every real call uses a valid literal or dynamic).
-    import okto_pulse.core
+    import core
 
-    real = scan_record_event_calls(Path(okto_pulse.core.__file__).parent)
+    real = scan_record_event_calls(Path(core.__file__).parent)
     assert real.ok is True, real.violations
 
 
@@ -373,7 +373,7 @@ def test_ts_f93a8b2b_ast_scanner_blocks_rogue_record_event_call(tmp_path):
 # ts_8ea4f7f6 (TS05) — dependency audit: R08 auth has no telemetry import.
 # ===========================================================================
 def test_ts_8ea4f7f6_dependency_audit_axis_independence(tmp_path):
-    from okto_pulse.core.application.boundary.telemetry_dependency_audit import (
+    from core.application.boundary.telemetry_dependency_audit import (
         audit_telemetry_axis_independence,
     )
 
@@ -386,7 +386,7 @@ def test_ts_8ea4f7f6_dependency_audit_axis_independence(tmp_path):
     portsdir = tmp_path / "ports"
     portsdir.mkdir(parents=True)
     (portsdir / "mcp_auth.py").write_text(
-        "from okto_pulse.core.telemetry.service import TelemetryService\n",
+        "from core.telemetry.service import TelemetryService\n",
         encoding="utf-8",
     )
     bad = audit_telemetry_axis_independence(core_root=tmp_path)

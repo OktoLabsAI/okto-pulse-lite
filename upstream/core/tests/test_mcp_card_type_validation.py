@@ -31,7 +31,7 @@ from sqlalchemy import func, select
 from sqlalchemy_test_models import (
     Board, BugSeverity, Card, CardType, DomainEventRow, Spec, SpecStatus,
 )
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 
 
 BOARD_ID = "card-type-val-board-001"
@@ -40,12 +40,12 @@ USER_ID = "card-type-val-agent-001"
 
 @pytest.fixture(autouse=True)
 def native_knowledge_port(_knowledge_propagation_empty_test_port, request):
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import (
+    from core.infra.database import get_session_factory
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
         CommunitySqlAlchemyKnowledgePropagationStore,
     )
-    from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
-    from okto_pulse.core.domain.realm import RealmScope
+    from core.ports.knowledge_propagation import register_knowledge_propagation_port
+    from core.domain.realm import RealmScope
 
     factory = get_session_factory()
     previous_info = dict(factory.kw.get("info", {}))
@@ -110,7 +110,7 @@ def test_update_card_source_validates_severity():
 
 @pytest.fixture
 async def _seed_board_and_spec():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     db_factory = get_session_factory()
     async with db_factory() as db:
@@ -146,7 +146,7 @@ def _stub_ctx():
 
 async def _call_create_card(**kwargs) -> dict:
     """Resolve the registered FastMCP handler and invoke it directly."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     register_mcp_test_runtime(get_session_factory())
     tool = await mcp_server.mcp.get_tool("okto_pulse_create_card")
     fn = tool.fn  # underlying async function (after xml_safety + body)
@@ -177,7 +177,7 @@ async def test_create_card_rejects_invalid_card_type(_seed_board_and_spec):
 async def test_create_card_rejects_non_planning_status_without_writes(
     _seed_board_and_spec, status,
 ):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     db_factory = get_session_factory()
     async with db_factory() as db:
@@ -240,7 +240,7 @@ async def test_create_card_rejects_bug_missing_required_fields(_seed_board_and_s
 
 @pytest.mark.asyncio
 async def test_create_test_card_rejects_over_board_scenario_cap():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     db_factory = get_session_factory()
     board_id = f"card-type-val-cap-{uuid.uuid4().hex[:8]}"
@@ -304,7 +304,7 @@ async def test_create_card_accepts_valid_normal(_seed_board_and_spec):
 @pytest.mark.asyncio
 async def test_create_test_card_links_existing_scenario_on_validated_spec():
     """A test card may link an existing scenario without unlocking the spec."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     db_factory = get_session_factory()
     board_id = f"card-type-val-lock-{uuid.uuid4().hex[:8]}"

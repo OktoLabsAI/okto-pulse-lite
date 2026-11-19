@@ -4,10 +4,10 @@ from sqlalchemy import func, select, update
 
 import test_delivery_evidence_integration as delivery
 from test_native_delivery_authority import wrapped
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec, CardDeliveryEvidenceRecordRow
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec, CardDeliveryEvidenceRecordRow
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 
 ledger = delivery.ledger
 

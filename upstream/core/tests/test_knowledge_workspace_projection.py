@@ -10,16 +10,16 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.knowledge_workspace import (
+from core.application.knowledge_workspace import (
     KnowledgeWorkspaceProjectionError,
     KnowledgeWorkspaceProjector,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.operational_rest import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.operational_rest import (
     GetEffectiveResourcesCommand,
     GetEffectiveResourcesUseCase,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from core.domain.realm import LOCAL_REALM_ID
 
 
 def _attachment(

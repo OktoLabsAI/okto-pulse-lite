@@ -26,14 +26,14 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     ConsolidationDeadLetter,
     ConsolidationQueue,
     GlobalUpdateOutbox,
 )
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.canonical_debt_service import upsert_canonical_debt
 
 USER_ID = "r6-test2-user"
 NOW = datetime.now(timezone.utc)
@@ -51,7 +51,7 @@ class _Ctx:
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -117,7 +117,7 @@ def _dl_issue_count(health: dict) -> int:
 @pytest.mark.asyncio
 async def test_ts_73b89491_queue_drilldown_active_only(db_factory):
     board = await _seed_all(db_factory)
-    from okto_pulse.core.services.queue_health_service import get_active_queue_drilldown
+    from core.services.queue_health_service import get_active_queue_drilldown
     async with db_factory() as db:
         dd = await get_active_queue_drilldown(db, board)
 

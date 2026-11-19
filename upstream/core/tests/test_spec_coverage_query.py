@@ -5,16 +5,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.delivery_evidence import DeliveryBinding, DeliveryObligation, DeliveryPhase, DeliveryScope, DeliveryWaiverFact
-from okto_pulse.core.domain.effective_delivery_coverage import EffectiveDeliveryContext
-from okto_pulse.core.domain.enums import CardStatus, TestScenarioStatus as ScenarioStatus
-from okto_pulse.core.ports.spec_coverage_query import SpecCoverageQuery, SpecCoverageSnapshot
-from okto_pulse.core.services.analytics_service import spec_coverage_summary
-from okto_pulse.core.services.spec_coverage_query import project_spec_coverage
+from core.domain.delivery_evidence import DeliveryBinding, DeliveryObligation, DeliveryPhase, DeliveryScope, DeliveryWaiverFact
+from core.domain.effective_delivery_coverage import EffectiveDeliveryContext
+from core.domain.enums import CardStatus, TestScenarioStatus as ScenarioStatus
+from core.ports.spec_coverage_query import SpecCoverageQuery, SpecCoverageSnapshot
+from core.services.analytics_service import spec_coverage_summary
+from core.services.spec_coverage_query import project_spec_coverage
 from test_delivery_evidence_domain import SNAPSHOT as FACT_SNAPSHOT, SCOPE, BINDING, IMPLEMENTATION, TEST as VERIFIED_TEST
-from okto_pulse.core.domain.effective_delivery_coverage import DeliveryScopeAttestation, ScopedImplementationFact, ScopedTestFact
-from okto_pulse.core.domain.effective_delivery_inventory import EffectiveDeliveryInventory, EffectiveDeliveryObligation
-from okto_pulse.core.domain.implementation_responsibility import ImplementationResponsibilityPlan, RequirementContribution
+from core.domain.effective_delivery_coverage import DeliveryScopeAttestation, ScopedImplementationFact, ScopedTestFact
+from core.domain.effective_delivery_inventory import EffectiveDeliveryInventory, EffectiveDeliveryObligation
+from core.domain.implementation_responsibility import ImplementationResponsibilityPlan, RequirementContribution
 from test_effective_delivery_coverage import case as adopted_case, planned_scenarios
 
 def native_delivery_snapshot(**changes):
@@ -234,7 +234,7 @@ def test_malformed_cursor_is_rejected(cursor):
 
 
 def test_source_count_and_serialized_nested_payload_have_independent_bounds(monkeypatch):
-    import okto_pulse.core.services.spec_coverage_query as module
+    import core.services.spec_coverage_query as module
     facts = source()
     with pytest.raises(ValueError, match='source_bound'):
         project_spec_coverage(QUERY, replace(facts, cards=facts.cards * 1001))

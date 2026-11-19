@@ -6,15 +6,15 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.audit_dtos import (
+from core.kg.interfaces.audit_dtos import (
     ConsolidationAuditData,
     OutboxEventData,
 )
-from okto_pulse.core.kg.primitives import begin_consolidation, compute_content_hash
-from okto_pulse.core.kg.providers.testing.memory_audit_repo import (
+from core.kg.primitives import begin_consolidation, compute_content_hash
+from core.kg.providers.testing.memory_audit_repo import (
     InMemoryAuditRepository,
 )
-from okto_pulse.core.kg.schemas import BeginConsolidationRequest
+from core.kg.schemas import BeginConsolidationRequest
 from kg_registry_testing import configure_test_kg_registry
 
 

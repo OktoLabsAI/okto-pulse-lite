@@ -21,14 +21,14 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import boards as boards_api
-from okto_pulse.community.api.boards import router as boards_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.core.domain.permissions import PERMISSION_REGISTRY
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.ports.authentication import Principal
+from pulse_lite.api import boards as boards_api
+from pulse_lite.api.boards import router as boards_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_principal
+from core.domain.permissions import PERMISSION_REGISTRY
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
+from core.ports.authentication import Principal
 
 USER = "r01a-fu7-s1-user"
 OTHER = "r01a-fu7-s1-other"
@@ -54,19 +54,19 @@ _ENDPOINTS = (
 
 @pytest.fixture(autouse=True)
 def native_application_projection(request):
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+    from pulse_lite.adapters.sqlalchemy_application_persistence import (
         CommunitySqlAlchemyApplicationPersistence,
     )
-    from okto_pulse.core.ports.application_persistence import (
+    from core.ports.application_persistence import (
         register_application_persistence_port,
     )
     register_application_persistence_port(CommunitySqlAlchemyApplicationPersistence())
-    from okto_pulse.core.domain.realm import RealmScope
+    from core.domain.realm import RealmScope
     factory = get_session_factory()
     previous_info = dict(factory.kw.get("info", {}))
     request.addfinalizer(lambda: factory.configure(info=previous_info))
     factory.configure(info={**previous_info, "realm_scope": RealmScope.local()})
-    from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+    from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
     previous_session_class = factory.kw.get("sync_session_class")
     request.addfinalizer(lambda: factory.configure(sync_session_class=previous_session_class))
     factory.configure(sync_session_class=CommunitySemanticSession)
@@ -77,12 +77,12 @@ def native_application_projection(request):
 @pytest.fixture
 def client(tmp_path):
     from kg_registry_testing import configure_test_kg_registry
-    from okto_pulse.community.adapters.storage import CommunityFileSystemStorage
-    from okto_pulse.core.infra.storage import (
+    from pulse_lite.adapters.storage import CommunityFileSystemStorage
+    from core.infra.storage import (
         configure_storage,
         reset_storage_provider_for_tests,
     )
-    from okto_pulse.core.kg.providers.testing.memory_global_discovery_runtime import (
+    from core.kg.providers.testing.memory_global_discovery_runtime import (
         InMemoryGlobalDiscoveryRuntime,
     )
 
@@ -257,7 +257,7 @@ async def test_update_board_404(client) -> None:
 
 @pytest.mark.asyncio
 async def test_delete_board_204_then_404(client) -> None:
-    from okto_pulse.core.kg.interfaces import get_kg_registry
+    from core.kg.interfaces import get_kg_registry
 
     board_id = await _seed_board()
     resp = client.delete(f"{PREFIX}/{board_id}")
@@ -283,9 +283,9 @@ async def test_delete_board_commits_relational_erasure_before_external_stores(
 ) -> None:
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.use_cases import boards_crud
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.boards_crud import (
+    from core.application.use_cases import boards_crud
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.boards_crud import (
         DeleteBoardCommand,
         DeleteBoardUseCase,
     )
@@ -395,9 +395,9 @@ async def test_delete_board_relational_erasure_failure_skips_commit_and_physical
 ) -> None:
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.use_cases import boards_crud
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.boards_crud import (
+    from core.application.use_cases import boards_crud
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.boards_crud import (
         DeleteBoardCommand,
         DeleteBoardUseCase,
     )
@@ -479,9 +479,9 @@ async def test_delete_board_external_failure_occurs_only_after_source_commit(
 ) -> None:
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.use_cases import boards_crud
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.boards_crud import (
+    from core.application.use_cases import boards_crud
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.boards_crud import (
         DeleteBoardCommand,
         DeleteBoardUseCase,
     )
@@ -563,9 +563,9 @@ async def test_delete_board_resumes_durable_erasure_after_source_is_absent(
 ) -> None:
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.use_cases import boards_crud
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.boards_crud import (
+    from core.application.use_cases import boards_crud
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.boards_crud import (
         DeleteBoardCommand,
         DeleteBoardUseCase,
     )
@@ -639,11 +639,11 @@ async def test_delete_board_resumes_durable_erasure_after_source_is_absent(
 async def test_delete_board_does_not_disclose_another_actors_erasure_job() -> None:
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )
-    from okto_pulse.core.application.use_cases.boards_crud import (
+    from core.application.use_cases.boards_crud import (
         DeleteBoardCommand,
         DeleteBoardUseCase,
     )
@@ -670,9 +670,9 @@ async def test_delete_board_cancellation_drains_terminal_erasure(
     import asyncio
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.use_cases import boards_crud
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.boards_crud import (
+    from core.application.use_cases import boards_crud
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.boards_crud import (
         DeleteBoardCommand,
         DeleteBoardUseCase,
     )
@@ -1093,11 +1093,11 @@ async def test_share_id_cannot_cross_the_board_route_parent(client) -> None:
 
 @pytest.mark.asyncio
 async def test_get_board_use_case_raises_for_missing_board() -> None:
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )
-    from okto_pulse.core.application.use_cases.boards_crud import (
+    from core.application.use_cases.boards_crud import (
         GetBoardCommand,
         GetBoardUseCase,
     )

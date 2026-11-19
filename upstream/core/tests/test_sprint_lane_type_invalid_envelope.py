@@ -11,7 +11,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
 
-from okto_pulse.community.app import install_request_validation_handler
+from pulse_lite.app import install_request_validation_handler
 
 class GenericRequest(BaseModel):
     title: str
@@ -35,7 +35,7 @@ def test_rest_unmapped_validation_error_uses_default():
 def test_services_remain_transport_neutral():
     """Domain services do not import inbound exception rendering."""
     service_src = Path(
-        "src/okto_pulse/core/services/main.py"
+        "src/core/services/main.py"
     ).read_text(encoding="utf-8")
     forbidden = (
         "enum_error_envelope",

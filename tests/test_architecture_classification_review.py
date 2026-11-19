@@ -7,30 +7,30 @@ import pytest
 from fastmcp import Client
 from sqlalchemy import event, select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArchitectureDesign,
     ArchitectureCandidateDecisionRow,
     Spec,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.core.application.use_cases.architecture_classification_review import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from core.application.use_cases.architecture_classification_review import (
     GetArchitectureClassificationsCommand,
     GetArchitectureClassificationsUseCase,
 )
-from okto_pulse.core.application.use_cases.base import PermissionDeniedError
-from okto_pulse.core.application.use_cases.base import EntityNotFoundError
-from okto_pulse.core.domain.architecture_classification_review import (
+from core.application.use_cases.base import PermissionDeniedError
+from core.application.use_cases.base import EntityNotFoundError
+from core.domain.architecture_classification_review import (
     ArchitectureClassificationReadError,
 )
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.ports.mcp_resources import (
+from core.mcp import server
+from core.mcp.catalog import CoreMcpCatalog
+from core.ports.mcp_resources import (
     StaticMcpResourceCatalog,
     freeze_mcp_resource_catalog,
 )
@@ -396,8 +396,8 @@ async def test_equivalent_copy_and_layout_keep_persisted_classification_identity
 async def test_restricted_actor_cannot_reuse_read_selectors_or_cached_scope(
     classified_context, monkeypatch, access, selector,
 ):
-    from okto_pulse.core.domain.permissions import ALL_FLAGS
-    from okto_pulse.core.ports.permission_policy import PermissionSet, set_permission_flag
+    from core.domain.permissions import ALL_FLAGS
+    from core.ports.permission_policy import PermissionSet, set_permission_flag
 
     db = classified_context
     await writes.execute(db, await writes.batch_for(db))

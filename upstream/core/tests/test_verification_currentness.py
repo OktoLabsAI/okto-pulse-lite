@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.verification_currentness import (
+from core.domain.verification_currentness import (
     MAX_VERIFICATION_COUNTER,
     AuthenticatedVerificationResult,
     VerificationBasis,
@@ -15,10 +15,10 @@ from okto_pulse.core.domain.verification_currentness import (
     next_verification_counter,
     plan_verification_publication,
 )
-from okto_pulse.core.ports.test_evidence import (
+from core.ports.test_evidence import (
     TestEvidenceExecutionRequest as ExecutionRequest,
 )
-from okto_pulse.core.ports.test_evidence import (
+from core.ports.test_evidence import (
     TestVerificationReportRequest as ReportRequest,
 )
 
@@ -37,7 +37,7 @@ def test_legacy_seed_normalization_preserves_unsigned_payload_and_unknown_actor_
     from copy import deepcopy
     import hashlib
     import json
-    from okto_pulse.core.domain.verification_currentness import (
+    from core.domain.verification_currentness import (
         result_from_authenticated_evidence, result_from_authenticated_legacy_evidence,
     )
     evidence = {"execution_receipt": "original-receipt", "execution_attestation": {
@@ -55,7 +55,7 @@ def test_legacy_seed_normalization_preserves_unsigned_payload_and_unknown_actor_
 
 @pytest.mark.parametrize("change", ["context", "inconclusive", "missing_basis"])
 def test_legacy_seed_normalizer_never_relabels_fresh_or_incomplete_evidence(change):
-    from okto_pulse.core.domain.verification_currentness import result_from_authenticated_legacy_evidence
+    from core.domain.verification_currentness import result_from_authenticated_legacy_evidence
     evidence = {"execution_receipt": "original", "execution_attestation": {
         "outcome": "passed", "execution_basis": {"source_ref": "core", "revision": "rev"}}}
     if change == "context":
@@ -271,7 +271,7 @@ def test_both_evidence_provider_requests_can_carry_the_reserved_context():
 
 
 def test_native_semantic_digest_has_a_lossless_context_representation():
-    from okto_pulse.core.services.test_scenario_lifecycle import (
+    from core.services.test_scenario_lifecycle import (
         compute_test_scenario_semantic_sha256,
     )
 
@@ -299,16 +299,16 @@ def issuance_boundary(monkeypatch):
     """Isolated ports test orchestration, not receipt authentication or persistence."""
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.spec_crud import (
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.spec_crud import (
         AdmitTestVerificationReportCommand,
         AdmitTestVerificationReportUseCase,
         ExecuteTestScenarioEvidenceCommand,
         ExecuteTestScenarioEvidenceUseCase,
     )
-    from okto_pulse.core.domain.permissions import PermissionSet
-    from okto_pulse.core.ports import test_evidence as evidence_ports
-    from okto_pulse.core.ports import verification_currentness as currentness_ports
+    from core.domain.permissions import PermissionSet
+    from core.ports import test_evidence as evidence_ports
+    from core.ports import verification_currentness as currentness_ports
 
     state = SimpleNamespace(events=[], reservation_change={}, issued_change={},
                             fail_issuer=False, verified=True, omit_context=False)
@@ -399,7 +399,7 @@ async def test_native_issuance_reserves_before_execution_and_preserves_identity(
 @pytest.mark.parametrize("method", ["automated_test", "inspection"])
 @pytest.mark.parametrize("failure", ["denied", "foreign", "missing_port", "wrong_actor", "wrong_kind"])
 async def test_scope_authorization_and_reservation_fail_before_any_execution(issuance_boundary, method, failure):
-    from okto_pulse.core.application.use_cases.base import EntityNotFoundError, PermissionDeniedError
+    from core.application.use_cases.base import EntityNotFoundError, PermissionDeniedError
 
     state = issuance_boundary
     args = {}

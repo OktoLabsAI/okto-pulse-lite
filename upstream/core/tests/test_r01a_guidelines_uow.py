@@ -9,17 +9,17 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import guidelines as guidelines_api
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.guidelines import router as guidelines_router
-from okto_pulse.community.api.auth_deps import (
+from pulse_lite.api import guidelines as guidelines_api
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.guidelines import router as guidelines_router
+from pulse_lite.api.auth_deps import (
     get_realm_id,
     require_principal,
     require_user,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.ports.authentication import Principal
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
+from core.ports.authentication import Principal
 
 USER = "r01a-fu7-s3-user"
 OTHER = "r01a-fu7-s3-other"
@@ -92,8 +92,8 @@ async def _seed_board(owner: str = USER, name: str = "fu7s3") -> str:
 
 async def _seed_guideline(owner: str = OTHER, *, scope: str = "global") -> str:
     """Create an authoritative guideline owned by ``owner``."""
-    from okto_pulse.core.models.schemas import GuidelineCreate
-    from okto_pulse.core.services.main import GuidelineService
+    from core.models.schemas import GuidelineCreate
+    from core.services.main import GuidelineService
 
     async with get_session_factory()() as db:
         guideline = await GuidelineService(db).create_guideline(
@@ -134,8 +134,8 @@ async def _link_guideline(
     priority: int = 0,
 ) -> None:
     """Seed a governed binding through its authoritative preview/adopt flow."""
-    from okto_pulse.core.domain.guideline_policy import GuidelineEnforcement
-    from okto_pulse.core.services.main import GuidelineService
+    from core.domain.guideline_policy import GuidelineEnforcement
+    from core.services.main import GuidelineService
 
     nonce = uuid.uuid4().hex
     async with get_session_factory()() as db:
@@ -361,11 +361,11 @@ async def test_unlink_missing_link_404(client) -> None:
 
 @pytest.mark.asyncio
 async def test_get_board_guidelines_use_case_raises_for_missing_board() -> None:
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )
-    from okto_pulse.core.application.use_cases.guidelines_crud import (
+    from core.application.use_cases.guidelines_crud import (
         GetBoardGuidelinesCommand,
         GetBoardGuidelinesUseCase,
     )

@@ -30,7 +30,7 @@ from test_kg_cognitive_canonical_invariant import (
     _seed_spec_root_and_decision,
 )
 
-from okto_pulse.core.application.use_cases import (
+from core.application.use_cases import (
     BeginConsolidationCommand,
     BeginConsolidationUseCase,
     CommitConsolidationCommand,
@@ -38,15 +38,15 @@ from okto_pulse.core.application.use_cases import (
     ProposeReconciliationCommand,
     ProposeReconciliationUseCase,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.kg.primitives import (
+from core.application.use_cases.base import ActorContext
+from core.kg.primitives import (
     KGPrimitiveError,
     add_edge_candidate,
     add_node_candidate,
     finalize_deferred_consolidation,
 )
 from kg_schema_testing import bootstrap_board_graph
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     AddNodeCandidateRequest,
     BeginConsolidationRequest,
@@ -57,7 +57,7 @@ from okto_pulse.core.kg.schemas import (
     NodeCandidate,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.kg.source_maturity import MATURITY_CANONICAL_ELIGIBLE
+from core.kg.source_maturity import MATURITY_CANONICAL_ELIGIBLE
 from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
 def _uowf(db_factory):
     """The MCP UnitOfWorkFactory equivalent over the test session factory — the
@@ -148,7 +148,7 @@ async def test_consolidation_via_use_cases_persists_canonical(
         return "healthy"
 
     monkeypatch.setattr(
-        "okto_pulse.core.kg.primitives._resolve_commit_kg_health_state",
+        "core.kg.primitives._resolve_commit_kg_health_state",
         _healthy,
     )
     spec_id = f"spec-{uuid.uuid4().hex[:8]}"
@@ -252,8 +252,8 @@ class _ToolResponse:
 
 
 async def _registered_commit_tool(monkeypatch, execute):
-    from okto_pulse.core.application import use_cases
-    from okto_pulse.core.mcp import kg_tools
+    from core.application import use_cases
+    from core.mcp import kg_tools
 
     events: list[str] = []
     uow = _RecordingUow(events)
@@ -475,7 +475,7 @@ async def test_consolidation_commit_failure_persists_no_partial_node(
 
     actor = ActorContext(agent_id, "mcp")
     with patch(
-        "okto_pulse.core.kg.primitives._apply_graph_node_create",
+        "core.kg.primitives._apply_graph_node_create",
         side_effect=RuntimeError("mid-commit failure (R01A MCP-FU1)"),
     ):
         try:
@@ -513,7 +513,7 @@ def _ast_fn(module, name):
 def test_migrated_consolidation_tools_have_no_relational_session():
     import ast
 
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
 
     for tool in (
         "okto_pulse_kg_begin_consolidation",
@@ -535,7 +535,7 @@ def test_server_injects_uow_not_get_db_for_mcp_into_kg_tools():
     import ast
     from pathlib import Path
 
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     tree = ast.parse(Path(mcp_server.__file__).read_text(encoding="utf-8"))
     calls = [
@@ -559,7 +559,7 @@ def test_commit_tool_preserves_ownership_precheck_and_r7_hold():
     side effect in the commit adapter (only the session source changed)."""
     import ast
 
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
 
     node, _ = _ast_fn(kg_tools, "okto_pulse_kg_commit_consolidation")
     called = {

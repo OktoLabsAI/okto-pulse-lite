@@ -1,8 +1,8 @@
 """Failure boundaries for the production router, not a Core in-memory fake."""
 
 import pytest
-from okto_pulse.core.kg.global_discovery_writer import GlobalDiscoveryWriterFenceLost
-from okto_pulse.community.adapters.routed_global_graph_composition import (
+from core.kg.global_discovery_writer import GlobalDiscoveryWriterFenceLost
+from pulse_lite.adapters.routed_global_graph_composition import (
     _default_fence_revalidator,
 )
 from test_routed_global_discovery import _Resolver, _RuntimeHarness, _snapshot

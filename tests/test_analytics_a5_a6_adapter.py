@@ -5,27 +5,27 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.api.analytics_transport import (
+from pulse_lite.api.analytics_transport import (
     CanonicalBoardKgAnalyticsResponseDTO,
 )
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.application.use_cases.board_kg_analytics import (
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.application.use_cases.board_kg_analytics import (
     BoardKgAnalyticsCommand,
     BoardKgAnalyticsUseCase,
 )
-from okto_pulse.core.ports.analytics_foundation import AnalyticsUtcWindow
-from okto_pulse.core.ports.relational_application import (
+from core.ports.analytics_foundation import AnalyticsUtcWindow
+from core.ports.relational_application import (
     RelationalApplicationAdapter,
     register_relational_application_adapter,
 )
@@ -38,14 +38,14 @@ SPEC_ID = "22222222-2222-4222-8222-222222222222"
 
 @pytest.mark.asyncio
 async def test_delivery_card_cohort_through_real_uow_without_sprints():
-    from okto_pulse.community.adapters.sqlalchemy_models import Card
-    from okto_pulse.community.adapters.sqlalchemy_analytics_read import CommunitySqlAlchemyAnalyticsReader
-    from okto_pulse.community.api.analytics_transport import DeliveryIntelligenceResponseDTO
-    from okto_pulse.core.application.use_cases.delivery_intelligence import (
+    from pulse_lite.adapters.sqlalchemy_models import Card
+    from pulse_lite.adapters.sqlalchemy_analytics_read import CommunitySqlAlchemyAnalyticsReader
+    from pulse_lite.api.analytics_transport import DeliveryIntelligenceResponseDTO
+    from core.application.use_cases.delivery_intelligence import (
         DeliveryIntelligenceCommand, DeliveryIntelligenceUseCase,
     )
-    from okto_pulse.core.domain.enums import CardStatus
-    from okto_pulse.core.ports.analytics_read import register_analytics_read_port
+    from core.domain.enums import CardStatus
+    from core.ports.analytics_read import register_analytics_read_port
 
     engine = create_async_engine("sqlite+aiosqlite://")
     factory = async_sessionmaker(
@@ -150,10 +150,10 @@ async def test_board_kg_is_reachable_through_real_uow_without_sprint_forecast() 
 async def test_partial_health_flows_through_real_uow_and_response_contract(
     monkeypatch, graph_probe
 ):
-    from okto_pulse.community.adapters.sqlalchemy_analytics_evidence import (
+    from pulse_lite.adapters.sqlalchemy_analytics_evidence import (
         CommunitySqlAlchemyBoardKgAnalyticsEvidence,
     )
-    from okto_pulse.core.services import kg_health_service
+    from core.services import kg_health_service
 
     async def health(board_id, _context):
         assert board_id == BOARD_ID

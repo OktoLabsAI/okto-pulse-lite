@@ -9,18 +9,18 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.guideline_import_export import (
+from core.application.use_cases.guideline_import_export import (
     ExportGuidelinePolicyCommand,
     ExportGuidelinePolicyV3UseCase,
     ImportGuidelinePolicyCommand,
     ImportGuidelinePolicyUseCase,
 )
-from okto_pulse.core.domain.guideline_import_export import (
+from core.domain.guideline_import_export import (
     GuidelineBindingMaterialization,
     GuidelineExportAggregate,
     GuidelineExportBinding,
@@ -32,7 +32,7 @@ from okto_pulse.core.domain.guideline_import_export import (
     canonical_guideline_sha256,
     guideline_export_payload,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     Guideline,
     GuidelineEnforcement,
@@ -720,9 +720,9 @@ def test_application_module_is_transport_and_persistence_implementation_free() -
     forbidden = {
         "fastapi",
         "sqlalchemy",
-        "okto_pulse.community",
-        "okto_pulse.core.api",
-        "okto_pulse.core.mcp",
+        "pulse_lite",
+        "core.api",
+        "core.mcp",
     }
     assert not {
         module

@@ -9,25 +9,25 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.use_cases import (
+from core.application.use_cases import (
     cognitive_readiness,
     kg_health,
     kg_routes_crud,
     operational_rest,
 )
-from okto_pulse.core.application.use_cases.authorization import (
+from core.application.use_cases.authorization import (
     PermissionRequirement,
     decide_authorization,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import (
     KG_OPERATIONS_PERMISSION_INTRODUCTION_V1,
     PermissionSet,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from core.domain.realm import LOCAL_REALM_ID
 
 
 BOARD_ID = "board-kg-operations"

@@ -6,14 +6,14 @@ import json
 
 import pytest
 
-from okto_pulse.core.domain.delivery_assessment import ReadinessPhase as Phase, ReadinessReason as Reason, UnitState
-from okto_pulse.core.domain.delivery_diagnostics import (
+from core.domain.delivery_assessment import ReadinessPhase as Phase, ReadinessReason as Reason, UnitState
+from core.domain.delivery_diagnostics import (
     ACTION_REGISTRY, REASON_REGISTRY, ActionCandidate, ActionKind, ActionState,
     CauseOccurrence, CauseOrigin, DiagnosticIntegrityError, DiagnosticUnit,
     DiagnosticResolution, build_diagnostic_graph, cause_identity, diagnose_delivery_assessment,
     reason_definition, validate_diagnostic_registry,
 )
-from okto_pulse.core.domain.delivery_evidence import DeliveryScope
+from core.domain.delivery_evidence import DeliveryScope
 
 
 SCOPE = DeliveryScope('board', 'spec', 2)
@@ -45,8 +45,8 @@ def test_closed_registry_and_unknown_reason_fail_explicitly():
         reason_definition('unmapped_native_failure')
     with pytest.raises(DiagnosticIntegrityError, match='readiness_tool_unregistered'):
         validate_diagnostic_registry(set())
-    from okto_pulse.core.domain.effective_delivery_coverage import readiness_reason_state
-    from okto_pulse.core.domain.delivery_assessment import ReadinessIntegrityError
+    from core.domain.effective_delivery_coverage import readiness_reason_state
+    from core.domain.delivery_assessment import ReadinessIntegrityError
     for code in Reason:
         assert readiness_reason_state(code) in UnitState
     with pytest.raises(ReadinessIntegrityError, match='readiness_reason_unmapped'):
@@ -54,8 +54,8 @@ def test_closed_registry_and_unknown_reason_fail_explicitly():
 
 
 def test_action_tools_and_argument_names_exist_in_live_registry_and_docs():
-    from okto_pulse.core.mcp import server
-    from okto_pulse.core.mcp.tools_catalog_generator import tool_doc_index
+    from core.mcp import server
+    from core.mcp.tools_catalog_generator import tool_doc_index
     tools = asyncio.run(server.mcp.get_tools())
     validate_diagnostic_registry(set(tools))
     docs = tool_doc_index()
@@ -212,7 +212,7 @@ def test_waiver_exposes_caveat_without_suggesting_another_waiver():
 
 
 def test_actual_shared_assessment_reuses_existing_result_without_changing_scores():
-    from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
+    from core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
     from test_delivery_obligation_assessment import snapshot, with_facts
     value = with_facts(snapshot(), tests=())
     assessment = assess_obligation_delivery(value)
@@ -228,7 +228,7 @@ def test_actual_shared_assessment_reuses_existing_result_without_changing_scores
 
 
 def test_d01_actual_pending_units_have_causes_or_explicit_integrity_failure():
-    from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery
+    from core.domain.delivery_assessment import assess_obligation_delivery
     from test_delivery_obligation_assessment import snapshot, with_facts
     assessment = assess_obligation_delivery(with_facts(snapshot(), implementations=(), tests=()))
     graph = diagnose_delivery_assessment(assessment)
@@ -240,7 +240,7 @@ def test_d01_actual_pending_units_have_causes_or_explicit_integrity_failure():
 
 
 def test_actual_test_scenario_projection_uses_scenario_denominator():
-    from okto_pulse.core.domain.delivery_assessment import assess_test_delivery, aggregate_delivery_metrics
+    from core.domain.delivery_assessment import assess_test_delivery, aggregate_delivery_metrics
     from test_delivery_obligation_assessment import snapshot, with_facts
     assessment = assess_test_delivery(with_facts(snapshot(), tests=()), card_id='test-card-1',
         scenario_ids=('scenario-ui', 'scenario-authorization'))
@@ -252,7 +252,7 @@ def test_actual_test_scenario_projection_uses_scenario_denominator():
 
 
 def test_exact_native_resolution_can_enrich_only_its_assessed_reason():
-    from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery
+    from core.domain.delivery_assessment import assess_obligation_delivery
     from test_delivery_obligation_assessment import snapshot, with_facts
     assessment = assess_obligation_delivery(with_facts(snapshot(), tests=()))
     row = assessment.obligations[0]
@@ -272,14 +272,14 @@ def test_exact_native_resolution_can_enrich_only_its_assessed_reason():
 
 
 def test_unknown_population_is_explained_without_fabricating_units():
-    from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery
+    from core.domain.delivery_assessment import assess_obligation_delivery
     from test_delivery_obligation_assessment import snapshot
     assessment = assess_obligation_delivery(replace(snapshot(), effective_context=None))
     graph = diagnose_delivery_assessment(assessment)
     assert graph.causes and all(c.units == () for c in graph.causes)
     assert graph.next_action_ids
     import json
-    from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery
+    from core.models.delivery_evidence import DeliveryEvidenceReadQuery
     actions = [action for action in graph.actions if action.kind == ActionKind.RESTORE_EVALUATION]
     assert actions
     for action in actions:
@@ -292,7 +292,7 @@ def test_unknown_population_is_explained_without_fabricating_units():
 
 
 def test_unknown_native_rejection_cannot_silently_become_generic_missing_proof():
-    from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, ReadinessIntegrityError
+    from core.domain.delivery_assessment import assess_obligation_delivery, ReadinessIntegrityError
     from test_delivery_obligation_assessment import snapshot, with_facts
     value = snapshot()
     original = value.effective_context.implementations[0]
@@ -303,10 +303,10 @@ def test_unknown_native_rejection_cannot_silently_become_generic_missing_proof()
 
 
 def test_grouping_same_native_fact_is_independent_of_affected_unit():
-    from okto_pulse.core.domain.delivery_assessment import (
+    from core.domain.delivery_assessment import (
         AssessmentCompleteness, DeliveryAssessment, FactualReason, ObligationAssessment, UnitPhaseAssessment,
     )
-    from okto_pulse.core.domain.delivery_evidence import DeliveryBinding
+    from core.domain.delivery_evidence import DeliveryBinding
     stale_phase = UnitPhaseAssessment(UnitState.STALE, UnitState.STALE, False, False,
         (FactualReason(Reason.IMPLEMENTATION_PROOF_REVOKED, source_ids=('one-record',)),))
     verified = UnitPhaseAssessment(UnitState.SATISFIED, UnitState.SATISFIED, True, True)
@@ -319,7 +319,7 @@ def test_grouping_same_native_fact_is_independent_of_affected_unit():
 
 def test_scc_cycle_edges_match_reachability_in_all_three_node_graphs():
     # Includes self loops, diamonds, cross edges and nodes downstream of cycles.
-    from okto_pulse.core.domain.delivery_diagnostics import _topology
+    from core.domain.delivery_diagnostics import _topology
     nodes = {'a', 'b', 'c'}
     possible = tuple((a, b) for a in sorted(nodes) for b in sorted(nodes))
     for bits in range(1 << len(possible)):
@@ -347,7 +347,7 @@ def test_associating_old_base_requires_actual_compatible_result():
 
 
 def test_readiness_dto_uses_the_same_closed_action_enum():
-    from okto_pulse.core.models.delivery_readiness import ReadinessAction, ReadinessIssue
+    from core.models.delivery_readiness import ReadinessAction, ReadinessIssue
     assert ReadinessAction.model_fields['kind'].annotation is ActionKind
     assert None in ReadinessIssue.model_fields['blocks_target_transition'].annotation.__args__ or (
         type(None) in ReadinessIssue.model_fields['blocks_target_transition'].annotation.__args__)

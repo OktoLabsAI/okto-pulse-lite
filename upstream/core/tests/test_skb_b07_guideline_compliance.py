@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.domain.guideline_compliance import PolicyCursorCodec
-from okto_pulse.core.domain.guideline_semantic_projection import (
+from core.domain.guideline_compliance import PolicyCursorCodec
+from core.domain.guideline_semantic_projection import (
     SEMANTIC_FINDING_ORDERING,
     SEMANTIC_GUIDELINE_KEYSET_CONTRACT_VERSION,
     SEMANTIC_ASSESSMENT_ORDERING,
@@ -15,8 +15,8 @@ from okto_pulse.core.domain.guideline_semantic_projection import (
     SemanticGuidelineProjection,
     SemanticAssessmentPageCursor,
 )
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType, GuidelinePolicyContractError
-from okto_pulse.core.ports.guideline_policy import (
+from core.domain.guideline_policy import PolicyEntityType, GuidelinePolicyContractError
+from core.ports.guideline_policy import (
     GuidelinePolicyCursorConflict,
     SemanticFindingListQuery,
     SemanticAssessmentListQuery,

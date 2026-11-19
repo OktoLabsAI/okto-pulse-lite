@@ -16,16 +16,16 @@ from typing import Any
 import okto_grafx
 import pytest
 from okto_grafx import QueryResult, Timestamp, Transaction
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphLockContention,
 )
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     SpecLineageEdgeSnapshot,
     SpecLineageReconciliationError,
 )
 
-from okto_pulse.community.adapters.grafx_graph_transaction import (
+from pulse_lite.adapters.grafx_graph_transaction import (
     CommunityGrafxGraphTransaction,
 )
 

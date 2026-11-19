@@ -14,9 +14,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.kg_operations import CoreKnowledgeGraphOperations
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.ports.takedown_telemetry import (
+from core.application.kg_operations import CoreKnowledgeGraphOperations
+from core.application.processors import consolidation
+from core.ports.takedown_telemetry import (
     TAKEDOWN_NORMAL_SLO_SECONDS,
     TAKEDOWN_P95_WINDOW_SECONDS,
     TAKEDOWN_RECOVERY_SLO_SECONDS,
@@ -34,7 +34,7 @@ from okto_pulse.core.ports.takedown_telemetry import (
     register_takedown_telemetry_read_port,
     reset_takedown_telemetry_read_port_for_tests,
 )
-from okto_pulse.core.runtime_context import (
+from core.runtime_context import (
     RuntimeValueRegistry,
     runtime_value_scope,
 )
@@ -678,7 +678,7 @@ async def test_kg_operations_health_uses_delivered_and_independent_parity_probe(
     expected_matching_count: int,
     expected_reasons: list[str],
 ) -> None:
-    from okto_pulse.core.kg import stale_canonical_parity
+    from core.kg import stale_canonical_parity
 
     async def _probe(context, *, board_id, limit, offset):
         assert context is relational_context
@@ -734,7 +734,7 @@ async def test_kg_operations_health_fails_closed_when_parity_is_not_evaluable(
     monkeypatch: pytest.MonkeyPatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    from okto_pulse.core.kg import stale_canonical_parity
+    from core.kg import stale_canonical_parity
 
     async def _unavailable(*_args, **_kwargs):
         raise RuntimeError("board graph unavailable")
@@ -749,7 +749,7 @@ async def test_kg_operations_health_fails_closed_when_parity_is_not_evaluable(
     )
 
     with caplog.at_level(
-        "WARNING", logger="okto_pulse.core.application.kg_operations"
+        "WARNING", logger="core.application.kg_operations"
     ):
         payload = await CoreKnowledgeGraphOperations(
             object(), clock=lambda: NOW
@@ -787,7 +787,7 @@ async def test_kg_operations_health_fails_closed_when_parity_is_not_evaluable(
 async def test_kg_operations_health_requires_final_highest_attempt_to_be_delivered(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import stale_canonical_parity
+    from core.kg import stale_canonical_parity
 
     async def _clean_probe(_context, *, board_id, limit, offset):
         assert (limit, offset) == (200, 0)
@@ -888,7 +888,7 @@ async def test_kg_operations_health_requires_evaluable_clean_global_discovery(
     expected_clean: bool | None,
     expected_reason: str,
 ) -> None:
-    from okto_pulse.core.kg import stale_canonical_parity
+    from core.kg import stale_canonical_parity
 
     async def _probe(_context, *, board_id, limit, offset):
         assert (limit, offset) == (200, 0)
@@ -930,7 +930,7 @@ async def test_kg_operations_health_requires_evaluable_clean_global_discovery(
 def test_stale_parity_detector_does_not_swallow_per_node_type_read_failure(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import interfaces, stale_canonical_parity
+    from core.kg import interfaces, stale_canonical_parity
 
     class _PartiallyUnreadableCypher:
         def __init__(self) -> None:

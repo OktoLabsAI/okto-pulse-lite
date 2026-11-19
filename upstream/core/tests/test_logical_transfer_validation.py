@@ -19,7 +19,7 @@ from logical_transfer_testing import (
     sample_relations,
     sample_schema,
 )
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LOGICAL_NULL,
     LogicalNode,
     LogicalPropertyDef,
@@ -34,7 +34,7 @@ from okto_pulse.core.kg.logical_transfer import (
     encode_artifact,
     encode_schema,
 )
-from okto_pulse.core.kg.logical_transfer.canonical import encode_node
+from core.kg.logical_transfer.canonical import encode_node
 
 
 def index():

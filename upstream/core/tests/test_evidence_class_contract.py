@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.services.test_scenario_lifecycle import (
+from core.services.test_scenario_lifecycle import (
     EVIDENCE_CLASSES,
     InvalidEvidenceClassError,
     infer_evidence_class,

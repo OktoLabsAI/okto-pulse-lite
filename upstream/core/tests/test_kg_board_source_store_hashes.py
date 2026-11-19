@@ -5,8 +5,8 @@ from __future__ import annotations
 import hashlib
 import json
 
-from okto_pulse.core.kg import board_source_store
-from okto_pulse.core.kg.board_source_store import projected_root_content_hash
+from core.kg import board_source_store
+from core.kg.board_source_store import projected_root_content_hash
 
 
 _BASE_CONTENT_HASH = "a" * 64

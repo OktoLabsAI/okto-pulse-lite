@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from sqlalchemy_test_models import Card, CardStatus, CardType, Spec
-from okto_pulse.core.services.bug_regression_scenarios import (
+from core.services.bug_regression_scenarios import (
     BugRegressionCoverageState,
     BugRegressionEligibilityReason,
     BugRegressionNextAction,
@@ -11,7 +11,7 @@ from okto_pulse.core.services.bug_regression_scenarios import (
     BugRegressionScenarioEligibilityResolver,
     EligibleBugRegressionScenario,
 )
-from okto_pulse.core.services.bug_workflow_remediation import (
+from core.services.bug_workflow_remediation import (
     BugWorkflowNextAction,
     BugWorkflowRemediationMessageBuilder,
     BugWorkflowRemediationPath,

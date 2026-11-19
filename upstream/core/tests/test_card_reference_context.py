@@ -5,12 +5,12 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.card_reference_context import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.card_reference_context import (
     CARD_REFERENCE_CONTEXT_PERMISSIONS, GetCardScenarioReferenceContextUseCase,
 )
-from okto_pulse.core.mcp.context_projection import project_task_context
-from okto_pulse.core.mcp.projection_envelope import _stable_payload_bytes
+from core.mcp.context_projection import project_task_context
+from core.mcp.projection_envelope import _stable_payload_bytes
 
 
 def source():

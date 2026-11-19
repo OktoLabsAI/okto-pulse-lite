@@ -6,15 +6,15 @@ from datetime import datetime, timezone
 
 from sqlalchemy import select, update
 
-from okto_pulse.core.application.domain_event_delivery import (
+from core.application.domain_event_delivery import (
     DomainEventDeliveryProcessor,
 )
-from okto_pulse.core.events.registry import resolve_handler
+from core.events.registry import resolve_handler
 from sqlalchemy_test_models import (
     DomainEventHandlerExecution,
     DomainEventRow,
 )
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.ports.domain_event_delivery import (
     CardBoostFacts,
     CognitiveCardFacts,
     CognitiveSpecFacts,

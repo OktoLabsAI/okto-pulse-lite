@@ -5,8 +5,8 @@ import json
 
 import pytest
 
-from okto_pulse.community.adapters import kg_artifact_recovery as custody
-from okto_pulse.community.adapters.recovery_graph_inventory import (
+from pulse_lite.adapters import kg_artifact_recovery as custody
+from pulse_lite.adapters.recovery_graph_inventory import (
     RecoveryGraphInventory, RecoveryGraphRoute, require_retained_generation_inventory,
 )
 

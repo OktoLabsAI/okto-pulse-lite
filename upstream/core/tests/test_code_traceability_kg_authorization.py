@@ -8,16 +8,16 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.code_traceability_kg_access import (
+from core.application.use_cases.code_traceability_kg_access import (
     EvaluateCodeTraceabilityKGReadAccessUseCase,
     mask_code_traceability_graph_metrics,
     require_code_traceability_safe_arbitrary_query,
 )
-from okto_pulse.core.domain.code_traceability_kg import (
+from core.domain.code_traceability_kg import (
     CODE_TRACEABILITY_DETERMINISTIC_WRITER_PATH,
     CODE_TRACEABILITY_KG_READ_PERMISSIONS,
     CODE_TRACEABILITY_KG_SUBTYPES,
@@ -26,7 +26,7 @@ from okto_pulse.core.domain.code_traceability_kg import (
     code_traceability_kg_read_decision,
     require_code_traceability_candidate_writer,
 )
-from okto_pulse.core.domain.permissions import PermissionSet
+from core.domain.permissions import PermissionSet
 
 
 BOARD_ID = "board-code-traceability-kg"
@@ -174,8 +174,8 @@ def test_ct_subtypes_are_reserved_but_internal_worker_is_admitted(
 
 @pytest.mark.asyncio
 async def test_generic_begin_rejects_ct_candidate_before_session_staging() -> None:
-    from okto_pulse.core.kg.primitives import KGPrimitiveError, begin_consolidation
-    from okto_pulse.core.kg.schemas import BeginConsolidationRequest, NodeCandidate
+    from core.kg.primitives import KGPrimitiveError, begin_consolidation
+    from core.kg.schemas import BeginConsolidationRequest, NodeCandidate
 
     request = BeginConsolidationRequest(
         board_id=BOARD_ID,
@@ -199,9 +199,9 @@ async def test_generic_begin_rejects_ct_candidate_before_session_staging() -> No
 
 
 def test_generic_reconciliation_rejects_existing_ct_target_before_mutation() -> None:
-    from okto_pulse.core.kg import primitives
-    from okto_pulse.core.kg.primitives import KGPrimitiveError
-    from okto_pulse.core.kg.schemas import NodeCandidate, ReconciliationHint
+    from core.kg import primitives
+    from core.kg.primitives import KGPrimitiveError
+    from core.kg.schemas import NodeCandidate, ReconciliationHint
 
     class _Result:
         rows = (("implementation_target",),)
@@ -245,7 +245,7 @@ def test_generic_reconciliation_rejects_existing_ct_target_before_mutation() -> 
 
 
 def test_bounded_query_templates_exclude_ct_before_limit_and_count() -> None:
-    from okto_pulse.core.kg import cypher_templates as tpl
+    from core.kg import cypher_templates as tpl
 
     templates = (
         tpl.GET_ALL_NODES,
@@ -304,7 +304,7 @@ async def test_session_graph_tools_deny_before_provider_without_ct_grants(
     arguments: dict[str, Any],
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
 
     async def _agent():
         return SimpleNamespace(id="agent-ct-kg")
@@ -343,7 +343,7 @@ async def test_session_graph_tools_deny_before_provider_without_ct_grants(
 async def test_session_similarity_runs_with_complete_ct_read_grant(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
 
     async def _agent():
         return SimpleNamespace(id="agent-ct-kg")
@@ -423,7 +423,7 @@ async def test_arbitrary_mcp_queries_stop_before_provider_without_ct_grants(
     arguments: dict[str, Any],
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_power_tools
+    from core.mcp import kg_power_tools
 
     async def _agent():
         return SimpleNamespace(id="agent-ct-kg")
@@ -455,7 +455,7 @@ async def test_arbitrary_mcp_queries_stop_before_provider_without_ct_grants(
 async def test_arbitrary_mcp_query_runs_with_complete_ct_read_grant(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import kg_power_tools
+    from core.mcp import kg_power_tools
 
     async def query_policy(_board_id, _board_agent):
         return SimpleNamespace(effective_timeout=lambda value: value or 15000)
@@ -504,8 +504,8 @@ async def test_arbitrary_mcp_query_runs_with_complete_ct_read_grant(
 async def test_related_context_and_export_filter_ct_for_explicit_deny(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import graph_export
-    from okto_pulse.core.mcp import kg_export_tools, kg_query_tools
+    from core.kg import graph_export
+    from core.mcp import kg_export_tools, kg_query_tools
 
     async def _agent():
         return SimpleNamespace(id="agent-ct-kg")

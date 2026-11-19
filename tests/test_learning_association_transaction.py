@@ -4,10 +4,10 @@ from dataclasses import replace
 import okto_grafx
 import pytest
 
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
-from okto_pulse.core.kg.interfaces.graph_transaction import LearningBugAssociationTransaction
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from core.kg.interfaces.graph_errors import GraphError
+from core.kg.interfaces.graph_transaction import LearningBugAssociationTransaction
+from core.kg.transaction import TransactionOrchestrator
 
 pytestmark = pytest.mark.asyncio
 BOARD = 'learning-association-board'

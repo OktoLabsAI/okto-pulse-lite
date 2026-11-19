@@ -23,7 +23,7 @@ import re
 
 import pytest
 
-import okto_pulse.core.mcp as mcp_pkg
+import core.mcp as mcp_pkg
 
 _MCP_DIR = pathlib.Path(mcp_pkg.__file__).parent
 WORKFLOW_KG = _MCP_DIR / "resources" / "workflows" / "kg.md"

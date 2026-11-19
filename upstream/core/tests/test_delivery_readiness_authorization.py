@@ -5,10 +5,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.spec_crud import _spec_update_permission_requirements
-from okto_pulse.core.models.schemas import SpecUpdate
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.spec_crud import UpdateSpecCommand, UpdateSpecUseCase
+from core.application.use_cases.spec_crud import _spec_update_permission_requirements
+from core.models.schemas import SpecUpdate
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.spec_crud import UpdateSpecCommand, UpdateSpecUseCase
 
 
 @pytest.mark.parametrize("enabled", [False, True])
@@ -37,11 +37,11 @@ async def test_G07_unauthorized_override_never_reaches_writer(enabled):
 @pytest.mark.asyncio
 @pytest.mark.parametrize('enabled', [False, True])
 async def test_G08_authorized_draft_override_reaches_native_writer(monkeypatch, enabled):
-    from okto_pulse.core.ports.permission_policy import PermissionSet
+    from core.ports.permission_policy import PermissionSet
     spec = SimpleNamespace(id='s', board_id='b', status='draft', skip_delivery_evidence=not enabled)
-    monkeypatch.setattr('okto_pulse.core.application.use_cases.spec_crud.project_effective_knowledge',
+    monkeypatch.setattr('core.application.use_cases.spec_crud.project_effective_knowledge',
         AsyncMock(return_value=spec))
-    monkeypatch.setattr('okto_pulse.core.application.use_cases.missing_link_context.attach_missing_link_context',
+    monkeypatch.setattr('core.application.use_cases.missing_link_context.attach_missing_link_context',
         AsyncMock(return_value=spec))
     service = SimpleNamespace(get_spec=AsyncMock(return_value=spec), update_spec=AsyncMock(return_value=spec))
     uow = SimpleNamespace(services=SimpleNamespace(specs=service,
@@ -58,8 +58,8 @@ async def test_G08_authorized_draft_override_reaches_native_writer(monkeypatch, 
 @pytest.mark.parametrize('status', ['review', 'approved', 'validated', 'in_progress', 'done'])
 @pytest.mark.parametrize('enabled', [False, True])
 async def test_G09_native_spec_service_keeps_override_draft_only(monkeypatch, status, enabled):
-    from okto_pulse.core.services.main import SpecService
-    from okto_pulse.core.domain.human_validation_cycle import SubjectEditRequiresDraftError
+    from core.services.main import SpecService
+    from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
     service = SpecService(None)
     monkeypatch.setattr(service, 'get_spec', AsyncMock(return_value=SimpleNamespace(
         id='s', board_id='b', status=status, archived=False, skip_delivery_evidence=not enabled)))

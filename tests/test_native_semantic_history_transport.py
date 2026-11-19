@@ -4,19 +4,19 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Board
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.current_relational_schema import initialize_current_schema, current_schema_contract
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.policy_governance import ASSESSMENTS_READ
-from okto_pulse.core.application.use_cases.semantic_guideline_governance import (
+from pulse_lite.adapters.sqlalchemy_models import Board
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.current_relational_schema import initialize_current_schema, current_schema_contract
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.policy_governance import ASSESSMENTS_READ
+from core.application.use_cases.semantic_guideline_governance import (
     ListSemanticGuidelineAssessmentsUseCase, ListSemanticGuidelineAssessmentsCommand,
     GetSemanticGuidelineAssessmentUseCase, GetSemanticGuidelineAssessmentCommand,
     ListSemanticGuidelineFindingsUseCase, ListSemanticGuidelineFindingsCommand,
 )
-from okto_pulse.core.domain.guideline_semantic_projection import SemanticGuidelineProjection
-from okto_pulse.core.ports.guideline_policy import SemanticAssessmentListQuery, SemanticFindingListQuery, GuidelinePolicyInvalidCursor
+from core.domain.guideline_semantic_projection import SemanticGuidelineProjection
+from core.ports.guideline_policy import SemanticAssessmentListQuery, SemanticFindingListQuery, GuidelinePolicyInvalidCursor
 from test_skb31_semantic_pinpoint_v2_persistence import _engine, _request, _seed_semantic_authority
 
 

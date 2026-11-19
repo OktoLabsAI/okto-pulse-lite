@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.ports.cognitive_projection import qualify_cognitive_replay, cognitive_projection_source_node
+from core.ports.cognitive_projection import qualify_cognitive_replay, cognitive_projection_source_node
 from test_cognitive_restoration import SCHEMA, source
 
 

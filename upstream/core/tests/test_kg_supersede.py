@@ -13,10 +13,10 @@ Uses an injected fake Kùzu connection (store) — hermetic, no real graph.
 
 from __future__ import annotations
 
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     GraphNodePropertyBeforeImage,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from core.kg.transaction import TransactionOrchestrator
 
 
 class _FakeResult:

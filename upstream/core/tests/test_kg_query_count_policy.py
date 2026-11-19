@@ -5,10 +5,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-from okto_pulse.core.mcp import kg_power_tools as api
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.ports.kg_query_policy import KGQueryPolicy
+from core.kg.interfaces.registry import get_kg_registry
+from core.mcp import kg_power_tools as api
+from core.mcp.catalog import CoreMcpCatalog
+from core.ports.kg_query_policy import KGQueryPolicy
 
 
 @pytest.mark.asyncio
@@ -32,7 +32,7 @@ async def test_more_than_old_quota_reaches_query_without_counting(monkeypatch, k
 
     monkeypatch.setattr(api, 'execute_cypher_read_only', query)
     monkeypatch.setattr(api, 'execute_natural_query', query)
-    from okto_pulse.core.kg import retrieve_critic
+    from core.kg import retrieve_critic
     monkeypatch.setattr(retrieve_critic, 'run_reflective_query', query)
     monkeypatch.setattr(registry, 'auth_context_factory', lambda: SimpleNamespace(
         get_agent_id=AsyncMock(return_value='a'), get_accessible_boards=AsyncMock(return_value=['b'])))

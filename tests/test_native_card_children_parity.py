@@ -5,10 +5,10 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy import select, update
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.ports.card_projection import CARD_CHILD_FAMILIES, CARD_SCENARIO_RULES
-from okto_pulse.community.adapters.board_source_reader import CommunityBoardSourceReader
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Spec, ConsolidationQueue
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.ports.card_projection import CARD_CHILD_FAMILIES, CARD_SCENARIO_RULES
+from pulse_lite.adapters.board_source_reader import CommunityBoardSourceReader
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec, ConsolidationQueue
 from test_projection_materialized_parity import materialize, relationship_set, source
 
 

@@ -4,9 +4,9 @@ from dataclasses import replace
 import okto_grafx
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_transaction import ProjectionActiveSetIntent, ProjectionEdgeRef
-from okto_pulse.core.ports.card_projection import CARD_PARENT_RULE
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from core.kg.interfaces.graph_transaction import ProjectionActiveSetIntent, ProjectionEdgeRef
+from core.ports.card_projection import CARD_PARENT_RULE
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
 
 
 @pytest.fixture(params=['Entity', 'Bug'])

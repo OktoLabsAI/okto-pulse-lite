@@ -7,10 +7,10 @@ import sqlite3
 import pytest
 from sqlalchemy import insert
 
-from okto_pulse.community.adapters.recovery_storage_references import reconcile_recovery_storage_references as reconcile
-from okto_pulse.community.adapters.storage_recovery_snapshot import create_storage_recovery_snapshot
-from okto_pulse.community.adapters.storage import CommunityFileSystemStorage
-from okto_pulse.community.adapters.sqlalchemy_models import Attachment
+from pulse_lite.adapters.recovery_storage_references import reconcile_recovery_storage_references as reconcile
+from pulse_lite.adapters.storage_recovery_snapshot import create_storage_recovery_snapshot
+from pulse_lite.adapters.storage import CommunityFileSystemStorage
+from pulse_lite.adapters.sqlalchemy_models import Attachment
 import current_storage_test_support as relational
 
 

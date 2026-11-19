@@ -11,16 +11,16 @@ import pytest
 from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract,
     initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     configure_community_database,
     get_engine,
     get_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import (
+from pulse_lite.adapters.sqlalchemy_guideline_policy import (
     CommunitySqlAlchemyGuidelinePolicy,
     _binding_row,
     _guideline_adoption_digest,
@@ -29,13 +29,13 @@ from okto_pulse.community.adapters.sqlalchemy_guideline_policy import (
     _retirement_row,
     _semantic_binding_row,
 )
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import (
+from pulse_lite.adapters.sqlalchemy_kg_governance import (
     CommunitySqlAlchemyKGGovernanceStore,
 )
-from okto_pulse.community.adapters.semantic_guideline_kg_events import (
+from pulse_lite.adapters.semantic_guideline_kg_events import (
     SEMANTIC_GUIDELINE_PROJECTION_HANDLER,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog,
     Board,
     DomainEventHandlerExecution,
@@ -47,7 +47,7 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     GuidelineImpactUnlinkRow,
     GuidelineRetirementImpactRow,
 )
-from okto_pulse.core.domain.guideline_impact import (
+from core.domain.guideline_impact import (
     GuidelineAdoptionMutation,
     GuidelineImpactPreviewCommand,
     GuidelineRetirementImpactMutation,
@@ -58,10 +58,10 @@ from okto_pulse.core.domain.guideline_impact import (
     plan_guideline_retirement_impact,
     plan_guideline_unlink,
 )
-from okto_pulse.core.domain.guideline_lifecycle import (
+from core.domain.guideline_lifecycle import (
     guideline_request_digest_v1,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     GUIDELINE_IMPACT_CONTRACT_VERSION,
     BoardGuidelineBinding,
     Guideline,
@@ -73,11 +73,11 @@ from okto_pulse.core.domain.guideline_policy import (
     GuidelineScope,
     guideline_binding_snapshot_digest,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.events.types import (
+from core.domain.quality_canonicalization import canonical_sha256
+from core.events.types import (
     SEMANTIC_GUIDELINE_PROJECTION_EVENT_TYPE,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelineImpactPreviewReplay,
     GuidelinePolicyIdempotencyConflict,
 )

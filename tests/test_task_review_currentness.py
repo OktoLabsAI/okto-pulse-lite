@@ -4,11 +4,11 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 import test_adopted_delivery_report as adopted
-from okto_pulse.community.adapters.sqlalchemy_models import ActivityLog, Card, DomainEventRow, Spec
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.models.schemas import CardMove, CardUpdate
-from okto_pulse.core.services.main import CardOperationError, CardService
+from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Card, DomainEventRow, Spec
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from core.domain.realm import RealmScope
+from core.models.schemas import CardMove, CardUpdate
+from core.services.main import CardOperationError, CardService
 
 ledger = adopted.ledger
 
@@ -17,9 +17,9 @@ ledger = adopted.ledger
 async def test_review_rechecks_human_policy_changed_after_board_read(ledger, tmp_path, monkeypatch):
     """ADV-17: a completed human policy update cannot leave an in-flight grant alive."""
     from copy import deepcopy
-    from okto_pulse.community.adapters.sqlalchemy_models import Board
-    from okto_pulse.core.models.schemas import BoardUpdate
-    from okto_pulse.core.services import main
+    from pulse_lite.adapters.sqlalchemy_models import Board
+    from core.models.schemas import BoardUpdate
+    from core.services import main
 
     seed, _, _ = await adopted.setup(ledger, tmp_path, monkeypatch)
     factory = async_sessionmaker(seed.bind, sync_session_class=CommunitySemanticSession,

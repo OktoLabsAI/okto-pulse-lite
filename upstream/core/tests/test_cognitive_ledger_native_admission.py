@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
+from core.kg.rebuild_audit import CognitiveConsolidationItemStore
+from core.kg.rebuild_generation import generate_kg_generation_id
 
 
 @pytest.mark.parametrize("raw", ["[]", "null", "{broken", '{"pending_refs": []}'])

@@ -5,17 +5,17 @@ import textwrap
 
 import pytest
 
-from okto_pulse.core.application.boundary.storage_bypass_gate import (
+from core.application.boundary.storage_bypass_gate import (
     KIND_MCP_CONCRETE_SOURCE_PARAM,
     KIND_MCP_CONTENT_FETCH,
     run_storage_bypass_gate,
 )
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.ports.content_ingestion import (
+from core.mcp import server as mcp_server
+from core.ports.content_ingestion import (
     IngestedBinaryContent,
     IngestedTextContent,
 )
-from okto_pulse.core.runtime_registry import (
+from core.runtime_registry import (
     register_content_ingestion_resolver,
     reset_content_ingestion_resolver,
 )

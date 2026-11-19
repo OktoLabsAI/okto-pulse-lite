@@ -2,10 +2,10 @@
 from pathlib import Path
 import pytest
 
-from okto_pulse.core.application.boundary.conformance_suite import settings_split_conformance
-from okto_pulse.core.ports.relational_services import register_runtime_settings_adapter
-from okto_pulse.core.services import settings_service
-from okto_pulse.core.runtime_context import RuntimeValueRegistry, runtime_value_scope
+from core.application.boundary.conformance_suite import settings_split_conformance
+from core.ports.relational_services import register_runtime_settings_adapter
+from core.services import settings_service
+from core.runtime_context import RuntimeValueRegistry, runtime_value_scope
 
 
 @pytest.mark.asyncio
@@ -38,7 +38,7 @@ def test_startup_boundary_gate_passes_real_facade():
     "async def renamed_writer(values): return values",
     "put_runtime_settings = lambda values: values",
     "put_runtime_settings = apply_persisted_settings_to_core_settings",
-    "from okto_pulse.core.kg.scheduler_singleton import get_scheduler",
+    "from core.kg.scheduler_singleton import get_scheduler",
     "configure_settings({})",
 ])
 def test_startup_boundary_rejects_hidden_writers_aliases_and_effects(tmp_path, extra):
@@ -52,8 +52,8 @@ def test_startup_boundary_rejects_hidden_writers_aliases_and_effects(tmp_path, e
 @pytest.mark.parametrize("drift", ["writer", "missing_startup", "not_runtime_checkable"])
 def test_startup_protocol_gate_rejects_contract_drift(monkeypatch, drift):
     from typing import Protocol, runtime_checkable
-    from okto_pulse.core.application.boundary.port_conformance import PortConformanceGate
-    from okto_pulse.core.ports import relational_services
+    from core.application.boundary.port_conformance import PortConformanceGate
+    from core.ports import relational_services
 
     @runtime_checkable
     class Writer(Protocol):
@@ -78,8 +78,8 @@ def test_startup_protocol_gate_rejects_contract_drift(monkeypatch, drift):
 
 def test_coordination_has_no_retired_tuning_registration_or_exports():
     import inspect
-    from okto_pulse.core import ports
-    from okto_pulse.core.ports import coordination
+    from core import ports
+    from core.ports import coordination
 
     assert set(inspect.signature(coordination.register_coordination_providers).parameters) == {
         "lease_provider", "write_lock_port", "claim_repository",

@@ -6,11 +6,11 @@ from test_delivery_inline_execution import (
     command,
     counts,
 )
-from okto_pulse.core.models.delivery_evidence import (
+from core.models.delivery_evidence import (
     CardDeliveryEvidenceBatchCommand,
     DeliveryBatchEntryError,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     CardDeliveryEvidenceRecordRow as Record,
 )
 
@@ -127,7 +127,7 @@ async def test_persisted_progress_reference_and_wrong_kind(composed):
     session, uow, use_case, actor = composed
     context = progress_command().model_dump()
     context["progress"].update(contract_version="delivery-progress/v2", material_change="none")
-    from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand
+    from core.models.delivery_evidence import CardDeliveryEvidenceCommand
     checkpoint = await use_case.execute(CardDeliveryEvidenceCommand.model_validate(context), actor=actor, uow=uow)
     payload = command().model_dump()
     payload["expected_delivery_revision"] = 1
@@ -152,7 +152,7 @@ async def test_persisted_progress_reference_and_wrong_kind(composed):
 async def test_alias_chain_resolves_one_execution_and_requires_execution_permission(
     composed,
 ):
-    from okto_pulse.core.application.use_cases.base import PermissionDeniedError
+    from core.application.use_cases.base import PermissionDeniedError
 
     session, uow, use_case, actor = composed
     payload = batch().model_dump()

@@ -3,8 +3,8 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.application.learning_supersedence import LearningScopeHistoryPageReader
-from okto_pulse.core.ports.kg_cognitive_source import CognitiveSourceUnavailable
+from core.application.learning_supersedence import LearningScopeHistoryPageReader
+from core.ports.kg_cognitive_source import CognitiveSourceUnavailable
 from test_learning_scope_history import records
 
 

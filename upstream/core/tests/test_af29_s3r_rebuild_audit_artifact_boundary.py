@@ -2,12 +2,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.rebuild_audit_storage_gate import (
+from core.application.boundary.rebuild_audit_storage_gate import (
     run_rebuild_audit_storage_gate,
 )
 
 
-CORE_ROOT = Path("src/okto_pulse/core")
+CORE_ROOT = Path("src/core")
 
 INVENTORY_FILES = (
     "mcp/server.py",

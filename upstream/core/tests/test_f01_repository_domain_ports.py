@@ -6,9 +6,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from okto_pulse.core.domain.entities import Board, Ideation, Spec
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.repositories.interfaces.repositories import (
+from core.domain.entities import Board, Ideation, Spec
+from core.domain.realm import RealmScope
+from core.repositories.interfaces.repositories import (
     BoardRepository,
     IdeationRepository,
     SpecRepository,
@@ -47,7 +47,7 @@ def test_f01_repository_ports_use_pure_domain_entities() -> None:
             if isinstance(node, ast.ImportFrom)
         )
         assert "sqlalchemy" not in imports
-        assert "okto_pulse.core.models.db" not in (root / relative).read_text(
+        assert "core.models.db" not in (root / relative).read_text(
             encoding="utf-8"
         )
 
@@ -56,8 +56,8 @@ def test_f01_core_production_tree_has_zero_orm_ownership() -> None:
     root = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
     violations: list[str] = []
     retired_modules = (
-        "okto_pulse.core.models.db",
-        "okto_pulse.core.repositories.sqlalchemy",
+        "core.models.db",
+        "core.repositories.sqlalchemy",
     )
     mapped_primitives = {
         "DeclarativeBase",
@@ -118,8 +118,8 @@ def test_f01_repository_contracts_import_without_sqlalchemy_runtime() -> None:
     source_root = Path(__file__).resolve().parents[1] / "src"
     code = (
         "import sys\n"
-        "from okto_pulse.core.domain.entities import Board, Ideation, Spec\n"
-        "from okto_pulse.core.repositories.interfaces import PulseUnitOfWork\n"
+        "from core.domain.entities import Board, Ideation, Spec\n"
+        "from core.repositories.interfaces import PulseUnitOfWork\n"
         "assert not any(name == 'sqlalchemy' or name.startswith('sqlalchemy.') "
         "for name in sys.modules), sorted(sys.modules)\n"
     )

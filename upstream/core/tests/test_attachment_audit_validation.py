@@ -7,8 +7,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.card_collaboration import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.card_collaboration import (
     AttachmentStorageError,
     DeleteCardAttachmentCommand,
     DeleteCardAttachmentUseCase,
@@ -18,13 +18,13 @@ from okto_pulse.core.application.use_cases.card_collaboration import (
     UploadCardAttachmentUseCase,
     validate_attachment_filename,
 )
-from okto_pulse.core.application.use_cases.mcp_collaboration import (
+from core.application.use_cases.mcp_collaboration import (
     McpDeleteAttachmentCommand,
     McpDeleteAttachmentUseCase,
     McpUploadAttachmentCommand,
     McpUploadAttachmentUseCase,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from core.domain.realm import LOCAL_REALM_ID
 
 
 BOARD_ID = "attachment-audit-board"

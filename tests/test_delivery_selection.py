@@ -6,10 +6,10 @@ from sqlalchemy import update
 from test_delivery_inline_execution import composed as _composed, db as _db, counts
 from test_delivery_execution_sets import native_verifier as _native_verifier, composite_batch, seed_scope
 from test_delivery_progress_currentness import checkpoint
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec
-from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope, implementation_binding_ready
-from okto_pulse.core.domain.delivery_selection import superseded_delivery_selection, seal_delivery_selection
-from okto_pulse.core.models.delivery_selection import DeliverySelectionInput
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec
+from core.domain.delivery_evidence import CardDeliveryScope, implementation_binding_ready
+from core.domain.delivery_selection import superseded_delivery_selection, seal_delivery_selection
+from core.models.delivery_selection import DeliverySelectionInput
 
 db = _db
 composed = _composed
@@ -92,7 +92,7 @@ async def test_reopened_spec_projects_old_done_card_as_zero_current_proof(compos
     store = uow.services.delivery_evidence
     # This metadata-only fixture needs the native edition/scenario triggers:
     # reopening must initialize an unverified generation for the new edition.
-    from okto_pulse.community.adapters.sqlite_verification_currentness import (
+    from pulse_lite.adapters.sqlite_verification_currentness import (
         install_verification_currentness_functions,
         install_verification_currentness_triggers,
     )
@@ -136,8 +136,8 @@ async def test_reopened_spec_projects_old_done_card_as_zero_current_proof(compos
 
 @pytest.fixture
 def native_reopen_verification():
-    from okto_pulse.community.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
-    from okto_pulse.core.ports.verification_currentness import (
+    from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
+    from core.ports.verification_currentness import (
         register_verification_currentness_store_factory,
         reset_verification_currentness_store_factory_for_tests,
     )
@@ -215,25 +215,25 @@ async def test_seal_rejects_stale_or_foreign_selection_without_writes(composed, 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("composed", [("target", "target-two")], indirect=True)
 async def test_real_card_report_and_delivery_store_share_manifest_and_gate(composed, monkeypatch):
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-    from okto_pulse.core.ports.application_persistence import register_application_persistence_port
-    from okto_pulse.core.domain.realm import RealmScope
-    from okto_pulse.community.adapters.sqlalchemy_critical_context import CommunitySqlAlchemyCriticalContextReader
-    from okto_pulse.core.ports.critical_context import register_critical_context_read_port
-    from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventFactReader, CommunitySqlAlchemyDomainEventPublisher
-    from okto_pulse.core.ports.domain_event_delivery import register_domain_event_fact_reader, register_domain_event_publisher
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-    from okto_pulse.core.ports.relational_application import register_relational_application_adapter
-    from okto_pulse.core.models.schemas import CardMove
-    from okto_pulse.core.services.main import CardService
-    from okto_pulse.core.services.delivery_evidence import require_card_delivery
-    from okto_pulse.core.application.delivery_errors import DeliveryGateBlocked
+    from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+    from core.ports.application_persistence import register_application_persistence_port
+    from core.domain.realm import RealmScope
+    from pulse_lite.adapters.sqlalchemy_critical_context import CommunitySqlAlchemyCriticalContextReader
+    from core.ports.critical_context import register_critical_context_read_port
+    from pulse_lite.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventFactReader, CommunitySqlAlchemyDomainEventPublisher
+    from core.ports.domain_event_delivery import register_domain_event_fact_reader, register_domain_event_publisher
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from core.ports.relational_application import register_relational_application_adapter
+    from core.models.schemas import CardMove
+    from core.services.main import CardService
+    from core.services.delivery_evidence import require_card_delivery
+    from core.application.delivery_errors import DeliveryGateBlocked
     from sqlalchemy.ext.asyncio import async_sessionmaker
-    from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-    from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+    from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+    from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
     session, uow, use_case, actor = composed
     session.info["realm_scope"] = RealmScope.local()
-    from okto_pulse.community.adapters.sqlalchemy_models import Board
+    from pulse_lite.adapters.sqlalchemy_models import Board
     await session.execute(update(Board).where(Board.id == "b").values(realm_id="local"))
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     register_application_persistence_port(CommunitySqlAlchemyApplicationPersistence())

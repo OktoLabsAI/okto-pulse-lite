@@ -3,7 +3,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.service_ownership import (
+from core.application.boundary.service_ownership import (
     F05_FILE_TO_SLICE,
     F05_SERVICE_SLICES,
     ServiceFacet,
@@ -59,7 +59,7 @@ def test_f05_zero_gate_detects_a_new_unassigned_sqlalchemy_import(tmp_path: Path
 def test_f05_ownership_gate_uses_ast_not_text_matching() -> None:
     source = Path(
         __import__(
-            "okto_pulse.core.application.boundary.service_ownership",
+            "core.application.boundary.service_ownership",
             fromlist=["__file__"],
         ).__file__
     ).read_text(encoding="utf-8")

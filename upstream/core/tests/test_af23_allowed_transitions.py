@@ -13,10 +13,10 @@ from native_subject_testing import record_native_subject_authority
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.allowed_transitions import (
+from pulse_lite.api.allowed_transitions import (
     router as allowed_transitions_router,
 )
-from okto_pulse.core.application.use_cases.allowed_transitions import (
+from core.application.use_cases.allowed_transitions import (
     ALLOWED_TRANSITIONS_DRIFT_METRIC,
     ALLOWED_TRANSITIONS_SOURCE,
     ListAllowedTransitionsCommand,
@@ -24,22 +24,22 @@ from okto_pulse.core.application.use_cases.allowed_transitions import (
     allowed_transitions_for_status,
     calculate_allowed_transition_drift,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext, CommandValidationError
-from okto_pulse.core.domain.enums import (
+from core.application.use_cases.base import ActorContext, CommandValidationError
+from core.domain.enums import (
     CardStatus,
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.domain.sdlc_registry import is_transition_allowed
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.community.api.auth_deps import get_realm_id, require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.mcp import server as mcp_server
+from core.domain.sdlc_registry import is_transition_allowed
+from core.domain.realm import LOCAL_REALM_ID
+from pulse_lite.api.auth_deps import get_realm_id, require_user
+from core.infra.database import get_db, get_session_factory
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, BoardShare, Ideation, Refinement, Spec
-from okto_pulse.core.models.schemas import SpecMove
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
-from okto_pulse.core.services import IdeationService, RefinementService, SpecService
+from core.models.schemas import SpecMove
+from core.runtime_registry import resolve_unit_of_work_factory
+from core.services import IdeationService, RefinementService, SpecService
 
 USER = "af23-allowed-transitions"
 PREFIX = "/api/v1"

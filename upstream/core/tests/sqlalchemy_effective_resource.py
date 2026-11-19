@@ -12,7 +12,7 @@ from sqlalchemy_test_models import (
     Spec,
     SpecKnowledgeBase,
 )
-from okto_pulse.core.domain.knowledge_fingerprint import (
+from core.domain.knowledge_fingerprint import (
     resolve_knowledge_content_sha256,
 )
 

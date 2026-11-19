@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.cognitive_policy import (
+from core.kg.cognitive_policy import (
     COGNITIVE_EDGE_TYPES,
     DETERMINISTIC_EDGE_TYPES,
     FALLBACK_CONFIDENCE_CAP,

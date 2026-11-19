@@ -10,28 +10,28 @@ import pytest
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 
-import okto_pulse.community.app as _community_app  # noqa: F401
+import pulse_lite.app as _community_app  # noqa: F401
 from test_skb_b03_guideline_policy_persistence import _fresh_database
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     get_engine,
     get_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_default_board_configuration import (
+from pulse_lite.adapters.sqlalchemy_default_board_configuration import (
     CommunitySqlAlchemyDefaultBoardConfigurationStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import (
+from pulse_lite.adapters.sqlalchemy_guideline_policy import (
     CommunitySqlAlchemyGuidelinePolicy,
 )
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import (
+from pulse_lite.adapters.sqlalchemy_kg_governance import (
     CommunitySqlAlchemyKGGovernanceStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     BoardGuideline,
     DefaultBoardConfiguration,
@@ -41,7 +41,7 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     GuidelineRevisionNoopReplayRow,
     GuidelineRevisionRow,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     Guideline,
     GuidelineBindingState,
@@ -55,7 +55,7 @@ from okto_pulse.core.domain.guideline_policy import (
     GuidelineScope,
     PolicyEntityType,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelinePolicyBindingConflict,
     GuidelinePolicyCasConflict,
     GuidelinePolicyHeadConflict,
@@ -65,28 +65,28 @@ from okto_pulse.core.ports.guideline_policy import (
     GuidelineRevisionNoopReplay,
     GuidelineRevisionReplay,
 )
-from okto_pulse.core.ports.default_board_configuration import (
+from core.ports.default_board_configuration import (
     register_default_board_configuration_store,
     reset_default_board_configuration_store_for_tests,
 )
-from okto_pulse.core.ports.application_persistence import (
+from core.ports.application_persistence import (
     register_application_persistence_port,
     reset_application_persistence_port_for_tests,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     register_relational_application_adapter,
     reset_relational_application_adapter_for_tests,
 )
-from okto_pulse.core.models.schemas import GuidelineCreate
-from okto_pulse.core.domain.guideline_lifecycle import (
+from core.models.schemas import GuidelineCreate
+from core.domain.guideline_lifecycle import (
     GuidelineRevisionPatch, GuidelinePatchCommand, GuidelinePatchNoop,
     GuidelineLifecycleError, execute_guideline_patch,
 )
-from okto_pulse.core.services.default_board_configuration import (
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationError,
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.main import GuidelineService
+from core.services.main import GuidelineService
 
 
 def _revision(

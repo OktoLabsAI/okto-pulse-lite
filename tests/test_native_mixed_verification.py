@@ -5,11 +5,11 @@ import pytest
 from sqlalchemy import update
 import test_delivery_evidence_integration as delivery
 from verification_report_fixtures import report, bind_report_sources
-from okto_pulse.community.adapters.sqlalchemy_models import Spec, Card
-from okto_pulse.community.adapters.test_evidence import CommunityEvidenceLedger, CommunityTestVerificationReportIssuer, CommunityTestEvidenceWriteVerifier
-from okto_pulse.core.ports.test_evidence import TestVerificationReportRequest as Request, register_test_evidence_write_verifier
-from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
-from okto_pulse.core.domain.verification_report import parse_verification_report, verification_report_passing_criteria
+from pulse_lite.adapters.sqlalchemy_models import Spec, Card
+from pulse_lite.adapters.test_evidence import CommunityEvidenceLedger, CommunityTestVerificationReportIssuer, CommunityTestEvidenceWriteVerifier
+from core.ports.test_evidence import TestVerificationReportRequest as Request, register_test_evidence_write_verifier
+from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+from core.domain.verification_report import parse_verification_report, verification_report_passing_criteria
 
 ledger = delivery.ledger
 

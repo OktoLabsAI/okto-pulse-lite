@@ -16,12 +16,12 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import analytics as analytics_api
-from okto_pulse.community.api.analytics import router as analytics_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api import analytics as analytics_api
+from pulse_lite.api.analytics import router as analytics_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
 
 USER = "r01a-fu2a-user"
 OTHER = "r01a-fu2a-other"
@@ -152,13 +152,13 @@ async def test_helpers_404_for_missing_board() -> None:
 
 @pytest.mark.asyncio
 async def test_blockers_use_case_matches_compute_helper() -> None:
-    from okto_pulse.core.application.use_cases import (
+    from core.application.use_cases import (
         BoardBlockersCommand,
         BoardBlockersUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import ActorContext
+    from core.application.use_cases.base import ActorContext
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
-    from okto_pulse.core.services.analytics_service import compute_blockers
+    from core.services.analytics_service import compute_blockers
 
     board_id = await _seed_board()
     async with get_session_factory()() as db:

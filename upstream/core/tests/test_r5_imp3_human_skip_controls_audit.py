@@ -35,23 +35,23 @@ from sqlalchemy import select
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_r5i3_"))
 
-import okto_pulse.community.api.cognitive_action_center as ac_api
-from okto_pulse.community.api.cognitive_action_center import (
+import pulse_lite.api.cognitive_action_center as ac_api
+from pulse_lite.api.cognitive_action_center import (
     CognitiveClearRequest,
     CognitiveSkipRequest,
     clear_cognitive_skip_endpoint,
     record_cognitive_skip_endpoint,
 )
-from okto_pulse.core.kg.cognitive_readiness import CognitiveReadinessService
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.cognitive_readiness import CognitiveReadinessService
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-from okto_pulse.core.mcp import server as mcp_server
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import ActivityLog, Board, Ideation, IdeationStatus
-from okto_pulse.core.services.main import IdeationService
+from core.services.main import IdeationService
 
 USER_ID = "r5-imp3-human"
 UUID_A = "aaaaaaaa-3333-4333-8333-aaaaaaaaaaaa"
@@ -136,9 +136,9 @@ async def test_ambiguity_rest_endpoint_is_human_authorized(db_factory):
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
 
-    from okto_pulse.community.api.ideations import router as ideations_router
-    from okto_pulse.community.api import auth_deps as _auth_mod
-    from okto_pulse.core.infra.database import get_db, get_session_factory
+    from pulse_lite.api.ideations import router as ideations_router
+    from pulse_lite.api import auth_deps as _auth_mod
+    from core.infra.database import get_db, get_session_factory
 
     board_id = _id("board")
     ideation_id = _id("idea")
@@ -267,7 +267,7 @@ class _Ctx:
 
 
 async def _mcp_call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \

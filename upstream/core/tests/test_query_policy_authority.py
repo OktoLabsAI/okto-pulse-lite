@@ -4,7 +4,7 @@ import pytest
 from test_r01a_boards_uow import client  # noqa: F401
 from test_default_board_config_api import _isolate_committed_global_templates  # noqa: F401
 from test_default_cognitive_policy_authority import BASE, _agent
-from okto_pulse.community.api.default_board_config import router
+from pulse_lite.api.default_board_config import router
 
 
 @pytest.mark.parametrize('operation', ['create', 'activate', 'deactivate', 'import'])

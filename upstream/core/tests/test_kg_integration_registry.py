@@ -11,7 +11,7 @@ from __future__ import annotations
 import time
 import pytest
 
-from okto_pulse.core.kg.interfaces.registry import (
+from core.kg.interfaces.registry import (
     get_kg_registry,
     reset_registry_for_tests,
 )
@@ -80,7 +80,7 @@ class TestCacheBackendIntegration:
         assert "ttl_seconds" in s
 
     def test_ttl_expiry(self):
-        from okto_pulse.core.kg.providers.testing.memory import InMemoryCacheBackend
+        from core.kg.providers.testing.memory import InMemoryCacheBackend
 
         cache = InMemoryCacheBackend(ttl_seconds=0.05)
         cache.put("tool", "b1", {"k": 1}, "val")
@@ -92,7 +92,7 @@ class TestCacheBackendIntegration:
         assert hit is False
 
     def test_lru_eviction_at_max_size(self):
-        from okto_pulse.core.kg.providers.testing.memory import InMemoryCacheBackend
+        from core.kg.providers.testing.memory import InMemoryCacheBackend
 
         cache = InMemoryCacheBackend(max_size=3)
         for i in range(4):
@@ -157,13 +157,13 @@ class TestBackwardCompat:
     """ts_7f474a39 — AC-9, AC-10, AC-11."""
 
     def test_cache_get_import_works(self):
-        from okto_pulse.core.kg.cache import cache_get
+        from core.kg.cache import cache_get
 
         hit, val = cache_get("tool", "board", {})
         assert hit is False
 
     def test_cache_put_import_works(self):
-        from okto_pulse.core.kg.cache import cache_put
+        from core.kg.cache import cache_put
 
         cache_put("tool", "board", {"k": 1}, "value")
         cache = get_kg_registry().cache_backend
@@ -172,7 +172,7 @@ class TestBackwardCompat:
         assert val == "value"
 
     def test_invalidate_board_import_works(self):
-        from okto_pulse.core.kg.cache import invalidate_board
+        from core.kg.cache import invalidate_board
 
         cache = get_kg_registry().cache_backend
         cache.put("tool", "b1", {}, "v")
@@ -180,13 +180,13 @@ class TestBackwardCompat:
         assert count == 1
 
     def test_cache_stats_import_works(self):
-        from okto_pulse.core.kg.cache import cache_stats
+        from core.kg.cache import cache_stats
 
         s = cache_stats()
         assert "size" in s
 
     def test_clear_cache_import_works(self):
-        from okto_pulse.core.kg.cache import clear_cache
+        from core.kg.cache import clear_cache
 
         cache = get_kg_registry().cache_backend
         cache.put("tool", "b1", {}, "v")
@@ -195,7 +195,7 @@ class TestBackwardCompat:
         assert hit is False
 
     def test_emit_tool_metrics_import_works(self):
-        from okto_pulse.core.kg.cache import emit_tool_metrics
+        from core.kg.cache import emit_tool_metrics
 
         emit_tool_metrics(
             tool_name="test",
@@ -206,21 +206,21 @@ class TestBackwardCompat:
         )
 
     def test_get_embedding_provider_import_works(self):
-        from okto_pulse.core.kg.embedding import get_embedding_provider
+        from core.kg.embedding import get_embedding_provider
 
         provider = get_embedding_provider()
         assert provider is not None
         assert provider.dim > 0
 
     def test_embedding_provider_identity(self):
-        from okto_pulse.core.kg.embedding import get_embedding_provider
+        from core.kg.embedding import get_embedding_provider
 
         provider = get_embedding_provider()
         registry_provider = get_kg_registry().embedding_provider
         assert provider is registry_provider
 
     def test_cache_functions_use_same_backend(self):
-        from okto_pulse.core.kg.cache import cache_put, cache_get
+        from core.kg.cache import cache_put, cache_get
 
         cache_put("tool", "board-z", {"x": 1}, "from_compat")
         hit, val = get_kg_registry().cache_backend.get("tool", "board-z", {"x": 1})
@@ -235,7 +235,7 @@ class TestBackwardCompat:
         assert val == "from_registry"
 
     def test_reset_embedding_provider_cache_works(self):
-        from okto_pulse.core.kg.embedding import reset_embedding_provider_cache
+        from core.kg.embedding import reset_embedding_provider_cache
 
         p1 = get_kg_registry().embedding_provider
         reset_embedding_provider_cache()
@@ -247,7 +247,7 @@ class TestBackwardCompat:
         assert p1 is not p2
 
     def test_kg_init_re_exports(self):
-        from okto_pulse.core.kg import (
+        from core.kg import (
             get_embedding_provider,
             NODE_TYPES,
             REL_TYPES,

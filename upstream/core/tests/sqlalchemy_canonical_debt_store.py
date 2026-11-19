@@ -5,8 +5,8 @@ from collections.abc import Sequence
 from sqlalchemy import and_, func, select, update
 
 from sqlalchemy_test_models import CanonicalDebt
-from okto_pulse.core.ports.canonical_debt import CanonicalDebtRecord
-from okto_pulse.core.domain.code_traceability_kg import (
+from core.ports.canonical_debt import CanonicalDebtRecord
+from core.domain.code_traceability_kg import (
     CODE_TRACEABILITY_KG_SUBTYPES,
 )
 

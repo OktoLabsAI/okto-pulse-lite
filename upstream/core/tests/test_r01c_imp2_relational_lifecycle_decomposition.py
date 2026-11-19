@@ -17,7 +17,7 @@ import pathlib
 
 import pytest
 
-from okto_pulse.core.infra.relational_lifecycle_decomposition import (
+from core.infra.relational_lifecycle_decomposition import (
     R01B_PROVIDER_FUNCTIONS,
     R01C_LIFECYCLE_FUNCTIONS,
     R01C_MIGRATION_PREFIX,
@@ -33,7 +33,7 @@ _RR = pathlib.Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core
 
 @pytest.fixture(autouse=True)
 def _reset_relational_seams():
-    from okto_pulse.core import runtime_registry as rr
+    from core import runtime_registry as rr
 
     rr.reset_unit_of_work_factory()
     rr.reset_relational_runtime_factory()
@@ -105,7 +105,7 @@ def test_removal_blocked_without_registered_provider():
 
 
 def test_removal_blocked_with_only_partial_registration():
-    from okto_pulse.core import runtime_registry as rr
+    from core import runtime_registry as rr
 
     rr.register_unit_of_work_factory(object())  # uow only, no runtime factory
     r = r01c_lifecycle_removal_readiness()
@@ -116,7 +116,7 @@ def test_removal_blocked_with_only_partial_registration():
 
 
 def test_removal_allowed_only_when_both_seams_registered():
-    from okto_pulse.core import runtime_registry as rr
+    from core import runtime_registry as rr
 
     rr.register_unit_of_work_factory(object())
     rr.register_relational_runtime_factory(lambda url, echo=False: object())

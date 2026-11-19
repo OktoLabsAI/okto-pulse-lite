@@ -8,29 +8,29 @@ import json
 from pathlib import Path
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from fastapi import FastAPI, Header
 from fastapi.testclient import TestClient
 from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.api.auth_deps import (
+from pulse_lite.adapters.sqlalchemy_models import Base
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.api.auth_deps import (
     get_realm_id,
     require_principal,
     require_user,
 )
-from okto_pulse.community.api.boards import router as boards_router
-from okto_pulse.community.api.columns_pagination import KANBAN_STATUSES
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.domain.permissions import PERMISSION_REGISTRY
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.application_persistence import (
+from pulse_lite.api.boards import router as boards_router
+from pulse_lite.api.columns_pagination import KANBAN_STATUSES
+from pulse_lite.api.deps import get_unit_of_work
+from core.domain.permissions import PERMISSION_REGISTRY
+from core.domain.realm import RealmScope
+from core.ports.authentication import Principal
+from core.ports.application_persistence import (
     get_application_persistence_port,
     register_application_persistence_port,
     reset_application_persistence_port_for_tests,

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from sqlalchemy import select
 
-from okto_pulse.core.ports.coordination import LeaseHandle, WriteLockHandle
+from core.ports.coordination import LeaseHandle, WriteLockHandle
 from sqlalchemy_test_models import (
     ConsolidationQueue,
     DomainEventHandlerExecution,
@@ -339,7 +339,7 @@ class FakeRebuildAuditArtifactStore(InMemoryRebuildAuditArtifactStore):
         scope_storage_refs,
         base_storage_ref_hint=None,
     ) -> dict:
-        from okto_pulse.community.adapters.local_storage_ref import (
+        from pulse_lite.adapters.local_storage_ref import (
             resolve_local_storage_ref,
         )
 
@@ -347,7 +347,7 @@ class FakeRebuildAuditArtifactStore(InMemoryRebuildAuditArtifactStore):
         resolved = [resolve_local_storage_ref(ref) for ref in affected_storage_refs]
         for path in resolved:
             if not any(_is_relative_to(path, root) for root in roots):
-                from okto_pulse.core.kg.quarantine import (
+                from core.kg.quarantine import (
                     QuarantineError,
                     QuarantineErrorCode,
                 )
@@ -429,7 +429,7 @@ class FakeRebuildAuditArtifactStore(InMemoryRebuildAuditArtifactStore):
     def _quarantine_base(self, base_storage_ref_hint=None) -> Path:
         if base_storage_ref_hint is None:
             return self._base_dir
-        from okto_pulse.community.adapters.local_storage_ref import (
+        from pulse_lite.adapters.local_storage_ref import (
             resolve_local_storage_ref,
         )
 

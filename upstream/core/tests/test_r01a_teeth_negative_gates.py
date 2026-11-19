@@ -24,7 +24,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-from okto_pulse.core.repositories.relational_boundary_gate import (
+from core.repositories.relational_boundary_gate import (
     default_use_cases_path,
     run_relational_boundary_gate,
 )
@@ -37,7 +37,7 @@ _CACHE_REQUIRED = ("update_agent", "update_board_overrides")
 
 
 def _agents_source() -> str:
-    from okto_pulse.community.api import agents
+    from pulse_lite.api import agents
 
     return Path(agents.__file__).read_text(encoding="utf-8")
 
@@ -151,8 +151,8 @@ def test_grant_revoke_delete_are_not_invalidation_points() -> None:
 _ROGUE = (
     "from fastapi import Depends\n"
     "from sqlalchemy.ext.asyncio import AsyncSession\n"
-    "from okto_pulse.core.infra.database import get_db\n"
-    "from okto_pulse.core.mcp.server import get_db_for_mcp\n"
+    "from core.infra.database import get_db\n"
+    "from core.mcp.server import get_db_for_mcp\n"
     "\n\n"
     "async def rogue_relational_read(db: AsyncSession = Depends(get_db)) -> object:\n"
     "    async with get_db_for_mcp() as other:\n"

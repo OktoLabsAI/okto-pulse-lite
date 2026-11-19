@@ -8,25 +8,25 @@ from sqlalchemy import delete, func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory, install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import CommunitySqlAlchemyKGGovernanceStore
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_kg_governance import CommunitySqlAlchemyKGGovernanceStore
+from pulse_lite.adapters.sqlalchemy_models import (
     Board, BoardErasurePermit, Card, CodeEvidenceRow, CodeInvestigationReceiptRow,
     SemanticSubjectVersionEventRow, Spec,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
     CommunitySqlAlchemySemanticGuidelineAssessment,
 )
-from okto_pulse.core.domain import code_traceability as domain
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType
+from core.domain import code_traceability as domain
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
+from core.domain.guideline_policy import PolicyEntityType
 from test_code_traceability_persistence import _attestation_bundle
 
 

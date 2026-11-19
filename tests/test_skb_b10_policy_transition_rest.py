@@ -7,23 +7,23 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.domain.guideline_policy import (
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.domain.guideline_policy import (
     GuidelineEnforcement,
     PolicyCurrentness,
     PolicyEntityType,
 )
-from okto_pulse.core.domain.guideline_semantic_transition import (
+from core.domain.guideline_semantic_transition import (
     PolicyTransitionDecision,
     PolicyTransitionDiagnosticCode,
     PolicyTransitionReasonCode,
     PolicyTransitionRejected,
     SemanticBindingComplianceDecision,
 )
-from okto_pulse.core.domain.guideline_semantic_currentness import (
+from core.domain.guideline_semantic_currentness import (
     SemanticAssessmentCurrentnessReason,
 )
-from okto_pulse.core.inbound.policy_transition_error import (
+from core.inbound.policy_transition_error import (
     project_policy_transition_rejection,
 )
 

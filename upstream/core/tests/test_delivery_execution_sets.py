@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.delivery_evidence import (
+from core.domain.delivery_evidence import (
     DeliveryBinding,
     DeliveryContribution,
     DeliveryObligation,
@@ -13,7 +13,7 @@ from okto_pulse.core.domain.delivery_evidence import (
     implementation_binding_ready,
     read_delivery_contributions,
 )
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceInput
+from core.models.delivery_evidence import CardDeliveryEvidenceInput
 from test_delivery_batch import batch
 from test_delivery_local_references import implementation
 from test_delivery_evidence_domain import BINDING, IMPLEMENTATION, SNAPSHOT

@@ -4,12 +4,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.events.handlers.discovery_selector_cache import (
+from core.events.handlers.discovery_selector_cache import (
     DiscoverySelectorCacheInvalidationHandler,
 )
-from okto_pulse.core.events.types import SpecVersionBumped
+from core.events.types import SpecVersionBumped
 from sqlalchemy_test_models import Card, CardPriority, CardStatus, Spec, SpecStatus
-from okto_pulse.core.services.discovery_selector_catalog import (
+from core.services.discovery_selector_catalog import (
     SELECTOR_CACHE_MAX_TTL_SECONDS,
     SELECTOR_EVENT_KG_REBUILT,
     SELECTOR_EVENT_SPEC_UPDATED,

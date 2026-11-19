@@ -8,7 +8,7 @@ conditions (TR5): unknown adapter_key (AC4), declared-removal-without-evidence
 (AC5), duplicate binding, and evidence-without-removal, and (e) determinism.
 
 Every FCC-07C value enters as a synthetic ``{adapter_key: AdapterEvidence}``
-mapping (the core never imports ``okto_pulse.community``); one test additionally
+mapping (the core never imports ``pulse_lite``); one test additionally
 drives the REAL FCC-07C projection through the binder for genuine interop teeth.
 """
 
@@ -20,15 +20,15 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     REQUIRED_EVIDENCE,
     AdapterEvidence,
     build_adapter_inventory,
 )
-from okto_pulse.core.application.boundary.readiness_aggregator import (
+from core.application.boundary.readiness_aggregator import (
     aggregate_adapter_readiness,
 )
-from okto_pulse.core.application.boundary.removal_evidence_binding import (
+from core.application.boundary.removal_evidence_binding import (
     DIAG_DUPLICATE_BINDING,
     DIAG_EVIDENCE_WITHOUT_REMOVAL,
     DIAG_REMOVAL_WITHOUT_EVIDENCE,
@@ -347,7 +347,7 @@ def test_c_value_overrides_binding_declared_dependency_audit():
 
 # ===========================================================================
 # Real FCC-07C interop — drive the ACTUAL community-audit projection (its
-# as_adapter_evidence) through the binder (no okto_pulse.community import).
+# as_adapter_evidence) through the binder (no pulse_lite import).
 # ===========================================================================
 def _synthetic_community_pyproject(base: Path, dependencies):
     path = base / "community_pyproject.toml"
@@ -362,7 +362,7 @@ def _synthetic_community_pyproject(base: Path, dependencies):
 
 
 def _clean_core_ownership_report(base: Path):
-    from okto_pulse.core.application.boundary.packaging_ownership_gate import (
+    from core.application.boundary.packaging_ownership_gate import (
         PackagingOwnershipGate,
         PackagingOwnershipGateInput,
     )
@@ -389,7 +389,7 @@ def _clean_core_ownership_report(base: Path):
 
 
 def test_real_fcc07c_projection_feeds_the_binder(tmp_path):
-    from okto_pulse.core.application.boundary.community_packaging_audit import (
+    from core.application.boundary.community_packaging_audit import (
         run_community_packaging_audit,
     )
 
@@ -525,15 +525,15 @@ def test_binder_handle_delegates_to_function():
 
 
 # ===========================================================================
-# The core module must NEVER import okto_pulse.community.
+# The core module must NEVER import pulse_lite.
 # ===========================================================================
 def test_core_module_does_not_import_community():
     module = Path(
-        "src/okto_pulse/core/application/boundary/removal_evidence_binding.py"
+        "src/core/application/boundary/removal_evidence_binding.py"
     )
     source = module.read_text(encoding="utf-8")
-    assert "import okto_pulse.community" not in source
-    assert "from okto_pulse.community" not in source
+    assert "import pulse_lite" not in source
+    assert "from pulse_lite" not in source
 
 
 def test_diagnostic_is_frozen_and_serialisable():

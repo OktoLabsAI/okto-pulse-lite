@@ -7,9 +7,9 @@ import test_delivery_evidence_integration as delivery
 from test_delivery_progress import command
 from test_native_delivery_authority import call
 from test_native_delivery_board_isolation import prepare, read
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.core.kg.interfaces.registry import KGProviderRegistry
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from core.kg.interfaces.registry import KGProviderRegistry
 
 ledger = delivery.ledger
 

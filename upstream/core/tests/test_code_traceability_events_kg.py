@@ -5,10 +5,10 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     DeterministicWorker,
 )
-from okto_pulse.core.events.types import (
+from core.events.types import (
     EVENT_TYPES,
     CodeEvidenceCreated,
     CodeEvidenceDispositionChanged,
@@ -29,10 +29,10 @@ from okto_pulse.core.events.types import (
     ImplementationTargetUpdated,
     resolve_event_class,
 )
-from okto_pulse.core.kg.rebuild_deterministic import (
+from core.kg.rebuild_deterministic import (
     default_source_materialiser,
 )
-from okto_pulse.core.kg.schema_contract import (
+from core.kg.schema_contract import (
     CODE_TRACEABILITY_COLUMNS,
     CODE_TRACEABILITY_ENTITY_SUBTYPES,
     NODE_TYPES,

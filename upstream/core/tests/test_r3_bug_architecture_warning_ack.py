@@ -27,12 +27,12 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     ArchitectureDesignCreate,
     ArchitectureDesignUpdate,
     ArchitectureWarningAcknowledgementRequest,
 )
-from okto_pulse.core.services.architecture import (
+from core.services.architecture import (
     ArchitectureDesignRepository,
     ArchitecturePropagationBlocked,
     ArchitecturePropagationService,
@@ -159,7 +159,7 @@ async def test_internal_snapshot_propagation_blocks_warning_bearing_source(db_fa
     internal-snapshot path (propagate_architecture_designs) supplies a SYSTEM
     acknowledgement, but that ack is audit-only and no longer authorizes copying a
     warning-bearing source. The propagation fails closed and NO design is copied."""
-    from okto_pulse.core.services.main import propagate_architecture_designs
+    from core.services.main import propagate_architecture_designs
 
     _board_id, spec_id, card_id = await _seed(db_factory)
     async with db_factory() as db:

@@ -10,12 +10,12 @@ from fastmcp import Client
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.models.knowledge_propagation import (
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from core.mcp.catalog import CoreMcpCatalog
+from core.models.knowledge_propagation import (
     KnowledgePropagationEnvelopeV2,
 )
-from okto_pulse.core.ports.mcp_resources import (
+from core.ports.mcp_resources import (
     StaticMcpResourceCatalog,
     freeze_mcp_resource_catalog,
 )

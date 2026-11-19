@@ -4,12 +4,12 @@ from contextlib import contextmanager
 from types import SimpleNamespace
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
-from okto_pulse.core.kg.interfaces.graph_store import QueryFilters
-from okto_pulse.community.adapters.grafx_relationship_layout import (
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from core.kg.interfaces.graph_store import QueryFilters
+from pulse_lite.adapters.grafx_relationship_layout import (
     resolve_relationship_table,
 )
-from okto_pulse.community.adapters.routed_board_graph_facades import (
+from pulse_lite.adapters.routed_board_graph_facades import (
     CommunityRoutedSemanticGraphStore,
 )
 from test_grafx_graph_store import BOARD_ID, _attrs, real_store  # noqa: F401
@@ -211,7 +211,7 @@ def test_code_traceability_is_filtered_at_center_and_neighbour(graph, source):
 def test_core_service_uses_filtered_capability_through_routed_facade(
     graph, monkeypatch
 ):
-    from okto_pulse.core.kg import kg_service, equivalence_fold
+    from core.kg import kg_service, equivalence_fold
 
     @contextmanager
     def window(_board):

@@ -14,7 +14,7 @@ from typing import Any
 import okto_grafx
 import pytest
 from okto_grafx import Transaction
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
+from core.kg.interfaces.graph_errors import GraphError
 
 BOARD_ID = "grafx-replace-payload-atomic-failure"
 
@@ -55,7 +55,7 @@ def grafx_database(tmp_path: Path) -> Any:
 
 
 def _provider(database: Any) -> Any:
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
 

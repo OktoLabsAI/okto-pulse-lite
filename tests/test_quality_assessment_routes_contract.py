@@ -8,17 +8,17 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from okto_pulse.community.api import quality_assessments
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.application.use_cases.quality_assessment import (
+from pulse_lite.api import quality_assessments
+from pulse_lite.api.auth_deps import require_user
+from core.application.use_cases.quality_assessment import (
     QualityAssessmentReadUseCases,
     RecordAmbiguityAssessmentUseCase,
     RecordRequirementLintUseCase,
 )
-from okto_pulse.core.services.quality_assessment import (
+from core.services.quality_assessment import (
     QualityAssessmentNotFoundError,
 )
-from okto_pulse.core.ports.quality_assessment import (
+from core.ports.quality_assessment import (
     AssessmentHeadRevisionConflict,
     AssessmentSubjectEditionConflict,
     AssessmentSubjectStatusConflict,

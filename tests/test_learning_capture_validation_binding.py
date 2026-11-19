@@ -12,17 +12,17 @@ from unittest.mock import AsyncMock
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, DomainEventRow, Spec
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.card_crud import SubmitTaskValidationCommand, SubmitTaskValidationUseCase
-from okto_pulse.core.application.use_cases.learning_capture import (
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, DomainEventRow, Spec
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.card_crud import SubmitTaskValidationCommand, SubmitTaskValidationUseCase
+from core.application.use_cases.learning_capture import (
     LEARNING_CAPTURE_HISTORY_PERMISSIONS, StageLearningCaptureUseCase,
 )
-from okto_pulse.core.domain.card_completion import CompletionGateFailure
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.learning_closeout import closeout_binding_is_current
-from okto_pulse.core.ports.permission_policy import set_permission_flag
-from okto_pulse.core.services.main import CardService
+from core.domain.card_completion import CompletionGateFailure
+from core.domain.realm import RealmScope
+from core.domain.learning_closeout import closeout_binding_is_current
+from core.ports.permission_policy import set_permission_flag
+from core.services.main import CardService
 from test_delivery_reused_impact import register_report_adapters
 from test_learning_capture_writer import BOARD, actor as capture_actor, runtime as _runtime_fixture, uow as capture_uow
 
@@ -150,7 +150,7 @@ async def test_stale_capture_or_missing_report_refusal_leaves_no_partial_review_
 
 
 async def test_late_binding_failure_rolls_back_status_review_and_outbox(runtime, monkeypatch):
-    import okto_pulse.core.domain.learning_closeout as domain
+    import core.domain.learning_closeout as domain
     factory, _, _, _ = runtime
     request, data = await prepare(runtime)
     def fail(**kwargs):
@@ -201,10 +201,10 @@ async def test_transports_preserve_capture_selection_and_authority(runtime, monk
     if transport == 'rest':
         import httpx
         from fastapi import FastAPI
-        from okto_pulse.community.api.cards import router
-        from okto_pulse.community.api.auth_deps import require_user
-        from okto_pulse.community.api.deps import get_unit_of_work
-        from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
+        from pulse_lite.api.cards import router
+        from pulse_lite.api.auth_deps import require_user
+        from pulse_lite.api.deps import get_unit_of_work
+        from pulse_lite.inbound.rest_adapter import RESTAdapterContract
         monkeypatch.setattr(RESTAdapterContract, 'actor', staticmethod(lambda *args, **kwargs: principal))
         app = FastAPI()
         app.include_router(router, prefix='/api/v1/cards')
@@ -219,8 +219,8 @@ async def test_transports_preserve_capture_selection_and_authority(runtime, monk
         if not denied:
             assert result.json()['completion_outcome'] == 'completed'
     else:
-        from okto_pulse.core.mcp import server
-        from okto_pulse.core.domain.learning_closeout import LearningCaptureSelection
+        from core.mcp import server
+        from core.domain.learning_closeout import LearningCaptureSelection
         context = SimpleNamespace(agent_id='owner', agent_name='Reviewer', permissions=principal.permissions)
         monkeypatch.setattr(server, '_get_agent_ctx', AsyncMock(return_value=context))
         monkeypatch.setattr(server, 'get_unit_of_work_factory_for_mcp', lambda: units)

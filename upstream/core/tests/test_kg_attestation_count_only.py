@@ -54,7 +54,7 @@ def countonly_tempdir(monkeypatch):
             "total_nodes": 1,
         }
 
-    import okto_pulse.core.services.kg_health_service as health_service
+    import core.services.kg_health_service as health_service
 
     monkeypatch.setattr(health_service, "get_kg_health", _healthy)
 
@@ -73,8 +73,8 @@ def countonly_tempdir(monkeypatch):
 async def _begin_identical(board_id: str, artifact_ref: str, title: str, content: str):
     """Re-run ONLY begin_consolidation with the exact same raw_content —
     the production short-circuit path for an unchanged artifact."""
-    from okto_pulse.core.kg.primitives import begin_consolidation
-    from okto_pulse.core.kg.schemas import BeginConsolidationRequest
+    from core.kg.primitives import begin_consolidation
+    from core.kg.schemas import BeginConsolidationRequest
 
     artifact_id = artifact_ref.split(":", 1)[1]
     raw_content = f"MKG-B provenance fill — {title} :: {content}"

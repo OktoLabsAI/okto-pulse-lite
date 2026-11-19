@@ -7,8 +7,8 @@ ideation, refinement, spec, card.
 
 from fastapi.routing import APIRoute
 
-from okto_pulse.community.api.analytics import _hours_between, router
-from okto_pulse.core.services.analytics_service import _hours_between as service_hours_between
+from pulse_lite.api.analytics import _hours_between, router
+from core.services.analytics_service import _hours_between as service_hours_between
 
 
 EXPECTED_PHASES = {"ideation", "refinement", "spec", "card"}

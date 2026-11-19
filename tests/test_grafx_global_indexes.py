@@ -6,18 +6,18 @@ from types import SimpleNamespace
 
 import pytest
 from okto_grafx import connect
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphIndexUnavailable,
 )
 
-from okto_pulse.community.adapters.grafx_global_discovery import (
+from pulse_lite.adapters.grafx_global_discovery import (
     PULSE_GRAFX_GLOBAL_SCHEMA,
     certify_grafx_global_vector_indexes,
     ensure_current_grafx_global_schema,
     upsert_grafx_decision_digest_vector,
 )
-from okto_pulse.community.adapters.grafx_global_indexes import (
+from pulse_lite.adapters.grafx_global_indexes import (
     DIGEST_SOURCE_INDEX,
     ensure_grafx_global_digest_source_index,
     validate_grafx_global_digest_source_index,

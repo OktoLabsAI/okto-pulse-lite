@@ -6,15 +6,15 @@ from test_delivery_evidence_integration import (
     issue_runner_verification,
 )
 from test_evidence_v2_adapter import SCENARIO, SCENARIO_SHA256, ACTOR_ID
-from okto_pulse.community.adapters.sqlalchemy_models import CodeInvestigationReceiptRow, Spec
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.sqlalchemy_models import CodeInvestigationReceiptRow, Spec
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, _persist_inline_manifest, _execute_validated_manifest_and_build_evidence_v2,
     ProductExecutionObservation,
 )
-from okto_pulse.community.adapters.external_test_runner import SCHEMA
-from okto_pulse.community.adapters.delivery_verification import native_verification_population
-from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope
-from okto_pulse.community.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow
+from pulse_lite.adapters.external_test_runner import SCHEMA
+from pulse_lite.adapters.delivery_verification import native_verification_population
+from core.domain.delivery_evidence import CardDeliveryScope
+from pulse_lite.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow
 
 ledger = delivery_ledger
 
@@ -117,7 +117,7 @@ async def test_missing_accepted_identity_does_not_fall_back_to_any_passing_head(
 @pytest.mark.parametrize('field', ['accepted_result_id', 'verification_basis_sha256', 'test_receipt'])
 async def test_changed_association_identity_cannot_borrow_authenticated_result(ledger, field):
     from copy import deepcopy
-    from okto_pulse.core.domain.delivery_evidence import DeliveryBinding, DeliveryScope
+    from core.domain.delivery_evidence import DeliveryBinding, DeliveryScope
     session, store, _ = ledger
     implementation = await record(store, command())
     associated = await record(store, command('test', implementation_ids=[implementation['id']]))

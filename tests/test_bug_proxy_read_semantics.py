@@ -1,5 +1,5 @@
 """Origin proxy provenance must survive the public graph read surface."""
-from okto_pulse.community.api import kg_routes
+from pulse_lite.api import kg_routes
 from test_kg_routes_grafx_relationship_layout import _RelationshipAwareExecutor
 import test_grafx_graph_store as native_store
 from test_grafx_graph_store import BOARD_ID, _attrs
@@ -27,7 +27,7 @@ def test_graph_read_distinguishes_inferred_proxy_from_parallel_unclassified_edge
 
 
 def test_native_constraint_read_preserves_proxy_provenance(real_store, monkeypatch):
-    from okto_pulse.core.kg import kg_service
+    from core.kg import kg_service
     store, database, _, _ = real_store
     store.create_node(BOARD_ID, 'Constraint', 'proxy-constraint',
         _attrs('Shared association', 'spec:one:tr:one', 'seed'))

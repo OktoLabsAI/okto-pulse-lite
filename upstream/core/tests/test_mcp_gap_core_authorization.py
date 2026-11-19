@@ -11,11 +11,11 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.mcp_ideation_crud import (
+from core.application.use_cases.mcp_ideation_crud import (
     McpAddIdeationKnowledgeCommand,
     McpAddIdeationKnowledgeUseCase,
     McpDeleteIdeationKnowledgeCommand,
@@ -23,7 +23,7 @@ from okto_pulse.core.application.use_cases.mcp_ideation_crud import (
     McpDeleteIdeationQuestionCommand,
     McpDeleteIdeationQuestionUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_mockups_copy_lists import (
+from core.application.use_cases.mcp_mockups_copy_lists import (
     McpAddScreenMockupUseCase,
     McpAnnotateMockupUseCase,
     McpDeleteScreenMockupUseCase,
@@ -31,23 +31,23 @@ from okto_pulse.core.application.use_cases.mcp_mockups_copy_lists import (
     McpScreenMockupCommand,
     McpUpdateScreenMockupUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_refinement_crud import (
+from core.application.use_cases.mcp_refinement_crud import (
     McpDeleteRefinementQuestionCommand,
     McpDeleteRefinementQuestionUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_spec_crud import (
+from core.application.use_cases.mcp_spec_crud import (
     McpDeleteTestScenarioCommand,
     McpDeleteTestScenarioUseCase,
     McpUpdateTestScenarioCommand,
     McpUpdateTestScenarioUseCase,
 )
-from okto_pulse.core.application.use_cases.spec_crud import (
+from core.application.use_cases.spec_crud import (
     DeleteSpecQuestionCommand,
     DeleteSpecQuestionUseCase,
     ExecuteTestScenarioEvidenceCommand,
     ExecuteTestScenarioEvidenceUseCase,
 )
-from okto_pulse.core.domain.permissions import PermissionSet
+from core.domain.permissions import PermissionSet
 
 
 BOARD_ID = "board-exact-mcp-gap"

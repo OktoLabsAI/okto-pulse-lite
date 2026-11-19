@@ -6,20 +6,20 @@ from types import SimpleNamespace
 import pytest
 from fastmcp import Client
 
-from okto_pulse.community.adapters.hybrid_search import (
+from pulse_lite.adapters.hybrid_search import (
     CommunityGraphExpander,
     CommunityVectorSeedProvider,
 )
-from okto_pulse.community.adapters.reflective_query import (
+from pulse_lite.adapters.reflective_query import (
     CommunityDeterministicReflectiveCritic,
     CommunityReflectiveRetrieval,
     build_community_reflective_providers,
 )
-from okto_pulse.core.kg.interfaces.reflective_query import (
+from core.kg.interfaces.reflective_query import (
     ReflectiveCriticRequest,
     ReflectiveRetrievalRequest,
 )
-from okto_pulse.core.kg.retrieve_critic.interfaces import (
+from core.kg.retrieve_critic.interfaces import (
     Adequacy,
     CriticAction,
 )
@@ -255,8 +255,8 @@ def test_real_grafx_multiple_seed_expansion_round_trip(tmp_path, monkeypatch, re
     """TR-4: exercise the actual Community graph runtime, not a mock."""
 
     import okto_grafx
-    from okto_pulse.community.adapters.grafx_graph_store import CommunityGrafxGraphStore
-    from okto_pulse.community.adapters.grafx_cypher_executor import (
+    from pulse_lite.adapters.grafx_graph_store import CommunityGrafxGraphStore
+    from pulse_lite.adapters.grafx_cypher_executor import (
         CommunityGrafxCypherExecutor,
     )
 
@@ -323,8 +323,8 @@ def test_real_grafx_multiple_seed_expansion_round_trip(tmp_path, monkeypatch, re
 
 
 def test_operational_kg_resource_describes_the_real_reflective_loop(active_runtime_registry) -> None:
-    from okto_pulse.core.mcp import server
-    from okto_pulse.community.adapters.resources import register_and_freeze_community_resource_catalog
+    from core.mcp import server
+    from pulse_lite.adapters.resources import register_and_freeze_community_resource_catalog
 
     register_and_freeze_community_resource_catalog(active_runtime_registry)
     # Tool contracts are shared Core resources, served by the composed catalog;
@@ -349,21 +349,21 @@ async def test_community_registry_mcp_real_retrieval_reaches_rejected_terminal(
 
     from contextlib import asynccontextmanager
     from unittest.mock import AsyncMock
-    from okto_pulse.core import runtime_registry
-    from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-    import okto_pulse.core.infra.config as core_config
-    from okto_pulse.community.adapters.composition import (
+    from core import runtime_registry
+    from core.domain.realm import LOCAL_REALM_ID
+    import core.infra.config as core_config
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
         require_community_routed_graph_composition,
     )
-    from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-    from okto_pulse.community.config import CommunitySettings
-    from okto_pulse.core.kg.interfaces.registry import (
+    from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+    from pulse_lite.config import CommunitySettings
+    from core.kg.interfaces.registry import (
         get_kg_registry,
         reset_registry_for_tests,
     )
-    from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-    from okto_pulse.core.mcp.kg_power_tools import register_kg_power_tools
+    from core.mcp.catalog import CoreMcpCatalog
+    from core.mcp.kg_power_tools import register_kg_power_tools
 
     board_id = "reflective-mcp-real-graph"
     # The graph composition fixture has no relational runtime. Supply its
@@ -448,7 +448,7 @@ async def test_community_registry_mcp_real_retrieval_reaches_rejected_terminal(
             get_agent=get_agent,
             get_board_agent=get_board_agent,
         )
-        from okto_pulse.core.ports.mcp_resources import (
+        from core.ports.mcp_resources import (
             StaticMcpResourceCatalog,
             freeze_mcp_resource_catalog,
         )

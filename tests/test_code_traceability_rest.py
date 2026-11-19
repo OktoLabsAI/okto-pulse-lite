@@ -13,17 +13,17 @@ import httpx
 from pydantic import SecretStr
 import pytest
 
-from okto_pulse.community.api import code_traceability as api
-from okto_pulse.core.domain.code_traceability import (
+from pulse_lite.api import code_traceability as api
+from core.domain.code_traceability import (
     CodeInvestigationSubmissionLimitExceeded,
     CodeInvestigationUnavailable,
     CodeTraceabilityPageCursor,
     CodeTraceabilityRemediation,
 )
-from okto_pulse.core.ports.code_traceability import (
+from core.ports.code_traceability import (
     CodeTraceabilityRevisionConflict,
 )
-from okto_pulse.core.ports.authentication import Principal
+from core.ports.authentication import Principal
 
 
 def test_transport_bodies_exclude_every_path_owned_identifier() -> None:
@@ -427,11 +427,11 @@ def test_rest_v2_openapi_contracts_are_closed_and_version_visible() -> None:
 def test_code_traceability_community_modules_have_no_source_acquisition() -> None:
     root = Path(__file__).resolve().parents[1]
     relative_paths = (
-        "src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py",
-        "src/okto_pulse/community/adapters/sqlalchemy_code_traceability_event_effects.py",
-        "src/okto_pulse/community/adapters/relational_application.py",
-        "src/okto_pulse/community/api/code_traceability.py",
-        "src/okto_pulse/community/commands/code_traceability_diagnostics.py",
+        "src/pulse_lite/adapters/sqlalchemy_code_traceability.py",
+        "src/pulse_lite/adapters/sqlalchemy_code_traceability_event_effects.py",
+        "src/pulse_lite/adapters/relational_application.py",
+        "src/pulse_lite/api/code_traceability.py",
+        "src/pulse_lite/commands/code_traceability_diagnostics.py",
     )
     forbidden_import_roots = {
         "dulwich",
@@ -490,7 +490,7 @@ def test_code_traceability_community_modules_have_no_source_acquisition() -> Non
                     node.id,
                 )
 
-    cli_path = root / "src/okto_pulse/community/cli.py"
+    cli_path = root / "src/pulse_lite/cli.py"
     cli_tree = ast.parse(cli_path.read_text(encoding="utf-8"), filename=str(cli_path))
     traceability_functions = [
         node

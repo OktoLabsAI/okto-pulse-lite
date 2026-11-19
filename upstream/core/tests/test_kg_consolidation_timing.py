@@ -5,7 +5,7 @@ import logging
 
 import pytest
 
-from okto_pulse.core.kg import consolidation_timing as timing
+from core.kg import consolidation_timing as timing
 
 pytestmark = pytest.mark.asyncio
 

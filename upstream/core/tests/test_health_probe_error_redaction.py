@@ -3,9 +3,9 @@ import json
 
 import pytest
 
-from okto_pulse.core.application import kg_rebuild
-from okto_pulse.core.kg import safe_write_lifecycle
-from okto_pulse.core.services import kg_health_service as health
+from core.application import kg_rebuild
+from core.kg import safe_write_lifecycle
+from core.services import kg_health_service as health
 
 
 @pytest.mark.parametrize("message", [

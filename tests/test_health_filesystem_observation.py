@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters import grafx_board_storage as storage
-from okto_pulse.community.adapters.grafx_graph_runtime_store import CommunityGrafxGraphRuntimeStore
+from pulse_lite.adapters import grafx_board_storage as storage
+from pulse_lite.adapters.grafx_graph_runtime_store import CommunityGrafxGraphRuntimeStore
 
 
 def test_health_footprint_has_an_entry_budget_and_never_returns_a_prefix(tmp_path):

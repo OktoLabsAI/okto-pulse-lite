@@ -30,7 +30,7 @@ import pytest
 from sqlalchemy import delete, select
 from sqlalchemy.orm.attributes import flag_modified
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     BoardDesignSystem,
@@ -39,13 +39,13 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import ScreenMockup, SpecUpdate
-from okto_pulse.core.services.design_system import (
+from core.models.schemas import ScreenMockup, SpecUpdate
+from core.services.design_system import (
     DesignSystemError,
     DesignSystemService,
     MockupDesignSystemGate,
 )
-from okto_pulse.core.services.main import SpecService
+from core.services.main import SpecService
 
 pytestmark = pytest.mark.asyncio
 
@@ -60,7 +60,7 @@ class _Ctx:
 async def _call(name: str, **kwargs) -> dict:
     from unittest.mock import AsyncMock, patch
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -115,7 +115,7 @@ def _mk(ds_id=None, version=None, evidence=None, **extra) -> dict:
 
 
 async def test_ts_a43eadd2_blocking_rejects_every_invalid_vector():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await _board(db, "blocking")
@@ -144,7 +144,7 @@ async def test_ts_a43eadd2_blocking_rejects_every_invalid_vector():
 
 
 async def test_blocking_rejects_before_persistence_via_mcp():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await _board(db, "blocking")
@@ -162,7 +162,7 @@ async def test_blocking_rejects_before_persistence_via_mcp():
         )
         assert err["code"] == "design_system_evidence_missing"
 
-        from okto_pulse.core.infra.database import get_session_factory as gsf
+        from core.infra.database import get_session_factory as gsf
         async with gsf()() as db:
             spec = await db.get(Spec, ids["spec"])
             assert not (spec.screen_mockups or [])  # zero partial write
@@ -178,7 +178,7 @@ async def test_blocking_rejects_before_persistence_via_mcp():
             spec = await db.get(Spec, ids["spec"])
             assert len(spec.screen_mockups or []) == 1
     finally:
-        from okto_pulse.core.infra.database import get_session_factory as gsf
+        from core.infra.database import get_session_factory as gsf
         async with gsf()() as db:
             await db.execute(delete(BoardDesignSystem).where(BoardDesignSystem.board_id == ids["board"]))
             await db.execute(delete(DesignSystem).where(DesignSystem.owner_id == USER_ID))
@@ -193,7 +193,7 @@ async def test_blocking_rejects_before_persistence_via_mcp():
 
 
 async def test_service_path_update_spec_blocks_synthetic_ref():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await _board(db, "blocking")
@@ -237,7 +237,7 @@ async def test_service_path_update_spec_blocks_synthetic_ref():
 
 
 async def test_delta_only_legacy_safe_but_edit_removing_evidence_blocks():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await _board(db, "off")  # created while gate was off
@@ -282,7 +282,7 @@ async def test_delta_only_legacy_safe_but_edit_removing_evidence_blocks():
 
 
 async def test_ts_e137ccd9_advisory_persists_with_warning_and_audit():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await _board(db, "advisory")
@@ -315,7 +315,7 @@ async def test_ts_e137ccd9_advisory_persists_with_warning_and_audit():
 
 
 async def test_no_design_system_configured_passes_even_blocking():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await _board(db, "blocking")  # blocking but NO DS configured
@@ -325,7 +325,7 @@ async def test_no_design_system_configured_passes_even_blocking():
 
 
 async def test_dangling_design_system_fail_closed_under_blocking():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await _board(db, "blocking")
@@ -351,7 +351,7 @@ async def test_dangling_design_system_fail_closed_under_blocking():
 
 
 async def test_off_mode_never_blocks():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await _board(db, "off")
@@ -368,7 +368,7 @@ async def test_off_mode_never_blocks():
 
 
 async def test_canonical_gate_mode_blocking_beats_advisory_mirror():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ds = await _global_ds(db)
@@ -392,8 +392,8 @@ async def test_canonical_gate_mode_blocking_beats_advisory_mirror():
 
 
 async def test_create_spec_gates_embedded_mockups_at_creation():
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.models.schemas import SpecCreate
+    from core.infra.database import get_session_factory
+    from core.models.schemas import SpecCreate
 
     async with get_session_factory()() as db:
         board = await _board(db, "blocking")
@@ -426,9 +426,9 @@ async def test_create_spec_gates_embedded_mockups_at_creation():
 
 
 async def test_spec_to_card_propagation_gates_noncompliant_mockup():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import Card, CardStatus
-    from okto_pulse.core.services.spec_resource_propagation import SpecResourcePropagationService
+    from core.services.spec_resource_propagation import SpecResourcePropagationService
 
     async with get_session_factory()() as db:
         board = await _board(db, "blocking")
@@ -457,8 +457,8 @@ async def test_spec_to_card_propagation_gates_noncompliant_mockup():
 
 
 async def test_rest_create_screen_mockup_gates_blocking_and_valid():
-    from okto_pulse.community.api.screen_mockups import create_screen_mockup
-    from okto_pulse.core.infra.database import get_session_factory
+    from pulse_lite.api.screen_mockups import create_screen_mockup
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWork
     async with get_session_factory()() as db:
         board = await _board(db, "blocking")
@@ -491,9 +491,9 @@ async def test_rest_create_screen_mockup_gates_blocking_and_valid():
 async def test_cross_board_propagation_gates_against_destination_design_system():
     """A mockup valid for board X's Design System, copied to board Y (different DS,
     blocking), must be gated against Y's effective Design System (destination), not X's."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import Card, CardStatus
-    from okto_pulse.core.services.spec_resource_propagation import SpecResourcePropagationService
+    from core.services.spec_resource_propagation import SpecResourcePropagationService
 
     async with get_session_factory()() as db:
         board_x = await _board(db, "off")  # source board, gate off
@@ -568,7 +568,7 @@ async def test_screen_mockups_writer_census_all_gated():
     for _propagate_story_mockups, in its caller convert_stories) before persistence."""
     import pathlib
 
-    import okto_pulse.core as core_pkg
+    import core as core_pkg
 
     core_dir = pathlib.Path(core_pkg.__file__).parent
     writers = _screen_mockup_attribute_writers(core_dir)
@@ -591,7 +591,7 @@ async def test_screen_mockups_writer_census_all_gated():
 async def test_no_fourth_resource_gate_type():
     from typing import get_args
 
-    from okto_pulse.core.services import resource_gate, resource_lineage
+    from core.services import resource_gate, resource_lineage
 
     canonical = ("architecture", "mockup", "knowledge_base")
     assert resource_gate.RESOURCE_TYPES == canonical

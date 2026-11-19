@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.repository_checkout import (
+from core.application.boundary.repository_checkout import (
     resolve_repository_checkout,
 )
 

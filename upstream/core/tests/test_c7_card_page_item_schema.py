@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models import CardPageItem
+from core.models import CardPageItem
 
 
 EXPECTED_FIELDS = {

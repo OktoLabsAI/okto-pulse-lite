@@ -7,14 +7,14 @@ from test_delivery_inline_execution import composed as _composed, db as _db, cou
 from test_delivery_execution_sets import native_verifier as _native_verifier, composite_batch, seed_scope, clone_request
 from test_delivery_progress import command as progress_command
 from test_delivery_reused_impact import register_report_adapters
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     CardDeliveryEvidenceRecordRow as Record, ImplementationTargetRow as Target,
     ImplementationTargetExecutionRecordRow as Execution, CodeInvestigationReceiptRow as Receipt,
 )
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand, CardDeliveryEvidenceBatchCommand, DeliveryBatchEntryError
-from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope, implementation_binding_ready
-from okto_pulse.core.services.delivery_evidence import require_card_delivery
-from okto_pulse.core.application.delivery_errors import DeliveryGateBlocked
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand, CardDeliveryEvidenceBatchCommand, DeliveryBatchEntryError
+from core.domain.delivery_evidence import CardDeliveryScope, implementation_binding_ready
+from core.services.delivery_evidence import require_card_delivery
+from core.application.delivery_errors import DeliveryGateBlocked
 
 db = _db
 composed = _composed
@@ -35,7 +35,7 @@ async def test_progress_recomputes_exact_sets_candidates_and_pre_done_gate(compo
     session, uow, use_case, actor = composed
     store = uow.services.delivery_evidence
     await seed_scope(session)
-    from okto_pulse.community.adapters.sqlalchemy_models import Spec
+    from pulse_lite.adapters.sqlalchemy_models import Spec
     seeded_spec_version = (await session.get(Spec, "s")).version
     saved = await use_case.execute(composite_batch(), actor=actor, uow=uow)
     complete_id = saved["entries"][2]["id"]

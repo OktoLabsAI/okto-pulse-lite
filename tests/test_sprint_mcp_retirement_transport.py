@@ -5,9 +5,9 @@ from types import SimpleNamespace
 import pytest
 from fastmcp import Client
 
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.core.mcp import server
-from okto_pulse.core.ports.mcp_resources import freeze_mcp_resource_catalog
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from core.mcp import server
+from core.ports.mcp_resources import freeze_mcp_resource_catalog
 
 
 @pytest.mark.asyncio

@@ -9,10 +9,10 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
-from okto_pulse.core.domain.learning_closeout import LearningCaptureSelection
-from okto_pulse.core.kg.cognitive_closeout_production import ConsolidationPipelinePersister
-from okto_pulse.core.ports.kg_cognitive_source import register_cognitive_source_store
+from core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
+from core.domain.learning_closeout import LearningCaptureSelection
+from core.kg.cognitive_closeout_production import ConsolidationPipelinePersister
+from core.ports.kg_cognitive_source import register_cognitive_source_store
 from test_learning_submission_writer import (
     BOARD, author, independent_gates as _independent_gates, prepare, runtime as _runtime, unit,
 )
@@ -24,7 +24,7 @@ independent_gates = _independent_gates
 
 @pytest.fixture
 async def graph_runtime(runtime, independent_gates, monkeypatch, tmp_path):
-    from okto_pulse.core.application.boundary.repository_checkout import resolve_repository_checkout
+    from core.application.boundary.repository_checkout import resolve_repository_checkout
     core = resolve_repository_checkout('core', anchor_repo=Path(__file__).resolve().parents[1])
     monkeypatch.syspath_prepend(str(core.repo_root / 'tests'))
     monkeypatch.setenv('OKTO_PULSE_DATA_DIR', str(tmp_path))
@@ -33,23 +33,23 @@ async def graph_runtime(runtime, independent_gates, monkeypatch, tmp_path):
     monkeypatch.setenv('KG_EMBEDDING_MODE', 'stub')
     from kg_registry_testing import configure_real_graph_and_data_test_kg_registry
     from kg_schema_testing import bootstrap_board_graph, close_all_connections, open_board_connection
-    from okto_pulse.core.services import kg_health_service
-    from okto_pulse.core.kg.primitives import reset_commit_health_cache_for_tests
+    from core.services import kg_health_service
+    from core.kg.primitives import reset_commit_health_cache_for_tests
 
     factory, _, store, _ = runtime
     configure_real_graph_and_data_test_kg_registry(factory)
-    from okto_pulse.community.adapters.coordination import CommunityLocalWriteLockPort
-    from okto_pulse.core.ports.coordination import register_coordination_providers
+    from pulse_lite.adapters.coordination import CommunityLocalWriteLockPort
+    from core.ports.coordination import register_coordination_providers
     register_coordination_providers(write_lock_port=CommunityLocalWriteLockPort())
-    from okto_pulse.community.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
-    from okto_pulse.core.ports.consolidation import register_consolidation_persistence_port
+    from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
+    from core.ports.consolidation import register_consolidation_persistence_port
     register_consolidation_persistence_port(CommunitySqlAlchemyConsolidationPersistence())
-    from okto_pulse.community.adapters.sqlalchemy_canonical_debt import CommunitySqlAlchemyCanonicalDebtStore
-    from okto_pulse.core.ports.canonical_debt import register_canonical_debt_store
+    from pulse_lite.adapters.sqlalchemy_canonical_debt import CommunitySqlAlchemyCanonicalDebtStore
+    from core.ports.canonical_debt import register_canonical_debt_store
     register_canonical_debt_store(CommunitySqlAlchemyCanonicalDebtStore())
     register_cognitive_source_store(store)
-    from okto_pulse.community.adapters.bug_cognitive_context import CommunityCanonicalBugNodeReader
-    from okto_pulse.core.ports.bug_cognitive_context import register_canonical_bug_node_read_port
+    from pulse_lite.adapters.bug_cognitive_context import CommunityCanonicalBugNodeReader
+    from core.ports.bug_cognitive_context import register_canonical_bug_node_read_port
     register_canonical_bug_node_read_port(CommunityCanonicalBugNodeReader())
     async def healthy(*args, **kwargs):
         return {'overall_state': 'healthy', 'graph_state': 'healthy',
@@ -84,8 +84,8 @@ def graph_rows(query, params=None):
 
 
 async def test_authored_materialization_keeps_birth_and_replays_literal_revision(graph_runtime, caplog, monkeypatch):
-    caplog.set_level('INFO', logger='okto_pulse.core.kg.cognitive_closeout_production')
-    from okto_pulse.core.kg import cognitive_closeout_production
+    caplog.set_level('INFO', logger='core.kg.cognitive_closeout_production')
+    from core.kg import cognitive_closeout_production
     original_info = cognitive_closeout_production.logger.info
     def detailed_failure(message, *args, **kwargs):
         original_info(message, *args, **{**kwargs, 'exc_info': True})
@@ -101,7 +101,7 @@ async def test_authored_materialization_keeps_birth_and_replays_literal_revision
     assert literal.payload['content'] == capture.payload['content']
     assert literal.payload['created_by_agent'] == 'owner'
     assert literal.evidence_refs == (*capture.evidence_refs, 'bug:bug-context')
-    from okto_pulse.core.domain.learning_materialization import CapturedLearningProjection
+    from core.domain.learning_materialization import CapturedLearningProjection
     projection = CapturedLearningProjection(capture, literal, 'bug-context')
     expected = {**projection.fields, 'created_by_agent': 'owner',
         'created_at': capture.payload['captured_at'], 'generation': 0}
@@ -111,7 +111,7 @@ async def test_authored_materialization_keeps_birth_and_replays_literal_revision
     from datetime import datetime
     assert datetime.fromisoformat(observed.pop('created_at')) == datetime.fromisoformat(expected.pop('created_at'))
     assert observed == expected
-    from okto_pulse.core.ports.kg_cognitive_source import COGNITIVE_SOURCE_VOLATILE_USAGE_FIELDS
+    from core.ports.kg_cognitive_source import COGNITIVE_SOURCE_VOLATILE_USAGE_FIELDS
     fields = [key for key in literal.payload if key not in COGNITIVE_SOURCE_VOLATILE_USAGE_FIELDS and key != 'created_at']
     actual, = graph_rows('MATCH (n:Learning) WHERE n.id = $id RETURN ' +
         ', '.join('n.' + key for key in fields), {'id': capture.node_id})
@@ -123,13 +123,13 @@ async def test_authored_materialization_keeps_birth_and_replays_literal_revision
     async with factory() as session:
         assert await store.read_revision_in_context(session, board_id=BOARD,
             node_id=capture.node_id, generation=0, source_revision=0) == capture
-        from okto_pulse.core.application.learning_capture import list_learning_captures
+        from core.application.learning_capture import list_learning_captures
         page = await list_learning_captures(session, board_id=BOARD, bug_id='bug-context')
         assert len(page['items']) == 1
         assert page['items'][0]['fingerprint'] == capture.record_fingerprint
         assert page['items'][0]['capture'] == capture.payload
     graph_rows('MATCH (n:Learning) WHERE n.id = $id DETACH DELETE n', {'id': capture.node_id})
-    from okto_pulse.core.kg.interfaces import get_kg_registry
+    from core.kg.interfaces import get_kg_registry
     def no_reembedding(*args, **kwargs):
         raise AssertionError('Recovery must reuse the sealed vector')
     monkeypatch.setattr(get_kg_registry().require_embedding_provider(), 'encode', no_reembedding)
@@ -167,8 +167,8 @@ async def test_materializer_preserves_unique_active_bug_identity(graph_runtime, 
                 'successor': 'canonical-bug' if projection == 'superseded' else None})
     bugs_before = graph_rows('MATCH (b:Bug) RETURN b.id, b.graph_layer, b.superseded_by ORDER BY b.id')
     if projection == 'working':
-        from okto_pulse.core.kg.primitives import KGPrimitiveError
-        from okto_pulse.core.ports.bug_cognitive_context import resolve_canonical_bug_node_read_port
+        from core.kg.primitives import KGPrimitiveError
+        from core.ports.bug_cognitive_context import resolve_canonical_bug_node_read_port
         # The canonical read has one result, but provenance must still refuse
         # two active identities for the same source under the writer fence.
         resolver = resolve_canonical_bug_node_read_port()
@@ -191,7 +191,7 @@ async def test_materializer_preserves_unique_active_bug_identity(graph_runtime, 
 
 
 async def test_target_eligibility_is_rechecked_under_writer_fence(graph_runtime, monkeypatch):
-    from okto_pulse.core.ports.bug_cognitive_context import resolve_canonical_bug_node_read_port
+    from core.ports.bug_cognitive_context import resolve_canonical_bug_node_read_port
     runtime, _, selection, persister = graph_runtime
     _, _, store, _ = runtime
     before = await store.enumerate(BOARD)
@@ -213,7 +213,7 @@ async def test_distinct_authored_create_never_supersedes_same_bug_learning(graph
     factory, assembler, store, request = runtime
     assert await persister.persist_authored_learning(BOARD, 'bug-context', selection)
     from test_learning_capture_writer import actor, uow
-    from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+    from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
     async with factory() as session:
         current = await assembler.assemble_semantic(session, board_id=BOARD, bug_id='bug-context')
         draft = replace(request,
@@ -235,7 +235,7 @@ async def test_distinct_authored_create_never_supersedes_same_bug_learning(graph
 
 
 async def test_reopened_source_cannot_materialize_old_capture(graph_runtime):
-    from okto_pulse.community.adapters.sqlalchemy_models import Card
+    from pulse_lite.adapters.sqlalchemy_models import Card
     runtime, _, selection, persister = graph_runtime
     factory, _, store, _ = runtime
     before = await store.enumerate(BOARD)
@@ -271,7 +271,7 @@ async def test_conditional_append_failure_compensates_new_graph_node(graph_runti
 async def test_current_history_reader_refuses_invalid_revision(runtime):
     factory, _, store, request = runtime
     from test_learning_capture_writer import actor, uow
-    from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+    from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
     async with factory() as session:
         capture = await StageLearningCaptureUseCase().execute(replace(request, capture_id='history'),
             actor=actor(), uow=uow(session))

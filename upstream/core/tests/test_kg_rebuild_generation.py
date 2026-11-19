@@ -16,7 +16,7 @@ from uuid import UUID
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_generation import (
+from core.kg.rebuild_generation import (
     KGGenerationPromotionGuard,
     KGGenerationRepository,
     PROMOTABLE_TERMINAL_STATUSES,

@@ -5,23 +5,23 @@ from __future__ import annotations
 import dataclasses
 
 
-from okto_pulse.core.kg.board_source_store import (
+from core.kg.board_source_store import (
     QUALITY_CURRENT_HEAD_FINGERPRINT_FIELDS,
     RESEARCH_DECISION_CURRENT_HEAD_FINGERPRINT_FIELDS,
     SPEC_CONTENT_COLUMNS,
     SPEC_SOURCE_MANIFEST_VERSION,
     _canonical_content_hash,
 )
-from okto_pulse.core.ports.consolidation import (
+from core.ports.consolidation import (
     CurrentQualityAssessmentSummary,
     CurrentResearchDecisionSummary,
 )
-from okto_pulse.core.kg.rebuild_sources import (
+from core.kg.rebuild_sources import (
     KGRebuildSourceManifest,
     RebuildSourceEnumerator,
     SourceSetRevalidation,
 )
-from okto_pulse.core.kg.source_maturity import classify_source_for_kg
+from core.kg.source_maturity import classify_source_for_kg
 
 
 def _spec_row(**overrides) -> dict:

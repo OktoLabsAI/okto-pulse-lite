@@ -3,9 +3,9 @@
 from types import SimpleNamespace
 import pytest
 
-from okto_pulse.core.application.rebuild_ports import BoardSourceSnapshot, SourceObservationBudget
-from okto_pulse.core.kg import interfaces, rebuild_sources
-from okto_pulse.core.services import kg_health_service as health
+from core.application.rebuild_ports import BoardSourceSnapshot, SourceObservationBudget
+from core.kg import interfaces, rebuild_sources
+from core.services import kg_health_service as health
 
 
 def test_health_supplies_budget_and_preserves_counts_without_cognitive_io(monkeypatch):

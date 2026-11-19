@@ -16,12 +16,12 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.ports.coordination import (
+from core.ports.coordination import (
     WriteLockHandle,
     register_coordination_providers,
     reset_coordination_providers_for_tests,
 )
-from okto_pulse.core.kg.safe_write_lifecycle import (
+from core.kg.safe_write_lifecycle import (
     CANONICAL_GRAPH_TYPES,
     CANONICAL_STEP_ORDER,
     DEFAULT_REQUIRED_STEPS,
@@ -37,12 +37,12 @@ from okto_pulse.core.kg.safe_write_lifecycle import (
     STEP_FLUSH,
     STEP_FSYNC,
 )
-from okto_pulse.core.kg.safe_write_lifecycle import (
+from core.kg.safe_write_lifecycle import (
     get_lifecycle_counter_labels,
     get_lifecycle_counter_samples,
     reset_lifecycle_counter,
 )
-from okto_pulse.core.kg.single_writer_lock import (
+from core.kg.single_writer_lock import (
     KGSingleWriterLock,
     LOCK_FILENAME,
     MAX_TTL_SECONDS,
@@ -52,7 +52,7 @@ from okto_pulse.core.kg.single_writer_lock import (
     get_lock_counter_samples,
     reset_lock_counter,
 )
-from okto_pulse.core.kg.write_barrier import (
+from core.kg.write_barrier import (
     BarrierMode,
     WriteLifecycleViolation,
     get_barrier_mode,
@@ -728,7 +728,7 @@ def test_stale_recovery_does_not_delete_fresh_lock_placed_by_other_recoverer(
     assert stale.acquired is True
     time.sleep(1.2)
 
-    import okto_pulse.core.kg.single_writer_lock as module
+    import core.kg.single_writer_lock as module
 
     # The on-disk manifest is currently stale. Build a synthetic
     # "fresh" manifest that the revalidation step will see — same path,
@@ -1014,7 +1014,7 @@ def test_stale_recovery_lock_serialises_recoverers(
     stale primary lock. Recoverer B MUST refuse to touch the primary
     and report contention.
     """
-    import okto_pulse.core.kg.single_writer_lock as module
+    import core.kg.single_writer_lock as module
 
     # Step 1: place a primary stale lock (TTL expired).
     fast = KGSingleWriterLock(base_dir=lock_root)
@@ -1082,7 +1082,7 @@ def test_stale_recovery_lock_blocks_with_explicit_error_no_auto_reclaim(
     recovery-lock raises STALE_LOCK_RECOVERY_FAILED with reason
     `recovery_lock_stale_manual_intervention_required`, leaving cleanup
     to an operator. Primary lock is NEVER touched."""
-    import okto_pulse.core.kg.single_writer_lock as module
+    import core.kg.single_writer_lock as module
 
     # Place stale primary.
     fast = KGSingleWriterLock(base_dir=lock_root)
@@ -1138,7 +1138,7 @@ def test_concurrent_recoverers_with_stale_recovery_lock_never_corrupt_primary(
     4. BOTH must raise STALE_LOCK_RECOVERY_FAILED.
     5. Neither recovery-lock nor primary is mutated by either.
     """
-    import okto_pulse.core.kg.single_writer_lock as module
+    import core.kg.single_writer_lock as module
 
     fast = KGSingleWriterLock(base_dir=lock_root)
     primary_acq = fast.acquire(
@@ -1197,7 +1197,7 @@ def test_commit_consolidation_calls_require_write_token():
     here; we only prove the barrier is hooked in).
     """
     import inspect as _inspect
-    from okto_pulse.core.kg import primitives as _prim
+    from core.kg import primitives as _prim
 
     src = _inspect.getsource(_prim.commit_consolidation)
     assert "require_write_token" in src

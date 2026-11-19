@@ -8,14 +8,14 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy import select, update
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.ports.amendment_revision import (
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.ports.amendment_revision import (
     register_amendment_revision_store, reset_amendment_revision_store_for_tests,
 )
-from okto_pulse.core.services.amendment_revision import AmendmentRevisionService
-from okto_pulse.community.adapters.board_source_reader import CommunityBoardSourceReader
-from okto_pulse.community.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from core.services.amendment_revision import AmendmentRevisionService
+from pulse_lite.adapters.board_source_reader import CommunityBoardSourceReader
+from pulse_lite.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
+from pulse_lite.adapters.sqlalchemy_models import (
     AmendmentHotfixRevision, Board, Card, ConsolidationQueue, Spec,
 )
 from test_projection_materialized_parity import materialize, relationship_set

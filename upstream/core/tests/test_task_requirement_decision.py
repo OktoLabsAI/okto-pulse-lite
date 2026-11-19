@@ -4,14 +4,14 @@ from types import SimpleNamespace
 
 import pytest
 from pydantic import ValidationError
-from okto_pulse.core.domain.delivery_evidence import DeliveryBinding
-from okto_pulse.core.domain.effective_delivery_inventory import EffectiveDeliveryInventory, EffectiveDeliveryObligation
-from okto_pulse.core.domain.implementation_responsibility import RequirementContribution
-from okto_pulse.core.domain.task_requirement_decision import (
+from core.domain.delivery_evidence import DeliveryBinding
+from core.domain.effective_delivery_inventory import EffectiveDeliveryInventory, EffectiveDeliveryObligation
+from core.domain.implementation_responsibility import RequirementContribution
+from core.domain.task_requirement_decision import (
     TaskRequirementScope, TaskRequirementDecisionRecord, resolve_task_requirement,
     resolve_task_requirement_allocation,
 )
-from okto_pulse.core.models.task_requirement_decision import TaskRequirementDecisionInput
+from core.models.task_requirement_decision import TaskRequirementDecisionInput
 
 
 NOW = datetime(2026, 11, 3, tzinfo=timezone.utc)
@@ -78,11 +78,11 @@ def test_changed_contributions_restore_required_applicability_without_reusing_ol
 
 
 def test_canonical_gate_keeps_a_shared_required_contribution_pending():
-    from okto_pulse.core.domain.delivery_evidence import DeliveryEvidenceSnapshot, DeliveryObligation, DeliveryScope
-    from okto_pulse.core.domain.effective_delivery_coverage import EffectiveDeliveryContext
-    from okto_pulse.core.domain.delivery_verification import NativeVerificationPopulation
-    from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, assess_delivery_gate, UnitState
-    from okto_pulse.core.domain.enums import CardType
+    from core.domain.delivery_evidence import DeliveryEvidenceSnapshot, DeliveryObligation, DeliveryScope
+    from core.domain.effective_delivery_coverage import EffectiveDeliveryContext
+    from core.domain.delivery_verification import NativeVerificationPopulation
+    from core.domain.delivery_assessment import assess_obligation_delivery, assess_delivery_gate, UnitState
+    from core.domain.enums import CardType
     native = inventory()
     decision = allocation({'a': [record()]})
     native = replace(native, rows=(replace(native.rows[0], requirement_allocation=decision),))
@@ -196,10 +196,10 @@ def test_tampered_scope_digest_is_not_accepted_as_a_record():
 
 
 def test_decision_receipt_distinguishes_accepted_choice_from_unknown_delivery_blockers():
-    from okto_pulse.core.services.task_requirement_decision import (
+    from core.services.task_requirement_decision import (
         TaskRequirementDecisionState, task_requirement_preview, prepare_task_requirement_decision,
     )
-    from okto_pulse.core.models.task_requirement_decision import TaskRequirementDecisionCommand
+    from core.models.task_requirement_decision import TaskRequirementDecisionCommand
 
     state = TaskRequirementDecisionState(board_id='board', spec_id='spec', edition=1,
         spec_version=1, spec_status='in_progress', inventory=inventory(),

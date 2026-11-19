@@ -9,15 +9,15 @@ import hashlib
 
 import pytest
 
-from okto_pulse.core.domain.knowledge_selection import (
+from core.domain.knowledge_selection import (
     KnowledgeAssignment,
     KnowledgeAssignmentState,
     KnowledgeRelevanceLink,
     KnowledgeSelection,
     KnowledgeSelectionState,
 )
-from okto_pulse.core.domain.resource_revision import ResourceRevisionStamp
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.domain.resource_revision import ResourceRevisionStamp
+from core.ports.knowledge_propagation import (
     KnowledgeLocalAttachment,
     KnowledgeMutationKind,
     KnowledgeMutationLedgerEntry,
@@ -36,7 +36,7 @@ from okto_pulse.core.ports.knowledge_propagation import (
     KnowledgeTemporalWindow,
     TemporalKnowledgeAssignment,
 )
-from okto_pulse.core.services.knowledge_propagation import (
+from core.services.knowledge_propagation import (
     KnowledgeCreationPreflightCommand,
     KnowledgeMutationCommand,
     KnowledgeMutationPreparation,
@@ -48,7 +48,7 @@ from okto_pulse.core.services.knowledge_propagation import (
     KnowledgeRefreshByKnowledgeIdsCommand,
     deterministic_knowledge_target_id,
 )
-from okto_pulse.core.services.knowledge_governance_projection import (
+from core.services.knowledge_governance_projection import (
     project_knowledge_governance_from_resource,
 )
 

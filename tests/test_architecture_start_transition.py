@@ -6,15 +6,15 @@ import pytest
 from types import SimpleNamespace
 from sqlalchemy import func, select, update
 
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, DomainEventRow, Spec, SpecHistory
-from okto_pulse.community.adapters.relational_effects import register_community_relational_effects
-from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.code_traceability import DeliveryContext, DirectSpecDeliveryContextProvenance
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.code_traceability import build_direct_spec_source_context_manifest
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, DomainEventRow, Spec, SpecHistory
+from pulse_lite.adapters.relational_effects import register_community_relational_effects
+from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+from core.ports.knowledge_propagation import register_knowledge_propagation_port
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.code_traceability import DeliveryContext, DirectSpecDeliveryContextProvenance
+from core.domain.delivery_inventory import COLLECTIONS
+from core.domain.execution_contract import new_execution_contract
+from core.domain.code_traceability import build_direct_spec_source_context_manifest
 
 import test_architecture_classification_transports as transport
 import test_architecture_classification_use_case as classification
@@ -67,8 +67,8 @@ async def complete_start_fixture(db, tmp_path, candidate_count=3):
     await db.commit()
     app, factory = transport.application(db)
     register_knowledge_propagation_port(CommunitySqlAlchemyKnowledgePropagationStore(factory))
-    from okto_pulse.core.domain.execution_plan import resolve_spec_execution_plan
-    from okto_pulse.core.ports.test_evidence import supported_test_verification_methods
+    from core.domain.execution_plan import resolve_spec_execution_plan
+    from core.ports.test_evidence import supported_test_verification_methods
     planned = await db.get(Spec, "spec", populate_existing=True)
     plan = resolve_spec_execution_plan(spec=planned, cards=[{
         "id": "task", "board_id": "board", "spec_id": "spec", "card_type": "normal",
@@ -200,9 +200,9 @@ async def test_approved_spec_cannot_start_with_incomplete_decomposition(classifi
 @pytest.mark.asyncio
 async def test_removing_only_test_card_invalidates_previously_complete_approved_plan(adopted_context, tmp_path):
     """ADV-14: an approved plan is re-evaluated after an authorized Card deletion."""
-    from okto_pulse.community.api.cards import router as cards_router
-    from okto_pulse.core.domain.realm import RealmScope
-    from okto_pulse.core.services.main import SpecService
+    from pulse_lite.api.cards import router as cards_router
+    from core.domain.realm import RealmScope
+    from core.services.main import SpecService
 
     db = adopted_context
     db.info['realm_scope'] = RealmScope.local()
@@ -241,8 +241,8 @@ async def test_task_approvals_do_not_replace_spec_integrated_verification(adopte
     db = adopted_context
     app, _, fields = await complete_start_fixture(db, tmp_path)
     from sqlalchemy.ext.asyncio import async_sessionmaker
-    from okto_pulse.community.adapters.composition import configure_community_kg_registry
-    from okto_pulse.community.config import CommunitySettings
+    from pulse_lite.adapters.composition import configure_community_kg_registry
+    from pulse_lite.config import CommunitySettings
     configure_community_kg_registry(async_sessionmaker(db.bind), settings=CommunitySettings(
         data_dir=str(tmp_path / "runtime"), kg_base_dir=str(tmp_path / "kg"),
         kg_embedding_mode="stub", kg_embedding_dim=8,

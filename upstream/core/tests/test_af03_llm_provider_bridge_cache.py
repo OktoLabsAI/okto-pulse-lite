@@ -4,24 +4,24 @@ import ast
 import importlib
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.singleton_gate import (
+from core.application.boundary.singleton_gate import (
     BASELINE_SINGLETONS,
     SINGLETON_LEDGER,
     AntiSingletonGate,
     AntiSingletonGateInput,
 )
-from okto_pulse.core.kg.adaptive_hops.llm_provider_bridges import (
+from core.kg.adaptive_hops.llm_provider_bridges import (
     make_hop_llm_fn,
     reset_bridge_cache as reset_hop_bridge_cache,
 )
-from okto_pulse.core.kg.llm_provider_bridge_cache import (
+from core.kg.llm_provider_bridge_cache import (
     DEFAULT_BRIDGE_CACHE_MAX_ENTRIES,
     INVENTORIED_PROVIDER_BRIDGE_NAMESPACES,
     BridgeCacheRegistry,
     bridge_cache_stats,
     reset_all_bridge_caches_for_tests,
 )
-from okto_pulse.core.kg.query_rewrite.llm_provider_bridges import (
+from core.kg.query_rewrite.llm_provider_bridges import (
     make_hyde_llm_fn,
     reset_bridge_cache as reset_query_bridge_cache,
 )
@@ -32,13 +32,13 @@ class _Provider:
 
 
 INVENTORIED_PROVIDER_BRIDGE_MODULES = (
-    ("kg.adaptive_hops", "okto_pulse.core.kg.adaptive_hops.llm_provider_bridges"),
-    ("kg.agent.heuristics", "okto_pulse.core.kg.agent.heuristics.llm_provider_bridges"),
-    ("kg.context_compress", "okto_pulse.core.kg.context_compress.llm_provider_bridges"),
-    ("kg.grounding", "okto_pulse.core.kg.grounding.llm_provider_bridges"),
-    ("kg.query_rewrite", "okto_pulse.core.kg.query_rewrite.llm_provider_bridges"),
-    ("kg.rerank", "okto_pulse.core.kg.rerank.llm_provider_bridges"),
-    ("kg.retrieve_critic", "okto_pulse.core.kg.retrieve_critic.llm_provider_bridges"),
+    ("kg.adaptive_hops", "core.kg.adaptive_hops.llm_provider_bridges"),
+    ("kg.agent.heuristics", "core.kg.agent.heuristics.llm_provider_bridges"),
+    ("kg.context_compress", "core.kg.context_compress.llm_provider_bridges"),
+    ("kg.grounding", "core.kg.grounding.llm_provider_bridges"),
+    ("kg.query_rewrite", "core.kg.query_rewrite.llm_provider_bridges"),
+    ("kg.rerank", "core.kg.rerank.llm_provider_bridges"),
+    ("kg.retrieve_critic", "core.kg.retrieve_critic.llm_provider_bridges"),
 )
 
 

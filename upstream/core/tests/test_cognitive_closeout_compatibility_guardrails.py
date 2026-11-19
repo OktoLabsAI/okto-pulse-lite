@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.kg.cognitive_closeout_gate import (
+from core.kg.cognitive_closeout_gate import (
     build_default_cognitive_closeout_gate,
 )
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
-from okto_pulse.core.mcp.kg_tools import register_kg_tools
+from core.kg.rebuild_audit import CognitiveConsolidationItemStore
+from core.mcp.kg_tools import register_kg_tools
 from sqlalchemy_test_models import Spec
-from okto_pulse.core.models.schemas import BoardSettings, SpecCreate, SpecUpdate
+from core.models.schemas import BoardSettings, SpecCreate, SpecUpdate
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

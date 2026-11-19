@@ -5,11 +5,11 @@ from sqlalchemy import null, update
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_authorization import setup, read, ACTOR
 from test_delivery_readiness_batch import statements
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.code_traceability import CodeDeliveryContextRequired
-from okto_pulse.core.services.main import SpecService
-from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from core.domain.enums import SpecStatus
+from core.domain.code_traceability import CodeDeliveryContextRequired
+from core.services.main import SpecService
+from core.services.delivery_readiness import EvaluatedDeliveryReadiness
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]

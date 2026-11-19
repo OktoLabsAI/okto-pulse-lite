@@ -4,18 +4,18 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.application.global_outbox_dead_letter import (
+from core.application.global_outbox_dead_letter import (
     GlobalOutboxDeadLetterError,
     GlobalOutboxDeadLetterOperations,
     classify_global_outbox_dead_letter,
     global_outbox_dead_letter_metric_snapshot,
     reset_global_outbox_dead_letter_metrics_for_tests,
 )
-from okto_pulse.core.ports.global_outbox import (
+from core.ports.global_outbox import (
     GlobalOutboxDeadLetterCursor,
     GlobalOutboxEventRecord,
 )
-from okto_pulse.core.domain.code_traceability_kg import (
+from core.domain.code_traceability_kg import (
     is_code_traceability_artifact_type,
 )
 

@@ -3,10 +3,10 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.application.learning_supersedence import read_learning_scope_replacements
-from okto_pulse.core.domain.learning_supersedence import qualify_learning_scope_replacement, scope_reference_additions
-from okto_pulse.core.domain.learning_materialization import CapturedLearningProjection
-from okto_pulse.core.ports.learning_capture import LearningCaptureSourceRef
+from core.application.learning_supersedence import read_learning_scope_replacements
+from core.domain.learning_supersedence import qualify_learning_scope_replacement, scope_reference_additions
+from core.domain.learning_materialization import CapturedLearningProjection
+from core.ports.learning_capture import LearningCaptureSourceRef
 from test_learning_materialization_projection import projection, literal
 
 
@@ -43,7 +43,7 @@ def test_scope_claim_preserves_literal_target_and_has_exact_committed_successor(
 
 
 def test_prepared_scope_claim_changes_only_provenance_and_keeps_target_birth():
-    from okto_pulse.core.domain.learning_supersedence import prepare_learning_scope_replacement
+    from core.domain.learning_supersedence import prepare_learning_scope_replacement
     previous, claimed, capture, successor = records()
     successor = replace(successor, source_session_id='governed-commit', committed_at='2026-09-29T16:00:00+00:00')
     prepared = prepare_learning_scope_replacement(previous=previous, capture=capture, successor=successor)
@@ -127,7 +127,7 @@ async def test_scope_reader_requires_exact_target_and_successor_history(damage):
     ({'bug_id': 'other-bug'}, False)])
 def test_scope_applicability_requires_current_done_source_not_only_bug_identity(change, expected):
     from test_learning_closeout_binding import source
-    from okto_pulse.core.domain.learning_supersedence import learning_scope_replacement_is_current
+    from core.domain.learning_supersedence import learning_scope_replacement_is_current
     current = source(status='done', bug_id='covered-bug')
     previous, claimed, capture, successor = records(source=current)
     claim = qualify_learning_scope_replacement(previous=previous, claimed=claimed, capture=capture, successor=successor)
@@ -138,8 +138,8 @@ def test_scope_applicability_requires_current_done_source_not_only_bug_identity(
 @pytest.mark.parametrize('damage', [None, 'fingerprint', 'revision', 'before', 'closed', 'duplicate', 'corrupt'])
 def test_scope_binding_matches_exact_capture_and_current_closed_basis(damage):
     from test_learning_closeout_binding import source, bind
-    from okto_pulse.core.domain.learning_supersedence import learning_scope_replacement_is_current
-    from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+    from core.domain.learning_supersedence import learning_scope_replacement_is_current
+    from core.domain.quality_canonicalization import canonical_sha256
     before = source(bug_id='covered-bug')
     closed = source(status='done', source_policy_version=4, bug_id='covered-bug')
     previous, claimed, capture, successor = records(source=before)
@@ -189,9 +189,9 @@ async def test_history_preserves_distinct_corrections_of_one_bug(same_basis):
 async def test_current_scope_requires_evidence_authentication_even_when_digest_matches(monkeypatch, authenticated):
     from types import SimpleNamespace
     from test_learning_closeout_binding import source
-    from okto_pulse.core.application import learning_capture
-    from okto_pulse.core.application.learning_supersedence import current_learning_scope_replacement
-    from okto_pulse.core.ports import application_persistence
+    from core.application import learning_capture
+    from core.application.learning_supersedence import current_learning_scope_replacement
+    from core.ports import application_persistence
     current = source(status='done', bug_id='covered-bug')
     previous, claimed, capture, successor = records(source=current)
     claim = qualify_learning_scope_replacement(previous=previous, claimed=claimed, capture=capture, successor=successor)

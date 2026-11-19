@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.application.boundary import transport_session_factory_gate
-from okto_pulse.core.application.boundary.transport_session_factory_gate import (
+from core.application.boundary import transport_session_factory_gate
+from core.application.boundary.transport_session_factory_gate import (
     run_transport_session_factory_gate,
 )
-from okto_pulse.core.repositories.relational_boundary_gate import (
+from core.repositories.relational_boundary_gate import (
     RELATIONAL_BASELINE_R01B,
     relational_baseline_report,
 )
@@ -16,7 +16,7 @@ CORE_REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_af02_transport_gate_real_tree_has_only_bootstrap_allowlist():
-    report = run_transport_session_factory_gate(CORE_REPO_ROOT / "src/okto_pulse/core")
+    report = run_transport_session_factory_gate(CORE_REPO_ROOT / "src/core")
 
     assert report.ok, report.as_dict()
     assert report.findings == ()
@@ -28,7 +28,7 @@ def test_af02_transport_gate_blocks_rogue_rest_session_factory(tmp_path: Path):
     api_dir = tmp_path / "api"
     api_dir.mkdir()
     (api_dir / "kg_rogue.py").write_text(
-        "from okto_pulse.core.infra.database import get_session_factory\n"
+        "from core.infra.database import get_session_factory\n"
         "\n"
         "async def handler():\n"
         "    session_factory = get_session_factory()\n"
@@ -55,11 +55,11 @@ def test_af02_transport_gate_allowlist_is_function_scoped(tmp_path: Path):
     mcp_dir.mkdir()
     (mcp_dir / "server.py").write_text(
         "def run_mcp_server():\n"
-        "    from okto_pulse.core.infra.database import get_session_factory\n"
+        "    from core.infra.database import get_session_factory\n"
         "    register_session_factory(get_session_factory())\n"
         "\n"
         "async def okto_pulse_kg_tick_run_now():\n"
-        "    from okto_pulse.core.infra.database import get_session_factory\n"
+        "    from core.infra.database import get_session_factory\n"
         "    return get_session_factory()\n",
         encoding="utf-8",
     )

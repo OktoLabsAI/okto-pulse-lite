@@ -2,8 +2,8 @@
 from dataclasses import asdict
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
-from okto_pulse.core.ports.consolidation import ConsolidationProjectionInputs
-from okto_pulse.core.application.processors.consolidation import _prepare_deterministic_projection
+from core.ports.consolidation import ConsolidationProjectionInputs
+from core.application.processors.consolidation import _prepare_deterministic_projection
 
 
 def spec(**values):

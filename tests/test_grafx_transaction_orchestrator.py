@@ -10,14 +10,14 @@ from typing import Any
 import okto_grafx
 import pytest
 from okto_grafx import Timestamp
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     ProjectionActiveSetIntent,
     ProjectionEdgeRef,
     SpecLineageEdgeSnapshot,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from core.kg.transaction import TransactionOrchestrator
 
-from okto_pulse.community.adapters.grafx_graph_transaction import (
+from pulse_lite.adapters.grafx_graph_transaction import (
     CommunityGrafxGraphTransaction,
 )
 

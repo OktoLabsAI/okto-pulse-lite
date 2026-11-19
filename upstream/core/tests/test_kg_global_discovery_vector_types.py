@@ -33,16 +33,16 @@ from sqlalchemy import delete
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_gdvt_"))
 
-from okto_pulse.core.kg.embedding import get_embedding_provider
-from okto_pulse.core.kg.global_discovery import metrics as gdm
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.application.processors.global_outbox import GlobalOutboxProcessor
+from core.kg.embedding import get_embedding_provider
+from core.kg.global_discovery import metrics as gdm
+from core.kg.blocking_io import run_blocking_graph_io
+from core.application.processors.global_outbox import GlobalOutboxProcessor
 from global_graph_testing import (
     bootstrap_global_discovery,
     execute_global_read,
     reset_global_discovery_runtime_for_tests,
 )
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     add_edge_candidate,
     begin_consolidation,
     commit_consolidation,
@@ -53,14 +53,14 @@ from kg_schema_testing import (
     bootstrap_board_graph,
     open_board_connection,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     BeginConsolidationRequest,
     CommitConsolidationRequest,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.consolidation import (
     _worker_edge_to_candidate,
     _worker_node_to_candidate,
 )
@@ -95,7 +95,7 @@ def _bootstrap_global():
     from coordination_fakes import FakeWriteLockPort
     from global_graph_testing import global_discovery_writer_scope
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,

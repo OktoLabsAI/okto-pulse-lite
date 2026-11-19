@@ -8,19 +8,19 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases import guideline_import_export
-from okto_pulse.core.application.use_cases.guideline_import_export import (
+from core.application.use_cases import guideline_import_export
+from core.application.use_cases.guideline_import_export import (
     ExportGuidelinePolicyCommand,
     ExportGuidelinePolicyV3UseCase,
     ImportGuidelinePolicyCommand,
     ImportGuidelinePolicyUseCase,
 )
-from okto_pulse.core.application.use_cases.policy_governance import (
+from core.application.use_cases.policy_governance import (
     ADOPTION_MANAGE,
     ASSESSMENTS_READ,
     ASSESSMENTS_RECORD,
@@ -50,9 +50,9 @@ from okto_pulse.core.application.use_cases.policy_governance import (
     _require_capability,
     _write,
 )
-from okto_pulse.core.domain.guideline_compliance import PolicyProjection
-from okto_pulse.core.domain.guideline_lifecycle import GuidelineRevisionPatch
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_compliance import PolicyProjection
+from core.domain.guideline_lifecycle import GuidelineRevisionPatch
+from core.domain.guideline_policy import (
     GUIDELINE_ID_MAX_LENGTH,
     GUIDELINE_RETIREMENT_ID_MAX_LENGTH,
     GUIDELINE_REVISION_ID_MAX_LENGTH,
@@ -74,7 +74,7 @@ from okto_pulse.core.domain.guideline_policy import (
     GuidelineRevisionPageCursor,
     guideline_revision_digest_v2,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelineImpactListQuery,
     GuidelinePolicyIdempotencyConflict,
     GuidelinePolicyInvalidCursor,
@@ -205,11 +205,11 @@ def _denial_case(capability: str):
     if capability == ASSESSMENTS_READ:
         return _CapabilityOnlyUseCase(capability), object()
     if capability == ASSESSMENTS_RECORD:
-        from okto_pulse.core.application.use_cases.semantic_guideline_v2 import (
+        from core.application.use_cases.semantic_guideline_v2 import (
             SealSemanticGuidelineAssessmentV2Command, SealSemanticGuidelineAssessmentV2UseCase,
         )
         from test_skb31_semantic_guideline_v2_application import _draft, _pinpoint
-        from okto_pulse.core.domain.quality_assessment import FindingAnchorType
+        from core.domain.quality_assessment import FindingAnchorType
         return SealSemanticGuidelineAssessmentV2UseCase(), SealSemanticGuidelineAssessmentV2Command(
             board_id="board-1", actor_id="actor-1", draft=_draft(_pinpoint(FindingAnchorType.FIELD)),
         )

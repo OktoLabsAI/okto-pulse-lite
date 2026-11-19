@@ -5,12 +5,12 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.domain.delivery_assessment import (
+from core.domain.delivery_assessment import (
     assess_delivery_gate, assess_obligation_delivery, assess_test_delivery, aggregate_delivery_metrics,
     FactualReason, ReadinessReason, UnitState,
 )
-from okto_pulse.core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact
-from okto_pulse.core.services import delivery_evidence as service
+from core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact
+from core.services import delivery_evidence as service
 from test_delivery_obligation_assessment import snapshot, with_facts
 from test_delivery_scenario_assessment import outcome
 

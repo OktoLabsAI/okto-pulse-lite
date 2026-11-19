@@ -15,12 +15,12 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from okto_pulse.core.kg.cache import (
+from core.kg.cache import (
     cache_stats,
     clear_cache,
     invalidate_board,
 )
-from okto_pulse.core.kg.kg_service import (
+from core.kg.kg_service import (
     DefaultFilters,
     KGService,
     KGToolError,
@@ -33,7 +33,7 @@ from kg_schema_testing import (
     bootstrap_board_graph,
     open_board_connection,
 )
-from okto_pulse.core.kg.tool_schemas import (
+from core.kg.tool_schemas import (
     AlternativesResponse,
     ConstraintExplanationResponse,
     ContradictionsResponse,

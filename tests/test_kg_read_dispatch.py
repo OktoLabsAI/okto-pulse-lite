@@ -8,18 +8,18 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.community.api import kg_routes
-from okto_pulse.core.application.use_cases.base import ActorContext
+from pulse_lite.api import kg_routes
+from core.application.use_cases.base import ActorContext
 
 
 @pytest.fixture
 def admission(monkeypatch):
-    from okto_pulse.community.adapters.grafx_query_execution import CommunityGraphQueryExecution
+    from pulse_lite.adapters.grafx_query_execution import CommunityGraphQueryExecution
     execution = CommunityGraphQueryExecution()
     monkeypatch.setattr(kg_routes, 'resolve_graph_query_execution', lambda: execution)
     # This suite isolates dispatch; real permission/CT policy has its own suite.
-    from okto_pulse.core.application.use_cases.kg_query_policy import ReadKGQueryPolicyUseCase
-    from okto_pulse.core.ports.kg_query_policy import KGQueryPolicy
+    from core.application.use_cases.kg_query_policy import ReadKGQueryPolicyUseCase
+    from core.ports.kg_query_policy import KGQueryPolicy
     monkeypatch.setattr(ReadKGQueryPolicyUseCase, "execute", AsyncMock(return_value=KGQueryPolicy()))
     monkeypatch.setattr(kg_routes, "_require_kg_operation", AsyncMock())
     monkeypatch.setattr(kg_routes, "_code_traceability_kg_read_access", AsyncMock(return_value=SimpleNamespace(allowed=True)))

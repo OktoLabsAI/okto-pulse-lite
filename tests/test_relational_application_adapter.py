@@ -5,15 +5,15 @@ from __future__ import annotations
 import asyncio
 import hashlib
 
-import okto_pulse.community.app as _core_app  # noqa: F401
+import pulse_lite.app as _core_app  # noqa: F401
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.sqlalchemy_repositories import Agent
-from okto_pulse.community.adapters.sqlalchemy_models import Base
-from okto_pulse.core.ports.relational_application import RelationalApplicationAdapter
+from pulse_lite.adapters.sqlalchemy_repositories import Agent
+from pulse_lite.adapters.sqlalchemy_models import Base
+from core.ports.relational_application import RelationalApplicationAdapter
 
 
 def test_community_relational_adapter_preserves_local_first_preset_and_auth_flow() -> None:

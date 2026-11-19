@@ -7,15 +7,15 @@ from fastapi import FastAPI
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.specs import router
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.relational_application import register_relational_application_adapter
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.specs import router
+from core.application.use_cases.base import ActorContext
+from core.domain.realm import RealmScope
+from core.ports.relational_application import register_relational_application_adapter
 
 import test_architecture_candidates_integration as candidate_fixtures
 from test_architecture_candidates_integration import design

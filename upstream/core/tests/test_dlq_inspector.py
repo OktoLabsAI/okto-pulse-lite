@@ -56,8 +56,8 @@ async def test_ts1_paginated_shape_with_three_rows():
     """TS1 — 3 DLQ rows pré-existentes em board → response retorna shape
     `{rows: [3], total: 3, limit, offset}` com cada row carregando errors[].
     """
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.services.dead_letter_inspector_service import (
+    from core.infra.database import get_session_factory
+    from core.services.dead_letter_inspector_service import (
         list_dead_letter_rows,
     )
 
@@ -94,8 +94,8 @@ async def test_ts2_empty_board_returns_empty_rows():
 
     Não inserimos nada — apenas chamamos o service com board_id novo.
     """
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.services.dead_letter_inspector_service import (
+    from core.infra.database import get_session_factory
+    from core.services.dead_letter_inspector_service import (
         list_dead_letter_rows,
     )
 
@@ -122,8 +122,8 @@ async def test_ts3_helper_signature_shared_between_rest_and_mcp():
     independente do caller. REST e MCP wrap o mesmo helper, garantindo
     que o payload seja idêntico.
     """
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.services.dead_letter_inspector_service import (
+    from core.infra.database import get_session_factory
+    from core.services.dead_letter_inspector_service import (
         list_dead_letter_rows,
     )
 
@@ -149,9 +149,9 @@ async def test_ts3_helper_signature_shared_between_rest_and_mcp():
 
 async def test_malformed_error_payload_is_normalised():
     """A malformed legacy DLQ errors value should not break the inspector."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import ConsolidationDeadLetter
-    from okto_pulse.core.services.dead_letter_inspector_service import (
+    from core.services.dead_letter_inspector_service import (
         list_dead_letter_rows,
     )
 
@@ -191,12 +191,12 @@ async def test_reprocess_moves_dlq_row_back_to_queue():
     """DLQ reprocess should create one pending queue row and clear the DLQ row."""
     from sqlalchemy import select
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import (
         ConsolidationDeadLetter,
         ConsolidationQueue,
     )
-    from okto_pulse.core.services.dead_letter_inspector_service import (
+    from core.services.dead_letter_inspector_service import (
         reprocess_dead_letter_rows,
     )
 

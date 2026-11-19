@@ -16,7 +16,7 @@ from test_delivery_evidence_integration import (
     command as evidence_command,
     record,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Card,
     Spec,
     CardDeliveryEvidenceRecordRow as Record,
@@ -25,11 +25,11 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     CodeInvestigationReceiptRow as Receipt,
     CodeInvestigationRequestRow as Request,
 )
-from okto_pulse.core.domain.delivery_evidence import (
+from core.domain.delivery_evidence import (
     CardDeliveryScope,
     evaluate_delivery_coverage,
 )
-from okto_pulse.core.models.delivery_evidence import (
+from core.models.delivery_evidence import (
     CardDeliveryEvidenceBatchCommand,
     DeliveryBatchEntryError,
 )
@@ -43,8 +43,8 @@ pytestmark = pytest.mark.usefixtures("native_verifier")
 @pytest.fixture
 def native_verifier(tmp_path):
     from test_evidence_v2_adapter import _ledger as evidence_ledger
-    from okto_pulse.community.adapters.test_evidence import CommunityTestEvidenceWriteVerifier
-    from okto_pulse.core.ports.test_evidence import register_test_evidence_write_verifier, reset_test_evidence_write_verifier_for_tests
+    from pulse_lite.adapters.test_evidence import CommunityTestEvidenceWriteVerifier
+    from core.ports.test_evidence import register_test_evidence_write_verifier, reset_test_evidence_write_verifier_for_tests
     register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=evidence_ledger(tmp_path / 'capability')))
     yield
     reset_test_evidence_write_verifier_for_tests()
@@ -116,7 +116,7 @@ async def seed_scope(session):
     session.add(Card(id="criteria-card", board_id="b", spec_id="s", title="Deliver direct criteria",
         status="in_progress", position=2, created_by="owner", card_type="normal"))
     await session.commit()
-    from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+    from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
     plan = await CommunityDeliveryEvidenceStore(session)._execution_plan(await session.get(Spec, "s"))
     if not plan.complete:
         import json
@@ -143,7 +143,7 @@ async def test_inline_set_is_atomic_replayable_and_staleness_is_per_binding(comp
         == "card-binding-contribution/v2"
     )
     assert "client_ref" not in str(stored.payload["contributions"])
-    from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery
+    from core.models.delivery_evidence import DeliveryEvidenceReadQuery
     resumed = await uow.services.delivery_evidence.card_resume(
         DeliveryEvidenceReadQuery(board_id="b", spec_id="s", card_id="c", view="resume"),
         actor_id="successor",

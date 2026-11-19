@@ -7,12 +7,12 @@ from datetime import datetime, UTC
 
 import pytest
 
-from okto_pulse.core.application.use_cases import card_crud, spec_crud
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases import card_crud, spec_crud
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
 )
-from okto_pulse.core.domain.enums import CardStatus, SpecStatus
+from core.domain.enums import CardStatus, SpecStatus
 
 
 _CASES = (

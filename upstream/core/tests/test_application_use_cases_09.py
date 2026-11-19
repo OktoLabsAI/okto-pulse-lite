@@ -14,8 +14,8 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.application.purity_gate import run_application_purity_gate
-from okto_pulse.core.application.use_cases import (
+from core.application.purity_gate import run_application_purity_gate
+from core.application.use_cases import (
     ActorContext,
     CommandValidationError,
     CreateBoardCommand,
@@ -28,9 +28,9 @@ from okto_pulse.core.application.use_cases import (
     UseCase,
     commit,
 )
-from okto_pulse.core.models import BoardCreate, IdeationMove
+from core.models import BoardCreate, IdeationMove
 from sqlalchemy_test_models import Board, Ideation, IdeationStatus
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
+from core.runtime_registry import resolve_unit_of_work_factory
 from spec_planning_fixtures import manifest_payload
 
 ACTOR = "uc09-actor"

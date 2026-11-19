@@ -9,23 +9,23 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeEvidenceSelectorKind,
     CodeEvidenceType,
     CodeTraceabilitySubjectType,
     ImplementationTargetRole,
 )
-from okto_pulse.core.domain.mcp_permission_registry import (
+from core.domain.mcp_permission_registry import (
     MCP_TOOL_PERMISSION_POLICIES,
 )
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.mcp.code_traceability_tools import (
+from core.mcp.catalog import CoreMcpCatalog
+from core.mcp.code_traceability_tools import (
     _closed_input,
     _closed_tool,
     register_code_traceability_tools,
 )
-from okto_pulse.core.mcp import server
-from okto_pulse.core.models.code_traceability import ImplementationTargetUpdateInput
+from core.mcp import server
+from core.models.code_traceability import ImplementationTargetUpdateInput
 
 
 EXPECTED_TOOLS = {

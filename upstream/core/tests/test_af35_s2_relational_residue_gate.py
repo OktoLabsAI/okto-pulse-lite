@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.af35_s2_relational_residue_gate import (
+from core.application.boundary.af35_s2_relational_residue_gate import (
     LEDGER_STATUS_UNLEDGERED,
     run_af35_s2_relational_residue_gate,
     validate_af35_s2_residue_ledger,

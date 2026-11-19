@@ -5,14 +5,14 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.domain.delivery_impact import (
+from core.domain.delivery_impact import (
     DeliveryImpactObservation, compose_delivery_impact, reusable_impact_block,
     require_impact_observation, progress_affects_impact_source,
 )
-from okto_pulse.core.domain.delivery_progress import DeliveryProgress
-from okto_pulse.core.domain.delivery_selection import current_delivery_selection, seal_delivery_selection
-from okto_pulse.core.models.delivery_selection import DeliverySelectionInput
-from okto_pulse.core.models.schemas import CardMove
+from core.domain.delivery_progress import DeliveryProgress
+from core.domain.delivery_selection import current_delivery_selection, seal_delivery_selection
+from core.models.delivery_selection import DeliverySelectionInput
+from core.models.schemas import CardMove
 from test_delivery_net_impact import A, B, claim, file
 from test_delivery_selection import SCOPE, RECORD
 from test_delivery_evidence_domain import SNAPSHOT
@@ -55,7 +55,7 @@ def test_observation_must_match_identity_revision_and_all_material_checkpoints()
 
 
 def test_current_manifest_explicitly_distinguishes_manual_impact_from_reused_basis():
-    from okto_pulse.core.domain.delivery_selection import report_reuses_impact
+    from core.domain.delivery_selection import report_reuses_impact
     manual = seal_delivery_selection(scope=SCOPE, card_version=1, revision=1, records=[RECORD], obligations=SNAPSHOT.obligations, impact=None)
     assert manual["contract_version"] == "card-delivery-selection/v2"
     assert manual["impact_basis"] is None
@@ -80,8 +80,8 @@ def test_client_cannot_supply_trust_metadata(extra):
 async def test_real_report_writer_reuses_port_result_under_require_without_retyping(db_factory, monkeypatch, case):
     from test_impact_evidence_enforcement import _card_in_progress, _REPORT_KWARGS, _VALID_BLOCK
     from test_card_lifecycle import USER_ID
-    from okto_pulse.core.services.main import CardService
-    from okto_pulse.core.services import delivery_evidence as service
+    from core.services.main import CardService
+    from core.services import delivery_evidence as service
     card_id = await _card_in_progress(db_factory, mode="require")
     async with db_factory() as session:
         writer = CardService(session)

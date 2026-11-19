@@ -4,11 +4,11 @@ import pytest
 
 from test_r01a_boards_uow import USER, client  # noqa: F401
 from test_default_board_config_api import _isolate_committed_global_templates  # noqa: F401
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.default_board_config import router
-from okto_pulse.core.domain.permissions import PERMISSION_REGISTRY
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.ports.authentication import Principal
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.default_board_config import router
+from core.domain.permissions import PERMISSION_REGISTRY
+from core.domain.realm import LOCAL_REALM_ID
+from core.ports.authentication import Principal
 
 BASE = "/api/v1/default-board-config"
 

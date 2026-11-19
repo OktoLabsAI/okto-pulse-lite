@@ -4,11 +4,11 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi.routing import APIRoute
 
-from okto_pulse.core.services.analytics_service import (
+from core.services.analytics_service import (
     _bucket_key,
     _build_velocity_buckets,
 )
-from okto_pulse.community.api.analytics import (
+from pulse_lite.api.analytics import (
     router,
 )
 

@@ -5,10 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
-from okto_pulse.core.kg import rebuild_audit
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey, RebuildAuditObservationBudget
-from okto_pulse.core.services.kg_health_service import _read_cognitive_health_counts, _read_current_kg_generation
+from pulse_lite.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
+from core.kg import rebuild_audit
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey, RebuildAuditObservationBudget
+from core.services.kg_health_service import _read_cognitive_health_counts, _read_current_kg_generation
 
 
 def current_item(status="pending", generation="generation"):
@@ -96,7 +96,7 @@ def test_observation_aggregate_bytes_and_no_unbounded_fallback(observation, monk
 
 def test_health_generation_observation_preserves_temporary_files_and_detects_invalid_pointer(observation, monkeypatch):
     store, cognitive = observation
-    from okto_pulse.core.kg import interfaces
+    from core.kg import interfaces
 
     monkeypatch.setattr(interfaces, "get_kg_registry", lambda: SimpleNamespace(require_rebuild_audit_artifact_store=lambda: store))
     generation = "675c43ee-7d91-4cc3-8f87-44eeb293f90c"
@@ -129,7 +129,7 @@ def test_latest_generation_order_and_item_interpretation_are_preserved(observati
 
 
 def test_expired_observation_stops_before_json_decoding(observation, monkeypatch):
-    from okto_pulse.community.adapters import rebuild_audit_storage as adapter
+    from pulse_lite.adapters import rebuild_audit_storage as adapter
 
     store, _path = observation
     clock = iter([0.0, 1.0])
@@ -143,7 +143,7 @@ def test_expired_observation_stops_before_json_decoding(observation, monkeypatch
 
 
 def test_artifact_changed_during_observation_is_not_a_complete_snapshot(observation, monkeypatch):
-    from okto_pulse.community.adapters import rebuild_audit_storage as adapter
+    from pulse_lite.adapters import rebuild_audit_storage as adapter
 
     store, path = observation
     decode = json.loads

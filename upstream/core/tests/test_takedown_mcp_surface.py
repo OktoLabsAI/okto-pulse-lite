@@ -8,27 +8,27 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.mcp_card_crud import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.mcp_card_crud import (
     McpDeleteCardCommand,
     McpDeleteCardUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_ideation_crud import (
+from core.application.use_cases.mcp_ideation_crud import (
     McpDeleteIdeationCommand,
     McpDeleteIdeationUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_refinement_crud import (
+from core.application.use_cases.mcp_refinement_crud import (
     McpDeleteRefinementCommand,
     McpDeleteRefinementUseCase,
 )
-from okto_pulse.core.application.use_cases.spec_crud import (
+from core.application.use_cases.spec_crud import (
     DeleteSpecCommand,
     DeleteSpecUseCase,
 )
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.services.main import GovernedArtifactDeletionReceipt
+from core.domain.permissions import PermissionSet
+from core.domain.realm import LOCAL_REALM_ID
+from core.mcp import server as mcp_server
+from core.services.main import GovernedArtifactDeletionReceipt
 
 
 class _UowContext:

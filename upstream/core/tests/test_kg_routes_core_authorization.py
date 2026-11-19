@@ -9,16 +9,16 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.kg_routes_crud import (
+from core.application.use_cases.kg_routes_crud import (
     DeleteBoardKgCommand,
     DeleteBoardKgUseCase,
 )
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from core.domain.permissions import PermissionSet
+from core.domain.realm import LOCAL_REALM_ID
 
 
 BOARD_ID = "board-kg-auth"

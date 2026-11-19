@@ -2,7 +2,7 @@ import pytest
 from pydantic import ValidationError
 from test_delivery_inline_execution import command as inline_command
 from test_delivery_batch import batch, progress
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand
 
 
 def implementation(ref="proof", **changes):

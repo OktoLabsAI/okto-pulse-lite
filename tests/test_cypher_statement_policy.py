@@ -23,7 +23,7 @@ for _path in (str(REPO_SRC), str(CORE_SRC)):
     if _path not in sys.path:
         sys.path.insert(0, _path)
 
-from okto_pulse.community.adapters.cypher_statement_policy import (
+from pulse_lite.adapters.cypher_statement_policy import (
     PROVEN_READ_ONLY_CALLS,
     leading_statement_token,
     statement_is_write,
@@ -192,10 +192,10 @@ class TestVectorDetection:
 def _adapter_classifiers():
     """The three functions that used to each own a copy of this policy."""
 
-    from okto_pulse.community.adapters.grafx_cypher_executor import (
+    from pulse_lite.adapters.grafx_cypher_executor import (
         statement_is_write as grafx_executor,
     )
-    from okto_pulse.community.adapters.grafx_global_discovery_runtime import (
+    from pulse_lite.adapters.grafx_global_discovery_runtime import (
         _statement_is_write as grafx_global,
     )
 
@@ -230,7 +230,7 @@ def test_every_adapter_returns_the_shared_answer(
 def test_the_grafx_global_runtime_still_refuses_unusable_input() -> None:
     # Its own contract, kept: the shared policy decides what a write is, not
     # whether the caller passed something usable at all.
-    from okto_pulse.community.adapters.grafx_global_discovery_runtime import (
+    from pulse_lite.adapters.grafx_global_discovery_runtime import (
         _statement_is_write as grafx_global,
     )
 
@@ -247,7 +247,7 @@ def test_converging_the_allowlist_removes_only_an_unnecessary_fence() -> None:
     never needed; it must NOT mean an unknown or nested procedure slips through.
     """
 
-    from okto_pulse.community.adapters.grafx_cypher_executor import statement_is_write
+    from pulse_lite.adapters.grafx_cypher_executor import statement_is_write
 
     # No longer fenced.
     assert statement_is_write("CALL QUERY_VECTOR_INDEX('t','i',$v,5)") is False
@@ -269,7 +269,7 @@ def test_the_policy_module_does_not_load_an_engine() -> None:
 
     script = (
         "import sys\n"
-        "import okto_pulse.community.adapters.cypher_statement_policy as policy\n"
+        "import pulse_lite.adapters.cypher_statement_policy as policy\n"
         "assert policy is not None\n"
         "leaked = sorted(\n"
         "    name for name in sys.modules\n"

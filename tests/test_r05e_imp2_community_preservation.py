@@ -21,8 +21,8 @@ import r05e_community_preservation_smoke as smoke  # noqa: E402
 
 def test_json_evidence_defaults_to_loaded_release_versions(monkeypatch, capsys):
     import json
-    from okto_pulse.core import __version__ as core_version
-    from okto_pulse.community import __version__ as community_version
+    from core import __version__ as core_version
+    from pulse_lite import __version__ as community_version
 
     monkeypatch.delenv("R15B_CORE_VERSION", raising=False)
     monkeypatch.delenv("R15B_COMMUNITY_VERSION", raising=False)

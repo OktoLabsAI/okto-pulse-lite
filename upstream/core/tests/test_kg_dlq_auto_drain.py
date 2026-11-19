@@ -21,9 +21,9 @@ from unittest.mock import patch
 import pytest
 import pytest_asyncio
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
+from core.application.processors.consolidation import ConsolidationProcessor
 from sqlalchemy_test_models import Board
-from okto_pulse.core.services.kg_health_service import get_kg_health
+from core.services.kg_health_service import get_kg_health
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -155,7 +155,7 @@ class _ReprocessPatcher:
     """Context manager that patches reprocess_dead_letter_rows at the
     dead_letter_inspector_service module level.
 
-    _run_dlq_auto_drain does ``from okto_pulse.core.services.dead_letter_inspector_service
+    _run_dlq_auto_drain does ``from core.services.dead_letter_inspector_service
     import reprocess_dead_letter_rows`` inside its body, so we patch the
     function on the service module and it is picked up on the next import.
     """
@@ -166,7 +166,7 @@ class _ReprocessPatcher:
         self._module = None
 
     def __enter__(self):
-        import okto_pulse.core.services.dead_letter_inspector_service as svc
+        import core.services.dead_letter_inspector_service as svc
 
         self._module = svc
         self._orig = svc.reprocess_dead_letter_rows
@@ -268,7 +268,7 @@ async def test_auto_drain_skips_every_administratively_reserved_board(
 ) -> None:
     """A reservation preserves the DLQ delta for governed observation."""
 
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     board_id = "board-reserved-dlq"
 
@@ -313,7 +313,7 @@ async def test_auto_drain_fails_closed_without_reliable_reservation_reader(
 ) -> None:
     """Optional/legacy stores cannot bypass the administrative reservation."""
 
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     board_id = "board-unprovable-reservation"
 
@@ -354,7 +354,7 @@ async def test_auto_drain_fails_closed_without_reliable_reservation_reader(
 async def test_auto_drain_lease_loss_before_requeue_commit_fails_closed(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     board_id = "board-dlq-lease-loss"
     dlq_row = _fake_dlq_row(board_id, attempts=0)
@@ -525,7 +525,7 @@ async def test_poison_pill_excluded_and_warned(caplog):
             logging.WARNING, logger="okto_pulse.kg.consolidation_worker"
         ):
             with patch(
-                "okto_pulse.core.infra.config.get_settings",
+                "core.infra.config.get_settings",
                 return_value=_FakeSettings(),
             ):
                 await worker.run_dlq_auto_drain()

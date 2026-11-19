@@ -2,9 +2,9 @@
 
 from typing import get_args
 
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey, RebuildAuditNamespace
-from okto_pulse.community.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
-from okto_pulse.community.adapters import kg_artifact_recovery as custody
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey, RebuildAuditNamespace
+from pulse_lite.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
+from pulse_lite.adapters import kg_artifact_recovery as custody
 
 
 def test_every_declared_artifact_namespace_is_preserved(tmp_path):

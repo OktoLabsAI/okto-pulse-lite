@@ -8,7 +8,7 @@ from test_implementation_responsibility import (
     card,
 )
 from test_requirement_verification import resolve
-from okto_pulse.core.ports.delivery_inventory import default_delivery_inventory_policy
+from core.ports.delivery_inventory import default_delivery_inventory_policy
 
 
 def inventory(data=None, cards=None):

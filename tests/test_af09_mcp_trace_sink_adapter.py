@@ -7,7 +7,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from okto_pulse.community.adapters.mcp_trace import (
+from pulse_lite.adapters.mcp_trace import (
     JsonlMcpTraceSink,
     build_mcp_trace_sink_from_env,
     mcp_trace_enabled_from_env,
@@ -100,12 +100,12 @@ def test_jsonl_sink_serializes_concurrent_appends(tmp_path: Path) -> None:
 
 def test_community_main_injects_env_built_trace_sink() -> None:
     # Resolve the module path WITHOUT importing it: importing
-    # okto_pulse.community.main runs `app = _build_module_app()` at module
+    # pulse_lite.main runs `app = _build_module_app()` at module
     # level, which executes the whole composition root and registers runtime
     # values (including the relational application adapter). That leaks into
     # later tests and makes them fail out of order. This assertion only needs
     # the source text, so locate the file via the spec instead.
-    spec = importlib.util.find_spec("okto_pulse.community.main")
+    spec = importlib.util.find_spec("pulse_lite.main")
     assert spec is not None and spec.origin is not None
 
     source = Path(spec.origin).read_text(encoding="utf-8")

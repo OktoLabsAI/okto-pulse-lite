@@ -2,7 +2,7 @@ from copy import deepcopy
 
 import pytest
 
-from okto_pulse.core.domain.spec_evaluation import (
+from core.domain.spec_evaluation import (
     evaluate_spec_decomposition, spec_evaluation_is_current,
     previous_spec_evaluations, project_spec_evaluation,
 )

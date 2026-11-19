@@ -12,22 +12,22 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract,
     initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory,
     install_community_sqlite_pragmas,
 )
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 
-from okto_pulse.core.domain import code_traceability as domain
-from okto_pulse.core.ports import code_traceability as traceability_port
+from core.domain import code_traceability as domain
+from core.ports import code_traceability as traceability_port
 from test_code_traceability_persistence import _attestation_bundle
 
 
@@ -539,8 +539,8 @@ def test_current_refinement_and_frozen_spec_card_source_context(tmp_path: Path) 
 
         # Persist a real equal-digest status edge. Native projection can reuse
         # v3 at v4, and loses that compatibility on any content change.
-        from okto_pulse.community.adapters.sqlalchemy_models import Refinement
-        from okto_pulse.core.domain.refinement_source_compatibility import compatibility_change, refinement_source_digest
+        from pulse_lite.adapters.sqlalchemy_models import Refinement
+        from core.domain.refinement_source_compatibility import compatibility_change, refinement_source_digest
         async with sessions() as session:
             await session.execute(text("UPDATE refinements SET status = 'review' WHERE id = 'refinement-1'"))
             root = await session.get(Refinement, "refinement-1")

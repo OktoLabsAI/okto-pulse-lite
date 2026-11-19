@@ -18,8 +18,8 @@ import ast
 
 import pytest
 
-from okto_pulse.core.repositories.core_orm_import_gate import CORE_ORM_IMPORT_ALLOWLIST
-from okto_pulse.core.repositories.orm_consumer_split_inventory import (
+from core.repositories.core_orm_import_gate import CORE_ORM_IMPORT_ALLOWLIST
+from core.repositories.orm_consumer_split_inventory import (
     CATEGORY_DB_PROVIDER,
     CATEGORY_ORM_DEFINITION,
     STATUS_PRESERVED_R01B,
@@ -34,9 +34,9 @@ from okto_pulse.core.repositories.orm_consumer_split_inventory import (
 )
 
 # A registered file per cluster, for building well-formed guard fixtures.
-_REST_FILE = "src/okto_pulse/core/api/qa.py"
-_SERVICE_FILE = "src/okto_pulse/core/services/board_governance.py"
-_WORKER_FILE = "src/okto_pulse/core/kg/health.py"
+_REST_FILE = "src/core/api/qa.py"
+_SERVICE_FILE = "src/core/services/board_governance.py"
+_WORKER_FILE = "src/core/kg/health.py"
 _HISTORICAL_ALLOWLIST = {
     _REST_FILE: "rest",
     _SERVICE_FILE: "service",
@@ -70,11 +70,11 @@ def test_inventory_spans_multiple_surfaces():
 
 
 _PROVIDER_FORMS = [
-    ("direct", "from okto_pulse.core.infra.database import get_engine\nx = get_engine()\n", {"get_engine"}),
-    ("alias_module", "import okto_pulse.core.infra.database as dbmod\nx = dbmod.get_session_factory()\n", {"get_session_factory"}),
-    ("from_pkg_attr", "from okto_pulse.core.infra import database\nx = database.get_engine()\n", {"get_engine"}),
-    ("bare_dotted", "import okto_pulse.core.infra.database\nx = okto_pulse.core.infra.database.get_db\n", {"get_db"}),
-    ("base_excluded", "from okto_pulse.core.infra import database\nx = database.Base\n", set()),
+    ("direct", "from core.infra.database import get_engine\nx = get_engine()\n", {"get_engine"}),
+    ("alias_module", "import core.infra.database as dbmod\nx = dbmod.get_session_factory()\n", {"get_session_factory"}),
+    ("from_pkg_attr", "from core.infra import database\nx = database.get_engine()\n", {"get_engine"}),
+    ("bare_dotted", "import core.infra.database\nx = core.infra.database.get_db\n", {"get_db"}),
+    ("base_excluded", "from core.infra import database\nx = database.Base\n", set()),
 ]
 
 
@@ -128,7 +128,7 @@ def test_guard_passes_clean_per_cluster_batch():
 def test_guard_individual_failure_modes():
     # register-before-remove: a file NOT in the allowlist cannot be batch-removed.
     unreg = OrmBatchRemovalDeclaration(groups=(
-        OrmRemovalGroup(group_id="g", owner="o", files=("src/okto_pulse/core/api/_never_registered.py",),
+        OrmRemovalGroup(group_id="g", owner="o", files=("src/core/api/_never_registered.py",),
                         before_count=2, after_count=1, register_before_remove=True),
     ))
     assert any(
@@ -171,9 +171,9 @@ def test_guard_individual_failure_modes():
 # ---------------------------------------------------------------------------
 
 def test_verify_migrated_happy_path_for_vanished_file():
-    prev = {**CORE_ORM_IMPORT_ALLOWLIST, "src/okto_pulse/core/_gone.py": "service"}
+    prev = {**CORE_ORM_IMPORT_ALLOWLIST, "src/core/_gone.py": "service"}
     res = verify_migrated(prev)
-    assert "src/okto_pulse/core/_gone.py" in res["migrated"]
+    assert "src/core/_gone.py" in res["migrated"]
     assert res["still_coupled"] == []
 
 
@@ -181,8 +181,8 @@ def test_verify_migrated_detects_still_coupled(tmp_path):
     api = tmp_path / "src" / "okto_pulse" / "core" / "api"
     api.mkdir(parents=True)
     (api / "_drifter.py").write_text(
-        "from okto_pulse.core.models.db import Board\nx = Board\n", encoding="utf-8")
-    prev = {"src/okto_pulse/core/api/_drifter.py": "rest"}
+        "from core.models.db import Board\nx = Board\n", encoding="utf-8")
+    prev = {"src/core/api/_drifter.py": "rest"}
     res = verify_migrated(prev, core_root=tmp_path / "src" / "okto_pulse" / "core")
-    assert "src/okto_pulse/core/api/_drifter.py" in res["still_coupled"]
+    assert "src/core/api/_drifter.py" in res["still_coupled"]
     assert res["migrated"] == []

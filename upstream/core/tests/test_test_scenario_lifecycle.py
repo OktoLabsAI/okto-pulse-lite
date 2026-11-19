@@ -27,17 +27,17 @@ import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.core.infra.database import get_db
+from pulse_lite.api import auth_deps as _auth_mod
+from core.infra.database import get_db
 from sqlalchemy_test_models import Board, Card, CardStatus, CardType, Spec, SpecStatus
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     CardMove,
     SpecUpdate,
     TestScenarioWrite as ScenarioWrite,
 )
-from okto_pulse.core.services.main import CardService, SpecService
-from okto_pulse.core.services.resource_gate import ResourceGateService
-from okto_pulse.core.services.test_scenario_lifecycle import StatusNotMutableError
+from core.services.main import CardService, SpecService
+from core.services.resource_gate import ResourceGateService
+from core.services.test_scenario_lifecycle import StatusNotMutableError
 
 USER = "tsl-user"
 # A grandfathered direct automated-test-pointer (test_file_path + test_function)
@@ -105,11 +105,11 @@ async def _seed_spec(
         # Scenarios are separate version-fenced policy subjects in the native
         # contract; their authority is not inferred from the parent Spec.
         from datetime import datetime, timezone
-        from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+        from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
             CommunitySqlAlchemySemanticGuidelineAssessment,
         )
-        from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-        from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+        from core.domain.guideline_policy import PolicyEntityType
+        from core.domain.quality_canonicalization import canonical_sha256
         adapter = CommunitySqlAlchemySemanticGuidelineAssessment(db)
         for scenario in scenarios or []:
             await adapter.record_semantic_subject_mutation(
@@ -144,9 +144,9 @@ async def _mark_card_resources_na(db, board_id: str, card_id: str) -> None:
 
 def test_leaf_exports_and_local_copies_removed():
     # ts_0547ae44
-    import okto_pulse.core.mcp.server as server
-    import okto_pulse.core.services.main as main
-    import okto_pulse.core.services.test_scenario_lifecycle as leaf
+    import core.mcp.server as server
+    import core.services.main as main
+    import core.services.test_scenario_lifecycle as leaf
 
     for name in (
         "EVIDENCE_REQUIRED_KEYS",
@@ -168,7 +168,7 @@ def test_leaf_exports_and_local_copies_removed():
 
 def test_services_main_does_not_import_mcp_server():
     # ts_92e31fdb — no inverted dependency services -> mcp.server
-    import okto_pulse.core.services.main as main
+    import core.services.main as main
 
     tree = ast.parse(inspect.getsource(main))
     imported: set[str] = set()
@@ -178,7 +178,7 @@ def test_services_main_does_not_import_mcp_server():
         elif isinstance(node, ast.Import):
             for alias in node.names:
                 imported.add(alias.name)
-    offenders = [m for m in imported if m and m.startswith("okto_pulse.core.mcp")]
+    offenders = [m for m in imported if m and m.startswith("core.mcp")]
     assert offenders == [], f"services.main must not import mcp: {offenders}"
 
 
@@ -443,11 +443,11 @@ async def test_last_criterion_removal_survives_delayed_event_and_queue_preparati
     """The event wakes the owner; the worker reads the latest relational links."""
     from sqlalchemy import select
     from sqlalchemy_test_models import ConsolidationQueue, DomainEventRow
-    from okto_pulse.core.application.processors.consolidation import _prepare_deterministic_projection
-    from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-    from okto_pulse.core.events.types import SpecSemanticChanged
-    from okto_pulse.core.ports.structured_spec import register_structured_spec_store
-    from okto_pulse.community.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
+    from core.application.processors.consolidation import _prepare_deterministic_projection
+    from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+    from core.events.types import SpecSemanticChanged
+    from core.ports.structured_spec import register_structured_spec_store
+    from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
 
     # This exercises the current worker, including architecture classification
     # reads. The narrow CRUD fake does not implement that projection contract.
@@ -859,7 +859,7 @@ async def test_exact_status_replay_skips_persistence(db_factory, monkeypatch):
         raise AssertionError("an exact replay must not persist or commit")
 
     monkeypatch.setattr(
-        "okto_pulse.core.services.main._application_commit",
+        "core.services.main._application_commit",
         _unexpected_commit,
     )
     async with db_factory() as db:
@@ -875,7 +875,7 @@ async def test_exact_status_replay_skips_persistence(db_factory, monkeypatch):
 
 @pytest_asyncio.fixture
 async def rest_client(db_factory):
-    from okto_pulse.community.api.specs import router as specs_router
+    from pulse_lite.api.specs import router as specs_router
 
     _b, approved_id, _c = await _seed_spec(
         db_factory,

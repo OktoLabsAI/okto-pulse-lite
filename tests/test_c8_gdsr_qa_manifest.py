@@ -3,23 +3,23 @@
 from __future__ import annotations
 
 import asyncio
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 import sqlite3
 from pathlib import Path
 
-import okto_pulse.core.infra.database as database_module
-from okto_pulse.community.adapters.board_source_reader import (
+import core.infra.database as database_module
+from pulse_lite.adapters.board_source_reader import (
     _REQUIRED_SOURCE_COLUMNS,
     _REQUIRED_SOURCE_TABLES,
 )
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+from pulse_lite.adapters.relational_schema_lifecycle import (
     register_community_relational_schema_lifecycle,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES,
     GLOBAL_DISCOVERY_SOURCE_TRIGGER_MANIFEST_VERSION,
 )
-from okto_pulse.community.adapters.sqlite_verification_currentness import (
+from pulse_lite.adapters.sqlite_verification_currentness import (
     install_verification_currentness_functions,
 )
 

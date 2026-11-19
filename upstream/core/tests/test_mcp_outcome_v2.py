@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from okto_pulse.core.mcp.outcome import (
+from core.mcp.outcome import (
     McpToolOutcome,
     coerce_mcp_tool_outcome,
 )

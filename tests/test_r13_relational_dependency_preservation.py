@@ -8,17 +8,17 @@ import sys
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-import okto_pulse.community.adapters.sqlalchemy_database as _db
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+import pulse_lite.adapters.sqlalchemy_database as _db
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.core.domain.realm import RealmScope
+from core.domain.realm import RealmScope
 
 
 def test_r13_sqlalchemy_adapter_import_does_not_import_asyncpg() -> None:
     code = (
         "import sys; "
-        "import okto_pulse.community.adapters.sqlalchemy_database; "
+        "import pulse_lite.adapters.sqlalchemy_database; "
         "raise SystemExit(1 if 'asyncpg' in sys.modules else 0)"
     )
     result = subprocess.run([sys.executable, "-c", code], check=False)

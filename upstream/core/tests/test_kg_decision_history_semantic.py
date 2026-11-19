@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 
-from okto_pulse.core.kg.kg_service import KGService
+from core.kg.kg_service import KGService
 
 
 class TestSignatureContract:
@@ -37,7 +37,7 @@ class TestStoreFindByTopicSemantic:
     """The semantic store method is part of the core test provider surface."""
 
     def test_memory_store_exposes_method(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+        from core.kg.providers.testing.memory_graph_store import (
             InMemoryGraphStore,
         )
 
@@ -68,7 +68,7 @@ class TestMergePreservesTextOrderWhenSemanticFails:
 
         # Patch the service's _get_graph_store hook via module-level function
         # used inside kg_service.py.
-        import okto_pulse.core.kg.kg_service as kg_service_mod
+        import core.kg.kg_service as kg_service_mod
 
         original = kg_service_mod._get_graph_store
         kg_service_mod._get_graph_store = lambda: FakeStore()
@@ -93,7 +93,7 @@ class TestMergePreservesTextOrderWhenSemanticFails:
                     ["dec-42", "Paraphrase", "C", "ts", 0.9, 0.7, None, None],
                 ]
 
-        import okto_pulse.core.kg.kg_service as kg_service_mod
+        import core.kg.kg_service as kg_service_mod
 
         original = kg_service_mod._get_graph_store
         kg_service_mod._get_graph_store = lambda: FakeStore()
@@ -120,7 +120,7 @@ class TestUseSemanticFalseDisablesPath:
                 calls["semantic"] += 1
                 return []
 
-        import okto_pulse.core.kg.kg_service as kg_service_mod
+        import core.kg.kg_service as kg_service_mod
 
         original = kg_service_mod._get_graph_store
         kg_service_mod._get_graph_store = lambda: FakeStore()
@@ -139,7 +139,7 @@ class TestUseSemanticFalseDisablesPath:
             def find_by_topic(self, *a, **kw):
                 return [["dec-1", "Retry", "Content", created_at, 0.9, 0.8, None, None]]
 
-        import okto_pulse.core.kg.kg_service as kg_service_mod
+        import core.kg.kg_service as kg_service_mod
 
         original = kg_service_mod._get_graph_store
         kg_service_mod._get_graph_store = lambda: FakeStore()
@@ -168,7 +168,7 @@ class TestSemanticSkippedWhenMaxRowsReached:
                 calls["semantic"] += 1
                 return []
 
-        import okto_pulse.core.kg.kg_service as kg_service_mod
+        import core.kg.kg_service as kg_service_mod
 
         original = kg_service_mod._get_graph_store
         kg_service_mod._get_graph_store = lambda: FakeStore()

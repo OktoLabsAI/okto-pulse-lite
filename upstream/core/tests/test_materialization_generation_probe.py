@@ -6,7 +6,7 @@ import time
 
 import pytest
 
-from okto_pulse.core.services import kg_health_service as health
+from core.services import kg_health_service as health
 
 
 @pytest.mark.asyncio

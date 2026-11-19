@@ -22,7 +22,7 @@ from sqlalchemy_test_models import (
     StoryIdeationLink,
     Topic,
 )
-from okto_pulse.core.ports.analytics_read import (
+from core.ports.analytics_read import (
     AnalyticsFact,
     AnalyticsFilter,
     AnalyticsQuery,

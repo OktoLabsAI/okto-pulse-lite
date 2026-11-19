@@ -19,23 +19,23 @@ import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import default_board_config as default_board_config_api
-from okto_pulse.community.api import guidelines as guidelines_api
-from okto_pulse.community.api.default_board_config import (
+from pulse_lite.api import default_board_config as default_board_config_api
+from pulse_lite.api import guidelines as guidelines_api
+from pulse_lite.api.default_board_config import (
     router as default_board_config_router,
 )
-from okto_pulse.community.api.guidelines import router as guidelines_router
-from okto_pulse.core.application.scope import QueryScope
-from okto_pulse.community.api.auth_deps import (
+from pulse_lite.api.guidelines import router as guidelines_router
+from core.application.scope import QueryScope
+from pulse_lite.api.auth_deps import (
     get_realm_id,
     require_principal,
     require_user,
 )
-from okto_pulse.core.domain.permissions import get_builtin_presets
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.models.schemas import GuidelineCreate
-from okto_pulse.core.ports.authentication import Principal
+from core.domain.permissions import get_builtin_presets
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
+from core.models.schemas import GuidelineCreate
+from core.ports.authentication import Principal
 
 USER = "af23-guidelines-user"
 OTHER = "af23-guidelines-other"
@@ -158,7 +158,7 @@ async def _seed_guideline(
     board_id: str | None = None,
     tags: list[str] | None = None,
 ) -> str:
-    from okto_pulse.core.services.main import GuidelineService
+    from core.services.main import GuidelineService
 
     async with get_session_factory()() as db:
         guideline = await GuidelineService(db).create_guideline(
@@ -176,7 +176,7 @@ async def _seed_guideline(
 
 
 async def _native_default_ref(guideline_id: str, *, priority: int = 0) -> dict:
-    from okto_pulse.core.services.main import GuidelineService
+    from core.services.main import GuidelineService
 
     async with get_session_factory()() as db:
         guideline = await GuidelineService(db).get_guideline(
@@ -195,8 +195,8 @@ async def _native_default_ref(guideline_id: str, *, priority: int = 0) -> dict:
 
 
 async def _link_guideline(board_id: str, guideline_id: str, priority: int = 1) -> None:
-    from okto_pulse.core.domain.guideline_policy import GuidelineEnforcement
-    from okto_pulse.core.services.main import GuidelineService
+    from core.domain.guideline_policy import GuidelineEnforcement
+    from core.services.main import GuidelineService
 
     async with get_session_factory()() as db:
         service = GuidelineService(db)
@@ -271,7 +271,7 @@ async def test_ts1_foreign_board_unlink_is_fail_closed(
 async def test_shared_viewer_reads_guidelines_but_cannot_mutate(
     client: TestClient,
 ) -> None:
-    from okto_pulse.core.ports.relational_application import (
+    from core.ports.relational_application import (
         require_relational_application_adapter,
     )
 
@@ -301,7 +301,7 @@ async def test_shared_viewer_reads_guidelines_but_cannot_mutate(
 async def test_shared_editor_can_unlink_through_current_writer(
     client: TestClient,
 ) -> None:
-    from okto_pulse.core.ports.relational_application import (
+    from core.ports.relational_application import (
         require_relational_application_adapter,
     )
 
@@ -325,7 +325,7 @@ async def test_shared_editor_can_unlink_through_current_writer(
 
 @pytest.mark.asyncio
 async def test_ts2_owner_floor_is_preserved_when_query_scope_is_none() -> None:
-    from okto_pulse.core.services import GuidelineService
+    from core.services import GuidelineService
 
     guideline_id = await _seed_guideline(USER)
 
@@ -342,7 +342,7 @@ async def test_ts2_owner_floor_is_preserved_when_query_scope_is_none() -> None:
 
 @pytest.mark.asyncio
 async def test_ts2_query_scope_actor_is_authoritative_when_present() -> None:
-    from okto_pulse.core.services import GuidelineService
+    from core.services import GuidelineService
 
     owner_guideline = await _seed_guideline(USER)
     other_guideline = await _seed_guideline(OTHER)
@@ -373,7 +373,7 @@ async def test_ts2_query_scope_actor_is_authoritative_when_present() -> None:
 
 @pytest.mark.asyncio
 async def test_guideline_tag_filter_matches_exact_member_in_multi_tag_arrays() -> None:
-    from okto_pulse.core.services import GuidelineService
+    from core.services import GuidelineService
 
     tag = f"af23-alpha-{uuid.uuid4().hex}"
     single = await _seed_guideline(USER, tags=[tag])
@@ -407,8 +407,8 @@ def _class_source(path: Path, class_name: str) -> str:
 
 
 async def _call_mcp_tool(tool_name: str, **kwargs) -> dict:
-    from okto_pulse.core.mcp import server as mcp_server
-    from okto_pulse.core.domain.permissions import (
+    from core.mcp import server as mcp_server
+    from core.domain.permissions import (
         PermissionSet,
         get_builtin_presets,
     )
@@ -456,7 +456,7 @@ async def test_mcp_list_guidelines_rejects_invalid_page_windows(
 
 
 def test_mcp_list_guidelines_schema_uses_integer_page_fields() -> None:
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     tool = mcp_server.mcp._tool_manager._tools["okto_pulse_list_guidelines"]
 
@@ -487,7 +487,7 @@ def test_ts3_mcp_guideline_tools_use_scoped_use_cases_not_board_owner() -> None:
 async def test_ts4_default_candidates_are_scoped_and_global_only(
     client: TestClient,
 ) -> None:
-    from okto_pulse.core.services.default_board_configuration import (
+    from core.services.default_board_configuration import (
         DefaultBoardConfigurationService,
     )
 
@@ -527,7 +527,7 @@ async def test_ts4_default_candidates_are_scoped_and_global_only(
 async def test_ts4_default_guideline_refs_reject_inline_missing_and_foreign(
     client: TestClient,
 ) -> None:
-    from okto_pulse.core.services.default_board_configuration import (
+    from core.services.default_board_configuration import (
         DefaultBoardConfigurationService,
     )
 
@@ -601,7 +601,7 @@ def test_ts4_mcp_default_guideline_tools_pass_query_scope() -> None:
 
 @pytest.mark.asyncio
 async def test_ts5_mcp_unlink_without_board_grant_is_denied() -> None:
-    from okto_pulse.core.ports.relational_application import (
+    from core.ports.relational_application import (
         require_relational_application_adapter,
     )
 
@@ -609,7 +609,7 @@ async def test_ts5_mcp_unlink_without_board_grant_is_denied() -> None:
     guideline_id = await _seed_guideline(OTHER)
     await _link_guideline(board_id, guideline_id, priority=1)
 
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=None)):
@@ -633,8 +633,8 @@ async def test_ts5_mcp_unlink_without_board_grant_is_denied() -> None:
 
 @pytest.mark.asyncio
 async def test_ts5_mcp_same_scope_unlinks_and_retains_history() -> None:
-    from okto_pulse.core.domain.guideline_policy import GuidelineBindingState
-    from okto_pulse.core.ports.relational_application import (
+    from core.domain.guideline_policy import GuidelineBindingState
+    from core.ports.relational_application import (
         require_relational_application_adapter,
     )
 

@@ -7,19 +7,19 @@ from collections.abc import Awaitable, Callable
 import pytest
 from fastapi import HTTPException, Response
 
-from okto_pulse.community.api import (
+from pulse_lite.api import (
     architecture,
     ideations,
     refinements,
     resource_gate,
     specs,
 )
-from okto_pulse.core.application.use_cases import ConflictError
-from okto_pulse.core.domain.human_validation_cycle import (
+from core.application.use_cases import ConflictError
+from core.domain.human_validation_cycle import (
     LifecycleTransitionConflictError,
     SubjectEditRequiresDraftError,
 )
-from okto_pulse.core.inbound.human_validation_cycle_error import (
+from core.inbound.human_validation_cycle_error import (
     project_subject_edit_requires_draft_error,
 )
 

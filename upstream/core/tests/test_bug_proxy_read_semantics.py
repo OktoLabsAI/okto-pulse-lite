@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import kg_service
-from okto_pulse.core.ports.card_projection import bug_origin_proxy_read_metadata
+from core.kg import kg_service
+from core.ports.card_projection import bug_origin_proxy_read_metadata
 
 
 def test_constraint_explanation_keeps_origin_proxy_classification(monkeypatch):

@@ -8,8 +8,8 @@ from graph_observation_fixtures import enable_fixture_history
 import pytest
 from okto_grafx import connect
 
-from okto_pulse.community.adapters.grafx_observations import CommunityGrafxHistory
-from okto_pulse.community.adapters import joint_recovery_snapshot as joint
+from pulse_lite.adapters.grafx_observations import CommunityGrafxHistory
+from pulse_lite.adapters import joint_recovery_snapshot as joint
 import test_joint_recovery_snapshot as recovery
 
 sources = recovery.sources

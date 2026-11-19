@@ -10,20 +10,20 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import me as me_api
-from okto_pulse.community.api import presets as presets_api
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.me import router as me_router
-from okto_pulse.community.api.presets import router as presets_router
-from okto_pulse.community.api.auth_deps import (
+from pulse_lite.api import me as me_api
+from pulse_lite.api import presets as presets_api
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.me import router as me_router
+from pulse_lite.api.presets import router as presets_router
+from pulse_lite.api.auth_deps import (
     get_realm_id,
     require_principal,
     require_user,
 )
-from okto_pulse.core.domain.permissions import get_builtin_presets
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.ports.authentication import Principal
+from core.domain.permissions import get_builtin_presets
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
+from core.ports.authentication import Principal
 
 USER = "fcc01c-user"
 OTHER = "fcc01c-other"
@@ -129,8 +129,8 @@ def test_handlers_take_uow_and_do_not_bind_direct_database_session() -> None:
         source = Path(module.__file__).read_text(encoding="utf-8")
         assert "AsyncSession" not in source
         assert "Depends(get_db)" not in source
-        assert "okto_pulse.core.models.db" not in source
-        assert "from okto_pulse.core.infra.database import get_db" not in source
+        assert "core.models.db" not in source
+        assert "from core.infra.database import get_db" not in source
 
 
 @pytest.mark.asyncio

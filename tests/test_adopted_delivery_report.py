@@ -2,9 +2,9 @@
 
 import asyncio
 from datetime import datetime, timezone
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
+from core.domain.guideline_policy import PolicyEntityType
+from core.domain.quality_canonicalization import canonical_sha256
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -12,20 +12,20 @@ import pytest
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.community.adapters.composition import configure_community_kg_registry
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, CardDeliveryEvidenceRecordRow as Record, DomainEventRow
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
-from okto_pulse.core.application.use_cases.mutation_permissions import transition_permission_requirement
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.models.delivery_evidence import card_delivery_command
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
-from okto_pulse.core.services.main import CardService
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from pulse_lite.adapters.composition import configure_community_kg_registry
+from pulse_lite.config import CommunitySettings
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, CardDeliveryEvidenceRecordRow as Record, DomainEventRow
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
+from core.application.use_cases.mutation_permissions import transition_permission_requirement
+from core.domain.realm import RealmScope
+from core.models.delivery_evidence import card_delivery_command
+from core.models.schemas import CardMove
+from core.ports.relational_services import register_resource_gate_adapter_factory
+from core.services.main import CardService
 
 import test_execution_contract_integration as contract
 from test_delivery_reused_impact import register_report_adapters
@@ -53,8 +53,8 @@ async def setup(ledger, tmp_path, monkeypatch, *, adopted=True, gate_mode="block
     )
     await seed.commit()
     register_report_adapters()
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-    from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+    from core.ports.knowledge_propagation import register_knowledge_propagation_port
     register_knowledge_propagation_port(CommunitySqlAlchemyKnowledgePropagationStore(async_sessionmaker(seed.bind)))
     register_resource_gate_adapter_factory(CommunitySqlAlchemyResourceGateAdapter)
     configure_community_kg_registry(async_sessionmaker(seed.bind), settings=CommunitySettings(
@@ -76,7 +76,7 @@ async def setup(ledger, tmp_path, monkeypatch, *, adopted=True, gate_mode="block
 
 
 def unit_of_work(session):
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
     transaction = CommunityUnitOfWork(session)
     async def board(identity):
         return await session.get(Board, identity)

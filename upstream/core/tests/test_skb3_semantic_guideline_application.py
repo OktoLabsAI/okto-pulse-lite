@@ -6,22 +6,22 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.policy_governance import (
+from core.application.use_cases.policy_governance import (
     ADOPTION_MANAGE,
     ASSESSMENTS_RECORD,
     WAIVER_REVALIDATE,
 )
-from okto_pulse.core.application.use_cases.semantic_guideline_governance import (
+from core.application.use_cases.semantic_guideline_governance import (
     ListSemanticPolicySkipsCommand,
     ListSemanticPolicySkipsUseCase,
     RevalidateSemanticMetricWaiverCommand,
     RevalidateSemanticMetricWaiverUseCase,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     GuidelineEnforcement,
     GuidelineMetric,
@@ -31,18 +31,18 @@ from okto_pulse.core.domain.guideline_policy import (
     PolicySubjectRef,
     PolicySubjectSnapshot,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentAssessor,
 )
-from okto_pulse.core.domain.guideline_semantic_v2 import (
+from core.domain.guideline_semantic_v2 import (
     SemanticAssessmentDraftV2, SemanticMetricAssessmentDraftV2,
     SemanticPinpointDraftV2, SemanticPinpointKind,
 )
-from okto_pulse.core.domain.guideline_semantic_currentness import (
+from core.domain.guideline_semantic_currentness import (
     NativeSemanticAssessmentCurrentSnapshot,
     native_semantic_assessment_snapshot,
 )
-from okto_pulse.core.domain.guideline_semantic_exceptions import (
+from core.domain.guideline_semantic_exceptions import (
     SemanticMetricWaiverAnchor,
     SemanticMetricWaiverEventType,
     SemanticMetricWaiverRevalidationReason,
@@ -50,12 +50,12 @@ from okto_pulse.core.domain.guideline_semantic_exceptions import (
     request_semantic_metric_waiver,
     transition_semantic_metric_waiver,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef,
     FindingAnchorType,
     UnboundFindingAnchor,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelinePolicyIdempotencyConflict,
     SemanticSkipListQuery,
 )
@@ -243,7 +243,7 @@ class _Port:
         return None if self.saved is None else self.saved.receipt.metric_results[0]
 
     async def get_semantic_assessment_v2_currentness(self, receipt, *, lock=False):
-        from okto_pulse.core.domain.guideline_semantic_currentness import assess_native_semantic_assessment_currentness
+        from core.domain.guideline_semantic_currentness import assess_native_semantic_assessment_currentness
         self.lock_values.append(lock)
         return assess_native_semantic_assessment_currentness(receipt,
             subject=self._subject_snapshot(), binding=self.binding, revision=self.revision)
@@ -322,8 +322,8 @@ async def _seed_approved_semantic_waiver(
     uow: _Uow,
 ):
     from test_skb31_semantic_guideline_v2_findings import _receipt, _result, _pinpoint
-    from okto_pulse.core.domain.guideline_semantic_assessment import SemanticMetricOutcome
-    from okto_pulse.core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
+    from core.domain.guideline_semantic_assessment import SemanticMetricOutcome
+    from core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
     reference = port._subject_snapshot().subject
     receipt = replace(_receipt(_result("failed", outcome=SemanticMetricOutcome.FAIL,
         pinpoints=(_pinpoint("boundary"),), subject=reference), subject=reference),

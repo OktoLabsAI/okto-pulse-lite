@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.architecture_projection import resolve_architecture_associations
+from core.domain.architecture_projection import resolve_architecture_associations
 from test_architecture_classification_review import sources, interface, decision
 
 
@@ -78,7 +78,7 @@ def test_unsafe_source_cannot_authorize_empty_replacement(fault):
     {"source_type": "Entity"}, {"target_type": "Constraint"},
 ])
 def test_cleanup_owns_only_the_exact_spec_ir_and_contract(change):
-    from okto_pulse.core.ports.spec_projection import spec_relationship_family
+    from core.ports.spec_projection import spec_relationship_family
     family = spec_relationship_family("architecture_associations")
     endpoints = dict(owner_id="spec", source_type="APIContract", target_type="Requirement",
                      source_ref="architecture_design:design:interface:boundary",

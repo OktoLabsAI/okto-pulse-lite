@@ -7,8 +7,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.guarded_write import GuardedWriteError
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.guarded_write import GuardedWriteError
+from core.kg.interfaces.graph_transaction import GraphStatementResult
 
 
 class _Scope:
@@ -72,7 +72,7 @@ def _guard(trace: list[str], *, fail_lifecycle: bool = False):
 async def test_cancellation_decay_mutation_is_durable_inside_one_fence(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.events.handlers import cancellation_decay as handler
+    from core.events.handlers import cancellation_decay as handler
 
     trace: list[str] = []
     monkeypatch.setattr(handler, "get_kg_registry", lambda: _registry(trace))
@@ -93,7 +93,7 @@ async def test_cancellation_decay_mutation_is_durable_inside_one_fence(
 async def test_card_boost_recompute_keeps_mutation_and_lifecycle_fenced(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.events.handlers import card_boost_recompute as handler
+    from core.events.handlers import card_boost_recompute as handler
 
     trace: list[str] = []
     monkeypatch.setattr(handler, "get_kg_registry", lambda: _registry(trace))
@@ -144,7 +144,7 @@ async def test_card_boost_recompute_keeps_mutation_and_lifecycle_fenced(
 
 
 def test_hit_recompute_lifecycle_failure_refuses_success(monkeypatch) -> None:
-    from okto_pulse.core.events.handlers import kg_hit_recompute as handler
+    from core.events.handlers import kg_hit_recompute as handler
 
     trace: list[str] = []
     monkeypatch.setattr(handler, "get_kg_registry", lambda: _registry(trace))
@@ -171,8 +171,8 @@ def test_hit_recompute_lifecycle_failure_refuses_success(monkeypatch) -> None:
 
 
 def test_decay_tick_batch_runs_under_shared_guard(monkeypatch) -> None:
-    from okto_pulse.core.events.handlers import kg_decay_tick as handler
-    import okto_pulse.core.kg.guarded_write as guarded
+    from core.events.handlers import kg_decay_tick as handler
+    import core.kg.guarded_write as guarded
 
     trace: list[str] = []
     fetch_count = 0
@@ -212,7 +212,7 @@ def test_decay_tick_batch_runs_under_shared_guard(monkeypatch) -> None:
 async def test_decay_tick_guard_failure_is_not_folded_into_board_failure(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.events.handlers import kg_decay_tick as handler
+    from core.events.handlers import kg_decay_tick as handler
 
     def _fail_guarded_write(*_args, **_kwargs):
         raise GuardedWriteError(
@@ -251,8 +251,8 @@ async def test_decay_tick_guard_failure_is_not_folded_into_board_failure(
 async def test_decay_tick_handler_propagates_guard_failure_to_dispatcher(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.application import kg_tick
-    from okto_pulse.core.events.handlers import kg_decay_tick as handler
+    from core.application import kg_tick
+    from core.events.handlers import kg_decay_tick as handler
 
     async def _admit(*_args, **_kwargs):
         return None

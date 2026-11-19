@@ -17,8 +17,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from okto_pulse.core.telemetry import failure_state as fs  # noqa: E402
-from okto_pulse.core.telemetry import publish_health as ph  # noqa: E402
+from core.telemetry import failure_state as fs  # noqa: E402
+from core.telemetry import publish_health as ph  # noqa: E402
 
 _NOW = datetime(2026, 6, 15, 13, 1, 0, tzinfo=timezone.utc)
 

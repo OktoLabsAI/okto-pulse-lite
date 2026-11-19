@@ -2,17 +2,17 @@
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
-from okto_pulse.core.domain.realm import RealmScope
+from core.domain.realm import RealmScope
 
 import pytest
 import pytest_asyncio
 from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_audit_repo import CommunityAuditRepository
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, ConsolidationAudit, GlobalUpdateOutbox
-from okto_pulse.core.kg.interfaces.audit_dtos import ConsolidationAuditData, OutboxEventData
-from okto_pulse.core.ports.projection_findings import ProjectionFindingSnapshot, ProjectionReferenceFinding
+from pulse_lite.adapters.sqlalchemy_audit_repo import CommunityAuditRepository
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, ConsolidationAudit, GlobalUpdateOutbox
+from core.kg.interfaces.audit_dtos import ConsolidationAuditData, OutboxEventData
+from core.ports.projection_findings import ProjectionFindingSnapshot, ProjectionReferenceFinding
 
 
 @pytest_asyncio.fixture

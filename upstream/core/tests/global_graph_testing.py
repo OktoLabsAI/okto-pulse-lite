@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from okto_pulse.core.kg.global_discovery.schema import GLOBAL_SCHEMA_VERSION
-from okto_pulse.core.kg.global_discovery_writer import (
+from core.kg.global_discovery.schema import GLOBAL_SCHEMA_VERSION
+from core.kg.global_discovery_writer import (
     global_discovery_writer_scope,
 )
 
@@ -19,7 +19,7 @@ __all__ = [
 
 
 def _runtime():
-    from okto_pulse.core.kg import interfaces
+    from core.kg import interfaces
 
     return interfaces.get_kg_registry().require_global_discovery_runtime()
 
@@ -28,7 +28,7 @@ def _ensure_test_write_lock_port() -> None:
     """Install the test coordination fake before module-scoped fixtures run."""
 
     from coordination_fakes import FakeWriteLockPort
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,

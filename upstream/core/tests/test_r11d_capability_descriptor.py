@@ -16,14 +16,14 @@ import sys
 
 import pytest
 
-from okto_pulse.core.ports.capability_descriptor import (
+from core.ports.capability_descriptor import (
     CapabilityDescriptor,
     CapabilityDescriptorSource,
     capability_scope_violations,
     classify_resources,
     descriptors_to_dicts,
 )
-from okto_pulse.core.ports.mcp_resources import McpResourceSpec
+from core.ports.mcp_resources import McpResourceSpec
 
 
 # ===========================================================================
@@ -32,14 +32,14 @@ from okto_pulse.core.ports.mcp_resources import McpResourceSpec
 def test_ts_a7a03ffb_pure_import_no_community_server_discovery():
     code = (
         "import sys\n"
-        "import okto_pulse.core.ports.capability_descriptor as cd\n"
-        "from okto_pulse.core.ports import (CapabilityDescriptor, "
+        "import core.ports.capability_descriptor as cd\n"
+        "from core.ports import (CapabilityDescriptor, "
         "CapabilityDescriptorSource, classify_resources, capability_scope_violations)\n"
-        "bad = [m for m in sys.modules if m.startswith('okto_pulse.community')]\n"
+        "bad = [m for m in sys.modules if m.startswith('pulse_lite')]\n"
         "assert bad == [], bad\n"
-        "assert 'okto_pulse.core.mcp.server' not in sys.modules\n"
+        "assert 'core.mcp.server' not in sys.modules\n"
         "assert 'fastmcp' not in sys.modules\n"
-        "assert not any('discovery' in m for m in sys.modules if m.startswith('okto_pulse.core')), 'discovery leaked'\n"
+        "assert not any('discovery' in m for m in sys.modules if m.startswith('core')), 'discovery leaked'\n"
         "print('PURE_OK')\n"
     )
     proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)

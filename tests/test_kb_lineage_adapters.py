@@ -7,19 +7,19 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_effective_resource import (
+from pulse_lite.adapters.sqlalchemy_effective_resource import (
     CommunitySqlAlchemyEffectiveResourcePersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import (
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import (
     CommunitySqlAlchemyResourceGateAdapter,
 )
-from okto_pulse.community.adapters.sqlalchemy_spec_resource_propagation import (
+from pulse_lite.adapters.sqlalchemy_spec_resource_propagation import (
     CommunitySqlAlchemySpecResourcePropagationStore,
 )
-from okto_pulse.core.domain.knowledge_fingerprint import (
+from core.domain.knowledge_fingerprint import (
     knowledge_content_sha256,
 )
-from okto_pulse.core.services.resource_lineage import LineageEntityRef
+from core.services.resource_lineage import LineageEntityRef
 
 
 class _RowsResult:

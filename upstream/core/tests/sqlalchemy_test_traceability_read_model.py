@@ -17,10 +17,10 @@ from sqlalchemy_test_models import (
     Story,
     StoryIdeationLink,
 )
-from okto_pulse.core.services.analytics_service import spec_coverage_summary
-from okto_pulse.core.services.reference_resolution import resolve_task_context_references
-from okto_pulse.core.ports.traceability import LineageGraphView
-from okto_pulse.core.services.traceability import TraceabilityReadError
+from core.services.analytics_service import spec_coverage_summary
+from core.services.reference_resolution import resolve_task_context_references
+from core.ports.traceability import LineageGraphView
+from core.services.traceability import TraceabilityReadError
 
 
 

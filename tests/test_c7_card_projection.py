@@ -9,15 +9,15 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
     statement_budget,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base
-from okto_pulse.core.application.use_cases.entity_pagination import EntityPageService
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.models import CardPageItem
-from okto_pulse.core.ports.application_persistence import (
+from pulse_lite.adapters.sqlalchemy_models import Base
+from core.application.use_cases.entity_pagination import EntityPageService
+from core.domain.realm import RealmScope
+from core.models import CardPageItem
+from core.ports.application_persistence import (
     ApplicationFilter,
     PageRequest,
     get_application_persistence_port,

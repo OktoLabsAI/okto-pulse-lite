@@ -7,8 +7,8 @@ import sqlite3
 import pytest
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters import joint_recovery_snapshot as joint
-from okto_pulse.community.adapters import sqlalchemy_database as db
+from pulse_lite.adapters import joint_recovery_snapshot as joint
+from pulse_lite.adapters import sqlalchemy_database as db
 import test_joint_recovery_snapshot as recovery
 from test_joint_recovery_window import _start
 from test_schema_lifecycle_reentry import probe

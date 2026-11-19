@@ -3,8 +3,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.services import main
-from okto_pulse.core.models.schemas import SpecValidationSubmit
+from core.services import main
+from core.models.schemas import SpecValidationSubmit
 from spec_planning_fixtures import manifest_payload
 
 

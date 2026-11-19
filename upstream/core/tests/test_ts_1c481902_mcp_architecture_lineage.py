@@ -32,27 +32,27 @@ from sqlalchemy_test_models import (
     SpecStatus,
 )
 
-from okto_pulse.core.services.resource_gate import ResourceGateService
-from okto_pulse.core.services.resource_lineage import ResolvedResourceLineageService
-from okto_pulse.core.domain.research_decision_ledger import (
+from core.services.resource_gate import ResourceGateService
+from core.services.resource_lineage import ResolvedResourceLineageService
+from core.domain.research_decision_ledger import (
     ResearchDecisionLedgerSnapshot,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     require_relational_application_adapter,
 )
 
 
 @pytest.fixture(autouse=True)
 def native_knowledge_port(_knowledge_propagation_empty_test_port, request):
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import (
+    from core.infra.database import get_session_factory
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
         CommunitySqlAlchemyKnowledgePropagationStore,
     )
-    from okto_pulse.core.ports.knowledge_propagation import (
+    from core.ports.knowledge_propagation import (
         register_knowledge_propagation_port, register_knowledge_mutation_audit_sink,
         reset_knowledge_mutation_audit_sink_for_tests,
     )
-    from okto_pulse.core.domain.realm import RealmScope
+    from core.domain.realm import RealmScope
 
     factory = get_session_factory()
     previous_info = dict(factory.kw.get("info", {}))

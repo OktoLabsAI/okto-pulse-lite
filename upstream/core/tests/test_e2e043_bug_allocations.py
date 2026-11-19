@@ -10,33 +10,33 @@ import pytest
 from sqlalchemy import select
 
 from test_e2e043_source_context import native_source_factory as _native_source_factory
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog,
     Board,
     Card,
     Spec,
     SpecHistory,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     bind_semantic_subject_actor,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.bug_allocation_repair import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.bug_allocation_repair import (
     BugAllocationRepairCommand,
     BugAllocationRepairUseCase,
 )
-from okto_pulse.core.models.schemas import CardCreate, CardMove
-from okto_pulse.core.ports.application_persistence import (
+from core.models.schemas import CardCreate, CardMove
+from core.ports.application_persistence import (
     get_application_persistence_port,
 )
-from okto_pulse.core.services.bug_allocation_repair import (
+from core.services.bug_allocation_repair import (
     ACTION,
     INHERITED_FIELDS,
     SCOPE_FIELDS,
     BugAllocationRepairError,
     BugAllocationRepairService,
 )
-from okto_pulse.core.services.main import CardService
+from core.services.main import CardService
 
 native_source_factory = _native_source_factory
 ACTOR = ActorContext(
@@ -67,10 +67,10 @@ def _item(field, *, plan=True):
 
 
 async def _seed(factory, *, legacy=True, plan=True, mutation=None):
-    from okto_pulse.community.adapters.sqlalchemy_critical_context import (
+    from pulse_lite.adapters.sqlalchemy_critical_context import (
         CommunitySqlAlchemyCriticalContextReader,
     )
-    from okto_pulse.core.ports.critical_context import (
+    from core.ports.critical_context import (
         register_critical_context_read_port,
     )
 
@@ -406,7 +406,7 @@ async def test_late_publication_failure_rolls_back_links_and_replay_record(
     _, current = await _seed(native_source_factory)
     preview = await _preview(native_source_factory)
     monkeypatch.setattr(
-        "okto_pulse.core.events.publish",
+        "core.events.publish",
         AsyncMock(side_effect=RuntimeError("publication failed")),
     )
     async with native_source_factory() as db:
@@ -517,13 +517,13 @@ async def test_native_rest_mcp_preview_apply_conflict_and_replay(
 ):
     import httpx
     from fastapi import FastAPI
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import (
         CommunityUnitOfWorkFactory,
     )
-    from okto_pulse.community.api.auth_deps import require_user
-    from okto_pulse.community.api.deps import get_unit_of_work
-    from okto_pulse.community.api.specs import router
-    from okto_pulse.core.mcp import server
+    from pulse_lite.api.auth_deps import require_user
+    from pulse_lite.api.deps import get_unit_of_work
+    from pulse_lite.api.specs import router
+    from core.mcp import server
 
     await _seed(native_source_factory)
     factory = CommunityUnitOfWorkFactory(native_source_factory)

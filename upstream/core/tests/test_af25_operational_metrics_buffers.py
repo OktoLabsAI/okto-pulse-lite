@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from okto_pulse.core.observability.sample_buffer import METRIC_SAMPLE_RETENTION_LIMIT
+from core.observability.sample_buffer import METRIC_SAMPLE_RETENTION_LIMIT
 
 
 def _overflow_size() -> int:
@@ -28,7 +28,7 @@ def test_no_unbounded_dict_sample_lists_remain_in_core_operational_metrics() -> 
 
 
 def test_global_discovery_metric_counts_are_monotonic_after_sample_eviction() -> None:
-    from okto_pulse.core.kg.global_discovery import metrics as gdm
+    from core.kg.global_discovery import metrics as gdm
 
     total = _overflow_size()
     gdm.reset_global_discovery_metrics()
@@ -58,24 +58,24 @@ def test_global_discovery_metric_counts_are_monotonic_after_sample_eviction() ->
 
 
 def test_service_metric_sample_buffers_are_bounded() -> None:
-    from okto_pulse.core.services.architecture_observability import (
+    from core.services.architecture_observability import (
         get_architecture_metric_samples,
         observe_architecture_payload_parity_violation,
         reset_architecture_observability_for_tests,
     )
-    from okto_pulse.core.services.bug_regression_observability import (
+    from core.services.bug_regression_observability import (
         BugRegressionMetricEvent,
         BugRegressionMetricsSink,
         METRIC_PATH_B_TOTAL,
         get_bug_regression_metric_samples,
         reset_bug_regression_observability_for_tests,
     )
-    from okto_pulse.core.services.governance_observability import (
+    from core.services.governance_observability import (
         emit_governance_metric,
         get_governance_metric_samples,
         reset_governance_metric_samples,
     )
-    from okto_pulse.core.services.resource_lineage import (
+    from core.services.resource_lineage import (
         get_resource_lineage_metric_samples,
         observe_resource_lineage_coverage_uncovered,
         reset_resource_lineage_observability_for_tests,
@@ -127,8 +127,8 @@ def test_service_metric_sample_buffers_are_bounded() -> None:
 
 
 def test_remaining_core_metric_counts_survive_sample_eviction() -> None:
-    from okto_pulse.core.kg import rebuild_audit
-    from okto_pulse.core.services import human_control_metrics
+    from core.kg import rebuild_audit
+    from core.services import human_control_metrics
 
     total = _overflow_size()
     human_control_metrics.reset_human_control_required_counter()

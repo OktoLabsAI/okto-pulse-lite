@@ -8,14 +8,14 @@ import re
 
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     DeterministicWorker,
 )
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.connectivity_guard import (
     KGConnectivityOutcome,
     KGNodeConnectivityGuard,
 )
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     _validated_deterministic_rdl_alternative_grants,
 )
 

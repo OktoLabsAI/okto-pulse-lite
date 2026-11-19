@@ -1,12 +1,10 @@
-# Okto Pulse — multi-target Dockerfile
+# Pulse Lite — multi-target Dockerfile
 #
 # Targets:
-#   local-runtime  Build wheels from sibling source repos (dev workflow).
-#                  Requires build context = parent of okto-pulse/ so Docker
-#                  can COPY both okto-pulse/ and okto-pulse-core/.
+#   local-runtime  Build the single wheel from this repository.
 #                  Used by docker-compose.yml.
 #
-#   pypi-runtime   Install okto-pulse from PyPI (reproducible release artifact).
+#   pypi-runtime   Install okto-pulse-lite from PyPI after release.
 #                  Build context = this repo only.
 #                  Used by docker-compose.prod.yml.
 #
@@ -38,22 +36,21 @@ WORKDIR /app
 
 FROM base AS wheel-builder
 RUN pip install build
-COPY okto-pulse-core/ /src/okto-pulse-core/
-COPY okto-pulse/      /src/okto-pulse/
-RUN python -m build --wheel --outdir /wheels /src/okto-pulse-core \
- && python -m build --wheel --outdir /wheels /src/okto-pulse
+COPY pyproject.toml README.md LICENSE CLA.md TRADEMARKS.md /src/pulse-lite/
+COPY src/ /src/pulse-lite/src/
+RUN python -m build --wheel --outdir /wheels /src/pulse-lite
 
 FROM base AS local-install
 COPY --from=wheel-builder /wheels /wheels
-RUN pip install /wheels/okto_pulse_core-*.whl /wheels/okto_pulse-*.whl
+RUN pip install /wheels/okto_pulse_lite-*.whl
 
 # =============================================================================
 # PYPI PATH (prod target)
 # =============================================================================
 
 FROM base AS pypi-install
-ARG OKTO_PULSE_VERSION=0.4.2
-RUN pip install "okto-pulse==${OKTO_PULSE_VERSION}"
+ARG PULSE_LITE_VERSION=0.4.3
+RUN pip install "okto-pulse-lite==${PULSE_LITE_VERSION}"
 
 # =============================================================================
 # RUNTIME FINALIZER — local source
@@ -66,7 +63,7 @@ EXPOSE 8100 8101
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD curl -fsS http://127.0.0.1:8100/health || exit 1
 VOLUME ["/data"]
-CMD ["okto-pulse", "serve"]
+CMD ["pulse-lite", "serve"]
 
 # =============================================================================
 # RUNTIME FINALIZER — PyPI
@@ -79,4 +76,4 @@ EXPOSE 8100 8101
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD curl -fsS http://127.0.0.1:8100/health || exit 1
 VOLUME ["/data"]
-CMD ["okto-pulse", "serve"]
+CMD ["pulse-lite", "serve"]

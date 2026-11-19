@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.interfaces import get_kg_registry, reset_registry_for_tests
+from core.kg.interfaces import get_kg_registry, reset_registry_for_tests
 
 
 class _PathAccessForbidden:
@@ -64,13 +64,13 @@ def _isolated_kg_registry():
 
 
 def _runtime_store():
-    from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+    from core.kg.interfaces.graph_runtime_store import (
         GraphPurgeResult,
         GraphRuntimeBudgetSnapshot,
         GraphRuntimeState,
         GraphStorageFootprint,
     )
-    from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
+    from core.kg.interfaces.storage_ref import StorageRef
 
     class RuntimeStore:
         def __init__(self) -> None:
@@ -134,7 +134,7 @@ def _runtime_store():
 
 
 def test_ts1_graph_runtime_store_contract_has_no_path_surface() -> None:
-    from okto_pulse.core.kg.interfaces.graph_runtime_store import GraphRuntimeStore
+    from core.kg.interfaces.graph_runtime_store import GraphRuntimeStore
 
     required_methods = {
         "graph_state",
@@ -166,11 +166,11 @@ async def test_ts2_right_to_erasure_uses_logical_purge_not_path(monkeypatch) -> 
         graph_runtime_store=runtime,
     )
     monkeypatch.setattr(
-        "okto_pulse.core.kg.global_discovery.clustering.board_delete_cascade",
+        "core.kg.global_discovery.clustering.board_delete_cascade",
         lambda board_id: {"deleted": board_id},
     )
 
-    from okto_pulse.core.kg.governance import right_to_erasure
+    from core.kg.governance import right_to_erasure
 
     result = await right_to_erasure(_NoopAsyncDb(), "af17-erasure-board")
 
@@ -196,7 +196,7 @@ def test_ts3_check_graph_uses_graph_state_without_physical_path() -> None:
         cypher_executor=_CountingCypher(),
     )
 
-    from okto_pulse.core.kg.health import check_graph
+    from core.kg.health import check_graph
 
     health = check_graph("af17-health-board")
 
@@ -217,7 +217,7 @@ def test_ts1_ts3_footprint_uses_runtime_capability_without_path() -> None:
         graph_runtime_store=runtime,
     )
 
-    from okto_pulse.core.services.kg_health_service import (
+    from core.services.kg_health_service import (
         _build_storage_footprint_proxy,
         _compute_board_graph_high_water_mark_pct,
     )
@@ -243,7 +243,7 @@ def test_ts1_ts3_footprint_uses_runtime_capability_without_path() -> None:
 def test_ts4_graph_runtime_surface_gate_blocks_path_and_backend_terms(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.application.boundary import (
+    from core.application.boundary import (
         GraphRuntimeSurfaceGate,
         GraphRuntimeSurfaceGateInput,
     )
@@ -272,7 +272,7 @@ def test_ts4_graph_runtime_surface_gate_blocks_path_and_backend_terms(
 
 
 def test_ts4_current_core_common_contracts_are_backend_agnostic() -> None:
-    from okto_pulse.core.application.boundary import (
+    from core.application.boundary import (
         GraphRuntimeSurfaceGate,
         GraphRuntimeSurfaceGateInput,
         LEGACY_GRAPH_RUNTIME_COMPATIBILITY_LEDGER,
@@ -294,7 +294,7 @@ def test_ts4_current_core_common_contracts_are_backend_agnostic() -> None:
 def test_ts4_graph_runtime_gate_scans_services_outside_contract_package(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.application.boundary import (
+    from core.application.boundary import (
         GraphRuntimeSurfaceGate,
         GraphRuntimeSurfaceGateInput,
     )

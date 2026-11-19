@@ -4,10 +4,10 @@ from test_delivery_inline_execution import composed as origin_composed, db as pr
 from test_delivery_progress import command as progress_command
 from test_delivery_execution_sets import seed_scope, native_verifier as _native_verifier
 from test_delivery_net_impact import delta, A, B, C
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ImplementationTargetRow as Target, ImplementationTargetExecutionRecordRow as Execution,
 )
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand, DeliveryEvidenceReadQuery
+from core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand, DeliveryEvidenceReadQuery
 
 db = progress_db
 composed = origin_composed

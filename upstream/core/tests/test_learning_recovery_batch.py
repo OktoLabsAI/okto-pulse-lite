@@ -4,9 +4,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.learning_materialization_work import LearningCaptureWorkRef
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItem
-from okto_pulse.core.kg.workers import cognitive_closeout
+from core.domain.learning_materialization_work import LearningCaptureWorkRef
+from core.kg.rebuild_audit import CognitiveConsolidationItem
+from core.kg.workers import cognitive_closeout
 
 
 @pytest.mark.asyncio

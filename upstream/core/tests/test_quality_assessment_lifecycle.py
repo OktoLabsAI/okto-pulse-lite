@@ -5,13 +5,13 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentKind,
     QualityAssessmentContractError,
     AssessmentSubjectRef,
     AssessmentSubjectType,
 )
-from okto_pulse.core.domain.quality_assessment_lifecycle import (
+from core.domain.quality_assessment_lifecycle import (
     ASSESSMENT_BOARD_PURGE_ORDER,
     ASSESSMENT_SUBJECT_PURGE_ORDER,
     AssessmentBoardErasureCompletion,
@@ -29,7 +29,7 @@ from okto_pulse.core.domain.quality_assessment_lifecycle import (
     AssessmentPurgeResource,
     AssessmentPurgeScope,
 )
-from okto_pulse.core.services.quality_assessment_lifecycle import (
+from core.services.quality_assessment_lifecycle import (
     AssessmentLifecycleExecutionError,
     QualityAssessmentLifecycleService,
 )

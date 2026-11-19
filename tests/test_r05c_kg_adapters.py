@@ -2,7 +2,7 @@
 
 Scenario mapping (1:1):
 
-  ts_e49513c1 — import audit (negative): core/src imports NO okto_pulse.community
+  ts_e49513c1 — import audit (negative): core/src imports NO pulse_lite
                 AND a synthetic core-importing-community is flagged.
   ts_f7b7374d — the Community base registry supplies all six #06 graph slots
                 (Community Kùzu adapters, isinstance of the ports); with
@@ -32,16 +32,16 @@ import pytest
 # community.main is imported for source/path introspection only — since the
 # PEP 562 lazy app, importing it no longer wires the registry (the six graph
 # adapters are wired by get_module_app() / configure_community_kg_registry).
-import okto_pulse.community.cli as _cli_mod
-import okto_pulse.community.main as _main_mod
-import okto_pulse.community.seed as _seed_mod
-import okto_pulse.core
-from okto_pulse.community.adapters.kg_dependency_audit import (
+import pulse_lite.cli as _cli_mod
+import pulse_lite.main as _main_mod
+import pulse_lite.seed as _seed_mod
+import core
+from pulse_lite.adapters.kg_dependency_audit import (
     LADYBUG_LEDGERED_CORE_MODULES,
     audit_ladybug_ownership,
 )
 
-CORE_PKG = Path(okto_pulse.core.__file__).parent
+CORE_PKG = Path(core.__file__).parent
 COMMUNITY_PKG = Path(_main_mod.__file__).parent
 
 
@@ -59,9 +59,9 @@ def _module_imports(tree) -> set[str]:
 def _isolated_kg():
     """Configure the Community KG registry against an ISOLATED temp KG dir so
     bootstrap/query/rebuild touch a throwaway graph; restore settings+registry."""
-    from okto_pulse.core.infra import config as _config
-    from okto_pulse.community.config import CommunitySettings
-    from okto_pulse.core.kg.interfaces import registry as _reg
+    from core.infra import config as _config
+    from pulse_lite.config import CommunitySettings
+    from core.kg.interfaces import registry as _reg
 
     saved_data = os.environ.get("DATA_DIR")
     saved_kg = os.environ.get("KG_BASE_DIR")
@@ -73,7 +73,7 @@ def _isolated_kg():
             CommunitySettings(data_dir=tmp, kg_embedding_mode="stub")
         )
         _reg.reset_registry_for_tests()
-        from okto_pulse.community.adapters.composition import (
+        from pulse_lite.adapters.composition import (
             configure_community_kg_registry,
         )
 
@@ -82,7 +82,7 @@ def _isolated_kg():
         yield _reg.get_kg_registry()
     finally:
         try:
-            from okto_pulse.core.kg.interfaces.registry import get_kg_registry
+            from core.kg.interfaces.registry import get_kg_registry
 
             lifecycle = get_kg_registry().graph_lifecycle
             asyncio.run(asyncio.to_thread(lambda: asyncio.run(lifecycle.close(None))))
@@ -109,7 +109,7 @@ def test_ts_e49513c1_core_does_not_import_community():
             continue
         try:
             for mod in _module_imports(ast.parse(py.read_text(encoding="utf-8"))):
-                if mod.startswith("okto_pulse.community"):
+                if mod.startswith("pulse_lite"):
                     offenders.append(f"{py.name}: {mod}")
         except SyntaxError:
             continue
@@ -119,31 +119,31 @@ def test_ts_e49513c1_core_does_not_import_community():
 def test_ts_e49513c1_synthetic_core_importing_community_is_detectable(tmp_path):
     rogue = tmp_path / "rogue.py"
     rogue.write_text(
-        "from okto_pulse.community.adapters.kg import CommunityKuzuGraphStore\n",
+        "from pulse_lite.adapters.kg import CommunityKuzuGraphStore\n",
         encoding="utf-8",
     )
     mods = _module_imports(ast.parse(rogue.read_text(encoding="utf-8")))
-    assert any(m.startswith("okto_pulse.community") for m in mods)
+    assert any(m.startswith("pulse_lite") for m in mods)
 
 
 # ===========================================================================
 # ts_f7b7374d — Community registry graph providers.
 # ===========================================================================
 def test_ts_f7b7374d_base_registry_supplies_community_graph_slots():
-    from okto_pulse.community.adapters.composition import build_community_base_registry
-    from okto_pulse.community.adapters.routed_graph_composition import (
+    from pulse_lite.adapters.composition import build_community_base_registry
+    from pulse_lite.adapters.routed_graph_composition import (
         build_community_routed_graph_composition,
     )
-    from okto_pulse.core.kg.interfaces.graph_lifecycle import GraphLifecycle
-    from okto_pulse.core.kg.interfaces.graph_runtime_store import GraphRuntimeStore
-    from okto_pulse.core.kg.interfaces.graph_schema_manager import GraphSchemaManager
-    from okto_pulse.core.kg.interfaces.graph_store import SemanticGraphStore
-    from okto_pulse.core.kg.interfaces.graph_transaction import GraphTransaction
-    from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+    from core.kg.interfaces.graph_lifecycle import GraphLifecycle
+    from core.kg.interfaces.graph_runtime_store import GraphRuntimeStore
+    from core.kg.interfaces.graph_schema_manager import GraphSchemaManager
+    from core.kg.interfaces.graph_store import SemanticGraphStore
+    from core.kg.interfaces.graph_transaction import GraphTransaction
+    from core.kg.interfaces.global_discovery_recovery import (
         GlobalDiscoveryRecovery,
     )
 
-    from okto_pulse.community.config import CommunitySettings
+    from pulse_lite.config import CommunitySettings
 
     providers = build_community_routed_graph_composition(
         settings=CommunitySettings()
@@ -181,7 +181,7 @@ def test_ts_f7b7374d_base_registry_supplies_community_graph_slots():
 
     # include_graph defaults to wiring the graph slots into the base registry.
     base = build_community_base_registry()
-    from okto_pulse.community.adapters.composition import _apply_graph_providers
+    from pulse_lite.adapters.composition import _apply_graph_providers
 
     routed = _apply_graph_providers(base)
     assert type(base.graph_store).__name__ == "CommunityRoutedSemanticGraphStore"
@@ -209,10 +209,10 @@ def test_fcc03c_kg_runtime_closes_global_discovery_through_runtime_port():
 # ts_7413e7b2 — rebuild lifecycle preserves structured errors.
 # ===========================================================================
 def test_ts_7413e7b2_lifecycle_returns_structured_reports(_isolated_kg):
-    from okto_pulse.community.adapters.composition import (
+    from pulse_lite.adapters.composition import (
         require_community_routed_graph_composition,
     )
-    from okto_pulse.core.kg.interfaces.graph_lifecycle import (
+    from core.kg.interfaces.graph_lifecycle import (
         PurgeReport,
         RebuildReport,
     )
@@ -242,7 +242,7 @@ def test_ts_7413e7b2_lifecycle_returns_structured_reports(_isolated_kg):
 # ts_fde3a548 — KG replay (e2e) through the Community adapters.
 # ===========================================================================
 def test_ts_fde3a548_kg_replay_through_community_adapters(_isolated_kg):
-    from okto_pulse.core.kg.schema_contract import SCHEMA_VERSION
+    from core.kg.schema_contract import SCHEMA_VERSION
 
     reg = _isolated_kg
     board_id = "r05c-replay-board"
@@ -275,7 +275,7 @@ def test_ts_9ee86cb6_call_sites_consume_composition_with_graph():
     # the composition wires the six graph adapters (include_graph default True).
     import inspect
 
-    from okto_pulse.community.adapters import composition as comp
+    from pulse_lite.adapters import composition as comp
 
     sig = inspect.signature(comp.configure_community_kg_registry)
     assert "include_graph" in sig.parameters
@@ -298,7 +298,7 @@ def test_ts_9ee86cb6_cli_bootstraps_through_port_and_empty_seed_does_not():
             a.name
             for node in ast.walk(tree)
             if isinstance(node, ast.ImportFrom)
-            and (node.module or "") == "okto_pulse.core.kg.schema"
+            and (node.module or "") == "core.kg.schema"
             for a in node.names
         }
         assert "bootstrap_board_graph" not in imported, mod.__name__
@@ -334,8 +334,8 @@ def test_ts_6145a84f_dependency_audit_flags_new_ladybug_import(tmp_path):
 # ts_a6c30200 — schema/layer/safety invariants through the Community store.
 # ===========================================================================
 def test_ts_a6c30200_schema_layer_safety_invariants():
-    from okto_pulse.community.adapters.grafx_graph_store import CommunityGrafxGraphStore
-    from okto_pulse.core.kg.schema_contract import (
+    from pulse_lite.adapters.grafx_graph_store import CommunityGrafxGraphStore
+    from core.kg.schema_contract import (
         EDGE_LAYERS,
         NODE_TYPES,
         SCHEMA_VERSION,

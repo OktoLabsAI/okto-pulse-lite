@@ -9,31 +9,31 @@ from spec_validation_fixtures import native_validation
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.quality_assessment import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.quality_assessment import (
     RecordAmbiguityAssessmentCommand,
     RecordAmbiguityAssessmentUseCase,
 )
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     DeliveryContext,
     DirectSpecDeliveryContextProvenance,
 )
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.domain.human_validation_cycle import (
+from core.domain.human_validation_cycle import (
     LifecycleTransitionConflictError,
     SubjectEditRequiresDraftError,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentKind,
     AssessmentSubjectType,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.spec_validation import RequirementLintRequired
-from okto_pulse.core.models.schemas import (
+from core.domain.realm import RealmScope
+from core.domain.spec_validation import RequirementLintRequired
+from core.models.schemas import (
     IdeationMove,
     IdeationUpdate,
     RefinementMove,
@@ -41,14 +41,14 @@ from okto_pulse.core.models.schemas import (
     SpecMove,
     SpecUpdate,
 )
-from okto_pulse.core.services import main as main_service
-from okto_pulse.core.services.main import (
+from core.services import main as main_service
+from core.services.main import (
     IdeationService,
     RefinementService,
     SpecLineagePreflightError,
     SpecService,
 )
-from okto_pulse.core.ports.quality_assessment import (
+from core.ports.quality_assessment import (
     AssessmentSubjectEditionConflict,
 )
 from sqlalchemy_test_models import (
@@ -601,7 +601,7 @@ async def test_spec_validation_requires_lint_for_the_exact_edition(monkeypatch) 
 
     persistence = Persistence()
     adapter = SimpleNamespace(quality_assessments=lambda _db: persistence)
-    from okto_pulse.core.ports import relational_application
+    from core.ports import relational_application
 
     monkeypatch.setattr(
         relational_application,
@@ -635,7 +635,7 @@ async def test_spec_validation_accepts_advisory_lint_with_findings(monkeypatch) 
     adapter = SimpleNamespace(
         quality_assessments=lambda _db: Persistence()
     )
-    from okto_pulse.core.ports import relational_application
+    from core.ports import relational_application
 
     monkeypatch.setattr(
         relational_application,

@@ -8,21 +8,21 @@ from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
 
-from okto_pulse.core.application.use_cases.mcp_board_crud import (
+from core.application.use_cases.mcp_board_crud import (
     McpGetActiveDefaultBoardConfigUseCase,
     McpGetBoardDefaultConfigDiffUseCase,
     McpGetBoardDesignSystemUseCase,
     McpListBoardMembersUseCase,
     McpListDefaultBoardConfigVersionsUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_admin_validation_analytics import (
+from core.application.use_cases.mcp_admin_validation_analytics import (
     McpGetDesignSystemUseCase,
     McpListDesignSystemsUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_profile_activity import (
+from core.application.use_cases.mcp_profile_activity import (
     McpListAgentsUseCase,
 )
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 
 
 class _UowContext:
@@ -94,7 +94,7 @@ async def test_publish_health_requires_exact_core_permission_before_port_read() 
     with (
         patch.object(mcp_server, "_get_authenticated_agent", AsyncMock(return_value=agent)),
         patch(
-            "okto_pulse.core.telemetry.telemetry_port_registry.get_telemetry_port",
+            "core.telemetry.telemetry_port_registry.get_telemetry_port",
             port_getter,
         ),
     ):
@@ -109,7 +109,7 @@ async def test_publish_health_requires_exact_core_permission_before_port_read() 
     with (
         patch.object(mcp_server, "_get_authenticated_agent", AsyncMock(return_value=agent)),
         patch(
-            "okto_pulse.core.telemetry.telemetry_port_registry.get_telemetry_port",
+            "core.telemetry.telemetry_port_registry.get_telemetry_port",
             return_value=telemetry,
         ) as allowed_getter,
     ):

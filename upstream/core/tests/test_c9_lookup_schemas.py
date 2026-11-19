@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models import LookupItem, LookupResponse
+from core.models import LookupItem, LookupResponse
 
 
 def test_lookup_schemas_publish_only_the_required_authoritative_fields() -> None:

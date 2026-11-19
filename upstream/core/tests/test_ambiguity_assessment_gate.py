@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentKind,
     AssessmentOrigin,
     AssessmentOutcome,
@@ -15,8 +15,8 @@ from okto_pulse.core.domain.quality_assessment import (
     AssessmentSubjectRef,
     AssessmentSubjectType,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.services.ambiguity_assessment import (
+from core.domain.quality_canonicalization import canonical_sha256
+from core.services.ambiguity_assessment import (
     AMBIGUITY_SCALE,
     AmbiguityGateConfiguration,
     AmbiguityGateError,

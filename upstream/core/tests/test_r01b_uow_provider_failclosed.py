@@ -2,7 +2,7 @@
 provider is registered.
 
 Codex constraint (msg_984b302e): the process-level seam
-(:mod:`okto_pulse.core.runtime_registry`) is an EXPLICIT, resettable registration
+(:mod:`core.runtime_registry`) is an EXPLICIT, resettable registration
 with NO default that constructs a core ``SQLAlchemyUnitOfWork``/``Factory`` in
 production. This proves the inbound REST (``get_unit_of_work``) + MCP
 (``get_unit_of_work_factory_for_mcp``) paths RAISE — never silently fall back —
@@ -18,9 +18,9 @@ from types import SimpleNamespace
 import pytest
 from fastapi import HTTPException
 
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.runtime_registry import (
+from pulse_lite.api.deps import get_unit_of_work
+from core.mcp import server as mcp_server
+from core.runtime_registry import (
     is_unit_of_work_factory_registered,
     reset_unit_of_work_factory,
     resolve_unit_of_work_factory,

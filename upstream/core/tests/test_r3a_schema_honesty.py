@@ -22,7 +22,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Spec, SpecStatus
 
 CORE = Path(__file__).resolve().parent.parent / "src" / "okto_pulse" / "core"
@@ -135,13 +135,13 @@ def _stub_ctx():
 def _stub_auth():
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_stub_ctx())), \
          patch.object(mcp_server, "check_permission", return_value=None):
-        register_mcp_test_runtime(__import__("okto_pulse.core.infra.database", fromlist=["get_session_factory"]).get_session_factory())
+        register_mcp_test_runtime(__import__("core.infra.database", fromlist=["get_session_factory"]).get_session_factory())
         yield
 
 
 @pytest.fixture
 async def _seed_spec():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     spec_id = str(uuid.uuid4())

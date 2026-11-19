@@ -5,15 +5,15 @@ import pytest
 import pytest_asyncio
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
-from okto_pulse.community.api import analytics
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout
-from okto_pulse.core.ports.lineage_query import LineageSnapshot, LineageNode, LineageRelation
-from okto_pulse.core.ports.traceability import TraceabilityReadError
-from okto_pulse.core.services.lineage_query import project_lineage
+from pulse_lite.api import analytics
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.application.use_cases.base import ActorContext
+from core.kg.interfaces.graph_errors import GraphQueryTimeout
+from core.ports.lineage_query import LineageSnapshot, LineageNode, LineageRelation
+from core.ports.traceability import TraceabilityReadError
+from core.services.lineage_query import project_lineage
 
 URL = '/boards/board/lineage'
 FLAGS = ['board.read','spec.entity.read','card.entity.read','ideation.entity.read',

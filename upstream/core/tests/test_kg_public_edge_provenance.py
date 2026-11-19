@@ -5,11 +5,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.kg.primitives import begin_consolidation
-from okto_pulse.core.kg.schemas import BeginConsolidationRequest
-from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-from okto_pulse.core.mcp.kg_tools import register_kg_tools
+from core.domain.permissions import PermissionSet
+from core.kg.primitives import begin_consolidation
+from core.kg.schemas import BeginConsolidationRequest
+from core.kg.interfaces.registry import get_kg_registry
+from core.mcp.kg_tools import register_kg_tools
 
 
 class Catalog:

@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     SOURCE_CONTEXT_INTERPRETATION_RULE_V2,
     CodeDeliveryContextOverrideReasonRequired,
     CodeEvidenceBaselinePresence,
@@ -30,18 +30,18 @@ from okto_pulse.core.domain.code_traceability import (
     authored_code_evidence_source_role,
     parse_refinement_source_context_manifest_v2,
 )
-from okto_pulse.core.events.types import (
+from core.events.types import (
     CodeEvidenceCreated,
     CodeEvidenceSuperseded,
 )
-from okto_pulse.core.models.code_traceability import (
+from core.models.code_traceability import (
     CodeEvidenceSubmission,
     CodeEvidenceSupersessionSubmission,
     CodeEvidenceView,
 )
-from okto_pulse.core.models.schemas import RefinementCreate
-from okto_pulse.core.services.code_evidence import CodeEvidenceService
-from okto_pulse.core.services.code_evidence_sanitization import (
+from core.models.schemas import RefinementCreate
+from core.services.code_evidence import CodeEvidenceService
+from core.services.code_evidence_sanitization import (
     sanitize_code_evidence_submission,
 )
 

@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     GuidelineEnforcement,
     GuidelineMetric,
@@ -19,10 +19,10 @@ from okto_pulse.core.domain.guideline_policy import (
     PolicySubjectRef,
     PolicySubjectSnapshot,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentContractError,
 )
-from okto_pulse.core.domain.guideline_semantic_exceptions import (
+from core.domain.guideline_semantic_exceptions import (
     SemanticExceptionActorKind,
     SemanticMetricWaiverAnchor,
     SemanticMetricWaiverEventType,
@@ -41,14 +41,14 @@ from okto_pulse.core.domain.guideline_semantic_exceptions import (
     semantic_metric_waiver_revalidation_conflict,
     transition_semantic_metric_waiver,
 )
-from okto_pulse.core.domain.guideline_semantic_currentness import (
+from core.domain.guideline_semantic_currentness import (
     native_semantic_assessment_snapshot,
     SemanticAssessmentCurrentnessReason,
 )
-from okto_pulse.core.domain.guideline_semantic_findings_v2 import (
+from core.domain.guideline_semantic_findings_v2 import (
     project_semantic_metric_findings_v2,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef,
 )
 
@@ -132,7 +132,7 @@ def _context_and_receipt():
         content_hash=DIGEST_A,
     )
     from test_skb31_semantic_guideline_v2_findings import _receipt, _result, _pinpoint
-    from okto_pulse.core.domain.guideline_semantic_assessment import SemanticMetricOutcome
+    from core.domain.guideline_semantic_assessment import SemanticMetricOutcome
     results = tuple(replace(_result(metric.metric_id, outcome=outcome,
         pinpoints=(_pinpoint(metric.metric_id),), subject=subject_snapshot.subject),
         metric_code=metric.code, evidence_refs=(evidence,))

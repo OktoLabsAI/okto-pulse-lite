@@ -8,13 +8,13 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.application import kg_events_hub as hub_module
-from okto_pulse.core.application.kg_events_hub import (
+from core.application import kg_events_hub as hub_module
+from core.application.kg_events_hub import (
     KgEventsHub,
     KgEventsSubscription,
     format_outbox_row_sse,
 )
-from okto_pulse.core.ports.kg_events import KGEventsPoll, KGOutboxEvent
+from core.ports.kg_events import KGEventsPoll, KGOutboxEvent
 
 
 def _event(event_id: str, created_at: datetime) -> KGOutboxEvent:

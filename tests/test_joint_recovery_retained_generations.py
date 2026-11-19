@@ -6,9 +6,9 @@ import json
 import pytest
 
 from logical_transfer_matrix_support import one_node_corpus, seed_generation
-from okto_pulse.community.adapters import joint_recovery_snapshot as joint
-from okto_pulse.community.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
-from okto_pulse.community.adapters.recovery_runtime_fence import offline_recovery_window
+from pulse_lite.adapters import joint_recovery_snapshot as joint
+from pulse_lite.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
+from pulse_lite.adapters.recovery_runtime_fence import offline_recovery_window
 import test_joint_recovery_snapshot as recovery
 
 sources = recovery.sources
@@ -49,8 +49,8 @@ def test_joint_capture_retains_inactive_graph_and_quarantine_as_opaque_bytes(sto
 @pytest.mark.parametrize('has_artifact', [False, True])
 def test_prior_snapshot_is_refused_without_creating_destination(stored_sources, tmp_path, has_artifact):
     if has_artifact:
-        from okto_pulse.community.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
-        from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+        from pulse_lite.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
+        from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
         store = CommunityFileSystemRebuildAuditArtifactStore(stored_sources[0][3] / 'kg')
         store.write_json_atomic(RebuildAuditKey('run_audit', 'board-one', artifact_id='original'), {'original': True})
     snapshot = recovery.capture_stored(stored_sources)

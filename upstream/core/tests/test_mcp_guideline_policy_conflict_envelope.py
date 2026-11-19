@@ -13,9 +13,9 @@ from __future__ import annotations
 import pytest
 from unittest.mock import AsyncMock, patch
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.outcome import McpToolOutcome
-from okto_pulse.core.ports.guideline_policy import (
+from core.mcp import server as mcp_server
+from core.mcp.outcome import McpToolOutcome
+from core.ports.guideline_policy import (
     GuidelinePolicySubjectConflict,
     GuidelinePolicyVersionConflict,
 )
@@ -66,7 +66,7 @@ def _boundary():
 
 
 async def _envelope(tool_name: str, use_case: str, error: Exception, **kwargs) -> dict:
-    from okto_pulse.core.application import use_cases as use_cases_module
+    from core.application import use_cases as use_cases_module
 
     tool = await mcp_server.mcp.get_tool(tool_name)
     with patch.object(

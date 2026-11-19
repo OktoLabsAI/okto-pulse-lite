@@ -5,19 +5,19 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary.telemetry_state_boundary_gate import (
+from core.application.boundary.telemetry_state_boundary_gate import (
     check_telemetry_state_boundary,
 )
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
-from okto_pulse.core.telemetry.service import TelemetryService
-from okto_pulse.core.telemetry.settings import (
+from core.infra.config import CoreSettings
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from core.telemetry.service import TelemetryService
+from core.telemetry.settings import (
     load_state,
     record_consent,
     resolve_telemetry_config,
     save_state,
 )
-from okto_pulse.core.telemetry.telemetry_state_registry import (
+from core.telemetry.telemetry_state_registry import (
     load_telemetry_state,
     register_telemetry_state_carrier,
     reset_telemetry_state_carrier_for_tests,
@@ -209,7 +209,7 @@ def test_public_surfaces_do_not_emit_install_token_or_hash(tmp_path: Path) -> No
         def purge_events(self):
             return {}
 
-    from okto_pulse.core.telemetry.event_store_registry import (
+    from core.telemetry.event_store_registry import (
         register_telemetry_event_store_factory,
         reset_telemetry_event_store_factory_for_tests,
     )

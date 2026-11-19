@@ -9,14 +9,14 @@ from threading import Barrier
 from types import SimpleNamespace
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphCorruption,
     GraphUnavailable,
 )
 
-import okto_pulse.community.adapters.graph_backend_binding as binding_module
-from okto_pulse.community.adapters.graph_backend_binding import (
+import pulse_lite.adapters.graph_backend_binding as binding_module
+from pulse_lite.adapters.graph_backend_binding import (
     CommunityGraphBackendBindingStore,
     GraphBindingCompareAndSwapConflict,
 )

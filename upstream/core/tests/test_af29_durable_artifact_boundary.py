@@ -3,10 +3,10 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-from okto_pulse.core.kg.interfaces.cognitive_pending_work import (
+from core.kg.interfaces.cognitive_pending_work import (
     CognitivePendingRecordRef,
 )
-from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
 
 
 CORE_ROOT = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"

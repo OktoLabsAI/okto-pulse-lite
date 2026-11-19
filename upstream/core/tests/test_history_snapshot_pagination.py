@@ -5,43 +5,43 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.history_pagination import (
+from core.application.history_pagination import (
     HistoryReadValidationError,
     SNAPSHOT_VERSION_MAX,
     validate_history_window,
     validate_snapshot_version,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.ideations_crud import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.ideations_crud import (
     GetIdeationSnapshotCommand,
     ListIdeationHistoryCommand,
     ListIdeationHistoryResult,
     ListIdeationHistoryUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_ideation_crud import (
+from core.application.use_cases.mcp_ideation_crud import (
     McpGetIdeationHistoryCommand,
     McpGetIdeationHistoryResult,
     McpGetIdeationHistoryUseCase,
     McpGetIdeationSnapshotCommand,
 )
-from okto_pulse.core.application.use_cases.mcp_refinement_crud import (
+from core.application.use_cases.mcp_refinement_crud import (
     McpGetRefinementHistoryCommand,
     McpGetRefinementHistoryUseCase,
     McpGetRefinementSnapshotCommand,
 )
-from okto_pulse.core.application.use_cases.refinements_crud import (
+from core.application.use_cases.refinements_crud import (
     GetRefinementSnapshotCommand,
     ListRefinementHistoryCommand,
     ListRefinementHistoryResult,
     ListRefinementHistoryUseCase,
 )
-from okto_pulse.core.application.use_cases.spec_crud import (
+from core.application.use_cases.spec_crud import (
     ListSpecHistoryCommand,
     ListSpecHistoryResult,
     ListSpecHistoryUseCase,
 )
-from okto_pulse.core.services import main as service_module
-from okto_pulse.core.services.main import (
+from core.services import main as service_module
+from core.services.main import (
     IdeationService,
     RefinementService,
     SpecService,

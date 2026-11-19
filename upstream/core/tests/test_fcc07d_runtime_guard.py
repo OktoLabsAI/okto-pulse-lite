@@ -5,11 +5,11 @@ Covers the closed D-IMP2 scope: the guard that validates a live
 the D-IMP1 policy — fail-closed, deterministic, never importing Community.
 
 * AC3 — a production ``RuntimeComposition`` wiring a real test-only provider
-  (``okto_pulse.core.kg.providers.testing.*``) is REJECTED (``blocked``) before
+  (``core.kg.providers.testing.*``) is REJECTED (``blocked``) before
   being declared ready, with provider_key + module + composition_path.
 * AC4 — Community wiring covered by an INJECTED report: no test-only provider is
   registered as a productive fallback; the core validates only the injected
-  observations and imports no ``okto_pulse.community``.
+  observations and imports no ``pulse_lite``.
 * AC6 — the report is consumable by FCC-07E: violations filterable by
   provider_key / module / composition_path.
 * TR4 — the SAME production composition under an explicit ``test`` context is not
@@ -26,11 +26,11 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.application.boundary.runtime_composition_guard as _guard_mod
-from okto_pulse.core.application.boundary.conformance_matrix import (
+import core.application.boundary.runtime_composition_guard as _guard_mod
+from core.application.boundary.conformance_matrix import (
     TESTING_PROVIDER_PREFIX,
 )
-from okto_pulse.core.application.boundary.runtime_composition_guard import (
+from core.application.boundary.runtime_composition_guard import (
     InvalidContextError,
     InvalidReportShapeError,
     RuntimeProviderObservation,
@@ -38,17 +38,17 @@ from okto_pulse.core.application.boundary.runtime_composition_guard import (
     validate_injected_providers,
     validate_runtime_composition_providers,
 )
-from okto_pulse.core.composition import RuntimeComposition
+from core.composition import RuntimeComposition
 
 # A REAL sanctioned test-only provider: its ``__module__`` is
-# ``okto_pulse.core.kg.providers.testing.memory_event_bus``, which is under the
+# ``core.kg.providers.testing.memory_event_bus``, which is under the
 # single-source-of-truth TESTING_PROVIDER_PREFIX. Importing it proves the guard
 # operates over a genuine test-only namespace, not a hand-built string.
-from okto_pulse.core.kg.providers.testing.memory_event_bus import InMemoryEventBus
+from core.kg.providers.testing.memory_event_bus import InMemoryEventBus
 
 GUARD_PY = Path(_guard_mod.__file__).resolve()
 
-_TESTING_EVENT_BUS_MODULE = "okto_pulse.core.kg.providers.testing.memory_event_bus"
+_TESTING_EVENT_BUS_MODULE = "core.kg.providers.testing.memory_event_bus"
 
 
 class _ProductionSettings:
@@ -140,26 +140,26 @@ def _community_wiring_observations() -> list[RuntimeProviderObservation]:
     """Injected provider specs standing in for the Community edition's wiring.
 
     These are abstract observations (plain string module paths) — the core never
-    imports ``okto_pulse.community``; it only classifies what it is handed
+    imports ``pulse_lite``; it only classifies what it is handed
     (FR4/TR6). Every module is a production namespace: a correct Community wiring
     registers no test-only provider as a productive fallback.
     """
     return [
         RuntimeProviderObservation(
             provider_key="event_bus",
-            module="okto_pulse.community.adapters.relational_event_bus",
+            module="pulse_lite.adapters.relational_event_bus",
             object_type="RelationalEventBus",
             composition_path="CommunityComposition.providers.event_bus",
         ),
         RuntimeProviderObservation(
             provider_key="storage_provider",
-            module="okto_pulse.community.adapters.sqlalchemy_storage",
+            module="pulse_lite.adapters.sqlalchemy_storage",
             object_type="SqlAlchemyStorage",
             composition_path="CommunityComposition.providers.storage_provider",
         ),
         RuntimeProviderObservation(
             provider_key="auth_provider",
-            module="okto_pulse.community.adapters.oidc_auth",
+            module="pulse_lite.adapters.oidc_auth",
             object_type="OidcAuthProvider",
             composition_path="CommunityComposition.providers.auth_provider",
         ),
@@ -208,7 +208,7 @@ def test_ac4_injected_report_detects_test_only_fallback_when_present():
 
 
 def test_ac4_core_guard_does_not_import_community():
-    """Source scan: the guard module imports nothing from okto_pulse.community."""
+    """Source scan: the guard module imports nothing from pulse_lite."""
     tree = ast.parse(GUARD_PY.read_text(encoding="utf-8"))
     imported_modules: set[str] = set()
     for node in ast.walk(tree):
@@ -218,7 +218,7 @@ def test_ac4_core_guard_does_not_import_community():
             imported_modules.add(node.module)
 
     assert not any(
-        mod == "okto_pulse.community" or mod.startswith("okto_pulse.community.")
+        mod == "pulse_lite" or mod.startswith("pulse_lite.")
         for mod in imported_modules
     ), f"guard must not import Community; saw: {sorted(imported_modules)}"
 
@@ -242,7 +242,7 @@ def test_ac6_violations_filterable_by_key_module_and_path():
         ),
             RuntimeProviderObservation(
                 provider_key="storage_provider",
-                module="okto_pulse.community.adapters.memory",
+                module="pulse_lite.adapters.memory",
                 object_type="CommunityInMemorySessionStore",
             composition_path="RuntimeComposition.providers.storage_provider",
         ),
@@ -327,7 +327,7 @@ def test_report_is_deterministic_and_violations_sorted_by_path():
         ),
             RuntimeProviderObservation(
                 provider_key="r",
-                module="okto_pulse.community.adapters.memory",
+                module="pulse_lite.adapters.memory",
             composition_path="RuntimeComposition.providers.real",
         ),
         RuntimeProviderObservation(
@@ -357,7 +357,7 @@ def test_guard_consumes_d_imp1_policy_classification():
     obs = [
             RuntimeProviderObservation(
                 provider_key="storage_provider",
-                module="okto_pulse.community.adapters.memory",
+                module="pulse_lite.adapters.memory",
             composition_path="RuntimeComposition.providers.storage_provider",
         )
     ]

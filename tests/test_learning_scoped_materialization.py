@@ -7,9 +7,9 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
-from okto_pulse.core.domain.learning_closeout import LearningCaptureSelection
-from okto_pulse.core.ports.learning_capture import LearningCaptureIntent
+from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+from core.domain.learning_closeout import LearningCaptureSelection
+from core.ports.learning_capture import LearningCaptureIntent
 from test_learning_capture_writer import BOARD, actor, uow
 from test_learning_reuse_materialization import add_second_bug, stage_reuse, associations, graph_rows
 from test_learning_materialization_worker import (
@@ -56,7 +56,7 @@ async def test_scoped_commit_preserves_other_origin_and_replays_joint_history(gr
     assert len(after) == len(before) + 2 and all(row in after for row in before)
     assert associations() == {(original.node_id, 'canonical-bug'), (capture.node_id, 'second-canonical-bug')}
     assert graph_rows('MATCH (n:Learning) WHERE n.id = $id RETURN n.superseded_by', {'id': original.node_id}) == [[None]]
-    from okto_pulse.core.application.learning_supersedence import read_learning_scope_replacements
+    from core.application.learning_supersedence import read_learning_scope_replacements
     async with factory() as session:
         head = await store.read_latest_in_context(session, board_id=BOARD, node_id=previous.node_id,
             generation=previous.generation)
@@ -73,7 +73,7 @@ async def test_scoped_commit_preserves_other_origin_and_replays_joint_history(gr
 
 
 async def test_worker_restores_missing_nodes_without_recreating_replaced_origin(graph_runtime, work_store):
-    from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+    from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
     runtime, original, _, persister = graph_runtime
     factory, _, source_store, _ = runtime
     capture, selection, _ = await prepare_replacement(graph_runtime)
@@ -137,7 +137,7 @@ async def test_target_change_after_capture_cannot_be_overwritten(graph_runtime, 
 
 
 async def test_late_relational_commit_failure_rolls_back_both_heads_and_graph(graph_runtime, monkeypatch):
-    from okto_pulse.core.ports.consolidation import get_consolidation_persistence_port
+    from core.ports.consolidation import get_consolidation_persistence_port
     runtime, _, _, persister = graph_runtime
     _, _, store, _ = runtime
     capture, selection, target = await prepare_replacement(graph_runtime)

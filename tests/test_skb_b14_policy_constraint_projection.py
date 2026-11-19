@@ -18,18 +18,18 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.semantic_guideline_kg_events import (
+from pulse_lite.adapters.semantic_guideline_kg_events import (
     SEMANTIC_GUIDELINE_PROJECTION_HANDLER,
     SemanticGuidelineProjectionFact,
     stage_semantic_guideline_projection_events,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
     DomainEventHandlerExecution,
     DomainEventRow,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_constraint_projection import (
+from pulse_lite.adapters.sqlalchemy_policy_constraint_projection import (
     CommunitySqlAlchemyPolicyConstraintProjection,
     PolicyConstraintProjectionConflict,
     SEMANTIC_GUIDELINE_KG_ACTOR,
@@ -40,7 +40,7 @@ from okto_pulse.community.adapters.sqlalchemy_policy_constraint_projection impor
     _semantic_node_id,
     _waiver_projection_state,
 )
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     GraphStatementResult,
 )
 

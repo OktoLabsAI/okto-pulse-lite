@@ -23,19 +23,19 @@ from unittest.mock import MagicMock
 import pytest
 import pytest_asyncio
 
-from okto_pulse.core.kg.memory_pressure import (
+from core.kg.memory_pressure import (
     FailureEvent,
     MemoryPressureStatus,
 )
-from okto_pulse.core.kg.memory_pressure_collector import (
+from core.kg.memory_pressure_collector import (
     clear_board,
     get_failures,
     get_samples,
     record_failure,
 )
-from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-from okto_pulse.core.kg.interfaces.graph_runtime_store import GraphStorageFootprint
-from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
+from core.kg.interfaces.registry import get_kg_registry
+from core.kg.interfaces.graph_runtime_store import GraphStorageFootprint
+from core.kg.interfaces.storage_ref import StorageRef
 from sqlalchemy_test_models import Board
 
 # ---------------------------------------------------------------------------
@@ -125,7 +125,7 @@ async def e2e_board(db_factory):
 
 def test_hwm_pct_from_runtime_footprint(monkeypatch):
     """AC3: Core projects the percentage supplied by the graph runtime port."""
-    from okto_pulse.core.services.kg_health_service import (
+    from core.services.kg_health_service import (
         _compute_board_graph_high_water_mark_pct,
     )
 
@@ -158,7 +158,7 @@ def test_hwm_pct_none_when_graph_absent(monkeypatch):
     — an absent graph must return None so the caller knows the telemetry
     is unavailable, not that usage is zero.
     """
-    from okto_pulse.core.services.kg_health_service import (
+    from core.services.kg_health_service import (
         _compute_board_graph_high_water_mark_pct,
     )
 
@@ -193,7 +193,7 @@ def test_hwm_pct_none_on_runtime_error(monkeypatch):
     monkeypatching Path.stat globally (which would also break .exists() in
     Python 3.13+ where .exists() calls .stat() internally).
     """
-    from okto_pulse.core.services.kg_health_service import (
+    from core.services.kg_health_service import (
         _compute_board_graph_high_water_mark_pct,
     )
 
@@ -227,7 +227,7 @@ async def test_mark_failed_dlq_records_commit_fail(monkeypatch):
     Uses a lightweight fake session and monkeypatches route_to_dead_letter
     to avoid a full DB round-trip.
     """
-    from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
+    from core.application.processors.consolidation import ConsolidationProcessor
 
     board_id = f"board-ac6-{uuid.uuid4().hex[:8]}"
     clear_board(board_id)
@@ -271,7 +271,7 @@ async def test_mark_failed_dlq_records_commit_fail(monkeypatch):
     worker = ConsolidationProcessor(relational_scope_factory=lambda: None)
 
     monkeypatch.setattr(
-        "okto_pulse.core.application.processors.consolidation.route_to_dead_letter",
+        "core.application.processors.consolidation.route_to_dead_letter",
         _fake_dlq,
     )
 
@@ -305,10 +305,10 @@ def test_lifecycle_error_records_wal_fail():
     Confirms that the FailureEvent reaches the collector even though the
     caller sees the exception.
     """
-    from okto_pulse.core.application.processors.consolidation import (
+    from core.application.processors.consolidation import (
         _apply_board_graph_lifecycle_after_commit,
     )
-    from okto_pulse.core.kg.guarded_write import GuardedWriteError
+    from core.kg.guarded_write import GuardedWriteError
 
     board_id = f"board-ac7-{uuid.uuid4().hex[:8]}"
     clear_board(board_id)
@@ -390,7 +390,7 @@ async def test_proxy_drives_correlation_e2e(db_factory, e2e_board, monkeypatch):
     - We assert each pct ≈ _EXPECTED_PCT (from sizes, not hardcoded).
     - We assert 3 samples in the ring with pct > 90 before calling get_kg_health.
     """
-    from okto_pulse.core.services.kg_health_service import (
+    from core.services.kg_health_service import (
         _compute_board_graph_high_water_mark_pct,
         _record_board_hwm_sample,
         get_kg_health,

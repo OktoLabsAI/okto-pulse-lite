@@ -3,16 +3,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.execution_contract import (
+from core.domain.execution_contract import (
     execution_contract,
     new_execution_contract,
 )
-from okto_pulse.core.domain.delivery_evidence import (
+from core.domain.delivery_evidence import (
     DeliveryContribution,
     evaluate_delivery_coverage,
     require_test_result_admission,
 )
-from okto_pulse.core.domain.effective_delivery_coverage import EffectiveDeliveryContext
+from core.domain.effective_delivery_coverage import EffectiveDeliveryContext
 from test_delivery_evidence_domain import BINDING, SNAPSHOT
 from test_effective_delivery_coverage import case
 
@@ -38,7 +38,7 @@ def test_current_execution_contract_preserves_creation_provenance_after_reopenin
 
 
 def test_removed_adoption_input_is_rejected_before_any_update():
-    from okto_pulse.core.models.schemas import SpecUpdate
+    from core.models.schemas import SpecUpdate
     with pytest.raises(ValueError, match="extra_forbidden"):
         SpecUpdate.model_validate({"title": "changed", "adopt_execution_contract": {
             "expected_spec_version": 4, "expected_spec_edition": 2}})

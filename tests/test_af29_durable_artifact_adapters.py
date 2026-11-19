@@ -5,12 +5,12 @@ from pathlib import Path
 from typing import Iterator
 
 
-from okto_pulse.community.adapters.coordination import CommunityLocalWriteLockPort
-from okto_pulse.community.adapters.rebuild_audit_storage import (
+from pulse_lite.adapters.coordination import CommunityLocalWriteLockPort
+from pulse_lite.adapters.rebuild_audit_storage import (
     CommunityFileSystemCognitivePendingWorkProvider,
 )
-from okto_pulse.core.kg.global_discovery_writer import GlobalDiscoveryWriterLease
-from okto_pulse.core.kg.single_writer_lock import KGSingleWriterLock
+from core.kg.global_discovery_writer import GlobalDiscoveryWriterLease
+from core.kg.single_writer_lock import KGSingleWriterLock
 
 
 @contextmanager

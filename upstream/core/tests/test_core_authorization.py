@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.authorization import (
+from core.application.use_cases.authorization import (
     PermissionRequirement,
     decide_authorization,
     normalize_permission_input,
@@ -15,11 +15,11 @@ from okto_pulse.core.application.use_cases.authorization import (
     require_any_authority,
     require_authorization,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.domain.permissions import PermissionDecision, PermissionSet
+from core.domain.permissions import PermissionDecision, PermissionSet
 
 
 class FakeServices:

@@ -8,13 +8,13 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.use_cases.mcp_mockups_copy_lists import (
+from core.application.use_cases.mcp_mockups_copy_lists import (
     McpAddScreenMockupUseCase,
     McpAnnotateMockupUseCase,
     McpDeleteScreenMockupUseCase,
     McpUpdateScreenMockupUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_spec_crud import (
+from core.application.use_cases.mcp_spec_crud import (
     McpAddBusinessRuleUseCase,
     McpRemoveSpecEntityUseCase,
     McpAddTestScenarioUseCase,
@@ -22,12 +22,12 @@ from okto_pulse.core.application.use_cases.mcp_spec_crud import (
     McpUpdateSpecUseCase,
     McpUpdateTestScenarioUseCase,
 )
-from okto_pulse.core.domain.human_validation_cycle import (
+from core.domain.human_validation_cycle import (
     SubjectEditRequiresDraftError,
 )
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.outcome import coerce_mcp_tool_outcome
-from okto_pulse.core.services.main import (
+from core.mcp import server
+from core.mcp.outcome import coerce_mcp_tool_outcome
+from core.services.main import (
     SpecLineagePreflightError,
     SpecLockedError,
 )

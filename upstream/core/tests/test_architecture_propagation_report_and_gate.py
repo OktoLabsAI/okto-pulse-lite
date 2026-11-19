@@ -29,24 +29,24 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.models.schemas import (
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.models.schemas import (
     ArchitectureDesignCreate,
     ArchitectureDesignUpdate,
     ArchitectureWarningAcknowledgementRequest,
 )
-from okto_pulse.core.services.architecture import (
+from core.services.architecture import (
     PROPAGATION_VERDICT_CURRENT,
     ArchitectureDesignRepository,
     ArchitecturePropagationBlocked,
     ArchitecturePropagationService,
     build_propagation_eligibility,
 )
-from okto_pulse.core.services.architecture_propagation_report import (
+from core.services.architecture_propagation_report import (
     SOURCE_STATUS_SOURCE_BLOCKED,
     build_propagation_report,
 )
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.services.resource_gate import ResourceGateService
 
 USER_ID = "arch-propagation-propagated-user"
 _CORE = pathlib.Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
@@ -346,8 +346,8 @@ async def test_ts_c4_mcp_propagated_report_twin(db_factory):
     import json
     from unittest.mock import AsyncMock, patch
 
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.infra.database import get_session_factory
+    from core.mcp import server as mcp_server
 
     board_id, _spec_id, source_id = await _seed_propagated_snapshot(db_factory)
 
@@ -373,9 +373,9 @@ async def test_ts_c4_rest_propagated_report_twin(db_factory):
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
 
-    from okto_pulse.community.api.architecture import router as architecture_router
-    from okto_pulse.community.api.auth_deps import require_user
-    from okto_pulse.core.infra.database import get_db
+    from pulse_lite.api.architecture import router as architecture_router
+    from pulse_lite.api.auth_deps import require_user
+    from core.infra.database import get_db
 
     board_id, _spec_id, source_id = await _seed_propagated_snapshot(db_factory)
 
@@ -401,8 +401,8 @@ async def test_ts_c4_rest_propagated_report_twin(db_factory):
 
 @pytest.mark.asyncio
 async def test_removed_diagnostic_names_are_not_registered():
-    from okto_pulse.core.mcp import server as mcp_server
-    from okto_pulse.community.api.architecture import router
+    from core.mcp import server as mcp_server
+    from pulse_lite.api.architecture import router
 
     tools = await mcp_server.mcp.get_tools()
     assert "okto_pulse_list_architecture_propagation_report" in tools

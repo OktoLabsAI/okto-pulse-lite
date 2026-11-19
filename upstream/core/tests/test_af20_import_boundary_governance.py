@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.application.boundary import (
+from core.application.boundary import (
     AntiSingletonGate,
     AntiSingletonGateInput,
     ImportBoundaryGate,
     ImportBoundaryGateInput,
     LayerResolver,
 )
-from okto_pulse.core.application.boundary.gates import (
+from core.application.boundary.gates import (
     IMPORT_BOUNDARY_BASELINE_LEDGER,
 )
 from repository_checkout_testing import community_repo_for

@@ -3,14 +3,14 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Board
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import bind_semantic_subject_actor
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork, CommunityUnitOfWorkFactory
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.infra.config import get_settings
-from okto_pulse.core.services import kg_health_service
-from okto_pulse.core.services.kg_health_readiness_service import build_health_readiness
+from pulse_lite.adapters.sqlalchemy_models import Board
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import bind_semantic_subject_actor
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork, CommunityUnitOfWorkFactory
+from core.application.use_cases.base import ActorContext
+from core.domain.realm import RealmScope
+from core.infra.config import get_settings
+from core.services import kg_health_service
+from core.services.kg_health_readiness_service import build_health_readiness
 from test_spec_validation_native_gate import ACTOR, USER_ID, db_factory
 
 __all__ = ['db_factory']
@@ -23,7 +23,7 @@ async def test_authenticated_health_read_preserves_actor_and_policy(
     db_factory, monkeypatch, global_enabled, policy,
 ):
     board_id = 'health-actor-board'
-    from okto_pulse.core import runtime_registry
+    from core import runtime_registry
     monkeypatch.setattr(runtime_registry, 'resolve_unit_of_work_factory',
                         lambda: CommunityUnitOfWorkFactory(db_factory))
     monkeypatch.setattr(get_settings(), 'cognitive_readiness_blocking_enabled', global_enabled)

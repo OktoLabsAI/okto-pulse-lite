@@ -8,14 +8,14 @@ from dataclasses import replace
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.community.adapters.sqlalchemy_models import DomainEventRow
-from okto_pulse.community.adapters.rebuild_audit_storage import (
+from pulse_lite.adapters.sqlalchemy_models import DomainEventRow
+from pulse_lite.adapters.rebuild_audit_storage import (
     CommunityFileSystemRebuildAuditArtifactStore, CommunityFileSystemCognitivePendingWorkProvider,
 )
-from okto_pulse.core.events.types import LearningCaptureAdmitted
-from okto_pulse.core.events.handlers.learning_capture import LearningCaptureMaterializationEnqueuer
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
-from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+from core.events.types import LearningCaptureAdmitted
+from core.events.handlers.learning_capture import LearningCaptureMaterializationEnqueuer
+from core.kg.rebuild_audit import CognitiveConsolidationItemStore
+from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
 from test_learning_materialization_writer import graph_runtime as _graph_runtime, graph_rows
 from test_learning_capture_writer import BOARD, actor, uow, runtime as _runtime
 from test_learning_submission_writer import independent_gates as _independent_gates
@@ -28,7 +28,7 @@ pytestmark = pytest.mark.asyncio
 
 @pytest.fixture
 def work_store(monkeypatch, tmp_path):
-    from okto_pulse.core.kg import cognitive_closeout_production
+    from core.kg import cognitive_closeout_production
     store = CognitiveConsolidationItemStore(artifact_store=CommunityFileSystemRebuildAuditArtifactStore(tmp_path))
     monkeypatch.setattr(cognitive_closeout_production, '_default_store', lambda: store)
     return store, CommunityFileSystemCognitivePendingWorkProvider(tmp_path)
@@ -50,8 +50,8 @@ async def deliver_capture_events(factory):
 
 async def test_capture_before_done_stays_pending_without_invoking_graph(runtime, work_store, monkeypatch):
     from unittest.mock import AsyncMock
-    from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
-    from okto_pulse.core.kg.cognitive_closeout_production import ConsolidationPipelinePersister
+    from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+    from core.kg.cognitive_closeout_production import ConsolidationPipelinePersister
     factory, _, source_store, request = runtime
     store, discovery = work_store
     async with factory() as session:
@@ -101,8 +101,8 @@ async def test_event_and_worker_materialize_without_agent_polling_or_llm(graph_r
 
 
 async def test_independent_post_done_capture_gets_distinct_work_and_preserves_legacy_debt(graph_runtime, work_store):
-    from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
-    from okto_pulse.core.kg.cognitive_closeout_production import open_cognitive_closeout_pending
+    from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+    from core.kg.cognitive_closeout_production import open_cognitive_closeout_pending
     runtime, first, _, _ = graph_runtime
     factory, assembler, source_store, request = runtime
     store, discovery = work_store

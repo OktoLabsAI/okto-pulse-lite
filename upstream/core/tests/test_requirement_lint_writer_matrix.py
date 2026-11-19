@@ -8,19 +8,19 @@ from uuid import uuid4
 import pytest
 from sqlalchemy import event, func, select
 
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     IdeationComplexity,
     IdeationStatus,
     RefinementStatus,
 )
-from okto_pulse.core.domain.permissions import get_builtin_presets, resolve_permissions
-from okto_pulse.core.models.schemas import SpecCreate, SpecUpdate
-from okto_pulse.core.services.main import (
+from core.domain.permissions import get_builtin_presets, resolve_permissions
+from core.models.schemas import SpecCreate, SpecUpdate
+from core.services.main import (
     IdeationService,
     RefinementService,
     SpecService,
 )
-from okto_pulse.core.services.spec_structured_entities import (
+from core.services.spec_structured_entities import (
     StructuredSpecEntityCommand,
     StructuredSpecEntityService,
 )

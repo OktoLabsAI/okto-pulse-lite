@@ -13,8 +13,8 @@ from typing import Any
 
 import okto_grafx
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError, GraphLockContention
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_errors import GraphError, GraphLockContention
+from core.kg.interfaces.graph_transaction import (
     SOURCE_PROJECTION_REMOVED_REASON,
     ProjectionActiveSetIntent,
     ProjectionActiveSetReconciliationError,
@@ -23,7 +23,7 @@ from okto_pulse.core.kg.interfaces.graph_transaction import (
     ProjectionNodeRef,
 )
 
-from okto_pulse.community.adapters import grafx_graph_transaction as provider_module
+from pulse_lite.adapters import grafx_graph_transaction as provider_module
 
 BOARD_ID = "grafx-projection-board"
 OWNER_ID = "ref-1"

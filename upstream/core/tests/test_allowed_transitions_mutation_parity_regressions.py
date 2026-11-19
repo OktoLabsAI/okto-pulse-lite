@@ -16,44 +16,44 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from native_subject_testing import record_native_subject_authority
 
-from okto_pulse.core.application.use_cases.allowed_transitions import (
+from core.application.use_cases.allowed_transitions import (
     ListAllowedTransitionsCommand,
     ListAllowedTransitionsUseCase,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.enums import (
+from core.application.use_cases.base import ActorContext
+from core.domain.enums import (
     CardStatus,
     CardType,
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeInvestigationCurrentnessUnknown,
     CodeTraceabilityContractError,
     DeliveryContext,
     DirectSpecDeliveryContextProvenance,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.kg.cognitive_closeout_gate import (
+from core.domain.realm import LOCAL_REALM_ID
+from core.kg.cognitive_closeout_gate import (
     ELIGIBLE_CLOSEOUT_ENTITY_TYPES,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     CardMove,
     IdeationMove,
     RefinementCreate,
     SpecMove,
 )
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
-from okto_pulse.core.services import main as main_service
-from okto_pulse.core.services.main import (
+from core.runtime_registry import resolve_unit_of_work_factory
+from core.services import main as main_service
+from core.services.main import (
     CardOperationError,
     CardService,
     IdeationService,
     RefinementService,
     SpecService,
 )
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.services.resource_gate import ResourceGateService
 from sqlalchemy_test_models import Board, Card, Ideation, Refinement, Spec
 
 
@@ -821,7 +821,7 @@ async def test_card_cognitive_preview_uses_canonical_gate_without_graph_health(
         ),
     )
     probe = AsyncMock(return_value="healthy")
-    from okto_pulse.core.services import kg_health_service
+    from core.services import kg_health_service
     monkeypatch.setattr(kg_health_service, "get_kg_health", probe)
     observed: dict = {}
 

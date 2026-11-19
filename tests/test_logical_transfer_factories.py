@@ -12,13 +12,13 @@ import inspect
 
 import pytest
 
-from okto_pulse.community.adapters.grafx_global_discovery import (
+from pulse_lite.adapters.grafx_global_discovery import (
     PULSE_GRAFX_GLOBAL_SCHEMA,
 )
-from okto_pulse.community.adapters.grafx_relationship_layout import (
+from pulse_lite.adapters.grafx_relationship_layout import (
     PULSE_RELATIONSHIP_LAYOUT,
 )
-from okto_pulse.community.adapters.logical_transfer_factories import (
+from pulse_lite.adapters.logical_transfer_factories import (
     BOARD_RELATIONSHIP_TABLES,
     GLOBAL_RELATIONSHIP_TABLES,
     SCOPE_BOARD,
@@ -26,11 +26,11 @@ from okto_pulse.community.adapters.logical_transfer_factories import (
     SCOPES,
     logical_transfer_scope,
 )
-from okto_pulse.community.adapters.logical_transfer_schema import (
+from pulse_lite.adapters.logical_transfer_schema import (
     board_logical_schema,
     global_logical_schema,
 )
-from okto_pulse.core.kg.logical_transfer import LogicalSchemaError
+from core.kg.logical_transfer import LogicalSchemaError
 
 
 class _Database:
@@ -116,7 +116,7 @@ class TestDriftIsRefused:
     """A map that no longer matches its schema makes a lossy transfer, not a partial one."""
 
     def _patched(self, monkeypatch, entries) -> None:
-        from okto_pulse.community.adapters import logical_transfer_factories as mod
+        from pulse_lite.adapters import logical_transfer_factories as mod
 
         monkeypatch.setattr(mod, "PULSE_RELATIONSHIP_LAYOUT", _Entries(entries))
 

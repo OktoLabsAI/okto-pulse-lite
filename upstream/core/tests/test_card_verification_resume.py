@@ -2,8 +2,8 @@ from types import SimpleNamespace
 
 from test_implementation_responsibility import split_population, card
 from test_verification_plan import scenario
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.domain.execution_plan import resolve_spec_execution_plan, card_verification_plan
+from core.domain.delivery_inventory import COLLECTIONS
+from core.domain.execution_plan import resolve_spec_execution_plan, card_verification_plan
 
 
 def fixture():

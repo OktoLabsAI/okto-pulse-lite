@@ -1,7 +1,7 @@
 """Current catalog and index doubles for exact inventory mutation tests."""
 from types import SimpleNamespace
 from typing import Any
-from okto_pulse.community.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
+from pulse_lite.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
 
 def _index_candidate() -> tuple[SimpleNamespace, list[Any], list[Any]]:
     manifest = PULSE_GRAFX_SCHEMA_MANIFEST

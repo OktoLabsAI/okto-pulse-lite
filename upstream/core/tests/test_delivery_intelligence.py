@@ -5,12 +5,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.delivery_intelligence import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.delivery_intelligence import (
     DeliveryIntelligenceCommand,
     DeliveryIntelligenceUseCase,
 )
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     AnalyticsFilterClause,
     AnalyticsUtcWindow,
 )
@@ -112,9 +112,9 @@ async def test_delivery_intelligence_use_case_preserves_actor_scope_and_filters(
 async def test_delivery_intelligence_enforces_privacy_floor_per_aggregate_metric(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.domain.enums import CardStatus, CardType
-    from okto_pulse.core.ports.analytics_foundation import AnalyticsFoundationQuery
-    from okto_pulse.core.services import analytics_service
+    from core.domain.enums import CardStatus, CardType
+    from core.ports.analytics_foundation import AnalyticsFoundationQuery
+    from core.services import analytics_service
 
 
 
@@ -204,9 +204,9 @@ async def test_delivery_intelligence_filters_before_role_aggregation(
     role_filter: str,
     expected_role: str,
 ) -> None:
-    from okto_pulse.core.domain.enums import CardStatus, CardType
-    from okto_pulse.core.ports.analytics_foundation import AnalyticsFoundationQuery
-    from okto_pulse.core.services import analytics_service
+    from core.domain.enums import CardStatus, CardType
+    from core.ports.analytics_foundation import AnalyticsFoundationQuery
+    from core.services import analytics_service
 
 
     cards = [
@@ -275,9 +275,9 @@ async def test_delivery_intelligence_keeps_all_as_positive_filter_wildcard(
 ) -> None:
     """``role=all`` must match every row, not the literal text."""
 
-    from okto_pulse.core.domain.enums import CardStatus, CardType
-    from okto_pulse.core.ports.analytics_foundation import AnalyticsFoundationQuery
-    from okto_pulse.core.services import analytics_service
+    from core.domain.enums import CardStatus, CardType
+    from core.ports.analytics_foundation import AnalyticsFoundationQuery
+    from core.services import analytics_service
 
 
     cards = [

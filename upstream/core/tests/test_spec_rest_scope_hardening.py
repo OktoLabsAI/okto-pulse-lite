@@ -13,13 +13,13 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.specs import router as specs_router
-from okto_pulse.core.application.use_cases.base import (
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.specs import router as specs_router
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
 )
-from okto_pulse.core.application.use_cases.spec_crud import (
+from core.application.use_cases.spec_crud import (
     AnswerSpecQuestionCommand,
     AnswerSpecQuestionUseCase,
     CreateSpecCommand,
@@ -34,12 +34,12 @@ from okto_pulse.core.application.use_cases.spec_crud import (
     UpdateSpecUseCase,
     _require_actor_board_spec,
 )
-from okto_pulse.core.application.use_cases.submit_spec_validation import (
+from core.application.use_cases.submit_spec_validation import (
     SubmitSpecValidationCommand,
     SubmitSpecValidationUseCase,
 )
-from okto_pulse.core.domain.enums import CardType
-from okto_pulse.core.models.schemas import SpecUpdate
+from core.domain.enums import CardType
+from core.models.schemas import SpecUpdate
 from spec_planning_fixtures import manifest_payload
 from sqlalchemy_test_models import (
     ActivityLog,
@@ -94,7 +94,7 @@ EVALUATION = {
 
 
 async def _allow_permissions(db, user_id, board_id):
-    from okto_pulse.core.domain.permissions import resolve_permissions
+    from core.domain.permissions import resolve_permissions
 
     return resolve_permissions(None, None, None)
 
@@ -102,7 +102,7 @@ async def _allow_permissions(db, user_id, board_id):
 @pytest.fixture
 def client(monkeypatch) -> TestClient:
     monkeypatch.setattr(
-        "okto_pulse.core.services.main.resolve_user_permissions",
+        "core.services.main.resolve_user_permissions",
         _allow_permissions,
     )
     app = FastAPI()
@@ -793,7 +793,7 @@ def _denied_uow() -> tuple[Any, Any, Any]:
 async def test_denied_writes_stop_before_resolvers_children_writers_and_commit(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.ports import test_evidence
+    from core.ports import test_evidence
 
     uow, services, actor = _denied_uow()
     issuer_resolver = Mock(side_effect=AssertionError("issuer reached"))

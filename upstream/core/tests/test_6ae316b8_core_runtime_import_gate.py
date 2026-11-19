@@ -50,9 +50,9 @@ def _is_forbidden_module(module: str) -> str | None:
         ("sentence_transformers.", "torch.")
     ):
         return "concrete ML provider dependency belongs to the edition adapter"
-    if module == "okto_pulse.community" or module.startswith("okto_pulse.community."):
+    if module == "pulse_lite" or module.startswith("pulse_lite."):
         return "core must not import edition package"
-    if module.startswith("okto_pulse.core.kg.providers.embedded.kuzu"):
+    if module.startswith("core.kg.providers.embedded.kuzu"):
         return "embedded Kuzu provider belongs to the edition adapter"
     return None
 
@@ -80,7 +80,7 @@ def _runtime_import_violations(root: Path) -> list[RuntimeImportViolation]:
                         RuntimeImportViolation(rel, node.lineno, module, reason)
                     )
                     continue
-                if module == "okto_pulse.core.kg.providers.embedded":
+                if module == "core.kg.providers.embedded":
                     for alias in node.names:
                         if alias.name.startswith("kuzu"):
                             violations.append(
@@ -91,7 +91,7 @@ def _runtime_import_violations(root: Path) -> list[RuntimeImportViolation]:
                                     "embedded Kuzu provider belongs to the edition adapter",
                                 )
                             )
-                if module == "okto_pulse.core.kg.schema":
+                if module == "core.kg.schema":
                     for alias in node.names:
                         if alias.name in FORBIDDEN_SCHEMA_RUNTIME_SYMBOLS:
                             violations.append(
@@ -113,17 +113,17 @@ def test_6ae316b8_core_runtime_import_gate_is_clean_for_real_core():
 def test_6ae316b8_core_runtime_import_gate_blocks_recontamination(tmp_path):
     (tmp_path / "ok.py").write_text(
         'DOC = "import ladybug as kuzu is only text"\n'
-        "# from okto_pulse.community.adapters import kg_runtime\n"
-        "from okto_pulse.core.kg.schema_contract import NODE_TYPES\n",
+        "# from pulse_lite.adapters import kg_runtime\n"
+        "from core.kg.schema_contract import NODE_TYPES\n",
         encoding="utf-8",
     )
     (tmp_path / "bad.py").write_text(
         "import ladybug as kuzu\n"
         "import torch\n"
         "from sentence_transformers import SentenceTransformer\n"
-        "from okto_pulse.community.adapters import kg_runtime\n"
-        "from okto_pulse.core.kg.providers.embedded import kuzu_graph_store\n"
-        "from okto_pulse.core.kg.schema import open_board_connection\n",
+        "from pulse_lite.adapters import kg_runtime\n"
+        "from core.kg.providers.embedded import kuzu_graph_store\n"
+        "from core.kg.schema import open_board_connection\n",
         encoding="utf-8",
     )
 
@@ -133,7 +133,7 @@ def test_6ae316b8_core_runtime_import_gate_blocks_recontamination(tmp_path):
         "ladybug",
         "torch",
         "sentence_transformers",
-        "okto_pulse.community.adapters",
-        "okto_pulse.core.kg.providers.embedded.kuzu_graph_store",
-        "okto_pulse.core.kg.schema.open_board_connection",
+        "pulse_lite.adapters",
+        "core.kg.providers.embedded.kuzu_graph_store",
+        "core.kg.schema.open_board_connection",
     ]

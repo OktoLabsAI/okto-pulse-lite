@@ -24,11 +24,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.router import api_router
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.kg.cognitive_badge_resolver import (
+from pulse_lite.api.router import api_router
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from core.domain.realm import LOCAL_REALM_ID
+from core.kg.cognitive_badge_resolver import (
     BADGE_LABEL_ACTIVE,
     CognitiveBadgeReason,
     CognitiveBadgeResolveOutcome,
@@ -40,14 +40,14 @@ from okto_pulse.core.kg.cognitive_badge_resolver import (
     reset_badge_resolve_counter,
     resolve_entity_badges,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     CognitivePendingMarker,
     require_rebuild_audit_artifact_store,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
-from okto_pulse.core.ports.authentication import Principal
+from core.kg.rebuild_generation import generate_kg_generation_id
+from core.ports.authentication import Principal
 
 
 BOARD = "board-kg03-6"

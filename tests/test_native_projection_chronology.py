@@ -9,8 +9,8 @@ import json
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, ConsolidationQueue, DomainEventRow
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
+from pulse_lite.adapters.sqlalchemy_models import Card, ConsolidationQueue, DomainEventRow
+from core.application.processors.consolidation import ConsolidationProcessor
 from test_projection_materialized_parity import materialize
 
 

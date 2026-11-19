@@ -3,11 +3,11 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.validation_cycle import ValidationCycleReadUseCases
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.workspace_revisions import WorkspaceRevisions, WorkspaceRevisionsQuery
-from okto_pulse.core.ports.validation_cycle import ValidationCycleReadAccessDenied
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.validation_cycle import ValidationCycleReadUseCases
+from core.domain.realm import RealmScope
+from core.domain.workspace_revisions import WorkspaceRevisions, WorkspaceRevisionsQuery
+from core.ports.validation_cycle import ValidationCycleReadAccessDenied
 
 
 def query():

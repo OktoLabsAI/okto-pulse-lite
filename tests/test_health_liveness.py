@@ -5,9 +5,9 @@ import httpx
 import pytest
 from pathlib import Path
 
-import okto_pulse.community.app as app_module
-from okto_pulse.community.adapters.sqlalchemy_database import configure_community_database
-from okto_pulse.community.config import CommunitySettings
+import pulse_lite.app as app_module
+from pulse_lite.adapters.sqlalchemy_database import configure_community_database
+from pulse_lite.config import CommunitySettings
 
 
 def test_both_docker_runtime_targets_probe_public_liveness():

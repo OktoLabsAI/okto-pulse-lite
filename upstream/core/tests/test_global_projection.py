@@ -4,9 +4,9 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.kg.canonical_learning_partition import HISTORICAL_DEBT_REASON
-from okto_pulse.core.ports.global_discovery_recovery_control import GlobalDiscoveryRecoveryBoardSeedInput
-from okto_pulse.core.ports.global_projection import GlobalProjectionSource, build_global_projection_seed
+from core.kg.canonical_learning_partition import HISTORICAL_DEBT_REASON
+from core.ports.global_discovery_recovery_control import GlobalDiscoveryRecoveryBoardSeedInput
+from core.ports.global_projection import GlobalProjectionSource, build_global_projection_seed
 
 
 SOURCE = GlobalProjectionSource('a', 'Learning', 'Sealed learning', (0.0, -0.0),
@@ -72,7 +72,7 @@ def test_empty_complete_inventory_retains_the_existing_zero_seed_fingerprint():
 @pytest.mark.asyncio
 async def test_live_recovery_path_refuses_omitted_source_after_shared_materialization(monkeypatch):
     from types import SimpleNamespace
-    from okto_pulse.core.application.processors.global_outbox import GlobalOutboxProcessor
+    from core.application.processors.global_outbox import GlobalOutboxProcessor
 
     class Processor(GlobalOutboxProcessor):
         async def _run_graph_io(self, action):
@@ -91,7 +91,7 @@ async def test_live_recovery_path_refuses_omitted_source_after_shared_materializ
             return {key: {'node_type': kind, 'graph_layer': 'canonical', 'source_artifact_ref': 'bug:ticket',
                 'canonical_bug_count': 1} for key, kind in sources.items()}
 
-    monkeypatch.setattr('okto_pulse.core.kg.embedding.get_embedding_provider',
+    monkeypatch.setattr('core.kg.embedding.get_embedding_provider',
         lambda: SimpleNamespace(encode=lambda _text: [0.25, 0.75]))
     with pytest.raises(ValueError, match='source_inventory_incomplete'):
         await Processor().build_recovery_board_seed(board_id='board', board_name='Board', board_summary='Summary',

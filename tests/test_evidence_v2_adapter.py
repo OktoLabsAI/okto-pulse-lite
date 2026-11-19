@@ -12,7 +12,7 @@ from fastapi import FastAPI
 import httpx
 import pytest
 
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.test_evidence import (
     COMMUNITY_MANIFEST_SCHEMA,
     COMMUNITY_MANIFEST_PURPOSE,
     CommunityEvidenceLedger,
@@ -25,15 +25,15 @@ from okto_pulse.community.adapters.test_evidence import (
     run_manifest_and_build_evidence_v2,
     verify_community_evidence_v2,
 )
-from okto_pulse.community.adapters import test_evidence as evidence_adapter
-from okto_pulse.community.api.specs import (
+from pulse_lite.adapters import test_evidence as evidence_adapter
+from pulse_lite.api.specs import (
     ScenarioStatusUpdate,
 )
-from okto_pulse.core.models.schemas import SpecUpdate
-from okto_pulse.core.ports.test_evidence import (
+from core.models.schemas import SpecUpdate
+from core.ports.test_evidence import (
     TestEvidenceExecutionRequest as EvidenceExecutionRequest,
 )
-from okto_pulse.core.services.test_scenario_lifecycle import (
+from core.services.test_scenario_lifecycle import (
     compute_execution_attestation_sha256,
     compute_test_scenario_semantic_sha256,
     verify_mcp_replay_evidence_v2,
@@ -132,7 +132,7 @@ async def _produce(
 
     async def execute(manifest, manifest_ref):
         calls.append(manifest_ref)
-        from okto_pulse.community.adapters.external_test_runner import SCHEMA
+        from pulse_lite.adapters.external_test_runner import SCHEMA
         assert manifest["schema_version"] == (SCHEMA if execution_basis is not None else COMMUNITY_MANIFEST_SCHEMA)
         return ProductExecutionObservation(
             run_id="community-run-1",
@@ -149,7 +149,7 @@ async def _produce(
         )
 
     if execution_basis is not None:
-        from okto_pulse.community.adapters.external_test_runner import SCHEMA, validate_external_manifest
+        from pulse_lite.adapters.external_test_runner import SCHEMA, validate_external_manifest
         scope = dict(board_id=BOARD_ID, spec_id=SPEC_ID, scenario_id=SCENARIO_ID, scenario_sha256=SCENARIO_SHA256)
         normalized = dict(schema_version=SCHEMA, purpose='test_scenario_evidence', **scope,
                           execution_basis=execution_basis)
@@ -246,7 +246,7 @@ async def test_signed_evidence_identifies_loaded_code_despite_missing_or_stale_i
     tmp_path, monkeypatch, installed_version,
 ):
     from importlib import metadata
-    from okto_pulse.community import __version__
+    from pulse_lite import __version__
 
     def distribution_version(_name):
         if installed_version is None:
@@ -369,7 +369,7 @@ async def test_content_addressed_manifest_remains_verifiable_after_write_roundtr
 
 @pytest.mark.asyncio
 async def test_community_port_issuer_accepts_transport_neutral_inline_mapping(tmp_path):
-    from okto_pulse.core.domain.verification_currentness import VerificationContext
+    from core.domain.verification_currentness import VerificationContext
 
     ledger = CommunityEvidenceLedger(evidence_root=tmp_path / "evidence")
     # This adapter test supplies the typed port input, not native acceptance.

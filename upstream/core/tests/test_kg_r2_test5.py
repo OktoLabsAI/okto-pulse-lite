@@ -24,11 +24,11 @@ os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_r2t5_"))
 
 from r2_scenario_helpers import insert_spec, new_board, set_spec_status
 
-from okto_pulse.core.kg.canonical_debt_replay import (
+from core.kg.canonical_debt_replay import (
     replay_canonical_debt_by_maturity,
 )
-from okto_pulse.core.kg.interfaces import get_kg_registry
-from okto_pulse.core.services.canonical_debt_service import (
+from core.kg.interfaces import get_kg_registry
+from core.services.canonical_debt_service import (
     OPEN_STATES,
     list_canonical_debt,
     upsert_canonical_debt,
@@ -128,10 +128,10 @@ async def test_replay_does_not_close_on_hash_mismatch(db_factory):
 async def test_replay_is_idempotent_and_keeps_cognitive_pending_distinct(
     db_factory, _tmp_rebuild_dir
 ):
-    from okto_pulse.core.kg.connectivity_guard import (
+    from core.kg.connectivity_guard import (
         CANONICAL_LEARNING_WORKING_ONLY_REASON,
     )
-    from okto_pulse.core.kg.rebuild_audit import (
+    from core.kg.rebuild_audit import (
         CognitiveConsolidationItemStore,
         record_cognitive_working_only_hold,
     )

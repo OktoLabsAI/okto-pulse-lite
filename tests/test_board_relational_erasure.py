@@ -9,17 +9,17 @@ import pytest
 from sqlalchemy import delete, func, select, text
 from sqlalchemy.exc import IntegrityError
 
-import okto_pulse.community.app as _community_app  # noqa: F401
-import okto_pulse.core.infra.database as database_module
-import okto_pulse.community.adapters.sqlalchemy_kg_governance as kg_governance_module
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+import pulse_lite.app as _community_app  # noqa: F401
+import core.infra.database as database_module
+import pulse_lite.adapters.sqlalchemy_kg_governance as kg_governance_module
+from pulse_lite.adapters.relational_schema_lifecycle import (
     register_community_relational_schema_lifecycle,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import get_session_factory
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import (
+from pulse_lite.adapters.sqlalchemy_database import get_session_factory
+from pulse_lite.adapters.sqlalchemy_kg_governance import (
     CommunitySqlAlchemyKGGovernanceStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog,
     Board,
     BoardErasureJob,

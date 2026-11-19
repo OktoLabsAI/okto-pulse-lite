@@ -11,17 +11,17 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core import configure_settings
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.ports.coordination import register_coordination_providers
-from okto_pulse.core.services.application_kg import drain_kg_health_probes
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.community.adapters import sqlalchemy_database as db
-from okto_pulse.community.adapters.composition import configure_community_kg_registry, require_community_routed_graph_composition
-from okto_pulse.community.adapters.coordination import register_community_coordination_providers, build_root_bound_community_write_lock_port
-from okto_pulse.community.adapters.relational_effects import register_community_relational_effects
-from okto_pulse.community.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
-from okto_pulse.community.adapters.sqlalchemy_models import ConsolidationAudit, ConsolidationQueue, Spec
+from core import configure_settings
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.ports.coordination import register_coordination_providers
+from core.services.application_kg import drain_kg_health_probes
+from pulse_lite.config import CommunitySettings
+from pulse_lite.adapters import sqlalchemy_database as db
+from pulse_lite.adapters.composition import configure_community_kg_registry, require_community_routed_graph_composition
+from pulse_lite.adapters.coordination import register_community_coordination_providers, build_root_bound_community_write_lock_port
+from pulse_lite.adapters.relational_effects import register_community_relational_effects
+from pulse_lite.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
+from pulse_lite.adapters.sqlalchemy_models import ConsolidationAudit, ConsolidationQueue, Spec
 
 from test_projection_materialized_parity import materialize, relationship_set, source
 
@@ -55,8 +55,8 @@ import asyncio
 import os
 from pathlib import Path
 import sys
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.kg.guarded_write import GuardedWriteLease
+from core.application.processors import consolidation
+from core.kg.guarded_write import GuardedWriteLease
 from test_native_projection_crash_replay import reopen_native
 
 root = Path(sys.argv[1])

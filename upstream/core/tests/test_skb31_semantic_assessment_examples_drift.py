@@ -2,7 +2,7 @@
 
 import json
 
-from okto_pulse.core.mcp.semantic_assessment_examples_generator import (
+from core.mcp.semantic_assessment_examples_generator import (
     EXAMPLES_DIR,
     POLICY_RESOURCE_PATH,
     render_examples,

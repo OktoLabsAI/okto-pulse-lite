@@ -8,12 +8,12 @@ from pathlib import Path
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
     ConsolidationQueue,
 )
-from okto_pulse.community.adapters.sqlalchemy_queue_health import (
+from pulse_lite.adapters.sqlalchemy_queue_health import (
     CommunitySqlAlchemyQueueHealthReader,
 )
 

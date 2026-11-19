@@ -10,7 +10,7 @@ import warnings
 
 import pytest
 
-from okto_pulse.core.infra.config import configure_settings, get_settings
+from core.infra.config import configure_settings, get_settings
 from sqlalchemy_test_models import (
     ConsolidationDeadLetter,
     ConsolidationQueue,

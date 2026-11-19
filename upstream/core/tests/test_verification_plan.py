@@ -4,8 +4,8 @@ from copy import deepcopy
 
 import pytest
 
-from okto_pulse.core.domain.verification_plan import resolve_verification_plan, required_verification_scenarios
-from okto_pulse.core.application.use_cases.requirement_verification import (
+from core.domain.verification_plan import resolve_verification_plan, required_verification_scenarios
+from core.application.use_cases.requirement_verification import (
     GetRequirementVerificationCommand,
     project_requirement_verification,
 )

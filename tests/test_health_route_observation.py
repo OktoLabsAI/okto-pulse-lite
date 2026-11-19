@@ -6,8 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters import composition
-from okto_pulse.community.api import kg_health as api
+from pulse_lite.adapters import composition
+from pulse_lite.api import kg_health as api
 from test_health_global_graph_observation import (
     _install_large_global_manifest,
     global_observation_bundle,  # noqa: F401
@@ -73,7 +73,7 @@ async def test_rest_route_metadata_bounds_global_manifest(global_observation_bun
 
 @pytest.mark.asyncio
 async def test_previous_request_cannot_supply_stale_route_metadata(monkeypatch):
-    from okto_pulse.community.adapters import health_route_observation as observation
+    from pulse_lite.adapters import health_route_observation as observation
 
     async def previous(**kwargs):
         return SimpleNamespace(value=("previous-request", "stale-route"))

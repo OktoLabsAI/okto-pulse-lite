@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from spec_validation_fixtures import native_validation
-from okto_pulse.core.services import analytics_service as analytics
+from core.services import analytics_service as analytics
 
 
 def test_native_history_aggregates_all_five_dimensions_and_multicount_rejections():

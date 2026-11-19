@@ -17,7 +17,7 @@ import uuid
 import pytest
 from unittest.mock import AsyncMock, patch
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ArchitectureDesign,
     Board,
@@ -32,16 +32,16 @@ from sqlalchemy_test_models import (
     RefinementStatus,
     Spec,
 )
-from okto_pulse.core.domain.research_decision_ledger import (
+from core.domain.research_decision_ledger import (
     ResearchDecisionLedgerSnapshot,
 )
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     DeliveryContext,
     RefinementDeliveryContextProvenance,
     RefinementSourceContextManifestV2,
     build_source_context_summary_v2,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     require_relational_application_adapter,
 )
 
@@ -50,20 +50,20 @@ USER_ID = "user-r3-scenarios"
 
 @pytest.fixture(autouse=True)
 def native_knowledge_port(_knowledge_propagation_empty_test_port, request):
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import (
+    from core.infra.database import get_session_factory
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
         CommunitySqlAlchemyKnowledgePropagationStore,
     )
-    from okto_pulse.core.ports.knowledge_propagation import (
+    from core.ports.knowledge_propagation import (
         register_knowledge_propagation_port, register_knowledge_mutation_audit_sink,
         reset_knowledge_mutation_audit_sink_for_tests,
     )
-    from okto_pulse.core.domain.realm import RealmScope
+    from core.domain.realm import RealmScope
 
-    from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import (
+    from pulse_lite.adapters.sqlalchemy_resource_gate_service import (
         CommunitySqlAlchemyResourceGateAdapter,
     )
-    from okto_pulse.core.ports.relational_services import (
+    from core.ports.relational_services import (
         register_resource_gate_adapter_factory, resolve_resource_gate_adapter_factory,
     )
 
@@ -96,7 +96,7 @@ class Ctx:
 
 async def call_tool(name: str, **kwargs) -> dict:
     """Invoke a real MCP tool against the test DB with a stubbed auth ctx."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=Ctx())), \
@@ -113,8 +113,8 @@ async def new_board(db_factory) -> str:
     async with db_factory() as db:
         db.add(Board(id=board_id, name="r3 scenarios", owner_id=USER_ID))
         await db.flush()
-        from okto_pulse.core.domain.checklist import ChecklistBinding, ChecklistMode
-        from okto_pulse.community.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
+        from core.domain.checklist import ChecklistBinding, ChecklistMode
+        from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
         await CommunitySqlAlchemyChecklist(db).apply_binding_cas(
             ChecklistBinding(board_id=board_id, mode=ChecklistMode.OFF, version=1),
             expected_version=0, expected_digest=None,
@@ -232,7 +232,7 @@ async def seed_native_spec_with_card(db_factory, board_id, ref) -> dict:
     """A native Spec with explicit architecture adoption and inherited resources."""
     spec_id = sid("spec")
     card_id = sid("card")
-    from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+    from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
     async with db_factory() as db:
         design = await db.get(ArchitectureDesign, ref["design_id"])
@@ -269,9 +269,9 @@ async def add_card(db_factory, board_id, spec_id) -> str:
 
 async def select_native_knowledge(db_factory, board_id, target_type, target_id, knowledge_ids, *, actor_id=USER_ID):
     """Author explicit reference assignments through the native service/store."""
-    from okto_pulse.core.domain.knowledge_selection import KnowledgeSelection
-    from okto_pulse.core.ports.knowledge_propagation import KnowledgeTargetKey
-    from okto_pulse.core.services.knowledge_propagation import (
+    from core.domain.knowledge_selection import KnowledgeSelection
+    from core.ports.knowledge_propagation import KnowledgeTargetKey
+    from core.services.knowledge_propagation import (
         KnowledgeMutationCommand, KnowledgePropagationService,
     )
 

@@ -8,23 +8,23 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.coordination import CommunityLocalWriteLockPort
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.coordination import CommunityLocalWriteLockPort
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory, install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_ledger import (
+from pulse_lite.adapters.sqlalchemy_delivery_ledger import (
     CommunitySqlAlchemyDeliveryLedger,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.community.adapters.sqlalchemy_global_outbox import (
+from pulse_lite.adapters.sqlalchemy_global_outbox import (
     CommunitySqlAlchemyGlobalOutboxStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     DomainEventHandlerExecution,
     DomainEventRow,
@@ -32,15 +32,15 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     GlobalDiscoveryDeliveryRedriveControl,
     GlobalUpdateOutbox,
 )
-from okto_pulse.core.application.processors import global_outbox as worker_module
-from okto_pulse.core.application.processors.global_outbox import GlobalOutboxProcessor
-from okto_pulse.core.events.handlers import kg_decay_tick
-from okto_pulse.core.ports.coordination import register_coordination_providers
-from okto_pulse.core.ports.delivery_ledger import (
+from core.application.processors import global_outbox as worker_module
+from core.application.processors.global_outbox import GlobalOutboxProcessor
+from core.events.handlers import kg_decay_tick
+from core.ports.coordination import register_coordination_providers
+from core.ports.delivery_ledger import (
     DeliveryAttemptEnvelope,
     DeliveryState,
 )
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.ports.domain_event_delivery import (
     register_domain_event_publisher,
     reset_domain_event_publisher_for_tests,
 )
@@ -279,7 +279,7 @@ async def test_redrive_checkpoint_attempt_and_continuation_share_one_uow(
     tmp_path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.events.registry import _registry
+    from core.events.registry import _registry
 
     monkeypatch.setitem(
         _registry,

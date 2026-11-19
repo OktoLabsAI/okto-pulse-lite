@@ -1,5 +1,5 @@
 [project]
-name = "okto-pulse"
+name = "okto-pulse-lite"
 version = "0.4.3"
 description = "Okto Pulse — spec-driven project management with AI agents via MCP. Local-first, single command setup."
 requires-python = ">=3.11"
@@ -26,8 +26,9 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    "okto-pulse-core==0.4.3",
     "orjson>=3.11.0,<4.0.0",
+    "typing-extensions>=4.14.1,<5.0.0",
+    "PyYAML>=6.0.0,<7.0.0",
     # 0.137.0 regressed include_router for empty collection paths; 0.137.1 fixed it.
     "fastapi>=0.109.0,!=0.137.0,<1.0.0",
     "starlette>=0.35.0,<2.0.0",
@@ -64,6 +65,8 @@ dev = [
     "pytest-asyncio>=0.24.0,<2.0.0",
     "tiktoken>=0.8.0,<1.0.0",
     "uv>=0.8.0,<1.0.0",
+    "pyright>=1.1.390,<2.0.0",
+    "ruff>=0.9.0,<1.0.0",
 ]
 
 [project.urls]
@@ -78,34 +81,42 @@ file = "README.md"
 content-type = "text/markdown"
 
 [project.scripts]
-okto-pulse = "okto_pulse.community.cli:main"
-okto-pulse-saas-closure = "okto_pulse.community.saas_closure:main"
-
-[tool.uv.sources]
-# Resolve the sibling source tree during paired local development. Release wheels
-# retain the exact okto-pulse-core==0.4.3 dependency declared above.
-okto-pulse-core = { path = "../okto-pulse-core", editable = true }
+pulse-lite = "pulse_lite.cli:main"
+okto-pulse-core-boundary = "core.application.boundary.cli:main"
+okto-pulse-saas-closure = "pulse_lite.saas_closure:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/okto_pulse"]
+packages = ["src/core", "src/pulse_lite"]
 artifacts = [
-    "src/okto_pulse/community/frontend_dist/assets/*.png",
-    "src/okto_pulse/community/banner.txt",
+    "src/pulse_lite/frontend_dist/**",
+    "src/pulse_lite/banner.txt",
+    "src/pulse_lite/resources/lite/**",
+    "src/core/mcp/resources/**",
+    "src/core/mcp/agent_instructions.md",
+    "src/core/application/processors/tech_entities.yml",
 ]
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "src/okto_pulse",
+    "src/core",
+    "src/pulse_lite",
     "README.md",
     "LICENSE",
     "CLA.md",
     "TRADEMARKS.md",
 ]
-artifacts = ["src/okto_pulse/community/frontend_dist/assets/*.png"]
+artifacts = [
+    "src/pulse_lite/frontend_dist/**",
+    "src/pulse_lite/banner.txt",
+    "src/pulse_lite/resources/lite/**",
+    "src/core/mcp/resources/**",
+    "src/core/mcp/agent_instructions.md",
+    "src/core/application/processors/tech_entities.yml",
+]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

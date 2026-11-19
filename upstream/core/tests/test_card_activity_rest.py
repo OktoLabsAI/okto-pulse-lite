@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 from datetime import datetime, timezone
 import uuid
@@ -11,9 +11,9 @@ import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.cards import router as cards_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.core.infra.database import get_db
+from pulse_lite.api.cards import router as cards_router
+from pulse_lite.api import auth_deps as _auth_mod
+from core.infra.database import get_db
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,

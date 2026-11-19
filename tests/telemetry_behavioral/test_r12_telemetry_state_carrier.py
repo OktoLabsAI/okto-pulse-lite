@@ -3,18 +3,18 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from okto_pulse.community.adapters import telemetry_state as tstate
-from okto_pulse.community.adapters.telemetry_port import (
+from pulse_lite.adapters import telemetry_state as tstate
+from pulse_lite.adapters.telemetry_port import (
     CommunityTelemetryService as TelemetryService,
 )
-from okto_pulse.community.adapters.telemetry_runtime import resolve_telemetry_config
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.ports.telemetry import TelemetryStateCarrier
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
-from okto_pulse.core.telemetry.settings import (
+from pulse_lite.adapters.telemetry_runtime import resolve_telemetry_config
+from core.infra.config import CoreSettings
+from core.ports.telemetry import TelemetryStateCarrier
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from core.telemetry.settings import (
     record_consent,
 )
-from okto_pulse.core.telemetry.telemetry_state_registry import (
+from core.telemetry.telemetry_state_registry import (
     load_telemetry_state,
     reset_telemetry_state_carrier_for_tests,
 )

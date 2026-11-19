@@ -4,9 +4,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.kg import canonical_debt_replay
-from okto_pulse.core.kg import canonical_learning_partition
+from core.application.processors import consolidation
+from core.kg import canonical_debt_replay
+from core.kg import canonical_learning_partition
 
 
 class _RollbackPort:

@@ -10,10 +10,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.scope import ActorScope
-from okto_pulse.core.application.use_cases import ActorContext
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from core.application.scope import ActorScope
+from core.application.use_cases import ActorContext
+from core.domain.permissions import PermissionSet
+from core.domain.realm import LOCAL_REALM_ID
 
 
 CORE_ROOT = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
@@ -60,7 +60,7 @@ def test_core_kg_surfaces_do_not_hardcode_local_user() -> None:
     ):
         assert "local-user" not in _source(relative), relative
 
-    from okto_pulse.community.api import kg_routes
+    from pulse_lite.api import kg_routes
 
     assert "local-user" not in Path(kg_routes.__file__).read_text(encoding="utf-8")
 
@@ -82,7 +82,7 @@ def test_actor_scope_preserves_non_mapping_permission_objects() -> None:
 def test_rest_kg_board_routes_require_board_actor_dependency() -> None:
     from fastapi.params import Depends as DependsParam
 
-    from okto_pulse.community.api import kg_routes
+    from pulse_lite.api import kg_routes
 
     route_dependencies = {
         route.endpoint.__name__: {
@@ -115,14 +115,14 @@ def test_rest_kg_board_routes_require_board_actor_dependency() -> None:
 
 @pytest.mark.asyncio
 async def test_global_search_passes_only_actor_visible_boards(monkeypatch) -> None:
-    from okto_pulse.core.application.use_cases.kg_routes_crud import (
+    from core.application.use_cases.kg_routes_crud import (
         GlobalSearchCommand,
         GlobalSearchUseCase,
     )
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import Board
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWork
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     owner_id = f"user-af13-{uuid.uuid4().hex[:8]}"
     allowed_board = f"board-af13-allowed-{uuid.uuid4().hex[:8]}"
@@ -184,14 +184,14 @@ async def test_global_search_passes_only_actor_visible_boards(monkeypatch) -> No
 async def test_global_search_with_zero_visible_boards_never_falls_back_to_all(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases.kg_routes_crud import (
+    from core.application.use_cases.kg_routes_crud import (
         GlobalSearchCommand,
         GlobalSearchUseCase,
     )
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import Board
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWork
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     actor_id = f"user-af13-empty-{uuid.uuid4().hex[:8]}"
     forbidden_board = f"board-af13-hidden-{uuid.uuid4().hex[:8]}"
@@ -244,11 +244,11 @@ async def test_global_search_with_zero_visible_boards_never_falls_back_to_all(
 async def test_global_search_filters_board_scoped_permission_revocations(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases.kg_routes_crud import (
+    from core.application.use_cases.kg_routes_crud import (
         GlobalSearchCommand,
         GlobalSearchUseCase,
     )
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     allowed_board = "board-af13-global-allowed"
     denied_board = "board-af13-global-denied"
@@ -300,12 +300,12 @@ async def test_global_search_filters_board_scoped_permission_revocations(
 
 @pytest.mark.asyncio
 async def test_global_search_exact_denial_precedes_board_resolution() -> None:
-    from okto_pulse.core.application.use_cases.base import PermissionDeniedError
-    from okto_pulse.core.application.use_cases.kg_routes_crud import (
+    from core.application.use_cases.base import PermissionDeniedError
+    from core.application.use_cases.kg_routes_crud import (
         GlobalSearchCommand,
         GlobalSearchUseCase,
     )
-    from okto_pulse.core.domain.permissions import PermissionSet
+    from core.domain.permissions import PermissionSet
 
     async def _unexpected_board_resolution(*_args, **_kwargs):
         raise AssertionError("board visibility must not resolve before authorization")

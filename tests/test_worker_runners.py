@@ -8,17 +8,17 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.worker_runners import (
+from pulse_lite.adapters.worker_runners import (
     ConsolidationRunner,
     PollingRunner,
     TrackedBlockingExecution,
 )
-from okto_pulse.community.adapters.core_import_boundary import (
+from pulse_lite.adapters.core_import_boundary import (
     audit_community_core_import_boundary,
 )
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.guarded_write import GuardedWriteError
-from okto_pulse.core.ports.runtime_workers import WorkerDrainIncomplete
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.guarded_write import GuardedWriteError
+from core.ports.runtime_workers import WorkerDrainIncomplete
 
 
 class _Processor:
@@ -231,7 +231,7 @@ async def test_tracked_blocking_failure_is_drained_before_parent_cancel_returns(
 
     with caplog.at_level(
         logging.ERROR,
-        logger="okto_pulse.community.workers",
+        logger="pulse_lite.workers",
     ):
         release.set()
         with pytest.raises(asyncio.CancelledError):
@@ -259,7 +259,7 @@ async def test_tracked_blocking_failure_observed_by_parent_is_not_logged(
 
     with caplog.at_level(
         logging.ERROR,
-        logger="okto_pulse.community.workers",
+        logger="pulse_lite.workers",
     ):
         with pytest.raises(RuntimeError, match="handled-by-caller"):
             await executor.run(operation)
@@ -273,7 +273,7 @@ async def test_tracked_blocking_failure_observed_by_parent_is_not_logged(
 
 @pytest.mark.asyncio
 async def test_tracked_blocking_execution_preserves_global_write_context() -> None:
-    from okto_pulse.core.kg.write_barrier import (
+    from core.kg.write_barrier import (
         has_active_global_guard,
         under_global_safe_write,
     )
@@ -291,10 +291,10 @@ async def test_outbox_cancel_drains_tracked_native_io_before_writer_release(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """The Community composition cannot release its durable fence early."""
-    from okto_pulse.core.application.processors.global_outbox import (
+    from core.application.processors.global_outbox import (
         GlobalOutboxProcessor,
     )
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg.global_discovery_writer import (
         GlobalDiscoveryWriterLease,
     )
 
@@ -360,10 +360,10 @@ async def test_outbox_cancel_drains_tracked_native_io_before_writer_release(
 async def test_outbox_cancelled_acquire_releases_result_before_propagating(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.processors.global_outbox import (
+    from core.application.processors.global_outbox import (
         GlobalOutboxProcessor,
     )
-    from okto_pulse.core.kg.global_discovery_writer import (
+    from core.kg.global_discovery_writer import (
         GlobalDiscoveryWriterLease,
     )
 
@@ -567,7 +567,7 @@ async def test_polling_runner_does_not_start_new_work_after_drain_deadline(
             # final-work budget. The native operation stays owned throughout.
             with pytest.raises(WorkerDrainIncomplete):
                 await asyncio.wait_for(runner.stop(timeout=1), timeout=0.5)
-        with caplog.at_level(logging.CRITICAL, logger="okto_pulse.community.workers"):
+        with caplog.at_level(logging.CRITICAL, logger="pulse_lite.workers"):
             native_release.set()
             with pytest.raises(asyncio.CancelledError):
                 await asyncio.wait_for(asyncio.shield(task), timeout=1)
@@ -669,7 +669,7 @@ async def test_outbox_final_iteration_is_blocked_without_consolidation_drain(
 
     with caplog.at_level(
         logging.CRITICAL,
-        logger="okto_pulse.community.workers",
+        logger="pulse_lite.workers",
     ):
         await runner.stop(timeout=0.5)
 
@@ -802,7 +802,7 @@ def test_worker_runner_boundary_has_no_core_implementation_reach_in() -> None:
     forbidden = [
         item
         for item in report["full_inventory"]
-        if item["module"].startswith("okto_pulse.core.kg.workers")
+        if item["module"].startswith("core.kg.workers")
         or item["classification"] != "public_contract"
     ]
 

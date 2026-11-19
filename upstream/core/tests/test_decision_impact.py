@@ -3,12 +3,12 @@ from datetime import datetime, timezone, timedelta
 from types import SimpleNamespace
 import pytest
 
-from okto_pulse.core.application.use_cases.base import EntityNotFoundError
-from okto_pulse.core.domain.delivery_evidence import DeliveryScope
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.ports.decision_impact import DecisionImpactQuery
-from okto_pulse.core.ports.spec_coverage_query import SpecCoverageSnapshot, SpecCoverageGraphFacts
-from okto_pulse.core.services.decision_impact import build_decision_impact_scope, project_decision_impact
+from core.application.use_cases.base import EntityNotFoundError
+from core.domain.delivery_evidence import DeliveryScope
+from core.domain.delivery_inventory import COLLECTIONS
+from core.ports.decision_impact import DecisionImpactQuery
+from core.ports.spec_coverage_query import SpecCoverageSnapshot, SpecCoverageGraphFacts
+from core.services.decision_impact import build_decision_impact_scope, project_decision_impact
 
 QUERY = DecisionImpactQuery('board', 'spec', 'decision', 'actor')
 
@@ -144,7 +144,7 @@ def test_invalid_cursors_fail_closed(cursor):
 
 
 def test_history_and_path_payloads_remain_bounded(monkeypatch):
-    import okto_pulse.core.services.decision_impact as module
+    import core.services.decision_impact as module
     monkeypatch.setattr(module,'MAX_SPEC_COVERAGE_BYTES',100)
     with pytest.raises(ValueError,match='summary_payload_bound'):
         project()

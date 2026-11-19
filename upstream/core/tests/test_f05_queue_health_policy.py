@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.domain.queue_health import (
+from core.domain.queue_health import (
     active_queue_next_action,
     age_seconds,
     classify_active_queue,

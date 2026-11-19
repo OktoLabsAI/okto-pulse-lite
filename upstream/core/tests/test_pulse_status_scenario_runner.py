@@ -25,7 +25,7 @@ class PulseStatusScenarioTests(unittest.TestCase):
         os.environ["OKTO_PULSE_CORE_REPO"] = str(ROOT)
         try:
             result = pytest.main(["-q", "-p", "no:cacheprovider", *selectors])
-            from okto_pulse.core.models.schemas import CardCreate
+            from core.models.schemas import CardCreate
 
             self.assertTrue(Path(inspect.getfile(CardCreate)).resolve().is_relative_to(ROOT))
         finally:

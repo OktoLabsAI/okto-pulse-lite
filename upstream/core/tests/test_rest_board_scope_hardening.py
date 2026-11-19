@@ -6,15 +6,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
 )
-from okto_pulse.core.application.use_cases.discovery_crud import (
+from core.application.use_cases.discovery_crud import (
     ExecuteDiscoveryIntentCommand,
     ExecuteDiscoveryIntentUseCase,
 )
-from okto_pulse.core.application.use_cases.operational_rest import (
+from core.application.use_cases.operational_rest import (
     BoardNotFoundError,
     BugNotFoundError,
     ClearCognitiveSkipUseCase,
@@ -30,7 +30,7 @@ from okto_pulse.core.application.use_cases.operational_rest import (
     GetLineageGraphUseCase,
     RecordCognitiveSkipUseCase,
 )
-from okto_pulse.core.ports.traceability import TraceabilityReadError
+from core.ports.traceability import TraceabilityReadError
 
 
 class _Boards:

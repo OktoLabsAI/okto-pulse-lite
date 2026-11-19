@@ -17,15 +17,15 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.canonical_cognitive_preservation import (
+from core.kg.canonical_cognitive_preservation import (
     replay_durable_cognitive,
 )
-from okto_pulse.core.kg.node_identity import derive_natural_key, mint_node_id
-from okto_pulse.core.kg.rebuild_sources import RebuildSourceEnumerator
-from okto_pulse.core.kg.rebuild_sources import (
+from core.kg.node_identity import derive_natural_key, mint_node_id
+from core.kg.rebuild_sources import RebuildSourceEnumerator
+from core.kg.rebuild_sources import (
     _compose_source_set_hash as compose_hash,
 )
-from okto_pulse.core.ports.kg_cognitive_source import (
+from core.ports.kg_cognitive_source import (
     CognitiveSourceRecord,
     register_cognitive_source_store,
     reset_cognitive_source_store_for_tests,
@@ -229,7 +229,7 @@ def test_replay_is_idempotent_and_never_duplicates_restore(kg_tempdir):
 
 def test_replay_never_clobbers_human_curated_content(kg_tempdir):
     """S6: existing curated node with divergent durable record stays intact."""
-    from okto_pulse.core.kg.canonical_cognitive_preservation import _create_node
+    from core.kg.canonical_cognitive_preservation import _create_node
 
     board_id = str(uuid.uuid4())
     bootstrap_board_graph(board_id)

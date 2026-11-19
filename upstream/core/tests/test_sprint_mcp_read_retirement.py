@@ -5,12 +5,12 @@ from typing import get_args
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext, CommandValidationError
-from okto_pulse.core.application.use_cases.entity_pagination import list_entities_page
-from okto_pulse.core.application.use_cases.mcp_board_crud import McpListByBoardCommand, McpListByBoardUseCase
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.filters import BoardEntityType, supported_filter_keys
-from okto_pulse.core.ports.application_persistence import PageRequest
+from core.application.use_cases.base import ActorContext, CommandValidationError
+from core.application.use_cases.entity_pagination import list_entities_page
+from core.application.use_cases.mcp_board_crud import McpListByBoardCommand, McpListByBoardUseCase
+from core.mcp import server
+from core.mcp.filters import BoardEntityType, supported_filter_keys
+from core.ports.application_persistence import PageRequest
 
 
 def no_read(*args, **kwargs):

@@ -5,13 +5,13 @@ from __future__ import annotations
 import asyncio
 from types import SimpleNamespace
 
-from okto_pulse.community.adapters.mcp_auth import (
+from pulse_lite.adapters.mcp_auth import (
     MCPAuthContext,
     auth_context_from_session,
     create_mcp_auth_factory,
 )
-from okto_pulse.core.kg.interfaces.auth_context import AuthContext
-from okto_pulse.core.ports.mcp_auth import AgentAuthSession
+from core.kg.interfaces.auth_context import AuthContext
+from core.ports.mcp_auth import AgentAuthSession
 
 
 class _FakeDb:
@@ -37,7 +37,7 @@ def test_community_mcp_auth_context_resolves_agent_and_acl(monkeypatch) -> None:
         calls.append(agent_id)
         return ["B1", "B2"]
 
-    import okto_pulse.core.services.application_agents as application_agents
+    import core.services.application_agents as application_agents
 
     monkeypatch.setattr(
         application_agents,

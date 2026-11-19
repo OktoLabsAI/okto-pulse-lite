@@ -10,50 +10,50 @@ from typing import Any
 from unittest.mock import AsyncMock, Mock, call
 
 import pytest
-from okto_pulse.core.kg.interfaces.cypher_executor import CypherExecutor
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.cypher_executor import CypherExecutor
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphCorruption,
     GraphUnavailable,
 )
-from okto_pulse.core.kg.interfaces.graph_recovery import (
+from core.kg.interfaces.graph_recovery import (
     GraphRecovery,
     WalRecoveryReport,
 )
-from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+from core.kg.interfaces.graph_runtime_store import (
     GraphPurgeResult,
     GraphRuntimeObservationState,
     GraphRuntimeState,
     GraphRuntimeStore,
     GraphStorageFootprint,
 )
-from okto_pulse.core.kg.interfaces.graph_schema_manager import (
+from core.kg.interfaces.graph_schema_manager import (
     GraphSchemaManager,
     SchemaValidationResult,
 )
-from okto_pulse.core.kg.interfaces.graph_store import (
+from core.kg.interfaces.graph_store import (
     GraphCapabilities,
     QueryFilters,
     SemanticGraphStore,
 )
-from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
+from core.kg.interfaces.storage_ref import StorageRef
 
-import okto_pulse.community.adapters.routed_board_graph_facades as facade_module
-from okto_pulse.community.adapters.graph_backend_binding import (
+import pulse_lite.adapters.routed_board_graph_facades as facade_module
+from pulse_lite.adapters.graph_backend_binding import (
     CommunityGraphBackendBindingStore,
 )
-from okto_pulse.community.adapters.graph_route_resolver import (
+from pulse_lite.adapters.graph_route_resolver import (
     CommunityGraphRouteResolver,
     CommunityGraphRouteSnapshot,
 )
-from okto_pulse.community.adapters.routed_board_graph_facades import (
+from pulse_lite.adapters.routed_board_graph_facades import (
     CommunityRoutedCypherExecutor,
     CommunityRoutedGraphRecovery,
     CommunityRoutedGraphRuntimeStore,
     CommunityRoutedGraphSchemaManager,
     CommunityRoutedSemanticGraphStore,
 )
-from okto_pulse.community.api.kg_health import NativeRuntimeBudget
+from pulse_lite.api.kg_health import NativeRuntimeBudget
 
 _FILTERS = QueryFilters(
     min_confidence=0.7,
@@ -834,7 +834,7 @@ def test_runtime_reads_and_purge_use_inspect_with_the_required_windows() -> None
 
 
 def test_runtime_budget_delegates_metadata_without_routing_or_opening_graphs() -> None:
-    from okto_pulse.community.adapters.graph_runtime_budget import build_native_runtime_budget_snapshot
+    from pulse_lite.adapters.graph_runtime_budget import build_native_runtime_budget_snapshot
     events: list[tuple[Any, ...]] = []
     resolver = _RouteResolver({}, events)
     windows = _Windows(events)
@@ -995,7 +995,7 @@ def test_missing_binding_returns_only_the_runtime_contracts_that_can_fail_closed
 
 @pytest.mark.parametrize("residue", [False, True])
 def test_missing_binding_absence_requires_canonical_physical_proof(tmp_path, residue):
-    from okto_pulse.community.adapters.grafx_graph_runtime_store import (
+    from pulse_lite.adapters.grafx_graph_runtime_store import (
         CommunityGrafxGraphRuntimeStore,
     )
 

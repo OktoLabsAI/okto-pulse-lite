@@ -5,7 +5,7 @@ from copy import deepcopy
 import pytest
 from sqlalchemy import select, update
 
-from okto_pulse.community.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow, Spec, SpecHistory
+from pulse_lite.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow, Spec, SpecHistory
 
 import test_multicard_delivery_integration as multi
 
@@ -47,9 +47,9 @@ async def test_unchanged_criterion_preserves_credit_when_notes_or_other_conditio
 @pytest.mark.asyncio
 async def test_governed_criterion_edits_keep_independent_proof_and_assessment_history(ledger, tmp_path):
     from types import SimpleNamespace
-    from okto_pulse.community.adapters.relational_effects import register_community_relational_effects
-    from okto_pulse.core.domain.permissions import get_builtin_presets, resolve_permissions
-    from okto_pulse.core.services.spec_structured_entities import StructuredSpecEntityCommand, StructuredSpecEntityService
+    from pulse_lite.adapters.relational_effects import register_community_relational_effects
+    from core.domain.permissions import get_builtin_presets, resolve_permissions
+    from core.services.spec_structured_entities import StructuredSpecEntityCommand, StructuredSpecEntityService
 
     session, store = await multi.setup(ledger)
     register_community_relational_effects(settings=SimpleNamespace(

@@ -10,8 +10,8 @@ from sqlalchemy import select, func
 
 from test_delivery_report import db as report_fixture, setup, request
 from test_delivery_progress import command as progress_command
-from okto_pulse.community.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow as Record
-from okto_pulse.core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
+from pulse_lite.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow as Record
+from core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
 from test_delivery_evidence_integration import ledger as ledger_fixture
 
 db = report_fixture
@@ -83,8 +83,8 @@ async def test_delivery_projection_reads_current_authority_once_per_scope(ledger
     from unittest.mock import Mock
     import test_delivery_evidence_integration as delivery
     from test_delivery_readiness_batch import statements
-    from okto_pulse.community.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
-    from okto_pulse.core.ports.test_evidence import resolve_test_evidence_write_verifier
+    from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
+    from core.ports.test_evidence import resolve_test_evidence_write_verifier
     session, store, _ = ledger
     implementation = await delivery.record(store, delivery.command())
     for index in range(associations):

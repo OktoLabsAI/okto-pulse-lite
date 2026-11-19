@@ -31,8 +31,8 @@ from r2_scenario_helpers import (
     set_spec_status,
 )
 
-from okto_pulse.core.kg.canonical_stale_reconciler import reconcile_stale_canonical
-from okto_pulse.core.kg.source_maturity import GRAPH_LAYER_CANONICAL
+from core.kg.canonical_stale_reconciler import reconcile_stale_canonical
+from core.kg.source_maturity import GRAPH_LAYER_CANONICAL
 
 
 @pytest.fixture(autouse=True)

@@ -10,37 +10,37 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+from core.kg.interfaces.graph_runtime_store import (
     GraphRuntimeObservationState,
     GraphRuntimeState,
 )
-from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.kg.interfaces.storage_ref import StorageRef
+from core.ports.global_discovery_recovery_control import (
     recovery_attempt_id,
 )
 
-from okto_pulse.community.adapters.global_discovery_layout import (
+from pulse_lite.adapters.global_discovery_layout import (
     canonical_sha256,
     generation_graph_path,
 )
-from okto_pulse.community.adapters.grafx_database_pool import (
+from pulse_lite.adapters.grafx_database_pool import (
     CommunityGrafxDatabasePool,
 )
-from okto_pulse.community.adapters.grafx_global_discovery_recovery import (
+from pulse_lite.adapters.grafx_global_discovery_recovery import (
     _adoption_generation_id as _grafx_adoption_generation_id,
 )
-from okto_pulse.community.adapters.grafx_global_discovery_recovery import (
+from pulse_lite.adapters.grafx_global_discovery_recovery import (
     _generation_id as _grafx_recovery_generation_id,
 )
-from okto_pulse.community.adapters.graph_backend_binding import (
+from pulse_lite.adapters.graph_backend_binding import (
     GLOBAL_BINDING_FILENAME,
     CommunityGraphBackendBindingStore,
 )
-from okto_pulse.community.adapters.graph_route_resolver import (
+from pulse_lite.adapters.graph_route_resolver import (
     CommunityGraphRouteResolver,
     CommunityGraphRouteSnapshot,
 )
-from okto_pulse.community.adapters.routed_global_graph_composition import (
+from pulse_lite.adapters.routed_global_graph_composition import (
     CommunityGlobalGraphShutdown,
     CommunityGlobalGraphShutdownError,
     _GlobalPrivacyCoordinator,
@@ -48,7 +48,7 @@ from okto_pulse.community.adapters.routed_global_graph_composition import (
     _validate_authenticated_recovery_transition,
     build_community_routed_global_graph_composition,
 )
-from okto_pulse.community.config import PULSE_GRAFX_DEFAULT_PAGE_SIZE
+from pulse_lite.config import PULSE_GRAFX_DEFAULT_PAGE_SIZE
 
 
 def _binding_manifest(root: Path) -> Path:

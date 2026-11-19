@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.delivery_evidence import (
+from core.domain.delivery_evidence import (
     DeliveryBinding,
     DeliveryContribution,
     DeliveryEvidenceSnapshot,
@@ -17,7 +17,7 @@ from okto_pulse.core.domain.delivery_evidence import (
     TestDeliveryFact as DeliveryTestFact,
     _evaluate_delivery_facts,
 )
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     CardStatus,
     CardType,
     TestScenarioStatus as ScenarioStatus,

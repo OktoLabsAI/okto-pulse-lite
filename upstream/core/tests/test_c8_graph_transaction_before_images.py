@@ -4,17 +4,17 @@ from collections.abc import Callable
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from core.kg.interfaces.graph_transaction import (
     GraphTransactionScope,
     ProjectionActiveSetIntent,
     ProjectionActiveSetReconciliationError,
 )
-from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+from core.kg.providers.testing.memory_graph_store import (
     InMemoryGraphStore,
     _InMemoryGraphTransactionScope,
 )
-from okto_pulse.core.kg.transaction import (
+from core.kg.transaction import (
     TransactionOrchestrator,
     _StoreBackedGraphScope,
 )

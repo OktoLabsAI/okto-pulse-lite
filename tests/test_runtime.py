@@ -17,7 +17,7 @@ if str(REPO_SRC) not in sys.path:
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows event loop behavior")
 def test_run_async_server_uses_selector_loop_on_windows():
-    from okto_pulse.community.runtime import run_async_server
+    from pulse_lite.runtime import run_async_server
 
     async def probe_loop_name() -> str:
         return type(asyncio.get_running_loop()).__name__
@@ -28,7 +28,7 @@ def test_run_async_server_uses_selector_loop_on_windows():
 
 
 def test_uvicorn_log_config_suppresses_only_ambiguous_startup_line():
-    from okto_pulse.community.runtime import (
+    from pulse_lite.runtime import (
         SuppressAmbiguousStartupComplete,
         build_uvicorn_log_config,
     )
@@ -66,7 +66,7 @@ import json
 import logging
 import logging.config
 
-from okto_pulse.community.runtime import build_uvicorn_log_config
+from pulse_lite.runtime import build_uvicorn_log_config
 
 stream = io.StringIO()
 config = build_uvicorn_log_config()
@@ -81,7 +81,7 @@ logging.config.dictConfig(config)
 target = logging.getLogger(
     "okto_pulse.kg.materialization_health.observability"
 )
-sibling = logging.getLogger("okto_pulse.core.kg.unrelated")
+sibling = logging.getLogger("core.kg.unrelated")
 sibling.setLevel(logging.INFO)
 target.info("h4-materialization-receipt")
 sibling.info("unrelated-core-info")
@@ -115,8 +115,8 @@ print(json.dumps({
 
 
 def test_materialization_logger_key_matches_the_core_logger_object():
-    from okto_pulse.community import runtime
-    from okto_pulse.core.observability import materialization_health
+    from pulse_lite import runtime
+    from core.observability import materialization_health
 
     assert (
         logging.getLogger(runtime._MATERIALIZATION_HEALTH_LOGGER)
@@ -130,8 +130,8 @@ import io
 import json
 import logging
 import logging.config
-from okto_pulse.community.runtime import build_uvicorn_log_config
-from okto_pulse.core.application.processors.global_outbox import _emit_observation
+from pulse_lite.runtime import build_uvicorn_log_config
+from core.application.processors.global_outbox import _emit_observation
 
 stream = io.StringIO()
 config = build_uvicorn_log_config()
@@ -164,7 +164,7 @@ print(json.dumps({"handlers": len(logger.handlers), "lines": stream.getvalue().s
 
 
 def test_uvicorn_log_config_suppresses_expected_shutdown_noise_only_while_stopping():
-    from okto_pulse.community.runtime import (
+    from pulse_lite.runtime import (
         SuppressExpectedShutdownNoise,
         set_shutdown_log_suppression,
     )
@@ -197,7 +197,7 @@ def test_uvicorn_log_config_suppresses_expected_shutdown_noise_only_while_stoppi
 
 
 def test_shutdown_timeout_env(monkeypatch):
-    from okto_pulse.community import main as main_mod
+    from pulse_lite import main as main_mod
 
     monkeypatch.delenv("OKTO_PULSE_SHUTDOWN_TIMEOUT_SECONDS", raising=False)
     monkeypatch.delenv("OKTO_PULSE_SHUTDOWN_TIMEOUT", raising=False)
@@ -212,7 +212,7 @@ def test_shutdown_timeout_env(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_shutdown_server_pair_forces_hung_tasks():
-    from okto_pulse.community import main as main_mod
+    from pulse_lite import main as main_mod
 
     class FakeServer:
         should_exit = False

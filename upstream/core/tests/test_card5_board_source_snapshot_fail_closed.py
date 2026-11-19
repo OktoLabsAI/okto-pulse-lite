@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.application.rebuild_ports import (
+from core.application.rebuild_ports import (
     BoardSourceSnapshot,
     SourceUnavailableError,
 )

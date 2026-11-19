@@ -7,8 +7,8 @@ import typing
 import pytest
 from pydantic import TypeAdapter, ValidationError
 
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.helpers import validate_choice_options, validate_string_list
+from core.mcp import server
+from core.mcp.helpers import validate_choice_options, validate_string_list
 
 
 @pytest.mark.parametrize("value", ["", "one", "a|b", "a,b", '["a"]', 0, False, {}, ("a",), ["a", 1]])

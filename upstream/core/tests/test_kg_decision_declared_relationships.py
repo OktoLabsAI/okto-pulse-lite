@@ -1,7 +1,7 @@
 """Decision derivations are declared links, never narrative co-occurrence."""
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.deterministic_kg import DeterministicWorker
 
 
 def spec():

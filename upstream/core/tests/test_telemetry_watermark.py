@@ -17,8 +17,8 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.telemetry.settings import load_state, save_state
-from okto_pulse.core.telemetry.watermark import (
+from core.telemetry.settings import load_state, save_state
+from core.telemetry.watermark import (
     DEFAULT_NEXT_BATCH_SEQ,
     DEFAULT_RETENTION_DAYS,
     NEXT_BATCH_SEQ_KEY,

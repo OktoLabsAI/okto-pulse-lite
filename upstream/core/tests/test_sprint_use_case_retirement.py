@@ -4,8 +4,8 @@ import importlib.util
 
 import pytest
 
-from okto_pulse.core.application import use_cases
-from okto_pulse.core.application.use_cases import mutation_permissions
+from core.application import use_cases
+from core.application.use_cases import mutation_permissions
 
 
 @pytest.mark.parametrize("operation", (
@@ -21,7 +21,7 @@ def test_retired_application_contract_is_not_exported(operation, contract):
 
 
 def test_retired_module_and_exclusive_permission_builders_are_absent():
-    assert importlib.util.find_spec("okto_pulse.core.application.use_cases.sprints_crud") is None
+    assert importlib.util.find_spec("core.application.use_cases.sprints_crud") is None
     for name in ("sprint_requirement", "sprint_update_permission_requirements"):
         assert name not in mutation_permissions.__all__
         assert not hasattr(mutation_permissions, name)

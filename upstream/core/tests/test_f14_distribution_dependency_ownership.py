@@ -8,17 +8,17 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.application.boundary.distribution_dependency_ownership as dependency_ownership
-from okto_pulse.core.application.boundary.distribution_dependency_ownership import (
+import core.application.boundary.distribution_dependency_ownership as dependency_ownership
+from core.application.boundary.distribution_dependency_ownership import (
     COMMUNITY_DISTRIBUTION,
     CORE_DISTRIBUTION,
     audit_distribution_dependencies,
     build_distribution_dependency_ledger,
 )
-from okto_pulse.core.application.boundary.repository_checkout import (
+from core.application.boundary.repository_checkout import (
     resolve_repository_checkout,
 )
-from okto_pulse.core.ports.f14 import EditionPort
+from core.ports.f14 import EditionPort
 
 
 CORE_REPO = Path(__file__).resolve().parents[1]
@@ -126,7 +126,7 @@ def test_f14_graph_dependency_is_owned_only_by_community() -> None:
     assert graph.source_owner == "community"
     assert graph.import_tokens == ("okto_grafx",)
     assert graph.required_extras == ("accel",)
-    assert all(path.startswith("src/okto_pulse/community/") for path in graph.source_paths)
+    assert all(path.startswith("src/pulse_lite/") for path in graph.source_paths)
 
 
 def test_f14_contract_and_all_distribution_surfaces_are_conformant(current_wheels) -> None:
@@ -192,25 +192,25 @@ def test_f14_source_scan_detects_community_imports_without_literal_false_positiv
     source_root = tmp_path / "core"
     source_root.mkdir()
     (source_root / "clean_docs.py").write_text(
-        '"""okto_pulse.community is named only as architecture documentation."""\n'
-        'EXAMPLE = "from okto_pulse.community.docs import Example"\n',
+        '"""pulse_lite is named only as architecture documentation."""\n'
+        'EXAMPLE = "from pulse_lite.docs import Example"\n',
         encoding="utf-8",
     )
     (source_root / "rogue.py").write_text(
-        "import okto_pulse.community.runtime\n"
-        "from okto_pulse.community.adapters import Repository\n"
+        "import pulse_lite.runtime\n"
+        "from pulse_lite.adapters import Repository\n"
         "from okto_pulse import community\n",
         encoding="utf-8",
     )
 
     imports = dependency_ownership._source_imports(
         source_root,
-        forbidden_prefixes=("okto_pulse.community",),
+        forbidden_prefixes=("pulse_lite",),
     )
 
-    assert set(imports) == {"okto_pulse.community"}
-    assert len(imports["okto_pulse.community"]) == 3
-    assert all("rogue.py:" in row for row in imports["okto_pulse.community"])
+    assert set(imports) == {"pulse_lite"}
+    assert len(imports["pulse_lite"]) == 3
+    assert all("rogue.py:" in row for row in imports["pulse_lite"])
 
 
 def test_f14_dependency_graph_rejects_core_to_community_edge(
@@ -223,8 +223,8 @@ def test_f14_dependency_graph_rejects_core_to_community_edge(
         if root.name == "core":
             observed = {
                 **observed,
-                "okto_pulse.community": (
-                    "src/okto_pulse/core/rogue.py:1",
+                "pulse_lite": (
+                    "src/core/rogue.py:1",
                 ),
             }
         return observed
@@ -242,7 +242,7 @@ def test_f14_dependency_graph_rejects_core_to_community_edge(
 
     assert (
         "forbidden_distribution_edge",
-        "okto_pulse.community",
+        "pulse_lite",
     ) in {(finding.code, finding.dependency) for finding in report.findings}
 
 
@@ -253,7 +253,7 @@ def test_f14_tampered_core_wheel_rejects_community_package_member(
     _write_core_wheel(
         wheel,
         {
-            "okto_pulse/core/clean.py": "VALUE = 'okto_pulse.community docs'\n",
+            "okto_pulse/core/clean.py": "VALUE = 'pulse_lite docs'\n",
             "okto_pulse/community/rogue.json": "{}",
         },
     )
@@ -285,13 +285,13 @@ def test_f14_tampered_core_wheel_ast_rejects_imports_but_not_literals(
         wheel,
         {
             "okto_pulse/core/clean_docs.py": (
-                '"""okto_pulse.community is architecture documentation."""\n'
-                'EXAMPLE = "from okto_pulse.community import adapter"\n'
+                '"""pulse_lite is architecture documentation."""\n'
+                'EXAMPLE = "from pulse_lite import adapter"\n'
             ),
             "okto_pulse/core/rogue.py": (
                 "from typing import TYPE_CHECKING\n"
                 "if TYPE_CHECKING:\n"
-                "    from okto_pulse.community import adapter\n"
+                "    from pulse_lite import adapter\n"
                 "from okto_pulse import community\n"
             ),
         },
@@ -355,13 +355,13 @@ def test_core_wheel_imports_in_clean_environment_without_edition_runtimes(
 import importlib
 import importlib.util
 import pkgutil
-import okto_pulse.core
+import core
 
 blocked = ("fastapi", "starlette", "sqlalchemy", "aiosqlite", "mcp", "fastmcp")
 present = [name for name in blocked if importlib.util.find_spec(name) is not None]
 assert not present, present
 loaded = []
-for module in pkgutil.walk_packages(okto_pulse.core.__path__, "okto_pulse.core."):
+for module in pkgutil.walk_packages(core.__path__, "core."):
     importlib.import_module(module.name)
     loaded.append(module.name)
 assert loaded

@@ -5,8 +5,8 @@ from datetime import UTC, datetime
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.models.schemas import (
+from core.domain.enums import SpecStatus
+from core.models.schemas import (
     SpecResponse,
     SpecUpdate,
 )

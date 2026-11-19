@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy.orm.attributes import flag_modified
 
-from okto_pulse.core.domain.amendment_eligibility import (
+from core.domain.amendment_eligibility import (
     AmendmentLineageState,
     AmendmentRevisionStatus,
     COVERAGE_CONFIRMATION_KEY,
@@ -37,9 +37,9 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.amendment_revision import AmendmentRevisionService
-from okto_pulse.core.services.amendment_revision_api import AmendmentRevisionApiService
-from okto_pulse.core.services.main import CardOperationError, CardService
+from core.services.amendment_revision import AmendmentRevisionService
+from core.services.amendment_revision_api import AmendmentRevisionApiService
+from core.services.main import CardOperationError, CardService
 
 pytestmark = pytest.mark.asyncio
 
@@ -134,7 +134,7 @@ async def _ready_amendment(db, ids):
 
 
 async def test_a2_same_spec_inert_confirmation_rejected_before_persist():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_same_spec_inert(db)

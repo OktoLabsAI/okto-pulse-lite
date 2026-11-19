@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.domain.card_transition import (
+from core.domain.card_transition import (
     CardTransitionFacts,
     PendingScenario,
     bug_regression_gate_applies,
     evaluate_card_transition,
 )
-from okto_pulse.core.domain.enums import CardStatus, CardType, SpecStatus
+from core.domain.enums import CardStatus, CardType, SpecStatus
 
 
 def _facts(**overrides) -> CardTransitionFacts:  # noqa: ANN003

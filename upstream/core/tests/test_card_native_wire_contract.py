@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     CardCreate, CardUpdate, CardResponse, CardSummaryForSpec,
 )
 

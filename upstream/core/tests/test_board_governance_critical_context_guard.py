@@ -42,7 +42,7 @@ class RaisingResolver:
 
 
 async def test_disabled_guard_preserves_existing_behavior_without_resolver_call(db_factory):
-    from okto_pulse.core.services.critical_context_guard import (
+    from core.services.critical_context_guard import (
         CriticalAction,
         FullContextCriticalActionGuard,
     )
@@ -78,7 +78,7 @@ async def test_disabled_guard_preserves_existing_behavior_without_resolver_call(
 
 
 async def test_enabled_guard_resolves_full_context_and_returns_safe_fingerprint(db_factory):
-    from okto_pulse.core.services.critical_context_guard import (
+    from core.services.critical_context_guard import (
         CONTEXT_FINGERPRINT_ALG,
         CriticalAction,
         FullContextCriticalActionGuard,
@@ -155,7 +155,7 @@ async def test_enabled_guard_resolves_full_context_and_returns_safe_fingerprint(
 
 
 async def test_enabled_guard_fails_closed_when_no_resolver_is_registered(db_factory):
-    from okto_pulse.core.services.critical_context_guard import (
+    from core.services.critical_context_guard import (
         CriticalAction,
         FullContextCriticalActionGuard,
         FullContextRequiredError,
@@ -188,7 +188,7 @@ async def test_enabled_guard_fails_closed_when_no_resolver_is_registered(db_fact
 
 
 async def test_enabled_guard_fails_closed_on_resolver_or_fingerprint_failure(db_factory):
-    from okto_pulse.core.services.critical_context_guard import (
+    from core.services.critical_context_guard import (
         CriticalAction,
         FullContextCriticalActionGuard,
         FullContextUnavailableError,
@@ -236,7 +236,7 @@ async def test_enabled_guard_fails_closed_on_resolver_or_fingerprint_failure(db_
 
 
 async def test_critical_action_registry_covers_required_categories():
-    from okto_pulse.core.services.critical_context_guard import (
+    from core.services.critical_context_guard import (
         CRITICAL_ACTION_REGISTRY,
         CriticalAction,
         critical_actions_for_entity,

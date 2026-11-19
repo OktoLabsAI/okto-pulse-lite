@@ -3,10 +3,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     RelationalProjectionActiveEdgeRef, RelationalProjectionActiveSetIntent,
 )
-from okto_pulse.core.kg.projection_removals import dependency_removal_intents
+from core.kg.projection_removals import dependency_removal_intents
 
 
 def declaration():
@@ -50,7 +50,7 @@ def test_foreign_owner_cannot_supply_removal_authority():
 
 @pytest.mark.asyncio
 async def test_cancelled_spec_preserves_noop_after_source_fence(monkeypatch):
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
     events, lease = [], object()
     entry = SimpleNamespace(id='q', board_id='b', artifact_type='spec', artifact_id='s',
         work_kind='consolidate', source='state_transition', claim_token='token')

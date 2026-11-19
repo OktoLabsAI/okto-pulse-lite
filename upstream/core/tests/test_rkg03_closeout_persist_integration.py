@@ -15,17 +15,17 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.kg import cognitive_closeout_production as ccp
-from okto_pulse.core.kg.interfaces.cognitive_pending_work import (
+from core.kg import cognitive_closeout_production as ccp
+from core.kg.interfaces.cognitive_pending_work import (
     CognitivePendingRecordRef,
 )
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.primitives import _apply_graph_node_create
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.primitives import _apply_graph_node_create
 from memory_rebuild_audit_storage import (
     InMemoryCognitivePendingWorkProvider,
 )
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
-from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+from core.kg.rebuild_audit import CognitiveConsolidationItemStore
+from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
 from sqlalchemy_test_models import Board, Spec
 
 ANALYSIS = (
@@ -64,7 +64,7 @@ async def _seed_node(
 
     def _seed() -> None:
         from kg_schema_testing import open_board_connection
-        from okto_pulse.core.kg.transaction import TransactionOrchestrator
+        from core.kg.transaction import TransactionOrchestrator
 
         with open_board_connection(board_id) as (_db, kconn):
             orch = TransactionOrchestrator(
@@ -434,7 +434,7 @@ async def test_worker_preserves_legacy_bug_debt_without_inference(
 async def test_persister_failure_at_each_step_no_partial_graph(
     step, board_id, agent_id, db_factory, board_handle, monkeypatch
 ):
-    import okto_pulse.core.kg.primitives as prim
+    import core.kg.primitives as prim
 
     async def _boom(*_a, **_k):
         raise RuntimeError(f"{step} boom")
@@ -535,7 +535,7 @@ async def test_cognitive_closeout_worker_real_loader_and_ledger_scan(
 
 
 def _registry_ledger_store() -> CognitiveConsolidationItemStore:
-    from okto_pulse.core.kg.interfaces.registry import get_kg_registry
+    from core.kg.interfaces.registry import get_kg_registry
 
     return CognitiveConsolidationItemStore(
         artifact_store=get_kg_registry().require_rebuild_audit_artifact_store()
@@ -552,10 +552,10 @@ def _pending_spec_refs(board_id: str) -> list[str]:
 
 @pytest.mark.asyncio
 async def test_spec_moved_done_opens_pending_without_card(board_id, board_handle):
-    from okto_pulse.core.events.handlers.cognitive_extraction import (
+    from core.events.handlers.cognitive_extraction import (
         CognitiveExtractionHandler,
     )
-    from okto_pulse.core.events.types import SpecMoved
+    from core.events.types import SpecMoved
 
     spec_id = str(uuid.uuid4())
     handler = CognitiveExtractionHandler()
@@ -574,10 +574,10 @@ async def test_spec_moved_done_opens_pending_without_card(board_id, board_handle
 
 @pytest.mark.asyncio
 async def test_spec_moved_non_done_opens_nothing(board_id, board_handle):
-    from okto_pulse.core.events.handlers.cognitive_extraction import (
+    from core.events.handlers.cognitive_extraction import (
         CognitiveExtractionHandler,
     )
-    from okto_pulse.core.events.types import SpecMoved
+    from core.events.types import SpecMoved
 
     spec_id = str(uuid.uuid4())
     handler = CognitiveExtractionHandler()

@@ -2,7 +2,7 @@
 
 Proves the alias-aware + import-aware gate BLOCKS any NEW import/use of the
 relational runtime-adapter surface — the concrete package
-``okto_pulse.core.repositories.sqlalchemy``, the engine factory
+``core.repositories.sqlalchemy``, the engine factory
 ``create_async_engine``, the concrete session factory ``async_sessionmaker`` and
 the UnitOfWork concretes — outside the TEMPORARY allowlist, reporting file + line.
 The real core is clean BECAUSE the two strangled inbound seams (``api/deps.py`` /
@@ -15,7 +15,7 @@ the gate's teeth are exercised WITHOUT mutating the shared real source tree.
 
 from __future__ import annotations
 
-from okto_pulse.core.application.boundary.relational_adapter_import_gate import (
+from core.application.boundary.relational_adapter_import_gate import (
     ALLOWLIST,
     RETIRED_ALLOWLIST,
     REMOVAL_CRITERION,
@@ -77,7 +77,7 @@ def test_gate_blocks_module_alias_engine_and_assignment_chain_factory(tmp_path):
     )
     # assignment-chain alias of the UoW factory, then a call
     (svc / "rogue_uow.py").write_text(
-        "from okto_pulse.core.repositories import SQLAlchemyUnitOfWorkFactory\n"
+        "from core.repositories import SQLAlchemyUnitOfWorkFactory\n"
         "F = SQLAlchemyUnitOfWorkFactory\nG = F\nx = G(None)\n",
         encoding="utf-8",
     )
@@ -93,13 +93,13 @@ def test_gate_blocks_sensitive_module_import_and_respects_allowlist(tmp_path):
     svc.mkdir(parents=True)
     # direct concrete-package import (submodule) outside allowlist
     (svc / "rogue_pkg.py").write_text(
-        "from okto_pulse.core.repositories.sqlalchemy.unit_of_work import "
+        "from core.repositories.sqlalchemy.unit_of_work import "
         "SQLAlchemyUnitOfWork  # noqa: F401\n",
         encoding="utf-8",
     )
     # `from <parent> import sqlalchemy` form (subpackage import)
     (svc / "rogue_pkg2.py").write_text(
-        "from okto_pulse.core.repositories import sqlalchemy  # noqa: F401\n",
+        "from core.repositories import sqlalchemy  # noqa: F401\n",
         encoding="utf-8",
     )
     # A recreated definition package is no longer exempt after the final move.

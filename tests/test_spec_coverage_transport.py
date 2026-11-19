@@ -6,20 +6,20 @@ import pytest
 import pytest_asyncio
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
-from okto_pulse.community.api import analytics
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-from okto_pulse.core.domain.delivery_evidence import DeliveryScope, DeliveryEvidenceSnapshot, DeliveryObligation, DeliveryBinding
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.domain.effective_delivery_coverage import EffectiveDeliveryContext
-from okto_pulse.core.domain.effective_delivery_inventory import EffectiveDeliveryInventory, EffectiveDeliveryObligation
-from okto_pulse.core.domain.implementation_responsibility import ImplementationResponsibilityPlan, RequirementContribution
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCorruption, GraphQueryTimeout
-from okto_pulse.core.ports.spec_coverage_query import SpecCoverageSnapshot, SpecCoverageGraphFacts
-from okto_pulse.core.services.spec_coverage_query import project_spec_coverage
-from okto_pulse.core.services.spec_coverage_graph import build_spec_coverage_graph_scope
+from pulse_lite.api import analytics
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.domain.delivery_evidence import DeliveryScope, DeliveryEvidenceSnapshot, DeliveryObligation, DeliveryBinding
+from core.domain.delivery_inventory import COLLECTIONS
+from core.domain.effective_delivery_coverage import EffectiveDeliveryContext
+from core.domain.effective_delivery_inventory import EffectiveDeliveryInventory, EffectiveDeliveryObligation
+from core.domain.implementation_responsibility import ImplementationResponsibilityPlan, RequirementContribution
+from core.kg.interfaces.graph_errors import GraphCorruption, GraphQueryTimeout
+from core.ports.spec_coverage_query import SpecCoverageSnapshot, SpecCoverageGraphFacts
+from core.services.spec_coverage_query import project_spec_coverage
+from core.services.spec_coverage_graph import build_spec_coverage_graph_scope
 
 URL = '/boards/board/specs/spec/coverage'
 FLAGS = ['board.read', 'spec.entity.read', 'card.entity.read', 'spec.tests.read',

@@ -13,18 +13,18 @@ from mcp.shared.exceptions import McpError
 from mcp.types import PaginatedRequestParams
 from jsonschema import Draft202012Validator
 
-import okto_pulse.core.mcp.server as server
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.community.adapters.resources import (
+import core.mcp.server as server
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.adapters.resources import (
     _COMMUNITY_REPLACEMENT_TABLE,
     _OPERATIONAL_DIR,
     register_and_freeze_community_resource_catalog,
 )
-from okto_pulse.core.mcp.manifest import (
+from core.mcp.manifest import (
     tool_inventory_document,
     tool_inventory_sha256,
 )
-from okto_pulse.core.ports.mcp_resources import (
+from core.ports.mcp_resources import (
     CompositeMcpResourceCatalog,
     McpResourceCatalogError,
     McpResourceSpec,
@@ -289,7 +289,7 @@ def test_startup_emits_bounded_resource_inventory_gauges(caplog) -> None:
     )
     with caplog.at_level(
         logging.INFO,
-        logger="okto_pulse.community.adapters.mcp_host",
+        logger="pulse_lite.adapters.mcp_host",
     ):
         CommunityMcpHostProvider().materialize_catalog(
             _EmptyToolCatalog(),

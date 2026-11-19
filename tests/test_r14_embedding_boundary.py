@@ -5,8 +5,8 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-import okto_pulse.community as community_pkg
-from okto_pulse.community.adapters.composition import (
+import pulse_lite as community_pkg
+from pulse_lite.adapters.composition import (
     build_community_base_registry,
     build_community_embedding,
 )
@@ -62,7 +62,7 @@ def test_community_production_code_does_not_import_core_stub_provider() -> None:
         for node in ast.walk(tree):
             if not isinstance(node, ast.ImportFrom):
                 continue
-            if node.module != "okto_pulse.core.kg.embedding":
+            if node.module != "core.kg.embedding":
                 continue
             imported = {alias.name for alias in node.names}
             if "StubEmbeddingProvider" in imported:

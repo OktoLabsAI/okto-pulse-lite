@@ -13,7 +13,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 
 from native_permission_fixtures import native_permission_flags
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
     Agent,
@@ -23,7 +23,7 @@ from sqlalchemy_test_models import (
     Comment,
     PermissionPreset,
 )
-from okto_pulse.core.services import AgentService
+from core.services import AgentService
 
 
 AGENT_NAME = "AF35Bot"

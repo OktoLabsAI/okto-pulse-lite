@@ -7,13 +7,13 @@ import uuid
 import pytest
 
 from sqlalchemy_test_models import Board, Spec, SpecStatus
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     DeliveryContext,
     DirectSpecDeliveryContextProvenance,
 )
-from okto_pulse.core.models.schemas import SpecMove
-from okto_pulse.core.services import main as main_service
-from okto_pulse.core.services.main import CardService, SpecService
+from core.models.schemas import SpecMove
+from core.services import main as main_service
+from core.services.main import CardService, SpecService
 
 # NOTE: no module-level ``pytestmark = pytest.mark.asyncio`` — the project runs
 # with ``asyncio_mode = "auto"`` (pyproject.toml), so async tests are detected
@@ -288,8 +288,8 @@ def test_api_analytics_resolver_is_canonical_service_function():
     services/analytics_service.py — guarding against the historical copy/paste drift
     that let the two implementations diverge.
     """
-    from okto_pulse.community.api import analytics as api_analytics
-    from okto_pulse.core.services.analytics_service import (
+    from pulse_lite.api import analytics as api_analytics
+    from core.services.analytics_service import (
         resolve_linked_criteria_to_indices as canonical,
     )
 
@@ -298,8 +298,8 @@ def test_api_analytics_resolver_is_canonical_service_function():
 
 def test_mcp_server_resolver_is_canonical_service_function():
     """mcp/server.py likewise re-exports the canonical resolver (parity guard)."""
-    from okto_pulse.core.mcp import server as mcp_server
-    from okto_pulse.core.services.analytics_service import (
+    from core.mcp import server as mcp_server
+    from core.services.analytics_service import (
         resolve_linked_criteria_to_indices as canonical,
     )
 
@@ -315,7 +315,7 @@ def test_resolver_prefix_matching_is_not_supported():
     """The resolver matches when EITHER the AC text starts with the ref OR the ref
     starts with the AC text — the contracted tolerant behavior shared with the gate.
     """
-    from okto_pulse.core.services.analytics_service import (
+    from core.services.analytics_service import (
         resolve_linked_criteria_to_indices,
     )
 
@@ -336,7 +336,7 @@ def test_resolver_prefix_matching_is_not_supported():
 
 def test_resolver_dict_ids_text_indices_dedup_to_same_ac():
     """id, full text, prefix and index that all point at the same AC dedup to one index."""
-    from okto_pulse.core.services.analytics_service import (
+    from core.services.analytics_service import (
         resolve_linked_criteria_to_indices,
     )
 
@@ -353,7 +353,7 @@ def test_resolver_dict_ids_text_indices_dedup_to_same_ac():
 
 def test_resolver_rejects_out_of_range_and_bool():
     """Out-of-range indices and bool entries are dropped (covered_ac <= total_ac invariant)."""
-    from okto_pulse.core.services.analytics_service import (
+    from core.services.analytics_service import (
         resolve_linked_criteria_to_indices,
     )
 

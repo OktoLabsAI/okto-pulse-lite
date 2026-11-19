@@ -4,7 +4,7 @@ import pytest
 
 from sqlalchemy_test_models import Spec
 from test_r3_imp1_create_spec_effective import _board, _call
-from okto_pulse.core.mcp import server
+from core.mcp import server
 
 
 @pytest.mark.asyncio

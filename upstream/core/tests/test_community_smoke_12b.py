@@ -11,7 +11,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from okto_pulse.core.application.boundary import (
+from core.application.boundary import (
     CommandResult,
     CommunityRebuildReinstallSmokeGate,
     CommunitySmokeInput,
@@ -57,7 +57,7 @@ def test_core_smoke_install_passes_with_clean_runner() -> None:
     report = CoreSmokeInstallGate().run(
         SmokeInstallInput(
             wheel_path=Path("dist/okto_pulse_core-0.3.3-py3-none-any.whl"),
-            expected_imports=("okto_pulse.core.application.boundary",),
+            expected_imports=("core.application.boundary",),
             commands=("python -c \"import okto_pulse\"",),
         ),
         runner=runner,
@@ -65,7 +65,7 @@ def test_core_smoke_install_passes_with_clean_runner() -> None:
     assert report.status == "passed", report.evidence
     assert any("venv" in c for c in runner.calls)  # isolated env is created
     assert any("install dist" in c.replace("\\", "/") for c in runner.calls)
-    assert report.evidence["import_checks"] == ["okto_pulse.core.application.boundary"]
+    assert report.evidence["import_checks"] == ["core.application.boundary"]
 
 
 def test_core_smoke_install_blocks_on_install_failure() -> None:
@@ -119,8 +119,8 @@ def test_core_smoke_install_installs_core_wheel_without_community() -> None:
             wheel_path=wheel,
             isolated_env=Path("build") / "core_only",
             expected_imports=(
-                "okto_pulse.core.application.boundary",
-                "okto_pulse.core.composition",
+                "core.application.boundary",
+                "core.composition",
             ),
         ),
         runner=runner,
@@ -135,10 +135,10 @@ def test_core_smoke_install_installs_core_wheel_without_community() -> None:
     assert install_calls
     # the verified imports are core-only
     assert report.evidence["import_checks"] == [
-        "okto_pulse.core.application.boundary",
-        "okto_pulse.core.composition",
+        "core.application.boundary",
+        "core.composition",
     ]
-    assert all("okto_pulse.core" in m for m in report.evidence["import_checks"])
+    assert all("core" in m for m in report.evidence["import_checks"])
 
 
 def test_core_smoke_install_runs_smoke_commands_with_venv_path() -> None:
@@ -330,7 +330,7 @@ def test_core_smoke_install_uses_isolated_venv() -> None:
         SmokeInstallInput(
             wheel_path=Path("dist/core.whl"),
             isolated_env=env,
-            expected_imports=("okto_pulse.core.domain",),
+            expected_imports=("core.domain",),
         ),
         runner=runner,
     )
@@ -342,6 +342,6 @@ def test_core_smoke_install_uses_isolated_venv() -> None:
     install_calls = [c for c in runner.calls if "install dist" in c.replace("\\", "/")]
     assert install_calls and all(env_str in c for c in install_calls)
     # imports run with the venv python (under the isolated env)
-    import_calls = [c for c in runner.calls if "import okto_pulse.core.domain" in c]
+    import_calls = [c for c in runner.calls if "import core.domain" in c]
     assert import_calls and all(env_str in c for c in import_calls)
     assert report.evidence["isolated_env"] == env_str

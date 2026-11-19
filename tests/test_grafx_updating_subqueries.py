@@ -2,10 +2,10 @@
 
 import pytest
 from okto_grafx import connect
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError, GraphLockContention
+from core.kg.interfaces.graph_errors import GraphError, GraphLockContention
 
-from okto_pulse.community.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from pulse_lite.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
 
 
 BOARD = "updating-subqueries"

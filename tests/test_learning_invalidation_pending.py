@@ -1,7 +1,7 @@
 """A temporary projection outage must not hide later known source invalidation."""
 import pytest
 
-from okto_pulse.core.kg.cognitive_closeout_production import ConsolidationPipelinePersister
+from core.kg.cognitive_closeout_production import ConsolidationPipelinePersister
 from test_learning_invalidation_fanin import prepare_worker, change_source
 from test_learning_source_invalidation import (
     runtime as _runtime, independent_gates as _independent_gates,

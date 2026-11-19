@@ -4,12 +4,12 @@ from types import SimpleNamespace
 
 import pytest
 from okto_grafx import connect
-from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout
-from okto_pulse.community.adapters import grafx_query_execution as module
-from okto_pulse.community.adapters.grafx_query_execution import CommunityGraphQueryExecution
-from okto_pulse.community.adapters.grafx_graph_store import CommunityGrafxGraphStore
-from okto_pulse.community.adapters.grafx_board_vector_search import CommunityGrafxBoardVectorSearch
-from okto_pulse.community.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
+from core.kg.interfaces.graph_errors import GraphQueryTimeout
+from pulse_lite.adapters import grafx_query_execution as module
+from pulse_lite.adapters.grafx_query_execution import CommunityGraphQueryExecution
+from pulse_lite.adapters.grafx_graph_store import CommunityGrafxGraphStore
+from pulse_lite.adapters.grafx_board_vector_search import CommunityGrafxBoardVectorSearch
+from pulse_lite.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
 
 
 def test_nested_scope_cannot_extend_or_change_board_and_restores_context(monkeypatch):

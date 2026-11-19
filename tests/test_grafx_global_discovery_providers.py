@@ -8,34 +8,34 @@ from pathlib import Path
 
 import pytest
 from okto_grafx import connect
-from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+from core.kg.interfaces.global_discovery_recovery import (
     GlobalDiscoveryBoardSeed,
     GlobalDiscoveryDigestSeed,
     GlobalDiscoveryRecovery,
 )
-from okto_pulse.core.ports.global_discovery_recovery_control import recovery_attempt_id
-from okto_pulse.core.kg.interfaces.global_discovery_runtime import (
+from core.ports.global_discovery_recovery_control import recovery_attempt_id
+from core.kg.interfaces.global_discovery_runtime import (
     GlobalDiscoveryRuntime,
 )
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
-from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+from core.kg.interfaces.graph_errors import GraphError
+from core.kg.interfaces.graph_runtime_store import (
     GraphRuntimeObservationState,
 )
 
-from okto_pulse.community.adapters.global_discovery_layout import (
+from pulse_lite.adapters.global_discovery_layout import (
     GENERATION_MANIFEST_FILENAME,
     active_pointer_path,
     generations_root,
     read_active_generation,
 )
-from okto_pulse.community.adapters.grafx_global_discovery_recovery import (
+from pulse_lite.adapters.grafx_global_discovery_recovery import (
     CommunityGrafxGlobalDiscoveryRecovery,
     CommunityGrafxGlobalDiscoveryRecoveryError,
 )
-from okto_pulse.community.adapters.grafx_global_discovery_runtime import (
+from pulse_lite.adapters.grafx_global_discovery_runtime import (
     CommunityGrafxGlobalDiscoveryRuntime,
 )
-from okto_pulse.community.adapters.grafx_global_operational import (
+from pulse_lite.adapters.grafx_global_operational import (
     snapshot_global_artifact,
 )
 
@@ -53,7 +53,7 @@ class _DatabaseSlot:
         self.closes = 0
 
     def resolve(self):
-        from okto_pulse.community.adapters.global_discovery_layout import (
+        from pulse_lite.adapters.global_discovery_layout import (
             resolve_active_graph_path,
         )
 
@@ -396,7 +396,7 @@ def test_runtime_current_methods_and_exhaustive_search_are_real(
 
     # Keep this method real while avoiding dependence on the canonical quarantine store.
     def quarantine(legacy, targets, *, reason):
-        from okto_pulse.community.adapters.filesystem_erasure import (
+        from pulse_lite.adapters.filesystem_erasure import (
             remove_contained_tree,
         )
 

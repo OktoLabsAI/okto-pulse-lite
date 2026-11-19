@@ -1,8 +1,8 @@
 """Current scope support, other origins and compensation on real SQL/Grafx."""
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+from pulse_lite.adapters.sqlalchemy_models import Card
+from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
 from test_learning_materialization_worker import deliver_capture_events
 from test_learning_source_invalidation import (
     runtime as _runtime, independent_gates as _independent_gates,
@@ -65,7 +65,7 @@ async def test_invalidating_old_origin_preserves_newest_literal_and_other_origin
 
 
 async def test_concurrent_hold_after_graph_commit_restores_pair(graph_runtime, work_store, monkeypatch):
-    from okto_pulse.core.kg.guarded_write import GuardedWriteLease
+    from core.kg.guarded_write import GuardedWriteLease
     runtime, capture, _, _ = graph_runtime
     factory, _, sources, _ = runtime
     worker = await prepare_worker(graph_runtime, work_store)
@@ -94,8 +94,8 @@ async def test_concurrent_hold_after_graph_commit_restores_pair(graph_runtime, w
 @pytest.mark.parametrize('failure', ['commit', 'durability'])
 async def test_late_failure_restores_pair_and_retries_without_fabricated_ack(graph_runtime, work_store,
         monkeypatch, failure):
-    from okto_pulse.community.adapters.grafx_graph_transaction import _GrafxTransactionScope
-    from okto_pulse.core.kg.guarded_write import GuardedWriteLease
+    from pulse_lite.adapters.grafx_graph_transaction import _GrafxTransactionScope
+    from core.kg.guarded_write import GuardedWriteLease
     runtime, capture, _, _ = graph_runtime
     factory, _, sources, _ = runtime
     worker = await prepare_worker(graph_runtime, work_store)

@@ -10,25 +10,25 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.kg.canonical_learning_partition import HISTORICAL_DEBT_REASON
-from okto_pulse.core.kg.cognitive_readiness import (
+from core.kg.canonical_learning_partition import HISTORICAL_DEBT_REASON
+from core.kg.cognitive_readiness import (
     CognitiveReadinessError,
     CognitiveReadinessService,
     CognitiveReasonCode,
 )
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.connectivity_guard import (
     CANONICAL_LEARNING_WORKING_ONLY_REASON,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     compute_cognitive_item_id,
     record_cognitive_working_only_hold,
 )
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.source_maturity import (
     GRAPH_LAYER_WORKING,
 )
 from sqlalchemy_test_models import Board
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.canonical_debt_service import upsert_canonical_debt
 
 USER_ID = "user-r7-imp4"
 HUMAN_ACTOR = "human-operator"
@@ -40,7 +40,7 @@ def _tmp_rebuild_dir(tmp_path, monkeypatch, _kg_registry_test_fakes):
     """Point every CognitiveConsolidationItemStore (service, health, read model,
     helpers) at an isolated tmp dir for the test."""
     from kg_registry_testing import configure_test_kg_registry
-    from okto_pulse.community.adapters.rebuild_audit_storage import (
+    from pulse_lite.adapters.rebuild_audit_storage import (
         CommunityFileSystemRebuildAuditArtifactStore,
     )
 
@@ -182,7 +182,7 @@ class _MCPRegistryDouble:
 def _register_update_tool(agent_id: str):
     """Register the kg tools with a FAKE agent identity (agent-facing path) and
     return the direct-ledger update tool fn."""
-    from okto_pulse.core.mcp.kg_tools import register_kg_tools
+    from core.mcp.kg_tools import register_kg_tools
 
     class _Agent:
         id = agent_id
@@ -259,8 +259,8 @@ async def test_mcp_update_tool_allows_non_r7_skip(db_factory, _tmp_rebuild_dir):
 
 @pytest.mark.asyncio
 async def test_health_exposes_aggregate_partition_integrity(db_factory, _tmp_rebuild_dir):
-    from okto_pulse.core.kg.canonical_learning_partition import PARTITION_TARGET_STATUS
-    from okto_pulse.core.services.kg_health_service import get_kg_health
+    from core.kg.canonical_learning_partition import PARTITION_TARGET_STATUS
+    from core.services.kg_health_service import get_kg_health
 
     board_id = await _setup_board(db_factory)
     # one R7 go-forward hold (cognitive_pending) ...

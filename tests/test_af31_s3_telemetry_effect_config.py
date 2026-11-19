@@ -4,20 +4,20 @@ import json
 from pathlib import Path
 from typing import Any
 
-from okto_pulse.community.adapters.telemetry_effect_config import (
+from pulse_lite.adapters.telemetry_effect_config import (
     COMMUNITY_DEFAULT_METRICS_BEACON_URL,
     build_community_telemetry_effect_config_provider,
     register_community_telemetry_effect_config_provider,
 )
-from okto_pulse.community.adapters import (
+from pulse_lite.adapters import (
     telemetry_effect_config as effect_config_adapter,
 )
-from okto_pulse.community.adapters.telemetry_store import CommunityLocalTelemetryStore
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.core.telemetry.effect_config_registry import (
+from pulse_lite.adapters.telemetry_store import CommunityLocalTelemetryStore
+from pulse_lite.config import CommunitySettings
+from core.telemetry.effect_config_registry import (
     reset_telemetry_effect_config_provider_for_tests,
 )
-from okto_pulse.community.adapters.telemetry_runtime import resolve_telemetry_config
+from pulse_lite.adapters.telemetry_runtime import resolve_telemetry_config
 
 
 class _Settings:

@@ -4,7 +4,7 @@ from dataclasses import replace
 import pytest
 
 from test_learning_closeout_binding import source, captured, bind
-from okto_pulse.core.domain.learning_closeout import qualify_learning_materialization_basis
+from core.domain.learning_closeout import qualify_learning_materialization_basis
 
 
 def test_capture_authored_after_done_needs_no_invented_transition():

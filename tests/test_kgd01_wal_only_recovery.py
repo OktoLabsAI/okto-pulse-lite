@@ -53,7 +53,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.infra.config import (
+from core.infra.config import (
     configure_settings,
     get_settings,
 )

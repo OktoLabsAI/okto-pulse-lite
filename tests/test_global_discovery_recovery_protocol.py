@@ -6,7 +6,7 @@ a late ``AttributeError``.
 
 from __future__ import annotations
 
-from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+from core.kg.interfaces.global_discovery_recovery import (
     GlobalDiscoveryRecovery,
 )
 from typing_extensions import get_protocol_members

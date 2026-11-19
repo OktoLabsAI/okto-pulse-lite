@@ -14,16 +14,16 @@ import uuid
 import pytest
 
 from sqlalchemy_test_models import Board
-from okto_pulse.core.models.schemas import SpecCreate, SpecUpdate
-from okto_pulse.core.services.main import SpecService
-from okto_pulse.core.services.spec_entity_canonicalization import (
+from core.models.schemas import SpecCreate, SpecUpdate
+from core.services.main import SpecService
+from core.services.spec_entity_canonicalization import (
     DuplicateSpecChildIdError,
     _stable_child_id,
     canonicalize_spec_children,
     spec_child_id,
     spec_child_text,
 )
-from okto_pulse.core.services.analytics_service import (
+from core.services.analytics_service import (
     resolve_linked_requirements_to_ids,
     resolve_linked_fr_indices,
 )
@@ -126,7 +126,7 @@ class TestCanonicalizeUnit:
 
     def test_hash_collision_distinct_ids(self, monkeypatch):
         # ts_dfdfdb7c — force md5 to collide for two different texts
-        import okto_pulse.core.services.spec_entity_canonicalization as canon
+        import core.services.spec_entity_canonicalization as canon
 
         class _FakeMd5:
             def __init__(self, *_a, **_k):
@@ -169,9 +169,9 @@ class TestResolveLinkedRequirementsToIds:
 
 
 def test_no_import_cycle_smoke():
-    import okto_pulse.core.services.main as m
-    import okto_pulse.core.services.spec_structured_entities as sse
-    import okto_pulse.core.services.spec_entity_canonicalization as canon
+    import core.services.main as m
+    import core.services.spec_structured_entities as sse
+    import core.services.spec_entity_canonicalization as canon
 
     # leaf re-export still accessible from spec_structured_entities
     assert sse.spec_child_text is canon.spec_child_text

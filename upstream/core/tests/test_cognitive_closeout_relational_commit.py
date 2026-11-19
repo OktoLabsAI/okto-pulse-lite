@@ -7,8 +7,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import cognitive_closeout_production as closeout
-from okto_pulse.core.kg import primitives
+from core.kg import cognitive_closeout_production as closeout
+from core.kg import primitives
 
 
 class _RelationalScope:
@@ -79,7 +79,7 @@ def _install_pipeline_doubles(
     def _guarded_write(*_args, **_kwargs):
         yield _WriteLease()
 
-    from okto_pulse.core.kg import guarded_write
+    from core.kg import guarded_write
 
     monkeypatch.setattr(guarded_write, "guarded_board_write", _guarded_write)
 
@@ -227,7 +227,7 @@ async def test_closeout_lifecycle_failure_compensates_before_fence_release(
         finally:
             events.append("lock_release")
 
-    from okto_pulse.core.kg import guarded_write
+    from core.kg import guarded_write
 
     monkeypatch.setattr(guarded_write, "guarded_board_write", _guarded_write)
     persister = closeout.ConsolidationPipelinePersister(

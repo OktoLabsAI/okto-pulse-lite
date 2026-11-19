@@ -9,7 +9,7 @@ baseline as non-blocking transitional debt.
 
 from __future__ import annotations
 
-from okto_pulse.core.repositories import (
+from core.repositories import (
     METRIC_RELATIONAL_BOUNDARY_VIOLATIONS,
     RELATIONAL_BASELINE,
     RELATIONAL_BASELINE_R01B,
@@ -24,8 +24,8 @@ _LEAKY_USE_CASE = (
     "from sqlalchemy.ext.asyncio import AsyncSession\n"
     "from sqlalchemy import select\n"
     "from fastapi import Depends\n"
-    "from okto_pulse.core.infra.database import get_db, get_db_for_mcp\n"
-    "from okto_pulse.core.models.db import Board\n"
+    "from core.infra.database import get_db, get_db_for_mcp\n"
+    "from core.models.db import Board\n"
     "\n"
     "async def handler(db: AsyncSession = Depends(get_db)):\n"
     "    rows = select(Board)\n"
@@ -69,7 +69,7 @@ def test_gate_flags_every_relational_symbol_with_surface(tmp_path):
 def test_gate_covers_get_db_for_mcp_explicitly(tmp_path):
     # The validator's key finding: the MCP surface must not escape the strangler.
     (tmp_path / "mcp_only.py").write_text(
-        "from okto_pulse.core.infra.database import get_db_for_mcp\n"
+        "from core.infra.database import get_db_for_mcp\n"
         "async def tool():\n"
         "    async with get_db_for_mcp() as db:\n"
         "        return db\n",
@@ -120,18 +120,18 @@ def test_baseline_report_preserves_history_and_enforces_terminal_boundary():
 def test_gate_catches_orm_module_alias_bypasses(tmp_path):
     # Adversarial: the ORM module reached via aliases — the reported blocker class.
     (tmp_path / "via_import_as.py").write_text(
-        "import okto_pulse.core.models.db as orm\n"
+        "import core.models.db as orm\n"
         "def f():\n    return orm.Board\n",
         encoding="utf-8",
     )
     (tmp_path / "via_from_import_sub.py").write_text(
-        "from okto_pulse.core.models import db\n"
+        "from core.models import db\n"
         "def f():\n    return db.Spec\n",
         encoding="utf-8",
     )
     (tmp_path / "via_no_alias_chain.py").write_text(
-        "import okto_pulse.core.models.db\n"
-        "def f():\n    return okto_pulse.core.models.db.Card\n",
+        "import core.models.db\n"
+        "def f():\n    return core.models.db.Card\n",
         encoding="utf-8",
     )
     report = run_relational_boundary_gate(tmp_path)
@@ -153,7 +153,7 @@ def test_gate_catches_aliased_relational_module_bypasses(tmp_path):
         encoding="utf-8",
     )
     (tmp_path / "dbmod_alias.py").write_text(
-        "import okto_pulse.core.infra.database as dbmod\n"
+        "import core.infra.database as dbmod\n"
         "async def f():\n    async with dbmod.get_db_for_mcp() as s:\n        return s\n",
         encoding="utf-8",
     )

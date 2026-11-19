@@ -1,7 +1,7 @@
 """Sprint is absent from the current permission and lifecycle contract."""
-from okto_pulse.core.domain.permissions import PERMISSION_INTRODUCTION_MANIFESTS
-from okto_pulse.core.domain.sdlc_registry import SDLC_REGISTRY
-from okto_pulse.core.ports.permission_policy import (
+from core.domain.permissions import PERMISSION_INTRODUCTION_MANIFESTS
+from core.domain.sdlc_registry import SDLC_REGISTRY
+from core.ports.permission_policy import (
     PermissionSet, builtin_permission_presets,
     flatten_permission_flags, registered_permission_flags,
 )

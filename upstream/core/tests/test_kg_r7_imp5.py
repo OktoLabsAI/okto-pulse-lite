@@ -27,45 +27,45 @@ from sqlalchemy import delete
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_imp5_"))
 
-from okto_pulse.core.kg.canonical_learning_partition import (
+from core.kg.canonical_learning_partition import (
     HISTORICAL_DEBT_REASON,
     PARTITION_TARGET_STATUS,
 )
-from okto_pulse.core.kg.canonical_partition_integrity import (
+from core.kg.canonical_partition_integrity import (
     CLASSIFICATION_WEAK_PROVENANCE,
     evaluate_canonical_learning_publication,
     pending_or_debt_exclusions,
 )
-from okto_pulse.core.kg.global_discovery.layer_parity import (
+from core.kg.global_discovery.layer_parity import (
     resolve_expected_digest_layer,
 )
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.connectivity_guard import (
     CANONICAL_LEARNING_WORKING_ONLY_REASON,
 )
-from okto_pulse.core.kg.embedding import get_embedding_provider
-from okto_pulse.core.kg.global_discovery import metrics as gdm
-from okto_pulse.core.application.processors.global_outbox import GlobalOutboxProcessor
+from core.kg.embedding import get_embedding_provider
+from core.kg.global_discovery import metrics as gdm
+from core.application.processors.global_outbox import GlobalOutboxProcessor
 from global_graph_testing import (
     bootstrap_global_discovery,
     execute_global_read,
     reset_global_discovery_runtime_for_tests,
 )
-from okto_pulse.core.kg.kg_service import get_kg_service
-from okto_pulse.core.kg.primitives import _apply_graph_node_create
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.kg_service import get_kg_service
+from core.kg.primitives import _apply_graph_node_create
+from core.kg.rebuild_audit import (
     normalize_cognitive_artifact_id,
     record_cognitive_working_only_hold,
 )
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.source_maturity import (
     GRAPH_LAYER_CANONICAL,
     GRAPH_LAYER_WORKING,
     MATURITY_CANONICAL_ELIGIBLE,
     MATURITY_WORKING_IMMATURE,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from core.kg.transaction import TransactionOrchestrator
 from sqlalchemy_test_models import Board, GlobalUpdateOutbox, KuzuNodeRef
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.canonical_debt_service import upsert_canonical_debt
 from kg_registry_testing import (
     RealBoardCypherExecutorForTests,
     configure_test_kg_registry,
@@ -77,7 +77,7 @@ QUERY_TEXT = "caching strategy for the gateway learning"
 
 @pytest.fixture(autouse=True)
 def _real_board_graph_registry(_kg_registry_test_fakes, _tmp_rebuild_dir):
-    from okto_pulse.community.adapters.rebuild_audit_storage import (
+    from pulse_lite.adapters.rebuild_audit_storage import (
         CommunityFileSystemRebuildAuditArtifactStore,
     )
 
@@ -99,7 +99,7 @@ def _bootstrap_global():
     from coordination_fakes import FakeWriteLockPort
     from global_graph_testing import global_discovery_writer_scope
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,

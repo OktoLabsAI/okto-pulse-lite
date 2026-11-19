@@ -8,8 +8,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import okto_pulse.core.application.boundary.community_boundary_evidence as r15a
-from okto_pulse.core.application.boundary.community_boundary_evidence import (
+import core.application.boundary.community_boundary_evidence as r15a
+from core.application.boundary.community_boundary_evidence import (
     BoundaryEvidenceCheck,
     CommunityBoundaryEvidence,
     CommunityBoundaryEvidenceGate,
@@ -56,7 +56,7 @@ def test_ts_ad32f387_core_contract_imports_without_community_runtime(tmp_path):
     code = (
         "import sys\n"
         "from datetime import datetime, timezone\n"
-        "import okto_pulse.core.application.boundary.community_boundary_evidence as m\n"
+        "import core.application.boundary.community_boundary_evidence as m\n"
         "payload = {\n"
         "  'schema_version': '1', 'producer': 'okto-pulse-community',\n"
         "  'edition': 'community', 'generated_at': '2026-07-01T00:00:00+00:00',\n"
@@ -66,8 +66,8 @@ def test_ts_ad32f387_core_contract_imports_without_community_runtime(tmp_path):
         "}\n"
         "clock = datetime(2026, 7, 1, 0, 10, tzinfo=timezone.utc)\n"
         "assert m.validate_community_boundary_evidence(payload, now=clock).ok\n"
-        "leaked = [n for n in sys.modules if n == 'okto_pulse.community' or "
-        "n.startswith('okto_pulse.community.')]\n"
+        "leaked = [n for n in sys.modules if n == 'pulse_lite' or "
+        "n.startswith('pulse_lite.')]\n"
         "assert leaked == [], leaked\n"
         "print('NO_COMMUNITY_IMPORT')\n"
     )
@@ -141,7 +141,7 @@ def test_ts_c55f8007_and_ts_7f010e63_evidence_fails_closed():
 def test_ts_5f17a0c9_ledger_completeness_blocks_missing_community_reference(tmp_path):
     src = tmp_path / "boundary_fixture.py"
     src.write_text(
-        "EVIDENCE_REF = 'okto_pulse.community.adapters.boundary_evidence'\n",
+        "EVIDENCE_REF = 'pulse_lite.adapters.boundary_evidence'\n",
         encoding="utf-8",
     )
     discovered = discover_community_references([src])
@@ -188,7 +188,7 @@ def test_ts_ad32f387_runtime_import_in_ledger_is_blocking():
     entry = CommunityReferenceLedgerEntry(
         file="core/application/boundary/rogue.py",
         line=1,
-        reference="okto_pulse.community.adapters.boundary_evidence",
+        reference="pulse_lite.adapters.boundary_evidence",
         kind="runtime_import",
         owner="nobody",
         valid_until="2026-07-02T00:00:00+00:00",

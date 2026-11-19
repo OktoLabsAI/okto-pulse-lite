@@ -8,8 +8,8 @@ import json
 import pytest
 from fastapi import HTTPException
 
-from okto_pulse.community.api import agents, boards, design_systems, presets
-from okto_pulse.core.application.use_cases import PermissionDeniedError
+from pulse_lite.api import agents, boards, design_systems, presets
+from core.application.use_cases import PermissionDeniedError
 
 
 class _DeniedUseCase:

@@ -12,8 +12,8 @@ from r3_scenario_helpers import (
     select_native_knowledge,
 )
 
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.mcp import server as mcp_server
+from core.infra.database import get_session_factory
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ArchitectureDesign,
     Board,
@@ -29,8 +29,8 @@ from sqlalchemy_test_models import (
     SpecKnowledgeBase,
     SpecStatus,
 )
-from okto_pulse.core.services.traceability import build_lineage_graph
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.services.traceability import build_lineage_graph
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 
 USER_ID = "traceability-report-agent"

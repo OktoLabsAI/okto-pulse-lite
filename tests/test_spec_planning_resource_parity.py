@@ -6,15 +6,15 @@ from unittest.mock import AsyncMock
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, Board, DomainEventRow, Spec, SpecHistory, SpecValidationOperationReceiptRow,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
-from okto_pulse.core.mcp import server
-from okto_pulse.core.services.main import SpecService
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.domain.realm import RealmScope
+from core.domain.spec_planning import SpecPlanningManifest
+from core.mcp import server
+from core.services.main import SpecService
+from core.services.resource_gate import ResourceGateService
 from test_spec_planning_lint_parity import (
     composition_client, db_factory, current_manifest, _validation_payload, _record_lint,
 )

@@ -5,9 +5,9 @@ from datetime import datetime, timezone
 import pytest
 from sqlalchemy import delete, insert, select, update
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.community.adapters.sqlalchemy_models import Base, ConsolidationQueue, ConsolidationAudit, Spec
-from okto_pulse.community.adapters.grafx_graph_transaction import _GrafxTransactionScope
+from core.application.processors.consolidation import ConsolidationProcessor
+from pulse_lite.adapters.sqlalchemy_models import Base, ConsolidationQueue, ConsolidationAudit, Spec
+from pulse_lite.adapters.grafx_graph_transaction import _GrafxTransactionScope
 from test_code_traceability_kg_rebuild_e2e import seed_complete_traceability_source
 from test_projection_materialized_parity import materialize, relationship_set
 

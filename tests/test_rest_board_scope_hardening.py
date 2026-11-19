@@ -8,13 +8,13 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.bug_cognitive_closure import (
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.bug_cognitive_closure import (
     router as bug_cognitive_closure_router,
 )
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.discovery import router as discovery_router
-from okto_pulse.community.api.traceability import router as traceability_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.discovery import router as discovery_router
+from pulse_lite.api.traceability import router as traceability_router
 
 
 class _Boards:

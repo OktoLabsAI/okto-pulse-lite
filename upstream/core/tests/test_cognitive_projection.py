@@ -5,15 +5,15 @@ import json
 
 import pytest
 
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LOGICAL_NULL, LogicalNode, LogicalNodeType, LogicalPropertyDef, LogicalSchema,
     LogicalTimestamp, LogicalVector, LogicalVectorSpace,
 )
-from okto_pulse.core.kg.logical_transfer.errors import LogicalTransferError
-from okto_pulse.core.ports.cognitive_projection import (
+from core.kg.logical_transfer.errors import LogicalTransferError
+from core.ports.cognitive_projection import (
     compare_cognitive_projection, validate_cognitive_projection_sources, cognitive_projection_source_node,
 )
-from okto_pulse.core.ports.kg_cognitive_source import canonical_cognitive_source_fingerprint
+from core.ports.kg_cognitive_source import canonical_cognitive_source_fingerprint
 
 
 SCHEMA = LogicalSchema('board', (LogicalNodeType('Learning', 'id', (
@@ -143,7 +143,7 @@ def test_unselected_old_revision_cannot_hide_malformed_source(mutation):
 
 
 def test_inventory_budget_is_aggregate_utf8_including_unselected_revisions(monkeypatch):
-    from okto_pulse.core.application import cognitive_projection as policy
+    from core.application import cognitive_projection as policy
     old, current = record(), record()
     old['source_revision'] = 1
     old['payload']['title'] = '\u00e7' * 100

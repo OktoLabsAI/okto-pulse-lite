@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from stress_readiness_fixture import (  # noqa: E402
     _restore_fixture_cache, _save_fixture_cache, _safe_command, _safe_error_code,
 )
-from okto_pulse.community.adapters.current_relational_schema import SCHEMA_VERSION  # noqa: E402
+from pulse_lite.adapters.current_relational_schema import SCHEMA_VERSION  # noqa: E402
 
 
 def test_fixture_cache_restores_evidence_and_rejects_tampering(tmp_path):

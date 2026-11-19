@@ -5,16 +5,16 @@ from datetime import timedelta
 import pytest
 
 import test_code_traceability_application as support
-from okto_pulse.core.models.code_traceability import (
+from core.models.code_traceability import (
     CodeInvestigationReceiptSubmission,
 )
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeInvestigationReceiptCurrentness,
     CodeInvestigationTrustInsufficient,
     code_investigation_receipt_currentness,
 )
-from okto_pulse.core.models.schemas import CodeTraceabilitySettings
-from okto_pulse.core.services.code_traceability_gate import (
+from core.models.schemas import CodeTraceabilitySettings
+from core.services.code_traceability_gate import (
     CodeTraceabilityGateEvaluator,
 )
 

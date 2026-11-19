@@ -1,6 +1,6 @@
 """G6 projects normative replacement independently of cognitive generations."""
 
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.deterministic_kg import DeterministicWorker
 
 
 def project(decisions):

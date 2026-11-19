@@ -3,7 +3,7 @@
 from sqlalchemy import select
 
 from sqlalchemy_test_models import ActivityLog
-from okto_pulse.core.ports.skip_overrides import AmbiguitySkipAuditFact
+from core.ports.skip_overrides import AmbiguitySkipAuditFact
 
 
 class TestSqlAlchemySkipOverrideReader:

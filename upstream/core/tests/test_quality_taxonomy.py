@@ -5,8 +5,8 @@ from types import MappingProxyType
 
 import pytest
 
-from okto_pulse.core.domain.quality_canonicalization import taxonomy_digest_v1
-from okto_pulse.core.domain.quality_taxonomy import (
+from core.domain.quality_canonicalization import taxonomy_digest_v1
+from core.domain.quality_taxonomy import (
     AMBIGUITY_TAXONOMY_CATALOG_V1,
     AMBIGUITY_TAXONOMY_CATEGORY_IDS,
     AMBIGUITY_TAXONOMY_CATEGORY_ID_SET,

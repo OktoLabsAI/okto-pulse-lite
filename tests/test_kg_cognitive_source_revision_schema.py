@@ -5,17 +5,17 @@ import sqlite3
 from pathlib import Path
 
 import pytest
-from okto_pulse.community.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_base import Base
 from sqlalchemy import CheckConstraint, UniqueConstraint
 from sqlalchemy.ext.asyncio import create_async_engine
-from okto_pulse.community.adapters.board_source_reader import read_realm_cognitive_source_snapshot
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.board_source_reader import read_realm_cognitive_source_snapshot
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_models import (
     GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES,
     GLOBAL_DISCOVERY_SOURCE_TRIGGER_MANIFEST_VERSION, KGCognitiveSourceRevision,
 )
-from okto_pulse.core.ports.kg_cognitive_source import canonical_cognitive_source_fingerprint
-from okto_pulse.core.kg.rebuild_sources import cognitive_durable_digest_from_rows
+from core.ports.kg_cognitive_source import canonical_cognitive_source_fingerprint
+from core.kg.rebuild_sources import cognitive_durable_digest_from_rows
 
 def _fingerprint(
     *,

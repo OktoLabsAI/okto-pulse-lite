@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 
 AF35_S4_EXPECTED_DIRECT_GET_DB_COUNT = 0
 AF35_S4_UOW_CALLSITE_FLOOR = 193
@@ -395,7 +395,7 @@ def test_af35_s4_migrated_wrapper_gate_blocks_raw_mcp_db() -> None:
 async def test_af35_s4_migrated_mcp_tool_fails_closed_without_uow_provider(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.runtime_registry import (
+    from core.runtime_registry import (
         is_unit_of_work_factory_registered,
         reset_unit_of_work_factory,
     )

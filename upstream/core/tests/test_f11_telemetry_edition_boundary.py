@@ -6,14 +6,14 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
-from okto_pulse.core.application.boundary.telemetry_edition_gate import (
+from core.application.boundary.telemetry_edition_gate import (
     run_telemetry_edition_gate,
 )
-from okto_pulse.core.telemetry.effect_config_registry import (
+from core.telemetry.effect_config_registry import (
     register_telemetry_effect_config_provider,
     reset_telemetry_effect_config_provider_for_tests,
 )
-from okto_pulse.core.telemetry.settings import resolve_telemetry_config
+from core.telemetry.settings import resolve_telemetry_config
 
 
 def test_f11_core_telemetry_boundary_has_zero_edition_details() -> None:
@@ -23,7 +23,7 @@ def test_f11_core_telemetry_boundary_has_zero_edition_details() -> None:
 
 
 def test_f11_public_port_annotations_are_path_free() -> None:
-    import okto_pulse.core.ports.telemetry as telemetry_ports
+    import core.ports.telemetry as telemetry_ports
 
     path = Path(telemetry_ports.__file__)
     source = path.read_text(encoding="utf-8")
@@ -74,7 +74,7 @@ def test_f11_policy_resolves_opaque_refs_with_standard_library_fake() -> None:
 def test_f11_ports_import_without_edition_runtime_dependencies() -> None:
     code = (
         "import sys\n"
-        "import okto_pulse.core.ports.telemetry\n"
+        "import core.ports.telemetry\n"
         "forbidden = {'requests', 'chardet', 'sqlite3'} & set(sys.modules)\n"
         "assert not forbidden, forbidden\n"
     )
@@ -85,7 +85,7 @@ def test_f11_ports_import_without_edition_runtime_dependencies() -> None:
 
 
 def test_f11_core_wheel_has_no_metrics_transport_module() -> None:
-    import okto_pulse.core as core
+    import core as core
 
     package_root = Path(core.__file__).resolve().parent
     assert not (package_root / "api" / "metrics.py").exists()

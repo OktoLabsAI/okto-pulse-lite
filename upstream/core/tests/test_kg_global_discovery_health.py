@@ -21,9 +21,9 @@ os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_gdh_"))
 
 from sqlalchemy import delete
 
-from okto_pulse.core.kg.embedding import get_embedding_provider
-from okto_pulse.core.kg.global_discovery import metrics as gdm
-from okto_pulse.core.application.processors.global_outbox import (
+from core.kg.embedding import get_embedding_provider
+from core.kg.global_discovery import metrics as gdm
+from core.application.processors.global_outbox import (
     DIGESTED_NODE_TYPES,
     GlobalOutboxProcessor,
 )
@@ -31,7 +31,7 @@ from global_graph_testing import (
     bootstrap_global_discovery,
     reset_global_discovery_runtime_for_tests,
 )
-from okto_pulse.core.kg.health import check_global
+from core.kg.health import check_global
 from kg_schema_testing import (
     VECTOR_INDEX_TYPES,
     bootstrap_board_graph,
@@ -64,7 +64,7 @@ def _bootstrap_global():
     from coordination_fakes import FakeWriteLockPort
     from global_graph_testing import global_discovery_writer_scope
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,

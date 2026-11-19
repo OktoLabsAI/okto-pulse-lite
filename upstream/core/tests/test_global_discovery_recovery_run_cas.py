@@ -6,14 +6,14 @@ from threading import Barrier
 
 import pytest
 
-from okto_pulse.core.kg.global_discovery_recovery_control import (
+from core.kg.global_discovery_recovery_control import (
     RecoveryAttempt,
     RecoveryCheckpoint,
     RecoveryCheckpointConflict,
     RecoveryProgressCounts,
     RecoveryRunPhase,
 )
-from okto_pulse.core.kg.providers.testing.memory_recovery_run_store import (
+from core.kg.providers.testing.memory_recovery_run_store import (
     MemoryRecoveryRunStore,
 )
 

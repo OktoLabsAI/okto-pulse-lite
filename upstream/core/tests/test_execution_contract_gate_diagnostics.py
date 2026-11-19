@@ -5,10 +5,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.services import main
-from okto_pulse.core.services.architecture_classification import ArchitectureClassificationService
-from okto_pulse.core.services.gate_contracts import GateContractError
+from core.domain.execution_contract import new_execution_contract
+from core.services import main
+from core.services.architecture_classification import ArchitectureClassificationService
+from core.services.gate_contracts import GateContractError
 from test_architecture_classification_review import decision, interface, review, sources
 
 
@@ -33,7 +33,7 @@ async def test_start_gate_returns_ids_and_remediation_without_changing_admission
     monkeypatch.setattr(ArchitectureClassificationService, "review", classification)
     monkeypatch.setattr(main, "_application_list", AsyncMock(return_value=[]))
     # Isolate diagnostics from plan qualification; no claim of end-to-end admission.
-    from okto_pulse.core.ports import delivery_inventory
+    from core.ports import delivery_inventory
     monkeypatch.setattr(delivery_inventory, "default_delivery_inventory_policy", lambda:
         SimpleNamespace(execution_plan=lambda **kwargs: SimpleNamespace(complete=True)))
     spec = SimpleNamespace(id="spec", board_id="board", status="validated",

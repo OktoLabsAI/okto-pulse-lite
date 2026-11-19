@@ -12,13 +12,13 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.application.use_cases.allowed_transitions import (
+from core.application.use_cases.allowed_transitions import (
     allowed_transitions_for_status,
 )
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     DeterministicWorker,
 )
-from okto_pulse.core.domain.card_completion import (
+from core.domain.card_completion import (
     CardCompletionOutcome,
     CardRejectionKind,
     CompletionGateFailure,
@@ -29,27 +29,27 @@ from okto_pulse.core.domain.card_completion import (
     decide_card_completion,
     resolve_current_rejection_record,
 )
-from okto_pulse.core.domain.enums import CardType
-from okto_pulse.core.domain.sdlc_registry import (
+from core.domain.enums import CardType
+from core.domain.sdlc_registry import (
     is_internal_transition_allowed,
     is_transition_allowed,
 )
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.source_maturity import (
     DISPOSITION_WORKING,
     GRAPH_LAYER_WORKING,
     classify_source_for_kg,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     CardCreate,
     CardMove,
     TaskValidationSubmit,
     redact_card_validation_projection,
 )
-from okto_pulse.core.services.card_errors import CardOperationError
-from okto_pulse.core.services.card_operational_freeze import (
+from core.services.card_errors import CardOperationError
+from core.services.card_operational_freeze import (
     require_card_operational_mutation_allowed,
 )
-from okto_pulse.core.services.main import CardService
+from core.services.main import CardService
 
 
 @pytest.mark.parametrize("card_type", ["normal", "bug"])
@@ -301,7 +301,7 @@ async def test_bug_completion_rechecks_missing_regression_evidence() -> None:
         }
     )
     with patch(
-        "okto_pulse.core.services.main.AmendmentRevisionService.list_for_bug",
+        "core.services.main.AmendmentRevisionService.list_for_bug",
         AsyncMock(return_value=[]),
     ):
         failure = await CardService(object())._bug_regression_completion_failure(
@@ -316,11 +316,11 @@ async def test_bug_completion_rechecks_missing_regression_evidence() -> None:
 
 @pytest.mark.asyncio
 async def test_nested_board_cards_require_validation_read() -> None:
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.boards_crud import (
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.boards_crud import (
         _project_board_validation_visibility,
     )
-    from okto_pulse.core.domain.enums import CardPriority, CardStatus
+    from core.domain.enums import CardPriority, CardStatus
 
     now = datetime.now(timezone.utc)
     secret = "private validation cause"
@@ -386,12 +386,12 @@ async def test_nested_board_cards_require_validation_read() -> None:
 
 @pytest.mark.asyncio
 async def test_board_blockers_redact_rejection_cause_without_validation_read() -> None:
-    from okto_pulse.core.application.use_cases import analytics_helpers
-    from okto_pulse.core.application.use_cases.analytics_helpers import (
+    from core.application.use_cases import analytics_helpers
+    from core.application.use_cases.analytics_helpers import (
         BoardBlockersCommand,
         BoardBlockersUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import ActorContext
+    from core.application.use_cases.base import ActorContext
 
     secret = "private rejection explanation"
     source = {
@@ -438,14 +438,14 @@ async def test_board_blockers_redact_rejection_cause_without_validation_read() -
 
 @pytest.mark.asyncio
 async def test_validation_analytics_are_leaf_aware_and_strip_ledger_plumbing() -> None:
-    from okto_pulse.core.application.use_cases import analytics_helpers
-    from okto_pulse.core.application.use_cases.analytics_helpers import (
+    from core.application.use_cases import analytics_helpers
+    from core.application.use_cases.analytics_helpers import (
         BoardEntityDetailCommand,
         BoardEntityDetailUseCase,
         BoardValidationsCommand,
         BoardValidationsUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import ActorContext
+    from core.application.use_cases.base import ActorContext
 
     secret = "private validation body"
     validations_payload = {
@@ -543,8 +543,8 @@ async def test_validation_analytics_are_leaf_aware_and_strip_ledger_plumbing() -
 
 @pytest.mark.asyncio
 async def test_discovery_outputs_only_generic_rework_and_activity_signals() -> None:
-    from okto_pulse.core.domain.enums import CardStatus
-    from okto_pulse.core.services import discovery_executor
+    from core.domain.enums import CardStatus
+    from core.services import discovery_executor
 
     secret = "private validation rejection cause"
     now = datetime.now(timezone.utc)
@@ -593,17 +593,17 @@ async def test_discovery_outputs_only_generic_rework_and_activity_signals() -> N
 
 @pytest.mark.asyncio
 async def test_card_and_board_activity_redact_task_validation_details() -> None:
-    from okto_pulse.core.application.use_cases import card_crud
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.card_crud import (
+    from core.application.use_cases import card_crud
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.card_crud import (
         GetCardActivityCommand,
         GetCardActivityUseCase,
     )
-    from okto_pulse.core.application.use_cases.mcp_profile_activity import (
+    from core.application.use_cases.mcp_profile_activity import (
         McpGetActivityLogCommand,
         McpGetActivityLogUseCase,
     )
-    from okto_pulse.core.models.schemas import ActivityLogResponse
+    from core.models.schemas import ActivityLogResponse
 
     now = datetime.now(timezone.utc)
     secret = "private rejection summary"
@@ -685,12 +685,12 @@ async def test_card_and_board_activity_redact_task_validation_details() -> None:
 
 @pytest.mark.asyncio
 async def test_delete_validation_authorizes_read_before_id_lookup() -> None:
-    from okto_pulse.core.application.use_cases import card_crud
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases import card_crud
+    from core.application.use_cases.base import (
         ActorContext,
         PermissionDeniedError,
     )
-    from okto_pulse.core.application.use_cases.card_crud import (
+    from core.application.use_cases.card_crud import (
         DeleteTaskValidationCommand,
         DeleteTaskValidationUseCase,
     )
@@ -769,7 +769,7 @@ def test_card_create_schema_exposes_only_lifecycle_entry_states() -> None:
 
 @pytest.mark.asyncio
 async def test_mcp_create_rejects_consequence_only_initial_status_before_uow() -> None:
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     tool = await mcp_server.mcp.get_tool("okto_pulse_create_card")
     with patch.object(

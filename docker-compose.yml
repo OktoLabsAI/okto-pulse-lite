@@ -1,24 +1,23 @@
-# Dev compose — builds wheels from local sibling repos.
-# Prerequisite: okto-pulse-core/ must be cloned as a sibling of okto-pulse/.
+# Dev compose — builds the Pulse Lite wheel from the local monorepo.
 #
-# Usage (from okto-pulse/):
+# Usage from the repository root:
 #   docker compose build          # build image from local source
 #   docker compose up -d          # start in background
 #   docker compose logs -f        # stream logs
 #   docker compose down           # stop and remove container
 #
 # After first boot, export the MCP discovery file for Claude Code / Cursor:
-#   docker compose exec okto-pulse okto-pulse init --agents claude
-#   docker compose cp okto-pulse:/app/.mcp.json ./.mcp.json
+#   docker compose exec pulse-lite pulse-lite init --agents claude
+#   docker compose cp pulse-lite:/app/.mcp.json ./.mcp.json
 
 services:
-  okto-pulse:
+  pulse-lite:
     build:
-      context: ..
-      dockerfile: okto-pulse/Dockerfile
+      context: .
+      dockerfile: Dockerfile
       target: local-runtime
-    image: okto-pulse:local
-    container_name: okto-pulse
+    image: pulse-lite:local
+    container_name: pulse-lite
     ports:
       - "127.0.0.1:8100:8100"
       - "127.0.0.1:8101:8101"
@@ -34,8 +33,8 @@ services:
       MCP_TRACE_ENABLED: "${MCP_TRACE_ENABLED:-}"
       MCP_TRACE_DIR: "${MCP_TRACE_DIR:-/data/mcp_traces}"
     volumes:
-      - okto-pulse-data:/data
+      - pulse-lite-data:/data
     restart: unless-stopped
 
 volumes:
-  okto-pulse-data:
+  pulse-lite-data:

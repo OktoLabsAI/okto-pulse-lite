@@ -10,12 +10,12 @@ from typing import Any
 import pytest
 from fastapi import Response
 
-from okto_pulse.community.adapters.sqlalchemy_discovery_execution import _spec_fact
-from okto_pulse.community.adapters.sqlalchemy_models import Spec as SqlAlchemySpec
-from okto_pulse.community.api import specs as specs_api
-from okto_pulse.core.domain.entities import Spec
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.models.schemas import SpecResponse, SpecUpdate
+from pulse_lite.adapters.sqlalchemy_discovery_execution import _spec_fact
+from pulse_lite.adapters.sqlalchemy_models import Spec as SqlAlchemySpec
+from pulse_lite.api import specs as specs_api
+from core.domain.entities import Spec
+from core.domain.execution_contract import new_execution_contract
+from core.models.schemas import SpecResponse, SpecUpdate
 
 
 def test_spec_orm_declares_code_evidence_coverage_skip_fail_closed() -> None:

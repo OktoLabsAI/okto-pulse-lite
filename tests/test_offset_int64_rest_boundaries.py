@@ -6,11 +6,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.architecture import router as architecture_router
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.guidelines import router as guidelines_router
-from okto_pulse.core.ports.application_persistence import PAGE_OFFSET_MAX
+from pulse_lite.api.architecture import router as architecture_router
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.guidelines import router as guidelines_router
+from core.ports.application_persistence import PAGE_OFFSET_MAX
 
 #: Every REST list surface whose ``offset`` reaches a SQL OFFSET bind.
 #: ``/guidelines`` was observed returning

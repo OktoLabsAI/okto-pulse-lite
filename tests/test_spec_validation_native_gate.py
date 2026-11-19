@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 import pytest
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     Card,
     CardStatus,
@@ -23,20 +23,20 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.code_traceability import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.application.use_cases.base import ActorContext
+from core.domain.realm import RealmScope
+from core.domain.code_traceability import (
     DeliveryContext,
     RefinementDeliveryContextProvenance,
     RefinementSourceContextManifestV2,
     SpecDeliveryContextProvenance,
     build_source_context_summary_v2,
 )
-from okto_pulse.core.services.main import SpecService
+from core.services.main import SpecService
 from test_bug_cognitive_context_adapter import _runtime
 from test_delivery_reused_impact import register_report_adapters
 
@@ -68,10 +68,10 @@ def _decomposition_submit_data():
 async def db_factory(tmp_path, monkeypatch):
     engine, _ = await _runtime(tmp_path / "spec-validation.db")
     register_report_adapters()
-    from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import (
+    from pulse_lite.adapters.sqlalchemy_resource_gate_service import (
         CommunitySqlAlchemyResourceGateAdapter,
     )
-    from okto_pulse.core.ports.relational_services import (
+    from core.ports.relational_services import (
         register_resource_gate_adapter_factory,
     )
 
@@ -89,10 +89,10 @@ async def db_factory(tmp_path, monkeypatch):
         sync_session_class=CommunitySemanticSession,
         info={"realm_scope": RealmScope.local()},
     )
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import (
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
         CommunitySqlAlchemyKnowledgePropagationStore,
     )
-    from okto_pulse.core.ports.knowledge_propagation import (
+    from core.ports.knowledge_propagation import (
         register_knowledge_propagation_port,
     )
 
@@ -126,10 +126,10 @@ async def _seed_board(
 
 async def _seed_native_checklist_board(db, board_id):
     """Model the explicit Advisory binding installed by native Board creation."""
-    from okto_pulse.community.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
+    from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
     from sqlalchemy import select
-    from okto_pulse.core.domain.checklist import ChecklistMode, ChecklistPhase, ChecklistTargetType
-    from okto_pulse.core.services.checklist import ChecklistService
+    from core.domain.checklist import ChecklistMode, ChecklistPhase, ChecklistTargetType
+    from core.services.checklist import ChecklistService
 
     adapter = CommunitySqlAlchemyChecklist(db)
     service = ChecklistService()
@@ -189,7 +189,7 @@ async def _seed_board_with_ids(
         source_refinement_version=1,
     )
     async with db_factory() as db:
-        from okto_pulse.core.domain.execution_contract import new_execution_contract
+        from core.domain.execution_contract import new_execution_contract
 
         db.add(
             Board(
@@ -460,8 +460,8 @@ def _canonical_submit_data(
     ambiguity: int = 10,
     recommendation: str = "approve",
 ) -> dict:
-    from okto_pulse.core.domain.spec_validation import SpecValidationPinpoint
-    from okto_pulse.core.domain.guideline_semantic_v2 import (
+    from core.domain.spec_validation import SpecValidationPinpoint
+    from core.domain.guideline_semantic_v2 import (
         AnchorSnapshot,
         SemanticAnchorAvailability,
     )

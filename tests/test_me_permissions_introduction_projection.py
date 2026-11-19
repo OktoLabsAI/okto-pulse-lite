@@ -6,11 +6,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.api.me import get_my_permissions
-from okto_pulse.core.application.use_cases.permission_presets import (
+from pulse_lite.api.me import get_my_permissions
+from core.application.use_cases.permission_presets import (
     GetMyPermissionsUseCase,
 )
-from okto_pulse.core.ports.permission_policy import (
+from core.ports.permission_policy import (
     permission_introduction_manifests,
 )
 

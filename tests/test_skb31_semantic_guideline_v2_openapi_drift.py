@@ -1,6 +1,6 @@
 """Generated semantic-assessment v2 OpenAPI drift gate."""
 
-from okto_pulse.community.api.semantic_guideline_v2_openapi import (
+from pulse_lite.api.semantic_guideline_v2_openapi import (
     ARTIFACT_PATH,
     ROUTE_PATH,
     build_semantic_guideline_v2_openapi,

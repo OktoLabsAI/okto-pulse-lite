@@ -4,7 +4,7 @@ import logging
 
 import pytest
 
-from okto_pulse.core.domain.mcp_permission_registry import (
+from core.domain.mcp_permission_registry import (
     HUMAN_ONLY_MCP_TOOL_EXEMPTIONS,
     MCP_TOOL_PERMISSION_POLICIES,
     HumanOnlyToolExemption,
@@ -12,14 +12,14 @@ from okto_pulse.core.domain.mcp_permission_registry import (
     McpToolPermissionPolicy,
     build_mcp_permission_registry_report,
 )
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import (
     ALL_FLAGS,
     registry_vs_tools_report,
     validate_registry_vs_tools,
 )
-from okto_pulse.core.domain.sdlc_registry import transition_permission_flags
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.catalog import (
+from core.domain.sdlc_registry import transition_permission_flags
+from core.mcp import server
+from core.mcp.catalog import (
     CoreMcpCatalog,
     DuplicateMcpToolNameError,
 )
@@ -29,11 +29,11 @@ LIVE_TOOL_NAMES = tuple(tool.name for tool in server.mcp.resolve().iter_tools())
 
 
 def test_learning_capture_manifest_preserves_complete_use_case_authority():
-    from okto_pulse.core.application.use_cases.learning_capture import (
+    from core.application.use_cases.learning_capture import (
         LEARNING_CAPTURE_READ_PERMISSIONS, LEARNING_CAPTURE_CREATE_PERMISSIONS,
         LEARNING_CAPTURE_HISTORY_PERMISSIONS,
     )
-    from okto_pulse.core.domain.mcp_permission_registry import McpAdmissionClass
+    from core.domain.mcp_permission_registry import McpAdmissionClass
     policies = {row.tool_name: row for row in MCP_TOOL_PERMISSION_POLICIES}
     for name, flags, admission in (
         ('okto_pulse_kg_get_learning_capture_context', LEARNING_CAPTURE_READ_PERMISSIONS, McpAdmissionClass.READER),

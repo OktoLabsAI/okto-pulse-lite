@@ -1,7 +1,7 @@
 """F4: manual graph undo has no hidden Core implementation or exclusive port."""
-from okto_pulse.core.kg import governance
-from okto_pulse.core.kg.interfaces.audit_repository import AuditRepository
-from okto_pulse.core.ports import kg_governance
+from core.kg import governance
+from core.kg.interfaces.audit_repository import AuditRepository
+from core.ports import kg_governance
 
 
 def test_manual_undo_contracts_are_absent_but_audit_contract_is_preserved():

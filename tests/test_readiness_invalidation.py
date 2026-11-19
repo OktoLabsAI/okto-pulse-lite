@@ -10,7 +10,7 @@ from sqlalchemy import text
 
 import test_delivery_evidence_integration as delivery
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     create_current_schema_objects, seed_current_schema_fences,
 )
 

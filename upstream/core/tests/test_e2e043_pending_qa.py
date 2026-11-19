@@ -8,7 +8,7 @@ import pytest
 from sqlalchemy import select
 
 from test_e2e043_source_context import native_source_factory as _native_source_factory
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     Ideation,
     IdeationQAItem,
@@ -17,30 +17,30 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     RefinementQAItem,
     RefinementSnapshot,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     bind_semantic_subject_actor,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.enums import IdeationStatus, RefinementStatus
-from okto_pulse.core.domain.pending_qa import (
+from core.application.use_cases.base import ActorContext
+from core.domain.enums import IdeationStatus, RefinementStatus
+from core.domain.pending_qa import (
     PendingQuestionsError,
     planning_qa_readiness,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     IdeationMove,
     RefinementMove,
     IdeationQAAnswer,
     RefinementQAAnswer,
     RefinementCreate,
 )
-from okto_pulse.core.services.main import (
+from core.services.main import (
     IdeationService,
     RefinementService,
     SpecService,
     IdeationQAService,
     RefinementQAService,
 )
-from okto_pulse.core.services.reference_resolution import (
+from core.services.reference_resolution import (
     serialize_parent_ideation_context,
     compile_ideation_parent_context,
 )
@@ -297,8 +297,8 @@ def test_parent_context_never_drops_unanswered_or_promotes_proposed_answer():
 
 
 def test_native_mcp_and_rest_mapping_preserve_actionable_bounded_details():
-    from okto_pulse.core.inbound.mcp_adapter import MCPAdapterContract
-    from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
+    from core.inbound.mcp_adapter import MCPAdapterContract
+    from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 
     source = SimpleNamespace(
         id="idea", status="review", qa_items=[{"id": "open", "answered_at": None}]
@@ -317,7 +317,7 @@ def test_native_mcp_and_rest_mapping_preserve_actionable_bounded_details():
 async def test_transition_preview_reports_the_same_pending_ids(
     native_source_factory, subject_type
 ):
-    from okto_pulse.core.application.use_cases.allowed_transitions import (
+    from core.application.use_cases.allowed_transitions import (
         AllowedTransition,
         ListAllowedTransitionsUseCase,
     )
@@ -346,9 +346,9 @@ async def test_transition_preview_reports_the_same_pending_ids(
 async def test_inherited_snapshot_questions_keep_their_recorded_state(
     native_source_factory,
 ):
-    from okto_pulse.core.application.artifact_propagation import propagate_artifacts
-    from okto_pulse.core.ports.application_persistence import ApplicationRecord
-    from okto_pulse.community.adapters.sqlalchemy_models import Spec, SpecQAItem
+    from core.application.artifact_propagation import propagate_artifacts
+    from core.ports.application_persistence import ApplicationRecord
+    from pulse_lite.adapters.sqlalchemy_models import Spec, SpecQAItem
 
     await _seed(native_source_factory, "ideation", "done", answered=True)
     stamp = "2026-11-04T12:00:00+00:00"

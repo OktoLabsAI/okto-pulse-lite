@@ -28,7 +28,7 @@ import pytest
 from pydantic import ValidationError
 from sqlalchemy import delete
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     BoardDesignSystem,
@@ -36,14 +36,14 @@ from sqlalchemy_test_models import (
     DefaultBoardConfigurationAudit,
     DesignSystem,
 )
-from okto_pulse.core.models.schemas import BoardCreate, BoardSettings
-from okto_pulse.core.services.default_board_config_api import DefaultBoardConfigApiService
-from okto_pulse.core.services.default_board_configuration import (
+from core.models.schemas import BoardCreate, BoardSettings
+from core.services.default_board_config_api import DefaultBoardConfigApiService
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationError,
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.design_system import DesignSystemService
-from okto_pulse.core.services.main import BoardService
+from core.services.design_system import DesignSystemService
+from core.services.main import BoardService
 
 pytestmark = pytest.mark.asyncio
 
@@ -61,7 +61,7 @@ class _Ctx:
 async def _call(name: str, **kwargs) -> dict:
     from unittest.mock import AsyncMock, patch
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -108,7 +108,7 @@ async def test_ts_a52e5ee5_boardsettings_gate_modes_and_legacy():
 
 
 async def test_ts_53be91fd_default_applied_via_umbrella_and_forward_only():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         cfg = DefaultBoardConfigApiService(db)
@@ -155,7 +155,7 @@ async def test_ts_53be91fd_default_applied_via_umbrella_and_forward_only():
 
 
 async def test_set_default_sets_canonical_gate_with_no_divergence():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         cfg = DefaultBoardConfigApiService(db)
@@ -179,7 +179,7 @@ async def test_set_default_sets_canonical_gate_with_no_divergence():
 
 
 async def test_set_default_rejects_inline_and_invalid_gate():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         cfg = DefaultBoardConfigApiService(db)
@@ -211,7 +211,7 @@ async def test_set_default_rejects_inline_and_invalid_gate():
 
 
 async def test_mcp_twin_set_default_design_system():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     scope = f"t-{uuid.uuid4().hex[:8]}"
     async with get_session_factory()() as db:

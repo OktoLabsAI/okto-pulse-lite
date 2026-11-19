@@ -22,19 +22,19 @@ from types import SimpleNamespace
 import pytest
 import pytest_asyncio
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.connectivity_guard import (
     KGNodeConnectivityGuard,
     SourceResolutionStatus,
 )
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     KGPrimitiveError,
     add_node_candidate,
     begin_consolidation,
     commit_consolidation,
     propose_reconciliation,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddNodeCandidateRequest,
     BeginConsolidationRequest,
     CommitConsolidationRequest,

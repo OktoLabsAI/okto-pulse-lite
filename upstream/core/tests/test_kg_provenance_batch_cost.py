@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import primitives
-from okto_pulse.core.kg.schemas import KGEdgeType, KGNodeType, NodeCandidate
+from core.kg import primitives
+from core.kg.schemas import KGEdgeType, KGNodeType, NodeCandidate
 
 
 class CountedEdges(dict):

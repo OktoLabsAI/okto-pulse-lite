@@ -1,0 +1,16 @@
+{
+  "scope": "Single-wheel packaging and local startup checkpoint, before the Lite MCP and lifecycle deltas.",
+  "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "python": "3.11.14",
+  "external_install": true,
+  "node_excluded_from_runtime_path": true,
+  "cli_version": "pulse-lite 0.4.3",
+  "packaged_spa_html_sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5",
+  "normalized_openapi_sha256": "f3309491f58941298042f896c2243c6492faf86382a0aac48ed5e5612c239378",
+  "catalog_at_checkpoint": { "tools": 290, "resources": 54 },
+  "init": true,
+  "serve_auto_init": true,
+  "restart_preserved_board_identity": true,
+  "unmarked_sqlite_fixture_unchanged": true,
+  "sqlite_backup_hashes_verified": true
+}

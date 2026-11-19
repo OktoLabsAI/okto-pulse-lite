@@ -18,8 +18,8 @@ import asyncio
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-import okto_pulse.community.app as _core_app  # noqa: F401
-from okto_pulse.community.adapters.sqlalchemy_database import (
+import pulse_lite.app as _core_app  # noqa: F401
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_engine,
     build_community_session_factory,
     community_pool_status,
@@ -115,7 +115,7 @@ def test_ac1_pool_observability_installed(tmp_path):
 
 
 def test_configure_community_database_injects_core_runtime(tmp_path):
-    import okto_pulse.core.infra.database as _db
+    import core.infra.database as _db
 
     runtime = None
     try:

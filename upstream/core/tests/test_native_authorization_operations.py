@@ -3,14 +3,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.authorization import (
+from core.application.use_cases.authorization import (
     PermissionRequirement, decide_authorization,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.permissions import (
+from core.application.use_cases.base import ActorContext
+from core.domain.permissions import (
     PermissionContext, PermissionSet, check_permission, evaluate_permission, has_permission,
 )
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
+from core.ports.permission_policy import registered_permission_flags
 
 
 @pytest.mark.parametrize("token", ["board:read", "cards:update", "specs:update", "self:update", "vendor.unknown"])
@@ -44,9 +44,9 @@ def test_removed_alternative_argument_is_rejected():
 
 
 def test_mcp_kg_and_story_helpers_refuse_old_tokens():
-    from okto_pulse.core.mcp.kg_authorization import kg_permission_error
-    from okto_pulse.core.mcp.server import _mcp_check_permission
-    from okto_pulse.core.services.permission_policy import check_story_state_permission
+    from core.mcp.kg_authorization import kg_permission_error
+    from core.mcp.server import _mcp_check_permission
+    from core.services.permission_policy import check_story_state_permission
 
     assert _mcp_check_permission(["self:update"], "profile.update") is not None
     assert _mcp_check_permission(["profile.update"], "profile.update") is None

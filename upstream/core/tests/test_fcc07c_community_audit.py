@@ -3,7 +3,7 @@
 These are the IMPLEMENTATION tests of the COMMUNITY-AWARE half of the packaging
 gate. Every fixture is a synthetic ``tmp_path`` manifest (the Community
 ``pyproject.toml`` enters ONLY as a parameterizable file read — the core never
-imports ``okto_pulse.community``), mirroring the FCC-07A / FCC-07C-IMP1 harness
+imports ``pulse_lite``), mirroring the FCC-07A / FCC-07C-IMP1 harness
 so the assertions have real teeth and stay deterministic.
 
 The audit REUSES the FCC-07A/R05-E dependency ledger classification (a required
@@ -17,19 +17,19 @@ import json
 from dataclasses import replace
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     AdapterEvidence,
     build_adapter_inventory,
     evaluate_adapter_readiness,
 )
-from okto_pulse.core.application.boundary.community_packaging_audit import (
+from core.application.boundary.community_packaging_audit import (
     DIAG_COMMUNITY_DEPENDENCY_NOT_DECLARED,
     DIAG_COMMUNITY_DEPENDENCY_OPTIONAL_ONLY,
     audit_community_manifest,
     project_dependency_audit_evidence,
     run_community_packaging_audit,
 )
-from okto_pulse.core.application.boundary.packaging_ownership_gate import (
+from core.application.boundary.packaging_ownership_gate import (
     PackagingOwnershipGate,
     PackagingOwnershipGateInput,
 )
@@ -400,12 +400,12 @@ def test_projection_is_deterministic_and_serialisable(tmp_path):
 
 
 # ===========================================================================
-# The core must NEVER import okto_pulse.community — the manifest enters by path.
+# The core must NEVER import pulse_lite — the manifest enters by path.
 # ===========================================================================
 def test_core_module_does_not_import_community():
     module = Path(
-        "src/okto_pulse/core/application/boundary/community_packaging_audit.py"
+        "src/core/application/boundary/community_packaging_audit.py"
     )
     source = module.read_text(encoding="utf-8")
-    assert "import okto_pulse.community" not in source
-    assert "from okto_pulse.community" not in source
+    assert "import pulse_lite" not in source
+    assert "from pulse_lite" not in source

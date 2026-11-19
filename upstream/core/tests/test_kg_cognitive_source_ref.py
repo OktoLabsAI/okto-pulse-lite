@@ -22,21 +22,21 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.events.handlers.cognitive_extraction import (
+from core.events.handlers.cognitive_extraction import (
     CognitiveExtractionHandler,
 )
-from okto_pulse.core.events.types import CardMoved
-from okto_pulse.core.kg.agent.extractors import (
+from core.events.types import CardMoved
+from core.kg.agent.extractors import (
     extract_alternatives,
     extract_assumptions,
 )
-from okto_pulse.core.kg.agent.extractors.source_ref import (
+from core.kg.agent.extractors.source_ref import (
     CognitiveSourceRefError,
     cognitive_source_ref,
     content_hash8,
     per_concept_source_ref,
 )
-from okto_pulse.core.kg.interfaces import get_kg_registry
+from core.kg.interfaces import get_kg_registry
 from sqlalchemy_test_models import CardType
 
 
@@ -212,7 +212,7 @@ async def test_per_candidate_probe_skips_only_existing_concept(caplog, monkeypat
     )
     monkeypatch.setattr(get_kg_registry(), "cypher_executor", _CypherExecutor())
     with caplog.at_level(
-        logging.DEBUG, logger="okto_pulse.core.events.cognitive_extraction"
+        logging.DEBUG, logger="core.events.cognitive_extraction"
     ):
         await handler.handle(event, sess)
 

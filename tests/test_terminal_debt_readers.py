@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     CanonicalDebt,
     ConsolidationDeadLetter,
@@ -15,7 +15,7 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     DomainEventRow,
     GlobalUpdateOutbox,
 )
-from okto_pulse.community.adapters.sqlalchemy_terminal_debt import (
+from pulse_lite.adapters.sqlalchemy_terminal_debt import (
     CommunitySqlAlchemyCanonicalDebtTerminalReader,
     CommunitySqlAlchemyConsolidationTerminalDebtReader,
     CommunitySqlAlchemyGlobalOutboxTerminalDebtReader,
@@ -23,12 +23,12 @@ from okto_pulse.community.adapters.sqlalchemy_terminal_debt import (
     POLICY_CONSTRAINT_PROJECTION_HANDLER,
     build_community_terminal_debt_readers,
 )
-from okto_pulse.core.domain.terminal_debt import (
+from core.domain.terminal_debt import (
     TerminalDebtActionOwner,
     TerminalDebtCopyAction,
     TerminalDebtDomain,
 )
-from okto_pulse.core.ports.terminal_debt import (
+from core.ports.terminal_debt import (
     CanonicalDebtTerminalReader,
     ConsolidationTerminalDebtReader,
     GlobalOutboxTerminalDebtReader,
@@ -331,10 +331,10 @@ def test_terminal_debt_has_no_public_mutation_surface() -> None:
     repository = Path(__file__).resolve().parents[1]
     workspace = repository.parent
     public_files = [
-        repository / "src/okto_pulse/community/cli.py",
-        repository / "src/okto_pulse/community/main.py",
-        *(repository / "src/okto_pulse/community/api").rglob("*.py"),
-        *(workspace / "okto-pulse-core/src/okto_pulse/core/mcp").rglob("*.py"),
+        repository / "src/pulse_lite/cli.py",
+        repository / "src/pulse_lite/main.py",
+        *(repository / "src/pulse_lite/api").rglob("*.py"),
+        *(workspace / "okto-pulse-core/src/core/mcp").rglob("*.py"),
     ]
 
     references = {

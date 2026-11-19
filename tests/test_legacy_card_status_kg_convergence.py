@@ -5,16 +5,16 @@ import asyncio
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.community.adapters import sqlalchemy_database as database
-from okto_pulse.community.adapters.legacy_card_status_normalization import normalize_legacy_card_status
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventDeliveryStore
-from okto_pulse.community.adapters.sqlalchemy_models import Card, ConsolidationQueue, DomainEventHandlerExecution
-from okto_pulse.core.application.domain_event_delivery import DomainEventDeliveryProcessor
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.domain.enums import CardStatus
-from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-from okto_pulse.core.ports.application_persistence import register_application_persistence_port, reset_application_persistence_port_for_tests
+from pulse_lite.adapters import sqlalchemy_database as database
+from pulse_lite.adapters.legacy_card_status_normalization import normalize_legacy_card_status
+from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventDeliveryStore
+from pulse_lite.adapters.sqlalchemy_models import Card, ConsolidationQueue, DomainEventHandlerExecution
+from core.application.domain_event_delivery import DomainEventDeliveryProcessor
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.domain.enums import CardStatus
+from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+from core.ports.application_persistence import register_application_persistence_port, reset_application_persistence_port_for_tests
 
 from test_projection_materialized_parity import materialize
 
@@ -31,7 +31,7 @@ async def test_legacy_started_card_converges_after_projection(tmp_path):
             await session.commit()
 
     async def exercise(factory, graph):
-        from okto_pulse.community.adapters.logical_transfer_factories import make_grafx_logical_source
+        from pulse_lite.adapters.logical_transfer_factories import make_grafx_logical_source
 
         def graph_card_status():
             reader = make_grafx_logical_source(graph, scope="board").open_snapshot()

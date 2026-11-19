@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary.repository_checkout import (
+from core.application.boundary.repository_checkout import (
     RepositoryCheckoutNotFound,
     activate_repository_checkout_paths,
     resolve_repository_checkout,

@@ -12,7 +12,7 @@ from sqlalchemy_test_models import (
     DesignSystem,
     DesignSystemGateAudit,
 )
-from okto_pulse.core.ports.design_system import (
+from core.ports.design_system import (
     BoardDesignSystemRecord,
     DesignSystemGateAuditRecord,
     DesignSystemRecord,

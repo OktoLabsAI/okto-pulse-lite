@@ -6,10 +6,10 @@ import asyncio
 
 import pytest
 
-from okto_pulse.core.application.use_cases.permission_preset_reconciliation import (
+from core.application.use_cases.permission_preset_reconciliation import (
     ReconcilePermissionPresetsUseCase,
 )
-from okto_pulse.core.domain.permission_presets import (
+from core.domain.permission_presets import (
     PermissionPresetDefinition,
     PermissionPresetReconciliationError,
     PersistedPermissionPreset,
@@ -17,7 +17,7 @@ from okto_pulse.core.domain.permission_presets import (
     builtin_permission_preset_definitions,
     plan_permission_preset_reconciliation,
 )
-from okto_pulse.core.ports.permission_preset_reconciliation import (
+from core.ports.permission_preset_reconciliation import (
     PermissionPresetReconciliationRepository,
 )
 

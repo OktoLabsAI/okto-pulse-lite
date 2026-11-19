@@ -3,8 +3,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.domain.delivery_assessment import ReadinessReason as Reason
-from okto_pulse.core.domain.delivery_verification import (
+from core.domain.delivery_assessment import ReadinessReason as Reason
+from core.domain.delivery_verification import (
     NativeVerificationPopulation, NativeVerificationRun, VerificationObservationFact,
     VerificationSourceFact, missing_scenario_reason, verification_sources_issue,
     verification_run_for_receipt, verification_runs_for_sources,
@@ -156,7 +156,7 @@ def _effective_two_bases(*, companions=False):
 
 @pytest.mark.parametrize('companions', [False, True])
 def test_effective_coverage_admits_exact_independent_bases_and_ignores_previous_heads(companions):
-    from okto_pulse.core.domain.effective_delivery_coverage import evaluate_effective_facts
+    from core.domain.effective_delivery_coverage import evaluate_effective_facts
 
     value = _effective_two_bases(companions=companions)
     native = value.effective_context.native_verification
@@ -174,7 +174,7 @@ def test_effective_coverage_admits_exact_independent_bases_and_ignores_previous_
 
 @pytest.mark.parametrize('companions', [False, True])
 def test_effective_conflict_is_limited_to_its_full_basis_and_card(companions):
-    from okto_pulse.core.domain.effective_delivery_coverage import evaluate_effective_facts
+    from core.domain.effective_delivery_coverage import evaluate_effective_facts
 
     value = _effective_two_bases(companions=companions)
     native = value.effective_context.native_verification
@@ -194,7 +194,7 @@ def test_effective_conflict_is_limited_to_its_full_basis_and_card(companions):
 
 @pytest.mark.parametrize('damage', ['generation', 'semantics', 'method', 'sources', 'scope', 'incomplete'])
 def test_effective_incompatible_authority_explains_why_existing_bindings_cannot_count(damage):
-    from okto_pulse.core.domain.effective_delivery_coverage import evaluate_effective_facts
+    from core.domain.effective_delivery_coverage import evaluate_effective_facts
 
     value = _effective_two_bases()
     native = value.effective_context.native_verification
@@ -220,8 +220,8 @@ def test_effective_incompatible_authority_explains_why_existing_bindings_cannot_
 
 
 def test_unresolved_association_cannot_contaminate_another_binding_of_the_same_implementation():
-    from okto_pulse.core.domain.delivery_evidence import DeliveryObligation
-    from okto_pulse.core.domain.effective_delivery_coverage import evaluate_effective_facts
+    from core.domain.delivery_evidence import DeliveryObligation
+    from core.domain.effective_delivery_coverage import evaluate_effective_facts
     from test_delivery_obligation_assessment import snapshot, with_facts
     from test_effective_delivery_coverage import planned_scenarios
 

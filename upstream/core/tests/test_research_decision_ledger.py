@@ -5,8 +5,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.domain.enums import RefinementStatus
-from okto_pulse.core.domain.research_decision_ledger import (
+from core.domain.enums import RefinementStatus
+from core.domain.research_decision_ledger import (
     RefinementLedgerContext,
     RefinementVersionBump,
     ResearchDecisionAction,
@@ -20,15 +20,15 @@ from okto_pulse.core.domain.research_decision_ledger import (
     ResearchDecisionSubjectType,
     research_decision_content_digest,
 )
-from okto_pulse.core.models.research_decision_ledger import (
+from core.models.research_decision_ledger import (
     ResearchDecisionDerivationRefView,
     ResearchDecisionEntryView,
     ResearchDecisionFrozenHeadView,
 )
-from okto_pulse.core.ports.research_decision_ledger import (
+from core.ports.research_decision_ledger import (
     ResearchDecisionListQuery,
 )
-from okto_pulse.core.services.research_decision_ledger import (
+from core.services.research_decision_ledger import (
     AppendResearchDecisionCommand,
     ResearchDecisionConflictError,
     ResearchDecisionLedgerService,

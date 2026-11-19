@@ -5,15 +5,15 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary.rebuild_audit_storage_gate import (
+from core.application.boundary.rebuild_audit_storage_gate import (
     rebuild_audit_storage_fallback_ledger,
     run_rebuild_audit_storage_gate,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 from memory_rebuild_audit_storage import (
     InMemoryRebuildAuditArtifactStore,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitivePendingOverlaySnapshotError,
     CognitivePendingOverlaySnapshotService,
@@ -22,7 +22,7 @@ from okto_pulse.core.kg.rebuild_audit import (
     KGRebuiltEventPublisher,
     compute_cognitive_item_id,
 )
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.connectivity_guard import (
     CANONICAL_LEARNING_WORKING_ONLY_REASON,
 )
 

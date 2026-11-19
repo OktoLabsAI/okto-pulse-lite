@@ -22,8 +22,8 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.mcp import server as mcp_server
+from core.infra.database import get_session_factory
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Ideation, IdeationStatus
 
 USER_ID = "mcp-uow-04"
@@ -132,7 +132,7 @@ def test_get_unit_of_work_factory_for_mcp_resolves_registered_provider():
     # the process-level seam (port-shaped) — it no longer constructs a core
     # SQLAlchemyUnitOfWorkFactory inline. conftest registers a core-only provider;
     # production registers the Community factory.
-    from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
+    from core.runtime_registry import resolve_unit_of_work_factory
 
     factory = mcp_server.get_unit_of_work_factory_for_mcp()
     # Port-shaped: a callable factory exposing the request-scoped wrap bridge,

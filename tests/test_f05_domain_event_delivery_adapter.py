@@ -5,18 +5,18 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_engine,
     build_community_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventFactReader,
     CommunitySqlAlchemyDomainEventDeliveryStore,
 )
-from okto_pulse.community.adapters.board_source_reader import (
+from pulse_lite.adapters.board_source_reader import (
     CommunityBoardSourceReader,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
     Card,
@@ -24,12 +24,12 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     DomainEventRow,
     Spec,
 )
-from okto_pulse.core.application.domain_event_delivery import (
+from core.application.domain_event_delivery import (
     DomainEventDeliveryProcessor,
 )
-from okto_pulse.core.events.types import CardCreated, KGFullRebuildTick
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from core.events.types import CardCreated, KGFullRebuildTick
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 
 
 NOW = datetime(2026, 7, 11, tzinfo=timezone.utc)

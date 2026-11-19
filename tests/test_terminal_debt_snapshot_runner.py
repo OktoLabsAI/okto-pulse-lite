@@ -7,18 +7,18 @@ from pathlib import Path
 import pytest
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.terminal_debt_snapshot import (
+from pulse_lite.adapters.terminal_debt_snapshot import (
     IsolatedCopyTerminalDebtRunner,
     SnapshotExecutionDenied,
 )
-from okto_pulse.community.adapters.terminal_debt_source import (
+from pulse_lite.adapters.terminal_debt_source import (
     TerminalDebtSourceIdentityError,
     attest_sqlite_terminal_debt_snapshot,
     sqlalchemy_source_fingerprint,
     sqlite_storage_fingerprint,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.domain.terminal_debt import (
+from core.domain.quality_canonicalization import canonical_sha256
+from core.domain.terminal_debt import (
     TerminalDebtActionOwner,
     TerminalDebtCopyAction,
     TerminalDebtDomain,

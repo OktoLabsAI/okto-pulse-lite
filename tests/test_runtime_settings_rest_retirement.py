@@ -5,9 +5,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.router import api_router
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.router import api_router
 
 
 @pytest.mark.parametrize("method", ["GET", "PUT"])
@@ -28,14 +28,14 @@ def test_tuning_route_is_absent_before_authority_storage_and_effects(method, pay
 
 
 def test_retired_router_is_not_distributed():
-    assert find_spec("okto_pulse.community.api.settings") is None
+    assert find_spec("pulse_lite.api.settings") is None
 
 
 def test_edition_keeps_startup_without_hidden_tuning_or_scheduler_effects():
-    from okto_pulse.core.ports.relational_services import RuntimeSettingsStartupPort
-    from okto_pulse.community import adapters
-    from okto_pulse.community.adapters import coordination
-    from okto_pulse.community.adapters import sqlalchemy_runtime_settings_service as service
+    from core.ports.relational_services import RuntimeSettingsStartupPort
+    from pulse_lite import adapters
+    from pulse_lite.adapters import coordination
+    from pulse_lite.adapters import sqlalchemy_runtime_settings_service as service
     assert isinstance(service, RuntimeSettingsStartupPort)
     assert not hasattr(adapters, "CommunityRuntimeSettingsProvider")
     assert not hasattr(coordination, "CommunityRuntimeSettingsProvider")

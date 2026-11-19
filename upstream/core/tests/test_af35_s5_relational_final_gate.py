@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.af35_s3_rest_residual_manifest import (
+from core.application.boundary.af35_s3_rest_residual_manifest import (
     AF35S3RestManifestEntry,
     CLASS_MIGRATED_CLEAN_TARGET,
     PATTERN_PRODUCTIVE_REST_RESIDUE,
 )
-from okto_pulse.core.application.boundary.af35_s5_relational_final_gate import (
+from core.application.boundary.af35_s5_relational_final_gate import (
     AF35S5RelationalLedgerRow,
     CLASS_MIGRATED_CLEAN,
     CLASS_TEMPORARY_EXCEPTION,
@@ -30,7 +30,7 @@ def test_af35_s5_final_report_passes_current_core_tree() -> None:
 
     assert report.ok, payload
     assert payload["fail_closed"] is True
-    assert payload["source_root"].endswith("src/okto_pulse/core")
+    assert payload["source_root"].endswith("src/core")
     assert payload["unowned_findings"] == []
     assert payload["stale_ledger_entries"] == []
     assert payload["metadata_errors"] == []
@@ -82,7 +82,7 @@ def test_af35_s5_blocks_reintroduced_rest_db_dependency(tmp_path: Path) -> None:
     api.mkdir()
     (api / "clean.py").write_text(
         "from fastapi import Depends\n"
-        "from okto_pulse.core.infra.database import get_db\n"
+        "from core.infra.database import get_db\n"
         "def route(db=Depends(get_db)):\n"
         "    return {'ok': True}\n",
         encoding="utf-8",

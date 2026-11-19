@@ -6,9 +6,9 @@ import test_delivery_evidence_integration as delivery
 from test_delivery_net_impact import delta
 from test_native_delivery_authority import call, snapshot
 from test_native_delivery_currentness import advance_source
-from okto_pulse.community.adapters.sqlalchemy_models import Card, ImplementationTargetRow
-from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope
-from okto_pulse.core.models.delivery_selection import DeliverySelectionInput
+from pulse_lite.adapters.sqlalchemy_models import Card, ImplementationTargetRow
+from core.domain.delivery_evidence import CardDeliveryScope
+from core.models.delivery_selection import DeliverySelectionInput
 
 ledger = delivery.ledger
 

@@ -7,15 +7,15 @@ import uuid
 from unittest.mock import AsyncMock, patch
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from mcp_runtime_testing import register_mcp_test_runtime
 from sqlalchemy import func, select, text
 
-from okto_pulse.core.application.use_cases import UpdateCardCommand, UpdateCardUseCase
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.models.schemas import CardUpdate
-from okto_pulse.core.services.main import CardService
+from core.application.use_cases import UpdateCardCommand, UpdateCardUseCase
+from core.application.use_cases.base import ActorContext
+from core.mcp import server as mcp_server
+from core.models.schemas import CardUpdate
+from core.services.main import CardService
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,
@@ -32,7 +32,7 @@ USER_ID = "card-relation-preflight-agent"
 
 @pytest.fixture
 async def _relation_graph():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     token = uuid.uuid4().hex[:8]
     ids = {

@@ -16,46 +16,46 @@ import pytest
 
 @pytest.fixture(autouse=True)
 def _register_community_telemetry_providers():
-    from okto_pulse.community.adapters.product_telemetry import (
+    from pulse_lite.adapters.product_telemetry import (
         register_community_product_aggregator,
     )
-    from okto_pulse.community.adapters.publish_health_sources import (
+    from pulse_lite.adapters.publish_health_sources import (
         register_community_publish_health_sources,
     )
-    from okto_pulse.community.adapters.telemetry_port import (
+    from pulse_lite.adapters.telemetry_port import (
         register_community_telemetry_port,
     )
-    from okto_pulse.community.adapters.telemetry_effect_config import (
+    from pulse_lite.adapters.telemetry_effect_config import (
         register_community_telemetry_effect_config_provider,
     )
-    from okto_pulse.community.adapters.telemetry_sender import (
+    from pulse_lite.adapters.telemetry_sender import (
         register_community_telemetry_sender,
     )
-    from okto_pulse.community.adapters.telemetry_state import (
+    from pulse_lite.adapters.telemetry_state import (
         register_community_telemetry_state_carrier,
     )
-    from okto_pulse.community.adapters.telemetry_store import (
+    from pulse_lite.adapters.telemetry_store import (
         register_community_telemetry_event_store,
     )
-    from okto_pulse.core.telemetry.event_store_registry import (
+    from core.telemetry.event_store_registry import (
         reset_telemetry_event_store_factory_for_tests,
     )
-    from okto_pulse.core.telemetry.product_aggregator_registry import (
+    from core.telemetry.product_aggregator_registry import (
         reset_product_aggregator_factory_for_tests,
     )
-    from okto_pulse.core.telemetry.publish_health_source_registry import (
+    from core.telemetry.publish_health_source_registry import (
         reset_external_source_provider_for_tests,
     )
-    from okto_pulse.core.telemetry.sender_registry import (
+    from core.telemetry.sender_registry import (
         reset_telemetry_sender_factory_for_tests,
     )
-    from okto_pulse.core.telemetry.telemetry_state_registry import (
+    from core.telemetry.telemetry_state_registry import (
         reset_telemetry_state_carrier_for_tests,
     )
-    from okto_pulse.core.telemetry.telemetry_port_registry import (
+    from core.telemetry.telemetry_port_registry import (
         reset_telemetry_port_factory_for_tests,
     )
-    from okto_pulse.core.telemetry.effect_config_registry import (
+    from core.telemetry.effect_config_registry import (
         reset_telemetry_effect_config_provider_for_tests,
     )
 

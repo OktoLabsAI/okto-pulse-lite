@@ -20,10 +20,10 @@ import pytest
 from kg_registry_testing import configure_real_graph_test_kg_registry
 from sqlalchemy import select
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.node_identity import derive_natural_key, mint_node_id
-from okto_pulse.core.kg.primitives import KGPrimitiveError
-from okto_pulse.core.ports.kg_cognitive_source import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.node_identity import derive_natural_key, mint_node_id
+from core.kg.primitives import KGPrimitiveError
+from core.ports.kg_cognitive_source import (
     CognitiveSourceError,
     CognitiveSourceRecord,
     register_cognitive_source_store,
@@ -71,8 +71,8 @@ async def _ensure_community_tables():
     """The throwaway harness DB may lack community-only tables — create
     them from the community Base metadata (checkfirst, idempotent)."""
 
-    from okto_pulse.community.adapters.sqlalchemy_base import Base as CommunityBase
-    from okto_pulse.core.infra.database import get_engine
+    from pulse_lite.adapters.sqlalchemy_base import Base as CommunityBase
+    from core.infra.database import get_engine
 
     async with get_engine().begin() as conn:
         await conn.run_sync(CommunityBase.metadata.create_all)
@@ -88,7 +88,7 @@ def _require_ambient_community_store(session_factory):
     matching adapter is not installed.
     """
 
-    from okto_pulse.community.adapters.sqlalchemy_kg_cognitive_source import (
+    from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import (
         CommunitySqlAlchemyCognitiveSourceStore,
     )
 
@@ -226,13 +226,13 @@ async def _drive_learning_session(
     *,
     source_artifact_ref: str = "",
 ):
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         add_edge_candidate,
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         AddEdgeCandidateRequest,
         BeginConsolidationRequest,
         CommitConsolidationRequest,
@@ -372,7 +372,7 @@ async def _create_graph_ahead_learning(
 async def test_commit_appends_durable_record_before_success(
     cogsrc_tempdir, monkeypatch
 ):
-    from okto_pulse.community.adapters.sqlalchemy_models import KGCognitiveSource
+    from pulse_lite.adapters.sqlalchemy_models import KGCognitiveSource
 
     session_factory, board_id, _spec_id = await _bootstrap_test_board(monkeypatch)
     store = _require_ambient_community_store(session_factory)
@@ -404,7 +404,7 @@ async def test_commit_appends_durable_record_before_success(
 async def test_commit_uses_ambient_uow_and_batches_on_event_loop(
     cogsrc_tempdir, monkeypatch
 ):
-    from okto_pulse.core.kg.primitives import reset_commit_health_cache_for_tests
+    from core.kg.primitives import reset_commit_health_cache_for_tests
 
     session_factory, board_id, _spec_id = await _bootstrap_test_board(monkeypatch)
     capture = _CapturingBatchStore()
@@ -460,7 +460,7 @@ async def test_nc8_reuse_derives_revision_from_post_update_attestation(
 async def test_missing_store_rejects_cognitive_commit_before_graph_write(
     cogsrc_tempdir, monkeypatch
 ):
-    from okto_pulse.core.kg import primitives
+    from core.kg import primitives
 
     session_factory, board_id, _spec_id = await _bootstrap_test_board(monkeypatch)
     reset_cognitive_source_store_for_tests()
@@ -493,7 +493,7 @@ async def test_missing_store_rejects_cognitive_commit_before_graph_write(
 async def test_missing_context_capability_rejects_before_graph_write(
     cogsrc_tempdir, monkeypatch
 ):
-    from okto_pulse.core.kg import primitives
+    from core.kg import primitives
 
     session_factory, board_id, _spec_id = await _bootstrap_test_board(monkeypatch)
     register_cognitive_source_store(_LegacyStoreWithoutContextAppend())
@@ -573,14 +573,14 @@ async def test_explicit_update_repairs_missing_durable_record(
 
     from sqlalchemy import delete
 
-    from okto_pulse.community.adapters.sqlalchemy_models import KGCognitiveSource
-    from okto_pulse.core.kg.primitives import (
+    from pulse_lite.adapters.sqlalchemy_models import KGCognitiveSource
+    from core.kg.primitives import (
         add_edge_candidate,
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         AddEdgeCandidateRequest,
         BeginConsolidationRequest,
         CommitConsolidationRequest,
@@ -749,14 +749,14 @@ async def test_explicit_supersede_replay_repairs_missing_durable_record(
 
     from sqlalchemy import delete
 
-    from okto_pulse.community.adapters.sqlalchemy_models import KGCognitiveSource
-    from okto_pulse.core.kg.primitives import (
+    from pulse_lite.adapters.sqlalchemy_models import KGCognitiveSource
+    from core.kg.primitives import (
         add_edge_candidate,
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         AddEdgeCandidateRequest,
         BeginConsolidationRequest,
         CommitConsolidationRequest,
@@ -910,7 +910,7 @@ async def test_fresh_identity_replay_repairs_missing_generation_zero_record(
 ):
     """The deterministic CREATE guard must heal a graph-ahead gen0 node."""
 
-    from okto_pulse.community.adapters.sqlalchemy_models import KGCognitiveSource
+    from pulse_lite.adapters.sqlalchemy_models import KGCognitiveSource
     session_factory, board_id, _spec_id = await _bootstrap_test_board(monkeypatch)
     store = _require_ambient_community_store(session_factory)
     await _ensure_community_tables()
@@ -968,7 +968,7 @@ async def test_nc8_reuse_repairs_missing_generation_zero_record(
 ):
     """NC-8 source-ref reuse must heal the same graph-ahead condition."""
 
-    from okto_pulse.community.adapters.sqlalchemy_models import KGCognitiveSource
+    from pulse_lite.adapters.sqlalchemy_models import KGCognitiveSource
     session_factory, board_id, _spec_id = await _bootstrap_test_board(monkeypatch)
     store = _require_ambient_community_store(session_factory)
     await _ensure_community_tables()

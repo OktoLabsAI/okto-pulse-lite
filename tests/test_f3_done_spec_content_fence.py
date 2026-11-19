@@ -3,23 +3,23 @@ import pytest
 from sqlalchemy import event, update
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_spec_dependency import CommunitySqlAlchemySpecDependency
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.ports.application_persistence import register_application_persistence_port
-from okto_pulse.core.ports.relational_application import register_relational_application_adapter
-from okto_pulse.core.services.card_errors import CardOperationError
-from okto_pulse.core.services.card_operational_freeze import require_normal_card_spec_content_allowed
-from okto_pulse.community.adapters.sqlalchemy_spec_resource_propagation import CommunitySqlAlchemySpecResourcePropagationStore
-from okto_pulse.core.ports.spec_resource_propagation import register_spec_resource_propagation_store
-from okto_pulse.core.services.spec_resource_propagation import SpecResourcePropagationService
-from okto_pulse.core.domain.enums import CardStatus, CardType
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, Card, Spec
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_spec_dependency import CommunitySqlAlchemySpecDependency
+from core.domain.enums import SpecStatus
+from core.domain.realm import RealmScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
+from core.ports.application_persistence import register_application_persistence_port
+from core.ports.relational_application import register_relational_application_adapter
+from core.services.card_errors import CardOperationError
+from core.services.card_operational_freeze import require_normal_card_spec_content_allowed
+from pulse_lite.adapters.sqlalchemy_spec_resource_propagation import CommunitySqlAlchemySpecResourcePropagationStore
+from core.ports.spec_resource_propagation import register_spec_resource_propagation_store
+from core.services.spec_resource_propagation import SpecResourcePropagationService
+from core.domain.enums import CardStatus, CardType
 
 
 def native_spec(*, id, **fields):

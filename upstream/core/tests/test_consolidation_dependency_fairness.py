@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors.consolidation import _select_board_aware_entries
+from core.application.processors.consolidation import _select_board_aware_entries
 
 
 NOW = datetime(2026, 9, 7, 13, tzinfo=timezone.utc)

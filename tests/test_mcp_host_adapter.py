@@ -11,33 +11,33 @@ import pytest
 from fastmcp import Client
 from pydantic import BaseModel, ConfigDict
 
-from okto_pulse.community.adapters import mcp_host
-from okto_pulse.community.adapters.mcp_host import (
+from pulse_lite.adapters import mcp_host
+from pulse_lite.adapters.mcp_host import (
     CommunityApiKeySessionMiddleware,
     CommunityMcpHostProvider,
     CommunityMcpRuntimeCompositionMiddleware,
     build_community_mcp_asgi_app,
     register_community_mcp_host,
 )
-from okto_pulse.community.inbound.physical_identity import (
+from pulse_lite.inbound.physical_identity import (
     COMMUNITY_BOARD_ID_MAX_LENGTH,
 )
-from okto_pulse.core.composition import RuntimeComposition, current_runtime_composition
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.ports import MCP_CREDENTIAL_SCOPE_KEY, McpCredential
-from okto_pulse.core.ports.mcp_host import (
+from core.composition import RuntimeComposition, current_runtime_composition
+from core.mcp.catalog import CoreMcpCatalog
+from core.ports import MCP_CREDENTIAL_SCOPE_KEY, McpCredential
+from core.ports.mcp_host import (
     McpHostProvider,
     get_mcp_host_provider,
     reset_mcp_host_provider_for_tests,
 )
-from okto_pulse.core.ports.mcp_resources import (
+from core.ports.mcp_resources import (
     FrozenMcpResourceCatalog,
     McpResourceCatalogError,
     McpResourceSpec,
     StaticMcpResourceCatalog,
     freeze_mcp_resource_catalog,
 )
-from okto_pulse.core.runtime_context import resolve_runtime_value
+from core.runtime_context import resolve_runtime_value
 
 
 class _ClosedSchemaPayload(BaseModel):
@@ -130,8 +130,8 @@ def test_core_public_build_and_mount_forward_exact_frozen_projection(
     monkeypatch,
     active_runtime_registry,
 ) -> None:
-    import okto_pulse.core.mcp.server as core_server
-    from okto_pulse.community.adapters.resources import (
+    import core.mcp.server as core_server
+    from pulse_lite.adapters.resources import (
         register_and_freeze_community_resource_catalog,
     )
 
@@ -315,7 +315,7 @@ async def test_community_host_preserves_opted_in_closed_core_tool_schema() -> No
 
 @pytest.mark.asyncio
 async def test_community_host_narrows_live_policy_board_schema_only_locally() -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     frozen = freeze_mcp_resource_catalog(server.effective_resource_catalog())
     host = CommunityMcpHostProvider().materialize_catalog(
@@ -505,7 +505,7 @@ def test_community_main_builds_mcp_listener_from_community_adapter() -> None:
     ).read_text(encoding="utf-8")
 
     assert "build_community_mcp_asgi_app" in source
-    assert "from okto_pulse.core.mcp import build_mcp_asgi_app" not in source
+    assert "from core.mcp import build_mcp_asgi_app" not in source
 
 
 def test_host_adapter_does_not_import_core_mcp_server() -> None:
@@ -524,7 +524,7 @@ def test_host_adapter_does_not_import_core_mcp_server() -> None:
         if isinstance(node, ast.ImportFrom) and node.module
     }
 
-    assert "okto_pulse.core.mcp.server" not in modules
+    assert "core.mcp.server" not in modules
 
 
 @pytest.mark.asyncio
@@ -541,7 +541,7 @@ async def test_native_choice_schema_rejects_old_inputs_before_handler(
     monkeypatch, tool_name, parent_field,
 ):
     from unittest.mock import AsyncMock
-    from okto_pulse.core.mcp import server as core_server
+    from core.mcp import server as core_server
 
     auth = AsyncMock(return_value=None)
     monkeypatch.setattr(core_server, "_get_agent_ctx", auth)
@@ -604,7 +604,7 @@ async def test_structured_mcp_inputs_refuse_json_strings_before_handler(
 ):
     import json
     from unittest.mock import AsyncMock
-    from okto_pulse.core.mcp import server as core_server
+    from core.mcp import server as core_server
 
     auth = AsyncMock(return_value=None)
     monkeypatch.setattr(core_server, "_get_agent_ctx", auth)
@@ -644,7 +644,7 @@ async def test_boolean_mcp_inputs_have_no_string_or_numeric_path(
     monkeypatch, tool_name, args, field,
 ):
     from unittest.mock import AsyncMock
-    from okto_pulse.core.mcp import server as core_server
+    from core.mcp import server as core_server
 
     auth = AsyncMock(return_value=None)
     monkeypatch.setattr(core_server, "_get_agent_ctx", auth)

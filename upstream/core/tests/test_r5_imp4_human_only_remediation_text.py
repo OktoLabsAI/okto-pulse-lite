@@ -24,7 +24,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentKind,
     AssessmentOrigin,
     AssessmentOutcome,
@@ -34,18 +34,18 @@ from okto_pulse.core.domain.quality_assessment import (
     AssessmentSubjectRef,
     AssessmentSubjectType,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.mcp import server as mcp_server
+from core.domain.quality_canonicalization import canonical_sha256
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Ideation, IdeationStatus
-from okto_pulse.core.models.schemas import IdeationMove
-from okto_pulse.core.services.ambiguity_assessment import (
+from core.models.schemas import IdeationMove
+from core.services.ambiguity_assessment import (
     AMBIGUITY_SCALE,
     AmbiguityGateConfiguration,
     AmbiguityGateService,
     ambiguity_digest_set,
     ambiguity_versions_v1,
 )
-from okto_pulse.core.services.main import AmbiguityGateError, IdeationService
+from core.services.main import AmbiguityGateError, IdeationService
 
 ACTOR = "r5-imp4-actor"
 NOW = datetime.now(timezone.utc)
@@ -208,7 +208,7 @@ class _Ctx:
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \

@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.services.bug_regression_observability import (
+from core.services.bug_regression_observability import (
     METRIC_PATH_B_TOTAL,
     BugRegressionMetricEvent,
     _path_b_reason_code,
@@ -23,7 +23,7 @@ from okto_pulse.core.services.bug_regression_observability import (
     reset_bug_regression_observability_for_tests,
     sanitize_bug_regression_metric_event,
 )
-from okto_pulse.core.services.bug_regression_scenarios import (
+from core.services.bug_regression_scenarios import (
     PATH_B_REASON_CODES,
     BugRegressionCoverageState,
     BugRegressionEligibilityReason,
@@ -185,7 +185,7 @@ def test_path_b_metric_rejects_entity_id_labels():
 def test_legacy_metric_still_accepts_spec_id_label():
     # The stricter allowlist is per-metric; legacy metrics keep board_id/spec_id
     # (not refactored — out of card scope).
-    from okto_pulse.core.services.bug_regression_observability import METRIC_RESOLVE_TOTAL
+    from core.services.bug_regression_observability import METRIC_RESOLVE_TOTAL
 
     ok = sanitize_bug_regression_metric_event(
         BugRegressionMetricEvent(

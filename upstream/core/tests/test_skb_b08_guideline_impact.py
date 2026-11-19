@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.domain.guideline_impact import (
+from core.domain.guideline_impact import (
     GUIDELINE_ADOPTION_ACTIVITY_ACTION,
     GUIDELINE_ADOPTION_EVENT_TYPE,
     GUIDELINE_RETIREMENT_ACTIVITY_ACTION,
@@ -24,7 +24,7 @@ from okto_pulse.core.domain.guideline_impact import (
     plan_guideline_retirement_impact,
     plan_guideline_unlink,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     GUIDELINE_IMPACT_CONTRACT_VERSION,
     BoardGuidelineBinding,
     GuidelineBindingProvenance,
@@ -40,15 +40,15 @@ from okto_pulse.core.domain.guideline_policy import (
     PolicyEntityType,
     PolicySubjectRef,
 )
-from okto_pulse.core.domain.guideline_semantic_exceptions import (
+from core.domain.guideline_semantic_exceptions import (
     SemanticMetricWaiver,
     SemanticMetricWaiverAnchor,
     request_semantic_metric_waiver,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+from core.domain.quality_canonicalization import canonical_sha256
 
 
 NOW = datetime(2026, 7, 29, 12, tzinfo=timezone.utc)
@@ -198,8 +198,8 @@ def _requested_semantic_waiver(
     )
     from dataclasses import replace
     from test_skb31_semantic_guideline_v2_findings import _receipt, _result, _pinpoint
-    from okto_pulse.core.domain.guideline_semantic_assessment import SemanticMetricOutcome
-    from okto_pulse.core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
+    from core.domain.guideline_semantic_assessment import SemanticMetricOutcome
+    from core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
     metric = replace(_result("metric-segregation", outcome=SemanticMetricOutcome.FAIL,
         pinpoints=(_pinpoint("boundary"),), subject=subject),
         binding_id=binding.binding_id, guideline_id=revision.guideline_id,

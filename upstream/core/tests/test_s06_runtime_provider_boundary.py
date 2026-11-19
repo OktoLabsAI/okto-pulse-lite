@@ -11,22 +11,22 @@ import sys
 
 import pytest
 
-from okto_pulse.core.kg.interfaces import registry as registry_module
-from okto_pulse.core.kg.interfaces.registry import (
+from core.kg.interfaces import registry as registry_module
+from core.kg.interfaces.registry import (
     KGProviderRegistry,
     configure_kg_registry,
     get_kg_registry,
     reset_registry_for_tests,
 )
-from okto_pulse.core.composition import RuntimeProviderMissing
-from okto_pulse.core.kg.providers.testing.fake_saas import FakeSaaSRuntime
+from core.composition import RuntimeProviderMissing
+from core.kg.providers.testing.fake_saas import FakeSaaSRuntime
 
 
 _RETIRED_MODULES = {
-    "okto_pulse.core.kg.providers.embedded.memory_cache",
-    "okto_pulse.core.kg.providers.embedded.memory_rate_limiter",
-    "okto_pulse.core.kg.providers.embedded.memory_session_store",
-    "okto_pulse.core.kg.providers.embedded.settings_config",
+    "core.kg.providers.embedded.memory_cache",
+    "core.kg.providers.embedded.memory_rate_limiter",
+    "core.kg.providers.embedded.memory_session_store",
+    "core.kg.providers.embedded.settings_config",
 }
 
 
@@ -68,7 +68,7 @@ def _restore_registry(saved: object | None) -> None:
 
 def test_productive_core_has_no_retired_embedded_provider_import_or_file() -> None:
     root = Path(__file__).resolve().parents[1]
-    core_root = root / "src/okto_pulse/core"
+    core_root = root / "src/core"
     retired_files = {
         core_root / "kg/providers/embedded/memory_cache.py",
         core_root / "kg/providers/embedded/memory_rate_limiter.py",
@@ -103,8 +103,8 @@ assert registry.cache_backend is not None
 assert registry.rate_limiter is not None
 assert registry.session_store is not None
 assert registry.config is not None
-assert not any(name == 'okto_pulse.community' or name.startswith('okto_pulse.community.') for name in sys.modules)
-assert not any(name.startswith('okto_pulse.core.kg.providers.embedded.memory') for name in sys.modules)
+assert not any(name == 'pulse_lite' or name.startswith('pulse_lite.') for name in sys.modules)
+assert not any(name.startswith('core.kg.providers.embedded.memory') for name in sys.modules)
 """
     result = subprocess.run(
         [sys.executable, "-c", script],

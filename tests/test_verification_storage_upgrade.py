@@ -14,25 +14,25 @@ import pytest_asyncio
 from sqlalchemy import update
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters import verification_storage_upgrade as upgrade
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters import verification_storage_upgrade as upgrade
+from pulse_lite.adapters.current_relational_schema import (
     APPLICATION_ID, StorageFormatError, current_schema_contract, inspect_current_schema, require_current_database_file,
 )
-from okto_pulse.community.adapters.historical_relational_schema import historical_schema_contract, inspect_historical_schema
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory, install_community_sqlite_pragmas
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.community.adapters.sqlalchemy_verification_currentness import (
+from pulse_lite.adapters.historical_relational_schema import historical_schema_contract, inspect_historical_schema
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory, install_community_sqlite_pragmas
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from pulse_lite.adapters.sqlalchemy_verification_currentness import (
     CommunityVerificationCurrentnessStore as Store, CommunityVerificationReservationPort as ReservationPort,
 )
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier, CommunityTestVerificationReportIssuer,
 )
-from okto_pulse.core.domain.verification_currentness import (
+from core.domain.verification_currentness import (
     VerificationScope, VerificationCurrentnessError, VerificationHistoryQuery,
 )
-from okto_pulse.core.ports.test_evidence import TestVerificationReportRequest as ReportRequest
-from okto_pulse.core.ports.verification_currentness import VerificationReservationRequest
-from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+from core.ports.test_evidence import TestVerificationReportRequest as ReportRequest
+from core.ports.verification_currentness import VerificationReservationRequest
+from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
 import test_verification_currentness_store as native
 from verification_report_fixtures import report
 
@@ -217,7 +217,7 @@ def test_pending_wal_is_preserved_without_modifying_source_sidecars(source, tmp_
 
 def test_cli_routes_exact406_with_explicit_ledger_and_prints_only_json(source, tmp_path, monkeypatch, capsys):
     import sys
-    from okto_pulse.community.cli import main
+    from pulse_lite.cli import main
     monkeypatch.setattr(sys, "argv", ["okto-pulse", "storage", "upgrade-copy", "--source-db", str(source.path),
         "--output-db", str(tmp_path / "converted.db"), "--evidence-root", str(source.ledger.evidence_root), "--json"])
     main()
@@ -245,7 +245,7 @@ def test_source_change_after_seeding_is_detected_before_exclusive_publication(so
 @pytest_asyncio.fixture
 async def authority(source, tmp_path):
     output, receipt = convert(source, tmp_path)
-    from okto_pulse.community.adapters.amendment_storage_upgrade import upgrade_amendment_copy
+    from pulse_lite.adapters.amendment_storage_upgrade import upgrade_amendment_copy
     current = tmp_path / 'current408.db'
     upgrade_amendment_copy(output, current)
     output = current
@@ -399,18 +399,18 @@ async def test_new_publication_supersedes_only_matching_seed_basis(authority, na
 async def legacy_surfaces(authority, monkeypatch):
     """Actual REST/MCP handlers and UoWs on an explicitly converted database."""
     from fastapi import FastAPI
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork, CommunityUnitOfWorkFactory
-    from okto_pulse.community.api.auth_deps import require_user
-    from okto_pulse.community.api.deps import get_unit_of_work
-    from okto_pulse.community.api.specs import router
-    from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.domain.permissions import PermissionSet
-    from okto_pulse.core.mcp import server
-    from okto_pulse.core.ports.relational_application import register_relational_application_adapter
-    from okto_pulse.core.ports.test_evidence import register_test_evidence_write_verifier, reset_test_evidence_write_verifier_for_tests
-    from okto_pulse.core.ports.verification_currentness import (
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork, CommunityUnitOfWorkFactory
+    from pulse_lite.api.auth_deps import require_user
+    from pulse_lite.api.deps import get_unit_of_work
+    from pulse_lite.api.specs import router
+    from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+    from core.application.use_cases.base import ActorContext
+    from core.domain.permissions import PermissionSet
+    from core.mcp import server
+    from core.ports.relational_application import register_relational_application_adapter
+    from core.ports.test_evidence import register_test_evidence_write_verifier, reset_test_evidence_write_verifier_for_tests
+    from core.ports.verification_currentness import (
         register_verification_currentness_store_factory, reset_verification_currentness_store_factory_for_tests,
     )
 
@@ -450,7 +450,7 @@ async def legacy_surfaces(authority, monkeypatch):
 
 async def replay_rows(authority):
     from sqlalchemy import select
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_models import (
         ActivityLog, SpecHistory, VerificationAcceptanceRow, VerificationBasisHeadRow,
         VerificationReservationRow, VerificationScenarioStateRow,
     )
@@ -470,7 +470,7 @@ async def replay_rows(authority):
                                   "reset", "edition", "unsupported_legacy"])
 async def test_converted_seed_public_transport_replay_and_denials(authority, legacy_surfaces, surface, case):
     import httpx
-    from okto_pulse.community.adapters.sqlalchemy_models import BoardShare
+    from pulse_lite.adapters.sqlalchemy_models import BoardShare
 
     native = legacy_surfaces
     evidence = deepcopy(authority.source.evidence["ts"])

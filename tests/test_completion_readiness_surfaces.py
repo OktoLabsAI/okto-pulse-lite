@@ -3,10 +3,10 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.kg.cognitive_readiness import compose_readiness
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItem
-from okto_pulse.core.mcp.server import _would_block_done as mcp_annotation
-from okto_pulse.community.api.cognitive_action_center import _would_block_done as rest_annotation
+from core.kg.cognitive_readiness import compose_readiness
+from core.kg.rebuild_audit import CognitiveConsolidationItem
+from core.mcp.server import _would_block_done as mcp_annotation
+from pulse_lite.api.cognitive_action_center import _would_block_done as rest_annotation
 
 
 @pytest.mark.parametrize('technical', ['dlq', 'debt'])

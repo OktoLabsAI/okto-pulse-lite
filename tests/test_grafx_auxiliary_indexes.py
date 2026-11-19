@@ -3,9 +3,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.grafx_index_inventory import require_current_grafx_indexes
-from okto_pulse.community.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from pulse_lite.adapters.grafx_index_inventory import require_current_grafx_indexes
+from pulse_lite.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
 from current_grafx_index_fixture import _index_candidate
 
 

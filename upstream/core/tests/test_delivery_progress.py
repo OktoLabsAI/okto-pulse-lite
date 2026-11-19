@@ -4,9 +4,9 @@ from unittest.mock import AsyncMock
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand
-from okto_pulse.core.domain.delivery_progress import require_delivery_progress_mutable
-from okto_pulse.core.application.use_cases.delivery_evidence import (
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand
+from core.domain.delivery_progress import require_delivery_progress_mutable
+from core.application.use_cases.delivery_evidence import (
     RecordCardDeliveryEvidenceUseCase,
 )
 
@@ -123,7 +123,7 @@ def test_archived_execution_card_cannot_record_new_progress():
 
 @pytest.mark.asyncio
 async def test_progress_uses_report_authority_and_single_commit(monkeypatch):
-    from okto_pulse.core.application.use_cases import delivery_evidence as module
+    from core.application.use_cases import delivery_evidence as module
 
     authorize, commit = AsyncMock(), AsyncMock()
     monkeypatch.setattr(module, "require_authorization", authorize)
@@ -169,7 +169,7 @@ def test_aggregate_byte_limit_and_impact_path_validation():
     ],
 )
 async def test_other_authorities_do_not_grant_progress_write(permissions):
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         PermissionDeniedError,
     )

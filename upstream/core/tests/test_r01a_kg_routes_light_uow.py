@@ -15,12 +15,12 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import kg_routes as kg_routes_api
-from okto_pulse.community.api.kg_routes import router as kg_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.community.api.auth_deps import get_current_user, get_realm_id, require_user
+from pulse_lite.api import kg_routes as kg_routes_api
+from pulse_lite.api.kg_routes import router as kg_router
+from pulse_lite.api.deps import get_unit_of_work
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
+from pulse_lite.api.auth_deps import get_current_user, get_realm_id, require_user
 
 PREFIX = "/api/v1"
 ACTOR = "local-user"
@@ -218,7 +218,7 @@ async def test_delete_board_kg_204(client) -> None:
 
 @pytest.mark.asyncio
 async def test_list_all_board_ids_reader_picks_up_seeded_board() -> None:
-    from okto_pulse.core.kg.dashboard_readers import list_all_board_ids
+    from core.kg.dashboard_readers import list_all_board_ids
 
     board_id = await _seed_board()
     async with get_session_factory()() as db:
@@ -236,8 +236,8 @@ async def test_list_all_board_ids_reader_picks_up_seeded_board() -> None:
 
 @pytest.mark.asyncio
 async def test_list_audit_use_case_runs_over_unit_of_work() -> None:
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.kg_routes_crud import (
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.kg_routes_crud import (
         ListAuditCommand,
         ListAuditUseCase,
     )
@@ -269,7 +269,7 @@ def test_kg_routes_crud_use_case_is_relational_boundary_clean() -> None:
     """The migrated use case file must hold NO direct relational coupling
     (select / AsyncSession / get_db / ORM import) — the inline SQL lives in the
     kg/dashboard_readers service reader instead."""
-    from okto_pulse.core.repositories.relational_boundary_gate import (
+    from core.repositories.relational_boundary_gate import (
         run_relational_boundary_gate,
     )
 

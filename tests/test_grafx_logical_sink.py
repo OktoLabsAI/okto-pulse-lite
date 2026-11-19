@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from okto_grafx import Database, Transaction, connect
 from okto_grafx.domain.index import identity_index_name
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LOGICAL_NULL,
     LogicalCounts,
     LogicalNode,
@@ -28,10 +28,10 @@ from okto_pulse.core.kg.logical_transfer import (
     transfer_logical_graph,
 )
 
-from okto_pulse.community.adapters.grafx_logical_sink import (
+from pulse_lite.adapters.grafx_logical_sink import (
     CommunityGrafxLogicalCandidateSink,
 )
-from okto_pulse.community.adapters.logical_transfer_grafx import (
+from pulse_lite.adapters.logical_transfer_grafx import (
     CommunityGrafxLogicalSnapshotSource,
 )
 

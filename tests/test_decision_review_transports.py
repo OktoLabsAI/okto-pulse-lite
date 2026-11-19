@@ -8,13 +8,13 @@ from sqlalchemy import select, func
 
 from test_decision_reviews import reviews as reviews_fixture, command
 from test_code_traceability_rest import _projection_rest_app
-from okto_pulse.community.api import code_traceability as api
-from okto_pulse.community.adapters.sqlalchemy_models import Board, DeliveryEvidenceRecordRow as Record
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.mcp.code_traceability_tools import register_code_traceability_tools
+from pulse_lite.api import code_traceability as api
+from pulse_lite.adapters.sqlalchemy_models import Board, DeliveryEvidenceRecordRow as Record
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.domain.realm import RealmScope
+from core.ports.authentication import Principal
+from core.mcp.catalog import CoreMcpCatalog
+from core.mcp.code_traceability_tools import register_code_traceability_tools
 
 reviews = reviews_fixture
 

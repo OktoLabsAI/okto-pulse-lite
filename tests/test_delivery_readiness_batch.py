@@ -11,13 +11,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 import test_delivery_evidence_integration as delivery
 import test_decision_reviews as decisions
 from test_delivery_readiness_verification import prepare_reports
-from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
-from okto_pulse.community.adapters.worker_runners import TrackedBlockingExecution
-from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
-from okto_pulse.core.domain.enums import CardType
-from okto_pulse.core.ports.delivery_readiness import ReadinessReadError
+from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec
+from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
+from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
+from core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
+from core.domain.enums import CardType
+from core.ports.delivery_readiness import ReadinessReadError
 
 ledger = delivery.ledger
 reviews = decisions.reviews
@@ -110,7 +110,7 @@ async def test_projection_reuses_unchanged_card_facts_with_cold_parity(ledger, m
     assert phases['readiness_materialize_facts_card_parts_reused'] == 1.0
     assert reused.snapshot_id == cold.snapshot_id
     assert reused.facts == cold.facts
-    monkeypatch.setattr('okto_pulse.community.adapters.sqlalchemy_delivery_readiness.'
+    monkeypatch.setattr('pulse_lite.adapters.sqlalchemy_delivery_readiness.'
         'MAX_PROJECTION_CARD_PARTS_PER_SCOPE', 1)
     phases = {}
     bounded, bounded_plan = await value._snapshot_from_rows(rows, cached_plan=plan,
@@ -151,7 +151,7 @@ async def test_snapshot_identity_excludes_clock_and_changes_with_native_inputs(l
 async def test_policy_and_spec_override_are_snapshot_facts_and_change_identity(ledger, monkeypatch, capacity):
     session, _, _ = ledger
     if capacity:
-        monkeypatch.setattr('okto_pulse.community.adapters.sqlalchemy_delivery_readiness.MAX_CARDS', 1)
+        monkeypatch.setattr('pulse_lite.adapters.sqlalchemy_delivery_readiness.MAX_CARDS', 1)
     value = reader(session)
     before = await read(value)
     assert before.delivery_gate_mode == 'blocking' and not before.skip_delivery_evidence
@@ -221,7 +221,7 @@ async def test_foreign_or_missing_scope_is_not_empty_success(ledger, scope):
 @native
 async def test_capacity_never_returns_truncated_positive_population(ledger, monkeypatch):
     session, _, _ = ledger
-    monkeypatch.setattr('okto_pulse.community.adapters.sqlalchemy_delivery_readiness.MAX_CARDS', 1)
+    monkeypatch.setattr('pulse_lite.adapters.sqlalchemy_delivery_readiness.MAX_CARDS', 1)
     result = await read(reader(session))
     assert result.unavailable_reason_codes == ('readiness_limit_exceeded', 'readiness_population_limit')
     assert not result.facts.complete and result.facts.facts_complete is False

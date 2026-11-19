@@ -7,16 +7,16 @@ from typing import Any
 import uuid
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from task_validation_native_fixtures import native_entry
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.cards import router as cards_router
-from okto_pulse.community.api.specs import router as specs_router
-from okto_pulse.core.domain.enums import BugSeverity, CardType
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.cards import router as cards_router
+from pulse_lite.api.specs import router as specs_router
+from core.domain.enums import BugSeverity, CardType
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,

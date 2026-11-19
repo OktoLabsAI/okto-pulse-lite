@@ -22,7 +22,6 @@ import type {
   BoardSettings,
   CodeTraceabilitySettings,
   LintLanguageCode,
-  ReviewerSeparationMode,
   SpecResourceAutoDeriveType,
 } from '@/types';
 
@@ -521,14 +520,6 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
         className="lg:col-span-2"
       >
         <div className="grid gap-3 lg:grid-cols-2">
-          <SettingRow label="Allow agent self-answering" description="Agents may answer their own Q&A questions when board policy permits it.">
-            <SettingsToggle
-              checked={settings.allow_agent_self_answering ?? false}
-              onChange={() => onChange({ allow_agent_self_answering: !(settings.allow_agent_self_answering ?? false) })}
-              ariaLabel="Allow agent self-answering"
-              testId="toggle-agent-self-answering"
-            />
-          </SettingRow>
           <SettingRow label="Require full context for critical actions" description="Status changes, validations, approvals and closeout require full entity context.">
             <SettingsToggle
               checked={settings.require_full_context_for_critical_actions ?? true}
@@ -545,17 +536,17 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
               id="reviewer-separation-mode-label"
               className="block text-xs font-medium text-gray-700 dark:text-gray-300"
             >
-              Independent reviewer policy
+              Reviewer attribution
             </p>
             <p
               id="reviewer-separation-mode-description"
               className="mt-0.5 text-[10px] leading-4 text-gray-400 dark:text-gray-500"
             >
-              Controls whether a task creator, assignee or executor may submit its validation.
+              Record a warning when someone validates a task they created, own, or executed.
             </p>
           </div>
           <div
-            className="grid grid-cols-3 gap-2"
+            className="grid grid-cols-2 gap-2"
             role="group"
             aria-labelledby="reviewer-separation-mode-label"
             aria-describedby="reviewer-separation-mode-description"
@@ -565,15 +556,13 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
               const checked = normalizeReviewerSeparationMode(
                 settings.reviewer_separation_mode,
               ) === mode;
-              const labels: Record<ReviewerSeparationMode, string> = {
+              const labels = {
                 off: 'Off',
                 warn: 'Warn',
-                enforce: 'Enforce',
               };
-              const titles: Record<ReviewerSeparationMode, string> = {
+              const titles = {
                 off: 'Allow validation while retaining conflict details in the audit trail.',
                 warn: 'Allow validation and persist a reviewer-separation warning.',
-                enforce: 'Block validation when the reviewer created, owns or executed the task.',
               };
               return (
                 <button
@@ -594,9 +583,6 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
               );
             })}
           </div>
-          <p className="mt-2 text-[10px] leading-4 text-gray-400 dark:text-gray-500">
-            Enforce is the default. Off and Warn apply only when explicitly configured.
-          </p>
         </div>
 
         {contextWarnings}

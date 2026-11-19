@@ -9,17 +9,17 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.refinements import router as refinements_router
-from okto_pulse.core.application.use_cases.research_decision_ledger import (
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.refinements import router as refinements_router
+from core.application.use_cases.research_decision_ledger import (
     GetResearchDecisionHeadResult,
     GetResearchDecisionHeadUseCase,
     ListResearchDecisionsRestResult,
     ListResearchDecisionsRestUseCase,
     WriteResearchDecisionUseCase,
 )
-from okto_pulse.core.domain.research_decision_ledger import (
+from core.domain.research_decision_ledger import (
     ResearchDecisionAnchor,
     ResearchDecisionAnchorType,
     ResearchDecisionContent,
@@ -28,7 +28,7 @@ from okto_pulse.core.domain.research_decision_ledger import (
     ResearchDecisionOffsetPage,
     ResearchDecisionStatus,
 )
-from okto_pulse.core.services.research_decision_ledger import (
+from core.services.research_decision_ledger import (
     ResearchDecisionConflictError,
 )
 

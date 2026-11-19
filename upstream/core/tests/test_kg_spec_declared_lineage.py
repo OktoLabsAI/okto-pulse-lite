@@ -3,7 +3,7 @@ from copy import deepcopy
 
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.deterministic_kg import DeterministicWorker
 
 
 def source():

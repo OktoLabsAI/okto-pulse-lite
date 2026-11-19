@@ -4,14 +4,14 @@ from uuid import UUID
 
 import pytest
 from sqlalchemy import select
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Spec, DomainEventRow, ActivityLog
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_engine, build_community_session_factory
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_spec_resource_propagation import CommunitySqlAlchemySpecResourcePropagationStore
-from okto_pulse.core.ports.application_persistence import ApplicationRecordConflictError
-from okto_pulse.core.models.schemas import CardCreate
-from okto_pulse.core.ports.spec_resource_propagation import register_spec_resource_propagation_store
-from okto_pulse.core.services.main import CardService
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec, DomainEventRow, ActivityLog
+from pulse_lite.adapters.sqlalchemy_database import build_community_engine, build_community_session_factory
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_spec_resource_propagation import CommunitySqlAlchemySpecResourcePropagationStore
+from core.ports.application_persistence import ApplicationRecordConflictError
+from core.models.schemas import CardCreate
+from core.ports.spec_resource_propagation import register_spec_resource_propagation_store
+from core.services.main import CardService
 from test_delivery_reused_impact import register_report_adapters
 from test_knowledge_propagation_parent_adapter import _native_spec
 

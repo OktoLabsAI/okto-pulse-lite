@@ -5,8 +5,8 @@ from threading import Event
 
 import pytest
 
-from okto_pulse.community.adapters.global_operation_gate import GlobalOperationGate
-from okto_pulse.core.kg.interfaces.graph_errors import GraphUnavailable
+from pulse_lite.adapters.global_operation_gate import GlobalOperationGate
+from core.kg.interfaces.graph_errors import GraphUnavailable
 
 
 def test_readers_overlap_writer_but_lifecycle_drains_and_reentry_works():
@@ -62,19 +62,19 @@ def test_timed_out_drain_does_not_close_or_leak_admission():
 def test_native_reader_completes_inside_writer_verification_and_shutdown_closes_all(
     tmp_path,
 ):
-    from okto_pulse.community.adapters.graph_backend_binding import (
+    from pulse_lite.adapters.graph_backend_binding import (
         CommunityGraphBackendBindingStore,
     )
-    from okto_pulse.community.adapters.graph_route_resolver import (
+    from pulse_lite.adapters.graph_route_resolver import (
         CommunityGraphRouteResolver,
     )
-    from okto_pulse.community.adapters.grafx_database_pool import (
+    from pulse_lite.adapters.grafx_database_pool import (
         CommunityGrafxDatabasePool,
     )
-    from okto_pulse.community.adapters.routed_global_graph_composition import (
+    from pulse_lite.adapters.routed_global_graph_composition import (
         build_community_routed_global_graph_composition,
     )
-    from okto_pulse.community.config import PULSE_GRAFX_DEFAULT_PAGE_SIZE
+    from pulse_lite.config import PULSE_GRAFX_DEFAULT_PAGE_SIZE
 
     store = CommunityGraphBackendBindingStore(tmp_path)
     resolver = CommunityGraphRouteResolver(
@@ -109,7 +109,7 @@ def test_native_reader_completes_inside_writer_verification_and_shutdown_closes_
                 assert result.rows == (("test",),)
             bundle.runtime.flush_after_write_batch()
         assert bundle.runtime.list_schema_objects()
-        from okto_pulse.core.kg.interfaces.graph_errors import (
+        from core.kg.interfaces.graph_errors import (
             GraphCapabilityUnavailable,
         )
 

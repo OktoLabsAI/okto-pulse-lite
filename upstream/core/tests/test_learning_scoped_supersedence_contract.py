@@ -4,11 +4,11 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.ports.learning_capture import (
+from core.ports.learning_capture import (
     LearningCaptureIntent, LearningCaptureSourceRef, learning_capture_intent_payload,
     parse_learning_capture_source_ref, validate_learning_capture_payload,
 )
-from okto_pulse.core.ports.cognitive_projection import compare_cognitive_projection, cognitive_projection_source_node
+from core.ports.cognitive_projection import compare_cognitive_projection, cognitive_projection_source_node
 from test_learning_capture_projection import capture_record
 from test_cognitive_projection import SCHEMA
 
@@ -99,8 +99,8 @@ def test_unknown_reference_version_is_not_reinterpreted_as_legacy_evidence():
 
 
 def test_scoped_syntax_without_qualified_target_cannot_enter_commit():
-    from okto_pulse.core.domain.learning_materialization import CapturedLearningProjection
-    from okto_pulse.core.ports.kg_cognitive_source import CognitiveSourceRecord
+    from core.domain.learning_materialization import CapturedLearningProjection
+    from core.ports.kg_cognitive_source import CognitiveSourceRecord
     capture = CognitiveSourceRecord(**scoped_record())
     plan = CapturedLearningProjection(capture, capture, 'bug-a')
     with pytest.raises(ValueError, match='learning_scope_target_required'):

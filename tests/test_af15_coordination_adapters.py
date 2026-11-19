@@ -6,7 +6,7 @@ import threading
 
 import pytest
 
-from okto_pulse.community.adapters.coordination import (
+from pulse_lite.adapters.coordination import (
     CommunityLocalLeaseProvider,
     CommunityLocalWriteLockPort,
     build_root_bound_community_write_lock_port,
@@ -47,7 +47,7 @@ async def test_af15_community_write_lock_serializes_same_artifact() -> None:
 def test_af15_root_bound_write_lock_renews_without_runtime_context(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.kg.single_writer_lock import KGSingleWriterLock
+    from core.kg.single_writer_lock import KGSingleWriterLock
 
     port = build_root_bound_community_write_lock_port(tmp_path)
     writer = KGSingleWriterLock(write_lock_port=port)
@@ -82,7 +82,7 @@ def test_af15_root_bound_write_lock_renews_without_runtime_context(
 
 
 def test_af15_root_bound_write_lock_refuses_path_aliases(tmp_path: Path) -> None:
-    from okto_pulse.core.kg.single_writer_lock import KGSingleWriterLock
+    from core.kg.single_writer_lock import KGSingleWriterLock
 
     with pytest.raises(ValueError, match="absolute kg_base_dir"):
         CommunityLocalWriteLockPort(kg_base_dir="relative-root")
@@ -113,7 +113,7 @@ def test_af15_root_bound_write_lock_refuses_path_aliases(tmp_path: Path) -> None
 
 
 def test_af15_root_bound_write_lock_refuses_link_aliases(tmp_path: Path) -> None:
-    from okto_pulse.core.kg.single_writer_lock import KGSingleWriterLock
+    from core.kg.single_writer_lock import KGSingleWriterLock
 
     target_root = tmp_path / "target-root"
     target_root.mkdir()
@@ -146,8 +146,8 @@ def test_af15_core_cleanup_retries_writer_release_during_reservation_heartbeat(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg.rebuild_service import _RebuildLeaseHeartbeat
-    from okto_pulse.core.kg.single_writer_lock import (
+    from core.kg.rebuild_service import _RebuildLeaseHeartbeat
+    from core.kg.single_writer_lock import (
         KGAdministrativeOperationReservation,
         KGSingleWriterLock,
     )

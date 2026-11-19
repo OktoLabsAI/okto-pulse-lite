@@ -17,21 +17,21 @@ from typing import TYPE_CHECKING, Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from okto_pulse.core.application.service_catalog import (
+from core.application.service_catalog import (
     build_application_service_catalog,
 )
-from okto_pulse.core.ports.application_persistence import (
+from core.ports.application_persistence import (
     ApplicationRecord,
     get_application_persistence_port,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.community.adapters.semantic_assessment_v2_capabilities import (
+from core.domain.realm import RealmScope
+from pulse_lite.adapters.semantic_assessment_v2_capabilities import (
     CommunitySemanticAssessmentV2Capabilities,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import (
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import (
     CommunitySqlAlchemySemanticGuidelineAssessmentV2,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_subject_projection import (
+from pulse_lite.adapters.sqlalchemy_semantic_subject_projection import (
     CommunitySqlAlchemySemanticSubjectProjection,
 )
 from sqlalchemy_test_repositories import (
@@ -41,7 +41,7 @@ from sqlalchemy_test_repositories import (
 )
 
 if TYPE_CHECKING:
-    from okto_pulse.core.application.use_cases.base import ActorContext
+    from core.application.use_cases.base import ActorContext
 
 
 class _UnsupportedEntityExportReadPort:
@@ -112,10 +112,10 @@ class SQLAlchemyUnitOfWork:
         # Export adapters are edition-owned. This relational test UoW only
         # exercises the public Core UoW shape, not export materialization.
         self.entity_exports = _UnsupportedEntityExportReadPort()
-        from okto_pulse.community.adapters.sqlalchemy_spec_validation_receipts import CommunitySpecValidationReceiptStore
+        from pulse_lite.adapters.sqlalchemy_spec_validation_receipts import CommunitySpecValidationReceiptStore
 
         self.spec_validation_receipts = CommunitySpecValidationReceiptStore(session, self.realm_scope)
-        from okto_pulse.community.adapters.sqlalchemy_spec_planning_manifest import CommunitySpecPlanningManifest
+        from pulse_lite.adapters.sqlalchemy_spec_planning_manifest import CommunitySpecPlanningManifest
         self.spec_planning_manifest = CommunitySpecPlanningManifest(session, self.realm_scope)
         self.historical_archive_grants = _UnsupportedHistoricalArchiveGrants()
         self.historical_archive_reader = self.historical_archive_grants
@@ -144,7 +144,7 @@ class SQLAlchemyUnitOfWork:
 
     async def begin_write(self) -> None:
         """Exercise the edition's real write-intent implementation in tests."""
-        from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+        from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 
         # This method only needs the session; do not construct another UoW and
         # replace this fixture's scoped persistence registry/record mappings.

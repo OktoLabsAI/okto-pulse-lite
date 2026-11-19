@@ -6,17 +6,17 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.service_catalog import (
+from core.application.use_cases.base import ActorContext
+from core.application.service_catalog import (
     build_application_service_catalog,
 )
-from okto_pulse.core.application.use_cases.quality_assessment import (
+from core.application.use_cases.quality_assessment import (
     RecordRequirementLintCommand,
     RecordRequirementLintUseCase,
     SubmitQualityAssessmentCommand,
     SubmitQualityAssessmentUseCase,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentAnchorCatalog,
     AssessmentAuthoritySnapshot,
     AssessmentCommitResult,
@@ -44,28 +44,28 @@ from okto_pulse.core.domain.quality_assessment import (
     ScoreDirection,
     project_assessment_receipt_view,
 )
-from okto_pulse.core.domain.realm import MissingRealmScope, RealmScope
-from okto_pulse.core.domain.requirement_lint import (
+from core.domain.realm import MissingRealmScope, RealmScope
+from core.domain.requirement_lint import (
     external_requirement_lint_scale_v1,
 )
-from okto_pulse.core.domain.validation_cycle import (
+from core.domain.validation_cycle import (
     RequirementLintPreflight,
     ValidationSubmissionFence,
 )
-from okto_pulse.core.events.types import QualityAssessmentRecorded
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.ports.quality_assessment import (
+from core.events.types import QualityAssessmentRecorded
+from core.domain.quality_canonicalization import canonical_sha256
+from core.ports.quality_assessment import (
     AssessmentHeadRevisionConflict,
     AssessmentListQuery,
     AssessmentSubjectLifecycleConflict,
     FindingListQuery,
     QualityGateInput,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     register_relational_application_adapter,
     reset_relational_application_adapter_for_tests,
 )
-from okto_pulse.core.services.quality_assessment import (
+from core.services.quality_assessment import (
     QualityAssessmentConflictError,
     QualityAssessmentForbiddenError,
     QualityAssessmentPortContractError,

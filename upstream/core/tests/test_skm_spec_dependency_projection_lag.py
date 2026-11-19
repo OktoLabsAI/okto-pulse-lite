@@ -4,23 +4,23 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors.consolidation import (
     _observe_spec_dependency_projection_lag_after_ack,
 )
-from okto_pulse.core.events.handlers.consolidation_enqueuer import (
+from core.events.handlers.consolidation_enqueuer import (
     ConsolidationEnqueuer,
 )
-from okto_pulse.core.events.types import (
+from core.events.types import (
     SpecDependencyAdded,
     SpecDependencyRemoved,
     SpecVersionBumped,
 )
-from okto_pulse.core.ports.consolidation import ConsolidationQueueRecord
-from okto_pulse.core.ports.relational_effects import (
+from core.ports.consolidation import ConsolidationQueueRecord
+from core.ports.relational_effects import (
     ConsolidationQueueUpsert,
     register_relational_effects_port,
 )
-from okto_pulse.core.services.spec_dependency_observability import (
+from core.services.spec_dependency_observability import (
     METRIC_SPEC_DEPENDENCY_PROJECTION_LAG_SECONDS,
     get_spec_dependency_metric_samples,
     reset_spec_dependency_observability_for_tests,

@@ -7,9 +7,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.ports.permission_policy import set_permission_flag
+from pulse_lite.adapters.sqlalchemy_models import Card
+from core.models.schemas import CardMove
+from core.ports.permission_policy import set_permission_flag
 from test_learning_capture_intents import target
 from test_learning_capture_writer import BOARD, runtime as _runtime
 from test_learning_public_intents import intent
@@ -40,10 +40,10 @@ async def test_compound_stale_target_returns_current_identity_and_keeps_report_u
     if transport == 'rest':
         import httpx
         from fastapi import FastAPI
-        from okto_pulse.community.api.cards import router
-        from okto_pulse.community.api.auth_deps import require_user
-        from okto_pulse.community.api.deps import get_unit_of_work
-        from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
+        from pulse_lite.api.cards import router
+        from pulse_lite.api.auth_deps import require_user
+        from pulse_lite.api.deps import get_unit_of_work
+        from pulse_lite.inbound.rest_adapter import RESTAdapterContract
         monkeypatch.setattr(RESTAdapterContract, 'actor', staticmethod(lambda *args, **kwargs: principal))
         app = FastAPI()
         app.include_router(router, prefix='/api/v1/cards')
@@ -56,7 +56,7 @@ async def test_compound_stale_target_returns_current_identity_and_keeps_report_u
         assert response.status_code == 409, response.text
         error = response.json()['detail']
     else:
-        from okto_pulse.core.mcp import server
+        from core.mcp import server
         context = SimpleNamespace(agent_id='owner', agent_name='Author', permissions=principal.permissions)
         monkeypatch.setattr(server, '_get_agent_ctx', AsyncMock(return_value=context))
         monkeypatch.setattr(server, 'get_unit_of_work_factory_for_mcp', lambda: units)

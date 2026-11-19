@@ -9,20 +9,20 @@ from sqlalchemy.ext.asyncio import async_sessionmaker
 import test_architecture_candidates_integration as sources
 import test_architecture_classification_use_case as classification
 from test_single_agent_spec_execution import call
-from okto_pulse.community.adapters.mcp_auth import make_community_mcp_authenticator
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.mcp_auth import make_community_mcp_authenticator
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.adapters.sqlalchemy_models import (
     Agent, AgentBoard, PermissionPreset, ArchitectureCandidateDecisionRow, Ideation, Spec,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.mcp import server
-from okto_pulse.core.ports import McpCredential
-from okto_pulse.core.ports.mcp_resources import freeze_mcp_resource_catalog
-from okto_pulse.core.ports.permission_policy import builtin_permission_presets, set_permission_flag
-from okto_pulse.core.runtime_registry import register_unit_of_work_factory
-from okto_pulse.core.services.main import AgentService
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from core.domain.realm import RealmScope
+from core.mcp import server
+from core.ports import McpCredential
+from core.ports.mcp_resources import freeze_mcp_resource_catalog
+from core.ports.permission_policy import builtin_permission_presets, set_permission_flag
+from core.runtime_registry import register_unit_of_work_factory
+from core.services.main import AgentService
 
 adopted_context = sources.adopted_context
 
@@ -38,9 +38,9 @@ async def test_native_authorship_classification_and_second_agent_resume(
     # Existing completed initiative is the controlled starting boundary.
     (await db.get(Ideation, "idea")).status = "done"
     from types import SimpleNamespace
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-    from okto_pulse.community.adapters.relational_effects import register_community_relational_effects
-    from okto_pulse.core.ports.relational_application import register_relational_application_adapter
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from pulse_lite.adapters.relational_effects import register_community_relational_effects
+    from core.ports.relational_application import register_relational_application_adapter
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     register_community_relational_effects(settings=SimpleNamespace(
         data_dir=str(tmp_path), port=1, environment="test"))
@@ -48,8 +48,8 @@ async def test_native_authorship_classification_and_second_agent_resume(
     classification.register_domain_event_publisher(classification.CommunitySqlAlchemyDomainEventPublisher())
     factory = async_sessionmaker(db.bind, expire_on_commit=False, sync_session_class=CommunitySemanticSession,
                                  info={"realm_scope": RealmScope.local()})
-    from okto_pulse.community.adapters.composition import configure_community_kg_registry
-    from okto_pulse.community.config import CommunitySettings
+    from pulse_lite.adapters.composition import configure_community_kg_registry
+    from pulse_lite.config import CommunitySettings
     configure_community_kg_registry(factory, settings=CommunitySettings(
         data_dir=str(tmp_path / "runtime"), kg_base_dir=str(tmp_path / "kg"),
         kg_embedding_mode="stub", kg_embedding_dim=8))

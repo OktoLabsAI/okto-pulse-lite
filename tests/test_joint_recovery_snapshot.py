@@ -11,18 +11,18 @@ import subprocess
 import sys
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import GraphLockContention
-from okto_pulse.core.kg.logical_transfer import LOGICAL_NULL, LogicalNode, LogicalTimestamp
-from okto_pulse.community.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
+from core.kg.interfaces.graph_errors import GraphLockContention
+from core.kg.logical_transfer import LOGICAL_NULL, LogicalNode, LogicalTimestamp
+from pulse_lite.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
 
 from logical_transfer_matrix_support import (
     export_generation, one_node_corpus, open_generation_database, seed_generation,
 )
-from okto_pulse.community.adapters import joint_recovery_snapshot as joint
-from okto_pulse.community.adapters import recovery_graph_inventory as routing_inventory
-from okto_pulse.community.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
-from okto_pulse.community.adapters.storage import CommunityFileSystemStorage
-from okto_pulse.community.adapters import storage_recovery_snapshot as physical_storage
+from pulse_lite.adapters import joint_recovery_snapshot as joint
+from pulse_lite.adapters import recovery_graph_inventory as routing_inventory
+from pulse_lite.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
+from pulse_lite.adapters.storage import CommunityFileSystemStorage
+from pulse_lite.adapters import storage_recovery_snapshot as physical_storage
 
 
 BUILDS = joint.RecoveryBuildPair("a" * 40, "b" * 40, "c" * 64, "d" * 64)
@@ -379,7 +379,7 @@ def test_v4_roundtrip_keeps_privacy_fenced_through_final_joint_publish(stored_so
         script = """
 import asyncio, sys
 from filelock import FileLock, Timeout
-from okto_pulse.community.adapters import storage as module
+from pulse_lite.adapters import storage as module
 module.FileLock = lambda path, timeout: FileLock(path, timeout=0.05)
 try:
     asyncio.run(module.CommunityFileSystemStorage(sys.argv[1]).purge_board('board-one'))

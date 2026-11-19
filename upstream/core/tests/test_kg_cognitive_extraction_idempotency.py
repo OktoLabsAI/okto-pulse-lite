@@ -8,12 +8,12 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.events.handlers.cognitive_extraction import (
+from core.events.handlers.cognitive_extraction import (
     CognitiveExtractionHandler,
     _node_with_source_ref_exists,
 )
-from okto_pulse.core.events.types import CardMoved
-from okto_pulse.core.kg.interfaces import get_kg_registry
+from core.events.types import CardMoved
+from core.kg.interfaces import get_kg_registry
 from sqlalchemy_test_models import CardType
 
 
@@ -89,6 +89,6 @@ async def test_done_replay_does_not_infer_or_reinterpret_existing_learning(caplo
         board_id="board-1", card_id="card-1",
         from_status="validation", to_status="done",
     )
-    with caplog.at_level(logging.DEBUG, logger="okto_pulse.core.events.cognitive_extraction"):
+    with caplog.at_level(logging.DEBUG, logger="core.events.cognitive_extraction"):
         await handler.handle(event, sess)
     assert not any("learning" in r.message for r in caplog.records)

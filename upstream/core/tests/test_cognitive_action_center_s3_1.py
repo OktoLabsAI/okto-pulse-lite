@@ -27,11 +27,11 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
-from okto_pulse.community.api.router import api_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
-from okto_pulse.core.kg.cognitive_action_center import (
+from pulse_lite.api.router import api_router
+from pulse_lite.api import auth_deps as _auth_mod
+from pulse_lite.api.deps import get_unit_of_work
+from core.runtime_registry import resolve_unit_of_work_factory
+from core.kg.cognitive_action_center import (
     PRECEDENCE_ORDER,
     SIGNAL_DLQ,
     SIGNAL_OPEN_CANONICAL_DEBT,
@@ -44,19 +44,19 @@ from okto_pulse.core.kg.cognitive_action_center import (
     CognitiveActionCenterReadModel,
     VALID_SIGNAL_FILTERS,
 )
-from okto_pulse.core.kg.cognitive_readiness import (
+from core.kg.cognitive_readiness import (
     CognitiveReadinessError,
     CognitiveReadinessService,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     CognitivePendingOutcomeType,
     compute_cognitive_item_id,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 from sqlalchemy_test_models import Board, ConsolidationDeadLetter
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.canonical_debt_service import upsert_canonical_debt
 
 NOW = datetime(2026, 6, 17, 12, 0, 0, tzinfo=timezone.utc)
 UUID_A = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
@@ -483,7 +483,7 @@ async def _client(tmp_path, db_factory):
         ))
         await db.commit()
 
-    import okto_pulse.community.api.cognitive_action_center as ac_api
+    import pulse_lite.api.cognitive_action_center as ac_api
 
     def _svc():
         return CognitiveReadinessService(store, now=lambda: NOW)

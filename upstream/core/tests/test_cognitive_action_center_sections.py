@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.kg.cognitive_action_center import CognitiveActionCenterReadModel, _RawSignal
+from core.kg.cognitive_action_center import CognitiveActionCenterReadModel, _RawSignal
 
 NOW = datetime(2026, 9, 13, tzinfo=timezone.utc)
 

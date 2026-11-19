@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     GuidelineEnforcement,
     GuidelineMetric,
@@ -19,14 +19,14 @@ from okto_pulse.core.domain.guideline_policy import (
     PolicySubjectRef,
     PolicySubjectSnapshot,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentInadmissibilityCause,
 )
-from okto_pulse.core.domain.guideline_semantic_currentness import (
+from core.domain.guideline_semantic_currentness import (
     SemanticAssessmentCurrentnessReason,
     native_semantic_assessment_snapshot,
 )
-from okto_pulse.core.domain.guideline_semantic_exceptions import (
+from core.domain.guideline_semantic_exceptions import (
     SemanticExceptionActorKind,
     SemanticMetricWaiverAnchor,
     SemanticMetricWaiverEventType,
@@ -35,10 +35,10 @@ from okto_pulse.core.domain.guideline_semantic_exceptions import (
     request_semantic_metric_waiver,
     transition_semantic_metric_waiver,
 )
-from okto_pulse.core.domain.guideline_semantic_findings_v2 import (
+from core.domain.guideline_semantic_findings_v2 import (
     project_semantic_metric_findings_v2,
 )
-from okto_pulse.core.domain.guideline_semantic_transition import (
+from core.domain.guideline_semantic_transition import (
     POLICY_TRANSITION_CONTRACT_VERSION,
     PolicyTransitionDiagnosticCode,
     PolicyTransitionReasonCode,
@@ -49,10 +49,10 @@ from okto_pulse.core.domain.guideline_semantic_transition import (
     raise_for_policy_transition,
     require_policy_transition_decision_match,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef,
 )
-from okto_pulse.core.domain.sdlc_registry import SDLC_REGISTRY
+from core.domain.sdlc_registry import SDLC_REGISTRY
 
 
 NOW = datetime(2026, 7, 30, 22, tzinfo=timezone.utc)
@@ -120,7 +120,7 @@ def _assessment(
         content_hash=DIGEST_A,
     )
     from test_skb31_semantic_guideline_v2_findings import _receipt, _result, _pinpoint
-    from okto_pulse.core.domain.guideline_semantic_assessment import SemanticMetricOutcome
+    from core.domain.guideline_semantic_assessment import SemanticMetricOutcome
     result = replace(_result(metric.metric_id,
         outcome=SemanticMetricOutcome.PASS if score >= 80 else SemanticMetricOutcome.FAIL,
         pinpoints=(_pinpoint("boundary"),), subject=subject.subject,

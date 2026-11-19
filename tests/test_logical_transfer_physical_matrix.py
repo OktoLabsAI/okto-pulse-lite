@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from okto_grafx import Transaction
 from okto_grafx.domain.errors import GrafxQueryError
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LOGICAL_NULL,
     ArtifactIntegrityError,
     LogicalNode,
@@ -50,15 +50,15 @@ from logical_transfer_matrix_support import (
     sink_retains_logical_records,
     tree_digest,
 )
-from okto_pulse.community.adapters import logical_graph_file
-from okto_pulse.community.adapters.logical_graph_transfer import (
+from pulse_lite.adapters import logical_graph_file
+from pulse_lite.adapters.logical_graph_transfer import (
     restore_logical_graph_file,
 )
-from okto_pulse.community.adapters.logical_transfer_grafx import (
+from pulse_lite.adapters.logical_transfer_grafx import (
     CommunityGrafxLogicalSnapshotSource,
     _EndpointMap,
 )
-from okto_pulse.community.adapters.logical_transfer_schema import (
+from pulse_lite.adapters.logical_transfer_schema import (
     searchable_indexes,
 )
 

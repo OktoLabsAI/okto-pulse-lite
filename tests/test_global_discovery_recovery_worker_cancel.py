@@ -7,10 +7,10 @@ from threading import Event
 
 import pytest
 
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     CommunityRecoveryWorker,
 )
-from okto_pulse.core.kg.global_discovery_recovery_control import (
+from core.kg.global_discovery_recovery_control import (
     RecoveryControlPlane,
     RecoveryProgressCounts,
     RecoveryRunBinding,

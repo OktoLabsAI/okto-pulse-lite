@@ -7,13 +7,13 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters import workers as worker_adapters
-from okto_pulse.community.adapters import sqlalchemy_database
-from okto_pulse.community.adapters.workers import (
+from pulse_lite.adapters import workers as worker_adapters
+from pulse_lite.adapters import sqlalchemy_database
+from pulse_lite.adapters.workers import (
     COMMUNITY_WORKER_BASELINE_FAMILIES,
     build_community_worker_registry,
 )
-from okto_pulse.core.application.boundary import RuntimeWorkerBoundaryGate
+from core.application.boundary import RuntimeWorkerBoundaryGate
 from repo_layout import resolve_core_repo
 
 
@@ -166,7 +166,7 @@ def test_r08c_worker_boundary_real_core_and_community_trees_pass() -> None:
 async def test_worker_relational_scope_returns_checkout_after_hard_cancel(
     tmp_path,
 ) -> None:
-    from okto_pulse.community.adapters.sqlalchemy_database import (
+    from pulse_lite.adapters.sqlalchemy_database import (
         configure_community_database,
     )
 

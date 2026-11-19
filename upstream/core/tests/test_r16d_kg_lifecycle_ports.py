@@ -34,16 +34,16 @@ import threading
 from pathlib import Path
 
 
-import okto_pulse.community.app as _app_mod
-from okto_pulse.community.app import shutdown_kg_then_db
-from okto_pulse.core.kg.interfaces import (
+import pulse_lite.app as _app_mod
+from pulse_lite.app import shutdown_kg_then_db
+from core.kg.interfaces import (
     get_kg_registry,
     reset_registry_for_tests,
 )
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.interfaces.graph_lifecycle import GraphLifecycle
-from okto_pulse.core.kg.interfaces.graph_runtime_store import GraphRuntimeStore
-from okto_pulse.core.kg.interfaces.graph_schema_manager import GraphSchemaManager
+from core.kg.interfaces.graph_lifecycle import GraphLifecycle
+from core.kg.interfaces.graph_runtime_store import GraphRuntimeStore
+from core.kg.interfaces.graph_schema_manager import GraphSchemaManager
 
 APP_PY = Path(_app_mod.__file__)
 
@@ -115,7 +115,7 @@ async def _direct(coro_factory):
 def _kg_schema_named_imports(tree) -> set[str]:
     names: set[str] = set()
     for node in ast.walk(tree):
-        if isinstance(node, ast.ImportFrom) and node.module == "okto_pulse.core.kg.schema":
+        if isinstance(node, ast.ImportFrom) and node.module == "core.kg.schema":
             names.update(a.name for a in node.names)
     return names
 
@@ -137,11 +137,11 @@ def test_ts_8077c637_app_py_drops_kg_schema_lifecycle_imports():
     tree = ast.parse(APP_PY.read_text(encoding="utf-8"))
     module_schema_imported = False
     for node in ast.walk(tree):
-        if isinstance(node, ast.ImportFrom) and node.module == "okto_pulse.core.kg":
+        if isinstance(node, ast.ImportFrom) and node.module == "core.kg":
             if any(a.name == "schema" for a in node.names):
                 module_schema_imported = True
         elif isinstance(node, ast.Import):
-            if any(a.name == "okto_pulse.core.kg.schema" for a in node.names):
+            if any(a.name == "core.kg.schema" for a in node.names):
                 module_schema_imported = True
 
     leaked = _kg_schema_named_imports(tree) & _FORBIDDEN_KG_SCHEMA_SYMBOLS
@@ -183,7 +183,7 @@ def test_ts_f967116f_happy_path_closes_kg_then_db(monkeypatch):
     # This is a Board-lifecycle unit test: pretend no routed Global bundle is
     # composed (legacy test shell), otherwise the registry attached by the
     # shared test registry setup would attempt a real Global shutdown here.
-    import okto_pulse.community.adapters.composition as composition_mod
+    import pulse_lite.adapters.composition as composition_mod
 
     def _no_routed_bundle():
         raise RuntimeError("community_routed_graph_composition_unavailable")
@@ -263,7 +263,7 @@ def test_ts_a627315d_registry_providers_conform_and_are_memory_fakes():
             reg.graph_runtime_store,
         ):
             assert provider.__class__.__module__.startswith(
-                "okto_pulse.core.kg.providers.testing"
+                "core.kg.providers.testing"
             )
         # The port methods the migrated callers use are coroutine functions.
         assert asyncio.iscoroutinefunction(reg.graph_schema_manager.ensure_bootstrapped)
@@ -284,7 +284,7 @@ _STARTUP_EVENTS = [
 
 
 def test_ts_960cc3bf_default_only_exclusions_unchanged():
-    from okto_pulse.core.application.boundary import DEFAULT_ONLY_EXCLUSIONS
+    from core.application.boundary import DEFAULT_ONLY_EXCLUSIONS
 
     assert set(DEFAULT_ONLY_EXCLUSIONS) == {
         "shutdown_kg_events_hub", "close_all_connections"
@@ -292,13 +292,13 @@ def test_ts_960cc3bf_default_only_exclusions_unchanged():
 
 
 def test_ts_960cc3bf_golden_replay_has_no_unexpected_delta():
-    from okto_pulse.core.application.boundary import (
+    from core.application.boundary import (
         REQUIRED_LIFECYCLE_EVENTS,
         CommunityLifespanReplay,
         CommunityLifespanReplayInput,
         NamedLifecycleHook,
     )
-    from okto_pulse.core.composition import RuntimeComposition
+    from core.composition import RuntimeComposition
 
     hooks = [NamedLifecycleHook(startup_event=e) for e in _STARTUP_EVENTS]
     hooks.append(NamedLifecycleHook(shutdown_event="close_db"))
@@ -325,7 +325,7 @@ def test_ts_960cc3bf_golden_replay_has_no_unexpected_delta():
 # ===========================================================================
 def test_ts_f83ad3db_scope_limited_register_before_remove():
     # 2) The core registry no longer imports the runtime schema/embedded providers.
-    from okto_pulse.core.kg.interfaces import registry as _registry_mod
+    from core.kg.interfaces import registry as _registry_mod
 
     registry_imports = _module_imports(
         ast.parse(Path(_registry_mod.__file__).read_text(encoding="utf-8"))
@@ -338,7 +338,7 @@ def test_ts_f83ad3db_scope_limited_register_before_remove():
     assert forbidden == []
 
     # 3) The sanctioned core graph implementations are test-only fakes.
-    from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+    from core.kg.providers.testing.memory_graph_store import (
         InMemoryGraphLifecycle,
         InMemoryGraphRuntimeStore,
         InMemoryGraphSchemaManager,

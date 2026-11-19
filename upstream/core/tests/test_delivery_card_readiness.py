@@ -6,9 +6,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.domain.delivery_evidence import DeliveryContribution
-from okto_pulse.core.domain.effective_delivery_coverage import EffectiveDeliveryContext
-from okto_pulse.core.services import delivery_evidence as service
+from core.domain.delivery_evidence import DeliveryContribution
+from core.domain.effective_delivery_coverage import EffectiveDeliveryContext
+from core.services import delivery_evidence as service
 from test_delivery_evidence_domain import BINDING, SNAPSHOT
 from test_effective_delivery_coverage import case
 
@@ -96,7 +96,7 @@ def test_delivery_creation_default_is_blocking():
 async def test_invalid_delivery_policy_refuses_both_gates_before_loading(value, monkeypatch):
     from copy import deepcopy
     from unittest.mock import Mock
-    from okto_pulse.core.services.board_governance import BoardGovernanceService
+    from core.services.board_governance import BoardGovernanceService
 
     settings = {"delivery_evidence_gate": value}
     before = deepcopy(settings)

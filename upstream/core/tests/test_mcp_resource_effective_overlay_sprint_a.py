@@ -14,9 +14,9 @@ from dataclasses import dataclass
 
 import pytest
 
-from okto_pulse.core.mcp import server as srv
-from okto_pulse.core.mcp.manifest import build_resource_manifest
-from okto_pulse.core.ports.mcp_resources import (
+from core.mcp import server as srv
+from core.mcp.manifest import build_resource_manifest
+from core.ports.mcp_resources import (
     CompositeMcpResourceCatalog,
     McpResourceCatalogError,
     McpResourceReplacementTarget,

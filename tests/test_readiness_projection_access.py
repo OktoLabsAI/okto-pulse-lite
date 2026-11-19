@@ -9,15 +9,15 @@ from sqlalchemy import delete, update
 
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_authorization import ACTOR, setup
-from okto_pulse.community.adapters.readiness_projection_worker import ReadinessProjectionProcessor
-from okto_pulse.community.adapters.sqlalchemy_persisted_readiness import CommunityPersistedReadinessStore
-from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader, CommunityReadinessClock
-from okto_pulse.community.adapters.sqlalchemy_models import AgentBoard, Board, Card, CardDependency, Spec
-from okto_pulse.community.adapters.worker_runners import TrackedBlockingExecution
-from okto_pulse.core.ports.delivery_readiness import (
+from pulse_lite.adapters.readiness_projection_worker import ReadinessProjectionProcessor
+from pulse_lite.adapters.sqlalchemy_persisted_readiness import CommunityPersistedReadinessStore
+from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader, CommunityReadinessClock
+from pulse_lite.adapters.sqlalchemy_models import AgentBoard, Board, Card, CardDependency, Spec
+from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
+from core.ports.delivery_readiness import (
     ReadinessAccessDenied, ReadinessActor, ReadinessReadError,
 )
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
+from core.ports.permission_policy import registered_permission_flags
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]
@@ -83,7 +83,7 @@ async def test_task_read_re_presents_legacy_summary_without_rewriting_generation
 async def test_projection_pages_are_actor_bound_and_reauthorized(ledger, monkeypatch):
     session, _, _ = ledger
     await setup(session)
-    import okto_pulse.core as core
+    import core as core
     monkeypatch.setattr(core, 'get_settings', lambda: SimpleNamespace(
         guideline_policy_cursor_signing_key='readiness-test-installation-key-000000000'))
     worker = ReadinessProjectionProcessor(session.bind, TrackedBlockingExecution())
@@ -218,7 +218,7 @@ async def test_projection_source_revision_change_during_read_is_updating(ledger,
 async def test_projection_cursor_keeps_original_generation_until_retention(ledger, monkeypatch):
     session, _, _ = ledger
     await setup(session)
-    import okto_pulse.core as core
+    import core as core
     monkeypatch.setattr(core, 'get_settings', lambda: SimpleNamespace(
         guideline_policy_cursor_signing_key='readiness-test-installation-key-000000000'))
     worker = ReadinessProjectionProcessor(session.bind, TrackedBlockingExecution())
@@ -254,7 +254,7 @@ async def test_projection_cursor_keeps_original_generation_until_retention(ledge
 async def test_delivery_summary_reads_one_generation_and_live_metadata_without_proof_scans(ledger, tmp_path, monkeypatch):
     from test_execution_contract_integration import adopt_fixture
     from test_delivery_readiness_authorization import statements
-    from okto_pulse.core.services.delivery_summary import page_delivery_summary
+    from core.services.delivery_summary import page_delivery_summary
     session, _, _ = ledger
     await setup(session)
     await adopt_fixture(session, tmp_path, monkeypatch)
@@ -320,12 +320,12 @@ async def test_delivery_summary_retries_a_concurrent_metadata_change_and_preserv
 
 
 async def test_delivery_summary_metadata_capacity_is_unknown_and_never_changes_the_denominator(ledger, monkeypatch):
-    from okto_pulse.core.services.delivery_summary import page_delivery_summary
+    from core.services.delivery_summary import page_delivery_summary
     session, _, _ = ledger
     await setup(session)
     worker = ReadinessProjectionProcessor(session.bind, TrackedBlockingExecution())
     assert await worker.process_once() == 1
-    monkeypatch.setattr('okto_pulse.community.adapters.sqlalchemy_delivery_readiness.MAX_CARDS', 1)
+    monkeypatch.setattr('pulse_lite.adapters.sqlalchemy_delivery_readiness.MAX_CARDS', 1)
     reader = CommunityDeliveryReadinessReader(session.bind, clock=CommunityReadinessClock())
     population = await reader.load_delivery_summary(board_id=delivery.BOARD_ID, spec_id=delivery.SPEC_ID, actor=ACTOR)
     assert len(population.items) == 1 and not population.complete
@@ -366,11 +366,11 @@ async def test_summary_dependency_reason_matches_native_closed_states_and_hides_
 async def test_summary_captures_human_requirement_and_restores_it_with_the_exact_generation_manifest(ledger, tmp_path, monkeypatch):
     from unittest.mock import AsyncMock
     from test_execution_contract_integration import adopt_fixture
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.task_requirement_decision import (
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.task_requirement_decision import (
         GetTaskRequirementOptionsUseCase, RecordTaskRequirementDecisionUseCase,
     )
-    from okto_pulse.core.models.task_requirement_decision import TaskRequirementDecisionCommand, TaskRequirementOptionsQuery
+    from core.models.task_requirement_decision import TaskRequirementDecisionCommand, TaskRequirementOptionsQuery
     session, store, _ = ledger
     await setup(session)
     await adopt_fixture(session, tmp_path, monkeypatch)
@@ -401,7 +401,7 @@ async def test_summary_captures_human_requirement_and_restores_it_with_the_exact
     captured = next(row for row in cold.summaries if row.card_id == 'task').requirement
     assert captured.decision == 'waived' and captured.current
     assert captured.decision_id == decision['decision_ids'][0]
-    from okto_pulse.core.services.persisted_delivery_readiness import readiness_manifest_digest
+    from core.services.persisted_delivery_readiness import readiness_manifest_digest
     assert readiness_manifest_digest(board_id=cold.board_id, spec_id=cold.spec_id, edition=cold.spec_edition,
         captured_revision=cold.captured_revision, source_snapshot_id=cold.source_snapshot_id,
         evaluator_version=cold.evaluator_version, summaries=[row.payload() for row in cold.summaries],
@@ -424,9 +424,9 @@ async def test_summary_captures_human_requirement_and_restores_it_with_the_exact
 
 
 async def test_summary_signed_pages_reauthorize_and_refuse_live_metadata_changes_within_one_generation(ledger, monkeypatch):
-    from okto_pulse.community.adapters.delivery_readiness_cursor import CommunityReadinessCursorCodec
-    from okto_pulse.core.models.delivery_summary import DeliverySummaryQuery
-    from okto_pulse.core.services.delivery_readiness import DeliveryReadinessService
+    from pulse_lite.adapters.delivery_readiness_cursor import CommunityReadinessCursorCodec
+    from core.models.delivery_summary import DeliverySummaryQuery
+    from core.services.delivery_readiness import DeliveryReadinessService
     session, _, _ = ledger
     await setup(session)
     await session.execute(update(Card).where(Card.id.in_(['task','test'])).values(status='in_progress'))

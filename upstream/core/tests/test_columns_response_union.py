@@ -8,8 +8,8 @@ import jsonschema
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models import ColumnsResponseUnion
-from okto_pulse.core.models.schemas import CardSummary
+from core.models import ColumnsResponseUnion
+from core.models.schemas import CardSummary
 
 
 CARD = {

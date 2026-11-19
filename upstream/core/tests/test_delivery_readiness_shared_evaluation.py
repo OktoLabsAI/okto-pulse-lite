@@ -3,11 +3,11 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain import effective_delivery_coverage as coverage
-from okto_pulse.core.domain.delivery_assessment import aggregate_delivery_metrics, ReadinessIntegrityError
-from okto_pulse.core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact
-from okto_pulse.core.ports.delivery_readiness import ReadinessAccessDenied, ReadinessReadError
-from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness
+from core.domain import effective_delivery_coverage as coverage
+from core.domain.delivery_assessment import aggregate_delivery_metrics, ReadinessIntegrityError
+from core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact
+from core.ports.delivery_readiness import ReadinessAccessDenied, ReadinessReadError
+from core.services.delivery_readiness import EvaluatedDeliveryReadiness
 from test_delivery_obligation_assessment import snapshot, with_facts
 from test_delivery_readiness_access import batch
 from test_delivery_scenario_assessment import outcome

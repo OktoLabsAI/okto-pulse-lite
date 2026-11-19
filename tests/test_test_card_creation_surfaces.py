@@ -6,21 +6,21 @@ import httpx
 import pytest
 from fastapi import FastAPI
 from sqlalchemy import select
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Spec, Agent, AgentBoard, DomainEventRow, ActivityLog
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_engine, build_community_session_factory
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_spec_resource_propagation import CommunitySqlAlchemySpecResourcePropagationStore
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.boards import router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.mcp import server
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port, register_knowledge_mutation_audit_sink
-from okto_pulse.core.ports.spec_resource_propagation import register_spec_resource_propagation_store
-from okto_pulse.core.services.main import AgentService
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec, Agent, AgentBoard, DomainEventRow, ActivityLog
+from pulse_lite.adapters.sqlalchemy_database import build_community_engine, build_community_session_factory
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_spec_resource_propagation import CommunitySqlAlchemySpecResourcePropagationStore
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.boards import router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.mcp import server
+from core.ports.authentication import Principal
+from core.ports.knowledge_propagation import register_knowledge_propagation_port, register_knowledge_mutation_audit_sink
+from core.ports.spec_resource_propagation import register_spec_resource_propagation_store
+from core.services.main import AgentService
 from test_delivery_reused_impact import register_report_adapters
 from test_knowledge_propagation_parent_adapter import _native_spec
 
@@ -40,8 +40,8 @@ async def test_public_create_enters_planning_once(
     store = CommunitySqlAlchemyKnowledgePropagationStore(sessions)
     register_knowledge_propagation_port(store)
     register_knowledge_mutation_audit_sink(store)
-    from okto_pulse.community.adapters.sqlalchemy_models import PermissionPreset
-    from okto_pulse.core.ports.permission_policy import registered_permission_flags, set_permission_flag
+    from pulse_lite.adapters.sqlalchemy_models import PermissionPreset
+    from core.ports.permission_policy import registered_permission_flags, set_permission_flag
 
     permissions = ['card.entity.create', 'card.entity.create_test']
     flags = registered_permission_flags()
@@ -140,8 +140,8 @@ async def test_public_create_rejects_foreign_scenarios_without_partial_writes(tm
     store = CommunitySqlAlchemyKnowledgePropagationStore(sessions)
     register_knowledge_propagation_port(store)
     register_knowledge_mutation_audit_sink(store)
-    from okto_pulse.community.adapters.sqlalchemy_models import PermissionPreset
-    from okto_pulse.core.ports.permission_policy import registered_permission_flags, set_permission_flag
+    from pulse_lite.adapters.sqlalchemy_models import PermissionPreset
+    from core.ports.permission_policy import registered_permission_flags, set_permission_flag
 
     permissions = ['card.entity.create_test'] if case != 'denied' else ['board.read']
     flags = registered_permission_flags()

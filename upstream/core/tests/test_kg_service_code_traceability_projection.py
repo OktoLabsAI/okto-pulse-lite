@@ -6,10 +6,10 @@ from datetime import UTC, datetime
 
 import pytest
 
-from okto_pulse.core.kg import cypher_templates as tpl
-from okto_pulse.core.kg.cursor_codec import encode_cursor
-from okto_pulse.core.kg.kg_service import KGService
-from okto_pulse.core.kg.schema_contract import (
+from core.kg import cypher_templates as tpl
+from core.kg.cursor_codec import encode_cursor
+from core.kg.kg_service import KGService
+from core.kg.schema_contract import (
     CODE_TRACEABILITY_READ_PROPERTIES,
 )
 
@@ -78,7 +78,7 @@ def test_get_all_nodes_projects_subtype_and_traceability_metadata(monkeypatch):
         ]]
     )
     monkeypatch.setattr(
-        "okto_pulse.core.kg.kg_service._get_cypher_executor",
+        "core.kg.kg_service._get_cypher_executor",
         lambda: executor,
     )
 
@@ -96,7 +96,7 @@ def test_get_all_nodes_projects_subtype_and_traceability_metadata(monkeypatch):
 def test_get_all_nodes_binds_cursor_timestamp_as_a_typed_utc_value(monkeypatch):
     executor = _Executor([])
     monkeypatch.setattr(
-        "okto_pulse.core.kg.kg_service._get_cypher_executor",
+        "core.kg.kg_service._get_cypher_executor",
         lambda: executor,
     )
 
@@ -131,7 +131,7 @@ def test_get_node_detail_projects_same_metadata(monkeypatch):
         ]]
     )
     monkeypatch.setattr(
-        "okto_pulse.core.kg.kg_service._get_cypher_executor",
+        "core.kg.kg_service._get_cypher_executor",
         lambda: executor,
     )
 
@@ -164,7 +164,7 @@ def test_current_rows_preserve_nullable_traceability_columns(monkeypatch):
         ]]
     )
     monkeypatch.setattr(
-        "okto_pulse.core.kg.kg_service._get_cypher_executor",
+        "core.kg.kg_service._get_cypher_executor",
         lambda: executor,
     )
 
@@ -184,7 +184,7 @@ def test_incomplete_projection_does_not_return_a_node(monkeypatch, method):
         0.7, 0.5, "spec:old", "canonical", "canonical_eligible", None,
     ]])
     monkeypatch.setattr(
-        "okto_pulse.core.kg.kg_service._get_cypher_executor", lambda: executor,
+        "core.kg.kg_service._get_cypher_executor", lambda: executor,
     )
     service = KGService()
     if method == "get_all_nodes":

@@ -1,8 +1,8 @@
 """KG4.5: a known stale origin must stop supporting the current association."""
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+from pulse_lite.adapters.sqlalchemy_models import Card
+from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
 from test_learning_materialization_source_drift import (
     runtime as _runtime, independent_gates as _independent_gates,
     graph_runtime as _graph_runtime, work_store as _work_store,

@@ -6,18 +6,18 @@ from dataclasses import dataclass, field
 
 import pytest
 
-from okto_pulse.core.application.use_cases.semantic_guideline_v2 import (
+from core.application.use_cases.semantic_guideline_v2 import (
     SealSemanticGuidelineAssessmentV2Command,
     SealSemanticGuidelineAssessmentV2UseCase,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     PolicyEntityType,
     PolicySubjectRef,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentAssessor,
 )
-from okto_pulse.core.domain.guideline_semantic_v2 import (
+from core.domain.guideline_semantic_v2 import (
     AnchorSnapshot,
     SemanticAnchorAvailability,
     SemanticAssessmentDraftV2,
@@ -26,18 +26,18 @@ from okto_pulse.core.domain.guideline_semantic_v2 import (
     SemanticPinpointKind,
     semantic_assessment_request_digest_v2,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef,
     FindingAnchorType,
     FindingSeverity,
     UnboundFindingAnchor,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.inbound.guideline_policy_error import (
+from core.domain.quality_canonicalization import canonical_sha256
+from core.inbound.guideline_policy_error import (
     guideline_policy_http_status,
     project_guideline_policy_error,
 )
-from okto_pulse.core.ports.semantic_subject_projection import (
+from core.ports.semantic_subject_projection import (
     SemanticAssessmentV2CapabilitySnapshot,
     SemanticAssessmentV2PersistenceResult,
     SemanticAssessmentV2WriterUnavailable,
@@ -338,7 +338,7 @@ def test_v2_writer_gate_projects_one_bounded_rest_mcp_error() -> None:
 
 
 def test_native_writer_has_no_rollout_selection_settings() -> None:
-    from okto_pulse.core.infra.config import CoreSettings
+    from core.infra.config import CoreSettings
 
     assert {"semantic_assessment_v2_readers_ready", "semantic_assessment_v2_writer_enabled"}.isdisjoint(CoreSettings.model_fields)
 

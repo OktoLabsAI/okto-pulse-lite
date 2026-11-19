@@ -1,4 +1,9 @@
-# Okto Pulse
+# Pulse Lite
+
+This branch contains the R5 reconstruction from both Okto Pulse 0.4.3
+releases. See [local installation](docs/INSTALL_LITE.md), the
+[baseline lock](BASELINE_LOCK.md) and the [acceptance report](ACCEPTANCE_REPORT.md).
+The upstream Community documentation follows for reference.
 
 <div align="center">
   <h3><em>Spec-driven project management for AI-assisted development.</em></h3>

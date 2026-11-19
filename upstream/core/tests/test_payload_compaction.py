@@ -22,9 +22,9 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.payload_compaction import (
+from core.infra.database import get_session_factory
+from core.mcp import server as mcp_server
+from core.mcp.payload_compaction import (
     COMPACTION_METRIC,
     MCPQuickWinPayloadCompactor,
     compact_and_emit,

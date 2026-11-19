@@ -17,10 +17,10 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.ideations import router as ideations_router
-from okto_pulse.community.api.auth_deps import get_realm_id, require_user
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api.ideations import router as ideations_router
+from pulse_lite.api.auth_deps import get_realm_id, require_user
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
 
 USER = "r01a-fu6-s1-user"
 PREFIX = "/api/v1"
@@ -64,8 +64,8 @@ async def _seed_board() -> str:
 
 
 async def _seed_ideation(board_id: str) -> str:
-    from okto_pulse.core.models.schemas import IdeationCreate
-    from okto_pulse.core.services import IdeationService
+    from core.models.schemas import IdeationCreate
+    from core.services import IdeationService
 
     async with get_session_factory()() as db:
         ideation = await IdeationService(db).create_ideation(
@@ -192,7 +192,7 @@ def test_ideations_endpoints_take_uow_not_raw_session() -> None:
 
 
 def test_ideations_router_has_no_endpoint_on_get_db() -> None:
-    from okto_pulse.core.infra.database import get_db as _get_db
+    from core.infra.database import get_db as _get_db
 
     checked = 0
     for route in ideations_router.routes:

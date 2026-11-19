@@ -7,10 +7,10 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.community.adapters.board_rebuild_ingestion import CommunityBoardRebuildIngestionAdapter
-from okto_pulse.community.adapters.rebuild_effects import CommunityRebuildEffects
-from okto_pulse.community.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
-from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+from pulse_lite.adapters.board_rebuild_ingestion import CommunityBoardRebuildIngestionAdapter
+from pulse_lite.adapters.rebuild_effects import CommunityRebuildEffects
+from pulse_lite.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
+from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
 from test_learning_materialization_worker import (
     runtime as _runtime, independent_gates as _independent_gates,
     graph_runtime as _graph_runtime, work_store as _work_store, deliver_capture_events,

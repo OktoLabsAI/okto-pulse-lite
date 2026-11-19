@@ -8,13 +8,13 @@ from hashlib import sha256
 import pytest
 from sqlalchemy import select, update
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     CardDeliveryEvidenceRecordRow as Record,
     Card,
     Spec,
 )
-from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope, evaluate_delivery_coverage
-from okto_pulse.core.domain.delivery_selection import seal_delivery_selection
+from core.domain.delivery_evidence import CardDeliveryScope, evaluate_delivery_coverage
+from core.domain.delivery_selection import seal_delivery_selection
 import test_delivery_evidence_integration as delivery
 from test_delivery_evidence_integration import command, record
 from test_evidence_v2_adapter import BOARD_ID, SPEC_ID
@@ -115,13 +115,13 @@ async def test_revoked_selected_record_retains_reason_without_receiving_credit(l
     assert snapshot.rejected_records[0].bindings
     assert not evaluate_delivery_coverage(snapshot).allowed
 
-    from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery
+    from core.domain.delivery_assessment import assess_obligation_delivery
     result = assess_obligation_delivery(snapshot, card_id='task', card_type='normal')
     assert all(row.implementation.state == 'stale' for row in result.obligations)
 
 
 async def test_target_revision_invalidation_keeps_exact_cause(ledger):
-    from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
+    from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
     session, store, _ = ledger
     good = await record(store, command())
     targets = CommunitySqlAlchemyCodeTraceabilityStore(session)
@@ -158,7 +158,7 @@ async def test_selected_test_preserves_unresolved_or_ambiguous_scenario(ledger, 
 
 
 async def test_actual_snapshot_produces_independent_proof_metrics_before_done(ledger):
-    from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
+    from core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
     session, store, _ = ledger
     await session.execute(update(Card).values(status='in_progress'))
     await session.commit()

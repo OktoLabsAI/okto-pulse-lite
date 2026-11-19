@@ -21,9 +21,9 @@ from datetime import datetime, timezone
 import pytest
 from starlette.requests import Request
 
-from okto_pulse.community.api.boards import get_board_columns
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_session_factory
+from pulse_lite.api.boards import get_board_columns
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_session_factory
 from sqlalchemy_test_models import (
     Board,
     Card,
@@ -38,10 +38,10 @@ from sqlalchemy_test_models import (
     SpecQAItem,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import IdeationSummary, SpecSummary
-from okto_pulse.core.ports.authentication import Principal
+from core.models.schemas import IdeationSummary, SpecSummary
+from core.ports.authentication import Principal
 from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWork
-from okto_pulse.core.services.main import IdeationService, SpecService
+from core.services.main import IdeationService, SpecService
 
 USER = "open-qa-badge-user"
 
@@ -56,19 +56,19 @@ def _now() -> datetime:
 
 @pytest.fixture(autouse=True)
 def native_application_projection(request):
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+    from pulse_lite.adapters.sqlalchemy_application_persistence import (
         CommunitySqlAlchemyApplicationPersistence,
     )
-    from okto_pulse.core.ports.application_persistence import (
+    from core.ports.application_persistence import (
         register_application_persistence_port,
     )
     register_application_persistence_port(CommunitySqlAlchemyApplicationPersistence())
-    from okto_pulse.core.domain.realm import RealmScope
+    from core.domain.realm import RealmScope
     factory = get_session_factory()
     previous_info = dict(factory.kw.get("info", {}))
     request.addfinalizer(lambda: factory.configure(info=previous_info))
     factory.configure(info={**previous_info, "realm_scope": RealmScope.local()})
-    from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+    from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
     previous_session_class = factory.kw.get("sync_session_class")
     request.addfinalizer(lambda: factory.configure(sync_session_class=previous_session_class))
     factory.configure(sync_session_class=CommunitySemanticSession)
@@ -327,8 +327,8 @@ async def test_inherited_answered_qa_does_not_inflate_open_qa_count():
         RefinementQAItem,
         RefinementStatus,
     )
-    from okto_pulse.core.services.main import propagate_artifacts
-    from okto_pulse.core.ports.application_persistence import (
+    from core.services.main import propagate_artifacts
+    from core.ports.application_persistence import (
         get_application_persistence_port,
     )
     from sqlalchemy import select

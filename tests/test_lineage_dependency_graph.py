@@ -15,7 +15,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
     Card,
@@ -24,21 +24,21 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     Spec,
     SpecDependency,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_traceability_read_model import (
+from pulse_lite.adapters.sqlalchemy_traceability_read_model import (
     build_lineage_graph,
 )
-from okto_pulse.community.api import traceability as traceability_api
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID, RealmScope
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.enums import (
+from pulse_lite.api import traceability as traceability_api
+from core.domain.realm import LOCAL_REALM_ID, RealmScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.enums import (
     CardStatus,
     CardType,
     SpecStatus,
 )
-from okto_pulse.core.ports.traceability import TraceabilityReadError
+from core.ports.traceability import TraceabilityReadError
 
 
 BOARD_ID = "dependency-lineage-board"
@@ -60,10 +60,10 @@ async def _database(path: Path):
         expire_on_commit=False,
         info={"realm_scope": RealmScope.local()},
     )
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-    from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-    from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
-    from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+    from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+    from core.ports.knowledge_propagation import register_knowledge_propagation_port
+    from core.ports.relational_services import register_resource_gate_adapter_factory
     register_knowledge_propagation_port(CommunitySqlAlchemyKnowledgePropagationStore(factory))
     register_resource_gate_adapter_factory(CommunitySqlAlchemyResourceGateAdapter)
     return engine, factory
@@ -409,7 +409,7 @@ async def test_dependency_view_fails_closed_when_board_edge_bound_is_exceeded(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community.adapters import sqlalchemy_traceability_read_model
+    from pulse_lite.adapters import sqlalchemy_traceability_read_model
 
     engine, factory = await _database(tmp_path / "bounded-dependency-lineage.db")
     async with factory() as session, session.begin():
@@ -449,7 +449,7 @@ async def test_dependency_view_ignores_unrelated_edges_above_the_closure_limit(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community.adapters import sqlalchemy_traceability_read_model
+    from pulse_lite.adapters import sqlalchemy_traceability_read_model
 
     engine, factory = await _database(tmp_path / "scoped-dependency-lineage.db")
     async with factory() as session, session.begin():
@@ -644,7 +644,7 @@ async def test_dependency_view_fails_closed_for_an_unavailable_closure_endpoint(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community.adapters import sqlalchemy_traceability_read_model
+    from pulse_lite.adapters import sqlalchemy_traceability_read_model
 
     engine, factory = await _database(tmp_path / "missing-dependency-endpoint.db")
     async with factory() as session, session.begin():
@@ -689,7 +689,7 @@ async def test_dependency_view_fails_closed_when_node_limit_is_exceeded(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community.adapters import sqlalchemy_traceability_read_model
+    from pulse_lite.adapters import sqlalchemy_traceability_read_model
 
     engine, factory = await _database(tmp_path / "node-bounded-dependency-lineage.db")
     async with factory() as session, session.begin():
@@ -931,7 +931,7 @@ async def test_lineage_scope_applies_edge_limit_across_spec_and_card_families(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community.adapters import sqlalchemy_traceability_read_model
+    from pulse_lite.adapters import sqlalchemy_traceability_read_model
 
     engine, factory = await _database(tmp_path / "lineage-scoped-edge-limit.db")
     async with factory() as session, session.begin():
@@ -993,7 +993,7 @@ async def test_lineage_scope_applies_node_limit_to_seeds_and_external_nodes(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community.adapters import sqlalchemy_traceability_read_model
+    from pulse_lite.adapters import sqlalchemy_traceability_read_model
 
     engine, factory = await _database(tmp_path / "lineage-scoped-node-limit.db")
     async with factory() as session, session.begin():

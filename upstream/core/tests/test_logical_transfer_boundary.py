@@ -12,12 +12,12 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.kg.logical_transfer as package
+import core.kg.logical_transfer as package
 
 
 FORBIDDEN_ROOTS = {
     # editions and backends
-    "okto_pulse.community",
+    "pulse_lite",
     "community",
     "kuzu",
     "ladybug",
@@ -134,6 +134,6 @@ def test_no_scope_beyond_the_frozen_milestone_leaked_in() -> None:
 
 def _root(module: str) -> str:
     head = module.split(".")[0]
-    if module.startswith("okto_pulse.community"):
-        return "okto_pulse.community"
+    if module.startswith("pulse_lite"):
+        return "pulse_lite"
     return head

@@ -27,13 +27,13 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.discovery_intent_catalog import DEFAULT_DISCOVERY_INTENTS
-from okto_pulse.core.discovery_params_schema import (
+from core.discovery_intent_catalog import DEFAULT_DISCOVERY_INTENTS
+from core.discovery_params_schema import (
     SUPPORTED_DISCOVERY_PARAM_TYPES,
     normalize_discovery_params_schema,
 )
-from okto_pulse.core.models.schemas import DiscoveryIntentResponse
-from okto_pulse.core.services import discovery_executor
+from core.models.schemas import DiscoveryIntentResponse
+from core.services import discovery_executor
 
 
 # The seed intents shipped with the community edition. Core owns the pure

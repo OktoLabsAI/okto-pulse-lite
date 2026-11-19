@@ -4,7 +4,7 @@ import hashlib
 import json
 from types import SimpleNamespace
 
-from okto_pulse.core.domain.knowledge_fingerprint import (
+from core.domain.knowledge_fingerprint import (
     KNOWLEDGE_CONTENT_HASH_FIELDS,
     compute_knowledge_content_sha256,
     knowledge_content_bytes,

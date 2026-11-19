@@ -16,8 +16,8 @@ from pathlib import Path
 import pytest
 from kg_registry_testing import configure_real_graph_test_kg_registry
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.node_identity import derive_natural_key, mint_node_id
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.node_identity import derive_natural_key, mint_node_id
 
 from test_kg_dedup_nc8 import (  # noqa: F401  (harness reuse)
     _bootstrap_test_board,

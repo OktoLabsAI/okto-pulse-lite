@@ -13,14 +13,14 @@ from sqlalchemy import select, update
 
 import test_delivery_evidence_integration as delivery
 from test_code_traceability_rest import _projection_rest_app
-from okto_pulse.community.api import code_traceability as api
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.api import code_traceability as api
+from pulse_lite.adapters.sqlalchemy_models import (
     Card, CardDeliveryEvidenceRecordRow, DomainEventRow, ImplementationTargetRow,
     ImplementationTargetExecutionRecordRow, Spec,
 )
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.mcp.code_traceability_tools import register_code_traceability_tools
-from okto_pulse.core.ports.authentication import Principal
+from core.mcp.catalog import CoreMcpCatalog
+from core.mcp.code_traceability_tools import register_code_traceability_tools
+from core.ports.authentication import Principal
 
 ledger = delivery.ledger
 
@@ -75,7 +75,7 @@ async def call(transport, session, store, command, permissions, *, identity="age
 
 
 def wrapped(shape):
-    from okto_pulse.core.models.delivery_evidence import card_delivery_command
+    from core.models.delivery_evidence import card_delivery_command
     single = delivery.command()
     if shape == "single":
         return single

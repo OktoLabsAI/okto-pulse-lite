@@ -10,11 +10,11 @@ from types import SimpleNamespace
 from typing import Any, Self
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCorruption, GraphError
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.interfaces.graph_errors import GraphCorruption, GraphError
+from core.kg.interfaces.graph_transaction import GraphStatementResult
 
-from okto_pulse.community.adapters import routed_graph_transaction as routed
-from okto_pulse.community.adapters.graph_route_resolver import (
+from pulse_lite.adapters import routed_graph_transaction as routed
+from pulse_lite.adapters.graph_route_resolver import (
     CommunityGraphRouteSnapshot,
 )
 
@@ -345,7 +345,7 @@ async def test_projection_receipt_scan_keeps_event_loop_responsive(
         return "receipt"
 
     monkeypatch.setattr(
-        "okto_pulse.community.adapters.grafx_commit_provenance.projection_commit_receipt",
+        "pulse_lite.adapters.grafx_commit_provenance.projection_commit_receipt",
         slow_scan,
     )
     timer = threading.Timer(1, release.set)
@@ -384,7 +384,7 @@ async def test_cancelled_projection_receipt_waits_for_native_scan_cleanup(
         return "receipt"
 
     monkeypatch.setattr(
-        "okto_pulse.community.adapters.grafx_commit_provenance.projection_commit_receipt",
+        "pulse_lite.adapters.grafx_commit_provenance.projection_commit_receipt",
         slow_scan,
     )
     timer = threading.Timer(2, release.set)

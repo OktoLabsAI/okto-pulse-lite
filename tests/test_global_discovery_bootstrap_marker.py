@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.global_discovery_bootstrap_marker import (
+from pulse_lite.adapters.global_discovery_bootstrap_marker import (
     BOOTSTRAP_INCOMPLETE_MARKER_FILENAME,
     BootstrapMarkerAuthorityError,
     bootstrap_marker_path,
@@ -30,7 +30,7 @@ from okto_pulse.community.adapters.global_discovery_bootstrap_marker import (
     read_bootstrap_marker,
     write_bootstrap_marker,
 )
-from okto_pulse.core.kg.global_discovery_writer import (
+from core.kg.global_discovery_writer import (
     GlobalDiscoveryWriterLease,
 )
 

@@ -29,17 +29,17 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Spec, SpecStatus
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     SpecCreate,
     SpecResponse,
     SpecUpdate,
     TestScenario as ScenarioRead,
     TestScenarioWrite as ScenarioWrite,
 )
-from okto_pulse.core.services.main import SpecService
-from okto_pulse.core.services.test_scenario_lifecycle import (
+from core.services.main import SpecService
+from core.services.test_scenario_lifecycle import (
     InvalidScenarioTypeError,
     VALID_SCENARIO_TYPES,
 )
@@ -483,8 +483,8 @@ async def test_mcp_authoring_and_list_filter_publish_closed_enum():
 async def test_real_fastmcp_transport_rejects_invalid_value_and_type_alias():
     from fastmcp import Client
 
-    from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-    from okto_pulse.core.ports.mcp_resources import (
+    from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+    from core.ports.mcp_resources import (
         StaticMcpResourceCatalog,
         freeze_mcp_resource_catalog,
     )

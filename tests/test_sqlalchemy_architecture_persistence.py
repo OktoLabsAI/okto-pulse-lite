@@ -9,14 +9,14 @@ import pytest_asyncio
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
 
-from okto_pulse.community.adapters.sqlalchemy_models import ArchitectureDesign, Base, Board, Ideation
+from pulse_lite.adapters.sqlalchemy_models import ArchitectureDesign, Base, Board, Ideation
 
-from okto_pulse.community.adapters.sqlalchemy_architecture_persistence import (
+from pulse_lite.adapters.sqlalchemy_architecture_persistence import (
     CommunitySqlAlchemyArchitecturePersistence,
 )
-from okto_pulse.core.ports.architecture_persistence import ArchitectureRecord
+from core.ports.architecture_persistence import ArchitectureRecord
 
 
 class _RollbackContext:

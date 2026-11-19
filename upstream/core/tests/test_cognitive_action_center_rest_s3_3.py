@@ -22,8 +22,8 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
-import okto_pulse.community.api.cognitive_action_center as ac_api
-from okto_pulse.community.api.cognitive_action_center import (
+import pulse_lite.api.cognitive_action_center as ac_api
+from pulse_lite.api.cognitive_action_center import (
     CognitiveClearRequest,
     CognitiveSkipRequest,
     clear_cognitive_skip_endpoint,
@@ -31,15 +31,15 @@ from okto_pulse.community.api.cognitive_action_center import (
     list_cognitive_readiness_items,
     record_cognitive_skip_endpoint,
 )
-from okto_pulse.community.api.router import api_router
-from okto_pulse.core.kg.cognitive_readiness import CognitiveReadinessService
-from okto_pulse.core.kg.rebuild_audit import (
+from pulse_lite.api.router import api_router
+from core.kg.cognitive_readiness import CognitiveReadinessService
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.runtime_registry import resolve_unit_of_work_factory
 from sqlalchemy_test_models import Board, ConsolidationDeadLetter
 
 NOW = datetime(2026, 6, 17, 12, 0, 0, tzinfo=timezone.utc)
@@ -113,7 +113,7 @@ def _use_store(monkeypatch, store):
 
 
 def _enable_global_flag(monkeypatch):
-    from okto_pulse.core.infra import config as config_mod
+    from core.infra import config as config_mod
     settings = config_mod.get_settings()
     monkeypatch.setattr(
         settings, "cognitive_readiness_blocking_enabled", True, raising=False
@@ -462,7 +462,7 @@ async def test_rest_mcp_skip_parity(tmp_path, db_factory, monkeypatch):
 
     # MCP skip (UUID_B) — mesmo store via env
     monkeypatch.setenv("OKTO_PULSE_REBUILD_BASE_DIR", str(tmp_path))
-    import okto_pulse.core.mcp.server as mcp_server
+    import core.mcp.server as mcp_server
 
     async def _fake_ctx(board_id):
         return SimpleNamespace(agent_id="mcp-agent")
@@ -492,8 +492,8 @@ async def test_rest_routes_via_client(tmp_path, db_factory):
     await _board(db_factory, board)
     app = FastAPI()
     app.include_router(api_router)
-    from okto_pulse.community.api import auth_deps as _auth_mod
-    from okto_pulse.community.api.deps import get_unit_of_work
+    from pulse_lite.api import auth_deps as _auth_mod
+    from pulse_lite.api.deps import get_unit_of_work
 
     async def _fake_user():
         return "u"

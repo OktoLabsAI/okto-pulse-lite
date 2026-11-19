@@ -7,7 +7,7 @@ import json
 
 import pytest
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
@@ -15,20 +15,20 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from core.domain.realm import RealmScope
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import (
+from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
     CommunitySqlAlchemyKnowledgePropagationStore,
     _bound_assignment,
     _current_physical_source,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     Card,
     Ideation,
@@ -42,7 +42,7 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     Spec,
     SpecKnowledgeBase,
 )
-from okto_pulse.core.domain.knowledge_selection import (
+from core.domain.knowledge_selection import (
     KnowledgeAssignment,
     KnowledgeAssignmentState,
     KnowledgeOriginClass,
@@ -51,8 +51,8 @@ from okto_pulse.core.domain.knowledge_selection import (
     KnowledgeSelectionState,
     KnowledgeTargetType,
 )
-from okto_pulse.core.domain.resource_revision import ResourceRevisionStamp
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.domain.resource_revision import ResourceRevisionStamp
+from core.ports.knowledge_propagation import (
     KnowledgeIdempotencyLookup,
     KnowledgeMutationAttempt,
     KnowledgeMutationKind,
@@ -70,7 +70,7 @@ from okto_pulse.core.ports.knowledge_propagation import (
     KnowledgeRecordKind,
     TemporalKnowledgeAssignment,
 )
-from okto_pulse.core.services.knowledge_propagation import (
+from core.services.knowledge_propagation import (
     KnowledgeMutationCommand,
     KnowledgePropagationService,
     KnowledgePropagationServiceError,

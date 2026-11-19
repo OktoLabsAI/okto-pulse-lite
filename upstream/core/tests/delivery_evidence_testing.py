@@ -11,7 +11,7 @@ from unittest.mock import AsyncMock
 
 
 def install_complete_delivery_port(monkeypatch):
-    from okto_pulse.core.services import delivery_evidence
+    from core.services import delivery_evidence
     from test_execution_contract import adopted_snapshot
 
     snapshot = adopted_snapshot()
@@ -39,7 +39,7 @@ def install_complete_delivery_port(monkeypatch):
 
 def install_complete_card_delivery_port(monkeypatch):
     """Provide accepted Card proof explicitly for unrelated lifecycle tests."""
-    from okto_pulse.core.services import delivery_evidence
+    from core.services import delivery_evidence
     from sqlalchemy import select
     from sqlalchemy_test_models import Card
 

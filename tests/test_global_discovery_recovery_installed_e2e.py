@@ -39,7 +39,7 @@ import httpx
 import pytest
 from fastmcp import Client
 
-from okto_pulse.core.application.boundary.repository_checkout import (
+from core.application.boundary.repository_checkout import (
     resolve_repository_checkout,
 )
 from packaging.requirements import Requirement
@@ -527,8 +527,8 @@ import sys
 from importlib.metadata import distribution, version
 from pathlib import Path
 
-import okto_pulse.community
-import okto_pulse.core
+import pulse_lite
+import core
 import okto_grafx
 import google_crc32c
 import numpy
@@ -536,8 +536,8 @@ import numpy
 workspace = Path(os.environ["E2E_WORKSPACE_ROOT"]).resolve()
 venv = Path(sys.prefix).resolve()
 origins = {
-    "community": str(Path(okto_pulse.community.__file__).resolve()),
-    "core": str(Path(okto_pulse.core.__file__).resolve()),
+    "community": str(Path(pulse_lite.__file__).resolve()),
+    "core": str(Path(core.__file__).resolve()),
     "grafx": str(Path(okto_grafx.__file__).resolve()),
 }
 for origin in origins.values():
@@ -583,7 +583,7 @@ console_scripts = {
     for entry in community.entry_points
     if entry.group == "console_scripts"
 }
-assert console_scripts["okto-pulse"] == "okto_pulse.community.cli:main"
+assert console_scripts["okto-pulse"] == "pulse_lite.cli:main"
 
 javascript = []
 for package_path in community.files or ():
@@ -637,10 +637,10 @@ print(json.dumps({
     resource_manifest_script = r"""
 import json
 
-from okto_pulse.community.adapters.resources import (
+from pulse_lite.adapters.resources import (
     register_and_freeze_community_resource_catalog,
 )
-from okto_pulse.core.composition import RuntimeValueRegistry, runtime_value_scope
+from core.composition import RuntimeValueRegistry, runtime_value_scope
 
 runtime_values = RuntimeValueRegistry()
 with runtime_value_scope(runtime_values):
@@ -731,7 +731,7 @@ with runtime_value_scope(runtime_values):
 import json
 import os
 
-from okto_pulse.core.services.application_agents import (
+from core.services.application_agents import (
     credential_marker,
     hash_api_key,
 )
@@ -1038,17 +1038,17 @@ from pathlib import Path
 import google_crc32c
 import numpy
 import okto_grafx
-import okto_pulse.community
+import pulse_lite
 from okto_grafx import connect
-from okto_pulse.community.adapters.graph_backend_binding import (
+from pulse_lite.adapters.graph_backend_binding import (
     CommunityGraphBackendBindingStore,
 )
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.community.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
+from pulse_lite.config import CommunitySettings
+from pulse_lite.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
 
 venv = Path(sys.prefix).resolve()
 workspace = Path(os.environ["E2E_WORKSPACE_ROOT"]).resolve()
-for module in (okto_grafx, okto_pulse.community):
+for module in (okto_grafx, pulse_lite):
     origin = Path(module.__file__).resolve()
     assert venv in origin.parents, (venv, origin)
     assert workspace not in origin.parents, (workspace, origin)
@@ -1169,8 +1169,8 @@ def _server_launcher(
                 "import json as _json",
                 "import time as _time",
                 "from pathlib import Path as _Path",
-                "from okto_pulse.community.adapters import grafx_global_discovery_recovery as _recovery",
-                "from okto_pulse.community.adapters import global_discovery_layout as _layout",
+                "from pulse_lite.adapters import grafx_global_discovery_recovery as _recovery",
+                "from pulse_lite.adapters import global_discovery_layout as _layout",
                 "_signal_file = _Path(os.environ['OKTO_E2E_BUILDING_GATE_SIGNAL_FILE'])",
                 "_real_write_json_atomic = _recovery.write_json_atomic",
                 (
@@ -1199,7 +1199,7 @@ def _server_launcher(
     elif mode == "paused":
         statements.extend(
             [
-                "from okto_pulse.community.adapters import global_discovery_recovery_worker as _worker",
+                "from pulse_lite.adapters import global_discovery_recovery_worker as _worker",
                 "def _paused_start(self):\n    return None",
                 "_worker.CommunityRecoveryPreparationPoller.start = _paused_start",
             ]
@@ -1218,8 +1218,8 @@ def _server_launcher(
                 "import hashlib as _hashlib",
                 "import json as _json",
                 "from pathlib import Path as _Path",
-                "import okto_pulse.core.kg.global_discovery_recovery as _core_recovery",
-                "from okto_pulse.community.adapters import global_discovery_recovery_worker as _worker",
+                "import core.kg.global_discovery_recovery as _core_recovery",
+                "from pulse_lite.adapters import global_discovery_recovery_worker as _worker",
                 "_z2_target = _Path(os.environ['OKTO_E2E_Z2_TARGET_FILE'])",
                 "_z2_signal = _Path(os.environ['OKTO_E2E_Z2_SIGNAL_FILE'])",
                 "_z2_tripwire = _Path(os.environ['OKTO_E2E_Z2_TRIPWIRE_MARKER'])",
@@ -1301,7 +1301,7 @@ def _server_launcher(
                 "import time as _time",
                 "from datetime import datetime as _UtcDateTime, timezone as _UtcTimezone",
                 "from pathlib import Path as _Path",
-                "from okto_pulse.community.adapters import global_discovery_recovery_worker as _worker",
+                "from pulse_lite.adapters import global_discovery_recovery_worker as _worker",
                 "_poll_signal = _Path(os.environ['OKTO_E2E_ADOPTION_POLL_SIGNAL_FILE'])",
                 "_gate_target = _Path(os.environ['OKTO_E2E_SUBMIT_GATE_TARGET_FILE'])",
                 "_gate_signal = _Path(os.environ['OKTO_E2E_SUBMIT_GATE_SIGNAL_FILE'])",
@@ -1370,7 +1370,7 @@ def _server_launcher(
                 "import json as _json",
                 "import time as _time",
                 "from pathlib import Path as _Path",
-                "from okto_pulse.community.adapters import global_discovery_recovery_worker as _worker",
+                "from pulse_lite.adapters import global_discovery_recovery_worker as _worker",
                 "_gate_target = _Path(os.environ['OKTO_E2E_RESUME_GATE_TARGET_FILE'])",
                 "_gate_signal = _Path(os.environ['OKTO_E2E_RESUME_GATE_SIGNAL_FILE'])",
                 "_gate_release = _Path(os.environ['OKTO_E2E_RESUME_GATE_RELEASE_FILE'])",
@@ -1413,9 +1413,9 @@ def _server_launcher(
                 "from pathlib import Path as _Path",
                 "import time as _time",
                 "import traceback as _traceback",
-                "import okto_pulse.core.kg.rebuild_confirmation as _confirmation",
-                "from okto_pulse.community.adapters import global_discovery_recovery_preparation as _preparation",
-                "from okto_pulse.community.adapters import global_discovery_recovery_worker as _worker",
+                "import core.kg.rebuild_confirmation as _confirmation",
+                "from pulse_lite.adapters import global_discovery_recovery_preparation as _preparation",
+                "from pulse_lite.adapters import global_discovery_recovery_worker as _worker",
                 "_clock_file = _Path(os.environ['OKTO_E2E_CONFIRMATION_CLOCK_FILE'])",
                 "_fail_once_marker = _Path(os.environ['OKTO_E2E_FAIL_ONCE_MARKER'])",
                 "_preparation_release_file = _Path(os.environ['OKTO_E2E_PREPARATION_RELEASE_FILE'])",
@@ -1470,8 +1470,8 @@ def _server_launcher(
             statements.extend(
                 [
                     "import json as _json",
-                    "from okto_pulse.community.adapters import grafx_global_discovery_recovery as _recovery",
-                "from okto_pulse.community.adapters import global_discovery_layout as _layout",
+                    "from pulse_lite.adapters import grafx_global_discovery_recovery as _recovery",
+                "from pulse_lite.adapters import global_discovery_layout as _layout",
                     "_fence_target = _Path(os.environ['OKTO_E2E_FENCE_LOSS_TARGET_FILE'])",
                     "_fence_signal = _Path(os.environ['OKTO_E2E_FENCE_LOSS_SIGNAL_FILE'])",
                     "_fence_debug = _Path(os.environ.get('OKTO_E2E_FENCE_DEBUG_FILE', ''))",
@@ -1548,7 +1548,7 @@ def _server_launcher(
         [
             "import runpy as _runpy",
             "_runpy.run_path(os.environ['OKTO_E2E_INTERNAL_CONTROL_HELPER'])['install']()",
-            "from okto_pulse.community.cli import main as _main",
+            "from pulse_lite.cli import main as _main",
             "_main()",
         ]
     )
@@ -2722,10 +2722,10 @@ from datetime import datetime, timezone
 
 from sqlalchemy import create_engine
 
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     SQLAlchemyRecoveryRunStore,
 )
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.ports.global_discovery_recovery_control import (
     RecoveryDispatchClaimConflict,
     RecoveryProgressCounts,
     RecoveryTerminalOutcome,

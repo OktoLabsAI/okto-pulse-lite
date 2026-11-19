@@ -26,30 +26,30 @@ from kg_registry_testing import (  # noqa: E402
     RealBoardGraphTransactionForTests,
     configure_test_kg_registry,
 )
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (  # noqa: E402
+from pulse_lite.adapters.sqlalchemy_consolidation import (  # noqa: E402
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_ledger import (  # noqa: E402
+from pulse_lite.adapters.sqlalchemy_delivery_ledger import (  # noqa: E402
     CommunitySqlAlchemyDeliveryLedger,
 )
-from okto_pulse.core.application.processors import consolidation  # noqa: E402
-from okto_pulse.core.application.processors.consolidation import (  # noqa: E402
+from core.application.processors import consolidation  # noqa: E402
+from core.application.processors.consolidation import (  # noqa: E402
     ConsolidationProcessor,
 )
-from okto_pulse.core.ports.consolidation import (  # noqa: E402
+from core.ports.consolidation import (  # noqa: E402
     get_consolidation_persistence_port,
     register_consolidation_persistence_port,
 )
-from okto_pulse.core.ports.delivery_ledger import (  # noqa: E402
+from core.ports.delivery_ledger import (  # noqa: E402
     DeliveryState,
     get_delivery_ledger_port,
     register_delivery_ledger_port,
     reset_delivery_ledger_port_for_tests,
 )
-from okto_pulse.core.ports.reconcile_intent import (  # noqa: E402
+from core.ports.reconcile_intent import (  # noqa: E402
     ReconcileIntentCreate,
 )
-from okto_pulse.core.ports.tombstone import DeletionTombstoneAdvance  # noqa: E402
+from core.ports.tombstone import DeletionTombstoneAdvance  # noqa: E402
 from r2_scenario_helpers import (  # noqa: E402
     first_canonical_node,
     new_board,
@@ -114,7 +114,7 @@ async def test_graph_commit_crash_recovers_to_one_atomic_attempt_zero(
 
     delete_event_id = f"card6-delete-{spec_id}"
     observed_reconciliations = []
-    from okto_pulse.core.kg import canonical_stale_reconciler
+    from core.kg import canonical_stale_reconciler
 
     real_reconcile = canonical_stale_reconciler.reconcile_stale_canonical
     real_transfer = consolidation._transfer_stale_reconcile_ownership

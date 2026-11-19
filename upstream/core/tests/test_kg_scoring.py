@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.kg.scoring import (
+from core.kg.scoring import (
     BATCH_UPDATE_THRESHOLD,
     CLAMP_MAX,
     CLAMP_MIN,
@@ -261,7 +261,7 @@ def test_priority_boost_table_caps_at_02():
 
 def test_ts5_node_candidate_default_priority_boost():
     """TS5 (AC8): NodeCandidate defaults priority_boost to 0.0."""
-    from okto_pulse.core.kg.schemas import KGNodeType, NodeCandidate
+    from core.kg.schemas import KGNodeType, NodeCandidate
 
     cand = NodeCandidate(
         candidate_id="c1",
@@ -275,7 +275,7 @@ def test_node_candidate_rejects_unknown_confidence_alias():
     """Agent write typos must fail instead of silently using the 0.7 default."""
     from pydantic import ValidationError
 
-    from okto_pulse.core.kg.schemas import KGNodeType, NodeCandidate
+    from core.kg.schemas import KGNodeType, NodeCandidate
 
     with pytest.raises(ValidationError, match="confidence"):
         NodeCandidate(
@@ -298,7 +298,7 @@ def test_ts5_node_candidate_rejects_boost_above_cap():
     """TS5: priority_boost > 0.2 raises Pydantic ValidationError."""
     from pydantic import ValidationError
 
-    from okto_pulse.core.kg.schemas import KGNodeType, NodeCandidate
+    from core.kg.schemas import KGNodeType, NodeCandidate
 
     with pytest.raises(ValidationError):
         NodeCandidate(
@@ -312,7 +312,7 @@ def test_ts5_node_candidate_rejects_boost_above_cap():
 def test_ts5_node_candidate_rejects_negative_boost():
     from pydantic import ValidationError
 
-    from okto_pulse.core.kg.schemas import KGNodeType, NodeCandidate
+    from core.kg.schemas import KGNodeType, NodeCandidate
 
     with pytest.raises(ValidationError):
         NodeCandidate(

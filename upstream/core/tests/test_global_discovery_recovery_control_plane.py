@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.kg.global_discovery_recovery_control import (
+from core.kg.global_discovery_recovery_control import (
     GLOBAL_RECOVERY_SLOT_ID,
     RecoveryAuditReasonInvalid,
     RecoveryBindingConflict,
@@ -33,7 +33,7 @@ from okto_pulse.core.kg.global_discovery_recovery_control import (
     RecoveryWorkerResult,
     recovery_attempt_id,
 )
-from okto_pulse.core.kg.providers.testing.memory_recovery_run_store import (
+from core.kg.providers.testing.memory_recovery_run_store import (
     MemoryRecoveryControlStore as _MemoryRecoveryControlStore,
 )
 

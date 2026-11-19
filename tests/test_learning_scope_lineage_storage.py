@@ -2,8 +2,8 @@
 import pytest
 from sqlalchemy import event
 
-from okto_pulse.core.application.learning_supersedence import stage_learning_scope_replacement
-from okto_pulse.core.ports.kg_cognitive_source import BoundedCognitiveHistoryReader, CognitiveSourceUnavailable
+from core.application.learning_supersedence import stage_learning_scope_replacement
+from core.ports.kg_cognitive_source import BoundedCognitiveHistoryReader, CognitiveSourceUnavailable
 from test_learning_scope_history import store as _store, source_records as _source_records
 from test_kg_cognitive_source_adapter import BOARD, _record
 
@@ -46,7 +46,7 @@ async def test_invalid_read_budget_is_rejected(store, limit):
 
 
 async def test_capture_list_reports_only_committed_historical_linkage(store, source_records, monkeypatch):
-    from okto_pulse.core.application import learning_capture
+    from core.application import learning_capture
     adapter, factory = store
     previous, _, capture, successor = source_records(BOARD)
     monkeypatch.setattr(learning_capture, 'require_cognitive_source_store', lambda: adapter)

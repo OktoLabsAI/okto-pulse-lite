@@ -20,18 +20,18 @@ from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.schema import CreateTable
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board as SqlAlchemyBoard,
     DefaultBoardConfiguration,
 )
-from okto_pulse.community.adapters.sqlalchemy_repositories import (
+from pulse_lite.adapters.sqlalchemy_repositories import (
     board_to_domain,
     board_to_row,
 )
-from okto_pulse.community.api import boards as boards_api
-from okto_pulse.core.domain.entities import Board
-from okto_pulse.core.models.schemas import BoardResponse, BoardSettings
-from okto_pulse.core.ports.authentication import Principal
+from pulse_lite.api import boards as boards_api
+from core.domain.entities import Board
+from core.models.schemas import BoardResponse, BoardSettings
+from core.ports.authentication import Principal
 
 
 FLAG = "skip_code_evidence_coverage_global"

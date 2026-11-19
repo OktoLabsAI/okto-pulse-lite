@@ -12,7 +12,7 @@ from analytics_native_cases import (
     evaluate_case,
     assert_no_retired_fields,
 )
-from okto_pulse.core.services import analytics_service as service
+from core.services import analytics_service as service
 
 EXPECTED = json.loads(
     (

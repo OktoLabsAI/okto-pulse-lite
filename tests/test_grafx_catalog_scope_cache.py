@@ -15,7 +15,7 @@ from typing import Any
 
 import pytest
 from okto_grafx import Database
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphError,
 )
@@ -29,7 +29,7 @@ from test_grafx_graph_transaction import (
 from test_grafx_graph_transaction import fence as _fence_fixture
 from test_grafx_graph_transaction import grafx_database as _grafx_database_fixture
 
-from okto_pulse.community.adapters.grafx_graph_transaction import (
+from pulse_lite.adapters.grafx_graph_transaction import (
     CommunityGrafxGraphTransaction,
     _GrafxTransactionScope,
 )

@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.global_discovery_reindex import (
+from core.kg.global_discovery_reindex import (
     GlobalDiscoveryReindexStatusStore,
     GlobalDiscoveryReindexer,
     ReindexAttempt,
@@ -28,8 +28,8 @@ from okto_pulse.core.kg.global_discovery_reindex import (
     get_reindex_samples,
     reset_reindex_counter,
 )
-from okto_pulse.core.kg.global_discovery_writer import GlobalDiscoveryWriterLease
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
+from core.kg.global_discovery_writer import GlobalDiscoveryWriterLease
+from core.kg.rebuild_generation import generate_kg_generation_id
 
 
 BOARD = "board-001"
@@ -390,7 +390,7 @@ class _BrokenStore:
         self.calls: list[dict] = []
 
     def record(self, **kwargs):
-        from okto_pulse.core.kg.global_discovery_reindex import (
+        from core.kg.global_discovery_reindex import (
             ReindexErrorCode,
             ReindexRecordResult,
         )

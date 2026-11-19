@@ -8,17 +8,17 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.scope import ActorScope, QueryScope
-from okto_pulse.core.application.boundary.query_scope_gate import (
+from core.application.scope import ActorScope, QueryScope
+from core.application.boundary.query_scope_gate import (
     query_scope_policy_violations,
     run_query_scope_policy_gate,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.infra.database import get_session_factory
+from core.application.use_cases.base import ActorContext
+from core.domain.realm import RealmScope
+from core.infra.database import get_session_factory
 from sqlalchemy_test_models import Board
-from okto_pulse.core.services import BoardService
-from okto_pulse.core.services.main import _board_scope_clauses
+from core.services import BoardService
+from core.services.main import _board_scope_clauses
 
 
 CORE_ROOT = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
@@ -101,12 +101,12 @@ def test_scope_contract_is_transport_and_persistence_free() -> None:
     forbidden_roots = {
         "fastapi",
         "sqlalchemy",
-        "okto_pulse.community",
-        "okto_pulse.community.api",
-        "okto_pulse.core.infra",
-        "okto_pulse.core.models",
-        "okto_pulse.core.repositories",
-        "okto_pulse.core.services",
+        "pulse_lite",
+        "pulse_lite.api",
+        "core.infra",
+        "core.models",
+        "core.repositories",
+        "core.services",
     }
     assert not {
         module

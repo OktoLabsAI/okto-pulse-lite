@@ -24,9 +24,9 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.application.boundary.final_clean_core_full_smoke as _mod
-from okto_pulse.core.application.boundary.community_smoke import CommandResult
-from okto_pulse.core.application.boundary.final_clean_core_full_smoke import (
+import core.application.boundary.final_clean_core_full_smoke as _mod
+from core.application.boundary.community_smoke import CommandResult
+from core.application.boundary.final_clean_core_full_smoke import (
     CoreSmokeInstallAdapter,
     FullModePrerequisites,
     PrerequisiteCheck,
@@ -35,11 +35,11 @@ from okto_pulse.core.application.boundary.final_clean_core_full_smoke import (
     run_final_clean_core_full_mode,
     run_full_mode_smoke,
 )
-from okto_pulse.core.application.boundary.final_clean_core_runner import (
+from core.application.boundary.final_clean_core_runner import (
     RunnerGateResult,
 )
-from okto_pulse.core.application.boundary.report import GateReport
-from okto_pulse.core.application.boundary.community_smoke import SmokeInstallInput
+from core.application.boundary.report import GateReport
+from core.application.boundary.community_smoke import SmokeInstallInput
 
 MODULE_PY = Path(_mod.__file__).resolve()
 
@@ -303,7 +303,7 @@ def test_real_core_adapter_confines_install_to_sandbox(tmp_path):
     adapter = CoreSmokeInstallAdapter(
         gate_input=SmokeInstallInput(
             wheel_path=Path("dist/core.whl"),
-            expected_imports=("okto_pulse.core.application.boundary",),
+            expected_imports=("core.application.boundary",),
         ),
         runner=_Runner(),
     )
@@ -378,11 +378,11 @@ def test_module_does_not_import_community():
             imported.extend(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
             imported.append(node.module)
-    assert not any(name.startswith("okto_pulse.community") for name in imported), imported
+    assert not any(name.startswith("pulse_lite") for name in imported), imported
 
 
 def test_exported_from_boundary_package():
-    import okto_pulse.core.application.boundary as boundary
+    import core.application.boundary as boundary
 
     assert "run_full_mode_smoke" in boundary.__all__
     assert "run_final_clean_core_full_mode" in boundary.__all__

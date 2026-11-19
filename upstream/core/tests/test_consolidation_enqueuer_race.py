@@ -31,10 +31,10 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.core.events.handlers.consolidation_enqueuer import (
+from core.events.handlers.consolidation_enqueuer import (
     ConsolidationEnqueuer,
 )
-from okto_pulse.core.events.types import CardMoved, StoryMoved
+from core.events.types import CardMoved, StoryMoved
 from sqlalchemy_test_models import (
     ArtifactDeletionTombstone,
     Base,

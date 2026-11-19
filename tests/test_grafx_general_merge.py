@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 from okto_grafx import connect
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError, GraphLockContention
-from okto_pulse.core.kg.tier_power import TierPowerError
+from core.kg.interfaces.graph_errors import GraphError, GraphLockContention
+from core.kg.tier_power import TierPowerError
 
-from okto_pulse.community.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from pulse_lite.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
 
 
 BOARD = "isolated-general-merge"
@@ -45,12 +45,12 @@ def provider(db, fence):
 
 def test_qualification_imports_the_requested_package_roots():
     import okto_grafx
-    import okto_pulse.community
-    import okto_pulse.core
+    import pulse_lite
+    import core
 
     for module, variable in ((okto_grafx, "GRAFX_QUALIFICATION_REPO"),
-                             (okto_pulse.community, "OKTO_PULSE_COMMUNITY_REPO"),
-                             (okto_pulse.core, "OKTO_PULSE_CORE_REPO")):
+                             (pulse_lite, "OKTO_PULSE_COMMUNITY_REPO"),
+                             (core, "OKTO_PULSE_CORE_REPO")):
         installed = os.environ.get("GRAFX_QUALIFICATION_SITE_PACKAGES")
         configured = os.environ.get(variable)
         if installed or configured:

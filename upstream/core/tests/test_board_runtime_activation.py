@@ -7,13 +7,13 @@ import threading
 
 import pytest
 
-from okto_pulse.core.application.use_cases import boards_crud as module
-from okto_pulse.core.application.use_cases import authorization
-from okto_pulse.core.application import kg_runtime_access
-from okto_pulse.core.application.use_cases.base import EntityNotFoundError, PermissionDeniedError
-from okto_pulse.core.kg import guarded_write
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable, GraphUnavailable
-from okto_pulse.core.kg.interfaces.graph_lifecycle import GraphHandle
+from core.application.use_cases import boards_crud as module
+from core.application.use_cases import authorization
+from core.application import kg_runtime_access
+from core.application.use_cases.base import EntityNotFoundError, PermissionDeniedError
+from core.kg import guarded_write
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable, GraphUnavailable
+from core.kg.interfaces.graph_lifecycle import GraphHandle
 
 
 @pytest.fixture
@@ -79,7 +79,7 @@ async def test_existing_reader_does_not_acquire_busy_writer_or_repeat_durability
     activation.lifecycle.observe_prepared_reader = observe
     def refused(*args, **kwargs):
         raise AssertionError('prepared reader must not acquire writer')
-    from okto_pulse.core.kg import guarded_write as guards
+    from core.kg import guarded_write as guards
     original = guards.guarded_board_write
     guards.guarded_board_write = refused
     try:
@@ -100,7 +100,7 @@ async def test_missing_prepared_reader_preserves_full_cold_activation(activation
 
 @pytest.mark.asyncio
 async def test_cold_guard_admission_contention_is_busy_before_any_lifecycle(activation, monkeypatch):
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphActivationBusy
+    from core.kg.interfaces.graph_errors import GraphActivationBusy
     activation.lifecycle.observe_prepared_reader = lambda board: None
     failure = guarded_write.GuardedWriteError('lock_contention', 'private owner details', retryable=True)
 
@@ -124,7 +124,7 @@ async def test_cold_guard_admission_contention_is_busy_before_any_lifecycle(acti
 @pytest.mark.asyncio
 @pytest.mark.parametrize('phase', ['open', 'durable', 'owned', 'exit'])
 async def test_cold_contention_after_guard_entry_is_never_replayable_busy(activation, monkeypatch, phase):
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphActivationBusy
+    from core.kg.interfaces.graph_errors import GraphActivationBusy
     activation.lifecycle.observe_prepared_reader = lambda board: None
     failure = guarded_write.GuardedWriteError('lock_contention', 'private owner details', retryable=True)
 
@@ -174,7 +174,7 @@ async def test_prepared_reader_refusal_is_not_cold_recovery(activation):
 
 @pytest.mark.asyncio
 async def test_busy_observation_can_recover_without_replaying_durability(activation):
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphActivationBusy, GraphQueryTimeout
+    from core.kg.interfaces.graph_errors import GraphActivationBusy, GraphQueryTimeout
     observations = iter([GraphQueryTimeout('reader admission expired'), handle()])
     def observe(board):
         result = next(observations)
@@ -195,7 +195,7 @@ async def test_busy_observation_can_recover_without_replaying_durability(activat
 
 @pytest.mark.asyncio
 async def test_cold_lifecycle_timeout_is_not_replayable_activation_busy(activation):
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphActivationBusy, GraphQueryTimeout
+    from core.kg.interfaces.graph_errors import GraphActivationBusy, GraphQueryTimeout
     activation.lifecycle.observe_prepared_reader = lambda board: None
     failure = GraphQueryTimeout('durability failed')
     def timeout():

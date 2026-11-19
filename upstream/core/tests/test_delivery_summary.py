@@ -3,12 +3,12 @@ from datetime import datetime, timezone
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models.delivery_readiness import DeliveryReadinessContext
-from okto_pulse.core.models.delivery_summary import (
+from core.models.delivery_readiness import DeliveryReadinessContext
+from core.models.delivery_summary import (
     DeliverySummaryCard, DeliverySummaryCardFacts, DeliverySummaryProjection,
     DeliverySummaryScope, TaskRequirementSummary,
 )
-from okto_pulse.core.services.delivery_summary import (
+from core.services.delivery_summary import (
     build_delivery_summary_population, page_delivery_summary,
 )
 from test_delivery_readiness_contracts import metric

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.af35_s5_relational_final_gate import (
+from core.application.boundary.af35_s5_relational_final_gate import (
     AF35_S5_DOC_BLOCK_BEGIN,
     AF35_S5_DOC_BLOCK_END,
     AF35_S5_SOURCE_BLOCK_BEGIN,

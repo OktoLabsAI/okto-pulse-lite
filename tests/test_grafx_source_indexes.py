@@ -3,12 +3,12 @@ from dataclasses import replace
 
 import okto_grafx
 import pytest
-from okto_pulse.community.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
-from okto_pulse.community.adapters.grafx_source_indexes import (
+from pulse_lite.adapters.grafx_schema_manifest import PULSE_GRAFX_SCHEMA_MANIFEST
+from pulse_lite.adapters.grafx_source_indexes import (
     ensure_pulse_grafx_source_indexes, pulse_source_index_name,
     validate_pulse_grafx_source_index,
 )
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
 
 
 MANIFEST = replace(PULSE_GRAFX_SCHEMA_MANIFEST, nodes=tuple(

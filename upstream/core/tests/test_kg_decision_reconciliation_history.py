@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
-from okto_pulse.core.kg.primitives import (
+from core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.primitives import (
     _preserve_decision_history_for_updates,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     KGNodeType,
     NodeCandidate,
     ReconciliationHint,

@@ -9,14 +9,14 @@ from kg_registry_testing import (
     configure_real_graph_test_kg_registry,
     configure_test_kg_registry,
 )
-from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+from core.kg.interfaces.registry import get_kg_registry
+from core.kg.providers.testing.memory_graph_store import (
     InMemoryGraphRuntimeStore,
 )
 
 
 def _missing_community() -> None:
-    raise ModuleNotFoundError("No module named 'okto_pulse.community'")
+    raise ModuleNotFoundError("No module named 'pulse_lite'")
 
 
 def test_af04_contract_fake_mode_supplies_core_graph_runtime_store(monkeypatch):

@@ -12,14 +12,14 @@ from sqlalchemy import update
 
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_verification import prepare_reports
-from okto_pulse.community.adapters.delivery_readiness_cursor import CommunityReadinessCursorCodec
-from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader, CommunityReadinessClock
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
-from okto_pulse.core.models.delivery_readiness import DeliveryReadinessContext, ReadinessCursorBinding, ReadinessReadQuery
-from okto_pulse.core.ports.delivery_readiness import ReadinessReadError
-from okto_pulse.core.services.delivery_readiness import PreparedDeliveryReadiness, serialize_readiness_response
-from okto_pulse.core.services.delivery_readiness_diagnostics import compose_delivery_diagnostics
+from pulse_lite.adapters.delivery_readiness_cursor import CommunityReadinessCursorCodec
+from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader, CommunityReadinessClock
+from pulse_lite.adapters.sqlalchemy_models import Card
+from core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
+from core.models.delivery_readiness import DeliveryReadinessContext, ReadinessCursorBinding, ReadinessReadQuery
+from core.ports.delivery_readiness import ReadinessReadError
+from core.services.delivery_readiness import PreparedDeliveryReadiness, serialize_readiness_response
+from core.services.delivery_readiness_diagnostics import compose_delivery_diagnostics
 
 KEY = b'readiness-test-only-installation-key-32'
 ledger = delivery.ledger

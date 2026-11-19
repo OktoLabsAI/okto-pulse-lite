@@ -10,13 +10,13 @@ import pytest
 from fastapi import HTTPException, Request
 from pydantic import ValidationError
 
-from okto_pulse.community.api import analytics as analytics_api
-from okto_pulse.community.api.analytics_transport import (
+from pulse_lite.api import analytics as analytics_api
+from pulse_lite.api.analytics_transport import (
     CanonicalBoardKgAnalyticsResponseDTO,
     DeliveryIntelligenceResponseDTO,
 )
-from okto_pulse.core.application.use_cases import EntityNotFoundError
-from okto_pulse.core.ports.board_kg_analytics import (
+from core.application.use_cases import EntityNotFoundError
+from core.ports.board_kg_analytics import (
     BoardKgAnalyticsContractMismatch,
     BoardKgCognitiveStatus,
     BoardKgHistoricalAsOfUnsupported,

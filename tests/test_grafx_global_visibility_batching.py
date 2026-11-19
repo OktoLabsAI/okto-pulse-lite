@@ -1,7 +1,7 @@
 from okto_grafx import connect
-from okto_pulse.core.application.processors.global_outbox import GlobalOutboxProcessor
-from okto_pulse.community.adapters.grafx_global_discovery import ensure_current_grafx_global_schema
-from okto_pulse.community.adapters.grafx_global_discovery_runtime import CommunityGrafxGlobalDiscoveryRuntime
+from core.application.processors.global_outbox import GlobalOutboxProcessor
+from pulse_lite.adapters.grafx_global_discovery import ensure_current_grafx_global_schema
+from pulse_lite.adapters.grafx_global_discovery_runtime import CommunityGrafxGlobalDiscoveryRuntime
 
 
 def test_global_visibility_larger_than_native_parameter_limit(tmp_path):

@@ -5,20 +5,20 @@ from datetime import timedelta
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.policy_governance import WAIVER_REQUEST
-from okto_pulse.core.application.use_cases.semantic_guideline_governance import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.policy_governance import WAIVER_REQUEST
+from core.application.use_cases.semantic_guideline_governance import (
     RequestSemanticMetricWaiverCommand, RequestSemanticMetricWaiverUseCase,
     _evaluate_semantic_waiver_revalidation,
 )
-from okto_pulse.core.domain.guideline_policy import PolicyCurrentness
-from okto_pulse.core.domain.guideline_semantic_assessment import SemanticAssessmentContractError, SemanticMetricOutcome
-from okto_pulse.core.domain.guideline_semantic_currentness import SemanticAssessmentCurrentness, SemanticAssessmentCurrentnessReason
-from okto_pulse.core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
-from okto_pulse.core.domain.guideline_semantic_exceptions import (
+from core.domain.guideline_policy import PolicyCurrentness
+from core.domain.guideline_semantic_assessment import SemanticAssessmentContractError, SemanticMetricOutcome
+from core.domain.guideline_semantic_currentness import SemanticAssessmentCurrentness, SemanticAssessmentCurrentnessReason
+from core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
+from core.domain.guideline_semantic_exceptions import (
     SemanticMetricWaiverEventType, transition_semantic_metric_waiver,
 )
-from okto_pulse.core.domain.guideline_semantic_projection import project_semantic_waiver, SemanticGuidelineProjection
+from core.domain.guideline_semantic_projection import project_semantic_waiver, SemanticGuidelineProjection
 from test_skb31_semantic_guideline_v2_findings import _receipt, _result, _pinpoint, NOW
 from test_skb3_semantic_guideline_application import _Port, _Uow
 

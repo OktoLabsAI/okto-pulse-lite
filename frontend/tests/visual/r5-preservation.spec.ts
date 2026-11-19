@@ -77,6 +77,12 @@ for (const [variant, viewport] of Object.entries(viewports)) {
         if (entry === 'Board') {
           await expect(page.getByTestId('board-settings-modal')).toBeVisible();
           await expect(page.getByRole('tab', { name: 'Board Config' })).toBeVisible();
+          await capture(page, `${variant}-${panel}`);
+          const policy = page.getByTestId('reviewer-separation-mode');
+          await policy.scrollIntoViewIfNeeded();
+          await expect(policy).toBeInViewport();
+          await capture(page, `${variant}-reviewer-policy`);
+          return;
         } else if (entry === 'About') {
           await expect(page.getByText('Elastic License 2.0', { exact: false }).first()).toBeVisible();
         } else if (entry === 'Help') {

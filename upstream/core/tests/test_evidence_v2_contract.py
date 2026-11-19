@@ -6,11 +6,11 @@ from copy import deepcopy
 
 import pytest
 
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     SpecUpdate,
     TestScenarioEvidence as ScenarioEvidenceModel,
 )
-from okto_pulse.core.services.test_scenario_lifecycle import (
+from core.services.test_scenario_lifecycle import (
     compute_execution_attestation_sha256,
     compute_test_scenario_semantic_sha256,
     reexecutable_evidence_reference,
@@ -40,7 +40,7 @@ def _evidence(*, scenario_id: str = "ts_v2", outcome: str = "passed") -> dict:
         "provenance": {
             "producer": "okto-pulse-community",
             "producer_version": "0.3.0",
-            "adapter": "okto_pulse.community.adapters.test_evidence",
+            "adapter": "pulse_lite.adapters.test_evidence",
             "environment": "test",
         },
     }

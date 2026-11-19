@@ -9,8 +9,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases import admin_catalog
-from okto_pulse.core.application.use_cases.admin_catalog import (
+from core.application.use_cases import admin_catalog
+from core.application.use_cases.admin_catalog import (
     AssociateAmendmentRevisionCommand,
     AssociateAmendmentRevisionUseCase,
     CreateAmendmentRevisionCommand,
@@ -22,15 +22,15 @@ from okto_pulse.core.application.use_cases.admin_catalog import (
     TransitionAmendmentRevisionCommand,
     TransitionAmendmentRevisionUseCase,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.confirm_amendment_coverage import (
+from core.application.use_cases.confirm_amendment_coverage import (
     ConfirmAmendmentCoverageCommand,
     ConfirmAmendmentCoverageUseCase,
 )
-from okto_pulse.core.domain.realm import RealmScope
+from core.domain.realm import RealmScope
 
 
 class _Uow:

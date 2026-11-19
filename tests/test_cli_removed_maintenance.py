@@ -11,7 +11,7 @@ import sysconfig
 
 import pytest
 
-from okto_pulse.community import cli, config
+from pulse_lite import cli, config
 
 
 RETIRED_ARGUMENTS = (
@@ -69,16 +69,16 @@ def test_retired_handlers_and_exclusive_reset_module_are_absent():
     assert not hasattr(cli, "cmd_reset")
     assert not hasattr(cli, "cmd_verify_pipeline")
     assert importlib.util.find_spec(
-        "okto_pulse.community.commands.reset_graphs"
+        "pulse_lite.commands.reset_graphs"
     ) is None
     assert not [name for name in vars(cli) if name.startswith("cmd_kg_")]
     for helper in ("_apply_backfill", "_spec_to_dict", "_card_to_dict", "_sprint_to_dict",
                    "_json_field", "_configure_kg_restore_cold_registry"):
         assert not hasattr(cli, helper)
     assert importlib.util.find_spec(
-        "okto_pulse.community.commands.kg_migrate_schema"
+        "pulse_lite.commands.kg_migrate_schema"
     ) is None
-    assert importlib.util.find_spec("okto_pulse.core.kg.dedup_migration") is None
+    assert importlib.util.find_spec("core.kg.dedup_migration") is None
 
 
 def test_help_retains_product_setup_and_observation(monkeypatch, capsys):

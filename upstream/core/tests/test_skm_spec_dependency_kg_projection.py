@@ -6,41 +6,41 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors import consolidation
+from core.application.processors.consolidation import (
     ConsolidationProcessor,
     _commit_consolidation_with_board_graph_lifecycle,
     _worker_edge_to_candidate,
     _worker_node_to_candidate,
 )
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     DeterministicWorker,
 )
-from okto_pulse.core.kg import primitives
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg import primitives
+from core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.interfaces.graph_transaction import (
     ProjectionActiveSetIntent,
     ProjectionEdgeRef,
 )
-from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+from core.kg.providers.testing.memory_graph_store import (
     InMemoryGraphLifecycle,
     InMemoryGraphRuntimeStore,
     InMemoryGraphSchemaManager,
     InMemoryGraphStore,
     _InMemoryGraphTransactionScope,
 )
-from okto_pulse.core.kg.providers.testing.embedding import (
+from core.kg.providers.testing.embedding import (
     TestingStubEmbeddingProvider,
 )
-from okto_pulse.core.kg.schema_contract import relationship_endpoint_pairs
-from okto_pulse.core.kg.schemas import (
+from core.kg.schema_contract import relationship_endpoint_pairs
+from core.kg.schemas import (
     KGNodeType,
     NodeCandidate,
     ReconciliationHint,
     ReconciliationOperation,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
-from okto_pulse.core.ports.consolidation import ConsolidationQueueRecord
+from core.kg.transaction import TransactionOrchestrator
+from core.ports.consolidation import ConsolidationQueueRecord
 
 
 BOARD_ID = "board-skm"
@@ -574,9 +574,9 @@ async def test_ac20_core_rebuild_replays_precedence_and_erasure_removes_board(
     remove the complete board graph without affecting a surviving board.
     """
 
-    from okto_pulse.core.infra import storage as storage_module
-    from okto_pulse.core.kg import governance, interfaces as kg_interfaces
-    from okto_pulse.core.kg.global_discovery import clustering
+    from core.infra import storage as storage_module
+    from core.kg import governance, interfaces as kg_interfaces
+    from core.kg.global_discovery import clustering
 
     store = InMemoryGraphStore()
     schema = InMemoryGraphSchemaManager(store)

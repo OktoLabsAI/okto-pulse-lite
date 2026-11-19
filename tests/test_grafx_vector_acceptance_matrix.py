@@ -20,14 +20,14 @@ import okto_grafx
 import pytest
 from okto_grafx import Database, Timestamp, VectorValue
 from okto_grafx.errors import GrafxIndexError
-from okto_pulse.core.kg import cypher_templates as tpl
-from okto_pulse.core.kg.interfaces.graph_errors import GraphIndexUnavailable
-from okto_pulse.core.kg.schema_contract import VECTOR_INDEX_TYPES
+from core.kg import cypher_templates as tpl
+from core.kg.interfaces.graph_errors import GraphIndexUnavailable
+from core.kg.schema_contract import VECTOR_INDEX_TYPES
 
-from okto_pulse.community.adapters.grafx_board_vector_search import (
+from pulse_lite.adapters.grafx_board_vector_search import (
     CommunityGrafxBoardVectorSearch,
 )
-from okto_pulse.community.adapters.grafx_global_discovery import (
+from pulse_lite.adapters.grafx_global_discovery import (
     PULSE_GRAFX_GLOBAL_SCHEMA,
     certify_grafx_global_vector_indexes,
     ensure_current_grafx_global_schema,
@@ -36,11 +36,11 @@ from okto_pulse.community.adapters.grafx_global_discovery import (
     upsert_grafx_decision_digest_vector,
     validate_current_grafx_global_schema,
 )
-from okto_pulse.community.adapters.grafx_schema_bootstrap import (
+from pulse_lite.adapters.grafx_schema_bootstrap import (
     ensure_current_grafx_board_schema,
     validate_current_grafx_schema,
 )
-from okto_pulse.community.adapters.grafx_schema_manifest import (
+from pulse_lite.adapters.grafx_schema_manifest import (
     EMBEDDING_DIMENSION,
     PULSE_GRAFX_SCHEMA_MANIFEST,
 )

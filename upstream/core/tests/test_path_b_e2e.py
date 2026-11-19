@@ -26,17 +26,17 @@ import uuid
 import pytest
 from sqlalchemy.orm.attributes import flag_modified
 
-import okto_pulse.core.kg.rebuild_service as rebuild_service
-from okto_pulse.core.domain.amendment_eligibility import (
+import core.kg.rebuild_service as rebuild_service
+from core.domain.amendment_eligibility import (
     AmendmentLineageState,
     AmendmentRevisionStatus,
 )
-from okto_pulse.core.kg.board_rebuild_adapter import _expected_layers_from_sources
-from okto_pulse.core.kg.rebuild_service import (
+from core.kg.board_rebuild_adapter import _expected_layers_from_sources
+from core.kg.rebuild_service import (
     RebuildStepResult,
     _verify_materialized_layers,
 )
-from okto_pulse.core.kg.source_maturity import classify_source_for_kg
+from core.kg.source_maturity import classify_source_for_kg
 from sqlalchemy_test_models import (
     Board,
     BugSeverity,
@@ -46,13 +46,13 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.services.amendment_revision import AmendmentRevisionService
-from okto_pulse.core.services.amendment_revision_api import AmendmentRevisionApiService
-from okto_pulse.core.services.bug_regression_preview import (
+from core.models.schemas import CardMove
+from core.services.amendment_revision import AmendmentRevisionService
+from core.services.amendment_revision_api import AmendmentRevisionApiService
+from core.services.bug_regression_preview import (
     BugRegressionScenarioPreviewService,
 )
-from okto_pulse.core.services.main import CardOperationError, CardService
+from core.services.main import CardOperationError, CardService
 
 pytestmark = pytest.mark.asyncio
 
@@ -181,7 +181,7 @@ async def _make_artifact_ready(db, ids, *, with_evidence: bool = True):
 
 
 async def test_ts_64a2d5aa_positive_path_b_lifecycle_with_kg_checkpoints(monkeypatch):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_e2e(db)
@@ -301,7 +301,7 @@ async def _drive_amendment_variant(db, ids, variant: str) -> tuple[str, bool]:
     ],
 )
 async def test_ts_38dc9e19_false_variants_stay_blocked(variant, reason):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_e2e(db)
@@ -320,7 +320,7 @@ async def test_ts_38dc9e19_false_variants_stay_blocked(variant, reason):
 
 async def test_ts_38dc9e19_native_cross_spec_without_amendment_stays_blocked():
     """A native cross-Spec Bug without amendment is never closure-ready."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_e2e(db)
@@ -333,7 +333,7 @@ async def test_ts_38dc9e19_automated_evidence_without_required_fields_blocks_con
     (test_file_path / test_function) cannot satisfy the validator coverage
     precondition (G2): confirmation is refused, coverage stays pending and the
     gate keeps blocking — lineage/status alone is never sufficient."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_e2e(db)
@@ -373,8 +373,8 @@ async def test_ts_38dc9e19_automated_evidence_without_required_fields_blocks_con
 
 
 async def test_agent_facing_lifecycle_reaches_path_b_ready_and_gate_allows():
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.services.amendment_revision_api import AmendmentRevisionApiService
+    from core.infra.database import get_session_factory
+    from core.services.amendment_revision_api import AmendmentRevisionApiService
 
     async with get_session_factory()() as db:
         ids = await _seed_e2e(db)
@@ -453,7 +453,7 @@ async def test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypas
     """GOV-like end-to-end: a bug on an in_progress + content-locked spec, with NO
     direct test link, advances ONLY via an eligible Path B amendment + validator-
     confirmed coverage — never a bypass (fr_0d2f84a1, fr_646e69d2, fr_68dddce5)."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed_content_locked_no_direct_link(db)
@@ -551,7 +551,7 @@ async def _prepare_cross_spec_regression(db, *, confirmed: bool):
 
 
 async def test_confirmed_cross_spec_regression_can_start_bug_without_lane():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     async with get_session_factory()() as db:
         ids = await _prepare_cross_spec_regression(db, confirmed=True)
         moved = await CardService(db).move_card(
@@ -562,7 +562,7 @@ async def test_confirmed_cross_spec_regression_can_start_bug_without_lane():
 
 
 async def test_unconfirmed_cross_spec_regression_still_blocks_bug_start():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     async with get_session_factory()() as db:
         ids = await _prepare_cross_spec_regression(db, confirmed=False)
         await _assert_gate_blocks(db, ids, "coverage_pending")

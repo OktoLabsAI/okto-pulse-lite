@@ -26,12 +26,19 @@ The failures were in `HelpPanel.resourceGate.test.tsx` and two foreign Spec
 context cases in `CardModal.test.tsx`. The upstream browser run against the
 disposable server with the freshly built bundle measured 8 passed, 26 failed, 2 skipped and
 1 that did not run. This run included the upstream graph, historical archive,
-onboarding, lineage and delivery suites. The R5 preservation spec is measured
-separately.
+onboarding, lineage and delivery suites. The R5 preservation spec passed all
+16 desktop and mobile cases against the exact tagged bundle.
 
 The pristine tagged bundle and the exact R5 transplant returned identical
 HTML. The freshly rebuilt bundle generated a different HTML asset reference.
 The exact transplant check compares the shipped bundle from the tag.
 [Runtime evidence](inventory/transplant-runtime-comparison.json).
 
-Candidate screenshots, pixel comparisons and full UI parity are pending.
+The first R02 candidate passed the same 16 desktop and mobile cases.
+[Candidate captures](output/playwright/r5-candidate) and the
+[pixel measurements](inventory/visual-comparison.json) compare 28 viewport
+pairs. These measurements include differences from separate disposable boards
+and transient UI states. Eighteen pairs are pixel-identical. The reviewer
+policy captures show the approved control change below the first fold. The
+visual checks cover the named screens and entry
+panels. Entity detail, canvas, theme and interaction coverage remain pending.

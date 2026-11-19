@@ -9,37 +9,37 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.community.api.allowed_transitions import (
+from pulse_lite.api.allowed_transitions import (
     AllowedTransitionsResponse,
 )
-from okto_pulse.core.application.use_cases.allowed_transitions import (
+from core.application.use_cases.allowed_transitions import (
     POLICY_SUBJECT_REQUIRED,
     ListAllowedTransitionsCommand,
     ListAllowedTransitionsUseCase,
     allowed_transitions_for_status,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.guideline_policy import (
+from core.application.use_cases.base import ActorContext
+from core.domain.enums import SpecStatus
+from core.domain.guideline_policy import (
     GuidelineEnforcement,
     PolicyEntityType,
     PolicySubjectRef,
 )
-from okto_pulse.core.domain.guideline_semantic_currentness import (
+from core.domain.guideline_semantic_currentness import (
     NativeSemanticAssessmentCurrentSnapshot,
 )
-from okto_pulse.core.domain.guideline_semantic_transition import (
+from core.domain.guideline_semantic_transition import (
     PolicyTransitionReasonCode,
     PolicyTransitionSnapshot,
     SemanticBindingComplianceSnapshot,
     evaluate_policy_transition,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import (
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import (
     get_session_factory,
 )
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
+from core.mcp import server as mcp_server
+from core.runtime_registry import resolve_unit_of_work_factory
 from sqlalchemy_test_models import Board
 
 

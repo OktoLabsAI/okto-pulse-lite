@@ -13,14 +13,14 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from okto_pulse.core.kg.interfaces.registry import configure_kg_registry
+from core.kg.interfaces.registry import configure_kg_registry
 from testing_kg_registry import build_testing_kg_registry
 
 
 def _test_relational_database_path():
     """Resolve the SQLite path through the explicitly composed test runtime."""
 
-    from okto_pulse.core.ports.relational_runtime import resolve_database_runtime
+    from core.ports.relational_runtime import resolve_database_runtime
 
     path = resolve_database_runtime().local_database_path()
     if path is None:
@@ -29,7 +29,7 @@ def _test_relational_database_path():
 
 
 def _community_source_reader() -> dict[str, Any]:
-    from okto_pulse.community.adapters.board_source_reader import (
+    from pulse_lite.adapters.board_source_reader import (
         CommunityBoardSourceReader,
     )
 
@@ -41,7 +41,7 @@ def _community_source_reader() -> dict[str, Any]:
 
 
 def _community_rebuild_ingestion() -> dict[str, Any]:
-    from okto_pulse.community.adapters.board_rebuild_ingestion import (
+    from pulse_lite.adapters.board_rebuild_ingestion import (
         CommunityBoardRebuildIngestionAdapter,
     )
 
@@ -53,7 +53,7 @@ def _community_rebuild_ingestion() -> dict[str, Any]:
 
 
 def _community_rebuild_artifact_scope_resolver() -> dict[str, Any]:
-    from okto_pulse.community.adapters.rebuild_audit_storage import (
+    from pulse_lite.adapters.rebuild_audit_storage import (
         CommunityRebuildAuditArtifactStoreResolver,
     )
 
@@ -73,8 +73,8 @@ def _community_graph_providers() -> dict[str, Any]:
     registry reach the same binding store, route resolver and database pool.
     """
 
-    from okto_pulse.community.adapters.data import CommunityKGConfig
-    from okto_pulse.community.config import CommunitySettings
+    from pulse_lite.adapters.data import CommunityKGConfig
+    from pulse_lite.config import CommunitySettings
     from kg_schema_testing import graph_composition
 
     composition = graph_composition()
@@ -86,7 +86,7 @@ def _community_graph_providers() -> dict[str, Any]:
 def _apply_community_reflective_providers(registry: Any) -> None:
     """Fill the reflective slots the Community composition derives from graph."""
 
-    from okto_pulse.community.adapters.reflective_query import (
+    from pulse_lite.adapters.reflective_query import (
         build_community_reflective_providers,
     )
 
@@ -101,7 +101,7 @@ def _apply_community_reflective_providers(registry: Any) -> None:
 def _attach_community_routed_graph_composition() -> None:
     """Expose the shared routed bundle the Community adapters ask for."""
 
-    from okto_pulse.core.kg.interfaces.registry import get_kg_registry
+    from core.kg.interfaces.registry import get_kg_registry
     from kg_schema_testing import graph_composition
 
     registry = get_kg_registry()
@@ -145,10 +145,10 @@ relational fallback). The test-only ``_build_defaults`` does NOT supply them, so
     either (e.g. to exercise prefer-provided or a raising fake). Pass any other
     provider overrides exactly as you would to ``configure_kg_registry``.
     """
-    from okto_pulse.core.kg.providers.testing.memory_audit_repo import (
+    from core.kg.providers.testing.memory_audit_repo import (
         InMemoryAuditRepository,
     )
-    from okto_pulse.core.kg.providers.testing.memory_event_bus import InMemoryEventBus
+    from core.kg.providers.testing.memory_event_bus import InMemoryEventBus
 
     defaults: dict[str, Any] = {
         "event_bus": InMemoryEventBus(),
@@ -187,7 +187,7 @@ relational fallback). The test-only ``_build_defaults`` does NOT supply them, so
     if graph_provider != "inmemory" and "graph_store" in defaults:
         _attach_community_routed_graph_composition()
 
-    from okto_pulse.core.services.application_kg import (
+    from core.services.application_kg import (
         configure_commit_coordinator,
         configure_write_barrier,
     )
@@ -199,7 +199,7 @@ relational fallback). The test-only ``_build_defaults`` does NOT supply them, so
     # CognitiveSourceStore fail-closed. Register a fresh in-memory store per
     # configuration so cognitive commits work in tests; tests exercising the
     # fail-closed path register their own broken store explicitly and reset.
-    from okto_pulse.core.ports.kg_cognitive_source import (
+    from core.ports.kg_cognitive_source import (
         register_cognitive_source_store,
     )
 
@@ -207,13 +207,13 @@ relational fallback). The test-only ``_build_defaults`` does NOT supply them, so
 
     # Historical equivalences remain readable after the maintenance CLI is
     # retired. A fresh ledger keeps the recall/fold tests self-contained.
-    from okto_pulse.core.ports.kg_equivalence_ledger import (
+    from core.ports.kg_equivalence_ledger import (
         register_equivalence_ledger,
     )
 
     register_equivalence_ledger(_InMemoryEquivalenceLedger())
 
-    from okto_pulse.core.ports.kg_subtype_registry import (
+    from core.ports.kg_subtype_registry import (
         register_node_subtype_registry,
     )
 
@@ -230,7 +230,7 @@ class _InMemoryNodeSubtypeRegistry:
         from dataclasses import replace
         from datetime import datetime, timezone
 
-        from okto_pulse.core.ports.kg_subtype_registry import (
+        from core.ports.kg_subtype_registry import (
             validate_subtype_declaration,
         )
 
@@ -243,7 +243,7 @@ class _InMemoryNodeSubtypeRegistry:
         return stored
 
     async def get(self, node_type: str, kind_of: str) -> Any:
-        from okto_pulse.core.ports.kg_subtype_registry import normalize_kind_of
+        from core.ports.kg_subtype_registry import normalize_kind_of
 
         normalized = normalize_kind_of(kind_of)
         for declaration in self.declarations:
@@ -276,7 +276,7 @@ class _InMemoryEquivalenceLedger:
         from dataclasses import replace
         from datetime import datetime, timezone
 
-        from okto_pulse.core.ports.kg_equivalence_ledger import (
+        from core.ports.kg_equivalence_ledger import (
             EquivalenceLedgerError,
         )
 
@@ -317,7 +317,7 @@ class _InMemoryCognitiveSourceStore:
         return (await self.append_many((record,)))[0]
 
     async def append_many(self, records: tuple[Any, ...]) -> tuple[str, ...]:
-        from okto_pulse.core.ports.kg_cognitive_source import (
+        from core.ports.kg_cognitive_source import (
             CognitiveSourceConflict,
         )
 
@@ -391,8 +391,8 @@ def configure_real_graph_test_kg_registry(**overrides: Any) -> None:
     The default autouse test registry stays in-memory so pure unit tests keep
     isolation and speed.
     """
-    from okto_pulse.community.config import CommunitySettings
-    from okto_pulse.core.infra.config import configure_settings
+    from pulse_lite.config import CommunitySettings
+    from core.infra.config import configure_settings
 
     configure_settings(CommunitySettings())
     configure_test_kg_registry(graph_provider="real", **overrides)
@@ -409,12 +409,12 @@ def configure_real_graph_and_data_test_kg_registry(
     retired core relational fallback.
     """
     try:
-        from okto_pulse.community.adapters.data import build_community_data_providers
-        from okto_pulse.community.config import CommunitySettings
+        from pulse_lite.adapters.data import build_community_data_providers
+        from pulse_lite.config import CommunitySettings
     except ModuleNotFoundError as exc:
         _skip_missing_community_integration(exc)
 
-    from okto_pulse.core.infra.config import configure_settings
+    from core.infra.config import configure_settings
 
     configure_settings(CommunitySettings())
     real_data = build_community_data_providers(session_factory)

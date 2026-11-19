@@ -19,7 +19,7 @@ from r3_scenario_helpers import (
 )
 from sqlalchemy import select
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ArchitectureDesign,
     Board,
@@ -32,9 +32,9 @@ from sqlalchemy_test_models import (
     ResourceNotApplicable,
     Spec,
 )
-from okto_pulse.core.mcp.server import _effective_empty_copy_response
-from okto_pulse.core.services.effective_resource_propagation import _dedupe_effective_refs
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.mcp.server import _effective_empty_copy_response
+from core.services.effective_resource_propagation import _dedupe_effective_refs
+from core.services.resource_gate import ResourceGateService
 
 USER_ID = "user-r3-imp2"
 
@@ -72,7 +72,7 @@ def test_architecture_fallback_refs_dedupe_by_source_design_identity():
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -84,7 +84,7 @@ async def _call(name: str, **kwargs) -> dict:
 
 
 def _adoption(board_id, spec_id, inherited=()):
-    from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+    from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
     return ArchitectureAdoptionScope(
         board_id=board_id, spec_id=spec_id, adopted_in_edition=1,

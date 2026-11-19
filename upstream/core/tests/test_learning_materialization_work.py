@@ -1,10 +1,10 @@
 """One work identity per capture, with the existing owning-Bug grouping."""
 import pytest
 
-from okto_pulse.core.domain.learning_materialization_work import LearningCaptureWorkRef, parse_learning_capture_work_ref
-from okto_pulse.core.domain.learning_closeout import LearningCaptureSelection
-from okto_pulse.core.events.types import LearningCaptureAdmitted, resolve_event_class
-from okto_pulse.core.kg.rebuild_audit import normalize_cognitive_artifact_id
+from core.domain.learning_materialization_work import LearningCaptureWorkRef, parse_learning_capture_work_ref
+from core.domain.learning_closeout import LearningCaptureSelection
+from core.events.types import LearningCaptureAdmitted, resolve_event_class
+from core.kg.rebuild_audit import normalize_cognitive_artifact_id
 
 
 @pytest.mark.parametrize('bug,learning', [
@@ -62,7 +62,7 @@ def test_malformed_v2_references_fail_closed(suffix):
 
 @pytest.mark.asyncio
 async def test_v2_fingerprint_mismatch_never_invokes_source_or_graph():
-    from okto_pulse.core.application.learning_materialization_worker import materialize_capture_work
+    from core.application.learning_materialization_worker import materialize_capture_work
     result = await materialize_capture_work(None, board_id='board',
         work=LearningCaptureWorkRef('b', 'n', 0, 'a' * 64), fingerprint='b' * 64, persister=None)
     assert result.outcome == 'materialization_failed'

@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 import okto_grafx
-from okto_pulse.core.kg import schema_contract
+from core.kg import schema_contract
 
 
 def test_driver_dependency_check_is_independent_of_cwd_and_pythonpath(

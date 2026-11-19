@@ -7,12 +7,12 @@ from dataclasses import replace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.architecture_candidates import (
+from core.domain.architecture_candidates import (
     AdoptedArchitectureDesign,
     ArchitectureCandidateIssue,
     project_architecture_candidates,
 )
-from okto_pulse.core.domain.architecture_classification import (
+from core.domain.architecture_classification import (
     MAX_CLASSIFICATION_BYTES,
     ArchitectureClassificationBatch,
     ArchitectureClassificationError,

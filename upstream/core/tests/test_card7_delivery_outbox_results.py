@@ -7,12 +7,12 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.application.processors import global_outbox as worker_module
-from okto_pulse.core.application.processors.global_outbox import (
+from core.application.processors import global_outbox as worker_module
+from core.application.processors.global_outbox import (
     DEAD_LETTER_SENTINEL,
     GlobalOutboxProcessor,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DELIVERY_OUTBOX_REASON,
     DELIVERY_REDRIVE_OUTBOX_REASON,
     DeliveryAttemptContractError,
@@ -20,7 +20,7 @@ from okto_pulse.core.ports.delivery_ledger import (
     DeliveryAttemptOutcome,
     parse_delivery_attempt_event,
 )
-from okto_pulse.core.ports.global_outbox import GlobalOutboxEventRecord
+from core.ports.global_outbox import GlobalOutboxEventRecord
 
 
 NOW = datetime(2026, 7, 21, 12, 0, tzinfo=timezone.utc)

@@ -24,7 +24,7 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import func, select
 
-from okto_pulse.core.infra.database import get_session_factory
+from core.infra.database import get_session_factory
 from sqlalchemy_test_models import (
     Attachment,
     ArtifactDeletionTombstone,
@@ -37,8 +37,8 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services import main as services_main
-from okto_pulse.core.services.main import CardService
+from core.services import main as services_main
+from core.services.main import CardService
 
 
 USER_ID = "user-cascade-test"

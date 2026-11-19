@@ -10,36 +10,36 @@ import re
 import pytest
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_entity_export import (
+from pulse_lite.adapters.sqlalchemy_entity_export import (
     CommunitySqlAlchemyEntityExportReader,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArchitectureDesign,
     ArchitectureDiagramPayload,
     Base,
     Board,
     Spec,
 )
-from okto_pulse.community.services.entity_export_rich_media import (
+from pulse_lite.services.entity_export_rich_media import (
     mermaid_to_static_svg,
     render_rich_media_html,
     render_rich_media_markdown,
     sanitize_mermaid_source,
     seal_screen_mockups,
 )
-from okto_pulse.community.services.entity_export_renderer import (
+from pulse_lite.services.entity_export_renderer import (
     render_entity_export_html,
 )
-from okto_pulse.core.domain.entity_export import (
+from core.domain.entity_export import (
     EntityExportDisclosure,
     EntityExportHistoryScope,
     EntityExportRequest,
     EntityExportType,
 )
-from okto_pulse.core.domain.realm import RealmScope
+from core.domain.realm import RealmScope
 
 
 class _PassiveStandaloneHTMLAudit(HTMLParser):

@@ -17,38 +17,38 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.adaptive_hops import (
+from core.kg.adaptive_hops import (
     get_hop_planner,
     reset_planner_cache,
 )
-from okto_pulse.core.kg.adaptive_hops.llm_provider_bridges import (
+from core.kg.adaptive_hops.llm_provider_bridges import (
     make_hop_llm_fn,
 )
-from okto_pulse.core.kg.adaptive_hops.llm_provider_bridges import (
+from core.kg.adaptive_hops.llm_provider_bridges import (
     reset_bridge_cache as reset_hop_bridge_cache,
 )
-from okto_pulse.core.kg.adaptive_hops.utils import (
+from core.kg.adaptive_hops.utils import (
     MAX_HOPS_CEILING,
     MIN_HOPS_FLOOR,
 )
-from okto_pulse.core.kg.interfaces.llm import (
+from core.kg.interfaces.llm import (
     LLM_PROVIDER_ABSENT,
     LLM_PROVIDER_ERROR,
     LLM_TIMEOUT,
     LLMProviderError,
     LLMResponse,
 )
-from okto_pulse.core.kg.query_rewrite import (
+from core.kg.query_rewrite import (
     RewriteResult,
     get_rewriter,
     reset_rewriter_cache,
 )
-from okto_pulse.core.kg.query_rewrite.llm_provider_bridges import (
+from core.kg.query_rewrite.llm_provider_bridges import (
     make_decompose_llm_fn,
     make_fusion_llm_fn,
     make_hyde_llm_fn,
 )
-from okto_pulse.core.kg.query_rewrite.llm_provider_bridges import (
+from core.kg.query_rewrite.llm_provider_bridges import (
     reset_bridge_cache as reset_qr_bridge_cache,
 )
 

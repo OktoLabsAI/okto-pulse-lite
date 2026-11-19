@@ -4,22 +4,22 @@ import inspect
 
 import pytest
 
-from okto_pulse.core.application.scope import ActorScope
-from okto_pulse.core.domain.entities import Board, Ideation
-from okto_pulse.core.domain.ownership import (
+from core.application.scope import ActorScope
+from core.domain.entities import Board, Ideation
+from core.domain.ownership import (
     AGGREGATE_OWNERSHIP,
     GLOBAL_AGGREGATES,
     TENANT_OWNED_AGGREGATES,
     aggregate_ownership,
 )
-from okto_pulse.core.domain.realm import (
+from core.domain.realm import (
     MissingRealmScope,
     RealmIsolationViolation,
     RealmScope,
     require_realm_scope,
 )
-from okto_pulse.core.repositories.interfaces.unit_of_work import UnitOfWorkFactory
-from okto_pulse.core.testing.fake_saas_uow import FakeSaaSUnitOfWorkFactory
+from core.repositories.interfaces.unit_of_work import UnitOfWorkFactory
+from core.testing.fake_saas_uow import FakeSaaSUnitOfWorkFactory
 
 
 def test_f03_realm_scope_is_required_and_normalized() -> None:

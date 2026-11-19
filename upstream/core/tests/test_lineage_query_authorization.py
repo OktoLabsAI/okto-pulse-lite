@@ -1,8 +1,8 @@
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 import pytest
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.lineage_query import LineageCommand, LineageUseCase
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.lineage_query import LineageCommand, LineageUseCase
 
 FLAGS = ['board.read','spec.entity.read','card.entity.read','ideation.entity.read',
     'refinement.entity.read','story.entity.read','amendment.revision.read']

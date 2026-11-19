@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.ports.projection_findings import ProjectionFindingSnapshot, ProjectionReferenceFinding
+from core.ports.projection_findings import ProjectionFindingSnapshot, ProjectionReferenceFinding
 
 
 def finding(**changes):

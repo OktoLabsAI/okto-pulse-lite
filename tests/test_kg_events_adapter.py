@@ -11,21 +11,21 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.kg_events import (
+from pulse_lite.adapters.kg_events import (
     CommunityKGEventsReader,
     cancel_safe_community_session_scope,
     register_community_kg_events_reader,
 )
-from okto_pulse.community.adapters.sqlalchemy_repositories import (
+from pulse_lite.adapters.sqlalchemy_repositories import (
     ConsolidationQueue,
     GlobalUpdateOutbox,
 )
-from okto_pulse.core.ports.kg_events import (
+from core.ports.kg_events import (
     KGEventsReaderPort,
     get_kg_events_reader_port,
     reset_kg_events_reader_port_for_tests,
 )
-from okto_pulse.community.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_base import Base
 
 
 @pytest.mark.asyncio
@@ -245,5 +245,5 @@ def test_local_reader_does_not_reach_into_core_database_infrastructure() -> None
         if isinstance(node, ast.ImportFrom) and node.module
     }
 
-    assert "okto_pulse.core.infra.database" not in imported_modules
-    assert "okto_pulse.core.models.db" not in imported_modules
+    assert "core.infra.database" not in imported_modules
+    assert "core.models.db" not in imported_modules

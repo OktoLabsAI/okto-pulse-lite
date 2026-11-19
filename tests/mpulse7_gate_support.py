@@ -16,15 +16,15 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     SOURCE_PROJECTION_REMOVED_REASON,
 )
-from okto_pulse.core.kg.schema_contract import NODE_TYPES as PULSE_NODE_TYPES
+from core.kg.schema_contract import NODE_TYPES as PULSE_NODE_TYPES
 
-from okto_pulse.community.adapters.grafx_relationship_layout import (
+from pulse_lite.adapters.grafx_relationship_layout import (
     PULSE_RELATIONSHIP_LAYOUT,
 )
-from okto_pulse.community.adapters.graph_ddl import COMMON_NODE_COLUMNS
+from pulse_lite.adapters.graph_ddl import COMMON_NODE_COLUMNS
 
 MASK_64 = (1 << 64) - 1
 SPLITMIX64_GAMMA = 0x9E3779B97F4A7C15

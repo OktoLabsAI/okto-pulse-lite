@@ -7,38 +7,38 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.ports.global_discovery_recovery_control as recovery_contract
-import okto_pulse.community.adapters.coordination as coordination_module
-import okto_pulse.community.adapters.global_discovery_recovery_worker as worker_module
-from okto_pulse.community.adapters.coordination import CommunityLocalWriteLockPort
-from okto_pulse.community.adapters.grafx_global_discovery_recovery import (
+import core.ports.global_discovery_recovery_control as recovery_contract
+import pulse_lite.adapters.coordination as coordination_module
+import pulse_lite.adapters.global_discovery_recovery_worker as worker_module
+from pulse_lite.adapters.coordination import CommunityLocalWriteLockPort
+from pulse_lite.adapters.grafx_global_discovery_recovery import (
     CommunityGrafxGlobalDiscoveryRecovery,
     CommunityGrafxGlobalDiscoveryFenceError,
     CommunityGrafxGlobalDiscoveryRecoveryError,
 )
 from okto_grafx import connect
 from test_grafx_global_discovery_providers import _DatabaseSlot, _board_seed, _runtime, _tree_bytes
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     CommunityGlobalDiscoveryRecoveryNativeOperation,
 )
-from okto_pulse.community.adapters.rebuild_audit_storage import (
+from pulse_lite.adapters.rebuild_audit_storage import (
     CommunityFileSystemRebuildAuditArtifactStore,
 )
-from okto_pulse.community.adapters.global_discovery_layout import (
+from pulse_lite.adapters.global_discovery_layout import (
     read_active_generation,
 )
-from okto_pulse.core.kg.global_discovery_writer import (
+from core.kg.global_discovery_writer import (
     GlobalDiscoveryWriterContention,
     GlobalDiscoveryWriterFenceLost,
     GlobalDiscoveryWriterLease,
 )
-from okto_pulse.core.kg.global_discovery_reindex import (
+from core.kg.global_discovery_reindex import (
     GlobalDiscoveryReindexStatusStore,
     GlobalDiscoveryReindexer,
     ReindexAttempt,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
-from okto_pulse.core.kg.single_writer_lock import KGSingleWriterLock
+from core.kg.rebuild_generation import generate_kg_generation_id
+from core.kg.single_writer_lock import KGSingleWriterLock
 
 
 def _required(owner: object, name: str):

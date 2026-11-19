@@ -3,15 +3,15 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Spec
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.domain.code_traceability import (
+from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
+from pulse_lite.adapters.sqlalchemy_models import Board, Spec
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.domain.code_traceability import (
     CODE_TRACEABILITY_CONTEXT_COLLECTION_LIMITS,
     CodeInvestigationCurrentnessUnknown, CodeTraceabilityOmittedContent,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.services.main import SpecService
+from core.domain.realm import RealmScope
+from core.services.main import SpecService
 from test_spec_planning_lint_parity import (
     composition_client, db_factory, current_manifest, _validation_payload, _record_lint,
 )

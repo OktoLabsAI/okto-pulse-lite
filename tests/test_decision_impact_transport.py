@@ -5,16 +5,16 @@ import pytest
 import pytest_asyncio
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
-from okto_pulse.community.api import analytics
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-from okto_pulse.core.domain.delivery_evidence import DeliveryScope
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCorruption, GraphQueryTimeout
-from okto_pulse.core.ports.spec_coverage_query import SpecCoverageSnapshot, SpecCoverageGraphFacts
-from okto_pulse.core.services.decision_impact import build_decision_impact_scope, project_decision_impact
+from pulse_lite.api import analytics
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.domain.delivery_evidence import DeliveryScope
+from core.domain.delivery_inventory import COLLECTIONS
+from core.kg.interfaces.graph_errors import GraphCorruption, GraphQueryTimeout
+from core.ports.spec_coverage_query import SpecCoverageSnapshot, SpecCoverageGraphFacts
+from core.services.decision_impact import build_decision_impact_scope, project_decision_impact
 
 URL = '/boards/board/specs/spec/decisions/decision/impact'
 FLAGS = ['board.read', 'spec.entity.read', 'card.entity.read', 'spec.tests.read',

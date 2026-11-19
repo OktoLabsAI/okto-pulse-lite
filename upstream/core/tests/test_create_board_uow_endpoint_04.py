@@ -17,14 +17,14 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import boards as boards_api
-from okto_pulse.community.api.boards import router as boards_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.core.domain.permissions import PERMISSION_REGISTRY
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.ports.authentication import Principal
+from pulse_lite.api import boards as boards_api
+from pulse_lite.api.boards import router as boards_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_principal
+from core.domain.permissions import PERMISSION_REGISTRY
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
+from core.ports.authentication import Principal
 
 USER = "uow-endpoint-04"
 

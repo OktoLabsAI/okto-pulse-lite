@@ -18,8 +18,8 @@ from pathlib import Path
 import pytest
 import pytest_asyncio
 
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
-from okto_pulse.core.kg.scoring import (
+from core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.scoring import (
     CONTRADICT_PENALTY_CAP,
     DECAY_REORDER_POOL_MULTIPLIER,
     _apply_decay_reorder,
@@ -36,10 +36,10 @@ from sqlalchemy_test_models import (
     KGTickRun,
     KuzuNodeRef,
 )
-from okto_pulse.core.ports.scheduler import SchedulerJobSnapshot
-import okto_pulse.core.services.kg_health_service as kg_health_service
+from core.ports.scheduler import SchedulerJobSnapshot
+import core.services.kg_health_service as kg_health_service
 from repository_checkout_testing import community_repo_for
-from okto_pulse.core.services.kg_health_service import (
+from core.services.kg_health_service import (
     BoardNotFoundError,
     DEFAULT_SCORE_BAND_HIGH,
     DEFAULT_SCORE_BAND_LOW,
@@ -303,8 +303,8 @@ async def test_health_response_carries_10_fields(db_factory, kg_health_board):
 async def test_native_budget_failure_stays_available_as_health_response(
     monkeypatch, db_factory, kg_health_board
 ):
-    from okto_pulse.community.api.kg_health import KGHealthResponse
-    from okto_pulse.core.kg.interfaces import get_kg_registry
+    from pulse_lite.api.kg_health import KGHealthResponse
+    from core.kg.interfaces import get_kg_registry
 
     async with db_factory() as session:
         baseline = await get_kg_health(kg_health_board, session)
@@ -404,7 +404,7 @@ async def test_orphan_integrity_warning_is_at_risk_not_recovery_needed(
     assert result["orphan_integrity"]["orphan_count"] == 2
     assert "samples" not in result["orphan_integrity"]
     assert "internal_probe_extension" not in result["orphan_integrity"]
-    from okto_pulse.core.mcp.kg_query_safety import KGHealthMCPProjection
+    from core.mcp.kg_query_safety import KGHealthMCPProjection
     for profile in ("summary", "full"):
         projected = KGHealthMCPProjection().project(result, profile=profile)
         assert "never-publish" not in str(projected)
@@ -434,7 +434,7 @@ async def test_default_response_is_conservative_never_healthy(
     bug that accidentally produced state=healthy would be masked silently
     without this guard. BR br_2a8cdfdc is the canonical rule.
     """
-    from okto_pulse.core.services import kg_health_service as svc
+    from core.services import kg_health_service as svc
 
     monkeypatch.setattr(
         svc,
@@ -484,7 +484,7 @@ async def test_empty_graph_after_materialized_history_requires_recovery(
         )
         await session.commit()
 
-    from okto_pulse.core.services import kg_health_service as svc
+    from core.services import kg_health_service as svc
 
     monkeypatch.setattr(
         svc,
@@ -536,7 +536,7 @@ async def test_empty_graph_after_materialized_history_requires_recovery(
         for issue in result["health_issues"]
     )
 
-    from okto_pulse.community.api.kg_health import KGHealthResponse
+    from pulse_lite.api.kg_health import KGHealthResponse
 
     serialized = KGHealthResponse(**result).model_dump(mode="json")
     issue = next(
@@ -578,7 +578,7 @@ async def test_health_stays_recovery_needed_with_actionable_drilldown(
         )
         await session.commit()
 
-    from okto_pulse.core.services import kg_health_service as svc
+    from core.services import kg_health_service as svc
 
     # Supply a completed zero-node sensor explicitly. The bounded production
     # probe must not infer "empty" from a cold-start timeout alone, because
@@ -637,7 +637,7 @@ async def test_queryable_graph_with_unavailable_telemetry_is_not_recovery_requir
     unavailable. The UI diagnosis must distinguish this from corruption so the
     operator is not pushed into an unnecessary rebuild.
     """
-    from okto_pulse.core.services import kg_health_service as svc
+    from core.services import kg_health_service as svc
 
     original_metrics = svc._aggregate_graph_metrics
     original_schema_version = svc._get_graph_schema_version
@@ -690,7 +690,7 @@ async def test_dead_letters_are_operational_debt_not_graph_rebuild_signal(
     """Dead-letter backlog should be explicit in Health, but it must not mark
     a queryable board graph as needing recovery by itself.
     """
-    from okto_pulse.core.services import kg_health_service as svc
+    from core.services import kg_health_service as svc
 
     async with db_factory() as session:
         session.add(
@@ -759,7 +759,7 @@ async def test_discovery_open_error_is_concrete_recovery_signal(
     telemetry-unavailable. It is a recovery signal independent of whether the
     current board graph is queryable.
     """
-    from okto_pulse.core.services import kg_health_service as svc
+    from core.services import kg_health_service as svc
 
     monkeypatch.setattr(
         svc,
@@ -798,7 +798,7 @@ async def test_discovery_open_error_is_concrete_recovery_signal(
     assert result["discovery_recovery_required"] is True
     assert result["primary_health_cause"] == "discovery_recovery_required"
     assert result["operator_action"] == "none"
-    from okto_pulse.community.api.kg_health import KGHealthResponse
+    from pulse_lite.api.kg_health import KGHealthResponse
 
     serialized = KGHealthResponse(**result).model_dump()
     issue = next(
@@ -836,7 +836,7 @@ async def test_service_layer_response_matches_pydantic_model(
     we prove parity by feeding the service output into the Pydantic model
     that the REST endpoint serializes — any drift would fail validation.
     """
-    from okto_pulse.community.api.kg_health import KGHealthResponse
+    from pulse_lite.api.kg_health import KGHealthResponse
 
     async with db_factory() as session:
         data = await get_kg_health(kg_health_board, session)
@@ -846,7 +846,7 @@ async def test_service_layer_response_matches_pydantic_model(
     # Community decorates the REST result with route identity after the Core
     # service returns. Keep exact parity for all Core fields and pin this sole
     # edition-owned extension rather than leaking physical storage into Core.
-    from okto_pulse.community.api.kg_health import GraphStorageSnapshot
+    from pulse_lite.api.kg_health import GraphStorageSnapshot
 
     assert "graph_storage" not in data
     assert set(response.model_dump(exclude={"graph_storage"})) == set(data)
@@ -854,7 +854,7 @@ async def test_service_layer_response_matches_pydantic_model(
 
 
 def test_rest_health_issue_preserves_unavailable_probe_names():
-    from okto_pulse.community.api.kg_health import HealthIssue
+    from pulse_lite.api.kg_health import HealthIssue
 
     issue = HealthIssue(
         code="health_probe_unavailable",
@@ -1316,7 +1316,7 @@ async def test_default_score_ratio_skew_emits_alarm_log(
     cannot trigger via aggregations alone. We assert the threshold + log
     machinery by stubbing _aggregate_graph_metrics in the service module.
     """
-    from okto_pulse.core.services import kg_health_service as svc
+    from core.services import kg_health_service as svc
 
     caplog.set_level(logging.WARNING, logger="okto_pulse.services.kg_health")
 
@@ -1447,8 +1447,8 @@ def test_orphan_scan_single_flight_serves_stale_while_revalidating(monkeypatch):
     a projeção indisponível) SEM disparar um segundo scan."""
     import threading as _threading
 
-    from okto_pulse.core.kg import orphan_integrity as oi
-    from okto_pulse.core.services.kg_health_service import (
+    from core.kg import orphan_integrity as oi
+    from core.services.kg_health_service import (
         _build_orphan_integrity_for_health,
         reset_orphan_projection_cache_for_tests,
     )
@@ -1503,8 +1503,8 @@ def test_health_first_read_schedules_orphan_scan_without_waiting(monkeypatch):
     import threading as _threading
     import time as _time
 
-    from okto_pulse.core.kg import orphan_integrity as oi
-    from okto_pulse.core.kg.orphan_integrity import OrphanScanReport
+    from core.kg import orphan_integrity as oi
+    from core.kg.orphan_integrity import OrphanScanReport
 
     board_id = "board-orphan-background-refresh"
     kg_health_service.reset_orphan_projection_cache_for_tests(board_id)
@@ -1576,8 +1576,8 @@ def test_health_serves_stale_projection_during_single_background_refresh(
     import threading
     import time
 
-    from okto_pulse.core.kg import orphan_integrity as oi
-    from okto_pulse.core.kg.orphan_integrity import OrphanScanReport
+    from core.kg import orphan_integrity as oi
+    from core.kg.orphan_integrity import OrphanScanReport
 
     board_id = "board-orphan-stale-while-revalidate"
     generation_id = "generation-stale"
@@ -1651,8 +1651,8 @@ def test_orphan_refresh_reset_invalidates_late_publish_and_cleanup(monkeypatch):
     import threading
     import time
 
-    from okto_pulse.core.kg import orphan_integrity as oi
-    from okto_pulse.core.kg.orphan_integrity import OrphanScanReport
+    from core.kg import orphan_integrity as oi
+    from core.kg.orphan_integrity import OrphanScanReport
 
     board_id = "board-orphan-reset-token"
     generation_id = "generation-reset"
@@ -1754,9 +1754,9 @@ def test_orphan_refresh_is_runtime_scoped_and_generation_aware(monkeypatch):
     import threading
     import time
 
-    from okto_pulse.core.kg import orphan_integrity as oi
-    from okto_pulse.core.kg.orphan_integrity import OrphanScanReport
-    from okto_pulse.core.runtime_context import (
+    from core.kg import orphan_integrity as oi
+    from core.kg.orphan_integrity import OrphanScanReport
+    from core.runtime_context import (
         RuntimeValueRegistry,
         runtime_value_scope,
     )
@@ -1859,7 +1859,7 @@ async def test_get_kg_health_cold_read_does_not_wait_for_orphan_scan(
     import threading
     import time
 
-    from okto_pulse.core.kg import orphan_integrity as oi
+    from core.kg import orphan_integrity as oi
 
     scan_started = threading.Event()
     release_scan = threading.Event()
@@ -1983,8 +1983,8 @@ async def test_each_blocking_health_probe_respects_endpoint_budget(
     import threading
     import time
 
-    from okto_pulse.core.kg import stale_canonical_parity as stale_module
-    from okto_pulse.core.kg.global_discovery import layer_parity as parity_module
+    from core.kg import stale_canonical_parity as stale_module
+    from core.kg.global_discovery import layer_parity as parity_module
 
     svc = kg_health_service
     started = threading.Event()

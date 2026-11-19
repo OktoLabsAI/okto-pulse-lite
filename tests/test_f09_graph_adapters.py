@@ -5,11 +5,11 @@ from __future__ import annotations
 import inspect
 from pathlib import Path
 
-from okto_pulse.community.adapters.local_storage_ref import (
+from pulse_lite.adapters.local_storage_ref import (
     local_storage_ref,
     resolve_local_storage_ref,
 )
-from okto_pulse.core.kg.interfaces.global_discovery_runtime import (
+from core.kg.interfaces.global_discovery_runtime import (
     GlobalDiscoveryRuntime,
 )
 from repo_layout import resolve_core_repo
@@ -53,7 +53,7 @@ def test_f09_local_storage_locator_round_trips_only_inside_adapter(
 
 
 def test_f09_global_runtime_exposes_typed_contract_without_native_openers() -> None:
-    from okto_pulse.community.adapters.grafx_global_discovery_runtime import (
+    from pulse_lite.adapters.grafx_global_discovery_runtime import (
         CommunityGrafxGlobalDiscoveryRuntime,
     )
 
@@ -101,7 +101,7 @@ def test_f09_community_owns_graph_ddl_pool_and_concrete_search_adapter() -> None
         / "kg_chaos_executor.py",
     }
     assert all(path.exists() for path in community_sources.values())
-    from okto_pulse.community.adapters.grafx_schema_manifest import build_grafx_schema_manifest
+    from pulse_lite.adapters.grafx_schema_manifest import build_grafx_schema_manifest
     manifest = build_grafx_schema_manifest()
     assert manifest.nodes and manifest.relationships
     assert all(table.ddl().startswith("CREATE NODE TABLE ") for table in manifest.nodes)

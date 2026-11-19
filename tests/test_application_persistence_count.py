@@ -17,12 +17,12 @@ import pytest
 from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base
-from okto_pulse.core.domain.realm import MissingRealmScope, RealmScope
-from okto_pulse.core.ports.application_persistence import (
+from pulse_lite.adapters.sqlalchemy_models import Base
+from core.domain.realm import MissingRealmScope, RealmScope
+from core.ports.application_persistence import (
     ApplicationFilter,
     ApplicationQuery,
 )
@@ -151,7 +151,7 @@ async def test_count_parity_window_independence_and_realm_scope(
 async def test_statement_budget_counts_real_sql_and_fails_closed(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+    from pulse_lite.adapters.sqlalchemy_application_persistence import (
         StatementBudgetExceeded,
         statement_budget,
     )

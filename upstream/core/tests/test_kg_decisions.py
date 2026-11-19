@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     DeterministicWorker,
 )
-from okto_pulse.core.models.schemas import Decision, DecisionStatus
+from core.models.schemas import Decision, DecisionStatus
 
 
 # ---------------------------------------------------------------------------

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from task_validation_native_fixtures import native_entry
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import json
 import uuid
@@ -17,13 +17,13 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from mcp_runtime_testing import register_mcp_test_runtime
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.cards import router as cards_router
-from okto_pulse.core.application.use_cases.base import (
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.cards import router as cards_router
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
 )
-from okto_pulse.core.application.use_cases.card_crud import (
+from core.application.use_cases.card_crud import (
     DeleteTaskValidationCommand,
     DeleteTaskValidationUseCase,
     GetCardActivityCommand,
@@ -31,7 +31,7 @@ from okto_pulse.core.application.use_cases.card_crud import (
     GetCardSeenStatusCommand,
     GetCardSeenStatusUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_card_crud import (
+from core.application.use_cases.mcp_card_crud import (
     McpCreateCardCommand,
     McpCreateCardUseCase,
     McpDeleteCardCommand,
@@ -43,7 +43,7 @@ from okto_pulse.core.application.use_cases.mcp_card_crud import (
     McpUpdateCardCommand,
     McpUpdateCardUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_collaboration import (
+from core.application.use_cases.mcp_collaboration import (
     McpAnswerQuestionCommand,
     McpAnswerQuestionUseCase,
     McpDeleteCommentCommand,
@@ -59,16 +59,16 @@ from okto_pulse.core.application.use_cases.mcp_collaboration import (
     McpUploadAttachmentCommand,
     McpUploadAttachmentUseCase,
 )
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     BugSeverity,
     CardType,
 )
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.ports.knowledge_propagation import (
     KnowledgePropagationScope,
     register_knowledge_propagation_port,
     reset_knowledge_propagation_port_for_tests,
 )
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
     Attachment,
@@ -665,7 +665,7 @@ async def test_qa_choice_comment_and_upload_children_are_parent_card_scoped(
         comment_id=f"missing-{uuid.uuid4().hex}",
     )
     with patch(
-        "okto_pulse.core.services.main.get_storage_provider"
+        "core.services.main.get_storage_provider"
     ) as storage_provider:
         upload = await _call(
             db_factory,
@@ -1312,7 +1312,7 @@ async def test_card_activity_and_seen_scope_parent_before_aggregate_readers():
 @pytest.mark.asyncio
 @pytest.mark.parametrize("transport", ["mcp", "rest"])
 async def test_delete_bug_has_no_retired_lane_lookup(db_factory, _graph, transport):
-    from okto_pulse.core.services import main as services
+    from core.services import main as services
 
     ids = _graph
     bug_id = f"card-scope-bug-{uuid.uuid4().hex[:8]}"

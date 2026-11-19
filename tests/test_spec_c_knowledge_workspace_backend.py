@@ -8,16 +8,16 @@ from types import SimpleNamespace
 import pytest
 from fastapi import FastAPI, HTTPException
 
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import (
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import (
     CommunitySqlAlchemyResourceGateAdapter,
 )
-from okto_pulse.community.api import resource_gate as resource_gate_api
-from okto_pulse.community.api import traceability as traceability_api
-from okto_pulse.core.application.knowledge_workspace import (
+from pulse_lite.api import resource_gate as resource_gate_api
+from pulse_lite.api import traceability as traceability_api
+from core.application.knowledge_workspace import (
     KnowledgeWorkspaceProjectionError,
     KnowledgeWorkspaceProjector,
 )
-from okto_pulse.core.domain.knowledge_selection import (
+from core.domain.knowledge_selection import (
     KnowledgeAssignment,
     KnowledgeAssignmentState,
     KnowledgeOriginClass,
@@ -26,11 +26,11 @@ from okto_pulse.core.domain.knowledge_selection import (
     KnowledgeRelevanceLink,
     KnowledgeTargetType,
 )
-from okto_pulse.core.domain.resource_revision import ResourceRevisionStamp
-from okto_pulse.core.services.knowledge_propagation import (
+from core.domain.resource_revision import ResourceRevisionStamp
+from core.services.knowledge_propagation import (
     ResolvedKnowledgeAssignment,
 )
-from okto_pulse.core.services.resource_lineage import LineageEntityRef
+from core.services.resource_lineage import LineageEntityRef
 
 
 def test_effective_resources_openapi_exposes_bounded_page_parameters() -> None:
@@ -225,7 +225,7 @@ async def test_effective_resources_route_forwards_workspace_page_and_logs_no_con
     )
     caplog.set_level(
         logging.INFO,
-        logger="okto_pulse.community.knowledge_workspace",
+        logger="pulse_lite.knowledge_workspace",
     )
 
     result = await resource_gate_api.get_effective_resources(
@@ -250,7 +250,7 @@ async def test_effective_resources_route_forwards_workspace_page_and_logs_no_con
     emitted = "\n".join(
         record.getMessage()
         for record in caplog.records
-        if record.name == "okto_pulse.community.knowledge_workspace"
+        if record.name == "pulse_lite.knowledge_workspace"
     )
     assert "profile=detail" in emitted
     assert "count=1" in emitted

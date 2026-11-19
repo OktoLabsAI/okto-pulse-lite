@@ -25,10 +25,10 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.community.app as _core_app  # noqa: F401  (registers ORM models)
-import okto_pulse.community.adapters.sqlalchemy_database as _db_mod
-from okto_pulse.core.kg.interfaces.auth_context import AuthContext
-from okto_pulse.core.ports.mcp_auth import AgentAuthSession
+import pulse_lite.app as _core_app  # noqa: F401  (registers ORM models)
+import pulse_lite.adapters.sqlalchemy_database as _db_mod
+from core.kg.interfaces.auth_context import AuthContext
+from core.ports.mcp_auth import AgentAuthSession
 
 from kg_registry_testing import configure_test_kg_registry
 
@@ -37,9 +37,9 @@ from kg_registry_testing import configure_test_kg_registry
 def _seeded_db():
     """Temp SQLite DB seeded with: agent A1 -> board B1 (member), agent A2 -> no
     membership. Yields (session_factory, ids). Restores settings/engine/factory."""
-    import okto_pulse.core.infra.config as _config
-    from okto_pulse.core.infra.config import CoreSettings
-    from okto_pulse.core.runtime_context import (
+    import core.infra.config as _config
+    from core.infra.config import CoreSettings
+    from core.runtime_context import (
         capture_runtime_values_for_tests,
         restore_runtime_values_for_tests,
     )
@@ -82,7 +82,7 @@ def _seeded_db():
         _db_mod.configure_community_database(
             f"sqlite+aiosqlite:///{Path(tmp) / 'r08b.db'}"
         )
-        from okto_pulse.community.adapters.relational_schema_lifecycle import (
+        from pulse_lite.adapters.relational_schema_lifecycle import (
             register_community_relational_schema_lifecycle,
         )
 
@@ -110,14 +110,14 @@ class _Agent:
 
 
 def _community_bridge():
-    return pytest.importorskip("okto_pulse.community.adapters.mcp_auth")
+    return pytest.importorskip("pulse_lite.adapters.mcp_auth")
 
 
 # ===========================================================================
 # ts_68899123 — conformance: structural + behavioural (no ACL bypass).
 # ===========================================================================
 def test_ts68899123_mcp_auth_context_conforms_structurally():
-    import okto_pulse.core.kg.providers.embedded.mcp_auth_context as core_bridge
+    import core.kg.providers.embedded.mcp_auth_context as core_bridge
 
     assert core_bridge.AuthContext is AuthContext
     assert not hasattr(core_bridge, "MCPAuthContext")
@@ -189,8 +189,8 @@ def test_ts68899123_bridge_session_to_auth_context(_seeded_db):
 def test_ts7f7bbdfd_kg_query_tools_use_auth_context_no_bypass(_seeded_db):
     bridge = _community_bridge()
     sf = _seeded_db
-    from okto_pulse.core.kg.interfaces import registry as reg
-    from okto_pulse.core.mcp.kg_query_tools import _get_user_boards
+    from core.kg.interfaces import registry as reg
+    from core.mcp.kg_query_tools import _get_user_boards
 
     saved = reg.capture_registry_state_for_tests()
     try:
@@ -225,8 +225,8 @@ def test_ts7f7bbdfd_kg_query_tools_use_auth_context_no_bypass(_seeded_db):
 # ts_8c088b7d — legacy facade path preserved (same ACL, facades not removed).
 # ===========================================================================
 def test_ts8c088b7d_missing_auth_context_fails_closed(_seeded_db):
-    from okto_pulse.core.kg.interfaces import registry as reg
-    from okto_pulse.core.mcp.kg_query_tools import _get_user_boards
+    from core.kg.interfaces import registry as reg
+    from core.mcp.kg_query_tools import _get_user_boards
 
     saved = reg.capture_registry_state_for_tests()
     try:
@@ -253,7 +253,7 @@ def test_ts8c088b7d_missing_auth_context_fails_closed(_seeded_db):
 
 def test_ts8c088b7d_server_facades_not_removed():
     # R08-B is register-HALF: the legacy server facades + permission cache stay.
-    import okto_pulse.core.mcp.server as server
+    import core.mcp.server as server
 
     src = Path(server.__file__).read_text(encoding="utf-8")
     assert "async def _get_authenticated_agent" in src
@@ -265,7 +265,7 @@ def test_ts8c088b7d_api_key_surface_secret_free():
     # TR1/TR5: R08-B does NOT remove/alter Agent.api_key/api_key_hash, while
     # AgentResponse stays secret-free.
     from sqlalchemy_test_models import Agent
-    from okto_pulse.core.models.schemas import AgentResponse
+    from core.models.schemas import AgentResponse
 
     agent_cols = {c.name for c in Agent.__table__.columns}
     assert {"api_key", "api_key_hash"} <= agent_cols
@@ -276,7 +276,7 @@ def test_ts8c088b7d_api_key_surface_secret_free():
 # ts_0f6f619e — ledger: mcp_auth_context fail-closed in-transition.
 # ===========================================================================
 def test_ts0f6f619e_inventory_ledgers_mcp_auth_context_fail_closed():
-    from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+    from core.application.boundary.adapter_readiness_inventory import (
         build_adapter_inventory,
     )
 
@@ -292,7 +292,7 @@ def test_ts0f6f619e_inventory_ledgers_mcp_auth_context_fail_closed():
     # The removal criterion records Community ownership and read-time fail-closed
     # without promoting auth_context_factory into configure-time _missing.
     crit = entry.removal_criterion
-    assert "okto_pulse.community.adapters.mcp_auth" in crit
+    assert "pulse_lite.adapters.mcp_auth" in crit
     assert "fail closed" in crit
     assert "auth_context_factory" in crit
     assert "_missing" in crit

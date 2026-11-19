@@ -2,10 +2,10 @@
 import pytest
 from inspect import signature
 
-from okto_pulse.core.kg.cognitive_closeout_gate import CognitiveCloseoutGate
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItem, CognitiveConsolidationItemStore
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-from okto_pulse.community.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
+from core.kg.cognitive_closeout_gate import CognitiveCloseoutGate
+from core.kg.rebuild_audit import CognitiveConsolidationItem, CognitiveConsolidationItemStore
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from pulse_lite.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
 
 
 def test_closeout_contract_does_not_accept_projected_graph_health():

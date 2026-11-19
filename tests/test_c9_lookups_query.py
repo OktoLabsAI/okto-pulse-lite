@@ -8,7 +8,7 @@ import pytest
 from fastapi import HTTPException
 from starlette.requests import Request
 
-from okto_pulse.community.api.lookups import (
+from pulse_lite.api.lookups import (
     lookup_page_request,
     validate_ideation_lookup_query,
     validate_spec_lookup_query,

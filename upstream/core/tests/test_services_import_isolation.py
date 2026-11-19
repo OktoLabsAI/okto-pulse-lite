@@ -36,15 +36,15 @@ def test_current_quality_port_import_is_fresh_and_services_main_is_lazy(
         import sys
 
         from importlib.util import find_spec
-        assert find_spec("okto_pulse.core.ports.requirement_lint") is None
-        from okto_pulse.core.ports import quality_assessment
+        assert find_spec("core.ports.requirement_lint") is None
+        from core.ports import quality_assessment
 
         assert quality_assessment.QualityAssessmentPersistencePort is not None
-        assert "okto_pulse.core.services.main" not in sys.modules
+        assert "core.services.main" not in sys.modules
 
-        from okto_pulse.core.services import AgentService
+        from core.services import AgentService
 
-        assert AgentService.__module__ == "okto_pulse.core.services.main"
+        assert AgentService.__module__ == "core.services.main"
         """,
         cwd=tmp_path,
     )
@@ -57,8 +57,8 @@ def test_every_public_service_export_resolves_without_duplicates(
 ) -> None:
     result = _run_fresh_core_import(
         """
-        from okto_pulse.core import services
-        from okto_pulse.core.services.governance_observability import (
+        from core import services
+        from core.services.governance_observability import (
             build_qa_self_answer_denied_details,
         )
 

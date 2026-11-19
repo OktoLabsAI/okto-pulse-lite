@@ -12,8 +12,8 @@ import inspect
 
 import pytest
 
-from okto_pulse.community.app import create_app
-from okto_pulse.core.application.boundary import (
+from pulse_lite.app import create_app
+from core.application.boundary import (
     DEFAULT_ONLY_EXCLUSIONS,
     REQUIRED_LIFECYCLE_EVENTS,
     CommunityLifespanReplay,
@@ -24,8 +24,8 @@ from okto_pulse.core.application.boundary import (
     NamedLifecycleHook,
     RuntimeWorkerBoundaryGate,
 )
-from okto_pulse.core.composition import RuntimeComposition, RuntimeProviderMissing
-from okto_pulse.core.ports.runtime_workers import (
+from core.composition import RuntimeComposition, RuntimeProviderMissing
+from core.ports.runtime_workers import (
     RuntimeWorkerRegistry,
     RuntimeWorkerSpec,
     WorkerDrainIncomplete,
@@ -279,7 +279,7 @@ def test_boundary_gate_blocking_mode_without_baseline_does_not_mask_new_wiring(t
 
 
 def test_boundary_gate_blocking_mode_real_tree_uses_versioned_catalogue() -> None:
-    from okto_pulse.core.application.boundary import DEFAULT_COMPOSITION_BASELINE
+    from core.application.boundary import DEFAULT_COMPOSITION_BASELINE
 
     # blocking mode + no explicit baseline -> the reviewed versioned catalogue,
     # never a self-scan. Catalogued debt = baseline, KG = xfail, no NEW blocking.
@@ -306,7 +306,7 @@ def test_lifecycle_fallback_gate_blocks_community_concrete_in_core_app(tmp_path)
     core = tmp_path / "okto_pulse" / "core"
     core.mkdir(parents=True)
     (core / "app.py").write_text(
-        "from okto_pulse.community.adapters.data import CommunityOutboxEventBus\n\n"
+        "from pulse_lite.adapters.data import CommunityOutboxEventBus\n\n"
         "def fallback(session_factory):\n"
         "    return CommunityOutboxEventBus(session_factory)\n",
         encoding="utf-8",
@@ -328,7 +328,7 @@ def test_lifecycle_fallback_gate_blocks_alias_import_evasion(tmp_path) -> None:
     core = tmp_path / "okto_pulse" / "core"
     core.mkdir(parents=True)
     (core / "app.py").write_text(
-        "from okto_pulse.community.adapters.data import CommunityOutboxEventBus as Foo\n\n"
+        "from pulse_lite.adapters.data import CommunityOutboxEventBus as Foo\n\n"
         "def fallback(session_factory):\n"
         "    return Foo(session_factory)\n",
         encoding="utf-8",
@@ -512,7 +512,7 @@ def test_runtime_worker_boundary_gate_blocks_core_direct_worker_start(tmp_path) 
     core = tmp_path / "okto_pulse" / "core"
     core.mkdir(parents=True)
     (core / "app.py").write_text(
-        "from okto_pulse.core.kg.workers.cleanup import get_cleanup_worker\n\n"
+        "from core.kg.workers.cleanup import get_cleanup_worker\n\n"
         "async def boot():\n"
         "    worker = get_cleanup_worker()\n"
         "    await worker.start()\n",
@@ -534,7 +534,7 @@ def test_runtime_worker_boundary_gate_blocks_worker_module_alias(tmp_path) -> No
     core = tmp_path / "okto_pulse" / "core"
     core.mkdir(parents=True)
     (core / "app.py").write_text(
-        "import okto_pulse.core.events.dispatcher as dispatcher\n\n"
+        "import core.events.dispatcher as dispatcher\n\n"
         "async def boot(session_factory):\n"
         "    worker = dispatcher.EventDispatcher(session_factory)\n"
         "    await worker.start()\n",
@@ -547,7 +547,7 @@ def test_runtime_worker_boundary_gate_blocks_worker_module_alias(tmp_path) -> No
     offenders = report.evidence["offenders"]
     assert any(
         item["kind"] == "direct_worker_module_import"
-        and item["symbol"] == "okto_pulse.core.events.dispatcher"
+        and item["symbol"] == "core.events.dispatcher"
         for item in offenders
     )
     assert any(
@@ -561,7 +561,7 @@ def test_runtime_worker_boundary_gate_blocks_private_tick_import(tmp_path) -> No
     community = tmp_path / "okto_pulse" / "community"
     community.mkdir(parents=True)
     (community / "main.py").write_text(
-        "from okto_pulse.community.app import _emit_daily_tick\n",
+        "from pulse_lite.app import _emit_daily_tick\n",
         encoding="utf-8",
     )
 
@@ -582,7 +582,7 @@ def test_runtime_worker_boundary_gate_blocks_private_tick_module_alias(
     community = tmp_path / "okto_pulse" / "community"
     community.mkdir(parents=True)
     (community / "main.py").write_text(
-        "import okto_pulse.community.app as core_app\n\n"
+        "import pulse_lite.app as core_app\n\n"
         "async def tick():\n"
         "    await core_app._emit_daily_tick()\n",
         encoding="utf-8",
@@ -594,7 +594,7 @@ def test_runtime_worker_boundary_gate_blocks_private_tick_module_alias(
     offenders = report.evidence["offenders"]
     assert any(
         item["kind"] == "private_tick_module_import"
-        and item["symbol"] == "okto_pulse.community.app"
+        and item["symbol"] == "pulse_lite.app"
         for item in offenders
     )
     assert any(

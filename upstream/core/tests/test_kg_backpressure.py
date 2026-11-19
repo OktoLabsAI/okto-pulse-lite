@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.backpressure import (
+from core.kg.backpressure import (
     BackpressureConfig,
     BackpressureDecision,
     BackpressureError,

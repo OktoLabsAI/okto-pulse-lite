@@ -16,7 +16,7 @@ of the REAL MCP context tools.
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from test_r4_imp4_gate_readiness import explicit_checklist_policy  # noqa: F401
 
 from mcp_runtime_testing import register_mcp_test_runtime
@@ -28,7 +28,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     Ideation,
@@ -39,7 +39,7 @@ from sqlalchemy_test_models import (
     SpecKnowledgeBase,
     SpecStatus,
 )
-from okto_pulse.core.services.main import propagate_artifacts
+from core.services.main import propagate_artifacts
 
 USER_ID = "r6-test1-user"
 PREFIX = "[propagated from parent]"
@@ -62,7 +62,7 @@ class _Ctx:
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \

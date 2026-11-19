@@ -8,11 +8,11 @@ from types import SimpleNamespace
 import pytest
 
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.application.kg_rebuild import build_source_store
-from okto_pulse.core.application.rebuild_ports import BoardSourceSnapshot
-from okto_pulse.core.kg import canonical_debt_replay
-from okto_pulse.core.kg.interfaces import SourceUnavailableError
-from okto_pulse.core.services import kg_health_service
+from core.application.kg_rebuild import build_source_store
+from core.application.rebuild_ports import BoardSourceSnapshot
+from core.kg import canonical_debt_replay
+from core.kg.interfaces import SourceUnavailableError
+from core.services import kg_health_service
 from sqlalchemy_test_models import Board
 
 

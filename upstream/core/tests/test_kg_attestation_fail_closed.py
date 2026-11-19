@@ -9,18 +9,18 @@ from types import SimpleNamespace
 
 import pytest
 
-import okto_pulse.core.kg.primitives as primitives
-import okto_pulse.core.services.kg_health_service as health_service
-from okto_pulse.core.kg.guarded_write import GuardedWriteError
-from okto_pulse.core.kg.providers.testing.memory import InMemorySessionStore
-from okto_pulse.core.kg.schemas import (
+import core.kg.primitives as primitives
+import core.services.kg_health_service as health_service
+from core.kg.guarded_write import GuardedWriteError
+from core.kg.providers.testing.memory import InMemorySessionStore
+from core.kg.schemas import (
     BeginConsolidationRequest,
     CommitConsolidationRequest,
     NodeCandidate,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.kg.session_manager import compute_content_hash
-from okto_pulse.core.kg.write_barrier import (
+from core.kg.session_manager import compute_content_hash
+from core.kg.write_barrier import (
     BarrierMode,
     get_barrier_mode,
     require_write_token,

@@ -7,20 +7,20 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation, global_outbox
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors import consolidation, global_outbox
+from core.application.processors.consolidation import (
     ConsolidationProcessor,
 )
-from okto_pulse.core.application.processors.global_outbox import (
+from core.application.processors.global_outbox import (
     GlobalOutboxProcessor,
 )
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GRAPH_MEMORY_PRESSURE_CODE,
     GraphUnavailable,
     graph_memory_pressure_retry_after_seconds,
 )
-from okto_pulse.core.ports.consolidation import ConsolidationQueueRecord
-from okto_pulse.core.ports.global_outbox import GlobalOutboxEventRecord
+from core.ports.consolidation import ConsolidationQueueRecord
+from core.ports.global_outbox import GlobalOutboxEventRecord
 
 
 class _GraphMemoryPressure(GraphUnavailable):

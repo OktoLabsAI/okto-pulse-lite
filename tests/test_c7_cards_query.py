@@ -6,7 +6,7 @@ import pytest
 from fastapi import HTTPException
 from starlette.requests import Request
 
-from okto_pulse.community.api.cards_pagination import (
+from pulse_lite.api.cards_pagination import (
     card_page_request,
     validate_card_list_query,
 )

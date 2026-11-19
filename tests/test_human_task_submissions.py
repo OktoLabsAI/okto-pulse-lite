@@ -7,14 +7,14 @@ import pytest
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from okto_pulse.community.adapters.human_task_submissions import CommunityHumanTaskSubmissions
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.human_task_submissions import CommunityHumanTaskSubmissions
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, Card, CardDeliveryEvidenceRecordRow as Record, DomainEventRow, Spec,
 )
-from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope
-from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery
-from okto_pulse.core.models.human_task_submission import HumanSubmissionConflict, HumanTaskSubmissionCommand
+from core.domain.delivery_evidence import CardDeliveryScope
+from core.models.delivery_evidence import DeliveryEvidenceReadQuery
+from core.models.human_task_submission import HumanSubmissionConflict, HumanTaskSubmissionCommand
 from test_delivery_progress import db as db, command as technical_command
 
 
@@ -178,7 +178,7 @@ async def test_concurrent_same_key_and_lost_response_retry_share_receipt(db):
 @pytest.mark.asyncio
 async def test_report_writer_failure_reverts_transition_content_and_audit(db, monkeypatch):
     _, session, store = db
-    from okto_pulse.core.models.schemas import CardMove
+    from core.models.schemas import CardMove
     async def prepared(*args, **kwargs):
         return CardMove(status="done", conclusion="Sent by the human")
     monkeypatch.setattr(CommunityHumanTaskSubmissions, "prepare_report", prepared)

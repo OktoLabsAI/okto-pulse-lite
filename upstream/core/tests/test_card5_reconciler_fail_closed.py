@@ -10,24 +10,24 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.application.rebuild_ports import BoardSourceSnapshot
-from okto_pulse.core.kg import canonical_stale_reconciler as reconciler
-from okto_pulse.core.kg.canonical_stale_reconciler import (
+from core.application.processors import consolidation
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.application.rebuild_ports import BoardSourceSnapshot
+from core.kg import canonical_stale_reconciler as reconciler
+from core.kg.canonical_stale_reconciler import (
     ALL_NODE_TYPES,
     STALE_RECONCILE_NODE_POLICY,
     StaleReconcileResult,
     reconcile_stale_canonical,
     validate_stale_reconcile_ontology_coverage,
 )
-from okto_pulse.core.kg.schema_contract import NODE_TYPES
-from okto_pulse.core.ports.consolidation import (
+from core.kg.schema_contract import NODE_TYPES
+from core.ports.consolidation import (
     ConsolidationQueueRecord,
     get_consolidation_persistence_port,
     register_consolidation_persistence_port,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DeliveryCircuitSnapshot,
     DeliveryTransferReceipt,
     get_delivery_ledger_port,
@@ -183,7 +183,7 @@ async def test_incomplete_snapshot_has_zero_graph_debt_and_sync_side_effects(
     async def _sync(_db: object, *, board_id: str) -> None:
         sync_calls.append(board_id)
 
-    from okto_pulse.core.kg import canonical_demotion_global_sync
+    from core.kg import canonical_demotion_global_sync
 
     monkeypatch.setattr(reconciler, "_route_cognitive_to_debt", _debt)
     monkeypatch.setattr(
@@ -1015,7 +1015,7 @@ async def test_deleted_bug_routes_preserved_learning_to_canonical_debt(
 async def test_deleted_bug_route_uses_shared_learning_debt_contract(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import canonical_learning_partition as partition
+    from core.kg import canonical_learning_partition as partition
 
     calls: list[dict[str, Any]] = []
 

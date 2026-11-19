@@ -6,14 +6,14 @@ import subprocess
 
 import pytest
 
-from okto_pulse.community.adapters.external_test_runner import register_profile, profile_root
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.external_test_runner import register_profile, profile_root
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityTestEvidenceExecutionIssuer,
     CommunityTestEvidenceWriteVerifier, CommunityTestEvidenceError,
 )
-from okto_pulse.core.models.schemas import TestScenarioEvidence as Evidence
-from okto_pulse.core.domain.verification_currentness import VerificationContext
-from okto_pulse.core.ports.test_evidence import TestEvidenceExecutionRequest as Request
+from core.models.schemas import TestScenarioEvidence as Evidence
+from core.domain.verification_currentness import VerificationContext
+from core.ports.test_evidence import TestEvidenceExecutionRequest as Request
 
 
 def issuance_context(*, board_id="board"):
@@ -144,7 +144,7 @@ def test_local_registration_does_not_overwrite_authority(tmp_path, project):
 
 @pytest.mark.parametrize("timeout", [121, 900, 3600])
 def test_long_timeout_requires_explicit_local_operator_authority(tmp_path, project, timeout):
-    from okto_pulse.community.adapters.external_test_runner import _validate_profile
+    from pulse_lite.adapters.external_test_runner import _validate_profile
     root, _ = project
     arguments = dict(root=tmp_path / "profiles", name="long", workspace=str(root),
                      source_ref="source", board_id="board", spec_id="spec", scenario_id="scenario",
@@ -257,7 +257,7 @@ class PairedCases(unittest.TestCase):
 
 
 def test_paired_profile_can_authorize_bounded_long_timeout(tmp_path, project):
-    from okto_pulse.community.adapters.external_test_runner import _validate_profile
+    from pulse_lite.adapters.external_test_runner import _validate_profile
 
     companion = tmp_path / "companion"
     companion.mkdir()

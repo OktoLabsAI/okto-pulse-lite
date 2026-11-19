@@ -6,10 +6,10 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.domain.knowledge_governance import (
+from core.domain.knowledge_governance import (
     KnowledgeGovernanceInvalidMetadata,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     IdeationKnowledgeCreate,
     IdeationKnowledgeResponse,
     IdeationKnowledgeSummary,
@@ -23,9 +23,9 @@ from okto_pulse.core.models.schemas import (
     SpecKnowledgeSummary,
     SpecKnowledgeUpdate,
 )
-from okto_pulse.core.ports.application_persistence import ApplicationRecord
-from okto_pulse.core.services import main
-from okto_pulse.core.services.main import (
+from core.ports.application_persistence import ApplicationRecord
+from core.services import main
+from core.services.main import (
     IdeationKnowledgeService,
     RefinementKnowledgeService,
     SpecKnowledgeService,

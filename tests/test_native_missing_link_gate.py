@@ -4,13 +4,13 @@ from copy import deepcopy
 import pytest
 
 import test_architecture_candidates_integration as fixtures
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-from okto_pulse.core.domain.missing_link_gate import SPEC_LINK_FIELDS
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.application_persistence import register_application_persistence_port
-from okto_pulse.core.services.missing_link_gate import evaluate_missing_links, require_missing_links_closed
-from okto_pulse.core.services.gate_contracts import GateContractError
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec
+from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+from core.domain.missing_link_gate import SPEC_LINK_FIELDS
+from core.domain.realm import RealmScope
+from core.ports.application_persistence import register_application_persistence_port
+from core.services.missing_link_gate import evaluate_missing_links, require_missing_links_closed
+from core.services.gate_contracts import GateContractError
 
 adopted_context = fixtures.adopted_context
 

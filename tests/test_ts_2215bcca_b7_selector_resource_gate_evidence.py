@@ -20,7 +20,7 @@ CardKnowledgeTab suites.
 from __future__ import annotations
 
 from pathlib import Path
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import pytest
 from sqlalchemy import select
@@ -30,16 +30,16 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import (
+from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
     CommunitySqlAlchemyKnowledgePropagationStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     Card,
     Ideation,
@@ -50,40 +50,40 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     Spec,
     SpecKnowledgeBase,
 )
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import (
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import (
     CommunitySqlAlchemyResourceGateAdapter,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWorkFactory,
 )
-from okto_pulse.community.api import cards as cards_api
-from okto_pulse.core.domain.enums import (
+from pulse_lite.api import cards as cards_api
+from core.domain.enums import (
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.domain.knowledge_selection import (
+from core.domain.knowledge_selection import (
     KnowledgeOriginClass,
     KnowledgePropagationMode,
     KnowledgeSelectionState,
     KnowledgeTargetType,
 )
-from okto_pulse.core.models.knowledge_propagation import (
+from core.models.knowledge_propagation import (
     KnowledgeAssignmentDropRequest,
     KnowledgeAssignmentReplaceRequest,
 )
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.ports.knowledge_propagation import (
     KnowledgeScopeLookup,
     KnowledgeTargetKey,
     register_knowledge_propagation_port,
 )
-from okto_pulse.core.ports.relational_services import (
+from core.ports.relational_services import (
     register_resource_gate_adapter_factory,
 )
-from okto_pulse.core.services.knowledge_propagation import (
+from core.services.knowledge_propagation import (
     KnowledgePropagationService,
 )
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.services.resource_gate import ResourceGateService
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -143,11 +143,11 @@ async def b7_runtime(tmp_path):
         sync_session_class=CommunitySemanticSession,
         expire_on_commit=False,
     )
-    from okto_pulse.community.adapters.current_relational_schema import (
+    from pulse_lite.adapters.current_relational_schema import (
         current_schema_contract, initialize_current_schema,
     )
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-    from okto_pulse.core.ports.relational_application import register_relational_application_adapter
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from core.ports.relational_application import register_relational_application_adapter
 
     await initialize_current_schema(engine, current_schema_contract())
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())

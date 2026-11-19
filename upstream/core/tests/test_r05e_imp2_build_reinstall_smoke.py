@@ -77,14 +77,14 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary import (
+from core.application.boundary import (
     CommunityRebuildReinstallSmokeGate,
     CommunitySmokeEvidenceInput,
 )
-from okto_pulse.core.application.boundary.dependency_conformance import (
+from core.application.boundary.dependency_conformance import (
     audit_dependency_conformance,
 )
-from okto_pulse.core.application.boundary.repository_checkout import (
+from core.application.boundary.repository_checkout import (
     resolve_repository_checkout,
 )
 
@@ -304,7 +304,7 @@ class TestArtifactDistributionContract:
         )
         # the console entrypoint survives (untracked adapters notwithstanding).
         entry_points = _wheel_entry_points(community_wheel.wheel_path)
-        assert "okto-pulse = okto_pulse.community.cli:main" in entry_points, entry_points
+        assert "okto-pulse = pulse_lite.cli:main" in entry_points, entry_points
         # content: the untracked Community adapters + entrypoint module are present.
         names = _wheel_namelist(community_wheel.wheel_path)
         for required in (
@@ -322,11 +322,11 @@ class TestArtifactDistributionContract:
         venv_py = _venv_python(core_installed_venv)
         probe = (
             "import importlib.util as u\n"
-            "from okto_pulse.core.application.boundary.dependency_conformance import audit_dependency_conformance\n"
-            "from okto_pulse.core import composition  # noqa\n"
-            "from okto_pulse.core.ports import relational_runtime, schema_lifecycle  # noqa\n"
-            "from okto_pulse.core.mcp.server import build_mcp_asgi_app  # noqa\n"
-            "assert u.find_spec('okto_pulse.community') is None, 'Community leaked into the Core wheel'\n"
+            "from core.application.boundary.dependency_conformance import audit_dependency_conformance\n"
+            "from core import composition  # noqa\n"
+            "from core.ports import relational_runtime, schema_lifecycle  # noqa\n"
+            "from core.mcp.server import build_mcp_asgi_app  # noqa\n"
+            "assert u.find_spec('pulse_lite') is None, 'Community leaked into the Core wheel'\n"
             "assert u.find_spec('asyncpg') is None, 'asyncpg installed into the clean venv'\n"
             "rep = audit_dependency_conformance(audit_wheel=True)\n"
             "assert rep.ok, [v.as_dict() for v in rep.violations]\n"
@@ -440,8 +440,8 @@ class TestArtifactDistributionContract:
                 venv_py = _venv_python(venv_dir)
                 probe = (
                     "import importlib.util as u, importlib.metadata as m\n"
-                    "import okto_pulse.community  # noqa\n"
-                    "from okto_pulse.community.cli import main  # noqa\n"
+                    "import pulse_lite  # noqa\n"
+                    "from pulse_lite.cli import main  # noqa\n"
                     "assert u.find_spec('asyncpg') is None, 'asyncpg installed into the combined venv'\n"
                     "assert m.version('sentence-transformers'), 'ML closure (sentence-transformers) missing'\n"
                     "assert m.version('okto-pulse-core') == '0.3.3', m.version('okto-pulse-core')\n"
@@ -525,8 +525,8 @@ class TestArtifactDistributionContract:
         venv_py = _venv_python(venv_dir)
         probe = (
             "import importlib.util as u, importlib.metadata as m\n"
-            "import okto_pulse.community  # noqa\n"
-            "from okto_pulse.community.cli import main  # noqa\n"
+            "import pulse_lite  # noqa\n"
+            "from pulse_lite.cli import main  # noqa\n"
             "assert u.find_spec('asyncpg') is None, 'asyncpg installed from the wheelhouse'\n"
             "assert m.version('sentence-transformers'), 'ML closure missing from the wheelhouse install'\n"
             "assert m.version('okto-pulse-core') == '0.3.3', m.version('okto-pulse-core')\n"
@@ -595,7 +595,7 @@ def _community_smoke_evidence(now: datetime) -> dict[str, object]:
         },
         "checks": {
             "install": {"status": "passed", "commands": ["uv pip install"]},
-            "imports": {"status": "passed", "modules": ["okto_pulse.community.cli"]},
+            "imports": {"status": "passed", "modules": ["pulse_lite.cli"]},
             "composition": {"status": "passed", "adapters": ["asyncpg"]},
             "seed": {"status": "passed"},
             "routes": {"status": "passed", "routes": ["/health", "/api/v1/boards"]},

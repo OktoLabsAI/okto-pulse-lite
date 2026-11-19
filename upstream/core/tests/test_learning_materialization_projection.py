@@ -3,9 +3,9 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.learning_materialization import CapturedLearningProjection
-from okto_pulse.core.application.learning_materialization import authored_learning_candidate, require_capture_candidates
-from okto_pulse.core.kg.schemas import EdgeCandidate
+from core.domain.learning_materialization import CapturedLearningProjection
+from core.application.learning_materialization import authored_learning_candidate, require_capture_candidates
+from core.kg.schemas import EdgeCandidate
 from test_learning_closeout_binding import source, captured
 
 
@@ -41,7 +41,7 @@ def test_literal_projection_keeps_original_content_and_separate_history():
     (None, None, False),
 ])
 def test_authored_instant_comparison_preserves_timezone_and_precision(left, right, valid):
-    from okto_pulse.core.domain.learning_materialization import same_authored_timestamp
+    from core.domain.learning_materialization import same_authored_timestamp
     assert same_authored_timestamp(left, right) is valid
 
 

@@ -20,7 +20,7 @@ UNCHANGED after a block. R4 does not change the state machine.
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from native_subject_testing import record_native_subject_authority
 
 from mcp_runtime_testing import register_mcp_test_runtime
@@ -30,7 +30,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     Card,
@@ -61,7 +61,7 @@ class _Ctx:
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with (
@@ -71,7 +71,7 @@ async def _call(name: str, **kwargs) -> dict:
     ):
         tool = await mcp_server.mcp.get_tool(name)
         raw = await tool.fn(**kwargs)
-    from okto_pulse.core.mcp.outcome import coerce_mcp_tool_outcome
+    from core.mcp.outcome import coerce_mcp_tool_outcome
     return coerce_mcp_tool_outcome(raw, tool_name=name).structured_content(tool_name=name)
 
 

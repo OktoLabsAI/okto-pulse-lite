@@ -11,18 +11,18 @@ from typing import Any
 
 import pytest
 from okto_grafx.errors import GrafxSchemaVersionMismatch, GrafxUnsupportedOperation
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
 )
-from okto_pulse.core.kg.safe_write_lifecycle import STEP_CHECKPOINT, STEP_FLUSH, STEP_FSYNC
+from core.kg.safe_write_lifecycle import STEP_CHECKPOINT, STEP_FLUSH, STEP_FSYNC
 
-import okto_pulse.community.adapters.routed_board_graph_composition as composition
-import okto_pulse.community.adapters.routed_graph_transaction as routed_transaction
-from okto_pulse.community.adapters.grafx_database_pool import (
+import pulse_lite.adapters.routed_board_graph_composition as composition
+import pulse_lite.adapters.routed_graph_transaction as routed_transaction
+from pulse_lite.adapters.grafx_database_pool import (
     CommunityGrafxDatabasePool,
     GrafxDatabasePoolError,
 )
-from okto_pulse.community.adapters.graph_backend_binding import (
+from pulse_lite.adapters.graph_backend_binding import (
     CommunityGraphBackendBindingStore,
 )
 
@@ -87,7 +87,7 @@ def test_activation_observation_never_cold_opens_or_acquires_writer(tmp_path, mo
 
 
 def test_activation_observation_revalidates_route_while_pinned_and_releases_on_failure(tmp_path, monkeypatch):
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphCorruption
+    from core.kg.interfaces.graph_errors import GraphCorruption
     connector = _GrafxConnector()
     bundle = _build(tmp_path / 'kg', connector)
     snapshot = bundle.initialize_board_route('prepared-route')
@@ -106,8 +106,8 @@ def test_activation_observation_revalidates_route_while_pinned_and_releases_on_f
 
 
 def test_activation_observation_refuses_close_without_touching_reader(tmp_path):
-    from okto_pulse.community.adapters.graph_operation_guards import _get_close_guard
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout
+    from pulse_lite.adapters.graph_operation_guards import _get_close_guard
+    from core.kg.interfaces.graph_errors import GraphQueryTimeout
     connector = _GrafxConnector()
     bundle = _build(tmp_path / 'kg', connector)
     snapshot = bundle.initialize_board_route('prepared-closing')
@@ -129,11 +129,11 @@ def test_activation_observation_refuses_close_without_touching_reader(tmp_path):
 @pytest.mark.asyncio
 async def test_core_activation_recovers_after_real_admission_contention(tmp_path, monkeypatch):
     from unittest.mock import AsyncMock
-    from okto_pulse.core.application import kg_runtime_access
-    from okto_pulse.core.application.use_cases import boards_crud, authorization
-    from okto_pulse.core.kg import guarded_write
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphActivationBusy
-    from okto_pulse.community.adapters.graph_operation_guards import _get_close_guard
+    from core.application import kg_runtime_access
+    from core.application.use_cases import boards_crud, authorization
+    from core.kg import guarded_write
+    from core.kg.interfaces.graph_errors import GraphActivationBusy
+    from pulse_lite.adapters.graph_operation_guards import _get_close_guard
     board = 'prepared-contention-recovery'
     bundle = _build(tmp_path / 'kg', _GrafxConnector())
     snapshot = bundle.initialize_board_route(board)
@@ -203,7 +203,7 @@ def test_prepared_readers_pin_exact_generation_and_release_on_failure(tmp_path, 
     (STEP_FSYNC, ['flush', 'checkpoint', 'prepare']),
 ])
 def test_lifecycle_prepares_after_durability_without_removing_any_step(tmp_path, step, expected):
-    from okto_pulse.community.adapters.grafx_graph_lifecycle import CommunityGrafxGraphLifecycle
+    from pulse_lite.adapters.grafx_graph_lifecycle import CommunityGrafxGraphLifecycle
     events = []
     database = SimpleNamespace(identity=SimpleNamespace(page_size=PAGE_SIZE),
         checkpoint=lambda: events.append('checkpoint'), flush=lambda: events.append('flush'))
@@ -590,7 +590,7 @@ def test_build_is_read_only_and_every_board_port_shares_one_route_identity(
 
 
 def test_health_proves_unbound_empty_board_absent_without_opening_or_writing(tmp_path):
-    from okto_pulse.core.kg.interfaces.graph_runtime_store import GraphRuntimeObservationState
+    from core.kg.interfaces.graph_runtime_store import GraphRuntimeObservationState
 
     connector = _GrafxConnector()
     bundle = _build(tmp_path, connector)
@@ -824,7 +824,7 @@ async def test_routed_grafx_open_validates_without_schema_initialization(
     opened_count = len(connector.calls)
     assert sum(connector.read_only_calls) == len(bundle.grafx_query_pools)
     assert bundle.grafx_query_pools
-    from okto_pulse.community.adapters.grafx_foreground_query_limits import (
+    from pulse_lite.adapters.grafx_foreground_query_limits import (
         FOREGROUND_QUERY_LIMITS, FOREGROUND_READER_BUFFER_MB,
     )
     for options, read_only in zip(connector.constructor_options_calls, connector.read_only_calls):
@@ -871,7 +871,7 @@ def test_no_configured_readers_cannot_report_prepared(tmp_path, monkeypatch):
 @pytest.mark.asyncio
 @pytest.mark.parametrize('readiness', [None, False, True])
 async def test_direct_lifecycle_requires_explicit_reader_readiness(tmp_path, monkeypatch, readiness):
-    import okto_pulse.community.adapters.grafx_graph_lifecycle as lifecycle_module
+    import pulse_lite.adapters.grafx_graph_lifecycle as lifecycle_module
     database = SimpleNamespace(closed=False, identity=SimpleNamespace(page_size=PAGE_SIZE))
     monkeypatch.setattr(lifecycle_module, 'ensure_current_grafx_board_schema', lambda *args, **kwargs: None)
     lifecycle = lifecycle_module.CommunityGrafxGraphLifecycle(
@@ -906,7 +906,7 @@ async def test_routed_open_writer_success_does_not_imply_reader_success(tmp_path
 async def test_routed_open_refuses_lost_ownership_before_preparing_readers(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, failure_phase: str,
 ) -> None:
-    from okto_pulse.core.kg.guarded_write import GuardedWriteError
+    from core.kg.guarded_write import GuardedWriteError
 
     connector = _GrafxConnector()
     bundle = _build(tmp_path / "kg", connector)

@@ -21,15 +21,15 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_r5i2_"))
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
     require_rebuild_audit_artifact_store,
 )
 from sqlalchemy_test_models import Board, Ideation, IdeationStatus
-from okto_pulse.core.services.main import IdeationService
-from okto_pulse.core.services.skip_overrides import (
+from core.services.main import IdeationService
+from core.services.skip_overrides import (
     GATE_AMBIGUITY,
     GATE_COGNITIVE,
     ideation_skip_overrides,
@@ -166,7 +166,7 @@ async def test_spec_skip_filters_to_spec_cards(db_factory, _tmp_rebuild_dir):
 async def test_cognitive_skip_does_not_mask_open_canonical_debt(db_factory, _tmp_rebuild_dir):
     """A skip in the read-model never hides a SEPARATE open CanonicalDebt — the debt
     stays visible via its own diagnostic (distinct domain)."""
-    from okto_pulse.core.services.canonical_debt_service import (
+    from core.services.canonical_debt_service import (
         OPEN_STATES,
         list_canonical_debt,
         upsert_canonical_debt,

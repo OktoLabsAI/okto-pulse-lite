@@ -4,17 +4,17 @@ import pytest
 from datetime import timezone
 from sqlalchemy import select, func
 
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_models import (
     DomainEventRow, SemanticGuidelineAssessmentV2Row, SemanticGuidelineMetricResultV2Row,
     SemanticGuidelineFindingV2Row,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_constraint_projection import (
+from pulse_lite.adapters.sqlalchemy_policy_constraint_projection import (
     CommunitySqlAlchemyPolicyConstraintProjection, _semantic_node_id,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
-from okto_pulse.core.events.types import SemanticGuidelineProjectionChanged
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
+from core.events.types import SemanticGuidelineProjectionChanged
 from test_skb31_semantic_pinpoint_v2_persistence import _engine, _request, _seed_semantic_authority
 from test_skb_b14_policy_constraint_projection import _SemanticGraphScope
 

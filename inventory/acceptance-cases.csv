@@ -1,0 +1,69 @@
+id,requirement,status,evidence
+A01,SHA/tag 0.4.3 de ambos fixados,PASS,BASELINE_LOCK.md
+A02,"inventário integral de ferramentas, REST, UI, domínio e gates",PARTIAL,inventory/source-census.json; inventory/baseline-contract-counts.json; GATE_MATRIX.csv
+A03,cobertura 100% das entradas inventariadas,PARTIAL,inventory/transplant-blob-coverage.json; inventory/feature-preservation-coverage.json
+A04,mudanças só em entradas MODIFY/REMOVE,PARTIAL,CHANGE_MATRIX.csv; inventory/module-relocation.csv
+A05,cada remoção tem justificativa/efeito e testes de ausência.,PENDING,
+A06,cinco abas idênticas,CHECKPOINT,UI_PRESERVATION_REPORT.md; frontend/tests/visual/r5-preservation.spec.ts
+A07,stories CRUD,PENDING,
+A08,ideation/refinement/spec/task CRUD,PENDING,
+A09,modal de lineage acessível,PARTIAL,tests/test_spec_lineage_error_contract.py; inventory/transplant-runtime-comparison.json
+A10,`precedes` persistido e renderizado,PENDING,
+A11,modos lineage/dependencies,PENDING,
+A12,graph navigation + minimap + status,PENDING,
+A13,zoom/pan/fullscreen,PENDING,
+A14,ausência de escrita ao abrir diagrama.,PENDING,
+A15,board settings sem perda de campos não removidos,PARTIAL,GATE_MATRIX.csv; frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx
+A16,"gates editáveis, persistentes e efetivos",PENDING,
+A17,duas policies diferentes decidem de forma diferente,PENDING,
+A18,guidelines CRUD/revisões/escopos,PENDING,
+A19,guidelines entram no contexto,PENDING,
+A20,design system CRUD e vinculação,PARTIAL,tests/test_spec_lineage_design_system_conformance.py; UI_PRESERVATION_REPORT.md
+A21,mockup aplica versão correta do design system,PENDING,
+A22,Help e About intactos.,CHECKPOINT,UI_PRESERVATION_REPORT.md
+A23,KB CRUD/preview,PARTIAL,tests/test_spec_c_knowledge_workspace_backend.py
+A24,Mermaid/diagrama CRUD/preview,PENDING,
+A25,HTML mockup CRUD/sanitização/preview,PENDING,
+A26,recursos em detalhe de entidade,PENDING,
+A27,links cruzados não quebrados,PENDING,
+A28,página Analytics acessível,CHECKPOINT,UI_PRESERVATION_REPORT.md
+A29,overview e filtros,PENDING,
+A30,coverage correta,PARTIAL,tests/test_spec_coverage_read.py
+A31,delivery/status/pendências,PENDING,
+A32,drilldown.,PENDING,
+A33,um projeto Python,CHECKPOINT,inventory/local-wheel-smoke.json
+A34,um único wheel,CHECKPOINT,inventory/local-wheel-smoke.json
+A35,`src/core` interno,CHECKPOINT,inventory/local-wheel-smoke.json
+A36,`src/pulse_lite` interno,CHECKPOINT,inventory/local-wheel-smoke.json
+A37,UI+API+MCP no processo instalado,CHECKPOINT,inventory/local-wheel-smoke.json
+A38,`serve` auto-init idempotente,CHECKPOINT,inventory/local-wheel-smoke.json
+A39,SQLite/revisions/locks,CHECKPOINT,inventory/local-wheel-smoke.json
+A40,backup/recusa de stores incompatíveis.,PARTIAL,inventory/local-wheel-smoke.json; docs/INSTALL_LITE.md
+A41,19 tools exatamente,PENDING,inventory/local-wheel-smoke.json records the original transport count
+A42,8 resources exatamente,PARTIAL,tests/test_lite_operational_resources.py verifies the provider before transport integration
+A43,todos os schemas JSON validam,PARTIAL,contracts/migration/validated-examples.json
+A44,tool crosswalk sem órfão,PARTIAL,MCP_TOOL_CROSSWALK.csv
+A45,UI tem acesso a serviços não expostos no MCP,PENDING,
+A46,erros tipados e idempotência,PENDING,
+A47,concorrência otimista.,PENDING,
+A48,autor=avaliador permitido,PARTIAL,tests/test_lite_reviewer_attribution.py; tests/test_lite_ideation_lifecycle.py
+A49,sem aprovação humana obrigatória,PARTIAL,tests/test_lite_ideation_lifecycle.py
+A50,gates estruturais ainda bloqueiam quando configurados,PENDING,
+A51,mesma Spec aceita novo escopo em andamento,PENDING,
+A52,recalcula percentuais sem apagar progressos,PARTIAL,tests/test_lite_scope_progress.py
+A53,cenário compartilhado contado uma vez,PARTIAL,tests/test_lite_scope_progress.py
+A54,resultados stale não aprovam,PARTIAL,tests/test_lite_scope_progress.py
+A55,Bug corrects não reabre automaticamente original,PENDING,
+A56,report + next atômico,PENDING,
+A57,Card sem critérios aparece como pendência,PARTIAL,tests/test_lite_scope_progress.py
+A58,Spec com critérios órfãos não obtém conclusão falsa.,PARTIAL,tests/test_lite_scope_progress.py
+A59,interface desktop comparada baseline por screenshots,CHECKPOINT,inventory/visual-comparison.json
+A60,mobile comparado,CHECKPOINT,inventory/visual-comparison.json
+A61,no unauthorized UI removal,PARTIAL,CHANGE_MATRIX.csv; inventory/visual-comparison.json
+A62,acessibilidade/navegação,PARTIAL,frontend/tests/visual/r5-preservation.spec.ts
+A63,cards/bugs/tests continuam na UI,PENDING,
+A64,estado/links persistem após restart,PARTIAL,inventory/local-wheel-smoke.json
+A65,packaging sem Node em runtime,CHECKPOINT,inventory/local-wheel-smoke.json
+A66,nenhum banco legado modificado,CHECKPOINT,inventory/local-wheel-smoke.json; scripts/smoke_lite_wheel.py
+A67,execução funcional de instalação fora do checkout,CHECKPOINT,inventory/local-wheel-smoke.json
+A68,logs e relatório de cobertura de preservação.,PARTIAL,inventory/feature-preservation-coverage.json

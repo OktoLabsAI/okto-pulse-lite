@@ -11,11 +11,11 @@ from types import SimpleNamespace
 import pytest
 from pydantic import SecretStr, ValidationError
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.code_traceability import (
+from core.application.use_cases.code_traceability import (
     AcknowledgeImplementationOverlapUseCase,
     ApplySpecCodeEvidenceRebaseUseCase,
     ClearCodeTraceabilityNotApplicableUseCase,
@@ -30,7 +30,7 @@ from okto_pulse.core.application.use_cases.code_traceability import (
     _execution_card_version_or_replay,
     _resolution_card_version_or_replay,
 )
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     SOURCE_CONTEXT_INTERPRETATION_RULE_V2,
     CodeEvidence,
     CodeEvidenceAttestationBasis,
@@ -91,7 +91,7 @@ from okto_pulse.core.domain.code_traceability import (
     source_context_evidence_item_v2,
     source_context_evidence_payload_v2,
 )
-from okto_pulse.core.models.code_traceability import (
+from core.models.code_traceability import (
     CodeEvidenceSelectorInput,
     CodeEvidenceRevokeInput,
     CodeEvidenceSubmission,
@@ -113,36 +113,36 @@ from okto_pulse.core.models.code_traceability import (
     SpecCodeEvidenceRebaseApplyInput,
     SpecCodeEvidenceRebasePreviewInput,
 )
-from okto_pulse.core.ports.code_investigation import (
+from core.ports.code_investigation import (
     CodeInvestigationRequestCreateResult,
     CodeInvestigationRequestReplay,
 )
-from okto_pulse.core.ports.code_traceability import (
+from core.ports.code_traceability import (
     CodeEvidenceSupersessionCommitResult,
     CodeTraceabilityProjectionQuery,
     ImplementationTargetResolutionCommitResult,
     TargetOverlapQuery,
 )
-from okto_pulse.core.services.code_overlap import CodeOverlapService
-from okto_pulse.core.services.code_evidence import CodeEvidenceService
-from okto_pulse.core.services.code_evidence_rebase import (
+from core.services.code_overlap import CodeOverlapService
+from core.services.code_evidence import CodeEvidenceService
+from core.services.code_evidence_rebase import (
     SpecCodeEvidenceRebaseService,
 )
-from okto_pulse.core.services.code_investigation import (
+from core.services.code_investigation import (
     CodeInvestigationService,
     HmacCodeInvestigationChallengePolicy,
     required_capabilities_for_subject,
     selector_scope_digest_for_card_targets,
     selector_scope_digest_for_subject,
 )
-from okto_pulse.core.services.implementation_targets import (
+from core.services.implementation_targets import (
     ImplementationTargetService,
 )
-from okto_pulse.core.services.main import RefinementService
-from okto_pulse.core.services.code_traceability_waivers import (
+from core.services.main import RefinementService
+from core.services.code_traceability_waivers import (
     CodeTraceabilityWaiverService,
 )
-from okto_pulse.core.services.code_traceability_observability import (
+from core.services.code_traceability_observability import (
     METRIC_CODE_INVESTIGATION_RECEIPT_AGE_SECONDS,
     METRIC_CODE_INVESTIGATION_RECEIPT_REJECTED_TOTAL,
     METRIC_CODE_INVESTIGATION_RECEIPT_TOTAL,
@@ -3740,7 +3740,7 @@ async def test_receipt_use_case_observes_accepted_age_and_bounded_rejection() ->
 async def test_snapshot_does_not_swallow_internal_adapter_attribute_error(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.ports import relational_application
+    from core.ports import relational_application
 
     class BrokenTraceabilityAdapter:
         def code_traceability(self, _session):
@@ -3769,8 +3769,8 @@ async def test_snapshot_does_not_swallow_internal_adapter_attribute_error(
 async def test_reopened_refinement_snapshot_inherits_prior_active_evidence(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.ports import relational_application
-    from okto_pulse.core.services import main as service_main
+    from core.ports import relational_application
+    from core.services import main as service_main
 
     records = (
         _native_evidence_record(
@@ -4087,12 +4087,12 @@ async def test_waiver_mark_and_clear_are_explicit_monotonic_and_idempotent() -> 
 def test_application_layer_has_no_repository_reader_imports() -> None:
     root = Path(__file__).resolve().parents[1]
     files = (
-        root / "src/okto_pulse/core/services/code_investigation.py",
-        root / "src/okto_pulse/core/services/code_evidence.py",
-        root / "src/okto_pulse/core/services/implementation_targets.py",
-        root / "src/okto_pulse/core/services/code_overlap.py",
-        root / "src/okto_pulse/core/services/code_traceability_waivers.py",
-        root / "src/okto_pulse/core/application/use_cases/code_traceability.py",
+        root / "src/core/services/code_investigation.py",
+        root / "src/core/services/code_evidence.py",
+        root / "src/core/services/implementation_targets.py",
+        root / "src/core/services/code_overlap.py",
+        root / "src/core/services/code_traceability_waivers.py",
+        root / "src/core/application/use_cases/code_traceability.py",
     )
     forbidden_roots = {
         "aiofiles",

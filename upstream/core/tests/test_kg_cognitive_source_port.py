@@ -6,7 +6,7 @@ import dataclasses
 
 import pytest
 
-from okto_pulse.core.ports.kg_cognitive_source import (
+from core.ports.kg_cognitive_source import (
     CognitiveSourceAppendDecision,
     CognitiveSourceConflict,
     CognitiveSourceError,
@@ -110,7 +110,7 @@ def test_conditional_source_head_validates_old_revisions_before_comparing_latest
 
 @pytest.mark.parametrize("optimized", [False, True])
 def test_durable_digest_uses_optional_audited_reader_with_legacy_fallback(optimized):
-    from okto_pulse.core.kg.rebuild_sources import (
+    from core.kg.rebuild_sources import (
         _cognitive_durable_digest, cognitive_durable_digest_from_rows,
     )
 
@@ -136,7 +136,7 @@ def test_durable_digest_uses_optional_audited_reader_with_legacy_fallback(optimi
 
 
 def test_audited_reader_failure_never_falls_back_to_full_enumeration():
-    from okto_pulse.core.kg.rebuild_sources import _cognitive_durable_digest
+    from core.kg.rebuild_sources import _cognitive_durable_digest
 
     class Broken(_FakeStore):
         async def enumerate_latest_verified(self, board_id):
@@ -463,7 +463,7 @@ def test_error_carries_structured_context():
 
 
 def test_port_is_reexported_from_ports_package():
-    from okto_pulse.core import ports
+    from core import ports
 
     assert ports.CognitiveSourceStore is CognitiveSourceStore
     assert ports.CognitiveSourceRecord is CognitiveSourceRecord
@@ -490,7 +490,7 @@ def test_fingerprint_v3_ignores_volatile_usage_statistics() -> None:
     after every relevance recompute. Usage/derivation drift must not change
     identity; a content change still must."""
 
-    from okto_pulse.core.ports.kg_cognitive_source import (
+    from core.ports.kg_cognitive_source import (
         COGNITIVE_SOURCE_VOLATILE_USAGE_FIELDS,
         canonical_cognitive_source_fingerprint,
     )

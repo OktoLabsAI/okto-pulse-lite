@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.delivery_progress import (
+from core.domain.delivery_progress import (
     DeliveryProgress, progress_blocks_execution,
 )
 

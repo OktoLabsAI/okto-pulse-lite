@@ -7,13 +7,13 @@ from types import SimpleNamespace
 import pytest
 from graph_observation_fixtures import prepare_fixture_index
 
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphError,
 )
-from okto_pulse.core.kg.interfaces.ranked_graph_search import RankedGraphQuery
-from okto_pulse.community.adapters.grafx_ranked_search import CommunityGrafxRankedSearch
-from okto_pulse.community.adapters.routed_graph_exploration import (
+from core.kg.interfaces.ranked_graph_search import RankedGraphQuery
+from pulse_lite.adapters.grafx_ranked_search import CommunityGrafxRankedSearch
+from pulse_lite.adapters.routed_graph_exploration import (
     CommunityRoutedRankedSearch,
 )
 from test_grafx_graph_store import BOARD_ID, _attrs, real_store  # noqa: F401
@@ -220,7 +220,7 @@ def test_native_search_retains_snapshot_across_a_concurrent_committed_update(
     indexed_ranked, monkeypatch
 ):
     import okto_grafx
-    from okto_pulse.community.adapters.grafx_graph_store import CommunityGrafxGraphStore
+    from pulse_lite.adapters.grafx_graph_store import CommunityGrafxGraphStore
 
     provider, _store, db, fence, path = indexed_ranked
     prepare_fixture_index(db)
@@ -284,7 +284,7 @@ def test_index_definition_or_staleness_is_never_accepted_as_ready(indexed_ranked
 
 
 def test_visibility_payload_memory_bound_is_a_refusal(indexed_ranked, monkeypatch):
-    from okto_pulse.community.adapters import grafx_ranked_search as module
+    from pulse_lite.adapters import grafx_ranked_search as module
 
     monkeypatch.setattr(module, "_FILTER_PAYLOAD_BYTES", 1)
     with pytest.raises(GraphError):

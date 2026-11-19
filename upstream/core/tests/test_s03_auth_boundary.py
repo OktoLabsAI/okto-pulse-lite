@@ -12,19 +12,19 @@ from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from okto_pulse.community.api.auth_deps import get_current_user, get_realm_id, require_user
-from okto_pulse.core.application.use_cases.base import actor_context_from_principal
-from okto_pulse.core.infra.auth import (
+from pulse_lite.api.auth_deps import get_current_user, get_realm_id, require_user
+from core.application.use_cases.base import actor_context_from_principal
+from core.infra.auth import (
     configure_auth,
     get_auth_provider,
     reset_auth_for_tests,
 )
-from okto_pulse.core.ports.authentication import (
+from core.ports.authentication import (
     AuthorizationDenied,
     Credential,
     Principal,
 )
-from okto_pulse.core.ports.mcp_auth import AgentAuthSession, principal_from_auth_session
+from core.ports.mcp_auth import AgentAuthSession, principal_from_auth_session
 
 
 class _AuthPort:
@@ -55,11 +55,11 @@ def test_pure_auth_contract_imports_without_transport_or_orm() -> None:
     env["PYTHONPATH"] = str(root / "src")
     script = """
 import sys
-from okto_pulse.core.ports.authentication import Credential, Principal
+from core.ports.authentication import Credential, Principal
 assert Credential('secret').value == 'secret'
 assert Principal('user').subject == 'user'
 assert Principal('user').actor_kind == 'unknown'
-blocked = ('fastapi', 'starlette', 'sqlalchemy', 'okto_pulse.community')
+blocked = ('fastapi', 'starlette', 'sqlalchemy', 'pulse_lite')
 assert not any(name == item or name.startswith(item + '.') for name in sys.modules for item in blocked)
 """
     result = subprocess.run(
@@ -76,8 +76,8 @@ assert not any(name == item or name.startswith(item + '.') for name in sys.modul
 def test_auth_registration_seam_has_no_fastapi_ast_import() -> None:
     root = Path(__file__).resolve().parents[1]
     for relative_path in (
-        "src/okto_pulse/core/infra/auth.py",
-        "src/okto_pulse/core/ports/authentication.py",
+        "src/core/infra/auth.py",
+        "src/core/ports/authentication.py",
     ):
         tree = ast.parse((root / relative_path).read_text(encoding="utf-8"))
         imported_roots = {
@@ -131,10 +131,10 @@ def test_rest_adapter_preserves_local_and_saas_auth_http_contracts() -> None:
 
 
 def test_fastapi_dependencies_exist_only_on_the_community_inbound_adapter() -> None:
-    import okto_pulse.core.infra.auth as core_auth
+    import core.infra.auth as core_auth
 
     assert not hasattr(core_auth, "require_user")
-    assert require_user.__module__ == "okto_pulse.community.api.auth_deps"
+    assert require_user.__module__ == "pulse_lite.api.auth_deps"
 
 
 def test_rest_and_mcp_principals_feed_the_same_actor_policy_contract() -> None:
@@ -181,7 +181,7 @@ def test_rest_and_mcp_principals_feed_the_same_actor_policy_contract() -> None:
 async def test_board_access_denial_is_not_found_without_a_mutation(monkeypatch) -> None:
     from fastapi import HTTPException
 
-    from okto_pulse.community.api.kg_routes import _ensure_board_access
+    from pulse_lite.api.kg_routes import _ensure_board_access
 
     class _ReadOnlyBoardRepository:
         calls = 0

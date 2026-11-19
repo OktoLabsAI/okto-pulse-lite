@@ -11,7 +11,7 @@ Entry points are deliberate: AC1/AC2/AC3/AC6 are the readiness AGGREGATOR
 (``aggregate_adapter_readiness``); AC4/AC5 are the fail-closed binding GATE
 (``bind_and_validate_removals``) — the raw aggregator tolerates an unknown
 evidence key, the gate is what fails closed. The core never imports
-``okto_pulse.community``; a synthetic ``AdapterEvidence`` stands in for the
+``pulse_lite``; a synthetic ``AdapterEvidence`` stands in for the
 Community Onda-A dependency audit (it enters purely as external input).
 """
 
@@ -19,15 +19,15 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     REQUIRED_EVIDENCE,
     AdapterEvidence,
     build_adapter_inventory,
 )
-from okto_pulse.core.application.boundary.readiness_aggregator import (
+from core.application.boundary.readiness_aggregator import (
     aggregate_adapter_readiness,
 )
-from okto_pulse.core.application.boundary.removal_evidence_binding import (
+from core.application.boundary.removal_evidence_binding import (
     DIAG_REMOVAL_WITHOUT_EVIDENCE,
     DIAG_UNKNOWN_ADAPTER_KEY,
     RemovalEvidenceBinding,

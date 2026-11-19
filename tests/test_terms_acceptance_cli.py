@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community import acceptance as acc
+from pulse_lite import acceptance as acc
 
 
 @pytest.fixture(autouse=True)
@@ -76,7 +76,7 @@ def test_status_treats_stale_hash_as_not_accepted(tmp_path):
 def test_cli_serve_subparser_exposes_accept_terms_flag():
     """Smoke test that argparse wiring did not regress."""
     import argparse
-    from okto_pulse.community import cli as community_cli
+    from pulse_lite import cli as community_cli
 
     # The cli builds its parser inside main() — replicate the relevant part by
     # invoking with --help on `serve` and parsing the captured output.

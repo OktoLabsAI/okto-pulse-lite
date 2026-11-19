@@ -14,10 +14,10 @@ COVERAGE_CALCULATOR = (
 FORBIDDEN_IMPORT_PREFIXES = (
     "fastapi",
     "sqlalchemy",
-    "okto_pulse.core.mcp",
-    "okto_pulse.community.api",
-    "okto_pulse.core.models",
-    "okto_pulse.community",
+    "core.mcp",
+    "pulse_lite.api",
+    "core.models",
+    "pulse_lite",
 )
 
 FORBIDDEN_GATE_TERMS = (

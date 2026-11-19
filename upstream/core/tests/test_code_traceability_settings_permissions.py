@@ -5,25 +5,25 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import (
     ALL_FLAGS,
     CODE_TRACEABILITY_PERMISSION_INTRODUCTION_V1,
     PERMISSION_INTRODUCTION_MANIFESTS,
     PermissionSet,
 )
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeTraceabilityEnforcement,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     BoardSettings,
     BoardUpdate,
     CodeTraceabilitySettings,
 )
-from okto_pulse.core.services.code_traceability_gate import (
+from core.services.code_traceability_gate import (
     resolve_code_traceability_settings,
 )
-from okto_pulse.core.services.board_governance import BoardGovernanceService
-from okto_pulse.core.services.default_board_configuration import (
+from core.services.board_governance import BoardGovernanceService
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationService,
 )
 
@@ -78,7 +78,7 @@ def test_native_absence_resolves_creation_default(settings) -> None:
 @pytest.mark.parametrize("policy", [None, {"mode": "off"}])
 def test_incompatible_policy_is_refused_without_conversion(policy) -> None:
     from copy import deepcopy
-    from okto_pulse.core.services.code_traceability_gate import CodeTraceabilityContractError
+    from core.services.code_traceability_gate import CodeTraceabilityContractError
 
     settings = {"code_traceability": policy, "max_scenarios_per_card": 3}
     original = deepcopy(settings)
@@ -159,7 +159,7 @@ def test_code_traceability_permission_generation_is_fail_closed() -> None:
 
 
 def test_all_introduced_operations_refuse_retired_tokens() -> None:
-    from okto_pulse.core.domain.permissions import PermissionContext, evaluate_permission
+    from core.domain.permissions import PermissionContext, evaluate_permission
 
     for manifest in PERMISSION_INTRODUCTION_MANIFESTS:
         for operation in manifest.leaves:

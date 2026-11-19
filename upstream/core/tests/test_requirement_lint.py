@@ -4,17 +4,17 @@ from dataclasses import asdict
 
 import pytest
 
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentScaleKind,
     FindingAnchorType,
     FindingSeverity,
     ScoreDirection,
 )
-from okto_pulse.core.domain.quality_canonicalization import (
+from core.domain.quality_canonicalization import (
     canonical_json_bytes,
     ruleset_digest_v1,
 )
-from okto_pulse.core.domain.requirement_lint import (
+from core.domain.requirement_lint import (
     REQUIREMENT_LINT_RULESET_DIGEST,
     REQUIREMENT_LINT_RULESET_MANIFEST_V1,
     REQUIREMENT_LINT_RULESET_VERSION,

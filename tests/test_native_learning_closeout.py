@@ -2,9 +2,9 @@
 import pytest
 from sqlalchemy import select, text
 
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, CardDeliveryEvidenceRecordRow, DomainEventRow
-from okto_pulse.core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, CardDeliveryEvidenceRecordRow, DomainEventRow
+from core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
 from test_adopted_delivery_report import ledger as _ledger, setup, request, BOARD
 
 ledger = _ledger
@@ -13,8 +13,8 @@ pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize("ledger", ["native_bu
 
 @pytest.fixture(autouse=True)
 def amendment_store():
-    from okto_pulse.community.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
-    from okto_pulse.core.ports.amendment_revision import register_amendment_revision_store
+    from pulse_lite.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
+    from core.ports.amendment_revision import register_amendment_revision_store
     register_amendment_revision_store(CommunitySqlAlchemyAmendmentRevisionStore())
 
 
@@ -64,15 +64,15 @@ async def test_native_bug_closeout_requires_learning_policy_and_real_delivery(
 async def test_blocking_capture_and_report_close_atomically_before_graph_materialization(
     ledger, tmp_path, monkeypatch, damage,
 ):
-    from okto_pulse.community.adapters.bug_cognitive_context import CommunityBugCognitiveContextAssembler, CommunityCanonicalBugNodeReader
-    from okto_pulse.community.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
-    from okto_pulse.core.ports.bug_cognitive_context import register_bug_cognitive_context_assembler
-    from okto_pulse.core.ports.kg_cognitive_source import register_cognitive_source_store
-    from okto_pulse.core.application.use_cases.learning_capture import LEARNING_CAPTURE_CREATE_PERMISSIONS
-    from okto_pulse.core.domain.learning_submission import LearningSubmission
-    from okto_pulse.core.events.bus import register_handler
-    from okto_pulse.core.events.handlers.learning_capture import LearningCaptureMaterializationEnqueuer
-    from okto_pulse.core.events.types import LearningCaptureAdmitted
+    from pulse_lite.adapters.bug_cognitive_context import CommunityBugCognitiveContextAssembler, CommunityCanonicalBugNodeReader
+    from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
+    from core.ports.bug_cognitive_context import register_bug_cognitive_context_assembler
+    from core.ports.kg_cognitive_source import register_cognitive_source_store
+    from core.application.use_cases.learning_capture import LEARNING_CAPTURE_CREATE_PERMISSIONS
+    from core.domain.learning_submission import LearningSubmission
+    from core.events.bus import register_handler
+    from core.events.handlers.learning_capture import LearningCaptureMaterializationEnqueuer
+    from core.events.types import LearningCaptureAdmitted
     from test_adopted_delivery_report import contract
 
     session, uow, actor = await setup(ledger, tmp_path, monkeypatch)
@@ -105,7 +105,7 @@ async def test_blocking_capture_and_report_close_atomically_before_graph_materia
         if damage == "permission":
             actor.permissions = [flag for flag in actor.permissions if flag != "kg.session.add_edge"]
         if damage:
-            from okto_pulse.core.application.use_cases.base import PermissionDeniedError
+            from core.application.use_cases.base import PermissionDeniedError
             expected = {"delivery": "delivery_evidence_incomplete",
                 "evidence": "learning_capture_evidence_not_authenticated",
                 "permission": "permission_denied"}[damage]

@@ -15,12 +15,12 @@ from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
 from test_kg_cognitive_canonical_invariant import _seed_spec_root_and_decision, _get_decision_layer_maturity
 from test_r01a_mcp_consolidation_uow import _MCPRegistryDouble, _begin_add_propose
 from kg_schema_testing import bootstrap_board_graph
-from okto_pulse.community.adapters.sqlalchemy_models import Board, ConsolidationAudit, KGCognitiveSource
-from okto_pulse.community.adapters.sqlalchemy_audit_repo import CommunityAuditRepository
-from okto_pulse.community.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
-from okto_pulse.core.mcp import kg_tools
-from okto_pulse.core.kg import primitives
-from okto_pulse.core.ports.kg_cognitive_source import register_cognitive_source_store
+from pulse_lite.adapters.sqlalchemy_models import Board, ConsolidationAudit, KGCognitiveSource
+from pulse_lite.adapters.sqlalchemy_audit_repo import CommunityAuditRepository
+from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
+from core.mcp import kg_tools
+from core.kg import primitives
+from core.ports.kg_cognitive_source import register_cognitive_source_store
 
 
 @pytest.fixture
@@ -45,7 +45,7 @@ async def test_native_mcp_commit_releases_sql_writer_before_durability(
     async def healthy(*args, **kwargs):
         return "healthy"
 
-    monkeypatch.setattr("okto_pulse.core.kg.primitives._resolve_commit_kg_health_state", healthy)
+    monkeypatch.setattr("core.kg.primitives._resolve_commit_kg_health_state", healthy)
     spec_id = "spec-" + uuid.uuid4().hex[:8]
     ref = "spec:" + spec_id
     _, decision_id = _seed_spec_root_and_decision(fu1_board, ref)

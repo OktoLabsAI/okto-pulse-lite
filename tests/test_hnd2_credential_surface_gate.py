@@ -15,7 +15,7 @@ for p in (str(REPO_SRC), str(CORE_SRC)):
 
 
 def test_hnd2_credential_surface_gate_real_tree_allows_only_governed_surfaces():
-    from okto_pulse.community.adapters.credential_surface_gate import (
+    from pulse_lite.adapters.credential_surface_gate import (
         run_community_credential_surface_gate,
     )
 
@@ -38,7 +38,7 @@ def test_hnd2_credential_surface_gate_real_tree_allows_only_governed_surfaces():
 
 
 def test_hnd2_credential_surface_gate_blocks_printing_agent_api_key(tmp_path):
-    from okto_pulse.community.adapters.credential_surface_gate import (
+    from pulse_lite.adapters.credential_surface_gate import (
         run_community_credential_surface_gate,
     )
 
@@ -58,7 +58,7 @@ def test_hnd2_credential_surface_gate_blocks_printing_agent_api_key(tmp_path):
 
 
 def test_hnd2_credential_surface_gate_blocks_marker_mcp_json_interpolation(tmp_path):
-    from okto_pulse.community.adapters.credential_surface_gate import (
+    from pulse_lite.adapters.credential_surface_gate import (
         run_community_credential_surface_gate,
     )
 
@@ -96,16 +96,16 @@ class _FakeSession:
 def test_hnd2_init_requires_primary_delivery_without_recovering_returned_key(
     tmp_path, monkeypatch, capsys, deliver_primary
 ):
-    import okto_pulse.core as core
-    import okto_pulse.community.cli as cli
-    import okto_pulse.community.adapters.composition as composition
-    import okto_pulse.community.adapters.relational_schema_lifecycle as lifecycle
-    import okto_pulse.community.adapters.sqlalchemy_database as database
-    import okto_pulse.community.config as community_config
-    import okto_pulse.community.main as community_main
-    import okto_pulse.community.seed as community_seed
-    import okto_pulse.core.services.application_kg as application_kg
-    from okto_pulse.community.cli import cmd_init
+    import core as core
+    import pulse_lite.cli as cli
+    import pulse_lite.adapters.composition as composition
+    import pulse_lite.adapters.relational_schema_lifecycle as lifecycle
+    import pulse_lite.adapters.sqlalchemy_database as database
+    import pulse_lite.config as community_config
+    import pulse_lite.main as community_main
+    import pulse_lite.seed as community_seed
+    import core.services.application_kg as application_kg
+    from pulse_lite.cli import cmd_init
 
     persisted_marker = "sha256:must-not-be-printed"
     revealed_key = "dash_revealed_once"
@@ -144,7 +144,7 @@ def test_hnd2_init_requires_primary_delivery_without_recovering_returned_key(
         def board_graph_path(self, _board_id):
             return str(tmp_path / "graph")
 
-    from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+    from core.kg.interfaces.graph_runtime_store import (
         GraphRuntimeObservationState,
     )
 

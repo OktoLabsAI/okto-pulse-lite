@@ -11,8 +11,8 @@ import sys
 
 import pytest
 
-from okto_pulse.community.adapters import storage_recovery_snapshot as recovery
-from okto_pulse.community.adapters.storage import CommunityFileSystemStorage
+from pulse_lite.adapters import storage_recovery_snapshot as recovery
+from pulse_lite.adapters.storage import CommunityFileSystemStorage
 
 
 @pytest.fixture
@@ -63,7 +63,7 @@ def test_capture_blocks_real_save_from_another_process_and_releases_it(source, m
     script = """
 import asyncio, sys
 from filelock import FileLock, Timeout
-from okto_pulse.community.adapters import storage as module
+from pulse_lite.adapters import storage as module
 module.FileLock = lambda path, timeout: FileLock(path, timeout=0.05)
 try:
     asyncio.run(module.CommunityFileSystemStorage(sys.argv[1]).save('a', 'late.bin', b'late'))

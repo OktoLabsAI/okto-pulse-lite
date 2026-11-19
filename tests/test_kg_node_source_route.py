@@ -8,9 +8,9 @@ import httpx
 import pytest
 from fastapi import FastAPI
 
-from okto_pulse.community.api import kg_routes
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.permissions import PermissionSet
+from pulse_lite.api import kg_routes
+from core.application.use_cases.base import ActorContext
+from core.domain.permissions import PermissionSet
 
 
 def make_app(monkeypatch, *, ct_allowed=True, owner_board="board-a", node_present=True):

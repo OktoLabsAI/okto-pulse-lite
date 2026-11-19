@@ -15,8 +15,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.primitives import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.primitives import (
     _apply_graph_node_create,
     add_edge_candidate,
     begin_consolidation,
@@ -24,7 +24,7 @@ from okto_pulse.core.kg.primitives import (
     propose_reconciliation,
 )
 from kg_schema_testing import open_board_connection
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     BeginConsolidationRequest,
     CommitConsolidationRequest,
@@ -32,11 +32,11 @@ from okto_pulse.core.kg.schemas import (
     NodeCandidate,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors.consolidation import (
     _worker_edge_to_candidate,
     _worker_node_to_candidate,
 )
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.deterministic_kg import DeterministicWorker
 
 
 def _full_spec(status: str) -> dict:
@@ -204,7 +204,7 @@ async def test_commit_materializes_api_contract_implements_tr_constraint(
     }
     async def project_current_spec():
         worker_result = DeterministicWorker().process_spec(spec)
-        from okto_pulse.core.kg.source_projection_metadata import prepare_root_metadata
+        from core.kg.source_projection_metadata import prepare_root_metadata
 
         node_candidates = [_worker_node_to_candidate(node) for node in worker_result.nodes]
         metadata = await prepare_root_metadata(
@@ -416,7 +416,7 @@ def _seed_decision(board_id, *, title, human_curated):
     reuse (the connectivity guard otherwise rejects an isolated node). Returns
     the Decision's source_artifact_ref."""
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
 
     spec_ref = f"spec:{uuid.uuid4().hex[:10]}"
     decision_ref = f"{spec_ref}:decision:{uuid.uuid4().hex[:8]}"

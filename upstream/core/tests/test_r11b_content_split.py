@@ -17,7 +17,7 @@ Scenario mapping (spec ts_ ids):
 
 from __future__ import annotations
 
-from okto_pulse.core.ports.mcp_resources import (
+from core.ports.mcp_resources import (
     CompositeMcpResourceCatalog,
     McpResourceCatalogError,
     McpResourceReplacementTarget,
@@ -40,7 +40,7 @@ _SPLIT_URIS = (
 
 @pytest.fixture(autouse=True)
 def _reset_catalog():
-    from okto_pulse.core.mcp import server as srv
+    from core.mcp import server as srv
 
     srv.reset_resource_catalog_for_tests()
     yield
@@ -51,7 +51,7 @@ def _reset_catalog():
 # ts_d17282f5 (TS02) — common forbidden scan enforced (the 10 findings gone).
 # ===========================================================================
 def test_ts_d17282f5_core_common_catalog_is_clean_after_split():
-    from okto_pulse.core.mcp import server as srv
+    from core.mcp import server as srv
 
     common = srv.effective_resource_catalog()  # core-only = common catalog
     # ZERO forbidden findings (was 10 in R11-A): the split scrubbed the common.
@@ -141,7 +141,7 @@ def test_ts_5b73ba44_explicit_replacement_wins_undeclared_duplicate_fails():
 # ts_b12ee5a7 (TS01, core slice) — inventory intact + ts_7c58a410 (TS06 slice).
 # ===========================================================================
 def test_ts_b12ee5a7_core_inventory_and_projection_derived():
-    from okto_pulse.core.mcp import server as srv
+    from core.mcp import server as srv
 
     cat = srv.effective_resource_catalog()
     specs = cat.specs()

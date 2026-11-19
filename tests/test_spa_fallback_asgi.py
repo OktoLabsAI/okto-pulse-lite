@@ -11,7 +11,7 @@ import asyncio
 
 import pytest
 
-from okto_pulse.community.main import SPAFallbackMiddleware, _mount_frontend
+from pulse_lite.main import SPAFallbackMiddleware, _mount_frontend
 
 INDEX = b"<html><body>SPA</body></html>"
 

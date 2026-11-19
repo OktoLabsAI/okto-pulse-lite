@@ -8,8 +8,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.scheduler import SingletonSchedulerControl
-from okto_pulse.core.ports.scheduler import (
+from pulse_lite.adapters.scheduler import SingletonSchedulerControl
+from core.ports.scheduler import (
     KG_DAILY_TICK_JOB_ID,
     JobSpec,
     SchedulerControl,
@@ -53,7 +53,7 @@ def test_community_scheduler_adapter_satisfies_core_port() -> None:
 
 
 def test_core_no_longer_exposes_scheduler_control_concrete_module() -> None:
-    assert importlib.util.find_spec("okto_pulse.core.services.scheduler_control_adapter") is None
+    assert importlib.util.find_spec("core.services.scheduler_control_adapter") is None
 
 
 @pytest.mark.asyncio

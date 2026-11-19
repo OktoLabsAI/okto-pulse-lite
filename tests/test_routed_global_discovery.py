@@ -10,33 +10,33 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+from core.kg.interfaces.global_discovery_recovery import (
     GlobalDiscoveryArtifactSnapshot,
     GlobalDiscoveryCutoverResult,
     GlobalDiscoveryRecovery,
 )
-from okto_pulse.core.kg.interfaces.global_discovery_runtime import (
+from core.kg.interfaces.global_discovery_runtime import (
     GlobalDiscoveryRuntime,
 )
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
-from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from core.kg.interfaces.graph_runtime_store import (
     GraphPurgeResult,
     GraphRuntimeObservationState,
     GraphRuntimeState,
 )
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
-from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
+from core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.interfaces.storage_ref import StorageRef
 
-from okto_pulse.community.adapters.global_discovery_recovery import (
+from pulse_lite.adapters.global_discovery_recovery import (
     CommunityGlobalDiscoveryRecoveryFenceError,
 )
-from okto_pulse.community.adapters.grafx_global_discovery_recovery import (
+from pulse_lite.adapters.grafx_global_discovery_recovery import (
     CommunityGrafxGlobalDiscoveryFenceError,
 )
-from okto_pulse.community.adapters.graph_route_resolver import (
+from pulse_lite.adapters.graph_route_resolver import (
     CommunityGraphRouteSnapshot,
 )
-from okto_pulse.community.adapters.routed_global_discovery import (
+from pulse_lite.adapters.routed_global_discovery import (
     CommunityGlobalDiscoveryRuntimeOperationSession,
     CommunityRoutedGlobalDiscoveryRecovery,
     CommunityRoutedGlobalDiscoveryRuntime,
@@ -985,7 +985,7 @@ def test_recovery_worker_extensions_translate_every_grafx_fence_envelope(
 
 
 def test_routed_global_module_has_no_settings_fallback_or_writer_acquisition() -> None:
-    import okto_pulse.community.adapters.routed_global_discovery as routed
+    import pulse_lite.adapters.routed_global_discovery as routed
 
     source = inspect.getsource(routed)
     assert "get_settings" not in source

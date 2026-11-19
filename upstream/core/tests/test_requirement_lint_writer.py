@@ -4,8 +4,8 @@ from uuid import uuid4
 
 from sqlalchemy import func, select
 
-from okto_pulse.core.models.schemas import SpecCreate
-from okto_pulse.core.services.main import SpecService
+from core.models.schemas import SpecCreate
+from core.services.main import SpecService
 from sqlalchemy_test_models import Board, Spec, QualityAssessmentReceiptFixture
 
 

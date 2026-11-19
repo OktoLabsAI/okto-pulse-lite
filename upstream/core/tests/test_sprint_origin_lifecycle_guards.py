@@ -5,8 +5,8 @@ import uuid
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.core.models.schemas import CardUpdate, SpecMove
-from okto_pulse.core.services.main import CardService, SpecService
+from core.models.schemas import CardUpdate, SpecMove
+from core.services.main import CardService, SpecService
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,

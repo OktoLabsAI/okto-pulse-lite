@@ -8,8 +8,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-import okto_pulse.community.api.analytics as analytics_api
-import okto_pulse.core.application.use_cases.analytics_helpers as analytics_helpers
+import pulse_lite.api.analytics as analytics_api
+import core.application.use_cases.analytics_helpers as analytics_helpers
 
 
 async def _response_csv(response) -> list[list[str]]:

@@ -13,26 +13,26 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory, install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_ledger import (
+from pulse_lite.adapters.sqlalchemy_delivery_ledger import (
     CommunitySqlAlchemyDeliveryLedger,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     ConsolidationQueue,
     GlobalDiscoveryDeliveryLedger,
     GlobalUpdateOutbox,
     KGTakedownStateEvent,
 )
-from okto_pulse.community.adapters.sqlalchemy_takedown_telemetry import (
+from pulse_lite.adapters.sqlalchemy_takedown_telemetry import (
     stage_takedown_transition,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DELIVERY_PARITY_REFRESH_REQUIRED_REASON,
     DeliveryAttemptEnvelope,
     DeliveryAttemptOutcome,
@@ -42,8 +42,8 @@ from okto_pulse.core.ports.delivery_ledger import (
     DeliveryTransferReplayConflict,
     DeliveryTransferRequest,
 )
-from okto_pulse.core.ports.global_outbox import GLOBAL_OUTBOX_MAX_RETRIES
-from okto_pulse.core.ports.takedown_telemetry import (
+from core.ports.global_outbox import GLOBAL_OUTBOX_MAX_RETRIES
+from core.ports.takedown_telemetry import (
     TakedownState,
     TakedownTransition,
 )

@@ -4,10 +4,10 @@ from copy import deepcopy
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.missing_link_gate import (
+from core.domain.missing_link_gate import (
     SPEC_LINK_FIELDS, MissingLinkSourceUnavailable, missing_link_mode, spec_semantic_link_findings,
 )
-from okto_pulse.core.models.schemas import BoardSettings
+from core.models.schemas import BoardSettings
 
 
 def source():

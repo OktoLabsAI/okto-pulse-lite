@@ -5,18 +5,18 @@ from __future__ import annotations
 import asyncio
 from pathlib import Path
 
-from okto_pulse.core.domain.entities import Board, Ideation, Spec
+from core.domain.entities import Board, Ideation, Spec
 from sqlalchemy import Column, Index, Integer, MetaData, Table, inspect
 
-from okto_pulse.community.adapters.core_import_boundary import (
+from pulse_lite.adapters.core_import_boundary import (
     audit_community_core_import_boundary,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_engine,
     build_community_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base
-from okto_pulse.community.adapters.sqlalchemy_repositories import (
+from pulse_lite.adapters.sqlalchemy_models import Base
+from pulse_lite.adapters.sqlalchemy_repositories import (
     board_to_domain,
     board_to_row,
     ideation_to_domain,
@@ -24,7 +24,7 @@ from okto_pulse.community.adapters.sqlalchemy_repositories import (
     spec_to_domain,
     spec_to_row,
 )
-from okto_pulse.community.adapters.sqlalchemy_schema_contract import (
+from pulse_lite.adapters.sqlalchemy_schema_contract import (
     CURRENT_COMMUNITY_SCHEMA_SHA256,
     schema_contract_sha256,
 )

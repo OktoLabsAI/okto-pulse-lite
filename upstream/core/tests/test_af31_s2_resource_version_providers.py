@@ -10,7 +10,7 @@ from pathlib import Path
 
 def test_af31_s2_config_import_does_not_read_pyproject(monkeypatch):
     """Core config import/version resolution must not probe source checkout files."""
-    previous = sys.modules.pop("okto_pulse.core.infra.config", None)
+    previous = sys.modules.pop("core.infra.config", None)
     touched: list[str] = []
     real_read_text = Path.read_text
 
@@ -22,28 +22,28 @@ def test_af31_s2_config_import_does_not_read_pyproject(monkeypatch):
 
     monkeypatch.setattr(Path, "read_text", guarded_read_text)
     try:
-        config_mod = importlib.import_module("okto_pulse.core.infra.config")
+        config_mod = importlib.import_module("core.infra.config")
         settings = config_mod.CoreSettings()
         assert settings.app_version
         assert "mcp_server_version" not in settings.__class__.model_fields
         assert touched == []
     finally:
         if previous is not None:
-            sys.modules["okto_pulse.core.infra.config"] = previous
+            sys.modules["core.infra.config"] = previous
             # import_module above also rebound the PARENT PACKAGE attribute
-            # (okto_pulse.core.infra.config) to the fresh module; restoring
+            # (core.infra.config) to the fresh module; restoring
             # sys.modules alone leaves the two paths pointing at DIFFERENT
-            # module objects, so a later `from okto_pulse.core.infra import
+            # module objects, so a later `from core.infra import
             # config` patches one object while lazy `from ...config import
             # get_settings` resolves the other (ts12's 5 != 3 retry cap).
-            import okto_pulse.core.infra as _infra_pkg
+            import core.infra as _infra_pkg
 
             _infra_pkg.config = previous
 
 
 def test_af31_s2_core_version_provider_supplies_runtime_version():
-    from okto_pulse.core.infra import config as config_mod
-    from okto_pulse.core.ports.package_version import MappingPackageVersionProvider
+    from core.infra import config as config_mod
+    from core.ports.package_version import MappingPackageVersionProvider
 
     config_mod.register_package_version_provider(
         MappingPackageVersionProvider({"okto-pulse-core": "9.8.7-test"})
@@ -57,7 +57,7 @@ def test_af31_s2_core_version_provider_supplies_runtime_version():
 
 
 def test_core_version_fallback_never_queries_installed_metadata(monkeypatch):
-    from okto_pulse.core import CoreSettings, __version__
+    from core import CoreSettings, __version__
 
     def forbidden(*args, **kwargs):
         raise AssertionError("Core attempted concrete package discovery")
@@ -67,7 +67,7 @@ def test_core_version_fallback_never_queries_installed_metadata(monkeypatch):
 
 
 def test_af31_s2_core_instructions_do_not_require_app_prompt(monkeypatch):
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     server.reset_instruction_providers_for_tests()
     real_exists = Path.exists
@@ -86,8 +86,8 @@ def test_af31_s2_core_instructions_do_not_require_app_prompt(monkeypatch):
 
 
 def test_af31_s2_registered_instruction_provider_wins(tmp_path):
-    from okto_pulse.core.mcp import server
-    from okto_pulse.core.ports.mcp_instructions import StaticMcpInstructionProvider
+    from core.mcp import server
+    from core.ports.mcp_instructions import StaticMcpInstructionProvider
 
     server.reset_instruction_providers_for_tests()
     try:

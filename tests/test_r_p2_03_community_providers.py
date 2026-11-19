@@ -15,17 +15,17 @@ from __future__ import annotations
 import asyncio
 from datetime import datetime, timedelta, timezone
 
-from okto_pulse.core.kg.interfaces.registry import (
+from core.kg.interfaces.registry import (
     get_kg_registry,
     reset_registry_for_tests,
 )
 
 
 def test_community_composition_supplies_all_onda_a_slots_with_effective_config():
-    from okto_pulse.community.adapters.composition import (
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
-    from okto_pulse.community.adapters.data import CommunityKGConfig
+    from pulse_lite.adapters.data import CommunityKGConfig
 
     reset_registry_for_tests()
     try:
@@ -54,7 +54,7 @@ def test_community_composition_supplies_all_onda_a_slots_with_effective_config()
 def test_community_cache_backend_roundtrips():
     """The Community cache adapter the composition supplies behaves correctly —
     a get/set/invalidate roundtrip on the wired cache_backend."""
-    from okto_pulse.community.adapters.composition import (
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
 
@@ -77,7 +77,7 @@ def test_community_cache_backend_roundtrips():
 
 
 def test_community_cache_backend_honors_ttl(monkeypatch):
-    from okto_pulse.community.adapters import memory as memory_mod
+    from pulse_lite.adapters import memory as memory_mod
 
     clock = [100.0]
     monkeypatch.setattr(memory_mod.time, "monotonic", lambda: clock[0])
@@ -97,7 +97,7 @@ def test_community_cache_backend_honors_ttl(monkeypatch):
 
 
 def test_community_rate_limiter_consumes_window_and_reset(monkeypatch):
-    from okto_pulse.community.adapters import memory as memory_mod
+    from pulse_lite.adapters import memory as memory_mod
 
     clock = [200.0]
     monkeypatch.setattr(memory_mod.time, "monotonic", lambda: clock[0])
@@ -117,8 +117,8 @@ def test_community_rate_limiter_consumes_window_and_reset(monkeypatch):
 
 
 def test_community_session_store_ttl_get_and_sweep(monkeypatch):
-    from okto_pulse.community.adapters import memory as memory_mod
-    import okto_pulse.core.kg.session_manager as session_manager
+    from pulse_lite.adapters import memory as memory_mod
+    import core.kg.session_manager as session_manager
 
     now = [datetime(2026, 1, 1, tzinfo=timezone.utc)]
     monkeypatch.setattr(session_manager, "_now", lambda: now[0])

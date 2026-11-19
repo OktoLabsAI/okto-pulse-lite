@@ -6,15 +6,15 @@ import pytest
 from sqlalchemy import select
 
 import test_architecture_candidates_integration as fixtures
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec, ActivityLog
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-from okto_pulse.community.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
-from okto_pulse.core.ports.application_persistence import register_application_persistence_port
-from okto_pulse.core.ports.amendment_revision import register_amendment_revision_store
-from okto_pulse.core.services.amendment_revision import AmendmentRevisionService
-from okto_pulse.core.services.amendment_coverage import current_coverage_basis, current_amendment_facts
-from okto_pulse.core.services.bug_regression_scenarios import _coverage_confirmed_for
-from okto_pulse.core.domain.realm import RealmScope
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec, ActivityLog
+from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+from pulse_lite.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
+from core.ports.application_persistence import register_application_persistence_port
+from core.ports.amendment_revision import register_amendment_revision_store
+from core.services.amendment_revision import AmendmentRevisionService
+from core.services.amendment_coverage import current_coverage_basis, current_amendment_facts
+from core.services.bug_regression_scenarios import _coverage_confirmed_for
+from core.domain.realm import RealmScope
 
 adopted_context = fixtures.adopted_context
 

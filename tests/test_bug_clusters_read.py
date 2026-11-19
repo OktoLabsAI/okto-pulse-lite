@@ -9,14 +9,14 @@ import pytest_asyncio
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec, DomainEventRow
-from okto_pulse.community.adapters.sqlalchemy_bug_clusters import CommunityBugClustersReader
-from okto_pulse.community.adapters.grafx_query_execution import CommunityGraphQueryExecution
-from okto_pulse.community.adapters.routed_board_graph_facades import CommunityRoutedSemanticGraphStore
-from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout, GraphUnavailable
-from okto_pulse.core.ports.bug_clusters import BugClustersQuery, ClusterBugFact, BugClusterGraphFacts, BugClusterAssociation
-from okto_pulse.core.services.bug_clusters import project_bug_clusters
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec, DomainEventRow
+from pulse_lite.adapters.sqlalchemy_bug_clusters import CommunityBugClustersReader
+from pulse_lite.adapters.grafx_query_execution import CommunityGraphQueryExecution
+from pulse_lite.adapters.routed_board_graph_facades import CommunityRoutedSemanticGraphStore
+from core.kg.interfaces.graph_errors import GraphQueryTimeout, GraphUnavailable
+from core.ports.bug_clusters import BugClustersQuery, ClusterBugFact, BugClusterGraphFacts, BugClusterAssociation
+from core.services.bug_clusters import project_bug_clusters
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 import test_grafx_graph_store as native_store
 
 real_store = native_store.real_store
@@ -270,7 +270,7 @@ async def test_kg59_distinct_causes_share_only_an_origin_association(source, rea
     """KG-59: different recorded diagnoses must not become a common-cause claim."""
     import json
     from sqlalchemy import select
-    from okto_pulse.core.models.bug_clusters import BugClustersResponse
+    from core.models.bug_clusters import BugClustersResponse
 
     session, _ = source
     store, database, _, _ = real_store

@@ -8,17 +8,17 @@ import uuid
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, SemanticSubjectVersionEventRow, SemanticSubjectVersionRow, Spec
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import (
+from pulse_lite.adapters.sqlalchemy_models import Card, SemanticSubjectVersionEventRow, SemanticSubjectVersionRow, Spec
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import (
     CommunitySqlAlchemySemanticGuidelineAssessmentV2,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWorkFactory,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.enums import CardStatus, CardType
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-from okto_pulse.core.ports.card_repository import (
+from core.application.use_cases.base import ActorContext
+from core.domain.enums import CardStatus, CardType
+from core.domain.guideline_policy import PolicyEntityType
+from core.ports.card_repository import (
     ColumnResequenceOp,
     CoreCardResequencer,
 )

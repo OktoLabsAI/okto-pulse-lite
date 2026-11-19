@@ -17,8 +17,8 @@ from pathlib import Path
 import pytest
 from kg_registry_testing import configure_real_graph_test_kg_registry
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.session_manager import compute_content_hash
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.session_manager import compute_content_hash
 
 from test_kg_dedup_nc8 import (  # noqa: F401  (harness reuse)
     _bootstrap_test_board,
@@ -62,7 +62,7 @@ def prov_tempdir(monkeypatch):
             "total_nodes": 1,
         }
 
-    import okto_pulse.core.services.kg_health_service as health_service
+    import core.services.kg_health_service as health_service
 
     monkeypatch.setattr(health_service, "get_kg_health", _healthy)
 
@@ -91,13 +91,13 @@ async def _drive_with_provenance(
     """begin -> propose -> commit for one Entity candidate carrying the
     optional MKG-B provenance fields. Returns (commit, expected_hash)."""
 
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         add_edge_candidate,
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         AddEdgeCandidateRequest,
         BeginConsolidationRequest,
         CommitConsolidationRequest,

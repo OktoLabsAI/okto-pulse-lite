@@ -6,9 +6,9 @@ from sqlalchemy import select, update
 
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_batch import read, reader, statements
-from okto_pulse.community.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow as Record
-from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
-from okto_pulse.core.services.delivery_readiness_diagnostics import compose_delivery_diagnostics
+from pulse_lite.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow as Record
+from core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
+from core.services.delivery_readiness_diagnostics import compose_delivery_diagnostics
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]

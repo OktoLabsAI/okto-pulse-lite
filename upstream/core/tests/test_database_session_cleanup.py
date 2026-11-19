@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from okto_pulse.core.infra import database
+from core.infra import database
 
 
 class FakeSession:

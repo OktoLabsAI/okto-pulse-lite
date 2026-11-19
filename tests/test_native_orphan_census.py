@@ -3,11 +3,11 @@ import asyncio
 
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
-from okto_pulse.core.kg.logical_transfer import canonical_bytes, encode_value
-from okto_pulse.core.kg.orphan_integrity import OrphanNodeScanner, build_orphan_integrity_projection
-from okto_pulse.core.ports.projection_connectivity import observe_projection_connectivity
-from okto_pulse.community.adapters.logical_transfer_factories import make_grafx_logical_source
+from core.application.processors.deterministic_kg import DeterministicWorker
+from core.kg.logical_transfer import canonical_bytes, encode_value
+from core.kg.orphan_integrity import OrphanNodeScanner, build_orphan_integrity_projection
+from core.ports.projection_connectivity import observe_projection_connectivity
+from pulse_lite.adapters.logical_transfer_factories import make_grafx_logical_source
 from test_projection_materialized_parity import materialize, source
 
 

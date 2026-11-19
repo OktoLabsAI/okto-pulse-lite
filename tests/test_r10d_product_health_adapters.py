@@ -19,12 +19,12 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.product_telemetry import (
+from pulse_lite.adapters.product_telemetry import (
     CommunityProductTelemetryAggregator,
     build_community_product_aggregator,
     register_community_product_aggregator,
 )
-from okto_pulse.community.adapters.publish_health_sources import (
+from pulse_lite.adapters.publish_health_sources import (
     AwsIngestSource,
     InstallLifecycleSource,
     LocalPublishHealthSource,
@@ -32,18 +32,18 @@ from okto_pulse.community.adapters.publish_health_sources import (
     community_external_source_descriptors,
     register_community_publish_health_sources,
 )
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.ports.telemetry import (
+from core.infra.config import CoreSettings
+from core.ports.telemetry import (
     ProductAggregationPort,
     ProductState,
     PublishHealthSource,
 )
-from okto_pulse.core.telemetry import publish_health as ph
-from okto_pulse.core.telemetry.product_aggregator_registry import (
+from core.telemetry import publish_health as ph
+from core.telemetry.product_aggregator_registry import (
     get_product_aggregator,
     reset_product_aggregator_factory_for_tests,
 )
-from okto_pulse.core.telemetry.publish_health_source_registry import (
+from core.telemetry.publish_health_source_registry import (
     get_external_source_descriptors,
     reset_external_source_provider_for_tests,
 )
@@ -169,9 +169,9 @@ def test_guard_no_false_move_claims_in_all_product_files():
     the canonical impl. Post-absorb guard: no stale move-claim language."""
     import re
 
-    import okto_pulse.community.adapters.product_telemetry as _c
-    import okto_pulse.core.telemetry.product as _p
-    import okto_pulse.core.telemetry.product_aggregator_registry as _r
+    import pulse_lite.adapters.product_telemetry as _c
+    import core.telemetry.product as _p
+    import core.telemetry.product_aggregator_registry as _r
 
     pats = [re.compile(p, re.IGNORECASE) for p in _FALSE_MOVE_PATTERNS]
     offenders: dict[str, list[str]] = {}
@@ -216,14 +216,14 @@ def test_composed_root_wires_providers_and_invariant_holds(tmp_path, monkeypatch
     """The REAL Community composition root registers BOTH providers, so a composed
     runtime resolves the Community aggregator and the AWS/report invariant holds
     (gap -> degraded, never healthy)."""
-    import okto_pulse.core.infra.config as _config
-    import okto_pulse.core.kg.interfaces.registry as _reg
+    import core.infra.config as _config
+    import core.kg.interfaces.registry as _reg
     from datetime import datetime, timezone
 
-    from okto_pulse.community.adapters.composition import (
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
-    from okto_pulse.core.infra.config import CoreSettings as _CS
+    from core.infra.config import CoreSettings as _CS
 
     monkeypatch.setenv("DATA_DIR", str(tmp_path))
     monkeypatch.setenv("KG_BASE_DIR", str(tmp_path / "boards"))
@@ -238,7 +238,7 @@ def test_composed_root_wires_providers_and_invariant_holds(tmp_path, monkeypatch
         settings = _product_db(tmp_path)
         resolved = get_product_aggregator(settings, tmp_path / "metrics")
         # R10-E: bind at assertion time (robust to sys.modules purges; isinstance stays strict).
-        from okto_pulse.community.adapters.product_telemetry import (
+        from pulse_lite.adapters.product_telemetry import (
             CommunityProductTelemetryAggregator,
         )
 

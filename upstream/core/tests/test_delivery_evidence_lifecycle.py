@@ -2,17 +2,17 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.application.delivery_errors import DeliveryGateBlocked
-from okto_pulse.core.domain.delivery_assessment import (
+from core.domain.enums import SpecStatus
+from core.application.delivery_errors import DeliveryGateBlocked
+from core.domain.delivery_assessment import (
     ReadinessReason, aggregate_delivery_metrics, assess_delivery_gate,
     assess_obligation_delivery,
 )
-from okto_pulse.core.domain.delivery_verification import (
+from core.domain.delivery_verification import (
     NativeVerificationPopulation, NativeVerificationRun,
 )
-from okto_pulse.core.models.schemas import SpecMove
-from okto_pulse.core.services.main import SpecService
+from core.models.schemas import SpecMove
+from core.services.main import SpecService
 from delivery_evidence_testing import install_complete_delivery_port
 from test_acceptance_coverage_gate import _seed_spec_with_identified_criteria, USER_ID
 

@@ -5,15 +5,15 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.domain.sdlc_registry import (
+from core.domain.sdlc_registry import (
     SDLC_REGISTRY,
     is_transition_allowed,
 )
-from okto_pulse.core.services.card_traceability import (
+from core.services.card_traceability import (
     TraceabilityTargetNotFoundError,
     link_card_traceability,
 )
-from okto_pulse.core.services.reviewer_separation import (
+from core.services.reviewer_separation import (
     evaluate_reviewer_separation,
 )
 from sqlalchemy_test_models import (
@@ -102,7 +102,7 @@ async def test_real_scenario_status_writer_is_current_in_fresh_reads(
     db_factory,
 ) -> None:
     """The real narrow writer must not leave either stale fail-closed/open state."""
-    from okto_pulse.core.services.main import SpecService
+    from core.services.main import SpecService
 
     suffix = uuid.uuid4().hex[:8]
     board_id = f"scope-status-board-{suffix}"
@@ -146,11 +146,11 @@ async def test_real_scenario_status_writer_is_current_in_fresh_reads(
         # Native semantic authorship is recorded by the writer in the same
         # transaction; a raw fixture insert alone is not an authorized head.
         from datetime import datetime, timezone
-        from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+        from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
             CommunitySqlAlchemySemanticGuidelineAssessment,
         )
-        from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-        from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+        from core.domain.guideline_policy import PolicyEntityType
+        from core.domain.quality_canonicalization import canonical_sha256
 
         await db.flush()
         await CommunitySqlAlchemySemanticGuidelineAssessment(db).record_semantic_subject_mutation(
@@ -212,7 +212,7 @@ async def test_locked_traceability_narrow_writer_persists_links_without_version_
     db_factory,
 ) -> None:
     """Exercise the real no-version-bump writer, not only an in-memory mutation."""
-    from okto_pulse.core.services.main import SpecService
+    from core.services.main import SpecService
 
     suffix = uuid.uuid4().hex[:8]
     board_id = f"scope-link-board-{suffix}"

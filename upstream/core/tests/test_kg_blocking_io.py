@@ -5,9 +5,9 @@ import threading
 
 import pytest
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.global_discovery import layer_parity
-from okto_pulse.core.kg import stale_canonical_parity
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.global_discovery import layer_parity
+from core.kg import stale_canonical_parity
 
 
 class _ContextDroppingExecutor:
@@ -36,7 +36,7 @@ async def test_blocking_graph_io_runs_direct_reader_off_event_loop() -> None:
 
 @pytest.mark.asyncio
 async def test_core_bridge_preserves_write_context_with_unaware_executor() -> None:
-    from okto_pulse.core.kg.write_barrier import (
+    from core.kg.write_barrier import (
         has_active_global_guard,
         under_global_safe_write,
     )

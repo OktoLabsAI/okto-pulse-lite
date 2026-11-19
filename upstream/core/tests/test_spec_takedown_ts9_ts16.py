@@ -14,13 +14,13 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.kg import canonical_stale_reconciler as reconciler
-from okto_pulse.core.kg.canonical_stale_reconciler import (
+from core.application.processors import consolidation
+from core.kg import canonical_stale_reconciler as reconciler
+from core.kg.canonical_stale_reconciler import (
     ALL_NODE_TYPES,
     StaleReconcileResult,
 )
-from okto_pulse.core.ports.stale_sweep import (
+from core.ports.stale_sweep import (
     StaleSweepCandidate,
     StaleSweepRunAction,
     StaleSweepRunReceipt,
@@ -219,7 +219,7 @@ async def test_ts12_invalid_durable_job_retries_without_ack_or_scope_expansion(
     assert fresh.status == "pending"
     assert fresh.attempts == 1
     assert len(failures) == 1
-    from okto_pulse.core.infra import config
+    from core.infra import config
 
     assert failures[0]["max_attempts"] == config.get_settings().kg_queue_max_attempts
 

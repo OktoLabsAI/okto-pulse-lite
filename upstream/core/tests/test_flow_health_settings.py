@@ -6,16 +6,16 @@ from unittest.mock import AsyncMock
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     BoardSettings,
     FlowHealthSettings,
     FlowHealthSettingsUpdate,
 )
-from okto_pulse.core.ports.application_persistence import ApplicationRecord
-from okto_pulse.core.services.flow_health_read_model import (
+from core.ports.application_persistence import ApplicationRecord
+from core.services.flow_health_read_model import (
     resolve_flow_health_policy,
 )
-from okto_pulse.core.services.flow_health_settings import (
+from core.services.flow_health_settings import (
     FlowHealthSettingsVersionConflict,
     board_settings_with_next_flow_health_policy,
 )
@@ -133,7 +133,7 @@ def test_flow_projection_resolves_the_typed_nested_policy() -> None:
 
 @pytest.mark.asyncio
 async def test_board_service_write_fences_the_full_settings_document(monkeypatch) -> None:
-    from okto_pulse.core.services import main as main_service
+    from core.services import main as main_service
 
     persisted = {
         "skip_test_coverage_global": True,
@@ -182,7 +182,7 @@ async def test_board_service_write_fences_the_full_settings_document(monkeypatch
 
 @pytest.mark.asyncio
 async def test_board_service_lost_update_race_fails_before_mutation(monkeypatch) -> None:
-    from okto_pulse.core.services import main as main_service
+    from core.services import main as main_service
 
     stale_settings = {
         "skip_rules_coverage_global": True,

@@ -4,9 +4,9 @@ import itertools
 import pytest
 
 from sqlalchemy_test_models import Board, Card, Spec
-from okto_pulse.core.services.main import CardService
+from core.services.main import CardService
 from native_projection_test_support import prepare_projection
-from okto_pulse.community.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
+from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
 
 
 async def seed_pair(db, prerequisite_type, dependent_type, prefix):
@@ -62,9 +62,9 @@ async def test_persisted_dependency_projects_prerequisite_to_dependent(db_factor
 async def test_dependency_outbox_retains_removal_and_cycle_is_not_persisted(db_factory):
     from sqlalchemy import select
     from sqlalchemy_test_models import DomainEventRow
-    from okto_pulse.core.services.main import CardOperationError
-    from okto_pulse.core.events.types import CardDependencyChanged, resolve_event_class
-    from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+    from core.services.main import CardOperationError
+    from core.events.types import CardDependencyChanged, resolve_event_class
+    from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
     async with db_factory() as db:
         await seed_pair(db, 'bug', 'normal', 'dependency-events')
         service = CardService(db)
@@ -91,7 +91,7 @@ async def test_dependency_outbox_retains_removal_and_cycle_is_not_persisted(db_f
 
 @pytest.mark.asyncio
 async def test_inflight_dependency_rechecks_cycle_after_another_writer(db_factory, monkeypatch):
-    from okto_pulse.core.services.main import CardOperationError
+    from core.services.main import CardOperationError
     async with db_factory() as seed:
         await seed_pair(seed, 'normal', 'bug', 'dependency-race')
     original = CardService.get_card
@@ -119,8 +119,8 @@ async def test_inflight_dependency_rechecks_cycle_after_another_writer(db_factor
 
 @pytest.mark.asyncio
 async def test_cross_board_dependency_is_refused_even_when_actor_owns_both(db_factory):
-    from okto_pulse.core.application.use_cases.card_crud import AddCardDependencyUseCase, AddCardDependencyCommand
-    from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
+    from core.application.use_cases.card_crud import AddCardDependencyUseCase, AddCardDependencyCommand
+    from core.application.use_cases.base import ActorContext, EntityNotFoundError
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
     async with db_factory() as db:
         await seed_pair(db, 'normal', 'bug', 'dependency-local')
@@ -139,9 +139,9 @@ async def test_cross_board_dependency_is_refused_even_when_actor_owns_both(db_fa
 async def test_prerequisite_change_enqueues_only_scoped_direct_consumers(monkeypatch):
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
-    from okto_pulse.core.ports import application_persistence
-    from okto_pulse.core.events.types import CardDependencyChanged
-    from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+    from core.ports import application_persistence
+    from core.events.types import CardDependencyChanged
+    from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
     queries = []
     async def read(context, query):
         queries.append(query)

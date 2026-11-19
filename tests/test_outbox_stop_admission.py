@@ -4,10 +4,10 @@ import threading
 
 import pytest
 from sqlalchemy.ext.asyncio import create_async_engine
-from okto_pulse.community.adapters import sqlalchemy_database
-from okto_pulse.community.adapters.worker_runners import PollingRunner, WorkerDrainIncomplete
+from pulse_lite.adapters import sqlalchemy_database
+from pulse_lite.adapters.worker_runners import PollingRunner, WorkerDrainIncomplete
 
-from okto_pulse.community.adapters import workers as composition
+from pulse_lite.adapters import workers as composition
 
 
 @pytest.mark.asyncio

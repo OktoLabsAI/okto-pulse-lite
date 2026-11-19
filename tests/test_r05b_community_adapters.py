@@ -2,7 +2,7 @@
 
 Scenario mapping (1:1):
 
-  ts_6aef1dc4 — import audit: core/src imports NO okto_pulse.community AND
+  ts_6aef1dc4 — import audit: core/src imports NO pulse_lite AND
                 community production code imports NO Onda A core concrete
                 (only /adapters/ + tests may).
   ts_6a49bf90 — CommunityFileSystemStorage save/load/delete roundtrip (unit).
@@ -29,22 +29,22 @@ from types import SimpleNamespace
 # community.main is imported for source/path introspection only — since the
 # PEP 562 lazy app, importing it no longer builds the app or wires the
 # registry (get_module_app() does, on first access).
-import okto_pulse.community.cli as _cli_mod
-import okto_pulse.community.main as _main_mod
-import okto_pulse.community.seed as _seed_mod
-import okto_pulse.core
-from okto_pulse.community.adapters.embedding import (
+import pulse_lite.cli as _cli_mod
+import pulse_lite.main as _main_mod
+import pulse_lite.seed as _seed_mod
+import core
+from pulse_lite.adapters.embedding import (
     CommunitySentenceTransformerProvider,
     CommunityStubEmbeddingProvider,
 )
-from okto_pulse.community.adapters.readiness_evidence import (
+from pulse_lite.adapters.readiness_evidence import (
     ONDA_A_ADAPTER_KEYS,
     community_onda_a_evidence,
 )
-from okto_pulse.community.adapters.storage import CommunityFileSystemStorage
+from pulse_lite.adapters.storage import CommunityFileSystemStorage
 
-CORE_PKG = Path(okto_pulse.core.__file__).parent  # .../src/okto_pulse/core
-COMMUNITY_PKG = Path(_main_mod.__file__).parent  # .../src/okto_pulse/community
+CORE_PKG = Path(core.__file__).parent  # .../src/core
+COMMUNITY_PKG = Path(_main_mod.__file__).parent  # .../src/pulse_lite
 
 _ONDA_A_CONCRETES = (
     "FileSystemStorageProvider",
@@ -100,7 +100,7 @@ def test_ts_6aef1dc4_core_does_not_import_community():
             continue
         try:
             for mod in _module_imports(ast.parse(py.read_text(encoding="utf-8"))):
-                if mod.startswith("okto_pulse.community"):
+                if mod.startswith("pulse_lite"):
                     offenders.append(f"{py.name}: {mod}")
         except SyntaxError:
             continue
@@ -169,7 +169,7 @@ def test_ts_87cf9551_embedding_capability_metadata():
 def test_ts_87cf9551_preload_degrades_to_stub_keeping_event_and_dim(
     caplog, monkeypatch
 ):
-    import okto_pulse.community.main as main
+    import pulse_lite.main as main
 
     class _FailingDuckProvider:
         """Duck-typed (NOT a core SentenceTransformerProvider) — proves no
@@ -191,7 +191,7 @@ def test_ts_87cf9551_preload_degrades_to_stub_keeping_event_and_dim(
 
     registry = SimpleNamespace(embedding_provider=_FailingDuckProvider())
     monkeypatch.setattr(main, "get_current_provider_registry", lambda: registry)
-    with caplog.at_level(logging.WARNING, logger="okto_pulse.community.embedding"):
+    with caplog.at_level(logging.WARNING, logger="pulse_lite.embedding"):
         asyncio.run(main._preload_embedding_model(_Settings()))
     swapped = registry.embedding_provider
     assert type(swapped).__name__ == "CommunityStubEmbeddingProvider"
@@ -207,7 +207,7 @@ def test_ts_87cf9551_preload_degrades_to_stub_keeping_event_and_dim(
 
 
 def test_ts_87cf9551_preload_noop_for_stub_provider(monkeypatch):
-    import okto_pulse.community.main as main
+    import pulse_lite.main as main
 
     class _Settings:
         kg_embedding_dim = 384
@@ -221,7 +221,7 @@ def test_ts_87cf9551_preload_noop_for_stub_provider(monkeypatch):
 
 
 def test_ts_87cf9551_preload_budget_defers_blocking_warmup(caplog, monkeypatch):
-    import okto_pulse.community.main as main
+    import pulse_lite.main as main
 
     entered = threading.Event()
     release = threading.Event()
@@ -265,7 +265,7 @@ def test_ts_87cf9551_preload_budget_defers_blocking_warmup(caplog, monkeypatch):
         assert provider.loaded is True
         assert not main._EMBEDDING_PRELOAD_TASKS
 
-    with caplog.at_level(logging.INFO, logger="okto_pulse.community.embedding"):
+    with caplog.at_level(logging.INFO, logger="pulse_lite.embedding"):
         asyncio.run(_exercise())
 
     deferred = [
@@ -284,7 +284,7 @@ def test_ts_87cf9551_preload_budget_defers_blocking_warmup(caplog, monkeypatch):
 
 
 def test_ts_87cf9551_deferred_preload_failure_degrades_to_stub(caplog, monkeypatch):
-    import okto_pulse.community.main as main
+    import pulse_lite.main as main
 
     entered = threading.Event()
     release = threading.Event()
@@ -329,7 +329,7 @@ def test_ts_87cf9551_deferred_preload_failure_degrades_to_stub(caplog, monkeypat
         assert registry.embedding_provider.dim == 17
         assert not main._EMBEDDING_PRELOAD_TASKS
 
-    with caplog.at_level(logging.WARNING, logger="okto_pulse.community.embedding"):
+    with caplog.at_level(logging.WARNING, logger="pulse_lite.embedding"):
         asyncio.run(_exercise())
 
     failed = [
@@ -348,8 +348,8 @@ def test_ts_87cf9551_deferred_preload_failure_degrades_to_stub(caplog, monkeypat
 def test_ts_34ab1390_cross_encoder_registrable_and_fallback(monkeypatch):
     import sys
 
-    from okto_pulse.community.adapters.rerank import register_community_reranker
-    from okto_pulse.core.kg.rerank.factory import (
+    from pulse_lite.adapters.rerank import register_community_reranker
+    from core.kg.rerank.factory import (
         get_reranker,
         reset_cross_encoder_factory,
         reset_reranker_cache,
@@ -387,7 +387,7 @@ def test_ts_34ab1390_cross_encoder_registrable_and_fallback(monkeypatch):
 # ts_4727a157 — Onda A readiness (register-before-remove stays blocked).
 # ===========================================================================
 def test_ts_4727a157_onda_a_ready_only_with_complete_evidence():
-    from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+    from core.application.boundary.adapter_readiness_inventory import (
         REQUIRED_EVIDENCE,
         AdapterEvidence,
         build_adapter_inventory,
@@ -430,10 +430,10 @@ def test_ts_6201bdf5_call_sites_consume_the_helper():
 
     # e2e: configuring via the helper wires the Community Onda A adapters while
     # the core mounts graph/audit/event_bus.
-    from okto_pulse.community.adapters.composition import (
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
-    from okto_pulse.core.kg.interfaces.registry import (
+    from core.kg.interfaces.registry import (
         get_kg_registry,
         reset_registry_for_tests,
     )
@@ -458,7 +458,7 @@ def test_ts_2b099962_audit_flags_synthetic_contamination(tmp_path):
     rogue = tmp_path / "okto_pulse" / "community" / "services" / "rogue.py"
     rogue.parent.mkdir(parents=True, exist_ok=True)
     rogue.write_text(
-        "from okto_pulse.core.infra.storage import FileSystemStorageProvider\n"
+        "from core.infra.storage import FileSystemStorageProvider\n"
         "def wire(): return FileSystemStorageProvider('/tmp')\n",
         encoding="utf-8",
     )
@@ -469,7 +469,7 @@ def test_ts_2b099962_audit_flags_synthetic_contamination(tmp_path):
     ok_adapter = tmp_path / "okto_pulse" / "community" / "adapters" / "legit.py"
     ok_adapter.parent.mkdir(parents=True, exist_ok=True)
     ok_adapter.write_text(
-        "from okto_pulse.core.infra.storage import StorageProvider  # port, fine\n",
+        "from core.infra.storage import StorageProvider  # port, fine\n",
         encoding="utf-8",
     )
     assert audit_onda_a_concrete_imports(tmp_path / "okto_pulse" / "community") == [
@@ -527,6 +527,6 @@ def test_ts_2b099962_deferred_adapters_not_physically_moved():
     tombstone = CORE_PKG / "kg/providers/embedded/mcp_auth_context.py"
     assert tombstone.exists()
     tombstone_src = tombstone.read_text(encoding="utf-8")
-    assert "okto_pulse.community.adapters.mcp_auth" in tombstone_src
+    assert "pulse_lite.adapters.mcp_auth" in tombstone_src
     assert "AgentService" not in tombstone_src
     assert "list_boards_for_agent" not in tombstone_src

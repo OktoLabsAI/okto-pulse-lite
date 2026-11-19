@@ -4,12 +4,12 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.application.terminal_debt_recovery import (
+from core.application.terminal_debt_recovery import (
     build_recovery_plan,
     verify_recovery_proof,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.domain.terminal_debt import (
+from core.domain.quality_canonicalization import canonical_sha256
+from core.domain.terminal_debt import (
     TerminalDebtActionOwner,
     TerminalDebtContractError,
     TerminalDebtCopyAction,
@@ -22,7 +22,7 @@ from okto_pulse.core.domain.terminal_debt import (
     TerminalDebtProofInvariantName,
     TerminalDebtRefusalCode,
 )
-from okto_pulse.core.ports.terminal_debt import (
+from core.ports.terminal_debt import (
     CanonicalDebtTerminalReader,
     ConsolidationTerminalDebtReader,
     GlobalOutboxTerminalDebtReader,

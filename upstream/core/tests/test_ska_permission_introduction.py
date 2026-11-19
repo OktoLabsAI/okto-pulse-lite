@@ -6,7 +6,7 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import (
     PermissionContext,
     PermissionPresetLineageNode,
     PermissionSet,
@@ -18,12 +18,12 @@ from okto_pulse.core.domain.permissions import (
     resolve_permission_preset_lineage,
     resolve_permissions,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     AgentBoardOverridesUpdate,
     AgentCreate,
     AgentUpdate,
 )
-from okto_pulse.core.ports.permission_policy import (
+from core.ports.permission_policy import (
     registered_permission_flags,
     resolve_effective_permissions,
     ska_permission_introduction_v1,
@@ -433,8 +433,8 @@ async def test_agent_service_keeps_empty_preset_delta_and_full_control_sentinel(
 
     from sqlalchemy_test_models import PermissionPreset
 
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.services.main import AgentService
+    from core.infra.database import get_session_factory
+    from core.services.main import AgentService
 
     preset_id = f"ska-empty-clone-{uuid.uuid4()}"
     owner_id = f"ska-owner-{uuid.uuid4()}"

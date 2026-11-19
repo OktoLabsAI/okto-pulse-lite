@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.ports.projection_history import (
+from core.ports.projection_history import (
     ProjectionSourceRoot, ProjectionSourceIdentity, select_projection_source_roots,
 )
 

@@ -7,23 +7,23 @@ from datetime import datetime, timezone
 
 import pytest
 
-import okto_pulse.core.services.kg_health_service as kg_health_service
-from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+import core.services.kg_health_service as kg_health_service
+from core.kg.interfaces.graph_runtime_store import (
     GraphRuntimeObservationState,
     GraphRuntimeState,
 )
-from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
-from okto_pulse.core.kg.materialization_health import (
+from core.kg.interfaces.storage_ref import StorageRef
+from core.kg.materialization_health import (
     BoardHealthCensus,
     CensusStatus,
     MaterializationEvidence,
 )
-from okto_pulse.core.mcp.kg_query_safety import KGHealthMCPProjection
-from okto_pulse.core.ports.materialization_health import (
+from core.mcp.kg_query_safety import KGHealthMCPProjection
+from core.ports.materialization_health import (
     register_materialization_evidence_port,
     reset_materialization_evidence_port_for_tests,
 )
-from okto_pulse.core.services.kg_health_service import HEALTH_SCHEMA_VERSION
+from core.services.kg_health_service import HEALTH_SCHEMA_VERSION
 from sqlalchemy_test_models import Board
 
 
@@ -177,7 +177,7 @@ async def _ensure_board(db_factory, board_id: str) -> None:  # noqa: ANN001
 
 @pytest.mark.asyncio
 async def test_failed_debt_provider_remains_unavailable_through_health_and_mcp(db_factory, monkeypatch):
-    from okto_pulse.core.services import canonical_debt_service
+    from core.services import canonical_debt_service
 
     board_id = "board-health-unavailable-debt"
     await _ensure_board(db_factory, board_id)

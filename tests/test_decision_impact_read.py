@@ -3,14 +3,14 @@ from unittest.mock import AsyncMock
 import pytest
 from sqlalchemy import event, update
 
-from okto_pulse.community.adapters.grafx_graph_store import CommunityGrafxGraphStore
-from okto_pulse.community.adapters.grafx_query_execution import CommunityGraphQueryExecution
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_spec_coverage import CommunitySpecCoverageReader
-from okto_pulse.core.application.service_catalog import CoreAnalyticsOperations
-from okto_pulse.core.ports.decision_impact import DecisionImpactQuery
-from okto_pulse.core.services.decision_impact import build_decision_impact_scope
-import okto_pulse.core.ports.relational_application as composition
+from pulse_lite.adapters.grafx_graph_store import CommunityGrafxGraphStore
+from pulse_lite.adapters.grafx_query_execution import CommunityGraphQueryExecution
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec
+from pulse_lite.adapters.sqlalchemy_spec_coverage import CommunitySpecCoverageReader
+from core.application.service_catalog import CoreAnalyticsOperations
+from core.ports.decision_impact import DecisionImpactQuery
+from core.services.decision_impact import build_decision_impact_scope
+import core.ports.relational_application as composition
 import test_grafx_graph_store as native
 import test_spec_coverage_read as relational
 
@@ -56,7 +56,7 @@ async def test_kg57_real_sql_and_grafx_explain_potential_scenario_without_readin
         result = await CoreAnalyticsOperations(session).decision_impact(query,timeout_ms=15000)
     finally:
         event.remove(session.bind.sync_engine,'before_cursor_execute',observe)
-    from okto_pulse.core.models.decision_impact import DecisionImpactResponse
+    from core.models.decision_impact import DecisionImpactResponse
     DecisionImpactResponse.model_validate(result)
     row = next(item for item in result['items'] if item['target_ref'].endswith(':test_scenario:unrelated'))
     assert row['certainty'] == 'potential'

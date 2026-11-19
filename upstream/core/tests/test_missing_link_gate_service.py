@@ -4,13 +4,13 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.domain.enums import CardStatus, CardType, SpecStatus
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.models.schemas import CardMove, SpecMove
-from okto_pulse.core.services import missing_link_gate as gate
-from okto_pulse.core.services.gate_contracts import GateContractError
-from okto_pulse.core.services.main import CardService, SpecService
+from core.domain.enums import CardStatus, CardType, SpecStatus
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
+from core.models.schemas import CardMove, SpecMove
+from core.services import missing_link_gate as gate
+from core.services.gate_contracts import GateContractError
+from core.services.main import CardService, SpecService
 from sqlalchemy_test_models import Card, Spec
 from test_allowed_transitions_mutation_parity_regressions import (
     USER_ID, _board, _direct_spec_context_fields, _id, _persist, _preview_transition,

@@ -11,7 +11,7 @@ import os
 
 import pytest
 
-from okto_pulse.core.kg.interfaces import (
+from core.kg.interfaces import (
     GraphHandle,
     GraphLifecycle,
     GraphSchemaManager,
@@ -25,7 +25,7 @@ from okto_pulse.core.kg.interfaces import (
     reset_registry_for_tests,
 )
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.schema_contract import SCHEMA_VERSION
+from core.kg.schema_contract import SCHEMA_VERSION
 
 
 def _bid(tag: str) -> str:

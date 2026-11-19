@@ -1,8 +1,8 @@
 """At-least-once capture delivery preserves distinct work and human history."""
 import pytest
 
-from okto_pulse.core.events.handlers.learning_capture import LearningCaptureMaterializationEnqueuer
-from okto_pulse.core.events.types import LearningCaptureAdmitted
+from core.events.handlers.learning_capture import LearningCaptureMaterializationEnqueuer
+from core.events.types import LearningCaptureAdmitted
 from test_learning_materialization_worker import work_store as _work_store
 
 work_store = _work_store

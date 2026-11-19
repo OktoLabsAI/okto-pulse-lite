@@ -8,9 +8,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.community.api import kg_routes
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from pulse_lite.api import kg_routes
+from core.application.use_cases.base import ActorContext
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphCorruption,
     GraphError,

@@ -6,13 +6,13 @@ import ast
 import inspect
 from pathlib import Path
 
-from okto_pulse.core.application.boundary import GraphRuntimeSurfaceGate
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.application.boundary import GraphRuntimeSurfaceGate
+from core.kg.interfaces.graph_transaction import (
     GraphStatementResult,
     GraphTransactionScope,
 )
-from okto_pulse.core.kg.interfaces.registry import KGProviderRegistry
-from okto_pulse.core.kg.schema_import_classification_gate import (
+from core.kg.interfaces.registry import KGProviderRegistry
+from core.kg.schema_import_classification_gate import (
     run_kg_schema_import_classification_gate,
 )
 

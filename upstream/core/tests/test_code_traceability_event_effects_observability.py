@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.events import (
+from core.events import (
     CODE_TRACEABILITY_EVENT_TYPES,
     CodeEvidenceCreated,
     CodeInvestigationReceiptRevoked,
@@ -15,18 +15,18 @@ from okto_pulse.core.events import (
     make_code_traceability_event,
     publish_code_traceability_mutation,
 )
-from okto_pulse.core.events.handlers.code_traceability_effects import (
+from core.events.handlers.code_traceability_effects import (
     CodeTraceabilityEventEffectsHandler,
 )
-from okto_pulse.core.events.registry import registered_handlers
-from okto_pulse.core.events.types import DomainEvent
-from okto_pulse.core.ports.code_traceability_event_effects import (
+from core.events.registry import registered_handlers
+from core.events.types import DomainEvent
+from core.ports.code_traceability_event_effects import (
     CodeTraceabilityEventEffectsProviderMissing,
     code_traceability_event_effect_plan,
     register_code_traceability_event_effects_port,
     reset_code_traceability_event_effects_port_for_tests,
 )
-from okto_pulse.core.services.code_traceability_observability import (
+from core.services.code_traceability_observability import (
     CODE_TRACEABILITY_METRIC_LABELS,
     CODE_TRACEABILITY_METRIC_NAMES,
     METRIC_CODE_EVIDENCE_ATTESTATION_TOTAL,

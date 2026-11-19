@@ -7,8 +7,8 @@ from spec_validation_fixtures import native_validation
 
 import pytest
 
-from okto_pulse.core.models.schemas import SpecValidationResponse
-from okto_pulse.core.services.main import SpecService
+from core.models.schemas import SpecValidationResponse
+from core.services.main import SpecService
 
 
 @pytest.mark.asyncio
@@ -76,7 +76,7 @@ def test_response_refuses_sparse_record_instead_of_inventing_values(field):
 
 
 def test_removed_board_threshold_is_not_silently_accepted():
-    from okto_pulse.core.models.schemas import BoardSettings
+    from core.models.schemas import BoardSettings
     with pytest.raises(ValueError, match="min_spec_completeness_removed"):
         BoardSettings(min_spec_completeness=80)
     assert "min_spec_completeness" not in BoardSettings().model_dump()

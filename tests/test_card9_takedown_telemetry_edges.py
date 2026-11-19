@@ -14,22 +14,22 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     GlobalDiscoveryDeliveryLedger,
     KGTakedownStateEvent,
 )
-from okto_pulse.community.adapters.sqlalchemy_takedown_telemetry import (
+from pulse_lite.adapters.sqlalchemy_takedown_telemetry import (
     CommunitySqlAlchemyTakedownTelemetry,
     read_takedown_aggregates,
     stage_takedown_transition,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DeliveryCircuitSnapshot,
     DeliveryState,
 )
-from okto_pulse.core.ports.takedown_telemetry import (
+from core.ports.takedown_telemetry import (
     TakedownState,
     TakedownTelemetryQuery,
     TakedownTransition,

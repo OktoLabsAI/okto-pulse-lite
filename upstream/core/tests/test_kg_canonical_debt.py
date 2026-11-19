@@ -5,12 +5,12 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.source_maturity import CANONICAL_ARTIFACT_TYPES
+from core.kg.source_maturity import CANONICAL_ARTIFACT_TYPES
 from sqlalchemy_test_models import Board, CanonicalDebt
 from sqlalchemy_test_models import ConsolidationQueue
 from sqlalchemy_test_models import Card, CardStatus, CardType, Spec, SpecStatus
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.services.canonical_debt_service import (
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.services.canonical_debt_service import (
     CANONICAL_DEBT_ARTIFACT_TYPES,
     CanonicalDebtFilterError,
     list_canonical_debt,
@@ -88,7 +88,7 @@ async def test_service_rejects_invalid_filters_before_store_access(
     monkeypatch,
     filters: dict[str, str],
 ) -> None:
-    from okto_pulse.core.services import canonical_debt_service
+    from core.services import canonical_debt_service
 
     def _store_must_not_open():
         raise AssertionError("invalid filters must not reach persistence")
@@ -576,7 +576,7 @@ async def test_canonical_debt_persist_failure_rolls_back_before_queue_update(
         await db.flush()
 
     monkeypatch.setattr(
-        "okto_pulse.core.application.processors.consolidation.upsert_canonical_debt",
+        "core.application.processors.consolidation.upsert_canonical_debt",
         broken_upsert,
     )
 

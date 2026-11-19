@@ -6,9 +6,9 @@ the production serializer/extractor; no adapter imports this Core implementation
 from types import SimpleNamespace
 
 import pytest
-from okto_pulse.community.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
-from okto_pulse.core.application.processors.consolidation import _run_deterministic_worker
-from okto_pulse.core.services.architecture_classification import ArchitectureClassificationService
+from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
+from core.application.processors.consolidation import _run_deterministic_worker
+from core.services.architecture_classification import ArchitectureClassificationService
 import test_architecture_classification_use_case as writes
 
 classified_context = writes.classified_context
@@ -28,7 +28,7 @@ async def test_current_architecture_association_is_present_in_worker_relationshi
         db, board_id="board", artifact_type="spec", artifact_id="spec", artifact=artifact,
     )
     result = _run_deterministic_worker(SimpleNamespace(artifact_type="spec"), artifact, inputs)
-    from okto_pulse.core.application.processors.architecture_association_projection import prepare_architecture_association_projection
+    from core.application.processors.architecture_association_projection import prepare_architecture_association_projection
     result = await prepare_architecture_association_projection(
         db, board_id="board", spec_id="spec", result=result,
     )
@@ -50,10 +50,10 @@ async def test_current_architecture_association_is_present_in_worker_relationshi
 async def test_association_rebuild_and_reclassification_converge(tmp_path, planned):
     """Real Grafx: SQL changes first; ordinary projection replaces only its edges."""
     from sqlalchemy import select
-    from okto_pulse.community.adapters.sqlalchemy_models import Board, Spec, ConsolidationQueue
-    from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-    from okto_pulse.core.domain.architecture_classification import ArchitectureClassificationBatch
-    from okto_pulse.core.ports.structured_spec import get_structured_spec_store
+    from pulse_lite.adapters.sqlalchemy_models import Board, Spec, ConsolidationQueue
+    from core.application.processors.consolidation import ConsolidationProcessor
+    from core.domain.architecture_classification import ArchitectureClassificationBatch
+    from core.ports.structured_spec import get_structured_spec_store
     from test_projection_materialized_parity import materialize, relationship_set
 
     rule = "implements/architecture_association@v1"
@@ -83,8 +83,8 @@ async def test_association_rebuild_and_reclassification_converge(tmp_path, plann
                 for identity in ("ir_one", "ir_two")
             ]
             if planned:
-                from okto_pulse.community.adapters.sqlalchemy_models import Card
-                from okto_pulse.core.domain.execution_contract import new_execution_contract
+                from pulse_lite.adapters.sqlalchemy_models import Card
+                from core.domain.execution_contract import new_execution_contract
                 for field in ("functional_requirements", "technical_requirements", "business_rules",
                               "observability_requirements", "api_contracts"):
                     setattr(spec, field, [])
@@ -144,9 +144,9 @@ async def test_association_rebuild_and_reclassification_converge(tmp_path, plann
                 assert review["items"][0]["decisions"][0]["integration_requirement_refs"] == (
                     [target] if target else [])
                 if planned:
-                    from okto_pulse.core.services.main import SpecService
-                    from okto_pulse.core.services.gate_contracts import GateContractError
-                    from okto_pulse.core.application.use_cases.requirement_verification import (
+                    from core.services.main import SpecService
+                    from core.services.gate_contracts import GateContractError
+                    from core.application.use_cases.requirement_verification import (
                         GetRequirementVerificationCommand, GetRequirementVerificationUseCase,
                     )
                     who = writes.actor()

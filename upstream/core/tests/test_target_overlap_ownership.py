@@ -2,10 +2,10 @@
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
-from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-from okto_pulse.core.events.types import ImplementationTargetUpdated
-from okto_pulse.core.ports.code_evidence_projection import (
+from core.application.processors.deterministic_kg import DeterministicWorker
+from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+from core.events.types import ImplementationTargetUpdated
+from core.ports.code_evidence_projection import (
     TARGET_OVERLAP_NAMESPACE, TARGET_OVERLAP_RULE, TargetOverlapFamily,
 )
 from test_code_traceability_events_kg import _target
@@ -80,8 +80,8 @@ def test_owner_event_snapshot_is_required_bounded_and_immutable():
 async def test_resolution_event_uses_union_of_pair_owners_and_preserves_replay(monkeypatch, mode):
     from types import SimpleNamespace
     from unittest.mock import AsyncMock
-    from okto_pulse.core.application.use_cases import code_traceability as use_cases
-    from okto_pulse.core.application.use_cases.base import ActorContext
+    from core.application.use_cases import code_traceability as use_cases
+    from core.application.use_cases.base import ActorContext
 
     # Authority/proof admission are covered by the existing use-case/service
     # suites; this test isolates orchestration after successful authorization.

@@ -4,14 +4,14 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models.delivery_evidence import (
+from core.models.delivery_evidence import (
     CardDeliveryEvidenceCommand,
     CardDeliveryEvidenceBatchCommand,
     DeliveryEvidenceCommand,
     DeliveryEvidenceInput,
 )
-from okto_pulse.core.domain.delivery_inventory import delivery_inventory
-from okto_pulse.core.domain.delivery_evidence import _evaluate_delivery_facts as evaluate_delivery_coverage
+from core.domain.delivery_inventory import delivery_inventory
+from core.domain.delivery_evidence import _evaluate_delivery_facts as evaluate_delivery_coverage
 from test_delivery_evidence_domain import SNAPSHOT, IMPLEMENTATION, TEST
 
 

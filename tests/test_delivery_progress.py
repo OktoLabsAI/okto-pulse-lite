@@ -5,21 +5,21 @@ import pytest_asyncio
 from sqlalchemy import select, update, func
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Card,
     Spec,
     CardDeliveryEvidenceRecordRow as Record,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import (
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import (
     CommunityDeliveryEvidenceStore,
 )
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.domain.delivery_evidence import (
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand
+from core.domain.execution_contract import new_execution_contract
+from core.domain.delivery_inventory import COLLECTIONS
+from core.domain.delivery_evidence import (
     CardDeliveryScope,
     evaluate_delivery_coverage,
 )
@@ -222,11 +222,11 @@ async def test_rest_and_mcp_share_progress_writer_and_replay(db, monkeypatch):
     from unittest.mock import AsyncMock
     import httpx
     from test_code_traceability_rest import _projection_rest_app
-    from okto_pulse.community.api import code_traceability as api
-    from okto_pulse.core.application.use_cases import delivery_evidence as app
-    from okto_pulse.core.ports.authentication import Principal
-    from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-    from okto_pulse.core.mcp.code_traceability_tools import (
+    from pulse_lite.api import code_traceability as api
+    from core.application.use_cases import delivery_evidence as app
+    from core.ports.authentication import Principal
+    from core.mcp.catalog import CoreMcpCatalog
+    from core.mcp.code_traceability_tools import (
         register_code_traceability_tools,
     )
 

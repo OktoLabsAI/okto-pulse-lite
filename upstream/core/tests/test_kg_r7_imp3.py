@@ -20,16 +20,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.canonical_learning_partition import (
+from core.kg.canonical_learning_partition import (
     detect_historical_canonical_learning_debt,
     reconcile_canonical_learning_partition_debt,
     run_canonical_learning_partition_maintenance,
 )
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.connectivity_guard import (
     CANONICAL_LEARNING_MIXED_DEFERRED_REASON,
     CANONICAL_LEARNING_WORKING_ONLY_REASON,
 )
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     KGPrimitiveError,
     _apply_graph_node_create,
     add_edge_candidate,
@@ -38,13 +38,13 @@ from okto_pulse.core.kg.primitives import (
     commit_consolidation,
     propose_reconciliation,
 )
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.source_maturity import (
     GRAPH_LAYER_CANONICAL,
     GRAPH_LAYER_WORKING,
     MATURITY_CANONICAL_ELIGIBLE,
     MATURITY_WORKING_IMMATURE,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     AddNodeCandidateRequest,
     BeginConsolidationRequest,
@@ -55,7 +55,7 @@ from okto_pulse.core.kg.schemas import (
     NodeCandidate,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors.consolidation import (
     AGENT_ID,
     _commit_consolidation_with_board_graph_lifecycle,
     _process_queue_entry,
@@ -69,11 +69,11 @@ from sqlalchemy_test_models import (
     CardType,
     ConsolidationQueue,
 )
-from okto_pulse.core.services.canonical_debt_service import (
+from core.services.canonical_debt_service import (
     OPEN_STATES,
     list_canonical_debt,
 )
-from okto_pulse.core.kg.single_writer_lock import (
+from core.kg.single_writer_lock import (
     KGAdministrativeOperationReservation,
 )
 
@@ -99,7 +99,7 @@ async def _setup_board(db_factory) -> str:
 
 def _seed_bug(board_id: str, *, graph_layer: str) -> str:
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
 
     bug_id = f"r7i3b_{uuid.uuid4().hex[:12]}"
     maturity = (
@@ -123,7 +123,7 @@ def _seed_materialized_learning_with_working_bug(board_id: str, source_ref: str)
     """Pre-existing canonical Learning validating only a WORKING Bug (historical
     partition-integrity violation already on the graph)."""
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
 
     learning_id = f"r7i3l_{uuid.uuid4().hex[:12]}"
     bug_id = f"r7i3b_{uuid.uuid4().hex[:12]}"
@@ -323,7 +323,7 @@ async def test_rebuild_wrapper_accepts_mixed_like_normal_commit(
                 defer_session_finalization=True,
             )
             await db.commit()
-        from okto_pulse.core.kg.primitives import finalize_deferred_consolidation
+        from core.kg.primitives import finalize_deferred_consolidation
         await finalize_deferred_consolidation(begin_r.session_id, agent_id=AGENT_ID)
     # Same verdict as normal commit (IMP1 TS2): accepted, working edge deferred.
     assert commit.connectivity["passed"] is True
@@ -405,7 +405,7 @@ async def test_rebuild_entry_triggers_canonical_partition_maintenance(
 
     # patch the symbol imported lazily inside the hook (module attribute).
     monkeypatch.setattr(
-        "okto_pulse.core.kg.canonical_learning_partition."
+        "core.kg.canonical_learning_partition."
         "run_canonical_learning_partition_maintenance",
         _spy,
     )
@@ -417,7 +417,7 @@ async def test_rebuild_entry_triggers_canonical_partition_maintenance(
             deferred = []
             ok = await _process_queue_entry(db, entry, deferred_session_ids=deferred)
             await db.commit()
-        from okto_pulse.core.kg.primitives import finalize_deferred_consolidation
+        from core.kg.primitives import finalize_deferred_consolidation
         for session_id in deferred:
             await finalize_deferred_consolidation(session_id, agent_id=AGENT_ID)
     # Production invokes best-effort maintenance in a separate transaction

@@ -6,18 +6,18 @@ from dataclasses import FrozenInstanceError, replace
 
 import pytest
 
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     GuidelineMetricDirection,
     PolicyEntityType,
     PolicySubjectRef,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentAssessor,
     SemanticAssessmentContractError,
     SemanticMetricOutcome,
     SemanticThresholdSource,
 )
-from okto_pulse.core.domain.guideline_semantic_v2 import (
+from core.domain.guideline_semantic_v2 import (
     AnchorSnapshot,
     SemanticAnchorAvailability,
     SemanticAssessmentRequestV2,
@@ -30,7 +30,7 @@ from okto_pulse.core.domain.guideline_semantic_v2 import (
     semantic_metric_result_digest_v2,
     semantic_receipt_digest_v2,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef,
     FindingAnchorType,
     FindingSeverity,

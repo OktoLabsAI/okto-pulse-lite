@@ -26,12 +26,12 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.application.boundary.final_clean_core_runner as _runner_mod
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+import core.application.boundary.final_clean_core_runner as _runner_mod
+from core.application.boundary.adapter_readiness_inventory import (
     REQUIRED_EVIDENCE,
     AdapterEvidence,
 )
-from okto_pulse.core.application.boundary.final_clean_core_runner import (
+from core.application.boundary.final_clean_core_runner import (
     ORDERING_KEYS,
     RunnerCommandResult,
     RunnerGateResult,
@@ -408,7 +408,7 @@ def test_runner_module_does_not_import_community():
             imported.extend(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom) and node.module:
             imported.append(node.module)
-    assert not any(name.startswith("okto_pulse.community") for name in imported), imported
+    assert not any(name.startswith("pulse_lite") for name in imported), imported
 
 
 def test_runner_report_dataclasses_are_frozen():
@@ -471,7 +471,7 @@ def test_render_report_json_and_markdown_are_stable():
 # boundary package (callable without a Pulse server).
 # ---------------------------------------------------------------------------
 def test_runner_is_exported_from_boundary_package():
-    import okto_pulse.core.application.boundary as boundary
+    import core.application.boundary as boundary
 
     assert "run_final_clean_core" in boundary.__all__
     assert "render_final_clean_core_report" in boundary.__all__

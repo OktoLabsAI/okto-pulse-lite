@@ -1,8 +1,8 @@
 """F4: retired queue routes and contracts cannot resolve a work unit."""
-from okto_pulse.community.api import kg_routes
-from okto_pulse.core.application import use_cases
-from okto_pulse.core.kg import dashboard_readers, governance
-from okto_pulse.core.ports import kg_operational
+from pulse_lite.api import kg_routes
+from core.application import use_cases
+from core.kg import dashboard_readers, governance
+from core.ports import kg_operational
 
 
 def test_public_queue_contracts_are_absent():

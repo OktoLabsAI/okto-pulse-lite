@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from okto_pulse.core.mcp.server import _decisions_stats, _filter_decisions_by_status
+from core.mcp.server import _decisions_stats, _filter_decisions_by_status
 
 
 FIXTURE = [
@@ -67,7 +67,7 @@ class TestStats:
 
 class TestMCPToolSignature:
     def test_get_spec_context_has_include_superseded(self):
-        from okto_pulse.core.mcp import server as mcp_server
+        from core.mcp import server as mcp_server
         fn = mcp_server.okto_pulse_get_spec_context
         target = getattr(fn, "fn", fn)
         sig = inspect.signature(target)
@@ -77,7 +77,7 @@ class TestMCPToolSignature:
         assert sig.parameters["include_superseded"].default is False
 
     def test_get_task_context_has_include_superseded(self):
-        from okto_pulse.core.mcp import server as mcp_server
+        from core.mcp import server as mcp_server
         fn = mcp_server.okto_pulse_get_task_context
         target = getattr(fn, "fn", fn)
         sig = inspect.signature(target)

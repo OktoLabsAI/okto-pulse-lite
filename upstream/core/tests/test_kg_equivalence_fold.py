@@ -17,14 +17,14 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.equivalence_fold import (
+from core.kg.equivalence_fold import (
     fold_pair_rows,
     fold_result_values,
     fold_rows,
     invalidate_equivalence_fold_cache,
     load_equivalence_mapping,
 )
-from okto_pulse.core.ports.kg_equivalence_ledger import (
+from core.ports.kg_equivalence_ledger import (
     require_equivalence_ledger,
 )
 
@@ -72,7 +72,7 @@ def _seed_duplicates(board_id: str) -> None:
 
 def _record_historical_equivalence(board_id):
     """Seed an existing ledger record; this is not a maintenance command."""
-    from okto_pulse.core.ports.kg_equivalence_ledger import EquivalenceRecord
+    from core.ports.kg_equivalence_ledger import EquivalenceRecord
 
     record = EquivalenceRecord(
         record_id=f"eqv_{uuid.uuid4().hex[:16]}",
@@ -139,7 +139,7 @@ def test_empty_mapping_is_identity():
 
 @pytest.fixture
 def fold_board(monkeypatch):
-    from okto_pulse.core.infra.config import configure_settings, get_settings
+    from core.infra.config import configure_settings, get_settings
 
     original_settings = get_settings()
     base = Path(tempfile.mkdtemp(prefix="okto_pulse_fold_"))
@@ -181,11 +181,11 @@ def test_s5_related_context_folds_members_and_unfolds_on_revoke(fold_board):
     equivalence whose members are still live in the graph (e.g. a logical
     merge decision recorded ahead of materialization). The fold — not the
     MKG-D tombstone filter — is what presents the survivor here."""
-    from okto_pulse.core.kg.equivalence_fold import (
+    from core.kg.equivalence_fold import (
         invalidate_equivalence_fold_cache as _invalidate,
     )
-    from okto_pulse.core.kg.kg_service import KGService
-    from okto_pulse.core.ports.kg_equivalence_ledger import EquivalenceRecord
+    from core.kg.kg_service import KGService
+    from core.ports.kg_equivalence_ledger import EquivalenceRecord
 
     # A hub artifact whose neighborhood traverses the duplicate members.
     with open_board_connection(fold_board) as (_kdb, kconn):
@@ -256,6 +256,6 @@ def test_s5_cypher_raw_is_not_intercepted(fold_board):
     # And the documented exclusion exists.
     from pathlib import Path as _P
 
-    doc = _P("src/okto_pulse/core/mcp/resources/reference/tool-docs/kg.md")
+    doc = _P("src/core/mcp/resources/reference/tool-docs/kg.md")
     text = doc.read_text(encoding="utf-8")
     assert "Equivalence fold exclusion" in text

@@ -10,9 +10,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from fastapi.routing import APIRoute
 import pytest
 
-from okto_pulse.community.api.analytics import router
-from okto_pulse.core.domain.enums import CardStatus
-from okto_pulse.core.services.analytics_service import compute_blockers
+from pulse_lite.api.analytics import router
+from core.domain.enums import CardStatus
+from core.services.analytics_service import compute_blockers
 from sqlalchemy_test_models import Board, Card
 
 
@@ -90,12 +90,12 @@ async def test_rejected_card_is_rework_required_and_never_stale(db_factory) -> N
 class TestMCPToolRegistered:
     def test_list_blockers_tool_definition_exists(self):
         # Source-level check: the MCP tool function is importable
-        from okto_pulse.core.mcp import server as mcp_server
+        from core.mcp import server as mcp_server
         assert hasattr(mcp_server, "okto_pulse_list_blockers")
 
     def test_mcp_tool_accepts_filter_type(self):
         import inspect
-        from okto_pulse.core.mcp import server as mcp_server
+        from core.mcp import server as mcp_server
         fn = mcp_server.okto_pulse_list_blockers
         # FastMCP wraps the function; unwrap if needed
         target = getattr(fn, "fn", fn)

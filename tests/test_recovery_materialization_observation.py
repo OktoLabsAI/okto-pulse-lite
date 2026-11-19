@@ -6,9 +6,9 @@ import time
 
 import pytest
 
-from okto_pulse.community.adapters.materialization_health import CommunityMaterializationEvidenceProbe
-from okto_pulse.core.kg.interfaces.graph_runtime_store import GraphRuntimeObservationState
-from okto_pulse.core.ports.materialization_health import HealthProbeDeadline, MaterializationEvidenceRequest
+from pulse_lite.adapters.materialization_health import CommunityMaterializationEvidenceProbe
+from core.kg.interfaces.graph_runtime_store import GraphRuntimeObservationState
+from core.ports.materialization_health import HealthProbeDeadline, MaterializationEvidenceRequest
 from test_materialization_health_observability import _state, _ZeroCensus, _GenerationStore
 
 

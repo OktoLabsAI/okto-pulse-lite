@@ -14,23 +14,23 @@ Findings do ciclo KGDL.01 (2026-06-10):
 from __future__ import annotations
 
 import uuid
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import SpecExecutionContract
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import SpecExecutionContract
 
 import pytest
 import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.ideations import router as ideations_router
-from okto_pulse.community.api.specs import router as specs_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.core.domain.code_traceability import (
+from pulse_lite.api.ideations import router as ideations_router
+from pulse_lite.api.specs import router as specs_router
+from pulse_lite.api import auth_deps as _auth_mod
+from core.domain.code_traceability import (
     DeliveryContext,
     DirectSpecDeliveryContextProvenance,
 )
-from okto_pulse.core.infra.database import get_db
-from okto_pulse.core.services import main as main_service
+from core.infra.database import get_db
+from core.services import main as main_service
 from sqlalchemy_test_models import Board, Spec, SpecStatus
 
 USER_ID = "spec-eval-rest-user"
@@ -155,10 +155,10 @@ def test_planner_without_evaluation_grant_cannot_approve_via_rest(
     spec_eval_client, monkeypatch,
 ):
     from unittest.mock import AsyncMock
-    from okto_pulse.core.application.service_catalog import (
+    from core.application.service_catalog import (
         CoreApplicationServiceCatalog,
     )
-    from okto_pulse.core.domain.permissions import PermissionSet
+    from core.domain.permissions import PermissionSet
 
     client, spec_id, _draft, _board = spec_eval_client
     permissions = AsyncMock(return_value=PermissionSet({
@@ -188,8 +188,8 @@ def test_decomposition_history_does_not_leak_without_both_read_grants(
     spec_eval_client, monkeypatch, denied,
 ):
     from unittest.mock import AsyncMock
-    from okto_pulse.core.application.service_catalog import CoreApplicationServiceCatalog
-    from okto_pulse.core.domain.permissions import PermissionSet
+    from core.application.service_catalog import CoreApplicationServiceCatalog
+    from core.domain.permissions import PermissionSet
 
     client, spec_id, _draft, _board = spec_eval_client
     assert client.post(f'/api/v1/specs/{spec_id}/evaluations', json=_evaluation_payload()).status_code == 201
@@ -233,8 +233,8 @@ async def test_decomposition_pages_preserve_complete_native_opinions_and_edition
 
 def test_rest_content_and_move_cannot_forge_evaluation(spec_eval_client, monkeypatch):
     from unittest.mock import AsyncMock
-    from okto_pulse.core.application.service_catalog import CoreApplicationServiceCatalog
-    from okto_pulse.core.domain.permissions import PermissionSet
+    from core.application.service_catalog import CoreApplicationServiceCatalog
+    from core.domain.permissions import PermissionSet
 
     client, spec_id, draft_id, board_id = spec_eval_client
     permissions = AsyncMock(return_value=PermissionSet({'spec': {
@@ -389,7 +389,7 @@ def test_ideation_complexity_invalid_value_is_422_not_500(spec_eval_client):
 
 @pytest.mark.parametrize("value", ["small", "medium", "large"])
 def test_ideation_complexity_accepts_enum_values(value):
-    from okto_pulse.core.models.schemas import IdeationCreate, IdeationUpdate
+    from core.models.schemas import IdeationCreate, IdeationUpdate
 
     assert IdeationCreate(title="t", complexity=value).complexity == value
     assert IdeationUpdate(complexity=value).complexity == value
@@ -397,7 +397,7 @@ def test_ideation_complexity_accepts_enum_values(value):
 
 def test_ideation_complexity_description_matches_enum():
     from sqlalchemy_test_models import IdeationComplexity
-    from okto_pulse.core.models.schemas import IdeationCreate, IdeationUpdate
+    from core.models.schemas import IdeationCreate, IdeationUpdate
 
     for model in (IdeationCreate, IdeationUpdate):
         desc = model.model_fields["complexity"].description or ""

@@ -11,16 +11,16 @@ from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from okto_pulse.community.api import checklists, default_board_config, specs
-from okto_pulse.core.application.use_cases.checklist import (
+from pulse_lite.api import checklists, default_board_config, specs
+from core.application.use_cases.checklist import (
     StartChecklistExecutionUseCase,
     SubmitChecklistExecutionUseCase,
     UpdateChecklistBindingUseCase,
 )
-from okto_pulse.core.application.use_cases.submit_spec_validation import (
+from core.application.use_cases.submit_spec_validation import (
     SubmitSpecValidationUseCase,
 )
-from okto_pulse.core.domain.checklist import (
+from core.domain.checklist import (
     SPECIFY_CHECKLIST_ITEM_IDS,
     SPECIFY_CHECKLIST_TEMPLATE_V1,
     ChecklistBinding,
@@ -30,15 +30,15 @@ from okto_pulse.core.domain.checklist import (
     ChecklistReceiptSource,
     ChecklistMode,
 )
-from okto_pulse.core.services.gate_contracts import GateContractError
-from okto_pulse.core.services.checklist import ChecklistConflictError, ChecklistPortContractError
-from okto_pulse.core.domain.spec_validation import (
+from core.services.gate_contracts import GateContractError
+from core.services.checklist import ChecklistConflictError, ChecklistPortContractError
+from core.domain.spec_validation import (
     RequirementLintRequired,
     SpecValidationEditionConflict,
     SpecValidationGateNotReady,
     SpecValidationVersionConflict,
 )
-from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
+from core.domain.spec_planning import SpecPlanningManifest
 
 
 def _submission_basis(*, edition=1, version=1):

@@ -2,7 +2,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     AnalyticsExclusion,
     AnalyticsExclusionSummary,
     AnalyticsFoundationQuery,
@@ -10,7 +10,7 @@ from okto_pulse.core.ports.analytics_foundation import (
     AnalyticsSourceAuthority,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.ports.flow_health import (
+from core.ports.flow_health import (
     FLOW_HEALTH_DEFAULT_GENERAL_STALE_HOURS,
     FLOW_HEALTH_DEFAULT_REJECTED_STALE_HOURS,
     FlowAuthorityState,
@@ -25,7 +25,7 @@ from okto_pulse.core.ports.flow_health import (
     FlowSubjectType,
     FlowThresholdProvenance,
 )
-from okto_pulse.core.services.flow_health import (
+from core.services.flow_health import (
     FlowHealthPolicyResolver,
     FlowHealthService,
     FlowSubjectFacts,

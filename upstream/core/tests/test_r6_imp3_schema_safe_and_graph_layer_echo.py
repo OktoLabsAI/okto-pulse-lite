@@ -30,7 +30,7 @@ from kg_schema_testing import (
     STABLE_NODE_PROPERTIES,
     VECTOR_INDEX_TYPES,
 )
-from okto_pulse.core.kg.tier_power import _label_properties_map, get_schema_info
+from core.kg.tier_power import _label_properties_map, get_schema_info
 from test_kg_layer_propagation import (
     CENTER_REF,
     QUERY_TEXT,
@@ -54,7 +54,7 @@ def _isolated_global_discovery_runtime():
     from coordination_fakes import FakeWriteLockPort
     from global_graph_testing import global_discovery_writer_scope
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,
@@ -167,7 +167,7 @@ def test_get_related_context_rejects_raw_uuid_before_graph_lookup(monkeypatch):
             calls["get_related_context"] += 1
             return []
 
-    import okto_pulse.core.mcp.kg_query_tools as kg_query_tools
+    import core.mcp.kg_query_tools as kg_query_tools
 
     monkeypatch.setattr(kg_query_tools, "get_kg_service", lambda: FakeService())
     tool = _register_query_tools(board_id, monkeypatch)["okto_pulse_kg_get_related_context"]
@@ -189,7 +189,7 @@ async def test_get_related_context_raw_uuid_survives_real_fastmcp_transport(
     real FastMCP client transport, so a wrapper/serialization regression cannot
     turn the valid JSON envelope into an ExceptionGroup with no payload.
     """
-    import okto_pulse.core.mcp.kg_query_tools as kg_query_tools
+    import core.mcp.kg_query_tools as kg_query_tools
 
     board_id = f"transport-{uuid.uuid4()}"
     calls = {"get_related_context": 0}
@@ -259,7 +259,7 @@ def test_get_related_context_accepts_typed_uuid_refs(monkeypatch):
             calls["artifact_id"] = artifact_id
             return []
 
-    import okto_pulse.core.mcp.kg_query_tools as kg_query_tools
+    import core.mcp.kg_query_tools as kg_query_tools
 
     monkeypatch.setattr(kg_query_tools, "get_kg_service", lambda: FakeService())
     tool = _register_query_tools(board_id, monkeypatch)["okto_pulse_kg_get_related_context"]
@@ -279,9 +279,9 @@ def test_get_related_context_accepts_typed_uuid_refs(monkeypatch):
 
 
 def test_query_global_all_recovers_working_via_linear_fallback(monkeypatch):
-    from okto_pulse.core.kg import global_discovery as _gd  # noqa: F401
-    from okto_pulse.core.kg.interfaces import get_kg_registry
-    from okto_pulse.core.kg.kg_service import get_kg_service
+    from core.kg import global_discovery as _gd  # noqa: F401
+    from core.kg.interfaces import get_kg_registry
+    from core.kg.kg_service import get_kg_service
     from kg_schema_testing import bootstrap_board_graph, open_board_connection
 
     qtext = "teeth fallback query"

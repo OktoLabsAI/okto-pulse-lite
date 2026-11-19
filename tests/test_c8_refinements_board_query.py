@@ -8,7 +8,7 @@ import pytest
 from fastapi import HTTPException
 from starlette.requests import Request
 
-from okto_pulse.community.api.refinements_pagination import (
+from pulse_lite.api.refinements_pagination import (
     refinement_board_page_request,
     validate_board_refinement_query,
 )

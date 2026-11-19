@@ -8,7 +8,7 @@ import uuid
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.kg.canonical_demotion_global_sync import (
+from core.kg.canonical_demotion_global_sync import (
     enqueue_digest_layer_reconciliation,
 )
 
@@ -26,7 +26,7 @@ async def test_generic_reconcile_event_is_zero_ref_audited_and_effect_idempotent
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """The synthetic event carries no graph refs and can safely be repeated."""
-    from okto_pulse.core.kg import canonical_demotion_global_sync as sync_module
+    from core.kg import canonical_demotion_global_sync as sync_module
 
     audit = _CapturingAuditPort()
     monkeypatch.setattr(sync_module, "get_kg_worker_audit_port", lambda: audit)
@@ -63,7 +63,7 @@ async def test_generic_reconcile_event_is_zero_ref_audited_and_effect_idempotent
 async def test_generic_reconcile_rejects_free_form_reason_before_enqueue(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import canonical_demotion_global_sync as sync_module
+    from core.kg import canonical_demotion_global_sync as sync_module
 
     audit = _CapturingAuditPort()
     monkeypatch.setattr(sync_module, "get_kg_worker_audit_port", lambda: audit)
@@ -125,8 +125,8 @@ async def test_synthetic_event_persists_without_consolidation_session_refs(
 
 @pytest.mark.asyncio
 async def test_public_reconcile_has_no_handler_or_registered_capability():
-    from okto_pulse.core.mcp import server
-    from okto_pulse.core.application import use_cases
+    from core.mcp import server
+    from core.application import use_cases
     names = set(await server.mcp.get_tools())
     assert "okto_pulse_kg_digest_layer_reconcile" not in names
     assert not hasattr(server, "okto_pulse_kg_digest_layer_reconcile")

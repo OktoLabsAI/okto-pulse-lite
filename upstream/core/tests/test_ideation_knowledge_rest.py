@@ -8,9 +8,9 @@ import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.ideations import router as ideations_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api.ideations import router as ideations_router
+from pulse_lite.api import auth_deps as _auth_mod
+from core.infra.database import get_db, get_session_factory
 from sqlalchemy_test_models import Board, Ideation
 from knowledge_governance_test_data import valid_governance_metadata
 

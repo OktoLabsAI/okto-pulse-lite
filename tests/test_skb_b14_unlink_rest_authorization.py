@@ -8,15 +8,15 @@ from typing import Any
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.guidelines import router
-from okto_pulse.community.auth import LocalAuthProvider
-from okto_pulse.core.application.use_cases.guidelines_crud import (
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.guidelines import router
+from pulse_lite.auth import LocalAuthProvider
+from core.application.use_cases.guidelines_crud import (
     UnlinkBoardGuidelineUseCase,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.ports.authentication import Principal
+from core.domain.realm import LOCAL_REALM_ID
+from core.ports.authentication import Principal
 
 
 def _app(

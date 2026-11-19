@@ -1,7 +1,7 @@
 """Persisted requirement references use IDs, never text or positions."""
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.deterministic_kg import DeterministicWorker
 
 
 @pytest.mark.parametrize("family", ["api_contracts", "business_rules",

@@ -8,14 +8,14 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import PermissionDeniedError
-from okto_pulse.core.application.use_cases.learning_capture import (
+from core.application.use_cases.base import PermissionDeniedError
+from core.application.use_cases.learning_capture import (
     GetLearningCaptureSourceUseCase, ListLearningCapturesUseCase, StageLearningCaptureUseCase,
 )
-from okto_pulse.core.domain.learning_closeout import LearningCaptureSelection
-from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-from okto_pulse.core.ports.learning_capture import LearningCaptureIntent
-from okto_pulse.core.ports.permission_policy import set_permission_flag
+from core.domain.learning_closeout import LearningCaptureSelection
+from core.kg.interfaces.registry import get_kg_registry
+from core.ports.learning_capture import LearningCaptureIntent
+from core.ports.permission_policy import set_permission_flag
 from test_learning_capture_writer import BOARD, actor, uow, runtime as _runtime
 from test_learning_materialization_writer import graph_runtime as _graph_runtime, graph_rows
 from test_learning_submission_writer import independent_gates as _independent_gates

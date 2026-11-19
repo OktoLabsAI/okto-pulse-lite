@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 
 from delivery_contribution_cases import NOW, cards, cases
-from okto_pulse.core.application.use_cases.delivery_intelligence import DeliveryIntelligenceCommand
-from okto_pulse.core.ports.analytics_foundation import AnalyticsFilterClause
-from okto_pulse.core.services import analytics_service
+from core.application.use_cases.delivery_intelligence import DeliveryIntelligenceCommand
+from core.ports.analytics_foundation import AnalyticsFilterClause
+from core.services import analytics_service
 
 BASELINE = json.loads((Path(__file__).parent / 'fixtures/delivery_contribution_baseline.json').read_text(encoding='utf-8'))
 CASES = list(cases())

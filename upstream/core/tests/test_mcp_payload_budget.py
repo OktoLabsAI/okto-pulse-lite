@@ -17,8 +17,8 @@ import copy
 import json
 from pathlib import Path
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.payload_budget import (
+from core.mcp import server as mcp_server
+from core.mcp.payload_budget import (
     METRIC_BUDGET_VIOLATION,
     METRIC_PAYLOAD_BUDGET_VIOLATION,
     METRIC_PROJECTION_FULL,
@@ -34,7 +34,7 @@ from okto_pulse.core.mcp.payload_budget import (
     snapshot_resources,
     snapshot_tool_descriptions,
 )
-from okto_pulse.core.mcp.projection_envelope import (
+from core.mcp.projection_envelope import (
     ENVELOPE_METADATA_KEYS,
     project_response,
 )

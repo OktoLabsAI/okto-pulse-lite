@@ -25,8 +25,8 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.payload_budget import (
+from core.mcp import server as mcp_server
+from core.mcp.payload_budget import (
     BudgetProfile,
     MCPPayloadBudgetScanner,
     snapshot_instructions,

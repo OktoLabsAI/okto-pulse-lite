@@ -4,9 +4,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import require_principal, require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.router import api_router
+from pulse_lite.api.auth_deps import require_principal, require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.router import api_router
 
 
 class NoPersistence:

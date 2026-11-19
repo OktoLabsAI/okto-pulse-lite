@@ -14,15 +14,15 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, DomainEventRow, Spec
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
-from okto_pulse.core.application.use_cases.learning_capture import LEARNING_CAPTURE_CREATE_PERMISSIONS
-from okto_pulse.core.domain.learning_closeout import closeout_binding_is_current
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.ports.permission_policy import set_permission_flag
-from okto_pulse.core.services.main import CardService
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, DomainEventRow, Spec
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
+from core.application.use_cases.learning_capture import LEARNING_CAPTURE_CREATE_PERMISSIONS
+from core.domain.learning_closeout import closeout_binding_is_current
+from core.domain.realm import RealmScope
+from core.models.schemas import CardMove
+from core.ports.permission_policy import set_permission_flag
+from core.services.main import CardService
 from test_delivery_reused_impact import register_report_adapters
 from test_learning_capture_writer import BOARD, runtime as _runtime
 
@@ -39,11 +39,11 @@ def author(denied=None):
 
 @pytest.fixture
 def independent_gates(monkeypatch):
-    from okto_pulse.core.services import main
-    from okto_pulse.core.services import delivery_evidence
-    from okto_pulse.core.application.use_cases import card_crud
-    from okto_pulse.core.ports.amendment_revision import register_amendment_revision_store
-    from okto_pulse.community.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
+    from core.services import main
+    from core.services import delivery_evidence
+    from core.application.use_cases import card_crud
+    from core.ports.amendment_revision import register_amendment_revision_store
+    from pulse_lite.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
 
     register_amendment_revision_store(CommunitySqlAlchemyAmendmentRevisionStore())
 
@@ -94,10 +94,10 @@ async def prepare(runtime, target, *, learning_policy=None):
 
 
 def unit(session):
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
     transaction = CommunityUnitOfWork(session)
     session.info['realm_scope'] = RealmScope.local()
-    from okto_pulse.core.ports.application_persistence import get_application_persistence_port
+    from core.ports.application_persistence import get_application_persistence_port
     port = get_application_persistence_port()
     async def board(identity): return await session.get(Board, identity)
     async def synchronize(): await port.flush(session)
@@ -146,7 +146,7 @@ async def test_failed_compound_write_rolls_back_even_if_outer_caller_commits(run
     factory, _, store, _ = runtime
     bug_id, data = await prepare(runtime, 'done', learning_policy=policy)
     if damage == 'late':
-        from okto_pulse.core.domain import learning_closeout
+        from core.domain import learning_closeout
         def fail(**kwargs): raise RuntimeError('late_binding_failure')
         monkeypatch.setattr(learning_closeout, 'bind_learning_capture_to_closed_source', fail)
     elif damage == 'unsigned':
@@ -184,10 +184,10 @@ async def test_joint_transports_preserve_authority_and_the_same_writer(runtime, 
     if transport == 'rest':
         import httpx
         from fastapi import FastAPI
-        from okto_pulse.community.api.cards import router
-        from okto_pulse.community.api.auth_deps import require_user
-        from okto_pulse.community.api.deps import get_unit_of_work
-        from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
+        from pulse_lite.api.cards import router
+        from pulse_lite.api.auth_deps import require_user
+        from pulse_lite.api.deps import get_unit_of_work
+        from pulse_lite.inbound.rest_adapter import RESTAdapterContract
         monkeypatch.setattr(RESTAdapterContract, 'actor', staticmethod(lambda *args, **kwargs: principal))
         app = FastAPI()
         app.include_router(router, prefix='/api/v1/cards')
@@ -200,7 +200,7 @@ async def test_joint_transports_preserve_authority_and_the_same_writer(runtime, 
             response = await client.post(f'/api/v1/cards/{bug_id}/move', json=data.model_dump(mode='json'))
         assert response.status_code == (403 if denied else 200), response.text
     else:
-        from okto_pulse.core.mcp import server
+        from core.mcp import server
         context = SimpleNamespace(agent_id='owner', agent_name='Author', permissions=principal.permissions)
         monkeypatch.setattr(server, '_get_agent_ctx', AsyncMock(return_value=context))
         monkeypatch.setattr(server, 'get_unit_of_work_factory_for_mcp', lambda: units)
@@ -231,7 +231,7 @@ async def test_joint_submission_requires_every_capture_and_report_authority(runt
 
 @pytest.mark.parametrize('denied', (*LEARNING_CAPTURE_CREATE_PERMISSIONS, 'card.conclusion.write'))
 async def test_delivery_report_cannot_inherit_capture_without_its_authority(runtime, independent_gates, denied):
-    from okto_pulse.core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
+    from core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
     factory, _, store, _ = runtime
     _, data = await prepare(runtime, 'validation')
     command = SimpleNamespace(board_id=BOARD, report=data, expected_card_status='in_progress',
@@ -250,10 +250,10 @@ async def test_delivery_report_cannot_inherit_capture_without_its_authority(runt
 
 @pytest.mark.parametrize('late_failure', [False, True])
 async def test_last_delivery_batch_and_learning_share_one_report_and_rollback(runtime, independent_gates, late_failure):
-    from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-    from okto_pulse.community.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow
-    from okto_pulse.core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
-    from okto_pulse.core.models.delivery_evidence import card_delivery_command
+    from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+    from pulse_lite.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow
+    from core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
+    from core.models.delivery_evidence import card_delivery_command
     from test_delivery_report import request as report_request
     factory, _, store, _ = runtime
     bug_id, data = await prepare(runtime, 'validation')

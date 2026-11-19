@@ -7,10 +7,10 @@ from sqlalchemy import delete, select, update
 
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_verification import prepare_reports
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Card, CardDeliveryEvidenceRecordRow, Spec, VerificationScenarioStateRow,
 )
-from okto_pulse.core.domain.delivery_assessment import (
+from core.domain.delivery_assessment import (
     assess_test_delivery, assess_obligation_delivery, aggregate_delivery_metrics,
 )
 

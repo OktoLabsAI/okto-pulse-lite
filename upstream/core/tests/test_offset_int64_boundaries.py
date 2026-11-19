@@ -8,8 +8,8 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.ports.application_persistence import PAGE_OFFSET_MAX
+from core.mcp import server as mcp_server
+from core.ports.application_persistence import PAGE_OFFSET_MAX
 
 
 _OPERATIONAL_OFFSET_TOOLS = (
@@ -55,7 +55,7 @@ async def test_mcp_operational_lists_reject_offset_above_sqlite_int64(
 async def test_dead_letter_service_uses_native_page_without_materializing_prefix() -> (
     None
 ):
-    from okto_pulse.core.services.dead_letter_inspector_service import (
+    from core.services.dead_letter_inspector_service import (
         list_dead_letter_rows,
     )
 
@@ -74,7 +74,7 @@ async def test_dead_letter_service_uses_native_page_without_materializing_prefix
     )
     db = object()
     with patch(
-        "okto_pulse.core.services.dead_letter_inspector_service."
+        "core.services.dead_letter_inspector_service."
         "get_kg_worker_queue_port",
         return_value=page_reader,
     ):
@@ -97,21 +97,21 @@ async def test_dead_letter_service_uses_native_page_without_materializing_prefix
 
 @pytest.mark.asyncio
 async def test_services_reject_offset_above_sqlite_int64_before_storage() -> None:
-    from okto_pulse.core.services.architecture_propagation_report import (
+    from core.services.architecture_propagation_report import (
         build_propagation_report,
     )
-    from okto_pulse.core.services.dead_letter_inspector_service import (
+    from core.services.dead_letter_inspector_service import (
         list_dead_letter_rows,
     )
 
     too_large = PAGE_OFFSET_MAX + 1
     with (
         patch(
-            "okto_pulse.core.services.dead_letter_inspector_service."
+            "core.services.dead_letter_inspector_service."
             "get_kg_worker_queue_port"
         ) as dlq_reader,
         patch(
-            "okto_pulse.core.services.architecture_propagation_report."
+            "core.services.architecture_propagation_report."
             "get_architecture_snapshot_snapshot_read_port"
         ) as architecture_reader,
     ):

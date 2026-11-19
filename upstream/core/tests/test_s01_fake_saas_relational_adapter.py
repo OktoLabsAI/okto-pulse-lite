@@ -8,8 +8,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.permission_presets import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.permission_presets import (
     ClonePermissionPresetCommand,
     ClonePermissionPresetUseCase,
     CreatePermissionPresetCommand,
@@ -19,24 +19,24 @@ from okto_pulse.core.application.use_cases.permission_presets import (
     ListPermissionPresetsCommand,
     ListPermissionPresetsUseCase,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     RelationalApplicationAdapter,
     register_relational_application_adapter,
     reset_relational_application_adapter_for_tests,
 )
-from okto_pulse.core.ports.quality_assessment import (
+from core.ports.quality_assessment import (
     QualityAssessmentAdapterMissing,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelinePolicyAdapterMissing,
 )
-from okto_pulse.core.services.application_agents import (
+from core.services.application_agents import (
     agent_has_board_access,
     authenticate_agent_by_api_key,
     list_accessible_board_ids_for_agent,
     resolve_agent_permission_context,
 )
-from okto_pulse.core.testing import FakeSaaSRelationalApplicationAdapter
+from core.testing import FakeSaaSRelationalApplicationAdapter
 
 
 class _OpaqueSaaSUow:
@@ -167,5 +167,5 @@ def test_s01_saas_fake_has_no_local_first_or_orm_dependency() -> None:
     )
 
     assert not any(module.startswith("sqlalchemy") for module in modules)
-    assert not any(module.startswith("okto_pulse.community") for module in modules)
-    assert "okto_pulse.core.models" not in modules
+    assert not any(module.startswith("pulse_lite") for module in modules)
+    assert "core.models" not in modules

@@ -4,8 +4,8 @@ from sqlalchemy import update, select, func
 from test_delivery_evidence_integration import ledger as _ledger, command
 
 ledger = _ledger
-from okto_pulse.community.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand
+from pulse_lite.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow
+from core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("ledger", ["native_schema"], indirect=True)
@@ -80,9 +80,9 @@ async def test_one_entry_and_single_share_payload_admission_and_coverage(ledger,
     import copy
     import json
     from dataclasses import asdict
-    from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope, evaluate_delivery_coverage
-    from okto_pulse.core.models.delivery_evidence import DeliveryBatchEntryError
-    from okto_pulse.community.adapters.sqlalchemy_models import Spec
+    from core.domain.delivery_evidence import CardDeliveryScope, evaluate_delivery_coverage
+    from core.models.delivery_evidence import DeliveryBatchEntryError
+    from pulse_lite.adapters.sqlalchemy_models import Spec
     from test_delivery_progress import command as progress_command
 
     session, store, _ = ledger

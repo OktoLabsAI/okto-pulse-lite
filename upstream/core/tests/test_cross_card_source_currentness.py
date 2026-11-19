@@ -4,7 +4,7 @@ from datetime import timedelta
 import pytest
 from test_issue_92_sequential_receipts import Scenario
 import test_code_traceability_application as support
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     code_investigation_receipt_currentness, CodeInvestigationReceiptCurrentness as State,
     CodeInvestigationSubjectVersionConflict, CodeInvestigationAttestorMismatch,
     CodeInvestigationReceiptRevocation, CodeInvestigationHeadState,
@@ -58,8 +58,8 @@ async def test_original_card_resolution_and_gate_survive_other_card_observation(
         context_scope=support.CodeTraceabilityContextScope.GATE,
         heads=(scenario.head,),receipts=(first,second),
         targets=tuple(traces.targets.values()),resolutions=(resolution.resolution,))
-    from okto_pulse.core.services.code_traceability_gate import CodeTraceabilityGateEvaluator
-    from okto_pulse.core.models.schemas import CodeTraceabilitySettings
+    from core.services.code_traceability_gate import CodeTraceabilityGateEvaluator
+    from core.models.schemas import CodeTraceabilitySettings
     result=CodeTraceabilityGateEvaluator(clock=scenario.clock).evaluate_transition(
         context,CodeTraceabilitySettings(mode='blocking'),from_status='started',to_status='in_progress')
     assert result.allowed,result.blockers

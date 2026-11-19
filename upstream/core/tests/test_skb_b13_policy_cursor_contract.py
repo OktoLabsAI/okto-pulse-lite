@@ -7,22 +7,22 @@ from types import SimpleNamespace
 import pytest
 from pydantic import SecretStr
 
-from okto_pulse.core.domain.guideline_compliance import (
+from core.domain.guideline_compliance import (
     POLICY_KEYSET_CONTRACT_VERSION,
     PolicyCursorCodec,
     PolicyProjection,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     GUIDELINE_PAGE_LIMIT_MAX,
     GUIDELINE_REVISION_ORDERING,
     GuidelinePolicyContractError,
     GuidelineRevisionPageCursor,
 )
-from okto_pulse.core.inbound.guideline_policy_cursor import (
+from core.inbound.guideline_policy_cursor import (
     GuidelinePolicyCursorConfigurationError,
     policy_cursor_codec_from_settings,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelinePolicyInvalidCursor,
     GuidelineRevisionListQuery,
 )

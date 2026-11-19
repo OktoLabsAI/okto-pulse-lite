@@ -11,28 +11,28 @@ from sqlalchemy import select
 
 # Importing the core app registers every ORM model on Base.metadata so init_db
 # builds the full schema used by the Community relational adapters.
-import okto_pulse.community.app as _core_app  # noqa: F401
-import okto_pulse.core.infra.database as _db_mod
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+import pulse_lite.app as _core_app  # noqa: F401
+import core.infra.database as _db_mod
+from pulse_lite.adapters.relational_schema_lifecycle import (
     register_community_relational_schema_lifecycle,
 )
-from okto_pulse.core.kg.interfaces import registry as _reg
-from okto_pulse.core.kg.interfaces.audit_dtos import (
+from core.kg.interfaces import registry as _reg
+from core.kg.interfaces.audit_dtos import (
     ConsolidationAuditData,
     NodeRefData,
     OutboxEventData,
 )
-from okto_pulse.core.kg.interfaces.event_bus import KGEvent
+from core.kg.interfaces.event_bus import KGEvent
 
 
 @pytest.fixture
 def _community_registry_with_temp_db(tmp_path):
     """Full SQLite schema + explicit Community KG data adapters."""
-    import okto_pulse.core.infra.config as _config
-    from okto_pulse.community.adapters.composition import (
+    import core.infra.config as _config
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
-    from okto_pulse.core.infra.config import CoreSettings
+    from core.infra.config import CoreSettings
 
     saved_data = os.environ.get("DATA_DIR")
     saved_kg = os.environ.get("KG_BASE_DIR")
@@ -74,7 +74,7 @@ def _assert_uuid_string(value: str) -> None:
 def test_materialization_health_and_registry_share_global_runtime_instance(
     _community_registry_with_temp_db,
 ) -> None:
-    from okto_pulse.core.ports.materialization_health import (
+    from core.ports.materialization_health import (
         get_materialization_evidence_port,
     )
 
@@ -104,7 +104,7 @@ async def _seed_board(board_id: str) -> None:
     board exists before its consolidation is audited). Board itself has no FKs,
     so this is a single leaf insert.
     """
-    from okto_pulse.community.adapters.sqlalchemy_models import Board
+    from pulse_lite.adapters.sqlalchemy_models import Board
 
     async with _db_mod.get_session_factory()() as session:
         session.add(Board(realm_id="local", id=board_id, name=f"seed-{board_id}", owner_id="test-owner"))
@@ -114,7 +114,7 @@ async def _seed_board(board_id: str) -> None:
 def test_p2_02_outbox_publish_row_matches_normalized_contract(
     _community_registry_with_temp_db,
 ):
-    from okto_pulse.community.adapters.sqlalchemy_models import GlobalUpdateOutbox
+    from pulse_lite.adapters.sqlalchemy_models import GlobalUpdateOutbox
 
     reg = _community_registry_with_temp_db
 
@@ -167,7 +167,7 @@ def test_p2_02_outbox_publish_row_matches_normalized_contract(
 def test_p2_02_audit_commit_rows_match_normalized_contract(
     _community_registry_with_temp_db,
 ):
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_models import (
         ConsolidationAudit,
         GlobalUpdateOutbox,
         KuzuNodeRef,

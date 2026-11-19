@@ -5,10 +5,10 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope
-from okto_pulse.core.domain.delivery_selection import current_delivery_selection, superseded_delivery_selection, seal_delivery_selection
-from okto_pulse.core.models.delivery_selection import DeliverySelectionInput
-from okto_pulse.core.models.schemas import CardMove
+from core.domain.delivery_evidence import CardDeliveryScope
+from core.domain.delivery_selection import current_delivery_selection, superseded_delivery_selection, seal_delivery_selection
+from core.models.delivery_selection import DeliverySelectionInput
+from core.models.schemas import CardMove
 from test_delivery_evidence_domain import SNAPSHOT
 
 SCOPE = CardDeliveryScope("b", "c", "s", 1)
@@ -128,7 +128,7 @@ def test_scope_change_never_masks_integrity_failures(corruption):
 
 @pytest.mark.parametrize("mutation", ["old_version", "missing_version", "missing_basis", "empty_basis"])
 def test_previous_or_incomplete_manifest_is_rejected_without_conversion(mutation):
-    from okto_pulse.core.domain.delivery_selection import report_reuses_impact
+    from core.domain.delivery_selection import report_reuses_impact
     data = report()
     manifest = data["delivery_manifest"]
     if mutation == "old_version":
@@ -171,8 +171,8 @@ def test_move_schema_exposes_selection_outside_placement_one_of():
 async def test_report_writer_persists_port_manifest_or_refuses_conflict_without_report(db_factory, stale, monkeypatch):
     from test_impact_evidence_enforcement import _card_in_progress, _REPORT_KWARGS
     from test_card_lifecycle import USER_ID
-    from okto_pulse.core.services.main import CardService
-    from okto_pulse.core.services import delivery_evidence as delivery_service
+    from core.services.main import CardService
+    from core.services import delivery_evidence as delivery_service
     from unittest.mock import AsyncMock
     card_id = await _card_in_progress(db_factory, mode="off")
     async with db_factory() as session:

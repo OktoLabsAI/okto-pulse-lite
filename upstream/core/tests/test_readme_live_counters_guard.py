@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.schemas import KGEdgeType
+from core.kg.schemas import KGEdgeType
 from repository_checkout_testing import community_repo_for
 
 
@@ -109,7 +109,7 @@ def _api_route_modules() -> list[Path]:
 
 
 async def _mcp_tool_count() -> int:
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     tools = await mcp_server.mcp.get_tools()
     return len(tools)
@@ -265,7 +265,7 @@ def test_af41_readmes_pin_mcp_runtime_ownership_and_provider_preservation() -> N
 
     for marker in (
         "Core exposes `build_mcp_asgi_app()` and `mount_mcp()`",
-        "deprecated\n`okto_pulse.core.mcp.server.run_mcp_server` shim always rejects listener startup",
+        "deprecated\n`core.mcp.server.run_mcp_server` shim always rejects listener startup",
         "`register_instruction_provider`",
         "`register_resource_catalog`",
         "`register_package_version_provider`",
@@ -281,6 +281,6 @@ def test_af41_readmes_pin_mcp_runtime_ownership_and_provider_preservation() -> N
         "`CommunityCapabilityDescriptorSource`",
         "`build_mcp_trace_sink_from_env`",
         "`JsonlMcpTraceSink`",
-        "`okto_pulse.core.ports.McpTraceSink`",
+        "`core.ports.McpTraceSink`",
     ):
         assert marker in community_architecture

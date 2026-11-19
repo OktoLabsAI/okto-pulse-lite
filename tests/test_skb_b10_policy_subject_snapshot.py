@@ -5,10 +5,10 @@ from __future__ import annotations
 import inspect
 from importlib.util import find_spec
 
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.core.domain.guideline_semantic_transition import (
+from core.domain.guideline_semantic_transition import (
     PolicyTransitionSnapshot,
 )
 
@@ -16,7 +16,7 @@ from okto_pulse.core.domain.guideline_semantic_transition import (
 def test_legacy_policy_subject_snapshot_adapter_remains_absent() -> None:
     assert (
         find_spec(
-            "okto_pulse.community.adapters.sqlalchemy_policy_subject_snapshot"
+            "pulse_lite.adapters.sqlalchemy_policy_subject_snapshot"
         )
         is None
     )

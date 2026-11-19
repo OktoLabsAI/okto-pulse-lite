@@ -14,7 +14,7 @@ from dataclasses import dataclass
 
 import pytest
 
-from okto_pulse.core.kg.query_rewrite import (
+from core.kg.query_rewrite import (
     DecomposeRewriter,
     FusionRewriter,
     HyDERewriter,
@@ -338,8 +338,8 @@ def stub_registry(monkeypatch):
     set from the monkeypatched embedder; the embedder records which
     query was embedded so the store can answer accordingly.
     """
-    from okto_pulse.core.kg.interfaces import registry as registry_mod
-    from okto_pulse.core.kg import tier_power
+    from core.kg.interfaces import registry as registry_mod
+    from core.kg import tier_power
 
     by_query: dict[str, list[dict]] = {}
     store = _StubStore(by_query)
@@ -356,7 +356,7 @@ def stub_registry(monkeypatch):
     # Composing the REAL KGProviderRegistry partially — the sanctioned
     # test route — keeps this fixture aligned with whatever require_*
     # contract the registry grows, instead of a local fake that drifts.
-    from okto_pulse.core.kg.interfaces.registry import KGProviderRegistry
+    from core.kg.interfaces.registry import KGProviderRegistry
 
     class ConfidenceReader:
         # These rewrite fixtures have source confidence 1.0; the native
@@ -383,7 +383,7 @@ def stub_registry(monkeypatch):
 
 
 def test_execute_natural_query_default_backward_compat(stub_registry):
-    from okto_pulse.core.kg.tier_power import execute_natural_query
+    from core.kg.tier_power import execute_natural_query
 
     stub_registry["algum tópico"] = [
         {"node_id": "n1", "node_type": "Decision", "title": "t1", "similarity": 0.9},
@@ -397,7 +397,7 @@ def test_execute_natural_query_default_backward_compat(stub_registry):
 
 
 def test_execute_natural_query_decompose_dedup(stub_registry):
-    from okto_pulse.core.kg.tier_power import execute_natural_query
+    from core.kg.tier_power import execute_natural_query
 
     reset_rewriter_cache()
     stub_registry["sub_a"] = [
@@ -426,7 +426,7 @@ def test_execute_natural_query_decompose_dedup(stub_registry):
 
 
 def test_execute_natural_query_fusion_rrf(stub_registry):
-    from okto_pulse.core.kg.tier_power import execute_natural_query
+    from core.kg.tier_power import execute_natural_query
 
     reset_rewriter_cache()
     stub_registry["para1"] = [
@@ -459,7 +459,7 @@ def test_execute_natural_query_fusion_rrf(stub_registry):
 
 
 def test_execute_natural_query_fallback_on_llm_exception(stub_registry):
-    from okto_pulse.core.kg.tier_power import execute_natural_query
+    from core.kg.tier_power import execute_natural_query
 
     reset_rewriter_cache()
     stub_registry["q"] = [
@@ -486,10 +486,10 @@ def test_execute_natural_query_missing_embedding_provider_fails_closed(monkeypat
     without an embedding provider makes execute_natural_query fail closed
     with the structured read-time error — never a late AttributeError nor
     a silent stub fallback."""
-    from okto_pulse.core.composition import RuntimeProviderMissing
-    from okto_pulse.core.kg.interfaces import registry as registry_mod
-    from okto_pulse.core.kg.interfaces.registry import KGProviderRegistry
-    from okto_pulse.core.kg.tier_power import execute_natural_query
+    from core.composition import RuntimeProviderMissing
+    from core.kg.interfaces import registry as registry_mod
+    from core.kg.interfaces.registry import KGProviderRegistry
+    from core.kg.tier_power import execute_natural_query
 
     reg = KGProviderRegistry(graph_store=_StubStore({}))
     monkeypatch.setattr(

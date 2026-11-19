@@ -9,9 +9,9 @@ from fastmcp import Client
 from pydantic import BaseModel, model_validator
 from pydantic_core import PydanticCustomError
 
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider, _OutcomeValidationMiddleware
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.ports.mcp_resources import StaticMcpResourceCatalog, freeze_mcp_resource_catalog
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider, _OutcomeValidationMiddleware
+from core.mcp.catalog import CoreMcpCatalog
+from core.ports.mcp_resources import StaticMcpResourceCatalog, freeze_mcp_resource_catalog
 
 
 class SecretValidationPayload(BaseModel):

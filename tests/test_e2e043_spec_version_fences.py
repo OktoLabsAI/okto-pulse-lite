@@ -5,7 +5,7 @@ from copy import deepcopy
 import pytest
 
 from test_skb3_semantic_subject_writer_bridge import _database, _seed_subjects
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
+from pulse_lite.adapters.sqlalchemy_models import Spec
 
 
 @pytest.mark.asyncio

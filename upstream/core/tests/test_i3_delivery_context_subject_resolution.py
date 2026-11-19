@@ -4,17 +4,17 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.code_traceability import (
+from core.application.use_cases.code_traceability import (
     _record_delivery_context,
     _subject_delivery_context,
 )
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeDeliveryContextRequired,
     CodeTraceabilitySubjectType,
     DeliveryContext,
     DirectSpecDeliveryContextProvenance,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     IdeationSnapshotResponse,
     RefinementSummary,
     RefinementSnapshotResponse,

@@ -4,9 +4,9 @@ import httpx
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.community.adapters.sqlalchemy_models import Spec, SpecHistory
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.mcp import server
+from pulse_lite.adapters.sqlalchemy_models import Spec, SpecHistory
+from core.domain.execution_contract import new_execution_contract
+from core.mcp import server
 
 import test_architecture_candidates_integration as sources
 import test_architecture_classification_use_case as classification
@@ -37,9 +37,9 @@ async def test_removed_adoption_is_rejected_without_companion_write(classified_c
         assert "adopt_execution_contract" in result.text
     else:
         from fastmcp import Client
-        from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-        from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-        from okto_pulse.core.ports.mcp_resources import StaticMcpResourceCatalog, freeze_mcp_resource_catalog
+        from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+        from core.mcp.catalog import CoreMcpCatalog
+        from core.ports.mcp_resources import StaticMcpResourceCatalog, freeze_mcp_resource_catalog
         catalog = CoreMcpCatalog(name="execution-contract", version="test")
         catalog.tool()(server.okto_pulse_update_spec.fn)
         resources = freeze_mcp_resource_catalog(StaticMcpResourceCatalog("execution-contract", (), precedence=1))

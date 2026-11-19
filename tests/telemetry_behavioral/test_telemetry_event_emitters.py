@@ -12,23 +12,23 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from okto_pulse.community.adapters.telemetry_sender import (
+from pulse_lite.adapters.telemetry_sender import (
     CommunityTelemetryBeaconSender,
 )
-from okto_pulse.community.adapters.telemetry_store import CommunityLocalTelemetryStore
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.telemetry.emitters import (
+from pulse_lite.adapters.telemetry_store import CommunityLocalTelemetryStore
+from core.infra.config import CoreSettings
+from core.telemetry.emitters import (
     emit_cli_event,
     emit_kg_event,
     emit_lifecycle_event,
     emit_mcp_event,
     emit_pipeline_transition_event,
 )
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
-from okto_pulse.community.adapters.telemetry_port import (
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from pulse_lite.adapters.telemetry_port import (
     CommunityTelemetryService as TelemetryService,
 )
-from okto_pulse.community.adapters.telemetry_runtime import resolve_telemetry_config
+from pulse_lite.adapters.telemetry_runtime import resolve_telemetry_config
 
 # R10-E PASS 1 aliases: tests exercise the Community concrete classes.
 TelemetryBeaconSender = CommunityTelemetryBeaconSender

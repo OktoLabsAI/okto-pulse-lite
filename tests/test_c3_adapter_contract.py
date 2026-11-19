@@ -22,24 +22,24 @@ import pytest
 from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
     StatementBudgetExceeded,
     statement_budget,
 )
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.api.columns_pagination import (
+from pulse_lite.api.columns_pagination import (
     BATCH_COLUMNS_STATEMENT_BUDGET,
     KANBAN_STATUSES,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.ports.application_persistence import (
+from core.domain.realm import RealmScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.ports.application_persistence import (
     ApplicationFilter,
     ApplicationQuery,
     PageRequest,
@@ -173,7 +173,7 @@ async def rig(tmp_path: Path):
 
 async def test_budget_counts_loaders_direct_sql_and_autoflush(rig) -> None:
     engine, adapter, session = rig
-    from okto_pulse.community.adapters import sqlalchemy_models as models
+    from pulse_lite.adapters import sqlalchemy_models as models
 
     async with statement_budget(session, 10) as budget:
         # includes -> selectinload emits a SECOND real driver statement.
@@ -214,7 +214,7 @@ async def test_budget_counts_loaders_direct_sql_and_autoflush(rig) -> None:
 
 async def test_budget_nesting_restores_and_sessions_aggregate(rig) -> None:
     engine, adapter, session = rig
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+    from pulse_lite.adapters.sqlalchemy_application_persistence import (
         StatementBudget,
         statement_budget as scoped_budget,
     )
@@ -256,7 +256,7 @@ async def test_budget_pool_isolation_concurrency_and_double_attach(rig) -> None:
     import asyncio
 
     engine, adapter, session = rig
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+    from pulse_lite.adapters.sqlalchemy_application_persistence import (
         StatementBudget,
         statement_budget as scoped_budget,
     )
@@ -304,7 +304,7 @@ async def test_budget_engine_binding_and_orphan_child_revocation(
     import asyncio
 
     engine, adapter, session = rig
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+    from pulse_lite.adapters.sqlalchemy_application_persistence import (
         statement_budget as scoped_budget,
     )
 
@@ -349,7 +349,7 @@ async def test_manual_detach_is_fail_closed(rig) -> None:
     import asyncio
 
     engine, adapter, session = rig
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+    from pulse_lite.adapters.sqlalchemy_application_persistence import (
         StatementBudget,
         attach_statement_budget,
         detach_statement_budget,
@@ -388,7 +388,7 @@ async def test_manual_detach_is_fail_closed(rig) -> None:
 
 async def test_budget_enforces_exact_caps_on_real_compositions(rig) -> None:
     engine, adapter, session = rig
-    from okto_pulse.core.services.main import list_entities_page
+    from core.services.main import list_entities_page
 
     board_scope = (
         ApplicationFilter("board_id", "eq", "b1"),
@@ -473,7 +473,7 @@ async def test_linked_filter_is_server_side_exists(rig) -> None:
 
 async def test_explain_of_effectively_generated_sql_with_realm(rig) -> None:
     engine, adapter, session = rig
-    from okto_pulse.core.services.main import list_entities_page
+    from core.services.main import list_entities_page
 
     captured: list[str] = []
     sync_session = session.sync_session
@@ -543,7 +543,7 @@ async def test_explain_of_effectively_generated_sql_with_realm(rig) -> None:
 
 async def test_adjacent_pages_are_deterministic_through_real_adapter(rig) -> None:
     engine, adapter, session = rig
-    from okto_pulse.core.services.main import list_entities_page
+    from core.services.main import list_entities_page
 
     pages: list[str] = []
     for offset in (0, 4, 8):

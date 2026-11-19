@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from okto_pulse.core.application.boundary import (
+from core.application.boundary import (
     FORBIDDEN_PERSISTENCE_EDITION_TOKENS,
     PersistenceEditionNeutralityGate,
 )

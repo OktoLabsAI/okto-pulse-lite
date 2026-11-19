@@ -4,11 +4,11 @@ from contextlib import nullcontext
 import pytest
 from okto_grafx import CommitId
 from graph_observation_fixtures import enable_fixture_history
-from okto_pulse.community.adapters.grafx_observations import (
+from pulse_lite.adapters.grafx_observations import (
     CommunityGrafxHistory,
     CommunityGrafxAnalytics,
 )
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
+from core.kg.interfaces.graph_errors import GraphError
 from test_grafx_graph_store import BOARD_ID, _attrs, _edge_attrs, real_store  # noqa: F401
 
 
@@ -69,7 +69,7 @@ def test_03_retention_refuses_old_reads_and_preserves_live_rows(observed):
     commits = history.commits(BOARD_ID)["entries"]
     before = commits[0]["commit"]
     retained = commits[-1]["commit"]
-    from okto_pulse.community.adapters.grafx_observations import scope
+    from pulse_lite.adapters.grafx_observations import scope
 
     tables, _ = scope(("Decision",), ("supersedes",))
     result = db.prune_system_history(CommitId.parse(retained), tables=tables, max_bytes=16777216)
@@ -204,7 +204,7 @@ def test_opt_in_provenance_does_not_retry_other_failures():
     from unittest.mock import Mock
     from okto_grafx import Database
     from okto_grafx.errors import GrafxUnsupportedOperation
-    from okto_pulse.community.adapters.grafx_commit_provenance import begin_board_write
+    from pulse_lite.adapters.grafx_commit_provenance import begin_board_write
 
     db = Mock(spec=Database)
     db.begin.side_effect = GrafxUnsupportedOperation("different refusal", field="other")
@@ -217,7 +217,7 @@ def test_projection_operation_requires_native_commit_receipt():
     from unittest.mock import Mock
     from okto_grafx import Database
     from okto_grafx.errors import GrafxUnsupportedOperation
-    from okto_pulse.community.adapters.grafx_commit_provenance import begin_board_write
+    from pulse_lite.adapters.grafx_commit_provenance import begin_board_write
 
     db = Mock(spec=Database)
     db.begin.side_effect = GrafxUnsupportedOperation(
@@ -233,7 +233,7 @@ def test_projection_operation_requires_native_commit_receipt():
 
 def test_projection_commit_receipt_survives_native_reopen(tmp_path):
     from okto_grafx import CommitId, connect
-    from okto_pulse.community.adapters.grafx_commit_provenance import (
+    from pulse_lite.adapters.grafx_commit_provenance import (
         begin_board_write,
         projection_commit_receipt,
     )
@@ -264,7 +264,7 @@ def test_projection_commit_receipt_survives_native_reopen(tmp_path):
 
 
 def test_visible_payload_memory_bound_is_a_refusal(observed, monkeypatch):
-    from okto_pulse.community.adapters import grafx_observations as module
+    from pulse_lite.adapters import grafx_observations as module
 
     monkeypatch.setattr(module, "_VISIBLE_PAYLOAD_BYTES", 1)
     with pytest.raises(GraphError):

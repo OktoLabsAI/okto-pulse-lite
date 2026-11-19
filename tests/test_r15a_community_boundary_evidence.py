@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from okto_pulse.community.adapters.boundary_evidence import (
+from pulse_lite.adapters.boundary_evidence import (
     CommunityBoundaryCheckResult,
     build_community_boundary_evidence,
 )
-from okto_pulse.core.application.boundary.community_boundary_evidence import (
+from core.application.boundary.community_boundary_evidence import (
     validate_community_boundary_evidence,
 )
 

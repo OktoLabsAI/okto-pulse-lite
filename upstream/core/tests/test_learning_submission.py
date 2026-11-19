@@ -3,12 +3,12 @@ from dataclasses import replace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.learning_submission import (
+from core.domain.learning_submission import (
     LearningSubmission, LearningSubmissionReceipt, learning_submission_replay,
     learning_submission_request_digest, qualify_learning_submission_basis,
 )
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.ports.bug_cognitive_context import qualify_bug_semantic_context
+from core.models.schemas import CardMove
+from core.ports.bug_cognitive_context import qualify_bug_semantic_context
 from test_learning_closeout_binding import source
 
 

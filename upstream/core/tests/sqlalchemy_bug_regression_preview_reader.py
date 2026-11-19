@@ -5,7 +5,7 @@ from typing import Any, Sequence
 from sqlalchemy import select
 
 from sqlalchemy_test_models import Card, Spec
-from okto_pulse.core.ports.bug_regression_preview import (
+from core.ports.bug_regression_preview import (
     RegressionCardFact,
     RegressionSpecFact,
 )

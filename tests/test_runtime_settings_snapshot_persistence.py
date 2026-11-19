@@ -4,13 +4,13 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters import sqlalchemy_runtime_settings_service as service
-from okto_pulse.community.adapters.runtime_composition import (
+from pulse_lite.adapters import sqlalchemy_runtime_settings_service as service
+from pulse_lite.adapters.runtime_composition import (
     build_community_runtime_composition,
 )
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.core import get_settings
-from okto_pulse.core.composition import RuntimeComposition, runtime_composition_scope
+from pulse_lite.config import CommunitySettings
+from core import get_settings
+from core.composition import RuntimeComposition, runtime_composition_scope
 
 
 class _SessionContext:

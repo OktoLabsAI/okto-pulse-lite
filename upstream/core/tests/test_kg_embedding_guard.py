@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.embedding_guard import (
+from core.kg.embedding_guard import (
     VERDICT_INDETERMINATE,
     VERDICT_MISMATCH,
     VERDICT_OK,

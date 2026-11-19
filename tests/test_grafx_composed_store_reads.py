@@ -8,8 +8,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.community.adapters import grafx_graph_store as adapter
-from okto_pulse.community.adapters.grafx_relationship_layout import (
+from pulse_lite.adapters import grafx_graph_store as adapter
+from pulse_lite.adapters.grafx_relationship_layout import (
     resolve_relationship_table,
 )
 from test_grafx_composed_reads import ObservedReader
@@ -227,12 +227,12 @@ def test_rest_supersedence_uses_real_core_routed_store_and_native_engine(
     """Transport + service + adapter; ACL denial is covered by its separate suite."""
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
-    from okto_pulse.community.adapters.routed_board_graph_facades import (
+    from pulse_lite.adapters.routed_board_graph_facades import (
         CommunityRoutedSemanticGraphStore,
     )
-    from okto_pulse.community.api import kg_routes
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.kg import kg_service
+    from pulse_lite.api import kg_routes
+    from core.application.use_cases.base import ActorContext
+    from core.kg import kg_service
 
     store, _db = composed_graph
     events = []

@@ -9,11 +9,11 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.application.use_cases.spec_crud import (
+from core.application.use_cases.spec_crud import (
     _spec_update_permission_requirements,
 )
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
-from okto_pulse.core.mcp import server as mcp_server
+from core.application.processors.deterministic_kg import DeterministicWorker
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,
@@ -24,9 +24,9 @@ from sqlalchemy_test_models import (
     SpecHistory,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import SpecUpdate
-from okto_pulse.core.services.analytics_service import spec_coverage_summary
-from okto_pulse.core.services.main import CardService, SpecService
+from core.models.schemas import SpecUpdate
+from core.services.analytics_service import spec_coverage_summary
+from core.services.main import CardService, SpecService
 
 
 def _id(prefix: str) -> str:

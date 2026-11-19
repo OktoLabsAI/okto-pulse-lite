@@ -26,18 +26,18 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_layer_"))
 
-import okto_pulse.core.mcp.kg_query_tools as qt
-from okto_pulse.community.api.kg_routes import get_subgraph
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.kg.embedding import get_embedding_provider
+import core.mcp.kg_query_tools as qt
+from pulse_lite.api.kg_routes import get_subgraph
+from core.application.use_cases.base import ActorContext
+from core.kg.embedding import get_embedding_provider
 from global_graph_testing import (
     bootstrap_global_discovery,
     execute_global_write,
     reset_global_discovery_runtime_for_tests,
 )
-from okto_pulse.core.kg.kg_service import get_kg_service
+from core.kg.kg_service import get_kg_service
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.mcp.kg_query_tools import register_kg_query_tools
+from core.mcp.kg_query_tools import register_kg_query_tools
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -50,7 +50,7 @@ def _bootstrap_global():
     from coordination_fakes import FakeWriteLockPort
     from global_graph_testing import global_discovery_writer_scope
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,

@@ -8,15 +8,15 @@ import re
 
 import pytest
 
-from okto_pulse.core.domain.card_transition import (
+from core.domain.card_transition import (
     CardTransitionFacts,
     evaluate_card_transition,
 )
-from okto_pulse.core.domain.enums import CardStatus, SpecStatus
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.outcome import McpToolOutcome
-from okto_pulse.core.services.resource_gate import ResourceGateService
-from okto_pulse.core.services.gate_contracts import incomplete_test_card_completion_error
+from core.domain.enums import CardStatus, SpecStatus
+from core.mcp import server
+from core.mcp.outcome import McpToolOutcome
+from core.services.resource_gate import ResourceGateService
+from core.services.gate_contracts import incomplete_test_card_completion_error
 
 
 @pytest.fixture

@@ -8,17 +8,17 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.coordination import CommunityLocalWriteLockPort
-from okto_pulse.community.adapters.rebuild_audit_storage import (
+from pulse_lite.adapters.coordination import CommunityLocalWriteLockPort
+from pulse_lite.adapters.rebuild_audit_storage import (
     CommunityFileSystemRebuildAuditArtifactStore,
 )
-from okto_pulse.community.adapters.local_storage_ref import local_storage_ref
-from okto_pulse.core.kg.quarantine import (
+from pulse_lite.adapters.local_storage_ref import local_storage_ref
+from core.kg.quarantine import (
     KGQuarantineService,
     QuarantineError,
     QuarantineErrorCode,
 )
-from okto_pulse.core.kg.single_writer_lock import (
+from core.kg.single_writer_lock import (
     KGSingleWriterLock,
     LOCK_FILENAME,
     RECOVERY_LOCK_FILENAME,
@@ -123,7 +123,7 @@ def _write_protocol_recovery_marker(
     board_id: str,
     owner_id: str = "crashed-recoverer",
 ) -> str:
-    from okto_pulse.community.adapters import coordination
+    from pulse_lite.adapters import coordination
 
     token = "recovery-token-from-crashed-process"
     path.write_text(

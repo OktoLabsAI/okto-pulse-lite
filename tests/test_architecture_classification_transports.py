@@ -13,29 +13,29 @@ from fastmcp import Client
 from sqlalchemy import update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.specs import router
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.architecture_classification import MAX_CLASSIFICATION_BYTES
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.community.inbound.physical_identity import COMMUNITY_BOARD_ID_MAX_LENGTH
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.ports.mcp_resources import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.specs import router
+from core.application.use_cases.base import ActorContext
+from core.domain.architecture_classification import MAX_CLASSIFICATION_BYTES
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from pulse_lite.inbound.physical_identity import COMMUNITY_BOARD_ID_MAX_LENGTH
+from core.mcp import server
+from core.mcp.catalog import CoreMcpCatalog
+from core.ports.mcp_resources import (
     StaticMcpResourceCatalog,
     freeze_mcp_resource_catalog,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     register_relational_application_adapter,
 )
 
@@ -362,7 +362,7 @@ async def test_native_mcp_validation_uses_safe_classification_contract_before_au
 async def test_context_batch_then_only_exception_preserves_exact_pending_summary(
     classified_context, monkeypatch, surface,
 ):
-    from okto_pulse.core.services.architecture_classification import ArchitectureClassificationService
+    from core.services.architecture_classification import ArchitectureClassificationService
 
     db = classified_context
     raw = (await coordinator_fixtures.batch_for(db)).model_dump(mode="json")

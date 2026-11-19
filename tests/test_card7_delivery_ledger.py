@@ -12,23 +12,23 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory, install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_ledger import (
+from pulse_lite.adapters.sqlalchemy_delivery_ledger import (
     CommunitySqlAlchemyDeliveryLedger,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     GlobalDiscoveryDeliveryLedger,
     GlobalDiscoveryDeliveryRedriveControl,
     GlobalDiscoveryDeliveryWatchdogControl,
     GlobalUpdateOutbox,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DeliveryAttemptEnvelope,
     DeliveryAttemptMutationConflict,
     DeliveryAttemptOutcome,

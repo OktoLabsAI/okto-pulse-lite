@@ -6,10 +6,10 @@ import ast
 import asyncio
 from pathlib import Path
 
-from okto_pulse.community.auth import LOCAL_USER, LocalAuthProvider
-from okto_pulse.community.adapters.mcp_auth import principal_from_auth_session
-from okto_pulse.core.ports import AgentAuthSession
-from okto_pulse.core.ports.authentication import AuthenticationPort, Principal
+from pulse_lite.auth import LOCAL_USER, LocalAuthProvider
+from pulse_lite.adapters.mcp_auth import principal_from_auth_session
+from core.ports import AgentAuthSession
+from core.ports.authentication import AuthenticationPort, Principal
 
 
 def test_local_auth_adapter_satisfies_pure_core_contract() -> None:
@@ -25,7 +25,7 @@ def test_local_auth_adapter_satisfies_pure_core_contract() -> None:
 
 
 def test_local_auth_adapter_does_not_import_fastapi() -> None:
-    source_path = Path(__file__).resolve().parents[1] / "src/okto_pulse/community/auth.py"
+    source_path = Path(__file__).resolve().parents[1] / "src/pulse_lite/auth.py"
     tree = ast.parse(source_path.read_text(encoding="utf-8"))
     imported_roots = {
         alias.name.split(".")[0]

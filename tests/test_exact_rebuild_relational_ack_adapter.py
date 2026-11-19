@@ -10,14 +10,14 @@ import pytest_asyncio
 from sqlalchemy import event, func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.materialization_health import (
+from pulse_lite.adapters.materialization_health import (
     materialization_generation_key,
 )
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     AppSetting,
     Board,
     ConsolidationAudit,
@@ -29,7 +29,7 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     GlobalUpdateOutbox,
     KuzuNodeRef,
 )
-from okto_pulse.core.ports.consolidation import (
+from core.ports.consolidation import (
     ExactConsolidationAckIntegrityError,
     ExactConsolidationAckReceipt,
     ExactConsolidationCompensationError,
@@ -1039,7 +1039,7 @@ async def test_exact_ack_snapshot_drift_stages_no_journal_or_queue_delete(exact_
 @pytest.mark.asyncio
 @pytest.mark.parametrize('damage', [None, 'hash', 'scope'])
 async def test_exact_ack_accepts_closed_property_effects_without_reusing_delete_refs(exact_store, damage):
-    from okto_pulse.core.ports.projection_effects import ProjectionPropertyEffect, ProjectionPropertyEffects
+    from core.ports.projection_effects import ProjectionPropertyEffect, ProjectionPropertyEffects
 
     factory, adapter = exact_store
     effects = ProjectionPropertyEffects(OTHER_BOARD_ID if damage == 'scope' else BOARD_ID,

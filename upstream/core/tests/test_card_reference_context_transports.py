@@ -5,16 +5,16 @@ from unittest.mock import AsyncMock
 from uuid import uuid4
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 from mcp_runtime_testing import register_mcp_test_runtime
 from sqlalchemy_test_models import Board, Card, Spec
 from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase, UpdateCardCommand, UpdateCardUseCase
-from okto_pulse.core.models.schemas import CardUpdate
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.mcp import server
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase, UpdateCardCommand, UpdateCardUseCase
+from core.models.schemas import CardUpdate
+from core.infra.database import get_session_factory
+from core.mcp import server
 
 
 @pytest.mark.parametrize('profile,scope', [('summary', 'all'), ('full', 'all'), ('full', 'gate')])

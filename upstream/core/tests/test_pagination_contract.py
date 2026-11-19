@@ -15,7 +15,7 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.ports.application_persistence import (
+from core.ports.application_persistence import (
     ApplicationFilter,
     ApplicationQuery,
     ApplicationRecord,
@@ -25,7 +25,7 @@ from okto_pulse.core.ports.application_persistence import (
     register_application_persistence_port,
     reset_application_persistence_port_for_tests,
 )
-from okto_pulse.core.services.main import list_entities_page
+from core.services.main import list_entities_page
 
 
 class _InMemoryPort:
@@ -436,13 +436,13 @@ async def test_use_case_is_uow_shaped_and_hints_resolve(in_memory_port: Any) -> 
     from types import SimpleNamespace
     from typing import get_type_hints
 
-    from okto_pulse.core.application.use_cases.entity_pagination import (
+    from core.application.use_cases.entity_pagination import (
         EntityPageService,
         ListEntityPageCommand,
         ListEntityUseCase,
     )
-    from okto_pulse.core.repositories.interfaces.unit_of_work import PulseUnitOfWork
-    from okto_pulse.core.services import main as services_main
+    from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
+    from core.services import main as services_main
 
     uow = SimpleNamespace(
         services=SimpleNamespace(entity_pages=EntityPageService(None))

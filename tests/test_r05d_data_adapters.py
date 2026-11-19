@@ -33,34 +33,34 @@ import pytest
 
 # Importing the core app registers every ORM model on Base.metadata so init_db
 # builds the full schema (GlobalUpdateOutbox / ConsolidationAudit / KuzuNodeRef).
-import okto_pulse.community as _community_pkg
-import okto_pulse.community.app as _core_app  # noqa: F401
-import okto_pulse.core as _core_pkg
-import okto_pulse.core.infra.database as _db_mod
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+import pulse_lite as _community_pkg
+import pulse_lite.app as _core_app  # noqa: F401
+import core as _core_pkg
+import core.infra.database as _db_mod
+from pulse_lite.adapters.relational_schema_lifecycle import (
     register_community_relational_schema_lifecycle,
 )
-from okto_pulse.community.adapters.data_dependency_audit import (
+from pulse_lite.adapters.data_dependency_audit import (
     GATED_04_RELATIONAL_STATUS,
     audit_data_provider_ownership,
 )
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.core.kg.interfaces.audit_dtos import (
+from pulse_lite.config import CommunitySettings
+from core.kg.interfaces.audit_dtos import (
     ConsolidationAuditData,
     NodeRefData,
     OutboxEventData,
 )
-from okto_pulse.core.kg.interfaces.audit_repository import AuditRepository
-from okto_pulse.core.kg.interfaces.event_bus import EventBus, KGEvent
-from okto_pulse.core.kg.interfaces.kg_config import KGConfig
-from okto_pulse.core.kg.providers.testing.settings_config import SettingsKGConfig
+from core.kg.interfaces.audit_repository import AuditRepository
+from core.kg.interfaces.event_bus import EventBus, KGEvent
+from core.kg.interfaces.kg_config import KGConfig
+from core.kg.providers.testing.settings_config import SettingsKGConfig
 
 CORE_PKG = Path(_core_pkg.__file__).parent
 COMMUNITY_PKG = Path(_community_pkg.__file__).parent
 _DATA_MODULES = {
-    "CommunityOutboxEventBus": "okto_pulse.community.adapters.sqlite_outbox_event_bus",
-    "CommunityAuditRepository": "okto_pulse.community.adapters.sqlalchemy_audit_repo",
-    "CommunityKGConfig": "okto_pulse.community.adapters.data",
+    "CommunityOutboxEventBus": "pulse_lite.adapters.sqlite_outbox_event_bus",
+    "CommunityAuditRepository": "pulse_lite.adapters.sqlalchemy_audit_repo",
+    "CommunityKGConfig": "pulse_lite.adapters.data",
 }
 
 
@@ -76,8 +76,8 @@ def _is_community_data(obj, cls_name: str) -> bool:
 def _isolated_db_kg(tmp_path):
     """Temp SQLite DB (full schema) + a Community-configured KG registry wired to
     it; restores settings / engine / factory / registry / env afterwards."""
-    import okto_pulse.core.infra.config as _config
-    from okto_pulse.core.kg.interfaces import registry as _reg
+    import core.infra.config as _config
+    from core.kg.interfaces import registry as _reg
 
     saved_data = os.environ.get("DATA_DIR")
     saved_kg = os.environ.get("KG_BASE_DIR")
@@ -96,7 +96,7 @@ def _isolated_db_kg(tmp_path):
 
     asyncio.run(_setup())
 
-    from okto_pulse.community.adapters.composition import (
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
 
@@ -152,7 +152,7 @@ def test_ts1_register_before_fallback_wires_community_data_adapters(_isolated_db
 def test_ts3_outbox_publish_enqueues_and_fires_handlers(_isolated_db_kg):
     from sqlalchemy import select
 
-    from okto_pulse.community.adapters.sqlalchemy_models import GlobalUpdateOutbox
+    from pulse_lite.adapters.sqlalchemy_models import GlobalUpdateOutbox
 
     reg = _isolated_db_kg
     bus = reg.event_bus
@@ -211,7 +211,7 @@ async def _seed_board(board_id: str) -> None:
     board exists before its consolidation is audited). Board itself has no FKs,
     so this is a single leaf insert.
     """
-    from okto_pulse.community.adapters.sqlalchemy_models import Board
+    from pulse_lite.adapters.sqlalchemy_models import Board
 
     async with _db_mod.get_session_factory()() as session:
         session.add(Board(realm_id="local", id=board_id, name=f"seed-{board_id}", owner_id="test-owner"))
@@ -349,8 +349,8 @@ def test_ts4_latest_audit_lookup_scopes_same_id_by_artifact_type(
 # TS5 — Community physical settings plus shared Core policy values.
 # ===========================================================================
 def test_ts5_kg_config_effective_values_match(_isolated_db_kg):
-    from okto_pulse.core.infra.config import get_settings
-    from okto_pulse.community.adapters.data import CommunityKGConfig
+    from core.infra.config import get_settings
+    from pulse_lite.adapters.data import CommunityKGConfig
 
     cfg = _isolated_db_kg.config
     s = get_settings()
@@ -383,9 +383,9 @@ def test_ts5_kg_config_effective_values_match(_isolated_db_kg):
 
 
 def test_r07_community_kg_config_preserves_object_reference_snapshot(tmp_path):
-    import okto_pulse.core.infra.config as _config
-    from okto_pulse.community.adapters.data import CommunityKGConfig
-    from okto_pulse.core.infra.config import CoreSettings
+    import core.infra.config as _config
+    from pulse_lite.adapters.data import CommunityKGConfig
+    from core.infra.config import CoreSettings
 
     original = _config.get_settings()
     first = CoreSettings(
@@ -431,7 +431,7 @@ def test_r07_community_kg_config_preserves_object_reference_snapshot(tmp_path):
 
 
 def test_r07_community_kg_base_dir_uses_community_settings_normalization(tmp_path, monkeypatch):
-    from okto_pulse.community.adapters.data import CommunityKGConfig
+    from pulse_lite.adapters.data import CommunityKGConfig
 
     monkeypatch.delenv("KG_BASE_DIR", raising=False)
     data_dir = tmp_path / "home"
@@ -451,10 +451,10 @@ def test_r07_community_kg_base_dir_uses_community_settings_normalization(tmp_pat
 # TS6 — boot/CLI/seed idempotent + equivalent (AC6).
 # ===========================================================================
 def test_ts6_configure_is_idempotent_and_equivalent(_isolated_db_kg):
-    from okto_pulse.community.adapters.composition import (
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
-    from okto_pulse.core.kg.interfaces import registry as _reg
+    from core.kg.interfaces import registry as _reg
 
     reg1 = _reg.get_kg_registry()
     names_before = tuple(
@@ -505,15 +505,15 @@ def test_ts7_dependency_audit_real_core_is_community_local_sqlalchemy_gated():
 def test_r07_real_community_package_scan_blocks_settingskgconfig_contamination(
     tmp_path,
 ):
-    from okto_pulse.core.kg.data_provider_ownership_gate import (
+    from core.kg.data_provider_ownership_gate import (
         run_data_provider_ownership_gate,
     )
 
     community_pkg = tmp_path / "community"
     (community_pkg / "adapters").mkdir(parents=True, exist_ok=True)
     (community_pkg / "adapters" / "data.py").write_text(
-        "from okto_pulse.core.kg.interfaces.kg_config import KGConfig\n"
-        "from okto_pulse.core.kg.providers.embedded.settings_config "
+        "from core.kg.interfaces.kg_config import KGConfig\n"
+        "from core.kg.providers.embedded.settings_config "
         "import SettingsKGConfig\n"
         "class CommunityKGConfig(SettingsKGConfig):\n"
         "    pass\n",
@@ -564,8 +564,8 @@ def test_ts7_dependency_audit_flags_new_core_data_consumer(tmp_path):
 def test_ts8_smoke_kg_healthy_through_community_data_and_graph(_isolated_db_kg):
     from sqlalchemy import select
 
-    from okto_pulse.core.kg.schema_contract import SCHEMA_VERSION
-    from okto_pulse.community.adapters.sqlalchemy_models import GlobalUpdateOutbox
+    from core.kg.schema_contract import SCHEMA_VERSION
+    from pulse_lite.adapters.sqlalchemy_models import GlobalUpdateOutbox
 
     reg = _isolated_db_kg
     board_id = "r05d-smoke-board"

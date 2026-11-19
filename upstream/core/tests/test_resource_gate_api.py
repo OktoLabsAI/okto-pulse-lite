@@ -2,16 +2,16 @@ from __future__ import annotations
 
 import uuid
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import pytest_asyncio
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.resource_gate import router as resource_gate_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.core.infra.database import get_db
+from pulse_lite.api.resource_gate import router as resource_gate_router
+from pulse_lite.api import auth_deps as _auth_mod
+from core.infra.database import get_db
 from sqlalchemy_test_models import Board, Card, CardStatus, CardType, Ideation, Spec
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.services.resource_gate import ResourceGateService
 
 
 USER_ID = "resource-gate-api-user"
@@ -20,7 +20,7 @@ USER_ID = "resource-gate-api-user"
 @pytest_asyncio.fixture
 async def _client_and_entities():
     from fastapi import FastAPI
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     db_factory = get_session_factory()
     board_id = f"resource-gate-api-board-{uuid.uuid4()}"

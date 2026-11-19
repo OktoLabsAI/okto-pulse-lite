@@ -18,11 +18,11 @@ import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.kg_health import router as kg_health_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.core.infra.database import get_db
+from pulse_lite.api.kg_health import router as kg_health_router
+from pulse_lite.api import auth_deps as _auth_mod
+from core.infra.database import get_db
 from sqlalchemy_test_models import Board, KGTickRun
-from okto_pulse.core.services.kg_health_service import get_kg_health
+from core.services.kg_health_service import get_kg_health
 
 
 # ---------------------------------------------------------------------------

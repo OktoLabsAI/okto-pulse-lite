@@ -6,9 +6,9 @@ from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 import test_adopted_delivery_report as adopted
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec, CardDeliveryEvidenceRecordRow
-from okto_pulse.core.services.main import SpecService
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec, CardDeliveryEvidenceRecordRow
+from core.services.main import SpecService
 
 ledger = adopted.ledger
 

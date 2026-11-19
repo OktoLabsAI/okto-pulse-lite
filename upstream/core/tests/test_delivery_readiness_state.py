@@ -3,13 +3,13 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.delivery_assessment import (
+from core.domain.delivery_assessment import (
     aggregate_delivery_metrics, assess_delivery_gate, assess_obligation_delivery,
     qualify_delivery, resolve_delivery_gate_policy,
 )
-from okto_pulse.core.services.delivery_evidence import resolve_delivery_gate_mode
-from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness, PreparedDeliveryReadiness
-from okto_pulse.core.models.delivery_readiness import ReadinessReadQuery
+from core.services.delivery_evidence import resolve_delivery_gate_mode
+from core.services.delivery_readiness import EvaluatedDeliveryReadiness, PreparedDeliveryReadiness
+from core.models.delivery_readiness import ReadinessReadQuery
 from test_delivery_obligation_assessment import snapshot, with_facts
 from test_delivery_readiness_shared_evaluation import changed, prepared
 from test_delivery_readiness_paging import Cursor

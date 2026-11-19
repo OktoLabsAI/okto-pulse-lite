@@ -6,7 +6,7 @@ import dataclasses
 
 import pytest
 
-from okto_pulse.core.kg.grounding import (
+from core.kg.grounding import (
     Claim,
     GroundingResult,
     check_entities_present,

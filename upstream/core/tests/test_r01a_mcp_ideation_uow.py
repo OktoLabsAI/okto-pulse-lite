@@ -7,7 +7,7 @@ service construction onto the MCP UnitOfWork + the transport-free
 Consolidated proofs (Codex-mandated):
 - AST: all 16 migrated ideation tools strangled (no ``get_db_for_mcp``); the two
   story tools keep no ``StoryService(db)`` in the adapter.
-- AST purity: ``mcp_ideation_crud`` imports neither ``okto_pulse.core.mcp`` nor a
+- AST purity: ``mcp_ideation_crud`` imports neither ``core.mcp`` nor a
   ``server.py`` helper.
 - AST: the Q&A mutations carry the activity-log ATOMICALLY in the use case (the
   ``_log_activity`` calls live in ``mcp_ideation_crud``, not the adapter tools).
@@ -28,8 +28,8 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.application.ideation_scope import (
+from core.mcp import server as mcp_server
+from core.application.ideation_scope import (
     IdeationScopeValidationError,
     coerce_scope_score,
 )
@@ -96,14 +96,14 @@ def test_story_tools_no_direct_service_in_adapter():
 
 
 def test_mcp_ideation_crud_is_transport_free():
-    from okto_pulse.core.application.use_cases import mcp_ideation_crud
+    from core.application.use_cases import mcp_ideation_crud
 
     src = Path(mcp_ideation_crud.__file__).read_text(encoding="utf-8")
     bad = [
         (getattr(n, "module", None))
         for n in ast.walk(ast.parse(src))
         if isinstance(n, (ast.Import, ast.ImportFrom))
-        and (getattr(n, "module", None) or "").startswith("okto_pulse.core.mcp")
+        and (getattr(n, "module", None) or "").startswith("core.mcp")
     ]
     assert not bad, f"mcp_ideation_crud must not import the MCP transport package: {bad}"
 
@@ -118,7 +118,7 @@ def test_qa_activity_log_is_atomic_in_use_case():
         "delete_ideation_question",
     ):
         assert "_log_activity" not in blocks[nm], f"{nm} must not log in the adapter"
-    from okto_pulse.core.application.use_cases import mcp_ideation_crud
+    from core.application.use_cases import mcp_ideation_crud
 
     crud = Path(mcp_ideation_crud.__file__).read_text(encoding="utf-8")
     assert crud.count("_log_activity(") == 3, "expected 3 atomic Q&A activity logs"
@@ -218,7 +218,7 @@ def _auth():
 
 @pytest.fixture
 async def _seed():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -230,7 +230,7 @@ async def _seed():
 
 
 async def _call(tool: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     t = await mcp_server.mcp.get_tool(tool)
@@ -240,7 +240,7 @@ async def _call(tool: str, **kwargs) -> dict:
 @pytest.fixture
 async def _board_scope_graph(_seed):
     """Same-board and foreign ideation graphs with every by-id child type."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         local = Ideation(
@@ -320,7 +320,7 @@ async def _board_scope_graph(_seed):
 
 
 async def _ideation_graph_state(graph: dict[str, dict[str, str]]) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     foreign = graph["foreign"]
     async with get_session_factory()() as db:
@@ -434,7 +434,7 @@ async def test_move_to_draft_projects_new_edition_in_get_and_full_context(_seed)
 
 @pytest.mark.asyncio
 async def test_delete_ideation_cascades_refinements_and_specs(_seed):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -722,11 +722,11 @@ async def test_ideation_missing_parent_matrix_is_not_found_and_zero_write(
 async def test_ideation_direct_use_cases_compare_actor_and_command_board(
     _board_scope_graph,
 ):
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )
-    from okto_pulse.core.application.use_cases.mcp_ideation_crud import (
+    from core.application.use_cases.mcp_ideation_crud import (
         McpAskIdeationChoiceQuestionCommand,
         McpAskIdeationChoiceQuestionUseCase,
         McpGetIdeationCommand,
@@ -736,9 +736,9 @@ async def test_ideation_direct_use_cases_compare_actor_and_command_board(
         McpUpdateIdeationCommand,
         McpUpdateIdeationUseCase,
     )
-    from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.models.schemas import (
+    from core.domain.realm import LOCAL_REALM_ID
+    from core.infra.database import get_session_factory
+    from core.models.schemas import (
         IdeationQACreate,
         IdeationQAChoiceOption,
         IdeationUpdate,
@@ -921,7 +921,7 @@ async def test_knowledge_add_get_roundtrip(_seed):
     )
     assert rejected["code"] == "knowledge_governance_invalid_metadata"
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async def kb_count() -> int:
         async with get_session_factory()() as db:
@@ -1020,7 +1020,7 @@ async def test_evaluate_scope_is_atomic_repairs_legacy_and_audits_only_changes(
     _seed,
 ):
     """Invalid/no-op retries never mutate or mint misleading audit records."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     created = await _call(
         "okto_pulse_create_ideation",

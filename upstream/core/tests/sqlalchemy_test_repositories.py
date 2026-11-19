@@ -2,7 +2,7 @@
 
 Each repository receives an ``AsyncSession`` by composition and never exposes it
 to the caller. Returns the existing ORM models (registered transitional debt —
-see ``okto_pulse.core.repositories.debt``); the relational semantics are
+see ``core.repositories.debt``); the relational semantics are
 unchanged from the current services (fr_3a4879be).
 
 ``get(...)`` after a pending ``add(...)`` in the same transaction relies on the
@@ -17,7 +17,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from sqlalchemy_test_models import Board, Ideation, Spec
-from okto_pulse.core.domain.realm import RealmScope
+from core.domain.realm import RealmScope
 
 
 class SQLAlchemyBoardRepository:

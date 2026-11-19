@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.ports.kg_equivalence_ledger import (
+from core.ports.kg_equivalence_ledger import (
     EquivalenceLedger,
     EquivalenceLedgerError,
     EquivalenceRecord,
@@ -144,11 +144,11 @@ def _restore_conftest_engine(preserve_relational_runtime):
 async def test_s1_sqlalchemy_ledger_contract(ledger_tempdir):
     import os
 
-    from okto_pulse.community.adapters.sqlalchemy_base import Base as CommunityBase
-    from okto_pulse.community.adapters.sqlalchemy_kg_equivalence_ledger import (
+    from pulse_lite.adapters.sqlalchemy_base import Base as CommunityBase
+    from pulse_lite.adapters.sqlalchemy_kg_equivalence_ledger import (
         CommunitySqlAlchemyEquivalenceLedger,
     )
-    from okto_pulse.core.infra.database import (
+    from core.infra.database import (
         create_database,
         get_engine,
         get_session_factory,

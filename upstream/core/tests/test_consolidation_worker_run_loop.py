@@ -6,8 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.ports.coordination import (
+from core.application.processors import consolidation
+from core.ports.coordination import (
     register_coordination_providers,
     reset_coordination_providers_for_tests,
 )
@@ -59,12 +59,12 @@ def test_app_lifespan_starts_and_stops_consolidation_worker(
 ) -> None:
     from fastapi.testclient import TestClient
 
-    from okto_pulse.community import app as app_mod
-    from okto_pulse.core.infra import auth as auth_mod
-    from okto_pulse.core.infra import database as database_mod
-    from okto_pulse.core.infra import storage as storage_mod
-    from okto_pulse.core.infra.config import configure_settings, get_settings
-    from okto_pulse.core.ports.runtime_workers import (
+    from pulse_lite import app as app_mod
+    from core.infra import auth as auth_mod
+    from core.infra import database as database_mod
+    from core.infra import storage as storage_mod
+    from core.infra.config import configure_settings, get_settings
+    from core.ports.runtime_workers import (
         RuntimeWorkerRegistry,
         RuntimeWorkerSpec,
     )

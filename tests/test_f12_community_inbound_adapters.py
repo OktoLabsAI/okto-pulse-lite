@@ -6,10 +6,10 @@ from pathlib import Path
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWorkFactory,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from core.domain.realm import LOCAL_REALM_ID
 from repo_layout import resolve_core_repo
 
 
@@ -51,14 +51,14 @@ async def test_f12_community_uow_owns_local_realm_and_teardown() -> None:
 
 
 def test_f12_community_owns_http_mcp_and_server_runtime() -> None:
-    main_source = (ROOT / "src/okto_pulse/community/main.py").read_text(
+    main_source = (ROOT / "src/pulse_lite/main.py").read_text(
         encoding="utf-8"
     )
     host_source = (
-        ROOT / "src/okto_pulse/community/adapters/mcp_host.py"
+        ROOT / "src/pulse_lite/adapters/mcp_host.py"
     ).read_text(encoding="utf-8")
     core_mcp_source = (
-        CORE_ROOT / "src/okto_pulse/core/mcp/server.py"
+        CORE_ROOT / "src/core/mcp/server.py"
     ).read_text(encoding="utf-8")
 
     assert "uvicorn.Config(" in main_source
@@ -73,7 +73,7 @@ def test_f12_community_owns_http_mcp_and_server_runtime() -> None:
 def test_f12_core_catalog_has_no_host_runtime_imports() -> None:
     core_mcp = ast.parse(
         (
-            CORE_ROOT / "src/okto_pulse/core/mcp/server.py"
+            CORE_ROOT / "src/core/mcp/server.py"
         ).read_text(encoding="utf-8")
     )
     imported_roots = {

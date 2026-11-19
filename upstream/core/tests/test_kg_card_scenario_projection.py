@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.ports.consolidation import ConsolidationProjectionInputs
+from core.ports.consolidation import ConsolidationProjectionInputs
 from native_projection_test_support import spec, prepare_projection
 
 
@@ -52,7 +52,7 @@ async def test_current_card_and_scenario_sources_converge_to_one_support(card_ty
 @pytest.mark.parametrize('card_type', ['normal', 'test', 'bug'])
 @pytest.mark.parametrize('status,archived', [('cancelled', False), ('done', True)])
 async def test_retired_card_plans_empty_owned_set_without_reviving_root(card_type, status, archived):
-    from okto_pulse.core.application.processors.consolidation import _prepare_deterministic_projection
+    from core.application.processors.consolidation import _prepare_deterministic_projection
     card = SimpleNamespace(id='card-one', board_id='board', card_type=card_type,
         status=status, archived=archived)
     entry = SimpleNamespace(board_id='board', artifact_type='card', artifact_id='card-one')
@@ -64,7 +64,7 @@ async def test_retired_card_plans_empty_owned_set_without_reviving_root(card_typ
     assert source is card
     assert result.nodes == []
     assert result.edges == []
-    from okto_pulse.core.ports.card_projection import CARD_CHILD_NAMESPACES, BUG_ORIGIN_PROXY_NAMESPACES
+    from core.ports.card_projection import CARD_CHILD_NAMESPACES, BUG_ORIGIN_PROXY_NAMESPACES
     assert {intent.namespace for intent in result.relational_projection_active_set_intents} == (
             {'card_scenarios', 'card_dependencies'} | CARD_CHILD_NAMESPACES
             | BUG_ORIGIN_PROXY_NAMESPACES)
@@ -79,7 +79,7 @@ async def test_retired_card_plans_empty_owned_set_without_reviving_root(card_typ
 @pytest.mark.asyncio
 @pytest.mark.parametrize('damage', ['card_scope', 'incomplete_card', 'parent_scope', 'duplicate_target'])
 async def test_incomplete_or_ambiguous_sources_do_not_authorize_empty_replacement(damage):
-    from okto_pulse.core.application.processors.card_scenario_projection import prepare_card_scenario_projection
+    from core.application.processors.card_scenario_projection import prepare_card_scenario_projection
     card = SimpleNamespace(id='card-one', board_id='board', spec_id='spec-one', test_scenario_ids=['ts_one'])
     parent = spec(test_scenarios=[{'id': 'ts_one', 'linked_task_ids': ['card-one']}])
     result = SimpleNamespace(nodes=[SimpleNamespace(candidate_id='root', node_type='Entity',
@@ -103,8 +103,8 @@ async def test_incomplete_or_ambiguous_sources_do_not_authorize_empty_replacemen
 @pytest.mark.asyncio
 @pytest.mark.parametrize('absence', ['parent', 'target', 'unlinked'])
 async def test_known_absence_produces_empty_owned_set_and_durable_diagnostic(absence):
-    from okto_pulse.core.application.processors.card_scenario_projection import prepare_card_scenario_projection
-    from okto_pulse.core.application.processors.deterministic_kg import WorkerResult
+    from core.application.processors.card_scenario_projection import prepare_card_scenario_projection
+    from core.application.processors.deterministic_kg import WorkerResult
     card = SimpleNamespace(id='card-one', board_id='board', spec_id='spec-one', test_scenario_ids=['ts_one'])
     parent = spec(test_scenarios=[])
     if absence == 'parent': parent = None
@@ -123,8 +123,8 @@ async def test_known_absence_produces_empty_owned_set_and_durable_diagnostic(abs
 
 @pytest.mark.asyncio
 async def test_source_provider_failure_does_not_become_absence_or_cleanup():
-    from okto_pulse.core.application.processors.card_scenario_projection import prepare_card_scenario_projection
-    from okto_pulse.core.application.processors.deterministic_kg import WorkerResult
+    from core.application.processors.card_scenario_projection import prepare_card_scenario_projection
+    from core.application.processors.deterministic_kg import WorkerResult
     card = SimpleNamespace(id='card-one', board_id='board', spec_id='spec-one', test_scenario_ids=['ts_one'])
     result = WorkerResult()
     with pytest.raises(RuntimeError, match='source unavailable'):

@@ -22,7 +22,7 @@ def report(method='inspection'):
 async def bind_report_sources(session, value, execution_ids=('execution',)):
     """Positive delivery fixtures name the actual submitted mock source bases."""
     from sqlalchemy import select
-    from okto_pulse.community.adapters.sqlalchemy_models import ImplementationTargetExecutionRecordRow
+    from pulse_lite.adapters.sqlalchemy_models import ImplementationTargetExecutionRecordRow
 
     await session.flush()
     rows = list(await session.scalars(select(ImplementationTargetExecutionRecordRow).where(

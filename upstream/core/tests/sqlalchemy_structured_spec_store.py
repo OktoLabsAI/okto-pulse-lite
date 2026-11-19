@@ -6,7 +6,7 @@ from typing import Any, Sequence
 from sqlalchemy.orm.attributes import flag_modified
 
 from sqlalchemy_test_models import Spec
-from okto_pulse.core.ports.structured_spec import StructuredSpecRecord
+from core.ports.structured_spec import StructuredSpecRecord
 
 
 _JSON_FIELDS = (

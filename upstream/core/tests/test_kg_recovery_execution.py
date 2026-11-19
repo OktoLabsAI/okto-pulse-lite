@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import threading
 
-from okto_pulse.core.kg.recovery_execution import (
+from core.kg.recovery_execution import (
     issue_recovery_execution_capability,
     validate_recovery_execution_capability,
 )

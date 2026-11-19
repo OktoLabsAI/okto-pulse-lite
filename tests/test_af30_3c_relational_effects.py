@@ -3,32 +3,32 @@ from __future__ import annotations
 import uuid
 from datetime import datetime, timezone
 
-from okto_pulse.core.domain.realm import RealmScope
+from core.domain.realm import RealmScope
 
 import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.relational_effects import (
+from pulse_lite.adapters.relational_effects import (
     CommunitySqlAlchemyRelationalEffects,
     register_community_relational_effects,
 )
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     ConsolidationQueue,
     KGTickRun,
 )
-from okto_pulse.core.ports.relational_effects import (
+from core.ports.relational_effects import (
     ConsolidationQueueUpsert,
     KGTickRunUpsert,
     SpecDependencyProjectionQueueMetadata,
     get_relational_effects_port,
 )
-from okto_pulse.core.ports.consolidation import get_consolidation_persistence_port
-from okto_pulse.core.ports.reconcile_intent import get_reconcile_intent_port
-from okto_pulse.core.ports.tombstone import get_tombstone_port
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.ports.consolidation import get_consolidation_persistence_port
+from core.ports.reconcile_intent import get_reconcile_intent_port
+from core.ports.tombstone import get_tombstone_port
+from core.ports.knowledge_propagation import (
     get_knowledge_mutation_audit_sink,
     get_knowledge_propagation_port,
 )

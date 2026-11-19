@@ -20,7 +20,7 @@ Reproduce:
 from __future__ import annotations
 
 from sqlalchemy_test_models import Card, CardStatus, CardType, Spec
-from okto_pulse.core.services.bug_regression_scenarios import (
+from core.services.bug_regression_scenarios import (
     AmendmentLineageFact,
     BugRegressionCoverageState,
     BugRegressionEligibilityReason,

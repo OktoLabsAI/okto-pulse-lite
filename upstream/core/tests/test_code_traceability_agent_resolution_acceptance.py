@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CODE_INVESTIGATION_CANONICALIZATION_PROFILE,
     CODE_INVESTIGATION_LIMITS_PROFILE,
     CodeInvestigationAcceptanceStatus,
@@ -34,18 +34,18 @@ from okto_pulse.core.domain.code_traceability import (
     code_investigation_omission_digest,
     code_investigation_receipt_currentness,
 )
-from okto_pulse.core.models.code_traceability import (
+from core.models.code_traceability import (
     CodeInvestigationToolingInput,
     ImplementationTargetResolutionSubmission,
 )
-from okto_pulse.core.ports.code_traceability import (
+from core.ports.code_traceability import (
     ImplementationTargetResolutionCommitResult,
 )
-from okto_pulse.core.services.code_investigation import (
+from core.services.code_investigation import (
     CodeInvestigationService,
     selector_scope_digest_for_card_targets,
 )
-from okto_pulse.core.services.implementation_targets import (
+from core.services.implementation_targets import (
     ImplementationTargetService,
 )
 

@@ -6,35 +6,35 @@ from typing import Any
 import pytest
 
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.composition import RuntimeProviderMissing
-from okto_pulse.core.kg.candidate_decision_store import CandidateDecisionStore
-from okto_pulse.core.kg.contingency import KGStorageBackendContingency
-from okto_pulse.core.kg.global_discovery_reindex import (
+from core.composition import RuntimeProviderMissing
+from core.kg.candidate_decision_store import CandidateDecisionStore
+from core.kg.contingency import KGStorageBackendContingency
+from core.kg.global_discovery_reindex import (
     GlobalDiscoveryReindexStatusStore,
     ReindexReason,
     ReindexStatus,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 from memory_rebuild_audit_storage import (
     InMemoryRebuildAuditArtifactStore,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     ConfirmationConsumptionAuditRecorder,
     KGRebuiltEventPublisher,
 )
-from okto_pulse.core.kg.rebuild_confirmation import RebuildConfirmationStore
-from okto_pulse.core.kg.rebuild_generation import (
+from core.kg.rebuild_confirmation import RebuildConfirmationStore
+from core.kg.rebuild_generation import (
     PromotionOutcome,
     RebuildAuditKGGenerationRepository,
     generate_kg_generation_id,
 )
-from okto_pulse.core.kg.rebuild_report import (
+from core.kg.rebuild_report import (
     RebuildReportPayload,
     RebuildReportStore,
     RebuildReportSummary,
     ReportPersistOutcome,
 )
-from okto_pulse.core.kg.rebuild_sources import (
+from core.kg.rebuild_sources import (
     KGRebuildSourceManifest,
     RebuildSourceRow,
     RebuildSourceSet,

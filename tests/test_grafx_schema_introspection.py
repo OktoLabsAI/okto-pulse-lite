@@ -6,11 +6,11 @@ from pathlib import Path
 
 import okto_grafx
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
 )
 
-from okto_pulse.community.adapters.grafx_schema_introspection import (
+from pulse_lite.adapters.grafx_schema_introspection import (
     list_node_properties,
 )
 

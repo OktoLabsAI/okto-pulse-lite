@@ -7,9 +7,9 @@ import pytest
 from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
 
-import okto_pulse.community.api.deps as deps
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.core.ports.authentication import Principal
+import pulse_lite.api.deps as deps
+from pulse_lite.api.auth_deps import require_principal
+from core.ports.authentication import Principal
 
 
 _TEST_PRINCIPAL = Principal(subject="deps-test-user", realm_id="local")

@@ -21,14 +21,14 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.community.adapters.coordination as coordination_module
-from okto_pulse.community.adapters.coordination import CommunityLocalWriteLockPort
-from okto_pulse.core.kg.global_discovery_writer import (
+import pulse_lite.adapters.coordination as coordination_module
+from pulse_lite.adapters.coordination import CommunityLocalWriteLockPort
+from core.kg.global_discovery_writer import (
     GlobalDiscoveryWriterFenceLost,
     GlobalDiscoveryWriterLease,
 )
-from okto_pulse.core.kg.guarded_write import GuardedWriteError, guarded_board_write
-from okto_pulse.core.kg.single_writer_lock import (
+from core.kg.guarded_write import GuardedWriteError, guarded_board_write
+from core.kg.single_writer_lock import (
     KGSingleWriterLock,
     SingleWriterLockError,
     SingleWriterLockErrorCode,
@@ -80,7 +80,7 @@ def _board_dir(port: CommunityLocalWriteLockPort, tmp_path: Path) -> Path:
 
 
 def _assert_no_debris(board_dir: Path) -> None:
-    from okto_pulse.core.kg.single_writer_lock import RECOVERY_LOCK_FILENAME
+    from core.kg.single_writer_lock import RECOVERY_LOCK_FILENAME
 
     leftovers = [
         child.name
@@ -980,7 +980,7 @@ def test_real_lock_chain_surfaces_typed_fence_lost_after_exhaustion(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.ports.coordination import register_coordination_providers
+    from core.ports.coordination import register_coordination_providers
 
     port = CommunityLocalWriteLockPort()
     register_coordination_providers(write_lock_port=port)

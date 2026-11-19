@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import (
     ADMIN_CATALOG_PERMISSION_INTRODUCTION_V1,
     ALL_FLAGS,
     KG_OPERATIONS_PERMISSION_INTRODUCTION_V1,

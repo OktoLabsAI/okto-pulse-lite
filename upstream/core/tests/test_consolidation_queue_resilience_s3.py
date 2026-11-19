@@ -13,8 +13,8 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import select
 
-from okto_pulse.core.infra.config import CoreSettings, configure_settings, get_settings
-from okto_pulse.core.kg.commit_coordinator import (
+from core.infra.config import CoreSettings, configure_settings, get_settings
+from core.kg.commit_coordinator import (
     graph_lock_retries_5m,
     record_graph_lock_retry,
     reset_commit_coordinator_for_tests,
@@ -24,7 +24,7 @@ from sqlalchemy_test_models import (
     ConsolidationDeadLetter,
     ConsolidationQueue,
 )
-from okto_pulse.core.services.queue_health_service import (
+from core.services.queue_health_service import (
     claims_per_min,
     record_claim,
     reset_claim_counters_for_tests,
@@ -115,7 +115,7 @@ async def test_ac9_health_reflects_queue_state(db_factory, s3_clean):
         )
         await session.commit()
 
-    from okto_pulse.core.services.queue_health_service import get_queue_health
+    from core.services.queue_health_service import get_queue_health
     async with db_factory() as session:
         body = await get_queue_health(session)
     assert body["queue_depth"] == 2
@@ -154,7 +154,7 @@ async def test_alert_active_toggles_with_depth(
             )
         await session.commit()
 
-    from okto_pulse.core.services.queue_health_service import get_queue_health
+    from core.services.queue_health_service import get_queue_health
     async with db_factory() as session:
         body = await get_queue_health(session)
     assert body["queue_depth"] == 100
@@ -216,7 +216,7 @@ def test_ac3_batch_selector_never_tops_up_with_same_or_claimed_board():
 
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.processors.consolidation import (
+    from core.application.processors.consolidation import (
         _select_board_aware_entries,
     )
 
@@ -241,7 +241,7 @@ def test_ac3_batch_selector_never_tops_up_with_same_or_claimed_board():
 async def test_admin_reservation_admits_only_exact_rebuild_membership():
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.processors.consolidation import (
+    from core.application.processors.consolidation import (
         _filter_administratively_reserved_entries,
     )
 
@@ -460,7 +460,7 @@ def test_ac15_settings_change_does_not_corrupt_in_flight_state():
 
 def test_ac18_snapshot_pool_reports_steady_state():
     """Pool state belongs to the edition runner, not the Core processor."""
-    from okto_pulse.core.application.processors import ConsolidationProcessor
+    from core.application.processors import ConsolidationProcessor
 
     processor = ConsolidationProcessor(relational_scope_factory=lambda: None)
     assert not hasattr(processor, "snapshot_pool")

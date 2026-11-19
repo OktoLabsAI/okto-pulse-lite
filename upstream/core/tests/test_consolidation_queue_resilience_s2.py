@@ -18,12 +18,12 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import select
 
-from okto_pulse.core.events.handlers.consolidation_enqueuer import (
+from core.events.handlers.consolidation_enqueuer import (
     ConsolidationEnqueuer,
 )
-from okto_pulse.core.events.types import CardCreated
-from okto_pulse.core.infra.config import CoreSettings, configure_settings, get_settings
-from okto_pulse.core.application.processors.dead_letter import (
+from core.events.types import CardCreated
+from core.infra.config import CoreSettings, configure_settings, get_settings
+from core.application.processors.dead_letter import (
     build_attempt_entry,
     route_to_dead_letter,
 )
@@ -103,7 +103,7 @@ async def test_ac1_enqueuer_never_rejects_above_alert_threshold(
 
     enqueuer = ConsolidationEnqueuer()
 
-    with caplog.at_level(logging.WARNING, logger="okto_pulse.core.events.consolidation_enqueuer"):
+    with caplog.at_level(logging.WARNING, logger="core.events.consolidation_enqueuer"):
         async with db_factory() as session:
             for i in range(250):
                 event = CardCreated(
@@ -145,7 +145,7 @@ async def test_ac10_alert_fires_only_on_crossing(db_factory, s2_clean, caplog):
     configure_settings(CoreSettings(kg_queue_alert_threshold=100))
     enqueuer = ConsolidationEnqueuer()
 
-    with caplog.at_level(logging.WARNING, logger="okto_pulse.core.events.consolidation_enqueuer"):
+    with caplog.at_level(logging.WARNING, logger="core.events.consolidation_enqueuer"):
         async with db_factory() as session:
             for i in range(150):
                 event = CardCreated(
@@ -175,7 +175,7 @@ async def test_ac16_priority_high_for_cancelled_cards(db_factory, s2_clean):
     """AC16: a cancelled card lands with priority='high'; a normal create
     lands with priority='normal'. ORDER BY priority ASC then puts 'high'
     first (alphabetic ordering — 'h' < 'n')."""
-    from okto_pulse.core.events.types import CardCancelled
+    from core.events.types import CardCancelled
 
     enqueuer = ConsolidationEnqueuer()
     async with db_factory() as session:
@@ -290,12 +290,12 @@ async def test_worker_commit_uses_safe_write_guard_and_lifecycle(monkeypatch):
     readable through a live process handle.
     """
 
-    import okto_pulse.core.application.processors.consolidation as worker
-    from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-    from okto_pulse.core.kg.safe_write_lifecycle import (
+    import core.application.processors.consolidation as worker
+    from core.kg.interfaces.registry import get_kg_registry
+    from core.kg.safe_write_lifecycle import (
         LifecycleStepResult,
     )
-    from okto_pulse.core.kg.write_barrier import (
+    from core.kg.write_barrier import (
         BarrierMode,
         get_barrier_mode,
         require_write_token,
@@ -379,9 +379,9 @@ async def test_worker_commit_refuses_ack_when_checkpoint_fails(monkeypatch):
     o close_reopen_probe, que saiu do hot path por FR-4).
     """
 
-    import okto_pulse.core.application.processors.consolidation as worker
-    from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-    from okto_pulse.core.kg.safe_write_lifecycle import (
+    import core.application.processors.consolidation as worker
+    from core.kg.interfaces.registry import get_kg_registry
+    from core.kg.safe_write_lifecycle import (
         STEP_CHECKPOINT,
         LifecycleStepResult,
     )
@@ -432,7 +432,7 @@ async def test_worker_commit_error_still_drains_possible_autocommit(
 ):
     """A primitive error can follow an auto-commit plus compensation."""
 
-    import okto_pulse.core.application.processors.consolidation as worker
+    import core.application.processors.consolidation as worker
 
     events: list[str] = []
 

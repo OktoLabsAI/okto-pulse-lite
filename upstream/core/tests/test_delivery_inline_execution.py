@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand
-from okto_pulse.core.models.code_traceability import (
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand
+from core.models.code_traceability import (
     ImplementationTargetExecutionSubmission,
 )
 

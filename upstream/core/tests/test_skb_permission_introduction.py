@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import (
     GUIDELINE_ADOPTION_MANAGE,
     GUIDELINE_ASSESSMENTS_READ,
     GUIDELINE_ASSESSMENTS_RECORD,
@@ -20,7 +20,7 @@ from okto_pulse.core.domain.permissions import (
     get_builtin_presets,
     resolve_permissions,
 )
-from okto_pulse.core.ports.permission_policy import (
+from core.ports.permission_policy import (
     permission_introduction_manifests,
     registered_permission_flags,
     skb3_permission_introduction_v1,

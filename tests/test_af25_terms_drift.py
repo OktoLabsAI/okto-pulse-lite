@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from okto_pulse.community import acceptance
+from pulse_lite import acceptance
 
 
 ROOT = Path(__file__).resolve().parents[1]

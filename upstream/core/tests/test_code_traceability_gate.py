@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CODE_TRACEABILITY_CONTEXT_COLLECTION_LIMITS,
     CodeEvidence,
     CodeEvidenceAttestationBasis,
@@ -52,20 +52,20 @@ from okto_pulse.core.domain.code_traceability import (
     WorkspaceReproducibilityClaim,
     code_investigation_receipt_currentness,
 )
-from okto_pulse.core.models.schemas import BoardSettings, CodeTraceabilitySettings
-from okto_pulse.core.services.code_investigation import (
+from core.models.schemas import BoardSettings, CodeTraceabilitySettings
+from core.services.code_investigation import (
     CodeInvestigationService,
     effective_required_capabilities_for_subject,
     required_capabilities_for_subject,
     selector_scope_digest_for_subject,
 )
-from okto_pulse.core.services.code_traceability_gate import (
+from core.services.code_traceability_gate import (
     CodeTraceabilityGateEvaluator,
     CodeTraceabilityGatePhase,
     phases_for_transition,
     resolve_code_evidence_coverage_skip,
 )
-from okto_pulse.core.services.traceability import project_code_traceability_report
+from core.services.traceability import project_code_traceability_report
 from test_code_traceability_application import (
     H1,
     H2,
@@ -1278,8 +1278,8 @@ def test_transition_projection_defaults_to_non_blocking_advisory() -> None:
 async def test_transition_runtime_surfaces_advisory_when_adapter_is_unavailable(
     monkeypatch,
 ) -> None:
-    import okto_pulse.core.ports.relational_application as relational_application
-    from okto_pulse.core.services.main import evaluate_code_traceability_transition
+    import core.ports.relational_application as relational_application
+    from core.services.main import evaluate_code_traceability_transition
 
     def unavailable():
         raise RuntimeError("adapter unavailable")
@@ -1311,8 +1311,8 @@ async def test_transition_runtime_surfaces_advisory_when_adapter_is_unavailable(
 async def test_spec_code_evidence_coverage_is_deterministic_and_skippable(
     monkeypatch,
 ) -> None:
-    import okto_pulse.core.ports.relational_application as relational_application
-    from okto_pulse.core.services.main import (
+    import core.ports.relational_application as relational_application
+    from core.services.main import (
         evaluate_code_evidence_coverage_gate,
         evaluate_code_traceability_transition,
     )
@@ -1424,8 +1424,8 @@ async def test_spec_code_evidence_coverage_is_deterministic_and_skippable(
 async def test_spec_code_evidence_skip_does_not_mask_incomplete_projection(
     monkeypatch,
 ) -> None:
-    import okto_pulse.core.ports.relational_application as relational_application
-    from okto_pulse.core.services.main import evaluate_code_evidence_coverage_gate
+    import core.ports.relational_application as relational_application
+    from core.services.main import evaluate_code_evidence_coverage_gate
 
     context = CodeTraceabilityContext(
         board_id="board-1",
@@ -1480,11 +1480,11 @@ async def test_spec_code_evidence_skip_does_not_mask_incomplete_projection(
 async def test_spec_code_evidence_skip_does_not_mask_read_adapter_failure(
     monkeypatch,
 ) -> None:
-    import okto_pulse.core.ports.relational_application as relational_application
-    from okto_pulse.core.ports.relational_application import (
+    import core.ports.relational_application as relational_application
+    from core.ports.relational_application import (
         RelationalApplicationAdapterMissing,
     )
-    from okto_pulse.core.services.main import evaluate_code_evidence_coverage_gate
+    from core.services.main import evaluate_code_evidence_coverage_gate
 
     def unavailable_adapter():
         raise RelationalApplicationAdapterMissing("adapter unavailable")

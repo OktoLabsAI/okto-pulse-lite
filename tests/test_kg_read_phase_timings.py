@@ -5,7 +5,7 @@ import threading
 
 import pytest
 
-from okto_pulse.community.api import kg_routes
+from pulse_lite.api import kg_routes
 
 
 @pytest.mark.asyncio

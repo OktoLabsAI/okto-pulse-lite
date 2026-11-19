@@ -5,9 +5,9 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy import select, update
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.community.adapters.board_source_reader import CommunityBoardSourceReader
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Spec, ConsolidationQueue
+from core.application.processors.consolidation import ConsolidationProcessor
+from pulse_lite.adapters.board_source_reader import CommunityBoardSourceReader
+from pulse_lite.adapters.sqlalchemy_models import Board, Spec, ConsolidationQueue
 from test_projection_materialized_parity import (
     OWNED_RULES, materialize, relationship_set, source,
 )

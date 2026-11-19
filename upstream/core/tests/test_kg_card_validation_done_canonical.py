@@ -26,12 +26,12 @@ import uuid
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.cypher_templates import layer_filter_clause
-from okto_pulse.core.kg.rebuild_sources import RebuildSourceEnumerator
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.cypher_templates import layer_filter_clause
+from core.kg.rebuild_sources import RebuildSourceEnumerator
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.application.domain_event_delivery import DRAIN_BATCH_SIZE
-from okto_pulse.core.application.processors.consolidation import _process_queue_entry
+from core.application.domain_event_delivery import DRAIN_BATCH_SIZE
+from core.application.processors.consolidation import _process_queue_entry
 from sqlalchemy_test_models import (
     Board,
     ConsolidationQueue,
@@ -40,11 +40,11 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import CardCreate, CardMove
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.models.schemas import CardCreate, CardMove
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy_test_models import CardStatus
-from okto_pulse.core.services.main import CardService
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.services.main import CardService
+from core.services.resource_gate import ResourceGateService
 from kg_registry_testing import configure_real_graph_test_kg_registry
 from sqlalchemy_domain_event_delivery_store import build_test_event_processor
 
@@ -52,8 +52,8 @@ from sqlalchemy_domain_event_delivery_store import build_test_event_processor
 @pytest.fixture(autouse=True)
 def _real_delivery_evidence_adapter(monkeypatch, _register_test_relational_application_adapter):
     """Completion must use the actual card ledger, not the Spec-only test stub."""
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-    from okto_pulse.core.ports.relational_application import require_relational_application_adapter
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from core.ports.relational_application import require_relational_application_adapter
 
     monkeypatch.setattr(require_relational_application_adapter(), 'delivery_evidence',
         CommunityRelationalApplicationAdapter().delivery_evidence)
@@ -135,11 +135,11 @@ async def _approve_via_validation_gate(db_factory, board_id: str, card_id: str, 
                 source_channel="ui",
             )
         # Direct fixture setup must establish native semantic authorship before review.
-        from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+        from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
             CommunitySqlAlchemySemanticGuidelineAssessment,
         )
-        from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-        from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+        from core.domain.guideline_policy import PolicyEntityType
+        from core.domain.quality_canonicalization import canonical_sha256
 
         await db.flush()
         await CommunitySqlAlchemySemanticGuidelineAssessment(db).record_semantic_subject_mutation(
@@ -250,8 +250,8 @@ async def test_validation_gate_promotes_card_to_canonical(db_factory, delivery_m
     configure_real_graph_test_kg_registry()
     # The real parent projection now reads architecture classifications. Use
     # the production SQL reader instead of the retired partial test double.
-    from okto_pulse.community.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
-    from okto_pulse.core.ports.structured_spec import register_structured_spec_store
+    from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
+    from core.ports.structured_spec import register_structured_spec_store
     register_structured_spec_store(CommunitySqlAlchemyStructuredSpecStore())
     board_id = f"valdone-{uuid.uuid4().hex[:10]}"
     spec_id = f"spec-{uuid.uuid4().hex[:8]}"

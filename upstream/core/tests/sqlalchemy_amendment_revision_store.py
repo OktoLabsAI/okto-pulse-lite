@@ -3,7 +3,7 @@
 from sqlalchemy import select
 
 from sqlalchemy_test_models import ActivityLog, AmendmentHotfixRevision
-from okto_pulse.core.ports.amendment_revision import (
+from core.ports.amendment_revision import (
     AmendmentAuditRecord,
     AmendmentRevisionRecord,
 )

@@ -20,25 +20,25 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_r2i2_"))
 
-from okto_pulse.core.kg import canonical_cognitive_preservation as ccp
-from okto_pulse.core.kg.canonical_cognitive_preservation import (
+from core.kg import canonical_cognitive_preservation as ccp
+from core.kg.canonical_cognitive_preservation import (
     CognitiveSnapshot,
     RestoreResult,
     preservation_summary,
     restore_canonical_cognitive,
     snapshot_canonical_cognitive,
 )
-from okto_pulse.core.kg.primitives import _apply_graph_node_create
+from core.kg.primitives import _apply_graph_node_create
 from kg_schema_testing import (
     bootstrap_board_graph,
     open_board_connection,
     purge_board_graph_storage,
 )
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.source_maturity import (
     GRAPH_LAYER_CANONICAL,
     MATURITY_CANONICAL_ELIGIBLE,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from core.kg.transaction import TransactionOrchestrator
 from kg_registry_testing import (
     RealBoardCypherExecutorForTests,
     RealBoardGraphLifecycleForTests,
@@ -296,10 +296,10 @@ def test_unrestorable_edge_is_degraded_and_fallback_recorded(_tmp_rebuild_dir):
     assert holds >= 1
     # ...and that hold is operator-visible via the cognitive readiness store (the
     # same source the R7 canonical_partition_integrity drilldown reads).
-    from okto_pulse.core.kg.connectivity_guard import (
+    from core.kg.connectivity_guard import (
         CANONICAL_LEARNING_WORKING_ONLY_REASON,
     )
-    from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
+    from core.kg.rebuild_audit import CognitiveConsolidationItemStore
     store = CognitiveConsolidationItemStore(base_dir=_tmp_rebuild_dir)
     gen = store.latest_generation(board_id)
     assert gen is not None
@@ -349,7 +349,7 @@ def test_unreadable_graph_is_recorded_not_silently_passed(monkeypatch):
         def execute_read_only(self, *_args, **_kwargs):
             raise RuntimeError("simulated corrupted graph")
 
-    from okto_pulse.core.kg.interfaces import get_kg_registry
+    from core.kg.interfaces import get_kg_registry
 
     monkeypatch.setattr(
         get_kg_registry(),

@@ -4,15 +4,15 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
-from okto_pulse.core.domain.permissions import ALL_FLAGS
-from okto_pulse.core.models.delivery_readiness import ReadinessReadQuery
-from okto_pulse.core.ports.delivery_readiness import (
+from core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
+from core.domain.permissions import ALL_FLAGS
+from core.models.delivery_readiness import ReadinessReadQuery
+from core.ports.delivery_readiness import (
     READINESS_PERMISSION_OPERATIONS, ReadinessAccess, ReadinessAccessDenied, ReadinessActor,
     ReadinessCard, ReadinessReadError, ReadinessSnapshot, resolve_readiness_access,
 )
-from okto_pulse.core.ports.permission_policy import PermissionSet
-from okto_pulse.core.services.delivery_readiness import (
+from core.ports.permission_policy import PermissionSet
+from core.services.delivery_readiness import (
     PreparedDeliveryReadiness, compose_authorized_delivery_diagnostics, serialize_readiness_response,
 )
 from test_delivery_obligation_assessment import snapshot, with_facts

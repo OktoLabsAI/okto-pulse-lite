@@ -6,10 +6,10 @@ import uuid
 import pytest
 from native_subject_testing import record_native_subject_authority
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
-from okto_pulse.core.services import architecture as architecture_module
-from okto_pulse.core.services import resource_gate as resource_gate_module
+from core.services import architecture as architecture_module
+from core.services import resource_gate as resource_gate_module
 from sqlalchemy_test_models import (
     ArchitectureDesign,
     Board,
@@ -24,14 +24,14 @@ from sqlalchemy_test_models import (
     Spec,
     SpecKnowledgeBase,
 )
-from okto_pulse.core.models.schemas import IdeationMove
-from okto_pulse.core.services.main import IdeationService
-from okto_pulse.core.services.architecture import (
+from core.models.schemas import IdeationMove
+from core.services.main import IdeationService
+from core.services.architecture import (
     ArchitectureFindingRunStore,
     ARCHITECTURE_FINDING_ACTIVE,
     ARCHITECTURE_FINDING_RESOLVED,
 )
-from okto_pulse.core.services.architecture_observability import (
+from core.services.architecture_observability import (
     METRIC_DONE_BLOCKER_TOTAL,
     METRIC_GATE_EVAL_DURATION_MS,
     METRIC_PROJECTION_TOTAL,
@@ -39,12 +39,12 @@ from okto_pulse.core.services.architecture_observability import (
     get_architecture_metric_samples,
     reset_architecture_observability_for_tests,
 )
-from okto_pulse.core.services.resource_gate import (
+from core.services.resource_gate import (
     ResourceGateJustificationRequired,
     ResourceGateService,
     ResourceGateViolation,
 )
-from okto_pulse.core.services.resource_lineage import (
+from core.services.resource_lineage import (
     CoverageObligation,
     METRIC_COVERAGE_UNCOVERED_TOTAL,
     LineageEntityRef,

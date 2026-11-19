@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CANONICAL_AUDIT_OPERATIONS,
     CONSOLIDABLE_ARTIFACT_TYPES,
     CognitiveMarkerErrorCode,
@@ -41,7 +41,7 @@ from okto_pulse.core.kg.rebuild_audit import (
     reset_pending_counter,
     validate_kg_rebuilt_event,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
+from core.kg.rebuild_generation import generate_kg_generation_id
 
 
 BOARD = "board-001"
@@ -490,7 +490,7 @@ def test_consolidable_artifact_types_frozen() -> None:
 
 
 def test_confirmation_fingerprint_is_deterministic_and_hides_raw() -> None:
-    from okto_pulse.core.kg.rebuild_audit import confirmation_fingerprint
+    from core.kg.rebuild_audit import confirmation_fingerprint
 
     raw = "conf_super_secret_abc_123"
     a = confirmation_fingerprint(raw)
@@ -504,7 +504,7 @@ def test_confirmation_fingerprint_is_deterministic_and_hides_raw() -> None:
 
 
 def test_confirmation_fingerprint_rejects_empty() -> None:
-    from okto_pulse.core.kg.rebuild_audit import confirmation_fingerprint
+    from core.kg.rebuild_audit import confirmation_fingerprint
 
     with pytest.raises(ValueError):
         confirmation_fingerprint("")
@@ -517,7 +517,7 @@ def test_build_kg_rebuilt_event_handler_publishes_then_marks(
     KGRebuiltEventPublisher AND call CognitivePendingMarker. If either
     primitive is removed, this test breaks loudly."""
 
-    from okto_pulse.core.kg.rebuild_audit import (
+    from core.kg.rebuild_audit import (
         build_kg_rebuilt_event_handler,
     )
 
@@ -571,7 +571,7 @@ def test_handler_skips_marker_when_publish_fails(base_dir: Path) -> None:
     """If publish fails the marker must NOT run — otherwise the cognitive
     queue receives work whose audit row was lost."""
 
-    from okto_pulse.core.kg.rebuild_audit import (
+    from core.kg.rebuild_audit import (
         build_kg_rebuilt_event_handler,
     )
 
@@ -604,7 +604,7 @@ def test_handler_skips_marker_when_kg_generation_id_missing(
 ) -> None:
     """A real report-backed failure publishes but has no cognitive generation."""
 
-    from okto_pulse.core.kg.rebuild_audit import (
+    from core.kg.rebuild_audit import (
         build_kg_rebuilt_event_handler,
     )
 
@@ -632,7 +632,7 @@ def test_handler_resolver_exception_is_not_misclassified_as_empty_sources(
 ) -> None:
     """A missing/corrupt manifest is retryable, not a valid empty board."""
 
-    from okto_pulse.core.kg.rebuild_audit import (
+    from core.kg.rebuild_audit import (
         build_kg_rebuilt_event_handler,
     )
 
@@ -657,7 +657,7 @@ def test_handler_resolver_exception_is_not_misclassified_as_empty_sources(
 def test_handler_accepts_durable_empty_source_marker(base_dir: Path) -> None:
     """A genuinely empty manifest remains a successful terminal delivery."""
 
-    from okto_pulse.core.kg.rebuild_audit import (
+    from core.kg.rebuild_audit import (
         build_kg_rebuilt_event_handler,
     )
 
@@ -682,7 +682,7 @@ def test_handler_marker_failure_keeps_composite_delivery_retryable(
 ) -> None:
     """Accepted publication cannot hide a failed cognitive marker."""
 
-    from okto_pulse.core.kg.rebuild_audit import (
+    from core.kg.rebuild_audit import (
         CognitiveMarkerErrorCode,
         build_kg_rebuilt_event_handler,
     )
@@ -717,10 +717,10 @@ def test_confirmation_store_consume_records_safe_audit(
     row for the consumed outcome, with confirmation_fingerprint and
     NOT the raw confirmation_id."""
 
-    from okto_pulse.core.kg.rebuild_audit import (
+    from core.kg.rebuild_audit import (
         confirmation_fingerprint,
     )
-    from okto_pulse.core.kg.rebuild_confirmation import (
+    from core.kg.rebuild_confirmation import (
         RebuildConfirmationStore,
     )
 
@@ -766,7 +766,7 @@ def test_confirmation_store_audit_covers_every_destructive_outcome(
     """br_48da2f8a + br_d379c40d: every destructive outcome must leave
     an audit trail when the recorder is wired."""
 
-    from okto_pulse.core.kg.rebuild_confirmation import (
+    from core.kg.rebuild_confirmation import (
         RebuildConfirmationStore,
     )
 
@@ -878,7 +878,7 @@ def test_confirmation_store_does_not_leak_raw_token_in_any_audit_path(
     consumption attempts and assert the raw confirmation_id NEVER
     appears verbatim."""
 
-    from okto_pulse.core.kg.rebuild_confirmation import (
+    from core.kg.rebuild_confirmation import (
         RebuildConfirmationStore,
     )
 

@@ -20,28 +20,28 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     CommunityDatabaseRuntime,
     build_community_engine,
     build_community_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board as BoardRow,
     Card as CardRow,
 )
-from okto_pulse.community.adapters import sqlalchemy_unit_of_work as uow_mod
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters import sqlalchemy_unit_of_work as uow_mod
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWork,
     build_community_unit_of_work_factory,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.knowledge_propagation import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.knowledge_propagation import (
     KnowledgeCreationRaceError,
 )
-from okto_pulse.core.domain.entities import Board
-from okto_pulse.core.domain.knowledge_selection import KnowledgeTargetType
-from okto_pulse.core.ports.knowledge_propagation import KnowledgeTargetKey
+from core.domain.entities import Board
+from core.domain.knowledge_selection import KnowledgeTargetType
+from core.ports.knowledge_propagation import KnowledgeTargetKey
 
 
 @pytest.fixture
@@ -252,12 +252,12 @@ def test_synchronize_preserves_non_target_integrity_error_with_race_envelope(
 
 
 def test_ac2_unit_of_work_satisfies_ports(_temp_session_factory):
-    from okto_pulse.core.repositories.interfaces.repositories import (
+    from core.repositories.interfaces.repositories import (
         BoardRepository,
         IdeationRepository,
         SpecRepository,
     )
-    from okto_pulse.core.repositories.interfaces.unit_of_work import PulseUnitOfWork
+    from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
 
     sf = _temp_session_factory
     factory = build_community_unit_of_work_factory(sf)

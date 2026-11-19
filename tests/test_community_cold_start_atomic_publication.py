@@ -26,15 +26,15 @@ from typing import Any, Iterator
 import pytest
 import uvicorn
 
-import okto_pulse.community as community_package
-import okto_pulse.community.app as community_app_module
-import okto_pulse.community.adapters.mcp_host as mcp_host_module
-import okto_pulse.community.adapters.resources as community_resources
-import okto_pulse.community.adapters.runtime_composition as composition_module
-import okto_pulse.community.runtime as community_runtime_module
-import okto_pulse.core.mcp.server as core_server
-from okto_pulse.core.composition import RuntimeComposition, runtime_composition_scope
-from okto_pulse.core.ports.mcp_resources import (
+import pulse_lite as community_package
+import pulse_lite.app as community_app_module
+import pulse_lite.adapters.mcp_host as mcp_host_module
+import pulse_lite.adapters.resources as community_resources
+import pulse_lite.adapters.runtime_composition as composition_module
+import pulse_lite.runtime as community_runtime_module
+import core.mcp.server as core_server
+from core.composition import RuntimeComposition, runtime_composition_scope
+from core.ports.mcp_resources import (
     RESOURCE_KIND_OPERATIONAL,
     McpResourceCatalogError,
     McpResourceManifest,
@@ -43,7 +43,7 @@ from okto_pulse.core.ports.mcp_resources import (
 )
 
 
-_MAIN_MODULE = "okto_pulse.community.main"
+_MAIN_MODULE = "pulse_lite.main"
 _PROBE_URI = "okto-pulse://community/cold-start-atomicity-probe"
 _COLLISION_URI = "okto-pulse://workflows/preflight"
 _READY_MESSAGE = "Startup complete - The application is ready"

@@ -4,9 +4,9 @@ import threading
 import time
 
 import pytest
-from okto_pulse.community.adapters import graph_operation_guards as guards
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout
+from pulse_lite.adapters import graph_operation_guards as guards
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.interfaces.graph_errors import GraphQueryTimeout
 
 
 def test_closing_guard_uses_caller_deadline_without_late_pin(monkeypatch):

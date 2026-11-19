@@ -8,10 +8,10 @@ from sqlalchemy.exc import IntegrityError
 
 import test_learning_capture_rest as rest
 import test_learning_capture_writer as writer
-from okto_pulse.community.adapters.sqlalchemy_models import KGCognitiveSource, KGCognitiveSourceRevision
-from okto_pulse.core.application.use_cases.learning_capture import LEARNING_CAPTURE_HISTORY_PERMISSIONS
-from okto_pulse.core.ports.kg_cognitive_source import CognitiveSourceError
-from okto_pulse.core.ports.permission_policy import set_permission_flag
+from pulse_lite.adapters.sqlalchemy_models import KGCognitiveSource, KGCognitiveSourceRevision
+from core.application.use_cases.learning_capture import LEARNING_CAPTURE_HISTORY_PERMISSIONS
+from core.ports.kg_cognitive_source import CognitiveSourceError
+from core.ports.permission_policy import set_permission_flag
 
 runtime = writer.runtime
 capture_api = rest.api
@@ -82,7 +82,7 @@ async def test_history_preserves_capture_after_literal_head_and_detects_older_co
     assert await store.enumerate(writer.BOARD) == before
 
     # Inject a corrupt read without weakening the database's write protection.
-    from okto_pulse.community.adapters import sqlalchemy_kg_cognitive_source as module
+    from pulse_lite.adapters import sqlalchemy_kg_cognitive_source as module
     original_record = module._revision_record
     observed = []
 

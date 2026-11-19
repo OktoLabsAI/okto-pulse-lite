@@ -3,16 +3,16 @@
 import pytest
 from sqlalchemy import false, select
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_models import SemanticGuidelineBindingConfigurationRow
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_models import SemanticGuidelineBindingConfigurationRow
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
     CommunitySqlAlchemySemanticGuidelineAssessment,
 )
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-from okto_pulse.core.ports.guideline_policy import GuidelinePolicyDigestConflict
+from core.domain.guideline_policy import PolicyEntityType
+from core.ports.guideline_policy import GuidelinePolicyDigestConflict
 from test_f3_guideline_authoring_retirement import _authority_rows
 from test_skb3_semantic_guideline_persistence import _seed_semantic_authority, _sqlite_engine
 

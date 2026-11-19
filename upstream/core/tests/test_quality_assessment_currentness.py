@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentCurrentness,
     AssessmentDigestSet,
     AssessmentKind,
@@ -26,7 +26,7 @@ from okto_pulse.core.domain.quality_assessment import (
     evaluate_assessment_currentness,
     project_assessment_receipt_view,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+from core.domain.quality_canonicalization import canonical_sha256
 
 
 def _digests(seed: str = "base") -> AssessmentDigestSet:
@@ -114,7 +114,7 @@ def test_native_receipt_view_preserves_current_and_previous(head, edition, expec
 
 @pytest.mark.parametrize("origin,source", [("legacy_import", "native"), ("semantic_writer", "native"), ("human_or_agent", "legacy_migration")])
 def test_projection_refuses_removed_identity_even_with_current_edition(origin, source):
-    from okto_pulse.core.services.quality_projection_currentness import (
+    from core.services.quality_projection_currentness import (
         QualityProjectionCurrentnessError,
         evaluate_quality_projection_currentness,
     )
@@ -132,7 +132,7 @@ def test_projection_refuses_removed_identity_even_with_current_edition(origin, s
 @pytest.mark.parametrize("field", ["assessed", "current"])
 @pytest.mark.parametrize("edition", [None, 0, -1, True, "1", 1.0])
 def test_projection_requires_explicit_positive_integer_editions(field, edition):
-    from okto_pulse.core.services.quality_projection_currentness import (
+    from core.services.quality_projection_currentness import (
         QualityProjectionCurrentnessError, evaluate_quality_projection_currentness,
     )
     subject = {"id": "r1", "version": 7, "edition": edition if field == "current" else 1}
@@ -149,7 +149,7 @@ def test_projection_requires_explicit_positive_integer_editions(field, edition):
 
 @pytest.mark.parametrize("assessed_edition,current_edition,current", [(1, 1, True), (1, 2, False)])
 def test_projection_uses_native_edition_without_technical_drift_fallback(assessed_edition, current_edition, current):
-    from okto_pulse.core.services.quality_projection_currentness import evaluate_quality_projection_currentness
+    from core.services.quality_projection_currentness import evaluate_quality_projection_currentness
     result = evaluate_quality_projection_currentness(
         board_id="b1", subject_type="refinement", subject_id="r1",
         assessed_subject_version=7, assessed_subject_edition=assessed_edition,

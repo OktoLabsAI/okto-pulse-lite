@@ -4,14 +4,14 @@ from datetime import UTC, datetime
 
 import pytest
 
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     ANALYTICS_FOUNDATION_CONTRACT_VERSION,
     AnalyticsFilterClause,
     AnalyticsFoundationProjection,
     AnalyticsFoundationQuery,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.ports.analytics_workspace import (
+from core.ports.analytics_workspace import (
     AnalyticsPanelEnvelope,
     AnalyticsPanelState,
     AnalyticsSortClause,
@@ -19,7 +19,7 @@ from okto_pulse.core.ports.analytics_workspace import (
     AnalyticsWorkspaceLevel,
     AnalyticsWorkspaceQuery,
 )
-from okto_pulse.core.services.analytics_workspace import AnalyticsWorkspaceService
+from core.services.analytics_workspace import AnalyticsWorkspaceService
 
 
 def _foundation(*, actor: str = "actor:user-1") -> AnalyticsFoundationQuery:

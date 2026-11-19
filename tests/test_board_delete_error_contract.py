@@ -5,15 +5,15 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import IntegrityError
 
-from okto_pulse.community.api import boards
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import (
+from pulse_lite.api import boards
+from pulse_lite.adapters.sqlalchemy_kg_governance import (
     BoardRelationalErasureError,
 )
-from okto_pulse.core.ports.board_erasure_control import BoardErasureLockContention
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.ports.board_erasure_control import BoardErasureLockContention
+from core.ports.global_discovery_recovery_control import (
     GlobalDiscoveryWriterContention,
 )
-from okto_pulse.core.ports.authentication import Principal
+from core.ports.authentication import Principal
 
 
 @pytest.mark.parametrize(

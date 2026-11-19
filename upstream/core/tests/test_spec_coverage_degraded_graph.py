@@ -6,18 +6,18 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.service_catalog import CoreAnalyticsOperations
-from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout
-from okto_pulse.core.models.spec_coverage_query import SpecCoverageResponse
-from okto_pulse.core.ports.spec_coverage_query import SpecCoverageGraphFacts
-from okto_pulse.core.services.spec_coverage_query import project_spec_coverage
-from okto_pulse.core.services import spec_coverage_query as projection
+from core.application.service_catalog import CoreAnalyticsOperations
+from core.kg.interfaces.graph_errors import GraphQueryTimeout
+from core.models.spec_coverage_query import SpecCoverageResponse
+from core.ports.spec_coverage_query import SpecCoverageGraphFacts
+from core.services.spec_coverage_query import project_spec_coverage
+from core.services import spec_coverage_query as projection
 from test_spec_coverage_query import QUERY, source
 
 
 def catalog(monkeypatch, reader):
     monkeypatch.setattr(
-        'okto_pulse.core.ports.relational_application.require_relational_application_adapter',
+        'core.ports.relational_application.require_relational_application_adapter',
         lambda: SimpleNamespace(spec_coverage_read=lambda _: reader),
     )
     return CoreAnalyticsOperations(object())

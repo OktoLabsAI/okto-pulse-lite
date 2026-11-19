@@ -2,9 +2,9 @@
 from dataclasses import replace
 
 import pytest
-from okto_pulse.core.kg.cognitive_rebuild import select_decision_heads, matches_literal_decision
-from okto_pulse.core.kg.schemas import NodeCandidate
-from okto_pulse.core.ports.kg_cognitive_source import CognitiveSourceRecord
+from core.kg.cognitive_rebuild import select_decision_heads, matches_literal_decision
+from core.kg.schemas import NodeCandidate
+from core.ports.kg_cognitive_source import CognitiveSourceRecord
 
 
 def candidate():
@@ -67,8 +67,8 @@ async def test_recovery_cannot_bypass_worker_transaction_boundary(
     monkeypatch, agent, context, deferred, overrides,
 ):
     from types import SimpleNamespace
-    from okto_pulse.core.kg import primitives
-    from okto_pulse.core.kg.schemas import CommitConsolidationRequest
+    from core.kg import primitives
+    from core.kg.schemas import CommitConsolidationRequest
     async def session(*args, **kwargs):
         return SimpleNamespace(artifact_type="spec")
     monkeypatch.setattr(primitives, "get_kg_registry", lambda: object())
@@ -87,13 +87,13 @@ async def test_recovery_cannot_bypass_worker_transaction_boundary(
     ("source_artifact_ref", "spec:foreign:decision:d"), ("human_curated", True),
 ])
 def test_existing_graph_identity_conflict_is_refused(field, value):
-    from okto_pulse.core.kg.cognitive_rebuild import require_existing_decision_matches
+    from core.kg.cognitive_rebuild import require_existing_decision_matches
     head = record("node", 1)
     with pytest.raises(ValueError, match="existing_identity_conflict"):
         require_existing_decision_matches(head, {**head.payload, field: value})
 
 
 def test_existing_identity_retains_ephemeral_recovery_session():
-    from okto_pulse.core.kg.cognitive_rebuild import require_existing_decision_matches
+    from core.kg.cognitive_rebuild import require_existing_decision_matches
     head = record("node", 1)
     require_existing_decision_matches(head, {**head.payload, "source_session_id": "recovery"})

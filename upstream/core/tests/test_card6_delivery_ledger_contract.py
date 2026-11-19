@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DELIVERY_OUTBOX_EVENT_TYPE,
     DELIVERY_OUTBOX_REASON,
     DELIVERY_WORK_KIND,

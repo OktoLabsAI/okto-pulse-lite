@@ -13,16 +13,16 @@ from fastapi.testclient import TestClient
 from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Story
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.stories import router as stories_router
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.application_persistence import (
+from pulse_lite.adapters.sqlalchemy_models import Base, Story
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.stories import router as stories_router
+from core.domain.realm import RealmScope
+from core.ports.application_persistence import (
     get_application_persistence_port,
     register_application_persistence_port,
     reset_application_persistence_port_for_tests,

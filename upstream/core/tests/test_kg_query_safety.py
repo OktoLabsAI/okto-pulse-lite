@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 import pytest
 
-from okto_pulse.core.mcp.kg_query_safety import (
+from core.mcp.kg_query_safety import (
     CYPHER_DEFAULT_ROWS,
     CYPHER_HARD_CAP_ROWS,
     KGCypherResponseSanitizer,
@@ -325,7 +325,7 @@ async def _stub_get_board_agent(_board_id: str):
 
 
 def _fresh_mcp(name: str):
-    from okto_pulse.core.mcp.catalog import CoreMcpCatalog
+    from core.mcp.catalog import CoreMcpCatalog
 
     return CoreMcpCatalog(name=name, version="test")
 
@@ -334,8 +334,8 @@ def _fresh_mcp(name: str):
 def query_policy_for_response_boundary_tests(monkeypatch):
     # These tests isolate payload/auth boundaries. Actual repository policy
     # resolution and endpoint clamps have their own persistence tests.
-    from okto_pulse.core.ports.kg_query_policy import KGQueryPolicy
-    from okto_pulse.core.mcp import kg_power_tools
+    from core.ports.kg_query_policy import KGQueryPolicy
+    from core.mcp import kg_power_tools
 
     async def read(board_id, board_agent):
         return KGQueryPolicy()
@@ -347,7 +347,7 @@ def query_policy_for_response_boundary_tests(monkeypatch):
 async def test_natural_handler_rejects_oversize_before_executor():
     """FR0 wired: an oversize query is rejected and the executor (which resolves
     the embedding provider) is NEVER called."""
-    import okto_pulse.core.mcp.kg_power_tools as kpt
+    import core.mcp.kg_power_tools as kpt
 
     calls = {"executor": 0}
 
@@ -378,7 +378,7 @@ async def test_natural_handler_rejects_oversize_before_executor():
 async def test_natural_handler_runs_executor_for_normal_query():
     """A within-bounds query reaches the executor (the guard does not over-block)
     and FR3 rounding is applied to the response."""
-    import okto_pulse.core.mcp.kg_power_tools as kpt
+    import core.mcp.kg_power_tools as kpt
 
     calls = {"executor": 0}
 
@@ -407,7 +407,7 @@ async def test_natural_handler_runs_executor_for_normal_query():
 async def test_cypher_handler_sanitizes_bounds_and_rounds():
     """FR1/FR2/FR3 wired: the cypher handler strips embeddings, applies the
     agent-safe default limit, and rounds — through the real tool path."""
-    import okto_pulse.core.mcp.kg_power_tools as kpt
+    import core.mcp.kg_power_tools as kpt
 
     seen = {"max_rows": None}
 
@@ -449,8 +449,8 @@ async def test_cypher_handler_sanitizes_bounds_and_rounds():
 
 @pytest.mark.asyncio
 async def test_cypher_handler_reports_native_deadline_after_executor_ends():
-    import okto_pulse.core.mcp.kg_power_tools as kpt
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout
+    import core.mcp.kg_power_tools as kpt
+    from core.kg.interfaces.graph_errors import GraphQueryTimeout
 
     finished = []
 
@@ -479,7 +479,7 @@ async def test_cypher_handler_reports_native_deadline_after_executor_ends():
 @pytest.mark.asyncio
 async def test_cypher_handler_rejects_above_hard_cap():
     """FR2 wired: a request above the hard cap is rejected before execution."""
-    import okto_pulse.core.mcp.kg_power_tools as kpt
+    import core.mcp.kg_power_tools as kpt
 
     calls = {"executor": 0}
 

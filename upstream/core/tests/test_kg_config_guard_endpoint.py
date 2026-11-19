@@ -1,7 +1,7 @@
 """F4: runtime tuning is absent from the public application contract."""
-from okto_pulse.core.application.use_cases import operational_rest
-from okto_pulse.core.application.service_catalog import CoreApplicationServiceCatalog
-from okto_pulse.core.ports.application_services import ApplicationServiceCatalog
+from core.application.use_cases import operational_rest
+from core.application.service_catalog import CoreApplicationServiceCatalog
+from core.ports.application_services import ApplicationServiceCatalog
 
 
 def test_public_runtime_tuning_contract_is_retired():

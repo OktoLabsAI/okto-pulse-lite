@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from okto_pulse.core.mcp.ska_tool_manifest import (
+from core.mcp.ska_tool_manifest import (
     build_ska_tool_manifest,
     checked_in_manifest_path,
     verify_checked_in_manifest,

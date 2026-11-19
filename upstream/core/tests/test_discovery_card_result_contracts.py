@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.services import discovery_executor as executor
+from core.services import discovery_executor as executor
 
 
 def selected_fr():
@@ -114,7 +114,7 @@ async def test_fr_named_identity_in_linked_criteria_does_not_match_ac_position(m
 @pytest.mark.asyncio
 @pytest.mark.parametrize("partial", [False, True])
 async def test_natural_query_preserves_warning_and_any_partial_rows(monkeypatch, partial):
-    from okto_pulse.core.kg import tier_power
+    from core.kg import tier_power
 
     nodes = [{"node_id": "n1", "title": "Partial hit", "node_type": "Decision", "similarity": 0.5}] if partial else []
     monkeypatch.setattr(tier_power, "execute_natural_query", lambda *args, **kwargs: {
@@ -173,7 +173,7 @@ async def test_supersedence_bounds_cycles_and_reports_missing_local_targets(monk
 
 @pytest.mark.asyncio
 async def test_contradiction_with_nullable_confidence_is_still_reported(monkeypatch):
-    from okto_pulse.core.kg import kg_service
+    from core.kg import kg_service
 
     monkeypatch.setattr(kg_service, "get_kg_service", lambda: SimpleNamespace(
         find_contradictions=lambda *args, **kwargs: [

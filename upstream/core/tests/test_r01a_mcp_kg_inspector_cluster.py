@@ -1,7 +1,7 @@
 """F4 retires inspector tools; MCP persistence must still use application UoW."""
 import ast
 from pathlib import Path
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 
 
 def test_retired_inspectors_have_no_hidden_handlers():

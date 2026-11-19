@@ -8,22 +8,22 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.agents import router as agents_router
-from okto_pulse.core.application.boundary.agent_secret_surface_gate import (
+from pulse_lite.api.agents import router as agents_router
+from core.application.boundary.agent_secret_surface_gate import (
     KIND_PLAINTEXT_AGENT_PERSISTENCE,
     KIND_PERSISTED_SECRET_FIELD,
     KIND_RESPONSE_SECRET_FIELD,
     run_agent_secret_surface_gate,
 )
-from okto_pulse.community.api.auth_deps import (
+from pulse_lite.api.auth_deps import (
     get_current_principal,
 )
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.models.schemas import AgentCreate, AgentResponse, AgentRevealResponse
-from okto_pulse.core.ports.mcp_auth import McpCredential, mcp_credential_from_sources
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
-from okto_pulse.core.services import AgentService
+from core.infra.database import get_db, get_session_factory
+from core.models.schemas import AgentCreate, AgentResponse, AgentRevealResponse
+from core.ports.mcp_auth import McpCredential, mcp_credential_from_sources
+from core.ports.authentication import Principal
+from core.ports.permission_policy import registered_permission_flags
+from core.services import AgentService
 
 USER = "af14-user"
 
@@ -36,7 +36,7 @@ class _HarnessMcpAuthenticator:
         if credential is None:
             return None
         async with self._session_factory() as db:
-            from okto_pulse.core.services.application_agents import (
+            from core.services.application_agents import (
                 authenticate_agent_by_api_key,
             )
 
@@ -97,7 +97,7 @@ async def test_af14_service_persists_marker_and_authenticates_by_hash():
 
 @pytest.mark.asyncio
 async def test_af14_mcp_query_header_and_bearer_authenticate_by_hash():
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     session_factory = get_session_factory()
     register_mcp_test_runtime(

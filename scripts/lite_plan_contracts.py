@@ -316,7 +316,7 @@ def output_for() -> dict:
         },
         "pulse_list": {"items": array(entity), "next_cursor": nullable(CURSOR), "total_hint": nullable(REVISION)},
         "pulse_read": {
-            "result": {"anyOf": [entity, ref("LineageResponse"), ref("BoardSettings"), TEXT]},
+            "result": {"anyOf": [entity, ref("LineageResponse"), ref("BoardSettings"), ref("LiteOperationalResource")]},
             "revision": REVISION, "provenance": array(ref("LiteEntityReference")),
         },
         "pulse_next": next_guide["properties"],
@@ -466,6 +466,10 @@ def main() -> None:
 
     baseline = read_json(INVENTORY / "baseline-openapi.json")["components"]["schemas"]
     models = convert_refs(baseline) | lite_models()
+    resource_schema = read_json(CONTRACTS / "operational-resource.schema.json")
+    models["LiteOperationalResource"] = {
+        key: value for key, value in resource_schema.items() if key not in {"$schema", "$id"}
+    }
     tools = read_json(INVENTORY / "baseline-mcp-schemas.json")
     inputs = input_for(models, tools)
     outputs = output_for()

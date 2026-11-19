@@ -3,12 +3,12 @@ from dataclasses import replace
 import okto_grafx
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     ProjectionActiveSetIntent, ProjectionActiveSetReconciliationError, ProjectionEdgeRef,
     ProjectionLogicalEdgeRef, ProjectionRemovalOnlyIntent,
 )
-from okto_pulse.core.ports.card_projection import card_scenario_rule
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from core.ports.card_projection import card_scenario_rule
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
 
 RULE = card_scenario_rule(card_reference=True, spec_reference=False)
 BOTH = card_scenario_rule(card_reference=True, spec_reference=True)
@@ -91,7 +91,7 @@ async def test_origin_change_keeps_one_owned_relation(projection):
 
 
 async def test_worker_origin_change_compensation_preserves_previous_provenance(projection):
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
     provider, kind, intent, rows = projection
     before = await rows()
     async with await provider.begin('board') as scope:

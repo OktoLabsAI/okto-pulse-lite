@@ -21,7 +21,7 @@ from sqlalchemy_test_models import (
     StoryStatus,
     Topic,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     BoardResponse,
     IdeationResponse,
     IdeationSummary,
@@ -29,8 +29,8 @@ from okto_pulse.core.models.schemas import (
     RefinementSummary,
     SpecSummary,
 )
-from okto_pulse.core.ports.application_persistence import ApplicationRecord
-from okto_pulse.core.services.main import (
+from core.ports.application_persistence import ApplicationRecord
+from core.services.main import (
     BoardService,
     IdeationService,
     RefinementService,

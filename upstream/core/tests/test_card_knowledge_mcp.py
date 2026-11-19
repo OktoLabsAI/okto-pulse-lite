@@ -11,7 +11,7 @@ factory exposed by conftest.
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 from mcp_runtime_testing import register_mcp_test_runtime
 
@@ -21,7 +21,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Spec, SpecStatus, Card, CardStatus, CardType
 
 
@@ -44,7 +44,7 @@ def _stub_ctx():
 @pytest.fixture
 async def _seed_card():
     """Create a board+spec+card baseline and return their IDs."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     db_factory = get_session_factory()
     spec_id = str(uuid.uuid4())
@@ -99,7 +99,7 @@ async def _seed_card():
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     tool = await mcp_server.mcp.get_tool(name)

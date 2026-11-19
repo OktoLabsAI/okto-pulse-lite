@@ -18,11 +18,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import analytics as analytics_api
-from okto_pulse.community.api.analytics import router as analytics_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api import analytics as analytics_api
+from pulse_lite.api.analytics import router as analytics_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from core.infra.database import get_db, get_session_factory
 
 USER = "r01a-fu2c-user"
 OTHER = "r01a-fu2c-other"
@@ -55,8 +55,8 @@ async def _seed_board(owner: str = USER) -> str:
 
 
 async def _seed_spec(board_id: str) -> str:
-    from okto_pulse.core.models.schemas import SpecCreate
-    from okto_pulse.core.services import SpecService
+    from core.models.schemas import SpecCreate
+    from core.services import SpecService
 
     async with get_session_factory()() as db:
         spec = await SpecService(db).create_spec(
@@ -136,10 +136,10 @@ async def test_spec_analytics_200_board_404_spec_404() -> None:
 
 @pytest.mark.asyncio
 async def test_quality_use_case_matches_reader() -> None:
-    from okto_pulse.core.application.use_cases import BoardQualityCommand, BoardQualityUseCase
-    from okto_pulse.core.application.use_cases.base import ActorContext
+    from core.application.use_cases import BoardQualityCommand, BoardQualityUseCase
+    from core.application.use_cases.base import ActorContext
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
-    from okto_pulse.core.services.analytics_service import compute_quality
+    from core.services.analytics_service import compute_quality
 
     board_id = await _seed_board()
     async with get_session_factory()() as db:
@@ -156,7 +156,7 @@ async def test_quality_use_case_matches_reader() -> None:
 
 @pytest.mark.asyncio
 async def test_spec_analytics_reader_returns_none_for_missing_spec() -> None:
-    from okto_pulse.core.services.analytics_service import compute_spec_analytics
+    from core.services.analytics_service import compute_spec_analytics
 
     board_id = await _seed_board()
     async with get_session_factory()() as db:

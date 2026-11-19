@@ -2,7 +2,7 @@
 ac_527bc003; negative scenario ts_d1ddd3c9).
 
 Behavioral proof that:
-  * the gate guards the ENTIRE ``src/okto_pulse/core`` runtime and is GREEN on the
+  * the gate guards the ENTIRE ``src/core`` runtime and is GREEN on the
     current tree (every ORM-definition coupling is allowlisted with owner +
     removal date);
   * a NEW consumer outside the FROZEN allowlist FAILS (delta-aware teeth) — incl.
@@ -22,7 +22,7 @@ import pathlib
 
 import pytest
 
-from okto_pulse.core.repositories.core_orm_import_gate import (
+from core.repositories.core_orm_import_gate import (
     CORE_ORM_IMPORT_ALLOWLIST,
     RETIRED_CORE_ORM_IMPORT_ALLOWLIST,
     core_orm_allowlist_only_shrinks,
@@ -35,7 +35,7 @@ _CORE = pathlib.Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "co
 
 
 def _mirror(tmp_path: pathlib.Path, rel: str, src: str) -> pathlib.Path:
-    """Write a fixture file at ``tmp/src/okto_pulse/core/<rel>`` and return the
+    """Write a fixture file at ``tmp/src/core/<rel>`` and return the
     core root to scan (so the gate produces real ``src/...`` labels)."""
     target = tmp_path / "src" / "okto_pulse" / "core" / rel
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -68,7 +68,7 @@ def test_allowlist_is_a_frozen_static_literal():
     assert CORE_ORM_IMPORT_ALLOWLIST == {}
     assert len(RETIRED_CORE_ORM_IMPORT_ALLOWLIST) >= 60
     assert all(
-        k.startswith("src/okto_pulse/core/")
+        k.startswith("src/core/")
         for k in RETIRED_CORE_ORM_IMPORT_ALLOWLIST
     )
 
@@ -92,27 +92,27 @@ def test_orm_definition_names_excludes_agnostic_enums():
 def test_new_consumer_outside_allowlist_fails(tmp_path):
     core = _mirror(
         tmp_path, "api/_new_consumer.py",
-        "from okto_pulse.core.models.db import Card\ndef use():\n    return Card\n",
+        "from core.models.db import Card\ndef use():\n    return Card\n",
     )
     _mirror(
         tmp_path, "api/_clean_consumer.py",
-        "from okto_pulse.core.domain.enums import CardStatus\ndef use():\n    return CardStatus.DONE\n",
+        "from core.domain.enums import CardStatus\ndef use():\n    return CardStatus.DONE\n",
     )
     rep = run_core_orm_import_gate(root=core)
     assert not rep.ok
     files = {v.file for v in rep.violations}
-    assert "src/okto_pulse/core/api/_new_consumer.py" in files
-    assert "src/okto_pulse/core/api/_clean_consumer.py" not in files
+    assert "src/core/api/_new_consumer.py" in files
+    assert "src/core/api/_clean_consumer.py" not in files
 
 
 _ALIAS_BYPASSES = [
     ("orm_declbase", "import sqlalchemy.orm as orm\nBase = orm.declarative_base()\n", True),
     ("sa_typedecorator", "import sqlalchemy as sa\nclass X(sa.TypeDecorator):\n    impl = sa.Integer\n", True),
     ("types_typedecorator", "import sqlalchemy.types as types\nclass X(types.TypeDecorator):\n    pass\n", True),
-    ("db_alias_base", "import okto_pulse.core.infra.database as db\nx = db.Base\n", True),
-    ("from_infra_base", "from okto_pulse.core.infra import database\nx = database.Base\n", True),
-    ("from_models_card", "from okto_pulse.core.models import db\nx = db.Card\n", True),
-    ("bare_dotted_card", "import okto_pulse.core.models.db\nx = okto_pulse.core.models.db.Card\n", True),
+    ("db_alias_base", "import core.infra.database as db\nx = db.Base\n", True),
+    ("from_infra_base", "from core.infra import database\nx = database.Base\n", True),
+    ("from_models_card", "from core.models import db\nx = db.Card\n", True),
+    ("bare_dotted_card", "import core.models.db\nx = core.models.db.Card\n", True),
     # control: not an ORM-definition target -> must NOT flag.
     ("non_target_3level", "import sqlalchemy as sa\nclass X(sa.orm.DeclarativeBase):\n    pass\n", False),
 ]
@@ -132,7 +132,7 @@ def test_module_alias_bypasses_are_detected(tmp_path, name, src, expect_flagged)
 
 def test_allowlist_ratchet_only_shrinks():
     prev = dict(CORE_ORM_IMPORT_ALLOWLIST)
-    grown = {**prev, "src/okto_pulse/core/api/_brand_new.py": "rest"}
+    grown = {**prev, "src/core/api/_brand_new.py": "rest"}
     assert prev == {}
     assert core_orm_allowlist_only_shrinks(prev, prev) is True
     assert core_orm_allowlist_only_shrinks(prev, grown) is False
@@ -143,7 +143,7 @@ def test_gate_does_not_reuse_use_cases_boundary_or_debt_baseline():
     # relational_boundary_gate's use_cases scan nor the core-wide debt baseline.
     # Check actual IMPORTS and CALLS (not prose) — the only legitimate reuse is the
     # ``default_core_path`` helper.
-    import okto_pulse.core.repositories.core_orm_import_gate as gate
+    import core.repositories.core_orm_import_gate as gate
 
     tree = ast.parse(pathlib.Path(gate.__file__).read_text(encoding="utf-8"))
     imported, called = set(), set()

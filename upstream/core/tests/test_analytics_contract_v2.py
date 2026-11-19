@@ -8,11 +8,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
-from okto_pulse.core.application.use_cases.mcp_admin_validation_analytics import (
+from core.application.use_cases.mcp_admin_validation_analytics import (
     _parse_dt,
 )
-from okto_pulse.core.domain.enums import CardType
-from okto_pulse.core.services.analytics_contract import (
+from core.domain.enums import CardType
+from core.services.analytics_contract import (
     ACTIVITY_CURSOR_VERSION,
     classify_analytics_card,
     decode_activity_cursor,
@@ -20,7 +20,7 @@ from okto_pulse.core.services.analytics_contract import (
     parse_analytics_datetime,
     partition_analytics_cards,
 )
-from okto_pulse.core.services.analytics_service import _artifact_filters
+from core.services.analytics_service import _artifact_filters
 
 
 def _card(card_type, scenarios=None):
@@ -171,7 +171,7 @@ def test_activity_cursor_reads_legacy_only_without_filter_scope():
 def test_resources_publish_temporal_category_and_cursor_contracts():
     root = (
         Path(__file__).parents[1]
-        / "src/okto_pulse/core/mcp/resources/reference/tool-docs"
+        / "src/core/mcp/resources/reference/tool-docs"
     )
     analytics = (root / "analytics.md").read_text(encoding="utf-8")
     activity = (root / "activity.md").read_text(encoding="utf-8")

@@ -10,7 +10,7 @@ check proving the endpoints take ``uow`` (not a raw ``AsyncSession``).
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import inspect
 import uuid
@@ -19,11 +19,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import cards as cards_api
-from okto_pulse.community.api.cards import router as cards_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api import cards as cards_api
+from pulse_lite.api.cards import router as cards_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from core.infra.database import get_db, get_session_factory
 
 USER = "r01a-fu4-s1-user"
 PREFIX = "/api/v1/cards"
@@ -143,8 +143,8 @@ async def test_delete_card_404(client) -> None:
 
 @pytest.mark.asyncio
 async def test_get_card_use_case_raises_for_missing_card() -> None:
-    from okto_pulse.core.application.use_cases import GetCardCommand, GetCardUseCase
-    from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
+    from core.application.use_cases import GetCardCommand, GetCardUseCase
+    from core.application.use_cases.base import ActorContext, EntityNotFoundError
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
     uowf = SQLAlchemyUnitOfWorkFactory(get_session_factory())
     actor = ActorContext(USER, "rest")

@@ -7,16 +7,16 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import boards as boards_api
-from okto_pulse.community.api import cards as cards_api
-from okto_pulse.community.api.auth_deps import (
+from pulse_lite.api import boards as boards_api
+from pulse_lite.api import cards as cards_api
+from pulse_lite.api.auth_deps import (
     get_realm_id,
     require_principal,
     require_user,
 )
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.application.use_cases import PermissionDeniedError
-from okto_pulse.core.ports.authentication import Principal
+from pulse_lite.api.deps import get_unit_of_work
+from core.application.use_cases import PermissionDeniedError
+from core.ports.authentication import Principal
 
 
 @pytest.fixture

@@ -15,7 +15,7 @@ def test_mcp_server_import_does_not_emit_fastmcp_authlib_deprecation_warning():
             "-W",
             "always",
             "-c",
-            "import okto_pulse.core.mcp.server; print('import ok')",
+            "import core.mcp.server; print('import ok')",
         ],
         cwd=repo_root,
         env=env,

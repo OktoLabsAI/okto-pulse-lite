@@ -7,7 +7,7 @@ import uuid
 import pytest
 
 from sqlalchemy_test_models import ArchitectureDesign, Board, Ideation
-from okto_pulse.core.services.architecture import ArchitectureDiagramStore
+from core.services.architecture import ArchitectureDiagramStore
 
 
 USER_ID = "architecture-store-user"

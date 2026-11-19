@@ -29,7 +29,7 @@ Thumbs.db
 # Backup files
 *.bak
 
-# Build artifacts (NOT src/okto_pulse/community/frontend_dist/ — that's the embedded SPA)
+# Build artifacts (the embedded SPA lives under src/pulse_lite/frontend_dist/)
 frontend/dist/
 
 # Claude Code
@@ -59,7 +59,7 @@ tsconfig.tsbuildinfo
 *.tsbuildinfo
 *.png
 !frontend/tests/visual/**/*.png
-!src/okto_pulse/community/frontend_dist/assets/*.png
+!src/pulse_lite/frontend_dist/assets/*.png
 .playwright-mcp/
 frontend/.playwright-cli/
 frontend/output/playwright/

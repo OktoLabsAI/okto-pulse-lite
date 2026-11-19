@@ -19,7 +19,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ArchitectureDesign,
     Board,
@@ -30,8 +30,8 @@ from sqlalchemy_test_models import (
     Refinement,
     Spec,
 )
-from okto_pulse.core.services.resource_gate import ResourceGateService
-from okto_pulse.core.services.architecture_adoption import initial_spec_architecture_adoption
+from core.services.resource_gate import ResourceGateService
+from core.services.architecture_adoption import initial_spec_architecture_adoption
 
 USER_ID = "user-5c43a364"
 
@@ -48,7 +48,7 @@ class _Ctx:
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \

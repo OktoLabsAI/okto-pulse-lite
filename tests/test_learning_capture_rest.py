@@ -6,12 +6,12 @@ from fastapi import FastAPI
 import httpx
 import pytest
 
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.bug_cognitive_closure import router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.ports.permission_policy import set_permission_flag
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.bug_cognitive_closure import router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.application.use_cases.base import ActorContext
+from core.ports.permission_policy import set_permission_flag
 import test_learning_capture_writer as writer
 from test_learning_capture_writer import uow, actor, BOARD
 
@@ -83,7 +83,7 @@ async def test_rest_rejects_untrusted_authority_or_stale_basis_without_commit(ap
 
 
 async def test_rest_missing_bug_is_not_found_and_internal_failures_do_not_leak_details(api, monkeypatch):
-    from okto_pulse.core.application.kg_operations import CoreKnowledgeGraphOperations
+    from core.application.kg_operations import CoreKnowledgeGraphOperations
     client, store, _, _ = api
     missing = await client.get('/api/v1/bugs/missing/learning-capture-context', params={'board_id': BOARD})
     assert missing.status_code == 404 and missing.json()['detail']['code'] == 'bug_not_found'

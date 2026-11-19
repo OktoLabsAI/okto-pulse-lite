@@ -10,27 +10,27 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.board_rebuild_ingestion import (
+from pulse_lite.adapters.board_rebuild_ingestion import (
     CommunityBoardRebuildIngestionAdapter,
     _resolve_evidence_dependency_closure,
 )
-from okto_pulse.community.adapters.board_source_reader import (
+from pulse_lite.adapters.board_source_reader import (
     CommunityBoardSourceReader,
 )
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_kg_cognitive_source import (
+from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import (
     CommunitySqlAlchemyCognitiveSourceStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     ConsolidationQueue,
 )
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors.consolidation import (
     _run_deterministic_worker,
 )
-from okto_pulse.core.kg.rebuild_sources import (
+from core.kg.rebuild_sources import (
     RebuildSourceEnumerator,
     cognitive_durable_digest_from_rows,
 )
@@ -46,7 +46,7 @@ TRACEABILITY_TYPES = {
 }
 
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 
 async def seed_complete_traceability_source(

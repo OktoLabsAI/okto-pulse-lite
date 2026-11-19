@@ -16,18 +16,18 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-import okto_pulse.core.ports.guideline_policy as guideline_policy_ports
-from okto_pulse.community.api import ideations as ideations_api
-from okto_pulse.community.api.auth_deps import require_principal, require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.ideations import router as ideations_router
-from okto_pulse.community.app import install_guideline_policy_error_handler
-from okto_pulse.core.inbound.guideline_policy_error import (
+import core.ports.guideline_policy as guideline_policy_ports
+from pulse_lite.api import ideations as ideations_api
+from pulse_lite.api.auth_deps import require_principal, require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.ideations import router as ideations_router
+from pulse_lite.app import install_guideline_policy_error_handler
+from core.inbound.guideline_policy_error import (
     guideline_policy_http_status,
     project_guideline_policy_error,
 )
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.authentication import Principal
+from core.ports.guideline_policy import (
     GuidelinePolicyPersistenceError,
     GuidelinePolicySubjectConflict,
     GuidelinePolicyVersionConflict,

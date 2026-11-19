@@ -10,8 +10,8 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.services.test_scenario_lifecycle import InvalidScenarioTypeError
+from core.mcp import server as mcp_server
+from core.services.test_scenario_lifecycle import InvalidScenarioTypeError
 from sqlalchemy_test_models import Board, Spec, SpecStatus
 
 pytestmark = pytest.mark.asyncio

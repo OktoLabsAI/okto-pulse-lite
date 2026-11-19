@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 from pathlib import Path
 from types import SimpleNamespace
@@ -16,17 +16,17 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.relational_effects import (
+from pulse_lite.adapters.relational_effects import (
     CommunitySqlAlchemyRelationalEffects,
 )
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     ConsolidationQueue,
     DomainEventHandlerExecution,
@@ -38,25 +38,25 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     Spec,
     SpecQAItem,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWork,
 )
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.application.use_cases import ActorContext
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.events import EventBus
-from okto_pulse.core.events.handlers.consolidation_enqueuer import (
+from core.application.use_cases import ActorContext
+from core.domain.realm import RealmScope
+from core.events import EventBus
+from core.events.handlers.consolidation_enqueuer import (
     ConsolidationEnqueuer,
 )
-from okto_pulse.core.events.types import QualityClarificationChanged
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.events.types import QualityClarificationChanged
+from core.ports.domain_event_delivery import (
     register_domain_event_publisher,
 )
-from okto_pulse.core.ports.relational_effects import (
+from core.ports.relational_effects import (
     register_relational_effects_port,
 )
 

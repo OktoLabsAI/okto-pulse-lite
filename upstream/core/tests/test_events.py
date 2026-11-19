@@ -21,11 +21,11 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import select, text, update
 
-from okto_pulse.core.events import EVENT_TYPES, EventBus, publish
-from okto_pulse.core.application.processors.event_delivery import (
+from core.events import EVENT_TYPES, EventBus, publish
+from core.application.processors.event_delivery import (
     MAX_ATTEMPTS,
 )
-from okto_pulse.core.events.handlers.cancellation_decay import (
+from core.events.handlers.cancellation_decay import (
     REVOCATION_REASON,
     CancellationDecayHandler,
     CancellationRestoreHandler,
@@ -35,10 +35,10 @@ from okto_pulse.core.events.handlers.cancellation_decay import (
     _revert_decay,
     _revert_source_decay,
 )
-from okto_pulse.core.events.handlers.consolidation_enqueuer import (
+from core.events.handlers.consolidation_enqueuer import (
     ConsolidationEnqueuer,
 )
-from okto_pulse.core.events.types import (
+from core.events.types import (
     ArtifactArchiveChanged,
     CardCancelled,
     CardConclusionAdded,
@@ -389,7 +389,7 @@ def test_high_priority_events_unchanged_by_spec_eaf78891():
     (card.cancelled + spec.version_bumped). Adding the new semantic events
     to high priority would reorder the queue and starve other artifacts.
     """
-    from okto_pulse.core.events.handlers.consolidation_enqueuer import (
+    from core.events.handlers.consolidation_enqueuer import (
         _HIGH_PRIORITY_EVENTS,
     )
 
@@ -411,7 +411,7 @@ def test_ideation_moved_reenqueues_ideation_projection():
 
 
 def test_quality_assessment_recorded_reenqueues_subject_projection():
-    from okto_pulse.core.events.types import QualityAssessmentRecorded
+    from core.events.types import QualityAssessmentRecorded
 
     event = QualityAssessmentRecorded(
         board_id=BOARD_ID,
@@ -436,7 +436,7 @@ def test_quality_assessment_recorded_reenqueues_subject_projection():
 def test_quality_clarification_changed_reenqueues_subject_projection(
     subject_type,
 ):
-    from okto_pulse.core.events.types import QualityClarificationChanged
+    from core.events.types import QualityClarificationChanged
 
     event = QualityClarificationChanged(
         board_id=BOARD_ID,
@@ -465,7 +465,7 @@ def test_research_decision_events_reenqueue_refinement_projection(
     event_type,
     event_class_name,
 ):
-    from okto_pulse.core.events import types
+    from core.events import types
 
     event_class = getattr(types, event_class_name)
     event = event_class(
@@ -499,7 +499,7 @@ async def test_consolidation_admission_skips_terminal_source_even_for_old_queue(
     """A stale create queue cannot rematerialize a later-cancelled source."""
     from types import SimpleNamespace
 
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     artifact = SimpleNamespace(
         id="terminal-ideation",
@@ -1310,7 +1310,7 @@ async def test_refinement_artifact_materializes_lineage_in_worker(
     Refinement is no longer a no-op: it should produce a deterministic
     lineage Entity and clear successfully when the row exists.
     """
-    from okto_pulse.core.application.processors.consolidation import (
+    from core.application.processors.consolidation import (
         _process_queue_entry,
     )
 
@@ -1557,7 +1557,7 @@ async def test_card_moved_orphan_skips_spec_enqueue(db_factory, clean_tables, ca
     import logging
 
     caplog.set_level(
-        logging.DEBUG, logger="okto_pulse.core.events.consolidation_enqueuer"
+        logging.DEBUG, logger="core.events.consolidation_enqueuer"
     )
 
     card_id = "card-orphan"
@@ -1623,7 +1623,7 @@ async def test_card_moved_emits_reenqueue_fired_log(db_factory, clean_tables, ca
     import logging
 
     caplog.set_level(
-        logging.INFO, logger="okto_pulse.core.events.consolidation_enqueuer"
+        logging.INFO, logger="core.events.consolidation_enqueuer"
     )
 
     card_id = "card-log"
@@ -1673,7 +1673,7 @@ async def test_card_conclusion_orphan_skips_spec_enqueue(
     import logging
 
     caplog.set_level(
-        logging.DEBUG, logger="okto_pulse.core.events.consolidation_enqueuer"
+        logging.DEBUG, logger="core.events.consolidation_enqueuer"
     )
 
     card_id = "card-conclusion-orphan"
@@ -1733,7 +1733,7 @@ def test_high_priority_events_unchanged_by_spec_4007e4a3():
     them to _HIGH_PRIORITY_EVENTS would reorder the queue and starve other
     artifacts behind chronologically older but lower-urgency work.
     """
-    from okto_pulse.core.events.handlers.consolidation_enqueuer import (
+    from core.events.handlers.consolidation_enqueuer import (
         _HIGH_PRIORITY_EVENTS,
     )
 
@@ -1769,8 +1769,8 @@ def test_node_is_human_curated_treats_null_as_false():
     automatic. Uses a tiny stub for the grafx connection to avoid spinning
     up a real Grafx database in this unit test.
     """
-    from okto_pulse.core.kg.primitives import _node_is_human_curated
-    from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+    from core.kg.primitives import _node_is_human_curated
+    from core.kg.interfaces.graph_transaction import GraphStatementResult
 
     class _StubConn:
         def __init__(self, value):
@@ -1799,7 +1799,7 @@ def test_update_branch_preserves_curated_node_without_override(caplog):
     Source-level assertion avoids a full Grafx commit cycle for a unit test.
     """
     import inspect
-    from okto_pulse.core.kg import primitives
+    from core.kg import primitives
 
     src = inspect.getsource(primitives._do_graph_commit)
     assert "_node_is_human_curated" in src
@@ -1820,7 +1820,7 @@ def test_begin_consolidation_has_nothing_changed_log_site():
     log surface to keep the suite fast and deterministic.
     """
     import inspect
-    from okto_pulse.core.kg import primitives
+    from core.kg import primitives
 
     body = inspect.getsource(primitives.begin_consolidation)
     assert "kg.consolidation.nothing_changed.short_circuit" in body
@@ -1837,7 +1837,7 @@ def test_agent_instructions_documents_new_triggers():
     obsolete. Assert the durable underlying fact instead: the trigger events are
     registered and resolvable.
     """
-    from okto_pulse.core.events.types import EVENT_TYPES, resolve_event_class
+    from core.events.types import EVENT_TYPES, resolve_event_class
 
     assert "card.moved" in EVENT_TYPES
     assert "card.conclusion_added" in EVENT_TYPES
@@ -1991,7 +1991,7 @@ async def test_decay_applied(db_factory, clean_tables, decay_board, caplog):
     import logging
 
     caplog.set_level(
-        logging.INFO, logger="okto_pulse.core.events.handlers.cancellation_decay"
+        logging.INFO, logger="core.events.handlers.cancellation_decay"
     )
     card_id = "card-decay-1"
     _seed_graph_node(decay_board, "Entity", "node-e1", card_id, 0.8)
@@ -2193,7 +2193,7 @@ async def test_archive_restore_keeps_cancelled_source_revoked(
 
     from types import SimpleNamespace
 
-    from okto_pulse.core.events.handlers import cancellation_decay
+    from core.events.handlers import cancellation_decay
 
     card_id = "card-cancel-archive-restore"
     _seed_graph_node(
@@ -2260,7 +2260,7 @@ async def test_cancellation_restore_keeps_archived_source_revoked(
 
     from types import SimpleNamespace
 
-    from okto_pulse.core.events.handlers import cancellation_decay
+    from core.events.handlers import cancellation_decay
 
     card_id = "card-archive-cancel-restore"
     _seed_graph_node(
@@ -2316,7 +2316,7 @@ async def test_late_cancel_retry_converges_to_current_restored_state(
 
     from types import SimpleNamespace
 
-    from okto_pulse.core.events.handlers import cancellation_decay
+    from core.events.handlers import cancellation_decay
 
     card_id = "card-late-cancel-after-restore"
     _seed_graph_node(
@@ -2367,7 +2367,7 @@ async def test_late_restore_retry_converges_to_current_recancelled_state(
 
     from types import SimpleNamespace
 
-    from okto_pulse.core.events.handlers import cancellation_decay
+    from core.events.handlers import cancellation_decay
 
     card_id = "card-late-restore-after-recancel"
     _seed_graph_node(
@@ -2421,7 +2421,7 @@ async def test_late_restore_after_hard_delete_stays_revoked(
 ):
     """A missing SQL source is deletion authority, never restore permission."""
 
-    from okto_pulse.core.events.handlers import cancellation_decay
+    from core.events.handlers import cancellation_decay
 
     card_id = "card-late-restore-after-delete"
     _seed_graph_node(
@@ -2545,7 +2545,7 @@ async def test_decay_reverted(
     import logging
     from types import SimpleNamespace
 
-    from okto_pulse.core.events.handlers import cancellation_decay
+    from core.events.handlers import cancellation_decay
 
     async def _active_record(*args, **kwargs):
         del args, kwargs
@@ -2558,7 +2558,7 @@ async def test_decay_reverted(
     )
 
     caplog.set_level(
-        logging.INFO, logger="okto_pulse.core.events.handlers.cancellation_decay"
+        logging.INFO, logger="core.events.handlers.cancellation_decay"
     )
     card_id = "card-decay-revert"
     # Start in a decayed state to exercise only the restore leg.
@@ -2615,7 +2615,7 @@ async def test_restore_selective_by_reason(
     """Restore leaves nodes marked with other reasons untouched."""
     from types import SimpleNamespace
 
-    from okto_pulse.core.events.handlers import cancellation_decay
+    from core.events.handlers import cancellation_decay
 
     async def _active_record(*args, **kwargs):
         del args, kwargs
@@ -2682,7 +2682,7 @@ async def test_decay_zero_nodes(db_factory, clean_tables, decay_board, caplog):
     import logging
 
     caplog.set_level(
-        logging.INFO, logger="okto_pulse.core.events.handlers.cancellation_decay"
+        logging.INFO, logger="core.events.handlers.cancellation_decay"
     )
     card_id = "card-no-nodes"
 

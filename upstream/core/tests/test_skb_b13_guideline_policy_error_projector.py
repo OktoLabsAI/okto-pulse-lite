@@ -4,34 +4,34 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     CommandValidationError,
     ConflictError,
     EntityNotFoundError,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.policy_governance import (
+from core.application.use_cases.policy_governance import (
     GuidelineRevisionUnderBump,
 )
-from okto_pulse.core.domain.guideline_impact import GuidelineImpactError
-from okto_pulse.core.domain.guideline_lifecycle import GuidelineVersionBump
-from okto_pulse.core.domain.guideline_import_export import (
+from core.domain.guideline_impact import GuidelineImpactError
+from core.domain.guideline_lifecycle import GuidelineVersionBump
+from core.domain.guideline_import_export import (
     GuidelineImportExportError,
 )
-from okto_pulse.core.domain.guideline_policy import GuidelinePolicyContractError
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_policy import GuidelinePolicyContractError
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentInadmissibleError,
     SemanticAssessmentInadmissibilityCause,
 )
-from okto_pulse.core.inbound.guideline_policy_cursor import (
+from core.inbound.guideline_policy_cursor import (
     GuidelinePolicyCursorConfigurationError,
 )
-from okto_pulse.core.inbound.guideline_policy_error import (
+from core.inbound.guideline_policy_error import (
     UnsupportedGuidelinePolicyError,
     guideline_policy_http_status,
     project_guideline_policy_error,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelinePolicyAdapterMissing,
     GuidelinePolicyBindingConflict,
     GuidelinePolicyCasConflict,

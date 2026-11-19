@@ -33,26 +33,26 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.ports.telemetry import (
+from core.infra.config import CoreSettings
+from core.ports.telemetry import (
     PRODUCT_AGGREGATE_FAMILIES,
     PRODUCT_METRIC_KEYS,
     ProductAggregationPort,
     ProductState,
     PublishHealthSource,
 )
-from okto_pulse.core.telemetry import publish_health as ph
-from okto_pulse.core.telemetry.product_aggregator_registry import (
+from core.telemetry import publish_health as ph
+from core.telemetry.product_aggregator_registry import (
     get_product_aggregator,
     register_product_aggregator_factory,
     reset_product_aggregator_factory_for_tests,
 )
-from okto_pulse.core.telemetry.publish_health_source_registry import (
+from core.telemetry.publish_health_source_registry import (
     get_external_source_descriptors,
     register_external_source_provider,
     reset_external_source_provider_for_tests,
 )
-from okto_pulse.core.telemetry.service import TelemetryService
+from core.telemetry.service import TelemetryService
 
 
 @pytest.fixture(autouse=True)
@@ -114,10 +114,10 @@ class _RecordingAggregator(_StubProductAggregator):
 def test_ts_64fdc584_ports_pure_and_runtime_checkable():
     code = (
         "import sys\n"
-        "from okto_pulse.core.ports import (ProductAggregationPort, ProductState, "
+        "from core.ports import (ProductAggregationPort, ProductState, "
         "PublishHealthSource, PRODUCT_METRIC_KEYS, PRODUCT_AGGREGATE_FAMILIES)\n"
         "heavy = [m for m in ('sqlite3','requests',"
-        "'okto_pulse.core.telemetry.product','okto_pulse.core.telemetry.sender') "
+        "'core.telemetry.product','core.telemetry.sender') "
         "if m in sys.modules]\n"
         "assert heavy == [], heavy\n"
         "assert PRODUCT_AGGREGATE_FAMILIES == tuple(sorted(PRODUCT_METRIC_KEYS))\n"
@@ -149,7 +149,7 @@ def test_ts_a246a317_registry_resolves_port_and_reexports_pure(tmp_path):
 
     # PRODUCT_AGGREGATE_FAMILIES / PRODUCT_METRIC_KEYS still importable from
     # core.telemetry.product (re-exported from ports for backwards compat).
-    from okto_pulse.core.telemetry.product import (
+    from core.telemetry.product import (
         PRODUCT_AGGREGATE_FAMILIES as FAM,
         PRODUCT_METRIC_KEYS as KEYS,
     )
@@ -260,7 +260,7 @@ def test_ts_b23dcb42_surfaces_preserved_and_secret_free(tmp_path):
             {"availability": ph.SRC_GAP},
         )
     )
-    from okto_pulse.core.telemetry.event_store_registry import (
+    from core.telemetry.event_store_registry import (
         register_telemetry_event_store_factory,
         reset_telemetry_event_store_factory_for_tests,
     )
@@ -311,7 +311,7 @@ def test_ts_b23dcb42_surfaces_preserved_and_secret_free(tmp_path):
 # (R10-E Pass 2: class removed; gate finds zero violations; registry fail-closed.)
 # ===========================================================================
 def test_ts_210e694d_ownership_gate_is_clean_fulfilled(tmp_path, caplog):
-    from okto_pulse.core.application.boundary.telemetry_product_ownership_gate import (
+    from core.application.boundary.telemetry_product_ownership_gate import (
         LEDGERED_PRODUCT_FALLBACK,
         run_telemetry_product_ownership_gate,
     )
@@ -330,7 +330,7 @@ def test_ts_210e694d_ownership_gate_is_clean_fulfilled(tmp_path, caplog):
     tel = tmp_path / "telemetry"
     tel.mkdir(parents=True)
     (tel / "sender.py").write_text(
-        "from okto_pulse.core.telemetry.product import ProductTelemetryAggregator as A\n"
+        "from core.telemetry.product import ProductTelemetryAggregator as A\n"
         "S = A\nx = S(None, '/m')\n",
         encoding="utf-8",
     )
@@ -340,7 +340,7 @@ def test_ts_210e694d_ownership_gate_is_clean_fulfilled(tmp_path, caplog):
     assert "telemetry/sender.py" in flagged
 
     # R10-D introduced no NEW unbaselined singleton.
-    from okto_pulse.core.application.boundary.singleton_gate import AntiSingletonGate
+    from core.application.boundary.singleton_gate import AntiSingletonGate
 
     sg = AntiSingletonGate().run()
     new_names = {n["name"] for n in sg.evidence["new_singletons"]}
@@ -390,8 +390,8 @@ _STALE_STAY_PATTERNS = (
 def test_guard_no_false_move_claims_in_core_product_files():
     import re
 
-    import okto_pulse.core.telemetry.product as _p
-    import okto_pulse.core.telemetry.product_aggregator_registry as _r
+    import core.telemetry.product as _p
+    import core.telemetry.product_aggregator_registry as _r
 
     pats = [re.compile(p, re.IGNORECASE) for p in _FALSE_MOVE_PATTERNS]
     offenders: dict[str, list[str]] = {}

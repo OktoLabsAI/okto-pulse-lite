@@ -13,7 +13,7 @@ import asyncio
 import pytest
 from sqlalchemy import text
 
-from okto_pulse.core.infra.database import (
+from core.infra.database import (
     cancel_safe_session,
     get_engine,
     get_pool_status,

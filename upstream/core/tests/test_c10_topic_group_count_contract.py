@@ -6,10 +6,10 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.use_cases.entity_pagination import (
+from core.application.use_cases.entity_pagination import (
     EntityPageService,
 )
-from okto_pulse.core.ports.application_persistence import (
+from core.ports.application_persistence import (
     ApplicationFilter,
     ApplicationGroupCount,
     ApplicationGroupCountQuery,
@@ -18,7 +18,7 @@ from okto_pulse.core.ports.application_persistence import (
     register_application_persistence_port,
     reset_application_persistence_port_for_tests,
 )
-from okto_pulse.core.services.main import StoryService
+from core.services.main import StoryService
 
 
 class _GroupCountOnlyPort:

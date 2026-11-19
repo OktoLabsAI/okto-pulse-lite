@@ -28,20 +28,20 @@ from okto_grafx.errors import (
     GrafxUnsupportedOperation,
     GrafxWriteConflict,
 )
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphCorruption,
     GraphError,
     GraphLockContention,
     GraphUnavailable,
 )
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     GraphNodePropertyBeforeImage,
     GraphTransaction,
     GraphTransactionScope,
 )
 
-from okto_pulse.community.adapters.graph_memory_pressure import GraphMemoryPressure
+from pulse_lite.adapters.graph_memory_pressure import GraphMemoryPressure
 
 BOARD_ID = "grafx-provider-board"
 INJECTED_POST_STAGE_FAILURE = "injected failure after staging the node swap"
@@ -151,7 +151,7 @@ def fence() -> _DeterministicFence:
 def _provider(database: Any, fence: _DeterministicFence) -> Any:
     # Keep this import local so the RED suite reports individual missing-provider
     # failures instead of stopping collection before the contract can be counted.
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
 
@@ -1620,10 +1620,10 @@ async def test_execute_recursively_adapts_datetime_parameters_to_grafx_timestamp
 async def test_execute_fans_logical_relationship_metrics_across_physical_tables(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
-    from okto_pulse.community.adapters.grafx_relationship_layout import (
+    from pulse_lite.adapters.grafx_relationship_layout import (
         resolve_relationship_table,
     )
 
@@ -1739,10 +1739,10 @@ async def test_execute_fans_logical_relationship_metrics_across_physical_tables(
 
 @pytest.mark.asyncio
 async def test_execute_translates_every_frozen_typed_relationship_shape() -> None:
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
-    from okto_pulse.community.adapters.grafx_relationship_layout import (
+    from pulse_lite.adapters.grafx_relationship_layout import (
         PULSE_RELATIONSHIP_LAYOUT,
         resolve_relationship_table,
     )
@@ -2032,7 +2032,7 @@ def test_grafx_errors_are_normalized_without_message_classification(
     failure: GrafxError,
     expected_type: type[GraphError],
 ) -> None:
-    from okto_pulse.community.adapters.grafx_error_mapping import map_grafx_error
+    from pulse_lite.adapters.grafx_error_mapping import map_grafx_error
 
     mapped = map_grafx_error(failure, operation="provider_contract_test")
 
@@ -2046,7 +2046,7 @@ def test_grafx_errors_are_normalized_without_message_classification(
 
 
 def test_grafx_error_mapping_does_not_expose_backend_message_or_details() -> None:
-    from okto_pulse.community.adapters.grafx_error_mapping import map_grafx_error
+    from pulse_lite.adapters.grafx_error_mapping import map_grafx_error
 
     secret = "C:/private/boards/board-secret/grafx.wal"
     failure = GrafxStorageError(
@@ -2064,7 +2064,7 @@ def test_grafx_error_mapping_does_not_expose_backend_message_or_details() -> Non
 
 @pytest.mark.asyncio
 async def test_post_durable_commit_failure_is_non_retryable_and_explicit() -> None:
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
 
@@ -2112,7 +2112,7 @@ async def test_post_durable_commit_failure_is_non_retryable_and_explicit() -> No
 
 
 def test_existing_core_graph_error_is_preserved_by_identity() -> None:
-    from okto_pulse.community.adapters.grafx_error_mapping import map_grafx_error
+    from pulse_lite.adapters.grafx_error_mapping import map_grafx_error
 
     original = GraphUnavailable("already normalized", details={"sentinel": True})
 
@@ -2164,7 +2164,7 @@ async def test_provider_raises_normalized_error_chained_from_real_grafx_failure(
 
 
 def _scope_provider(database: object, fence: object, released: list[str]) -> object:
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
 
@@ -2316,7 +2316,7 @@ async def test_a_callback_that_raises_is_not_retried(
     grafx_database: Any,
     fence: _DeterministicFence,
 ) -> None:
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
 
@@ -2366,7 +2366,7 @@ async def test_begin_pins_the_database_before_opening_the_transaction(
     take the handle out from under the scope.
     """
 
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
 
@@ -2405,7 +2405,7 @@ async def test_a_failed_begin_gives_the_pin_back(
     grafx_database: Any,
     fence: _DeterministicFence,
 ) -> None:
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
 
@@ -2456,7 +2456,7 @@ async def test_a_release_failure_after_a_durable_commit_is_not_a_failed_commit(
 ) -> None:
     """A committed write must not be presented as retryable or indeterminate."""
 
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
 
@@ -2527,7 +2527,7 @@ async def test_a_factory_failure_keeps_the_pin_when_rollback_leaves_it_active(
     the leak is the better failure and the evidence says so.
     """
 
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
 
@@ -2563,7 +2563,7 @@ async def test_a_factory_failure_keeps_the_pin_when_rollback_leaves_it_active(
 async def test_a_factory_failure_returns_the_pin_when_rollback_ends_the_transaction(
     fence: _DeterministicFence,
 ) -> None:
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
 
@@ -2597,7 +2597,7 @@ async def test_a_factory_failure_returns_the_pin_when_rollback_ends_the_transact
 async def test_a_factory_failure_returns_the_pin_after_a_clean_rollback(
     fence: _DeterministicFence,
 ) -> None:
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         CommunityGrafxGraphTransaction,
     )
 

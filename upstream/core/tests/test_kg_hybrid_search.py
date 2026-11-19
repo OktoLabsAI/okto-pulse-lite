@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.kg.hybrid_search import (
+from core.kg.hybrid_search import (
     INTENT_ALTERNATIVES_LOOKUP,
     INTENT_CATALOG,
     INTENT_CONTRADICTION_CHECK,
@@ -20,11 +20,11 @@ from okto_pulse.core.kg.hybrid_search import (
     kg_search_hybrid,
     resolve_intent,
 )
-from okto_pulse.core.kg.hybrid_search.hybrid import (
+from core.kg.hybrid_search.hybrid import (
     GraphNeighbor,
     VectorSeed,
 )
-from okto_pulse.core.kg.hybrid_search.intents import RankingWeights
+from core.kg.hybrid_search.intents import RankingWeights
 
 
 # ===========================================================================

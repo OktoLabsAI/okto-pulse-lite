@@ -12,15 +12,15 @@ from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 import pytest
 
-from okto_pulse.core.application.kg_operations import CoreKnowledgeGraphOperations
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.ports.consolidation import (
+from core.application.kg_operations import CoreKnowledgeGraphOperations
+from core.application.processors import consolidation
+from core.ports.consolidation import (
     ConsolidationProjectionInputs,
     ConsolidationQueueRecord,
     get_consolidation_persistence_port,
     register_consolidation_persistence_port,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DeliveryAttemptEnvelope,
     DeliveryAttemptOutcome,
     DeliveryAttemptResult,
@@ -32,7 +32,7 @@ from okto_pulse.core.ports.delivery_ledger import (
     register_delivery_ledger_port,
     reset_delivery_ledger_port_for_tests,
 )
-from okto_pulse.core.ports.takedown_telemetry import (
+from core.ports.takedown_telemetry import (
     TAKEDOWN_NORMAL_SLO_SECONDS,
     TAKEDOWN_RECOVERY_SLO_SECONDS,
     TakedownAggregates,
@@ -43,7 +43,7 @@ from okto_pulse.core.ports.takedown_telemetry import (
     build_takedown_slo_alert,
     register_takedown_telemetry_read_port,
 )
-from okto_pulse.core.runtime_context import (
+from core.runtime_context import (
     capture_runtime_values_for_tests,
     restore_runtime_values_for_tests,
 )
@@ -200,7 +200,7 @@ async def test_ts18_controlled_normal_and_sweep_recovery_slo_use_delivered_parit
             "global_discovery_stale_digest_count": 0,
         }
 
-    from okto_pulse.core.kg import stale_canonical_parity
+    from core.kg import stale_canonical_parity
 
     monkeypatch.setattr(
         stale_canonical_parity,
@@ -465,7 +465,7 @@ async def test_ts24_post_recheck_stale_publication_is_observable_then_converges(
             target_preserved_canonical_count=0,
         )
 
-    from okto_pulse.core.kg import canonical_stale_reconciler
+    from core.kg import canonical_stale_reconciler
 
     monkeypatch.setattr(
         canonical_stale_reconciler, "reconcile_stale_canonical", _reconcile

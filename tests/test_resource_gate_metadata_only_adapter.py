@@ -8,15 +8,15 @@ import os
 import re
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy import event
 
-import okto_pulse.community.app as _community_app  # noqa: F401
-import okto_pulse.core.infra.database as _db_mod
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+import pulse_lite.app as _community_app  # noqa: F401
+import core.infra.database as _db_mod
+from pulse_lite.adapters.relational_schema_lifecycle import (
     register_community_relational_schema_lifecycle,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArchitectureDesign,
     ArchitectureFindingRun,
     Board,
@@ -28,20 +28,20 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     Spec,
     SpecKnowledgeBase,
 )
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import (
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import (
     CommunitySqlAlchemyResourceGateAdapter,
 )
-from okto_pulse.core.ports.relational_services import (
+from core.ports.relational_services import (
     register_resource_gate_adapter_factory,
 )
-from okto_pulse.core.services.resource_gate import ResourceGateService
-from okto_pulse.core.services.resource_gate_contracts import ResourceGateError
+from core.services.resource_gate import ResourceGateService
+from core.services.resource_gate_contracts import ResourceGateError
 
 
 @pytest.fixture
 def metadata_session_factory(tmp_path):
-    import okto_pulse.core.infra.config as _config
-    from okto_pulse.community.config import CommunitySettings
+    import core.infra.config as _config
+    from pulse_lite.config import CommunitySettings
 
     saved_data = os.environ.get("DATA_DIR")
     saved_kg = os.environ.get("KG_BASE_DIR")

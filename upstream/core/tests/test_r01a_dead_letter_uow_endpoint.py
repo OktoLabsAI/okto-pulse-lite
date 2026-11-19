@@ -14,7 +14,7 @@ from __future__ import annotations
 
 
 
-from okto_pulse.core.repositories.relational_boundary_gate import (
+from core.repositories.relational_boundary_gate import (
     default_use_cases_path,
     run_relational_boundary_gate,
 )

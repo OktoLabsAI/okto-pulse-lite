@@ -2,13 +2,13 @@
 
 import pytest
 
-from okto_pulse.core.application.use_cases.authorization import (
+from core.application.use_cases.authorization import (
     require_card_return_to_planning_authorization,
     require_card_start_authorization,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.domain.sdlc_registry import is_transition_allowed
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.domain.permissions import PermissionSet
+from core.domain.sdlc_registry import is_transition_allowed
 
 
 @pytest.mark.asyncio

@@ -9,9 +9,9 @@ import pytest_asyncio
 
 from sqlalchemy_test_models import Spec, SpecStatus
 from spec_planning_fixtures import current_manifest
-from okto_pulse.core.services.main import SpecService
-from okto_pulse.core.models.schemas import SpecMove
-from okto_pulse.core.ports.application_persistence import get_application_persistence_port
+from core.services.main import SpecService
+from core.models.schemas import SpecMove
+from core.ports.application_persistence import get_application_persistence_port
 from test_allowed_transitions_mutation_parity_regressions import _direct_spec_context_fields
 from test_e2e_regression_hardening import (
     USER_ID, _seed_board_and_spec, _validation_payload,
@@ -180,9 +180,9 @@ async def test_direct_promotion_cannot_bypass_enabled_decomposition(
 
 @pytest.mark.asyncio
 async def test_composed_permission_failure_writes_neither_review():
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.authorization import PermissionDeniedError
-    from okto_pulse.core.application.use_cases.submit_spec_validation import (
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.authorization import PermissionDeniedError
+    from core.application.use_cases.submit_spec_validation import (
         SubmitSpecValidationCommand, SubmitSpecValidationUseCase,
     )
     from test_spec_validation_pinpoint_snapshots import _Uow, _payload
@@ -225,7 +225,7 @@ async def test_native_coverage_readiness_matches_promotion_and_rollback(
     from sqlalchemy import select
     from sqlalchemy_test_models import Board
     from native_subject_testing import record_native_subject_authority
-    from okto_pulse.community.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
+    from pulse_lite.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
 
     client, spec_id, _ = composition_client
     async with db_factory() as db:
@@ -290,8 +290,8 @@ async def test_native_coverage_readiness_matches_promotion_and_rollback(
         import json
         from types import SimpleNamespace
         from unittest.mock import AsyncMock
-        from okto_pulse.core.mcp import server
-        from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
+        from core.mcp import server
+        from core.domain.spec_planning import SpecPlanningManifest
 
         monkeypatch.setattr(server, "_get_agent_ctx", AsyncMock(return_value=SimpleNamespace(
             agent_id=USER_ID, agent_name="Coverage parity reviewer", realm_id="local",
@@ -352,15 +352,15 @@ async def test_frozen_checklist_readiness_matches_public_promotions(
     from sqlalchemy import delete, func, select
     from sqlalchemy_test_models import Board
     from native_subject_testing import record_native_subject_authority
-    from okto_pulse.community.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
+    from pulse_lite.adapters.sqlalchemy_models import (
         ActivityLog, ChecklistValidationBindingSnapshotRow, DomainEventRow,
         SpecHistory, SpecValidationOperationReceiptRow,
     )
-    from okto_pulse.core.domain.checklist import ChecklistMode, ChecklistPhase, ChecklistTargetType
-    from okto_pulse.core.services.checklist import ChecklistService
-    from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
-    from okto_pulse.core.mcp import server
+    from core.domain.checklist import ChecklistMode, ChecklistPhase, ChecklistTargetType
+    from core.services.checklist import ChecklistService
+    from core.domain.spec_planning import SpecPlanningManifest
+    from core.mcp import server
 
     client, _, _ = composition_client
     async with db_factory() as db:
@@ -489,10 +489,10 @@ async def test_frozen_checklist_readiness_matches_public_promotions(
 async def composition_client(db_factory, monkeypatch):
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
-    from okto_pulse.community.api import auth_deps
-    from okto_pulse.community.api.specs import router
-    from okto_pulse.community.api.allowed_transitions import router as transitions_router
-    from okto_pulse.core.infra.database import get_db
+    from pulse_lite.api import auth_deps
+    from pulse_lite.api.specs import router
+    from pulse_lite.api.allowed_transitions import router as transitions_router
+    from core.infra.database import get_db
 
     _install_current_external_requirement_lint(monkeypatch)
     async with db_factory() as db:
@@ -563,7 +563,7 @@ async def test_rest_technical_failure_rolls_back_both_reviews_and_promotion(
         assert not spec.evaluations
         assert spec.current_validation_id is None
         from sqlalchemy import select
-        from okto_pulse.community.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
+        from pulse_lite.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
         assert (await db.execute(select(SpecValidationOperationReceiptRow).where(
             SpecValidationOperationReceiptRow.spec_id == spec_id,
         ))).scalars().all() == []
@@ -589,7 +589,7 @@ async def test_rest_rejects_forged_decomposition_identity_without_writes(
 @pytest.mark.asyncio
 async def test_rest_exact_replay_and_changed_input_conflict(composition_client, db_factory):
     from sqlalchemy import select
-    from okto_pulse.community.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
+    from pulse_lite.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
 
     client, spec_id, base_payload = composition_client
     payload = {**base_payload, "idempotency_key": "exact-replay",
@@ -634,8 +634,8 @@ async def test_replay_after_reopening_returns_original_without_promoting(composi
 @pytest.mark.asyncio
 async def test_replay_requires_current_read_authority(composition_client, monkeypatch):
     from unittest.mock import AsyncMock
-    from okto_pulse.core.application.service_catalog import CoreApplicationServiceCatalog
-    from okto_pulse.core.domain.permissions import PermissionSet
+    from core.application.service_catalog import CoreApplicationServiceCatalog
+    from core.domain.permissions import PermissionSet
 
     client, spec_id, base_payload = composition_client
     payload = {**base_payload, "idempotency_key": "read-authority",
@@ -656,7 +656,7 @@ async def test_simultaneous_identical_conclusions_have_one_receipt(composition_c
     from concurrent.futures import ThreadPoolExecutor
     from contextvars import copy_context
     from sqlalchemy import select
-    from okto_pulse.community.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
+    from pulse_lite.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
 
     client, spec_id, base_payload = composition_client
     payload = {**base_payload, "idempotency_key": "concurrent-replay",
@@ -681,8 +681,8 @@ async def test_failure_after_receipt_flush_rolls_back_and_can_retry_same_key(
     composition_client, db_factory, monkeypatch,
 ):
     from sqlalchemy import select
-    from okto_pulse.community.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
-    from okto_pulse.community.adapters.sqlalchemy_spec_validation_receipts import CommunitySpecValidationReceiptStore
+    from pulse_lite.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
+    from pulse_lite.adapters.sqlalchemy_spec_validation_receipts import CommunitySpecValidationReceiptStore
 
     client, spec_id, base_payload = composition_client
     payload = {**base_payload, "idempotency_key": "receipt-outage",
@@ -715,10 +715,10 @@ async def test_failure_after_receipt_flush_rolls_back_and_can_retry_same_key(
 @pytest.mark.asyncio
 async def test_receipt_scope_does_not_cross_actor_or_realm(composition_client, db_factory):
     from sqlalchemy import select
-    from okto_pulse.community.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
-    from okto_pulse.community.adapters.sqlalchemy_spec_validation_receipts import CommunitySpecValidationReceiptStore
-    from okto_pulse.core.domain.realm import RealmScope
-    from okto_pulse.core.ports.spec_validation_receipts import (
+    from pulse_lite.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
+    from pulse_lite.adapters.sqlalchemy_spec_validation_receipts import CommunitySpecValidationReceiptStore
+    from core.domain.realm import RealmScope
+    from core.ports.spec_validation_receipts import (
         SpecValidationReceiptScope, SpecValidationIdempotencyConflict,
     )
 
@@ -751,7 +751,7 @@ async def test_conclusion_refuses_changed_planning_basis_without_partial_writes(
     composition_client, db_factory, change,
 ):
     from sqlalchemy import select
-    from okto_pulse.community.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
+    from pulse_lite.adapters.sqlalchemy_models import SpecValidationOperationReceiptRow
     from sqlalchemy_test_models import Board, Card
 
     client, spec_id, base_payload = composition_client

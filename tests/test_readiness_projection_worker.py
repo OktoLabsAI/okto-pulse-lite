@@ -20,20 +20,20 @@ from sqlalchemy.exc import OperationalError
 from fastapi.testclient import TestClient
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     APPLICATION_ID, SCHEMA_VERSION, create_current_schema_objects, seed_current_schema_fences,
 )
-from okto_pulse.community.adapters.readiness_schema_upgrade import upgrade_readiness_schema
-from okto_pulse.community.adapters.storage_upgrade_v043 import upgrade_copy_v043
-from okto_pulse.community.adapters.readiness_projection_worker import ReadinessProjectionProcessor
-from okto_pulse.community.adapters import readiness_projection_worker as worker_module
-from okto_pulse.community.adapters import sqlalchemy_database as database_module
-from okto_pulse.community.adapters.sqlalchemy_persisted_readiness import (
+from pulse_lite.adapters.readiness_schema_upgrade import upgrade_readiness_schema
+from pulse_lite.adapters.storage_upgrade_v043 import upgrade_copy_v043
+from pulse_lite.adapters.readiness_projection_worker import ReadinessProjectionProcessor
+from pulse_lite.adapters import readiness_projection_worker as worker_module
+from pulse_lite.adapters import sqlalchemy_database as database_module
+from pulse_lite.adapters.sqlalchemy_persisted_readiness import (
     CommunityPersistedReadinessStore, ReadinessLeaseLost,
 )
-from okto_pulse.community.adapters.worker_runners import TrackedBlockingExecution
-from okto_pulse.core.ports.delivery_readiness import ReadinessReadError
-from okto_pulse.core.services.persisted_delivery_readiness import (
+from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
+from core.ports.delivery_readiness import ReadinessReadError
+from core.services.persisted_delivery_readiness import (
     ProjectedUnit, build_readiness_generation, readiness_manifest_digest,
 )
 from test_readiness_schema_upgrade import _v401_predecessor
@@ -538,8 +538,8 @@ def _seed_migrated_v401_many_specs(database):
     backup = upgrade_readiness_schema(predecessor_path)
     assert backup.is_file()
     # Retain every predecessor through the current runtime's exact format.
-    from okto_pulse.community.adapters.verification_storage_upgrade import upgrade_verification_copy
-    from okto_pulse.community.adapters.amendment_storage_upgrade import upgrade_amendment_copy
+    from pulse_lite.adapters.verification_storage_upgrade import upgrade_verification_copy
+    from pulse_lite.adapters.amendment_storage_upgrade import upgrade_amendment_copy
     intermediate = database.with_name(database.stem + '-legacy406.sqlite3')
     conversion = upgrade_copy_v043(predecessor_path, intermediate)
     assert conversion['source_database_unchanged'] and conversion['target_schema_version'] == 406
@@ -954,16 +954,16 @@ async def test_spawned_projection_uses_installation_verifier_without_creating_le
 def _read_spawned_native_authority(database, evidence_root, board_id, spec_id):
     """Read real accepted results with exactly the projection child's bindings."""
     from sqlalchemy import event
-    from okto_pulse.core.composition import isolated_runtime_provider_scope
-    from okto_pulse.core.domain.verification_currentness import VerificationCurrentnessError
-    from okto_pulse.core.ports.test_evidence import (
+    from core.composition import isolated_runtime_provider_scope
+    from core.domain.verification_currentness import VerificationCurrentnessError
+    from core.ports.test_evidence import (
         resolve_test_evidence_execution_issuer, resolve_test_verification_report_issuer,
     )
-    from okto_pulse.core.ports.verification_currentness import (
+    from core.ports.verification_currentness import (
         require_verification_currentness_store, resolve_verification_reservation_port,
     )
-    from okto_pulse.community.adapters.delivery_verification import native_verification_population
-    from okto_pulse.community.adapters.sqlalchemy_models import Spec
+    from pulse_lite.adapters.delivery_verification import native_verification_population
+    from pulse_lite.adapters.sqlalchemy_models import Spec
 
     async def read():
         engine = create_async_engine(f'sqlite+aiosqlite:///{database}')
@@ -1665,10 +1665,10 @@ def test_real_community_lifespan_serves_pending_then_current_on_upgraded_copy(
     monkeypatch.setenv('KG_EMBEDDING_MODE', 'stub')
     monkeypatch.setenv('KG_DAILY_TICK_DISABLED', '1')
 
-    from okto_pulse.community.main import create_community_app
-    from okto_pulse.community.api.auth_deps import require_principal
-    from okto_pulse.core.ports.authentication import Principal
-    from okto_pulse.core.ports.permission_policy import registered_permission_flags
+    from pulse_lite.main import create_community_app
+    from pulse_lite.api.auth_deps import require_principal
+    from core.ports.authentication import Principal
+    from core.ports.permission_policy import registered_permission_flags
 
     start_worker = threading.Event()
     real_process_once = ReadinessProjectionProcessor.process_once

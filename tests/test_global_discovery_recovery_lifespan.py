@@ -18,18 +18,18 @@ MAIN_PATH = (
 def test_recovery_runtime_composition_uses_live_registry_and_database_url(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community import main as main_module
-    from okto_pulse.community.adapters import (
+    from pulse_lite import main as main_module
+    from pulse_lite.adapters import (
         board_source_reader,
         global_discovery_recovery as recovery_module,
         global_discovery_recovery_preparation as preparation_module,
         global_discovery_recovery_worker as worker_module,
     )
-    from okto_pulse.core.ports import (
+    from core.ports import (
         global_discovery_recovery_control as control_port,
         materialization_health as health_port,
     )
-    from okto_pulse.core import runtime_registry
+    from core import runtime_registry
 
     class Physical:
         def bind_snapshot_fingerprint_provider(self, provider: object) -> None:
@@ -46,7 +46,7 @@ def test_recovery_runtime_composition_uses_live_registry_and_database_url(
     revoker = object()
     operation = object()
     uow_factory = object()
-    from okto_pulse.community.adapters.materialization_health import CommunityMaterializationEvidenceProbe
+    from pulse_lite.adapters.materialization_health import CommunityMaterializationEvidenceProbe
 
     internal_evidence_port = object()
 
@@ -212,8 +212,8 @@ def test_recovery_runtime_composition_uses_live_registry_and_database_url(
 async def test_recovery_runtime_teardown_resets_before_off_loop_close(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community import main as main_module
-    from okto_pulse.core.ports import (
+    from pulse_lite import main as main_module
+    from core.ports import (
         global_discovery_recovery_control as control_port,
     )
 
@@ -246,8 +246,8 @@ async def test_recovery_runtime_teardown_resets_before_off_loop_close(
 async def test_recovery_runtime_teardown_timeout_is_fail_closed(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community import main as main_module
-    from okto_pulse.core.ports import (
+    from pulse_lite import main as main_module
+    from core.ports import (
         global_discovery_recovery_control as control_port,
     )
 
@@ -313,9 +313,9 @@ def test_real_community_lifespan_publishes_then_resets_control_plane(
     monkeypatch.setenv("KG_EMBEDDING_MODE", "stub")
     monkeypatch.setenv("KG_DAILY_TICK_DISABLED", "1")
 
-    from okto_pulse.community.main import create_community_app
-    from okto_pulse.core.composition import runtime_composition_scope
-    from okto_pulse.core.ports.global_discovery_recovery_control import (
+    from pulse_lite.main import create_community_app
+    from core.composition import runtime_composition_scope
+    from core.ports.global_discovery_recovery_control import (
         RecoveryControlPlaneUnavailable,
         resolve_recovery_control_plane,
     )
@@ -342,7 +342,7 @@ def test_real_lifespan_skips_graph_and_database_when_recovery_drain_fails(
     monkeypatch.setenv("KG_EMBEDDING_MODE", "stub")
     monkeypatch.setenv("KG_DAILY_TICK_DISABLED", "1")
 
-    from okto_pulse.community import main as main_module
+    from pulse_lite import main as main_module
 
     real_drain = main_module._drain_global_discovery_recovery_runtime
     real_graph_close = main_module._close_graphs_on_teardown

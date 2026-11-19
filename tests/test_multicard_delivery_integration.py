@@ -13,19 +13,19 @@ import pytest_asyncio
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec, CardDeliveryEvidenceRecordRow
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec, CardDeliveryEvidenceRecordRow
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityHttpManifestExecutor, CommunityTestEvidenceWriteVerifier,
     _persist_inline_manifest, _execute_validated_manifest_and_build_evidence_v2, validate_replay_manifest,
 )
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.requirement_verification import requirement_verification_digest
-from okto_pulse.core.ports.test_evidence import register_test_evidence_write_verifier
-from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+from core.domain.delivery_inventory import COLLECTIONS
+from core.domain.realm import RealmScope
+from core.domain.execution_contract import new_execution_contract
+from core.domain.requirement_verification import requirement_verification_digest
+from core.ports.test_evidence import register_test_evidence_write_verifier
+from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
 
 import test_delivery_evidence_integration as delivery
 from test_code_traceability_persistence import _attestation_bundle
@@ -65,7 +65,7 @@ async def seed_authorization(session, *, source_ref='source-main', revision='a' 
     session.add(Card(id="authorization", board_id=BOARD, spec_id=SPEC, title="Authorization",
         status="done", card_type="normal", created_by="owner"))
     await session.flush()
-    from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeInvestigationStore
+    from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeInvestigationStore
     origin = CommunitySqlAlchemyCodeInvestigationStore(session)
     current = await origin.get_current_head(board_id=BOARD, source_ref=receipt.source_ref)
     if current:
@@ -157,7 +157,7 @@ async def run_result(session, tmp_path, name, *, passed=True, response_body=None
         return response_body if response_body is not None else {"satisfied": passed}
 
     status = "passed" if passed else "failed"
-    from okto_pulse.community.adapters.external_test_runner import SCHEMA, validate_external_manifest
+    from pulse_lite.adapters.external_test_runner import SCHEMA, validate_external_manifest
     scope = dict(board_id=BOARD, spec_id=SPEC, scenario_id=scenario['id'], scenario_sha256=digest)
     http_plan = validate_replay_manifest(manifest, **scope)
     execution = await session.get(delivery.ImplementationTargetExecutionRecordRow, execution_id)
@@ -198,7 +198,7 @@ def rows(projection):
 @pytest.mark.asyncio
 async def test_passing_response_shape_does_not_observe_required_timeout(ledger, tmp_path):
     """ADV-16: real shape observation is not proof of the timeout dimension."""
-    from okto_pulse.core.services.delivery_evidence import require_spec_delivery
+    from core.services.delivery_evidence import require_spec_delivery
     from test_delivery_reused_impact import register_report_adapters
 
     session, store, _ = ledger
@@ -258,8 +258,8 @@ async def test_passing_response_shape_does_not_observe_required_timeout(ledger, 
 @pytest.mark.asyncio
 async def test_diamond_reuses_one_proof_and_persisted_cycle_never_receives_credit(ledger, tmp_path):
     """ADV-10: two origin paths do not require two runs for one condition."""
-    from okto_pulse.core.domain.requirement_verification_resolution import resolve_requirement_verification
-    from okto_pulse.core.services.delivery_evidence import require_spec_delivery
+    from core.domain.requirement_verification_resolution import resolve_requirement_verification
+    from core.services.delivery_evidence import require_spec_delivery
     from test_delivery_reused_impact import register_report_adapters
 
     session, store = await setup(ledger)
@@ -329,7 +329,7 @@ async def test_diamond_reuses_one_proof_and_persisted_cycle_never_receives_credi
 @pytest.mark.parametrize('third_result', ['absent', 'failed'])
 async def test_two_of_three_passing_criteria_never_satisfy_requirement(ledger, tmp_path, third_result):
     """ADV-11: persisted proof is conjunctive, including after a fresh read."""
-    from okto_pulse.core.services.delivery_evidence import require_spec_delivery
+    from core.services.delivery_evidence import require_spec_delivery
     from test_delivery_reused_impact import register_report_adapters
 
     session, store = await setup(ledger)
@@ -496,8 +496,8 @@ async def test_two_partial_authorization_records_never_sum_to_the_inherited_obli
 
 @pytest.mark.asyncio
 async def test_one_signed_report_preserves_distinct_criterion_verdicts(ledger, tmp_path):
-    from okto_pulse.community.adapters.test_evidence import CommunityTestVerificationReportIssuer
-    from okto_pulse.core.ports.test_evidence import TestVerificationReportRequest as ReportRequest
+    from pulse_lite.adapters.test_evidence import CommunityTestVerificationReportIssuer
+    from core.ports.test_evidence import TestVerificationReportRequest as ReportRequest
     from verification_report_fixtures import report, bind_report_sources
 
     session, store = await setup(ledger)

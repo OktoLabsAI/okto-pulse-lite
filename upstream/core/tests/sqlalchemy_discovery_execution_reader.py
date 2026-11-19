@@ -16,7 +16,7 @@ from sqlalchemy_test_models import (
     Refinement,
     Spec,
 )
-from okto_pulse.core.ports.discovery_execution import (
+from core.ports.discovery_execution import (
     DiscoveryActivityFact,
     DiscoveryCardFact,
     DiscoveryDependencyFact,

@@ -2,21 +2,21 @@ from dataclasses import asdict, replace
 import json
 import pytest
 from sqlalchemy import event
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     AmendmentHotfixRevision, Board, CardDependency, Ideation, Refinement,
 )
-from okto_pulse.community.adapters.sqlalchemy_lineage_query import read_lineage_snapshot
-from okto_pulse.core.domain.enums import CardType, SpecStatus
-from okto_pulse.core.ports.lineage_query import LineageQuery
-from okto_pulse.core.services.lineage_query import project_lineage
+from pulse_lite.adapters.sqlalchemy_lineage_query import read_lineage_snapshot
+from core.domain.enums import CardType, SpecStatus
+from core.ports.lineage_query import LineageQuery
+from core.services.lineage_query import project_lineage
 from test_lineage_dependency_graph import _database, _spec, _spec_dependency, _card, BOARD_ID, OTHER_BOARD_ID
 
 
 @pytest.mark.asyncio
 async def test_real_dependency_chain_beyond_three_hops_and_declared_ancestry(tmp_path, monkeypatch):
-    from okto_pulse.community.adapters import sqlalchemy_traceability_read_model as adapter
-    from okto_pulse.core.application.service_catalog import CoreAnalyticsOperations
-    from okto_pulse.core.ports import relational_services
+    from pulse_lite.adapters import sqlalchemy_traceability_read_model as adapter
+    from core.application.service_catalog import CoreAnalyticsOperations
+    from core.ports import relational_services
     monkeypatch.setattr(relational_services, 'resolve_traceability_adapter', lambda: adapter)
     engine, factory = await _database(tmp_path / 'lineage-query.db')
     try:
@@ -44,7 +44,7 @@ async def test_real_dependency_chain_beyond_three_hops_and_declared_ancestry(tmp
             assert 'spec:4' in first['frontier_refs']
             assert next(row for row in first['items'] if row['subject_ref'] == 'ideation:idea')['depth'] == 2
             expanded = await CoreAnalyticsOperations(session).lineage(replace(query,max_depth=8),timeout_ms=15000)
-            from okto_pulse.core.models.lineage_query import LineageResponse
+            from core.models.lineage_query import LineageResponse
             LineageResponse.model_validate(expanded)
             end = next(row for row in expanded['items'] if row['subject_ref'] == 'spec:5')
             assert len(end['path']) == 5
@@ -81,7 +81,7 @@ async def test_partial_amendment_preserves_original_and_redacts_foreign_scope(tm
             query = LineageQuery(BOARD_ID,'spec:original','actor',max_depth=8)
             snapshot = await read_lineage_snapshot(session,query,timeout_ms=15000)
             result = project_lineage(query,snapshot)
-            from okto_pulse.core.models.lineage_query import LineageResponse
+            from core.models.lineage_query import LineageResponse
             LineageResponse.model_validate(result)
             assert {'spec:revision','amendment_hotfix_revision:partial','card:affected'} <= {row['subject_ref'] for row in result['items']}
             assert 'card:hidden' not in json.dumps(asdict(snapshot),default=str)

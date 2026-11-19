@@ -11,8 +11,8 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import func, select
 
-from okto_pulse.core.domain.permissions import get_builtin_presets, resolve_permissions
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import get_builtin_presets, resolve_permissions
+from core.domain.permissions import (
     PROJECT_STRUCTURE_ENTITY_OPERATIONS,
     STRUCTURED_SPEC_ENTITY_OPERATIONS as PERMISSIONED_STRUCTURED_SPEC_ENTITY_OPERATIONS,
 )
@@ -28,19 +28,19 @@ from sqlalchemy_test_models import (
     SpecHistory,
     SpecStatus,
 )
-from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-from okto_pulse.core.events.handlers.discovery_selector_cache import (
+from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+from core.events.handlers.discovery_selector_cache import (
     DiscoverySelectorCacheInvalidationHandler,
 )
-from okto_pulse.core.events.types import StructuredSpecEntityUpdated
-from okto_pulse.core.services.discovery_selector_catalog import (
+from core.events.types import StructuredSpecEntityUpdated
+from core.services.discovery_selector_catalog import (
     AllowAllSelectorAccessPolicy,
     DiscoverySelectorCatalog,
     SelectorOptionsResult,
     get_default_discovery_selector_cache,
     normalize_selector_cache_key,
 )
-from okto_pulse.core.services.spec_structured_entities import (
+from core.services.spec_structured_entities import (
     InMemoryStructuredSpecEntityMetricsSink,
     STRUCTURED_SPEC_ENTITY_FIELDS,
     StructuredSpecEntityCommand,
@@ -48,11 +48,11 @@ from okto_pulse.core.services.spec_structured_entities import (
     StructuredSpecEntityService,
     filter_active_spec_children,
 )
-from okto_pulse.core.services.spec_entity_canonicalization import (
+from core.services.spec_entity_canonicalization import (
     canonicalize_spec_children,
 )
-from okto_pulse.core.models.schemas import SpecUpdate
-from okto_pulse.core.services.main import SpecService
+from core.models.schemas import SpecUpdate
+from core.services.main import SpecService
 
 
 @pytest_asyncio.fixture
@@ -60,10 +60,10 @@ async def structured_rest_client(db_factory, monkeypatch):
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
 
-    from okto_pulse.community.api import specs as specs_api
-    from okto_pulse.community.api.auth_deps import require_user
-    from okto_pulse.community.api.deps import get_unit_of_work
-    from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
+    from pulse_lite.api import specs as specs_api
+    from pulse_lite.api.auth_deps import require_user
+    from pulse_lite.api.deps import get_unit_of_work
+    from core.runtime_registry import resolve_unit_of_work_factory
 
     actor_id = "actor-structured-rest"
     board_id = f"board-{uuid.uuid4()}"
@@ -107,7 +107,7 @@ async def structured_rest_client(db_factory, monkeypatch):
     # (Clean Core — the use case no longer routes through the api alias), so the
     # canonical service function must be patched too for the preset switch to bite.
     monkeypatch.setattr(
-        "okto_pulse.core.services.main.resolve_user_permissions", _allow_permissions
+        "core.services.main.resolve_user_permissions", _allow_permissions
     )
     client = TestClient(app)
     client.permission_preset = permission_preset
@@ -872,7 +872,7 @@ async def test_structured_event_kg_reenqueue_logs_child_ref_and_safe_labels(db_f
             spec_version=2,
         )
 
-        caplog.set_level(logging.INFO, logger="okto_pulse.core.events.consolidation_enqueuer")
+        caplog.set_level(logging.INFO, logger="core.events.consolidation_enqueuer")
         await ConsolidationEnqueuer().handle(event, db)
         queue_row = (
             await db.execute(
@@ -2015,7 +2015,7 @@ def test_rest_structured_endpoints_return_typed_error_contracts(structured_rest_
 
 @pytest.mark.asyncio
 async def test_mcp_polymorphic_tool_and_api_contract_wrapper_delegate_to_service(db_factory, monkeypatch):
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     board_id = f"board-{uuid.uuid4()}"
     spec_id = f"spec-{uuid.uuid4()}"

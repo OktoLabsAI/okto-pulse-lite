@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from okto_pulse.core.telemetry.http_policy import safe_route_template, should_count_http  # noqa: E402
+from core.telemetry.http_policy import safe_route_template, should_count_http  # noqa: E402
 
 
 class _Route:

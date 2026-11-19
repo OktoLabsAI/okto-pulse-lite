@@ -8,14 +8,14 @@ from contextvars import copy_context
 import pytest
 
 from coordination_fakes import FakeWriteLockPort
-from okto_pulse.core.ports.advisory_lock import (
+from core.ports.advisory_lock import (
     advisory_lock,
     advisory_lock_sync,
     get_async_lock,
     get_sync_lock,
     reset_locks_for_tests,
 )
-from okto_pulse.core.ports.coordination import (
+from core.ports.coordination import (
     register_coordination_providers,
     reset_coordination_providers_for_tests,
 )
@@ -113,9 +113,9 @@ def test_get_sync_lock_distinct_keys_do_not_share():
 @pytest.mark.asyncio
 async def test_emit_session_committed_writes_outbox_row():
     """Emitter inserts a properly-typed row into the global_update_outbox."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import GlobalUpdateOutbox
-    from okto_pulse.core.kg.workers.commit_events import (
+    from core.kg.workers.commit_events import (
         EVENT_TYPE_SESSION_COMMITTED,
         emit_session_committed,
     )

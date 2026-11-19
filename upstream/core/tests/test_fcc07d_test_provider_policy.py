@@ -15,10 +15,10 @@ from __future__ import annotations
 
 from typing import get_args
 
-from okto_pulse.core.application.boundary.conformance_matrix import (
+from core.application.boundary.conformance_matrix import (
     TESTING_PROVIDER_PREFIX,
 )
-from okto_pulse.core.application.boundary.testing_provider_policy import (
+from core.application.boundary.testing_provider_policy import (
     ProviderClassification,
     ProviderKind,
     ProviderSpec,
@@ -189,7 +189,7 @@ def test_reuses_testing_provider_prefix_from_conformance_matrix():
 
 
 def test_non_testing_namespace_is_production_allowed_in_both_contexts():
-    module = "okto_pulse.core.kg.providers.grafx_graph_store"
+    module = "core.kg.providers.grafx_graph_store"
     for context in ("production", "test"):
         verdict = classify_provider(module=module, context=context)  # type: ignore[arg-type]
         assert verdict.classification == "production_allowed"
@@ -200,7 +200,7 @@ def test_non_testing_namespace_is_production_allowed_in_both_contexts():
 def test_community_adapter_namespace_is_production_allowed_but_distinct():
     """Community adapters are productive providers, but the policy carries their
     provenance separately from generic productive modules and sanctioned fakes."""
-    module = "okto_pulse.community.adapters.memory"
+    module = "pulse_lite.adapters.memory"
     verdict = classify_provider(
         module=module,
         context="production",
@@ -229,7 +229,7 @@ def test_community_adapter_namespace_is_production_allowed_but_distinct():
 def test_report_is_deterministic_and_violations_are_sorted():
     specs = [
         ProviderSpec(module=f"{TESTING_PROVIDER_PREFIX}.zeta", provider_key="z"),
-        ProviderSpec(module="okto_pulse.core.kg.providers.real", provider_key="r"),
+        ProviderSpec(module="core.kg.providers.real", provider_key="r"),
         ProviderSpec(module=f"{TESTING_PROVIDER_PREFIX}.alpha", provider_key="a"),
         ProviderSpec(module=f"{TESTING_PROVIDER_PREFIX}.alpha", provider_key="a2"),
     ]

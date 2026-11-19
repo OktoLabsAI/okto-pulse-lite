@@ -11,13 +11,13 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.telemetry_port import (
+from pulse_lite.adapters.telemetry_port import (
     build_community_telemetry_port,
     register_community_telemetry_port,
 )
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.ports.telemetry import TelemetryPort
-from okto_pulse.core.telemetry.telemetry_port_registry import (
+from core.infra.config import CoreSettings
+from core.ports.telemetry import TelemetryPort
+from core.telemetry.telemetry_port_registry import (
     get_telemetry_port,
     reset_telemetry_port_factory_for_tests,
 )
@@ -53,9 +53,9 @@ def test_registration_wires_core_registry(tmp_path):
 
 def test_composed_root_registers_telemetry_port(tmp_path, monkeypatch):
     """The REAL composition root registers the TelemetryPort factory (additive)."""
-    import okto_pulse.core.infra.config as _config
-    import okto_pulse.core.kg.interfaces.registry as _reg
-    from okto_pulse.community.adapters.composition import (
+    import core.infra.config as _config
+    import core.kg.interfaces.registry as _reg
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
 

@@ -9,12 +9,12 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.processors import global_outbox as worker
-from okto_pulse.core.kg.global_discovery_writer import (
+from core.application.processors import global_outbox as worker
+from core.kg.global_discovery_writer import (
     GlobalDiscoveryWriterContention,
     GlobalDiscoveryWriterLease,
 )
-from okto_pulse.core.kg.interfaces.graph_errors import GraphUnavailable
+from core.kg.interfaces.graph_errors import GraphUnavailable
 from test_global_outbox_dead_letter_operations import _row
 from test_card7_delivery_outbox_results import _event
 

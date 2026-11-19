@@ -7,20 +7,20 @@ from native_subject_testing import record_native_subject_authority
 
 import pytest
 
-from okto_pulse.core.application.use_cases.allowed_transitions import (
+from core.application.use_cases.allowed_transitions import (
     ListAllowedTransitionsCommand,
     ListAllowedTransitionsUseCase,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.enums import CardStatus, CardType, SpecStatus
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
-from okto_pulse.core.services.gate_contracts import (
+from core.application.use_cases.base import ActorContext
+from core.domain.enums import CardStatus, CardType, SpecStatus
+from core.domain.realm import LOCAL_REALM_ID
+from core.models.schemas import CardMove
+from core.runtime_registry import resolve_unit_of_work_factory
+from core.services.gate_contracts import (
     GateContractError,
     operational_flow_for_test_card,
 )
-from okto_pulse.core.services.main import CardOperationError, CardService
+from core.services.main import CardOperationError, CardService
 from sqlalchemy_test_models import Board, Card, Spec
 
 

@@ -6,7 +6,7 @@ full persistence coverage lives in the SK-B3 semantic suites.
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.guideline_semantic_exceptions import (
+from core.domain.guideline_semantic_exceptions import (
     SemanticMetricWaiverEventType,
     SemanticMetricWaiverStatus,
     SemanticPolicySkipEventType,

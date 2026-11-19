@@ -13,7 +13,7 @@ from okto_grafx.errors import (
     GrafxQueryDeadlineExceeded,
     GrafxUnsupportedOperation,
 )
-from okto_pulse.community.adapters import grafx_composed_reads as composed
+from pulse_lite.adapters import grafx_composed_reads as composed
 
 
 class ObservedReader:

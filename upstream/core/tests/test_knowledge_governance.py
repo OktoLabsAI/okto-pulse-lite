@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 
-from okto_pulse.core.domain.knowledge_governance import (
+from core.domain.knowledge_governance import (
     KnowledgeClassification,
     KnowledgeGovernanceInvalidMetadata,
     knowledge_governance_semantically_equal,

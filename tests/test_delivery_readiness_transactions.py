@@ -9,15 +9,15 @@ from sqlalchemy import select, func
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_authorization import setup, read
 from test_delivery_readiness_batch import statements
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
+from pulse_lite.adapters.sqlalchemy_models import (
     Board, Spec, CodeInvestigationReceiptRevocationRow,
     CardDeliveryEvidenceRecordRow, DomainEventRow,
 )
-from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness
-from okto_pulse.core.application.delivery_errors import DeliveryGateBlocked
-from okto_pulse.core.services.delivery_evidence import require_spec_delivery
+from core.services.delivery_readiness import EvaluatedDeliveryReadiness
+from core.application.delivery_errors import DeliveryGateBlocked
+from core.services.delivery_evidence import require_spec_delivery
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]
@@ -77,7 +77,7 @@ async def test_G10_native_fenced_gate_reloads_changed_proof_after_readiness(ledg
 async def test_deferred_materialization_retains_captured_authority_and_never_queries_after_rollback(ledger, tmp_path):
     from sqlalchemy.ext.asyncio import AsyncSession
     from test_delivery_readiness_batch import reader
-    from okto_pulse.community.adapters.sqlalchemy_models import CodeInvestigationReceiptRow
+    from pulse_lite.adapters.sqlalchemy_models import CodeInvestigationReceiptRow
     session, store, _ = ledger
     await setup(session)
     implementation = await delivery.record(store, delivery.command())

@@ -22,9 +22,9 @@ from contextlib import contextmanager
 import pytest
 from sqlalchemy import delete, select
 
-from okto_pulse.core.application.processors.global_outbox import GlobalOutboxProcessor
-from okto_pulse.core.application.processors import consolidation as consolidation_mod
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
+from core.application.processors.global_outbox import GlobalOutboxProcessor
+from core.application.processors import consolidation as consolidation_mod
+from core.application.processors.consolidation import ConsolidationProcessor
 
 
 class _RecordingWriteLease:
@@ -130,7 +130,7 @@ async def test_consolidation_rolls_back_partial_writes_on_mid_flow_failure(
 ) -> None:
     """AC3/ac_e7064abb: a failure in the middle of the per-entry flow persists NO
     partial data; the entry is failure-handled (not acked)."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import ConsolidationDeadLetter, ConsolidationQueue
 
     factory = get_session_factory()
@@ -182,7 +182,7 @@ async def test_consolidation_rolls_back_partial_writes_on_mid_flow_failure(
 async def test_consolidation_commits_and_acks_on_success(monkeypatch) -> None:
     """Commit parity: a successful per-entry flow commits its writes and the
     processed entry is removed (DELETE-on-ack)."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import ConsolidationQueue
 
     factory = get_session_factory()
@@ -216,7 +216,7 @@ async def test_consolidation_finalizes_graph_session_only_after_main_uow_commit(
     monkeypatch,
 ) -> None:
     """The graph session remains compensatable until ledger+audit+ACK commit."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     board_id = _board_id()
@@ -295,17 +295,17 @@ async def test_worker_continuous_fence_is_strict_through_ack_and_finalize(
     monkeypatch,
 ) -> None:
     """The real write barrier stays active through relational publication."""
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.kg.guarded_write import guarded_board_write
-    from okto_pulse.core.kg.interfaces.graph_lifecycle import (
+    from core.infra.database import get_session_factory
+    from core.kg.guarded_write import guarded_board_write
+    from core.kg.interfaces.graph_lifecycle import (
         GraphLifecycleStepResult,
     )
-    from okto_pulse.core.kg.safe_write_lifecycle import (
+    from core.kg.safe_write_lifecycle import (
         KGSafeWriteLifecycle,
         LockOwnerProbe,
     )
-    from okto_pulse.core.kg.single_writer_lock import LockAcquisition
-    from okto_pulse.core.kg.write_barrier import (
+    from core.kg.single_writer_lock import LockAcquisition
+    from core.kg.write_barrier import (
         BarrierMode,
         get_barrier_mode,
         get_unguarded_count,
@@ -441,7 +441,7 @@ async def test_consolidation_commit_failure_compensates_before_queue_retry(
     monkeypatch,
 ) -> None:
     """A failed main SQLite commit cannot strand graph-ahead state."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import ConsolidationQueue
 
     factory = get_session_factory()
@@ -528,7 +528,7 @@ async def test_consolidation_cancellation_compensates_before_guard_release(
     monkeypatch,
 ) -> None:
     """A real task cancellation cannot release the writer before compensation."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     board_id = _board_id()
@@ -602,7 +602,7 @@ async def test_semantic_event_invalidating_claim_compensates_stale_graph_commit(
     while the pending successor remains durable for authoritative re-read.
     """
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import ConsolidationQueue
 
     factory = get_session_factory()
@@ -675,7 +675,7 @@ async def test_outbox_worker_failure_does_not_falsely_mark_processed(
     """GlobalOutboxProcessor witness (session factory outside HTTP): a per-event apply
     failure leaves the event unprocessed with retry_count incremented — the batch
     commit never falsely marks a failed event done."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import GlobalUpdateOutbox
 
     factory = get_session_factory()

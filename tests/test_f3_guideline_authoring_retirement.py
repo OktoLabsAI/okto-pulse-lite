@@ -5,14 +5,14 @@ from dataclasses import replace
 import pytest
 from sqlalchemy import event, text
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import CommunitySqlAlchemyGuidelinePolicy
-from okto_pulse.community.adapters.sqlalchemy_models import SemanticGuidelineRevisionRow
-from okto_pulse.core.domain.guideline_policy import GuidelinePolicyContractError
-from okto_pulse.core.ports.guideline_policy import GuidelinePolicyRevisionConflict
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_guideline_policy import CommunitySqlAlchemyGuidelinePolicy
+from pulse_lite.adapters.sqlalchemy_models import SemanticGuidelineRevisionRow
+from core.domain.guideline_policy import GuidelinePolicyContractError
+from core.ports.guideline_policy import GuidelinePolicyRevisionConflict
 from test_skb3_semantic_guideline_persistence import _seed_semantic_authority, _sqlite_engine, _id
 
 

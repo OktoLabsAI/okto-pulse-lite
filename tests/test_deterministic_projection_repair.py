@@ -3,9 +3,9 @@ from importlib.util import find_spec
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from okto_pulse.community.api.router import api_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
+from pulse_lite.api.router import api_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
 
 
 @pytest.mark.parametrize("board", ["missing", "foreign", "owned"])
@@ -28,8 +28,8 @@ def test_manual_queue_routes_are_absent_before_auth_and_storage(board, method, s
 
 
 def test_repair_module_and_adapter_controls_are_not_distributed():
-    from okto_pulse.community.adapters.kg_operational import CommunitySqlAlchemyKGOperationalReadModel, CommunitySqlAlchemyKGWorkerQueue
-    assert find_spec("okto_pulse.community.api.kg_projection_repair") is None
+    from pulse_lite.adapters.kg_operational import CommunitySqlAlchemyKGOperationalReadModel, CommunitySqlAlchemyKGWorkerQueue
+    assert find_spec("pulse_lite.api.kg_projection_repair") is None
     assert not hasattr(CommunitySqlAlchemyKGOperationalReadModel, "build_pending_tree")
     assert not hasattr(CommunitySqlAlchemyKGOperationalReadModel, "list_pending_entries")
     assert not hasattr(CommunitySqlAlchemyKGWorkerQueue, "retry_pending_entry")

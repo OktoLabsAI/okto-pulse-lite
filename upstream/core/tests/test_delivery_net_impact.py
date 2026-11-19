@@ -2,9 +2,9 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.delivery_impact import DeliveryImpactClaim, compose_delivery_impact
-from okto_pulse.core.domain.delivery_progress import DeliveryProgress
-from okto_pulse.core.models.schemas import ImpactEvidence
+from core.domain.delivery_impact import DeliveryImpactClaim, compose_delivery_impact
+from core.domain.delivery_progress import DeliveryProgress
+from core.models.schemas import ImpactEvidence
 
 A, B, C, D = (letter * 40 for letter in "abcd")
 

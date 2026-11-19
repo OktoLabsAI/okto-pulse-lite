@@ -3,7 +3,7 @@ from dataclasses import replace
 from pathlib import Path
 import runpy
 
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.deterministic_kg import DeterministicWorker
 
 
 PROBE = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'scripts/release_runtime_matrix_probe.py'))

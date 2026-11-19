@@ -12,7 +12,7 @@ import asyncio
 
 import pytest
 
-from okto_pulse.community.app import _TelemetryASGIMiddleware
+from pulse_lite.app import _TelemetryASGIMiddleware
 
 pytestmark = pytest.mark.asyncio(loop_scope="function")
 
@@ -47,7 +47,7 @@ def _patch_telemetry(monkeypatch):
     # R10-E Pass 2: app.py middleware resolves telemetry via get_telemetry_port
     # (TelemetryService is no longer constructed at the call site). Register the
     # recording fake as the TelemetryPort factory so the middleware records through it.
-    from okto_pulse.core.telemetry.telemetry_port_registry import (
+    from core.telemetry.telemetry_port_registry import (
         register_telemetry_port_factory,
         reset_telemetry_port_factory_for_tests,
     )

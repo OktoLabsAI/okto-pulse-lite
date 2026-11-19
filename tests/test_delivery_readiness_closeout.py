@@ -6,18 +6,18 @@ from sqlalchemy.ext.asyncio import async_sessionmaker
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_authorization import ACTOR, read, setup
 from test_delivery_reused_impact import register_report_adapters
-from okto_pulse.community.adapters.composition import configure_community_kg_registry
-from okto_pulse.community.adapters.sqlalchemy_models import Board, DomainEventRow, Spec
-from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.models.schemas import SpecMove
-from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
-from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
-from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness
-from okto_pulse.core.services.main import SpecService
+from pulse_lite.adapters.composition import configure_community_kg_registry
+from pulse_lite.adapters.sqlalchemy_models import Board, DomainEventRow, Spec
+from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+from pulse_lite.config import CommunitySettings
+from core.domain.realm import RealmScope
+from core.models.schemas import SpecMove
+from core.ports.relational_services import register_resource_gate_adapter_factory
+from core.ports.knowledge_propagation import register_knowledge_propagation_port
+from core.services.delivery_readiness import EvaluatedDeliveryReadiness
+from core.services.main import SpecService
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]

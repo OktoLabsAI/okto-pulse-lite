@@ -23,23 +23,23 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-import okto_pulse.community.adapters.telemetry_sender as telemetry_sender_mod
-from okto_pulse.community.adapters.telemetry_sender import (
+import pulse_lite.adapters.telemetry_sender as telemetry_sender_mod
+from pulse_lite.adapters.telemetry_sender import (
     CommunityTelemetryBeaconSender,
     payload_digest,
 )
-from okto_pulse.community.adapters.telemetry_store import CommunityLocalTelemetryStore
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.telemetry.era import (
+from pulse_lite.adapters.telemetry_store import CommunityLocalTelemetryStore
+from core.infra.config import CoreSettings
+from core.telemetry.era import (
     ERA_POST_FIX,
     POST_FIX_DELTA_MARKER,
     SEMANTICS_DELTA,
 )
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
-from okto_pulse.community.adapters.telemetry_port import (
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from pulse_lite.adapters.telemetry_port import (
     CommunityTelemetryService as TelemetryService,
 )
-from okto_pulse.community.adapters.telemetry_runtime import resolve_telemetry_config
+from pulse_lite.adapters.telemetry_runtime import resolve_telemetry_config
 
 # R10-E PASS 1 aliases: tests exercise the Community concrete classes.
 TelemetryBeaconSender = CommunityTelemetryBeaconSender

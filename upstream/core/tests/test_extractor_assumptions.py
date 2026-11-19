@@ -11,11 +11,11 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.agent.extractors import (
+from core.kg.agent.extractors import (
     AssumptionExtraction,
     extract_assumptions,
 )
-from okto_pulse.core.kg.agent.extractors.assumptions import _MARKER_RE
+from core.kg.agent.extractors.assumptions import _MARKER_RE
 
 
 def test_pt_assumindo_que_marker_is_extracted():

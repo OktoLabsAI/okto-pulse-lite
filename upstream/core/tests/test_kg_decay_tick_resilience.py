@@ -28,7 +28,7 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import text as sa_text
 
-from okto_pulse.core.infra.database import get_session_factory
+from core.infra.database import get_session_factory
 
 # ---------------------------------------------------------------------------
 # Helpers / shared fixtures
@@ -81,7 +81,7 @@ async def test_ac1_corrupt_board_does_not_abort_fleet(caplog, db_session):
     - boards_failed    == 1  (B failed)
     - kg.tick.board_failed warning emitted with board_id=board_B
     """
-    from okto_pulse.core.events.handlers.kg_decay_tick import _run_daily_tick
+    from core.events.handlers.kg_decay_tick import _run_daily_tick
 
     board_a, board_b, board_c = "board-A-ac1", "board-B-ac1", "board-C-ac1"
 
@@ -92,11 +92,11 @@ async def test_ac1_corrupt_board_does_not_abort_fleet(caplog, db_session):
 
     with (
         patch(
-            "okto_pulse.core.events.handlers.kg_decay_tick.asyncio.to_thread",
+            "core.events.handlers.kg_decay_tick.asyncio.to_thread",
             side_effect=_fake_to_thread,
         ),
         patch(
-            "okto_pulse.core.events.handlers.kg_decay_tick._persist_tick_run",
+            "core.events.handlers.kg_decay_tick._persist_tick_run",
             new_callable=AsyncMock,
         ) as mock_persist,
     ):
@@ -107,7 +107,7 @@ async def test_ac1_corrupt_board_does_not_abort_fleet(caplog, db_session):
 
         with (
             patch.object(db_session, "execute", side_effect=fake_exec),
-            caplog.at_level("WARNING", logger="okto_pulse.core.events.handlers.kg_decay_tick"),
+            caplog.at_level("WARNING", logger="core.events.handlers.kg_decay_tick"),
         ):
             result = await _run_daily_tick(
                 tick_id="tick-ac1",
@@ -176,7 +176,7 @@ async def test_ac2_persist_tick_run_idempotent(clean_tick_run_session):
     """AC2: calling _persist_tick_run twice with the same tick_id produces
     exactly one row in kg_tick_runs and raises no IntegrityError.
     """
-    from okto_pulse.core.events.handlers.kg_decay_tick import _persist_tick_run
+    from core.events.handlers.kg_decay_tick import _persist_tick_run
 
     session = clean_tick_run_session
     now = datetime.now(timezone.utc)
@@ -288,8 +288,8 @@ async def test_ac3_handler_does_not_reraise_on_exception():
     and persists a failure row WITHOUT re-raising. The caller sees normal
     return (None), not an exception.
     """
-    from okto_pulse.core.events.handlers.kg_decay_tick import KGDailyTickHandler
-    from okto_pulse.core.events.types import KGDailyTick
+    from core.events.handlers.kg_decay_tick import KGDailyTickHandler
+    from core.events.types import KGDailyTick
 
     handler = KGDailyTickHandler()
     event = KGDailyTick(
@@ -303,11 +303,11 @@ async def test_ac3_handler_does_not_reraise_on_exception():
 
     with (
         patch(
-            "okto_pulse.core.events.handlers.kg_decay_tick._run_daily_tick",
+            "core.events.handlers.kg_decay_tick._run_daily_tick",
             side_effect=RuntimeError("forced failure for AC3"),
         ),
         patch(
-            "okto_pulse.core.events.handlers.kg_decay_tick._persist_tick_run",
+            "core.events.handlers.kg_decay_tick._persist_tick_run",
             new_callable=AsyncMock,
         ) as mock_persist,
     ):
@@ -335,7 +335,7 @@ async def test_ac4_boards_failed_in_dict_and_log(caplog, db_session):
     br_32bfa43c) and boards_failed==1, and the kg.relevance.tick.completed
     structured log extra carries boards_failed==1.
     """
-    from okto_pulse.core.events.handlers.kg_decay_tick import _run_daily_tick
+    from core.events.handlers.kg_decay_tick import _run_daily_tick
 
     async def _fake_to_thread(fn, board_id, *args, **kwargs):
         if board_id == "board-FAIL":
@@ -344,11 +344,11 @@ async def test_ac4_boards_failed_in_dict_and_log(caplog, db_session):
 
     with (
         patch(
-            "okto_pulse.core.events.handlers.kg_decay_tick.asyncio.to_thread",
+            "core.events.handlers.kg_decay_tick.asyncio.to_thread",
             side_effect=_fake_to_thread,
         ),
         patch(
-            "okto_pulse.core.events.handlers.kg_decay_tick._persist_tick_run",
+            "core.events.handlers.kg_decay_tick._persist_tick_run",
             new_callable=AsyncMock,
         ),
     ):
@@ -357,7 +357,7 @@ async def test_ac4_boards_failed_in_dict_and_log(caplog, db_session):
         ))
         with (
             patch.object(db_session, "execute", side_effect=fake_exec),
-            caplog.at_level("INFO", logger="okto_pulse.core.events.handlers.kg_decay_tick"),
+            caplog.at_level("INFO", logger="core.events.handlers.kg_decay_tick"),
         ):
             result = await _run_daily_tick(
                 tick_id="tick-ac4",
@@ -451,7 +451,7 @@ async def test_tick_fanout_publishes_per_real_board_never_star(db_session):
 
     from sqlalchemy import select
 
-    from okto_pulse.core.events.handlers.kg_decay_tick import (
+    from core.events.handlers.kg_decay_tick import (
         publish_tick_events,
     )
     from sqlalchemy_test_models import Board, DomainEventRow
@@ -486,7 +486,7 @@ async def test_tick_fanout_scoped_to_single_board(db_session):
     """board_id concreto → exatamente 1 evento para aquele board."""
     import uuid as _uuid
 
-    from okto_pulse.core.events.handlers.kg_decay_tick import (
+    from core.events.handlers.kg_decay_tick import (
         publish_tick_events,
     )
     from sqlalchemy_test_models import Board
@@ -504,7 +504,7 @@ def test_tick_next_run_catch_up_semantics():
     o next_run_time explícito honra o último tick persistido."""
     from datetime import timedelta
 
-    from okto_pulse.core.application.startup import tick_next_run_from_last
+    from core.application.startup import tick_next_run_from_last
 
     now = datetime(2026, 6, 10, 12, 0, 0, tzinfo=timezone.utc)
     floor = now + timedelta(seconds=120)

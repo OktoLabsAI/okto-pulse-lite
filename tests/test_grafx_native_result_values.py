@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 from okto_grafx import connect
 
-from okto_pulse.community.adapters.grafx_cypher_executor import (
+from pulse_lite.adapters.grafx_cypher_executor import (
     CommunityGrafxCypherExecutor,
     pulse_value,
 )

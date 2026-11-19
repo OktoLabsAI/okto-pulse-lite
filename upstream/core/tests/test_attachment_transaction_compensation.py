@@ -7,20 +7,20 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.card_collaboration import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.card_collaboration import (
     DeleteCardAttachmentCommand,
     DeleteCardAttachmentUseCase,
     UploadCardAttachmentCommand,
     UploadCardAttachmentUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_collaboration import (
+from core.application.use_cases.mcp_collaboration import (
     McpDeleteAttachmentCommand,
     McpDeleteAttachmentUseCase,
     McpUploadAttachmentCommand,
     McpUploadAttachmentUseCase,
 )
-from okto_pulse.core.services import main as services_main
+from core.services import main as services_main
 
 
 BOARD_ID = "attachment-compensation-board"

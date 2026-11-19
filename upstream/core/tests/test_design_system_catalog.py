@@ -26,16 +26,16 @@ import uuid
 import pytest
 from sqlalchemy import delete, select
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, BoardDesignSystem, DesignSystem
-from okto_pulse.core.models.schemas import BoardCreate, BoardSettings
-from okto_pulse.core.services.default_board_configuration import (
+from core.models.schemas import BoardCreate, BoardSettings
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationError,
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.design_system import DesignSystemError, DesignSystemService
-from okto_pulse.core.services.main import BoardService
-from okto_pulse.core.domain.permissions import ALL_FLAGS
+from core.services.design_system import DesignSystemError, DesignSystemService
+from core.services.main import BoardService
+from core.domain.permissions import ALL_FLAGS
 
 pytestmark = pytest.mark.asyncio
 
@@ -50,7 +50,7 @@ class _Ctx:
 async def _call(name: str, **kwargs) -> dict:
     from unittest.mock import AsyncMock, patch
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -71,7 +71,7 @@ async def _board(db, name: str | None = None):
 
 
 async def test_ts_1054bf42_catalog_supports_global_and_inline():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DesignSystemService(db)
@@ -112,7 +112,7 @@ async def test_ts_1054bf42_catalog_supports_global_and_inline():
 
 
 async def test_update_bumps_version_on_title_or_payload_change():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DesignSystemService(db)
@@ -133,7 +133,7 @@ async def test_update_bumps_version_on_title_or_payload_change():
 
 
 async def test_umbrella_default_ref_requires_real_global_active_design_system():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         cfg = DefaultBoardConfigurationService(db)
@@ -175,7 +175,7 @@ async def test_umbrella_default_ref_requires_real_global_active_design_system():
 
 
 async def test_board_link_is_singular_and_effective_read_is_real():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DesignSystemService(db)
@@ -211,7 +211,7 @@ async def test_board_link_is_singular_and_effective_read_is_real():
 
 @pytest.mark.parametrize("status", ["draft", "archived"])
 async def test_board_link_rejects_non_active_design_systems(status: str):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         svc = DesignSystemService(db)
@@ -247,7 +247,7 @@ async def test_board_link_rejects_non_active_design_systems(status: str):
 
 
 async def test_mcp_twins_catalog_link_and_effective():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         board = await _board(db)
@@ -304,7 +304,7 @@ async def test_mcp_twins_catalog_link_and_effective():
 
 
 async def test_ts_9c7f3ee0_mcp_catalog_summary_and_profile_aware_get():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     large_payload = {"tokens": "x" * 50_000}
     async with get_session_factory()() as db:

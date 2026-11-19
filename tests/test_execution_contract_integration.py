@@ -5,14 +5,14 @@ import copy
 import pytest
 from sqlalchemy import select, update
 
-from okto_pulse.community.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow, Spec
-from okto_pulse.community.adapters.test_evidence import CommunityTestEvidenceWriteVerifier
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.delivery_evidence import DeliveryScope
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand
-from okto_pulse.core.ports.test_evidence import register_test_evidence_write_verifier
-from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+from pulse_lite.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow, Spec
+from pulse_lite.adapters.test_evidence import CommunityTestEvidenceWriteVerifier
+from core.domain.delivery_inventory import COLLECTIONS
+from core.domain.execution_contract import new_execution_contract
+from core.domain.delivery_evidence import DeliveryScope
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand
+from core.ports.test_evidence import register_test_evidence_write_verifier
+from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
 
 import test_delivery_evidence_integration as delivery
 import test_evidence_v2_adapter as signed
@@ -119,22 +119,22 @@ async def test_changed_allocation_cannot_borrow_existing_attestation(ledger, tmp
 
 @pytest.mark.asyncio
 async def test_first_start_checks_real_shared_plan_without_requiring_execution(ledger, tmp_path, monkeypatch):
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-    from okto_pulse.community.adapters.sqlalchemy_architecture_persistence import CommunitySqlAlchemyArchitecturePersistence
-    from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-    from okto_pulse.community.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
-    from okto_pulse.core.ports.architecture_persistence import register_architecture_persistence_port
-    from okto_pulse.core.ports.relational_application import register_relational_application_adapter
-    from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
-    from okto_pulse.core.ports.structured_spec import register_structured_spec_store
-    from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-    from okto_pulse.core.services.main import SpecService
-    from okto_pulse.community.adapters.sqlalchemy_models import Card
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-    from okto_pulse.core.ports.application_persistence import register_application_persistence_port
-    from okto_pulse.core.domain.realm import RealmScope
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from pulse_lite.adapters.sqlalchemy_architecture_persistence import CommunitySqlAlchemyArchitecturePersistence
+    from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+    from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
+    from core.ports.architecture_persistence import register_architecture_persistence_port
+    from core.ports.relational_application import register_relational_application_adapter
+    from core.ports.relational_services import register_resource_gate_adapter_factory
+    from core.ports.structured_spec import register_structured_spec_store
+    from core.domain.architecture_adoption import ArchitectureAdoptionScope
+    from core.services.main import SpecService
+    from pulse_lite.adapters.sqlalchemy_models import Card
+    from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+    from core.ports.application_persistence import register_application_persistence_port
+    from core.domain.realm import RealmScope
     from sqlalchemy.ext.asyncio import async_sessionmaker
-    from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+    from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
     from test_architecture_candidates_integration import design
 
     db, store, _ = ledger
@@ -165,7 +165,7 @@ async def test_first_start_checks_real_shared_plan_without_requiring_execution(l
         authored.info["realm_scope"] = RealmScope.local()
         authored.add(design("new-contract", owner_id=signed.SPEC_ID, board_id=signed.BOARD_ID))
         await authored.commit()
-    from okto_pulse.core.services.gate_contracts import GateContractError
+    from core.services.gate_contracts import GateContractError
     with pytest.raises(GateContractError, match="spec_architecture_classification_incomplete") as blocked:
         await service.require_execution_contract_ready(spec)
     assert blocked.value.details["blocking_candidate_count"] == 1

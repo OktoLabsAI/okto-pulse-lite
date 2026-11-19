@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import uuid
 from native_subject_testing import record_native_subject_authority
-from okto_pulse.community.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
-from okto_pulse.core.domain.checklist import ChecklistBinding, ChecklistMode, ChecklistTargetType, ChecklistPhase
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import SpecExecutionContract
+from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
+from core.domain.checklist import ChecklistBinding, ChecklistMode, ChecklistTargetType, ChecklistPhase
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import SpecExecutionContract
 
 import pytest
 
@@ -20,9 +20,9 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import CardCreate, CardMove, CardUpdate
-from okto_pulse.core.services.main import CardOperationError, CardService, SpecService
-from okto_pulse.core.services.resource_gate import (
+from core.models.schemas import CardCreate, CardMove, CardUpdate
+from core.services.main import CardOperationError, CardService, SpecService
+from core.services.resource_gate import (
     ResourceGateService,
     ResourceGateViolation,
 )
@@ -57,7 +57,7 @@ def _validation_payload() -> dict:
 def _install_current_external_requirement_lint(monkeypatch) -> None:
     """Keep architecture-focused tests past the independent lint admission gate."""
 
-    from okto_pulse.core.ports import relational_application
+    from core.ports import relational_application
 
     base_adapter = relational_application.require_relational_application_adapter()
 

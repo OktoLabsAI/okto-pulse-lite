@@ -7,11 +7,11 @@ from sqlalchemy import select
 
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_verification import prepare_reports
-from okto_pulse.community.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow
-from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader
-from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, assess_test_delivery, aggregate_delivery_metrics
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceInput
-from okto_pulse.core.services.delivery_readiness_diagnostics import (
+from pulse_lite.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow
+from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader
+from core.domain.delivery_assessment import assess_obligation_delivery, assess_test_delivery, aggregate_delivery_metrics
+from core.models.delivery_evidence import CardDeliveryEvidenceInput
+from core.services.delivery_readiness_diagnostics import (
     compose_delivery_diagnostics, render_diagnostic_action, render_diagnostic_issue,
 )
 

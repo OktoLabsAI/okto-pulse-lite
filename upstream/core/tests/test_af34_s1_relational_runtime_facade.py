@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.ports import (
+from core.ports import (
     RelationalDatabasePathUnavailable,
     close_db,
     configure_database_runtime,
@@ -18,7 +18,7 @@ from okto_pulse.core.ports import (
     reset_database_runtime_for_tests,
     resolve_sqlite_database_path,
 )
-from okto_pulse.core.ports.relational_runtime import resolve_database_runtime
+from core.ports.relational_runtime import resolve_database_runtime
 
 
 class _Url:

@@ -72,11 +72,11 @@ _FROZEN_ENUM_VALUES = {
 # core.models.__init__ -> schemas) never reaches the ORM.
 _AC1_PROBE = """
 import sys
-import okto_pulse.core.models.schemas  # noqa: F401
-leaked = [m for m in ("sqlalchemy", "okto_pulse.core.models.db") if m in sys.modules]
+import core.models.schemas  # noqa: F401
+leaked = [m for m in ("sqlalchemy", "core.models.db") if m in sys.modules]
 assert not leaked, "AC1 violated: schemas import pulled ORM modules: %r" % (leaked,)
-from okto_pulse.core.domain.enums import CardStatus
-assert "okto_pulse.core.models.db" not in sys.modules, "enum import pulled ORM db"
+from core.domain.enums import CardStatus
+assert "core.models.db" not in sys.modules, "enum import pulled ORM db"
 assert CardStatus.DONE.value == "done"
 print("AC1_OK")
 """
@@ -98,7 +98,7 @@ def test_schema_importable_without_orm():
 # ---------------------------------------------------------------------------
 
 def test_enum_serialized_value_parity():
-    from okto_pulse.core.domain import enums as de
+    from core.domain import enums as de
     import sqlalchemy_test_models as historical_fixtures
 
     for enum_name, members in _FROZEN_ENUM_VALUES.items():
@@ -111,8 +111,8 @@ def test_enum_serialized_value_parity():
 
 
 def test_models_package_exports_domain_enums_without_db_compatibility_module():
-    from okto_pulse.core.domain import enums as de
-    import okto_pulse.core.models as public_models
+    from core.domain import enums as de
+    import core.models as public_models
 
     for name in _FROZEN_ENUM_VALUES:
         if hasattr(public_models, name):
@@ -123,8 +123,8 @@ def test_models_package_exports_domain_enums_without_db_compatibility_module():
 def test_real_schema_round_trips_enum_to_frozen_value():
     # StoryMove has a single required StoryStatus field — a real schema proving
     # validate(wire) -> domain enum and dump -> wire value both hold post-extraction.
-    from okto_pulse.core.domain.enums import StoryStatus
-    from okto_pulse.core.models.schemas import StoryMove
+    from core.domain.enums import StoryStatus
+    from core.models.schemas import StoryMove
 
     parsed = StoryMove.model_validate({"status": "ready"})
     assert parsed.status is StoryStatus.READY
@@ -137,7 +137,7 @@ def test_real_schema_round_trips_enum_to_frozen_value():
 
 @pytest.fixture(autouse=True)
 def _reset_orchestrator():
-    from okto_pulse.core.ports import schema_lifecycle as sl
+    from core.ports import schema_lifecycle as sl
 
     previous = sl.resolve_relational_schema_lifecycle_orchestrator()
     sl.reset_relational_schema_lifecycle_orchestrator()
@@ -150,21 +150,21 @@ def _reset_orchestrator():
 
 
 def test_resolve_is_none_when_unregistered():
-    from okto_pulse.core.ports import schema_lifecycle as sl
+    from core.ports import schema_lifecycle as sl
 
     assert sl.resolve_relational_schema_lifecycle_orchestrator() is None
 
 
 async def test_init_db_fails_closed_when_unregistered():
-    from okto_pulse.core.infra import database
+    from core.infra import database
 
     with pytest.raises(RuntimeError, match="orchestrator not registered"):
         await database.init_db()
 
 
 async def test_init_db_delegates_to_registered_orchestrator():
-    from okto_pulse.core.infra import database
-    from okto_pulse.core.ports import schema_lifecycle as sl
+    from core.infra import database
+    from core.ports import schema_lifecycle as sl
 
     calls: list[str] = []
 

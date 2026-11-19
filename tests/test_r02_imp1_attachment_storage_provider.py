@@ -17,7 +17,7 @@ adapter ``CommunityFileSystemStorage`` (TR3 — no permissive fake):
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import asyncio
 import os
@@ -29,29 +29,29 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 # Registers every ORM model on Base.metadata so init_db builds the full schema.
-import okto_pulse.community.app as _core_app  # noqa: F401
-import okto_pulse.core.infra.database as _db_mod
-from okto_pulse.community.api import attachments as attachments_api
-from okto_pulse.community.api.attachments import router as attachments_router
-from okto_pulse.community.api.auth_deps import require_principal, require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.infra.storage import (
+import pulse_lite.app as _core_app  # noqa: F401
+import core.infra.database as _db_mod
+from pulse_lite.api import attachments as attachments_api
+from pulse_lite.api.attachments import router as attachments_router
+from pulse_lite.api.auth_deps import require_principal, require_user
+from core.infra.database import get_db, get_session_factory
+from core.infra.storage import (
     configure_storage,
     reset_storage_provider_for_tests,
 )
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+from pulse_lite.adapters.relational_schema_lifecycle import (
     register_community_relational_schema_lifecycle,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     build_community_unit_of_work_factory,
 )
-from okto_pulse.community.adapters.storage import CommunityFileSystemStorage
-from okto_pulse.core.runtime_registry import register_unit_of_work_factory
-from okto_pulse.core.ports.relational_application import register_relational_application_adapter
-from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.application.use_cases.card_collaboration import (
+from pulse_lite.adapters.storage import CommunityFileSystemStorage
+from core.runtime_registry import register_unit_of_work_factory
+from core.ports.relational_application import register_relational_application_adapter
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from core.domain.realm import LOCAL_REALM_ID
+from core.ports.authentication import Principal
+from core.application.use_cases.card_collaboration import (
     MAX_ATTACHMENT_FILENAME_BYTES,
 )
 
@@ -63,8 +63,8 @@ PREFIX = "/api/v1/attachments"
 def env(tmp_path):
     """Temp SQLite DB (full schema) + REAL Community filesystem StorageProvider +
     a FastAPI app mounting the core attachments router. Restores every global."""
-    import okto_pulse.core.infra.config as _config
-    from okto_pulse.core.infra.config import CoreSettings
+    import core.infra.config as _config
+    from core.infra.config import CoreSettings
 
     saved_data = os.environ.get("DATA_DIR")
     saved_kg = os.environ.get("KG_BASE_DIR")
@@ -126,7 +126,7 @@ def _seed_board_card() -> tuple[str, str]:
     """Seed Board + Spec + Card (the 'every card belongs to a spec' invariant)."""
     import uuid
 
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_models import (
         Board,
         Card,
         CardStatus,
@@ -179,7 +179,7 @@ def _upload(
 
 
 def _attachment_activity_actions(board_id: str, card_id: str) -> list[str]:
-    from okto_pulse.community.adapters.sqlalchemy_models import ActivityLog
+    from pulse_lite.adapters.sqlalchemy_models import ActivityLog
 
     async def _read() -> list[str]:
         async with get_session_factory()() as db:
@@ -450,7 +450,7 @@ def test_endpoint_module_holds_no_fileresponse_path_bypass():
     formal cross-endpoint gate is IMP2/AC4)."""
     import inspect
 
-    from okto_pulse.community.api import attachments as _att
+    from pulse_lite.api import attachments as _att
 
     src = inspect.getsource(_att)
     assert "FileResponse" not in src

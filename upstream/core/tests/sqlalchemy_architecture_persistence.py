@@ -20,7 +20,7 @@ from sqlalchemy_test_models import (
     Refinement,
     Spec,
 )
-from okto_pulse.core.ports.architecture_persistence import (
+from core.ports.architecture_persistence import (
     ArchitectureFilter,
     ArchitectureQuery,
     ArchitectureRecord,

@@ -8,7 +8,7 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.kg.schema_contract import (
+from core.kg.schema_contract import (
     ATTESTATION_COLUMNS,
     LEGACY_NODE_COLUMNS,
     PROVENANCE_COLUMNS,
@@ -48,7 +48,7 @@ def test_s1_fresh_bootstrap_has_all_new_columns_and_version(kg_tempdir):
 
 
 def test_s8_legacy_names_never_reactivated(kg_tempdir):
-    from okto_pulse.community.adapters.graph_ddl import COMMON_NODE_COLUMNS
+    from pulse_lite.adapters.graph_ddl import COMMON_NODE_COLUMNS
 
     # The retired names never appear in the new tuples, stable props or DDL.
     for legacy in LEGACY_NODE_COLUMNS:

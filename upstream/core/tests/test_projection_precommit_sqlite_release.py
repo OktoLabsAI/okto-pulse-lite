@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
+from core.application.processors import consolidation
 
 
 @pytest.mark.asyncio

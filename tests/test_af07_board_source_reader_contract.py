@@ -8,20 +8,20 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.board_source_reader import (
+from pulse_lite.adapters.board_source_reader import (
     ARTIFACT_QUERIES,
     CommunityBoardSourceReader,
     _REQUIRED_SOURCE_COLUMNS,
 )
-from okto_pulse.core.kg.interfaces.board_source_reader import SourceUnavailableError
-from okto_pulse.core.kg.board_source_store import (
+from core.kg.interfaces.board_source_reader import SourceUnavailableError
+from core.kg.board_source_store import (
     IDEATION_CONTENT_COLUMNS,
     REFINEMENT_CONTENT_COLUMNS,
     SPEC_CONTENT_COLUMNS,
     STORY_CONTENT_COLUMNS,
     _canonical_content_hash,
 )
-from okto_pulse.core.ports.relational_runtime import (
+from core.ports.relational_runtime import (
     configure_database_runtime,
     reset_database_runtime_for_tests,
 )
@@ -94,7 +94,7 @@ def test_reader_respects_explicit_db_path_provider(tmp_path: Path) -> None:
 
 
 def test_reader_resolves_db_path_from_public_runtime(tmp_path: Path) -> None:
-    from okto_pulse.community.adapters.sqlalchemy_database import (
+    from pulse_lite.adapters.sqlalchemy_database import (
         CommunityDatabaseRuntime,
     )
 

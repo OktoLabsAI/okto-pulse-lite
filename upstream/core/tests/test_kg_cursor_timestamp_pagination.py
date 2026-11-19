@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from okto_pulse.core.kg import cypher_templates as tpl
-from okto_pulse.core.kg.cursor_codec import encode_cursor
-from okto_pulse.core.kg.kg_service import KGService
+from core.kg import cypher_templates as tpl
+from core.kg.cursor_codec import encode_cursor
+from core.kg.kg_service import KGService
 
 
 def test_cursor_templates_cast_iso_cursor_to_graph_timestamp() -> None:
@@ -39,7 +39,7 @@ def test_get_all_nodes_selects_timestamp_cast_cursor_template(monkeypatch) -> No
             )
             return {"rows": []}
 
-    import okto_pulse.core.kg.kg_service as service_module
+    import core.kg.kg_service as service_module
 
     monkeypatch.setattr(service_module, "_get_cypher_executor", lambda: Executor())
     service = KGService(emit_hit_events=False)

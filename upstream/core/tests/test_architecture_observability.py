@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.services.architecture_observability import (
+from core.services.architecture_observability import (
     METRIC_PAYLOAD_PARITY_VIOLATION_TOTAL,
     ArchitectureMetricEvent,
     assert_architecture_metric_payload_is_safe,

@@ -5,16 +5,16 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.effective_knowledge_read import (
+from core.application.effective_knowledge_read import (
     attach_effective_knowledge,
     load_effective_card_knowledge,
     load_effective_spec_knowledge,
 )
-from okto_pulse.core.ports.application_persistence import ApplicationRecord
-from okto_pulse.core.services.knowledge_propagation import (
+from core.ports.application_persistence import ApplicationRecord
+from core.services.knowledge_propagation import (
     KnowledgePropagationServiceError,
 )
-from okto_pulse.core.services.reference_resolution import (
+from core.services.reference_resolution import (
     resolve_spec_references,
     resolve_task_context_references,
 )

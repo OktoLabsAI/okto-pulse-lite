@@ -5,18 +5,18 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Board as BoardRow
-from okto_pulse.community.adapters.sqlalchemy_realm_access import (
+from pulse_lite.adapters.sqlalchemy_models import Board as BoardRow
+from pulse_lite.adapters.sqlalchemy_realm_access import (
     CommunitySqlAlchemyRealmAccess,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     build_community_unit_of_work_factory,
 )
-from okto_pulse.core.domain.entities import Board, Ideation, Spec
-from okto_pulse.core.domain.realm import RealmIsolationViolation, RealmScope
+from core.domain.entities import Board, Ideation, Spec
+from core.domain.realm import RealmIsolationViolation, RealmScope
 
 
 async def _database(tmp_path):

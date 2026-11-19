@@ -17,7 +17,7 @@ from copy import deepcopy
 import pytest
 
 from sqlalchemy_test_models import Card, CardStatus, CardType, Spec
-from okto_pulse.core.services.bug_regression_scenarios import (
+from core.services.bug_regression_scenarios import (
     AmendmentLineageFact,
     BugRegressionCoverageState,
     BugRegressionEligibilityReason,
@@ -36,8 +36,8 @@ FOREIGN = "ts-foreign"  # a scenario that lives on another spec (cross-spec)
 @pytest.mark.asyncio
 async def test_three_scenario_confirmations_survive_reconfirmation_and_reject_stale(monkeypatch):
     from dataclasses import asdict, replace
-    from okto_pulse.core.services import amendment_revision as revisions
-    from okto_pulse.core.services import amendment_coverage as coverage
+    from core.services import amendment_revision as revisions
+    from core.services import amendment_coverage as coverage
 
     class Store:
         async def save(self, context, record, **kwargs):
@@ -98,7 +98,7 @@ async def test_three_scenario_confirmations_survive_reconfirmation_and_reject_st
 
 @pytest.mark.asyncio
 async def test_create_cannot_inject_plural_coverage_confirmations(monkeypatch):
-    from okto_pulse.core.services import amendment_revision as revisions
+    from core.services import amendment_revision as revisions
 
     class Store:
         async def save(self, context, record, **kwargs):

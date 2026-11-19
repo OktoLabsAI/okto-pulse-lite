@@ -3,13 +3,13 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.kg.canonical_learning_partition import (
+from core.kg.canonical_learning_partition import (
     HISTORICAL_DEBT_REASON, PARTITION_TARGET_STATUS, _stable_content_hash,
     reconcile_canonical_learning_partition_debt,
     detect_historical_canonical_learning_debt,
 )
-from okto_pulse.core.ports.canonical_debt import get_canonical_debt_store
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+from core.ports.canonical_debt import get_canonical_debt_store
+from core.services.canonical_debt_service import upsert_canonical_debt
 from test_kg_r7_imp2 import _setup_board, _seed_learning_validating_bug
 
 

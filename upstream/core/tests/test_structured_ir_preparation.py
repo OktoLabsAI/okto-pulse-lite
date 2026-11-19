@@ -12,8 +12,8 @@ from test_spec_structured_entities import (
     _side_effect_counts,
     _spec_json_snapshot,
 )
-from okto_pulse.core.domain.human_validation_cycle import SubjectEditRequiresDraftError
-from okto_pulse.core.services.spec_structured_entities import (
+from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
+from core.services.spec_structured_entities import (
     PreparedIntegrationRequirementCreates,
     StructuredSpecEntityCommand,
     StructuredSpecEntityErrorCode as Error,

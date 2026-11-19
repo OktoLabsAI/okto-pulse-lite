@@ -7,17 +7,17 @@ from typing import Any
 import pytest
 
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 from memory_rebuild_audit_storage import (
     InMemoryRebuildAuditArtifactStore,
 )
-from okto_pulse.core.kg.rebuild_generation import (
+from core.kg.rebuild_generation import (
     PromotionOutcome,
     RebuildAuditKGGenerationRepository,
     generate_kg_generation_id,
 )
 from sqlalchemy_test_models import Board
-from okto_pulse.core.services.kg_health_service import get_kg_health
+from core.services.kg_health_service import get_kg_health
 from repository_checkout_testing import community_source_for
 
 

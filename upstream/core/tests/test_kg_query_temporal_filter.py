@@ -7,7 +7,7 @@ from datetime import timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from okto_pulse.core.kg.tier_power import _parse_iso_ts, execute_natural_query
+from core.kg.tier_power import _parse_iso_ts, execute_natural_query
 
 
 class TestIsoTimestampParser:
@@ -51,7 +51,7 @@ class TestSignatureContract:
 class TestMCPToolRegistration:
     def test_mcp_natural_tool_accepts_temporal_params(self):
         import inspect as _inspect
-        from okto_pulse.core.mcp.kg_power_tools import register_kg_power_tools
+        from core.mcp.kg_power_tools import register_kg_power_tools
         # register_kg_power_tools must define the tool with since/until
         src = _inspect.getsource(register_kg_power_tools)
         assert "since: str" in src

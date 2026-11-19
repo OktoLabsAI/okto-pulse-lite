@@ -9,16 +9,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.bug_cognitive_closure import (
+from core.kg.bug_cognitive_closure import (
     classify_bug_evidence,
     evaluate_bug_cognitive_closure,
 )
-from okto_pulse.core.kg.cognitive_readiness import CognitiveReadinessVerdict
-from okto_pulse.core.ports.bug_cognitive_context import BugCognitiveContext
-from okto_pulse.core.ports.bug_cognitive_context import (
+from core.kg.cognitive_readiness import CognitiveReadinessVerdict
+from core.ports.bug_cognitive_context import BugCognitiveContext
+from core.ports.bug_cognitive_context import (
     register_bug_cognitive_context_assembler,
 )
-from okto_pulse.core.ports.test_evidence import (
+from core.ports.test_evidence import (
     TestEvidenceWriteVerification as EvidenceWriteVerification,
     register_test_evidence_write_verifier,
     reset_test_evidence_write_verifier_for_tests,
@@ -43,7 +43,7 @@ ACCEPTANCE_CRITERIA = (
     ({'provenance_refs': ('kg:canonical/bug/one',)}, 'bug_semantic_context_projection_mixed'),
 ])
 def test_semantic_source_qualification_fails_closed_without_changing_original(changes, error):
-    from okto_pulse.core.ports.bug_cognitive_context import qualify_bug_semantic_context
+    from core.ports.bug_cognitive_context import qualify_bug_semantic_context
     source = BugCognitiveContext(board_id=BOARD_ID, bug_id=BUG_ID, card_exists=True,
         card_type='bug', status='in_progress', source_policy_version=3,
         contract_version='bug-semantic-context/v1')
@@ -56,13 +56,13 @@ def test_semantic_source_qualification_fails_closed_without_changing_original(ch
 
 
 def test_semantic_source_qualification_does_not_reinterpret_legacy_projection_context():
-    from okto_pulse.core.ports.bug_cognitive_context import qualify_bug_semantic_context
+    from core.ports.bug_cognitive_context import qualify_bug_semantic_context
     with pytest.raises(ValueError, match='bug_semantic_context_contract_invalid'):
         qualify_bug_semantic_context(BugCognitiveContext(board_id=BOARD_ID, bug_id=BUG_ID, card_exists=True))
 
 
 def test_semantic_source_fingerprint_covers_related_evidence_not_only_card_version():
-    from okto_pulse.core.ports.bug_cognitive_context import qualify_bug_semantic_context
+    from core.ports.bug_cognitive_context import qualify_bug_semantic_context
     source = BugCognitiveContext(board_id=BOARD_ID, bug_id=BUG_ID, card_exists=True,
         card_type='bug', status='in_progress', source_policy_version=3,
         test_scenarios=({'id': 'scenario-one', 'status': 'passed', 'evidence': {'receipt': 'first'}},),
@@ -84,7 +84,7 @@ def test_semantic_source_fingerprint_covers_related_evidence_not_only_card_versi
 
 @pytest.mark.parametrize('value', [float('nan'), object(), {1: 'ambiguous key'}])
 def test_semantic_source_fingerprint_rejects_unrepresentable_evidence(value):
-    from okto_pulse.core.ports.bug_cognitive_context import qualify_bug_semantic_context
+    from core.ports.bug_cognitive_context import qualify_bug_semantic_context
     source = BugCognitiveContext(board_id=BOARD_ID, bug_id=BUG_ID, card_exists=True,
         card_type='bug', source_policy_version=3, contract_version='bug-semantic-context/v1',
         conclusions=({'evidence': value},))
@@ -95,7 +95,7 @@ def test_semantic_source_fingerprint_rejects_unrepresentable_evidence(value):
 
 def test_semantic_source_fingerprint_normalizes_utc_and_bounds_full_snapshot():
     from datetime import datetime, timezone, timedelta
-    from okto_pulse.core.ports.bug_cognitive_context import qualify_bug_semantic_context, BUG_SEMANTIC_SOURCE_MAX_BYTES
+    from core.ports.bug_cognitive_context import qualify_bug_semantic_context, BUG_SEMANTIC_SOURCE_MAX_BYTES
     source = BugCognitiveContext(board_id=BOARD_ID, bug_id=BUG_ID, card_exists=True,
         card_type='bug', source_policy_version=3, contract_version='bug-semantic-context/v1',
         comments=({'created_at': datetime(2026, 9, 24, 12)},))
@@ -121,7 +121,7 @@ def _trusted_evidence_verifier():
 
 
 def _verified_scenario(*, runtime_exercised: bool = True) -> dict:
-    from okto_pulse.core.services.test_scenario_lifecycle import (
+    from core.services.test_scenario_lifecycle import (
         compute_execution_attestation_sha256,
         compute_test_scenario_semantic_sha256,
     )
@@ -380,7 +380,7 @@ class _Assembler:
 
 @pytest.mark.asyncio
 async def test_transport_operation_resolves_the_registered_shared_assembler() -> None:
-    from okto_pulse.core.application.kg_operations import CoreKnowledgeGraphOperations
+    from core.application.kg_operations import CoreKnowledgeGraphOperations
 
     relational_context = object()
     assembler = _Assembler(_complete_context())
@@ -402,10 +402,10 @@ async def test_transport_operation_resolves_the_registered_shared_assembler() ->
 
 @pytest.mark.asyncio
 async def test_legacy_worker_loader_requires_authored_capture() -> None:
-    from okto_pulse.core.kg.workers.cognitive_closeout import (
+    from core.kg.workers.cognitive_closeout import (
         build_closeout_input_loader,
     )
-    from okto_pulse.core.ports.domain_event_delivery import (
+    from core.ports.domain_event_delivery import (
         register_domain_event_fact_reader,
     )
 
@@ -436,8 +436,8 @@ async def test_legacy_worker_loader_requires_authored_capture() -> None:
 
 
 def test_core_bug_context_boundary_has_no_edition_or_orm_imports() -> None:
-    import okto_pulse.core.ports.bug_cognitive_context as contract
+    import core.ports.bug_cognitive_context as contract
 
     source = Path(contract.__file__).read_text(encoding="utf-8")
-    assert "okto_pulse.community" not in source
+    assert "pulse_lite" not in source
     assert "sqlalchemy" not in source.lower()

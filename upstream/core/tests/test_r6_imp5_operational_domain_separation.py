@@ -23,8 +23,8 @@ from sqlalchemy_test_models import (
     ConsolidationDeadLetter,
     ConsolidationQueue,
 )
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
-from okto_pulse.core.services.kg_health_service import get_kg_health
+from core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.kg_health_service import get_kg_health
 
 USER_ID = "r6-imp5-user"
 

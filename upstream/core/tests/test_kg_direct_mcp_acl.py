@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.mcp.kg_authorization import kg_permission_error
+from core.domain.permissions import PermissionSet
+from core.mcp.kg_authorization import kg_permission_error
 
 
 BOARD_ID = "board-direct-kg-acl"
@@ -67,8 +67,8 @@ async def test_direct_kg_reads_deny_effective_board_override_before_io(
     tool_name: str,
     kwargs: dict[str, object],
 ) -> None:
-    from okto_pulse.core.kg import orphan_integrity
-    from okto_pulse.core.mcp import server
+    from core.kg import orphan_integrity
+    from core.mcp import server
 
     events: list[str] = []
 
@@ -114,7 +114,7 @@ async def test_existing_direct_reads_accept_exact_operation_authority(
     kwargs: dict[str, object],
     operation: str,
 ) -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     class _ReachedAuthorizedIo(RuntimeError):
         pass
@@ -140,7 +140,7 @@ async def test_existing_direct_reads_accept_exact_operation_authority(
 
 @pytest.mark.asyncio
 async def test_removed_permission_alias_does_not_authorize_takedown_read(monkeypatch):
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     async def _board_context(_board_id):
         return _context(["board:read", "kg.admin.settings_read"])

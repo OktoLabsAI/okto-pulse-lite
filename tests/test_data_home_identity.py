@@ -8,11 +8,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community import cli
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.community.data_home import (
-    UninitializedDefaultDataHomeError,
+from pulse_lite import cli
+from pulse_lite.config import CommunitySettings
+from pulse_lite.data_home import (
+    IncompatibleDataHomeError,
+    STORE_MARKER,
     assert_serve_data_home_ready,
+    claim_lite_data_home,
     data_home_banner_lines,
 )
 
@@ -41,7 +43,7 @@ def test_data_home_origin_precedence_is_resolved_once(tmp_path, monkeypatch):
 
     monkeypatch.delenv("DATA_DIR")
     settings = CommunitySettings(_env_file=None)
-    assert settings.data_dir == str((tmp_path / "user/.okto-pulse").resolve())
+    assert settings.data_dir == str((tmp_path / "user/.pulse-lite").resolve())
     assert settings.data_dir_origin == "default"
     assert not retired.exists()
 
@@ -53,7 +55,7 @@ def test_explicit_empty_data_dir_uses_default_without_old_alias(tmp_path, monkey
     retired = tmp_path / "retired-home"
     monkeypatch.setenv("OKTO_PULSE_HOME", str(retired))
     settings = CommunitySettings(data_dir="", _env_file=None)
-    assert settings.data_dir == str((tmp_path / "user/.okto-pulse").resolve())
+    assert settings.data_dir == str((tmp_path / "user/.pulse-lite").resolve())
     assert settings.data_dir_origin == "default"
     assert not retired.exists()
 
@@ -86,7 +88,7 @@ def test_dotenv_data_dir_equal_to_default_keeps_source_provenance(
 ) -> None:
     _clear_data_home_env(monkeypatch)
     monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
-    default_home = tmp_path / ".okto-pulse"
+    default_home = tmp_path / ".pulse-lite"
     dotenv_path = tmp_path / ".env"
     dotenv_path.write_text(f"DATA_DIR={default_home}\n", encoding="utf-8")
 
@@ -96,26 +98,20 @@ def test_dotenv_data_dir_equal_to_default_keeps_source_provenance(
     assert settings.data_dir_origin == "DATA_DIR"
 
 
-def test_default_uninitialized_home_fails_before_creating_any_path(
+def test_default_uninitialized_home_passes_without_creating_any_path(
     tmp_path: Path,
 ) -> None:
     data_home = tmp_path / "missing-default"
-    settings = SimpleNamespace(
-        data_dir=str(data_home),
-        data_dir_origin="default",
-    )
-
-    with pytest.raises(UninitializedDefaultDataHomeError) as exc_info:
-        assert_serve_data_home_ready(settings)
-
-    assert str(exc_info.value) == "Run okto-pulse init or set DATA_DIR"
+    settings = CommunitySettings(data_dir=str(data_home), _env_file=None)
+    assert assert_serve_data_home_ready(settings) == data_home.resolve()
     assert not data_home.exists()
 
 
 @pytest.mark.parametrize("origin", ["explicit", "DATA_DIR"])
 def test_non_default_origins_allow_a_new_home(tmp_path: Path, origin: str) -> None:
     data_home = tmp_path / origin
-    settings = SimpleNamespace(data_dir=str(data_home), data_dir_origin=origin)
+    settings = CommunitySettings(data_dir=str(data_home), _env_file=None)
+    settings.data_dir_origin = origin
 
     assert assert_serve_data_home_ready(settings) == data_home.resolve()
     assert not data_home.exists()
@@ -126,7 +122,7 @@ def test_new_explicit_home_acquires_lock_with_resolved_origin(
     tmp_path: Path,
     origin: str,
 ) -> None:
-    from okto_pulse.community import serve_lock
+    from pulse_lite import serve_lock
 
     data_home = tmp_path / f"new-{origin}"
     settings = SimpleNamespace(data_dir=str(data_home), data_dir_origin=origin)
@@ -144,47 +140,56 @@ def test_new_explicit_home_acquires_lock_with_resolved_origin(
 
 
 def test_initialized_default_home_is_allowed(tmp_path: Path) -> None:
+    from pulse_lite.serve_lock import acquire_serve_lock
+
     data_home = tmp_path / "initialized-default"
+    settings = CommunitySettings(data_dir=str(data_home), _env_file=None)
+    with acquire_serve_lock(settings):
+        assert claim_lite_data_home(settings) == data_home.resolve()
     database = data_home / "data" / "pulse.db"
     database.parent.mkdir(parents=True)
     database.touch()
-    settings = SimpleNamespace(data_dir=str(data_home), data_dir_origin="default")
 
     assert assert_serve_data_home_ready(settings) == data_home.resolve()
+    assert (data_home / STORE_MARKER).is_file()
 
 
-def test_existing_default_serve_prints_warning_and_identity_before_urls(
+def test_existing_unmarked_database_is_refused_without_writes(tmp_path: Path) -> None:
+    home = tmp_path / "previous-store"
+    database = home / "data" / "pulse.db"
+    database.parent.mkdir(parents=True)
+    previous = b"legacy SQLite fixture"
+    database.write_bytes(previous)
+    settings = CommunitySettings(data_dir=str(home), _env_file=None)
+
+    with pytest.raises(IncompatibleDataHomeError, match="STORE_INCOMPATIBLE"):
+        assert_serve_data_home_ready(settings)
+
+    assert database.read_bytes() == previous
+    assert not (home / STORE_MARKER).exists()
+
+
+def test_fresh_default_serve_claims_home_and_prints_identity_before_urls(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    from okto_pulse.community import config as community_config
-    from okto_pulse.community import main as community_main
-    from okto_pulse.community import serve_lock
+    from pulse_lite import config as community_config
+    from pulse_lite import main as community_main
 
     data_home = tmp_path / "existing-default"
-    database = data_home / "data" / "pulse.db"
-    database.parent.mkdir(parents=True)
-    database.touch()
-
-    class Settings:
-        data_dir = str(data_home)
-        data_dir_origin = "default"
+    settings = CommunitySettings(data_dir=str(data_home), _env_file=None)
+    settings.data_dir_origin = "default"
 
     monkeypatch.delenv("OKTO_PULSE_TERMS_ACCEPTED", raising=False)
-    monkeypatch.setattr(community_config, "CommunitySettings", Settings)
+    monkeypatch.setattr(community_config, "CommunitySettings", lambda: settings)
     monkeypatch.setattr(cli, "_is_port_in_use", lambda _port: False)
-    monkeypatch.setattr(
-        serve_lock,
-        "acquire_serve_lock",
-        lambda _settings: nullcontext(),
-    )
     monkeypatch.setattr(community_main, "run", lambda: 0)
 
     cli.cmd_serve(SimpleNamespace(api_port=38110, mcp_port=38111, accept_terms=False))
 
     output = capsys.readouterr().out
-    assert output.count("Warning: Using the implicit default data home") == 1
+    assert (data_home / STORE_MARKER).is_file()
     assert output.index("Data home:") < output.index("http://127.0.0.1:38110")
     assert output.index("Source: default") < output.index("http://127.0.0.1:38110")
 
@@ -199,18 +204,17 @@ def test_banner_always_names_resolved_home_and_source(tmp_path: Path) -> None:
 
     assert lines[0] == f"Data home: {(tmp_path / 'pulse-home').resolve()}"
     assert lines[1] == "Source: default"
-    assert any("Warning:" in line for line in lines)
 
 
-def test_cmd_serve_default_preflight_exits_two_without_lock_or_directory(
+def test_cmd_serve_refuses_upstream_home_before_port_or_lock(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
 ) -> None:
-    from okto_pulse.community import config as community_config
-    from okto_pulse.community import serve_lock
+    from pulse_lite import config as community_config
+    from pulse_lite import serve_lock
 
-    data_home = tmp_path / "must-not-exist"
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    data_home = tmp_path / ".okto-pulse"
 
     class Settings:
         data_dir = str(data_home)
@@ -235,26 +239,25 @@ def test_cmd_serve_default_preflight_exits_two_without_lock_or_directory(
     for key, value in before_ports.items():
         monkeypatch.setenv(key, value)
 
-    with pytest.raises(SystemExit) as exc:
+    with pytest.raises(IncompatibleDataHomeError, match="STORE_INCOMPATIBLE"):
         cli.cmd_serve(
             SimpleNamespace(api_port=38100, mcp_port=38101, accept_terms=False)
         )
 
-    assert exc.value.code == 2
-    assert capsys.readouterr().err == "Run okto-pulse init or set DATA_DIR\n"
     assert {key: __import__("os").environ[key] for key in before_ports} == before_ports
     assert not data_home.exists()
 
 
-def test_main_run_default_preflight_returns_two_before_lock_or_directory(
+def test_main_run_refuses_upstream_home_before_lock_or_directory(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    from okto_pulse.community import main as community_main
-    from okto_pulse.community import serve_lock
+    from pulse_lite import main as community_main
+    from pulse_lite import serve_lock
 
-    data_home = tmp_path / "direct-run-must-not-exist"
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    data_home = tmp_path / ".okto-pulse"
 
     class Settings:
         data_dir = str(data_home)
@@ -273,7 +276,7 @@ def test_main_run_default_preflight_returns_two_before_lock_or_directory(
     )
 
     assert community_main.run() == 2
-    assert capsys.readouterr().err == "Run okto-pulse init or set DATA_DIR\n"
+    assert "STORE_INCOMPATIBLE" in capsys.readouterr().err
     assert not data_home.exists()
 
 
@@ -282,7 +285,7 @@ def test_status_does_not_confirm_a_port_only_listener(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    from okto_pulse.community import config as community_config
+    from pulse_lite import config as community_config
 
     data_home = tmp_path / "status-home"
 
@@ -305,8 +308,8 @@ def test_status_runtime_identity_matrix_confirms_only_live_fresh_lock(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    from okto_pulse.community import config as community_config
-    from okto_pulse.community import serve_lock
+    from pulse_lite import config as community_config
+    from pulse_lite import serve_lock
 
     args = SimpleNamespace(api_port=38120, mcp_port=38121)
 

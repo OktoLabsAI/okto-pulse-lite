@@ -25,18 +25,18 @@ from pathlib import Path
 import pytest
 from sqlalchemy import text
 
-import okto_pulse.core.infra.database as _db_mod
-import okto_pulse.community.adapters.mcp_auth as _adapter_mod
-from okto_pulse.community.adapters.mcp_auth import (
+import core.infra.database as _db_mod
+import pulse_lite.adapters.mcp_auth as _adapter_mod
+from pulse_lite.adapters.mcp_auth import (
     CommunityMcpAuthenticator,
     make_community_mcp_authenticator,
 )
-from okto_pulse.core.ports import AgentAuthSession, McpAuthenticator, McpCredential
-from okto_pulse.core.ports.relational_application import (
+from core.ports import AgentAuthSession, McpAuthenticator, McpCredential
+from core.ports.relational_application import (
     register_relational_application_adapter,
     reset_relational_application_adapter_for_tests,
 )
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
 
@@ -53,11 +53,11 @@ def _isolate_engine():
 
 
 async def _seed_agent(api_key: str, *, is_active: bool = True) -> str:
-    from okto_pulse.community.adapters.current_relational_schema import (
+    from pulse_lite.adapters.current_relational_schema import (
         current_schema_contract, initialize_current_schema,
     )
-    from okto_pulse.community.adapters.sqlalchemy_models import Agent, PermissionPreset
-    from okto_pulse.core.ports.permission_policy import registered_permission_flags, set_permission_flag
+    from pulse_lite.adapters.sqlalchemy_models import Agent, PermissionPreset
+    from core.ports.permission_policy import registered_permission_flags, set_permission_flag
 
     await initialize_current_schema(_db_mod.get_engine(), current_schema_contract())
     flags = registered_permission_flags()
@@ -88,7 +88,7 @@ async def _seed_agent(api_key: str, *, is_active: bool = True) -> str:
 
 
 async def _reload_last_used(agent_id: str):
-    from okto_pulse.community.adapters.sqlalchemy_models import Agent
+    from pulse_lite.adapters.sqlalchemy_models import Agent
 
     async with _db_mod.get_session_factory()() as session:
         agent = await session.get(Agent, agent_id)
@@ -238,10 +238,10 @@ async def test_mcp_auth_checkout_is_returned_after_client_cancellation(
     tmp_path,
     monkeypatch,
 ) -> None:
-    from okto_pulse.community.adapters.sqlalchemy_database import (
+    from pulse_lite.adapters.sqlalchemy_database import (
         configure_community_database,
     )
-    import okto_pulse.core.services.application_agents as application_agents
+    import core.services.application_agents as application_agents
 
     runtime = configure_community_database(
         f"sqlite+aiosqlite:///{tmp_path / 'mcp-auth-cancel.db'}"

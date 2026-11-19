@@ -3,9 +3,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-from okto_pulse.core.application.use_cases.kg_node_source import ResolveKGNodeSourceUseCase
-from okto_pulse.core.domain.permissions import PermissionSet
+from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.application.use_cases.kg_node_source import ResolveKGNodeSourceUseCase
+from core.domain.permissions import PermissionSet
 
 
 @pytest.fixture

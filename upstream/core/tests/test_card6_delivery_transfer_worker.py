@@ -10,18 +10,18 @@ from typing import Any, Iterator
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors import consolidation
+from core.application.processors.consolidation import (
     ConsolidationProcessor,
 )
-from okto_pulse.core.kg.canonical_stale_reconciler import StaleReconcileResult
-from okto_pulse.core.ports.consolidation import (
+from core.kg.canonical_stale_reconciler import StaleReconcileResult
+from core.ports.consolidation import (
     ConsolidationQueueRecord,
     get_consolidation_persistence_port,
     register_consolidation_persistence_port,
     reset_consolidation_persistence_port_for_tests,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DeliveryCircuitSnapshot,
     DeliveryState,
     DeliveryTransferClaimConflict,
@@ -331,8 +331,8 @@ def _processor(
     *,
     clock: object | None = None,
 ) -> ConsolidationProcessor:
-    from okto_pulse.core.infra import config
-    from okto_pulse.core.services import queue_health_service
+    from core.infra import config
+    from core.services import queue_health_service
 
     monkeypatch.setattr(
         config,

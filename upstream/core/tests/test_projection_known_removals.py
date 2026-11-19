@@ -3,11 +3,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     RelationalProjectionActiveEdgeRef, RelationalProjectionActiveSetIntent,
 )
-from okto_pulse.core.kg.projection_removals import card_removal_intents
-from okto_pulse.core.ports.card_projection import CARD_SCENARIO_RULES, CARD_CHILD_FAMILIES
+from core.kg.projection_removals import card_removal_intents
+from core.ports.card_projection import CARD_SCENARIO_RULES, CARD_CHILD_FAMILIES
 
 
 def declaration():
@@ -49,7 +49,7 @@ def test_incomplete_source_declaration_cannot_be_pruned():
 @pytest.mark.asyncio
 @pytest.mark.parametrize('claim_current', [True, False])
 async def test_source_is_read_only_after_graph_lease_and_sql_claim_fence(monkeypatch, claim_current):
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
     events = []
     entry = SimpleNamespace(id='q', board_id='b', artifact_type='card', artifact_id='c',
         work_kind='consolidate', source='state_transition', claim_token='token')

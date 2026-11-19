@@ -18,14 +18,14 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItem,
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     CognitivePendingMarker,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
-from okto_pulse.core.kg.refinement_cognitive_guard import (
+from core.kg.rebuild_generation import generate_kg_generation_id
+from core.kg.refinement_cognitive_guard import (
     RefinementCognitiveCompletionGuard,
     RefinementGuardError,
     RefinementGuardOutcome,

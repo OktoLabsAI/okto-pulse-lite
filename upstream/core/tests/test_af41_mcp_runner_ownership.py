@@ -12,7 +12,7 @@ CORE_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_af41_core_mcp_server_does_not_import_uvicorn_at_module_load() -> None:
-    server_path = CORE_ROOT / "src/okto_pulse/core/mcp/server.py"
+    server_path = CORE_ROOT / "src/core/mcp/server.py"
     tree = ast.parse(server_path.read_text(encoding="utf-8"))
 
     top_level_imports = [
@@ -30,14 +30,14 @@ def test_af41_core_mcp_server_does_not_import_uvicorn_at_module_load() -> None:
 
 
 def test_af41_core_mcp_facade_does_not_export_legacy_runner() -> None:
-    import okto_pulse.core.mcp as core_mcp
+    import core.mcp as core_mcp
 
     assert "run_mcp_server" not in core_mcp.__all__
     assert not hasattr(core_mcp, "run_mcp_server")
 
 
 def test_af41_legacy_runner_warns_and_rejects_core_listener_startup() -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     with pytest.warns(DeprecationWarning, match="retired"):
         with pytest.raises(RuntimeError, match="Core cannot start an MCP listener"):
@@ -45,7 +45,7 @@ def test_af41_legacy_runner_warns_and_rejects_core_listener_startup() -> None:
 
 
 def test_af41_core_mcp_runtime_ownership_gate_passes_real_repo() -> None:
-    from okto_pulse.core.application.boundary.mcp_runtime_ownership_gate import (
+    from core.application.boundary.mcp_runtime_ownership_gate import (
         run_mcp_runtime_ownership_gate,
     )
 
@@ -57,7 +57,7 @@ def test_af41_core_mcp_runtime_ownership_gate_passes_real_repo() -> None:
 
 
 def test_af41_core_dist_wheel_metadata_does_not_require_server_runtime() -> None:
-    from okto_pulse.core.application.boundary.mcp_runtime_ownership_gate import (
+    from core.application.boundary.mcp_runtime_ownership_gate import (
         run_mcp_runtime_ownership_gate,
     )
 
@@ -78,7 +78,7 @@ def test_af41_core_dist_wheel_metadata_does_not_require_server_runtime() -> None
 def test_af41_runtime_ownership_gate_fails_closed_on_core_packaging_and_source(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.application.boundary.mcp_runtime_ownership_gate import (
+    from core.application.boundary.mcp_runtime_ownership_gate import (
         run_mcp_runtime_ownership_gate,
     )
 
@@ -172,7 +172,7 @@ def test_af41_core_manifest_and_lock_do_not_directly_declare_server_runtime() ->
 
 
 def test_af41_boundary_cli_exposes_mcp_runtime_ownership_gate(capsys) -> None:
-    from okto_pulse.core.application.boundary.cli import main
+    from core.application.boundary.cli import main
 
     code = main(["mcp-runtime-ownership", "--format", "json"])
     payload = json.loads(capsys.readouterr().out)

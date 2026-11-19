@@ -7,16 +7,16 @@ import json
 import pytest
 from fastapi import HTTPException
 
-from okto_pulse.community.api import stories as stories_api
-from okto_pulse.core.application.use_cases import PermissionDeniedError
-from okto_pulse.core.application.use_cases import stories_crud
-from okto_pulse.core.domain.permissions import PermissionSet
+from pulse_lite.api import stories as stories_api
+from core.application.use_cases import PermissionDeniedError
+from core.application.use_cases import stories_crud
+from core.domain.permissions import PermissionSet
 from sqlalchemy_test_models import StoryStatus
-from okto_pulse.core.mcp.server import (
+from core.mcp.server import (
     _mcp_check_story_state_permission,
     _mcp_permission_error_response,
 )
-from okto_pulse.core.services.story_permissions import (
+from core.services.story_permissions import (
     story_move_permission,
     story_state,
     story_update_permissions,

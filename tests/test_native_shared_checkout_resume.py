@@ -11,12 +11,12 @@ from sqlalchemy import update
 
 import test_delivery_evidence_integration as delivery
 from test_delivery_progress import command as progress_command
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.community.adapters.sqlalchemy_models import Card, ImplementationTargetExecutionRecordRow
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.delivery_evidence import GetDeliveryEvidenceUseCase
-from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from pulse_lite.adapters.sqlalchemy_models import Card, ImplementationTargetExecutionRecordRow
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.delivery_evidence import GetDeliveryEvidenceUseCase
+from core.models.delivery_evidence import DeliveryEvidenceReadQuery
 
 ledger = delivery.ledger
 

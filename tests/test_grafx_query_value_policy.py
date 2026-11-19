@@ -6,11 +6,11 @@ import pytest
 from okto_grafx.runtime.config import DatabaseConfig
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters import sqlalchemy_runtime_settings_service as service
-from okto_pulse.community.adapters.grafx_database_pool import CommunityGrafxDatabasePool
-from okto_pulse.community.adapters.grafx_settings_catalog import settings_catalog, validate_options
-from okto_pulse.community.adapters.sqlalchemy_models import AppSetting
-from okto_pulse.community.config import CommunitySettings
+from pulse_lite.adapters import sqlalchemy_runtime_settings_service as service
+from pulse_lite.adapters.grafx_database_pool import CommunityGrafxDatabasePool
+from pulse_lite.adapters.grafx_settings_catalog import settings_catalog, validate_options
+from pulse_lite.adapters.sqlalchemy_models import AppSetting
+from pulse_lite.config import CommunitySettings
 
 
 KEY = "max_query_value_characters"

@@ -19,7 +19,7 @@ pytestmark = pytest.mark.asyncio
 
 
 async def test_anchor_and_placement_selectors(db_factory) -> None:
-    from okto_pulse.core.services.main import CardService, ColumnResequenceOp
+    from core.services.main import CardService, ColumnResequenceOp
     from sqlalchemy_test_models import CardStatus
 
     ids = await _seed_board(db_factory)
@@ -71,7 +71,7 @@ async def test_anchor_and_placement_selectors(db_factory) -> None:
 
 
 async def test_same_insertion_point_preserves_batch_order(db_factory) -> None:
-    from okto_pulse.core.services.main import CardService, ColumnResequenceOp
+    from core.services.main import CardService, ColumnResequenceOp
     from sqlalchemy_test_models import CardStatus
 
     ids = await _seed_board(db_factory)
@@ -114,7 +114,7 @@ async def test_same_insertion_point_preserves_batch_order(db_factory) -> None:
 
 
 async def test_mixed_start_and_index_zero_preserve_batch_order(db_factory) -> None:
-    from okto_pulse.core.services.main import CardService, ColumnResequenceOp
+    from core.services.main import CardService, ColumnResequenceOp
     from sqlalchemy_test_models import CardStatus
 
     ids = await _seed_board(db_factory)
@@ -146,7 +146,7 @@ async def test_mixed_start_and_index_zero_preserve_batch_order(db_factory) -> No
 
 
 async def test_empty_anchor_is_structurally_rejected(db_factory) -> None:
-    from okto_pulse.core.services.main import CardService, ColumnResequenceOp
+    from core.services.main import CardService, ColumnResequenceOp
     from sqlalchemy_test_models import CardStatus
 
     ids = await _seed_board(db_factory)
@@ -171,8 +171,8 @@ async def test_empty_anchor_is_structurally_rejected(db_factory) -> None:
 
 
 async def test_move_card_forwards_anchor_selectors(db_factory) -> None:
-    from okto_pulse.core.models.schemas import CardMove
-    from okto_pulse.core.services.main import CardService
+    from core.models.schemas import CardMove
+    from core.services.main import CardService
     from sqlalchemy_test_models import CardStatus
 
     ids = await _seed_board(db_factory)
@@ -207,7 +207,7 @@ async def test_move_card_forwards_anchor_selectors(db_factory) -> None:
 
 
 async def test_invalid_anchor_variants_reject_whole_batch(db_factory) -> None:
-    from okto_pulse.core.services.main import CardService, ColumnResequenceOp
+    from core.services.main import CardService, ColumnResequenceOp
     from sqlalchemy_test_models import CardStatus
 
     ids = await _seed_board(db_factory)
@@ -309,7 +309,7 @@ async def test_invalid_anchor_variants_reject_whole_batch(db_factory) -> None:
 async def test_tree_ops_follow_dfs_preorder_with_roots_siblings_and_chain(
     db_factory,
 ) -> None:
-    from okto_pulse.core.services.main import ArchiveService
+    from core.services.main import ArchiveService
     from sqlalchemy_test_models import Card, CardStatus, CardType
 
     ids = await _seed_board(db_factory)
@@ -379,7 +379,7 @@ async def test_tree_ops_follow_dfs_preorder_with_roots_siblings_and_chain(
 
 
 async def test_position_collision_resolved_by_id_desc(db_factory) -> None:
-    from okto_pulse.core.services.main import CardService
+    from core.services.main import CardService
     from sqlalchemy_test_models import Card, CardStatus
 
     ids = await _seed_board(db_factory)
@@ -406,7 +406,7 @@ async def test_position_collision_resolved_by_id_desc(db_factory) -> None:
 
 
 async def test_archive_tree_and_restore_tree_e2e(db_factory) -> None:
-    from okto_pulse.core.services.main import ArchiveService
+    from core.services.main import ArchiveService
     from sqlalchemy_test_models import Card
 
     ids = await _seed_board(db_factory)
@@ -466,7 +466,7 @@ async def test_archive_tree_and_restore_tree_e2e(db_factory) -> None:
 async def test_restore_tree_to_draft_does_not_advance_spec_edition(
     db_factory,
 ) -> None:
-    from okto_pulse.core.services.main import ArchiveService
+    from core.services.main import ArchiveService
     from sqlalchemy_test_models import Spec, SpecStatus
 
     ids = await _seed_board(db_factory)
@@ -492,7 +492,7 @@ async def test_archive_restore_tree_preserves_card_but_does_not_operate_sprint(d
     """Same legacy population: Spec/Card remain live; Sprint is historical only."""
     import uuid
 
-    from okto_pulse.core.services.main import ArchiveService
+    from core.services.main import ArchiveService
     from sqlalchemy_test_models import (
         Board,
         Card,
@@ -555,7 +555,7 @@ async def test_archive_restore_tree_preserves_card_but_does_not_operate_sprint(d
         )
         await db.commit()
 
-    from okto_pulse.core.services import main
+    from core.services import main
     from sqlalchemy_test_models import DomainEventRow
     from sqlalchemy import select
 

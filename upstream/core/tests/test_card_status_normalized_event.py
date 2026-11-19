@@ -1,10 +1,10 @@
 """Legacy normalization reaches the regular retryable projection dispatcher."""
 
-from okto_pulse.core.events.handlers.consolidation_enqueuer import (
+from core.events.handlers.consolidation_enqueuer import (
     ConsolidationEnqueuer,
 )
-from okto_pulse.core.events.registry import registered_handlers
-from okto_pulse.core.events.types import (
+from core.events.registry import registered_handlers
+from core.events.types import (
     CARD_STATUS_MIGRATION_ID,
     CardStatusNormalized,
     resolve_event_class,

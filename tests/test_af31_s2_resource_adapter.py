@@ -6,7 +6,7 @@ import pytest
 
 
 def test_af31_s2_community_instruction_provider_reads_prompt(tmp_path):
-    from okto_pulse.community.adapters.resources import build_community_instruction_provider
+    from pulse_lite.adapters.resources import build_community_instruction_provider
 
     prompt = tmp_path / "agent_system_prompt.md"
     prompt.write_text("community prompt body", encoding="utf-8")
@@ -18,8 +18,8 @@ def test_af31_s2_community_instruction_provider_reads_prompt(tmp_path):
 
 
 def test_af31_s2_community_registration_updates_core_mcp_instructions(tmp_path):
-    from okto_pulse.community.adapters.resources import register_community_instruction_provider
-    from okto_pulse.core.mcp import server
+    from pulse_lite.adapters.resources import register_community_instruction_provider
+    from core.mcp import server
 
     prompt = tmp_path / "agent_system_prompt.md"
     prompt.write_text("community registered prompt", encoding="utf-8")
@@ -34,7 +34,7 @@ def test_af31_s2_community_registration_updates_core_mcp_instructions(tmp_path):
         register_community_instruction_provider(prompt, freeze=False)
         assert server._load_instructions() == "community registered prompt"
 
-        from okto_pulse.core.ports.mcp_instructions import StaticMcpInstructionProvider
+        from core.ports.mcp_instructions import StaticMcpInstructionProvider
 
         with pytest.raises(RuntimeError):
             server.register_instruction_provider(

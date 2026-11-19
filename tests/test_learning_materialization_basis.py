@@ -4,10 +4,10 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.core.application.learning_capture import revalidate_learning_capture_for_materialization
-from okto_pulse.core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
-from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+from pulse_lite.adapters.sqlalchemy_models import Card
+from core.application.learning_capture import revalidate_learning_capture_for_materialization
+from core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
+from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
 from test_learning_submission_writer import runtime, independent_gates, prepare, unit, author  # noqa: F401
 from test_learning_capture_writer import BOARD, actor, uow
 

@@ -7,15 +7,15 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-import okto_pulse.community.local_secrets as local_secrets
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.community.local_secrets import (
+import pulse_lite.local_secrets as local_secrets
+from pulse_lite.config import CommunitySettings
+from pulse_lite.local_secrets import (
     CommunityLocalSecretError,
     GUIDELINE_POLICY_CURSOR_SECRET_RELATIVE_PATH,
     provision_guideline_policy_cursor_signing_key,
 )
-from okto_pulse.core.domain.guideline_policy import GuidelineRevisionPageCursor
-from okto_pulse.core.inbound.guideline_policy_cursor import (
+from core.domain.guideline_policy import GuidelineRevisionPageCursor
+from core.inbound.guideline_policy_cursor import (
     policy_cursor_codec_from_settings,
 )
 

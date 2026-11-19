@@ -9,12 +9,12 @@ import json
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, DomainEventRow
-from okto_pulse.core.application.use_cases.base import PermissionDeniedError
-from okto_pulse.core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
-from okto_pulse.core.domain.learning_closeout import closeout_binding_is_current
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.ports.permission_policy import set_permission_flag
+from pulse_lite.adapters.sqlalchemy_models import Card, DomainEventRow
+from core.application.use_cases.base import PermissionDeniedError
+from core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
+from core.domain.learning_closeout import closeout_binding_is_current
+from core.models.schemas import CardMove
+from core.ports.permission_policy import set_permission_flag
 from test_learning_capture_rest import api as _api
 from test_learning_capture_mcp import mcp_capture as _mcp_capture
 from test_learning_capture_intents import target
@@ -160,7 +160,7 @@ async def test_compound_intent_failure_rolls_back_report_capture_and_binding(run
     if failure == 'stale_target':
         await store.append(replace(existing, payload={**existing.payload, 'context': 'Later target'}, record_fingerprint=''))
     else:
-        from okto_pulse.core.domain import learning_closeout
+        from core.domain import learning_closeout
         def fail(**kwargs): raise RuntimeError('late_intent_binding_failure')
         monkeypatch.setattr(learning_closeout, 'bind_learning_capture_to_closed_source', fail)
     before = await store.enumerate(BOARD)

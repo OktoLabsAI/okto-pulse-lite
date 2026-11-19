@@ -10,10 +10,10 @@ from pathlib import Path
 import okto_grafx
 import pytest
 from okto_grafx.errors import GrafxIndexError
-from okto_pulse.core.kg import cypher_templates as tpl
-from okto_pulse.core.kg.interfaces.graph_errors import GraphIndexUnavailable
+from core.kg import cypher_templates as tpl
+from core.kg.interfaces.graph_errors import GraphIndexUnavailable
 
-from okto_pulse.community.adapters.grafx_board_vector_search import (
+from pulse_lite.adapters.grafx_board_vector_search import (
     CommunityGrafxBoardVectorSearch,
 )
 
@@ -44,7 +44,7 @@ RESULT_KEYS = {
 
 @pytest.mark.parametrize("failure", [None, "open", "indexed", "exact", "cleanup", "interrupt"])
 def test_vector_scope_owns_lane_through_fallback_and_cleanup(failure):
-    from okto_pulse.community.adapters.grafx_read_lanes import GrafxReadLanes
+    from pulse_lite.adapters.grafx_read_lanes import GrafxReadLanes
 
     lanes = GrafxReadLanes(2)
     events = []
@@ -96,7 +96,7 @@ def test_vector_scope_owns_lane_through_fallback_and_cleanup(failure):
 
 
 def test_graph_store_forwards_its_scope_to_vector_provider():
-    from okto_pulse.community.adapters.grafx_graph_store import CommunityGrafxGraphStore
+    from pulse_lite.adapters.grafx_graph_store import CommunityGrafxGraphStore
 
     @contextmanager
     def scope(_board):

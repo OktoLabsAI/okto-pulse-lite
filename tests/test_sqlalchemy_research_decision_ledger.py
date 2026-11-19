@@ -16,14 +16,14 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-import okto_pulse.community.adapters.sqlalchemy_research_decision_ledger as rdl_adapter_module
-from okto_pulse.community.adapters.current_relational_schema import (
+import pulse_lite.adapters.sqlalchemy_research_decision_ledger as rdl_adapter_module
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory, install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     DomainEventHandlerExecution,
     DomainEventRow,
@@ -38,43 +38,43 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     ResearchDecisionSnapshotRow,
     Spec,
 )
-from okto_pulse.community.adapters.sqlalchemy_research_decision_ledger import (
+from pulse_lite.adapters.sqlalchemy_research_decision_ledger import (
     CommunitySqlAlchemyResearchDecisionLedger,
 )
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.core.application.domain_event_delivery import (
+from core.application.domain_event_delivery import (
     event_from_stored,
 )
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.enums import (
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
+from core.domain.enums import (
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.domain.research_decision_ledger import (
+from core.domain.research_decision_ledger import (
     RefinementLedgerContext,
     ResearchDecisionAnchor,
     ResearchDecisionAnchorType,
     ResearchDecisionContent,
     ResearchDecisionStatus,
 )
-from okto_pulse.core.ports.research_decision_ledger import (
+from core.ports.research_decision_ledger import (
     ResearchDecisionIdempotencyConflict,
     ResearchDecisionListQuery,
     ResearchDecisionOffsetListQuery,
     ResearchDecisionPersistenceError,
     ResearchDecisionRefinementVersionConflict,
 )
-from okto_pulse.core.ports.domain_event_delivery import StoredDomainEvent
-from okto_pulse.core.services.research_decision_ledger import (
+from core.ports.domain_event_delivery import StoredDomainEvent
+from core.services.research_decision_ledger import (
     AppendResearchDecisionCommand,
     ResearchDecisionLedgerService,
     SupersedeResearchDecisionCommand,
 )
-from okto_pulse.core.services.ska_observability import (
+from core.services.ska_observability import (
     reset_ska_metric_samples_for_tests,
     ska_metric_samples,
 )
@@ -707,10 +707,10 @@ async def test_consolidation_projection_loads_current_rdl_heads_with_two_queries
             "fixed delay",
         ]
 
-    from okto_pulse.community.adapters.board_source_reader import (
+    from pulse_lite.adapters.board_source_reader import (
         _current_research_decision_head_fingerprints,
     )
-    from okto_pulse.core.kg.board_source_store import (
+    from core.kg.board_source_store import (
         projected_root_content_hash,
     )
 

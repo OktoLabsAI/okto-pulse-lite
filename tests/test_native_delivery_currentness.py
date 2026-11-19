@@ -10,16 +10,16 @@ from sqlalchemy import select
 
 import test_delivery_evidence_integration as delivery
 from test_code_traceability_persistence import _attestation_bundle
-from okto_pulse.community.adapters.sqlalchemy_code_traceability import (
+from pulse_lite.adapters.sqlalchemy_code_traceability import (
     CommunitySqlAlchemyCodeInvestigationStore, CommunitySqlAlchemyCodeTraceabilityStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     CardDeliveryEvidenceRecordRow as Record,
     ImplementationTargetRow as Target,
     ImplementationTargetExecutionRecordRow as Execution,
 )
-from okto_pulse.core.domain.code_traceability import code_investigation_observation_sha256_v2
-from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope, implementation_binding_proof_issue
+from core.domain.code_traceability import code_investigation_observation_sha256_v2
+from core.domain.delivery_evidence import CardDeliveryScope, implementation_binding_proof_issue
 
 ledger = delivery.ledger
 

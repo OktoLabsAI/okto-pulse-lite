@@ -14,46 +14,46 @@ import pytest
 from fastapi import FastAPI
 from sqlalchemy import event, func, select, text, update
 
-from okto_pulse.core import configure_auth
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.ports.relational_application import register_relational_application_adapter
-from okto_pulse.core.ports.test_evidence import (
+from core import configure_auth
+from core.domain.guideline_policy import PolicyEntityType
+from core.domain.quality_canonicalization import canonical_sha256
+from core.ports.relational_application import register_relational_application_adapter
+from core.ports.test_evidence import (
     register_test_evidence_execution_issuer,
     register_test_evidence_write_verifier,
     register_test_verification_report_issuer,
 )
-from okto_pulse.core.ports.verification_currentness import (
+from core.ports.verification_currentness import (
     register_verification_currentness_store_factory,
     register_verification_reservation_port,
 )
-from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
-from okto_pulse.community.auth import LocalAuthProvider
-from okto_pulse.community.adapters.current_relational_schema import (
+from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+from pulse_lite.auth import LocalAuthProvider
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.external_test_runner import profile_root, register_profile
-from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.external_test_runner import profile_root, register_profile
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_engine, build_community_session_factory, install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board, Spec, VerificationAcceptanceRow, VerificationBasisHeadRow,
     VerificationReservationRow, VerificationScenarioStateRow,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
     CommunitySqlAlchemySemanticGuidelineAssessment,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.community.adapters.sqlalchemy_verification_currentness import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from pulse_lite.adapters.sqlalchemy_verification_currentness import (
     CommunityVerificationCurrentnessStore, CommunityVerificationReservationPort,
 )
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityHttpManifestExecutor,
     CommunityTestEvidenceExecutionIssuer, CommunityTestEvidenceWriteVerifier,
     CommunityTestVerificationReportIssuer,
 )
-from okto_pulse.community.api.specs import router
+from pulse_lite.api.specs import router
 from test_evidence_v2_adapter import _manifest
 from verification_report_fixtures import report
 

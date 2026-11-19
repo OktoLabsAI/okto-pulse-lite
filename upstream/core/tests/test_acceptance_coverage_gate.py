@@ -8,16 +8,16 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.code_traceability import (
     DeliveryContext,
     DirectSpecDeliveryContextProvenance,
 )
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Spec, SpecStatus
-from okto_pulse.core.models.schemas import SpecMove
-from okto_pulse.core.services import main as main_service
-from okto_pulse.core.services.main import SpecService
+from core.models.schemas import SpecMove
+from core.services import main as main_service
+from core.services.main import SpecService
 
 
 pytestmark = pytest.mark.asyncio

@@ -9,8 +9,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community import cli, config
-from okto_pulse.community.commands import status
+from pulse_lite import cli, config
+from pulse_lite.commands import status
 
 
 @pytest.fixture
@@ -140,8 +140,8 @@ def test_direct_metrics_entry_also_validates_before_composition(capsys):
 
 
 def test_rest_and_cli_share_window_bounds():
-    from okto_pulse.community.api import metrics
-    from okto_pulse.community import metrics_limits
+    from pulse_lite.api import metrics
+    from pulse_lite import metrics_limits
 
     assert metrics.MIN_WINDOW_DAYS == metrics_limits.MIN_WINDOW_DAYS == 1
     assert metrics.MAX_WINDOW_DAYS == metrics_limits.MAX_WINDOW_DAYS == 400

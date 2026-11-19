@@ -3,9 +3,9 @@ from sqlalchemy import update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from test_delivery_progress import db as progress_db, command, record
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery
+from pulse_lite.adapters.sqlalchemy_models import Card
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from core.models.delivery_evidence import DeliveryEvidenceReadQuery
 
 db = progress_db
 

@@ -11,18 +11,18 @@ from fastapi import FastAPI
 from fastmcp import Client
 from pydantic import ValidationError
 
-from okto_pulse.core.runtime_context import RuntimeValueRegistry, runtime_value_scope
+from core.runtime_context import RuntimeValueRegistry, runtime_value_scope
 
 
 async def probe():
-    from okto_pulse.core.models.schemas import CardCreate, CardUpdate, TestScenarioWrite
-    from okto_pulse.core.mcp import server
-    from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-    from okto_pulse.core.ports.mcp_resources import StaticMcpResourceCatalog, freeze_mcp_resource_catalog
-    from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-    from okto_pulse.community.api.auth_deps import require_user
-    from okto_pulse.community.api.deps import get_unit_of_work
-    from okto_pulse.community.api.specs import router
+    from core.models.schemas import CardCreate, CardUpdate, TestScenarioWrite
+    from core.mcp import server
+    from core.mcp.catalog import CoreMcpCatalog
+    from core.ports.mcp_resources import StaticMcpResourceCatalog, freeze_mcp_resource_catalog
+    from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+    from pulse_lite.api.auth_deps import require_user
+    from pulse_lite.api.deps import get_unit_of_work
+    from pulse_lite.api.specs import router
 
     result = {"models": [], "rest": [], "mcp": []}
     for model in (CardCreate, CardUpdate):
@@ -94,7 +94,7 @@ async def probe():
     result["loaded_origins"] = {
         name: str(Path(module.__file__).resolve())
         for name, module in sorted(sys.modules.items())
-        if name.startswith(("okto_pulse.core", "okto_pulse.community"))
+        if name.startswith(("core", "pulse_lite"))
         and getattr(module, "__file__", None)
     }
     return result

@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LOGICAL_NULL,
     LogicalCounts,
     LogicalFingerprintAccumulator,
@@ -27,7 +27,7 @@ from okto_pulse.core.kg.logical_transfer import (
     transfer_logical_graph,
 )
 
-from okto_pulse.community.adapters.logical_transfer_schema import (
+from pulse_lite.adapters.logical_transfer_schema import (
     board_logical_schema,
     global_logical_schema,
 )
@@ -228,7 +228,7 @@ def dense_global_corpus(size: int = 25) -> Corpus:
 
 
 def portable_file_corpus() -> Corpus:
-    from okto_pulse.core.kg.logical_transfer import (
+    from core.kg.logical_transfer import (
         LogicalNodeType,
         LogicalPropertyDef,
         LogicalRelationLayout,
@@ -304,7 +304,7 @@ def make_physical_source(
     scan_batch_size: int = 500,
     temporary_parent: Path | None = None,
 ) -> Any:
-    from okto_pulse.community.adapters import logical_transfer_factories
+    from pulse_lite.adapters import logical_transfer_factories
 
     if backend == "grafx":
         return logical_transfer_factories.make_grafx_logical_source(
@@ -324,7 +324,7 @@ def make_physical_sink(
     max_batch_size: int = 500,
     temporary_parent: Path | None = None,
 ) -> Any:
-    from okto_pulse.community.adapters import logical_transfer_factories
+    from pulse_lite.adapters import logical_transfer_factories
 
     if backend == "grafx":
         return logical_transfer_factories.make_grafx_logical_sink(
@@ -455,7 +455,7 @@ def native_insert_node(
     names = tuple(property_names or node.properties)
     declared = {prop.name: prop for prop in node_type.properties}
 
-    from okto_pulse.community.adapters.grafx_logical_sink import _native_value
+    from pulse_lite.adapters.grafx_logical_sink import _native_value
 
     assignments = ", ".join(
         f"{name}: $p{position}" for position, name in enumerate(names)
@@ -661,7 +661,7 @@ def accumulate_snapshot(snapshot: Any, *, batch_size: int) -> tuple[LogicalCount
 
 
 def endpoint_schema() -> LogicalSchema:
-    from okto_pulse.core.kg.logical_transfer import (
+    from core.kg.logical_transfer import (
         LogicalNodeType,
         LogicalPropertyDef,
         LogicalRelationLayout,

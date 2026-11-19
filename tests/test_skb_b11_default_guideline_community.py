@@ -14,32 +14,32 @@ from pydantic import ValidationError
 from sqlalchemy import select, insert
 from sqlalchemy.exc import IntegrityError
 
-import okto_pulse.community.app as _community_app  # noqa: F401
-import okto_pulse.core.infra.database as database_module
-from okto_pulse.community.adapters.relational_application import (
+import pulse_lite.app as _community_app  # noqa: F401
+import core.infra.database as database_module
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     get_engine,
     get_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_default_board_configuration import (
+from pulse_lite.adapters.sqlalchemy_default_board_configuration import (
     CommunitySqlAlchemyDefaultBoardConfigurationStore,
 )
-from okto_pulse.core.domain.guideline_lifecycle import guideline_revision_content_digest_v2
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import (
+from core.domain.guideline_lifecycle import guideline_revision_content_digest_v2
+from pulse_lite.adapters.sqlalchemy_guideline_policy import (
     CommunitySqlAlchemyGuidelinePolicy,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     DefaultBoardConfiguration,
     GuidelineBoardBindingRow,
 )
-from okto_pulse.community.api import default_board_config as api
-from okto_pulse.core.domain.guideline_policy import (
+from pulse_lite.api import default_board_config as api
+from core.domain.guideline_policy import (
     Guideline,
     GuidelineHead,
     GuidelineLifecycleStatus,
@@ -47,15 +47,15 @@ from okto_pulse.core.domain.guideline_policy import (
     GuidelineRevision,
     GuidelineScope,
 )
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.default_board_configuration import (
+from core.ports.authentication import Principal
+from core.ports.default_board_configuration import (
     DEFAULT_GUIDELINE_REF_NATIVE_FIELDS,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     register_relational_application_adapter,
     reset_relational_application_adapter_for_tests,
 )
-from okto_pulse.core.services.main import GuidelineService
+from core.services.main import GuidelineService
 
 NOW = datetime(2026, 7, 29, 20, 0, tzinfo=timezone.utc)
 OWNER_ID = "actor-b11"

@@ -17,11 +17,11 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import SpecDependency
-from okto_pulse.core.domain.spec_dependency import SpecDependencyOperationError
-from okto_pulse.core.models.schemas import CardCreate, CardMove
-from okto_pulse.core.services import main as main_service
-from okto_pulse.core.services.main import CardService
+from pulse_lite.adapters.sqlalchemy_models import SpecDependency
+from core.domain.spec_dependency import SpecDependencyOperationError
+from core.models.schemas import CardCreate, CardMove
+from core.services import main as main_service
+from core.services.main import CardService
 
 
 USER_ID = "skm-create-started-owner"
@@ -360,7 +360,7 @@ async def test_test_card_validation_rework_fences_concurrent_spec_edition_change
         case="test-rework-fence",
     )
 
-    from okto_pulse.core.services.spec_dependency import SpecDependencyService
+    from core.services.spec_dependency import SpecDependencyService
 
     original = SpecDependencyService.require_ready_for_execution
 
@@ -435,7 +435,7 @@ async def test_migrated_test_validation_rechecks_prerequisite_and_edition_fence(
         prerequisite.status = SpecStatus.DONE
         await db.commit()
 
-    from okto_pulse.core.services.spec_dependency import SpecDependencyService
+    from core.services.spec_dependency import SpecDependencyService
     original = SpecDependencyService.require_ready_for_execution
 
     async def change_edition_before_locked_recheck(service, **kwargs):

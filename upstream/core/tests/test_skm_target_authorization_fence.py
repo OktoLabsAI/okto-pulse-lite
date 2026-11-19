@@ -8,19 +8,19 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.spec_dependencies import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.spec_dependencies import (
     AddSpecDependencyCommand,
     AddSpecDependencyUseCase,
 )
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.spec_dependency import (
+from core.domain.enums import SpecStatus
+from core.domain.spec_dependency import (
     SpecDependencyMutationReceipt,
     SpecDependencyOperationError,
     SpecDependencyRecord,
     SpecDependencySpecSnapshot,
 )
-from okto_pulse.core.services.spec_dependency import SpecDependencyService
+from core.services.spec_dependency import SpecDependencyService
 
 
 def _snapshot(
@@ -180,7 +180,7 @@ async def test_add_rejects_target_changed_after_authorization_barrier(
     changed_field: str,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases import spec_dependencies as module
 
     source = _snapshot("source")
     target = _snapshot("private-target-secret", version=4, edition=3)
@@ -242,7 +242,7 @@ async def test_add_rejects_target_changed_after_authorization_barrier(
 async def test_add_accepts_the_unchanged_authorized_target_snapshot(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases import spec_dependencies as module
 
     source = _snapshot("source")
     target = _snapshot("private-target-secret", version=4, edition=3)
@@ -286,7 +286,7 @@ async def test_add_accepts_the_unchanged_authorized_target_snapshot(
 async def test_target_fence_preserves_side_effect_free_idempotent_replay(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases import spec_dependencies as module
 
     source = _snapshot("source")
     target = _snapshot("private-target-secret", version=4, edition=3)
@@ -333,7 +333,7 @@ async def test_target_fence_preserves_side_effect_free_idempotent_replay(
 def test_mcp_unknown_spec_dependency_logs_omit_exception_payload_and_traceback(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    from okto_pulse.core.mcp.server import _log_unhandled_spec_dependency_error
+    from core.mcp.server import _log_unhandled_spec_dependency_error
 
     secret = "postgresql://user:SECRET-DO-NOT-LEAK@private/db"
     caplog.clear()

@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     GUIDELINE_DOMAIN_CONTRACT_VERSION,
     RESERVED_CONFIDENCE_FIELD,
     BoardGuidelineBinding,
@@ -25,24 +25,24 @@ from okto_pulse.core.domain.guideline_policy import (
     guideline_binding_configuration_digest_v1,
     guideline_revision_digest_v2,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentAssessor, SemanticAssessmentContractError, SemanticAssessmentState,
     semantic_binding_head_digest_v1, semantic_policy_set_digest_v1,
     validate_semantic_assessment_authority,
 )
-from okto_pulse.core.domain.guideline_semantic_v2 import (
+from core.domain.guideline_semantic_v2 import (
     SemanticAssessmentRequestV2, SemanticMetricAssessmentV2,
     semantic_assessment_request_digest_v2,
 )
-from okto_pulse.core.domain.guideline_semantic_findings_v2 import SemanticAssessmentReceiptProjectionV2
+from core.domain.guideline_semantic_findings_v2 import SemanticAssessmentReceiptProjectionV2
 from test_skb31_semantic_guideline_v2_domain import _pinpoint as _native_pinpoint
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef,
     FindingAnchorType,
     QualityAssessmentContractError,
     UnboundFindingAnchor,
 )
-from okto_pulse.core.ports.semantic_subject_projection import SemanticAssessmentV2PersistencePort, SemanticAssessmentV2ReadPort
+from core.ports.semantic_subject_projection import SemanticAssessmentV2PersistencePort, SemanticAssessmentV2ReadPort
 
 
 NOW = datetime(2026, 7, 30, 18, tzinfo=timezone.utc)
@@ -527,7 +527,7 @@ def test_submission_order_is_canonical_and_no_composite_score_is_emitted() -> No
 
     assert semantic_assessment_request_digest_v2(first) == semantic_assessment_request_digest_v2(second)
     assert "composite_score" not in {field.name for field in fields(SemanticAssessmentReceiptProjectionV2)}
-    from okto_pulse.core.domain.guideline_semantic_v2 import SemanticMetricResultV2
+    from core.domain.guideline_semantic_v2 import SemanticMetricResultV2
     assert "weight" not in {field.name for field in fields(SemanticMetricResultV2)}
 
 

@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from okto_pulse.core.domain.knowledge_selection import (
+from core.domain.knowledge_selection import (
     KNOWLEDGE_PROPAGATION_CONTRACT_VERSION,
     KnowledgeAssignment,
     KnowledgeAssignmentState,
@@ -18,15 +18,15 @@ from okto_pulse.core.domain.knowledge_selection import (
     KnowledgeSelectionState,
     KnowledgeTargetType,
 )
-from okto_pulse.core.domain.resource_revision import (
+from core.domain.resource_revision import (
     ResourceRevisionStamp as DomainResourceRevisionStamp,
 )
-from okto_pulse.core.domain.knowledge_fingerprint import knowledge_content_sha256
-from okto_pulse.core.services import (
+from core.domain.knowledge_fingerprint import knowledge_content_sha256
+from core.services import (
     ResolvedResourceLineageProjection,
     ResourceRevisionStamp as ServicesResourceRevisionStamp,
 )
-from okto_pulse.core.services.resource_lineage import ResourceRevisionStamp
+from core.services.resource_lineage import ResourceRevisionStamp
 
 
 def _assignment(**overrides: object) -> KnowledgeAssignment:

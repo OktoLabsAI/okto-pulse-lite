@@ -5,10 +5,10 @@ from __future__ import annotations
 from dataclasses import replace
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.conformance_matrix import (
+from core.application.boundary.conformance_matrix import (
     TESTING_PROVIDER_PREFIX,
 )
-from okto_pulse.core.application.boundary.provider_backstop_matrix import (
+from core.application.boundary.provider_backstop_matrix import (
     REQUIRED_BACKSTOP_KEYS,
     audit_provider_backstop,
     audit_source_for_provider_backstop_leaks,
@@ -56,7 +56,7 @@ def test_ts_5ec04dd2_rejects_production_bootstrap_using_test_defaults(
     _write(
         tmp_path,
         "okto_pulse/core/bootstrap.py",
-        "from okto_pulse.core.kg.interfaces.registry import (\n"
+        "from core.kg.interfaces.registry import (\n"
         "    _build_defaults,\n"
         "    configure_kg_registry,\n"
         ")\n"
@@ -81,7 +81,7 @@ def test_ts_5ec04dd2_allows_registry_internal_test_defaults_route(
         tmp_path,
         "okto_pulse/core/kg/interfaces/registry.py",
         "def _build_defaults():\n"
-        "    from okto_pulse.core.kg.providers.testing.memory_event_bus import (\n"
+        "    from core.kg.providers.testing.memory_event_bus import (\n"
         "        InMemoryEventBus,\n"
         "    )\n"
         "    return InMemoryEventBus()\n"
@@ -149,15 +149,15 @@ def test_ts_8133f131_missing_required_matrix_row_fails_closed() -> None:
 def test_ts_43d40b3c_auth_bridge_mutation_is_caught_by_existing_gate(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.application.boundary.mcp_credential_usage_gate import (
+    from core.application.boundary.mcp_credential_usage_gate import (
         run_mcp_credential_usage_gate,
     )
 
     _write(
         tmp_path,
         "okto_pulse/core/mcp/rogue_auth_bridge.py",
-        "from okto_pulse.core.kg.providers.embedded.mcp_auth_context import MCPAuthContext\n"
-        "from okto_pulse.core.services.main import AgentService\n"
+        "from core.kg.providers.embedded.mcp_auth_context import MCPAuthContext\n"
+        "from core.services.main import AgentService\n"
         "async def bypass(db, agent):\n"
         "    ctx = MCPAuthContext(lambda: agent, lambda: db)\n"
         "    return await AgentService(db).list_boards_for_agent(agent.id), ctx\n",

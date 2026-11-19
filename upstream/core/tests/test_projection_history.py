@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.ports.projection_history import (
+from core.ports.projection_history import (
     ProjectionNodeFingerprint as Node, ProjectionEdgeFingerprint as Edge, compare_projection_history,
     ProjectionSourceRoot as Root, ProjectionSourceIdentity as Identity, select_projection_source_roots,
     classify_projection_history, ProjectionHistoryState,
@@ -86,6 +86,6 @@ def test_legacy_null_generation_is_zero_and_missing_active_root_is_not_zero_work
     ('Learning', 'final_report:r', True, 'kgses_a', False),
 ], ids=['board', 'technology', 'spec', 'unknown_writer', 'wrong_type', 'final_report', 'learning_spec', 'invalid_actor'])
 def test_existing_technical_root_policy_does_not_expand_to_ordinary_sources(kind, ref, actor, session, expected):
-    from okto_pulse.core.ports.projection_history import is_projection_technical_root
+    from core.ports.projection_history import is_projection_technical_root
     assert is_projection_technical_root(node_type=kind, source_artifact_ref=ref,
         created_by_agent=actor, source_session_id=session) is expected

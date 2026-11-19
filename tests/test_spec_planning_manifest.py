@@ -8,21 +8,21 @@ from sqlalchemy import event, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.ports.spec_planning_manifest import (
+from core.domain.realm import RealmScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
+from core.ports.spec_planning_manifest import (
     SpecPlanningManifestConflict, SpecPlanningManifestUnavailable,
 )
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory, install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, Card, Spec, SpecQAItem
-from okto_pulse.community.adapters.sqlalchemy_spec_planning_manifest import CommunitySpecPlanningManifest
-from okto_pulse.community.adapters.sqlite_validation_revisions import validation_revision_sources
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, Card, Spec, SpecQAItem
+from pulse_lite.adapters.sqlalchemy_spec_planning_manifest import CommunitySpecPlanningManifest
+from pulse_lite.adapters.sqlite_validation_revisions import validation_revision_sources
 
 
 def spec(identity, board_id="board-a"):

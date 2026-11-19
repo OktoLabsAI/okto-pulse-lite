@@ -20,24 +20,24 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.kg.bug_cognitive_closure import (
+from core.kg.bug_cognitive_closure import (
     BugWorkflowRemediationPath,
     build_bug_path_b_remediation,
     record_bug_cognitive_skip,
 )
-from okto_pulse.core.kg.cognitive_readiness import (
+from core.kg.cognitive_readiness import (
     CognitiveReadinessError,
     CognitiveReadinessService,
     ReadinessTier,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     CognitivePendingOutcomeType,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
+from core.kg.rebuild_generation import generate_kg_generation_id
 from sqlalchemy_test_models import Board, ConsolidationDeadLetter
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.canonical_debt_service import upsert_canonical_debt
 
 NOW = datetime(2026, 6, 17, 12, 0, 0, tzinfo=timezone.utc)
 UUID_A = "11111111-1111-1111-1111-111111111111"

@@ -5,13 +5,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     AdapterInventoryEntry,
 )
-from okto_pulse.core.application.boundary.conformance_matrix import (
+from core.application.boundary.conformance_matrix import (
     build_conformance_matrix,
 )
-from okto_pulse.core.application.boundary.dependency_conformance import (
+from core.application.boundary.dependency_conformance import (
     audit_dependency_conformance,
 )
 

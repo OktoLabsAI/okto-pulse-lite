@@ -7,7 +7,7 @@ fixtures mínimas, sem HTTP round-trip.
 
 from __future__ import annotations
 
-from okto_pulse.core.services.analytics_service import (
+from core.services.analytics_service import (
     decisions_stats,
     filter_decisions_by_status,
     render_decisions_markdown,

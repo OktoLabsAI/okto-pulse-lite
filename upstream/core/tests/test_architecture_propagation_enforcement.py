@@ -27,7 +27,7 @@ from mcp_runtime_testing import register_mcp_test_runtime
 import uuid
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy import func, select
 
 from sqlalchemy_test_models import (
@@ -41,22 +41,22 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     ArchitectureDesignCreate,
     ArchitectureWarningAcknowledgementRequest,
 )
-from okto_pulse.core.services.architecture import (
+from core.services.architecture import (
     ArchitectureDesignRepository,
     ArchitectureDesignSelectionError,
     ArchitecturePropagationBlocked,
     ArchitecturePropagationService,
 )
-from okto_pulse.core.services.effective_resource_propagation import (
+from core.services.effective_resource_propagation import (
     ResourcePropagationError,
     propagate_effective_resources_to_spec,
 )
-from okto_pulse.core.services.main import propagate_architecture_designs
-from okto_pulse.core.services.spec_resource_propagation import SpecResourcePropagationService
+from core.services.main import propagate_architecture_designs
+from core.services.spec_resource_propagation import SpecResourcePropagationService
 
 USER_ID = "arch-propagation-enforcement-user"
 
@@ -490,9 +490,9 @@ async def test_ts_b2_rest_copy_returns_canonical_error(db_factory):
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
 
-    from okto_pulse.community.api.architecture import router as architecture_router
-    from okto_pulse.community.api import auth_deps as _auth_mod
-    from okto_pulse.core.infra.database import get_db
+    from pulse_lite.api.architecture import router as architecture_router
+    from pulse_lite.api import auth_deps as _auth_mod
+    from core.infra.database import get_db
 
     board_id, spec_id, card_id = await _seed_spec_card(db_factory)
     async with db_factory() as db:
@@ -526,8 +526,8 @@ async def test_ts_b2_mcp_copy_returns_canonical_error(db_factory):
     import json
     from unittest.mock import AsyncMock, patch
 
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.infra.database import get_session_factory
+    from core.mcp import server as mcp_server
 
     board_id, spec_id, card_id = await _seed_spec_card(db_factory)
     async with db_factory() as db:

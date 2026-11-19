@@ -8,20 +8,20 @@ import uuid
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.application.domain_event_delivery import event_from_stored
-from okto_pulse.core.events.handlers.policy_constraint_projection import (
+from core.application.domain_event_delivery import event_from_stored
+from core.events.handlers.policy_constraint_projection import (
     PolicyConstraintProjectionHandler,
 )
-from okto_pulse.core.events.registry import registered_handlers
-from okto_pulse.core.events.types import (
+from core.events.registry import registered_handlers
+from core.events.types import (
     PolicyAdoptionChanged,
     PolicyBindingMaterialized,
     PolicyRetirementChanged,
     SemanticGuidelineProjectionChanged,
     resolve_event_class,
 )
-from okto_pulse.core.ports.domain_event_delivery import StoredDomainEvent
-from okto_pulse.core.ports.policy_constraint_projection import (
+from core.ports.domain_event_delivery import StoredDomainEvent
+from core.ports.policy_constraint_projection import (
     PolicyConstraintProjectionResult,
     get_policy_constraint_projection_port,
     register_policy_constraint_projection_port,

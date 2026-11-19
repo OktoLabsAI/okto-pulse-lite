@@ -11,23 +11,23 @@ from types import SimpleNamespace
 import pytest
 from okto_grafx import connect
 from okto_grafx.errors import GrafxRecoveryRefused
-from okto_pulse.core.kg.interfaces.quarantine_restore import (
+from core.kg.interfaces.quarantine_restore import (
     QuarantineRestoreError,
     QuarantineRestoreErrorCode,
 )
 
-from okto_pulse.community.adapters import grafx_quarantine_restore as restore_module
-from okto_pulse.community.adapters import grafx_graph_lifecycle as lifecycle_module
-from okto_pulse.community.adapters.grafx_graph_lifecycle import (
+from pulse_lite.adapters import grafx_quarantine_restore as restore_module
+from pulse_lite.adapters import grafx_graph_lifecycle as lifecycle_module
+from pulse_lite.adapters.grafx_graph_lifecycle import (
     CommunityGrafxGraphLifecycle,
 )
-from okto_pulse.community.adapters.grafx_graph_recovery import (
+from pulse_lite.adapters.grafx_graph_recovery import (
     CommunityGrafxGraphRecovery,
 )
-from okto_pulse.community.adapters.grafx_quarantine_restore import (
+from pulse_lite.adapters.grafx_quarantine_restore import (
     CommunityGrafxQuarantineRestore,
 )
-from okto_pulse.core.kg.safe_write_lifecycle import STEP_CHECKPOINT
+from core.kg.safe_write_lifecycle import STEP_CHECKPOINT
 
 BOARD_ID = "board-m6-recovery"
 
@@ -851,7 +851,7 @@ def test_the_alias_guard_does_not_depend_on_pathlib_is_junction(
 ) -> None:
     """The guard answers from lstat, so it holds where pathlib cannot help."""
 
-    from okto_pulse.community.adapters.grafx_graph_recovery import _is_link
+    from pulse_lite.adapters.grafx_graph_recovery import _is_link
 
     target = tmp_path / "real"
     target.mkdir()

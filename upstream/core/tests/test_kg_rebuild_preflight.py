@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_preflight import (
+from core.kg.rebuild_preflight import (
     PreflightBlockReason,
     PreflightOutcome,
     RebuildHealthSummary,
@@ -150,7 +150,7 @@ def test_preflight_never_calls_mutation_apis():
     """Static-source proof: rebuild_preflight.py MUST NOT reference any
     primitive that mutates KG storage."""
     import inspect
-    import okto_pulse.core.kg.rebuild_preflight as module
+    import core.kg.rebuild_preflight as module
 
     src = inspect.getsource(module)
     # Forbidden mutation calls.

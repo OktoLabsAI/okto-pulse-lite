@@ -6,11 +6,11 @@ from datetime import datetime, timezone
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-from okto_pulse.core.events.types import SpecSemanticChanged
-from okto_pulse.community.adapters.sqlalchemy_models import ConsolidationQueue, Spec
-from okto_pulse.community.adapters.logical_transfer_factories import make_grafx_logical_source
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+from core.events.types import SpecSemanticChanged
+from pulse_lite.adapters.sqlalchemy_models import ConsolidationQueue, Spec
+from pulse_lite.adapters.logical_transfer_factories import make_grafx_logical_source
 
 from test_projection_materialized_parity import materialize, relationship_set
 
@@ -40,7 +40,7 @@ async def test_card_consumer_follows_decision_generation_without_orphan_or_place
                     tzinfo=timezone.utc)
             await session.commit()
         if fail_notification:
-            from okto_pulse.community.adapters.relational_effects import CommunitySqlAlchemyRelationalEffects
+            from pulse_lite.adapters.relational_effects import CommunitySqlAlchemyRelationalEffects
             original_upsert = CommunitySqlAlchemyRelationalEffects.upsert_consolidation_queue_unless_tombstoned
             reached = []
 

@@ -15,22 +15,22 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-import okto_pulse.community.app as _community_app  # noqa: F401
-from okto_pulse.community.adapters.relational_application import (
+import pulse_lite.app as _community_app  # noqa: F401
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract,
     initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory,
     install_community_sqlite_pragmas,
 )
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArchitectureDesign,
     ArchitectureDiagramPayload,
     Board,
@@ -56,25 +56,25 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     SemanticSubjectVersionRow,
     Spec,
 )
-from okto_pulse.community.adapters.semantic_guideline_kg_events import (
+from pulse_lite.adapters.semantic_guideline_kg_events import (
     SEMANTIC_GUIDELINE_PROJECTION_HANDLER,
 )
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import (
+from pulse_lite.adapters.sqlalchemy_kg_governance import (
     CommunitySqlAlchemyKGGovernanceStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
     CommunitySqlAlchemySemanticGuidelineAssessment,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWork,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_constraint_projection import (
+from pulse_lite.adapters.sqlalchemy_policy_constraint_projection import (
     CommunitySqlAlchemyPolicyConstraintProjection,
 )
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import (
+from pulse_lite.adapters.sqlalchemy_guideline_policy import (
     CommunitySqlAlchemyGuidelinePolicy,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     Guideline as DomainGuideline,
     GuidelineEnforcement,
@@ -85,21 +85,21 @@ from okto_pulse.core.domain.guideline_policy import (
     GuidelineScope,
     PolicyEntityType,
 )
-from okto_pulse.core.domain.guideline_impact import (
+from core.domain.guideline_impact import (
     GuidelineImpactPreviewCommand,
     impact_fence_from_receipt,
     plan_guideline_adoption,
     plan_guideline_impact_preview,
     plan_guideline_unlink,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import (
+from core.domain.guideline_semantic_assessment import (
     SemanticAssessmentAssessor,
     semantic_binding_head_digest_v1,
 )
-from okto_pulse.core.domain.guideline_semantic_currentness import (
+from core.domain.guideline_semantic_currentness import (
     SemanticAssessmentCurrentnessReason,
 )
-from okto_pulse.core.domain.guideline_semantic_exceptions import (
+from core.domain.guideline_semantic_exceptions import (
     SemanticExceptionActorKind,
     SemanticMetricWaiverAnchor,
     SemanticMetricWaiverEventType,
@@ -114,32 +114,32 @@ from okto_pulse.core.domain.guideline_semantic_exceptions import (
     revoke_semantic_policy_skip,
     transition_semantic_metric_waiver,
 )
-from okto_pulse.core.domain.guideline_semantic_transition import (
+from core.domain.guideline_semantic_transition import (
     PolicyTransitionReasonCode,
     PolicyTransitionRejected,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef,
     FindingAnchorType,
     UnboundFindingAnchor,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.ports.guideline_policy import (
+from core.domain.quality_canonicalization import canonical_sha256
+from core.ports.guideline_policy import (
     GuidelinePolicyDigestConflict,
     GuidelinePolicyHeadConflict,
     GuidelinePolicyPersistencePort,
     SemanticGuidelineAssessmentPersistencePort,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.policy_governance import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.policy_governance import (
     ASSESSMENTS_RECORD,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     register_relational_application_adapter,
     reset_relational_application_adapter_for_tests,
 )
-from okto_pulse.core.services.main import GuidelineService
-from okto_pulse.core.events.types import (
+from core.services.main import GuidelineService
+from core.events.types import (
     SEMANTIC_GUIDELINE_PROJECTION_EVENT_TYPE,
 )
 from repo_layout import resolve_core_repo
@@ -953,9 +953,9 @@ async def _record_failed_semantic_assessment(
             request_digest=canonical_sha256({"subject_mutation": idempotency_key}),
             changed_at=_now(),
         )
-    from okto_pulse.core.domain.guideline_semantic_v2 import SemanticAssessmentRequestV2, SemanticMetricAssessmentV2
-    from okto_pulse.core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
-    from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
+    from core.domain.guideline_semantic_v2 import SemanticAssessmentRequestV2, SemanticMetricAssessmentV2
+    from core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
+    from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
     from test_skb31_semantic_pinpoint_v2_persistence import _pinpoint
     request = SemanticAssessmentRequestV2(
         subject=snapshot.subject, binding_id=binding.binding_id,
@@ -1043,14 +1043,14 @@ async def test_native_assessment_uses_active_authority_with_unlinked_heads(
         )
 
         metric = revision.metrics[0]
-        from okto_pulse.core.application.use_cases.semantic_guideline_v2 import (
+        from core.application.use_cases.semantic_guideline_v2 import (
             SealSemanticGuidelineAssessmentV2Command, SealSemanticGuidelineAssessmentV2UseCase,
         )
-        from okto_pulse.core.domain.guideline_semantic_v2 import (
+        from core.domain.guideline_semantic_v2 import (
             SemanticAssessmentDraftV2, SemanticMetricAssessmentDraftV2,
             SemanticPinpointDraftV2, SemanticPinpointKind,
         )
-        from okto_pulse.community.adapters.sqlalchemy_models import SemanticGuidelineAssessmentV2Row
+        from pulse_lite.adapters.sqlalchemy_models import SemanticGuidelineAssessmentV2Row
         result = await SealSemanticGuidelineAssessmentV2UseCase().execute(
             SealSemanticGuidelineAssessmentV2Command(
                 board_id=board_id, actor_id=actor.actor_id,
@@ -1423,7 +1423,7 @@ async def test_semantic_transition_runtime_is_authoritative_end_to_end(
 async def test_canonical_resource_agent_journey_reassesses_same_edition_subject(
     tmp_path,
 ):
-    from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
+    from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
     core_repo = resolve_core_repo(Path(__file__).resolve().parents[1])
     protocol = (
         core_repo
@@ -1536,8 +1536,8 @@ async def test_canonical_resource_agent_journey_reassesses_same_edition_subject(
 async def test_composite_revision_adoption_assessment_cas_and_replay(
     tmp_path,
 ):
-    from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
-    from okto_pulse.core.ports.guideline_policy import GuidelinePolicyEditionConflict
+    from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
+    from core.ports.guideline_policy import GuidelinePolicyEditionConflict
     engine = _sqlite_engine(tmp_path / "semantic-composite-cas.db")
     factory = build_community_session_factory(engine)
     await initialize_current_schema(engine, current_schema_contract())
@@ -2787,7 +2787,7 @@ async def test_anchor_stale_revalidation_round_trips_complete_decision(
 async def test_semantic_list_limits_share_closed_one_to_two_hundred_contract(
     tmp_path,
 ):
-    from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
+    from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
     engine = _sqlite_engine(tmp_path / "semantic-list-limits.db")
     factory = build_community_session_factory(engine)
     await initialize_current_schema(engine, current_schema_contract())

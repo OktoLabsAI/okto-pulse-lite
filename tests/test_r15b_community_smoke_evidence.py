@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from okto_pulse.community.adapters.smoke_evidence import (
+from pulse_lite.adapters.smoke_evidence import (
     build_community_runtime_smoke_evidence,
 )
-from okto_pulse.core.application.boundary import (
+from core.application.boundary import (
     CommunityRebuildReinstallSmokeGate,
     CommunitySmokeEvidenceInput,
 )

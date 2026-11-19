@@ -5,9 +5,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.processors.consolidation import _resolve_missing_link_candidates
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
-from okto_pulse.core.services.analytics_service import spec_coverage_summary
+from core.application.processors.consolidation import _resolve_missing_link_candidates
+from core.application.processors.deterministic_kg import DeterministicWorker
+from core.services.analytics_service import spec_coverage_summary
 
 
 @pytest.mark.asyncio

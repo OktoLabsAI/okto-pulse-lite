@@ -5,14 +5,14 @@ import json
 
 import pytest
 
-from okto_pulse.core.domain.project_structure import validate_project_structure
-from okto_pulse.core.domain.human_validation_cycle import SubjectEditRequiresDraftError
-from okto_pulse.core.ports.structured_spec import (
+from core.domain.project_structure import validate_project_structure
+from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
+from core.ports.structured_spec import (
     ProjectStructureMutationPersistenceResult,
     ProjectStructureMutationPersistenceState,
     StructuredSpecRecord,
 )
-from okto_pulse.core.services.spec_structured_entities import (
+from core.services.spec_structured_entities import (
     StructuredSpecEntityCommand,
     StructuredSpecEntityErrorCode,
     StructuredSpecEntityService,
@@ -107,7 +107,7 @@ def test_batch_authorization_expands_every_concrete_permission_leaf() -> None:
 
 
 async def _allow_domain_prechecks(monkeypatch: pytest.MonkeyPatch, store) -> None:
-    from okto_pulse.core.services import spec_structured_entities as module
+    from core.services import spec_structured_entities as module
 
     async def unlocked(*args, **kwargs):
         return None
@@ -170,7 +170,7 @@ async def test_noop_still_claims_idempotency_key_atomically(
 async def test_atomic_cas_conflict_restores_memory_and_emits_no_events(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.services import spec_structured_entities as module
+    from core.services import spec_structured_entities as module
 
     spec = _record([])
     store = _AtomicStore(ProjectStructureMutationPersistenceState.VERSION_CONFLICT)
@@ -248,7 +248,7 @@ async def test_atomic_idempotency_race_returns_deterministic_conflict(
 async def test_history_records_only_ids_digests_and_revisions_not_note_content(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.services import spec_structured_entities as module
+    from core.services import spec_structured_entities as module
 
     spec = _record([])
     store = _AtomicStore(ProjectStructureMutationPersistenceState.APPLIED)
@@ -299,7 +299,7 @@ async def test_history_records_only_ids_digests_and_revisions_not_note_content(
 async def test_operational_task_link_advances_only_structure_revision(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.services import spec_structured_entities as module
+    from core.services import spec_structured_entities as module
 
     nodes = validate_project_structure(
         [

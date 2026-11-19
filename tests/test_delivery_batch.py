@@ -10,14 +10,14 @@ from test_delivery_evidence_integration import (
     command as proof_command,
     record as proof_record,
 )  # noqa: F401
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import (
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import (
     CommunityDeliveryEvidenceStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     CardDeliveryEvidenceRecordRow as Record,
     Card,
 )
-from okto_pulse.core.models.delivery_evidence import (
+from core.models.delivery_evidence import (
     CardDeliveryEvidenceBatchCommand,
     DeliveryBatchEntryError,
 )
@@ -240,11 +240,11 @@ async def test_native_rest_mcp_batch_replay_and_entry_errors(db, monkeypatch):
     from unittest.mock import AsyncMock
     import httpx
     from test_code_traceability_rest import _projection_rest_app
-    from okto_pulse.community.api import code_traceability as api
-    from okto_pulse.core.application.use_cases import delivery_evidence as app
-    from okto_pulse.core.ports.authentication import Principal
-    from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-    from okto_pulse.core.mcp.code_traceability_tools import (
+    from pulse_lite.api import code_traceability as api
+    from core.application.use_cases import delivery_evidence as app
+    from core.ports.authentication import Principal
+    from core.mcp.catalog import CoreMcpCatalog
+    from core.mcp.code_traceability_tools import (
         register_code_traceability_tools,
     )
 

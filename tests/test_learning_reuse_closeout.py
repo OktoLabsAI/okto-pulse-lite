@@ -3,10 +3,10 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.core.application.use_cases.card_crud import SubmitTaskValidationCommand, SubmitTaskValidationUseCase
-from okto_pulse.core.domain.learning_closeout import LearningCaptureSelection, closeout_binding_is_current
-from okto_pulse.core.ports.learning_capture import LearningCaptureIntent
+from pulse_lite.adapters.sqlalchemy_models import Card
+from core.application.use_cases.card_crud import SubmitTaskValidationCommand, SubmitTaskValidationUseCase
+from core.domain.learning_closeout import LearningCaptureSelection, closeout_binding_is_current
+from core.ports.learning_capture import LearningCaptureIntent
 from test_learning_capture_validation_binding import prepare, reviewer, validation_uow
 from test_learning_reuse_materialization import (
     BOARD, add_second_bug, associations, graph_rows,
@@ -92,7 +92,7 @@ async def test_reuse_closeout_failure_keeps_capture_history_and_existing_project
             bug.action_plan = 'A different correction after capture'
             await session.commit()
     else:
-        from okto_pulse.core.domain import learning_closeout
+        from core.domain import learning_closeout
         def fail(**kwargs):
             raise RuntimeError('injected_reuse_binding_failure')
         monkeypatch.setattr(learning_closeout, 'bind_learning_capture_to_closed_source', fail)

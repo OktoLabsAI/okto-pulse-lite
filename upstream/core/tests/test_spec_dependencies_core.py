@@ -10,19 +10,19 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.application.use_cases.allowed_transitions import (
+from core.application.use_cases.allowed_transitions import (
     AllowedTransition,
     ListAllowedTransitionsUseCase,
 )
-from okto_pulse.core.application.use_cases.authorization import (
+from core.application.use_cases.authorization import (
     PermissionRequirement,
     decide_authorization,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
 )
-from okto_pulse.core.application.use_cases.spec_dependencies import (
+from core.application.use_cases.spec_dependencies import (
     AddSpecDependencyCommand,
     AddSpecDependencyUseCase,
     GetSpecDependencyReadinessCommand,
@@ -32,22 +32,22 @@ from okto_pulse.core.application.use_cases.spec_dependencies import (
     RemoveSpecDependencyCommand,
     RemoveSpecDependencyUseCase,
 )
-from okto_pulse.core.domain.card_transition import (
+from core.domain.card_transition import (
     CardTransitionFacts,
     evaluate_card_transition,
 )
-from okto_pulse.core.domain.enums import CardStatus, SpecStatus
-from okto_pulse.core.domain.mcp_permission_registry import (
+from core.domain.enums import CardStatus, SpecStatus
+from core.domain.mcp_permission_registry import (
     MCP_READER_TOOL_NAMES,
     MCP_TOOL_PERMISSION_POLICIES,
 )
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import (
     PERMISSION_INTRODUCTION_MANIFESTS,
     SKM_PERMISSION_INTRODUCTION_V1,
     PermissionSet,
 )
-from okto_pulse.core.domain.sdlc_registry import transition_contracts
-from okto_pulse.core.domain.spec_dependency import (
+from core.domain.sdlc_registry import transition_contracts
+from core.domain.spec_dependency import (
     SPEC_DEPENDENCY_CURSOR_MAX_LENGTH,
     SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH,
     SpecDependencyBlocker,
@@ -71,12 +71,12 @@ from okto_pulse.core.domain.spec_dependency import (
     transition_starts_card_execution,
     transition_starts_spec_execution,
 )
-from okto_pulse.core.services.gate_contracts import (
+from core.services.gate_contracts import (
     GATE_SPEC_DEPENDENCIES,
     spec_gate_readiness,
 )
-from okto_pulse.core.services.spec_dependency import SpecDependencyService
-from okto_pulse.core.services.spec_dependency_observability import (
+from core.services.spec_dependency import SpecDependencyService
+from core.services.spec_dependency_observability import (
     METRIC_SPEC_DEPENDENCY_CRITICAL_SECTION_DURATION_MS,
     METRIC_SPEC_DEPENDENCY_GATE_TOTAL,
     METRIC_SPEC_DEPENDENCY_MUTATION_DURATION_MS,
@@ -489,7 +489,7 @@ def _install_atomic_effect_ports(
     monkeypatch: pytest.MonkeyPatch,
     transaction: _AtomicDependencyTransaction,
 ) -> None:
-    import okto_pulse.core.services.spec_dependency as dependency_module
+    import core.services.spec_dependency as dependency_module
 
     async def _publish(event: object, *, session: object) -> None:
         assert session is transaction
@@ -509,7 +509,7 @@ def _install_atomic_effect_ports(
 
 
 def test_manage_dependency_permission_is_a_fail_closed_introduction() -> None:
-    from okto_pulse.core.ports.permission_policy import (
+    from core.ports.permission_policy import (
         permission_introduction_manifests,
         skm_permission_introduction_v1,
     )
@@ -577,7 +577,7 @@ async def test_list_use_case_derives_and_enforces_remove_capability(
     source: str,
     can_manage: bool,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases import spec_dependencies as module
 
     assert (
         "can_manage_dependencies"
@@ -687,7 +687,7 @@ async def test_list_use_case_derives_and_enforces_remove_capability(
 async def test_readiness_starts_consistent_read_before_spec_load_and_permission(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases import spec_dependencies as module
 
     events: list[str] = []
     spec = SimpleNamespace(
@@ -753,7 +753,7 @@ async def test_readiness_starts_consistent_read_before_spec_load_and_permission(
 async def test_add_use_case_normalizes_only_missing_target_without_disclosure(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases import spec_dependencies as module
 
     source = SimpleNamespace(
         id="source",
@@ -825,8 +825,8 @@ async def test_add_use_case_normalizes_only_missing_target_without_disclosure(
 async def test_add_use_case_authorizes_source_before_target_lookup(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
-    from okto_pulse.core.application.use_cases.base import PermissionDeniedError
+    from core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases.base import PermissionDeniedError
 
     calls: list[str] = []
 
@@ -877,8 +877,8 @@ async def test_add_use_case_authorizes_source_before_target_lookup(
 async def test_add_use_case_requires_both_endpoint_reads_and_masks_target_denial(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
-    from okto_pulse.core.application.use_cases.base import PermissionDeniedError
+    from core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases.base import PermissionDeniedError
 
     calls: list[str] = []
 
@@ -947,8 +947,8 @@ async def test_add_use_case_requires_both_endpoint_reads_and_masks_target_denial
 async def test_remove_use_case_requires_source_read_after_manage_authorization(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
-    from okto_pulse.core.application.use_cases.base import PermissionDeniedError
+    from core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases.base import PermissionDeniedError
 
     calls: list[str] = []
     source = SimpleNamespace(
@@ -1014,7 +1014,7 @@ async def test_remove_use_case_requires_source_read_after_manage_authorization(
 async def test_mutation_use_cases_bind_stateful_authorization_to_source_status(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases import spec_dependencies as module
 
     source = SimpleNamespace(
         id="source",
@@ -1112,7 +1112,7 @@ async def test_mutation_use_cases_bind_stateful_authorization_to_source_status(
 
 
 def test_mcp_dependency_list_projection_matches_closed_public_contract() -> None:
-    from okto_pulse.core.mcp.server import (
+    from core.mcp.server import (
         _spec_dependency_error_payload,
         _spec_dependency_page_payload,
     )
@@ -1178,7 +1178,7 @@ def test_mcp_dependency_list_projection_matches_closed_public_contract() -> None
 
 
 def test_full_spec_readiness_uses_same_public_shape_as_rest_and_mcp() -> None:
-    from okto_pulse.core.models.schemas import SpecDependencyReadinessResponse
+    from core.models.schemas import SpecDependencyReadinessResponse
 
     readiness = SpecDependencyReadiness(
         spec_id="source",
@@ -1426,7 +1426,7 @@ async def test_idempotency_lookup_is_scoped_by_actor_type() -> None:
 async def test_visible_cross_board_target_uses_explicit_conflict(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import okto_pulse.core.application.use_cases.spec_dependencies as module
+    import core.application.use_cases.spec_dependencies as module
 
     source = SimpleNamespace(id="source", board_id="board-1", status=SpecStatus.DRAFT)
     target = SimpleNamespace(id="target", board_id="board-2", status=SpecStatus.DONE)
@@ -1588,7 +1588,7 @@ def test_error_retryability_and_mcp_inventory_are_closed() -> None:
 
 
 def test_spec_dependency_mcp_resource_documents_the_three_tool_contract() -> None:
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     docs = mcp_server._load_resource_file("reference/tool-docs/spec.md")
     for tool_name in (
@@ -1638,7 +1638,7 @@ def test_only_validated_to_in_progress_starts_spec_execution() -> None:
 
 @pytest.mark.asyncio
 async def test_same_principal_same_request_is_a_side_effect_free_replay() -> None:
-    import okto_pulse.core.services.spec_dependency as dependency_module
+    import core.services.spec_dependency as dependency_module
 
     source = _snapshot("source")
     request_digest = dependency_module._request_digest(
@@ -2087,7 +2087,7 @@ async def test_execution_gate_rejects_lifecycle_change_under_graph_fence(
 
 
 def test_lifecycle_and_card_writers_take_dependency_fence_at_safe_boundary() -> None:
-    from okto_pulse.core.services.main import CardService, SpecService
+    from core.services.main import CardService, SpecService
 
     spec_source = inspect.getsource(SpecService.move_spec)
     spec_fence = spec_source.index("acquire_lifecycle_write_fence")
@@ -2440,12 +2440,12 @@ async def test_observability_is_typed_timed_and_cardinality_safe(
     monkeypatch: pytest.MonkeyPatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases import spec_dependencies as module
 
     reset_spec_dependency_observability_for_tests()
     caplog.set_level(
         "INFO",
-        logger="okto_pulse.core.services.spec_dependency_observability",
+        logger="core.services.spec_dependency_observability",
     )
     blocker = SpecDependencyBlocker(
         dependency_id="dep-secret",
@@ -2611,11 +2611,11 @@ async def test_mutation_observation_spans_commit_and_preserves_receipt(
     monkeypatch: pytest.MonkeyPatch,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases import spec_dependencies as module
 
     caplog.set_level(
         "INFO",
-        logger="okto_pulse.core.services.spec_dependency_observability",
+        logger="core.services.spec_dependency_observability",
     )
     receipt = SpecDependencyMutationReceipt(
         operation="add",
@@ -2711,7 +2711,7 @@ class _UowFactory:
 
 @pytest.mark.asyncio
 async def test_mcp_remove_projects_receipt_satisfaction_not_creation_status() -> None:
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     removed = replace(
         _record(),
@@ -2769,9 +2769,9 @@ async def test_mcp_remove_projects_receipt_satisfaction_not_creation_status() ->
 async def test_mcp_archive_and_delete_preserve_typed_dependency_error_envelope() -> (
     None
 ):
-    from okto_pulse.core.application.use_cases.boards_crud import ArchiveTreeUseCase
-    from okto_pulse.core.application.use_cases.spec_crud import DeleteSpecUseCase
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.application.use_cases.boards_crud import ArchiveTreeUseCase
+    from core.application.use_cases.spec_crud import DeleteSpecUseCase
+    from core.mcp import server as mcp_server
 
     error = SpecDependencyOperationError(
         "spec_dependency_state_conflict",

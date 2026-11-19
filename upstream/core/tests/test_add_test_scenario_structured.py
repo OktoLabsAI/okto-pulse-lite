@@ -10,9 +10,9 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Spec, SpecStatus
-from okto_pulse.core.services.main import SpecService
+from core.services.main import SpecService
 
 pytestmark = pytest.mark.asyncio
 
@@ -181,6 +181,6 @@ async def test_coverage_round_trip_after_create(db_factory):
 
 
 async def test_read_coverage_does_not_infer_from_prefixes():
-    from okto_pulse.core.services.analytics_service import resolve_linked_criteria_to_indices
+    from core.services.analytics_service import resolve_linked_criteria_to_indices
 
     assert resolve_linked_criteria_to_indices(["User can log"], _STRUCTURED_ACS) == set()

@@ -3,8 +3,8 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_canonical_debt import CommunitySqlAlchemyCanonicalDebtStore
-from okto_pulse.core.ports.canonical_debt import CanonicalDebtRecord, ConditionalCanonicalDebtWriter
+from pulse_lite.adapters.sqlalchemy_canonical_debt import CommunitySqlAlchemyCanonicalDebtStore
+from core.ports.canonical_debt import CanonicalDebtRecord, ConditionalCanonicalDebtWriter
 from test_bug_cognitive_context_adapter import _runtime, _seed_full_context
 
 

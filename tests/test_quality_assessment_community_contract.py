@@ -6,25 +6,25 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_quality_assessment import (
+from pulse_lite.adapters.sqlalchemy_quality_assessment import (
     CommunitySqlAlchemyQualityAssessment,
     CommunitySqlAlchemyQualityAssessmentPreflightReader,
     _QualitySubjectContext,
     _gate_inputs_for,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentSubjectIdentity,
     AssessmentSubjectType,
     QualityPage,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.quality_assessment import (
+from core.domain.realm import RealmScope
+from core.ports.quality_assessment import (
     AssessmentListQuery,
     AssessmentReadAccessDenied,
     AssessmentReceiptNotFound,
     FindingListQuery,
 )
-from okto_pulse.core.services.ska_observability import (
+from core.services.ska_observability import (
     reset_ska_metric_samples_for_tests,
     ska_metric_samples,
 )

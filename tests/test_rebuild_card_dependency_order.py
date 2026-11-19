@@ -3,7 +3,7 @@ import sqlite3
 
 import pytest
 
-from okto_pulse.community.adapters.board_rebuild_ingestion import _ordered_rebuild_sources
+from pulse_lite.adapters.board_rebuild_ingestion import _ordered_rebuild_sources
 
 
 @pytest.fixture

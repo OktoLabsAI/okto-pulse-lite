@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary.saas_closure_report import (
+from core.application.boundary.saas_closure_report import (
     SaaSClosureReport,
     TransitionalBudget,
     audit_core_import_ownership,
@@ -50,7 +50,7 @@ def _clean_report() -> SaaSClosureReport:
 def test_f16_injected_community_import_is_blocking(tmp_path: Path) -> None:
     repo = _synthetic_core(
         tmp_path,
-        "from okto_pulse.community.adapters import storage\n",
+        "from pulse_lite.adapters import storage\n",
     )
     rows = audit_core_import_ownership(repo, dependency_ledger=())
     assert len(rows) == 1
@@ -75,7 +75,7 @@ def test_f16_injected_undeclared_dependency_is_blocking(tmp_path: Path) -> None:
 @pytest.mark.parametrize("surface", ["ports", "infra", "services", "domain", "application/use_cases"])
 def test_f16_metadata_discovery_in_runtime_policy_is_blocking(tmp_path, source, surface):
     repo = _synthetic_core(tmp_path, "")
-    package = repo / "src/okto_pulse/core" / surface
+    package = repo / "src/core" / surface
     package.mkdir(parents=True)
     (package / "version.py").write_text(source, encoding="utf-8")
     rows = audit_core_import_ownership(repo)
@@ -146,10 +146,10 @@ def test_f16_json_report_is_deterministic_and_machine_readable() -> None:
 
 @pytest.mark.timeout(300)
 def test_f16_zero_compatibility_budget_cannot_hide_backend_surface_violation(tmp_path, monkeypatch):
-    from okto_pulse.core.application.boundary.graph_runtime_surface_gate import (
+    from core.application.boundary.graph_runtime_surface_gate import (
         GraphRuntimeSurfaceGate, GraphRuntimeSurfaceGateInput,
     )
-    from okto_pulse.core.application.boundary.saas_closure_report import build_saas_closure_report
+    from core.application.boundary.saas_closure_report import build_saas_closure_report
 
     injected = _synthetic_core(tmp_path, 'def lookup(row):\n    return row["kuzu_node_id"]\n')
     observed = GraphRuntimeSurfaceGate().run(GraphRuntimeSurfaceGateInput(source_root=injected / "src"))

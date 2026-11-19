@@ -6,11 +6,11 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     create_current_schema_objects,
     seed_current_schema_fences,
 )
-from okto_pulse.community.adapters.sqlalchemy_persisted_readiness import (
+from pulse_lite.adapters.sqlalchemy_persisted_readiness import (
     CommunityPersistedReadinessStore,
 )
 

@@ -15,12 +15,12 @@ from sqlalchemy import (
 )
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract,
     initialize_current_schema,
 )
 from test_skb3_semantic_guideline_persistence import _sqlite_engine
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     BoardErasurePermit,
     KnowledgeAssignmentRecord,
     KnowledgeMutationAttemptRecord,

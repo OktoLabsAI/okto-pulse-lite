@@ -4,13 +4,13 @@ from dataclasses import replace
 import okto_grafx
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     ProjectionActiveSetIntent, ProjectionActiveSetReconciliationError,
     ProjectionLogicalEdgeRef, ProjectionRemovalOnlyIntent,
 )
-from okto_pulse.core.ports.card_projection import CARD_CHILD_FAMILIES, BUG_ORIGIN_PROXY_FAMILIES
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from core.ports.card_projection import CARD_CHILD_FAMILIES, BUG_ORIGIN_PROXY_FAMILIES
+from core.kg.transaction import TransactionOrchestrator
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
 
 
 @pytest.mark.parametrize('family,kind', [(family, kind)

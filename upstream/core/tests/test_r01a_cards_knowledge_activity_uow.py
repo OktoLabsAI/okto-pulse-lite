@@ -37,12 +37,12 @@ import pytest
 from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import cards as cards_api
-from okto_pulse.community.api.cards import router as cards_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from pulse_lite.api import cards as cards_api
+from pulse_lite.api.cards import router as cards_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from core.infra.database import get_db, get_session_factory
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 USER = "r01a-fu4-s4-user"
 PREFIX = "/api/v1/cards"
@@ -355,8 +355,8 @@ async def test_delete_knowledge_405_removed(client) -> None:
 async def test_get_knowledge_use_case_entity_type_discrimination() -> None:
     """The ``entity_type`` ("card" vs "card_knowledge") drives the adapter's two
     distinct 404 details for get/download."""
-    from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-    from okto_pulse.core.application.use_cases.card_crud import (
+    from core.application.use_cases.base import ActorContext, EntityNotFoundError
+    from core.application.use_cases.card_crud import (
         GetCardKnowledgeCommand,
         GetCardKnowledgeUseCase,
     )

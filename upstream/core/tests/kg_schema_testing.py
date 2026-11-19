@@ -27,10 +27,10 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
-from okto_pulse.community.adapters.graph_ddl import COMMON_NODE_COLUMNS
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
-from okto_pulse.core.kg.schema_contract import (
+from pulse_lite.adapters.graph_ddl import COMMON_NODE_COLUMNS
+from core.kg.interfaces.graph_errors import GraphError
+from core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.schema_contract import (
     EDGE_LAYERS,
     EDGE_METADATA_COLUMNS,
     HUMAN_CURATED_COLUMNS,
@@ -97,8 +97,8 @@ _BOOTSTRAPPED: set[str] = set()
 
 
 def _community_settings() -> Any:
-    from okto_pulse.community.config import CommunitySettings
-    from okto_pulse.core import get_settings
+    from pulse_lite.config import CommunitySettings
+    from core import get_settings
 
     snapshot = get_settings()
     if isinstance(snapshot, CommunitySettings):
@@ -128,7 +128,7 @@ def graph_composition() -> Any:
     settings = _community_settings()
     key = _composition_key(settings)
     if _COMPOSITION is None or _COMPOSITION_KEY != key:
-        from okto_pulse.community.adapters.routed_graph_composition import (
+        from pulse_lite.adapters.routed_graph_composition import (
             build_community_routed_graph_composition,
         )
 
@@ -176,10 +176,10 @@ def _close_composition(*, strict: bool = False) -> None:
 def bootstrap_board_graph(board_id: str) -> Any:
     """Create the board's Grafx database with the current schema."""
 
-    from okto_pulse.community.adapters.grafx_board_operational import (
+    from pulse_lite.adapters.grafx_board_operational import (
         current_grafx_timestamp,
     )
-    from okto_pulse.community.adapters.grafx_schema_bootstrap import (
+    from pulse_lite.adapters.grafx_schema_bootstrap import (
         ensure_current_grafx_board_schema,
     )
 
@@ -230,7 +230,7 @@ def board_graph_path(board_id: str) -> Path:
     as the binding store rejects it, so a caller cannot escape the data root.
     """
 
-    from okto_pulse.community.adapters.graph_route_resolver import _INITIAL_GENERATION
+    from pulse_lite.adapters.graph_route_resolver import _INITIAL_GENERATION
 
     if not isinstance(board_id, str) or not board_id:
         raise ValueError("board_id must be non-empty text")
@@ -250,7 +250,7 @@ def board_graph_path(board_id: str) -> Path:
 def board_graph_tables(board_id: str) -> dict[str, str]:
     """Return ``{physical table name: "NODE" | "REL"}`` from the live catalog."""
 
-    from okto_pulse.community.adapters.grafx_schema_manifest import (
+    from pulse_lite.adapters.grafx_schema_manifest import (
         PULSE_GRAFX_SCHEMA_MANIFEST,
     )
 
@@ -283,7 +283,7 @@ def physical_relationship_table(
 ) -> str:
     """Resolve the physical Grafx table backing one logical endpoint pair."""
 
-    from okto_pulse.community.adapters.grafx_relationship_layout import (
+    from pulse_lite.adapters.grafx_relationship_layout import (
         resolve_relationship_table,
     )
 
@@ -363,14 +363,14 @@ class _GraphTestConnection:
 
 @contextmanager
 def _open_scope(board_id: str, *, cursor: bool):
-    from okto_pulse.community.adapters.grafx_commit_provenance import (
+    from pulse_lite.adapters.grafx_commit_provenance import (
         begin_board_write,
     )
-    from okto_pulse.community.adapters.grafx_graph_transaction import (
+    from pulse_lite.adapters.grafx_graph_transaction import (
         _GrafxTransactionScope,
         _default_relationship_pairs,
     )
-    from okto_pulse.community.adapters.grafx_relationship_layout import (
+    from pulse_lite.adapters.grafx_relationship_layout import (
         resolve_relationship_table,
     )
 

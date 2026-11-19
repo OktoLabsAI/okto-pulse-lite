@@ -9,13 +9,13 @@ from sqlalchemy import select, update
 import test_requirement_verification_read as reads
 import test_architecture_classification_use_case as classification
 from test_delivery_progress import command
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec, ArchitectureClassificationReceiptRow
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.application.use_cases.requirement_verification import (
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec, ArchitectureClassificationReceiptRow
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.application.use_cases.requirement_verification import (
     GetRequirementVerificationCommand, GetRequirementVerificationUseCase,
 )
-from okto_pulse.core.domain.requirement_verification import requirement_verification_digest
+from core.domain.requirement_verification import requirement_verification_digest
 
 adopted_context = reads.adopted_context
 classified_context = reads.classified_context
@@ -136,16 +136,16 @@ async def compare_transports(db, monkeypatch, plan, delivery, tmp_path):
     import httpx
     from fastmcp import Client
     import test_architecture_classification_transports as transports
-    from okto_pulse.community.api import code_traceability as api
-    from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-    from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-    from okto_pulse.core.mcp import server
-    from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-    from okto_pulse.core.mcp.code_traceability_tools import register_code_traceability_tools
-    from okto_pulse.core.ports.authentication import Principal
-    from okto_pulse.core.ports.permission_policy import PermissionSet, set_permission_flag
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.ports.mcp_resources import StaticMcpResourceCatalog, freeze_mcp_resource_catalog
+    from pulse_lite.api import code_traceability as api
+    from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+    from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+    from core.mcp import server
+    from core.mcp.catalog import CoreMcpCatalog
+    from core.mcp.code_traceability_tools import register_code_traceability_tools
+    from core.ports.authentication import Principal
+    from core.ports.permission_policy import PermissionSet, set_permission_flag
+    from core.application.use_cases.base import ActorContext
+    from core.ports.mcp_resources import StaticMcpResourceCatalog, freeze_mcp_resource_catalog
 
     who = reads.actor(planning=True)
     flags = who.permissions.flags
@@ -155,8 +155,8 @@ async def compare_transports(db, monkeypatch, plan, delivery, tmp_path):
         set_permission_flag(flags, "spec.tests.execute", True)
         set_permission_flag(flags, "spec.tests.update_status", True)
     who = ActorContext("author", "rest", actor_kind="human", board_id="board", realm_id="local", permissions=PermissionSet(flags))
-    from okto_pulse.core.application.use_cases.authorization import decide_authorization
-    from okto_pulse.core.application.use_cases.authorization import PermissionRequirement
+    from core.application.use_cases.authorization import decide_authorization
+    from core.application.use_cases.authorization import PermissionRequirement
     decision = decide_authorization(who, PermissionRequirement("code_traceability.evidence.read"), permissions=who.permissions)
     assert decision.allowed, decision.reason
     if os.environ.get("PULSE_NATIVE_BROWSER_TEST") == "1":
@@ -223,7 +223,7 @@ async def compare_transports(db, monkeypatch, plan, delivery, tmp_path):
             assert current == json.loads(result.content[0].text)["data"]
             assert not current["allowed"]
             assert any(row["id"] == recorded["response"]["id"] for row in current["tests"])
-        from okto_pulse.community.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow
+        from pulse_lite.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow
         async with factory() as verified:
             saved = await verified.get(CardDeliveryEvidenceRecordRow, recorded["response"]["id"])
             assert (saved.actor_id, saved.actor_kind, saved.kind, saved.card_id) == ("author", "human", "test", "test-card")
@@ -237,14 +237,14 @@ async def add_authenticated_partial_coverage(db, store, tmp_path):
     from dataclasses import replace
     from datetime import datetime, timezone
     from test_code_traceability_persistence import _attestation_bundle
-    from okto_pulse.core.domain.code_traceability import code_investigation_observation_sha256_v2
-    from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeInvestigationStore
-    from okto_pulse.community.adapters.sqlalchemy_models import ImplementationTargetRow, ImplementationTargetExecutionRecordRow
-    from okto_pulse.community.adapters.test_evidence import (
+    from core.domain.code_traceability import code_investigation_observation_sha256_v2
+    from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeInvestigationStore
+    from pulse_lite.adapters.sqlalchemy_models import ImplementationTargetRow, ImplementationTargetExecutionRecordRow
+    from pulse_lite.adapters.test_evidence import (
         CommunityEvidenceLedger, CommunityTestVerificationReportIssuer, CommunityTestEvidenceWriteVerifier,
     )
-    from okto_pulse.core.ports.test_evidence import TestVerificationReportRequest, register_test_evidence_write_verifier
-    from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+    from core.ports.test_evidence import TestVerificationReportRequest, register_test_evidence_write_verifier
+    from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
     from verification_report_fixtures import report, bind_report_sources
     import test_delivery_evidence_integration as evidence
 

@@ -4,13 +4,13 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.domain.learning_closeout import (
+from core.domain.learning_closeout import (
     bind_learning_capture_to_closed_source, closeout_binding_is_current,
     verify_learning_closeout_binding,
     append_learning_closeout_binding,
 )
-from okto_pulse.core.ports.bug_cognitive_context import BugCognitiveContext, qualify_bug_semantic_context
-from okto_pulse.core.ports.kg_cognitive_source import CognitiveSourceRecord
+from core.ports.bug_cognitive_context import BugCognitiveContext, qualify_bug_semantic_context
+from core.ports.kg_cognitive_source import CognitiveSourceRecord
 
 
 def source(**changes):
@@ -54,7 +54,7 @@ def test_binding_seals_exact_transition_without_rewriting_capture():
 
 @pytest.mark.parametrize('operation', ['move_card', 'submit_task_validation'])
 def test_explicit_reuse_binding_preserves_target_intent_and_requires_current_closed_basis(operation):
-    from okto_pulse.core.domain.learning_closeout import qualify_learning_materialization_basis
+    from core.domain.learning_closeout import qualify_learning_materialization_basis
     before = source()
     record = captured(before)
     record = replace(record, record_fingerprint='', payload={**record.payload,

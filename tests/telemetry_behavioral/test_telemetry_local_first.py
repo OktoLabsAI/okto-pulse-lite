@@ -7,24 +7,24 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.adapters.telemetry_sender import (
+from pulse_lite.adapters.telemetry_sender import (
     CommunityTelemetryBeaconSender,
     get_or_create_install_id,
     payload_digest,
     sign_payload,
 )
-from okto_pulse.community.api import metrics as metrics_api
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.community.adapters.telemetry_effect_config import (
+from pulse_lite.api import metrics as metrics_api
+from core.ports.authentication import Principal
+from core.ports.permission_policy import registered_permission_flags
+from core.infra.config import CoreSettings
+from pulse_lite.adapters.telemetry_effect_config import (
     COMMUNITY_DEFAULT_METRICS_BEACON_URL,
 )
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
-from okto_pulse.community.adapters.telemetry_port import (
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from pulse_lite.adapters.telemetry_port import (
     CommunityTelemetryService as TelemetryService,
 )
-from okto_pulse.community.adapters.telemetry_runtime import resolve_telemetry_config
+from pulse_lite.adapters.telemetry_runtime import resolve_telemetry_config
 
 # R10-E PASS 1 alias: tests exercise the Community concrete class.
 TelemetryBeaconSender = CommunityTelemetryBeaconSender
@@ -645,8 +645,8 @@ def test_guided_help_does_not_persist_server_side_progress(
     api_and_models = "\n".join(
         path.read_text(encoding="utf-8")
         for root in (
-            Path("src/okto_pulse/core/api"),
-            Path("src/okto_pulse/core/models"),
+            Path("src/core/api"),
+            Path("src/core/models"),
         )
         for path in root.rglob("*.py")
     )
@@ -1136,7 +1136,7 @@ def test_delta_batch_is_decoupled_from_product_db(tmp_path: Path, monkeypatch) -
     service = TelemetryService(settings)
     service.record_event("cli", {"command": "serve", "exit_code": 0})
 
-    import okto_pulse.community.adapters.product_telemetry as product_mod
+    import pulse_lite.adapters.product_telemetry as product_mod
 
     def boom(self):  # pragma: no cover - must never be reached by the delta path
         raise RuntimeError("local db busy")

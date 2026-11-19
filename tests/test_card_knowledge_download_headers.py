@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-import okto_pulse.community.api.cards as cards_api
+import pulse_lite.api.cards as cards_api
 
 
 def test_knowledge_download_uses_ascii_fallback_and_rfc5987_filename(

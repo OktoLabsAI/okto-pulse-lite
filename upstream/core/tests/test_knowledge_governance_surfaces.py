@@ -5,17 +5,17 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.mcp_mockups_copy_lists import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.mcp_mockups_copy_lists import (
     McpListKnowledgeCommand,
     McpListKnowledgeUseCase,
     _serialize_knowledge_base as serialize_list_knowledge_base,
 )
-from okto_pulse.core.mcp.server import (
+from core.mcp.server import (
     _serialize_knowledge_base as serialize_mcp_knowledge_base,
 )
-from okto_pulse.core.models.schemas import CardResponse
-from okto_pulse.core.services.reference_resolution import (
+from core.models.schemas import CardResponse
+from core.services.reference_resolution import (
     resolve_artifact_references,
 )
 
@@ -105,7 +105,7 @@ def test_mcp_lists_and_context_resolver_share_complete_projection() -> None:
     )["knowledge_bases"][0],
 ])
 def test_cross_surface_metadata_is_optional_but_invalid_data_is_refused(reader):
-    from okto_pulse.core.domain.knowledge_governance import KnowledgeGovernanceInvalidMetadata
+    from core.domain.knowledge_governance import KnowledgeGovernanceInvalidMetadata
     kb = {"id": "kb-1", "title": "Knowledge", "content": "Advisory data"}
     assert reader(kb)["governance"] == {
         "authority": "advisory", "metadata_status": "omitted",

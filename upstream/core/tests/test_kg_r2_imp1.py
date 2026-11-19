@@ -21,12 +21,12 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_r2i1_"))
 
-from okto_pulse.core.kg.canonical_stale_reconciler import (
+from core.kg.canonical_stale_reconciler import (
     ACTION_ROUTED_DEBT,
     reconcile_stale_canonical,
 )
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.primitives import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.primitives import (
     _apply_graph_node_create,
     add_edge_candidate,
     begin_consolidation,
@@ -34,23 +34,23 @@ from okto_pulse.core.kg.primitives import (
     propose_reconciliation,
 )
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     BeginConsolidationRequest,
     CommitConsolidationRequest,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.source_maturity import (
     GRAPH_LAYER_CANONICAL,
     MATURITY_CANONICAL_ELIGIBLE,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
-from okto_pulse.core.application.processors.consolidation import (
+from core.kg.transaction import TransactionOrchestrator
+from core.application.processors.consolidation import (
     AGENT_ID,
     _worker_edge_to_candidate,
     _worker_node_to_candidate,
 )
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+from core.application.processors.deterministic_kg import DeterministicWorker
 from sqlalchemy_test_models import Board, Card, Spec
 
 USER_ID = "user-r2-imp1"

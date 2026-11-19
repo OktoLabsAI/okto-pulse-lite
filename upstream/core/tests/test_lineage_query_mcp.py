@@ -5,9 +5,9 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 import pytest
 from pydantic import ValidationError
-from okto_pulse.core.mcp import server
-from okto_pulse.core.models.lineage_query import LineageRequest, LineageResponse
-from okto_pulse.core.services.lineage_query import project_lineage
+from core.mcp import server
+from core.models.lineage_query import LineageRequest, LineageResponse
+from core.services.lineage_query import project_lineage
 from test_lineage_query import chain
 from test_lineage_query_authorization import FLAGS
 

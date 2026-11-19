@@ -28,8 +28,8 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
-from okto_pulse.core.services import cognitive_effectiveness_service as ces
+from core.kg.rebuild_audit import CognitiveConsolidationItemStore
+from core.services import cognitive_effectiveness_service as ces
 
 UUID_A = "11111111-1111-1111-1111-111111111111"
 UUID_B = "22222222-2222-2222-2222-222222222222"

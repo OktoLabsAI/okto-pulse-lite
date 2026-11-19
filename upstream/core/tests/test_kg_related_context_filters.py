@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 import pytest
 
-from okto_pulse.core.kg.kg_service import KGService
+from core.kg.kg_service import KGService
 
 
 class TestSignatureContract:
@@ -76,7 +76,7 @@ class TestRoutingToFilteredPath:
         calls = {"legacy": 0, "filtered": 0}
         store = self._setup_fake_store(calls)
 
-        import okto_pulse.core.kg.kg_service as kg_service_mod
+        import core.kg.kg_service as kg_service_mod
         original = kg_service_mod._get_graph_store
         kg_service_mod._get_graph_store = lambda: store
         try:
@@ -93,7 +93,7 @@ class TestRoutingToFilteredPath:
         calls = {"legacy": 0, "filtered": 0}
         store = self._setup_fake_store(calls)
 
-        import okto_pulse.core.kg.kg_service as kg_service_mod
+        import core.kg.kg_service as kg_service_mod
         original = kg_service_mod._get_graph_store
         kg_service_mod._get_graph_store = lambda: store
         try:
@@ -108,7 +108,7 @@ class TestRoutingToFilteredPath:
         calls = {"legacy": 0, "filtered": 0}
         store = self._setup_fake_store(calls)
 
-        import okto_pulse.core.kg.kg_service as kg_service_mod
+        import core.kg.kg_service as kg_service_mod
         original = kg_service_mod._get_graph_store
         kg_service_mod._get_graph_store = lambda: store
         try:
@@ -123,7 +123,7 @@ class TestRoutingToFilteredPath:
         calls = {"legacy": 0, "filtered": 0}
         store = self._setup_fake_store(calls)
 
-        import okto_pulse.core.kg.kg_service as kg_service_mod
+        import core.kg.kg_service as kg_service_mod
         original = kg_service_mod._get_graph_store
         kg_service_mod._get_graph_store = lambda: store
         try:
@@ -137,7 +137,7 @@ class TestRoutingToFilteredPath:
 
 class TestStoreMethodSignature:
     def test_memory_store_exposes_method(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+        from core.kg.providers.testing.memory_graph_store import (
             InMemoryGraphStore,
         )
 

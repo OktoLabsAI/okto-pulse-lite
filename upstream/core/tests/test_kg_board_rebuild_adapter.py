@@ -10,11 +10,11 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_lifecycle import PurgeReport
-from okto_pulse.core.kg.rebuild_service import RebuildStepInput
+from core.kg.interfaces.graph_lifecycle import PurgeReport
+from core.kg.rebuild_service import RebuildStepInput
 
 _board_rebuild_ingestion = pytest.importorskip(
-    "okto_pulse.community.adapters.board_rebuild_ingestion",
+    "pulse_lite.adapters.board_rebuild_ingestion",
     reason="AF-04 Community integration test requires the Community rebuild ingestion adapter.",
 )
 BoardRebuildIngestionAdapter = _board_rebuild_ingestion.BoardRebuildIngestionAdapter
@@ -111,7 +111,7 @@ def test_enqueue_sources_maps_cards_and_preserves_working_artifacts(
 
 
 def test_retired_sprint_has_no_ingestion_contract_or_dependency_rank():
-    from okto_pulse.core.kg.board_rebuild_adapter import (
+    from core.kg.board_rebuild_adapter import (
         DETERMINISTIC_SOURCE_ARTIFACT_TYPES, REBUILD_SOURCE_DEPENDENCY_RANK,
     )
 
@@ -422,7 +422,7 @@ def test_rebuild_step_result_counts_include_enqueue_admission_buckets(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.kg import canonical_cognitive_preservation
+    from core.kg import canonical_cognitive_preservation
 
     adapter = BoardRebuildIngestionAdapter(
         db_path=tmp_path / "pulse.db",

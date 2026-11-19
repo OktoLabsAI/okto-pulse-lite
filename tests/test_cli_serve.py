@@ -28,7 +28,7 @@ def test_serve_subparser_has_port_flags():
     result = subprocess.run(
         [sys.executable, "-c",
          "import sys; sys.path.insert(0, r'{}'); "
-         "from okto_pulse.community.cli import main; main()".format(str(REPO_SRC)),
+         "from pulse_lite.cli import main; main()".format(str(REPO_SRC)),
          "serve", "--help"],
         capture_output=True, text=True, timeout=30,
     )
@@ -44,7 +44,7 @@ def test_serve_subparser_has_port_flags():
 
 def test_is_port_in_use_returns_false_for_unused_port():
     """_is_port_in_use returns False for a port that nothing is listening on."""
-    from okto_pulse.community.cli import _is_port_in_use
+    from pulse_lite.cli import _is_port_in_use
     # Port 0 lets the OS pick a free port; we bind and immediately close.
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.bind(("localhost", 0))
@@ -55,7 +55,7 @@ def test_is_port_in_use_returns_false_for_unused_port():
 
 def test_is_port_in_use_returns_true_when_bound(monkeypatch):
     """_is_port_in_use returns True when something is listening on the port."""
-    from okto_pulse.community import cli as cli_mod
+    from pulse_lite import cli as cli_mod
 
     # Patch socket.socket to always return 0 (connection successful)
     class FakeSocket:

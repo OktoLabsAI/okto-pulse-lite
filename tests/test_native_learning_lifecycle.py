@@ -6,24 +6,24 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, DomainEventRow, ConsolidationQueue
-from okto_pulse.community.adapters.bug_cognitive_context import CommunityBugCognitiveContextAssembler, CommunityCanonicalBugNodeReader
-from okto_pulse.community.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
-from okto_pulse.community.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
-from okto_pulse.core.ports.amendment_revision import register_amendment_revision_store
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.card_crud import SubmitTaskValidationCommand, SubmitTaskValidationUseCase
-from okto_pulse.core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
-from okto_pulse.core.application.use_cases.learning_capture import LEARNING_CAPTURE_CREATE_PERMISSIONS, LEARNING_CAPTURE_HISTORY_PERMISSIONS
-from okto_pulse.core.domain.learning_submission import LearningSubmission
-from okto_pulse.core.models.schemas import CardStatus
-from okto_pulse.core.domain.learning_closeout import closeout_binding_is_current
-from okto_pulse.core.ports.bug_cognitive_context import register_bug_cognitive_context_assembler, register_canonical_bug_node_read_port
-from okto_pulse.core.ports.kg_cognitive_source import register_cognitive_source_store
-from okto_pulse.core.events.bus import register_handler
-from okto_pulse.core.events.handlers.learning_capture import LearningCaptureMaterializationEnqueuer
-from okto_pulse.core.events.types import LearningCaptureAdmitted
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, DomainEventRow, ConsolidationQueue
+from pulse_lite.adapters.bug_cognitive_context import CommunityBugCognitiveContextAssembler, CommunityCanonicalBugNodeReader
+from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
+from pulse_lite.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
+from core.ports.amendment_revision import register_amendment_revision_store
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.card_crud import SubmitTaskValidationCommand, SubmitTaskValidationUseCase
+from core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
+from core.application.use_cases.learning_capture import LEARNING_CAPTURE_CREATE_PERMISSIONS, LEARNING_CAPTURE_HISTORY_PERMISSIONS
+from core.domain.learning_submission import LearningSubmission
+from core.models.schemas import CardStatus
+from core.domain.learning_closeout import closeout_binding_is_current
+from core.ports.bug_cognitive_context import register_bug_cognitive_context_assembler, register_canonical_bug_node_read_port
+from core.ports.kg_cognitive_source import register_cognitive_source_store
+from core.events.bus import register_handler
+from core.events.handlers.learning_capture import LearningCaptureMaterializationEnqueuer
+from core.events.types import LearningCaptureAdmitted
 from test_adopted_delivery_report import ledger as _ledger, setup, request, BOARD, SPEC, contract
 
 ledger = _ledger
@@ -32,20 +32,20 @@ pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize("ledger", ["native_bu
 
 def configure_graph(factory, tmp_path):
     from okto_grafx import connect
-    from okto_pulse.core import configure_settings
-    from okto_pulse.core.ports.coordination import register_coordination_providers
-    from okto_pulse.core.ports.consolidation import register_consolidation_persistence_port
-    from okto_pulse.core.ports.canonical_debt import register_canonical_debt_store
-    from okto_pulse.community.config import CommunitySettings
-    from okto_pulse.community.adapters.composition import configure_community_kg_registry, require_community_routed_graph_composition
-    from okto_pulse.community.adapters.coordination import register_community_coordination_providers, build_root_bound_community_write_lock_port
-    from okto_pulse.community.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
-    from okto_pulse.community.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
-    from okto_pulse.community.adapters.sqlalchemy_canonical_debt import CommunitySqlAlchemyCanonicalDebtStore
-    from okto_pulse.community.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
-    from okto_pulse.core.ports.structured_spec import register_structured_spec_store
-    from okto_pulse.community.adapters.sqlalchemy_architecture_persistence import CommunitySqlAlchemyArchitecturePersistence
-    from okto_pulse.core.ports.architecture_persistence import register_architecture_persistence_port
+    from core import configure_settings
+    from core.ports.coordination import register_coordination_providers
+    from core.ports.consolidation import register_consolidation_persistence_port
+    from core.ports.canonical_debt import register_canonical_debt_store
+    from pulse_lite.config import CommunitySettings
+    from pulse_lite.adapters.composition import configure_community_kg_registry, require_community_routed_graph_composition
+    from pulse_lite.adapters.coordination import register_community_coordination_providers, build_root_bound_community_write_lock_port
+    from pulse_lite.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
+    from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
+    from pulse_lite.adapters.sqlalchemy_canonical_debt import CommunitySqlAlchemyCanonicalDebtStore
+    from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
+    from core.ports.structured_spec import register_structured_spec_store
+    from pulse_lite.adapters.sqlalchemy_architecture_persistence import CommunitySqlAlchemyArchitecturePersistence
+    from core.ports.architecture_persistence import register_architecture_persistence_port
     from logical_transfer_matrix_support import one_node_corpus, seed_generation
 
     settings = CommunitySettings(data_dir=str(tmp_path / "runtime"), kg_base_dir=str(tmp_path / "kg"),
@@ -57,11 +57,11 @@ def configure_graph(factory, tmp_path):
     register_canonical_debt_store(CommunitySqlAlchemyCanonicalDebtStore())
     register_structured_spec_store(CommunitySqlAlchemyStructuredSpecStore())
     register_architecture_persistence_port(CommunitySqlAlchemyArchitecturePersistence())
-    from okto_pulse.core.ports.kg_health import register_kg_health_read_port
-    from okto_pulse.community.adapters.sqlalchemy_kg_health import CommunitySqlAlchemyKGHealthReader
+    from core.ports.kg_health import register_kg_health_read_port
+    from pulse_lite.adapters.sqlalchemy_kg_health import CommunitySqlAlchemyKGHealthReader
     register_kg_health_read_port(CommunitySqlAlchemyKGHealthReader())
-    from okto_pulse.core.ports.queue_health import register_queue_health_read_port
-    from okto_pulse.community.adapters.sqlalchemy_queue_health import CommunitySqlAlchemyQueueHealthReader
+    from core.ports.queue_health import register_queue_health_read_port
+    from pulse_lite.adapters.sqlalchemy_queue_health import CommunitySqlAlchemyQueueHealthReader
     register_queue_health_read_port(CommunitySqlAlchemyQueueHealthReader())
     bindings = CommunityGraphBackendBindingStore(tmp_path / "kg")
     physical = bindings.board_grafx_path(BOARD, "native-lifecycle")
@@ -83,7 +83,7 @@ async def test_capture_is_durable_before_actual_review_and_materializes_after_do
     # Keep an attempt ledger as well as refusing the operation.
     import socket
     from contextvars import ContextVar
-    from okto_pulse.core.kg.llm_provider_bridge_cache import BridgeCacheRegistry
+    from core.kg.llm_provider_bridge_cache import BridgeCacheRegistry
 
     activation_attempts = []
 
@@ -165,8 +165,8 @@ async def test_capture_is_durable_before_actual_review_and_materializes_after_do
             assert card.status.value == "validation" and not card.learning_closeout_bindings
             assert len(card.conclusions) == 1 and not card.validations
             source = await assembler.assemble_semantic(reader, board_id=BOARD, bug_id="task")
-        from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore, require_rebuild_audit_artifact_store
-        from okto_pulse.core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
+        from core.kg.rebuild_audit import CognitiveConsolidationItemStore, require_rebuild_audit_artifact_store
+        from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
         from test_learning_materialization_worker import deliver_capture_events
         work = CognitiveConsolidationItemStore(artifact_store=require_rebuild_audit_artifact_store())
         await deliver_capture_events(factory)
@@ -209,7 +209,7 @@ async def test_capture_is_durable_before_actual_review_and_materializes_after_do
         assert await worker.drain_once() == 1
         item, = work.list_items(BOARD, work.latest_generation(BOARD))
         assert item.status == "pending" and item.reason == "learning_capture_awaiting_canonical_bug"
-        from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
+        from core.application.processors.consolidation import ConsolidationProcessor
         processor = ConsolidationProcessor(relational_scope_factory=factory)
         for kind, identity in (("spec", SPEC), ("card", "task")):
             async with factory() as writer:
@@ -222,7 +222,7 @@ async def test_capture_is_durable_before_actual_review_and_materializes_after_do
         assert await worker.drain_once() == 1
         item, = work.list_items(BOARD, work.latest_generation(BOARD))
         assert item.status == "consolidated", item
-        from okto_pulse.core.services.application_kg import get_current_provider_registry
+        from core.services.application_kg import get_current_provider_registry
         result = get_current_provider_registry().cypher_executor.execute_read_only(BOARD,
             "MATCH (n:Learning)-[:validates]->(b:Bug) RETURN n.id, b.id", {}, max_rows=10)
         assert not result.get("truncated")
@@ -232,7 +232,7 @@ async def test_capture_is_durable_before_actual_review_and_materializes_after_do
         await deliver_capture_events(factory)
         assert await worker.drain_once() == 0
         assert await store.enumerate(BOARD) == history
-        from okto_pulse.core.services.kg_health_service import get_kg_health
+        from core.services.kg_health_service import get_kg_health
         async with factory() as reader:
             board = await reader.get(Board, BOARD)
             assert not board.settings.get("cognitive_llm_config")
@@ -245,7 +245,7 @@ async def test_capture_is_durable_before_actual_review_and_materializes_after_do
         assert health["health_issues"]
         assert all("llm" not in json.dumps(issue).lower() for issue in health["health_issues"])
     finally:
-        from okto_pulse.core.services.application_kg import drain_kg_health_probes
+        from core.services.application_kg import drain_kg_health_probes
         drain_kg_health_probes()
         if bundle is not None:
             bundle.global_graph.close_all_on_shutdown()

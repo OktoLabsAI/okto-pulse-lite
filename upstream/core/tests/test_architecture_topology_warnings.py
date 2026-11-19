@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.services.architecture import (
+from core.services.architecture import (
     ArchitectureDesignRepository,
     ArchitectureWarningRecord,
     TOPOLOGY_SUGGESTED_FIXES,
@@ -96,7 +96,7 @@ def test_architecture_warning_record_rejects_unknown_code_and_multiple_targets()
 
 
 def test_payload_schema_exposes_topology_warning_contract() -> None:
-    from okto_pulse.core.services.architecture import architecture_design_payload_schema
+    from core.services.architecture import architecture_design_payload_schema
 
     schema = architecture_design_payload_schema()
     assert schema["allowed_values"]["topology_warning.code"] == [

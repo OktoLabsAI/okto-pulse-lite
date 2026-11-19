@@ -19,7 +19,7 @@ from global_graph_testing import (
     execute_global_write,
     reset_global_discovery_runtime_for_tests,
 )
-from okto_pulse.core.kg.global_discovery.clustering import (
+from core.kg.global_discovery.clustering import (
     ENTITY_CANONICALIZATION_THRESHOLD,
     TOPIC_SIMILARITY_THRESHOLD,
     board_delete_cascade,
@@ -29,14 +29,14 @@ from okto_pulse.core.kg.global_discovery.clustering import (
     normalize_name,
     string_fuzzy_ratio,
 )
-from okto_pulse.core.application.processors.global_outbox import (
+from core.application.processors.global_outbox import (
     DEAD_LETTER_SENTINEL,
     MAX_RETRIES,
     GlobalOutboxProcessor,
     _is_retryable_global_open_error,
 )
-from okto_pulse.core.kg.embedding import get_embedding_provider
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.embedding import get_embedding_provider
+from core.kg.interfaces.graph_transaction import GraphStatementResult
 from sqlalchemy_test_models import (
     Board,
     ConsolidationAudit,
@@ -61,7 +61,7 @@ def _bootstrap():
     from coordination_fakes import FakeWriteLockPort
     from global_graph_testing import global_discovery_writer_scope
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,
@@ -97,7 +97,7 @@ def _global_grafx_database():
 
 class TestGlobalSchema:
     def test_bootstrap_creates_tables(self):
-        from okto_pulse.community.adapters.grafx_global_discovery import (
+        from pulse_lite.adapters.grafx_global_discovery import (
             PULSE_GRAFX_GLOBAL_SCHEMA,
         )
 
@@ -244,7 +244,7 @@ class TestGlobalOutboxProcessor:
         monkeypatch,
     ):
         import uuid
-        import okto_pulse.core.application.processors.global_outbox as worker_mod
+        import core.application.processors.global_outbox as worker_mod
 
         healthy_board = f"board-healthy-{uuid.uuid4().hex[:8]}"
         toxic_board = f"board-toxic-{uuid.uuid4().hex[:8]}"
@@ -342,7 +342,7 @@ class TestGlobalOutboxProcessor:
         monkeypatch,
     ):
         import uuid
-        import okto_pulse.core.application.processors.global_outbox as worker_mod
+        import core.application.processors.global_outbox as worker_mod
 
         board_id = f"board-churn-recover-{uuid.uuid4().hex[:8]}"
         event_id = str(uuid.uuid4())
@@ -443,7 +443,7 @@ class TestGlobalOutboxProcessor:
         monkeypatch,
     ):
         import uuid
-        import okto_pulse.core.application.processors.global_outbox as worker_mod
+        import core.application.processors.global_outbox as worker_mod
 
         board_id = f"board-outbox-recover-{uuid.uuid4().hex[:8]}"
         event_id = str(uuid.uuid4())
@@ -665,7 +665,7 @@ class TestGlobalOutboxProcessor:
         durable.
         """
         import uuid
-        from okto_pulse.core.kg.write_barrier import require_global_write_token
+        from core.kg.write_barrier import require_global_write_token
 
         event_id = str(uuid.uuid4())
         async with db_factory() as db:
@@ -738,7 +738,7 @@ class TestGlobalOutboxProcessor:
         monkeypatch,
     ):
         import uuid
-        import okto_pulse.core.application.processors.global_outbox as worker_mod
+        import core.application.processors.global_outbox as worker_mod
 
         board_id = f"board-outbox-read-fail-{uuid.uuid4().hex[:8]}"
         event_id = str(uuid.uuid4())
@@ -849,7 +849,7 @@ async def test_post_flush_source_inventory_change_prevents_ack(
     monkeypatch,
 ):
     import uuid
-    import okto_pulse.core.application.processors.global_outbox as worker_mod
+    import core.application.processors.global_outbox as worker_mod
 
     board_id = f"board-postflush-churn-{uuid.uuid4().hex[:8]}"
     event_id = str(uuid.uuid4())

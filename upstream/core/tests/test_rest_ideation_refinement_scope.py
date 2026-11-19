@@ -8,15 +8,15 @@ from unittest.mock import AsyncMock
 import pytest
 from fastapi import FastAPI
 
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.ideations import router as ideations_router
-from okto_pulse.community.api.refinements import router as refinements_router
-from okto_pulse.core.application.use_cases.base import (
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.ideations import router as ideations_router
+from pulse_lite.api.refinements import router as refinements_router
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
 )
-from okto_pulse.core.application.use_cases.ideations_crud import (
+from core.application.use_cases.ideations_crud import (
     AnswerIdeationQuestionCommand,
     AnswerIdeationQuestionUseCase,
     CreateIdeationCommand,
@@ -56,11 +56,11 @@ from okto_pulse.core.application.use_cases.ideations_crud import (
     UpdateIdeationCommand,
     UpdateIdeationUseCase,
 )
-from okto_pulse.core.application.use_cases.move_ideation import (
+from core.application.use_cases.move_ideation import (
     MoveIdeationCommand,
     MoveIdeationUseCase,
 )
-from okto_pulse.core.application.use_cases.refinements_crud import (
+from core.application.use_cases.refinements_crud import (
     AnswerRefinementQuestionCommand,
     AnswerRefinementQuestionUseCase,
     CreateRefinementKnowledgeCommand,
@@ -98,7 +98,7 @@ from okto_pulse.core.application.use_cases.refinements_crud import (
     UpdateRefinementCommand,
     UpdateRefinementUseCase,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from core.domain.realm import LOCAL_REALM_ID
 
 
 ACTOR = ActorContext("user-a", "rest", realm_id=LOCAL_REALM_ID)

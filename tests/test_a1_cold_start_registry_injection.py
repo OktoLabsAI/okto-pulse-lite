@@ -21,13 +21,13 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.composition import (
+from core.composition import (
     RuntimeValueRegistry,
     runtime_value_scope,
     snapshot_runtime_values,
 )
-from okto_pulse.core.runtime_context import current_runtime_values, reset_runtime_values
-from okto_pulse.community.adapters.resources import (
+from core.runtime_context import current_runtime_values, reset_runtime_values
+from pulse_lite.adapters.resources import (
     CommunityMcpColdStartTransaction,
     register_and_freeze_community_resource_catalog,
 )
@@ -154,7 +154,7 @@ def test_a1_4_helper_fails_typed_without_active_registry_and_never_creates(
 ):
     # Force a state with no active runtime-value registry.
     reset_runtime_values()
-    from okto_pulse.core.runtime_context import _active_runtime_values
+    from core.runtime_context import _active_runtime_values
 
     token = _active_runtime_values.set(None)
     try:

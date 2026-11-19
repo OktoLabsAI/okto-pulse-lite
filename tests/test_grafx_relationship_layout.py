@@ -6,14 +6,14 @@ from pathlib import Path
 
 import okto_grafx
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
 )
 
-from okto_pulse.community.adapters.grafx_graph_transaction import (
+from pulse_lite.adapters.grafx_graph_transaction import (
     CommunityGrafxGraphTransaction,
 )
-from okto_pulse.community.adapters.grafx_relationship_layout import (
+from pulse_lite.adapters.grafx_relationship_layout import (
     PULSE_RELATIONSHIP_LAYOUT,
     RelationshipLayout,
     introspect_logical_relationships,

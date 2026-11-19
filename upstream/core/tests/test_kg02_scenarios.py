@@ -36,12 +36,12 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.ports.coordination import (
+from core.ports.coordination import (
     WriteLockHandle,
     register_coordination_providers,
     reset_coordination_providers_for_tests,
 )
-from okto_pulse.core.kg.global_discovery_reindex import (
+from core.kg.global_discovery_reindex import (
     GlobalDiscoveryReindexStatusStore,
     GlobalDiscoveryReindexer,
     ReindexAttempt,
@@ -49,8 +49,8 @@ from okto_pulse.core.kg.global_discovery_reindex import (
     ReindexStatus,
     reset_reindex_counter,
 )
-from okto_pulse.core.kg.global_discovery_writer import GlobalDiscoveryWriterLease
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.global_discovery_writer import GlobalDiscoveryWriterLease
+from core.kg.rebuild_audit import (
     CognitivePendingMarker,
     CognitivePendingStatus,
     ConfirmationConsumptionAuditRecorder,
@@ -61,12 +61,12 @@ from okto_pulse.core.kg.rebuild_audit import (
     reset_event_counter,
     reset_pending_counter,
 )
-from okto_pulse.core.kg.rebuild_confirmation import (
+from core.kg.rebuild_confirmation import (
     ConfirmationOutcome,
     RebuildConfirmationStore,
     reset_confirmation_counter,
 )
-from okto_pulse.core.kg.rebuild_deterministic import (
+from core.kg.rebuild_deterministic import (
     DeterministicStructuralRebuilder,
     EXCLUDED_HASH_FIELDS,
     build_structural_inputs,
@@ -74,28 +74,28 @@ from okto_pulse.core.kg.rebuild_deterministic import (
     reset_structural_hash_counter,
     reset_structural_hash_mismatch_counter,
 )
-from okto_pulse.core.kg.rebuild_generation import (
+from core.kg.rebuild_generation import (
     KGGenerationPromotionGuard,
     KGGenerationRepository,
     generate_kg_generation_id,
     is_valid_kg_generation_id,
     reset_promotion_counter,
 )
-from okto_pulse.core.kg.rebuild_preflight import (
+from core.kg.rebuild_preflight import (
     PreflightOutcome,
     RebuildHealthSummary,
     RebuildPreflightService,
     RebuildSourceSummary,
     reset_preflight_counter,
 )
-from okto_pulse.core.kg.rebuild_report import (
+from core.kg.rebuild_report import (
     RebuildReportStore,
     RebuildReportTerminalStateGuard,
     reset_persist_counter,
     reset_report_counter,
     reset_terminal_counter,
 )
-from okto_pulse.core.kg.rebuild_service import (
+from core.kg.rebuild_service import (
     KGRebuildService,
     RebuildBlockReason,
     RebuildOutcome,
@@ -103,21 +103,21 @@ from okto_pulse.core.kg.rebuild_service import (
     SUPPORTED_REBUILD_OPERATIONS,
     reset_rebuild_run_counter,
 )
-from okto_pulse.core.kg.recovery_execution import (
+from core.kg.recovery_execution import (
     issue_recovery_execution_capability,
 )
-from okto_pulse.core.kg.rebuild_sources import (
+from core.kg.rebuild_sources import (
     KGRebuildSourceManifest,
     RebuildSourceEnumerator,
     reset_enumeration_counter,
 )
-from okto_pulse.core.kg.safe_write_lifecycle import (
+from core.kg.safe_write_lifecycle import (
     HealthProbe,
     KGSafeWriteLifecycle,
     LifecycleStepResult,
     LockOwnerProbe,
 )
-from okto_pulse.core.kg.single_writer_lock import KGSingleWriterLock
+from core.kg.single_writer_lock import KGSingleWriterLock
 
 
 BOARD = "b1"
@@ -843,7 +843,7 @@ def test_ts_9cb41200_report_persists_before_terminal(base_dir: Path) -> None:
     """ts_9cb41200 — Report persists before completed or failed terminal
     state. Block promotion when persistence fails."""
 
-    from okto_pulse.core.kg.rebuild_report import (
+    from core.kg.rebuild_report import (
         ReportPersistOutcome,
         ReportPersistResult,
     )

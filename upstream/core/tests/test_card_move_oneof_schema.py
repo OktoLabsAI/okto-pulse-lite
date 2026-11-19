@@ -15,7 +15,7 @@ import jsonschema
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models.schemas import CardMove
+from core.models.schemas import CardMove
 
 SCHEMA = CardMove.model_json_schema()
 

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 from mcp_runtime_testing import register_mcp_test_runtime
 
@@ -77,7 +77,7 @@ async def _seed_board_spec_card(
 
 async def _critical_logs(db, *, board_id: str, entity_id: str | None = None):
     from sqlalchemy_test_models import ActivityLog
-    from okto_pulse.core.services.critical_context_guard import (
+    from core.services.critical_context_guard import (
         CRITICAL_CONTEXT_DECISION_ACTION,
     )
 
@@ -93,8 +93,8 @@ async def _critical_logs(db, *, board_id: str, entity_id: str | None = None):
 
 async def test_card_move_resolves_full_context_before_status_mutation(db_factory):
     from sqlalchemy_test_models import Card, CardStatus
-    from okto_pulse.core.models.schemas import CardMove
-    from okto_pulse.core.services.main import CardService
+    from core.models.schemas import CardMove
+    from core.services.main import CardService
 
     async with db_factory() as db:
         board, _spec, card = await _seed_board_spec_card(db)
@@ -132,8 +132,8 @@ async def test_card_move_resolves_full_context_before_status_mutation(db_factory
 
 async def test_create_card_resolves_parent_spec_context_before_insert(db_factory):
     from sqlalchemy_test_models import Card
-    from okto_pulse.core.models.schemas import CardCreate
-    from okto_pulse.core.services.main import CardService
+    from core.models.schemas import CardCreate
+    from core.services.main import CardService
 
     async with db_factory() as db:
         board, spec, _card = await _seed_board_spec_card(db)
@@ -175,8 +175,8 @@ async def test_create_card_resolves_parent_spec_context_before_insert(db_factory
 
 async def test_update_card_resolves_card_context_before_write(db_factory):
     from sqlalchemy_test_models import Card
-    from okto_pulse.core.models.schemas import CardUpdate
-    from okto_pulse.core.services.main import CardService
+    from core.models.schemas import CardUpdate
+    from core.services.main import CardService
 
     async with db_factory() as db:
         board, _spec, card = await _seed_board_spec_card(db)
@@ -213,8 +213,8 @@ async def test_update_card_resolves_card_context_before_write(db_factory):
 
 async def test_guard_disabled_records_decision_without_context_fingerprint(db_factory):
     from sqlalchemy_test_models import CardStatus
-    from okto_pulse.core.models.schemas import CardMove
-    from okto_pulse.core.services.main import CardService
+    from core.models.schemas import CardMove
+    from core.services.main import CardService
 
     async with db_factory() as db:
         board, _spec, card = await _seed_board_spec_card(
@@ -246,9 +246,9 @@ async def test_guard_disabled_records_decision_without_context_fingerprint(db_fa
 
 async def test_full_context_failure_blocks_card_move_before_mutation(monkeypatch, db_factory):
     from sqlalchemy_test_models import Card, CardStatus
-    from okto_pulse.core.models.schemas import CardMove
-    from okto_pulse.core.services.critical_context_guard import FullContextUnavailableError
-    from okto_pulse.core.services.main import CardService
+    from core.models.schemas import CardMove
+    from core.services.critical_context_guard import FullContextUnavailableError
+    from core.services.main import CardService
 
     class EmptyResolver:
         async def resolve_full_context(self, **_kwargs):
@@ -258,7 +258,7 @@ async def test_full_context_failure_blocks_card_move_before_mutation(monkeypatch
         return {"card": EmptyResolver()}
 
     monkeypatch.setattr(
-        "okto_pulse.core.services.main.build_default_full_context_resolvers",
+        "core.services.main.build_default_full_context_resolvers",
         failing_resolvers,
     )
 
@@ -297,9 +297,9 @@ async def test_mcp_spec_evaluation_resolves_full_context_and_appends_evaluation(
     db_factory,
 ):
     """TC-BG01-05 / ts_d98f3528 — MCP spec eval is guarded behaviorally."""
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
     from sqlalchemy_test_models import Spec, SpecStatus
-    from okto_pulse.core.services.critical_context_guard import CriticalAction
+    from core.services.critical_context_guard import CriticalAction
 
     class SpecSpyResolver:
         def __init__(self):
@@ -321,7 +321,7 @@ async def test_mcp_spec_evaluation_resolves_full_context_and_appends_evaluation(
         return {"spec": resolver}
 
     monkeypatch.setattr(
-        "okto_pulse.core.services.main.build_default_full_context_resolvers",
+        "core.services.main.build_default_full_context_resolvers",
         spy_resolvers,
     )
 
@@ -399,7 +399,7 @@ async def test_mcp_spec_evaluation_failure_does_not_append_evaluation(
     db_factory,
 ):
     """TC-BG01-05 / ts_d98f3528 — guarded failure is pre-mutation."""
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
     from sqlalchemy_test_models import Spec, SpecStatus
 
     class EmptySpecResolver:
@@ -410,7 +410,7 @@ async def test_mcp_spec_evaluation_failure_does_not_append_evaluation(
         return {"spec": EmptySpecResolver()}
 
     monkeypatch.setattr(
-        "okto_pulse.core.services.main.build_default_full_context_resolvers",
+        "core.services.main.build_default_full_context_resolvers",
         empty_resolvers,
     )
 
@@ -477,7 +477,7 @@ async def test_read_only_mcp_paths_do_not_invoke_critical_context_guard(
     db_factory,
 ):
     """TC-BG01-05 / ts_c13363bb — read-only MCP surfaces stay exempt."""
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     async with db_factory() as db:
         board, spec, _card = await _seed_board_spec_card(
@@ -490,8 +490,8 @@ async def test_read_only_mcp_paths_do_not_invoke_critical_context_guard(
 
     # This read targets an admitted edition with an explicit OFF snapshot.
     # Keep its native binding visible without invoking a write/context guard.
-    from okto_pulse.core.domain.checklist import ChecklistBinding, ChecklistMode
-    from okto_pulse.core.ports.relational_application import (
+    from core.domain.checklist import ChecklistBinding, ChecklistMode
+    from core.ports.relational_application import (
         require_relational_application_adapter,
     )
 
@@ -519,7 +519,7 @@ async def test_read_only_mcp_paths_do_not_invoke_critical_context_guard(
         raise AssertionError("read-only MCP path unexpectedly invoked critical-context guard")
 
     monkeypatch.setattr(
-        "okto_pulse.core.services.main._authorize_critical_context_or_raise",
+        "core.services.main._authorize_critical_context_or_raise",
         forbidden_guard,
     )
 
@@ -570,7 +570,7 @@ async def test_read_only_mcp_paths_do_not_invoke_critical_context_guard(
 
 
 async def test_story_mutations_are_explicit_non_critical_exclusions():
-    from okto_pulse.core.services.critical_context_guard import (
+    from core.services.critical_context_guard import (
         NON_CRITICAL_MUTATION_EXCLUSIONS,
         critical_actions_for_entity,
     )
@@ -583,7 +583,7 @@ async def test_story_mutations_are_explicit_non_critical_exclusions():
 
 
 async def test_bg01_4_inventory_has_no_silent_service_layer_gaps():
-    from okto_pulse.core.services.critical_context_guard import (
+    from core.services.critical_context_guard import (
         CRITICAL_MUTATION_GUARD_COVERAGE,
         NON_CRITICAL_MUTATION_EXCLUSIONS,
     )

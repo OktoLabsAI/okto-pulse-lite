@@ -4,10 +4,10 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.delivery_assessment import assess_test_delivery, aggregate_delivery_metrics
-from okto_pulse.core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact
-from okto_pulse.core.domain.delivery_verification import NativeVerificationScenario
-from okto_pulse.core.domain.effective_delivery_coverage import evaluate_effective_facts
+from core.domain.delivery_assessment import assess_test_delivery, aggregate_delivery_metrics
+from core.domain.delivery_evidence import DeliveryPhase, DeliveryWaiverFact
+from core.domain.delivery_verification import NativeVerificationScenario
+from core.domain.effective_delivery_coverage import evaluate_effective_facts
 from test_delivery_obligation_assessment import snapshot, with_facts
 
 
@@ -226,7 +226,7 @@ def test_foreign_native_run_never_discloses_its_receipt_or_provides_credit():
 
 
 def test_mixed_report_cannot_turn_partially_verified_scenario_into_success():
-    from okto_pulse.core.domain.delivery_verification import VerificationObservationFact
+    from core.domain.delivery_verification import VerificationObservationFact
     value = snapshot()
     context = value.effective_context
     mixed = replace(context.tests[0], criterion_ids=('functional', 'technical'),

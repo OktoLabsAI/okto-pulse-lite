@@ -26,9 +26,9 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.projection_envelope import _stable_payload_bytes
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.mcp import server as mcp_server
+from core.mcp.projection_envelope import _stable_payload_bytes
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy_test_models import (
     Board,
     Card,
@@ -37,7 +37,7 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.gate_contracts import (
+from core.services.gate_contracts import (
     GATE_COGNITIVE_READINESS,
     GATE_SPEC_CHECKLIST,
     GATE_SPEC_VALIDATION,
@@ -54,7 +54,7 @@ USER_ID = "user-r4-imp4"
 def explicit_checklist_policy(monkeypatch):
     """This readiness suite configures OFF explicitly through its test port."""
     from conftest import _CoreTestRelationalApplicationAdapter
-    from okto_pulse.core.domain.checklist import ChecklistBinding, ChecklistMode
+    from core.domain.checklist import ChecklistBinding, ChecklistMode
 
     original = _CoreTestRelationalApplicationAdapter.checklists
 
@@ -100,7 +100,7 @@ async def _call(
     _granular_permission_error: str | None = None,
     **kwargs,
 ) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \

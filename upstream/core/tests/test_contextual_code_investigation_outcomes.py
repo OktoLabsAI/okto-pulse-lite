@@ -4,13 +4,13 @@ from types import SimpleNamespace
 import pytest
 from pydantic import SecretStr, ValidationError
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.code_traceability import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.code_traceability import (
     StartCodeInvestigationUseCase,
     SubmitCodeInvestigationReceiptUseCase,
     _subject_delivery_context,
 )
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeEvidenceBaselinePresence,
     CodeEvidenceBaselineProvenance,
     CodeEvidenceSourceRole,
@@ -30,21 +30,21 @@ from okto_pulse.core.domain.code_traceability import (
     ContextualInvestigationOutcomeV2,
     DeliveryContext,
 )
-from okto_pulse.core.models.code_traceability import (
+from core.models.code_traceability import (
     CodeInvestigationOmissionInput,
     CodeInvestigationReceiptSubmission,
     CodeInvestigationToolingInput,
     ObservedWorkspaceStateSubmission,
     StartCodeInvestigationInput,
 )
-from okto_pulse.core.models.schemas import CodeTraceabilitySettings
-from okto_pulse.core.ports.code_investigation import CodeInvestigationReceiptQuery
-from okto_pulse.core.services.code_investigation import (
+from core.models.schemas import CodeTraceabilitySettings
+from core.ports.code_investigation import CodeInvestigationReceiptQuery
+from core.services.code_investigation import (
     CodeInvestigationService,
     required_capabilities_for_subject,
     selector_scope_digest_for_subject,
 )
-from okto_pulse.core.services.code_traceability_gate import (
+from core.services.code_traceability_gate import (
     CodeTraceabilityGateEvaluator,
     CodeTraceabilityGatePhase,
 )

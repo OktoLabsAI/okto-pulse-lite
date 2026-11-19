@@ -6,8 +6,8 @@ import pytest
 from okto_grafx import DecimalValue, Timestamp, connect
 from okto_grafx.domain.model import Uuid
 
-from okto_pulse.community.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor, pulse_value
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from pulse_lite.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor, pulse_value
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
 
 
 @pytest.mark.parametrize("expression,expected", [

@@ -6,7 +6,7 @@ from typing import Any, Sequence
 from sqlalchemy import and_, func, or_, select
 
 from sqlalchemy_test_models import GlobalUpdateOutbox, KuzuNodeRef
-from okto_pulse.core.ports.global_outbox import (
+from core.ports.global_outbox import (
     GlobalOutboxDeadLetterCursor,
     GlobalOutboxEventRecord,
     GlobalOutboxNodeRefFact,

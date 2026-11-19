@@ -15,15 +15,15 @@ import test_delivery_evidence_integration as delivery
 from test_delivery_progress import command as progress_command
 from test_native_delivery_authority import call, snapshot
 from test_code_traceability_rest import _projection_rest_app
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Spec
-from okto_pulse.community.api import code_traceability as api
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.mcp.code_traceability_tools import register_code_traceability_tools
-from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery, card_delivery_command
-from okto_pulse.core.ports.authentication import Principal
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec
+from pulse_lite.api import code_traceability as api
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.delivery_inventory import COLLECTIONS
+from core.domain.execution_contract import new_execution_contract
+from core.mcp.catalog import CoreMcpCatalog
+from core.mcp.code_traceability_tools import register_code_traceability_tools
+from core.models.delivery_evidence import DeliveryEvidenceReadQuery, card_delivery_command
+from core.ports.authentication import Principal
 
 ledger = delivery.ledger
 SECRET = "FOREIGN-BOARD-CONFIDENTIAL-CONTENT"

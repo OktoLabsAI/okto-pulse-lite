@@ -1,8 +1,8 @@
 """P11 explicit plan cases over the shared factual assessment and diagnosis."""
-from okto_pulse.core.domain.delivery_assessment import (
+from core.domain.delivery_assessment import (
     aggregate_delivery_metrics, assess_obligation_delivery,
 )
-from okto_pulse.core.services.delivery_readiness_diagnostics import compose_delivery_diagnostics
+from core.services.delivery_readiness_diagnostics import compose_delivery_diagnostics
 from test_delivery_obligation_assessment import snapshot, with_facts
 
 

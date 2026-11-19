@@ -29,11 +29,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-import okto_pulse.core.ports.mcp_auth as _port_mod
-from okto_pulse.core.application.boundary.mcp_credential_usage_gate import (
+import core.ports.mcp_auth as _port_mod
+from core.application.boundary.mcp_credential_usage_gate import (
     run_mcp_credential_usage_gate,
 )
-from okto_pulse.core.ports import (
+from core.ports import (
     AgentAuthSession,
     AuthSession,
     McpAuthenticator,
@@ -55,13 +55,13 @@ GATE_PY = (
 def test_ts_5cdbfe80_port_imports_in_isolation(tmp_path):
     code = (
         "import sys\n"
-        "from okto_pulse.core.ports import (McpAuthenticator, McpCredential, "
+        "from core.ports import (McpAuthenticator, McpCredential, "
         "AgentAuthSession, AuthSession, mcp_credential_from_sources)\n"
-        "import okto_pulse.core.ports.mcp_auth as m\n"
+        "import core.ports.mcp_auth as m\n"
         "forbidden_prefixes = (\n"
         "  'fastapi', 'starlette', 'sqlalchemy',\n"
-        "  'okto_pulse.core.mcp.server', 'okto_pulse.core.services',\n"
-        "  'okto_pulse.core.models', 'okto_pulse.community',\n"
+        "  'core.mcp.server', 'core.services',\n"
+        "  'core.models', 'pulse_lite',\n"
         ")\n"
         "leaked = [n for n in sys.modules if any(\n"
         "  n == p or n.startswith(p + '.') for p in forbidden_prefixes)]\n"
@@ -90,7 +90,7 @@ def _scope(query=b"", headers=None):
 
 
 def _run_middleware(scope):
-    from okto_pulse.core.mcp.server import (
+    from core.mcp.server import (
         ApiKeySessionMiddleware,
         request_scope_mcp_credential,
     )
@@ -155,7 +155,7 @@ def test_ts_c8e09c8d_conversion_shim_preserves_precedence_and_source():
 
 
 def test_ts_c8e09c8d_request_shim_and_legacy_helpers_present():
-    from okto_pulse.core.mcp import server as srv
+    from core.mcp import server as srv
 
     # New shims exist and preserve precedence from a Request-like object.
     class _Req:
@@ -193,7 +193,7 @@ def test_ts_2411ba5b_new_direct_use_is_blocked(tmp_path):
     rogue.parent.mkdir(parents=True, exist_ok=True)
     rogue.write_text(
         "def f(service):\n"
-        "    from okto_pulse.core.mcp.server import _active_api_key\n"
+        "    from core.mcp.server import _active_api_key\n"
         "    key = _active_api_key.get()\n"
         "    return service.get_agent_by_key(key)\n",
         encoding="utf-8",
@@ -211,7 +211,7 @@ def test_ts_2411ba5b_new_direct_use_is_blocked(tmp_path):
 # ts_3ce862a7 — Agent / AgentResponse credential contracts intact.
 # ===========================================================================
 def test_ts_3ce862a7_agent_contracts_unchanged():
-    from okto_pulse.core.models.schemas import AgentResponse, AgentRevealResponse
+    from core.models.schemas import AgentResponse, AgentRevealResponse
 
     fields = set(AgentResponse.model_fields)
     assert "api_key" not in fields  # list/get responses never reveal the key
@@ -225,7 +225,7 @@ def test_ts_3ce862a7_agent_contracts_unchanged():
     cols = {c.name for c in Agent.__table__.columns}
     assert {"api_key", "api_key_hash"} <= cols  # transitional columns stay
 
-    from okto_pulse.core.services.main import AgentService
+    from core.services.main import AgentService
 
     # hash_api_key is unchanged SHA-256; get_agent_by_key signature preserved.
     assert AgentService.hash_api_key("abc") == hashlib.sha256(b"abc").hexdigest()

@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import cypher_templates as tpl, kg_service, search
+from core.kg import cypher_templates as tpl, kg_service, search
 
 
 def test_supersedence_template_default_and_invalid_type():

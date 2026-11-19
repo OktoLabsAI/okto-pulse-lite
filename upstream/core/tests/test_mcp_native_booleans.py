@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 from pydantic import StrictBool, TypeAdapter, ValidationError
-from okto_pulse.core.mcp import server
+from core.mcp import server
 
 
 @pytest.mark.parametrize("value", ["true", "false", "1", "0", "yes", "no", "", 0, 1, None, {}, []])

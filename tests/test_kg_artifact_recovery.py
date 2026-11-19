@@ -5,8 +5,8 @@ import sys
 
 import pytest
 
-from okto_pulse.community.adapters import kg_artifact_recovery as recovery
-from okto_pulse.community.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
+from pulse_lite.adapters import kg_artifact_recovery as recovery
+from pulse_lite.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
 
 
 def source(tmp_path):
@@ -34,8 +34,8 @@ def test_exact_bytes_empty_directories_and_real_artifact_writer_exclusion(tmp_pa
         result = subprocess.run([sys.executable, '-c', '''
 import sys
 from filelock import Timeout
-from okto_pulse.community.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from pulse_lite.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 store = CommunityFileSystemRebuildAuditArtifactStore(sys.argv[1])
 store._file_lock.timeout = .01
 try:

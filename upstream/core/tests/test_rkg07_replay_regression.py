@@ -25,18 +25,18 @@ from datetime import datetime, timezone
 import pytest
 import pytest_asyncio
 
-from okto_pulse.core.kg import cognitive_closeout_production as ccp
-from okto_pulse.core.kg.cognitive_source_ref_resolver import (
+from core.kg import cognitive_closeout_production as ccp
+from core.kg.cognitive_source_ref_resolver import (
     resolve_cognitive_source_ref,
     strip_concept_suffix,
 )
 from sqlalchemy import select
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.primitives import _apply_graph_node_create
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.primitives import _apply_graph_node_create
 from kg_schema_testing import open_board_connection
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
-from okto_pulse.core.application.processors.consolidation import _process_queue_entry
+from core.kg.transaction import TransactionOrchestrator
+from core.application.processors.consolidation import _process_queue_entry
 from sqlalchemy_test_models import (
     Board,
     ConsolidationDeadLetter,
@@ -44,8 +44,8 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.canonical_debt_service import list_canonical_debt
-from okto_pulse.core.services.connectivity_dlq_reprocess_service import (
+from core.services.canonical_debt_service import list_canonical_debt
+from core.services.connectivity_dlq_reprocess_service import (
     CONNECTIVITY_GUARD_SIGNATURE,
     diagnose_connectivity_guard_dlq,
     reprocess_connectivity_guard_dlq,

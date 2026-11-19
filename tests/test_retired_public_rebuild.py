@@ -17,13 +17,13 @@ from fastapi.testclient import TestClient
 from fastmcp import Client
 import pytest
 
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.router import api_router
-from okto_pulse.core.domain.permissions import ALL_FLAGS, get_builtin_presets
-from okto_pulse.core.domain.mcp_permission_registry import MCP_TOOL_PERMISSION_POLICIES
-from okto_pulse.core.mcp import server
-from okto_pulse.core.ports.mcp_resources import (
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.router import api_router
+from core.domain.permissions import ALL_FLAGS, get_builtin_presets
+from core.domain.mcp_permission_registry import MCP_TOOL_PERMISSION_POLICIES
+from core.mcp import server
+from core.ports.mcp_resources import (
     StaticMcpResourceCatalog,
     freeze_mcp_resource_catalog,
 )
@@ -62,7 +62,7 @@ RETIRED = (
     ("GET", "settings"), ("PUT", "settings"),
 ])
 def test_retired_settings_and_progress_never_resolve_authority_or_storage(board, method, suffix):
-    from okto_pulse.community.api.auth_deps import require_user
+    from pulse_lite.api.auth_deps import require_user
 
     def forbidden():
         pytest.fail("Retired technical reader resolved authority or storage")
@@ -80,9 +80,9 @@ def test_retired_settings_and_progress_never_resolve_authority_or_storage(board,
 
 
 def test_retired_progress_contract_is_absent_and_erasure_remains():
-    from okto_pulse.core.kg import governance
-    from okto_pulse.core.ports import application_services
-    from okto_pulse.core.application import use_cases
+    from core.kg import governance
+    from core.ports import application_services
+    from core.application import use_cases
 
     assert not hasattr(governance, "get_historical_progress")
     assert not hasattr(application_services.KnowledgeGraphOperations, "get_historical_progress")
@@ -95,15 +95,15 @@ def test_retired_progress_contract_is_absent_and_erasure_remains():
 
 def test_removed_modules_and_console_entrypoint_are_not_distributed():
     for name in ("kg_recovery_only", "api.kg_rebuild", "api.dead_letter", "api.queue_health", "api.kg_tick", "api.kg_orphan_integrity"):
-        assert importlib.util.find_spec(f"okto_pulse.community.{name}") is None
-    assert importlib.util.find_spec("okto_pulse.community.api.kg_stale_canonical_parity") is None
-    assert importlib.util.find_spec("okto_pulse.community.api.kg_digest_layer_mismatch") is None
-    assert importlib.util.find_spec("okto_pulse.community.api.kg_canonical_partition_integrity") is None
-    assert importlib.util.find_spec("okto_pulse.community.api.kg_canonical_debt") is None
-    assert importlib.util.find_spec("okto_pulse.core.application.use_cases.mcp_kg_crud") is None
-    assert importlib.util.find_spec("okto_pulse.core.application.use_cases.list_stale_canonical_parity") is None
+        assert importlib.util.find_spec(f"pulse_lite.{name}") is None
+    assert importlib.util.find_spec("pulse_lite.api.kg_stale_canonical_parity") is None
+    assert importlib.util.find_spec("pulse_lite.api.kg_digest_layer_mismatch") is None
+    assert importlib.util.find_spec("pulse_lite.api.kg_canonical_partition_integrity") is None
+    assert importlib.util.find_spec("pulse_lite.api.kg_canonical_debt") is None
+    assert importlib.util.find_spec("core.application.use_cases.mcp_kg_crud") is None
+    assert importlib.util.find_spec("core.application.use_cases.list_stale_canonical_parity") is None
     for name in ("dlq_reprocess", "list_dead_letter_rows", "queue_health", "list_cognitive_dlq"):
-        assert importlib.util.find_spec(f"okto_pulse.core.application.use_cases.{name}") is None
+        assert importlib.util.find_spec(f"core.application.use_cases.{name}") is None
     assert "okto-pulse-kg-recovery-only" not in {
         entry.name for entry in importlib.metadata.distribution("okto-pulse").entry_points
     }
@@ -115,7 +115,7 @@ def test_removed_modules_and_console_entrypoint_are_not_distributed():
 @pytest.mark.parametrize("board", ["missing", "foreign", "owned"])
 @pytest.mark.parametrize("report", ["stale-canonical-parity", "digest-layer-mismatch", "canonical-partition-integrity", "canonical-partition-integrity/node-1"])
 def test_parity_rest_reports_are_absent_before_authority_and_storage(board, report):
-    from okto_pulse.community.api.auth_deps import require_user
+    from pulse_lite.api.auth_deps import require_user
 
     def forbidden():
         pytest.fail("Retired parity report resolved authority or storage")
@@ -158,7 +158,7 @@ def test_registered_rest_app_returns_uniform_absence_without_authorization_or_da
 @pytest.mark.parametrize("action", ["start", "cancel"])
 @pytest.mark.parametrize("board", ["missing", "foreign", "owned"])
 def test_historical_writers_are_absent_before_authority_or_storage(action, board):
-    from okto_pulse.community.api.kg_routes import require_kg_board_writer_actor
+    from pulse_lite.api.kg_routes import require_kg_board_writer_actor
 
     def forbidden():
         pytest.fail("Retired historical control resolved authority or storage")
@@ -185,7 +185,7 @@ def test_historical_writers_are_absent_before_authority_or_storage(action, board
 ])
 @pytest.mark.parametrize("board", ["missing", "foreign", "owned"])
 def test_retired_queue_rest_routes_are_absent_before_storage(method, path, board):
-    from okto_pulse.community.api.auth_deps import require_user
+    from pulse_lite.api.auth_deps import require_user
 
     app = FastAPI()
     app.include_router(api_router)
@@ -215,8 +215,8 @@ async def test_materialized_mcp_transport_rejects_removed_tools_before_handlers(
     monkeypatch.setattr(server, "_get_agent_ctx", forbidden)
     monkeypatch.setattr(server, "_get_global_agent_ctx", forbidden)
     monkeypatch.setattr(server, "get_unit_of_work_factory_for_mcp", forbidden)
-    from okto_pulse.core.kg import interfaces
-    from okto_pulse.core.ports import coordination
+    from core.kg import interfaces
+    from core.ports import coordination
 
     monkeypatch.setattr(interfaces, "get_kg_registry", forbidden)
     monkeypatch.setattr(coordination, "get_lease_provider", forbidden)
@@ -266,11 +266,11 @@ def test_removed_permissions_are_absent_from_registry_and_presets():
 def test_distributed_instructions_do_not_advertise_retired_recovery_tools(
     active_runtime_registry,
 ):
-    from okto_pulse.community.adapters.resources import (
+    from pulse_lite.adapters.resources import (
         register_and_freeze_community_resource_catalog,
     )
 
-    resources = importlib.resources.files("okto_pulse.core").joinpath("mcp/resources")
+    resources = importlib.resources.files("core").joinpath("mcp/resources")
     for relative in ("workflows/kg.md", "reference/tool-docs/kg.md"):
         content = resources.joinpath(relative).read_text(encoding="utf-8")
         assert all(name not in content for name in RETIRED)
@@ -311,10 +311,10 @@ def test_installed_module_invocation_cannot_open_or_mutate_existing_history(tmp_
         env.pop(key, None)
     env.update(DATA_DIR=str(tmp_path), KG_BASE_DIR=str(tmp_path / "boards"))
     result = subprocess.run([
-        sys.executable, "-m", "okto_pulse.community.kg_recovery_only",
+        sys.executable, "-m", "pulse_lite.kg_recovery_only",
         "--data-home", str(tmp_path), "--board-id", "owned", *arguments,
     ], cwd=tmp_path, env=env, capture_output=True, text=True, timeout=30)
     assert result.returncode == 1
-    assert "No module named okto_pulse.community.kg_recovery_only" in result.stderr
+    assert "No module named pulse_lite.kg_recovery_only" in result.stderr
     assert not result.stdout
     assert snapshot() == before

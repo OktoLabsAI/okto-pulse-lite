@@ -4,14 +4,14 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.global_discovery_schema import (
+from pulse_lite.adapters.global_discovery_schema import (
     raise_existing_global_graph_open_failed,
 )
-from okto_pulse.community.adapters.graph_memory_pressure import (
+from pulse_lite.adapters.graph_memory_pressure import (
     GraphMemoryPressure,
 )
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from pulse_lite.config import CommunitySettings
+from core.kg.interfaces.graph_errors import (
     graph_memory_pressure_retry_after_seconds,
 )
 

@@ -10,12 +10,12 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeDeliveryContextRequired,
     DeliveryContext,
 )
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.mcp import server as mcp_server
+from core.infra.database import get_session_factory
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     Ideation,
@@ -27,8 +27,8 @@ from sqlalchemy_test_models import (
     RefinementKnowledgeBase,
     RefinementStatus,
 )
-from okto_pulse.core.models.schemas import RefinementCreate
-from okto_pulse.core.services.main import RefinementService
+from core.models.schemas import RefinementCreate
+from core.services.main import RefinementService
 from r3_scenario_helpers import freeze_refinement_completion_fixture
 
 

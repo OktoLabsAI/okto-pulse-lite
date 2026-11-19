@@ -15,9 +15,7 @@ CORE_REPO = (
     Path(CONFIGURED_CORE_REPO).expanduser().resolve()
     if CONFIGURED_CORE_REPO
     else (
-        WORKSPACE_ROOT / "okto_labs_pulse_core"
-        if REPO_ROOT.name.casefold() == "okto_labs_pulse_community"
-        else WORKSPACE_ROOT / "okto-pulse-core"
+        REPO_ROOT
     )
 )
 LOCAL_IMPORT_PATHS = (
@@ -31,7 +29,7 @@ for path in reversed(LOCAL_IMPORT_PATHS):
         sys.path.remove(value)
     sys.path.insert(0, value)
 
-from okto_pulse.core.application.boundary.repository_checkout import (  # noqa: E402
+from core.application.boundary.repository_checkout import (  # noqa: E402
     activate_repository_checkout_paths,
 )
 
@@ -48,7 +46,7 @@ _REPOSITORY_PATHS = activate_repository_checkout_paths(
 # Isolamento do registry de runtime values entre testes
 # =====================================================================
 #
-# ``_active_runtime_values`` (okto-pulse-core/src/okto_pulse/core/
+# ``_active_runtime_values`` (okto-pulse-core/src/core/
 # runtime_context.py:196) e um ContextVar que guarda um
 # ``_RuntimeValueBinding`` frozen (runtime_context.py:190-193) que APONTA
 # para um ``RuntimeValueRegistry`` mutavel.  Duas familias de chamada
@@ -73,7 +71,7 @@ _REPOSITORY_PATHS = activate_repository_checkout_paths(
 # Solucao: UM binding para a sessao inteira (canal A uma unica vez) e todo
 # o trabalho por teste no canal B, que e simetrico.
 
-from okto_pulse.core.runtime_context import (  # noqa: E402
+from core.runtime_context import (  # noqa: E402
     RuntimeValueRegistry,
     runtime_value_scope,
 )
@@ -99,12 +97,12 @@ def _stage_runtime_value_baseline(registry: RuntimeValueRegistry) -> None:
     e some (e que, sem binding, faz early-return MUDO).
     """
 
-    from okto_pulse.core import runtime_registry as _runtime_registry
-    from okto_pulse.core.infra.config import configure_settings
-    from okto_pulse.community.adapters.sqlalchemy_database import (
+    from core import runtime_registry as _runtime_registry
+    from core.infra.config import configure_settings
+    from pulse_lite.adapters.sqlalchemy_database import (
         configure_community_database,
     )
-    from okto_pulse.community.config import CommunitySettings
+    from pulse_lite.config import CommunitySettings
 
     registry.discard(*registry.snapshot())
 
@@ -180,10 +178,10 @@ async def _close_test_community_database_runtime(
 
     yield
 
-    from okto_pulse.community.adapters.sqlalchemy_database import (
+    from pulse_lite.adapters.sqlalchemy_database import (
         CommunityDatabaseRuntime,
     )
-    from okto_pulse.core.ports.relational_runtime import (
+    from core.ports.relational_runtime import (
         is_database_runtime_configured,
         resolve_database_runtime,
     )
@@ -213,7 +211,7 @@ def require_active_runtime_registry():
     """Test-only helper: consume the already-active runtime-value registry and
     NEVER create one (no ``create=True``). If no registry is active it fails
     typed (T-A1-4)."""
-    from okto_pulse.core.runtime_context import current_runtime_values
+    from core.runtime_context import current_runtime_values
 
     registry = current_runtime_values()
     if registry is None:
@@ -244,10 +242,10 @@ def recovery_store_factory():
 
     from sqlalchemy import create_engine
 
-    from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+    from pulse_lite.adapters.global_discovery_recovery_worker import (
         SQLAlchemyRecoveryRunStore,
     )
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_models import (
         Base,
         Board,
         GlobalDiscoveryRecoveryAttempt,
@@ -299,10 +297,10 @@ def prepared_recovery_admitter():
 
     from datetime import timedelta
 
-    from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+    from pulse_lite.adapters.global_discovery_recovery_worker import (
         RecoveryDispatchStage,
     )
-    from okto_pulse.core.kg.global_discovery_recovery_control import (
+    from core.kg.global_discovery_recovery_control import (
         RecoveryPreparationCommand,
         RecoveryPreparedResult,
         RecoveryRunBinding,

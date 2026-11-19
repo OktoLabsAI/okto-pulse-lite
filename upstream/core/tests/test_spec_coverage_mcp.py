@@ -5,9 +5,9 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 import pytest
 from pydantic import ValidationError
-from okto_pulse.core.mcp import server
-from okto_pulse.core.models.spec_coverage_query import SpecCoverageRequest, SpecCoverageResponse
-from okto_pulse.core.services.spec_coverage_query import project_spec_coverage
+from core.mcp import server
+from core.models.spec_coverage_query import SpecCoverageRequest, SpecCoverageResponse
+from core.services.spec_coverage_query import project_spec_coverage
 from test_spec_coverage_query import paged
 from test_spec_coverage_authorization import FLAGS
 

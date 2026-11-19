@@ -3,17 +3,17 @@ import pytest
 from copy import deepcopy
 from sqlalchemy import select, update
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow, Spec
+from pulse_lite.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow, Spec
 from test_delivery_evidence_integration import ledger as _delivery_ledger, record, command, BOARD_ID, SPEC_ID
 from test_evidence_v2_adapter import SCENARIO, SCENARIO_SHA256, ACTOR_ID
-from okto_pulse.community.adapters import test_evidence as evidence_adapter
-from okto_pulse.community.adapters.external_test_runner import SCHEMA, validate_external_manifest
-from okto_pulse.community.adapters.sqlalchemy_models import ImplementationTargetExecutionRecordRow
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters import test_evidence as evidence_adapter
+from pulse_lite.adapters.external_test_runner import SCHEMA, validate_external_manifest
+from pulse_lite.adapters.sqlalchemy_models import ImplementationTargetExecutionRecordRow
+from pulse_lite.adapters.test_evidence import (
     ProductExecutionObservation, CommunityTestEvidenceWriteVerifier, CommunityEvidenceLedger,
 )
-from okto_pulse.core.ports.test_evidence import register_test_evidence_write_verifier
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand
+from core.ports.test_evidence import register_test_evidence_write_verifier
+from core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand
 
 ledger = _delivery_ledger
 
@@ -165,7 +165,7 @@ async def test_successor_execution_never_inherits_prior_bindings_or_test_credit(
     from datetime import datetime, timezone
     from sqlalchemy import insert
     from test_delivery_execution_sets import clone_request
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_models import (
         CodeInvestigationReceiptRow as Receipt,
         ImplementationTargetExecutionRecordRow as Execution,
     )

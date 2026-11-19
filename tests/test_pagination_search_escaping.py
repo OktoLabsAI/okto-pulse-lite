@@ -10,24 +10,24 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from starlette.requests import Request
 
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base
-from okto_pulse.community.api.cards_pagination import card_page_request
-from okto_pulse.community.api.columns_pagination import (
+from pulse_lite.adapters.sqlalchemy_models import Base
+from pulse_lite.api.cards_pagination import card_page_request
+from pulse_lite.api.columns_pagination import (
     column_page_request,
     parse_columns_parameters,
 )
-from okto_pulse.community.api.lookups import lookup_page_request
-from okto_pulse.community.api.pagination import search_groups
-from okto_pulse.community.api.refinements_pagination import (
+from pulse_lite.api.lookups import lookup_page_request
+from pulse_lite.api.pagination import search_groups
+from pulse_lite.api.refinements_pagination import (
     refinement_board_page_request,
 )
-from okto_pulse.community.sql_like import literal_contains_pattern
-from okto_pulse.core.application.use_cases.entity_pagination import EntityPageService
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.application_persistence import (
+from pulse_lite.sql_like import literal_contains_pattern
+from core.application.use_cases.entity_pagination import EntityPageService
+from core.domain.realm import RealmScope
+from core.ports.application_persistence import (
     get_application_persistence_port,
     register_application_persistence_port,
     reset_application_persistence_port_for_tests,

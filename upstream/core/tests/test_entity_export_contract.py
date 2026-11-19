@@ -7,15 +7,15 @@ from types import SimpleNamespace
 import pytest
 
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
 )
-from okto_pulse.core.application.use_cases.entity_export import (
+from core.application.use_cases.entity_export import (
     GetEntityExportBundleCommand,
     GetEntityExportBundleUseCase,
 )
-from okto_pulse.core.domain.entity_export import (
+from core.domain.entity_export import (
     ENTITY_EXPORT_SECTION_CONTRACT_VERSION,
     EntityExportBundle,
     EntityExportContractError,
@@ -27,9 +27,9 @@ from okto_pulse.core.domain.entity_export import (
     EntityExportSubjectSnapshot,
     EntityExportType,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.spec_dependency import SpecDependencyRecord
+from core.domain.realm import RealmScope
+from core.domain.enums import SpecStatus
+from core.domain.spec_dependency import SpecDependencyRecord
 
 
 NOW = datetime(2026, 8, 13, 12, 0, tzinfo=timezone.utc)

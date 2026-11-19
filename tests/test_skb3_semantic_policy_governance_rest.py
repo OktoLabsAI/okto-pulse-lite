@@ -11,9 +11,9 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from pydantic import TypeAdapter, ValidationError
 
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.policy_governance import (
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.policy_governance import (
     ClosedSemanticAssessmentDetail,
     ClosedSemanticAssessmentFull,
     ClosedSemanticAssessmentSummary,
@@ -33,9 +33,9 @@ from okto_pulse.community.api.policy_governance import (
     get_policy_governance_facade,
     router,
 )
-from okto_pulse.core.application.use_cases.base import EntityNotFoundError
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.ports.authentication import Principal
+from core.application.use_cases.base import EntityNotFoundError
+from core.domain.realm import LOCAL_REALM_ID
+from core.ports.authentication import Principal
 
 
 _BOARD_ID = "15877207-c147-4805-96d7-d53a625571df"
@@ -1038,17 +1038,17 @@ def test_semantic_detail_page_preserves_nested_required_nulls() -> None:
 
     from datetime import timezone
 
-    from okto_pulse.core.domain.guideline_policy import (
+    from core.domain.guideline_policy import (
         GuidelineMetricDirection,
         PolicyCurrentness,
         PolicyEntityType,
     )
-    from okto_pulse.core.domain.guideline_semantic_assessment import (
+    from core.domain.guideline_semantic_assessment import (
         SemanticAssessmentState,
         SemanticMetricOutcome,
         SemanticThresholdSource,
     )
-    from okto_pulse.core.domain.guideline_semantic_projection import (
+    from core.domain.guideline_semantic_projection import (
         SemanticAssessmentDetail,
         SemanticAssessmentLifecycleState,
         SemanticEvidenceProjection,
@@ -1057,8 +1057,8 @@ def test_semantic_detail_page_preserves_nested_required_nulls() -> None:
         NativeSemanticPinpointProjection,
     )
 
-    from okto_pulse.core.domain.guideline_semantic_v2 import AnchorSnapshot, SemanticAnchorAvailability, SemanticPinpointKind
-    from okto_pulse.core.domain.quality_assessment import UnboundFindingAnchor, FindingAnchorType
+    from core.domain.guideline_semantic_v2 import AnchorSnapshot, SemanticAnchorAvailability, SemanticPinpointKind
+    from core.domain.quality_assessment import UnboundFindingAnchor, FindingAnchorType
 
     def pinpoint(anchor_type, anchor_ref):
         return NativeSemanticPinpointProjection(

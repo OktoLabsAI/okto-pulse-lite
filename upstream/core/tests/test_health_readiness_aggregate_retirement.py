@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-from okto_pulse.core.services import kg_health_readiness_service as readiness
-from okto_pulse.core.services import kg_health_service as health_service
+from core.services import kg_health_readiness_service as readiness
+from core.services import kg_health_service as health_service
 
 
 @pytest.mark.asyncio
@@ -38,7 +38,7 @@ async def test_aggregates_do_not_read_rows_or_expose_errors_and_preserve_policy(
     async def forbidden(*args, **kwargs):
         pytest.fail("Readiness enumerated technical records")
 
-    from okto_pulse.core.services import canonical_debt_service, dead_letter_inspector_service, queue_health_service
+    from core.services import canonical_debt_service, dead_letter_inspector_service, queue_health_service
     monkeypatch.setattr(canonical_debt_service, "list_canonical_debt", forbidden)
     monkeypatch.setattr(dead_letter_inspector_service, "list_dead_letter_rows", forbidden)
     monkeypatch.setattr(queue_health_service, "get_global_outbox_dead_letter_drilldown", forbidden)

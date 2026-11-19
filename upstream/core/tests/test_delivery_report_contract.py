@@ -4,10 +4,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.models.delivery_report import CardDeliveryReportInput, CardDeliveryRecordInput
-from okto_pulse.core.models.delivery_evidence import card_delivery_command
-from okto_pulse.core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
-from okto_pulse.core.application.use_cases.base import PermissionDeniedError
+from core.models.delivery_report import CardDeliveryReportInput, CardDeliveryRecordInput
+from core.models.delivery_evidence import card_delivery_command
+from core.application.use_cases.delivery_evidence import RecordCardDeliveryEvidenceUseCase
+from core.application.use_cases.base import PermissionDeniedError
 
 
 def body():
@@ -50,7 +50,7 @@ def test_legacy_started_report_is_parseable_only_for_exact_replay():
 
 def test_active_wire_schema_does_not_advertise_started_report():
     from pydantic import TypeAdapter
-    from okto_pulse.core.models.delivery_report import LegacyCardDeliveryReportReplayInput
+    from core.models.delivery_report import LegacyCardDeliveryReportReplayInput
 
     adapter = TypeAdapter(CardDeliveryRecordInput)
     schema = adapter.json_schema()
@@ -63,7 +63,7 @@ def test_active_wire_schema_does_not_advertise_started_report():
 
 @pytest.mark.asyncio
 async def test_every_constituent_permission_is_checked_before_atomic_store(monkeypatch):
-    from okto_pulse.core.application.use_cases import delivery_evidence as module
+    from core.application.use_cases import delivery_evidence as module
     command = card_delivery_command(board_id="b", card_id="c", spec_id="s", evidence=body())
     calls = []
 
@@ -87,7 +87,7 @@ async def test_every_constituent_permission_is_checked_before_atomic_store(monke
 @pytest.mark.asyncio
 @pytest.mark.parametrize('report', [False, True])
 async def test_write_admission_failure_prevents_authorization_and_delivery_side_effects(monkeypatch, report):
-    from okto_pulse.core.application.use_cases import delivery_evidence as module
+    from core.application.use_cases import delivery_evidence as module
     payload = body() if report else body()['batch']
     command = card_delivery_command(board_id='b', card_id='c', spec_id='s', evidence=payload)
     authorize = AsyncMock()

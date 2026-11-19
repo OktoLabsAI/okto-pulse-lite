@@ -2,8 +2,8 @@
 from __future__ import annotations
 import inspect
 import pytest
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.server import _validate_native_json_arg
+from core.mcp import server
+from core.mcp.server import _validate_native_json_arg
 
 
 @pytest.mark.parametrize(("kind", "value"), [

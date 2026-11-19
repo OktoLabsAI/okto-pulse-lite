@@ -4,7 +4,7 @@ import copy
 
 import pytest
 
-from okto_pulse.core.domain.architecture_promotion_suggestion import (
+from core.domain.architecture_promotion_suggestion import (
     architecture_promotion_suggestion,
 )
 

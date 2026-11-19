@@ -8,13 +8,13 @@ import jsonschema
 import pytest
 from pydantic import BaseModel, ConfigDict
 
-from okto_pulse.core.domain.architecture_classification import (
+from core.domain.architecture_classification import (
     ArchitectureClassificationError,
 )
-from okto_pulse.core.domain.mcp_permission_registry import McpAdmissionClass
-from okto_pulse.core.inbound.architecture_classification import classification_error
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog, closed_mcp_schema
+from core.domain.mcp_permission_registry import McpAdmissionClass
+from core.inbound.architecture_classification import classification_error
+from core.mcp import server
+from core.mcp.catalog import CoreMcpCatalog, closed_mcp_schema
 
 
 def request():
@@ -103,7 +103,7 @@ def test_embedding_two_model_parameters_keeps_each_definition_in_its_own_scope()
 
 
 def test_authored_ir_schema_is_closed_while_contract_json_remains_data():
-    from okto_pulse.core.domain.architecture_classification import (
+    from core.domain.architecture_classification import (
         ArchitectureClassificationBatch,
     )
 

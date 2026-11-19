@@ -6,18 +6,18 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
     statement_budget,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base
-from okto_pulse.core.application.use_cases.entity_pagination import EntityPageService
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.application_persistence import (
+from pulse_lite.adapters.sqlalchemy_models import Base
+from core.application.use_cases.entity_pagination import EntityPageService
+from core.domain.realm import RealmScope
+from core.ports.application_persistence import (
     ApplicationFilter,
     ApplicationGroupCount,
     ApplicationGroupCountQuery,

@@ -26,7 +26,7 @@ from logical_transfer_testing import (
     board_schema,
     global_schema,
 )
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LogicalNodeType,
     LogicalPropertyDef,
     LogicalRelation,
@@ -209,7 +209,7 @@ class TestTheSchemaStillRefusesRealMistakes:
     def test_a_truly_duplicated_layout_is_still_refused(self) -> None:
         # Same name AND same endpoints twice is a real duplicate, unlike two
         # layouts that merely share a name.
-        from okto_pulse.core.kg.logical_transfer import LogicalRelationLayout
+        from core.kg.logical_transfer import LogicalRelationLayout
 
         with pytest.raises(LogicalSchemaError) as caught:
             LogicalSchema(

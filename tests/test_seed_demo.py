@@ -21,7 +21,7 @@ for p in reversed(source_paths):
 
 
 async def _seed_factory(tmp_path, name: str):
-    from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+    from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
 
     engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / name}")
     factory = async_sessionmaker(
@@ -36,7 +36,7 @@ async def _seed_factory(tmp_path, name: str):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("old_toggle", [None, "0", "1"])
 async def test_seed_only_my_board_and_agent_is_idempotent(tmp_path, monkeypatch, old_toggle):
-    from okto_pulse.community.seed import seed_community_defaults
+    from pulse_lite.seed import seed_community_defaults
 
     if old_toggle is None:
         monkeypatch.delenv("OKTO_PULSE_SKIP_DEMO_SEED", raising=False)
@@ -63,7 +63,7 @@ async def test_primary_commit_delivers_key_despite_cancellation(
     tmp_path, monkeypatch, caplog
 ):
     """Cancellation during commit drains through reveal before propagating."""
-    from okto_pulse.community import seed as seed_mod
+    from pulse_lite import seed as seed_mod
 
     engine, factory = await _seed_factory(tmp_path, "cancelled-seed.db")
     delivered = []
@@ -120,7 +120,7 @@ async def test_primary_commit_failure_does_not_deliver_key(
     tmp_path, monkeypatch
 ):
     """A non-durable primary seed must never expose its unusable credential."""
-    from okto_pulse.community import seed as seed_mod
+    from pulse_lite import seed as seed_mod
 
     engine, factory = await _seed_factory(tmp_path, "failed-primary.db")
     delivered = []
@@ -150,7 +150,7 @@ async def test_primary_commit_sink_failure_propagates(
     tmp_path, monkeypatch
 ):
     """A failed sink is fail-closed after durability."""
-    from okto_pulse.community import seed as seed_mod
+    from pulse_lite import seed as seed_mod
 
     engine, factory = await _seed_factory(tmp_path, "sink-failure.db")
 

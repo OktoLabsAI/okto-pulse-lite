@@ -3,12 +3,12 @@
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import code_traceability
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_read_unit_of_work, get_unit_of_work
-from okto_pulse.core.models.delivery_evidence import ReadinessRequeueCommand
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.delivery_readiness import ReadinessReadError
+from pulse_lite.api import code_traceability
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_read_unit_of_work, get_unit_of_work
+from core.models.delivery_evidence import ReadinessRequeueCommand
+from core.ports.authentication import Principal
+from core.ports.delivery_readiness import ReadinessReadError
 
 
 def _client():

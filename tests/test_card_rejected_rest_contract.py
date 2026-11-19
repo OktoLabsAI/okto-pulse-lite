@@ -12,22 +12,22 @@ from fastapi.testclient import TestClient
 from sqlalchemy.ext.asyncio import create_async_engine
 from starlette.datastructures import Headers, UploadFile
 
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, Card
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, Card
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.api import architecture as architecture_api
-from okto_pulse.community.api import attachments as attachments_api
-from okto_pulse.community.api import boards as boards_api
-from okto_pulse.community.api import cards as cards_api
-from okto_pulse.community.api import specs as specs_api
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.core.services.main import CardOperationError
-from okto_pulse.core.application.use_cases import PermissionDeniedError
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.authentication import Principal
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.api import architecture as architecture_api
+from pulse_lite.api import attachments as attachments_api
+from pulse_lite.api import boards as boards_api
+from pulse_lite.api import cards as cards_api
+from pulse_lite.api import specs as specs_api
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from core.services.main import CardOperationError
+from core.application.use_cases import PermissionDeniedError
+from core.domain.realm import RealmScope
+from core.ports.authentication import Principal
 
 
 def _payload(**overrides: object) -> dict[str, object]:

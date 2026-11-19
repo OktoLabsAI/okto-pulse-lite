@@ -2,10 +2,10 @@
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
-from okto_pulse.core.domain.checklist import ChecklistMode, ChecklistPhase, ChecklistTargetType
-from okto_pulse.core.services.checklist import ChecklistService, ChecklistPortContractError
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
+from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
+from core.domain.checklist import ChecklistMode, ChecklistPhase, ChecklistTargetType
+from core.services.checklist import ChecklistService, ChecklistPortContractError
+from pulse_lite.adapters.sqlalchemy_models import Spec
 from test_sqlalchemy_checklist import BOARD_ID, SPEC_ID, session
 
 __all__ = ["session"]

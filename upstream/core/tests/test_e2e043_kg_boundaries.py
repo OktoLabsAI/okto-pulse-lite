@@ -6,8 +6,8 @@ import asyncio
 
 import pytest
 
-from okto_pulse.core.application.processors import global_outbox as outbox
-from okto_pulse.core.ports.global_outbox import GlobalOutboxNodeRefFact
+from core.application.processors import global_outbox as outbox
+from core.ports.global_outbox import GlobalOutboxNodeRefFact
 
 
 class IdentityGraph:
@@ -77,7 +77,7 @@ def test_identity_reads_are_complete_and_bounded(monkeypatch, size, reader):
 @pytest.mark.parametrize("top", ["absent", True, False, "false"])
 @pytest.mark.parametrize("canonical", [False, True])
 def test_retryability_requires_typed_authority(nested, top, canonical):
-    from okto_pulse.core.mcp.outcome import coerce_mcp_tool_outcome
+    from core.mcp.outcome import coerce_mcp_tool_outcome
 
     payload = {"error": {"code": "lock_contention", "message": "Writer is busy", "retryable": nested}}
     if top != "absent":
@@ -93,7 +93,7 @@ def test_retryability_requires_typed_authority(nested, top, canonical):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("failures", [0, 1, 3, 4])
 async def test_writer_retries_acquisition_only(monkeypatch, failures):
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
 
     events, sleeps = [], []
 
@@ -129,7 +129,7 @@ async def test_writer_retries_acquisition_only(monkeypatch, failures):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("phase", ["acquire", "mutation", "release"])
 async def test_writer_never_retries_non_acquisition_failures(monkeypatch, phase):
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
 
     events = []
     code = "writer_lock_unavailable" if phase == "acquire" else "lock_contention"
@@ -158,7 +158,7 @@ async def test_writer_never_retries_non_acquisition_failures(monkeypatch, phase)
 
 @pytest.mark.asyncio
 async def test_writer_wait_obeys_cancellation_and_original_deadline(monkeypatch):
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
 
     attempts = []
 
@@ -197,7 +197,7 @@ async def test_writer_wait_obeys_cancellation_and_original_deadline(monkeypatch)
 
 @pytest.mark.asyncio
 async def test_writer_does_not_acquire_after_backoff_overruns_deadline(monkeypatch):
-    from okto_pulse.core.mcp import kg_tools
+    from core.mcp import kg_tools
 
     attempts = []
     original_sleep = asyncio.sleep
@@ -229,7 +229,7 @@ async def test_writer_does_not_acquire_after_backoff_overruns_deadline(monkeypat
     ({"error": {"code": "resource_busy", "retryable": "false"}}, False),
 ])
 def test_retryability_absence_and_success_keep_existing_meaning(payload, expected):
-    from okto_pulse.core.mcp.outcome import coerce_mcp_tool_outcome
+    from core.mcp.outcome import coerce_mcp_tool_outcome
 
     assert coerce_mcp_tool_outcome(payload).retryable is expected
 

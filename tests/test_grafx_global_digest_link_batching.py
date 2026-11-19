@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import pytest
 from okto_grafx import connect
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
-from okto_pulse.community.adapters.grafx_global_discovery import ensure_current_grafx_global_schema
-from okto_pulse.community.adapters.grafx_global_discovery_runtime import CommunityGrafxGlobalDiscoveryRuntime
+from core.kg.interfaces.graph_errors import GraphError
+from pulse_lite.adapters.grafx_global_discovery import ensure_current_grafx_global_schema
+from pulse_lite.adapters.grafx_global_discovery_runtime import CommunityGrafxGlobalDiscoveryRuntime
 
 
 def _runtime(db, tmp_path, fence=lambda phase: None):

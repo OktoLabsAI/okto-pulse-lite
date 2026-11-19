@@ -8,25 +8,25 @@ import httpx
 import pytest
 from sqlalchemy import update
 
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from pulse_lite.adapters.test_evidence import (
     CommunityTestEvidenceExecutionIssuer,
     CommunityTestEvidenceWriteVerifier,
     CommunityHttpManifestExecutor,
 )
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.permissions import ALL_FLAGS
-from okto_pulse.core.ports.permission_policy import PermissionSet, set_permission_flag
-from okto_pulse.core.ports.test_evidence import (
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.application.use_cases.base import ActorContext
+from core.domain.permissions import ALL_FLAGS
+from core.ports.permission_policy import PermissionSet, set_permission_flag
+from core.ports.test_evidence import (
     TestEvidenceExecutionRequest as ExecutionRequest,
     register_test_evidence_write_verifier,
 )
-from okto_pulse.core.services.test_scenario_lifecycle import (
+from core.services.test_scenario_lifecycle import (
     compute_test_scenario_semantic_sha256,
     scenario_has_authenticated_required_evidence,
 )
-from okto_pulse.core.mcp import server
+from core.mcp import server
 
 import test_architecture_candidates_integration as sources
 import test_architecture_classification_use_case as writes
@@ -84,11 +84,11 @@ async def setup(db, monkeypatch, *, method=None, scenario_type="manual"):
         .values(test_scenarios=[scenario], acceptance_criteria=[], version=1)
     )
     from datetime import datetime, timezone
-    from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+    from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
         CommunitySqlAlchemySemanticGuidelineAssessment,
     )
-    from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-    from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+    from core.domain.guideline_policy import PolicyEntityType
+    from core.domain.quality_canonicalization import canonical_sha256
 
     await CommunitySqlAlchemySemanticGuidelineAssessment(db).record_semantic_subject_mutation(
         board_id="board", entity_type=PolicyEntityType.SPEC, subject_id="spec",

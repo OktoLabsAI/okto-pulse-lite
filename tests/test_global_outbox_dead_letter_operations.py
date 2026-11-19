@@ -6,15 +6,15 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_global_outbox import (
+from pulse_lite.adapters.sqlalchemy_global_outbox import (
     CommunitySqlAlchemyGlobalOutboxStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import GlobalUpdateOutbox
-from okto_pulse.core.application.global_outbox_dead_letter import (
+from pulse_lite.adapters.sqlalchemy_models import GlobalUpdateOutbox
+from core.application.global_outbox_dead_letter import (
     GlobalOutboxDeadLetterError,
     GlobalOutboxDeadLetterOperations,
 )
-from okto_pulse.core.ports.global_outbox import GlobalOutboxMutationConflict
+from core.ports.global_outbox import GlobalOutboxMutationConflict
 
 
 NOW = datetime(2026, 7, 16, 17, 45, tzinfo=timezone.utc)

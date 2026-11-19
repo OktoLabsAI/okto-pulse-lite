@@ -6,23 +6,23 @@ from typing import Mapping
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     CommandValidationError,
 )
-from okto_pulse.core.application.use_cases.submit_spec_validation import (
+from core.application.use_cases.submit_spec_validation import (
     SubmitSpecValidationCommand,
 )
-from okto_pulse.core.application.use_cases.validation_cycle import (
+from core.application.use_cases.validation_cycle import (
     GetValidationCycleCommand,
     GetValidationCyclesCommand,
     GetValidationTechnicalAuditCommand,
     ValidationCycleReadUseCases,
 )
-from okto_pulse.core.domain.quality_assessment import AssessmentSubjectType
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
-from okto_pulse.core.domain.validation_cycle import (
+from core.domain.quality_assessment import AssessmentSubjectType
+from core.domain.realm import RealmScope
+from core.domain.spec_planning import SpecPlanningManifest
+from core.domain.validation_cycle import (
     RequirementLintAnchor,
     RequirementLintPreflight,
     ValidationCycleCheckSummary,
@@ -38,21 +38,21 @@ from okto_pulse.core.domain.validation_cycle import (
     ValidationTechnicalAudit,
     ValidationTechnicalAuditDetails,
 )
-from okto_pulse.core.inbound.human_validation_cycle_error import (
+from core.inbound.human_validation_cycle_error import (
     project_subject_edit_requires_draft_error,
 )
-from okto_pulse.core.models.validation_cycle import (
+from core.models.validation_cycle import (
     project_requirement_lint_preflight,
     project_validation_check_summary,
     project_validation_cycle,
     project_validation_technical_audit,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     BoardSettings,
     SpecValidationResponse,
     SpecValidationSubmit,
 )
-from okto_pulse.core.domain.human_validation_cycle import (
+from core.domain.human_validation_cycle import (
     SubjectEditRequiresDraftError,
 )
 
@@ -61,7 +61,7 @@ _DIGEST = "a" * 64
 
 
 def test_validation_summary_is_bound_to_the_same_edition_and_planning_snapshot():
-    from okto_pulse.core.domain.spec_planning_readiness import (
+    from core.domain.spec_planning_readiness import (
         PLANNING_COMPONENTS, SpecPlanningComponent, SpecPlanningReadiness,
         build_spec_validation_summary,
     )

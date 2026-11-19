@@ -3,11 +3,11 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.kg.cognitive_readiness import (
+from core.kg.cognitive_readiness import (
     compose_cognitive_readiness,
     compose_readiness,
 )
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItem
+from core.kg.rebuild_audit import CognitiveConsolidationItem
 
 
 NOW = datetime(2026, 9, 24, tzinfo=timezone.utc)

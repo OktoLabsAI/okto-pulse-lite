@@ -1,8 +1,8 @@
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 import pytest
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.decision_impact import DecisionImpactCommand, DecisionImpactUseCase
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.decision_impact import DecisionImpactCommand, DecisionImpactUseCase
 
 FLAGS = ['board.read','spec.entity.read','card.entity.read','spec.tests.read',
     'spec.integration_requirements.read','spec.observability_requirements.read','kg.query.related_context']

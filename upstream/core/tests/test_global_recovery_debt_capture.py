@@ -4,9 +4,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import canonical_partition_integrity as partition
-from okto_pulse.core.kg.canonical_learning_partition import HISTORICAL_DEBT_REASON
-from okto_pulse.core.ports.global_discovery_recovery_control import GlobalDiscoveryRecoveryBoardSeedInputService
+from core.kg import canonical_partition_integrity as partition
+from core.kg.canonical_learning_partition import HISTORICAL_DEBT_REASON
+from core.ports.global_discovery_recovery_control import GlobalDiscoveryRecoveryBoardSeedInputService
 
 
 def row(number):
@@ -85,7 +85,7 @@ async def test_empty_inventory_requires_successful_complete_read(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_existing_reason_state_and_debt_precedence_are_preserved(monkeypatch):
-    from okto_pulse.core.kg.connectivity_guard import CANONICAL_LEARNING_WORKING_ONLY_REASON
+    from core.kg.connectivity_guard import CANONICAL_LEARNING_WORKING_ONLY_REASON
     rows = [row(index) for index in range(3)]
     rows[1]['canonical_state'] = 'resolved'
     rows[2]['failure_reason'] = 'unrelated'

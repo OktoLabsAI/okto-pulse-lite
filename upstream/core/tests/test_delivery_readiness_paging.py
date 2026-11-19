@@ -5,14 +5,14 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.delivery_diagnostics import build_diagnostic_graph, cause_identity
-from okto_pulse.core.models.delivery_readiness import (
+from core.domain.delivery_diagnostics import build_diagnostic_graph, cause_identity
+from core.models.delivery_readiness import (
     DeliveryReadinessContext, DeliveryReadinessDetail, ReadinessEvidenceRef, ReadinessFact,
     ReadinessPinpoint, ReadinessReadQuery,
 )
-from okto_pulse.core.ports.delivery_readiness import ReadinessReadError
-from okto_pulse.core.services.delivery_readiness import PreparedDeliveryReadiness, serialize_readiness_response
-from okto_pulse.core.services.delivery_readiness_diagnostics import DiagnosticDetail, NativeDeliveryDiagnostics
+from core.ports.delivery_readiness import ReadinessReadError
+from core.services.delivery_readiness import PreparedDeliveryReadiness, serialize_readiness_response
+from core.services.delivery_readiness_diagnostics import DiagnosticDetail, NativeDeliveryDiagnostics
 from test_delivery_readiness_diagnostics import SCOPE, stale, scenario, unit
 from test_delivery_readiness_contracts import metric, pinpoint
 
@@ -70,7 +70,7 @@ def test_S06_paging_many_causes_preserves_whole_projection_and_nulls(monkeypatch
     prepared = PreparedDeliveryReadiness(context(data.graph), data, cursor=Cursor())
     def forbidden(*args, **kwargs):
         pytest.fail('paging must not reevaluate proof')
-    monkeypatch.setattr('okto_pulse.core.domain.effective_delivery_coverage.evaluate_effective_facts', forbidden)
+    monkeypatch.setattr('core.domain.effective_delivery_coverage.evaluate_effective_facts', forbidden)
     result = pages(prepared, ReadinessReadQuery(board_id='board', spec_id='spec', limit=7))
     assert [r.page.returned for r in result] == [7, 7, 7, 7, 7, 7, 5]
     assert [i.id for r in result for i in r.issues] == [c.id for c in data.graph.causes]
@@ -201,7 +201,7 @@ def test_compacting_previews_does_not_skip_causes_or_break_continuation():
 
 
 def test_final_page_can_fit_when_one_item_plus_cursor_does_not(monkeypatch):
-    import okto_pulse.core.services.delivery_readiness as service
+    import core.services.delivery_readiness as service
     data = diagnostics(2)
     class LargeCursor(Cursor):
         def encode(self, binding, offset):
@@ -294,7 +294,7 @@ def test_detail_transport_rejects_type_confusion_and_unknown_fields():
 
 @pytest.mark.parametrize('changes', [{'board_id': 'foreign'}, {'spec_id': 'foreign'}, {'edition': 3}])
 def test_cannot_assemble_header_and_diagnostics_from_different_scope(changes):
-    from okto_pulse.core.domain.delivery_diagnostics import DiagnosticIntegrityError
+    from core.domain.delivery_diagnostics import DiagnosticIntegrityError
     data = diagnostics()
     with pytest.raises(DiagnosticIntegrityError, match='readiness_diagnostic_scope_invalid'):
         PreparedDeliveryReadiness(context(data.graph), replace(data, scope=replace(SCOPE, **changes)), cursor=Cursor())

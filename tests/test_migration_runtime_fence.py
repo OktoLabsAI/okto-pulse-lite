@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community import serve_lock
-from okto_pulse.community.adapters.recovery_runtime_fence import offline_recovery_window
+from pulse_lite import serve_lock
+from pulse_lite.adapters.recovery_runtime_fence import offline_recovery_window
 
 
 def _roots(tmp_path):
@@ -29,7 +29,7 @@ def test_other_process_cannot_start_in_either_root_until_window_exits(tmp_path):
     roots = _roots(tmp_path)
     script = """
 import sys
-from okto_pulse.community.serve_lock import ServeInstanceLock, ServeAlreadyRunningError
+from pulse_lite.serve_lock import ServeInstanceLock, ServeAlreadyRunningError
 try:
     with ServeInstanceLock(sys.argv[1]).acquire():
         print('started')

@@ -6,12 +6,12 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from okto_pulse.community.api import validation_cycles
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.domain.quality_assessment import AssessmentSubjectType
-from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
-from okto_pulse.core.ports.spec_planning_manifest import SpecPlanningManifestUnavailable
-from okto_pulse.core.domain.validation_cycle import (
+from pulse_lite.api import validation_cycles
+from pulse_lite.api.auth_deps import require_user
+from core.domain.quality_assessment import AssessmentSubjectType
+from core.domain.spec_planning import SpecPlanningManifest
+from core.ports.spec_planning_manifest import SpecPlanningManifestUnavailable
+from core.domain.validation_cycle import (
     ValidationCycleCheckSummary,
     ValidationCycleResultSummary,
     ValidationCycleResultType,
@@ -21,7 +21,7 @@ from okto_pulse.core.domain.validation_cycle import (
     ValidationTechnicalAudit,
     ValidationTechnicalAuditDetails,
 )
-from okto_pulse.core.ports.validation_cycle import (
+from core.ports.validation_cycle import (
     ValidationCycleReadAccessDenied,
     ValidationCycleResultNotFound,
 )
@@ -47,7 +47,7 @@ class _Reader:
         return self.summary
 
     async def get_workspace_revisions(self, query, **kwargs):
-        from okto_pulse.core.domain.workspace_revisions import WorkspaceRevisions
+        from core.domain.workspace_revisions import WorkspaceRevisions
         self.workspace_query = query
         self.workspace_actor = kwargs
         if self.cycle_error is not None:
@@ -180,7 +180,7 @@ def test_rest_single_maps_zero_visible_leaf_to_403() -> None:
 
 def test_rest_explicit_planning_read_preserves_unavailable_components():
     from dataclasses import replace
-    from okto_pulse.core.domain.spec_planning_readiness import (
+    from core.domain.spec_planning_readiness import (
         PLANNING_COMPONENTS, SpecPlanningComponent, SpecPlanningReadiness,
     )
 

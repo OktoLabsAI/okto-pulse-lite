@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.orphan_integrity import (
+from core.kg.orphan_integrity import (
     InMemoryOrphanAuditSink,
     SAFE_ORPHAN_SAMPLE_FIELDS,
     ZERO_ORPHAN_VALIDATION_FAILED,
@@ -21,7 +21,7 @@ from okto_pulse.core.kg.orphan_integrity import (
     schema_node_types_for_orphan_scanner,
     schema_relationship_pairs_for_orphan_scanner,
 )
-from okto_pulse.core.kg.primitives import _apply_graph_node_create
+from core.kg.primitives import _apply_graph_node_create
 from kg_schema_testing import (
     MULTI_REL_TYPES,
     NODE_TYPES,
@@ -29,7 +29,7 @@ from kg_schema_testing import (
     open_materialized_board_connection as open_board_connection,
     resolve_relationship_endpoint_pair,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from core.kg.transaction import TransactionOrchestrator
 from kg_registry_testing import (
     RealBoardCypherExecutorForTests,
     configure_test_kg_registry,

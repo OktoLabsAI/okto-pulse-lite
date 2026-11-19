@@ -25,7 +25,7 @@ pytestmark = pytest.mark.asyncio
 async def test_ac1_choice_option_fields_present():
     """AC1 — ChoiceOption.model_dump() contains recommended (default False) and
     tradeoff (default None)."""
-    from okto_pulse.core.models.schemas import ChoiceOption
+    from core.models.schemas import ChoiceOption
 
     opt = ChoiceOption(id="o1", label="Option 1")
     dumped = opt.model_dump()
@@ -37,7 +37,7 @@ async def test_ac1_choice_option_fields_present():
 
 async def test_ac1_ideation_qa_choice_option_fields_present():
     """AC1 — IdeationQAChoiceOption.model_dump() contains recommended and tradeoff."""
-    from okto_pulse.core.models.schemas import IdeationQAChoiceOption
+    from core.models.schemas import IdeationQAChoiceOption
 
     opt = IdeationQAChoiceOption(id="o1", label="Option 1")
     dumped = opt.model_dump()
@@ -49,7 +49,7 @@ async def test_ac1_ideation_qa_choice_option_fields_present():
 
 async def test_ac1_refinement_qa_choice_option_fields_present():
     """AC1 — RefinementQAChoiceOption.model_dump() contains recommended and tradeoff."""
-    from okto_pulse.core.models.schemas import RefinementQAChoiceOption
+    from core.models.schemas import RefinementQAChoiceOption
 
     opt = RefinementQAChoiceOption(id="o1", label="Option 1")
     dumped = opt.model_dump()
@@ -61,7 +61,7 @@ async def test_ac1_refinement_qa_choice_option_fields_present():
 
 async def test_ac1_spec_qa_choice_option_fields_present():
     """AC1 — SpecQAChoiceOption.model_dump() contains recommended and tradeoff."""
-    from okto_pulse.core.models.schemas import SpecQAChoiceOption
+    from core.models.schemas import SpecQAChoiceOption
 
     opt = SpecQAChoiceOption(id="o1", label="Option 1")
     dumped = opt.model_dump()
@@ -73,7 +73,7 @@ async def test_ac1_spec_qa_choice_option_fields_present():
 
 async def test_ac1_set_recommended_and_tradeoff():
     """AC1 — Fields can be set to non-default values."""
-    from okto_pulse.core.models.schemas import SpecQAChoiceOption
+    from core.models.schemas import SpecQAChoiceOption
 
     opt = SpecQAChoiceOption(id="o2", label="Preferred Option", recommended=True, tradeoff="Higher cost")
     dumped = opt.model_dump()
@@ -89,7 +89,7 @@ async def test_ac1_set_recommended_and_tradeoff():
 async def test_ac6_legacy_dict_deserialization_choice_option():
     """AC6 — ChoiceOption built from legacy {id, label} dict (no recommended/tradeoff)
     gets recommended=False and tradeoff=None via Pydantic defaults."""
-    from okto_pulse.core.models.schemas import ChoiceOption
+    from core.models.schemas import ChoiceOption
 
     legacy = {"id": "opt1", "label": "Legacy Option"}
     opt = ChoiceOption.model_validate(legacy)
@@ -99,7 +99,7 @@ async def test_ac6_legacy_dict_deserialization_choice_option():
 
 async def test_ac6_legacy_dict_deserialization_ideation_qa():
     """AC6 — IdeationQAChoiceOption from legacy dict gets defaults."""
-    from okto_pulse.core.models.schemas import IdeationQAChoiceOption
+    from core.models.schemas import IdeationQAChoiceOption
 
     legacy = {"id": "opt1", "label": "Legacy Option"}
     opt = IdeationQAChoiceOption.model_validate(legacy)
@@ -109,7 +109,7 @@ async def test_ac6_legacy_dict_deserialization_ideation_qa():
 
 async def test_ac6_legacy_dict_deserialization_refinement_qa():
     """AC6 — RefinementQAChoiceOption from legacy dict gets defaults."""
-    from okto_pulse.core.models.schemas import RefinementQAChoiceOption
+    from core.models.schemas import RefinementQAChoiceOption
 
     legacy = {"id": "opt1", "label": "Legacy Option"}
     opt = RefinementQAChoiceOption.model_validate(legacy)
@@ -119,7 +119,7 @@ async def test_ac6_legacy_dict_deserialization_refinement_qa():
 
 async def test_ac6_legacy_dict_deserialization_spec_qa():
     """AC6 — SpecQAChoiceOption from legacy dict gets defaults."""
-    from okto_pulse.core.models.schemas import SpecQAChoiceOption
+    from core.models.schemas import SpecQAChoiceOption
 
     legacy = {"id": "opt1", "label": "Legacy Option"}
     opt = SpecQAChoiceOption.model_validate(legacy)
@@ -131,7 +131,7 @@ async def test_ac6_legacy_choices_list_via_response_schema():
     """AC6 — A list of legacy dicts in *Response schema choices field
     is deserialized to ChoiceOption instances with recommended=False/tradeoff=None."""
     from datetime import datetime, timezone
-    from okto_pulse.core.models.schemas import IdeationQAResponse
+    from core.models.schemas import IdeationQAResponse
 
     now = datetime.now(timezone.utc)
     # Simulate legacy DB row: choices stored as list of {id, label} dicts
@@ -168,7 +168,7 @@ async def test_ac7_response_schema_includes_recommended_tradeoff_in_payload():
     """AC7 — A *Response schema containing a structured choice (with recommended/tradeoff set)
     includes those fields in model_dump() output — they are NOT filtered out."""
     from datetime import datetime, timezone
-    from okto_pulse.core.models.schemas import SpecQAResponse
+    from core.models.schemas import SpecQAResponse
 
     now = datetime.now(timezone.utc)
     response = SpecQAResponse.model_validate({
@@ -203,7 +203,7 @@ async def test_ac7_response_schema_includes_recommended_tradeoff_in_payload():
 async def test_ac7_refinement_response_schema_includes_fields():
     """AC7 — RefinementQAResponse model_dump includes recommended/tradeoff in choices."""
     from datetime import datetime, timezone
-    from okto_pulse.core.models.schemas import RefinementQAResponse
+    from core.models.schemas import RefinementQAResponse
 
     now = datetime.now(timezone.utc)
     response = RefinementQAResponse.model_validate({

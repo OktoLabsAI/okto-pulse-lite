@@ -7,11 +7,11 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
 )
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.mcp import server
+from core.domain.permissions import PermissionSet
+from core.mcp import server
 
 
 BOARD_ID = "board-inline-kg-operation"

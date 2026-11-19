@@ -11,24 +11,24 @@ from test_delivery_inline_execution import (
     counts,
 )
 from test_delivery_execution_sets import seed_scope, native_verifier as _native_verifier
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Card,
     Spec,
     CardDeliveryEvidenceRecordRow as Record,
 )
-from okto_pulse.core.models.delivery_evidence import (
+from core.models.delivery_evidence import (
     CardDeliveryEvidenceBatchCommand,
     CardDeliveryEvidenceCommand,
     DeliveryBatchEntryError,
 )
-from okto_pulse.core.domain.delivery_evidence import (
+from core.domain.delivery_evidence import (
     CardDeliveryScope,
     DeliveryBinding,
     DeliveryScope,
     evaluate_delivery_coverage,
 )
-from okto_pulse.core.services.delivery_evidence import require_card_delivery
-from okto_pulse.core.application.use_cases.base import PermissionDeniedError
+from core.services.delivery_evidence import require_card_delivery
+from core.application.use_cases.base import PermissionDeniedError
 
 db = _db
 composed = _composed
@@ -77,7 +77,7 @@ async def test_mixed_declarations_persist_and_gate_matches_rollup(
     empty = next(row for row in projection['per_card'] if row['card_id'] == 'criteria-card')['delivery_completeness']
     assert (empty['percent'], empty['planned'], empty['total']) == (0, 2, 2)
     assert next(row for row in projection['per_card'] if row['card_id'] == 'scope-test-card')['delivery_completeness'] is None
-    from okto_pulse.core.services import delivery_evidence as gate
+    from core.services import delivery_evidence as gate
 
     monkeypatch.setattr(
         gate, "delivery_store", lambda _: uow.services.delivery_evidence

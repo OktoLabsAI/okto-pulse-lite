@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.ports.consolidation import (
+from core.ports.consolidation import (
     build_exact_consolidation_compensation_binding,
 )
 
-from okto_pulse.core.application.rebuild_processor import (
+from core.application.rebuild_processor import (
     CompensationAction,
     QueueObservation,
     RebuildCheckpoint,

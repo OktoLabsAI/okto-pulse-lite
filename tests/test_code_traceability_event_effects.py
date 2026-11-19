@@ -8,21 +8,21 @@ from datetime import datetime, timezone
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_code_traceability_event_effects import (
+from pulse_lite.adapters.sqlalchemy_code_traceability_event_effects import (
     CommunitySqlAlchemyCodeTraceabilityEventEffects,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import ActivityLog, Base, Spec
-from okto_pulse.core.events.types import (
+from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Base, Spec
+from core.events.types import (
     CodeEvidenceLinked,
     CodeTraceabilityWaiverCleared,
     CodeTraceabilityWaiverCreated,
 )
-from okto_pulse.core.ports.code_traceability_event_effects import (
+from core.ports.code_traceability_event_effects import (
     CodeTraceabilityEventEffectsPort,
 )
 
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 _NATIVE_ARCHITECTURE = ArchitectureAdoptionScope(
     board_id="board-1", spec_id="spec-1", adopted_in_edition=1,

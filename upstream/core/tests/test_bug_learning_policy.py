@@ -9,10 +9,10 @@ from pydantic import ValidationError
 from test_r01a_boards_uow import client  # noqa: F401
 from test_default_board_config_api import _isolate_committed_global_templates  # noqa: F401
 from test_default_cognitive_policy_authority import BASE, _agent
-from okto_pulse.community.api.default_board_config import router
-from okto_pulse.core.domain.bug_learning_policy import bug_learning_closeout_mode, requires_bug_learning_capture
-from okto_pulse.core.domain.enums import CardStatus, CardType
-from okto_pulse.core.models.schemas import BoardSettings
+from pulse_lite.api.default_board_config import router
+from core.domain.bug_learning_policy import bug_learning_closeout_mode, requires_bug_learning_capture
+from core.domain.enums import CardStatus, CardType
+from core.models.schemas import BoardSettings
 
 
 @pytest.mark.parametrize('raw', [None, {}, {'skip_cognitive_consolidation': True}, {'cognitive_readiness_policy': 'blocking'}])
@@ -77,8 +77,8 @@ def test_executor_new_template_inherits_omitted_human_capture_policy(client, pol
 @pytest.mark.asyncio
 @pytest.mark.parametrize('policy,required', [('advisory', False), ('blocking', True)])
 async def test_preview_keeps_required_learning_as_request_input_without_writing(monkeypatch, policy, required):
-    from okto_pulse.core.application.use_cases import allowed_transitions as module
-    from okto_pulse.core.application.use_cases.base import ActorContext
+    from core.application.use_cases import allowed_transitions as module
+    from core.application.use_cases.base import ActorContext
 
     board = SimpleNamespace(id='board', settings={'bug_learning_closeout': policy})
     bug = SimpleNamespace(id='bug', board_id='board', card_type=CardType.BUG, status=CardStatus.IN_PROGRESS)

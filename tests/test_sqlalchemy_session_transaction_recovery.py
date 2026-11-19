@@ -10,22 +10,22 @@ import pytest
 from sqlalchemy import event, text
 from sqlalchemy.exc import PendingRollbackError
 
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     CommunityDatabaseRuntime,
     build_community_engine,
     build_community_session_factory,
 )
-from okto_pulse.community.adapters import sqlalchemy_database as database_mod
-from okto_pulse.core.kg import canonical_partition_integrity
-from okto_pulse.core.ports.relational_runtime import (
+from pulse_lite.adapters import sqlalchemy_database as database_mod
+from core.kg import canonical_partition_integrity
+from core.ports.relational_runtime import (
     RelationalRuntime,
     configure_database_runtime,
 )
-from okto_pulse.core.runtime_context import (
+from core.runtime_context import (
     capture_runtime_values_for_tests,
     restore_runtime_values_for_tests,
 )
-from okto_pulse.core.services import kg_health_service
+from core.services import kg_health_service
 
 
 class _Session:

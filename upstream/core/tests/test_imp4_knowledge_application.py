@@ -1,7 +1,7 @@
 """Application/MCP contracts for selective Knowledge propagation v2 (IMP4)."""
 
 from __future__ import annotations
-from okto_pulse.core.domain.enums import CardStatus, CardType
+from core.domain.enums import CardStatus, CardType
 
 from datetime import datetime, timezone
 import hashlib
@@ -11,55 +11,55 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.application.knowledge_propagation_projection import (
+from core.application.knowledge_propagation_projection import (
     project_card_create_response,
     project_knowledge_propagation_error,
     project_knowledge_mutation_response,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.knowledge_propagation import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.knowledge_propagation import (
     CreateCardKnowledgeV2Command,
     CreateCardKnowledgeV2UseCase,
     KnowledgeCreationRaceError,
 )
-from okto_pulse.core.application.use_cases.mcp_spec_crud import (
+from core.application.use_cases.mcp_spec_crud import (
     McpDeriveSpecCommand,
 )
-from okto_pulse.core.domain.knowledge_selection import (
+from core.domain.knowledge_selection import (
     KnowledgeAssignment,
     KnowledgePropagationContractError,
     KnowledgePropagationMode,
     KnowledgeSelectionState,
 )
-from okto_pulse.core.domain.resource_revision import ResourceRevisionStamp
-from okto_pulse.core.models.knowledge_propagation import (
+from core.domain.resource_revision import ResourceRevisionStamp
+from core.models.knowledge_propagation import (
     DeriveSpecKnowledgeRequest,
     KnowledgeAssignmentDropRequest,
     KnowledgeAssignmentRefreshRequest,
     KnowledgeAssignmentReplaceRequest,
     KnowledgePropagationEnvelopeV2,
 )
-from okto_pulse.core.models.schemas import CardCreate
-from okto_pulse.core.ports.application_persistence import (
+from core.models.schemas import CardCreate
+from core.ports.application_persistence import (
     ApplicationRecordConflictError,
 )
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.ports.knowledge_propagation import (
     KnowledgeMutationKind,
     KnowledgeMutationOutcome,
     KnowledgeMutationReceipt,
     KnowledgePropagationPortError,
     KnowledgeTargetKey,
 )
-from okto_pulse.core.ports.spec_resource_propagation import (
+from core.ports.spec_resource_propagation import (
     ResourcePropagationBoardFact,
     ResourcePropagationCardRecord,
     ResourcePropagationSpecFact,
     register_spec_resource_propagation_store,
 )
-from okto_pulse.core.services.spec_resource_propagation import (
+from core.services.spec_resource_propagation import (
     SpecResourcePropagationService,
 )
-from okto_pulse.core.services.knowledge_propagation import (
+from core.services.knowledge_propagation import (
     KnowledgeMutationPreparation,
     KnowledgeMutationResultV2,
     KnowledgeMutationResultV2Projector,
@@ -444,7 +444,7 @@ async def test_mcp_derivation_rejects_removed_selector_before_target() -> None:
 
 @pytest.mark.parametrize("replay,refinement_id", [(False, None), (True, None), (True, "new-parent")])
 async def test_ideation_derivation_uses_native_preflight_and_parent_specific_replay(replay, refinement_id) -> None:
-    from okto_pulse.core.application.use_cases.knowledge_propagation import (
+    from core.application.use_cases.knowledge_propagation import (
         DeriveSpecKnowledgeV2Command, DeriveSpecKnowledgeV2UseCase,
     )
     uow = _Uow(replay=replay)
@@ -496,8 +496,8 @@ async def test_ideation_derivation_uses_native_preflight_and_parent_specific_rep
 
 
 async def test_ideation_derivation_rejects_foreign_board_before_preflight() -> None:
-    from okto_pulse.core.application.use_cases.base import EntityNotFoundError
-    from okto_pulse.core.application.use_cases.knowledge_propagation import (
+    from core.application.use_cases.base import EntityNotFoundError
+    from core.application.use_cases.knowledge_propagation import (
         DeriveSpecKnowledgeV2Command, DeriveSpecKnowledgeV2UseCase,
     )
     uow = _Uow()
@@ -772,7 +772,7 @@ async def test_v2_resource_exclusion_preserves_non_knowledge_autocopy(
     async def _allow_mockups(*args: Any, **kwargs: Any) -> None:
         del args, kwargs
 
-    from okto_pulse.core.services import design_system
+    from core.services import design_system
 
     store = _Store()
     register_spec_resource_propagation_store(store)  # type: ignore[arg-type]

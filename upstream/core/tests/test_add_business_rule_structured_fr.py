@@ -14,11 +14,11 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Spec, SpecStatus
-from okto_pulse.core.services.analytics_service import resolve_linked_fr_indices
-from okto_pulse.core.services.main import SpecService
-from okto_pulse.core.domain.permissions import get_builtin_presets, resolve_permissions
+from core.services.analytics_service import resolve_linked_fr_indices
+from core.services.main import SpecService
+from core.domain.permissions import get_builtin_presets, resolve_permissions
 
 pytestmark = pytest.mark.asyncio
 

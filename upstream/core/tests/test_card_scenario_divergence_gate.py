@@ -4,7 +4,7 @@ import copy
 import pytest
 
 from sqlalchemy_test_models import Card, CardStatus, Spec
-from okto_pulse.core.domain.card_scenario_references import analyze_card_scenario_references
+from core.domain.card_scenario_references import analyze_card_scenario_references
 from test_r4_test2_test_card_gate_behavior import _seed_test_card, _call
 
 

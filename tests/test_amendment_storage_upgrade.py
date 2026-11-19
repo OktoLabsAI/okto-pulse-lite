@@ -5,13 +5,13 @@ import json
 import sqlite3
 import pytest
 
-from okto_pulse.community.adapters import amendment_storage_upgrade as upgrade
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters import amendment_storage_upgrade as upgrade
+from pulse_lite.adapters.current_relational_schema import (
     APPLICATION_ID, StorageFormatError, current_schema_contract, inspect_current_schema,
 )
-from okto_pulse.community.adapters.historical_relational_schema import historical_schema_contract, inspect_historical_schema
-from okto_pulse.community.adapters.sqlite_verification_currentness import install_verification_currentness_functions
-from okto_pulse.community.adapters.storage_upgrade_v043 import StorageUpgradeError, _table_fingerprint
+from pulse_lite.adapters.historical_relational_schema import historical_schema_contract, inspect_historical_schema
+from pulse_lite.adapters.sqlite_verification_currentness import install_verification_currentness_functions
+from pulse_lite.adapters.storage_upgrade_v043 import StorageUpgradeError, _table_fingerprint
 import test_verification_storage_upgrade as historical
 
 format406 = historical.format406
@@ -90,7 +90,7 @@ def test_failed_verification_never_publishes_partial_copy(source, tmp_path, monk
 
 
 def test_existing406_conversion_keeps_frozen407_destination():
-    from okto_pulse.community.adapters import verification_storage_upgrade as historical
+    from pulse_lite.adapters import verification_storage_upgrade as historical
     assert historical.SCHEMA_VERSION == 407
     assert historical.current_schema_contract().objects == historical_schema_contract(407).objects
     assert historical.current_schema_contract().objects != current_schema_contract().objects

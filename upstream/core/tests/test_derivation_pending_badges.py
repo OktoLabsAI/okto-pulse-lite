@@ -12,7 +12,7 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.infra.database import get_session_factory
+from core.infra.database import get_session_factory
 from sqlalchemy_test_models import (
     Board,
     Ideation,
@@ -23,8 +23,8 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import IdeationSummary, RefinementSummary
-from okto_pulse.core.services.main import IdeationService, RefinementService
+from core.models.schemas import IdeationSummary, RefinementSummary
+from core.services.main import IdeationService, RefinementService
 
 USER = "derivation-pending-badge-user"
 

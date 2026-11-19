@@ -7,7 +7,7 @@ Exercises the full chain on a tempdir-scoped board:
     Global discovery DecisionDigest.
 
 After the commit + one outbox-worker tick the test asserts every layer reports
-``healthy=True`` via :mod:`okto_pulse.core.kg.health`. Any regression in one
+``healthy=True`` via :mod:`core.kg.health`. Any regression in one
 of the previously-fixed layers (Spec 1 Grafx close, Spec 2 queue drain, Spec 3
 embedder readiness, Spec 4.2/4.3 CLI + seed) fails this one test — which is
 exactly the point.
@@ -51,7 +51,7 @@ def _restore_conftest_engine(preserve_relational_runtime):
 def e2e_tempdir(monkeypatch):
     """Redirect KG base dir + SQLite DB into a throwaway directory.
 
-    The env vars must be set before any ``okto_pulse.core`` module is imported
+    The env vars must be set before any ``core`` module is imported
     by the test body, which happens inside the fixture (lazy import). The
     teardown calls :func:`close_all_connections` so Windows can rm the
     ``.grafx`` directories — without it, the global discovery singleton holds
@@ -102,24 +102,24 @@ async def test_full_pipeline_commits_and_all_layers_report_healthy(e2e_tempdir, 
     # Lazy imports so the env vars from the fixture take effect before any
     # module reads from `get_settings()`.
 
-    from okto_pulse.core.infra.database import (
+    from core.infra.database import (
         create_database,
         get_session_factory,
         init_db,
     )
-    from okto_pulse.core.application.processors.global_outbox import GlobalOutboxProcessor
-    from okto_pulse.core.kg.health import (
+    from core.application.processors.global_outbox import GlobalOutboxProcessor
+    from core.kg.health import (
         check_global,
         check_graph,
         check_graph_node_refs,
         check_outbox,
         check_queue,
     )
-    from okto_pulse.core.kg.interfaces.registry import (
+    from core.kg.interfaces.registry import (
         reset_registry_for_tests,
     )
     from kg_registry_testing import configure_real_graph_and_data_test_kg_registry
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         add_edge_candidate,
         begin_consolidation,
         commit_consolidation,
@@ -127,7 +127,7 @@ async def test_full_pipeline_commits_and_all_layers_report_healthy(e2e_tempdir, 
         propose_reconciliation,
     )
     from kg_schema_testing import bootstrap_board_graph
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         AddEdgeCandidateRequest,
         BeginConsolidationRequest,
         CommitConsolidationRequest,
@@ -156,7 +156,7 @@ async def test_full_pipeline_commits_and_all_layers_report_healthy(e2e_tempdir, 
         global_discovery_writer_scope,
     )
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,
@@ -192,8 +192,8 @@ async def test_full_pipeline_commits_and_all_layers_report_healthy(e2e_tempdir, 
     # health module is trying to assert. Returning ``[]`` forces the
     # reconciliation engine to ADD every candidate, which is exactly what we
     # want for a fresh board.
-    import okto_pulse.core.kg.primitives as _primitives_mod
-    import okto_pulse.core.kg.search as _search_mod
+    import core.kg.primitives as _primitives_mod
+    import core.kg.search as _search_mod
 
     monkeypatch.setattr(
         _search_mod, "find_similar_for_candidate", lambda **_: [], raising=True

@@ -25,7 +25,7 @@ from pathlib import Path
 import pytest
 from kg_registry_testing import configure_real_graph_test_kg_registry
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
+from core.kg.blocking_io import run_blocking_graph_io
 
 pytestmark = pytest.mark.asyncio
 
@@ -65,7 +65,7 @@ def dedup_tempdir(monkeypatch):
             "total_nodes": 1,
         }
 
-    import okto_pulse.core.services.kg_health_service as health_service
+    import core.services.kg_health_service as health_service
 
     monkeypatch.setattr(health_service, "get_kg_health", _healthy)
 
@@ -103,13 +103,13 @@ async def _drive_one_session(
     the allowlisted technical root and adds an explicit belongs_to edge instead
     of creating a standalone Entity.
     """
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         add_edge_candidate,
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         AddEdgeCandidateRequest,
         BeginConsolidationRequest,
         CommitConsolidationRequest,
@@ -295,13 +295,13 @@ async def _drive_spec_worker_session(
     spec_payload: dict,
     agent_id: str = "system:historical_consolidation",
 ):
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         add_edge_candidate,
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         AddEdgeCandidateRequest,
         BeginConsolidationRequest,
         CommitConsolidationRequest,
@@ -311,11 +311,11 @@ async def _drive_spec_worker_session(
         NodeCandidate,
         ProposeReconciliationRequest,
     )
-    from okto_pulse.core.application.processors.consolidation import (
+    from core.application.processors.consolidation import (
         _worker_edge_to_candidate,
         _worker_node_to_candidate,
     )
-    from okto_pulse.core.application.processors.deterministic_kg import (
+    from core.application.processors.deterministic_kg import (
         DeterministicWorker,
     )
 
@@ -383,12 +383,12 @@ async def _drive_spec_worker_session(
 
 async def _bootstrap_test_board(monkeypatch):
     """Common setup: create DB schema + board, stub similarity search, return ids."""
-    from okto_pulse.core.infra.database import (
+    from core.infra.database import (
         create_database,
         get_session_factory,
         init_db,
     )
-    from okto_pulse.core.kg.interfaces.registry import (
+    from core.kg.interfaces.registry import (
         reset_registry_for_tests,
     )
     from kg_registry_testing import configure_real_graph_test_kg_registry
@@ -422,8 +422,8 @@ async def _bootstrap_test_board(monkeypatch):
 
     # Same trick as the e2e test — fresh boards have no HNSW data, the
     # fallback similarity search races Windows file locks. Force ADD.
-    import okto_pulse.core.kg.primitives as _prim
-    import okto_pulse.core.kg.search as _search
+    import core.kg.primitives as _prim
+    import core.kg.search as _search
 
     monkeypatch.setattr(
         _search, "find_similar_for_candidate", lambda **_: [], raising=True
@@ -731,13 +731,13 @@ async def test_tc3_update_op_increments_nodes_updated_not_merged(
     target_node_id routes through orch.update_node, so nodes_updated == 1 and
     nodes_merged == 0 (UPDATE is not miscounted as MERGE), and the counters sum
     closes. Fails before IMPL-3 rework (no update_node call site)."""
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         add_edge_candidate,
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         AddEdgeCandidateRequest,
         BeginConsolidationRequest,
         CommitConsolidationRequest,
@@ -855,13 +855,13 @@ async def test_cross_artifact_update_preserves_source_provenance(
 ):
     """A child session may reconcile a parent reference, but its content hash
     must not replace the parent artifact's provenance anchor."""
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         add_edge_candidate,
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         AddEdgeCandidateRequest,
         BeginConsolidationRequest,
         CommitConsolidationRequest,
@@ -1252,12 +1252,12 @@ async def test_ts7_tech_entity_dedup_cross_spec(dedup_tempdir, monkeypatch):
     session_factory, board_id, _spec_id = await _bootstrap_test_board(monkeypatch)
     tech_ref = "tech_entities.yml"
 
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         BeginConsolidationRequest,
         CommitConsolidationRequest,
         KGNodeType,

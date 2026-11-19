@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 
 
 @pytest.mark.asyncio

@@ -10,15 +10,15 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.event_bus import KGEvent
-from okto_pulse.core.kg.interfaces.registry import (
+from core.kg.interfaces.event_bus import KGEvent
+from core.kg.interfaces.registry import (
     reset_registry_for_tests,
 )
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.providers.testing.memory import InMemorySessionStore
-from okto_pulse.core.kg.providers.testing.memory_audit_repo import InMemoryAuditRepository
-from okto_pulse.core.kg.providers.testing.memory_event_bus import InMemoryEventBus
-from okto_pulse.core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
+from core.kg.providers.testing.memory import InMemorySessionStore
+from core.kg.providers.testing.memory_audit_repo import InMemoryAuditRepository
+from core.kg.providers.testing.memory_event_bus import InMemoryEventBus
+from core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
 
 
 @pytest.fixture(autouse=True)
@@ -109,7 +109,7 @@ class TestBackwardCompat:
     """ts_a3dada66 — AC-9, AC-10."""
 
     def test_cypher_templates_importable(self):
-        from okto_pulse.core.kg import cypher_templates as tpl
+        from core.kg import cypher_templates as tpl
 
         assert hasattr(tpl, "GET_DECISION_HISTORY")
         assert hasattr(tpl, "FIND_CONTRADICTIONS_ALL")
@@ -139,7 +139,7 @@ class TestBackwardCompat:
         assert isinstance(SCHEMA_VERSION, str) and SCHEMA_VERSION.count(".") == 2
 
     def test_all_interfaces_importable(self):
-        from okto_pulse.core.kg.interfaces import (
+        from core.kg.interfaces import (
             AuthContext,
             AuditRepository,
             CacheBackend,
@@ -185,13 +185,13 @@ class TestE2EInMemory:
 
         store.bootstrap("test-board")
 
-        from okto_pulse.core.kg.schemas import (
+        from core.kg.schemas import (
             AddNodeCandidateRequest,
             BeginConsolidationRequest,
             AbortConsolidationRequest,
             NodeCandidate,
         )
-        from okto_pulse.core.kg.primitives import (
+        from core.kg.primitives import (
             add_node_candidate,
             abort_consolidation,
             begin_consolidation,
@@ -288,13 +288,13 @@ class TestE2EInMemory:
         )
 
         from datetime import datetime, timezone
-        from okto_pulse.core.kg.interfaces.audit_dtos import (
+        from core.kg.interfaces.audit_dtos import (
             ConsolidationAuditData,
             OutboxEventData,
         )
-        from okto_pulse.core.kg.session_manager import compute_content_hash
-        from okto_pulse.core.kg.schemas import BeginConsolidationRequest
-        from okto_pulse.core.kg.primitives import begin_consolidation
+        from core.kg.session_manager import compute_content_hash
+        from core.kg.schemas import BeginConsolidationRequest
+        from core.kg.primitives import begin_consolidation
 
         content = "unchanged content"
         h = compute_content_hash(content, "art-nc", "b1")

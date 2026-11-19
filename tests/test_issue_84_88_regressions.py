@@ -11,8 +11,8 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 from starlette.testclient import TestClient
 
-from okto_pulse.community import acceptance, cli
-from okto_pulse.community.config import CommunitySettings
+from pulse_lite import acceptance, cli
+from pulse_lite.config import CommunitySettings
 
 
 @pytest.fixture(autouse=True)

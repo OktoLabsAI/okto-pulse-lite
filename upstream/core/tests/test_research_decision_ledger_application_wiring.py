@@ -7,17 +7,17 @@ import pytest
 from unittest.mock import AsyncMock
 from test_imp4_knowledge_application import _KnowledgeFacade
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.mcp_refinement_crud import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.mcp_refinement_crud import (
     McpMoveRefinementCommand,
     McpMoveRefinementUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_spec_crud import (
+from core.application.use_cases.mcp_spec_crud import (
     McpDeriveSpecCommand,
     McpDeriveSpecUseCase,
 )
-from okto_pulse.core.domain.enums import RefinementStatus
-from okto_pulse.core.domain.research_decision_ledger import (
+from core.domain.enums import RefinementStatus
+from core.domain.research_decision_ledger import (
     ResearchDecisionAnchor,
     ResearchDecisionAnchorType,
     ResearchDecisionContent,

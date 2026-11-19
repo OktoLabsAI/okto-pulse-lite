@@ -12,7 +12,7 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import select
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ArchitectureDesign,
     ArchitectureFindingRun,
@@ -23,12 +23,12 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.architecture import ArchitectureFindingRunStore
+from core.services.architecture import ArchitectureFindingRunStore
 
 
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.permissions import PermissionSet
+from core.ports.permission_policy import registered_permission_flags
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 USER_ID = "architecture-mcp-agent"
 
@@ -175,7 +175,7 @@ def _topology_diagrams() -> list[dict]:
 
 @pytest_asyncio.fixture
 async def _seed_spec_card():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     db_factory = get_session_factory()
     board_id = _id("architecture-mcp-board")
@@ -215,7 +215,7 @@ async def _seed_spec_card():
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     tool = await mcp_server.mcp.get_tool(name)
@@ -382,7 +382,7 @@ async def test_mcp_rejects_invalid_architecture_payload_with_context(_seed_spec_
 
 @pytest.mark.asyncio
 async def test_mcp_save_requires_acknowledgement_for_structured_topology_warnings(_seed_spec_card):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     board_id, spec_id, _ = _seed_spec_card
     warning_diagrams = _topology_diagrams()
@@ -428,9 +428,9 @@ async def test_rest_and_mcp_save_acknowledgement_required_payloads_match_semanti
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
 
-    from okto_pulse.community.api.architecture import router as architecture_router
-    from okto_pulse.community.api.auth_deps import require_user
-    from okto_pulse.core.infra.database import get_db, get_session_factory
+    from pulse_lite.api.architecture import router as architecture_router
+    from pulse_lite.api.auth_deps import require_user
+    from core.infra.database import get_db, get_session_factory
 
     board_id, spec_id, _ = _seed_spec_card
     warning_diagrams = _topology_diagrams()
@@ -686,8 +686,8 @@ async def test_mcp_validate_architecture_payload_rejects_non_excalidraw_diagram_
 
 @pytest.mark.asyncio
 async def test_mcp_validate_architecture_payload_matches_backend_structured_warning_contract(_seed_spec_card):
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.services.architecture import ArchitectureDesignRepository
+    from core.infra.database import get_session_factory
+    from core.services.architecture import ArchitectureDesignRepository
 
     board_id, spec_id, _ = _seed_spec_card
     entities = _topology_entities()
@@ -758,9 +758,9 @@ async def test_rest_and_mcp_validate_architecture_payload_return_identical_warni
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
 
-    from okto_pulse.community.api.architecture import router as architecture_router
-    from okto_pulse.community.api.auth_deps import require_user
-    from okto_pulse.core.infra.database import get_db, get_session_factory
+    from pulse_lite.api.architecture import router as architecture_router
+    from pulse_lite.api.auth_deps import require_user
+    from core.infra.database import get_db, get_session_factory
 
     board_id, spec_id, _ = _seed_spec_card
     entities = _topology_entities()
@@ -985,7 +985,7 @@ async def test_mcp_blocks_direct_card_architecture_authoring(_seed_spec_card):
 
 @pytest.mark.asyncio
 async def test_mcp_task_context_projects_architecture_findings_full_and_summary(_seed_spec_card):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     board_id, _spec_id, card_id = _seed_spec_card
     db_factory = get_session_factory()
@@ -1100,7 +1100,7 @@ async def test_mcp_task_context_projects_architecture_findings_full_and_summary(
 async def test_mcp_spec_lock_allows_dry_run_but_blocks_architecture_writes(
     _seed_spec_card,
 ):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     board_id, spec_id, _ = _seed_spec_card
     created = await _call(
@@ -1177,7 +1177,7 @@ async def test_mcp_spec_lock_allows_dry_run_but_blocks_architecture_writes(
 
 @pytest.mark.asyncio
 async def test_mcp_architecture_tools_enforce_granular_permissions(_seed_spec_card):
-    from okto_pulse.core.domain.permissions import _build_preset_flags, resolve_permissions
+    from core.domain.permissions import _build_preset_flags, resolve_permissions
 
     board_id, spec_id, card_id = _seed_spec_card
     created = await _call(

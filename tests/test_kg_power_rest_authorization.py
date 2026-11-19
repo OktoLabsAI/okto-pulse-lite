@@ -9,11 +9,11 @@ from unittest.mock import AsyncMock
 import pytest
 from fastapi import HTTPException
 
-from okto_pulse.community.api import kg_routes
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.services import application_kg
+from pulse_lite.api import kg_routes
+from core.application.use_cases.base import ActorContext
+from core.domain.permissions import PermissionSet
+from core.domain.realm import LOCAL_REALM_ID
+from core.services import application_kg
 
 
 BOARD_ID = "board-kg-rest-policy"

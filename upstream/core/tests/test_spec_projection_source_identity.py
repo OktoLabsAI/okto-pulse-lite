@@ -3,9 +3,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.primitives import KGPrimitiveError, _require_spec_source_identity_matches
-from okto_pulse.core.kg.reconciliation import ExistingNodeSummary, reconcile_candidate
-from okto_pulse.core.kg.schemas import NodeCandidate, ReconciliationHint, ReconciliationOperation
+from core.kg.primitives import KGPrimitiveError, _require_spec_source_identity_matches
+from core.kg.reconciliation import ExistingNodeSummary, reconcile_candidate
+from core.kg.schemas import NodeCandidate, ReconciliationHint, ReconciliationOperation
 
 KINDS = [('Requirement', 'fr'), ('Constraint', 'tr'), ('Criterion', 'ac'),
     ('Constraint', 'business_rule'), ('TestScenario', 'test_scenario'),

@@ -10,18 +10,18 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     install_community_sqlite_pragmas,
     build_community_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import (
+from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
     CommunitySqlAlchemyKnowledgePropagationStore,
     is_knowledge_creation_race_error,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     Card,
     Ideation,
@@ -34,12 +34,12 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     Spec,
     SpecKnowledgeBase,
 )
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.domain.knowledge_selection import (
+from core.domain.knowledge_selection import (
     KnowledgeAssignment,
     KnowledgeAssignmentState,
     KnowledgeOriginClass,
@@ -50,13 +50,13 @@ from okto_pulse.core.domain.knowledge_selection import (
     KnowledgeSelectionState,
     KnowledgeTargetType,
 )
-from okto_pulse.core.domain.resource_revision import ResourceRevisionStamp
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.application_persistence import (
+from core.domain.resource_revision import ResourceRevisionStamp
+from core.domain.realm import RealmScope
+from core.ports.application_persistence import (
     ApplicationRecord,
     ApplicationRecordConflictError,
 )
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.ports.knowledge_propagation import (
     KnowledgeMutationKind,
     KnowledgeMutationLedgerEntry,
     KnowledgeMutationPlan,
@@ -71,7 +71,7 @@ from okto_pulse.core.ports.knowledge_propagation import (
     KnowledgeTemporalWindow,
     TemporalKnowledgeAssignment,
 )
-from okto_pulse.core.services.knowledge_propagation import (
+from core.services.knowledge_propagation import (
     KnowledgeMutationCommand,
     KnowledgePropagationService,
     KnowledgePropagationServiceError,
@@ -88,8 +88,8 @@ NOW = datetime(2026, 7, 23, 15, 0, tzinfo=timezone.utc)
 
 
 def _native_spec(**values):
-    from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-    from okto_pulse.core.domain.execution_contract import new_execution_contract
+    from core.domain.architecture_adoption import ArchitectureAdoptionScope
+    from core.domain.execution_contract import new_execution_contract
 
     board_id, spec_id, actor_id = values["board_id"], values["id"], values["created_by"]
     edition = values.get("edition", 1)
@@ -119,7 +119,7 @@ async def propagation_runtime(tmp_path):
     )
     install_community_sqlite_pragmas(engine)
     sessions = build_community_session_factory(engine)
-    from okto_pulse.community.adapters.current_relational_schema import (
+    from pulse_lite.adapters.current_relational_schema import (
         current_schema_contract,
         initialize_current_schema,
     )

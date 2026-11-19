@@ -6,17 +6,17 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_analytics_read import (
+from pulse_lite.adapters.sqlalchemy_analytics_read import (
     CommunitySqlAlchemyAnalyticsReader,
 )
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.api.analytics import _parse_date
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.analytics_read import AnalyticsFilter, AnalyticsQuery
-from okto_pulse.core.ports.application_persistence import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.api.analytics import _parse_date
+from core.domain.realm import RealmScope
+from core.ports.analytics_read import AnalyticsFilter, AnalyticsQuery
+from core.ports.application_persistence import (
     ApplicationFilter,
     ApplicationQuery,
     ApplicationRecord,

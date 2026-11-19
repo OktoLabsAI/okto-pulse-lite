@@ -5,18 +5,18 @@ import time
 from pathlib import Path
 from types import SimpleNamespace
 
-from okto_pulse.community.adapters.composition import (
+from pulse_lite.adapters.composition import (
     configure_community_kg_registry,
 )
-from okto_pulse.community.adapters.global_discovery_recovery_preparation import (
+from pulse_lite.adapters.global_discovery_recovery_preparation import (
     CommunityGlobalDiscoveryRecoveryPreparationOperation,
 )
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from pulse_lite.config import CommunitySettings
+from core.kg.interfaces.registry import get_kg_registry
+from core.ports.global_discovery_recovery_control import (
     RecoveryProgressCounts,
 )
-from okto_pulse.core.ports.materialization_health import CensusStatus
+from core.ports.materialization_health import CensusStatus
 
 
 class _ZeroSourceEvidencePort:

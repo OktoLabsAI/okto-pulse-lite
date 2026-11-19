@@ -14,7 +14,7 @@ from typing import Any, Mapping
 
 import pytest
 
-from okto_pulse.core.ports import (
+from core.ports import (
     KG_DAILY_TICK_JOB_ID,
     KG_TICK_RESCHEDULE_FAILED_SIGNAL,
     RESCHEDULE_FAILED_FORBIDDEN_FIELDS,
@@ -107,7 +107,7 @@ def test_scheduler_job_spec_is_frozen_core_policy_snapshot() -> None:
         interval_minutes=45,
         max_instances=1,
         coalesce=True,
-        handler_ref="okto_pulse.core.application.startup.emit_daily_tick",
+        handler_ref="core.application.startup.emit_daily_tick",
     )
 
     assert dataclasses.is_dataclass(spec)
@@ -118,7 +118,7 @@ def test_scheduler_job_spec_is_frozen_core_policy_snapshot() -> None:
     assert spec.replace_existing is True
     assert (
         spec.handler_ref
-        == "okto_pulse.core.application.startup.emit_daily_tick"
+        == "core.application.startup.emit_daily_tick"
     )
 
     with pytest.raises(dataclasses.FrozenInstanceError):
@@ -126,15 +126,15 @@ def test_scheduler_job_spec_is_frozen_core_policy_snapshot() -> None:
 
 
 def test_runtime_event_bus_port_does_not_shadow_existing_event_buses() -> None:
-    from okto_pulse.core.events.bus import EventBus as DomainEventBus
-    from okto_pulse.core.kg.interfaces.event_bus import EventBus as KgEventBus
+    from core.events.bus import EventBus as DomainEventBus
+    from core.kg.interfaces.event_bus import EventBus as KgEventBus
 
     # The runtime port is a distinct contract with a distinct method name.
     assert RuntimeEventBusPort is not DomainEventBus
     assert RuntimeEventBusPort is not KgEventBus
     assert hasattr(RuntimeEventBusPort, "publish_runtime_event")
     # The ports package must not redefine a generic ``EventBus``.
-    import okto_pulse.core.ports as ports_pkg
+    import core.ports as ports_pkg
 
     assert not hasattr(ports_pkg, "EventBus")
 
@@ -177,7 +177,7 @@ def test_runtime_event_is_immutable_snapshot() -> None:
 def test_ports_layer_is_pure_under_import_boundary_gate() -> None:
     # The spec #12 ImportBoundaryGate (blocking mode) must find NO blocking
     # violation in core/ports/* — the TYPE_CHECKING AsyncSession hint is excluded.
-    from okto_pulse.core.application.boundary import ImportBoundaryGate, ImportBoundaryGateInput
+    from core.application.boundary import ImportBoundaryGate, ImportBoundaryGateInput
 
     report = ImportBoundaryGate().run(ImportBoundaryGateInput(mode="blocking"))
     ports_blocking = [
@@ -191,7 +191,7 @@ def test_ports_layer_is_pure_under_import_boundary_gate() -> None:
 def test_importing_ports_starts_no_runtime() -> None:
     # Importing the ports must not initialise a runtime (scheduler/worker thread),
     # even though the shared core package __init__ chain pulls libraries.
-    from okto_pulse.core.application.boundary import (
+    from core.application.boundary import (
         ImportSideEffectSmokeGate,
         ImportSideEffectSmokeInput,
     )
@@ -199,10 +199,10 @@ def test_importing_ports_starts_no_runtime() -> None:
     report = ImportSideEffectSmokeGate().run(
         ImportSideEffectSmokeInput(
             modules=[
-                "okto_pulse.core.ports.scheduler",
-                "okto_pulse.core.ports.runtime_events",
-                "okto_pulse.core.ports.runtime_settings",
-                "okto_pulse.core.ports.runtime_control",
+                "core.ports.scheduler",
+                "core.ports.runtime_events",
+                "core.ports.runtime_settings",
+                "core.ports.runtime_control",
             ]
         )
     )

@@ -18,9 +18,9 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.mcp import kg_power_tools, kg_query_tools
-from okto_pulse.core.mcp import server as mcp_server
+from core.domain.realm import LOCAL_REALM_ID
+from core.mcp import kg_power_tools, kg_query_tools
+from core.mcp import server as mcp_server
 
 
 class _Agent:
@@ -30,7 +30,7 @@ class _Agent:
 
 
 async def _seed_agent_boards(agent_id: str, n: int = 2) -> list[str]:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy_test_models import Agent, AgentBoard, Board
 
     factory = get_session_factory()
@@ -63,8 +63,8 @@ async def _seed_agent_boards(agent_id: str, n: int = 2) -> list[str]:
 
 
 async def _baseline_boards(agent_id: str) -> list[str]:
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.services.main import AgentService
+    from core.infra.database import get_session_factory
+    from core.services.main import AgentService
 
     async with get_session_factory()() as db:
         return [b.id for b in await AgentService(db).list_boards_for_agent(agent_id)]
@@ -75,12 +75,12 @@ async def _baseline_boards(agent_id: str) -> list[str]:
 
 @pytest.mark.asyncio
 async def test_list_boards_for_agent_use_case_parity() -> None:
-    from okto_pulse.core.application.use_cases import (
+    from core.application.use_cases import (
         ListBoardsForAgentCommand,
         ListBoardsForAgentUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.application.use_cases.base import ActorContext
+    from core.infra.database import get_session_factory
 
     agent_id = f"fu4q-agent-{uuid.uuid4().hex[:8]}"
     seeded = await _seed_agent_boards(agent_id, 2)
@@ -99,7 +99,7 @@ async def test_list_boards_for_agent_use_case_parity() -> None:
 @pytest.mark.asyncio
 async def test_get_user_boards_without_auth_context_fails_closed() -> None:
     """The shared helper must not use get_agent/get_uow as a hidden ACL fallback."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     agent_id = f"fu4q-agent-{uuid.uuid4().hex[:8]}"
     await _seed_agent_boards(agent_id, 2)

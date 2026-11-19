@@ -9,7 +9,7 @@ Scenario mapping (spec d9d30831, card 0c066d12):
   ts_681ca6d4 (TS-R05E-03) — the ledger covers every remaining temporary
                 exception with owner/axis/criterion/oracle.
   ts_7068fa1e (TS-R05E-04) — the auditor ignores non-executable text, files
-                outside src/okto_pulse/core, and transitive-only lock entries (no
+                outside src/core, and transitive-only lock entries (no
                 false positive).
 
 AF-05 extends the same harness: aiofiles is removed from the core runtime
@@ -30,14 +30,14 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.application.boundary.dependency_conformance as _conf_mod
-import okto_pulse.core.application.boundary.dependency_ledger as _ledger_mod
-from okto_pulse.core.application.boundary.dependency_conformance import (
+import core.application.boundary.dependency_conformance as _conf_mod
+import core.application.boundary.dependency_ledger as _ledger_mod
+from core.application.boundary.dependency_conformance import (
     GOVERNED_TECHNICAL_TOKENS,
     audit_dependency_conformance,
     render_report,
 )
-from okto_pulse.core.application.boundary.dependency_ledger import (
+from core.application.boundary.dependency_ledger import (
     CANONICAL_AF40_CARRY_FORWARD_TOKENS,
     CANONICAL_AF40_DEPENDENCY_TOKENS,
     CANONICAL_TEMPORARY_EXCEPTION_TOKENS,
@@ -413,7 +413,7 @@ def test_ts_7068fa1e_ignores_non_executable_text_and_outside_files(tmp_path):
             "notes.py": '# asyncpg is removed in R05-E\nDRIVER = "asyncpg"\nSQL = "import asyncpg here"\n',
         },
         outside_files={
-            # a real import, but OUTSIDE src/okto_pulse/core -> must not be scanned.
+            # a real import, but OUTSIDE src/core -> must not be scanned.
             "tests/test_pg.py": "import asyncpg\n",
             "docs/guide.md": "use asyncpg for postgres\n",
         },
@@ -469,7 +469,7 @@ def test_ledger_module_is_stdlib_only_at_top_level():
 def test_conformance_module_imports_in_isolation(tmp_path):
     code = (
         "import sys\n"
-        "import okto_pulse.core.application.boundary.dependency_conformance as m\n"
+        "import core.application.boundary.dependency_conformance as m\n"
         "rep = m.audit_dependency_conformance(audit_wheel=False)\n"
         "assert hasattr(rep, 'ok')\n"
         "forbidden = ('asyncpg','aiofiles','ladybug','numpy','sentence_transformers','torch','apscheduler')\n"

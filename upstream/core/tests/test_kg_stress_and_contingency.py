@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.contingency import (
+from core.kg.contingency import (
     CONTINGENCY_MANIFEST_FILENAME,
     ContingencyError,
     ContingencyErrorCode,
@@ -23,7 +23,7 @@ from okto_pulse.core.kg.contingency import (
     get_contingency_samples,
     reset_contingency_counter,
 )
-from okto_pulse.core.kg.stress_runner import (
+from core.kg.stress_runner import (
     CI_DESTRUCTIVE_ITERATIONS_FLOOR,
     ChaosMode,
     ChaosOutcome,
@@ -478,7 +478,7 @@ def test_ci_destructive_with_clean_fake_without_release_marker_is_rejected(
 
 def test_kg_chaos_executor_has_release_marker():
     """KGChaosExecutor must carry the marker so CI accepts it."""
-    from okto_pulse.community.adapters.kg_chaos_executor import KGChaosExecutor
+    from pulse_lite.adapters.kg_chaos_executor import KGChaosExecutor
 
     assert getattr(KGChaosExecutor, "release_evidence_executor", False) is True
 
@@ -536,7 +536,7 @@ def test_real_chaos_executor_runs_clean_against_primitives(tmp_path: Path):
     """val_209622e9 #2 production-style proof: the real KGChaosExecutor
     runs against the KG-01.1-5 primitives and reports zero corruption
     across all 5 canonical modes."""
-    from okto_pulse.community.adapters.kg_chaos_executor import KGChaosExecutor
+    from pulse_lite.adapters.kg_chaos_executor import KGChaosExecutor
 
     executor = KGChaosExecutor(
         base_dir=tmp_path / "chaos-scratch",
@@ -591,7 +591,7 @@ def test_contingency_with_explicit_allow_flag_constructs_for_tests(tmp_path: Pat
 def test_contingency_module_does_not_import_alternate_backend():
     """TR16: Plano B/hot-swap must remain backend-port based, no direct
     imports of alternative backends in this spec."""
-    import okto_pulse.core.kg.contingency as module
+    import core.kg.contingency as module
 
     import inspect
     src = inspect.getsource(module)

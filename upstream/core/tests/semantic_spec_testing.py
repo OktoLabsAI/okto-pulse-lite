@@ -1,6 +1,6 @@
 """Current semantic payload fixtures; no conversion or identity allocation."""
 import copy
-from okto_pulse.core.domain.quality_canonicalization import SEMANTIC_FIELD_MANIFEST_V1
+from core.domain.quality_canonicalization import SEMANTIC_FIELD_MANIFEST_V1
 
 def semantic_spec_payload(spec):
     return {**{field: copy.deepcopy(getattr(spec, field, None))

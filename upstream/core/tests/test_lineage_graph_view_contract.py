@@ -4,14 +4,14 @@ from inspect import signature
 
 import pytest
 
-from okto_pulse.core.application.service_catalog import (
+from core.application.service_catalog import (
     CoreApplicationServiceCatalog,
 )
-from okto_pulse.core.ports.traceability import (
+from core.ports.traceability import (
     TraceabilityReadError,
     TraceabilityReadPort,
 )
-from okto_pulse.core.services import traceability as traceability_service
+from core.services import traceability as traceability_service
 
 
 class _CapturingTraceabilityAdapter:

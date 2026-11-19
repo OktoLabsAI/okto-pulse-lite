@@ -2,28 +2,28 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.delivery_evidence import (
+from core.domain.delivery_evidence import (
     DeliveryContribution,
     DeliveryPhase,
     DeliveryWaiverFact,
     evaluate_delivery_coverage,
 )
-from okto_pulse.core.domain.effective_delivery_coverage import (
+from core.domain.effective_delivery_coverage import (
     DeliveryScopeAttestation,
     ScopedImplementationFact,
     ScopedTestFact,
     read_scoped_implementation,
 )
-from okto_pulse.core.domain.effective_delivery_inventory import (
+from core.domain.effective_delivery_inventory import (
     EffectiveDeliveryInventory,
     EffectiveDeliveryObligation,
 )
-from okto_pulse.core.domain.implementation_responsibility import (
+from core.domain.implementation_responsibility import (
     ImplementationResponsibilityPlan,
     RequirementContribution,
 )
-from okto_pulse.core.ports.delivery_inventory import default_delivery_inventory_policy
-from okto_pulse.core.domain.verification_plan import RequiredVerificationScenario
+from core.ports.delivery_inventory import default_delivery_inventory_policy
+from core.domain.verification_plan import RequiredVerificationScenario
 from test_delivery_evidence_domain import BINDING, IMPLEMENTATION, SNAPSHOT, TEST
 
 

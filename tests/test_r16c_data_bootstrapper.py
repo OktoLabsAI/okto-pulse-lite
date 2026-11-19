@@ -1,9 +1,9 @@
 """Current catalog seeds are repeatable and do not rewrite authored permissions."""
 import pytest
 from sqlalchemy import select
-from okto_pulse.community.adapters.relational_schema_lifecycle import make_community_relational_schema_lifecycle_orchestrator
-from okto_pulse.community.adapters.sqlalchemy_database import configure_community_database
-from okto_pulse.community.adapters.sqlalchemy_models import Agent, DiscoveryIntent, PermissionPreset
+from pulse_lite.adapters.relational_schema_lifecycle import make_community_relational_schema_lifecycle_orchestrator
+from pulse_lite.adapters.sqlalchemy_database import configure_community_database
+from pulse_lite.adapters.sqlalchemy_models import Agent, DiscoveryIntent, PermissionPreset
 
 @pytest.mark.asyncio
 async def test_current_seeds_repeat_without_rewriting_authority(tmp_path):

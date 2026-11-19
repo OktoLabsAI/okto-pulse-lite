@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.repositories.relational_boundary_gate import (
+from core.repositories.relational_boundary_gate import (
     RELATIONAL_USE_CASES_BASELINE,
     default_use_cases_path,
     ratchet_baseline_only_shrinks,
@@ -29,7 +29,7 @@ from __future__ import annotations
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from okto_pulse.core.infra.database import get_db, get_db_for_mcp
+from core.infra.database import get_db, get_db_for_mcp
 
 
 async def rogue_rest(db: AsyncSession = Depends(get_db)) -> None:
@@ -45,7 +45,7 @@ _ROGUE_COUNT_FILENAME = "_r01a_imp7_rogue_count_tmp.py"
 _ROGUE_COUNT_SRC = '''"""TEMP rogue: TWO get_db_for_mcp call-sites in the SAME file (count teeth)."""
 from __future__ import annotations
 
-from okto_pulse.core.infra.database import get_db_for_mcp
+from core.infra.database import get_db_for_mcp
 
 
 async def rogue_first() -> None:

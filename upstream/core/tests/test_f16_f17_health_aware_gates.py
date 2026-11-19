@@ -13,18 +13,18 @@ from types import SimpleNamespace
 import pytest
 
 from coordination_fakes import FakeLeaseProvider, FakeWriteLockPort
-import okto_pulse.core.kg.cognitive_closeout_gate as gate_mod
-import okto_pulse.core.services.kg_health_service as kg_health_service
-import okto_pulse.core.services.main as services_main
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.kg.cognitive_closeout_gate import (
+import core.kg.cognitive_closeout_gate as gate_mod
+import core.services.kg_health_service as kg_health_service
+import core.services.main as services_main
+from core.infra.database import get_session_factory
+from core.kg.cognitive_closeout_gate import (
     CognitiveCloseoutGate,
     CognitiveCloseoutOutcome,
     CognitiveCloseoutReason,
     get_closeout_gate_samples,
     reset_closeout_gate_samples,
 )
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItem,
     CognitiveItemStatus,
 )
@@ -36,8 +36,8 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.main import CardService
-from okto_pulse.core.ports.coordination import (
+from core.services.main import CardService
+from core.ports.coordination import (
     register_coordination_providers,
     reset_coordination_providers_for_tests,
 )
@@ -223,7 +223,7 @@ class _SpyGate:
 
 async def _seed_validation_card() -> tuple[str, str]:
     from native_subject_testing import record_native_subject_authority
-    from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+    from core.domain.architecture_adoption import ArchitectureAdoptionScope
     board_id = str(uuid.uuid4())
     spec_id = str(uuid.uuid4())
     card_id = str(uuid.uuid4())

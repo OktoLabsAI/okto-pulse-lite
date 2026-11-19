@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from sqlalchemy_test_models import SpecStatus
-from okto_pulse.core.services import discovery_executor
+from core.services import discovery_executor
 
 
 class _ScalarResult:
@@ -165,7 +165,7 @@ async def test_selector_denial_metric_omits_raw_payload(caplog, monkeypatch):
     monkeypatch.setattr(discovery_executor, "_load_spec_by_id", load_other_board_spec)
     caplog.set_level(
         logging.INFO,
-        logger="okto_pulse.core.services.discovery_executor",
+        logger="core.services.discovery_executor",
     )
 
     with pytest.raises(discovery_executor.DiscoverySelectorExecutionError):

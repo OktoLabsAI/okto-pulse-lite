@@ -8,14 +8,14 @@ import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_authorization import setup, read
 from test_delivery_readiness_batch import statements
 from test_skb3_semantic_guideline_persistence import _native_guideline_binding
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, PermissionPreset
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.domain.guideline_policy import (
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, PermissionPreset
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
+from core.domain.quality_canonicalization import canonical_sha256
+from core.domain.guideline_policy import (
     GuidelineRevision, GuidelineMetric, GuidelineMetricDirection, PolicyEntityType,
 )
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
-from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness
+from core.ports.permission_policy import registered_permission_flags
+from core.services.delivery_readiness import EvaluatedDeliveryReadiness
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]

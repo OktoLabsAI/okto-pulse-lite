@@ -10,15 +10,15 @@ from pathlib import Path
 
 import pytest
 from okto_grafx import connect
-from okto_pulse.core.kg.interfaces.quarantine_restore import (
+from core.kg.interfaces.quarantine_restore import (
     QuarantineRestoreError,
     QuarantineRestoreErrorCode,
 )
-from okto_pulse.core.kg.quarantine import QuarantineError
+from core.kg.quarantine import QuarantineError
 
-from okto_pulse.community.adapters import grafx_board_storage as storage_module
-from okto_pulse.community.adapters import grafx_quarantine_restore as restore_module
-from okto_pulse.community.adapters.grafx_board_storage import (
+from pulse_lite.adapters import grafx_board_storage as storage_module
+from pulse_lite.adapters import grafx_quarantine_restore as restore_module
+from pulse_lite.adapters.grafx_board_storage import (
     GRAFX_DIRECTORY_PAYLOAD,
     GRAFX_DIRECTORY_QUARANTINE_FORMAT,
     GRAFX_DIRECTORY_QUARANTINE_KIND,
@@ -27,10 +27,10 @@ from okto_pulse.community.adapters.grafx_board_storage import (
     grafx_board_privacy_storage_present,
     quarantine_grafx_board_storage,
 )
-from okto_pulse.community.adapters.grafx_quarantine_restore import (
+from pulse_lite.adapters.grafx_quarantine_restore import (
     CommunityGrafxQuarantineRestore,
 )
-from okto_pulse.community.adapters.graph_backend_binding import (
+from pulse_lite.adapters.graph_backend_binding import (
     CommunityGraphBackendBindingStore,
 )
 

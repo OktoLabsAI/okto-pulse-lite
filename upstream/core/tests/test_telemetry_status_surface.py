@@ -13,11 +13,11 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.telemetry import failure_state as fs
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
-from okto_pulse.core.telemetry.service import TelemetryService
-from okto_pulse.core.telemetry.settings import save_state
+from core.infra.config import CoreSettings
+from core.telemetry import failure_state as fs
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from core.telemetry.service import TelemetryService
+from core.telemetry.settings import save_state
 
 
 class _NullStore:
@@ -48,7 +48,7 @@ class _NullStore:
 def _register_fake_store():
     """R10-E Pass 2: the core registries are fail-closed (no concrete fallback), so
     a TelemetryService round-trip needs a registered store factory."""
-    from okto_pulse.core.telemetry.event_store_registry import (
+    from core.telemetry.event_store_registry import (
         register_telemetry_event_store_factory,
         reset_telemetry_event_store_factory_for_tests,
     )

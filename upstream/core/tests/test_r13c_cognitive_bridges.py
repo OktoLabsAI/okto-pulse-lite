@@ -22,37 +22,37 @@ from dataclasses import dataclass
 
 import pytest
 
-from okto_pulse.core.kg.context_compress import compress_if_needed
-from okto_pulse.core.kg.context_compress.llm_provider_bridges import (
+from core.kg.context_compress import compress_if_needed
+from core.kg.context_compress.llm_provider_bridges import (
     make_compress_llm_fn,
 )
-from okto_pulse.core.kg.context_compress.llm_provider_bridges import (
+from core.kg.context_compress.llm_provider_bridges import (
     reset_bridge_cache as reset_compress_bridge_cache,
 )
-from okto_pulse.core.kg.interfaces.llm import (
+from core.kg.interfaces.llm import (
     LLM_PROVIDER_ABSENT,
     LLM_PROVIDER_ERROR,
     LLM_TIMEOUT,
     LLMProviderError,
     LLMResponse,
 )
-from okto_pulse.core.kg.rerank import get_reranker, reset_reranker_cache
-from okto_pulse.core.kg.rerank.llm import LLMReranker
-from okto_pulse.core.kg.rerank.llm_provider_bridges import make_llm_ranker_fn
-from okto_pulse.core.kg.rerank.llm_provider_bridges import (
+from core.kg.rerank import get_reranker, reset_reranker_cache
+from core.kg.rerank.llm import LLMReranker
+from core.kg.rerank.llm_provider_bridges import make_llm_ranker_fn
+from core.kg.rerank.llm_provider_bridges import (
     reset_bridge_cache as reset_rerank_bridge_cache,
 )
-from okto_pulse.core.kg.retrieve_critic import (
+from core.kg.retrieve_critic import (
     Adequacy,
     CriticAction,
     critic_evaluate,
     reflect,
     reset_critic_cache,
 )
-from okto_pulse.core.kg.retrieve_critic.llm_provider_bridges import (
+from core.kg.retrieve_critic.llm_provider_bridges import (
     make_critic_fn,
 )
-from okto_pulse.core.kg.retrieve_critic.llm_provider_bridges import (
+from core.kg.retrieve_critic.llm_provider_bridges import (
     reset_bridge_cache as reset_critic_bridge_cache,
 )
 
@@ -397,9 +397,9 @@ def _imported_module_names(module) -> set[str]:
 
 
 def test_ts_c9ff52b2_bridges_have_no_eager_ml_import():
-    import okto_pulse.core.kg.context_compress.llm_provider_bridges as cb
-    import okto_pulse.core.kg.rerank.llm_provider_bridges as rb
-    import okto_pulse.core.kg.retrieve_critic.llm_provider_bridges as crb
+    import core.kg.context_compress.llm_provider_bridges as cb
+    import core.kg.rerank.llm_provider_bridges as rb
+    import core.kg.retrieve_critic.llm_provider_bridges as crb
 
     for mod in (rb, cb, crb):
         imported = _imported_module_names(mod)

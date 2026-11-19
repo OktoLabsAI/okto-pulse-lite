@@ -17,7 +17,7 @@ from sqlalchemy_test_models import (
     SpecKnowledgeBase,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     ArchitectureDesignCreate,
     ArchitectureDesignUpdate,
     ArchitectureWarningAcknowledgementRequest,
@@ -30,14 +30,14 @@ from okto_pulse.core.models.schemas import (
     SpecMove,
     SpecUpdate,
 )
-from okto_pulse.core.services.architecture import ArchitectureDesignRepository
-from okto_pulse.core.services.main import (
+from core.services.architecture import ArchitectureDesignRepository
+from core.services.main import (
     BoardService,
     CardService,
     SpecKnowledgeService,
     SpecService,
 )
-from okto_pulse.core.services.spec_resource_propagation import SpecResourcePropagationService
+from core.services.spec_resource_propagation import SpecResourcePropagationService
 
 
 # The shared Core test fixture supplies an explicitly empty native Knowledge scope.

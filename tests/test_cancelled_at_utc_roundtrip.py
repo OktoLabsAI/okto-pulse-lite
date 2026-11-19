@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import Column, Integer, MetaData, Table, create_engine, insert, select
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Ideation, Refinement, Spec, UTCDateTime
+from pulse_lite.adapters.sqlalchemy_models import Card, Ideation, Refinement, Spec, UTCDateTime
 
 
 def test_all_cancellable_entities_use_timezone_preserving_type():

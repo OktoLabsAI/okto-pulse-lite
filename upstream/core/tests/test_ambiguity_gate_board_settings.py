@@ -12,15 +12,15 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from okto_pulse.community.api.boards import router as boards_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.core.domain.permissions import get_builtin_presets
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.ports.authentication import Principal
+from pulse_lite.api.boards import router as boards_router
+from pulse_lite.api import auth_deps as _auth_mod
+from core.domain.permissions import get_builtin_presets
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
+from core.ports.authentication import Principal
 from sqlalchemy_test_models import Board
-from okto_pulse.core.models.schemas import BoardSettings
-from okto_pulse.core.services.main import IdeationService
+from core.models.schemas import BoardSettings
+from core.services.main import IdeationService
 
 USER_ID = "ambiguity-settings-user"
 

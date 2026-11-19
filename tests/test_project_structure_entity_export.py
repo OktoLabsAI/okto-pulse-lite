@@ -6,15 +6,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_entity_export import (
+from pulse_lite.adapters.sqlalchemy_entity_export import (
     CommunitySqlAlchemyEntityExportReader,
     _definitions,
 )
-from okto_pulse.community.services.entity_export_renderer import (
+from pulse_lite.services.entity_export_renderer import (
     render_entity_export_html,
     render_entity_export_markdown,
 )
-from okto_pulse.core.domain.entity_export import (
+from core.domain.entity_export import (
     EntityExportHistoryScope,
     EntityExportRequest,
     EntityExportType,

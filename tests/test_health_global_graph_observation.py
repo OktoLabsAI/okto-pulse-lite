@@ -6,14 +6,14 @@ from types import SimpleNamespace
 import okto_grafx
 import pytest
 
-from okto_pulse.community.adapters.grafx_database_pool import CommunityGrafxDatabasePool
-from okto_pulse.community.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
-from okto_pulse.community.adapters.graph_route_resolver import CommunityGraphRouteResolver
-from okto_pulse.community.adapters.routed_global_graph_composition import build_community_routed_global_graph_composition
-from okto_pulse.community.adapters.routed_graph_composition import build_community_routed_graph_composition
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
-from okto_pulse.core.kg import interfaces
-from okto_pulse.core.kg.global_discovery.layer_parity import collect_digest_layer_mismatch_inputs
+from pulse_lite.adapters.grafx_database_pool import CommunityGrafxDatabasePool
+from pulse_lite.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
+from pulse_lite.adapters.graph_route_resolver import CommunityGraphRouteResolver
+from pulse_lite.adapters.routed_global_graph_composition import build_community_routed_global_graph_composition
+from pulse_lite.adapters.routed_graph_composition import build_community_routed_graph_composition
+from core.kg.interfaces.graph_errors import GraphError
+from core.kg import interfaces
+from core.kg.global_discovery.layer_parity import collect_digest_layer_mismatch_inputs
 
 
 @pytest.fixture
@@ -73,7 +73,7 @@ def test_cold_global_health_never_opens_a_writable_participant(global_observatio
 
 def _install_large_global_manifest(bundle):
     import shutil
-    from okto_pulse.community.adapters.global_discovery_layout import (
+    from pulse_lite.adapters.global_discovery_layout import (
         generation_graph_path, switch_active_generation, write_generation_manifest,
     )
 
@@ -103,7 +103,7 @@ def test_global_health_bounds_authenticated_manifest_reads(global_observation_bu
 
 
 def test_materialization_guard_does_not_read_unbounded_global_manifest(global_observation_bundle):
-    from okto_pulse.community.adapters.materialization_health_observability import CommunityFilesystemMutationGuard
+    from pulse_lite.adapters.materialization_health_observability import CommunityFilesystemMutationGuard
 
     bundle, _clock, opened_modes = global_observation_bundle
     _install_large_global_manifest(bundle)

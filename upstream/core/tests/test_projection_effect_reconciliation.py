@@ -4,11 +4,11 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LOGICAL_NULL, LogicalNode, LogicalNodeType, LogicalPropertyDef, LogicalSchema,
     LogicalTimestamp, LogicalVector, LogicalVectorSpace,
 )
-from okto_pulse.core.ports.projection_effects import (
+from core.ports.projection_effects import (
     ProjectionPropertyEffect, ProjectionPropertyEffects, reconcile_projection_node_effects,
 )
 

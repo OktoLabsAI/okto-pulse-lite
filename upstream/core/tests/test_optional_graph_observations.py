@@ -2,8 +2,8 @@
 
 import ast
 from pathlib import Path
-from okto_pulse.core.kg.interfaces import graph_observations, ranked_graph_search
-from okto_pulse.core.kg.interfaces.registry import KGProviderRegistry
+from core.kg.interfaces import graph_observations, ranked_graph_search
+from core.kg.interfaces.registry import KGProviderRegistry
 
 
 def test_optional_capabilities_do_not_require_a_native_provider():

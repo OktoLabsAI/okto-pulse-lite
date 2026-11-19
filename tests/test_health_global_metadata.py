@@ -2,8 +2,8 @@
 
 import json
 
-from okto_pulse.community.adapters.grafx_global_discovery_runtime import CommunityGrafxGlobalDiscoveryRuntime
-from okto_pulse.community.adapters.global_discovery_layout import (
+from pulse_lite.adapters.grafx_global_discovery_runtime import CommunityGrafxGlobalDiscoveryRuntime
+from pulse_lite.adapters.global_discovery_layout import (
     active_pointer_path, canonical_sha256, generation_graph_path,
     switch_active_generation, write_generation_manifest,
 )
@@ -48,7 +48,7 @@ def test_global_absence_refuses_incomplete_namespace_scan(tmp_path):
 
 
 def test_global_metadata_discards_result_after_final_identity_check(tmp_path, monkeypatch):
-    from okto_pulse.community.adapters import grafx_global_discovery_runtime as module
+    from pulse_lite.adapters import grafx_global_discovery_runtime as module
 
     remaining = [1.0]
 

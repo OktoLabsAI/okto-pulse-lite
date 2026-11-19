@@ -2,7 +2,7 @@
 
 import pytest
 
-from okto_pulse.core.domain.verification_report import parse_verification_report, verification_report_source_issue
+from core.domain.verification_report import parse_verification_report, verification_report_source_issue
 from test_verification_report import payload
 
 

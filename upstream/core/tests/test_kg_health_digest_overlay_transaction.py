@@ -5,8 +5,8 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from okto_pulse.core.kg import canonical_partition_integrity
-from okto_pulse.core.services import kg_health_service
+from core.kg import canonical_partition_integrity
+from core.services import kg_health_service
 
 
 @pytest.mark.asyncio

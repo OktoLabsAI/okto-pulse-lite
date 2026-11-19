@@ -28,12 +28,12 @@ from sqlalchemy_test_models import (
     DefaultBoardConfiguration,
     Guideline,
 )
-from okto_pulse.core.models.schemas import BoardCreate, BoardSettings, GuidelineCreate
-from okto_pulse.core.services.default_board_config_api import DefaultBoardConfigApiService
-from okto_pulse.core.services.default_board_configuration import (
+from core.models.schemas import BoardCreate, BoardSettings, GuidelineCreate
+from core.services.default_board_config_api import DefaultBoardConfigApiService
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.main import BoardService, GuidelineService
+from core.services.main import BoardService, GuidelineService
 
 pytestmark = pytest.mark.asyncio
 
@@ -80,7 +80,7 @@ async def _board(db, name: str | None = None):
 
 
 async def _link_gids(db, board_id) -> set:
-    from okto_pulse.core.ports.relational_application import (
+    from core.ports.relational_application import (
         require_relational_application_adapter,
     )
 
@@ -91,7 +91,7 @@ async def _link_gids(db, board_id) -> set:
 
 
 async def _get_link(db, board_id, gid):
-    from okto_pulse.core.ports.relational_application import (
+    from core.ports.relational_application import (
         require_relational_application_adapter,
     )
 
@@ -106,7 +106,7 @@ async def _get_link(db, board_id, gid):
 
 
 async def test_existing_links_survive_default_removal_and_new_board_excludes_it():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         g1 = await _global_guideline(db, "G1")
@@ -138,7 +138,7 @@ async def test_existing_links_survive_default_removal_and_new_board_excludes_it(
 
 
 async def test_future_template_change_does_not_mutate_existing_links():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         g1 = await _global_guideline(db, "G1")
@@ -172,7 +172,7 @@ async def test_future_template_change_does_not_mutate_existing_links():
 
 
 async def test_board_reads_effective_guidelines_via_links_and_inline():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         linked = await _global_guideline(db, "Linked global")
@@ -215,7 +215,7 @@ async def test_no_parallel_default_store_via_model_introspection():
 
 
 async def test_default_state_is_derived_from_template_refs_not_a_flag():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         g1 = await _global_guideline(db, "Derived")

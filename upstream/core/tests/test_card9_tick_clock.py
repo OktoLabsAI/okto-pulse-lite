@@ -6,10 +6,10 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.events.handlers import kg_decay_tick
-from okto_pulse.core.events.types import KGDailyTick, KGDeliveryRedriveTick
-from okto_pulse.core.ports.delivery_ledger import DeliveryMaintenanceReceipt
-from okto_pulse.core.ports.takedown_telemetry import (
+from core.events.handlers import kg_decay_tick
+from core.events.types import KGDailyTick, KGDeliveryRedriveTick
+from core.ports.delivery_ledger import DeliveryMaintenanceReceipt
+from core.ports.takedown_telemetry import (
     TakedownAggregates,
     TakedownSloEvaluation,
 )
@@ -266,7 +266,7 @@ async def test_redrive_handler_uses_injected_clock_at_boundary(
 async def test_tick_publication_uses_injected_clock_when_timestamp_is_absent(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core import events
+    from core import events
 
     clock = _FixedClock()
     published: list[KGDailyTick] = []

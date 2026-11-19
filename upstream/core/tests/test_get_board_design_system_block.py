@@ -30,12 +30,12 @@ import uuid
 import pytest
 from sqlalchemy import delete
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, BoardDesignSystem, DesignSystem
-from okto_pulse.core.models.schemas import BoardCreate, BoardSettings, BoardUpdate
-from okto_pulse.core.services.design_system import DesignSystemService
-from okto_pulse.core.services.main import BoardService
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
+from core.models.schemas import BoardCreate, BoardSettings, BoardUpdate
+from core.services.design_system import DesignSystemService
+from core.services.main import BoardService
+from core.ports.permission_policy import registered_permission_flags
 
 pytestmark = pytest.mark.asyncio
 
@@ -50,7 +50,7 @@ class _Ctx:
 async def _call(name: str, **kwargs) -> dict:
     from unittest.mock import AsyncMock, patch
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -60,7 +60,7 @@ async def _call(name: str, **kwargs) -> dict:
 
 
 async def _cleanup(board_ids: list[str], ds_ids: list[str]) -> None:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         for bid in board_ids:
@@ -85,7 +85,7 @@ async def _seed_board(db, *, gate_mode: str) -> Board:
 
 
 async def test_ts_ff3cef78_board_link_blocking_mandate_true():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     board_id = ds_id = None
     try:
@@ -116,7 +116,7 @@ async def test_ts_ff3cef78_board_link_blocking_mandate_true():
 
 
 async def test_ts_0fd51a8b_board_link_off_mandate_false():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     board_id = ds_id = None
     try:
@@ -147,7 +147,7 @@ async def test_effective_projection_distinguishes_pin_from_newer_catalog_row():
     pinned version with live catalog metadata as if they represented one row.
     """
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     board_id = ds_id = None
     try:
@@ -204,7 +204,7 @@ async def test_effective_projection_distinguishes_pin_from_newer_catalog_row():
 
 
 async def test_ts_18089a6a_no_effective_ds_effective_null_mandate_false():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     board_id = None
     try:
@@ -228,7 +228,7 @@ async def test_ts_18089a6a_no_effective_ds_effective_null_mandate_false():
 async def test_ts_4288636b_default_snapshot_normalizes_title_null_and_gate_from_settings():
     """TEETH: source=default_snapshot resolves the same effective DTO as a board link
     and reads gate_mode ONLY from BoardSettings, never the snapshot mirror."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     board_id = ds_id = None
     try:
@@ -275,7 +275,7 @@ async def test_ts_4288636b_default_snapshot_normalizes_title_null_and_gate_from_
 async def test_ts_9c7f3ee0_dangling_effective_axes_are_not_collapsed(monkeypatch):
     from types import SimpleNamespace
 
-    from okto_pulse.core.services import design_system as module
+    from core.services import design_system as module
 
     class _DanglingStore:
         async def get_board_settings(self, context, *, board_id):

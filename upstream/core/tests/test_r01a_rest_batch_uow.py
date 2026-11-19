@@ -24,23 +24,23 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import agents as agents_api
-from okto_pulse.community.api.agents import router as agents_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import (
+from pulse_lite.api import agents as agents_api
+from pulse_lite.api.agents import router as agents_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import (
     get_realm_id,
     require_principal,
     require_user,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
-from okto_pulse.core.repositories.relational_boundary_gate import (
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
+from core.ports.authentication import Principal
+from core.ports.permission_policy import registered_permission_flags
+from core.repositories.relational_boundary_gate import (
     default_use_cases_path,
     run_relational_boundary_gate,
 )
-from okto_pulse.core.repositories.relational_consumer_inventory import (
+from core.repositories.relational_consumer_inventory import (
     build_relational_consumer_inventory,
 )
 
@@ -93,8 +93,8 @@ def _client(*router_prefixes) -> TestClient:
 async def test_update_agent_preserves_behavior_and_invalidates_cache() -> None:
     """The migrated PATCH /agents/{id} still updates the owner's agent (200 +
     new name) and STILL invalidates the MCP permission cache exactly once."""
-    from okto_pulse.core.models import AgentCreate
-    from okto_pulse.core.services import AgentService
+    from core.models import AgentCreate
+    from core.services import AgentService
 
     factory = get_session_factory()
     async with factory() as db:
@@ -105,7 +105,7 @@ async def test_update_agent_preserves_behavior_and_invalidates_cache() -> None:
         agent_id = agent.id
 
     client = _client((agents_router, "/api/v1/agents"))
-    with patch("okto_pulse.core.mcp.server.invalidate_agent_cache") as mock_inval:
+    with patch("core.mcp.server.invalidate_agent_cache") as mock_inval:
         resp = client.patch(f"/api/v1/agents/{agent_id}", json={"name": "renamed-imp4"})
 
     assert resp.status_code == 200, resp.text
@@ -118,7 +118,7 @@ async def test_update_agent_404_for_non_owner_does_not_invalidate() -> None:
     """Permission/404 baseline preserved: a missing/non-owned agent returns the
     legacy 404 'Agent not found' and the cache is NOT invalidated."""
     client = _client((agents_router, "/api/v1/agents"))
-    with patch("okto_pulse.core.mcp.server.invalidate_agent_cache") as mock_inval:
+    with patch("core.mcp.server.invalidate_agent_cache") as mock_inval:
         resp = client.patch(
             f"/api/v1/agents/missing-{uuid.uuid4().hex[:8]}", json={"name": "x"}
         )

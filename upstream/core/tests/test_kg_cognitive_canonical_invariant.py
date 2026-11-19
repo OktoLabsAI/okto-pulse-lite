@@ -20,8 +20,8 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.primitives import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.primitives import (
     KGPrimitiveError,
     _apply_graph_node_create,
     _require_open_session,
@@ -31,7 +31,7 @@ from okto_pulse.core.kg.primitives import (
     commit_consolidation,
     propose_reconciliation,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     AddNodeCandidateRequest,
     BeginConsolidationRequest,
@@ -42,12 +42,12 @@ from okto_pulse.core.kg.schemas import (
     NodeCandidate,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.source_maturity import (
     GRAPH_LAYER_WORKING,
     MATURITY_CANONICAL_ELIGIBLE,
     classify_source_for_kg,
 )
-from okto_pulse.core.mcp.kg_tools import register_kg_tools
+from core.mcp.kg_tools import register_kg_tools
 from kg_registry_testing import configure_real_graph_test_kg_registry
 
 COGNITIVE_CODE = "cognitive_node_candidates_must_be_canonical"
@@ -85,7 +85,7 @@ def _seed_node(kconn, orch, node_type: str, node_id: str, source_ref: str) -> No
 
 def _seed_spec_root_and_decision(board_id: str, spec_ref: str) -> tuple[str, str]:
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
 
     root_id = f"entity_seed_{uuid.uuid4().hex[:12]}"
     decision_id = f"decision_seed_{uuid.uuid4().hex[:12]}"
@@ -217,7 +217,7 @@ async def test_accepted_cognitive_candidate_persists_canonical_eligible(
         return "healthy"
 
     monkeypatch.setattr(
-        "okto_pulse.core.kg.primitives._resolve_commit_kg_health_state",
+        "core.kg.primitives._resolve_commit_kg_health_state",
         _healthy,
     )
     spec_id = f"spec-{uuid.uuid4().hex[:8]}"

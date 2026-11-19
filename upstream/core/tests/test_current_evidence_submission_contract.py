@@ -6,17 +6,17 @@ from dataclasses import replace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeTraceabilityContractError,
     ObservedWorkspaceStateRef,
 )
-from okto_pulse.core.models.code_traceability import (
+from core.models.code_traceability import (
     CodeEvidenceSubmission,
     CodeEvidenceSupersessionSubmission,
     CodeInvestigationReceiptSubmission,
 )
-from okto_pulse.core.services.code_evidence import CodeEvidenceService
-from okto_pulse.core.mcp.code_traceability_tools import _investigation_receipt_command
+from core.services.code_evidence import CodeEvidenceService
+from core.mcp.code_traceability_tools import _investigation_receipt_command
 
 NOW = datetime(2026, 10, 1, tzinfo=timezone.utc)
 

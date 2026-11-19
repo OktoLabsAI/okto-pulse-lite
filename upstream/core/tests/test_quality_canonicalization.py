@@ -4,7 +4,7 @@ import hashlib
 
 import pytest
 
-from okto_pulse.core.domain.quality_canonicalization import (
+from core.domain.quality_canonicalization import (
     CanonicalizationError,
     authority_digest_v1,
     canonical_json_bytes,

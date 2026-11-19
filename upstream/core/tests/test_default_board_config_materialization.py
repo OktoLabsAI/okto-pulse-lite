@@ -13,17 +13,17 @@ from sqlalchemy_test_models import (
     Board,
     DefaultBoardConfigurationAudit,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     BoardCreate,
     BoardSettings,
     GuidelineCreate,
 )
-from okto_pulse.core.services.default_board_configuration import (
+from core.services.default_board_configuration import (
     EVENT_GUIDELINE_APPLIED_TO_BOARD,
     DefaultBoardConfigurationError,
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.main import BoardService, GuidelineService
+from core.services.main import BoardService, GuidelineService
 
 pytestmark = pytest.mark.asyncio
 
@@ -78,8 +78,8 @@ async def _board(db, name: str | None = None) -> Board:
 
 
 async def test_board_creation_materializes_links_with_provenance():
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.ports.relational_application import (
+    from core.infra.database import get_session_factory
+    from core.ports.relational_application import (
         require_relational_application_adapter,
     )
 
@@ -116,7 +116,7 @@ async def test_board_creation_materializes_links_with_provenance():
 
 
 async def test_applied_to_board_audit_is_queryable():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         g1 = await _global_guideline(db, "G1")
@@ -153,8 +153,8 @@ async def test_applied_to_board_audit_is_queryable():
 
 
 async def test_forced_apply_failure_aborts_transactionally():
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.ports.relational_application import (
+    from core.infra.database import get_session_factory
+    from core.ports.relational_application import (
         require_relational_application_adapter,
     )
 
@@ -201,8 +201,8 @@ async def test_forced_apply_failure_aborts_transactionally():
 
 
 async def test_apply_default_guidelines_refuses_duplicates_and_is_idempotent():
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.ports.relational_application import (
+    from core.infra.database import get_session_factory
+    from core.ports.relational_application import (
         require_relational_application_adapter,
     )
 

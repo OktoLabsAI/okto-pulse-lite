@@ -5,11 +5,11 @@ import json
 import pytest
 
 from okto_grafx import connect
-from okto_pulse.core.kg.interfaces import registry
-from okto_pulse.core.kg.interfaces.graph_errors import GraphError
-from okto_pulse.core.kg.tier_power import execute_cypher_read_only
-from okto_pulse.community.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
-from okto_pulse.community.adapters.grafx_error_mapping import map_grafx_error
+from core.kg.interfaces import registry
+from core.kg.interfaces.graph_errors import GraphError
+from core.kg.tier_power import execute_cypher_read_only
+from pulse_lite.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
+from pulse_lite.adapters.grafx_error_mapping import map_grafx_error
 
 
 def test_native_collect_is_bounded_independently_of_result_rows(tmp_path, monkeypatch):
@@ -46,7 +46,7 @@ def test_native_collect_is_bounded_independently_of_result_rows(tmp_path, monkey
 ])
 def test_typed_native_budget_is_explicit_and_not_retryable(field, resource):
     from okto_grafx.errors import GrafxQueryBudgetExceeded
-    from okto_pulse.community.api.kg_routes import _graph_problem
+    from pulse_lite.api.kg_routes import _graph_problem
 
     failure = map_grafx_error(GrafxQueryBudgetExceeded('bounded', field=field, limit=20, observed=21),
                              operation='read_only_query')
@@ -77,7 +77,7 @@ def test_non_budget_plan_errors_keep_original_classification(details):
 
 @pytest.mark.parametrize("count", [2, 100], ids=["within_payload", "single_row_exceeds_payload"])
 def test_native_single_row_collection_also_obeys_serialized_payload_budget(tmp_path, monkeypatch, count):
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryResourceLimit
+    from core.kg.interfaces.graph_errors import GraphQueryResourceLimit
 
     # Each scalar and the 100-element array fit native value limits. The large
     # case still exceeds Pulse's response budget in just one result row.
@@ -100,7 +100,7 @@ def test_native_single_row_collection_also_obeys_serialized_payload_budget(tmp_p
             assert refused.value.details["resource"] == "serialized_payload_bytes"
             assert refused.value.details["limit"] == 4 * 1024 * 1024
             assert refused.value.details["observed"] > refused.value.details["limit"]
-            from okto_pulse.community.api.kg_routes import _graph_problem
+            from pulse_lite.api.kg_routes import _graph_problem
             response = _graph_problem(refused.value)
             assert response.status_code == 413
             assert json.loads(response.body)["resource_limit"] == refused.value.details

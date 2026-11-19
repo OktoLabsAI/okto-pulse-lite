@@ -2,8 +2,8 @@
 # ruff: noqa: F811 -- imported fixtures are injected by pytest.
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.core.application.use_cases.card_crud import (
+from pulse_lite.adapters.sqlalchemy_models import Card
+from core.application.use_cases.card_crud import (
     MoveCardCommand, MoveCardUseCase, SubmitTaskValidationCommand, SubmitTaskValidationUseCase,
 )
 from test_learning_submission_writer import runtime, independent_gates, prepare, unit, author  # noqa: F401

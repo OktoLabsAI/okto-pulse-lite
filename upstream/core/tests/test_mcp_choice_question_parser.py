@@ -8,12 +8,12 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases import mcp_collaboration
-from okto_pulse.core.application.use_cases.mcp_collaboration import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases import mcp_collaboration
+from core.application.use_cases.mcp_collaboration import (
     McpRespondToChoiceCommand, McpRespondToChoiceUseCase,
 )
-from okto_pulse.core.services.qa_selection import QASelectionError, validate_choice_selection
+from core.services.qa_selection import QASelectionError, validate_choice_selection
 
 def test_single_choice_rejects_multiple_options_without_truncating() -> None:
     choices = [{"id": "opt_0"}, {"id": "opt_1"}]

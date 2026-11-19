@@ -13,7 +13,7 @@ import uuid
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.domain.amendment_eligibility import (
+from core.domain.amendment_eligibility import (
     AmendmentLineageState,
     AmendmentRevisionStatus,
     amendment_status_is_blocking,
@@ -26,7 +26,7 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.amendment_revision import (
+from core.services.amendment_revision import (
     AmendmentRevisionError,
     AmendmentRevisionService,
 )

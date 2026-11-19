@@ -10,28 +10,28 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import update
 
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.community.adapters.sqlalchemy_verification_currentness import (
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from pulse_lite.adapters.sqlalchemy_verification_currentness import (
     CommunityVerificationCurrentnessStore,
     CommunityVerificationReservationPort,
 )
-from okto_pulse.community.adapters.test_evidence import CommunityEvidenceLedger, CommunityTestVerificationReportIssuer, CommunityTestEvidenceWriteVerifier
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.mcp import server
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.models.schemas import SpecCreate, SpecUpdate
-from okto_pulse.core.services.main import SpecService
-from okto_pulse.core.ports.permission_policy import set_permission_flag
-from okto_pulse.core.ports.test_evidence import register_test_verification_report_issuer, register_test_evidence_write_verifier, reset_test_verification_report_issuer_for_tests, reset_test_evidence_write_verifier_for_tests
-from okto_pulse.core.ports.verification_currentness import (
+from pulse_lite.adapters.test_evidence import CommunityEvidenceLedger, CommunityTestVerificationReportIssuer, CommunityTestEvidenceWriteVerifier
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.mcp import server
+from core.domain.realm import RealmScope
+from core.models.schemas import SpecCreate, SpecUpdate
+from core.services.main import SpecService
+from core.ports.permission_policy import set_permission_flag
+from core.ports.test_evidence import register_test_verification_report_issuer, register_test_evidence_write_verifier, reset_test_verification_report_issuer_for_tests, reset_test_evidence_write_verifier_for_tests
+from core.ports.verification_currentness import (
     register_verification_currentness_store_factory,
     register_verification_reservation_port,
     reset_verification_currentness_store_factory_for_tests,
     reset_verification_reservation_port_for_tests,
 )
-from okto_pulse.core.services.test_scenario_lifecycle import scenario_has_authenticated_required_evidence
+from core.services.test_scenario_lifecycle import scenario_has_authenticated_required_evidence
 
 import test_scenario_verification_method as methods
 import test_delivery_evidence_integration as delivery
@@ -83,9 +83,9 @@ async def setup(db, monkeypatch, tmp_path, method):
     # Criteria and links were changed after the base fixture sealed its heads.
     # Publish this fixture's final native semantic state through the real adapter.
     from datetime import datetime, timezone
-    from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
-    from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-    from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+    from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
+    from core.domain.guideline_policy import PolicyEntityType
+    from core.domain.quality_canonicalization import canonical_sha256
     for kind, identity in [(PolicyEntityType.SPEC, 'spec'), (PolicyEntityType.TEST_SCENARIO, 'ts')]:
         await CommunitySqlAlchemySemanticGuidelineAssessment(db).record_semantic_subject_mutation(
             board_id='board', entity_type=kind, subject_id=identity, actor_id='author',
@@ -241,19 +241,19 @@ async def test_bulk_ready_report_writes_cannot_bypass_authentication(classified_
 @pytest.mark.parametrize('method', ['inspection', 'static_analysis', 'demonstration'])
 async def test_report_reuses_test_card_delivery_chain_and_revokes_stale_credit(ledger, tmp_path, method):
     from datetime import datetime, timezone
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-    from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.spec_crud import (
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.spec_crud import (
         AdmitTestVerificationReportCommand, AdmitTestVerificationReportUseCase,
         SetTestScenarioStatusCommand, SetTestScenarioStatusUseCase,
     )
-    from okto_pulse.core.domain.permissions import PermissionSet
-    from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-    from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-    from okto_pulse.core.domain.verification_report import parse_verification_report, verification_report_scenario_status
-    from okto_pulse.core.ports.relational_application import register_relational_application_adapter
+    from core.domain.permissions import PermissionSet
+    from core.domain.guideline_policy import PolicyEntityType
+    from core.domain.quality_canonicalization import canonical_sha256
+    from core.domain.verification_report import parse_verification_report, verification_report_scenario_status
+    from core.ports.relational_application import register_relational_application_adapter
 
     session, store, _ = ledger
     factory = compose_verification(session)

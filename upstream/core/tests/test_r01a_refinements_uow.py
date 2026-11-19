@@ -21,7 +21,7 @@ a raw ``AsyncSession``. The legacy behavior preserved here, end-to-end through
   ``EntityNotFoundError``), an AST signature guard proving every endpoint — and
   every registered route — takes ``uow`` (``get_unit_of_work``), not a raw
   ``AsyncSession``, and a Clean Core guard proving the use case module imports no
-  ``okto_pulse.community.api`` and exposes no ``AsyncSession``/``select``/``get_db``.
+  ``pulse_lite.api`` and exposes no ``AsyncSession``/``select``/``get_db``.
 
 No agent row is seeded for the test user, and the board is owned by the user, so
 the refinement transition + critical-context gates resolve permissively; the
@@ -38,12 +38,12 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import refinements as refinements_api
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.refinements import router as refinements_router
-from okto_pulse.community.api.auth_deps import get_realm_id, require_user
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api import refinements as refinements_api
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.refinements import router as refinements_router
+from pulse_lite.api.auth_deps import get_realm_id, require_user
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_db, get_session_factory
 from knowledge_governance_test_data import valid_governance_metadata
 
 USER = "r01a-fu6-s3-user"
@@ -123,8 +123,8 @@ async def _seed_ideation(*, status: str = "done", owner: str = USER) -> tuple[st
 
 
 async def _seed_refinement(ideation_id: str) -> str:
-    from okto_pulse.core.models.schemas import RefinementCreate
-    from okto_pulse.core.services import RefinementService
+    from core.models.schemas import RefinementCreate
+    from core.services import RefinementService
 
     async with get_session_factory()() as db:
         refinement = await RefinementService(db).create_refinement(
@@ -141,8 +141,8 @@ async def _seed_refinement(ideation_id: str) -> str:
 
 
 async def _seed_question(refinement_id: str, *, asked_by: str = OTHER) -> str:
-    from okto_pulse.core.models.schemas import RefinementQACreate
-    from okto_pulse.core.services import RefinementQAService
+    from core.models.schemas import RefinementQACreate
+    from core.services import RefinementQAService
 
     async with get_session_factory()() as db:
         qa = await RefinementQAService(db).create_question(
@@ -153,8 +153,8 @@ async def _seed_question(refinement_id: str, *, asked_by: str = OTHER) -> str:
 
 
 async def _seed_knowledge(refinement_id: str) -> str:
-    from okto_pulse.core.models.schemas import RefinementKnowledgeCreate
-    from okto_pulse.core.services import RefinementKnowledgeService
+    from core.models.schemas import RefinementKnowledgeCreate
+    from core.services import RefinementKnowledgeService
 
     async with get_session_factory()() as db:
         kb = await RefinementKnowledgeService(db).create_knowledge(
@@ -167,7 +167,7 @@ async def _seed_knowledge(refinement_id: str) -> str:
 
 
 async def _refinement_exists(refinement_id: str) -> bool:
-    from okto_pulse.core.services import RefinementService
+    from core.services import RefinementService
 
     async with get_session_factory()() as db:
         return await RefinementService(db).get_refinement(refinement_id) is not None
@@ -350,7 +350,7 @@ async def test_derive_spec_400_when_refinement_not_done_and_404(client, monkeypa
     _, ideation_id = await _seed_ideation(status="done")
     rid = await _seed_refinement(ideation_id)  # draft
 
-    from okto_pulse.core.ports.knowledge_propagation import (
+    from core.ports.knowledge_propagation import (
         get_knowledge_propagation_port, KnowledgeParentEvidence,
     )
     from sqlalchemy_test_models import Refinement
@@ -559,8 +559,8 @@ async def test_get_refinement_knowledge_404_missing_and_cross_refinement(client)
 
 @pytest.mark.asyncio
 async def test_get_refinement_use_case_raises_for_missing_refinement() -> None:
-    from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-    from okto_pulse.core.application.use_cases.refinements_crud import (
+    from core.application.use_cases.base import ActorContext, EntityNotFoundError
+    from core.application.use_cases.refinements_crud import (
         GetRefinementCommand,
         GetRefinementUseCase,
     )
@@ -585,7 +585,7 @@ def test_fu6_s3_endpoints_take_uow_not_raw_session() -> None:
 def test_refinements_router_has_no_endpoint_on_get_db() -> None:
     """FU6-S3 closes api/refinements.py: no REGISTERED route endpoint may depend on
     get_db / a raw AsyncSession anymore."""
-    from okto_pulse.core.infra.database import get_db as _get_db
+    from core.infra.database import get_db as _get_db
 
     checked = 0
     for route in refinements_router.routes:
@@ -602,18 +602,18 @@ def test_refinements_router_has_no_endpoint_on_get_db() -> None:
 
 
 def test_refinements_use_case_module_has_no_api_or_session_in_public_surface() -> None:
-    """Clean Core: the use case module imports no okto_pulse.community.api and exposes
+    """Clean Core: the use case module imports no pulse_lite.api and exposes
     no AsyncSession/select/get_db in its source."""
     import ast
     from pathlib import Path
 
-    from okto_pulse.core.application.use_cases import refinements_crud
+    from core.application.use_cases import refinements_crud
 
     src = Path(refinements_crud.__file__).read_text(encoding="utf-8")
     tree = ast.parse(src)
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom):
-            assert not (node.module or "").startswith("okto_pulse.community.api"), node.module
+            assert not (node.module or "").startswith("pulse_lite.api"), node.module
     names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
     assert "AsyncSession" not in names
     assert "get_db" not in names

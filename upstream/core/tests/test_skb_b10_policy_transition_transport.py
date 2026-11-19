@@ -8,23 +8,23 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     GuidelineEnforcement,
     PolicyCurrentness,
     PolicyEntityType,
 )
-from okto_pulse.core.domain.guideline_semantic_currentness import (
+from core.domain.guideline_semantic_currentness import (
     SemanticAssessmentCurrentnessReason,
 )
-from okto_pulse.core.domain.guideline_semantic_transition import (
+from core.domain.guideline_semantic_transition import (
     PolicyTransitionDecision,
     PolicyTransitionDiagnosticCode,
     PolicyTransitionReasonCode,
     PolicyTransitionRejected,
     SemanticBindingComplianceDecision,
 )
-from okto_pulse.core.inbound.mcp_adapter import MCPAdapterContract
-from okto_pulse.core.inbound.policy_transition_error import (
+from core.inbound.mcp_adapter import MCPAdapterContract
+from core.inbound.policy_transition_error import (
     project_policy_transition_rejection,
 )
 
@@ -202,7 +202,7 @@ def test_mcp_mutations_catch_policy_rejection_before_value_error(
     )
     assert any(
         isinstance(node, ast.ImportFrom)
-        and node.module == "okto_pulse.core.domain.guideline_semantic_transition"
+        and node.module == "core.domain.guideline_semantic_transition"
         and any(alias.name == "PolicyTransitionRejected" for alias in node.names)
         for node in ast.walk(handler)
     )

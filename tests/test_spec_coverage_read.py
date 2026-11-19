@@ -8,16 +8,16 @@ from unittest.mock import AsyncMock
 import pytest
 from sqlalchemy import event, select, update
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_spec_coverage import CommunitySpecCoverageReader
-from okto_pulse.community.adapters.graph_operation_guards import BoardCloseInProgressError
-from okto_pulse.core.application.use_cases.base import EntityNotFoundError
-from okto_pulse.core.domain.delivery_evidence import evaluate_delivery_coverage
-from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout, GraphCapabilityUnavailable, GraphUnavailable
-from okto_pulse.core.ports.spec_coverage_query import SpecCoverageQuery
-from okto_pulse.core.models.spec_coverage_query import SpecCoverageResponse
-from okto_pulse.core.services.spec_coverage_query import project_spec_coverage
-from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
+from pulse_lite.adapters.sqlalchemy_models import Card, Spec
+from pulse_lite.adapters.sqlalchemy_spec_coverage import CommunitySpecCoverageReader
+from pulse_lite.adapters.graph_operation_guards import BoardCloseInProgressError
+from core.application.use_cases.base import EntityNotFoundError
+from core.domain.delivery_evidence import evaluate_delivery_coverage
+from core.kg.interfaces.graph_errors import GraphQueryTimeout, GraphCapabilityUnavailable, GraphUnavailable
+from core.ports.spec_coverage_query import SpecCoverageQuery
+from core.models.spec_coverage_query import SpecCoverageResponse
+from core.services.spec_coverage_query import project_spec_coverage
+from core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
 import test_delivery_evidence_integration as delivery_fixture
 from test_delivery_readiness_batch import read as read_readiness, reader as readiness_reader
 
@@ -157,7 +157,7 @@ async def test_in_progress_coverage_matches_factual_readiness_without_completing
     if damage == 'target_revision':
         from datetime import datetime, timezone
         from hashlib import sha256
-        from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
+        from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
         targets = CommunitySqlAlchemyCodeTraceabilityStore(session)
         target = await targets.get_target(board_id=BOARD, target_id='target')
         await targets.update_target(target=replace(target, revision=2,

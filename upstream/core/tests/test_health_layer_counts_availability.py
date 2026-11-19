@@ -3,9 +3,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import interfaces
-from okto_pulse.core.kg.schema_contract import NODE_TYPES
-from okto_pulse.core.services import kg_health_service as health
+from core.kg import interfaces
+from core.kg.schema_contract import NODE_TYPES
+from core.services import kg_health_service as health
 
 
 @pytest.mark.parametrize("case", [

@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.application.boundary import (
+from core.application.boundary import (
     DependencyAuditGate,
     DependencyAuditGateInput,
     GateException,
@@ -30,51 +30,51 @@ from okto_pulse.core.application.boundary import (
 PURE_LAYERS = {"domain", "application", "ports", "future_target"}
 
 AF11_ELIMINATED_APPLICATION_IMPORTS = (
-    ("okto_pulse/core/application/use_cases/cognitive_readiness.py", 29, "okto_pulse.core.kg.cognitive_readiness", "kg"),
-    ("okto_pulse/core/application/use_cases/cognitive_readiness.py", 30, "okto_pulse.core.kg.rebuild_audit", "kg"),
-    ("okto_pulse/core/application/use_cases/cognitive_readiness.py", 82, "okto_pulse.core.kg.bug_cognitive_closure", "kg"),
-    ("okto_pulse/core/application/use_cases/cognitive_readiness.py", 146, "okto_pulse.core.kg.cognitive_action_center", "kg"),
-    ("okto_pulse/core/application/use_cases/consolidation.py", 44, "okto_pulse.core.kg.primitives", "kg"),
-    ("okto_pulse/core/application/use_cases/consolidation.py", 72, "okto_pulse.core.kg.primitives", "kg"),
-    ("okto_pulse/core/application/use_cases/consolidation.py", 105, "okto_pulse.core.kg.commit_coordinator", "kg"),
-    ("okto_pulse/core/application/use_cases/consolidation.py", 106, "okto_pulse.core.kg.primitives", "kg"),
-    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 60, "okto_pulse.core.kg.dashboard_readers", "kg"),
-    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 107, "okto_pulse.core.kg.dashboard_readers", "kg"),
-    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 108, "okto_pulse.core.kg.kg_service", "kg"),
-    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 148, "okto_pulse.core.kg.governance", "kg"),
-    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 181, "okto_pulse.core.kg.governance", "kg"),
-    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 213, "okto_pulse.core.kg.governance", "kg"),
-    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 245, "okto_pulse.core.kg.governance", "kg"),
-    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 284, "okto_pulse.core.kg.dashboard_readers", "kg"),
-    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 317, "okto_pulse.core.kg.dashboard_readers", "kg"),
-    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 357, "okto_pulse.core.kg.governance", "kg"),
-    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 410, "okto_pulse.core.kg.governance", "kg"),
-    ("okto_pulse/core/application/use_cases/list_stale_canonical_parity.py", 15, "okto_pulse.core.kg.stale_canonical_parity", "kg"),
-    ("okto_pulse/core/application/use_cases/mcp_kg_crud.py", 127, "okto_pulse.core.kg.canonical_partition_integrity", "kg"),
-    ("okto_pulse/core/application/use_cases/mcp_kg_crud.py", 176, "okto_pulse.core.kg.global_discovery.layer_parity", "kg"),
-    ("okto_pulse/core/application/use_cases/architecture_crud.py", 46, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/guidelines_crud.py", 43, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_card_crud.py", 490, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 368, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 472, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 571, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 753, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 907, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 1091, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 1213, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 1350, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 1526, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 1696, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 2006, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/spec_crud.py", 23, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/spec_crud.py", 603, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/spec_crud.py", 678, "okto_pulse.core.models.schemas", "schemas"),
-    ("okto_pulse/core/application/use_cases/mcp_ideation_crud.py", 594, "okto_pulse.core.infra.permissions", "permissions"),
-    ("okto_pulse/core/application/use_cases/mcp_ideation_crud.py", 651, "okto_pulse.core.infra.permissions", "permissions"),
-    ("okto_pulse/core/application/use_cases/mcp_ideation_crud.py", 719, "okto_pulse.core.infra.permissions", "permissions"),
-    ("okto_pulse/core/application/use_cases/spec_crud.py", 350, "okto_pulse.core.infra.permissions", "permissions"),
-    ("okto_pulse/core/application/use_cases/spec_crud.py", 790, "okto_pulse.core.infra.permissions", "permissions"),
-    ("okto_pulse/core/application/use_cases/stories_crud.py", 80, "okto_pulse.core.infra.permissions", "permissions"),
+    ("okto_pulse/core/application/use_cases/cognitive_readiness.py", 29, "core.kg.cognitive_readiness", "kg"),
+    ("okto_pulse/core/application/use_cases/cognitive_readiness.py", 30, "core.kg.rebuild_audit", "kg"),
+    ("okto_pulse/core/application/use_cases/cognitive_readiness.py", 82, "core.kg.bug_cognitive_closure", "kg"),
+    ("okto_pulse/core/application/use_cases/cognitive_readiness.py", 146, "core.kg.cognitive_action_center", "kg"),
+    ("okto_pulse/core/application/use_cases/consolidation.py", 44, "core.kg.primitives", "kg"),
+    ("okto_pulse/core/application/use_cases/consolidation.py", 72, "core.kg.primitives", "kg"),
+    ("okto_pulse/core/application/use_cases/consolidation.py", 105, "core.kg.commit_coordinator", "kg"),
+    ("okto_pulse/core/application/use_cases/consolidation.py", 106, "core.kg.primitives", "kg"),
+    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 60, "core.kg.dashboard_readers", "kg"),
+    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 107, "core.kg.dashboard_readers", "kg"),
+    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 108, "core.kg.kg_service", "kg"),
+    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 148, "core.kg.governance", "kg"),
+    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 181, "core.kg.governance", "kg"),
+    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 213, "core.kg.governance", "kg"),
+    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 245, "core.kg.governance", "kg"),
+    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 284, "core.kg.dashboard_readers", "kg"),
+    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 317, "core.kg.dashboard_readers", "kg"),
+    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 357, "core.kg.governance", "kg"),
+    ("okto_pulse/core/application/use_cases/kg_routes_crud.py", 410, "core.kg.governance", "kg"),
+    ("okto_pulse/core/application/use_cases/list_stale_canonical_parity.py", 15, "core.kg.stale_canonical_parity", "kg"),
+    ("okto_pulse/core/application/use_cases/mcp_kg_crud.py", 127, "core.kg.canonical_partition_integrity", "kg"),
+    ("okto_pulse/core/application/use_cases/mcp_kg_crud.py", 176, "core.kg.global_discovery.layer_parity", "kg"),
+    ("okto_pulse/core/application/use_cases/architecture_crud.py", 46, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/guidelines_crud.py", 43, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_card_crud.py", 490, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 368, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 472, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 571, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 753, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 907, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 1091, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 1213, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 1350, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 1526, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 1696, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_spec_crud.py", 2006, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/spec_crud.py", 23, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/spec_crud.py", 603, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/spec_crud.py", 678, "core.models.schemas", "schemas"),
+    ("okto_pulse/core/application/use_cases/mcp_ideation_crud.py", 594, "core.infra.permissions", "permissions"),
+    ("okto_pulse/core/application/use_cases/mcp_ideation_crud.py", 651, "core.infra.permissions", "permissions"),
+    ("okto_pulse/core/application/use_cases/mcp_ideation_crud.py", 719, "core.infra.permissions", "permissions"),
+    ("okto_pulse/core/application/use_cases/spec_crud.py", 350, "core.infra.permissions", "permissions"),
+    ("okto_pulse/core/application/use_cases/spec_crud.py", 790, "core.infra.permissions", "permissions"),
+    ("okto_pulse/core/application/use_cases/stories_crud.py", 80, "core.infra.permissions", "permissions"),
     ("okto_pulse/core/application/use_cases/card_crud.py", 575, "sqlalchemy.orm.attributes", "sqlalchemy"),
     ("okto_pulse/core/application/use_cases/card_crud.py", 656, "sqlalchemy.orm.attributes", "sqlalchemy"),
     ("okto_pulse/core/application/use_cases/ideations_crud.py", 281, "sqlalchemy.orm.attributes", "sqlalchemy"),
@@ -86,8 +86,8 @@ AF11_ELIMINATED_APPLICATION_IMPORTS = (
 @pytest.mark.parametrize(
     "path,expected",
     [
-        ("src/okto_pulse/core/domain/x.py", "domain"),
-        ("src/okto_pulse/core/application/use_cases/y.py", "application"),
+        ("src/core/domain/x.py", "domain"),
+        ("src/core/application/use_cases/y.py", "application"),
         ("okto_pulse/core/app.py", "composition"),
         ("okto_pulse/core/services/main.py", "legacy_application_transitional_debt"),
         ("okto_pulse/core/commands/x.py", "legacy_application_transitional_debt"),
@@ -165,9 +165,9 @@ def test_af11_application_import_ratchet_negative_fixture_reports_categories(tmp
     use_cases.mkdir(parents=True)
     rogue = use_cases / "ratchet_regression.py"
     rogue.write_text(
-        "from okto_pulse.core.kg.governance import start_historical_consolidation\n"
-        "from okto_pulse.core.models.schemas import SpecUpdate\n"
-        "from okto_pulse.core.infra.permissions import check_permission\n"
+        "from core.kg.governance import start_historical_consolidation\n"
+        "from core.models.schemas import SpecUpdate\n"
+        "from core.infra.permissions import check_permission\n"
         "from sqlalchemy.orm.attributes import flag_modified\n",
         encoding="utf-8",
     )
@@ -366,8 +366,8 @@ def test_side_effect_smoke_pure_module_starts_no_runtime() -> None:
     report = ImportSideEffectSmokeGate().run(
         ImportSideEffectSmokeInput(
             modules=[
-                "okto_pulse.core.application.boundary.report",
-                "okto_pulse.core.application.purity_gate",
+                "core.application.boundary.report",
+                "core.application.purity_gate",
             ],
             forbidden_side_effects=["ladybug", "apscheduler.schedulers"],
         )
@@ -480,14 +480,14 @@ def test_dependency_audit_bootstrap_records_forbidden_as_baseline() -> None:
 
 
 def test_cli_audit_orchestrates_all_four_gates() -> None:
-    from okto_pulse.core.application.boundary import cli
+    from core.application.boundary import cli
 
     reports = cli._run_audit(
         source_root=None,
         mode="bootstrap",
         wheel_record=None,
         dependency_policy=None,
-        side_effect_modules=["okto_pulse.core.application.boundary.report"],
+        side_effect_modules=["core.application.boundary.report"],
     )
     gate_ids = {r.gate_id for r in reports}
     assert gate_ids == {
@@ -501,11 +501,11 @@ def test_cli_audit_orchestrates_all_four_gates() -> None:
 def test_cli_main_emits_json_with_four_gate_ids(capsys) -> None:
     import json as _json
 
-    from okto_pulse.core.application.boundary import cli
+    from core.application.boundary import cli
 
     rc = cli.main(
         ["audit", "--format", "json", "--side-effect-module",
-         "okto_pulse.core.application.boundary.report"]
+         "core.application.boundary.report"]
     )
     out = _json.loads(capsys.readouterr().out)
     assert {r["gate_id"] for r in out} == {
@@ -520,8 +520,8 @@ def test_cli_main_emits_json_with_four_gate_ids(capsys) -> None:
 def test_import_boundary_skips_type_checking_guarded_imports() -> None:
     import ast
 
-    from okto_pulse.core.application.boundary.gates import ImportBoundaryGate
-    from okto_pulse.core.application.boundary.import_matrix import rule_for
+    from core.application.boundary.gates import ImportBoundaryGate
+    from core.application.boundary.import_matrix import rule_for
 
     source = (
         "from __future__ import annotations\n"
@@ -541,19 +541,19 @@ def test_import_boundary_skips_type_checking_guarded_imports() -> None:
 def test_import_boundary_blocks_community_import_nodes_but_ignores_literals() -> None:
     import ast
 
-    from okto_pulse.core.application.boundary.gates import ImportBoundaryGate
-    from okto_pulse.core.application.boundary.import_matrix import rule_for
+    from core.application.boundary.gates import ImportBoundaryGate
+    from core.application.boundary.import_matrix import rule_for
 
-    source = '''"""Documentation may name okto_pulse.community without coupling."""
+    source = '''"""Documentation may name pulse_lite without coupling."""
 from typing import TYPE_CHECKING
 
-COMMUNITY_EXAMPLE = "from okto_pulse.community.docs import Example"
-import okto_pulse.community.runtime
-from okto_pulse.community.adapters import Repository
+COMMUNITY_EXAMPLE = "from pulse_lite.docs import Example"
+import pulse_lite.runtime
+from pulse_lite.adapters import Repository
 from okto_pulse import community
 
 if TYPE_CHECKING:
-    from okto_pulse.community.types import CommunityType
+    from pulse_lite.types import CommunityType
 '''
     violations = ImportBoundaryGate()._scan_file(
         "okto_pulse/core/services/legacy.py",
@@ -563,10 +563,10 @@ if TYPE_CHECKING:
     )
 
     assert {violation.imported for violation in violations} == {
-        "okto_pulse.community.adapters",
-        "okto_pulse.community",
-        "okto_pulse.community.runtime",
-        "okto_pulse.community.types",
+        "pulse_lite.adapters",
+        "pulse_lite",
+        "pulse_lite.runtime",
+        "pulse_lite.types",
     }
     assert {violation.rule for violation in violations} == {
         "forbidden_core_edition_import"
@@ -579,8 +579,8 @@ def test_import_boundary_prohibited_import_reports_full_evidence() -> None:
     # file, import, owner, severity, remediation_hint and promotion_criteria.
     import ast
 
-    from okto_pulse.core.application.boundary.gates import ImportBoundaryGate
-    from okto_pulse.core.application.boundary.import_matrix import rule_for
+    from core.application.boundary.gates import ImportBoundaryGate
+    from core.application.boundary.import_matrix import rule_for
 
     gate = ImportBoundaryGate()
 

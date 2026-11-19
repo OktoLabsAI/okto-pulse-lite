@@ -1,6 +1,6 @@
 """ITEM 17 — cancellation justification policy.
 
-Covers the shared helper (``okto_pulse.core.services.cancellation``) and one
+Covers the shared helper (``core.services.cancellation``) and one
 service-level integration flow per surface:
 
 Helper (pure unit tests over SimpleNamespace entities):
@@ -22,7 +22,7 @@ Integration (service move flows over the test DB):
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import json
 import uuid
@@ -33,8 +33,8 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from mcp_runtime_testing import register_mcp_test_runtime
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.cancellation_projection import project_cancellation
+from core.mcp import server as mcp_server
+from core.mcp.cancellation_projection import project_cancellation
 from sqlalchemy_test_models import (
     Board,
     Card,
@@ -47,13 +47,13 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     CardMove,
     IdeationMove,
     RefinementMove,
     SpecMove,
 )
-from okto_pulse.core.services.cancellation import (
+from core.services.cancellation import (
     CancellationReasonRequiredError,
     apply_cancellation_policy,
 )
@@ -346,7 +346,7 @@ async def test_mcp_full_entity_reads_expose_cancellation_audit_fields(db_factory
 @pytest.mark.asyncio
 class TestMoveCardCancellation:
     async def test_cancel_requires_reason(self, db_factory):
-        from okto_pulse.core.services.main import CardService
+        from core.services.main import CardService
         card_id = await _seed_card(db_factory)
         async with db_factory() as db:
             with pytest.raises(CancellationReasonRequiredError):
@@ -359,7 +359,7 @@ class TestMoveCardCancellation:
             assert card.cancellation_reason is None
 
     async def test_cancel_persists_and_reopen_clears(self, db_factory):
-        from okto_pulse.core.services.main import CardService
+        from core.services.main import CardService
         card_id = await _seed_card(db_factory)
         async with db_factory() as db:
             moved = await CardService(db).move_card(
@@ -384,7 +384,7 @@ class TestMoveCardCancellation:
 @pytest.mark.asyncio
 class TestMoveSpecCancellation:
     async def test_cancel_requires_reason_then_persists_then_reopen_clears(self, db_factory):
-        from okto_pulse.core.services.main import SpecService
+        from core.services.main import SpecService
         spec_id = await _seed_spec(db_factory)
         async with db_factory() as db:
             with pytest.raises(CancellationReasonRequiredError):
@@ -415,7 +415,7 @@ class TestMoveIdeationCancellation:
     async def test_cancel_requires_reason_then_persists_then_reopen_clears(
         self, db_factory
     ):
-        from okto_pulse.core.services.main import IdeationService
+        from core.services.main import IdeationService
         ideation_id = await _seed_ideation(db_factory)
         async with db_factory() as db:
             with pytest.raises(CancellationReasonRequiredError):
@@ -452,7 +452,7 @@ class TestMoveRefinementCancellation:
     async def test_cancel_requires_reason_then_persists_then_reopen_clears(
         self, db_factory
     ):
-        from okto_pulse.core.services.main import RefinementService
+        from core.services.main import RefinementService
         refinement_id = await _seed_refinement(db_factory)
         async with db_factory() as db:
             with pytest.raises(CancellationReasonRequiredError):

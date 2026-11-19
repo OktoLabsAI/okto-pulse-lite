@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.connectivity_guard import (
     KGNodeConnectivityGuard,
     KGNodeRef,
 )

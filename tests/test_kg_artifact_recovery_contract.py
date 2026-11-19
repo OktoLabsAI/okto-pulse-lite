@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from okto_pulse.community.adapters import kg_artifact_recovery as recovery
+from pulse_lite.adapters import kg_artifact_recovery as recovery
 from test_kg_artifact_recovery import source, capture
 
 

@@ -15,18 +15,18 @@ from pathlib import Path
 
 import requests
 
-from okto_pulse.community.adapters.telemetry_sender import (
+from pulse_lite.adapters.telemetry_sender import (
     CommunityTelemetryBeaconSender,
     payload_digest,
 )
-import okto_pulse.community.adapters.telemetry_sender as sender_mod  # patches _utcnow/_backoff_jitter
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.telemetry import failure_state as fs
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
-from okto_pulse.community.adapters.telemetry_port import (
+import pulse_lite.adapters.telemetry_sender as sender_mod  # patches _utcnow/_backoff_jitter
+from core.infra.config import CoreSettings
+from core.telemetry import failure_state as fs
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from pulse_lite.adapters.telemetry_port import (
     CommunityTelemetryService as TelemetryService,
 )
-from okto_pulse.community.adapters.telemetry_runtime import resolve_telemetry_config
+from pulse_lite.adapters.telemetry_runtime import resolve_telemetry_config
 
 # R10-E PASS 1 alias: tests exercise the Community concrete class.
 TelemetryBeaconSender = CommunityTelemetryBeaconSender

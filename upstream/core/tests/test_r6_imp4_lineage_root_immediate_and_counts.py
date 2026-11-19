@@ -16,7 +16,7 @@ real KB rows; the counts are read from the REAL ``ResourceGateService.get_summar
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from test_r4_imp4_gate_readiness import explicit_checklist_policy  # noqa: F401
 
 import uuid
@@ -34,8 +34,8 @@ from sqlalchemy_test_models import (
     SpecKnowledgeBase,
     SpecStatus,
 )
-from okto_pulse.core.services.main import propagate_artifacts
-from okto_pulse.core.services.resource_gate import ResourceGateService
+from core.services.main import propagate_artifacts
+from core.services.resource_gate import ResourceGateService
 
 USER_ID = "r6-imp4-user"
 PREFIX = "[propagated from parent]"

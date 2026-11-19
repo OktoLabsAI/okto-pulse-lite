@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_engine
-from okto_pulse.community.adapters.sqlite_only_boundary import (
+from pulse_lite.adapters.sqlalchemy_database import build_community_engine
+from pulse_lite.adapters.sqlite_only_boundary import (
     FORBIDDEN_SERVER_DATABASE_TOKENS,
     GOVERNED_DIALECT_AWARE_RUNTIME_FILES,
     GOVERNED_PORTABLE_RELATIONAL_FILES,
@@ -35,9 +35,9 @@ def test_f15_community_production_and_metadata_are_sqlite_only() -> None:
 
 def test_f15_skm_portable_seams_do_not_make_server_runtime_selectable() -> None:
     portable_seams = {
-        "src/okto_pulse/community/adapters/relational_effects.py",
-        "src/okto_pulse/community/adapters/sqlalchemy_spec_dependency.py",
-        "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py",
+        "src/pulse_lite/adapters/relational_effects.py",
+        "src/pulse_lite/adapters/sqlalchemy_spec_dependency.py",
+        "src/pulse_lite/adapters/sqlalchemy_unit_of_work.py",
     }
 
     assert portable_seams == GOVERNED_DIALECT_AWARE_RUNTIME_FILES
@@ -106,7 +106,7 @@ def test_f15_audit_blocks_server_database_markers_in_source_and_metadata(
     assert report["finding_count"] >= 2
     assert {finding["file"] for finding in report["findings"]} == {
         "pyproject.toml",
-        "src/okto_pulse/community/adapters/database.py",
+        "src/pulse_lite/adapters/database.py",
     }
 
 

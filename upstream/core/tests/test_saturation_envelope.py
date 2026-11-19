@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.services.analytics_service import spec_saturation_envelope
+from core.services.analytics_service import spec_saturation_envelope
 
 
 def _coverage(**overrides) -> dict:
@@ -100,7 +100,7 @@ def test_pct_rounded_to_one_decimal():
 
 @pytest.mark.parametrize("old_switch", ["0", "1"])
 def test_mcp_mutation_contract_is_independent_of_retired_switch(monkeypatch, old_switch):
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     monkeypatch.setenv("OKTO_PULSE_LEGACY_COVERAGE", old_switch)
     result = server._saturation_response(_coverage(ac_coverage_pct=0.0))

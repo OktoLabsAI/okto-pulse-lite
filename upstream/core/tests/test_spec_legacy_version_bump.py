@@ -5,8 +5,8 @@ import uuid
 import pytest
 
 from sqlalchemy_test_models import Board, Spec, SpecStatus
-from okto_pulse.core.models.schemas import SpecUpdate
-from okto_pulse.core.services.main import SpecService
+from core.models.schemas import SpecUpdate
+from core.services.main import SpecService
 
 
 @pytest.mark.asyncio

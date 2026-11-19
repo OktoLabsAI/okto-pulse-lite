@@ -9,10 +9,10 @@ from pathlib import Path
 
 import okto_grafx
 import pytest
-from okto_pulse.core.kg.interfaces.global_discovery_recovery import (
+from core.kg.interfaces.global_discovery_recovery import (
     GlobalDiscoveryCutoverResult,
 )
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.ports.global_discovery_recovery_control import (
     RecoveryProgressCounts,
     RecoveryTerminalOutcome,
     recovery_attempt_id,
@@ -23,16 +23,16 @@ from test_grafx_global_discovery_providers import (
     _runtime,
 )
 
-import okto_pulse.community.adapters.global_discovery_recovery_worker as worker_module
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+import pulse_lite.adapters.global_discovery_recovery_worker as worker_module
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     CommunityGlobalDiscoveryRecoveryNativeOperation,
     RecoveryNativeInputs,
 )
-from okto_pulse.community.adapters.grafx_global_discovery_recovery import (
+from pulse_lite.adapters.grafx_global_discovery_recovery import (
     CommunityGrafxGlobalDiscoveryRecovery,
     CommunityGrafxGlobalDiscoveryRecoveryError,
 )
-from okto_pulse.community.adapters.grafx_global_operational import (
+from pulse_lite.adapters.grafx_global_operational import (
     read_safe_active_generation,
 )
 

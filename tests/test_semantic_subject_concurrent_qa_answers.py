@@ -22,8 +22,8 @@ import uuid
 
 import httpx
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
 from fastapi import FastAPI
 from sqlalchemy import event, select
 from sqlalchemy.ext.asyncio import (
@@ -32,31 +32,31 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-import okto_pulse.community.app as _community_app  # noqa: F401
-from okto_pulse.community.adapters.current_relational_schema import (
+import pulse_lite.app as _community_app  # noqa: F401
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Ideation, IdeationQAItem, Refinement, SemanticSubjectVersionEventRow, SemanticSubjectVersionRow, Spec
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Ideation, IdeationQAItem, Refinement, SemanticSubjectVersionEventRow, SemanticSubjectVersionRow, Spec
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     SUBJECT_VERSION_CONFLICT_REASON,
     CommunityUnitOfWork,
     CommunityUnitOfWorkFactory,
 )
-from okto_pulse.community.api.auth_deps import require_principal, require_user
-from okto_pulse.community.api.ideations import router as ideations_router
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.guideline_policy import GuidelinePolicyVersionConflict
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.api.auth_deps import require_principal, require_user
+from pulse_lite.api.ideations import router as ideations_router
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.ports.authentication import Principal
+from core.ports.guideline_policy import GuidelinePolicyVersionConflict
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.ports.domain_event_delivery import (
     get_domain_event_publisher,
     register_domain_event_publisher,
     reset_domain_event_publisher_for_tests,

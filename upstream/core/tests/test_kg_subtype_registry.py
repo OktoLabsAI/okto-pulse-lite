@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.ports.kg_subtype_registry import (
+from core.ports.kg_subtype_registry import (
     NodeSubtypeRegistry,
     SubtypeDeclaration,
     SubtypeRegistryError,
@@ -118,11 +118,11 @@ def _restore_conftest_engine(preserve_relational_runtime):
 async def test_s2_sqlalchemy_registry_contract(registry_tempdir):
     import os
 
-    from okto_pulse.community.adapters.sqlalchemy_base import Base as CommunityBase
-    from okto_pulse.community.adapters.sqlalchemy_kg_subtype_registry import (
+    from pulse_lite.adapters.sqlalchemy_base import Base as CommunityBase
+    from pulse_lite.adapters.sqlalchemy_kg_subtype_registry import (
         CommunitySqlAlchemyNodeSubtypeRegistry,
     )
-    from okto_pulse.core.infra.database import (
+    from core.infra.database import (
         create_database,
         get_engine,
         get_session_factory,

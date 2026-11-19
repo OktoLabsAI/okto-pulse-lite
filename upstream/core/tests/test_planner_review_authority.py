@@ -6,26 +6,26 @@ import pytest
 from fastmcp import Client
 from sqlalchemy import func, select, update
 
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.adapters.sqlalchemy_models import (
     Agent, AgentBoard, Board, Spec, QualityAssessmentReceiptRow, ProjectStructureMutationReceiptRow,
     PermissionPreset,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.community.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.manifest import tool_inventory_document
-from okto_pulse.core.ports import McpCredential
-from okto_pulse.core.ports.mcp_resources import freeze_mcp_resource_catalog
-from okto_pulse.core.ports.structured_spec import register_structured_spec_store
-from okto_pulse.core.ports.permission_policy import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
+from core.domain.enums import SpecStatus
+from core.domain.realm import LOCAL_REALM_ID
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.mcp import server
+from core.mcp.manifest import tool_inventory_document
+from core.ports import McpCredential
+from core.ports.mcp_resources import freeze_mcp_resource_catalog
+from core.ports.structured_spec import register_structured_spec_store
+from core.ports.permission_policy import (
     builtin_permission_presets, flatten_permission_flags, get_permission_flag,
     registered_permission_flags, set_permission_flag,
 )
-from okto_pulse.core.runtime_registry import register_unit_of_work_factory
+from core.runtime_registry import register_unit_of_work_factory
 from test_r08d_auth_replay_gates import _harness_env, _seed, _db_mod
 from test_spec_evaluation_rest_parity import _direct_spec_context_fields, _evaluation_payload
 from spec_planning_fixtures import manifest_payload
@@ -37,13 +37,13 @@ __all__ = ['_harness_env']
 @pytest.mark.parametrize("review,grant", [("approve", True), ("reject", True), ("approve", False)])
 async def test_authenticated_mcp_composed_conclusion(_harness_env, monkeypatch, review, grant):
     from datetime import datetime, timezone
-    from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+    from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
         CommunitySqlAlchemySemanticGuidelineAssessment,
     )
-    from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-    from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-    from okto_pulse.community.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
-    from okto_pulse.core.domain.checklist import (
+    from core.domain.guideline_policy import PolicyEntityType
+    from core.domain.quality_canonicalization import canonical_sha256
+    from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
+    from core.domain.checklist import (
         ChecklistBinding, ChecklistMode, ChecklistTargetType, ChecklistPhase,
     )
     from test_e2e_regression_hardening import (
@@ -54,8 +54,8 @@ async def test_authenticated_mcp_composed_conclusion(_harness_env, monkeypatch, 
     _install_current_external_requirement_lint(monkeypatch)
     factory = _db_mod.get_session_factory()
     register_unit_of_work_factory(CommunityUnitOfWorkFactory(factory))
-    from okto_pulse.community.adapters.sqlalchemy_validation_cycle import CommunitySqlAlchemyValidationCycleReader
-    from okto_pulse.core.ports.validation_cycle import register_validation_cycle_reader
+    from pulse_lite.adapters.sqlalchemy_validation_cycle import CommunitySqlAlchemyValidationCycleReader
+    from core.ports.validation_cycle import register_validation_cycle_reader
     register_validation_cycle_reader(CommunitySqlAlchemyValidationCycleReader(factory))
     async with factory() as db:
         root = next(row for row in builtin_permission_presets() if row['name'] == 'Full Control')

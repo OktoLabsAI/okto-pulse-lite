@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.kg.global_discovery_recovery_control import (
+from core.kg.global_discovery_recovery_control import (
     DEFAULT_RECOVERY_ATTEMPT_BUDGET_MS,
     MAX_RECOVERY_CUMULATIVE_BUDGET_MS,
     RecoveryResumePolicy,

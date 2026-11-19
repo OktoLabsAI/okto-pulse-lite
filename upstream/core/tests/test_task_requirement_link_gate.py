@@ -10,8 +10,8 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import delete, select
 
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.mcp import server as mcp_server
+from core.infra.database import get_session_factory
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     Card,
@@ -22,12 +22,12 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.services.board_governance import BoardGovernanceService
-from okto_pulse.core.services.default_board_configuration import (
+from core.models.schemas import CardMove
+from core.services.board_governance import BoardGovernanceService
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.main import CardOperationError, CardService
+from core.services.main import CardOperationError, CardService
 
 
 USER_ID = "task-req-gate-user"

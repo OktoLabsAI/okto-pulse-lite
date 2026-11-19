@@ -22,28 +22,28 @@ from sqlalchemy import delete, select
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_r1i1_"))
 
-from okto_pulse.core.kg.embedding import get_embedding_provider
-from okto_pulse.core.kg.global_discovery import metrics as gdm
-from okto_pulse.core.kg.global_discovery.layer_parity import (
+from core.kg.embedding import get_embedding_provider
+from core.kg.global_discovery import metrics as gdm
+from core.kg.global_discovery.layer_parity import (
     resolve_expected_digest_layer,
 )
-from okto_pulse.core.application.processors.global_outbox import GlobalOutboxProcessor
+from core.application.processors.global_outbox import GlobalOutboxProcessor
 from global_graph_testing import (
     bootstrap_global_discovery,
     execute_global_read,
     execute_global_write,
     reset_global_discovery_runtime_for_tests,
 )
-from okto_pulse.core.kg.kg_service import get_kg_service
-from okto_pulse.core.kg.primitives import _apply_graph_node_create
+from core.kg.kg_service import get_kg_service
+from core.kg.primitives import _apply_graph_node_create
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.source_maturity import (
     GRAPH_LAYER_CANONICAL,
     GRAPH_LAYER_WORKING,
     MATURITY_CANONICAL_ELIGIBLE,
     MATURITY_WORKING_IMMATURE,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from core.kg.transaction import TransactionOrchestrator
 from sqlalchemy_test_models import Board, GlobalUpdateOutbox, KuzuNodeRef
 from kg_registry_testing import (
     RealBoardCypherExecutorForTests,
@@ -70,7 +70,7 @@ def _bootstrap_global():
     from coordination_fakes import FakeWriteLockPort
     from global_graph_testing import global_discovery_writer_scope
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,
@@ -501,7 +501,7 @@ async def test_source_without_embedding_is_not_required_for_set_parity(db_factor
 
 
 def test_source_inventory_paginates_at_row_cap_without_false_prune(monkeypatch):
-    from okto_pulse.core.application.processors import global_outbox as module
+    from core.application.processors import global_outbox as module
 
     page_size = module.BOARD_SOURCE_INVENTORY_PAGE_SIZE
     calls: list[tuple[str, str]] = []
@@ -544,7 +544,7 @@ def test_source_inventory_paginates_at_row_cap_without_false_prune(monkeypatch):
 def test_source_inventory_fails_closed_when_pagination_does_not_advance(
     monkeypatch,
 ):
-    from okto_pulse.core.application.processors import global_outbox as module
+    from core.application.processors import global_outbox as module
 
     page = [
         [f"node-{index:05d}", 1]
@@ -567,7 +567,7 @@ def test_source_inventory_fails_closed_when_pagination_does_not_advance(
 
 
 def test_source_inventory_rejects_same_label_physical_duplicate(monkeypatch):
-    from okto_pulse.core.application.processors import global_outbox as module
+    from core.application.processors import global_outbox as module
 
     class _Executor:
         def execute_read_only(self, _board_id, statement, params, max_rows):
@@ -593,7 +593,7 @@ def test_source_inventory_rejects_same_label_physical_duplicate(monkeypatch):
 def test_source_inventory_final_recheck_detects_concurrent_remove_and_insert(
     monkeypatch,
 ):
-    from okto_pulse.core.application.processors import global_outbox as module
+    from core.application.processors import global_outbox as module
 
     state = {"rows": [["decision-a", 1], ["decision-b", 1]]}
 
@@ -626,7 +626,7 @@ def test_source_inventory_final_recheck_detects_concurrent_remove_and_insert(
 def test_learning_evidence_aggregates_above_cap_and_keyset_paginates_relations(
     monkeypatch,
 ):
-    from okto_pulse.core.application.processors import global_outbox as module
+    from core.application.processors import global_outbox as module
 
     learning_id = "learning-many-edges"
     calls: list[tuple[str, tuple[str, str, str] | None]] = []
@@ -683,7 +683,7 @@ def test_learning_evidence_aggregates_above_cap_and_keyset_paginates_relations(
 
 
 def test_prune_delegates_complete_stale_set_to_guard_before_any_delete():
-    from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+    from core.kg.interfaces.graph_transaction import GraphStatementResult
 
     class _Runtime:
         def __init__(self) -> None:
@@ -724,7 +724,7 @@ def test_prune_delegates_complete_stale_set_to_guard_before_any_delete():
 
 
 def test_digest_verifier_rejects_cross_board_or_unstable_contains_edge():
-    from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+    from core.kg.interfaces.graph_transaction import GraphStatementResult
 
     board_id = "board-verify-edge"
     node_id = "decision-edge"
@@ -771,7 +771,7 @@ async def test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback
     Community adapter's one-statement delete/recreate path is covered against a
     real Grafx database in its edition test suite.
     """
-    from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+    from core.kg.interfaces.graph_transaction import GraphStatementResult
 
     board_id = "board-duplicate-reconcile"
     node_id = "decision-duplicate"
@@ -877,7 +877,7 @@ async def test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback
 async def test_reconcile_restores_missing_board_digest_edge_without_republish(
     monkeypatch,
 ):
-    from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+    from core.kg.interfaces.graph_transaction import GraphStatementResult
 
     board_id = "board-missing-digest-link"
     node_id = "decision-missing-link"
@@ -961,7 +961,7 @@ async def test_reconcile_restores_missing_board_digest_edge_without_republish(
 async def test_reconcile_removes_cross_board_outgoing_edge_then_links_correct_digest(
     monkeypatch,
 ):
-    from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+    from core.kg.interfaces.graph_transaction import GraphStatementResult
 
     board_id = "board-cross-edge"
     node_id = "decision-cross-edge"
@@ -1059,7 +1059,7 @@ async def test_reconcile_removes_cross_board_outgoing_edge_then_links_correct_di
 async def test_reconcile_collapses_duplicate_contains_without_replacing_digest(
     monkeypatch,
 ):
-    from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
+    from core.kg.interfaces.graph_transaction import GraphStatementResult
 
     board_id = "board-duplicate-edge"
     node_id = "decision-duplicate-edge"

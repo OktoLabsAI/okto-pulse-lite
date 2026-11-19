@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from okto_pulse.core.kg.agent.extractors import (
+from core.kg.agent.extractors import (
     extract_alternatives,
 )
 

@@ -4,8 +4,8 @@ import json
 import pytest
 
 from test_delivery_progress import db as progress_db, command, record
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from core.models.delivery_evidence import DeliveryEvidenceReadQuery
 
 db = progress_db
 

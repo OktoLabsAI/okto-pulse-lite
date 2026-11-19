@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.adaptive_hops import (
+from core.kg.adaptive_hops import (
     FixedHopPlanner,
     HopDecision,
     LLMHopPlanner,
@@ -17,11 +17,11 @@ from okto_pulse.core.kg.adaptive_hops import (
     get_hop_planner,
     reset_planner_cache,
 )
-from okto_pulse.core.kg.hybrid_search import (
+from core.kg.hybrid_search import (
     INTENT_CONTRADICTION_CHECK,
     kg_search_hybrid,
 )
-from okto_pulse.core.kg.hybrid_search.hybrid import (
+from core.kg.hybrid_search.hybrid import (
     VectorSeed,
 )
 
@@ -234,7 +234,7 @@ def test_kg_search_default_uses_intent_max_hops():
     assert result.hops_stopped_reason == "fixed"
     assert expander.max_hops_seen[0] == result.hops_used
     # backward-compat: hops_used is set to intent.max_hops.
-    from okto_pulse.core.kg.hybrid_search.intents import INTENT_CATALOG
+    from core.kg.hybrid_search.intents import INTENT_CATALOG
     assert result.hops_used == INTENT_CATALOG[INTENT_CONTRADICTION_CHECK].max_hops
 
 
@@ -290,7 +290,7 @@ def test_kg_search_llm_fallback_on_exception():
     # Exception is caught inside LLMHopPlanner → reason is
     # llm_error_fallback; hops_used falls back to intent.max_hops.
     assert "llm_error_fallback" in result.hops_stopped_reason
-    from okto_pulse.core.kg.hybrid_search.intents import INTENT_CATALOG
+    from core.kg.hybrid_search.intents import INTENT_CATALOG
     assert result.hops_used == INTENT_CATALOG[INTENT_CONTRADICTION_CHECK].max_hops
 
 

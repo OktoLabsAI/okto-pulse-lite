@@ -5,8 +5,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg import interfaces
-from okto_pulse.core.services import kg_health_service as health
+from core.kg import interfaces
+from core.services import kg_health_service as health
 
 
 @pytest.mark.parametrize("probe", [health._GRAPH_HEALTH_PROBE, health._PARITY_HEALTH_PROBE])

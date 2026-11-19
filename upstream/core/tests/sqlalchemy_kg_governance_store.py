@@ -13,7 +13,7 @@ from sqlalchemy_test_models import (
     GlobalUpdateOutbox,
     KuzuNodeRef,
 )
-from okto_pulse.core.ports.kg_governance import BoardErasureJobFact
+from core.ports.kg_governance import BoardErasureJobFact
 
 
 class TestSqlAlchemyKGGovernanceStore:

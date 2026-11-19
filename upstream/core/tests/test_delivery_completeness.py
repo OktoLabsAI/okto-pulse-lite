@@ -2,10 +2,10 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.delivery_completeness import calculate_delivery_completeness
-from okto_pulse.core.domain.delivery_evidence import DeliveryBinding, DeliveryContribution, DeliveryObligation, evaluate_delivery_coverage
-from okto_pulse.core.domain.effective_delivery_coverage import EffectiveDeliveryContext, DeliveryScopeAttestation
-from okto_pulse.core.domain.enums import CardStatus
+from core.domain.delivery_completeness import calculate_delivery_completeness
+from core.domain.delivery_evidence import DeliveryBinding, DeliveryContribution, DeliveryObligation, evaluate_delivery_coverage
+from core.domain.effective_delivery_coverage import EffectiveDeliveryContext, DeliveryScopeAttestation
+from core.domain.enums import CardStatus
 from test_effective_delivery_coverage import case, planned_scenarios
 from test_delivery_evidence_domain import SNAPSHOT
 
@@ -123,7 +123,7 @@ def test_invalid_verification_drops_to_implementation_without_erasing_history(ch
 
 
 def test_foreign_card_contributions_do_not_inflate_denominator_or_credit():
-    from okto_pulse.core.domain.effective_delivery_coverage import EffectiveDeliveryContext
+    from core.domain.effective_delivery_coverage import EffectiveDeliveryContext
     inventory, implementations, tests = case()
     value = replace(SNAPSHOT, implementations=tuple(s.fact for s in implementations), tests=tuple(s.fact for s in tests),
         effective_context=EffectiveDeliveryContext(inventory, implementations, tests, frozenset({'automated_test'}),

@@ -3,16 +3,16 @@ from uuid import uuid4
 
 import pytest
 
-from okto_pulse.core.application.use_cases.allowed_transitions import (
+from core.application.use_cases.allowed_transitions import (
     ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.code_traceability import DeliveryContext, DirectSpecDeliveryContextProvenance
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.models.schemas import CardMove, SpecMove
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
-from okto_pulse.core.services.main import CardService, SpecService
-from okto_pulse.core.domain.code_traceability import build_direct_spec_source_context_manifest
+from core.application.use_cases.base import ActorContext
+from core.domain.code_traceability import DeliveryContext, DirectSpecDeliveryContextProvenance
+from core.infra.database import get_session_factory
+from core.models.schemas import CardMove, SpecMove
+from core.runtime_registry import resolve_unit_of_work_factory
+from core.services.main import CardService, SpecService
+from core.domain.code_traceability import build_direct_spec_source_context_manifest
 from sqlalchemy_test_models import Board, Card, CardStatus, Spec, SpecStatus
 
 

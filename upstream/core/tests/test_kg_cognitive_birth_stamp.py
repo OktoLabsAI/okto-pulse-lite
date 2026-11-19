@@ -20,7 +20,7 @@ import logging
 
 import pytest
 
-from okto_pulse.core.ports.kg_cognitive_source import (
+from core.ports.kg_cognitive_source import (
     COGNITIVE_SOURCE_SEALED_BIRTH_FIELDS,
     CognitiveSourceConflict,
     CognitiveSourceRecord,
@@ -161,7 +161,7 @@ async def test_append_path_restores_and_reports_the_drift(caplog):
 
     from kg_registry_testing import _InMemoryCognitiveSourceStore
 
-    from okto_pulse.core.kg.primitives import _append_cognitive_source_records
+    from core.kg.primitives import _append_cognitive_source_records
 
     store = _InMemoryCognitiveSourceStore()
     context = object()
@@ -217,7 +217,7 @@ async def test_append_path_without_the_fix_would_poison_the_queue():
 async def test_a_store_that_cannot_answer_fails_closed():
     """Degrading to the re-derived stamp would reintroduce the corruption."""
 
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         KGPrimitiveError,
         _append_cognitive_source_records,
     )

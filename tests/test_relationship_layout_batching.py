@@ -4,11 +4,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters.routed_board_graph_facades import (
+from pulse_lite.adapters.routed_board_graph_facades import (
     CommunityRoutedCypherExecutor,
 )
-from okto_pulse.community.api import kg_routes
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCorruption
+from pulse_lite.api import kg_routes
+from core.kg.interfaces.graph_errors import GraphCorruption
 from test_routed_board_graph_facades import (
     _RouteResolver,
     _Windows,

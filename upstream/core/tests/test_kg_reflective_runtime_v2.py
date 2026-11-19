@@ -6,10 +6,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.reflective_query import ReflectiveRetrievalBatch
-from okto_pulse.core.kg.retrieve_critic import reset_critic_cache, run_reflective_query
-from okto_pulse.core.kg.retrieve_critic import orchestrator as reflective_orchestrator
-from okto_pulse.core.kg.retrieve_critic.interfaces import (
+from core.kg.interfaces.reflective_query import ReflectiveRetrievalBatch
+from core.kg.retrieve_critic import reset_critic_cache, run_reflective_query
+from core.kg.retrieve_critic import orchestrator as reflective_orchestrator
+from core.kg.retrieve_critic.interfaces import (
     Adequacy,
     CriticAction,
     CriticDecision,
@@ -391,11 +391,11 @@ class _Auth:
 
 @pytest.mark.asyncio
 async def test_mcp_reflective_tool_enforces_acl_then_runs_real_loop(monkeypatch):
-    import okto_pulse.core.kg.interfaces as interfaces
-    import okto_pulse.core.kg.kg_service as kg_service
-    import okto_pulse.core.mcp.kg_power_tools as power_tools
+    import core.kg.interfaces as interfaces
+    import core.kg.kg_service as kg_service
+    import core.mcp.kg_power_tools as power_tools
     from unittest.mock import AsyncMock
-    from okto_pulse.core.ports.kg_query_policy import KGQueryPolicy
+    from core.ports.kg_query_policy import KGQueryPolicy
     monkeypatch.setattr(power_tools, '_read_query_policy', AsyncMock(return_value=KGQueryPolicy()))
 
     retrieval = _Retrieval(
@@ -451,9 +451,9 @@ async def test_mcp_reflective_tool_enforces_acl_then_runs_real_loop(monkeypatch)
 
 @pytest.mark.asyncio
 async def test_mcp_reflective_tool_denies_board_before_retrieval(monkeypatch):
-    import okto_pulse.core.kg.interfaces as interfaces
-    import okto_pulse.core.kg.kg_service as kg_service
-    import okto_pulse.core.mcp.kg_power_tools as power_tools
+    import core.kg.interfaces as interfaces
+    import core.kg.kg_service as kg_service
+    import core.mcp.kg_power_tools as power_tools
 
     retrieval = _Retrieval(
         lambda _request: pytest.fail("retrieval must not run before ACL")

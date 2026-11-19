@@ -11,10 +11,10 @@ async def main():
     proof = provenance()
     database, output = map(Path, sys.argv[1:])
     from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
-    from okto_pulse.community.adapters.sqlalchemy_models import Sprint, SprintQAItem, SprintHistory
-    from okto_pulse.community.adapters.sqlalchemy_entity_export import CommunitySqlAlchemyEntityExportReader
-    from okto_pulse.core.domain.entity_export import EntityExportRequest, EntityExportType, EntityExportDisclosure
-    from okto_pulse.core.domain.realm import RealmScope
+    from pulse_lite.adapters.sqlalchemy_models import Sprint, SprintQAItem, SprintHistory
+    from pulse_lite.adapters.sqlalchemy_entity_export import CommunitySqlAlchemyEntityExportReader
+    from core.domain.entity_export import EntityExportRequest, EntityExportType, EntityExportDisclosure
+    from core.domain.realm import RealmScope
 
     engine = create_async_engine(f'sqlite+aiosqlite:///{database}')
     try:

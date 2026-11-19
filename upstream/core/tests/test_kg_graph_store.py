@@ -11,15 +11,15 @@ from __future__ import annotations
 import pytest
 
 from kg_schema_testing import SCHEMA_VERSION
-from okto_pulse.core.kg.interfaces.cypher_executor import CypherExecutor
-from okto_pulse.core.kg.interfaces.event_bus import EventBus, KGEvent
-from okto_pulse.core.kg.interfaces.graph_store import QueryFilters, SemanticGraphStore
-from okto_pulse.core.kg.interfaces.registry import (
+from core.kg.interfaces.cypher_executor import CypherExecutor
+from core.kg.interfaces.event_bus import EventBus, KGEvent
+from core.kg.interfaces.graph_store import QueryFilters, SemanticGraphStore
+from core.kg.interfaces.registry import (
     reset_registry_for_tests,
 )
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.providers.testing.memory_event_bus import InMemoryEventBus
-from okto_pulse.core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
+from core.kg.providers.testing.memory_event_bus import InMemoryEventBus
+from core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
 
 
 @pytest.fixture(autouse=True)
@@ -328,7 +328,7 @@ class TestCypherExecutorSafetyRails:
         assert exec_.is_supported() is False
 
     def test_safety_rails_in_tier_power(self):
-        from okto_pulse.core.kg.tier_power import (
+        from core.kg.tier_power import (
             TierPowerError,
             validate_cypher_read_only,
         )
@@ -338,7 +338,7 @@ class TestCypherExecutorSafetyRails:
         assert exc_info.value.code == "unsafe_cypher"
 
     def test_whitelist_rejects_delete(self):
-        from okto_pulse.core.kg.tier_power import (
+        from core.kg.tier_power import (
             TierPowerError,
             validate_cypher_read_only,
         )
@@ -347,7 +347,7 @@ class TestCypherExecutorSafetyRails:
             validate_cypher_read_only("MATCH (n) DELETE n")
 
     def test_read_only_query_passes(self):
-        from okto_pulse.core.kg.tier_power import validate_cypher_read_only
+        from core.kg.tier_power import validate_cypher_read_only
 
         validate_cypher_read_only("MATCH (n:Decision) RETURN n.title LIMIT 10")
 

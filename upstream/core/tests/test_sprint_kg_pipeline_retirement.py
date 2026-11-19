@@ -5,12 +5,12 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.application.processors.consolidation import _process_queue_entry
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
-from okto_pulse.core.events import types
-from okto_pulse.core.events.handlers.cancellation_decay import SourceArchiveLifecycleHandler
-from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-from okto_pulse.core.events.registry import registered_handlers
+from core.application.processors.consolidation import _process_queue_entry
+from core.application.processors.deterministic_kg import DeterministicWorker
+from core.events import types
+from core.events.handlers.cancellation_decay import SourceArchiveLifecycleHandler
+from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+from core.events.registry import registered_handlers
 
 
 @pytest.mark.parametrize("event_type,class_name", [

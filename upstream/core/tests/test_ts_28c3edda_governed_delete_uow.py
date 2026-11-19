@@ -9,18 +9,18 @@ import pytest_asyncio
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 
-from okto_pulse.core.ports.consolidation import (
+from core.ports.consolidation import (
     get_consolidation_persistence_port,
 )
-from okto_pulse.core.ports.reconcile_intent import (
+from core.ports.reconcile_intent import (
     ReconcileIntentCreate,
     get_reconcile_intent_port,
 )
-from okto_pulse.core.ports.tombstone import (
+from core.ports.tombstone import (
     DeletionTombstoneAdvance,
     get_tombstone_port,
 )
-from okto_pulse.core.services.main import CardService, IdeationService
+from core.services.main import CardService, IdeationService
 from sqlalchemy_test_models import (
     ActivityLog,
     ArtifactDeletionTombstone,

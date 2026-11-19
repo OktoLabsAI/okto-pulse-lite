@@ -4,14 +4,14 @@ import httpx
 from fastapi import FastAPI
 from sqlalchemy import func, select
 
-from okto_pulse.community.api import specs
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.api import specs
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, Board, ChecklistValidationBindingSnapshotRow, DomainEventRow,
     QualityAssessmentHeadRow, QualityAssessmentLifecycleTransitionRow, Spec, SpecHistory,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.enums import SpecStatus
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.domain.realm import RealmScope
+from core.domain.enums import SpecStatus
 from test_spec_validation_lifecycle_gate import _new_spec
 from test_spec_validation_native_gate import db_factory, ACTOR, USER_ID
 
@@ -60,7 +60,7 @@ async def test_unconfigured_checklist_returns_actionable_conflict_and_rolls_back
         from contextlib import asynccontextmanager
         from types import SimpleNamespace
         from unittest.mock import AsyncMock
-        from okto_pulse.core.mcp import server
+        from core.mcp import server
 
         # Native registered tool and transaction; identity supplied explicitly.
         # Authenticated wire/UI qualification remains part of the U4 rehearsal.

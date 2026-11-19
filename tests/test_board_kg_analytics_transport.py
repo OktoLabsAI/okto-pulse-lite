@@ -8,8 +8,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.api import analytics as analytics_api
-from okto_pulse.community.adapters.sqlalchemy_analytics_evidence import (
+from pulse_lite.api import analytics as analytics_api
+from pulse_lite.adapters.sqlalchemy_analytics_evidence import (
     _encode_board_kg_cursor,
 )
 

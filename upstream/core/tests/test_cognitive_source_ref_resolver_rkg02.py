@@ -11,7 +11,7 @@ Covers TR3 regression refs + AC1/AC2/AC3:
 
 from __future__ import annotations
 
-from okto_pulse.core.kg.cognitive_source_ref_resolver import (
+from core.kg.cognitive_source_ref_resolver import (
     CognitiveRefResolutionStatus as St,
     CognitiveSourceKind as Kind,
     resolve_cognitive_source_ref,

@@ -25,15 +25,15 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
     require_rebuild_audit_artifact_store,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 from sqlalchemy_test_models import Board, ConsolidationDeadLetter
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.canonical_debt_service import upsert_canonical_debt
 
 NOW = datetime(2026, 6, 17, 12, 0, 0, tzinfo=timezone.utc)
 UUID_A = "aaaaaaaa-1111-1111-1111-aaaaaaaaaaaa"
@@ -92,7 +92,7 @@ async def _board(db_factory, board_id, settings=None):
 def _wire(monkeypatch, tmp_path, db_factory):
     """Set the store base_dir and fake auth; use the composed MCP UoW."""
     monkeypatch.setenv("OKTO_PULSE_REBUILD_BASE_DIR", str(tmp_path))
-    import okto_pulse.core.mcp.server as mcp_server
+    import core.mcp.server as mcp_server
 
     async def _fake_ctx(board_id):
         return SimpleNamespace(agent_id="mcp-agent")
@@ -102,7 +102,7 @@ def _wire(monkeypatch, tmp_path, db_factory):
 
 
 def _enable_global_flag(monkeypatch):
-    from okto_pulse.core.infra import config as config_mod
+    from core.infra import config as config_mod
     settings = config_mod.get_settings()
     monkeypatch.setattr(
         settings, "cognitive_readiness_blocking_enabled", True, raising=False

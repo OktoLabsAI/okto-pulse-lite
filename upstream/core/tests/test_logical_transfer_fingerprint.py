@@ -13,7 +13,7 @@ from logical_transfer_testing import (
     sample_relations,
     sample_schema,
 )
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LOGICAL_NULL,
     LogicalFingerprintAccumulator,
     LogicalNode,

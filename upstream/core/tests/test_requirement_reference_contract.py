@@ -1,7 +1,7 @@
 """One exact-ID contract for requirement reads and writes."""
 import copy
 import pytest
-from okto_pulse.core.services.analytics_service import (
+from core.services.analytics_service import (
     resolve_linked_criteria_to_ids, resolve_linked_requirements_to_ids,
     resolve_linked_criteria_to_indices, resolve_linked_fr_indices,
     resolve_linked_requirement_tokens_to_fr_or_tr_ids,

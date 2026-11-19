@@ -5,29 +5,29 @@ from datetime import timedelta
 import pytest
 from sqlalchemy import select, func
 
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import CommunitySqlAlchemyKGGovernanceStore
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.adapters.sqlalchemy_kg_governance import CommunitySqlAlchemyKGGovernanceStore
+from pulse_lite.adapters.sqlalchemy_models import (
     SemanticGuidelineAssessmentV2Row, SemanticGuidelineMetricResultV2Row,
     SemanticGuidelineFindingV2Row, SemanticGuidelineWaiverRow,
     SemanticGuidelineWaiverEventRow,
 )
-from okto_pulse.core.services.main import GuidelineService
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.policy_governance import WAIVER_REQUEST, WAIVER_REVIEW, WAIVER_REVALIDATE, WAIVER_REVOKE, WAIVER_READ
-from okto_pulse.core.application.use_cases.semantic_guideline_governance import (
+from core.services.main import GuidelineService
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.policy_governance import WAIVER_REQUEST, WAIVER_REVIEW, WAIVER_REVALIDATE, WAIVER_REVOKE, WAIVER_READ
+from core.application.use_cases.semantic_guideline_governance import (
     RequestSemanticMetricWaiverCommand, RequestSemanticMetricWaiverUseCase,
     ReviewSemanticMetricWaiverCommand, ReviewSemanticMetricWaiverUseCase,
     RevalidateSemanticMetricWaiverCommand, RevalidateSemanticMetricWaiverUseCase,
     RevokeSemanticMetricWaiverCommand, RevokeSemanticMetricWaiverUseCase,
     GetSemanticMetricWaiverCommand, GetSemanticMetricWaiverUseCase,
 )
-from okto_pulse.core.domain.guideline_semantic_assessment import SemanticAssessmentContractError
-from okto_pulse.core.domain.guideline_semantic_exceptions import SemanticMetricWaiverEventType
-from okto_pulse.core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
+from core.domain.guideline_semantic_assessment import SemanticAssessmentContractError
+from core.domain.guideline_semantic_exceptions import SemanticMetricWaiverEventType
+from core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
 from test_skb31_semantic_pinpoint_v2_persistence import _engine, _request, _seed_semantic_authority
 from test_skb3_semantic_guideline_persistence import semantic_relational_application_adapter  # noqa: F401
 

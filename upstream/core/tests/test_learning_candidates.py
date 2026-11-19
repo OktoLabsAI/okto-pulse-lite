@@ -3,9 +3,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application import learning_candidates as app
-from okto_pulse.core.kg.interfaces.graph_errors import GraphUnavailable
-from okto_pulse.core.ports.kg_cognitive_source import CognitiveSourceRecord, CognitiveSourceUnavailable
+from core.application import learning_candidates as app
+from core.kg.interfaces.graph_errors import GraphUnavailable
+from core.ports.kg_cognitive_source import CognitiveSourceRecord, CognitiveSourceUnavailable
 
 
 def record(identity='learning', **payload):

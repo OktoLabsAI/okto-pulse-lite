@@ -5,8 +5,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from enum import Enum
 
-from okto_pulse.core.mcp.server import _activity_log_summary
-from okto_pulse.core.services.activity_log import (
+from core.mcp.server import _activity_log_summary
+from core.services.activity_log import (
     activity_log_changes,
     activity_log_summary,
     sanitize_activity_details,

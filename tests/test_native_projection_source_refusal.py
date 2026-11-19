@@ -4,9 +4,9 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.community.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
-from okto_pulse.community.adapters.sqlalchemy_models import ConsolidationAudit, ConsolidationQueue
+from core.application.processors.consolidation import ConsolidationProcessor
+from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
+from pulse_lite.adapters.sqlalchemy_models import ConsolidationAudit, ConsolidationQueue
 
 from test_projection_materialized_parity import materialize, relationship_set
 

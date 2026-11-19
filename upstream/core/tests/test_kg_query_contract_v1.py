@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.kg.query_contract import (
+from core.kg.query_contract import (
     COGNITIVE_OUTCOME_TYPES,
     GRAPH_LAYER_VALUES,
     KGEdgeType,
@@ -16,17 +16,17 @@ from okto_pulse.core.kg.query_contract import (
     query_contract_document,
     validate_related_context_artifact_ref,
 )
-from okto_pulse.core.kg.rebuild_audit import CognitivePendingOutcomeType
-from okto_pulse.core.kg.schemas import (
+from core.kg.rebuild_audit import CognitivePendingOutcomeType
+from core.kg.schemas import (
     KGEdgeType as PrimitiveEdgeType,
     KGNodeType as PrimitiveNodeType,
 )
-from okto_pulse.core.kg.tier_power import (
+from core.kg.tier_power import (
     TierPowerError,
     get_schema_info,
     validate_cypher_read_only,
 )
-from okto_pulse.core.kg.tool_schemas import (
+from core.kg.tool_schemas import (
     AlternativeResult,
     ContextHop,
     SimilarDecisionResult,
@@ -150,7 +150,7 @@ def test_cypher_subset_distinguishes_unsupported_from_unsafe_operations():
 def test_resource_documents_the_same_contract_and_real_reflective_loop():
     text = (
         Path(__file__).parents[1]
-        / "src/okto_pulse/core/mcp/resources/reference/tool-docs/kg.md"
+        / "src/core/mcp/resources/reference/tool-docs/kg.md"
     ).read_text(encoding="utf-8")
 
     assert 'query_contract.version == "1.0"' in text

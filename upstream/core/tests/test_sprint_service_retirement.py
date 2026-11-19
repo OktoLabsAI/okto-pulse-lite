@@ -2,15 +2,15 @@
 
 import pytest
 
-from okto_pulse.core.application import errors
-from okto_pulse.core.application.service_catalog import CoreApplicationServiceCatalog
-from okto_pulse.core.application.use_cases.allowed_transitions import allowed_transitions_for_status
-from okto_pulse.core.application.use_cases.base import CommandValidationError
-from okto_pulse.core.domain.sdlc_registry import SDLC_REGISTRY
-from okto_pulse.core import models
-from okto_pulse.core.models import schemas
-from okto_pulse.core.ports.application_services import ApplicationServiceCatalog
-from okto_pulse.core.services import main
+from core.application import errors
+from core.application.service_catalog import CoreApplicationServiceCatalog
+from core.application.use_cases.allowed_transitions import allowed_transitions_for_status
+from core.application.use_cases.base import CommandValidationError
+from core.domain.sdlc_registry import SDLC_REGISTRY
+from core import models
+from core.models import schemas
+from core.ports.application_services import ApplicationServiceCatalog
+from core.services import main
 
 
 def test_service_and_catalog_expose_no_sprint_operations():

@@ -4,13 +4,13 @@ from sqlalchemy import update
 
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_batch import statements
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card
-from okto_pulse.community.adapters.sqlalchemy_critical_context import CommunitySqlAlchemyCriticalContextReader
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventFactReader
-from okto_pulse.core.ports.critical_context import register_critical_context_read_port
-from okto_pulse.core.ports.domain_event_delivery import register_domain_event_fact_reader
-from okto_pulse.core.services.critical_context_guard import CriticalAction, FullContextUnavailableError
-from okto_pulse.core.services.main import evaluate_critical_context
+from pulse_lite.adapters.sqlalchemy_models import Board, Card
+from pulse_lite.adapters.sqlalchemy_critical_context import CommunitySqlAlchemyCriticalContextReader
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventFactReader
+from core.ports.critical_context import register_critical_context_read_port
+from core.ports.domain_event_delivery import register_domain_event_fact_reader
+from core.services.critical_context_guard import CriticalAction, FullContextUnavailableError
+from core.services.main import evaluate_critical_context
 
 ledger = delivery.ledger
 pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)]

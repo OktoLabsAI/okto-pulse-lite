@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CODE_INVESTIGATION_CANONICALIZATION_PROFILE,
     CODE_INVESTIGATION_LIMITS_PROFILE,
     CodeEvidence,
@@ -73,7 +73,7 @@ from okto_pulse.core.domain.code_traceability import (
     normalize_code_relative_path,
     parse_code_traceability_json,
 )
-from okto_pulse.core.models.code_traceability import (
+from core.models.code_traceability import (
     CodeEvidenceSubmission,
     CodeEvidenceView,
     CodeInvestigationReceiptSubmission,
@@ -81,12 +81,12 @@ from okto_pulse.core.models.code_traceability import (
     ImplementationTargetResolutionSubmission,
     StartCodeInvestigationInput,
 )
-from okto_pulse.core.ports.code_investigation import (
+from core.ports.code_investigation import (
     CodeInvestigationAdapterMissing,
     CodeInvestigationReadPort,
     CodeInvestigationStore,
 )
-from okto_pulse.core.ports.code_traceability import (
+from core.ports.code_traceability import (
     CodeTraceabilityAdapterMissing,
     CodeTraceabilityProjectionQuery,
     CodeTraceabilityReadPort,

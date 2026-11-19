@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.domain.enums import IdeationStatus, RefinementStatus
+from core.domain.enums import IdeationStatus, RefinementStatus
 from sqlalchemy_test_models import (
     Board,
     Card,
@@ -14,18 +14,18 @@ from sqlalchemy_test_models import (
     SpecKnowledgeBase,
     SpecStatus,
 )
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from native_subject_testing import record_native_subject_authority
-from okto_pulse.core.domain.knowledge_selection import KnowledgeSelectionState
-from okto_pulse.core.models.schemas import CardUpdate, SpecUpdate
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.domain.knowledge_selection import KnowledgeSelectionState
+from core.models.schemas import CardUpdate, SpecUpdate
+from core.ports.knowledge_propagation import (
     KnowledgePropagationPortError,
     KnowledgePropagationScope,
 )
-from okto_pulse.core.services.knowledge_propagation import (
+from core.services.knowledge_propagation import (
     KnowledgePropagationServiceError,
 )
-from okto_pulse.core.services.main import (
+from core.services.main import (
     CardService,
     GovernedArtifactDeletionReceipt,
     SpecLineagePreflightError,
@@ -402,7 +402,7 @@ async def test_spec_link_unlink_and_delete_reset_card_v2_scopes(
             )
 
         monkeypatch.setattr(
-            "okto_pulse.core.services.main._prepare_governed_artifact_deletion",
+            "core.services.main._prepare_governed_artifact_deletion",
             _skip_takedown,
         )
         assert await service.delete_spec("spec-b", ACTOR_ID)

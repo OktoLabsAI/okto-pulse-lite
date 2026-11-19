@@ -21,12 +21,12 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.cognitive_closeout_gate import (
+from core.kg.cognitive_closeout_gate import (
     CognitiveCloseoutGate,
     CognitiveCloseoutOutcome,
     CognitiveCloseoutReason,
 )
-from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItem
+from core.kg.rebuild_audit import CognitiveConsolidationItem
 
 
 # ── Minimal store helpers ─────────────────────────────────────────────────────
@@ -96,7 +96,7 @@ def test_ts_6d088067_unconfirmed_block_message_carries_remediation():
       (a) authorized external support/release recovery
       (b) Health observation without a repair action
       (c) no non-existent MCP tool names (AC11)."""
-    from okto_pulse.core.services.main import _evaluate_cognitive_closeout_or_raise
+    from core.services.main import _evaluate_cognitive_closeout_or_raise
 
     class _UnconfirmedGate:
         def evaluate(self, **_kw):
@@ -132,7 +132,7 @@ def test_ts_e4dd279a_consolidation_pending_message_unchanged():
     """TC-E: when reason=cognitive_consolidation_pending (healthy graph, real
     blocking items), the message must NOT carry the remediation clause —
     remediation is specific to the unavailable / unconfirmed path."""
-    from okto_pulse.core.services.main import _evaluate_cognitive_closeout_or_raise
+    from core.services.main import _evaluate_cognitive_closeout_or_raise
 
     class _BlockedGate:
         def evaluate(self, **_kw):
@@ -166,7 +166,7 @@ def test_ts_47577f43_no_nonexistent_mcp_tools_named():
     """TC-F (AC11): the error message for cognitive_status_unavailable must NOT
     reference any non-existent MCP tool names (e.g. rebuild_preflight,
     start_rebuild, kg_reset, kg_repair)."""
-    from okto_pulse.core.services.main import _evaluate_cognitive_closeout_or_raise
+    from core.services.main import _evaluate_cognitive_closeout_or_raise
 
     class _UnavailableGate:
         def evaluate(self, **_kw):
@@ -256,18 +256,18 @@ def _install_waived_delivery_evidence(monkeypatch) -> None:
     not by weakening the gate.
     """
 
-    from okto_pulse.core.domain.delivery_evidence import (
+    from core.domain.delivery_evidence import (
         DeliveryEvidenceSnapshot,
         DeliveryPhase,
         DeliveryWaiverFact,
     )
-    from okto_pulse.core.services import delivery_evidence as delivery_module
-    from okto_pulse.core.ports.delivery_inventory import default_delivery_inventory_policy
-    from okto_pulse.core.domain.effective_delivery_coverage import EffectiveDeliveryContext
-    from okto_pulse.core.domain.effective_delivery_inventory import (
+    from core.services import delivery_evidence as delivery_module
+    from core.ports.delivery_inventory import default_delivery_inventory_policy
+    from core.domain.effective_delivery_coverage import EffectiveDeliveryContext
+    from core.domain.effective_delivery_inventory import (
         EffectiveDeliveryInventory, EffectiveDeliveryObligation,
     )
-    from okto_pulse.core.domain.implementation_responsibility import (
+    from core.domain.implementation_responsibility import (
         ImplementationResponsibilityPlan, RequirementContribution,
     )
 
@@ -346,16 +346,16 @@ async def test_ts_dd9452a5_spec_done_uses_authoritative_absence_without_health(m
     A native Spec with no cognitive items completes from authoritative absence.
     Health is not consulted and no automatic-skip telemetry may be emitted.
     """
-    import okto_pulse.core.services.kg_health_service as kg_health_service
-    from okto_pulse.core.domain.code_traceability import (
+    import core.services.kg_health_service as kg_health_service
+    from core.domain.code_traceability import (
         DeliveryContext,
         DirectSpecDeliveryContextProvenance,
     )
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.kg.cognitive_closeout_gate import reset_closeout_gate_samples, get_closeout_gate_samples
-    from okto_pulse.core.services import main as main_service
+    from core.infra.database import get_session_factory
+    from core.kg.cognitive_closeout_gate import reset_closeout_gate_samples, get_closeout_gate_samples
+    from core.services import main as main_service
     from sqlalchemy_test_models import Board, Spec, SpecStatus
-    from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+    from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
     async def _stub_degraded(board_id, db, scheduler_control=None):
         pytest.fail("completion must not use graph Health as authority")
@@ -411,8 +411,8 @@ async def test_ts_dd9452a5_spec_done_uses_authoritative_absence_without_health(m
     reset_closeout_gate_samples()
     _install_waived_delivery_evidence(monkeypatch)
 
-    from okto_pulse.core.models.schemas import SpecMove
-    from okto_pulse.core.services.main import SpecService
+    from core.models.schemas import SpecMove
+    from core.services.main import SpecService
 
     async with get_session_factory()() as db:
         svc = SpecService(db)

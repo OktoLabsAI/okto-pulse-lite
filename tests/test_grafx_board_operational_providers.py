@@ -12,37 +12,37 @@ from types import SimpleNamespace
 import pytest
 from okto_grafx.errors import GrafxRecoveryRefused, GrafxUnsupportedOperation
 
-from okto_pulse.community.adapters import (
+from pulse_lite.adapters import (
     grafx_graph_lifecycle as lifecycle_module,
 )
-from okto_pulse.community.adapters import (
+from pulse_lite.adapters import (
     grafx_graph_runtime_store as runtime_module,
 )
-from okto_pulse.community.adapters import (
+from pulse_lite.adapters import (
     grafx_graph_schema_manager as schema_module,
 )
-from okto_pulse.community.adapters.filesystem_erasure import is_filesystem_alias
-from okto_pulse.community.adapters.grafx_graph_lifecycle import (
+from pulse_lite.adapters.filesystem_erasure import is_filesystem_alias
+from pulse_lite.adapters.grafx_graph_lifecycle import (
     CommunityGrafxGraphLifecycle,
 )
-from okto_pulse.community.adapters.grafx_graph_runtime_store import (
+from pulse_lite.adapters.grafx_graph_runtime_store import (
     CommunityGrafxGraphRuntimeStore,
 )
-from okto_pulse.community.adapters.grafx_graph_schema_manager import (
+from pulse_lite.adapters.grafx_graph_schema_manager import (
     CommunityGrafxGraphSchemaManager,
 )
-from okto_pulse.community.adapters.grafx_schema_bootstrap import _commit_statements
-from okto_pulse.community.adapters.grafx_schema_manifest import (
+from pulse_lite.adapters.grafx_schema_bootstrap import _commit_statements
+from pulse_lite.adapters.grafx_schema_manifest import (
     PULSE_GRAFX_SCHEMA_MANIFEST,
 )
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
-from okto_pulse.core.kg.interfaces.graph_lifecycle import GraphLifecycle
-from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from core.kg.interfaces.graph_lifecycle import GraphLifecycle
+from core.kg.interfaces.graph_runtime_store import (
     GraphRuntimeObservationState,
     GraphRuntimeStore,
 )
-from okto_pulse.core.kg.interfaces.graph_schema_manager import GraphSchemaManager
-from okto_pulse.core.kg.safe_write_lifecycle import (
+from core.kg.interfaces.graph_schema_manager import GraphSchemaManager
+from core.kg.safe_write_lifecycle import (
     STEP_CHECKPOINT,
     STEP_CLOSE_REOPEN_PROBE,
     STEP_FLUSH,

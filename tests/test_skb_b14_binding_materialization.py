@@ -10,21 +10,21 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 
 from test_skb_b08_guideline_impact_persistence import _fresh_database
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     get_session_factory,
 )
-from okto_pulse.core.domain.guideline_lifecycle import guideline_revision_content_digest_v2
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import (
+from core.domain.guideline_lifecycle import guideline_revision_content_digest_v2
+from pulse_lite.adapters.sqlalchemy_guideline_policy import (
     CommunitySqlAlchemyGuidelinePolicy,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     BoardErasurePermit,
     DefaultBoardConfiguration,
     DomainEventHandlerExecution,
     DomainEventRow,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     Guideline,
     GuidelineBindingProvenance,
@@ -34,10 +34,10 @@ from okto_pulse.core.domain.guideline_policy import (
     GuidelineRevision,
     GuidelineScope,
 )
-from okto_pulse.core.events.types import (
+from core.events.types import (
     POLICY_BINDING_MATERIALIZED_EVENT_TYPE,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelineDefaultMaterializationProof,
 )
 

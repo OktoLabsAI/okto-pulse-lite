@@ -9,7 +9,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.architecture_candidates import (
+from core.domain.architecture_candidates import (
     AdoptedArchitectureDesign,
     architecture_candidate_read_projection,
     declares_architecture_contract,

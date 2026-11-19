@@ -5,7 +5,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.sqlite_writer_diagnostics import (
+from pulse_lite.adapters.sqlite_writer_diagnostics import (
     install_sqlite_writer_diagnostics,
 )
 

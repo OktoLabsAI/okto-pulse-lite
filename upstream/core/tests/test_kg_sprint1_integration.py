@@ -14,13 +14,13 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors.consolidation import (
     _run_deterministic_worker,
     _spec_to_dict,
     _worker_edge_to_candidate,
     _worker_node_to_candidate,
 )
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     LAYER,
     WORKER_ID,
     DeterministicWorker,
@@ -305,7 +305,7 @@ def test_ts_77f3539e_begin_consolidation_noops_on_repeat_content_hash():
     same (raw_content, artifact_id, board_id) triple, which is what the
     audit-row lookup keys off of.
     """
-    from okto_pulse.core.kg.session_manager import compute_content_hash
+    from core.kg.session_manager import compute_content_hash
 
     board_id = "board-sprint1"
     artifact_id = "spec-sprint1-full"

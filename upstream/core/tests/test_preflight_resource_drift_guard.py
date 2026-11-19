@@ -75,7 +75,7 @@ def _read(p: Path) -> str:
 def _registered_uris() -> set[str]:
     # R11-C: resolve URIs from the EFFECTIVE catalog (the authority), not the
     # _RESOURCE_REGISTRY projection.
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     return {s.uri for s in _srv.effective_resource_catalog().specs()}
 
@@ -128,7 +128,7 @@ def test_ac1_preflight_md_verbatim() -> None:
 def test_ac2_preflight_registered_and_resolves() -> None:
     # R11-C: resolve the preflight resource from the EFFECTIVE catalog (authority)
     # + spec.read() for content — not _RESOURCE_REGISTRY / _load_resource_file.
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     specs = _srv.effective_resource_catalog().specs()
     preflight = [s for s in specs if s.uri == PREFLIGHT_URI]
@@ -201,7 +201,7 @@ def test_ac6_registration_machinery_intact() -> None:
     # R11-A: the EFFECTIVE catalog is the authority; _RESOURCE_REGISTRY is its
     # derived read-only projection. Assert the catalog-based machinery (NOT the
     # old hard-coded server.py loop text, which no longer exists).
-    from okto_pulse.core.mcp import server as _srv
+    from core.mcp import server as _srv
 
     cat = _srv.effective_resource_catalog()
     specs = cat.specs()

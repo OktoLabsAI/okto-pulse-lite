@@ -5,11 +5,11 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.application.domain_event_delivery import (
+from core.application.domain_event_delivery import (
     DomainEventDeliveryProcessor,
 )
-from okto_pulse.core.events.types import CardCreated
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.events.types import CardCreated
+from core.ports.domain_event_delivery import (
     DomainEventExecution,
     DomainEventFailure,
     StoredDomainEvent,

@@ -16,16 +16,16 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.interfaces import registry as _reg
-from okto_pulse.community.adapters.mcp_auth import (
+from core.kg.interfaces import registry as _reg
+from pulse_lite.adapters.mcp_auth import (
     create_mcp_auth_factory,
 )
 
 
 @pytest.fixture
 def _clean_settings_registry():
-    import okto_pulse.core.infra.config as _config
-    from okto_pulse.core.infra.config import CoreSettings
+    import core.infra.config as _config
+    from core.infra.config import CoreSettings
 
     saved_data = os.environ.get("DATA_DIR")
     os.environ["DATA_DIR"] = tempfile.mkdtemp()
@@ -44,7 +44,7 @@ def _clean_settings_registry():
 def test_ts_0fda322a_composition_registers_auth_context_factory(
     _clean_settings_registry,
 ):
-    from okto_pulse.community.adapters.composition import (
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
 
@@ -60,7 +60,7 @@ def test_ts_0fda322a_composition_registers_auth_context_factory(
 
 
 def test_ts_0fda322a_omitted_factory_leaves_slot_none(_clean_settings_registry):
-    from okto_pulse.community.adapters.composition import (
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
 
@@ -70,8 +70,8 @@ def test_ts_0fda322a_omitted_factory_leaves_slot_none(_clean_settings_registry):
 
 
 def test_r06_main_uses_community_auth_context_factory():
-    import okto_pulse.community.main as community_main
+    import pulse_lite.main as community_main
 
     src = Path(community_main.__file__).read_text(encoding="utf-8")
-    assert "okto_pulse.community.adapters.mcp_auth" in src
-    assert "okto_pulse.core.kg.providers.embedded.mcp_auth_context" not in src
+    assert "pulse_lite.adapters.mcp_auth" in src
+    assert "core.kg.providers.embedded.mcp_auth_context" not in src

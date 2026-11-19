@@ -4,7 +4,7 @@ The committed ``resources/reference/tools_catalog.md`` must be BYTE-EQUAL
 to the catalog rendered from the LIVE tool registry. Any tool added,
 removed or renamed turns this red until::
 
-    python -m okto_pulse.core.mcp.tools_catalog_generator
+    python -m core.mcp.tools_catalog_generator
 
 is run (and, for a brand-new family, one ``_RULES`` line is added).
 This replaces the retired hand-maintained catalog (which had drifted to
@@ -17,7 +17,7 @@ from __future__ import annotations
 import asyncio
 from pathlib import Path
 
-from okto_pulse.core.mcp.tools_catalog_generator import (
+from core.mcp.tools_catalog_generator import (
     missing_tool_docs,
     render_catalog,
     tool_doc_index,
@@ -32,7 +32,7 @@ _CATALOG = (
 
 
 def _live_names() -> list[str]:
-    from okto_pulse.core.mcp import server as _server
+    from core.mcp import server as _server
 
     return sorted(asyncio.run(_server.mcp.get_tools()).keys())
 
@@ -51,12 +51,12 @@ def test_catalog_file_matches_live_registry():
     actual = _CATALOG.read_text(encoding="utf-8")
     assert actual == expected, (
         "tools_catalog.md drifted from the live registry — regenerate with "
-        "`python -m okto_pulse.core.mcp.tools_catalog_generator`"
+        "`python -m core.mcp.tools_catalog_generator`"
     )
 
 
 def test_public_schema_tool_does_not_offer_internal_storage_view():
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     tools = asyncio.run(server.mcp.get_tools())
     properties = tools["okto_pulse_kg_schema_info"].parameters["properties"]

@@ -12,9 +12,9 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select, update
 
-from okto_pulse.community.api.architecture import router as architecture_router
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.application.use_cases.architecture_crud import (
+from pulse_lite.api.architecture import router as architecture_router
+from pulse_lite.api.auth_deps import require_user
+from core.application.use_cases.architecture_crud import (
     DeleteArchitectureDesignCommand,
     DeleteArchitectureDesignUseCase,
     GetArchitectureDesignCommand,
@@ -30,9 +30,9 @@ from okto_pulse.core.application.use_cases.architecture_crud import (
     UpdateArchitectureDiagramPayloadCommand,
     UpdateArchitectureDiagramPayloadUseCase,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.models.schemas import ArchitectureDesignUpdate
+from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.infra.database import get_session_factory
+from core.models.schemas import ArchitectureDesignUpdate
 
 PREFIX = "/api/v1"
 ATTACKER = "architecture-scope-attacker"
@@ -113,7 +113,7 @@ def _architecture_body(title: str = "Scoped Architecture") -> dict[str, Any]:
 
 
 async def _seed_graph(*, owner_id: str = OWNER, shared: bool = False) -> dict[str, str]:
-    from okto_pulse.core.services.architecture import ArchitectureDesignRepository
+    from core.services.architecture import ArchitectureDesignRepository
     from sqlalchemy_test_models import (
         Board,
         BoardShare,
@@ -344,7 +344,7 @@ async def test_foreign_copy_is_not_found_without_copy_version_or_audit(
 async def test_copy_requires_the_card_linked_spec_and_same_board(
     client: TestClient,
 ) -> None:
-    from okto_pulse.core.services.architecture import ArchitectureDesignRepository
+    from core.services.architecture import ArchitectureDesignRepository
     from sqlalchemy_test_models import ArchitectureDesign, Board, Card, Spec
 
     suffix = uuid.uuid4().hex[:10]

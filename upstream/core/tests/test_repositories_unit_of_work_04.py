@@ -13,14 +13,14 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.application.use_cases import (
+from core.application.use_cases import (
     ActorContext,
     CreateBoardCommand,
     CreateBoardUseCase,
 )
-from okto_pulse.core.models import BoardCreate
+from core.models import BoardCreate
 from sqlalchemy_test_models import Board, Ideation, IdeationStatus, Spec
-from okto_pulse.core.repositories import (
+from core.repositories import (
     ORM_BASE_CLASS_BASELINE,
     PulseUnitOfWork,
     RepositoryCatalog,
@@ -46,17 +46,17 @@ def _id(prefix: str) -> str:
 def test_orm_debt_baseline_and_exceptions():
     assert ORM_BASE_CLASS_BASELINE == 0
     for orm_type in (
-        "okto_pulse.core.models.db.Board",
-        "okto_pulse.core.models.db.Ideation",
-        "okto_pulse.core.models.db.Spec",
-        "okto_pulse.core.models.db.Card",
-        "okto_pulse.core.models.db.Sprint",
+        "core.models.db.Board",
+        "core.models.db.Ideation",
+        "core.models.db.Spec",
+        "core.models.db.Card",
+        "core.models.db.Sprint",
     ):
         assert not is_orm_return_excepted(orm_type)
     assert not is_orm_return_excepted(
-        "okto_pulse.core.models.db.Board",
+        "core.models.db.Board",
         repository=(
-            "okto_pulse.core.repositories.interfaces.repositories.BoardRepository"
+            "core.repositories.interfaces.repositories.BoardRepository"
         ),
     )
 
@@ -70,7 +70,7 @@ def test_base_class_count_matches_baseline():
         [
             m
             for m in Base.registry.mappers
-            if m.class_.__module__ == "okto_pulse.core.models.db"
+            if m.class_.__module__ == "core.models.db"
         ]
     )
     assert mapped == ORM_BASE_CLASS_BASELINE, (

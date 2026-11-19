@@ -24,9 +24,9 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.mcp import payload_budget
-from okto_pulse.core.mcp import server as srv
-from okto_pulse.core.ports.mcp_resources import (
+from core.mcp import payload_budget
+from core.mcp import server as srv
+from core.ports.mcp_resources import (
     CompositeMcpResourceCatalog,
     McpResourceCatalogError,
     McpResourceReplacementTarget,

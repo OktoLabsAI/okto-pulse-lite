@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.mcp import server
+from core.domain.permissions import PermissionSet
+from core.mcp import server
 
 
 VARIANTS = [

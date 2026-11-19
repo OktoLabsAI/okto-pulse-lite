@@ -10,7 +10,7 @@ prefer-provided fallback.
 
 from __future__ import annotations
 
-from okto_pulse.core.kg.data_provider_ownership_gate import (
+from core.kg.data_provider_ownership_gate import (
     LEDGERED_DATA_FALLBACK,
     SQLALCHEMY_OWNERSHIP_STATUS,
     run_data_provider_ownership_gate,
@@ -37,7 +37,7 @@ def test_ts2_gate_passes_on_real_core_with_zero_ledgered_fallback():
 
 def test_ts2_gate_blocks_core_importing_community(tmp_path):
     (tmp_path / "rogue.py").write_text(
-        "from okto_pulse.community.adapters.data import CommunityKGConfig\n",
+        "from pulse_lite.adapters.data import CommunityKGConfig\n",
         encoding="utf-8",
     )
     report = run_data_provider_ownership_gate(tmp_path)
@@ -127,7 +127,7 @@ def test_r07_gate_allows_legitimate_community_protocol_imports(tmp_path):
     community_pkg.mkdir(parents=True, exist_ok=True)
     core_pkg.mkdir(parents=True, exist_ok=True)
     (community_pkg / "legit.py").write_text(
-        "from okto_pulse.core.kg.interfaces.kg_config import KGConfig\n"
+        "from core.kg.interfaces.kg_config import KGConfig\n"
         "class CommunityKGConfig:\n"
         "    kg_base_dir = 'x'\n",
         encoding="utf-8",
@@ -148,7 +148,7 @@ def test_r07_gate_blocks_community_settingskgconfig_subclass(tmp_path):
     (community_pkg / "adapters").mkdir(parents=True, exist_ok=True)
     core_pkg.mkdir(parents=True, exist_ok=True)
     (community_pkg / "adapters" / "data.py").write_text(
-        "from okto_pulse.core.kg.providers.testing.settings_config "
+        "from core.kg.providers.testing.settings_config "
         "import SettingsKGConfig\n"
         "class CommunityKGConfig(SettingsKGConfig):\n"
         "    pass\n",
@@ -176,7 +176,7 @@ def test_r07_gate_blocks_community_module_alias_reference(tmp_path):
     community_pkg.mkdir(parents=True, exist_ok=True)
     core_pkg.mkdir(parents=True, exist_ok=True)
     (community_pkg / "rogue.py").write_text(
-        "import okto_pulse.core.kg.providers.testing.settings_config as sc\n"
+        "import core.kg.providers.testing.settings_config as sc\n"
         "cfg = sc.SettingsKGConfig()\n",
         encoding="utf-8",
     )
@@ -219,8 +219,8 @@ def test_ts2_gate_blocks_aliased_instantiation_in_registry(tmp_path):
 # (the TR3 implicit-defaults escape is retired).
 # ===========================================================================
 def test_prefer_provided_base_registry_slots_not_overwritten():
-    from okto_pulse.core.kg.interfaces import registry as reg_mod
-    from okto_pulse.core.kg.interfaces.registry import (
+    from core.kg.interfaces import registry as reg_mod
+    from core.kg.interfaces.registry import (
         KGProviderRegistry,
         configure_kg_registry,
     )
@@ -284,8 +284,8 @@ def test_tr3_non_composed_call_fails_closed():
     # The non-composed path now FAILS CLOSED — there is no implicit Onda A escape.
     import pytest
 
-    from okto_pulse.core.kg.interfaces import registry as reg_mod
-    from okto_pulse.core.kg.interfaces.registry import (
+    from core.kg.interfaces import registry as reg_mod
+    from core.kg.interfaces.registry import (
         configure_kg_registry,
         reset_registry_for_tests,
     )

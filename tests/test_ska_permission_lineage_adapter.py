@@ -12,29 +12,29 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from repo_layout import resolve_core_repo
 
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import (
     SKA_PERMISSION_INTRODUCTION_V1,
     _get_nested,
 )
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
-from okto_pulse.community.adapters.permission_preset_reconciliation import (
+from core.ports.permission_policy import registered_permission_flags
+from pulse_lite.adapters.permission_preset_reconciliation import (
     reconcile_community_permission_presets,
 )
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityAgentAuthenticationGateway,
     CommunityPermissionPresetGateway,
 )
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Agent,
     AgentBoard,
     Board,
     PermissionPreset,
 )
-from okto_pulse.community.api.presets import PresetCreate, PresetUpdate
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.api.presets import PresetCreate, PresetUpdate
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
 
 
 async def _factory():
@@ -45,7 +45,7 @@ async def _factory():
 
 
 def test_ska_tests_import_core_from_the_active_sibling_checkout() -> None:
-    import okto_pulse.core.domain.permissions as permissions_module
+    import core.domain.permissions as permissions_module
 
     expected = (
         resolve_core_repo(Path(__file__).resolve().parents[1])

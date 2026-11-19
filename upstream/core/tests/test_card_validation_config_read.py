@@ -4,13 +4,13 @@ from uuid import uuid4
 from unittest.mock import AsyncMock
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 from sqlalchemy_test_models import Board, Card, Spec
 from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-from okto_pulse.core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase
-from okto_pulse.core.infra.database import get_session_factory
+from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase
+from core.infra.database import get_session_factory
 
 
 @pytest.mark.asyncio

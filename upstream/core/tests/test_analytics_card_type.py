@@ -20,7 +20,7 @@ from sqlalchemy_test_models import CardType
 # service (api/analytics.py no longer keeps its own copy after the strangle). Both
 # aliases now resolve to the single canonical service implementation, so the
 # original api-vs-service parity assertions still hold trivially.
-from okto_pulse.core.services.analytics_service import (
+from core.services.analytics_service import (
     _is_bug_card as api_is_bug_card,
     _is_bug_card as svc_is_bug_card,
     _is_normal_card as api_is_normal_card,
@@ -142,8 +142,8 @@ def test_totals_on_mixed_set_match_expected_enum_counts():
 
 
 def test_audit_no_endswith_pattern_in_analytics_sources():
-    import okto_pulse.community.api.analytics as analytics_api
-    import okto_pulse.core.services.analytics_service as analytics_service
+    import pulse_lite.api.analytics as analytics_api
+    import core.services.analytics_service as analytics_service
     import re
     from pathlib import Path
 

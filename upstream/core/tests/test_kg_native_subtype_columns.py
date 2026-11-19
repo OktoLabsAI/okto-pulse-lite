@@ -8,7 +8,7 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.kg.schema_contract import (
+from core.kg.schema_contract import (
     LEGACY_NODE_COLUMNS,
     NODE_TYPES,
     SCHEMA_VERSION,
@@ -46,7 +46,7 @@ def test_s1_fresh_bootstrap_has_kind_of_and_version(kg_tempdir):
 def test_s8_physical_enforcement_untouched(kg_tempdir):
     """Static half of S8: the closed physical taxonomy is unchanged and
     kind_of never enters the vector/digest surface."""
-    from okto_pulse.core.application.processors.global_outbox import (
+    from core.application.processors.global_outbox import (
         DIGESTED_NODE_TYPES,
     )
 

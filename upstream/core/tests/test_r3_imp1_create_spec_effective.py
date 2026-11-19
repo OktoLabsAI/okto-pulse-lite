@@ -19,13 +19,13 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     DeliveryContext,
     RefinementDeliveryContextProvenance,
     RefinementSourceContextManifestV2,
     build_source_context_summary_v2,
 )
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ArchitectureDesign,
     Board,
@@ -90,7 +90,7 @@ class _Ctx:
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     if name == "okto_pulse_create_spec":
         kwargs.setdefault("delivery_context", DeliveryContext.BROWNFIELD.value)
@@ -493,7 +493,7 @@ async def test_propagation_failure_is_structured_and_rolls_back(db_factory, monk
     board_id = await _board(db_factory)
     seed = await _refinement_with_direct_resources(db_factory, board_id)
 
-    import okto_pulse.core.services.effective_resource_propagation as propagation_module
+    import core.services.effective_resource_propagation as propagation_module
 
     async def _boom(*args, **kwargs):
         raise RuntimeError("simulated propagate_artifacts failure")

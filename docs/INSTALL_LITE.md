@@ -1,0 +1,37 @@
+# Install and run Pulse Lite
+
+Build from the repository root with Python 3.11 or later, uv, and Node.js.
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run build
+npm --prefix frontend run verify:frontend-dist
+uv build --wheel
+```
+
+Install the resulting `okto_pulse_lite-*.whl` using your Python package
+manager. The wheel contains Core, the local adapters and the packaged
+frontend. Only the build uses Node.js.
+
+```sh
+pulse-lite serve --home /path/to/new/pulse-lite-home
+```
+
+`serve` starts the API and UI on loopback port 8100 and MCP on loopback port
+8101 in the same process. An empty home initializes on first startup. With
+no `--home` or `DATA_DIR`, the default is `~/.pulse-lite`. Use
+`pulse-lite init --home /path/to/new/pulse-lite-home` for offline initialization.
+
+Pulse Lite records which SQLite, graph, upload and metrics paths belong to
+its home. An existing unmarked store is refused before initialization.
+The original `~/.okto-pulse` remains available to its original installation.
+
+To capture a verified SQLite recovery snapshot, supply an existing private
+directory and a new snapshot ID.
+
+```sh
+pulse-lite storage backup --home /path/to/pulse-lite-home --output /path/to/backups --snapshot-id before-upgrade
+```
+
+This command captures SQLite together with its committed WAL state. Native
+graph data, uploaded files and other local artifacts have separate storage.

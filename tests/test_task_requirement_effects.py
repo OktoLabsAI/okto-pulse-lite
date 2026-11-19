@@ -2,12 +2,12 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 import pytest
 from sqlalchemy import update, select, func
-from okto_pulse.community.adapters.sqlalchemy_models import Card, TaskRequirementDecisionRow
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.task_requirement_decision import GetTaskRequirementOptionsUseCase, RecordTaskRequirementDecisionUseCase
-from okto_pulse.core.models.task_requirement_decision import TaskRequirementOptionsQuery, TaskRequirementDecisionCommand
-from okto_pulse.core.domain.delivery_evidence import DeliveryScope, evaluate_delivery_coverage
-from okto_pulse.core.domain.delivery_assessment import assess_obligation_delivery, assess_test_delivery, assess_delivery_gate, UnitState
+from pulse_lite.adapters.sqlalchemy_models import Card, TaskRequirementDecisionRow
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.task_requirement_decision import GetTaskRequirementOptionsUseCase, RecordTaskRequirementDecisionUseCase
+from core.models.task_requirement_decision import TaskRequirementOptionsQuery, TaskRequirementDecisionCommand
+from core.domain.delivery_evidence import DeliveryScope, evaluate_delivery_coverage
+from core.domain.delivery_assessment import assess_obligation_delivery, assess_test_delivery, assess_delivery_gate, UnitState
 import test_execution_contract_integration as contract
 
 ledger = contract.ledger
@@ -113,7 +113,7 @@ async def test_restoring_required_never_reactivates_revoked_implementation(ledge
         else:
             assert all(row.implementation.proof_satisfied is not True for row in assessment.obligations)
             assert not assess_delivery_gate(assessment).allowed
-    from okto_pulse.community.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow
+    from pulse_lite.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow
     original = await session.get(CardDeliveryEvidenceRecordRow, implementation['id'])
     revoked = await session.get(CardDeliveryEvidenceRecordRow, revocation['id'])
     assert original.kind == 'implementation' and revoked.kind == 'revoke'

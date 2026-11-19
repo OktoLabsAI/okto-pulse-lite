@@ -3,11 +3,11 @@ from datetime import datetime, timezone
 
 import pytest
 from sqlalchemy.ext.asyncio import create_async_engine
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import install_community_sqlite_pragmas
-from okto_pulse.community.adapters.sqlalchemy_models import Base
+from pulse_lite.adapters.sqlalchemy_database import install_community_sqlite_pragmas
+from pulse_lite.adapters.sqlalchemy_models import Base
 
 _LIFECYCLE_ACTION_TABLE = "quality_assessment_lifecycle_transitions"
 

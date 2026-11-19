@@ -16,7 +16,7 @@ from kg_schema_testing import (
     close_all_connections,
     open_board_connection,
 )
-from okto_pulse.core.services.discovery_executor import (
+from core.services.discovery_executor import (
     _exec_learnings_by_relevance,
 )
 
@@ -110,7 +110,7 @@ def decisions_board():
 
 @pytest.mark.asyncio
 async def test_key_decisions_blend_relevance_and_connections(decisions_board):
-    from okto_pulse.core.services.discovery_executor import _exec_key_decisions
+    from core.services.discovery_executor import _exec_key_decisions
 
     result = await _exec_key_decisions(decisions_board)
 

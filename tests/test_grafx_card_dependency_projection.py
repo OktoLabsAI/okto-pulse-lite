@@ -5,12 +5,12 @@ import itertools
 import okto_grafx
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     ProjectionActiveSetIntent, ProjectionActiveSetReconciliationError,
     ProjectionLogicalEdgeRef, ProjectionRemovalOnlyIntent,
 )
-from okto_pulse.core.ports.card_projection import card_dependency_rule
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from core.ports.card_projection import card_dependency_rule
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
 
 
 @pytest.mark.parametrize('source_type,target_type', itertools.product(('Entity', 'Bug'), repeat=2))

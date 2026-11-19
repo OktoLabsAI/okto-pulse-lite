@@ -1,6 +1,6 @@
 import pytest
 
-from okto_pulse.community.metrics_limits import validate_window_days
+from pulse_lite.metrics_limits import validate_window_days
 
 @pytest.mark.parametrize("value",[1,30,400])
 def test_valid_window_days(value):

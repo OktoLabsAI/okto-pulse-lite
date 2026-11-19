@@ -6,12 +6,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.domain.amendment_eligibility import (
+from core.domain.amendment_eligibility import (
     AmendmentLineageState,
     AmendmentRevisionStatus,
 )
-from okto_pulse.core.domain.enums import CardType, SpecStatus
-from okto_pulse.core.services.amendment_revision_api import AmendmentRevisionApiService
+from core.domain.enums import CardType, SpecStatus
+from core.services.amendment_revision_api import AmendmentRevisionApiService
 
 
 class FakeAmendmentRevisionApiBackend:
@@ -117,7 +117,7 @@ def test_amendment_revision_api_service_has_no_direct_relational_imports():
     for forbidden in (
         "sqlalchemy.ext.asyncio",
         "AsyncSession",
-        "okto_pulse.core.models.db",
+        "core.models.db",
     ):
         assert forbidden not in source
 

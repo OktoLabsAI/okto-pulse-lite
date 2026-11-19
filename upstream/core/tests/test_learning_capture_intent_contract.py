@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.ports.learning_capture import CreateLearningCapture, LearningCaptureIntent
+from core.ports.learning_capture import CreateLearningCapture, LearningCaptureIntent
 
 
 @pytest.mark.parametrize('kind', ['create', 'reuse', 'supersede'])

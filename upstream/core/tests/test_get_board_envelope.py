@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.mcp.server import _BOARD_INCLUDE_KEYS, _parse_include
+from core.mcp.server import _BOARD_INCLUDE_KEYS, _parse_include
 
 
 # ---------------------------------------------------------------------------
@@ -111,7 +111,7 @@ def test_whitelist_has_no_duplicates():
 
 def test_board_response_counts_field_is_optional_with_none_default():
     """FR7: schema gains `counts: dict[str, int] | None = None` (non-breaking)."""
-    from okto_pulse.core.models.schemas import BoardResponse
+    from core.models.schemas import BoardResponse
 
     field = BoardResponse.model_fields.get("counts")
     assert field is not None, "BoardResponse must declare a `counts` field"
@@ -122,7 +122,7 @@ def test_board_response_accepts_minimal_payload_without_counts():
     """Legacy serializers that don't populate counts must still validate."""
     from datetime import datetime, timezone
 
-    from okto_pulse.core.models.schemas import BoardResponse
+    from core.models.schemas import BoardResponse
 
     minimal = BoardResponse(
         id="b1",
@@ -140,7 +140,7 @@ def test_board_response_accepts_counts_payload():
     """When the server populates counts (MCP default), the model accepts it."""
     from datetime import datetime, timezone
 
-    from okto_pulse.core.models.schemas import BoardResponse
+    from core.models.schemas import BoardResponse
 
     with_counts = BoardResponse(
         id="b1",
@@ -159,7 +159,7 @@ def test_board_response_preserves_native_card_conclusions():
     """Full board payloads preserve native executor report content."""
     from datetime import datetime, timezone
 
-    from okto_pulse.core.models.schemas import BoardResponse
+    from core.models.schemas import BoardResponse
 
     now = datetime.now(timezone.utc)
     board = BoardResponse.model_validate(

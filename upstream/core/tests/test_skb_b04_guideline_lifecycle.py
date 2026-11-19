@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.domain.guideline_lifecycle import (
+from core.domain.guideline_lifecycle import (
     GUIDELINE_LIFECYCLE_CONTRACT_VERSION,
     GUIDELINE_REQUEST_DIGEST_CONTRACT_VERSION,
     GUIDELINE_REVISION_DIGEST_CONTRACT_VERSION,
@@ -33,7 +33,7 @@ from okto_pulse.core.domain.guideline_lifecycle import (
     plan_guideline_patch,
     plan_guideline_retirement,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     GuidelineBindingState,
     GuidelineEnforcement,

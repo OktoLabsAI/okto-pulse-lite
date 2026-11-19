@@ -2,12 +2,12 @@
 
 import pytest
 
-from okto_pulse.core.kg.cognitive_source_ref_resolver import (
+from core.kg.cognitive_source_ref_resolver import (
     bug_source_reference_aliases,
     resolve_cognitive_source_ref,
     typed_bug_source_reference_aliases,
 )
-from okto_pulse.core.kg.primitives import _lookup_existing_node, _resolve_endpoint
+from core.kg.primitives import _lookup_existing_node, _resolve_endpoint
 
 
 @pytest.mark.parametrize('bug_id', ['bug-context', 'a974936c-89cf-4c3e-a1e6-b1f085795747'])

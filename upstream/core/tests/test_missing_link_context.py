@@ -5,14 +5,14 @@ import json
 
 import pytest
 
-from okto_pulse.core.application.use_cases import missing_link_context as context
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.domain.missing_link_gate import SemanticLinkFinding
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.mcp.context_projection import project_spec_context, project_task_context
-from okto_pulse.core.models.reference_context import MissingLinkContext
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
-from okto_pulse.core.services.missing_link_gate import MissingLinkEvaluation
+from core.application.use_cases import missing_link_context as context
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.domain.missing_link_gate import SemanticLinkFinding
+from core.domain.realm import LOCAL_REALM_ID
+from core.mcp.context_projection import project_spec_context, project_task_context
+from core.models.reference_context import MissingLinkContext
+from core.runtime_registry import resolve_unit_of_work_factory
+from core.services.missing_link_gate import MissingLinkEvaluation
 from test_missing_link_gate_service import seed, USER_ID
 
 
@@ -73,9 +73,9 @@ def test_unavailable_context_cannot_be_claimed_as_zero():
 @pytest.mark.asyncio
 async def test_spec_rest_model_and_mcp_context_show_same_authorized_observation(db_factory, monkeypatch):
     from mcp_runtime_testing import register_mcp_test_runtime
-    from okto_pulse.core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase
-    from okto_pulse.core.models.schemas import SpecResponse
-    from okto_pulse.core.mcp import server
+    from core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase
+    from core.models.schemas import SpecResponse
+    from core.mcp import server
 
     board_id, spec_id = await seed(db_factory)
     actor = ActorContext(USER_ID, 'mcp', board_id=board_id, realm_id=LOCAL_REALM_ID, permissions=['*'])

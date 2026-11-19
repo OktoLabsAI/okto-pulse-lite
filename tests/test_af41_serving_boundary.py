@@ -9,9 +9,9 @@ import pytest
 def test_af41_cmd_serve_sets_api_and_mcp_ports_before_runtime_import(
     monkeypatch,
 ) -> None:
-    import okto_pulse.community.cli as cli
-    import okto_pulse.community.data_home as data_home
-    import okto_pulse.community.serve_lock as serve_lock
+    import pulse_lite.cli as cli
+    import pulse_lite.data_home as data_home
+    import pulse_lite.serve_lock as serve_lock
 
     calls: list[tuple[str | None, str | None]] = []
 
@@ -25,11 +25,12 @@ def test_af41_cmd_serve_sets_api_and_mcp_ports_before_runtime_import(
             )
         )
 
-    fake_main = ModuleType("okto_pulse.community.main")
+    fake_main = ModuleType("pulse_lite.main")
     fake_main.run = fake_run  # type: ignore[attr-defined]
-    monkeypatch.setitem(__import__("sys").modules, "okto_pulse.community.main", fake_main)
+    monkeypatch.setitem(__import__("sys").modules, "pulse_lite.main", fake_main)
     monkeypatch.setattr(cli, "_is_port_in_use", lambda _port: False)
     monkeypatch.setattr(data_home, "assert_serve_data_home_ready", lambda _settings: None)
+    monkeypatch.setattr(data_home, "claim_lite_data_home", lambda _settings: None)
 
     class FakeServeLock:
         def __enter__(self):
@@ -52,10 +53,10 @@ def test_af41_cmd_serve_sets_api_and_mcp_ports_before_runtime_import(
 async def test_af41_serve_dual_builds_two_uvicorn_servers_with_community_trace(
     monkeypatch, tmp_path,
 ) -> None:
-    import okto_pulse.community.adapters.mcp_trace as trace_mod
-    import okto_pulse.community.adapters.mcp_host as host_mod
-    from okto_pulse.community import main as main_mod
-    from okto_pulse.community.runtime import AccessLogQueryRedactionMiddleware
+    import pulse_lite.adapters.mcp_trace as trace_mod
+    import pulse_lite.adapters.mcp_host as host_mod
+    from pulse_lite import main as main_mod
+    from pulse_lite.runtime import AccessLogQueryRedactionMiddleware
 
     configs: list[FakeConfig] = []
     servers: list[FakeServer] = []
@@ -106,7 +107,7 @@ async def test_af41_serve_dual_builds_two_uvicorn_servers_with_community_trace(
 
     # Compose only disposable fresh storage. FakeSettings below controls the
     # listener configuration after the real composition has been built.
-    from okto_pulse.community.config import CommunitySettings
+    from pulse_lite.config import CommunitySettings
     settings = CommunitySettings(data_dir=str(tmp_path / "native-runtime"),
         database_url=f"sqlite+aiosqlite:///{tmp_path / 'native-runtime.db'}")
     monkeypatch.setattr(main_mod, "CommunitySettings", lambda: settings)

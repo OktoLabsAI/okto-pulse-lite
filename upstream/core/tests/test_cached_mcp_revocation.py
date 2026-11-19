@@ -3,14 +3,14 @@ import pytest
 from fastmcp import Client
 from sqlalchemy import update
 
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.core.mcp import server
-from okto_pulse.core.ports import McpCredential
-from okto_pulse.core.ports.mcp_resources import freeze_mcp_resource_catalog
-from okto_pulse.core.runtime_registry import register_unit_of_work_factory
-from okto_pulse.community.adapters.sqlalchemy_models import Agent, AgentBoard, Board
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from core.mcp import server
+from core.ports import McpCredential
+from core.ports.mcp_resources import freeze_mcp_resource_catalog
+from core.runtime_registry import register_unit_of_work_factory
+from pulse_lite.adapters.sqlalchemy_models import Agent, AgentBoard, Board
+from core.domain.realm import LOCAL_REALM_ID
 from test_r08d_auth_replay_gates import _harness_env, _seed, _db_mod, _agent_full_snapshot
 
 __all__ = ['_harness_env']

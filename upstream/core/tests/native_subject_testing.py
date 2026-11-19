@@ -2,11 +2,11 @@
 
 from datetime import datetime, timezone
 
-from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
     CommunitySqlAlchemySemanticGuidelineAssessment,
 )
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+from core.domain.guideline_policy import PolicyEntityType
+from core.domain.quality_canonicalization import canonical_sha256
 from sqlalchemy_test_models import Card, Ideation, Refinement, Spec
 
 

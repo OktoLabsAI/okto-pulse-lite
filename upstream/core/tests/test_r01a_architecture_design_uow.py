@@ -26,12 +26,12 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import architecture as architecture_api
-from okto_pulse.community.api.architecture import router as architecture_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.services.architecture import CARD_ARCHITECTURE_READ_ONLY_MESSAGE
+from pulse_lite.api import architecture as architecture_api
+from pulse_lite.api.architecture import router as architecture_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from core.infra.database import get_db, get_session_factory
+from core.services.architecture import CARD_ARCHITECTURE_READ_ONLY_MESSAGE
 
 USER = "r01a-fu5-s1b-user"
 PREFIX = "/api/v1"
@@ -268,7 +268,7 @@ async def _seed_design(parent_type: str, parent_id: str, title: str = "Seed") ->
     repository (the same ``select``/ORM the legacy endpoints delegated to).
     ``allow_card_parent_write`` lets us seed a ``card`` design directly so the
     read-only gate can be exercised on update/delete."""
-    from okto_pulse.core.services.architecture import ArchitectureDesignRepository
+    from core.services.architecture import ArchitectureDesignRepository
 
     async with get_session_factory()() as db:
         repo = ArchitectureDesignRepository(db)
@@ -464,11 +464,11 @@ async def test_propagation_legacy_report_200_empty(client) -> None:
 
 @pytest.mark.asyncio
 async def test_get_architecture_design_use_case_raises_for_missing_design() -> None:
-    from okto_pulse.core.application.use_cases.architecture_crud import (
+    from core.application.use_cases.architecture_crud import (
         GetArchitectureDesignCommand,
         GetArchitectureDesignUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )

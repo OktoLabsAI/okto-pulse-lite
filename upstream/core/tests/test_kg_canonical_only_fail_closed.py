@@ -33,15 +33,15 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_failclosed_"))
 
-from okto_pulse.community.api.kg_routes import get_subgraph
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.permissions import PermissionSet
-from okto_pulse.core.kg import cypher_templates as tpl
-from okto_pulse.core.kg.cypher_templates import (
+from pulse_lite.api.kg_routes import get_subgraph
+from core.application.use_cases.base import ActorContext
+from core.domain.permissions import PermissionSet
+from core.kg import cypher_templates as tpl
+from core.kg.cypher_templates import (
     layer_filter_clause,
     layer_label_projection,
 )
-from okto_pulse.core.kg.kg_service import get_kg_service
+from core.kg.kg_service import get_kg_service
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
 from kg_registry_testing import configure_real_graph_test_kg_registry
 

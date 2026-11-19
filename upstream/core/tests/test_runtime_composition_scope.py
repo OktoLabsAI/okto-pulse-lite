@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 
-from okto_pulse.core.composition import (
+from core.composition import (
     RuntimeComposition,
     current_runtime_composition,
     isolated_runtime_provider_scope,
@@ -18,14 +18,14 @@ from okto_pulse.core.composition import (
     runtime_bridge_usage_snapshot,
     runtime_composition_scope,
 )
-from okto_pulse.core.infra.auth import get_auth_provider
-from okto_pulse.core.infra.config import (
+from core.infra.auth import get_auth_provider
+from core.infra.config import (
     CoreSettings,
     configure_settings,
     get_settings,
 )
-from okto_pulse.core.infra.storage import get_storage_provider
-from okto_pulse.core.runtime_context import (
+from core.infra.storage import get_storage_provider
+from core.runtime_context import (
     RuntimeValueRegistry,
     capture_runtime_values_for_tests,
     register_runtime_value,
@@ -34,7 +34,7 @@ from okto_pulse.core.runtime_context import (
     runtime_lock,
     runtime_value_scope,
 )
-from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
+from core.runtime_registry import resolve_unit_of_work_factory
 
 
 def _composition(name: str) -> RuntimeComposition:
@@ -263,7 +263,7 @@ def test_composed_mutable_settings_provider_replaces_only_its_snapshot() -> None
 
 
 def test_runtime_compositions_do_not_share_mcp_catalog_mutations() -> None:
-    from okto_pulse.core.mcp.server import mcp
+    from core.mcp.server import mcp
 
     first = _composition("mcp-first")
     second = _composition("mcp-second")
@@ -295,7 +295,7 @@ def test_runtime_compositions_do_not_share_mcp_catalog_mutations() -> None:
 
 
 def test_two_apps_resolve_their_own_composition_after_last_global_write() -> None:
-    from okto_pulse.community.app import create_app
+    from pulse_lite.app import create_app
 
     class Hook:
         async def on_startup(self) -> None:

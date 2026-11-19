@@ -2,9 +2,9 @@
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.mcp_permission_registry import MCP_TOOL_PERMISSION_POLICIES
-from okto_pulse.core.mcp import server
-from okto_pulse.core.models.schemas import BoardGuidelineCreate
+from core.domain.mcp_permission_registry import MCP_TOOL_PERMISSION_POLICIES
+from core.mcp import server
+from core.models.schemas import BoardGuidelineCreate
 
 
 @pytest.mark.parametrize('name', [

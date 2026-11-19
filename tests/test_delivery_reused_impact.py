@@ -8,18 +8,18 @@ from sqlalchemy.ext.asyncio import async_sessionmaker
 from test_delivery_inline_execution import composed as _composed, db as _db
 from test_delivery_net_impact import delta
 from test_delivery_execution_sets import clone_request, seed_scope, native_verifier as _native_verifier
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board, Card, Spec, CardDeliveryEvidenceRecordRow as Record,
     CodeInvestigationReceiptRow as Receipt, CodeInvestigationHeadRow as Head,
     CodeInvestigationReceiptRevocationRow as Revocation,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.services.main import CardService
-from okto_pulse.core.services.impact_evidence import require_current_report_impact
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from core.domain.delivery_evidence import CardDeliveryScope
+from core.domain.realm import RealmScope
+from core.models.schemas import CardMove
+from core.services.main import CardService
+from core.services.impact_evidence import require_current_report_impact
 
 db = _db
 composed = _composed
@@ -40,8 +40,8 @@ async def observation(session, identity, *, revision=None, source_identity=None)
         values["declared_revision"] = revision
     if source_identity is not None:
         values["source_identity_digest"] = source_identity
-    from okto_pulse.community.adapters.sqlalchemy_code_traceability import _receipt_from_row
-    from okto_pulse.core.domain.code_traceability import code_investigation_observation_sha256_v2
+    from pulse_lite.adapters.sqlalchemy_code_traceability import _receipt_from_row
+    from core.domain.code_traceability import code_investigation_observation_sha256_v2
     original = _receipt_from_row(receipt)
     workspace = original.workspace_state
     if revision is not None and workspace is not None:
@@ -59,14 +59,14 @@ async def observation(session, identity, *, revision=None, source_identity=None)
 
 
 def register_report_adapters():
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-    from okto_pulse.community.adapters.sqlalchemy_critical_context import CommunitySqlAlchemyCriticalContextReader
-    from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventFactReader, CommunitySqlAlchemyDomainEventPublisher
-    from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-    from okto_pulse.core.ports.application_persistence import register_application_persistence_port
-    from okto_pulse.core.ports.critical_context import register_critical_context_read_port
-    from okto_pulse.core.ports.domain_event_delivery import register_domain_event_fact_reader, register_domain_event_publisher
-    from okto_pulse.core.ports.relational_application import register_relational_application_adapter
+    from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+    from pulse_lite.adapters.sqlalchemy_critical_context import CommunitySqlAlchemyCriticalContextReader
+    from pulse_lite.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventFactReader, CommunitySqlAlchemyDomainEventPublisher
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from core.ports.application_persistence import register_application_persistence_port
+    from core.ports.critical_context import register_critical_context_read_port
+    from core.ports.domain_event_delivery import register_domain_event_fact_reader, register_domain_event_publisher
+    from core.ports.relational_application import register_relational_application_adapter
     register_application_persistence_port(CommunitySqlAlchemyApplicationPersistence())
     register_critical_context_read_port(CommunitySqlAlchemyCriticalContextReader())
     register_domain_event_fact_reader(CommunitySqlAlchemyDomainEventFactReader())
@@ -174,7 +174,7 @@ async def test_reuse_refuses_ambiguous_or_stale_input_without_staging_report(com
         await use_case.execute(command(idempotency_key="unselected"), actor=actor, uow=uow)
         request.delivery_selection.expected_delivery_revision = 2
     if mutation == "manual":
-        from okto_pulse.core.models.schemas import ImpactEvidence
+        from core.models.schemas import ImpactEvidence
         request.impact_evidence = ImpactEvidence(files=[dict(repo="core", path="manual.py", change_kind="created")])
     async with factory() as writer:
         before = {row.id: dict(row.payload) for row in (await writer.scalars(select(Record))).all()}
@@ -208,23 +208,23 @@ async def test_same_known_base_observed_again_does_not_invalidate_report(compose
 @pytest.mark.asyncio
 @pytest.mark.parametrize("mode", ["off", "advisory", "require"])
 async def test_completion_impact_policy_is_independent_of_advisory_delivery(composed, mode, tmp_path, monkeypatch):
-    from okto_pulse.community.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
-    from okto_pulse.core.kg.cognitive_closeout_gate import CognitiveCloseoutGate
-    from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
-    from okto_pulse.core.services import main
-    from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
-    from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+    from pulse_lite.adapters.rebuild_audit_storage import CommunityFileSystemRebuildAuditArtifactStore
+    from core.kg.cognitive_closeout_gate import CognitiveCloseoutGate
+    from core.kg.rebuild_audit import CognitiveConsolidationItemStore
+    from core.services import main
+    from core.ports.relational_services import register_resource_gate_adapter_factory
+    from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
     register_resource_gate_adapter_factory(CommunitySqlAlchemyResourceGateAdapter)
     # Run the real cognitive gate over disposable artifacts, without a graph runtime.
     gate = CognitiveCloseoutGate(store=CognitiveConsolidationItemStore(
         artifact_store=CommunityFileSystemRebuildAuditArtifactStore(tmp_path / "cognitive")))
     monkeypatch.setattr(main, "_build_default_cognitive_closeout_gate", lambda: gate)
     factory, request, _ = await prepare(composed)
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-    from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+    from core.ports.knowledge_propagation import register_knowledge_propagation_port
     register_knowledge_propagation_port(CommunitySqlAlchemyKnowledgePropagationStore(factory))
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-    from okto_pulse.core.application.use_cases.base import ActorContext
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from core.application.use_cases.base import ActorContext
     owner = ActorContext("owner", "rest", actor_kind="human", realm_scope=RealmScope.local())
     async with factory() as writer, CommunityUnitOfWork(writer, actor=owner, realm_scope=RealmScope.local()) as uow:
         # The shared origin fixture inserts its Card with raw SQL. Author current

@@ -25,8 +25,8 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy import delete
 
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.mcp import server as mcp_server
+from core.domain.realm import LOCAL_REALM_ID
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,
@@ -138,7 +138,7 @@ def _auth():
 
 @pytest.fixture
 async def _seed():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     factory = get_session_factory()
     async with factory() as db:
@@ -156,7 +156,7 @@ async def _seed():
 
 
 async def _call(tool: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     t = await mcp_server.mcp.get_tool(tool)
@@ -164,7 +164,7 @@ async def _call(tool: str, **kwargs) -> dict:
 
 
 async def _seed_archive_tree(*, archived: bool = False) -> tuple[str, str, str]:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     board_id = f"r01a-mcp-archive-{uuid.uuid4().hex[:8]}"
     spec_id = f"r01a-mcp-spec-{uuid.uuid4().hex[:8]}"
@@ -220,7 +220,7 @@ async def test_get_board_missing_returns_board_not_found():
 
 @pytest.mark.asyncio
 async def test_archive_tree_foreign_root_matches_missing_and_has_no_activity():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy import select
 
     actor_board, _actor_spec, _actor_card = await _seed_archive_tree()
@@ -256,7 +256,7 @@ async def test_archive_tree_foreign_root_matches_missing_and_has_no_activity():
 
 @pytest.mark.asyncio
 async def test_restore_tree_foreign_root_matches_missing_and_has_no_activity():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy import select
 
     actor_board, _actor_spec, _actor_card = await _seed_archive_tree(archived=True)
@@ -294,7 +294,7 @@ async def test_restore_tree_foreign_root_matches_missing_and_has_no_activity():
 
 @pytest.mark.asyncio
 async def test_archive_tree_permission_denial_precedes_mutation():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy import select
 
     board_id, spec_id, _card_id = await _seed_archive_tree()
@@ -321,7 +321,7 @@ async def test_archive_tree_permission_denial_precedes_mutation():
 
 @pytest.mark.asyncio
 async def test_archive_tree_success_records_one_atomic_activity():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy import select
 
     board_id, spec_id, card_id = await _seed_archive_tree()
@@ -412,10 +412,10 @@ async def test_get_board_design_system_read(_seed):
 
 @pytest.mark.asyncio
 async def test_get_board_guidelines_honors_mcp_board_grant_for_non_owner_board():
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.domain.guideline_policy import GuidelineEnforcement
-    from okto_pulse.core.models.schemas import GuidelineCreate
-    from okto_pulse.core.services.main import GuidelineService
+    from core.infra.database import get_session_factory
+    from core.domain.guideline_policy import GuidelineEnforcement
+    from core.models.schemas import GuidelineCreate
+    from core.services.main import GuidelineService
 
     owner_id = "r01a-human-board-owner"
     board_id = f"r01a-mcp-context-{uuid.uuid4().hex[:8]}"
@@ -482,7 +482,7 @@ async def test_get_board_guidelines_honors_mcp_board_grant_for_non_owner_board()
 
 @pytest.mark.asyncio
 async def test_removed_board_guideline_priority_tool_cannot_mutate():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
     from sqlalchemy import select
 
     owner_id = "r01a-human-board-owner"
@@ -537,8 +537,8 @@ async def test_removed_board_guideline_priority_tool_cannot_mutate():
 
 @pytest.mark.asyncio
 async def test_get_board_design_system_honors_mcp_board_grant_for_non_owner_board():
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.services.design_system import DesignSystemService
+    from core.infra.database import get_session_factory
+    from core.services.design_system import DesignSystemService
 
     owner_id = "r01a-human-board-owner"
     board_id = f"r01a-mcp-ds-{uuid.uuid4().hex[:8]}"

@@ -8,35 +8,35 @@ import re
 import pytest
 
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors import consolidation
+from core.application.processors.consolidation import (
     _materialize_authoritative_overlap_endpoint_nodes,
     _worker_edge_to_candidate,
     _worker_node_to_candidate,
 )
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     DeterministicWorker,
 )
-from okto_pulse.core.kg.interfaces.registry import reset_registry_for_tests
-from okto_pulse.core.kg.interfaces.graph_transaction import GraphStatementResult
-from okto_pulse.core.kg.primitives import (
+from core.kg.interfaces.registry import reset_registry_for_tests
+from core.kg.interfaces.graph_transaction import GraphStatementResult
+from core.kg.primitives import (
     add_edge_candidate,
     begin_consolidation,
     commit_consolidation,
     propose_reconciliation,
 )
-from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+from core.kg.providers.testing.memory_graph_store import (
     InMemoryGraphStore,
     InMemoryGraphTransaction,
     _InMemoryGraphTransactionScope,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     BeginConsolidationRequest,
     CommitConsolidationRequest,
     ProposeReconciliationRequest,
 )
-from okto_pulse.core.ports.consolidation import ConsolidationQueueRecord
+from core.ports.consolidation import ConsolidationQueueRecord
 
 
 SHA_A = "a" * 64
@@ -345,7 +345,7 @@ async def test_overlap_peer_closure_fails_before_any_graph_session_or_placeholde
 
 @pytest.mark.asyncio
 async def test_peer_bootstrap_does_not_import_evidence_owned_by_another_target():
-    from okto_pulse.core.ports.code_evidence_projection import TARGET_EVIDENCE_RULE
+    from core.ports.code_evidence_projection import TARGET_EVIDENCE_RULE
 
     current = _target("target-b", ["target-a"])
     peer = {**_target("target-a", ["target-b"]), "baseline_evidence_id": "peer-evidence"}

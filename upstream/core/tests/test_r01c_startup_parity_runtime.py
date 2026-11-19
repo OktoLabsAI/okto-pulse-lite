@@ -25,7 +25,7 @@ import pytest
 
 @pytest.fixture
 def _preserve_global_engine():
-    from okto_pulse.core.infra import database as db
+    from core.infra import database as db
 
     saved_runtime = db.resolve_database_runtime()
     try:
@@ -38,7 +38,7 @@ def _preserve_global_engine():
 def _no_orchestrator():
     # exercise the in-core legacy lifecycle path (migrations + create_all), not a
     # registered Community orchestrator.
-    from okto_pulse.core.ports import schema_lifecycle as sl
+    from core.ports import schema_lifecycle as sl
 
     previous = sl.resolve_relational_schema_lifecycle_orchestrator()
     sl.reset_relational_schema_lifecycle_orchestrator()
@@ -51,7 +51,7 @@ def _no_orchestrator():
 
 
 async def test_create_database_applies_sqlite_pragmas_and_pool_at_runtime(tmp_path, _preserve_global_engine):
-    from okto_pulse.core.infra import database as db
+    from core.infra import database as db
 
     url = f"sqlite+aiosqlite:///{(tmp_path / 'parity.db').as_posix()}"
     db.create_database(url)
@@ -75,8 +75,8 @@ async def test_create_database_applies_sqlite_pragmas_and_pool_at_runtime(tmp_pa
 
 
 async def test_init_db_runs_migrations_and_materialises_schema_idempotently(tmp_path, _preserve_global_engine):
-    from okto_pulse.core.infra import database as db
-    from okto_pulse.core.ports import schema_lifecycle as sl
+    from core.infra import database as db
+    from core.ports import schema_lifecycle as sl
     from sqlalchemy_test_models import Base
 
     url = f"sqlite+aiosqlite:///{(tmp_path / 'init.db').as_posix()}"

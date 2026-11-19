@@ -7,10 +7,10 @@ import re
 
 import pytest
 
-from okto_pulse.core.domain.project_structure import apply_project_structure_batch
+from core.domain.project_structure import apply_project_structure_batch
 
 
-MCP = Path(__file__).resolve().parents[1] / "src/okto_pulse/core/mcp"
+MCP = Path(__file__).resolve().parents[3] / "src/core/mcp"
 REFERENCE = MCP / "resources/reference/project_structure.md"
 
 
@@ -38,7 +38,7 @@ def test_protocol_does_not_misrepresent_empty_data_as_na_or_claim_a_server_gate(
         "not automatically reopened", "scope requires reassessment",
     ):
         assert fragment in text
-    from okto_pulse.core.services.resource_gate_contracts import RESOURCE_TYPES
+    from core.services.resource_gate_contracts import RESOURCE_TYPES
     assert "project_structure" not in RESOURCE_TYPES
 
 
@@ -55,7 +55,7 @@ def test_examples_cover_all_three_delivery_situations():
 
 @pytest.mark.parametrize("name,arguments", _examples())
 def test_documented_batches_match_real_mcp_arguments_and_apply_atomically(name, arguments):
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     inspect.signature(server.okto_pulse_update_spec_entity.fn).bind(**arguments)
     assert arguments["entity_type"] == "project_structure_node"

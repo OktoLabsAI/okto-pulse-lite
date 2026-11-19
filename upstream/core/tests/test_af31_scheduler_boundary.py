@@ -9,7 +9,7 @@ from typing import Any, Mapping
 
 import pytest
 
-from okto_pulse.core.ports.scheduler import (
+from core.ports.scheduler import (
     JobSpec,
     SchedulerJobSnapshot,
     SchedulerResult,
@@ -56,8 +56,8 @@ def _runtime_core_files() -> list[Path]:
 
 @pytest.mark.asyncio
 async def test_core_registers_kg_daily_tick_through_jobspec(monkeypatch) -> None:
-    from okto_pulse.community import app as app_mod
-    from okto_pulse.core.infra.config import (
+    from pulse_lite import app as app_mod
+    from core.infra.config import (
         CoreSettings,
         configure_settings,
         get_settings,
@@ -91,7 +91,7 @@ async def test_core_registers_kg_daily_tick_through_jobspec(monkeypatch) -> None
     assert job_spec.next_run_time == next_run
     assert (
         job_spec.handler_ref
-        == "okto_pulse.core.application.startup.emit_daily_tick"
+        == "core.application.startup.emit_daily_tick"
     )
     assert handler is app_mod.emit_daily_tick
 

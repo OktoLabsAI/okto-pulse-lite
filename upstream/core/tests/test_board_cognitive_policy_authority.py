@@ -4,11 +4,11 @@ import pytest
 
 from test_r01a_boards_uow import PREFIX, USER, _seed_board, client  # noqa: F401
 from test_default_board_config_api import _isolate_committed_global_templates  # noqa: F401
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.core.domain.permissions import PERMISSION_REGISTRY
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.ports.authentication import Principal
+from pulse_lite.api.auth_deps import require_principal
+from core.domain.permissions import PERMISSION_REGISTRY
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_session_factory
+from core.ports.authentication import Principal
 from sqlalchemy_test_models import Board
 from sqlalchemy import select
 
@@ -111,7 +111,7 @@ async def test_board_creation_retains_human_policy_and_executor_other_settings(c
 
 @pytest.mark.asyncio
 async def test_executor_inherits_existing_template_cognitive_policy_without_override(client):
-    from okto_pulse.core.services.default_board_configuration import DefaultBoardConfigurationService
+    from core.services.default_board_configuration import DefaultBoardConfigurationService
 
     async with get_session_factory()() as db:
         template = await DefaultBoardConfigurationService(db).create_version(

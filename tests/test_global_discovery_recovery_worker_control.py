@@ -10,10 +10,10 @@ from threading import Event
 
 import pytest
 
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     CommunityRecoveryWorker,
 )
-from okto_pulse.core.kg.global_discovery_recovery_control import (
+from core.kg.global_discovery_recovery_control import (
     RecoveryControlPlane,
     RecoveryControlPlaneUnavailable,
     RecoveryProgressCounts,
@@ -26,10 +26,10 @@ from okto_pulse.core.kg.global_discovery_recovery_control import (
     reset_recovery_control_plane,
     resolve_recovery_control_plane,
 )
-from okto_pulse.core.kg.global_discovery_writer import (
+from core.kg.global_discovery_writer import (
     GlobalDiscoveryWriterContention,
 )
-from okto_pulse.core.mcp import server
+from core.mcp import server
 
 
 def wait_until_status(

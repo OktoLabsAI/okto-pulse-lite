@@ -8,8 +8,8 @@ stable, replayable pointers required by Pulse scenarios B1-B3.
 
 from __future__ import annotations
 
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+from core.ports.relational_services import register_resource_gate_adapter_factory
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -19,7 +19,7 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
@@ -27,25 +27,25 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_architecture_persistence import (
+from pulse_lite.adapters.sqlalchemy_architecture_persistence import (
     CommunitySqlAlchemyArchitecturePersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import (
+from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
     CommunitySqlAlchemyKnowledgePropagationStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     Card,
     Ideation,
@@ -61,28 +61,28 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     Spec,
     SpecKnowledgeBase,
 )
-from okto_pulse.community.adapters.sqlalchemy_spec_resource_propagation import (
+from pulse_lite.adapters.sqlalchemy_spec_resource_propagation import (
     CommunitySqlAlchemySpecResourcePropagationStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWorkFactory,
 )
-from okto_pulse.community.api import cards as cards_api
-from okto_pulse.community.api import refinements as refinements_api
-from okto_pulse.core.application.use_cases import ActorContext
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.enums import (
+from pulse_lite.api import cards as cards_api
+from pulse_lite.api import refinements as refinements_api
+from core.application.use_cases import ActorContext
+from core.domain.realm import RealmScope
+from core.domain.enums import (
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.domain.knowledge_selection import (
+from core.domain.knowledge_selection import (
     KnowledgeAssignmentState,
     KnowledgePropagationMode,
     KnowledgeSelectionState,
     KnowledgeTargetType,
 )
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     DeliveryContext,
     RefinementDeliveryContextProvenance,
     RefinementSourceContextManifestV2,
@@ -90,40 +90,40 @@ from okto_pulse.core.domain.code_traceability import (
     SourceContextRoleCountsV2,
     SourceContextSummaryV2,
 )
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.models.knowledge_propagation import (
+from core.mcp import server as mcp_server
+from core.models.knowledge_propagation import (
     DeriveSpecKnowledgeRequest,
     KnowledgeAssignmentDropRequest,
     KnowledgeAssignmentRefreshRequest,
     KnowledgeAssignmentReplaceRequest,
     KnowledgePropagationEnvelopeV2,
 )
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.ports.knowledge_propagation import (
     KnowledgeParentKey,
     KnowledgeParentType,
     KnowledgeTargetKey,
     register_knowledge_mutation_audit_sink,
     register_knowledge_propagation_port,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     register_relational_application_adapter,
     reset_relational_application_adapter_for_tests,
 )
-from okto_pulse.core.ports.architecture_persistence import (
+from core.ports.architecture_persistence import (
     register_architecture_persistence_port,
 )
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.ports.domain_event_delivery import (
     register_domain_event_publisher,
 )
-from okto_pulse.core.ports.spec_resource_propagation import (
+from core.ports.spec_resource_propagation import (
     register_spec_resource_propagation_store,
 )
-from okto_pulse.core.runtime_registry import register_unit_of_work_factory
-from okto_pulse.core.services.knowledge_propagation import (
+from core.runtime_registry import register_unit_of_work_factory
+from core.services.knowledge_propagation import (
     KnowledgePropagationService,
     KnowledgeRelinkResetCommand,
 )
-from okto_pulse.core.services.spec_resource_propagation import (
+from core.services.spec_resource_propagation import (
     SpecResourcePropagationService,
 )
 
@@ -168,7 +168,7 @@ async def spec_b_runtime(tmp_path) -> _Runtime:
         expire_on_commit=False,
         info={"realm_scope": RealmScope.local()},
     )
-    from okto_pulse.community.adapters.current_relational_schema import (
+    from pulse_lite.adapters.current_relational_schema import (
         current_schema_contract, initialize_current_schema,
     )
     await initialize_current_schema(engine, current_schema_contract())
@@ -539,7 +539,7 @@ async def test_ts_9e54d02f_tri_state_v2_end_to_end(
     assert len(selected["ledgers"]) == 1
     assert roots[2] not in {item.root_id for item in selected["assignments"]}
 
-    from okto_pulse.community.adapters.sqlalchemy_traceability_read_model import build_traceability_report
+    from pulse_lite.adapters.sqlalchemy_traceability_read_model import build_traceability_report
     async with runtime.sessions() as session:
         report = await build_traceability_report(session, BOARD_ID, include_artifacts=True)
         compact = await build_traceability_report(session, BOARD_ID, include_artifacts=False)
@@ -1042,10 +1042,10 @@ async def test_ts_f9c3c8e0_drop_survives_reconcilers_and_source_delete(
 async def test_traceability_reports_native_card_knowledge_selection(
     spec_b_runtime: _Runtime, monkeypatch: pytest.MonkeyPatch, mode: str,
 ) -> None:
-    from okto_pulse.community.adapters.sqlalchemy_traceability_read_model import (
+    from pulse_lite.adapters.sqlalchemy_traceability_read_model import (
         build_traceability_report,
     )
-    from okto_pulse.core.application.effective_knowledge_read import load_effective_card_knowledge
+    from core.application.effective_knowledge_read import load_effective_card_knowledge
 
     runtime = spec_b_runtime
     spec_id, card_id = "report-spec", "report-card"
@@ -1113,9 +1113,9 @@ async def test_traceability_reports_native_card_knowledge_selection(
 async def test_traceability_refuses_unavailable_knowledge_without_physical_fallback(
     spec_b_runtime: _Runtime, include_artifacts: bool,
 ) -> None:
-    from okto_pulse.community.adapters.sqlalchemy_traceability_read_model import build_traceability_report
-    from okto_pulse.core.ports.knowledge_propagation import reset_knowledge_propagation_port_for_tests
-    from okto_pulse.core.ports.traceability import TraceabilityReadError
+    from pulse_lite.adapters.sqlalchemy_traceability_read_model import build_traceability_report
+    from core.ports.knowledge_propagation import reset_knowledge_propagation_port_for_tests
+    from core.ports.traceability import TraceabilityReadError
 
     await _seed_spec_cards(
         spec_b_runtime, spec_id="unavailable-spec", card_ids=("unavailable-card",),

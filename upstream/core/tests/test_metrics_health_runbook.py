@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from okto_pulse.core.telemetry import publish_health as ph  # noqa: E402
+from core.telemetry import publish_health as ph  # noqa: E402
 
 RUNBOOK = ROOT / "docs" / "runbooks" / "metrics_publish_health_triage.md"
 TEXT = RUNBOOK.read_text(encoding="utf-8")

@@ -7,29 +7,29 @@ from spec_planning_fixtures import manifest_payload, ManifestDouble
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     CommandValidationError,
 )
-from okto_pulse.core.application.use_cases.submit_spec_validation import (
+from core.application.use_cases.submit_spec_validation import (
     SubmitSpecValidationCommand,
     SubmitSpecValidationUseCase,
 )
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.guideline_semantic_v2 import (
+from core.domain.enums import SpecStatus
+from core.domain.guideline_semantic_v2 import (
     AnchorSnapshot,
     SemanticAnchorAvailability,
 )
-from okto_pulse.core.domain.spec_validation import (
+from core.domain.spec_validation import (
     SpecValidationMetric,
     SpecValidationPinpoint,
     SpecValidationPinpointAnchorType,
 )
-from okto_pulse.core.ports.semantic_subject_projection import (
+from core.ports.semantic_subject_projection import (
     SemanticSubjectProjectionError,
     SemanticSubjectProjectionFailure,
 )
-from okto_pulse.core.models.schemas import SpecValidationResponse
+from core.models.schemas import SpecValidationResponse
 
 
 def _anchor() -> AnchorSnapshot:
@@ -83,7 +83,7 @@ def test_quote_must_be_verbatim_and_dimensions_are_unique():
 
 def test_sealed_native_history_is_read_without_inventing_new_fields():
     from copy import deepcopy
-    from okto_pulse.core.models.schemas import SpecValidationSubmit
+    from core.models.schemas import SpecValidationSubmit
     old = {"metric": "clarity", "anchor_type": "field", "anchor_ref": "description",
            "detail": "Previously recorded observation.", "anchor_snapshot": _pinpoint().seal(_anchor()).to_dict()["anchor_snapshot"]}
     original = deepcopy(old)
@@ -101,7 +101,7 @@ def test_sealed_native_history_is_read_without_inventing_new_fields():
     ("rationale", " "), ("rationale", "x" * 1001),
 ])
 def test_actionable_contract_is_enforced_by_rest_and_shared_command(field, value):
-    from okto_pulse.core.models.schemas import SpecValidationSubmit
+    from core.models.schemas import SpecValidationSubmit
     payload = _payload()
     payload["pinpoints"][0][field] = value
     with pytest.raises(ValueError):

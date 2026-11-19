@@ -2,10 +2,10 @@ from copy import deepcopy
 
 import pytest
 
-from okto_pulse.core.domain.test_card_verification_context import (
+from core.domain.test_card_verification_context import (
     build_test_card_verification_context,
 )
-from okto_pulse.core.mcp.context_projection import project_task_context
+from core.mcp.context_projection import project_task_context
 
 
 def population():

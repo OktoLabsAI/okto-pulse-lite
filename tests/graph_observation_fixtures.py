@@ -3,7 +3,7 @@
 from contextlib import contextmanager
 
 from okto_grafx import TextIndexOptions
-from okto_pulse.community.adapters.grafx_observations import scope
+from pulse_lite.adapters.grafx_observations import scope
 
 
 def enable_fixture_history(database, *, relationships=()):

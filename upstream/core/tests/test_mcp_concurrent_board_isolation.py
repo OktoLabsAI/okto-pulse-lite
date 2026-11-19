@@ -8,13 +8,13 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from sqlalchemy import update
 
-from okto_pulse.community.adapters.mcp_host import register_community_mcp_host
-from okto_pulse.community.adapters.sqlalchemy_models import Agent, Board
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.mcp import server
-from okto_pulse.core.ports.mcp_resources import freeze_mcp_resource_catalog
-from okto_pulse.core.runtime_registry import register_unit_of_work_factory
+from pulse_lite.adapters.mcp_host import register_community_mcp_host
+from pulse_lite.adapters.sqlalchemy_models import Agent, Board
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from core.domain.realm import LOCAL_REALM_ID
+from core.mcp import server
+from core.ports.mcp_resources import freeze_mcp_resource_catalog
+from core.runtime_registry import register_unit_of_work_factory
 from test_r08d_auth_replay_gates import _harness_env, _seed, _db_mod
 
 __all__ = ['_harness_env']

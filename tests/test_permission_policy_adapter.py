@@ -5,15 +5,15 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-from okto_pulse.core.ports.permission_policy import (
+from core.ports.permission_policy import (
     DefaultPermissionPolicy,
     PermissionContext,
     PermissionPolicyPort,
 )
-from okto_pulse.community.adapters.permission_policy import (
+from pulse_lite.adapters.permission_policy import (
     CommunityPermissionPolicyAdapter,
 )
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
 
@@ -66,8 +66,8 @@ def test_community_production_code_has_no_private_permission_reach_in() -> None:
                 module = node.module
             elif isinstance(node, ast.Import):
                 for alias in node.names:
-                    if alias.name.startswith("okto_pulse.core.infra.permissions"):
+                    if alias.name.startswith("core.infra.permissions"):
                         violations.append((str(path.relative_to(COMMUNITY_ROOT)), node.lineno))
-            if module and module.startswith("okto_pulse.core.infra.permissions"):
+            if module and module.startswith("core.infra.permissions"):
                 violations.append((str(path.relative_to(COMMUNITY_ROOT)), node.lineno))
     assert violations == []

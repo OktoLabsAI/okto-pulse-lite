@@ -30,7 +30,7 @@ from r2_scenario_helpers import (
     set_spec_status,
 )
 
-from okto_pulse.core.kg.stale_canonical_parity import list_stale_canonical_parity
+from core.kg.stale_canonical_parity import list_stale_canonical_parity
 from r2_scenario_helpers import health_with_completed_probes
 from kg_registry_testing import (
     RealBoardCypherExecutorForTests,
@@ -142,8 +142,8 @@ async def test_stale_parity_precedence_documented_and_primary_is_deterministic(d
 
 @pytest.mark.asyncio
 async def test_stale_parity_distinct_and_does_not_mask_canonical_debt(db_factory):
-    from okto_pulse.core.kg.canonical_learning_partition import PARTITION_TARGET_STATUS
-    from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+    from core.kg.canonical_learning_partition import PARTITION_TARGET_STATUS
+    from core.services.canonical_debt_service import upsert_canonical_debt
 
     board_id = await new_board(db_factory, "r2t3")
     await _make_stale_spec(db_factory, board_id)  # a real stale_canonical_parity

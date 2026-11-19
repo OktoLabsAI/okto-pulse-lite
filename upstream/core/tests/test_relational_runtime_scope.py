@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from okto_pulse.core.ports.relational_runtime import (
+from core.ports.relational_runtime import (
     configure_database_runtime, database_runtime_scope, resolve_database_runtime,
 )
 

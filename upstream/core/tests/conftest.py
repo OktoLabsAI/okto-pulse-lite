@@ -32,7 +32,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 # Path setup — must happen before any okto_pulse import
 # ---------------------------------------------------------------------------
 
-_CORE_SRC = (Path(__file__).parent / ".." / "src").resolve()
+_CORE_SRC = Path(__file__).resolve().parents[3] / "src"
 _WORKSPACE_ROOT = _CORE_SRC.parent.parent
 
 # Bootstrap the current Core tree before importing the shared checkout resolver.
@@ -44,7 +44,7 @@ while _core_source_text in sys.path:
     sys.path.remove(_core_source_text)
 sys.path.insert(0, _core_source_text)
 
-from okto_pulse.core.application.boundary.repository_checkout import (  # noqa: E402
+from core.application.boundary.repository_checkout import (  # noqa: E402
     activate_repository_checkout_paths,
 )
 
@@ -97,10 +97,10 @@ os.environ["KG_EMBEDDING_MODE"] = "stub"
 # Application imports
 # ---------------------------------------------------------------------------
 
-from okto_pulse.core.infra import config as _core_config_module  # noqa: E402
-from okto_pulse.core.infra.config import CoreSettings, configure_settings  # noqa: E402
-from okto_pulse.core.infra.auth import configure_auth  # noqa: E402
-from okto_pulse.core.ports.authentication import (  # noqa: E402
+from core.infra import config as _core_config_module  # noqa: E402
+from core.infra.config import CoreSettings, configure_settings  # noqa: E402
+from core.infra.auth import configure_auth  # noqa: E402
+from core.ports.authentication import (  # noqa: E402
     Credential,
     Principal,
 )
@@ -118,8 +118,8 @@ def _require_source_origin(module, source_root: Path, *, edition: str) -> None:
 _require_source_origin(_core_config_module, _CORE_SRC, edition="Core")
 
 try:
-    from okto_pulse.community import config as _community_config_module  # noqa: E402
-    from okto_pulse.community.config import CommunitySettings  # noqa: E402
+    from pulse_lite import config as _community_config_module  # noqa: E402
+    from pulse_lite.config import CommunitySettings  # noqa: E402
 except ModuleNotFoundError:
     if _COMMUNITY_SRC is not None:
         raise
@@ -152,11 +152,11 @@ class _CoreTestAuthentication:
 
 configure_auth(_CoreTestAuthentication())
 
-from okto_pulse.core.infra.database import create_database, get_session_factory, init_db  # noqa: E402
-from okto_pulse.core.infra import database as _database_mod  # noqa: E402
-from okto_pulse.core.ports import schema_lifecycle as _schema_lifecycle  # noqa: E402
-from okto_pulse.core.kg.embedding import reset_embedding_provider_cache  # noqa: E402
-from okto_pulse.core.kg.session_manager import reset_session_manager_for_tests  # noqa: E402
+from core.infra.database import create_database, get_session_factory, init_db  # noqa: E402
+from core.infra import database as _database_mod  # noqa: E402
+from core.ports import schema_lifecycle as _schema_lifecycle  # noqa: E402
+from core.kg.embedding import reset_embedding_provider_cache  # noqa: E402
+from core.kg.session_manager import reset_session_manager_for_tests  # noqa: E402
 import sqlalchemy_test_models as _models  # noqa: E402, F401
 from sqlalchemy_test_models import (  # noqa: E402
     Board,
@@ -174,7 +174,7 @@ from sqlalchemy_test_models import (  # noqa: E402
     PermissionPreset,
     Spec,
 )
-from okto_pulse.core.ports.kg_operational import (  # noqa: E402
+from core.ports.kg_operational import (  # noqa: E402
     KGCanonicalDebtSignal,
     KGDeadLetterSignal,
     KGOperationalReadModelPort,
@@ -185,20 +185,20 @@ from okto_pulse.core.ports.kg_operational import (  # noqa: E402
     register_kg_operational_ports,
     reset_kg_operational_ports_for_tests,
 )
-from okto_pulse.core.ports.kg_events import (  # noqa: E402
+from core.ports.kg_events import (  # noqa: E402
     KGEventsPoll,
     KGOutboxEvent,
     register_kg_events_reader_port,
     reset_kg_events_reader_port_for_tests,
 )
-from okto_pulse.core.ports.relational_effects import (  # noqa: E402
+from core.ports.relational_effects import (  # noqa: E402
     ConsolidationQueueUpsert,
     KGTickRunUpsert,
     RelationalEffectsPort,
     register_relational_effects_port,
     reset_relational_effects_port_for_tests,
 )
-from okto_pulse.core.ports.relational_application import (  # noqa: E402
+from core.ports.relational_application import (  # noqa: E402
     AgentPermissionContext,
     EffectivePermissions,
     PermissionPresetView,
@@ -213,7 +213,7 @@ import sqlalchemy_test_traceability_read_model as _traceability_adapter  # noqa:
 from sqlalchemy_test_resource_gate_service import (  # noqa: E402
     TestSqlAlchemyResourceGateAdapter,
 )
-from okto_pulse.core.ports.relational_services import (  # noqa: E402
+from core.ports.relational_services import (  # noqa: E402
     register_resource_gate_adapter_factory,
     register_runtime_settings_adapter,
     register_traceability_adapter,
@@ -341,7 +341,7 @@ def _build_test_relational_runtime(url: str, *, echo: bool = False):
 
         @event.listens_for(engine.sync_engine, "connect")
         def _install_test_sqlite_pragmas(dbapi_conn, _conn_record):  # noqa: ANN001
-            from okto_pulse.community.adapters.sqlite_delivery_contract import (
+            from pulse_lite.adapters.sqlite_delivery_contract import (
                 install_delivery_contract_function,
             )
 
@@ -363,7 +363,7 @@ def _build_test_relational_runtime(url: str, *, echo: bool = False):
     return _CoreTestDatabaseRuntime(engine, session_factory)
 
 
-from okto_pulse.core.runtime_registry import register_relational_runtime_factory  # noqa: E402
+from core.runtime_registry import register_relational_runtime_factory  # noqa: E402
 
 register_relational_runtime_factory(_build_test_relational_runtime)
 
@@ -373,16 +373,16 @@ class _CoreTestSchemaLifecycle:
         async with _database_mod.get_engine().begin() as conn:
             await conn.run_sync(_models.Base.metadata.create_all)
             if _COMMUNITY_SRC is not None:
-                from okto_pulse.community.adapters.sqlalchemy_base import (
+                from pulse_lite.adapters.sqlalchemy_base import (
                     Base as CommunityBase,
                 )
                 # Register all edition mappings before create_all. Otherwise a
                 # focused/nested suite can import CodeEvidence only on its first
                 # service call, after this schema snapshot was already created.
-                from okto_pulse.community.adapters import sqlalchemy_models  # noqa: F401
+                from pulse_lite.adapters import sqlalchemy_models  # noqa: F401
 
                 from sqlalchemy import inspect
-                from okto_pulse.community.adapters.sqlite_validation_revisions import install_validation_revision_triggers
+                from pulse_lite.adapters.sqlite_validation_revisions import install_validation_revision_triggers
                 revisions_exist = await conn.run_sync(lambda sync: inspect(sync).has_table("validation_source_revisions"))
 
                 # SK-B's immutable policy authority is an edition extension.
@@ -557,11 +557,11 @@ class _CoreTestPermissionPresetGateway:
         self._session = session
 
     async def get_effective_permissions(self, *, user_id, board_id):
-        from okto_pulse.core.domain.permissions import (
+        from core.domain.permissions import (
             _match_builtin_preset_name,
             resolve_permissions,
         )
-        from okto_pulse.core.ports.permission_policy import (
+        from core.ports.permission_policy import (
             PermissionPresetLineageNode,
             resolve_preset_lineage,
         )
@@ -659,7 +659,7 @@ class _CoreTestPermissionPresetGateway:
     async def clone_preset(
         self, *, source_preset_id, user_id, name, description, flags
     ):
-        from okto_pulse.core.domain.permissions import (
+        from core.domain.permissions import (
             _flatten_registry,
             _get_nested,
             _set_nested,
@@ -728,7 +728,7 @@ class _CoreTestAgentAuthenticationGateway:
         self._session = session
 
     async def authenticate_agent_by_api_key(self, api_key, *, credential_source):
-        from okto_pulse.core.ports import AgentAuthSession
+        from core.ports import AgentAuthSession
 
         key_hash = hashlib.sha256(api_key.encode()).hexdigest()
         result = await self._session.execute(
@@ -771,7 +771,7 @@ class _CoreTestAgentAuthenticationGateway:
         return result.scalar_one_or_none() is not None
 
     async def resolve_agent_permission_context(self, agent_id, *, board_id=None):
-        from okto_pulse.core.ports.permission_policy import (
+        from core.ports.permission_policy import (
             PermissionPresetLineageNode, resolve_agent_permission_facts,
         )
 
@@ -806,7 +806,7 @@ class _CoreTestAmendmentRevisionApiBackend:
     """SQLAlchemy test double for the Community amendment backend."""
 
     def __init__(self, session):
-        from okto_pulse.core.services.amendment_revision import AmendmentRevisionService
+        from core.services.amendment_revision import AmendmentRevisionService
 
         self._session = session
         self._store = AmendmentRevisionService(session)
@@ -846,7 +846,7 @@ class _CoreTestAmendmentRevisionApiBackend:
         return await self._store.set_status(amendment_id, new_status, actor)
 
     async def path_b_resolution(self, *, board_id, bug_id, candidate_scenario_ids):
-        from okto_pulse.core.services.bug_regression_preview import (
+        from core.services.bug_regression_preview import (
             BugRegressionScenarioPreviewError,
             BugRegressionScenarioPreviewService,
         )
@@ -877,7 +877,7 @@ class _CoreTestAmendmentRevisionApiBackend:
         }
 
     def eligibility(self, amendment):
-        from okto_pulse.core.services.amendment_revision import AmendmentRevisionService
+        from core.services.amendment_revision import AmendmentRevisionService
 
         return AmendmentRevisionService.eligibility(amendment)
 
@@ -912,7 +912,7 @@ class _CoreTestRelationalApplicationAdapter:
 
         _ = session
 
-        from okto_pulse.core.domain.delivery_evidence import (
+        from core.domain.delivery_evidence import (
             DeliveryEvidenceSnapshot,
         )
 
@@ -940,7 +940,7 @@ class _CoreTestRelationalApplicationAdapter:
 
     def quality_assessments(self, session):
         _ = session
-        from okto_pulse.core.ports.quality_assessment import (
+        from core.ports.quality_assessment import (
             QualityAssessmentAdapterMissing,
         )
 
@@ -961,7 +961,7 @@ class _CoreTestRelationalApplicationAdapter:
             async def apply_purge_plan(self, plan):
                 from datetime import datetime, timezone
 
-                from okto_pulse.core.domain.quality_assessment_lifecycle import (
+                from core.domain.quality_assessment_lifecycle import (
                     AssessmentPurgePostcondition,
                     AssessmentPurgeResidual,
                 )
@@ -1017,7 +1017,7 @@ class _CoreTestRelationalApplicationAdapter:
     def spec_dependencies(self, session):
         """Use the real Community SK-M relational authority in integration tests."""
 
-        from okto_pulse.community.adapters.sqlalchemy_spec_dependency import (
+        from pulse_lite.adapters.sqlalchemy_spec_dependency import (
             CommunitySqlAlchemySpecDependency,
         )
 
@@ -1026,21 +1026,21 @@ class _CoreTestRelationalApplicationAdapter:
     def code_traceability_read(self, session):
         """Use the real bounded Code Traceability projection in integration tests."""
 
-        from okto_pulse.community.adapters.sqlalchemy_code_traceability import (
+        from pulse_lite.adapters.sqlalchemy_code_traceability import (
             CommunitySqlAlchemyCodeTraceabilityStore,
         )
 
         return CommunitySqlAlchemyCodeTraceabilityStore(session)
 
     def code_investigations(self, session):
-        from okto_pulse.community.adapters.sqlalchemy_code_traceability import (
+        from pulse_lite.adapters.sqlalchemy_code_traceability import (
             CommunitySqlAlchemyCodeInvestigationStore,
         )
 
         return CommunitySqlAlchemyCodeInvestigationStore(session)
 
     def code_traceability(self, session):
-        from okto_pulse.community.adapters.sqlalchemy_code_traceability import (
+        from pulse_lite.adapters.sqlalchemy_code_traceability import (
             CommunitySqlAlchemyCodeTraceabilityStore,
         )
 
@@ -1060,7 +1060,7 @@ class _CoreTestRelationalApplicationAdapter:
                 return binding
 
             async def get_spec_snapshot(self, *, board_id, spec_id):
-                from okto_pulse.core.domain.checklist import ChecklistSpecSnapshot
+                from core.domain.checklist import ChecklistSpecSnapshot
 
                 spec = await session.get(Spec, spec_id)
                 if spec is None or spec.board_id != board_id:
@@ -1087,10 +1087,10 @@ class _CoreTestRelationalApplicationAdapter:
     def guideline_policy(self, session):
         """Use the real Community authority for SK-B integration scenarios."""
 
-        from okto_pulse.community.adapters.sqlalchemy_guideline_policy import (
+        from pulse_lite.adapters.sqlalchemy_guideline_policy import (
             CommunitySqlAlchemyGuidelinePolicy,
         )
-        from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+        from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
             CommunitySqlAlchemySemanticGuidelineAssessment,
         )
 
@@ -1104,7 +1104,7 @@ class _CoreTestRelationalApplicationAdapter:
     def semantic_guideline_assessments(self, session):
         """Use the real Community SK-B3 evidence authority."""
 
-        from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import (
+        from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import (
             CommunitySqlAlchemySemanticGuidelineAssessment,
         )
 
@@ -1131,7 +1131,7 @@ class _CoreTestKGEventsReader:
         limit,
         after_event_id=None,
     ):
-        from okto_pulse.core.infra.database import cancel_safe_session_scope
+        from core.infra.database import cancel_safe_session_scope
 
         async with cancel_safe_session_scope(self._session_factory) as session:
             events = await self._query_outbox_rows(
@@ -1152,7 +1152,7 @@ class _CoreTestKGEventsReader:
         limit,
         after_event_id=None,
     ):
-        from okto_pulse.core.infra.database import cancel_safe_session_scope
+        from core.infra.database import cancel_safe_session_scope
 
         async with cancel_safe_session_scope(self._session_factory) as session:
             return await self._query_outbox_rows(
@@ -1245,7 +1245,7 @@ class _CoreTestKGOperationalReadModel(KGOperationalReadModelPort):
             ConsolidationAudit.committed_at.is_not(None),
         ]
         if not include_code_traceability:
-            from okto_pulse.core.domain.code_traceability_kg import (
+            from core.domain.code_traceability_kg import (
                 CODE_TRACEABILITY_KG_SUBTYPES,
             )
 
@@ -1430,7 +1430,7 @@ class _CoreTestKGWorkerQueue(KGWorkerQueuePort):
     ):
         predicates = [ConsolidationDeadLetter.board_id == board_id]
         if not include_code_traceability:
-            from okto_pulse.core.domain.code_traceability_kg import (
+            from core.domain.code_traceability_kg import (
                 CODE_TRACEABILITY_KG_SUBTYPES,
             )
 
@@ -1458,7 +1458,7 @@ class _CoreTestKGWorkerQueue(KGWorkerQueuePort):
     ):
         predicates = [ConsolidationDeadLetter.board_id == board_id]
         if not include_code_traceability:
-            from okto_pulse.core.domain.code_traceability_kg import (
+            from core.domain.code_traceability_kg import (
                 CODE_TRACEABILITY_KG_SUBTYPES,
             )
 
@@ -1498,7 +1498,7 @@ class _CoreTestKGWorkerQueue(KGWorkerQueuePort):
         dead_letter_ids,
         limit: int,
     ):
-        from okto_pulse.core.domain.code_traceability_kg import (
+        from core.domain.code_traceability_kg import (
             CODE_TRACEABILITY_KG_SUBTYPES,
         )
 
@@ -1620,14 +1620,14 @@ BOARD_ID = "board-test-001"
 
 def _community_package_available() -> bool:
     try:
-        return importlib_util.find_spec("okto_pulse.community") is not None
+        return importlib_util.find_spec("pulse_lite") is not None
     except (ImportError, ModuleNotFoundError, ValueError):
         return False
 
 
 def pytest_collection_modifyitems(config, items):
     """Skip reviewed Community-runtime tests explicitly in core-only runs."""
-    from okto_pulse.core.application.boundary.core_test_suite_import_gate import (
+    from core.application.boundary.core_test_suite_import_gate import (
         community_runtime_dependency_skip_reason,
     )
 
@@ -1666,7 +1666,7 @@ async def _db_init():
 async def preserve_relational_runtime():
     """Restore a test-swapped relational runtime without leaking its engine."""
 
-    from okto_pulse.core.ports.relational_runtime import (
+    from core.ports.relational_runtime import (
         configure_database_runtime,
         resolve_database_runtime,
     )
@@ -1700,7 +1700,7 @@ def _register_test_telemetry_state_carrier():
     sanctioned fake so telemetry settings/service tests can exercise the same
     registry path without creating a runtime fallback.
     """
-    from okto_pulse.core.telemetry.telemetry_state_registry import (
+    from core.telemetry.telemetry_state_registry import (
         register_telemetry_state_carrier,
         reset_telemetry_state_carrier_for_tests,
     )
@@ -1732,7 +1732,7 @@ def _register_test_telemetry_state_carrier():
 @pytest.fixture(autouse=True)
 def _reset_telemetry_effect_config_provider(tmp_path: Path):
     """Provide an explicit test-only telemetry runtime adapter."""
-    from okto_pulse.core.telemetry.effect_config_registry import (
+    from core.telemetry.effect_config_registry import (
         register_telemetry_effect_config_provider,
         reset_telemetry_effect_config_provider_for_tests,
     )
@@ -1806,7 +1806,7 @@ def _assert_kg_health_probes_drained(*, nodeid: str, phase: str) -> None:
     while the explicit failure prevents the deadline from hiding a leak.
     """
 
-    from okto_pulse.core.services.application_kg import drain_kg_health_probes
+    from core.services.application_kg import drain_kg_health_probes
 
     try:
         remaining = drain_kg_health_probes(
@@ -1903,7 +1903,7 @@ def _isolation_reset(request: pytest.FixtureRequest):
 @pytest.fixture(autouse=True)
 def _coordination_test_fakes():
     """Install explicit coordination fakes used by processor tests."""
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         register_coordination_providers,
         reset_coordination_providers_for_tests,
     )
@@ -1931,7 +1931,7 @@ def _knowledge_propagation_empty_test_port(request: pytest.FixtureRequest):
     therefore intentionally opt out of this empty-scope fake.
     """
 
-    from okto_pulse.core.ports.knowledge_propagation import (
+    from core.ports.knowledge_propagation import (
         KnowledgePropagationScope,
         register_knowledge_propagation_port,
         reset_knowledge_propagation_port_for_tests,
@@ -1984,7 +1984,7 @@ def _knowledge_propagation_empty_test_port(request: pytest.FixtureRequest):
 @pytest.fixture(autouse=True)
 def _domain_event_publisher_test_fake():
     """Install the explicit relational publisher used by integration tests."""
-    from okto_pulse.core.ports.domain_event_delivery import (
+    from core.ports.domain_event_delivery import (
         register_domain_event_fact_reader,
         register_domain_event_publisher,
         reset_domain_event_publisher_for_tests,
@@ -2002,7 +2002,7 @@ def _domain_event_publisher_test_fake():
 
 @pytest.fixture(autouse=True)
 def _queue_health_test_reader():
-    from okto_pulse.core.ports.queue_health import (
+    from core.ports.queue_health import (
         register_queue_health_read_port,
         reset_queue_health_read_port_for_tests,
     )
@@ -2015,7 +2015,7 @@ def _queue_health_test_reader():
 
 @pytest.fixture(autouse=True)
 def _canonical_debt_test_store():
-    from okto_pulse.core.ports.canonical_debt import (
+    from core.ports.canonical_debt import (
         register_canonical_debt_store,
         reset_canonical_debt_store_for_tests,
     )
@@ -2028,7 +2028,7 @@ def _canonical_debt_test_store():
 
 @pytest.fixture(autouse=True)
 def _cognitive_effectiveness_test_reader():
-    from okto_pulse.core.ports.cognitive_effectiveness import (
+    from core.ports.cognitive_effectiveness import (
         register_cognitive_effectiveness_read_port,
         reset_cognitive_effectiveness_read_port_for_tests,
     )
@@ -2045,7 +2045,7 @@ def _cognitive_effectiveness_test_reader():
 
 @pytest.fixture(autouse=True)
 def _skip_override_test_reader():
-    from okto_pulse.core.ports.skip_overrides import (
+    from core.ports.skip_overrides import (
         register_skip_override_read_port,
         reset_skip_override_read_port_for_tests,
     )
@@ -2058,7 +2058,7 @@ def _skip_override_test_reader():
 
 @pytest.fixture(autouse=True)
 def _discovery_catalog_test_reader():
-    from okto_pulse.core.ports.discovery_catalog import (
+    from core.ports.discovery_catalog import (
         register_discovery_catalog_read_port,
         reset_discovery_catalog_read_port_for_tests,
     )
@@ -2073,7 +2073,7 @@ def _discovery_catalog_test_reader():
 
 @pytest.fixture(autouse=True)
 def _amendment_revision_test_store():
-    from okto_pulse.core.ports.amendment_revision import (
+    from core.ports.amendment_revision import (
         register_amendment_revision_store,
         reset_amendment_revision_store_for_tests,
     )
@@ -2090,7 +2090,7 @@ def _amendment_revision_test_store():
 
 @pytest.fixture(autouse=True)
 def _parent_artifact_test_reader():
-    from okto_pulse.core.ports.parent_artifact import (
+    from core.ports.parent_artifact import (
         register_parent_artifact_read_port,
         reset_parent_artifact_read_port_for_tests,
     )
@@ -2103,7 +2103,7 @@ def _parent_artifact_test_reader():
 
 @pytest.fixture(autouse=True)
 def _architecture_snapshot_test_reader():
-    from okto_pulse.core.ports.architecture_snapshot import (
+    from core.ports.architecture_snapshot import (
         register_architecture_snapshot_snapshot_read_port,
         reset_architecture_snapshot_snapshot_read_port_for_tests,
     )
@@ -2120,7 +2120,7 @@ def _architecture_snapshot_test_reader():
 
 @pytest.fixture(autouse=True)
 def _bug_regression_preview_test_reader():
-    from okto_pulse.core.ports.bug_regression_preview import (
+    from core.ports.bug_regression_preview import (
         register_bug_regression_preview_read_port,
         reset_bug_regression_preview_read_port_for_tests,
     )
@@ -2137,7 +2137,7 @@ def _bug_regression_preview_test_reader():
 
 @pytest.fixture(autouse=True)
 def _discovery_selector_test_reader():
-    from okto_pulse.core.ports.discovery_selector import (
+    from core.ports.discovery_selector import (
         register_discovery_selector_read_port,
         reset_discovery_selector_read_port_for_tests,
     )
@@ -2152,7 +2152,7 @@ def _discovery_selector_test_reader():
 
 @pytest.fixture(autouse=True)
 def _board_relational_cleanup_test_port():
-    from okto_pulse.core.ports.board_relational_cleanup import (
+    from core.ports.board_relational_cleanup import (
         register_board_relational_cleanup_port,
         reset_board_relational_cleanup_port_for_tests,
     )
@@ -2165,7 +2165,7 @@ def _board_relational_cleanup_test_port():
 
 @pytest.fixture(autouse=True)
 def _structured_spec_test_store():
-    from okto_pulse.core.ports.structured_spec import (
+    from core.ports.structured_spec import (
         register_structured_spec_store,
         reset_structured_spec_store_for_tests,
     )
@@ -2180,7 +2180,7 @@ def _structured_spec_test_store():
 
 @pytest.fixture(autouse=True)
 def _effective_resource_test_port():
-    from okto_pulse.core.ports.effective_resource import (
+    from core.ports.effective_resource import (
         register_effective_resource_persistence_port,
         reset_effective_resource_persistence_port_for_tests,
     )
@@ -2197,7 +2197,7 @@ def _effective_resource_test_port():
 
 @pytest.fixture(autouse=True)
 def _spec_resource_propagation_test_store():
-    from okto_pulse.core.ports.spec_resource_propagation import (
+    from core.ports.spec_resource_propagation import (
         register_spec_resource_propagation_store,
         reset_spec_resource_propagation_store_for_tests,
     )
@@ -2214,7 +2214,7 @@ def _spec_resource_propagation_test_store():
 
 @pytest.fixture(autouse=True)
 def _critical_context_test_reader():
-    from okto_pulse.core.ports.critical_context import (
+    from core.ports.critical_context import (
         register_critical_context_read_port,
         reset_critical_context_read_port_for_tests,
     )
@@ -2229,7 +2229,7 @@ def _critical_context_test_reader():
 
 @pytest.fixture(autouse=True)
 def _default_board_configuration_test_store():
-    from okto_pulse.core.ports.default_board_configuration import (
+    from core.ports.default_board_configuration import (
         register_default_board_configuration_store,
         reset_default_board_configuration_store_for_tests,
     )
@@ -2246,7 +2246,7 @@ def _default_board_configuration_test_store():
 
 @pytest.fixture(autouse=True)
 def _design_system_test_store():
-    from okto_pulse.core.ports.design_system import (
+    from core.ports.design_system import (
         register_design_system_store,
         reset_design_system_store_for_tests,
     )
@@ -2259,7 +2259,7 @@ def _design_system_test_store():
 
 @pytest.fixture(autouse=True)
 def _global_outbox_test_store():
-    from okto_pulse.core.ports.global_outbox import (
+    from core.ports.global_outbox import (
         register_global_outbox_store,
         reset_global_outbox_store_for_tests,
     )
@@ -2272,15 +2272,15 @@ def _global_outbox_test_store():
 
 @pytest.fixture(autouse=True)
 def _consolidation_test_store():
-    from okto_pulse.core.ports.consolidation import (
+    from core.ports.consolidation import (
         register_consolidation_persistence_port,
         reset_consolidation_persistence_port_for_tests,
     )
-    from okto_pulse.core.ports.reconcile_intent import (
+    from core.ports.reconcile_intent import (
         register_reconcile_intent_port,
         reset_reconcile_intent_port_for_tests,
     )
-    from okto_pulse.core.ports.tombstone import (
+    from core.ports.tombstone import (
         register_tombstone_port,
         reset_tombstone_port_for_tests,
     )
@@ -2300,7 +2300,7 @@ def _consolidation_test_store():
 
 @pytest.fixture(autouse=True)
 def _stale_sweep_test_port_reset():
-    from okto_pulse.core.ports.stale_sweep import (
+    from core.ports.stale_sweep import (
         reset_stale_sweep_port_for_tests,
     )
 
@@ -2310,7 +2310,7 @@ def _stale_sweep_test_port_reset():
 
 @pytest.fixture(autouse=True)
 def _kg_health_test_reader():
-    from okto_pulse.core.ports.kg_health import (
+    from core.ports.kg_health import (
         register_kg_health_read_port,
         reset_kg_health_read_port_for_tests,
     )
@@ -2323,7 +2323,7 @@ def _kg_health_test_reader():
 
 @pytest.fixture(autouse=True)
 def _kg_governance_test_store():
-    from okto_pulse.core.ports.kg_governance import (
+    from core.ports.kg_governance import (
         register_kg_governance_store,
         reset_kg_governance_store_for_tests,
     )
@@ -2336,7 +2336,7 @@ def _kg_governance_test_store():
 
 @pytest.fixture(autouse=True)
 def _discovery_execution_test_reader():
-    from okto_pulse.core.ports.discovery_execution import (
+    from core.ports.discovery_execution import (
         register_discovery_execution_read_port,
         reset_discovery_execution_read_port_for_tests,
     )
@@ -2351,7 +2351,7 @@ def _discovery_execution_test_reader():
 
 @pytest.fixture(autouse=True)
 def _analytics_test_reader():
-    from okto_pulse.core.ports.analytics_read import (
+    from core.ports.analytics_read import (
         register_analytics_read_port,
         reset_analytics_read_port_for_tests,
     )
@@ -2364,7 +2364,7 @@ def _analytics_test_reader():
 
 @pytest.fixture(autouse=True)
 def _architecture_test_persistence():
-    from okto_pulse.core.ports.architecture_persistence import (
+    from core.ports.architecture_persistence import (
         register_architecture_persistence_port,
         reset_architecture_persistence_port_for_tests,
     )
@@ -2379,7 +2379,7 @@ def _architecture_test_persistence():
 
 @pytest.fixture(autouse=True)
 def _application_test_persistence():
-    from okto_pulse.core.ports.application_persistence import (
+    from core.ports.application_persistence import (
         register_application_persistence_port,
         reset_application_persistence_port_for_tests,
     )
@@ -2407,7 +2407,7 @@ def _kg_registry_test_fakes(request: pytest.FixtureRequest):
     test, without turning a stuck job into a silent cleanup success.
     """
     from kg_registry_testing import configure_test_kg_registry
-    from okto_pulse.core.kg.interfaces.registry import reset_registry_for_tests
+    from core.kg.interfaces.registry import reset_registry_for_tests
 
     _assert_kg_health_probes_drained(
         nodeid=request.node.nodeid,
@@ -2425,7 +2425,7 @@ def _kg_registry_test_fakes(request: pytest.FixtureRequest):
 
 @pytest.fixture(autouse=True)
 def _reset_rebuild_audit_artifact_store_state(_kg_registry_test_fakes):
-    from okto_pulse.core.kg.interfaces.registry import get_kg_registry
+    from core.kg.interfaces.registry import get_kg_registry
 
     def _reset_store() -> None:
         try:
@@ -2452,7 +2452,7 @@ def _kg_registry_module_bootstrap_seed(request: pytest.FixtureRequest):
     ``_kg_registry_test_fakes``.
     """
     from kg_registry_testing import configure_test_kg_registry
-    from okto_pulse.core.kg.interfaces.registry import reset_registry_for_tests
+    from core.kg.interfaces.registry import reset_registry_for_tests
 
     reset_registry_for_tests()
     configure_test_kg_registry()
@@ -2474,8 +2474,8 @@ def _reset_commit_health_cache() -> None:
     health cacheia a projeção de órfãos (TTL 300s); o board_id das fixtures
     é compartilhado entre testes, então os caches vazariam estado de um
     teste para o seguinte."""
-    from okto_pulse.core.kg.primitives import reset_commit_health_cache_for_tests
-    from okto_pulse.core.services.kg_health_service import (
+    from core.kg.primitives import reset_commit_health_cache_for_tests
+    from core.services.kg_health_service import (
         reset_orphan_projection_cache_for_tests,
     )
 
@@ -2532,7 +2532,7 @@ def _database_isolation_backstop(request):
         yield
         return
 
-    from okto_pulse.core.infra.database import get_engine
+    from core.infra.database import get_engine
 
     env_url = os.environ.get("DATABASE_URL", "")
     if env_url != f"sqlite+aiosqlite:///{_tmpdb}":
@@ -2555,7 +2555,7 @@ def _database_isolation_backstop(request):
 @pytest.fixture(autouse=True)
 def _register_test_unit_of_work_factory():
     """R01B FR3: EXPLICIT test/transitional-compat wiring of the relational
-    UnitOfWorkFactory seam (``okto_pulse.core.runtime_registry``).
+    UnitOfWorkFactory seam (``core.runtime_registry``).
 
     Production registers the Community factory via the composition root; the core
     no longer self-constructs one (fail-closed). The test harness registers a
@@ -2563,7 +2563,7 @@ def _register_test_unit_of_work_factory():
     consumers resolve a provider. This is test wiring, NOT a runtime fallback —
     reset on teardown so the negative fail-closed test can prove the empty seam."""
     from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
-    from okto_pulse.core.runtime_registry import (
+    from core.runtime_registry import (
         register_unit_of_work_factory,
         reset_unit_of_work_factory,
     )
@@ -2587,7 +2587,7 @@ def _register_test_relational_application_adapter():
 def _register_test_mcp_host_provider():
     """Use an explicit test host while Core exercises the command catalog."""
 
-    from okto_pulse.core.ports.mcp_host import (
+    from core.ports.mcp_host import (
         register_mcp_host_provider,
         reset_mcp_host_provider_for_tests,
     )
@@ -2632,7 +2632,7 @@ def _register_test_mcp_host_provider():
             )
 
         def wrap_session_middleware(self, app):
-            from okto_pulse.core.ports import mcp_credential_from_sources
+            from core.ports import mcp_credential_from_sources
 
             class _TestCredentialMiddleware:
                 def __init__(self, downstream):
@@ -2704,12 +2704,12 @@ def _register_test_kg_operational_read_model_port():
 async def _register_test_kg_events_reader_port():
     """Compose the test-only KG event reader and drain pollers between tests."""
 
-    from okto_pulse.core.application.kg_events_hub import (
+    from core.application.kg_events_hub import (
         _RUNTIME_KEY as _KG_HUB_RUNTIME_KEY,
         configure_kg_events_hub,
         shutdown_kg_events_hub,
     )
-    from okto_pulse.core.runtime_context import reset_runtime_values
+    from core.runtime_context import reset_runtime_values
 
     await shutdown_kg_events_hub()
     # Drop the hub binding entirely: configure_kg_events_hub reuses a live
@@ -2736,7 +2736,7 @@ def kg_events_reader():
 @pytest_asyncio.fixture
 async def board_handle(board_id):
     """Bootstrap the configured graph through its neutral port, without a native handle."""
-    from okto_pulse.core.kg.interfaces.registry import get_kg_registry
+    from core.kg.interfaces.registry import get_kg_registry
 
     await get_kg_registry().graph_schema_manager.ensure_bootstrapped(board_id)
 
@@ -2804,11 +2804,11 @@ def heartbeat():
 def community_page_persistence():
     """Use real page reads; keep unrelated CRUD setup in its existing harness."""
     from contextlib import contextmanager
-    from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+    from pulse_lite.adapters.sqlalchemy_application_persistence import (
         CommunitySqlAlchemyApplicationPersistence,
     )
-    from okto_pulse.core.domain.realm import RealmScope
-    from okto_pulse.core.ports.application_persistence import (
+    from core.domain.realm import RealmScope
+    from core.ports.application_persistence import (
         get_application_persistence_port,
         register_application_persistence_port,
     )

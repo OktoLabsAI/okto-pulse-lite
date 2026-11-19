@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community import cli
+from pulse_lite import cli
 
 
 BOOTSTRAP_CREDENTIAL = f"dash_{'ab' * 24}"
@@ -157,14 +157,14 @@ def test_init_preflight_rejects_existing_handoff_before_database_init(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    import okto_pulse.core as core
-    import okto_pulse.community.adapters.composition as composition
-    import okto_pulse.community.adapters.relational_schema_lifecycle as lifecycle
-    import okto_pulse.community.adapters.sqlalchemy_database as database
-    import okto_pulse.community.auth as community_auth
-    import okto_pulse.community.config as community_config
-    import okto_pulse.community.main as community_main
-    import okto_pulse.community.seed as community_seed
+    import core as core
+    import pulse_lite.adapters.composition as composition
+    import pulse_lite.adapters.relational_schema_lifecycle as lifecycle
+    import pulse_lite.adapters.sqlalchemy_database as database
+    import pulse_lite.auth as community_auth
+    import pulse_lite.config as community_config
+    import pulse_lite.main as community_main
+    import pulse_lite.seed as community_seed
 
     handoff = tmp_path / "bootstrap-api-key"
     handoff.write_text("operator-owned", encoding="utf-8")

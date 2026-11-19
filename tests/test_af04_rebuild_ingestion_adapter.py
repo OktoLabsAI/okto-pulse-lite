@@ -3,7 +3,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
-from okto_pulse.community.adapters.board_rebuild_ingestion import (
+from pulse_lite.adapters.board_rebuild_ingestion import (
     CommunityBoardRebuildIngestionAdapter,
 )
 

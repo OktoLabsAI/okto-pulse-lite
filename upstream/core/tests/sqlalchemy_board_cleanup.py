@@ -2,7 +2,7 @@
 
 from sqlalchemy import delete
 
-from okto_pulse.core.infra.database import get_session_factory
+from core.infra.database import get_session_factory
 from sqlalchemy_test_models import (
     ConsolidationAudit,
     ConsolidationQueue,

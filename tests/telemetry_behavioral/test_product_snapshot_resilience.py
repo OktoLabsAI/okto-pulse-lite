@@ -8,19 +8,19 @@ from typing import Any, Callable
 import pytest
 import requests
 
-import okto_pulse.community.adapters.telemetry_sender as sender_mod
-from okto_pulse.community.adapters.telemetry_port import CommunityTelemetryService
-from okto_pulse.community.adapters.telemetry_runtime import resolve_telemetry_config
-from okto_pulse.community.adapters.telemetry_sender import (
+import pulse_lite.adapters.telemetry_sender as sender_mod
+from pulse_lite.adapters.telemetry_port import CommunityTelemetryService
+from pulse_lite.adapters.telemetry_runtime import resolve_telemetry_config
+from pulse_lite.adapters.telemetry_sender import (
     PRODUCT_SNAPSHOT_CIRCUIT_KEY,
     PRODUCT_SNAPSHOT_FAILURE_STATE_KEY,
     CommunityTelemetryBeaconSender,
     payload_digest,
 )
-from okto_pulse.community.adapters.telemetry_state import save_state
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.telemetry import failure_state as fs
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from pulse_lite.adapters.telemetry_state import save_state
+from core.infra.config import CoreSettings
+from core.telemetry import failure_state as fs
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
 
 
 _NOW = datetime(2026, 7, 15, 12, 0, tzinfo=timezone.utc)

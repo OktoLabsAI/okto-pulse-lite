@@ -1,8 +1,8 @@
 """KG6.5: native work bounds constrain operators, independently of output rows."""
 import pytest
 from okto_grafx import connect
-from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryResourceLimit
-from okto_pulse.community.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
+from core.kg.interfaces.graph_errors import GraphQueryResourceLimit
+from pulse_lite.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
 
 
 @pytest.mark.parametrize('option,resource,query', [
@@ -46,7 +46,7 @@ def test_native_query_working_memory_has_typed_refusal(tmp_path):
 
 
 def test_foreground_options_preserve_lower_configured_limits():
-    from okto_pulse.community.adapters.grafx_foreground_query_limits import (
+    from pulse_lite.adapters.grafx_foreground_query_limits import (
         FOREGROUND_QUERY_LIMITS, foreground_query_options,
     )
 
@@ -63,9 +63,9 @@ def test_foreground_options_preserve_lower_configured_limits():
 
 @pytest.mark.asyncio
 async def test_composed_scope_selects_bounded_readers_and_restores_background_scan(tmp_path, monkeypatch):
-    from okto_pulse.community.config import CommunitySettings
-    from okto_pulse.community.adapters import grafx_foreground_query_limits as limits
-    from okto_pulse.community.adapters.routed_board_graph_composition import build_community_routed_board_graph_composition
+    from pulse_lite.config import CommunitySettings
+    from pulse_lite.adapters import grafx_foreground_query_limits as limits
+    from pulse_lite.adapters.routed_board_graph_composition import build_community_routed_board_graph_composition
 
     # A small test ceiling makes the native refusal deterministic without a
     # large fixture; the same production option composition is exercised.

@@ -11,25 +11,25 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract,
     initialize_current_schema,
 )
-from okto_pulse.community.adapters.legacy_card_status_normalization import (
+from pulse_lite.adapters.legacy_card_status_normalization import (
     normalize_legacy_card_status,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.relational_effects import CommunitySqlAlchemyRelationalEffects
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventDeliveryStore
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, ConsolidationQueue, DomainEventHandlerExecution, Spec
-from okto_pulse.core.application.domain_event_delivery import DomainEventDeliveryProcessor
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.enums import CardStatus, CardType
-from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-from okto_pulse.core.events.types import CARD_STATUS_MIGRATION_ID, CardStatusNormalized
-from okto_pulse.core.ports.relational_effects import register_relational_effects_port, reset_relational_effects_port_for_tests
-from okto_pulse.core.ports.application_persistence import register_application_persistence_port, reset_application_persistence_port_for_tests
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.relational_effects import CommunitySqlAlchemyRelationalEffects
+from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventDeliveryStore
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, ConsolidationQueue, DomainEventHandlerExecution, Spec
+from core.application.domain_event_delivery import DomainEventDeliveryProcessor
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.enums import CardStatus, CardType
+from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+from core.events.types import CARD_STATUS_MIGRATION_ID, CardStatusNormalized
+from core.ports.relational_effects import register_relational_effects_port, reset_relational_effects_port_for_tests
+from core.ports.application_persistence import register_application_persistence_port, reset_application_persistence_port_for_tests
 
 
 async def _engine(url: str = "sqlite+aiosqlite:///:memory:"):
@@ -55,7 +55,7 @@ async def _engine(url: str = "sqlite+aiosqlite:///:memory:"):
 
 @pytest.mark.asyncio
 async def test_normalization_appends_in_old_position_order_and_replays_exactly_once(caplog):
-    caplog.set_level(logging.INFO, logger="okto_pulse.community.legacy_card_status_normalization")
+    caplog.set_level(logging.INFO, logger="pulse_lite.legacy_card_status_normalization")
     engine = await _engine()
     try:
         async with engine.begin() as connection:
@@ -110,7 +110,7 @@ async def test_normalization_appends_in_old_position_order_and_replays_exactly_o
 
 @pytest.mark.asyncio
 async def test_normalization_rolls_back_board_when_outbox_insert_fails(caplog):
-    caplog.set_level(logging.INFO, logger="okto_pulse.community.legacy_card_status_normalization")
+    caplog.set_level(logging.INFO, logger="pulse_lite.legacy_card_status_normalization")
     engine = await _engine()
     try:
         async with engine.begin() as connection:
@@ -309,7 +309,7 @@ async def test_large_legacy_column_keeps_order_and_durable_projection_intent():
 @pytest.mark.asyncio
 @pytest.mark.timeout(120)
 async def test_ten_thousand_cards_commit_without_kg_and_restart_is_noop(caplog):
-    caplog.set_level(logging.INFO, logger="okto_pulse.community.legacy_card_status_normalization")
+    caplog.set_level(logging.INFO, logger="pulse_lite.legacy_card_status_normalization")
     engine = await _engine()
     try:
         async with engine.begin() as connection:

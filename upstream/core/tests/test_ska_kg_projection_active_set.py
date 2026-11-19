@@ -2,19 +2,19 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.interfaces.graph_transaction import (
     ProjectionActiveSetIntent,
     ProjectionNodeRef,
     SOURCE_PROJECTION_REMOVED_REASON,
 )
-from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+from core.kg.providers.testing.memory_graph_store import (
     InMemoryGraphStore,
     _InMemoryGraphTransactionScope,
 )
-from okto_pulse.core.kg.relational_projection import (
+from core.kg.relational_projection import (
     parse_relational_projection_ref,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from core.kg.transaction import TransactionOrchestrator
 
 
 BOARD_ID = "board-ska-projection"

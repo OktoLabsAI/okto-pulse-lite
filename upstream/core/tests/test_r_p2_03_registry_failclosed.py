@@ -19,9 +19,9 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.composition import RuntimeProviderMissing
+from core.composition import RuntimeProviderMissing
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.interfaces.registry import (
+from core.kg.interfaces.registry import (
     KGProviderRegistry,
     configure_kg_registry,
     get_kg_registry,
@@ -47,18 +47,18 @@ _READ_TIME_FAIL_CLOSED_SLOTS = (
 
 
 def _base_with_required_slots_only() -> KGProviderRegistry:
-    from okto_pulse.core.kg.providers.testing.settings_config import SettingsKGConfig
-    from okto_pulse.core.kg.providers.testing.memory_audit_repo import (
+    from core.kg.providers.testing.settings_config import SettingsKGConfig
+    from core.kg.providers.testing.memory_audit_repo import (
         InMemoryAuditRepository,
     )
-    from okto_pulse.core.kg.providers.testing.memory_event_bus import InMemoryEventBus
-    from okto_pulse.core.kg.providers.testing.memory_board_source_reader import (
+    from core.kg.providers.testing.memory_event_bus import InMemoryEventBus
+    from core.kg.providers.testing.memory_board_source_reader import (
         InMemoryBoardSourceReader,
     )
-    from okto_pulse.core.kg.providers.testing.memory_global_discovery_runtime import (
+    from core.kg.providers.testing.memory_global_discovery_runtime import (
         InMemoryGlobalDiscoveryRuntime,
     )
-    from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+    from core.kg.providers.testing.memory_graph_store import (
         InMemoryCypherExecutor,
         InMemoryGraphLifecycle,
         InMemoryGraphRuntimeStore,
@@ -139,18 +139,18 @@ def test_onda_a_slot_not_implicitly_defaulted_in_composed_path(slot: str) -> Non
     ``configure_kg_registry`` fails closed before we can observe the slot. R-P2-02
     also requires event_bus/audit_repo, so this test supplies opaque fakes for the
     data ports while proving cache/rate/session are not silently defaulted."""
-    from okto_pulse.core.kg.providers.testing.settings_config import SettingsKGConfig
-    from okto_pulse.core.kg.providers.testing.memory_audit_repo import (
+    from core.kg.providers.testing.settings_config import SettingsKGConfig
+    from core.kg.providers.testing.memory_audit_repo import (
         InMemoryAuditRepository,
     )
-    from okto_pulse.core.kg.providers.testing.memory_event_bus import InMemoryEventBus
-    from okto_pulse.core.kg.providers.testing.memory_board_source_reader import (
+    from core.kg.providers.testing.memory_event_bus import InMemoryEventBus
+    from core.kg.providers.testing.memory_board_source_reader import (
         InMemoryBoardSourceReader,
     )
-    from okto_pulse.core.kg.providers.testing.memory_global_discovery_runtime import (
+    from core.kg.providers.testing.memory_global_discovery_runtime import (
         InMemoryGlobalDiscoveryRuntime,
     )
-    from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+    from core.kg.providers.testing.memory_graph_store import (
         InMemoryCypherExecutor,
         InMemoryGraphLifecycle,
         InMemoryGraphRuntimeStore,
@@ -200,18 +200,18 @@ def test_required_data_slots_fail_closed_when_composition_omits_one(
     actionable error — never a late ``AttributeError`` when a consumer reads
     ``registry.config``. R-P2-02 applies the same fail-closed contract to the
     relational data ports: event_bus and audit_repo."""
-    from okto_pulse.core.kg.providers.testing.settings_config import SettingsKGConfig
-    from okto_pulse.core.kg.providers.testing.memory_audit_repo import (
+    from core.kg.providers.testing.settings_config import SettingsKGConfig
+    from core.kg.providers.testing.memory_audit_repo import (
         InMemoryAuditRepository,
     )
-    from okto_pulse.core.kg.providers.testing.memory_event_bus import InMemoryEventBus
-    from okto_pulse.core.kg.providers.testing.memory_board_source_reader import (
+    from core.kg.providers.testing.memory_event_bus import InMemoryEventBus
+    from core.kg.providers.testing.memory_board_source_reader import (
         InMemoryBoardSourceReader,
     )
-    from okto_pulse.core.kg.providers.testing.memory_global_discovery_runtime import (
+    from core.kg.providers.testing.memory_global_discovery_runtime import (
         InMemoryGlobalDiscoveryRuntime,
     )
-    from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+    from core.kg.providers.testing.memory_graph_store import (
         InMemoryCypherExecutor,
         InMemoryGraphLifecycle,
         InMemoryGraphRuntimeStore,
@@ -286,7 +286,7 @@ def test_read_time_slots_are_not_promoted_to_configure_missing() -> None:
             assert exc.value.code == "runtime_provider_missing"
             assert exc.value.provider_key == provider_key
 
-        from okto_pulse.core.kg.embedding import get_embedding_provider
+        from core.kg.embedding import get_embedding_provider
 
         with pytest.raises(RuntimeProviderMissing) as exc:
             get_embedding_provider()

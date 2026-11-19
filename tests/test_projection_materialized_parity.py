@@ -12,32 +12,32 @@ import pytest
 from okto_grafx import connect
 from sqlalchemy import insert, update, select
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core import configure_settings
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.ports.coordination import register_coordination_providers
-from okto_pulse.core.ports.consolidation import ConsolidationClaimScope
-from okto_pulse.core.kg.rebuild_sources import RebuildSourceEnumerator, cognitive_durable_digest_from_rows
-from okto_pulse.core.ports.offline_kg_recovery import issue_offline_recovery_capability, reserve_offline_consolidation
-from okto_pulse.core.services.application_kg import drain_kg_health_probes
-from okto_pulse.community.config import CommunitySettings
-from okto_pulse.community.adapters import sqlalchemy_database as db
-from okto_pulse.community.adapters.composition import configure_community_kg_registry, require_community_routed_graph_composition
-from okto_pulse.community.adapters.coordination import register_community_coordination_providers, build_root_bound_community_write_lock_port
-from okto_pulse.community.adapters.relational_effects import register_community_relational_effects
-from okto_pulse.community.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
-from okto_pulse.community.adapters.board_source_reader import CommunityBoardSourceReader
-from okto_pulse.community.adapters.board_rebuild_ingestion import (
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core import configure_settings
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.ports.coordination import register_coordination_providers
+from core.ports.consolidation import ConsolidationClaimScope
+from core.kg.rebuild_sources import RebuildSourceEnumerator, cognitive_durable_digest_from_rows
+from core.ports.offline_kg_recovery import issue_offline_recovery_capability, reserve_offline_consolidation
+from core.services.application_kg import drain_kg_health_probes
+from pulse_lite.config import CommunitySettings
+from pulse_lite.adapters import sqlalchemy_database as db
+from pulse_lite.adapters.composition import configure_community_kg_registry, require_community_routed_graph_composition
+from pulse_lite.adapters.coordination import register_community_coordination_providers, build_root_bound_community_write_lock_port
+from pulse_lite.adapters.relational_effects import register_community_relational_effects
+from pulse_lite.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from pulse_lite.adapters.board_source_reader import CommunityBoardSourceReader
+from pulse_lite.adapters.board_rebuild_ingestion import (
     CommunityBoardRebuildIngestionAdapter, _resolve_evidence_dependency_closure,
 )
-from okto_pulse.community.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
-from okto_pulse.community.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, Spec, Card, ConsolidationQueue, ConsolidationAudit, DomainEventRow
-from okto_pulse.community.adapters.sqlalchemy_models import SpecDependency
-from okto_pulse.core.ports.projection_findings import ProjectionFindingSnapshot
-from okto_pulse.community.adapters.recovery_runtime_fence import offline_recovery_window
-from okto_pulse.community.adapters.logical_transfer_factories import make_grafx_logical_source
+from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
+from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, Spec, Card, ConsolidationQueue, ConsolidationAudit, DomainEventRow
+from pulse_lite.adapters.sqlalchemy_models import SpecDependency
+from core.ports.projection_findings import ProjectionFindingSnapshot
+from pulse_lite.adapters.recovery_runtime_fence import offline_recovery_window
+from pulse_lite.adapters.logical_transfer_factories import make_grafx_logical_source
 from logical_transfer_matrix_support import one_node_corpus, seed_generation
 
 
@@ -113,7 +113,7 @@ async def materialize(root, *, incremental, card_type=None, final_unlinked=False
     bundle = require_community_routed_graph_composition()
     try:
         if native_schema:
-            from okto_pulse.community.adapters.current_relational_schema import (
+            from pulse_lite.adapters.current_relational_schema import (
                 current_schema_contract, initialize_current_schema,
             )
             await initialize_current_schema(runtime.engine, current_schema_contract())
@@ -336,7 +336,7 @@ async def test_journaled_card_findings_survive_json_and_recovery_shape(
 async def test_native_commit_exception_after_success_recovers_open_session(
     tmp_path, monkeypatch,
 ):
-    from okto_pulse.core.kg.interfaces.registry import get_kg_registry
+    from core.kg.interfaces.registry import get_kg_registry
 
     async def exercise(factory, _graph):
         async with factory() as session:
@@ -618,7 +618,7 @@ async def test_reordering_fr_criteria_and_scenarios_preserves_native_ids_and_rel
 @pytest.mark.timeout(480)
 async def test_spec_without_links_preserves_owned_decision_in_clean_rebuild(tmp_path, monkeypatch):
     """KG-10 authorized: provenance-only native Decision survives both paths."""
-    from okto_pulse.core.kg.connectivity_guard import KGNodeConnectivityGuard
+    from core.kg.connectivity_guard import KGNodeConnectivityGuard
 
     validate = KGNodeConnectivityGuard.validate
     rejected = []
@@ -646,7 +646,7 @@ async def test_spec_without_links_preserves_owned_decision_in_clean_rebuild(tmp_
 @pytest.mark.parametrize('card_type', ['normal', 'test', 'bug'])
 async def test_card_supports_every_declared_child_and_removes_only_current_assignments(tmp_path, card_type):
     from copy import deepcopy
-    from okto_pulse.core.ports.card_projection import CARD_CHILD_FAMILIES, CARD_SCENARIO_RULES
+    from core.ports.card_projection import CARD_CHILD_FAMILIES, CARD_SCENARIO_RULES
     rules = {family.rule for family in CARD_CHILD_FAMILIES} | CARD_SCENARIO_RULES
 
     async def project(factory, identity, artifact):
@@ -710,9 +710,9 @@ async def test_card_supports_every_declared_child_and_removes_only_current_assig
 @pytest.mark.timeout(480)
 async def test_bug_origin_proxies_reconcile_all_consumers_without_spec_fanout(tmp_path):
     from copy import deepcopy
-    from okto_pulse.core.ports.card_projection import BUG_ORIGIN_PROXY_FAMILIES
-    from okto_pulse.core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
-    from okto_pulse.core.events.types import SpecSemanticChanged
+    from core.ports.card_projection import BUG_ORIGIN_PROXY_FAMILIES
+    from core.events.handlers.consolidation_enqueuer import ConsolidationEnqueuer
+    from core.events.types import SpecSemanticChanged
 
     async def project_changes(factory, phase):
         import asyncio
@@ -805,8 +805,8 @@ async def test_bug_origin_proxies_reconcile_all_consumers_without_spec_fanout(tm
 @pytest.mark.timeout(480)
 async def test_typed_card_dependencies_converge_through_normal_queue(tmp_path):
     from sqlalchemy import delete
-    from okto_pulse.community.adapters.sqlalchemy_models import CardDependency
-    from okto_pulse.core.ports.card_projection import CARD_DEPENDENCY_RULE_PREFIX
+    from pulse_lite.adapters.sqlalchemy_models import CardDependency
+    from core.ports.card_projection import CARD_DEPENDENCY_RULE_PREFIX
     assignments = [('a', 'card', 'pre-normal'), ('b', 'card', 'pre-bug'),
                    ('c', 'dep-normal', 'card'), ('d', 'dep-test', 'pre-normal')]
 
@@ -957,7 +957,7 @@ async def test_known_removal_is_not_current_while_new_valid_scenario_waits_for_p
 @pytest.mark.timeout(480)
 @pytest.mark.parametrize('fail_commit', [False, True])
 async def test_known_dependency_removal_is_not_current_while_new_prerequisite_is_pending(tmp_path, monkeypatch, fail_commit):
-    from okto_pulse.core.kg import primitives
+    from core.kg import primitives
     original_errors = []
     original_contextualize = primitives._contextualize_graph_commit_error
     def capture_original(error):
@@ -1058,8 +1058,8 @@ async def test_known_dependency_removal_is_not_current_while_new_prerequisite_is
 @pytest.mark.timeout(480)
 @pytest.mark.parametrize('fail_once', [False, True])
 async def test_repeated_spec_contract_content_keeps_each_owner(tmp_path, monkeypatch, fail_once):
-    from okto_pulse.community.adapters import grafx_scenario_projection
-    from okto_pulse.core.kg.interfaces.graph_transaction import ProjectionActiveSetReconciliationError
+    from pulse_lite.adapters import grafx_scenario_projection
+    from core.kg.interfaces.graph_transaction import ProjectionActiveSetReconciliationError
     observed_failures = []
     injected = False
     original = grafx_scenario_projection.reconcile_spec_relationships

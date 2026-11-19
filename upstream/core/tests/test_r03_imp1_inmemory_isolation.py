@@ -28,13 +28,13 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from okto_pulse.core.application.boundary.singleton_gate import (
+from core.application.boundary.singleton_gate import (
     AntiSingletonGate,
     AntiSingletonGateInput,
     BASELINE_SINGLETONS,
 )
-from okto_pulse.core.composition import RuntimeProviderMissing
-from okto_pulse.core.kg.interfaces.registry import (
+from core.composition import RuntimeProviderMissing
+from core.kg.interfaces.registry import (
     get_kg_registry,
     reset_registry_for_tests,
 )
@@ -65,7 +65,7 @@ def test_token_bucket_semantics_preserved_in_port_adapter():
     """FR2 'sem alterar a semantica de token bucket': the canonical concrete keeps
     30 tokens / 60s and the same allow()/reset() contract the removed duplicate
     had."""
-    from okto_pulse.core.kg.providers.testing.memory import (
+    from core.kg.providers.testing.memory import (
         InMemoryTokenBucket,
     )
 
@@ -117,7 +117,7 @@ def test_cache_porta_fail_closed_when_backend_absent():  # ts_d0afe904
     _configure()
     try:
         get_kg_registry().cache_backend = None
-        from okto_pulse.core.kg.cache import cache_get
+        from core.kg.cache import cache_get
 
         with pytest.raises(RuntimeProviderMissing) as exc:
             cache_get("kg_health", "board-1", {})
@@ -141,7 +141,7 @@ def test_session_porta_fail_closed_when_store_absent():  # ts_a6e70932
     _configure()
     try:
         get_kg_registry().session_store = None
-        from okto_pulse.core.kg.session_manager import (
+        from core.kg.session_manager import (
             get_session_manager,
             reset_session_manager_for_tests,
         )
@@ -169,7 +169,7 @@ def test_kg_service_cached_call_fail_closed_when_cache_absent():  # ts_d0afe904
     _configure()
     try:
         get_kg_registry().cache_backend = None
-        from okto_pulse.core.kg.kg_service import KGService
+        from core.kg.kg_service import KGService
 
         with pytest.raises(RuntimeProviderMissing) as exc:
             KGService()._cached_call(
@@ -189,7 +189,7 @@ def test_require_open_session_fail_closed_when_store_absent():  # ts_a6e70932
     _configure()
     try:
         get_kg_registry().session_store = None
-        from okto_pulse.core.kg.primitives import _require_open_session
+        from core.kg.primitives import _require_open_session
 
         with pytest.raises(RuntimeProviderMissing) as exc:
             asyncio.run(_require_open_session("kgses_x", "agent-1"))
@@ -203,12 +203,12 @@ def test_begin_consolidation_fail_closed_when_store_absent():  # ts_a6e70932
     through ``_require_open_session``), so it needs its own fail-closed proof."""
     import asyncio
 
-    from okto_pulse.core.kg.schemas import BeginConsolidationRequest
+    from core.kg.schemas import BeginConsolidationRequest
 
     _configure()
     try:
         get_kg_registry().session_store = None
-        from okto_pulse.core.kg.primitives import begin_consolidation
+        from core.kg.primitives import begin_consolidation
 
         req = BeginConsolidationRequest(
             board_id="board-1",

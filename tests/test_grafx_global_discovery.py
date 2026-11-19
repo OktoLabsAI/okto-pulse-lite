@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 from okto_grafx import VectorValue, connect
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
 
-from okto_pulse.community.adapters.grafx_global_discovery import (
+from pulse_lite.adapters.grafx_global_discovery import (
     PULSE_GRAFX_GLOBAL_SCHEMA,
     certify_grafx_global_vector_indexes,
     ensure_current_grafx_global_schema,

@@ -6,13 +6,13 @@ by the policy governance suites, not bypassed in product code.
 from datetime import timedelta
 from uuid import uuid4
 
-from okto_pulse.core.domain.guideline_lifecycle import (
+from core.domain.guideline_lifecycle import (
     GuidelinePatchApplied, GuidelinePatchCommand, GuidelineRevisionPatch,
     GuidelineRetirementCommand, execute_guideline_patch, plan_guideline_retirement,
 )
-from okto_pulse.core.domain.guideline_policy import GuidelineLifecycleStatus
-from okto_pulse.core.ports.relational_application import require_relational_application_adapter
-from okto_pulse.core.services.main import GuidelineService
+from core.domain.guideline_policy import GuidelineLifecycleStatus
+from core.ports.relational_application import require_relational_application_adapter
+from core.services.main import GuidelineService
 
 
 async def append_revision(db, guideline_id, actor_id, **fields):

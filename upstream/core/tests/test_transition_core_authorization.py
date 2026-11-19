@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.use_cases import (
+from core.application.use_cases import (
     card_crud,
     mcp_card_crud,
     mcp_refinement_crud,
@@ -19,11 +19,11 @@ from okto_pulse.core.application.use_cases import (
     spec_crud,
     stories_crud,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.domain.enums import (
+from core.domain.enums import (
     CardStatus,
     IdeationStatus,
     RefinementStatus,

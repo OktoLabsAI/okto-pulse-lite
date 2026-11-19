@@ -6,16 +6,16 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-import okto_pulse.core.infra.database as _db_mod
-import okto_pulse.core.ports.relational_runtime as _relational_runtime_port
-import okto_pulse.core.ports.schema_lifecycle as _seam
-import okto_pulse.community.adapters.relational_schema_lifecycle as lifecycle
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+import core.infra.database as _db_mod
+import core.ports.relational_runtime as _relational_runtime_port
+import core.ports.schema_lifecycle as _seam
+import pulse_lite.adapters.relational_schema_lifecycle as lifecycle
+from pulse_lite.adapters.relational_schema_lifecycle import (
     CommunityRelationalSchemaLifecycleOrchestrator,
     make_community_relational_schema_lifecycle_orchestrator,
     register_community_relational_schema_lifecycle,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import configure_community_database
+from pulse_lite.adapters.sqlalchemy_database import configure_community_database
 
 DATABASE_PY = Path(_relational_runtime_port.__file__)
 _LIFECYCLE_PREFIXES = ("_migrate_", "_seed_", "_reconcile_", "_bootstrap_")

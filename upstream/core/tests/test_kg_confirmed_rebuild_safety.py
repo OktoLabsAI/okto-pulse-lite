@@ -18,8 +18,8 @@ from __future__ import annotations
 import uuid
 from pathlib import Path
 
-import okto_pulse.core.kg.rebuild_service as rebuild_service
-from okto_pulse.core.kg.rebuild_service import (
+import core.kg.rebuild_service as rebuild_service
+from core.kg.rebuild_service import (
     RebuildBlockReason,
     RebuildOutcome,
     RebuildStepResult,

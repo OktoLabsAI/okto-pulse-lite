@@ -5,9 +5,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.domain import effective_delivery_coverage as coverage
-from okto_pulse.core.ports.delivery_readiness import ReadinessActor, ReadinessAccessDenied
-from okto_pulse.core.services.delivery_readiness import DeliveryReadinessService, EvaluatedDeliveryReadiness
+from core.domain import effective_delivery_coverage as coverage
+from core.ports.delivery_readiness import ReadinessActor, ReadinessAccessDenied
+from core.services.delivery_readiness import DeliveryReadinessService, EvaluatedDeliveryReadiness
 from test_delivery_readiness_shared_evaluation import prepared, changed
 from test_delivery_readiness_paging import Cursor
 

@@ -6,12 +6,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.interfaces.graph_errors import GraphLockContention, GraphUnavailable
-from okto_pulse.community.adapters.graph_backend_binding import (
+from core.kg.interfaces.graph_errors import GraphLockContention, GraphUnavailable
+from pulse_lite.adapters.graph_backend_binding import (
     BINDING_PUBLICATION_MUTEX_FILENAME, CommunityGraphBackendBindingStore,
     GraphBindingCompareAndSwapConflict,
 )
-from okto_pulse.community.adapters.grafx_board_storage import (
+from pulse_lite.adapters.grafx_board_storage import (
     grafx_board_privacy_scope, grafx_board_privacy_storage_present,
 )
 
@@ -34,8 +34,8 @@ def child(root, scope="board", mode="window", expected=""):
 from pathlib import Path
 from types import SimpleNamespace
 import sys
-from okto_pulse.core.kg.interfaces.graph_errors import GraphLockContention
-from okto_pulse.community.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
+from core.kg.interfaces.graph_errors import GraphLockContention
+from pulse_lite.adapters.graph_backend_binding import CommunityGraphBackendBindingStore
 store = CommunityGraphBackendBindingStore(sys.argv[1], lock_timeout_seconds=0.05)
 scope, mode, expected = sys.argv[2:]
 try:

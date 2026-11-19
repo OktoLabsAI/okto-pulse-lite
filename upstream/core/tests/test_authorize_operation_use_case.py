@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.application.use_cases.authorize_operation import (
+from core.application.use_cases.authorize_operation import (
     AuthorizeOperationCommand,
     AuthorizeOperationUseCase,
 )
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )

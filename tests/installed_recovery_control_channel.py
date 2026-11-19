@@ -31,10 +31,10 @@ def _read_request_bytes(path: Path, *, max_seconds: float = 5.0) -> bytes:
 
 
 def install() -> None:
-    from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+    from pulse_lite.adapters.global_discovery_recovery_worker import (
         CommunityRecoveryRuntime,
     )
-    from okto_pulse.core.ports.global_discovery_recovery_control import (
+    from core.ports.global_discovery_recovery_control import (
         GlobalDiscoveryRecoveryAdmissionService,
         resolve_global_discovery_recovery_runtime_dependencies,
     )

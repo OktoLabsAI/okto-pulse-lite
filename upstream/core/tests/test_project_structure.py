@@ -5,11 +5,11 @@ from datetime import UTC, datetime
 
 import pytest
 
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import (
     PROJECT_STRUCTURE_ENTITY_OPERATIONS,
     structured_spec_entity_permission_flags,
 )
-from okto_pulse.core.domain.project_structure import (
+from core.domain.project_structure import (
     PROJECT_STRUCTURE_MAX_ACTIVE_NODES,
     ProjectStructureBatch,
     ProjectStructureError,
@@ -21,7 +21,7 @@ from okto_pulse.core.domain.project_structure import (
     project_structure_snapshot,
     validate_project_structure,
 )
-from okto_pulse.core.models.schemas import SpecResponse
+from core.models.schemas import SpecResponse
 
 
 def _node(

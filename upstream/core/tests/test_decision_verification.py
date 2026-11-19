@@ -5,13 +5,13 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.decision_verification import (
+from core.domain.decision_verification import (
     DecisionVerification, OBLIGATION_FIELDS, decision_verification_plans,
     validate_decision_verification_references,
 )
-from okto_pulse.core.domain.delivery_evidence import DeliveryBinding, DeliveryObligation
-from okto_pulse.core.domain.effective_delivery_inventory import EffectiveDeliveryObligation
-from okto_pulse.core.services.main import CardService
+from core.domain.delivery_evidence import DeliveryBinding, DeliveryObligation
+from core.domain.effective_delivery_inventory import EffectiveDeliveryObligation
+from core.services.main import CardService
 from test_effective_delivery_coverage import case, evaluate
 
 
@@ -110,7 +110,7 @@ def test_obligation_proof_is_reused_without_additional_test_or_implementation():
 @pytest.mark.parametrize('reference,success', [('fr:fr_existing', True), ('fr:foreign', False)])
 async def test_structured_decision_writer_resolves_and_preserves_plan(db_factory, reference, success):
     from test_spec_structured_entities import _seed_spec, _permission_set
-    from okto_pulse.core.services.spec_structured_entities import StructuredSpecEntityService, StructuredSpecEntityCommand
+    from core.services.spec_structured_entities import StructuredSpecEntityService, StructuredSpecEntityCommand
     from sqlalchemy_test_models import Spec
     async with db_factory() as db:
         await _seed_spec(db, board_id='dv-board', spec_id='dv-spec', actor_id='author')

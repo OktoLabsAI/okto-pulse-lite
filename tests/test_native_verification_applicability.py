@@ -8,14 +8,14 @@ from sqlalchemy import select, update
 import test_delivery_evidence_integration as delivery
 from test_native_delivery_currentness import advance_source
 from verification_report_fixtures import report, bind_report_sources
-from okto_pulse.community.adapters.sqlalchemy_models import Spec, CardDeliveryEvidenceRecordRow as Record
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.sqlalchemy_models import Spec, CardDeliveryEvidenceRecordRow as Record
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityTestVerificationReportIssuer, CommunityTestEvidenceWriteVerifier,
 )
-from okto_pulse.core.ports.test_evidence import (
+from core.ports.test_evidence import (
     TestVerificationReportRequest as ReportRequest, register_test_evidence_write_verifier,
 )
-from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
 
 ledger = delivery.ledger
 

@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.domain.entities import Board
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.repositories.interfaces.unit_of_work import PulseUnitOfWork
-from okto_pulse.core.testing.fake_saas_uow import FakeSaaSUnitOfWorkFactory
+from core.domain.entities import Board
+from core.domain.realm import RealmScope
+from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
+from core.testing.fake_saas_uow import FakeSaaSUnitOfWorkFactory
 
 
 @pytest.mark.asyncio
@@ -97,4 +97,4 @@ def test_f02_fake_uow_has_no_orm_or_local_first_dependency() -> None:
         for alias in node.names
     )
     assert not any(module.startswith("sqlalchemy") for module in modules)
-    assert not any(module.startswith("okto_pulse.community") for module in modules)
+    assert not any(module.startswith("pulse_lite") for module in modules)

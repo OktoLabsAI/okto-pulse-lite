@@ -6,16 +6,16 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from okto_pulse.community.api.architecture import router as architecture_router
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from pulse_lite.api.architecture import router as architecture_router
+from pulse_lite.api import auth_deps as _auth_mod
+from core.infra.database import get_db, get_session_factory
 from sqlalchemy_test_models import ArchitectureFindingRun, Board, Card, CardStatus, CardType, Ideation, Spec, SpecStatus
 
 

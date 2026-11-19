@@ -39,7 +39,7 @@ from typing import Any, Callable
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     CognitiveItemUpdateOutcome,
@@ -51,8 +51,8 @@ from okto_pulse.core.kg.rebuild_audit import (
     require_rebuild_audit_artifact_store,
     reset_update_counter,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
-from okto_pulse.core.mcp.kg_tools import register_kg_tools
+from core.kg.rebuild_generation import generate_kg_generation_id
+from core.mcp.kg_tools import register_kg_tools
 
 
 BOARD = "board-kg03-3"

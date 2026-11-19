@@ -2,18 +2,18 @@
 from dataclasses import replace
 import pytest
 
-from okto_pulse.core.domain.delivery_evidence import (
+from core.domain.delivery_evidence import (
     AmendmentDeliveryAttribution, DeliveryBinding, DeliveryObligation,
     DeliveryScope, DeliveryEvidenceSnapshot,
 )
-from okto_pulse.core.domain.effective_delivery_coverage import (
+from core.domain.effective_delivery_coverage import (
     EffectiveDeliveryContext, amendment_source_proof, evaluate_effective_facts,
     assess_effective_obligations,
 )
-from okto_pulse.core.domain.effective_delivery_inventory import EffectiveDeliveryInventory, EffectiveDeliveryObligation
-from okto_pulse.core.domain.implementation_responsibility import ImplementationResponsibilityPlan, RequirementContribution
-from okto_pulse.core.domain.enums import CardStatus, CardType
-from okto_pulse.core.domain.delivery_assessment import assess_delivery_gate
+from core.domain.effective_delivery_inventory import EffectiveDeliveryInventory, EffectiveDeliveryObligation
+from core.domain.implementation_responsibility import ImplementationResponsibilityPlan, RequirementContribution
+from core.domain.enums import CardStatus, CardType
+from core.domain.delivery_assessment import assess_delivery_gate
 from test_effective_delivery_coverage import case, planned_scenarios
 from test_delivery_evidence_domain import SNAPSHOT
 

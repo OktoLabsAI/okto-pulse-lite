@@ -3,14 +3,14 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     AnalyticsFoundationQuery,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.services.policy_resource_readiness_read_model import (
+from core.services.policy_resource_readiness_read_model import (
     build_policy_resource_readiness_projection,
 )
-from okto_pulse.core.services.spec_readiness_read_model import (
+from core.services.spec_readiness_read_model import (
     build_spec_readiness_projection,
 )
 

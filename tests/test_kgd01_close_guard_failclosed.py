@@ -41,10 +41,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
-from okto_pulse.core.infra.config import configure_settings, get_settings
+from core.infra.config import configure_settings, get_settings
 from repo_layout import resolve_core_repo
 
-from okto_pulse.community import serve_lock
+from pulse_lite import serve_lock
 
 KG_LOGGER = "okto_pulse.kg.schema"
 

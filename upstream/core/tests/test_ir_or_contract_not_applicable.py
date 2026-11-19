@@ -20,13 +20,13 @@ from typing import get_args
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     ApiContract,
     DecisionStatus,
     IntegrationRequirement,
     ObservabilityRequirement,
 )
-from okto_pulse.core.services.analytics_service import spec_coverage_summary
+from core.services.analytics_service import spec_coverage_summary
 
 CORE_DIR = Path(__file__).parent.parent / "src" / "okto_pulse" / "core"
 SCHEMAS_PY = CORE_DIR / "models" / "schemas.py"

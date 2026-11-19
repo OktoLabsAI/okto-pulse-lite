@@ -6,15 +6,15 @@ import pytest
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_models import Board, Card, Spec
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.community.adapters.sqlalchemy_parent_artifact import CommunitySqlAlchemyParentArtifactReader
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.kg.parent_doc import resolve_parent_artifacts
-from okto_pulse.core.ports.parent_artifact import register_parent_artifact_read_port
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_parent_artifact import CommunitySqlAlchemyParentArtifactReader
+from core.domain.realm import RealmScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
+from core.kg.parent_doc import resolve_parent_artifacts
+from core.ports.parent_artifact import register_parent_artifact_read_port
 
 
 @pytest.mark.asyncio

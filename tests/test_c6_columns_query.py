@@ -6,7 +6,7 @@ import pytest
 from fastapi import HTTPException
 from starlette.requests import Request
 
-from okto_pulse.community.api.columns_pagination import (
+from pulse_lite.api.columns_pagination import (
     column_page_request,
     parse_columns_parameters,
 )

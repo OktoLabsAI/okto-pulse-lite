@@ -5,9 +5,9 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.models.schemas import ArchitectureEntity
-from okto_pulse.core.services.architecture import ArchitectureDesignRepository
-from okto_pulse.core.application.processors.deterministic_kg import _architecture_entity_content
+from core.models.schemas import ArchitectureEntity
+from core.services.architecture import ArchitectureDesignRepository
+from core.application.processors.deterministic_kg import _architecture_entity_content
 
 
 def entity(**fields):

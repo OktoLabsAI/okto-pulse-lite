@@ -4,14 +4,14 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.delivery_assessment import (
+from core.domain.delivery_assessment import (
     AssessmentCompleteness, DeliveryAssessment, ObligationAssessment,
     UnitPhaseAssessment, UnitState, aggregate_delivery_metrics,
     ScenarioAssessment,
     apply_delivery_exceptions,
 )
-from okto_pulse.core.domain.delivery_evidence import DeliveryBinding, DeliveryScope, DeliveryPhase, DeliveryWaiverFact
-from okto_pulse.core.domain.enums import CardType
+from core.domain.delivery_evidence import DeliveryBinding, DeliveryScope, DeliveryPhase, DeliveryWaiverFact
+from core.domain.enums import CardType
 
 
 def phase(state, *, done=False):
@@ -135,7 +135,7 @@ def test_empty_unresolved_spec_is_unknown_not_vacuous_na():
 
 def test_pure_metric_result_satisfies_closed_transport_equations():
     from dataclasses import asdict
-    from okto_pulse.core.models.delivery_readiness import DeliveryMetric
+    from core.models.delivery_readiness import DeliveryMetric
     result = aggregate_delivery_metrics(assessment(['satisfied', 'waived', 'not_applicable', 'missing']))
     for metric in (result.implementation, result.verification):
         parsed = DeliveryMetric.model_validate(asdict(metric))

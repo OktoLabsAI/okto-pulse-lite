@@ -6,16 +6,16 @@ Every new Spec persists an explicit selection; absence is invalid.
 import pytest
 from sqlalchemy import func, select, update
 
-from okto_pulse.community.adapters.sqlalchemy_models import ArchitectureDesign, Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-from okto_pulse.core.application.use_cases.mcp_spec_crud import McpDeriveSpecCommand, McpDeriveSpecUseCase
-from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
-from okto_pulse.core.services.architecture_candidates import load_spec_architecture_candidates
-from okto_pulse.core.services.architecture_classification import ArchitectureClassificationService
-from okto_pulse.core.ports.structured_spec import register_structured_spec_store
-from okto_pulse.community.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
-from okto_pulse.core.services.resource_gate import ResourceGateService
-from okto_pulse.core.services.resource_lineage import ResolvedResourceLineageService
+from pulse_lite.adapters.sqlalchemy_models import ArchitectureDesign, Card, Spec
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+from core.application.use_cases.mcp_spec_crud import McpDeriveSpecCommand, McpDeriveSpecUseCase
+from core.ports.relational_services import register_resource_gate_adapter_factory
+from core.services.architecture_candidates import load_spec_architecture_candidates
+from core.services.architecture_classification import ArchitectureClassificationService
+from core.ports.structured_spec import register_structured_spec_store
+from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
+from core.services.resource_gate import ResourceGateService
+from core.services.resource_lineage import ResolvedResourceLineageService
 
 from test_spec_b_knowledge_propagation_e2e import (
     ACTOR_ID, BOARD_ID, REST_ACTOR, _seed_refinement_sources,

@@ -2,8 +2,8 @@ import pytest
 from sqlalchemy import update
 
 import test_multicard_delivery_integration as multi
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.core.models.delivery_evidence import DeliveryEvidenceReadQuery
+from pulse_lite.adapters.sqlalchemy_models import Card
+from core.models.delivery_evidence import DeliveryEvidenceReadQuery
 
 base_ledger = multi.base_ledger
 ledger = multi.ledger

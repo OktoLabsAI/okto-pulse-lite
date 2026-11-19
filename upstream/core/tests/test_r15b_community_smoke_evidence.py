@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from okto_pulse.core.application.boundary import (
+from core.application.boundary import (
     CommunityRebuildReinstallSmokeGate,
     CommunitySmokeEvidenceInput,
 )
@@ -64,7 +64,7 @@ def _valid_payload(now: datetime) -> dict[str, object]:
         },
         "checks": {
             "install": {"status": "passed", "commands": ["uv pip install"]},
-            "imports": {"status": "passed", "modules": ["okto_pulse.community.cli"]},
+            "imports": {"status": "passed", "modules": ["pulse_lite.cli"]},
             "composition": {"status": "passed", "adapters": ["asyncpg"]},
             "seed": {"status": "passed"},
             "routes": {"status": "passed", "routes": ["/health", "/api/v1/boards"]},
@@ -92,7 +92,7 @@ def test_core_contract_imports_without_community_runtime(tmp_path: Path) -> None
     code = (
         "import sys\n"
         "from datetime import datetime, timezone\n"
-        "from okto_pulse.core.application.boundary import CommunityRebuildReinstallSmokeGate, "
+        "from core.application.boundary import CommunityRebuildReinstallSmokeGate, "
         "CommunitySmokeEvidenceInput\n"
         "payload = {\n"
         "  'schema_version': '1', 'producer': 'okto-pulse-community',\n"
@@ -122,8 +122,8 @@ def test_core_contract_imports_without_community_runtime(tmp_path: Path) -> None
         "report = CommunityRebuildReinstallSmokeGate().run_evidence(\n"
         "  CommunitySmokeEvidenceInput(payload=payload, now=datetime(2026, 7, 1, tzinfo=timezone.utc)))\n"
         "assert report.status == 'passed', report.as_dict()\n"
-        "leaked = [n for n in sys.modules if n == 'okto_pulse.community' or "
-        "n.startswith('okto_pulse.community.')]\n"
+        "leaked = [n for n in sys.modules if n == 'pulse_lite' or "
+        "n.startswith('pulse_lite.')]\n"
         "assert leaked == [], leaked\n"
         "print('NO_COMMUNITY_RUNTIME')\n"
     )

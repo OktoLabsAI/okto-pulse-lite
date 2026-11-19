@@ -8,23 +8,23 @@ from pydantic import ValidationError
 from sqlalchemy import update
 from sqlalchemy_test_models import Spec
 
-from okto_pulse.core.domain.test_scenarios import (
+from core.domain.test_scenarios import (
     VALID_SCENARIO_TYPES,
     VALID_VERIFICATION_METHODS,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     TestScenario as Scenario,
     TestScenarioWrite as ScenarioWrite,
     SpecUpdate,
     scenario_collection_snapshot,
 )
-from okto_pulse.core.ports.test_evidence import (
+from core.ports.test_evidence import (
     register_test_evidence_write_verifier,
     supported_test_verification_methods,
 )
-from okto_pulse.core.services.main import SpecService
-from okto_pulse.core.services import main as service_module
-from okto_pulse.core.services.test_scenario_lifecycle import (
+from core.services.main import SpecService
+from core.services import main as service_module
+from core.services.test_scenario_lifecycle import (
     compute_test_scenario_semantic_sha256,
     evidence_invalidated_by_semantic_edit,
     resolve_scenario_types_for_whole_list_write,
@@ -393,7 +393,7 @@ async def test_collection_snapshot_is_rechecked_under_fence_with_stale_identity_
 
 @pytest.mark.asyncio
 async def test_mockup_snapshot_is_checked_after_fence_without_bumping_spec_version(db_factory, monkeypatch):
-    from okto_pulse.core.models.schemas import mockup_collection_snapshot
+    from core.models.schemas import mockup_collection_snapshot
 
     _, spec_id, _ = await _seed_spec(db_factory, scenarios=[])
     original_fence = service_module._application_fence

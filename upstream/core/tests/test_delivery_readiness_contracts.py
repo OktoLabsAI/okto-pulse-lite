@@ -8,13 +8,13 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.delivery_assessment import (
+from core.domain.delivery_assessment import (
     AssessmentCompleteness, FactualReason, ReadinessReason, UnitPhaseAssessment, UnitState,
 )
-from okto_pulse.core.domain.delivery_completeness import calculate_delivery_completeness
-from okto_pulse.core.domain.effective_delivery_coverage import evaluate_effective_snapshot
-from okto_pulse.core.domain.enums import CardStatus
-from okto_pulse.core.models.delivery_readiness import (
+from core.domain.delivery_completeness import calculate_delivery_completeness
+from core.domain.effective_delivery_coverage import evaluate_effective_snapshot
+from core.domain.enums import CardStatus
+from core.models.delivery_readiness import (
     DeliveryMetric, DeliveryReadiness, ReadinessPinpoint, StateCounts,
 )
 from test_delivery_completeness import snapshot, with_verifications
@@ -126,13 +126,13 @@ def test_P01_proof_projection_does_not_admit_ineligible_card_states(state):
 
 
 def test_P01_domain_foundation_has_no_infrastructure_imports():
-    import okto_pulse.core.domain.delivery_assessment as domain
+    import core.domain.delivery_assessment as domain
     tree = ast.parse(Path(domain.__file__).read_text(encoding="utf-8"))
     modules = [node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)]
     modules.extend(alias.name for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names)
     # Pure evaluator and stdlib type/collection contracts; no adapter or I/O.
-    assert set(modules) <= {"dataclasses", "enum", "typing", "collections.abc", "okto_pulse.core.domain.delivery_evidence",
-        "okto_pulse.core.domain.enums", "okto_pulse.core.domain.effective_delivery_coverage"}
+    assert set(modules) <= {"dataclasses", "enum", "typing", "collections.abc", "core.domain.delivery_evidence",
+        "core.domain.enums", "core.domain.effective_delivery_coverage"}
 
 
 def pinpoint(**changes):
@@ -159,7 +159,7 @@ def test_P01_pinpoint_allows_entity_only_and_requires_versioned_evidence_for_lin
 
 @pytest.mark.parametrize('missing', ['source_obligation_ref', 'source_scope_sha256', 'obligation_ref', 'scope_sha256', 'card_id'])
 def test_M15_derived_provenance_requires_both_ends_of_the_native_contribution(missing):
-    from okto_pulse.core.models.delivery_readiness import ReadinessFact
+    from core.models.delivery_readiness import ReadinessFact
     value = dict(obligation_ref='br:rule', scope_sha256='a' * 64, card_id='task',
         source_obligation_ref='fr:requirement', source_scope_sha256='b' * 64)
     assert ReadinessFact(**value).source_obligation_ref == 'fr:requirement'

@@ -11,20 +11,20 @@ import pytest
 from sqlalchemy import select, update
 
 import test_delivery_evidence_integration as delivery
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Card, CardDeliveryEvidenceRecordRow, ImplementationTargetExecutionRecordRow, Spec,
 )
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier,
     CommunityTestVerificationReportIssuer,
 )
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
-from okto_pulse.core.domain.verification_report import parse_verification_report, verification_report_scenario_status
-from okto_pulse.core.ports.test_evidence import (
+from core.domain.delivery_inventory import COLLECTIONS
+from core.domain.verification_report import parse_verification_report, verification_report_scenario_status
+from core.ports.test_evidence import (
     TestVerificationReportRequest as ReportRequest,
     register_test_evidence_write_verifier,
 )
-from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
 from verification_report_fixtures import report
 
 ledger = delivery.ledger
@@ -241,7 +241,7 @@ async def test_unbound_wrong_base_failure_is_not_a_current_product_failure(ledge
 @pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)
 async def test_rollup_authenticates_each_native_head_once_without_persistence_changes(ledger, tmp_path, monkeypatch):
     from unittest.mock import Mock
-    from okto_pulse.core.ports.test_evidence import resolve_test_evidence_write_verifier
+    from core.ports.test_evidence import resolve_test_evidence_write_verifier
     session, store, refs, implementation, scenarios = await prepare_reports(
         ledger, tmp_path, 'inspection', ['passed', 'failed'])
     await delivery.record(store, delivery.command('test', scenario_id=scenarios[0]['id'],
@@ -303,9 +303,9 @@ async def test_authenticated_paired_run_observes_both_committed_sources(tmp_path
     from test_evidence_v2_adapter import (
         _produce, ACCEPTANCE_CRITERIA, BOARD_ID, SCENARIO, SPEC_ID,
     )
-    from okto_pulse.community.adapters.delivery_verification import native_scenario_run
-    from okto_pulse.core.domain.delivery_verification import verification_sources_issue
-    from okto_pulse.core.ports.test_evidence import reset_test_evidence_write_verifier_for_tests
+    from pulse_lite.adapters.delivery_verification import native_scenario_run
+    from core.domain.delivery_verification import verification_sources_issue
+    from core.ports.test_evidence import reset_test_evidence_write_verifier_for_tests
 
     core = ('source_core', 'a' * 40)
     community = ('source_community', 'b' * 40)

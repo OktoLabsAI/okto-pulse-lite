@@ -9,7 +9,7 @@ from kg_registry_testing import configure_test_kg_registry
 
 
 def _inventory_entry():
-    from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+    from core.application.boundary.adapter_readiness_inventory import (
         build_adapter_inventory,
     )
 
@@ -17,7 +17,7 @@ def _inventory_entry():
 
 
 def test_core_mcp_auth_context_module_is_contract_tombstone_only() -> None:
-    import okto_pulse.core.kg.providers.embedded.mcp_auth_context as core_bridge
+    import core.kg.providers.embedded.mcp_auth_context as core_bridge
 
     src = Path(core_bridge.__file__).read_text(encoding="utf-8")
     assert hasattr(core_bridge, "AuthContext")
@@ -28,8 +28,8 @@ def test_core_mcp_auth_context_module_is_contract_tombstone_only() -> None:
 
 
 def test_kg_query_tools_missing_auth_context_fails_closed_without_fallback() -> None:
-    from okto_pulse.core.kg.interfaces import registry as reg
-    from okto_pulse.core.mcp.kg_query_tools import _get_user_boards
+    from core.kg.interfaces import registry as reg
+    from core.mcp.kg_query_tools import _get_user_boards
 
     saved = reg.capture_registry_state_for_tests()
     try:
@@ -52,7 +52,7 @@ def test_kg_query_tools_missing_auth_context_fails_closed_without_fallback() -> 
 
 
 def test_auth_gate_blocks_core_concrete_bridge_and_acl_fallback(tmp_path) -> None:
-    from okto_pulse.core.application.boundary.mcp_credential_usage_gate import (
+    from core.application.boundary.mcp_credential_usage_gate import (
         SENSITIVE_SYMBOLS,
         run_mcp_credential_usage_gate,
     )
@@ -66,8 +66,8 @@ def test_auth_gate_blocks_core_concrete_bridge_and_acl_fallback(tmp_path) -> Non
     rogue = tmp_path / "okto_pulse" / "core" / "mcp" / "rogue_acl.py"
     rogue.parent.mkdir(parents=True, exist_ok=True)
     rogue.write_text(
-        "from okto_pulse.core.kg.providers.embedded.mcp_auth_context import MCPAuthContext\n"
-        "from okto_pulse.core.services.main import AgentService\n"
+        "from core.kg.providers.embedded.mcp_auth_context import MCPAuthContext\n"
+        "from core.services.main import AgentService\n"
         "async def f(db, agent):\n"
         "    ctx = MCPAuthContext(lambda: agent, lambda: db)\n"
         "    return await AgentService(db).list_boards_for_agent(agent.id), ctx\n",
@@ -81,7 +81,7 @@ def test_auth_gate_blocks_core_concrete_bridge_and_acl_fallback(tmp_path) -> Non
 
 
 def test_readiness_inventory_tracks_community_owner_and_evidence_gate() -> None:
-    from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+    from core.application.boundary.adapter_readiness_inventory import (
         REQUIRED_EVIDENCE,
         AdapterEvidence,
         evaluate_adapter_readiness,
@@ -104,7 +104,7 @@ def test_readiness_inventory_tracks_community_owner_and_evidence_gate() -> None:
 
 
 def test_telemetry_dependency_audit_covers_kg_query_auth_surface() -> None:
-    from okto_pulse.core.application.boundary.telemetry_dependency_audit import (
+    from core.application.boundary.telemetry_dependency_audit import (
         R08_AUTH_MODULES,
     )
 

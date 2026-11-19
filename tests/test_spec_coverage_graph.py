@@ -5,16 +5,16 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import func, select, update
 
-from okto_pulse.community.adapters.sqlalchemy_models import Card, ConsolidationQueue
-from okto_pulse.community.adapters.sqlalchemy_spec_coverage import CommunitySpecCoverageReader
-from okto_pulse.community.adapters.routed_board_graph_facades import CommunityRoutedSemanticGraphStore
-from okto_pulse.community.adapters.grafx_query_execution import CommunityGraphQueryExecution
-from okto_pulse.community.adapters.grafx_graph_store import CommunityGrafxGraphStore
-from okto_pulse.community.adapters import graph_operation_guards as guards
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable, GraphError, GraphQueryTimeout
-from okto_pulse.core.ports.spec_coverage_query import SpecCoverageGraphFacts, SpecCoverageGraphScope
-from okto_pulse.core.services.spec_coverage_graph import build_spec_coverage_graph_scope
-from okto_pulse.core.services.spec_coverage_query import project_spec_coverage
+from pulse_lite.adapters.sqlalchemy_models import Card, ConsolidationQueue
+from pulse_lite.adapters.sqlalchemy_spec_coverage import CommunitySpecCoverageReader
+from pulse_lite.adapters.routed_board_graph_facades import CommunityRoutedSemanticGraphStore
+from pulse_lite.adapters.grafx_query_execution import CommunityGraphQueryExecution
+from pulse_lite.adapters.grafx_graph_store import CommunityGrafxGraphStore
+from pulse_lite.adapters import graph_operation_guards as guards
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable, GraphError, GraphQueryTimeout
+from core.ports.spec_coverage_query import SpecCoverageGraphFacts, SpecCoverageGraphScope
+from core.services.spec_coverage_graph import build_spec_coverage_graph_scope
+from core.services.spec_coverage_query import project_spec_coverage
 import test_grafx_graph_store as native
 import test_spec_coverage_read as relational
 
@@ -23,8 +23,8 @@ ledger = relational.ledger
 
 
 def test_coverage_source_lookup_uses_existing_index_without_table_scan(real_store):
-    from okto_pulse.community.adapters.grafx_spec_coverage import read_spec_coverage_graph
-    from okto_pulse.community.adapters.grafx_source_indexes import pulse_source_index_name
+    from pulse_lite.adapters.grafx_spec_coverage import read_spec_coverage_graph
+    from pulse_lite.adapters.grafx_source_indexes import pulse_source_index_name
 
     store, database, _, _ = real_store
     key = ('Requirement', 'spec:indexed-coverage:fr:one')
@@ -105,7 +105,7 @@ def test_native_read_is_scoped_bounded_and_read_only(real_store, monkeypatch):
 ])
 def test_relationship_anchor_reads_preserve_global_prefix_and_exact_cap(
         monkeypatch, cap, first_rows, last_rows, expected_count, truncated):
-    from okto_pulse.community.adapters import grafx_spec_coverage as coverage
+    from pulse_lite.adapters import grafx_spec_coverage as coverage
 
     # Source-reference order deliberately differs from native id order.
     identities = {'spec:bounded:fr:first': ('z', 'Requirement'),
@@ -309,13 +309,13 @@ async def test_rest_real_close_preserves_delivery_and_recovers(ledger, real_stor
     from unittest.mock import AsyncMock
     from fastapi import FastAPI
     from httpx import ASGITransport, AsyncClient
-    from okto_pulse.community.api import analytics
-    from okto_pulse.community.api.auth_deps import require_user
-    from okto_pulse.community.api.deps import get_unit_of_work
-    from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-    from okto_pulse.core.application.service_catalog import CoreAnalyticsOperations
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.ports import relational_application
+    from pulse_lite.api import analytics
+    from pulse_lite.api.auth_deps import require_user
+    from pulse_lite.api.deps import get_unit_of_work
+    from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+    from core.application.service_catalog import CoreAnalyticsOperations
+    from core.application.use_cases.base import ActorContext
+    from core.ports import relational_application
 
     session, delivery, _ = ledger
     _, database, fence, _ = real_store
@@ -388,7 +388,7 @@ async def test_rest_real_close_preserves_delivery_and_recovers(ledger, real_stor
 
 @pytest.mark.asyncio
 async def test_close_fallback_still_obeys_graph_read_deadline(ledger, monkeypatch):
-    from okto_pulse.community.adapters import sqlalchemy_spec_coverage as coverage
+    from pulse_lite.adapters import sqlalchemy_spec_coverage as coverage
 
     session, _, _ = ledger
     query = replace(relational.QUERY, read_delivery=False, read_graph=True)
@@ -475,10 +475,10 @@ async def test_real_sql_and_grafx_keep_unprojected_source_in_scope_without_proof
 @pytest.mark.asyncio
 async def test_persisted_native_generation_change_invalidates_next_page(ledger, tmp_path):
     from okto_grafx import connect
-    from okto_pulse.core import configure_settings
-    from okto_pulse.community.config import CommunitySettings
-    from okto_pulse.community.adapters.coordination import register_community_coordination_providers
-    from okto_pulse.community.adapters.routed_board_graph_composition import build_community_routed_board_graph_composition
+    from core import configure_settings
+    from pulse_lite.config import CommunitySettings
+    from pulse_lite.adapters.coordination import register_community_coordination_providers
+    from pulse_lite.adapters.routed_board_graph_composition import build_community_routed_board_graph_composition
     from logical_transfer_matrix_support import one_node_corpus, seed_generation
 
     session, _, _ = ledger

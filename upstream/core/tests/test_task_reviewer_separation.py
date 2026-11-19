@@ -18,14 +18,14 @@ from sqlalchemy_test_models import (
     CardType,
 )
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.outcome import coerce_mcp_tool_outcome
-from okto_pulse.core.services.board_governance import BoardGovernanceService
-from okto_pulse.core.services.default_board_configuration import (
+from core.mcp import server as mcp_server
+from core.mcp.outcome import coerce_mcp_tool_outcome
+from core.services.board_governance import BoardGovernanceService
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.main import CardOperationError, CardService
-from okto_pulse.core.services.reviewer_separation import (
+from core.services.main import CardOperationError, CardService
+from core.services.reviewer_separation import (
     evaluate_task_reviewer_separation,
 )
 
@@ -370,7 +370,7 @@ def test_mcp_resources_describe_task_reviewer_separation_contract() -> None:
 @pytest.mark.parametrize("mode", [None, "invalid", " OFF ", False])
 def test_invalid_reviewer_policy_is_refused_without_relaxation(mode):
     from types import SimpleNamespace
-    from okto_pulse.core.services.reviewer_separation import resolve_reviewer_separation_mode
+    from core.services.reviewer_separation import resolve_reviewer_separation_mode
     board = SimpleNamespace(settings={"reviewer_separation_mode": mode})
     with pytest.raises(ValueError, match="reviewer_separation_policy_invalid"):
         resolve_reviewer_separation_mode(board)

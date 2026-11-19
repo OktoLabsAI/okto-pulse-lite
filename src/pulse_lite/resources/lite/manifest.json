@@ -1,0 +1,68 @@
+{
+  "resources": [
+    {
+      "name": "bootstrap",
+      "uri": "pulse-lite://guides/bootstrap",
+      "version": 1,
+      "sha256": "6350f2d444a5553cc93c595ce0913ee4e11a4c99429f3389dbc634c7fb186a14",
+      "content_bytes": 602,
+      "token_budget": 768
+    },
+    {
+      "name": "discovery",
+      "uri": "pulse-lite://guides/discovery",
+      "version": 1,
+      "sha256": "94a5d4ab1c9b1578f8ce8984d8f156465589855ca61e1c2fcd08ccd2aa428d3b",
+      "content_bytes": 617,
+      "token_budget": 768
+    },
+    {
+      "name": "specification",
+      "uri": "pulse-lite://guides/specification",
+      "version": 1,
+      "sha256": "b0e73fc7b056c6825278f69caed836dcd348d6cca886f36321f482ce2955abae",
+      "content_bytes": 564,
+      "token_budget": 768
+    },
+    {
+      "name": "execution",
+      "uri": "pulse-lite://guides/execution",
+      "version": 1,
+      "sha256": "dbafff289825acc8985f8581d4d7bad945e76c1c25e7f8d8975f72b118f5f27c",
+      "content_bytes": 531,
+      "token_budget": 768
+    },
+    {
+      "name": "progress",
+      "uri": "pulse-lite://guides/progress",
+      "version": 1,
+      "sha256": "181ebf7b5f0bef26749bcece6345300615e106b454b5dab726aefcbffb3bfe7b",
+      "content_bytes": 631,
+      "token_budget": 768
+    },
+    {
+      "name": "project-resources",
+      "uri": "pulse-lite://guides/project-resources",
+      "version": 1,
+      "sha256": "7eb61ffd872c1da5f7f2aef68b1cfdc973e697a914a118812552dc240fe891eb",
+      "content_bytes": 563,
+      "token_budget": 768
+    },
+    {
+      "name": "knowledge",
+      "uri": "pulse-lite://guides/knowledge",
+      "version": 1,
+      "sha256": "dbfebc2d450455ae3e2b9b7588aabc533baed38f9d274904f3b8b37070d34c7e",
+      "content_bytes": 521,
+      "token_budget": 768
+    },
+    {
+      "name": "recovery",
+      "uri": "pulse-lite://guides/recovery",
+      "version": 1,
+      "sha256": "b723274096d2b43dff848684ccce852b39f1356a5fb627580adcd99287ced508",
+      "content_bytes": 560,
+      "token_budget": 768
+    }
+  ]
+}

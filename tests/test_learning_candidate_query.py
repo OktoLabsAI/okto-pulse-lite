@@ -8,10 +8,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application import learning_candidates
-from okto_pulse.core.application.learning_capture import get_learning_capture_source
-from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-from okto_pulse.core.ports.permission_policy import set_permission_flag
+from core.application import learning_candidates
+from core.application.learning_capture import get_learning_capture_source
+from core.kg.interfaces.registry import get_kg_registry
+from core.ports.permission_policy import set_permission_flag
 from test_learning_capture_rest import api as _api
 from test_learning_capture_mcp import mcp_capture as _mcp_capture
 from test_learning_capture_writer import runtime as _runtime, BOARD

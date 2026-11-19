@@ -7,10 +7,10 @@ from threading import Event
 import pytest
 from sqlalchemy import insert, select, text, update
 
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
-from okto_pulse.community.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from core.application.processors.consolidation import ConsolidationProcessor
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
+from pulse_lite.adapters.sqlalchemy_models import (
     Board, Card, ConsolidationAudit, ConsolidationQueue, Ideation, Refinement, Spec, Story, Topic,
 )
 from test_projection_materialized_parity import materialize

@@ -5,12 +5,12 @@ import pytest
 from sqlalchemy import insert, select
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_canonical_debt import CommunitySqlAlchemyCanonicalDebtStore
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, CanonicalDebt
-from okto_pulse.core.composition import isolated_runtime_provider_scope
-from okto_pulse.core.kg.canonical_learning_partition import HISTORICAL_DEBT_REASON
-from okto_pulse.core.ports.canonical_debt import register_canonical_debt_store
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from pulse_lite.adapters.sqlalchemy_canonical_debt import CommunitySqlAlchemyCanonicalDebtStore
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, CanonicalDebt
+from core.composition import isolated_runtime_provider_scope
+from core.kg.canonical_learning_partition import HISTORICAL_DEBT_REASON
+from core.ports.canonical_debt import register_canonical_debt_store
+from core.ports.global_discovery_recovery_control import (
     GlobalDiscoveryRecoveryBoardSeedInputService,
 )
 

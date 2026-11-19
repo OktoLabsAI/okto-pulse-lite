@@ -4,7 +4,7 @@ import ast
 import tomllib
 from pathlib import Path
 
-from okto_pulse.core.domain.worker_policy import RetryPolicy, WorkState
+from core.domain.worker_policy import RetryPolicy, WorkState
 
 
 CORE_ROOT = Path(__file__).resolve().parents[1]
@@ -30,10 +30,10 @@ def test_core_worker_processors_create_no_asyncio_tasks() -> None:
 
 def test_legacy_worker_implementation_modules_are_absent() -> None:
     legacy = (
-        CORE_ROOT / "src/okto_pulse/core/events/dispatcher.py",
-        CORE_ROOT / "src/okto_pulse/core/kg/workers/consolidation.py",
-        CORE_ROOT / "src/okto_pulse/core/kg/workers/cleanup.py",
-        CORE_ROOT / "src/okto_pulse/core/kg/global_discovery/outbox_worker.py",
+        CORE_ROOT / "src/core/events/dispatcher.py",
+        CORE_ROOT / "src/core/kg/workers/consolidation.py",
+        CORE_ROOT / "src/core/kg/workers/cleanup.py",
+        CORE_ROOT / "src/core/kg/global_discovery/outbox_worker.py",
     )
     assert [str(path) for path in legacy if path.exists()] == []
 
@@ -49,7 +49,7 @@ def test_processor_resource_packaging_paths_exist() -> None:
     ]
     assert missing == []
     assert (
-        force_includes["src/okto_pulse/core/application/processors/tech_entities.yml"]
+        force_includes["src/core/application/processors/tech_entities.yml"]
         == "okto_pulse/core/application/processors/tech_entities.yml"
     )
 

@@ -4,11 +4,11 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.delivery_evidence import GetDeliverySummaryUseCase
-from okto_pulse.core.models.delivery_summary import DeliverySummaryQuery
-from okto_pulse.core.ports.delivery_readiness import ReadinessActor, ReadinessAccessDenied, ReadinessReadError
-from okto_pulse.core.services.delivery_readiness import DeliveryReadinessService
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.delivery_evidence import GetDeliverySummaryUseCase
+from core.models.delivery_summary import DeliverySummaryQuery
+from core.ports.delivery_readiness import ReadinessActor, ReadinessAccessDenied, ReadinessReadError
+from core.services.delivery_readiness import DeliveryReadinessService
 from test_delivery_summary import card, facts, population
 
 ACTOR = ReadinessActor('reader', 'human', 'local', 'board')

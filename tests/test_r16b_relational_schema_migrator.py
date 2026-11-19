@@ -3,9 +3,9 @@ import ast
 import asyncio
 from pathlib import Path
 import pytest
-import okto_pulse.core.infra.database as _db_mod
-import okto_pulse.core.ports.schema_lifecycle as lifecycle_port
-from okto_pulse.community.adapters.relational_schema_lifecycle import register_community_relational_schema_lifecycle
+import core.infra.database as _db_mod
+import core.ports.schema_lifecycle as lifecycle_port
+from pulse_lite.adapters.relational_schema_lifecycle import register_community_relational_schema_lifecycle
 
 CORE_DATABASE_PY = Path(_db_mod.__file__)
 CORE_PACKAGE_DIR = CORE_DATABASE_PY.parents[1]
@@ -28,7 +28,7 @@ def test_fresh_create_all_installs_canonical_lifecycle_edition_guards(
     from sqlalchemy.exc import DBAPIError
     from sqlalchemy.ext.asyncio import create_async_engine
 
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_models import (
         Base,
         HUMAN_LIFECYCLE_EDITION_SUBJECT_TABLES,
         Ideation,
@@ -86,7 +86,7 @@ def test_fresh_create_all_installs_canonical_lifecycle_edition_guards(
                     "'tester')"
                 )
             )
-            from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+            from core.domain.architecture_adoption import ArchitectureAdoptionScope
             await connection.execute(
                 Spec.__table__.insert().values(
                     id="s-1", board_id="b-1", title="Spec", status="draft",
@@ -130,7 +130,7 @@ def test_first_init_is_schema_complete_and_second_init_has_no_object_drift(
 
     from sqlalchemy import text
 
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_models import (
         human_lifecycle_edition_sqlite_trigger_manifest,
     )
 
@@ -196,7 +196,7 @@ def test_ts_35ad79e3_core_ports_is_pure_no_sqlalchemy_no_community():
     for mod in imported:
         low = mod.lower()
         assert "sqlalchemy" not in low, f"core/ports imports sqlalchemy: {mod!r}"
-        assert "okto_pulse.community" not in low, (
+        assert "pulse_lite" not in low, (
             f"core/ports imports community: {mod!r}"
         )
         assert "infra.database" not in low, (
@@ -211,7 +211,7 @@ def test_ts_35ad79e3_core_does_not_import_community():
             continue
         try:
             for mod in _imported_modules(py):
-                if mod.startswith("okto_pulse.community"):
+                if mod.startswith("pulse_lite"):
                     offenders.append(f"{py}: {mod}")
         except SyntaxError:
             continue
@@ -220,6 +220,6 @@ def test_ts_35ad79e3_core_does_not_import_community():
 
 def test_ts_35ad79e3_core_database_no_lifecycle_sql():
     source = CORE_DATABASE_PY.read_text(encoding="utf-8")
-    assert "okto_pulse.core.ports.relational_runtime" in source
+    assert "core.ports.relational_runtime" in source
     assert "Base.metadata.create_all" not in source
     assert "async def _migrate_" not in source

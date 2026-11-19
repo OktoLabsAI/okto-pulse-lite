@@ -3,8 +3,8 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.guidelines import router
-from okto_pulse.community.api.deps import get_unit_of_work
+from pulse_lite.api.guidelines import router
+from pulse_lite.api.deps import get_unit_of_work
 
 
 @pytest.mark.parametrize('method,path', [

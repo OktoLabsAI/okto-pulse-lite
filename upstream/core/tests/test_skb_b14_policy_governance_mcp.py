@@ -11,21 +11,21 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     CommandValidationError,
     EntityNotFoundError,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.guidelines_crud import (
+from core.application.use_cases.guidelines_crud import (
     UnlinkBoardGuidelineCommand,
     UnlinkBoardGuidelineUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_board_crud import (
+from core.application.use_cases.mcp_board_crud import (
     McpUnlinkGuidelineFromBoardCommand,
     McpUnlinkGuidelineFromBoardUseCase,
 )
-from okto_pulse.core.application.use_cases.policy_governance import (
+from core.application.use_cases.policy_governance import (
     ADOPTION_MANAGE,
     ASSESSMENTS_RECORD,
     IMPACT_PREVIEW,
@@ -41,14 +41,14 @@ from okto_pulse.core.application.use_cases.policy_governance import (
     WAIVER_REVOKE,
     GuidelineRevisionUnderBump,
 )
-from okto_pulse.core.domain.guideline_lifecycle import GuidelineVersionBump
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.inbound.guideline_policy_error import (
+from core.domain.guideline_lifecycle import GuidelineVersionBump
+from core.domain.realm import LOCAL_REALM_ID
+from core.inbound.guideline_policy_error import (
     project_guideline_policy_error,
 )
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.mcp.outcome import McpOutcomeKind, McpToolOutcome
-from okto_pulse.core.mcp.policy_governance_tools import (
+from core.mcp.catalog import CoreMcpCatalog
+from core.mcp.outcome import McpOutcomeKind, McpToolOutcome
+from core.mcp.policy_governance_tools import (
     POLICY_GOVERNANCE_CAPABILITY_BY_OPERATION,
     GuidelineRevisionPatchInput,
     SemanticEvidenceRefInput,
@@ -58,23 +58,23 @@ from okto_pulse.core.mcp.policy_governance_tools import (
     _native,
     register_policy_governance_tools,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelinePolicyAdapterMissing,
     GuidelinePolicyCasConflict,
     GuidelinePolicyEditionConflict,
     GuidelinePolicyInvalidCursor,
 )
-from okto_pulse.core.ports.semantic_subject_projection import (
+from core.ports.semantic_subject_projection import (
     SemanticSubjectProjectionError,
     SemanticSubjectProjectionFailure,
 )
-from okto_pulse.core.services.governance_observability import (
+from core.services.governance_observability import (
     METRIC_POLICY_GOVERNANCE_AUTHORIZATION_DECISION,
     METRIC_SEMANTIC_ASSESSMENT_WRITES,
     get_governance_metric_samples,
     reset_governance_metric_samples,
 )
-from okto_pulse.core.services.ska_observability import (
+from core.services.ska_observability import (
     METRIC_VALIDATION_EXTERNAL_COGNITION_UOW_DURATION_SECONDS,
     reset_ska_metric_samples_for_tests,
     ska_metric_samples,
@@ -368,7 +368,7 @@ def test_pagination_projection_and_authoritative_input_contracts_are_closed() ->
 async def test_policy_assessment_edition_conflict_is_audited_and_rolled_back(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases.semantic_guideline_v2 import (
+    from core.application.use_cases.semantic_guideline_v2 import (
         SealSemanticGuidelineAssessmentV2UseCase,
     )
 
@@ -494,10 +494,10 @@ def test_operation_capability_matrix_covers_public_closed_leaves() -> None:
 async def test_non_edition_policy_subjects_preserve_version_fenced_flow(
     entity_type: str,
 ) -> None:
-    from okto_pulse.core.application.use_cases.policy_governance import (
+    from core.application.use_cases.policy_governance import (
         require_policy_assessment_lifecycle,
     )
-    from okto_pulse.core.domain.guideline_policy import (
+    from core.domain.guideline_policy import (
         PolicyEntityType,
         PolicySubjectRef,
     )
@@ -517,10 +517,10 @@ async def test_non_edition_policy_subjects_preserve_version_fenced_flow(
 
 
 def test_policy_v1_python_names_and_evaluator_modules_are_removed() -> None:
-    from okto_pulse.core.application import use_cases
-    from okto_pulse.core.application.use_cases import policy_governance
-    from okto_pulse.core.domain import guideline_compliance
-    from okto_pulse.core.ports import guideline_policy as policy_ports
+    from core.application import use_cases
+    from core.application.use_cases import policy_governance
+    from core.domain import guideline_compliance
+    from core.ports import guideline_policy as policy_ports
 
     retired_application_names = {
         "EvaluatePolicyComplianceCommand",
@@ -541,19 +541,19 @@ def test_policy_v1_python_names_and_evaluator_modules_are_removed() -> None:
     )
     assert (
         importlib.util.find_spec(
-            "okto_pulse.core.domain.guideline_policy_evaluator"
+            "core.domain.guideline_policy_evaluator"
         )
         is None
     )
     assert (
         importlib.util.find_spec(
-            "okto_pulse.core.domain.guideline_predicate_catalog"
+            "core.domain.guideline_predicate_catalog"
         )
         is None
     )
     assert (
         importlib.util.find_spec(
-            "okto_pulse.core.domain.guideline_waiver_lifecycle"
+            "core.domain.guideline_waiver_lifecycle"
         )
         is None
     )
@@ -901,7 +901,7 @@ async def test_metric_authoring_is_a_pre_uow_capability_fence() -> None:
 def test_mcp_error_outcome_preserves_canonical_projector_semantics(
     error: Exception,
 ) -> None:
-    from okto_pulse.core.mcp.policy_governance_tools import _error_outcome
+    from core.mcp.policy_governance_tools import _error_outcome
 
     projected = project_guideline_policy_error(error)
     outcome = _error_outcome(error)
@@ -919,11 +919,11 @@ def test_mcp_error_outcome_preserves_canonical_projector_semantics(
 
 
 def test_mcp_inadmissible_assessor_returns_safe_actionable_cause() -> None:
-    from okto_pulse.core.domain.guideline_semantic_assessment import (
+    from core.domain.guideline_semantic_assessment import (
         SemanticAssessmentInadmissibleError,
         SemanticAssessmentInadmissibilityCause,
     )
-    from okto_pulse.core.mcp.policy_governance_tools import _error_outcome
+    from core.mcp.policy_governance_tools import _error_outcome
 
     outcome = _error_outcome(
         SemanticAssessmentInadmissibleError(
@@ -956,7 +956,7 @@ def test_mcp_unknown_errors_use_closed_internal_fallback(
     error: Exception,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    from okto_pulse.core.mcp.policy_governance_tools import _error_outcome
+    from core.mcp.policy_governance_tools import _error_outcome
 
     outcome = _error_outcome(error)
 
@@ -993,8 +993,8 @@ def test_mcp_unknown_errors_use_closed_internal_fallback(
 async def test_mcp_current_semantic_assessment_forwards_edition_and_closes_reader_error(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    from okto_pulse.core.domain.guideline_policy import PolicyEntityType, PolicySubjectRef
-    from okto_pulse.core.domain.guideline_semantic_assessment import SemanticMetricOutcome
+    from core.domain.guideline_policy import PolicyEntityType, PolicySubjectRef
+    from core.domain.guideline_semantic_assessment import SemanticMetricOutcome
     from test_skb31_semantic_guideline_v2_findings import _pinpoint, _receipt, _result
 
     active_edition = 7
@@ -1163,7 +1163,7 @@ async def test_mcp_current_semantic_assessment_forwards_edition_and_closes_reade
 async def test_mcp_execute_returns_closed_internal_outcome_for_unknown_error(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application import use_cases as application_use_cases
+    from core.application import use_cases as application_use_cases
 
     secret = "database-dsn=SECRET-DO-NOT-LEAK"
 
@@ -1291,7 +1291,7 @@ def test_policy_resource_contract_and_pointer_cardinality() -> None:
 async def test_current_unlink_denial_precedes_uow_factory_and_enter(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     reset_governance_metric_samples()
     calls = {"provider": 0, "factory": 0, "enter": 0}
@@ -1364,7 +1364,7 @@ async def test_current_guideline_mutation_denial_precedes_uow(
     capability: str,
     operation: str,
 ) -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     reset_governance_metric_samples()
     calls = {"provider": 0}
@@ -1414,7 +1414,7 @@ async def test_current_guideline_use_cases_repeat_capability_before_uow(
     command: object,
     capability: str,
 ) -> None:
-    from okto_pulse.core.application.use_cases.guidelines_crud import (
+    from core.application.use_cases.guidelines_crud import (
         CreateGuidelineUseCase, CreateBoardGuidelineUseCase,
     )
     implementations = {"create": CreateGuidelineUseCase(), "inline": CreateBoardGuidelineUseCase()}
@@ -1448,7 +1448,7 @@ async def test_current_guideline_use_cases_repeat_capability_before_uow(
 async def test_current_unlink_allow_preserves_envelope_and_one_uow(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     calls = {
         "provider": 0,
@@ -1564,6 +1564,6 @@ async def test_unlink_use_cases_repeat_capability_check_before_uow_access(
 
 
 def test_retired_sprint_policy_subject_is_refused():
-    from okto_pulse.core.domain.guideline_policy import PolicyEntityType
+    from core.domain.guideline_policy import PolicyEntityType
     with pytest.raises(ValueError):
         PolicyEntityType("sprint")

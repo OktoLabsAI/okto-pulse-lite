@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from okto_pulse.core.services.test_scenario_lifecycle import (
+from core.services.test_scenario_lifecycle import (
     scenario_has_required_evidence as _test_scenario_has_required_evidence,
 )
 

@@ -19,17 +19,17 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.community.adapters.telemetry_store import (
+from pulse_lite.adapters.telemetry_store import (
     CommunityLocalTelemetryStore,
     build_community_telemetry_event_store,
     register_community_telemetry_event_store,
 )
-from okto_pulse.core.ports.telemetry import TelemetryEventStore
-from okto_pulse.core.telemetry.event_store_registry import (
+from core.ports.telemetry import TelemetryEventStore
+from core.telemetry.event_store_registry import (
     get_telemetry_event_store,
     reset_telemetry_event_store_factory_for_tests,
 )
-from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
+from core.telemetry.schema import CURRENT_SCHEMA_VERSION
 
 
 @pytest.fixture(autouse=True)
@@ -99,12 +99,12 @@ def test_composed_community_root_never_hits_fail_closed_guard(tmp_path, monkeypa
     """R10-E Pass 2: the REAL Community composition root wires the factory,
     so a composed runtime resolves the Community adapter and NEVER hits the
     fail-closed RuntimeError guard (LocalTelemetryStore deleted from core)."""
-    import okto_pulse.core.infra.config as _config
-    import okto_pulse.core.kg.interfaces.registry as _reg
-    from okto_pulse.community.adapters.composition import (
+    import core.infra.config as _config
+    import core.kg.interfaces.registry as _reg
+    from pulse_lite.adapters.composition import (
         configure_community_kg_registry,
     )
-    from okto_pulse.core.infra.config import CoreSettings
+    from core.infra.config import CoreSettings
 
     monkeypatch.setenv("DATA_DIR", str(tmp_path))
     monkeypatch.setenv("KG_BASE_DIR", str(tmp_path / "boards"))
@@ -124,7 +124,7 @@ def test_composed_community_root_never_hits_fail_closed_guard(tmp_path, monkeypa
         resolved = get_telemetry_event_store(tmp_path / "metrics", 30)
         # R10-E Pass 2: LocalTelemetryStore no longer exists in core; assert only
         # on the Community adapter type.
-        from okto_pulse.community.adapters.telemetry_store import (
+        from pulse_lite.adapters.telemetry_store import (
             CommunityLocalTelemetryStore as _C,
         )
 

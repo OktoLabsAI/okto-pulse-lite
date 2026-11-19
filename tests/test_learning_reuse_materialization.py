@@ -4,9 +4,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.learning_capture import StageLearningCaptureUseCase
-from okto_pulse.core.domain.learning_closeout import LearningCaptureSelection
-from okto_pulse.core.ports.learning_capture import LearningCaptureIntent
+from core.application.use_cases.learning_capture import StageLearningCaptureUseCase
+from core.domain.learning_closeout import LearningCaptureSelection
+from core.ports.learning_capture import LearningCaptureIntent
 from test_learning_capture_writer import BOARD, actor, uow
 from test_learning_materialization_writer import (
     graph_runtime as _graph_runtime, graph_rows, runtime as _runtime, independent_gates as _independent_gates,
@@ -38,7 +38,7 @@ async def stage_reuse(graph_runtime, *, bug_id='bug-context', capture_id='reuse-
 
 
 async def add_second_bug(factory):
-    from okto_pulse.community.adapters.sqlalchemy_models import Card
+    from pulse_lite.adapters.sqlalchemy_models import Card
     async with factory() as session:
         session.add(Card(id='second-bug', board_id=BOARD, spec_id='spec-bug-context',
             title='Same metadata failure in another deployment', status='done', card_type='bug',
@@ -137,8 +137,8 @@ async def test_reuse_refuses_graph_curated_after_target_admission(graph_runtime)
 
 
 async def test_old_work_waits_for_admitted_reuse_then_recovers_current_revision(graph_runtime):
-    from okto_pulse.core.application.learning_materialization_worker import materialize_capture_work
-    from okto_pulse.core.domain.learning_materialization_work import LearningCaptureWorkRef
+    from core.application.learning_materialization_worker import materialize_capture_work
+    from core.domain.learning_materialization_work import LearningCaptureWorkRef
     runtime, original, selection, persister = graph_runtime
     factory, _, store, _ = runtime
     assert await persister.persist_authored_learning(BOARD, 'bug-context', selection)

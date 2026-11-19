@@ -7,14 +7,14 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import (
     DefaultPermissionPolicy,
     InvalidPermissionContext,
     PermissionContext,
     PermissionDecision,
     PermissionSet,
 )
-from okto_pulse.core.ports.permission_policy import (
+from core.ports.permission_policy import (
     PermissionPolicyPort,
     builtin_permission_presets,
     registered_permission_flags,
@@ -48,7 +48,7 @@ def test_all_core_ports_are_free_of_infra_imports() -> None:
     violations: list[tuple[str, str]] = []
     for path in sorted((CORE_ROOT / "ports").glob("*.py")):
         for imported in _imported_modules(path):
-            if imported.startswith("okto_pulse.core.infra"):
+            if imported.startswith("core.infra"):
                 violations.append((path.name, imported))
     assert violations == []
 
@@ -61,10 +61,10 @@ def test_permission_domain_module_has_only_stdlib_and_canonical_domain_imports()
         "dataclasses",
         "json",
         "logging",
-        "okto_pulse.core.domain.code_traceability_kg",
-        "okto_pulse.core.domain.mcp_permission_registry",
-        "okto_pulse.core.domain.permission_migration_review",
-        "okto_pulse.core.domain.sdlc_registry",
+        "core.domain.code_traceability_kg",
+        "core.domain.mcp_permission_registry",
+        "core.domain.permission_migration_review",
+        "core.domain.sdlc_registry",
         "typing",
     }
 
@@ -110,10 +110,10 @@ def test_default_policy_rejects_an_empty_operation() -> None:
 
 def test_retired_permission_facade_and_constants_are_absent() -> None:
     import importlib.util
-    from okto_pulse.core.domain import permissions
+    from core.domain import permissions
     from okto_pulse import core
 
-    assert importlib.util.find_spec("okto_pulse.core.infra.permissions") is None
+    assert importlib.util.find_spec("core.infra.permissions") is None
     assert not hasattr(permissions, "Permissions")
     assert not hasattr(core, "Permissions")
 

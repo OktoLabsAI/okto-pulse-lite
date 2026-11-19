@@ -2,24 +2,24 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from okto_pulse.community.adapters.rebuild_audit_storage import (
+from pulse_lite.adapters.rebuild_audit_storage import (
     CommunityFileSystemRebuildAuditArtifactStore,
 )
-from okto_pulse.core.kg.candidate_decision_store import CandidateDecisionStore
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.candidate_decision_store import CandidateDecisionStore
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-from okto_pulse.core.kg.rebuild_confirmation import (
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.kg.rebuild_confirmation import (
     ConfirmationOutcome,
     RebuildConfirmationStore,
 )
-from okto_pulse.core.kg.rebuild_report import (
+from core.kg.rebuild_report import (
     RebuildReportPayload,
     RebuildReportStore,
     RebuildReportSummary,
 )
-from okto_pulse.core.kg.rebuild_sources import (
+from core.kg.rebuild_sources import (
     KGRebuildSourceManifest,
     RebuildSourceRow,
     RebuildSourceSet,

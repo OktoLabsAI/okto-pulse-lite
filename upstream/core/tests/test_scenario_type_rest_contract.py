@@ -19,10 +19,10 @@ import pytest_asyncio
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import auth_deps as _auth_mod
-from okto_pulse.community.api import deps as _deps_mod
-from okto_pulse.community.api.specs import router as specs_router
-from okto_pulse.core.infra.database import get_db
+from pulse_lite.api import auth_deps as _auth_mod
+from pulse_lite.api import deps as _deps_mod
+from pulse_lite.api.specs import router as specs_router
+from core.infra.database import get_db
 from sqlalchemy_test_models import Board, Spec, SpecStatus
 
 USER_ID = "scenario-type-rest-user"

@@ -27,7 +27,7 @@ def test_status_subparser_has_port_flags():
     result = subprocess.run(
         [sys.executable, "-c",
          "import sys; sys.path.insert(0, r'{}'); "
-         "from okto_pulse.community.cli import main; main()".format(str(REPO_SRC)),
+         "from pulse_lite.cli import main; main()".format(str(REPO_SRC)),
          "status", "--help"],
         capture_output=True, text=True, timeout=30,
     )

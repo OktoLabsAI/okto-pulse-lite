@@ -7,12 +7,12 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.core.ports.relational_runtime import (
+from core.ports.relational_runtime import (
     configure_database_runtime, is_database_runtime_configured,
     reset_database_runtime_for_tests, resolve_database_runtime,
 )
-from okto_pulse.community.adapters import sqlalchemy_database as db
-from okto_pulse.community.adapters.relational_schema_transaction import schema_transaction_runtime
+from pulse_lite.adapters import sqlalchemy_database as db
+from pulse_lite.adapters.relational_schema_transaction import schema_transaction_runtime
 
 
 @pytest.fixture(autouse=True)
@@ -147,7 +147,7 @@ async def test_exception_after_internal_commits_rolls_back_schema_and_rows(tmp_p
 
 @pytest.mark.asyncio
 async def test_binding_setup_failure_does_not_leave_boundary_listeners(tmp_path, monkeypatch):
-    from okto_pulse.community.adapters import relational_schema_transaction as adapter
+    from pulse_lite.adapters import relational_schema_transaction as adapter
     engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'setup.db'}")
     def fail(*args):
         raise RuntimeError("injected setup")

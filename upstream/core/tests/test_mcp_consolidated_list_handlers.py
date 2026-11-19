@@ -76,7 +76,7 @@ CONSOLIDATED_LIST_TOOLS = (
 
 def _get_tool_fn(name: str):
     """Unwrap FastMCP FunctionTool to its underlying async function."""
-    import okto_pulse.core.mcp.server as _srv
+    import core.mcp.server as _srv
 
     tool = _srv.mcp._tool_manager._tools.get(name)
     if tool is None:
@@ -101,7 +101,7 @@ def test_native_filter_schema_preserves_unknown_keys_for_fail_closed_validation(
     tool_name: str,
 ) -> None:
     """Transport validation must not discard typos before the handler sees them."""
-    import okto_pulse.core.mcp.server as _srv
+    import core.mcp.server as _srv
 
     tool = _srv.mcp._tool_manager._tools[tool_name]
     schema = tool.parameters["properties"]["filters"]
@@ -132,7 +132,7 @@ def _parse(result: str) -> dict:
 @pytest.fixture(scope="module")
 def db_factory():
     """Return the session factory wired up in conftest._db_init."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     return get_session_factory()
 
@@ -164,8 +164,8 @@ async def seeded_board(db_factory):
             }
 
         import copy
-        from okto_pulse.core.services.main import AgentService
-        from okto_pulse.core.domain.permissions import PERMISSION_REGISTRY
+        from core.services.main import AgentService
+        from core.domain.permissions import PERMISSION_REGISTRY
 
         db.add(
             Board(id=BOARD_ID, name="Consolidated List Test Board", owner_id="owner-1")
@@ -246,8 +246,8 @@ def _wire_mcp_session(db_factory):
 @pytest.fixture(autouse=True)
 def _set_api_key(monkeypatch):
     """Expose the host-provided credential to direct catalog handler calls."""
-    from okto_pulse.core.mcp import server
-    from okto_pulse.core.ports import McpCredential
+    from core.mcp import server
+    from core.ports import McpCredential
 
     credential = McpCredential(source="query_param", value=API_KEY)
     monkeypatch.setattr(server, "active_api_key_credential", lambda: credential)
@@ -259,7 +259,7 @@ def _set_api_key(monkeypatch):
 
 
 def test_validate_filters_empty_ok():
-    from okto_pulse.core.mcp.filters import validate_filters
+    from core.mcp.filters import validate_filters
 
     ok, err = validate_filters("spec", {}, scope="by_board")
     assert ok is True
@@ -267,7 +267,7 @@ def test_validate_filters_empty_ok():
 
 
 def test_validate_filters_none_ok():
-    from okto_pulse.core.mcp.filters import validate_filters
+    from core.mcp.filters import validate_filters
 
     ok, err = validate_filters("spec", None, scope="by_board")  # type: ignore[arg-type]
     assert ok is True
@@ -275,7 +275,7 @@ def test_validate_filters_none_ok():
 
 
 def test_validate_filters_valid_key_ok():
-    from okto_pulse.core.mcp.filters import validate_filters
+    from core.mcp.filters import validate_filters
 
     ok, err = validate_filters("spec", {"status": "draft"}, scope="by_board")
     assert ok is True
@@ -283,7 +283,7 @@ def test_validate_filters_valid_key_ok():
 
 
 def test_validate_filters_valid_derivation_pending_key_ok():
-    from okto_pulse.core.mcp.filters import validate_filters
+    from core.mcp.filters import validate_filters
 
     ok, err = validate_filters(
         "ideation",
@@ -303,7 +303,7 @@ def test_validate_filters_valid_derivation_pending_key_ok():
 
 
 def test_validate_filters_invalid_key_rejected():
-    from okto_pulse.core.mcp.filters import validate_filters
+    from core.mcp.filters import validate_filters
 
     ok, err = validate_filters("spec", {"invalid_key": "x"}, scope="by_board")
     assert ok is False
@@ -312,14 +312,14 @@ def test_validate_filters_invalid_key_rejected():
 
 
 def test_validate_filters_unknown_scope_rejects_all():
-    from okto_pulse.core.mcp.filters import validate_filters
+    from core.mcp.filters import validate_filters
 
     ok, err = validate_filters("spec", {"status": "draft"}, scope="unknown_scope")
     assert ok is False
 
 
 def test_supported_entity_types():
-    from okto_pulse.core.mcp.filters import supported_entity_types
+    from core.mcp.filters import supported_entity_types
 
     types_by_board = supported_entity_types("by_board")
     assert "spec" in types_by_board
@@ -336,7 +336,7 @@ def test_supported_entity_types():
 
 
 def test_structured_error_basic():
-    from okto_pulse.core.mcp.helpers import _structured_error
+    from core.mcp.helpers import _structured_error
 
     result = _structured_error(
         "unsupported_entity", ["spec", "ideation"], None, "bad entity"
@@ -349,7 +349,7 @@ def test_structured_error_basic():
 
 
 def test_structured_error_with_suggested_tool():
-    from okto_pulse.core.mcp.helpers import _structured_error
+    from core.mcp.helpers import _structured_error
 
     result = _structured_error(
         "invalid_filter", [], "okto_pulse_list_by_board", "bad filter"
@@ -1026,7 +1026,7 @@ async def test_list_by_board_filters_refinement_derivation_pending(
 
 @pytest.mark.asyncio
 async def test_legacy_list_tools_are_not_registered():
-    import okto_pulse.core.mcp.server as srv
+    import core.mcp.server as srv
 
     tools = await srv.mcp.get_tools()
     registered_legacy_tools = set(LEGACY_LIST_TOOLS) & set(tools.keys())
@@ -1035,7 +1035,7 @@ async def test_legacy_list_tools_are_not_registered():
 
 @pytest.mark.asyncio
 async def test_consolidated_list_tools_are_registered():
-    import okto_pulse.core.mcp.server as srv
+    import core.mcp.server as srv
 
     tools = await srv.mcp.get_tools()
     assert set(CONSOLIDATED_LIST_TOOLS) <= set(tools.keys())
@@ -1047,7 +1047,7 @@ async def test_consolidated_list_tools_are_registered():
 
 
 def test_deprecated_list_logging_helpers_are_absent():
-    import okto_pulse.core.mcp.server as srv
+    import core.mcp.server as srv
 
     assert not hasattr(srv, "_log_deprecated_invocation")
     assert not hasattr(srv, "_DEPRECATION_SAMPLE_RATE")
@@ -1136,8 +1136,8 @@ async def test_list_snapshots_refinement(seeded_board):
 
 def test_list_by_board_description_documents_filters_per_entity_type():
     """The compact tool must lead to the complete, current filter contract."""
-    import okto_pulse.core.mcp.server as _srv
-    from okto_pulse.core.mcp.filters import ALLOWED_FILTERS_BY_BOARD
+    import core.mcp.server as _srv
+    from core.mcp.filters import ALLOWED_FILTERS_BY_BOARD
 
     tool = _srv.mcp._tool_manager._tools.get("okto_pulse_list_by_board")
     assert tool is not None, "okto_pulse_list_by_board not registered"
@@ -1191,7 +1191,7 @@ async def test_list_by_board_invalid_filter_error_teaches_derivation_pending():
 def test_list_tools_resource_documents_derivation_pending_triage():
     """ITEM 18: the lazy reference/list_tools resource must carry the filter
     table and the end-to-end pending-derivation triage example."""
-    import okto_pulse.core.mcp.server as _srv
+    import core.mcp.server as _srv
 
     content = _srv._load_resource_file("reference/list_tools.md")
     assert content, "reference/list_tools.md resolved to empty content"

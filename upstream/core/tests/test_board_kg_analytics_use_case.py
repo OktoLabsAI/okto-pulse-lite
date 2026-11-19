@@ -5,19 +5,19 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
 )
-from okto_pulse.core.application.use_cases.board_kg_analytics import (
+from core.application.use_cases.board_kg_analytics import (
     BoardKgAnalyticsCommand,
     BoardKgAnalyticsUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_admin_validation_analytics import (
+from core.application.use_cases.mcp_admin_validation_analytics import (
     McpGetAnalyticsCommand,
     McpGetAnalyticsUseCase,
 )
-from okto_pulse.core.ports.analytics_foundation import AnalyticsUtcWindow
+from core.ports.analytics_foundation import AnalyticsUtcWindow
 
 
 NOW = datetime(2026, 8, 20, 12, tzinfo=UTC)

@@ -5,10 +5,10 @@ from contextlib import contextmanager
 
 import pytest
 
-from okto_pulse.community.adapters.grafx_graph_runtime_store import CommunityGrafxGraphRuntimeStore
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from pulse_lite.adapters.grafx_graph_runtime_store import CommunityGrafxGraphRuntimeStore
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
 
-from okto_pulse.community.adapters.routed_board_graph_composition import (
+from pulse_lite.adapters.routed_board_graph_composition import (
     build_community_routed_board_graph_composition,
 )
 

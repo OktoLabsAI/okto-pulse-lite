@@ -24,8 +24,8 @@ from __future__ import annotations
 
 import pytest
 
-import okto_pulse.core.repositories.core_orm_import_gate as gate
-from okto_pulse.core.repositories.core_orm_import_gate import (
+import core.repositories.core_orm_import_gate as gate
+from core.repositories.core_orm_import_gate import (
     BLOCKED_BY_AXES,
     CORE_ORM_IMPORT_ALLOWLIST,
     REQUIRED_ALLOWLIST_FIELDS,
@@ -35,8 +35,8 @@ from okto_pulse.core.repositories.core_orm_import_gate import (
     run_core_orm_import_gate,
     validate_allowlist_metadata,
 )
-from okto_pulse.core.repositories.debt import ORM_RETURN_DEBT
-from okto_pulse.core.repositories.orm_consumer_split_inventory import (
+from core.repositories.debt import ORM_RETURN_DEBT
+from core.repositories.orm_consumer_split_inventory import (
     CATEGORY_ORM_DEFINITION,
     ORM_DRAINED_BY_IMP3,
     PORTED_AGGREGATE_ORM_TYPES,
@@ -120,7 +120,7 @@ def test_good_clusters_remain_valid_under_injection(monkeypatch):
 
 def test_allowlist_ratchet_only_shrinks():
     prev = dict(CORE_ORM_IMPORT_ALLOWLIST)
-    grown = {**prev, "src/okto_pulse/core/api/_imp3_new.py": "rest"}
+    grown = {**prev, "src/core/api/_imp3_new.py": "rest"}
     assert core_orm_allowlist_only_shrinks(prev, prev) is True
     assert core_orm_allowlist_only_shrinks(prev, grown) is False
 
@@ -133,7 +133,7 @@ def test_gate_green_and_new_consumer_outside_allowlist_fails(tmp_path):
     target = core / "api" / "_imp3_drifter.py"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(
-        "from okto_pulse.core.models.db import Board\ndef use():\n    return Board\n",
+        "from core.models.db import Board\ndef use():\n    return Board\n",
         encoding="utf-8",
     )
     rep = run_core_orm_import_gate(root=core)
@@ -221,7 +221,7 @@ async def test_board_port_drain_is_equivalent_to_orm_get(db_factory):
     board for an existing id and None for a missing id (existence get-by-id,
     no owner/permission predicate lost)."""
     from sqlalchemy_test_models import Board
-    from okto_pulse.core.runtime_registry import resolve_unit_of_work_factory
+    from core.runtime_registry import resolve_unit_of_work_factory
 
     bid = "imp3-drain-equiv"
     async with db_factory() as db:

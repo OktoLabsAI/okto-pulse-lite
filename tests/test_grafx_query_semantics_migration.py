@@ -5,10 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 from okto_grafx import connect
-from okto_pulse.core.events.handlers.cancellation_decay import _source_owner_match_clause
-from okto_pulse.core.events.handlers import cancellation_decay
-from okto_pulse.core.kg import canonical_stale_reconciler as reconciler
-from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+from core.events.handlers.cancellation_decay import _source_owner_match_clause
+from core.events.handlers import cancellation_decay
+from core.kg import canonical_stale_reconciler as reconciler
+from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
 
 
 @pytest.fixture

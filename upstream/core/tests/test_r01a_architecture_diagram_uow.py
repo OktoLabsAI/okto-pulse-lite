@@ -33,18 +33,18 @@ import copy
 import inspect
 import uuid
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api import architecture as architecture_api
-from okto_pulse.community.api.architecture import router as architecture_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.infra.database import get_db, get_session_factory
-from okto_pulse.core.services.architecture import CARD_ARCHITECTURE_READ_ONLY_MESSAGE
+from pulse_lite.api import architecture as architecture_api
+from pulse_lite.api.architecture import router as architecture_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from core.infra.database import get_db, get_session_factory
+from core.services.architecture import CARD_ARCHITECTURE_READ_ONLY_MESSAGE
 
 USER = "r01a-fu5-s1c-user"
 PREFIX = "/api/v1"
@@ -203,7 +203,7 @@ async def _seed_design(parent_type: str, parent_id: str, title: str = "Seed") ->
     payload store) via the existing repository — the same ``select``/ORM the legacy
     endpoints delegated to. ``allow_card_parent_write`` lets us seed a ``card``
     design so the read-only gate can be exercised."""
-    from okto_pulse.core.services.architecture import ArchitectureDesignRepository
+    from core.services.architecture import ArchitectureDesignRepository
 
     async with get_session_factory()() as db:
         repo = ArchitectureDesignRepository(db)
@@ -222,8 +222,8 @@ async def _seed_design(parent_type: str, parent_id: str, title: str = "Seed") ->
 async def _seed_design_two_versions(parent_type: str, parent_id: str) -> str:
     """Seed a design then apply two clean ``global_description`` updates so version
     rows 2 and 3 exist (mirrors the behavior test's diff(from=2, to=3))."""
-    from okto_pulse.core.models.schemas import ArchitectureDesignUpdate
-    from okto_pulse.core.services.architecture import ArchitectureDesignRepository
+    from core.models.schemas import ArchitectureDesignUpdate
+    from core.services.architecture import ArchitectureDesignRepository
 
     design_id = await _seed_design(parent_type, parent_id)
     async with get_session_factory()() as db:
@@ -504,11 +504,11 @@ async def test_copy_architecture_404_card_missing(client) -> None:
 
 @pytest.mark.asyncio
 async def test_get_diagram_payload_use_case_raises_for_missing_design() -> None:
-    from okto_pulse.core.application.use_cases.architecture_crud import (
+    from core.application.use_cases.architecture_crud import (
         GetArchitectureDiagramPayloadCommand,
         GetArchitectureDiagramPayloadUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )
@@ -527,11 +527,11 @@ async def test_get_diagram_payload_use_case_raises_for_missing_design() -> None:
 
 @pytest.mark.asyncio
 async def test_copy_use_case_raises_for_missing_card() -> None:
-    from okto_pulse.core.application.use_cases.architecture_crud import (
+    from core.application.use_cases.architecture_crud import (
         CopyArchitectureFromSpecToCardCommand,
         CopyArchitectureFromSpecToCardUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )

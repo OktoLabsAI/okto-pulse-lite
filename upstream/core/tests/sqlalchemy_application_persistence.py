@@ -11,7 +11,7 @@ from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.orm import selectinload
 
 import sqlalchemy_test_models as models
-from okto_pulse.core.ports.application_persistence import (
+from core.ports.application_persistence import (
     ApplicationFilter,
     ApplicationGroupCount,
     ApplicationGroupCountQuery,

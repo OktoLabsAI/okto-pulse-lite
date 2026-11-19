@@ -21,17 +21,17 @@ from sqlalchemy import select, update
 from test_delivery_inline_execution import composed as composed_fixture, command
 from test_delivery_progress import db as db_fixture
 from test_delivery_report import setup
-from okto_pulse.community.adapters.mcp_host import _project_transport_tool_result
-from okto_pulse.community.adapters.sqlalchemy_code_traceability import (
+from pulse_lite.adapters.mcp_host import _project_transport_tool_result
+from pulse_lite.adapters.sqlalchemy_code_traceability import (
     CommunitySqlAlchemyCodeInvestigationStore, CommunitySqlAlchemyCodeTraceabilityStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventPublisher
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import CommunitySqlAlchemyDomainEventPublisher
+from pulse_lite.adapters.sqlalchemy_models import (
     Card, CardDeliveryEvidenceRecordRow as Record, DomainEventRow,
     ImplementationTargetExecutionRecordRow as Execution, ImplementationTargetRow as Target,
 )
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.mcp.code_traceability_tools import register_code_traceability_tools
+from core.mcp.catalog import CoreMcpCatalog
+from core.mcp.code_traceability_tools import register_code_traceability_tools
 
 
 def encoded(value):

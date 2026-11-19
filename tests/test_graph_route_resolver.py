@@ -10,23 +10,23 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphCorruption,
     GraphUnavailable,
 )
 
-import okto_pulse.community.adapters.graph_route_resolver as route_module
-from okto_pulse.community.adapters.global_discovery_layout import (
+import pulse_lite.adapters.graph_route_resolver as route_module
+from pulse_lite.adapters.global_discovery_layout import (
     generation_graph_path,
     generations_root,
     switch_active_generation,
     write_generation_manifest,
 )
-from okto_pulse.community.adapters.graph_backend_binding import (
+from pulse_lite.adapters.graph_backend_binding import (
     CommunityGraphBackendBindingStore,
 )
-from okto_pulse.community.adapters.graph_route_resolver import (
+from pulse_lite.adapters.graph_route_resolver import (
     CommunityGraphRouteCandidate,
     CommunityGraphRouteResolver,
 )

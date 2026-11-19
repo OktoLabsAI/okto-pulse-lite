@@ -6,9 +6,9 @@ import time
 from types import SimpleNamespace
 
 import pytest
-from okto_pulse.core.application.rebuild_ports import SourceObservationBudget, SourceReadFailure
-from okto_pulse.community.adapters.source_observation_budget import BoundedSourceConnection
-from okto_pulse.community.adapters.board_source_reader import CommunityBoardSourceReader
+from core.application.rebuild_ports import SourceObservationBudget, SourceReadFailure
+from pulse_lite.adapters.source_observation_budget import BoundedSourceConnection
+from pulse_lite.adapters.board_source_reader import CommunityBoardSourceReader
 from test_af07_board_source_reader_contract import _story_db
 
 
@@ -67,9 +67,9 @@ def test_expired_observation_does_not_start_sql():
 
 @pytest.mark.parametrize("oversized", [False, True])
 def test_health_uses_the_real_bounded_reader_and_reports_unknown_on_overflow(tmp_path, monkeypatch, oversized):
-    from okto_pulse.core.kg import interfaces, rebuild_sources
-    from okto_pulse.core.services import kg_health_service as health
-    from okto_pulse.community.adapters import board_source_reader as source_module
+    from core.kg import interfaces, rebuild_sources
+    from core.services import kg_health_service as health
+    from pulse_lite.adapters import board_source_reader as source_module
 
     path = _story_db(tmp_path, ttl_days=14)
     if oversized:

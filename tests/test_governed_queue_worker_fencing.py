@@ -13,17 +13,17 @@ from sqlalchemy import event, select, text
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArtifactDeletionTombstone,
     Board,
     ConsolidationQueue,
     DomainEventRow,
 )
-from okto_pulse.core.ports.consolidation import (
+from core.ports.consolidation import (
     ConsolidationClaimScope,
     register_consolidation_persistence_port,
     reset_consolidation_persistence_port_for_tests,
@@ -247,7 +247,7 @@ async def test_prepared_projection_recovers_after_restart(
     queue_store, monkeypatch, graph_receipt, progress_kind, newer_pending,
 ):
     from types import SimpleNamespace
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     factory, adapter = queue_store
     operation_id = "45bd7e65-e439-4a53-abbe-d4e5364cc5ae"
@@ -401,7 +401,7 @@ async def test_recovery_durability_failure_preserves_prepared_claim(
     queue_store, monkeypatch,
 ):
     from types import SimpleNamespace
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     factory, adapter = queue_store
     operation_id = "55bd7e65-e439-4a53-abbe-d4e5364cc5ae"
@@ -466,8 +466,8 @@ async def test_recovery_durability_failure_preserves_prepared_claim(
 @pytest.mark.asyncio
 async def test_worker_graph_pause_does_not_hold_sqlite_writer(queue_store, monkeypatch):
     from types import SimpleNamespace
-    from okto_pulse.core.application.processors import consolidation
-    from okto_pulse.core.kg.interfaces import registry as graph_registry
+    from core.application.processors import consolidation
+    from core.kg.interfaces import registry as graph_registry
 
     factory, adapter = queue_store
     async with factory() as seed:
@@ -556,7 +556,7 @@ async def test_worker_graph_pause_does_not_hold_sqlite_writer(queue_store, monke
 async def test_journaled_worker_stages_output_after_receipt_and_acks(
     queue_store, monkeypatch, artifact_type,
 ):
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     factory, adapter = queue_store
     operation_id = "f0b2c538-461a-45f0-9fd2-745c52c877e5"
@@ -1022,7 +1022,7 @@ async def test_recovery_processor_claims_only_exact_rebuild_membership(
 ) -> None:
     """Direct recovery never claims another board, source or work kind."""
 
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     factory, adapter = queue_store
     target_source = "rebuild:manifest-exact"
@@ -1120,7 +1120,7 @@ async def test_recovery_processor_exactly_repends_claim_left_by_killed_process(
     queue_store,
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     factory, adapter = queue_store
     target_source = "rebuild:manifest-killed"
@@ -1219,7 +1219,7 @@ async def test_live_claim_is_neutrally_repended_when_rebuild_reserves_board(
     queue_store,
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     factory, adapter = queue_store
     payload = {"revision": 11}
@@ -1288,7 +1288,7 @@ async def test_recovery_processor_requires_its_exact_live_reservation(
     monkeypatch,
     reserved_source: str | None,
 ) -> None:
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     factory, adapter = queue_store
     target_source = "rebuild:manifest-exact"
@@ -1345,7 +1345,7 @@ async def test_recovery_processor_requires_its_exact_live_reservation(
 async def test_administrative_rebuild_source_ignores_expired_manifest(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.kg.single_writer_lock import (
+    from core.kg.single_writer_lock import (
         KGAdministrativeOperationReservation,
         LockManifest,
     )
@@ -1411,7 +1411,7 @@ async def test_exact_claim_cas_rejects_retag_between_listing_and_claim(
     queue_store,
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     factory, adapter = queue_store
     target_source = "rebuild:manifest-exact"
@@ -1482,7 +1482,7 @@ async def test_rebuild_claim_cas_rechecks_current_head_after_listing(
     monkeypatch,
     direct_scope: bool,
 ) -> None:
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     factory, adapter = queue_store
     target_source = "rebuild:manifest-resequenced"
@@ -1568,7 +1568,7 @@ async def test_rebuild_head_backoff_blocks_child_in_exact_and_normal_worker(
     queue_store,
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.application.processors import consolidation
+    from core.application.processors import consolidation
 
     factory, adapter = queue_store
     target_source = "rebuild:manifest-ordered"
@@ -2034,12 +2034,12 @@ async def test_exact_connectivity_terminal_replays_without_debt_or_dlq(
     queue_store,
     monkeypatch,
 ) -> None:
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_models import (
         CanonicalDebt,
         ConsolidationDeadLetter,
     )
-    from okto_pulse.core.application.processors import consolidation
-    from okto_pulse.core.ports.consolidation import (
+    from core.application.processors import consolidation
+    from core.ports.consolidation import (
         ExactConsolidationDisposition,
         ExactConsolidationResultOrigin,
     )
@@ -2149,18 +2149,18 @@ async def test_exact_retry_claim_crash_recovers_marker_then_acks_attempt_two(
     queue_store,
     monkeypatch,
 ) -> None:
-    from okto_pulse.community.adapters.materialization_health import (
+    from pulse_lite.adapters.materialization_health import (
         materialization_generation_key,
     )
-    from okto_pulse.community.adapters.sqlalchemy_models import (
+    from pulse_lite.adapters.sqlalchemy_models import (
         AppSetting,
         ConsolidationAudit,
         DomainEventRow,
         GlobalUpdateOutbox,
         KuzuNodeRef,
     )
-    from okto_pulse.core.application.processors import consolidation
-    from okto_pulse.core.ports.consolidation import ExactConsolidationDisposition
+    from core.application.processors import consolidation
+    from core.ports.consolidation import ExactConsolidationDisposition
 
     factory, adapter = queue_store
     manifest_ref = "manifest-exact-retry-crash"

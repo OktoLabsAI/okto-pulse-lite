@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.composition import RuntimeProviderMissing
-from okto_pulse.community.adapters.runtime_composition import (
+from core.composition import RuntimeProviderMissing
+from pulse_lite.adapters.runtime_composition import (
     CommunitySettingsSnapshotProvider,
     build_community_runtime_composition,
 )

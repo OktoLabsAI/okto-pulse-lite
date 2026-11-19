@@ -17,9 +17,9 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import SpecKnowledgeCreate
-from okto_pulse.core.ports.application_persistence import ApplicationRecord
-from okto_pulse.core.services.main import SpecKnowledgeService, SpecService
+from core.models.schemas import SpecKnowledgeCreate
+from core.ports.application_persistence import ApplicationRecord
+from core.services.main import SpecKnowledgeService, SpecService
 
 
 BOARD_ID = "copy-kb-bug-board-001"
@@ -51,7 +51,7 @@ def test_spec_knowledge_service_owns_list_knowledge():
 @pytest_asyncio.fixture
 async def _seed_spec_with_kb():
     """Create a board+spec+1 KB row in the test DB."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     db_factory = get_session_factory()
     async with db_factory() as db:
@@ -93,7 +93,7 @@ async def _seed_spec_with_kb():
 @pytest.mark.asyncio
 async def test_spec_knowledge_service_list_returns_seeded_kb(_seed_spec_with_kb):
     """Service-level proof: the method that was missing actually returns rows."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     spec_id, kb_id = _seed_spec_with_kb
     db_factory = get_session_factory()

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItem,
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
@@ -25,7 +25,7 @@ from okto_pulse.core.kg.rebuild_audit import (
     project_item_for_api,
     project_item_for_update_api,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 
 UUID_A = "11111111-1111-1111-1111-111111111111"
 

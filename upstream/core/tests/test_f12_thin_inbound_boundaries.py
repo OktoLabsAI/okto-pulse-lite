@@ -3,12 +3,12 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.inbound_adapter_gate import (
+from core.application.boundary.inbound_adapter_gate import (
     scan_inbound_boundaries,
 )
 
 
-CORE_ROOT = Path(__file__).resolve().parents[1] / "src/okto_pulse/core"
+CORE_ROOT = Path(__file__).resolve().parents[1] / "src/core"
 
 
 def test_f12_rest_and_mcp_have_zero_relational_access() -> None:
@@ -48,7 +48,7 @@ def test_f12_gate_rejects_session_sql_and_concrete_constructor(tmp_path: Path) -
     (api / "rogue.py").write_text(
         "from sqlalchemy.ext.asyncio import AsyncSession\n"
         "from sqlalchemy import select\n"
-        "from okto_pulse.core.infra.database import get_db\n"
+        "from core.infra.database import get_db\n"
         "async def route(db: AsyncSession):\n"
         "    await db.execute(select(object))\n",
         encoding="utf-8",

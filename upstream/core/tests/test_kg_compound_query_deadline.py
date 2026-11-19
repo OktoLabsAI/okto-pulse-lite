@@ -7,12 +7,12 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
-from okto_pulse.core import runtime_registry
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryTimeout
-from okto_pulse.core.mcp import kg_power_tools as api
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
+from core import runtime_registry
+from core.domain.realm import LOCAL_REALM_ID
+from core.kg.interfaces.registry import get_kg_registry
+from core.kg.interfaces.graph_errors import GraphQueryTimeout
+from core.mcp import kg_power_tools as api
+from core.mcp.catalog import CoreMcpCatalog
 
 
 @pytest.mark.asyncio
@@ -53,7 +53,7 @@ async def test_compound_query_reads_current_board_policy(monkeypatch, kind, requ
         return dict(nodes=[], total_matches=0, accepted=True)
 
     monkeypatch.setattr(api, 'execute_natural_query', query)
-    from okto_pulse.core.kg import retrieve_critic
+    from core.kg import retrieve_critic
     monkeypatch.setattr(retrieve_critic, 'run_reflective_query', query)
     catalog = CoreMcpCatalog(name='compound-budget', version='test')
     api.register_kg_power_tools(catalog,
@@ -99,7 +99,7 @@ async def test_compound_worker_is_drained_on_cancellation(monkeypatch):
 
 
 def test_natural_confidence_never_converts_native_timeout_into_fallback(monkeypatch):
-    from okto_pulse.core.kg.tier_power import _filter_natural_source_confidence
+    from core.kg.tier_power import _filter_natural_source_confidence
 
     def expired(*args, **kwargs):
         raise GraphQueryTimeout('expired')
@@ -112,8 +112,8 @@ def test_natural_confidence_never_converts_native_timeout_into_fallback(monkeypa
 @pytest.mark.asyncio
 @pytest.mark.parametrize('kind', ['cypher', 'natural', 'reflective'])
 async def test_mcp_exposes_query_resource_limit(monkeypatch, kind):
-    from okto_pulse.core.kg.interfaces.graph_errors import GraphQueryResourceLimit
-    from okto_pulse.core.ports.kg_query_policy import KGQueryPolicy
+    from core.kg.interfaces.graph_errors import GraphQueryResourceLimit
+    from core.ports.kg_query_policy import KGQueryPolicy
 
     monkeypatch.setattr(api, '_read_query_policy', AsyncMock(return_value=KGQueryPolicy()))
     registry = get_kg_registry()
@@ -128,7 +128,7 @@ async def test_mcp_exposes_query_resource_limit(monkeypatch, kind):
 
     monkeypatch.setattr(api, 'execute_cypher_read_only', limited)
     monkeypatch.setattr(api, 'execute_natural_query', limited)
-    from okto_pulse.core.kg import retrieve_critic
+    from core.kg import retrieve_critic
     monkeypatch.setattr(retrieve_critic, 'run_reflective_query', limited)
     catalog = CoreMcpCatalog(name='query-limit', version='test')
     api.register_kg_power_tools(catalog,

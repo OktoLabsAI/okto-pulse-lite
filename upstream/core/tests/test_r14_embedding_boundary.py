@@ -7,16 +7,16 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.kg.embedding as runtime_embedding
-from okto_pulse.core.composition import RuntimeProviderMissing
-from okto_pulse.core.kg.interfaces.registry import (
+import core.kg.embedding as runtime_embedding
+from core.composition import RuntimeProviderMissing
+from core.kg.interfaces.registry import (
     KGProviderRegistry,
     configure_kg_registry,
     get_kg_registry,
     reset_registry_for_tests,
 )
 from testing_kg_registry import build_testing_kg_registry
-from okto_pulse.core.kg.providers.testing.embedding import (
+from core.kg.providers.testing.embedding import (
     TestingStubEmbeddingProvider,
 )
 
@@ -74,7 +74,7 @@ def test_core_runtime_embedding_module_exports_port_only() -> None:
 
     with pytest.raises(ImportError):
         exec(
-            "from okto_pulse.core.kg.embedding import StubEmbeddingProvider",
+            "from core.kg.embedding import StubEmbeddingProvider",
             {},
         )
 
@@ -122,7 +122,7 @@ def test_missing_embedding_provider_remains_read_time_fail_closed() -> None:
 
 def test_registry_configure_missing_list_does_not_include_read_time_slots() -> None:
     source = Path(
-        "src/okto_pulse/core/kg/interfaces/registry.py"
+        "src/core/kg/interfaces/registry.py"
     ).read_text(encoding="utf-8")
     tree = ast.parse(source)
     configure_fn = next(

@@ -16,7 +16,7 @@ def test_probe_drain_guard_is_bounded_and_fails_closed(monkeypatch) -> None:
     """A non-zero lifecycle drain is observable instead of silently reset."""
 
     import conftest
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     observed_timeouts: list[float] = []
 
@@ -71,8 +71,8 @@ def test_probe_then_sync_and_async_graph_tests_are_isolated() -> None:
         import pytest
 
         import okto_grafx
-        from okto_pulse.core.runtime_context import current_runtime_values
-        from okto_pulse.core.services import kg_health_service as health
+        from core.runtime_context import current_runtime_values
+        from core.services import kg_health_service as health
 
 
         _RECORD = Path(os.environ["OKTO_PROBE_ISOLATION_RECORD"])

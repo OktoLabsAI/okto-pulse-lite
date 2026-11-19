@@ -10,18 +10,18 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.application import domain_event_delivery
-from okto_pulse.core.application import kg_tick
-from okto_pulse.core.application.domain_event_delivery import (
+from core.application import domain_event_delivery
+from core.application import kg_tick
+from core.application.domain_event_delivery import (
     DomainEventDeliveryProcessor,
 )
-from okto_pulse.core.events import types as event_types
-from okto_pulse.core.events.handlers import kg_decay_tick
-from okto_pulse.core.kg import schema_contract, write_barrier
-from okto_pulse.core.kg.interfaces import registry as registry_module
-from okto_pulse.core.kg.interfaces.graph_lifecycle import GraphLifecycleStepResult
-from okto_pulse.core.kg.single_writer_lock import KGSingleWriterLock
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.events import types as event_types
+from core.events.handlers import kg_decay_tick
+from core.kg import schema_contract, write_barrier
+from core.kg.interfaces import registry as registry_module
+from core.kg.interfaces.graph_lifecycle import GraphLifecycleStepResult
+from core.kg.single_writer_lock import KGSingleWriterLock
+from core.ports.domain_event_delivery import (
     DomainEventExecution,
     DomainEventFailure,
     StoredDomainEvent,
@@ -236,7 +236,7 @@ async def test_active_recovery_defers_before_event_publication(
 
     monkeypatch.setattr(kg_tick, "get_relational_effects_port", lambda: port)
     monkeypatch.setattr(kg_decay_tick, "get_relational_effects_port", lambda: port)
-    monkeypatch.setattr("okto_pulse.core.events.publish", capture)
+    monkeypatch.setattr("core.events.publish", capture)
 
     with pytest.raises(kg_tick.KGTickAdmissionDeferred) as deferred:
         await kg_decay_tick.publish_tick_events(object())
@@ -260,7 +260,7 @@ async def test_recovery_guard_read_error_is_observable_fail_closed(
 
     monkeypatch.setattr(kg_tick, "get_relational_effects_port", lambda: port)
     monkeypatch.setattr(kg_decay_tick, "get_relational_effects_port", lambda: port)
-    monkeypatch.setattr("okto_pulse.core.events.publish", capture)
+    monkeypatch.setattr("core.events.publish", capture)
 
     with (
         caplog.at_level(logging.WARNING, logger="okto_pulse.application.kg_tick"),
@@ -291,7 +291,7 @@ async def test_terminal_recovery_resumes_and_carries_rebuild_intent(
 
     monkeypatch.setattr(kg_tick, "get_relational_effects_port", lambda: port)
     monkeypatch.setattr(kg_decay_tick, "get_relational_effects_port", lambda: port)
-    monkeypatch.setattr("okto_pulse.core.events.publish", capture)
+    monkeypatch.setattr("core.events.publish", capture)
 
     await kg_decay_tick.publish_tick_events(
         object(),
@@ -563,7 +563,7 @@ async def test_full_rebuild_cancel_drains_acquire_and_exact_release(
             return True
 
     monkeypatch.setattr(
-        "okto_pulse.core.kg.single_writer_lock.KGSingleWriterLock",
+        "core.kg.single_writer_lock.KGSingleWriterLock",
         _CancellationAdversarialWriter,
     )
     task = asyncio.create_task(
@@ -616,7 +616,7 @@ async def test_global_full_rebuild_fanout_is_deterministic_and_one_timestamp(
 
     monkeypatch.setattr(kg_tick, "get_relational_effects_port", lambda: port)
     monkeypatch.setattr(kg_decay_tick, "get_relational_effects_port", lambda: port)
-    monkeypatch.setattr("okto_pulse.core.events.publish", capture)
+    monkeypatch.setattr("core.events.publish", capture)
     scheduled_at = "2026-07-23T18:30:00+00:00"
     root_tick_id = "manual-root-tick"
 

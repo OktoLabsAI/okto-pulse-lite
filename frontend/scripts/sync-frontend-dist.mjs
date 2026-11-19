@@ -18,8 +18,7 @@ const sourceDirectory = path.join(frontendRoot, 'dist');
 const targetDirectory = path.join(
   repositoryRoot,
   'src',
-  'okto_pulse',
-  'community',
+  'pulse_lite',
   'frontend_dist',
 );
 const targetParent = path.dirname(targetDirectory);
@@ -100,8 +99,7 @@ async function validatePaths({ requireTarget }) {
     path.join(
       repositoryReal,
       'src',
-      'okto_pulse',
-      'community',
+      'pulse_lite',
       'frontend_dist',
     ),
     'Packaged frontend',

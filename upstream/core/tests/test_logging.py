@@ -6,7 +6,7 @@ and KG operation tracing. Every test gets its own log file under
 
 Structured format::
 
-    [TEST] [2026-04-23T14:02:31.123456] [DEBUG] [okto_pulse.core.kg.schema] Bootstrap started
+    [TEST] [2026-04-23T14:02:31.123456] [DEBUG] [core.kg.schema] Bootstrap started
 
 Usage (in conftest.py or test files)::
 

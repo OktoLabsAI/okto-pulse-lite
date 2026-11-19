@@ -6,28 +6,28 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.api.architecture import _http_error_from_value
-from okto_pulse.community.api.cards import _resource_gate_detail as _card_resource_gate_detail
-from okto_pulse.community.api.specs import _resource_gate_detail as _spec_resource_gate_detail
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import (
+from pulse_lite.api.architecture import _http_error_from_value
+from pulse_lite.api.cards import _resource_gate_detail as _card_resource_gate_detail
+from pulse_lite.api.specs import _resource_gate_detail as _spec_resource_gate_detail
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import (
     CommunitySqlAlchemyResourceGateAdapter,
 )
-from okto_pulse.core.mcp.server import (
+from core.mcp.server import (
     _mcp_architecture_error,
     _resource_gate_error_response,
 )
 from sqlalchemy_test_models import ArchitectureDesign, Board, Ideation
-from okto_pulse.core.services.architecture import (
+from core.services.architecture import (
     ArchitectureFindingGate,
     ArchitectureDesignRepository,
     ArchitectureFindingRunStore,
     ArchitectureWarningAcknowledgementRequired,
     TopologyWarningEngine,
 )
-from okto_pulse.core.services.architecture_observability import (
+from core.services.architecture_observability import (
     get_architecture_metric_labels,
 )
-from okto_pulse.core.services.resource_gate import ResourceGateViolation
+from core.services.resource_gate import ResourceGateViolation
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src" / "okto_pulse" / "core"
@@ -196,7 +196,7 @@ def test_resource_gate_is_the_only_done_blocking_wiring_surface() -> None:
     assert not legacy_core_adapter.exists()
 
     # Core owns the gate decision; the SQLAlchemy adapter only supplies evidence.
-    assert "from okto_pulse.core.services.architecture import" in resource_gate_source
+    assert "from core.services.architecture import" in resource_gate_source
     assert "ArchitectureFindingGate(self.db).evaluate" in resource_gate_source
     assert "ArchitectureFindingGate" not in resource_gate_impl_source
     for token in (

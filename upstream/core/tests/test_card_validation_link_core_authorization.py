@@ -7,11 +7,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
-from okto_pulse.core.application.use_cases.card_crud import (
+from core.application.use_cases.card_crud import (
     DeleteTaskValidationCommand,
     DeleteTaskValidationUseCase,
     LinkTestTaskToBugCommand,
@@ -21,7 +21,7 @@ from okto_pulse.core.application.use_cases.card_crud import (
     UnlinkTestTaskFromBugCommand,
     UnlinkTestTaskFromBugUseCase,
 )
-from okto_pulse.core.domain.permissions import PermissionSet
+from core.domain.permissions import PermissionSet
 
 
 BOARD_ID = "board-card-auth"

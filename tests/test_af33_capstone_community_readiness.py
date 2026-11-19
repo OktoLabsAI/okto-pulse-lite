@@ -4,14 +4,14 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.core_import_boundary import (
+from pulse_lite.adapters.core_import_boundary import (
     COMMUNITY_CORE_REACH_IN_LEDGER,
     audit_community_core_import_boundary,
 )
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     build_adapter_inventory,
 )
-from okto_pulse.core.application.boundary.capstone_conformance import (
+from core.application.boundary.capstone_conformance import (
     CAPSTONE_OWNERSHIP_MATRIX,
     REQUIRED_SWAP_TARGETS,
     audit_capstone_ledgers,
@@ -83,32 +83,32 @@ def test_af33_new_private_core_bypass_fails_closed(tmp_path: Path) -> None:
     rogue = tmp_path / "src" / "okto_pulse" / "community" / "adapters" / "rogue.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
-        "from okto_pulse.core.infra.database import get_engine\n",
+        "from core.infra.database import get_engine\n",
         encoding="utf-8",
     )
 
     report = audit_community_core_import_boundary(tmp_path, ledger=())
 
     assert report["ok"] is False
-    assert report["violations"][0]["module"] == "okto_pulse.core.infra.database"
+    assert report["violations"][0]["module"] == "core.infra.database"
     assert report["violations"][0]["symbols"] == ("get_engine",)
 
 
 def test_af33_community_adapters_cover_capstone_swap_surfaces() -> None:
     adapter_files = {
-        "src/okto_pulse/community/adapters/sqlalchemy_database.py",
-        "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py",
-        "src/okto_pulse/community/adapters/sqlalchemy_repositories.py",
-        "src/okto_pulse/community/adapters/relational_schema_lifecycle.py",
-        "src/okto_pulse/community/adapters/grafx_graph_store.py",
-        "src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py",
-        "src/okto_pulse/community/adapters/rebuild_audit_storage.py",
-        "src/okto_pulse/community/adapters/storage.py",
-        "src/okto_pulse/community/adapters/telemetry_store.py",
-        "src/okto_pulse/community/adapters/telemetry_sender.py",
-        "src/okto_pulse/community/adapters/scheduler.py",
-        "src/okto_pulse/community/adapters/resources.py",
-        "src/okto_pulse/community/adapters/capability_descriptors.py",
+        "src/pulse_lite/adapters/sqlalchemy_database.py",
+        "src/pulse_lite/adapters/sqlalchemy_unit_of_work.py",
+        "src/pulse_lite/adapters/sqlalchemy_repositories.py",
+        "src/pulse_lite/adapters/relational_schema_lifecycle.py",
+        "src/pulse_lite/adapters/grafx_graph_store.py",
+        "src/pulse_lite/adapters/grafx_global_discovery_runtime.py",
+        "src/pulse_lite/adapters/rebuild_audit_storage.py",
+        "src/pulse_lite/adapters/storage.py",
+        "src/pulse_lite/adapters/telemetry_store.py",
+        "src/pulse_lite/adapters/telemetry_sender.py",
+        "src/pulse_lite/adapters/scheduler.py",
+        "src/pulse_lite/adapters/resources.py",
+        "src/pulse_lite/adapters/capability_descriptors.py",
     }
     missing_files = [
         rel for rel in adapter_files if not (COMMUNITY_ROOT / rel).exists()

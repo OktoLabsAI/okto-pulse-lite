@@ -8,19 +8,19 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.policy_governance import WAIVER_READ
-from okto_pulse.core.application.use_cases.semantic_guideline_governance import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.policy_governance import WAIVER_READ
+from core.application.use_cases.semantic_guideline_governance import (
     GetSemanticMetricWaiverCommand,
     GetSemanticMetricWaiverUseCase,
     ListSemanticMetricWaiversCommand,
     ListSemanticMetricWaiversUseCase,
 )
-from okto_pulse.core.domain.guideline_compliance import (
+from core.domain.guideline_compliance import (
     POLICY_CURSOR_TOKEN_MAX_LENGTH,
     PolicyCursorCodec,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     GuidelineEnforcement,
     GuidelineMetric,
@@ -32,10 +32,10 @@ from okto_pulse.core.domain.guideline_policy import (
     PolicySubjectRef,
     PolicySubjectSnapshot,
 )
-from okto_pulse.core.domain.guideline_semantic_currentness import (
+from core.domain.guideline_semantic_currentness import (
     native_semantic_assessment_snapshot,
 )
-from okto_pulse.core.domain.guideline_semantic_exceptions import (
+from core.domain.guideline_semantic_exceptions import (
     SemanticExceptionActorKind,
     SemanticMetricWaiverAnchor,
     SemanticMetricWaiverEventType,
@@ -46,7 +46,7 @@ from okto_pulse.core.domain.guideline_semantic_exceptions import (
     request_semantic_metric_waiver,
     transition_semantic_metric_waiver,
 )
-from okto_pulse.core.domain.guideline_semantic_projection import (
+from core.domain.guideline_semantic_projection import (
     SemanticAssessmentPage,
     SemanticAssessmentPageCursor,
     SemanticAssessmentSummary,
@@ -59,10 +59,10 @@ from okto_pulse.core.domain.guideline_semantic_projection import (
     project_semantic_skip,
     project_semantic_waiver,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     EvidenceRef,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelinePolicyInvalidCursor,
     SemanticAssessmentListQuery,
     SemanticFindingListQuery,
@@ -162,9 +162,9 @@ def _semantic_evidence():
         captured_at=NOW,
     )
     from test_skb31_semantic_guideline_v2_findings import _receipt, _result, _pinpoint
-    from okto_pulse.core.domain.guideline_semantic_assessment import SemanticMetricOutcome
-    from okto_pulse.core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
-    from okto_pulse.core.domain.guideline_semantic_currentness import assess_native_semantic_assessment_currentness
+    from core.domain.guideline_semantic_assessment import SemanticMetricOutcome
+    from core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
+    from core.domain.guideline_semantic_currentness import assess_native_semantic_assessment_currentness
 
     receipt = _receipt(_result("failed", outcome=SemanticMetricOutcome.FAIL,
         pinpoints=(_pinpoint("boundary"),), subject=subject.subject), subject=subject.subject)
@@ -222,7 +222,7 @@ def _field_names(value: object) -> set[str]:
 
 def _native_projection_evidence():
     from test_native_semantic_history_currentness import _fixture
-    from okto_pulse.core.domain.guideline_semantic_currentness import assess_native_semantic_assessment_currentness
+    from core.domain.guideline_semantic_currentness import assess_native_semantic_assessment_currentness
     receipt, subject, binding, revision = _fixture(edition=1)
     return receipt, assess_native_semantic_assessment_currentness(
         receipt, subject=subject, binding=binding, revision=revision,
@@ -271,9 +271,9 @@ def test_summary_detail_full_allowlists_are_structurally_closed() -> None:
     } <= _field_names(assessment_full)
     assert "metric_definition_digest" in _field_names(assessment_full.metric_results[0])
 
-    from okto_pulse.core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
+    from core.domain.guideline_semantic_findings_v2 import project_semantic_metric_findings_v2
     from test_skb31_semantic_guideline_v2_findings import _result, _pinpoint
-    from okto_pulse.core.domain.guideline_semantic_assessment import SemanticMetricOutcome
+    from core.domain.guideline_semantic_assessment import SemanticMetricOutcome
     failed = _result("failed", outcome=SemanticMetricOutcome.FAIL,
                      pinpoints=(_pinpoint("boundary"),), subject=receipt.subject)
     finding = project_semantic_metric_findings_v2(replace(receipt, metric_results=(failed,)))[0]

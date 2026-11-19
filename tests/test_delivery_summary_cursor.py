@@ -2,9 +2,9 @@ import json
 
 import pytest
 
-from okto_pulse.core.models.delivery_summary import DeliverySummaryCursorBinding
-from okto_pulse.core.ports.delivery_readiness import ReadinessReadError
-from okto_pulse.community.adapters.delivery_readiness_cursor import CommunityReadinessCursorCodec
+from core.models.delivery_summary import DeliverySummaryCursorBinding
+from core.ports.delivery_readiness import ReadinessReadError
+from pulse_lite.adapters.delivery_readiness_cursor import CommunityReadinessCursorCodec
 from test_delivery_readiness_cursor import KEY, payload, sign_payload, binding as readiness_binding
 
 

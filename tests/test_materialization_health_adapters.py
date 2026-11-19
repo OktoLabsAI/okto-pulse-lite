@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import asyncio
 import threading
@@ -13,21 +13,21 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-import okto_pulse.community.adapters.materialization_health as materialization_module
-from okto_pulse.community.adapters.materialization_health import (
+import pulse_lite.adapters.materialization_health as materialization_module
+from pulse_lite.adapters.materialization_health import (
     INITIAL_MATERIALIZATION_GENERATION,
     CommunityMaterializationGenerationStore,
     CommunitySqlAlchemyMaterializationCensus,
     materialization_generation_key,
 )
-from okto_pulse.community.adapters.sqlalchemy_audit_repo import (
+from pulse_lite.adapters.sqlalchemy_audit_repo import (
     CommunityAuditRepository,
     _is_sqlite_write_contention,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     AppSetting,
     Base,
     Board,
@@ -39,18 +39,18 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     GlobalUpdateOutbox,
     Spec,
 )
-from okto_pulse.core.kg.health_state import HealthState, MetricStatus
-from okto_pulse.core.kg.interfaces.audit_dtos import (
+from core.kg.health_state import HealthState, MetricStatus
+from core.kg.interfaces.audit_dtos import (
     ConsolidationAuditData,
     OutboxEventData,
 )
-from okto_pulse.core.kg.interfaces.audit_repository import AuditWriteContention
-from okto_pulse.core.kg.materialization_health import (
+from core.kg.interfaces.audit_repository import AuditWriteContention
+from core.kg.materialization_health import (
     CensusStatus,
     HealthProbeDeadline,
     MaterializationHealthBaseline,
 )
-from okto_pulse.core.ports.global_outbox import (
+from core.ports.global_outbox import (
     GLOBAL_OUTBOX_DEAD_LETTER_SENTINEL,
     GLOBAL_OUTBOX_MAX_RETRIES,
 )

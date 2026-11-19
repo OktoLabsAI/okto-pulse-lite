@@ -10,31 +10,31 @@ from types import SimpleNamespace
 import okto_grafx
 import pytest
 from okto_grafx import Timestamp
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphError,
 )
-from okto_pulse.core.kg.schema_contract import (
+from core.kg.schema_contract import (
     NODE_TYPES,
     SCHEMA_VERSION,
     VECTOR_INDEX_TYPES,
     vector_index_name,
 )
 
-from okto_pulse.community.adapters.grafx_relationship_layout import (
+from pulse_lite.adapters.grafx_relationship_layout import (
     PULSE_RELATIONSHIP_LAYOUT,
 )
-from okto_pulse.community.adapters.grafx_ordered_indexes import (
+from pulse_lite.adapters.grafx_ordered_indexes import (
     pulse_ordered_page_index_name,
 )
-from okto_pulse.community.adapters.grafx_schema_bootstrap import (
+from pulse_lite.adapters.grafx_schema_bootstrap import (
     ensure_current_grafx_board_schema,
     validate_current_grafx_schema,
 )
-from okto_pulse.community.adapters.grafx_schema_manifest import (
+from pulse_lite.adapters.grafx_schema_manifest import (
     PULSE_GRAFX_SCHEMA_MANIFEST,
 )
-from okto_pulse.community.adapters.graph_ddl import (
+from pulse_lite.adapters.graph_ddl import (
     COMMON_NODE_COLUMNS,
     COMMON_REL_COLUMNS,
 )
@@ -258,7 +258,7 @@ def test_empty_bootstrap_is_exact_second_call_is_noop_and_reopen_is_stable(
             for table in PULSE_GRAFX_SCHEMA_MANIFEST.nodes
         }
         assert all(index.columns == ("source_artifact_ref",) for index in source_indexes.values())
-        from okto_pulse.community.adapters.grafx_index_inventory import require_current_grafx_indexes
+        from pulse_lite.adapters.grafx_index_inventory import require_current_grafx_indexes
         require_current_grafx_indexes(
             database,
             "bootstrap",

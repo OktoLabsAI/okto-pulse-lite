@@ -29,19 +29,19 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.board_source_store import (
+from core.kg.board_source_store import (
     _decision_id,
     _decision_sources_from_spec,
 )
-from okto_pulse.core.kg.board_rebuild_adapter import (
+from core.kg.board_rebuild_adapter import (
     _DETERMINISTIC_SOURCE_ARTIFACT_TYPES,
 )
-from okto_pulse.core.kg.rebuild_deterministic import (
+from core.kg.rebuild_deterministic import (
     DETERMINISTIC_REBUILD_ARTIFACT_TYPES,
 )
 
 _board_source_reader = pytest.importorskip(
-    "okto_pulse.community.adapters.board_source_reader",
+    "pulse_lite.adapters.board_source_reader",
     reason="AF-04 Community integration test requires the Community board source reader.",
 )
 BoardSourceStore = _board_source_reader.BoardSourceStore

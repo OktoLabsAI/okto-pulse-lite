@@ -13,16 +13,16 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from okto_pulse.core.ports.relational_runtime import get_session_factory
+from core.ports.relational_runtime import get_session_factory
 from sqlalchemy_test_models import AppSetting
-from okto_pulse.core.infra.config import (
+from core.infra.config import (
     configure_settings,
     get_settings,
 )
 
 # Grafx constructor-knob validators. Mirrored from the live Community
-# adapter (``okto_pulse.community.config`` +
-# ``okto_pulse.community.adapters.grafx_settings_catalog``) and reimplemented
+# adapter (``pulse_lite.config`` +
+# ``pulse_lite.adapters.grafx_settings_catalog``) and reimplemented
 # here so the Core test suite keeps NO executable Community import.
 PULSE_GRAFX_MIN_PAGE_SIZE = 4096
 PULSE_GRAFX_MAX_PAGE_SIZE = 32768

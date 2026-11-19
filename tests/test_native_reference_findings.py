@@ -3,12 +3,12 @@
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.community.adapters.sqlalchemy_audit_repo import CommunityAuditRepository
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_audit_repo import CommunityAuditRepository
+from pulse_lite.adapters.sqlalchemy_models import (
     Card, ConsolidationAudit, ConsolidationQueue, QAItem, SpecQAItem,
 )
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
-from okto_pulse.core.ports.projection_findings import ProjectionFindingSnapshot
+from core.application.processors.consolidation import ConsolidationProcessor
+from core.ports.projection_findings import ProjectionFindingSnapshot
 from test_projection_materialized_parity import materialize
 
 

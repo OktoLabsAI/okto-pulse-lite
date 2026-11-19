@@ -19,8 +19,8 @@ import asyncio
 import json
 from pathlib import Path
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.payload_budget import (
+from core.mcp import server as mcp_server
+from core.mcp.payload_budget import (
     METRIC_BUDGET_VIOLATION,
     TOOL_DESCRIPTIONS_BUDGET_PROFILE,
     MCPPayloadBudgetScanner,
@@ -118,7 +118,7 @@ def test_no_parallel_tool_description_scanner_exists():
             f"parallel scanner referenced in {path.name}"
         )
     # the shared R5 scanner is the one and only budget scanner.
-    from okto_pulse.core.mcp import payload_budget
+    from core.mcp import payload_budget
 
     assert hasattr(payload_budget, "MCPPayloadBudgetScanner")
     assert not hasattr(payload_budget, "MCPToolDescriptionBudgetScanner")

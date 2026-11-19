@@ -23,7 +23,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.connectivity_guard import (
     SAFE_CONNECTIVITY_METRIC_LABELS,
     SELF_LOOP_NOT_CONNECTIVITY_REASON,
     InMemoryConnectivityMetricSink,
@@ -31,8 +31,8 @@ from okto_pulse.core.kg.connectivity_guard import (
     KGNodeConnectivityGuard,
     KGNodeRef,
 )
-from okto_pulse.core.kg.primitives import _auto_attach_provenance_edges
-from okto_pulse.core.kg.schemas import KGNodeType, NodeCandidate
+from core.kg.primitives import _auto_attach_provenance_edges
+from core.kg.schemas import KGNodeType, NodeCandidate
 
 
 def _node(candidate_id: str, node_type: str, source_ref: str = ""):
@@ -208,7 +208,7 @@ def test_self_loop_reason_is_distinct_from_missing_required_edge():
 
 
 def test_auto_provenance_never_materializes_existing_node_self_loop(monkeypatch):
-    import okto_pulse.core.kg.primitives as primitives
+    import core.kg.primitives as primitives
 
     candidate = NodeCandidate(
         candidate_id="entity-candidate",

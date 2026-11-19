@@ -25,11 +25,11 @@ import json
 import uuid
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.context_projection import (
+from core.infra.database import get_session_factory
+from core.mcp import server as mcp_server
+from core.mcp.context_projection import (
     CONTEXT_DETAIL_BUDGET_BYTES,
     CONTEXT_GATE_BUDGET_BYTES,
     CONTEXT_SUMMARY_BUDGET_BYTES,
@@ -39,7 +39,7 @@ from okto_pulse.core.mcp.context_projection import (
     project_spec_context,
     project_task_context,
 )
-from okto_pulse.core.mcp.projection_envelope import (
+from core.mcp.projection_envelope import (
     ENVELOPE_METADATA_KEYS,
     _stable_payload_bytes,
 )
@@ -997,12 +997,12 @@ async def test_task_context_current_rejection_requires_validation_read():
 async def test_full_gate_uses_lean_application_queries_and_skips_omitted_bodies():
     from unittest.mock import AsyncMock, MagicMock, patch
 
-    from okto_pulse.core.application import effective_knowledge_read
-    from okto_pulse.core.application.service_catalog import (
+    from core.application import effective_knowledge_read
+    from core.application.service_catalog import (
         CoreApplicationServiceCatalog,
     )
-    from okto_pulse.core.ports.application_persistence import ApplicationRecord
-    from okto_pulse.core.services.main import CardService, SpecService
+    from core.ports.application_persistence import ApplicationRecord
+    from core.services.main import CardService, SpecService
 
     db_factory = get_session_factory()
     board_id = _id("ctxgate-board")
@@ -1400,7 +1400,7 @@ def test_context_projection_emits_usage_and_bytes_metrics(caplog):
 
 
 def test_telemetry_sink_records_context_projection_fail_closed():
-    from okto_pulse.core.mcp.payload_budget import (
+    from core.mcp.payload_budget import (
         METRIC_CONTEXT_PROJECTION_BYTES,
         METRIC_CONTEXT_PROJECTION_USAGE,
         MCPProjectionTelemetrySink,
@@ -1464,8 +1464,8 @@ async def test_get_spec_context_default_summary_full_and_unsupported(monkeypatch
 
     # This projection fixture represents an admitted edition with an explicit
     # frozen OFF binding. It does not synthesize OFF from a missing snapshot.
-    from okto_pulse.core.domain.checklist import ChecklistBinding, ChecklistMode
-    from okto_pulse.core.ports.relational_application import require_relational_application_adapter
+    from core.domain.checklist import ChecklistBinding, ChecklistMode
+    from core.ports.relational_application import require_relational_application_adapter
 
     adapter = require_relational_application_adapter()
     base_checklists = adapter.checklists

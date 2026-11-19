@@ -3,18 +3,18 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.api import knowledge_propagation as propagation_api
-from okto_pulse.community.api.knowledge_propagation import (
+from pulse_lite.api import knowledge_propagation as propagation_api
+from pulse_lite.api.knowledge_propagation import (
     execute_knowledge_creation_with_one_retry,
     knowledge_propagation_error_response,
     rollback_and_record_knowledge_error,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.knowledge_selection import (
+from core.application.use_cases.base import ActorContext
+from core.domain.knowledge_selection import (
     KnowledgePropagationContractError,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.services.knowledge_propagation import (
+from core.domain.realm import RealmScope
+from core.services.knowledge_propagation import (
     KnowledgePropagationServiceError,
 )
 

@@ -15,42 +15,42 @@ from sqlalchemy import event, insert, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.board_source_reader import (
+from pulse_lite.adapters.board_source_reader import (
     CODE_TRACEABILITY_SOURCE_MANIFESTS,
     CommunityBoardSourceReader,
     read_realm_source_snapshot,
 )
-from okto_pulse.community.adapters.graph_ddl import COMMON_NODE_COLUMNS
-from okto_pulse.community.adapters.current_schema_guards import (
+from pulse_lite.adapters.graph_ddl import COMMON_NODE_COLUMNS
+from pulse_lite.adapters.current_schema_guards import (
     code_traceability_sqlite_trigger_manifest,
 )
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import (
+from pulse_lite.adapters.sqlalchemy_kg_governance import (
     CommunitySqlAlchemyKGGovernanceStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_traceability_read_model import (
+from pulse_lite.adapters.sqlalchemy_traceability_read_model import (
     build_traceability_report,
 )
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES,
     Base,
 )
-from okto_pulse.core.domain import code_traceability as domain
-from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
-from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
-from okto_pulse.core.ports.code_investigation import (
+from core.domain import code_traceability as domain
+from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+from core.ports.knowledge_propagation import register_knowledge_propagation_port
+from core.ports.relational_services import register_resource_gate_adapter_factory
+from core.ports.code_investigation import (
     CodeInvestigationHeadConflict,
     CodeInvestigationRequestCreateResult,
     CodeInvestigationStore,
 )
-from okto_pulse.core.ports.code_traceability import (
+from core.ports.code_traceability import (
     CodeTraceabilityImmutableConflict,
     CodeTraceabilityPersistenceConflict,
     CodeTraceabilityPersistenceError,
@@ -60,12 +60,12 @@ from okto_pulse.core.ports.code_traceability import (
     CodeTraceabilityStore,
     TargetOverlapQuery,
 )
-from okto_pulse.core.kg.schema_contract import CODE_TRACEABILITY_COLUMNS
-from okto_pulse.core.models.schemas import CodeTraceabilitySettings
-from okto_pulse.core.services.code_traceability_gate import (
+from core.kg.schema_contract import CODE_TRACEABILITY_COLUMNS
+from core.models.schemas import CodeTraceabilitySettings
+from core.services.code_traceability_gate import (
     CodeTraceabilityProjectionService,
 )
-from okto_pulse.core.services.spec_structured_entities import (
+from core.services.spec_structured_entities import (
     canonical_spec_child_ref,
 )
 
@@ -78,7 +78,7 @@ _E = "e" * 64
 _F = "f" * 64
 
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 _NATIVE_ARCHITECTURE = ArchitectureAdoptionScope(
     board_id="board-1", spec_id="spec-1", adopted_in_edition=1,
@@ -462,7 +462,7 @@ def test_gate_projection_caps_targets_before_overlap_and_discloses_omission(
 
 @pytest.fixture
 async def overlap_scope(tmp_path):
-    from okto_pulse.community.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
+    from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
     from test_code_traceability_kg_rebuild_e2e import seed_complete_traceability_source
 
     engine = create_async_engine(f"sqlite+aiosqlite:///{(tmp_path / 'overlap-scope.sqlite3').as_posix()}")
@@ -2228,10 +2228,10 @@ def test_receipt_submission_admits_writer_before_policy_read(tmp_path: Path) -> 
     """
     from types import SimpleNamespace
     from sqlalchemy.exc import OperationalError
-    from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.code_traceability import SubmitCodeInvestigationReceiptUseCase
+    from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.code_traceability import SubmitCodeInvestigationReceiptUseCase
 
     async def exercise() -> None:
         engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path / 'receipt-admission.db'}")

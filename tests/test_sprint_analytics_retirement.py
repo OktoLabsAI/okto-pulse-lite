@@ -5,11 +5,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.analytics import router
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.adapters.sqlalchemy_analytics_read import CommunitySqlAlchemyAnalyticsReader
-from okto_pulse.core.ports.analytics_read import AnalyticsQuery
+from pulse_lite.api.analytics import router
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.adapters.sqlalchemy_analytics_read import CommunitySqlAlchemyAnalyticsReader
+from core.ports.analytics_read import AnalyticsQuery
 
 
 @pytest.mark.parametrize('board_id', ['visible', 'foreign'])
@@ -28,6 +28,6 @@ def test_sprint_analytics_routes_are_absent_without_opening_uow(board_id, suffix
 
 @pytest.mark.asyncio
 async def test_active_analytics_reader_and_baseline_store_are_retired():
-    assert find_spec('okto_pulse.community.adapters.sqlalchemy_sprint_activation_baseline') is None
+    assert find_spec('pulse_lite.adapters.sqlalchemy_sprint_activation_baseline') is None
     with pytest.raises(ValueError, match='unsupported_analytics_entity:sprint'):
         await CommunitySqlAlchemyAnalyticsReader().list(object(), AnalyticsQuery(entity='sprint'))

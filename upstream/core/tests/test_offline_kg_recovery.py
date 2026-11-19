@@ -5,9 +5,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application import offline_kg_recovery as policy
-from okto_pulse.core.ports.consolidation import ConsolidationClaimScope, ExactConsolidationBatchResult
-from okto_pulse.core.ports.offline_kg_recovery import (
+from core.application import offline_kg_recovery as policy
+from core.ports.consolidation import ConsolidationClaimScope, ExactConsolidationBatchResult
+from core.ports.offline_kg_recovery import (
     issue_offline_recovery_capability, reserve_offline_consolidation,
 )
 

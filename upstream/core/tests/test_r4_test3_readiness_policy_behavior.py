@@ -8,7 +8,7 @@ The tests seed real CanonicalDebt and use the real readiness service.
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from test_r4_imp4_gate_readiness import explicit_checklist_policy  # noqa: F401
 
 from mcp_runtime_testing import register_mcp_test_runtime
@@ -25,10 +25,10 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_r4t3_"))
 
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
 )
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     Card,
@@ -37,7 +37,7 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.canonical_debt_service import upsert_canonical_debt
 
 USER_ID = "user-r4-test3"
 
@@ -65,7 +65,7 @@ def _tmp_rebuild_dir(tmp_path, monkeypatch):
 
 def _enable_enforcement(monkeypatch):
     """Two-key rollout: board policy=blocking (per-board) + global flag (here)."""
-    from okto_pulse.core.infra import config as config_mod
+    from core.infra import config as config_mod
 
     monkeypatch.setattr(
         config_mod.get_settings(), "cognitive_readiness_blocking_enabled", True,
@@ -74,7 +74,7 @@ def _enable_enforcement(monkeypatch):
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \

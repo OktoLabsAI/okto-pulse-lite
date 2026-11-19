@@ -7,17 +7,17 @@ import pytest
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventFactReader,
 )
-from okto_pulse.core.ports.application_persistence import (
+from core.ports.application_persistence import (
     ApplicationFilter,
     ApplicationQuery,
     ApplicationRecord,
@@ -25,16 +25,16 @@ from okto_pulse.core.ports.application_persistence import (
     register_application_persistence_port,
     reset_application_persistence_port_for_tests,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.domain.realm import RealmScope
+from core.ports.domain_event_delivery import (
     get_domain_event_fact_reader,
     get_domain_event_publisher,
     register_domain_event_fact_reader,
     register_domain_event_publisher,
     reset_domain_event_publisher_for_tests,
 )
-from okto_pulse.core.services import main as main_service
-from okto_pulse.core.services.critical_context_guard import CriticalAction
+from core.services import main as main_service
+from core.services.critical_context_guard import CriticalAction
 
 
 @pytest.mark.asyncio

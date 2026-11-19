@@ -2,7 +2,7 @@
 
 import pytest
 
-from okto_pulse.community.adapters.grafx_relationship_query import (
+from pulse_lite.adapters.grafx_relationship_query import (
     translate_logical_relationships,
 )
 

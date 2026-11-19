@@ -10,16 +10,16 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.rebuild_audit_storage import (
+from pulse_lite.adapters.rebuild_audit_storage import (
     CommunityFileSystemRebuildAuditArtifactStore,
     default_community_rebuild_base_dir,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-from okto_pulse.core.ports.global_discovery_recovery_control import (
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.ports.global_discovery_recovery_control import (
     GlobalDiscoveryRecoveryPreparedInputStore,
     GlobalDiscoveryRecoveryWorkerInputStore,
 )
-from okto_pulse.core.kg.rebuild_generation import (
+from core.kg.rebuild_generation import (
     RebuildAuditKGGenerationRepository,
 )
 from repo_layout import resolve_core_repo
@@ -644,7 +644,7 @@ def test_confirmation_receipt_consume_is_exactly_once_across_processes(
 def test_atomic_write_orders_file_fsync_replace_and_directory_fsync(
     tmp_path, monkeypatch
 ):
-    from okto_pulse.community.adapters import rebuild_audit_storage as module
+    from pulse_lite.adapters import rebuild_audit_storage as module
 
     events: list[str] = []
     real_fsync = module.os.fsync
@@ -686,7 +686,7 @@ def _synthetic_windows_error(code: int) -> OSError:
 
 @pytest.mark.skipif(os.name != "nt", reason="Windows sharing semantics")
 def test_atomic_write_retries_transient_windows_sharing_denial(tmp_path, monkeypatch):
-    from okto_pulse.community.adapters import rebuild_audit_storage as module
+    from pulse_lite.adapters import rebuild_audit_storage as module
 
     store = CommunityFileSystemRebuildAuditArtifactStore(tmp_path)
     key = RebuildAuditKey(
@@ -721,7 +721,7 @@ def test_atomic_write_retries_transient_windows_sharing_denial(tmp_path, monkeyp
 def test_atomic_write_exhausts_windows_sharing_retry_without_replacing(
     tmp_path, monkeypatch
 ):
-    from okto_pulse.community.adapters import rebuild_audit_storage as module
+    from pulse_lite.adapters import rebuild_audit_storage as module
 
     store = CommunityFileSystemRebuildAuditArtifactStore(tmp_path)
     key = RebuildAuditKey(
@@ -755,7 +755,7 @@ def test_atomic_write_exhausts_windows_sharing_retry_without_replacing(
 
 @pytest.mark.skipif(os.name != "nt", reason="Windows sharing semantics")
 def test_atomic_write_does_not_retry_other_windows_errors(tmp_path, monkeypatch):
-    from okto_pulse.community.adapters import rebuild_audit_storage as module
+    from pulse_lite.adapters import rebuild_audit_storage as module
 
     store = CommunityFileSystemRebuildAuditArtifactStore(tmp_path)
     key = RebuildAuditKey(
@@ -898,10 +898,10 @@ def test_revisioned_replace_persists_pending_target_committed_order(
 
 
 def test_af16_composition_uses_community_rebuild_base_dir_resolver():
-    composition_source = ROOT / "src/okto_pulse/community/adapters/composition.py"
+    composition_source = ROOT / "src/pulse_lite/adapters/composition.py"
     source = composition_source.read_text(encoding="utf-8")
     forbidden_import = (
-        "from okto_pulse.core.kg."
+        "from core.kg."
         + "rebuild_audit import "
         + "default_"
         + "rebuild_base_dir"

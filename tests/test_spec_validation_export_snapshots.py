@@ -7,13 +7,13 @@ from spec_validation_fixtures import native_validation
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.community.adapters.sqlalchemy_entity_export import (
+from pulse_lite.adapters.sqlalchemy_entity_export import (
     _validate_spec_validation_history,
 )
-from okto_pulse.core.domain.guideline_semantic_v2 import (
+from core.domain.guideline_semantic_v2 import (
     AnchorSnapshot, SemanticAnchorAvailability,
 )
-from okto_pulse.core.domain.spec_validation import SpecValidationPinpoint
+from core.domain.spec_validation import SpecValidationPinpoint
 
 
 def _pinpoint():

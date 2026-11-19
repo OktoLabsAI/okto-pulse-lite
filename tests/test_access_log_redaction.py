@@ -13,7 +13,7 @@ import httpx
 import pytest
 import uvicorn
 
-from okto_pulse.community.runtime import (
+from pulse_lite.runtime import (
     AccessLogQueryRedactionMiddleware,
     RedactSensitiveAccessLog,
     redact_sensitive_query_string,

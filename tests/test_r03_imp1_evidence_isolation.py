@@ -9,11 +9,11 @@ aliasing made ``ev[a] is ev[b]`` True (value isolation already held because
 
 from __future__ import annotations
 
-from okto_pulse.community.adapters.readiness_evidence import (
+from pulse_lite.adapters.readiness_evidence import (
     ONDA_A_ADAPTER_KEYS,
     community_onda_a_evidence,
 )
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     AdapterEvidence,
     build_adapter_inventory,
     evaluate_removal,

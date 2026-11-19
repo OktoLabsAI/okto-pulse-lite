@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
-from okto_pulse.community.adapters.sqlalchemy_models import Card
+from core.application.processors.deterministic_kg import DeterministicWorker
+from pulse_lite.adapters.sqlalchemy_models import Card
 from test_learning_invalidation_fanin import prepare_worker
 from test_learning_materialization_worker import deliver_capture_events
 from test_learning_source_invalidation import (
@@ -40,7 +40,7 @@ async def test_deterministic_bug_identity_is_inspected_and_invalidated(graph_run
     assert bug.source_artifact_ref == f'card:{bug_id}'
     graph_rows('MATCH (b:Bug) WHERE b.id = $id SET b.source_artifact_ref = $ref',
         {'id': 'second-canonical-bug', 'ref': bug.source_artifact_ref})
-    from okto_pulse.core.ports.bug_cognitive_context import resolve_canonical_bug_node_read_port
+    from core.ports.bug_cognitive_context import resolve_canonical_bug_node_read_port
     assert graph_rows('MATCH (b:Bug) WHERE b.id = $id RETURN b.source_artifact_ref, b.graph_layer',
         {'id': 'second-canonical-bug'}) == [[bug.source_artifact_ref, 'canonical']]
     assert resolve_canonical_bug_node_read_port().resolve_current(

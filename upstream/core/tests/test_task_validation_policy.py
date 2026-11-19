@@ -6,9 +6,9 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.task_validation_policy import resolve_task_validation_config
-from okto_pulse.core.models.schemas import CardCreate, CardResponse, CardUpdate
-from okto_pulse.core.services import CardService
+from core.domain.task_validation_policy import resolve_task_validation_config
+from core.models.schemas import CardCreate, CardResponse, CardUpdate
+from core.services import CardService
 
 
 @pytest.mark.parametrize('mapping', [False, True])

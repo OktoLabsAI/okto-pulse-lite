@@ -14,11 +14,11 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.schema_contract import SCHEMA_VERSION
-from okto_pulse.core.kg.interfaces.cypher_executor import CypherExecutor
-from okto_pulse.core.kg.interfaces.event_bus import EventBus, KGEvent
-from okto_pulse.core.kg.interfaces.graph_store import SemanticGraphStore
-from okto_pulse.core.kg.interfaces.registry import (
+from core.kg.schema_contract import SCHEMA_VERSION
+from core.kg.interfaces.cypher_executor import CypherExecutor
+from core.kg.interfaces.event_bus import EventBus, KGEvent
+from core.kg.interfaces.graph_store import SemanticGraphStore
+from core.kg.interfaces.registry import (
     get_kg_registry,
     reset_registry_for_tests,
 )
@@ -42,28 +42,28 @@ class TestProtocolCompliance:
     """Verify new providers satisfy their Protocol interfaces."""
 
     def test_memory_graph_store_satisfies_protocol(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+        from core.kg.providers.testing.memory_graph_store import (
             InMemoryGraphStore,
         )
 
         assert isinstance(InMemoryGraphStore(), SemanticGraphStore)
 
     def test_memory_cypher_executor_satisfies_protocol(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+        from core.kg.providers.testing.memory_graph_store import (
             InMemoryCypherExecutor,
         )
 
         assert isinstance(InMemoryCypherExecutor(), CypherExecutor)
 
     def test_sqlite_outbox_event_bus_satisfies_protocol(self):
-        from okto_pulse.core.kg.providers.testing.memory_event_bus import InMemoryEventBus
+        from core.kg.providers.testing.memory_event_bus import InMemoryEventBus
 
         assert isinstance(InMemoryEventBus(), EventBus)
 
 
 class TestInMemoryGraphStoreRelationshipResolution:
     def test_create_edge_ambiguous_relationship_requires_endpoint_hints(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+        from core.kg.providers.testing.memory_graph_store import (
             InMemoryGraphStore,
         )
 
@@ -71,7 +71,7 @@ class TestInMemoryGraphStoreRelationshipResolution:
             InMemoryGraphStore().create_edge("b1", "implements", "api-login", "tr-audit")
 
     def test_create_edge_implements_constraint_honors_endpoint_hints(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+        from core.kg.providers.testing.memory_graph_store import (
             InMemoryGraphStore,
         )
 
@@ -118,11 +118,11 @@ class TestRegistryWiring:
         assert reg.audit_repo is not None
 
     def test_configure_with_session_factory_does_not_auto_wire_data_ports(self):
-        from okto_pulse.core.kg.interfaces.registry import (
+        from core.kg.interfaces.registry import (
             KGProviderRegistry,
             configure_kg_registry,
         )
-        from okto_pulse.core.kg.providers.testing.settings_config import (
+        from core.kg.providers.testing.settings_config import (
             SettingsKGConfig,
         )
 
@@ -137,7 +137,7 @@ class TestRegistryWiring:
             configure_test_kg_registry()
 
     def test_override_takes_precedence(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
+        from core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
 
         custom_store = InMemoryGraphStore()
         configure_test_kg_registry(graph_store=custom_store)
@@ -185,7 +185,7 @@ class TestInMemoryCypherExecutor:
     """Verify the core test executor records read requests without runtime deps."""
 
     def test_is_supported(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+        from core.kg.providers.testing.memory_graph_store import (
             InMemoryCypherExecutor,
         )
 
@@ -193,7 +193,7 @@ class TestInMemoryCypherExecutor:
         assert executor.is_supported() is False
 
     def test_execute_read_only_records_query(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+        from core.kg.providers.testing.memory_graph_store import (
             InMemoryCypherExecutor,
         )
 
@@ -220,7 +220,7 @@ class TestInMemoryEventBusLifecycle:
 
     @pytest.mark.asyncio
     async def test_start_stop(self):
-        from okto_pulse.core.kg.providers.testing.memory_event_bus import (
+        from core.kg.providers.testing.memory_event_bus import (
             InMemoryEventBus,
         )
 
@@ -232,7 +232,7 @@ class TestInMemoryEventBusLifecycle:
 
     @pytest.mark.asyncio
     async def test_subscribe_and_handle(self):
-        from okto_pulse.core.kg.providers.testing.memory_event_bus import (
+        from core.kg.providers.testing.memory_event_bus import (
             InMemoryEventBus,
         )
 
@@ -264,8 +264,8 @@ class TestKGServiceUsesRegistry:
     """Verify kg_service.py delegates to registry.graph_store."""
 
     def test_service_uses_graph_store_for_schema_version(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
-        from okto_pulse.core.kg.kg_service import KGService
+        from core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
+        from core.kg.kg_service import KGService
 
         store = InMemoryGraphStore()
         configure_test_kg_registry(graph_store=store)
@@ -277,8 +277,8 @@ class TestKGServiceUsesRegistry:
         assert svc.get_schema_version("b1") == SCHEMA_VERSION
 
     def test_service_decision_history_via_graph_store(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
-        from okto_pulse.core.kg.kg_service import KGService
+        from core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
+        from core.kg.kg_service import KGService
 
         store = InMemoryGraphStore()
         store.bootstrap("b1")
@@ -298,8 +298,8 @@ class TestKGServiceUsesRegistry:
         assert "GraphQL" in results[0]["title"]
 
     def test_service_find_contradictions_via_graph_store(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
-        from okto_pulse.core.kg.kg_service import KGService
+        from core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
+        from core.kg.kg_service import KGService
 
         store = InMemoryGraphStore()
         store.bootstrap("b1")
@@ -315,8 +315,8 @@ class TestKGServiceUsesRegistry:
         assert results[0]["id_a"] == "d1"
 
     def test_service_explain_constraint_via_graph_store(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
-        from okto_pulse.core.kg.kg_service import KGService
+        from core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
+        from core.kg.kg_service import KGService
 
         store = InMemoryGraphStore()
         store.bootstrap("b1")
@@ -336,8 +336,8 @@ class TestKGServiceUsesRegistry:
         assert result["title"] == "Max 100 requests/sec"
 
     def test_service_explain_constraint_not_found(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
-        from okto_pulse.core.kg.kg_service import KGService, KGToolError
+        from core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
+        from core.kg.kg_service import KGService, KGToolError
 
         store = InMemoryGraphStore()
         store.bootstrap("b1")
@@ -349,8 +349,8 @@ class TestKGServiceUsesRegistry:
         assert exc_info.value.code == "not_found"
 
     def test_service_list_alternatives_via_graph_store(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
-        from okto_pulse.core.kg.kg_service import KGService
+        from core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
+        from core.kg.kg_service import KGService
 
         store = InMemoryGraphStore()
         store.bootstrap("b1")
@@ -372,8 +372,8 @@ class TestKGServiceUsesRegistry:
         assert results[0]["title"] == "PostgreSQL"
 
     def test_service_find_similar_via_graph_store(self):
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
-        from okto_pulse.core.kg.kg_service import KGService
+        from core.kg.providers.testing.memory_graph_store import InMemoryGraphStore
+        from core.kg.kg_service import KGService
 
         store = InMemoryGraphStore()
         store.bootstrap("b1")
@@ -392,8 +392,8 @@ class TestKGServiceUsesRegistry:
         assert isinstance(results, list)
 
     def test_find_similar_is_canonical_while_diagnostic_all_preserves_working(self):
-        from okto_pulse.core.kg.kg_service import KGService
-        from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+        from core.kg.kg_service import KGService
+        from core.kg.providers.testing.memory_graph_store import (
             InMemoryGraphStore,
         )
 

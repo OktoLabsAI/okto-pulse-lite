@@ -2,7 +2,7 @@
 
 import pytest
 
-from okto_pulse.core.ports.permission_policy import board_membership_allows_read
+from core.ports.permission_policy import board_membership_allows_read
 
 
 @pytest.mark.parametrize("owner,share,verified,roles,allowed", [

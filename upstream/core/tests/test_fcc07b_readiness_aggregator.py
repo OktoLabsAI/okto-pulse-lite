@@ -18,13 +18,13 @@ from dataclasses import dataclass
 
 import pytest
 
-from okto_pulse.core.application.boundary.adapter_readiness_inventory import (
+from core.application.boundary.adapter_readiness_inventory import (
     REQUIRED_EVIDENCE,
     AdapterEvidence,
     build_adapter_inventory,
     evaluate_adapter_readiness,
 )
-from okto_pulse.core.application.boundary.readiness_aggregator import (
+from core.application.boundary.readiness_aggregator import (
     FAILED_IMPACT,
     GATEWAY_IMPACT,
     MISSING_IMPACT,

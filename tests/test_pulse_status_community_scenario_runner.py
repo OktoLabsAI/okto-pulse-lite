@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class PulseCommunityStatusScenarioTests(unittest.TestCase):
     def _run_cases(self, *selectors: str) -> None:
-        from okto_pulse.community.adapters import (
+        from pulse_lite.adapters import (
             card_status_migration_read,
             card_status_permission_reconciliation,
         )

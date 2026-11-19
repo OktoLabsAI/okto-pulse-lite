@@ -9,13 +9,13 @@ from typing import Any
 
 import okto_grafx
 import pytest
-from okto_pulse.core.kg import interfaces
-from okto_pulse.core.services.discovery_executor import (
+from core.kg import interfaces
+from core.services.discovery_executor import (
     _exec_key_decisions,
     _exec_learnings_by_relevance,
 )
 
-from okto_pulse.community.adapters.grafx_cypher_executor import (
+from pulse_lite.adapters.grafx_cypher_executor import (
     CommunityGrafxCypherExecutor,
 )
 

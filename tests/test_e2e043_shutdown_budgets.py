@@ -12,15 +12,15 @@ import pytest
 import uvicorn
 from fastapi import FastAPI
 
-from okto_pulse.community import main
-from okto_pulse.community.adapters.worker_runners import (
+from pulse_lite import main
+from pulse_lite.adapters.worker_runners import (
     ConsolidationRunner,
     TrackedBlockingExecution,
 )
-from okto_pulse.community.adapters.workers import (
+from pulse_lite.adapters.workers import (
     community_worker_shutdown_budget_seconds,
 )
-from okto_pulse.core.ports.runtime_workers import RuntimeWorkerRegistry, RuntimeWorkerSpec
+from core.ports.runtime_workers import RuntimeWorkerRegistry, RuntimeWorkerSpec
 
 
 @pytest.mark.asyncio

@@ -7,24 +7,24 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.community.adapters.materialization_health import (
+from pulse_lite.adapters.materialization_health import (
     CommunityMaterializationEvidenceProbe,
 )
-from okto_pulse.community.adapters.materialization_health_observability import (
+from pulse_lite.adapters.materialization_health_observability import (
     CommunityFilesystemMutationGuard,
 )
-from okto_pulse.core.kg.interfaces.graph_runtime_store import (
+from core.kg.interfaces.graph_runtime_store import (
     GraphRuntimeObservationState,
     GraphRuntimeState,
 )
-from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
-from okto_pulse.core.kg.materialization_health import (
+from core.kg.interfaces.storage_ref import StorageRef
+from core.kg.materialization_health import (
     BoardHealthCensus,
     CensusStatus,
     HealthProbeDeadline,
     MaterializationEvidenceRequest,
 )
-from okto_pulse.core.observability.materialization_health import (
+from core.observability.materialization_health import (
     materialization_observability_snapshot,
     reset_materialization_observability_for_tests,
 )
@@ -115,7 +115,7 @@ def test_mutation_guard_missing_scope_or_expired_deadline_never_calls_paths():
 
 
 def test_mutation_guard_bounds_consumed_paths_even_when_duplicated(tmp_path, monkeypatch):
-    from okto_pulse.community.adapters import materialization_health_observability as module
+    from pulse_lite.adapters import materialization_health_observability as module
 
     monkeypatch.setattr(module.time, "monotonic", lambda: 100.0)
     consumed = []
@@ -135,7 +135,7 @@ def test_mutation_guard_bounds_consumed_paths_even_when_duplicated(tmp_path, mon
 
 
 def test_mutation_guard_discards_late_stat_and_does_not_report_clean(tmp_path, monkeypatch):
-    from okto_pulse.community.adapters import materialization_health_observability as module
+    from pulse_lite.adapters import materialization_health_observability as module
 
     clock = [100.0]
     monkeypatch.setattr(module.time, "monotonic", lambda: clock[0])
@@ -203,8 +203,8 @@ async def test_blocked_guard_metadata_does_not_block_the_health_event_loop(tmp_p
 @pytest.mark.asyncio
 async def test_previous_request_guard_result_cannot_attribute_a_mutation(tmp_path, monkeypatch):
     from types import SimpleNamespace
-    from okto_pulse.community.adapters import materialization_health as module
-    from okto_pulse.community.adapters.materialization_health_observability import (
+    from pulse_lite.adapters import materialization_health as module
+    from pulse_lite.adapters.materialization_health_observability import (
         FilesystemMetadataSnapshot, FilesystemMutationGuardResult,
     )
 
@@ -310,7 +310,7 @@ async def test_each_materialization_worker_enters_and_restores_its_scope(fail_bo
 @pytest.mark.asyncio
 async def test_materialization_worker_keeps_graph_observation_bounded(tmp_path):
     from types import SimpleNamespace
-    from okto_pulse.community.adapters.routed_board_graph_composition import (
+    from pulse_lite.adapters.routed_board_graph_composition import (
         build_community_routed_board_graph_composition,
     )
 

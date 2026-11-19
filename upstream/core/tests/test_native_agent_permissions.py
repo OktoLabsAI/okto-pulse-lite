@@ -6,10 +6,10 @@ from unittest.mock import AsyncMock
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.permissions import (
+from core.domain.permissions import (
     PermissionSet, generate_role_summary, get_builtin_presets,
 )
-from okto_pulse.core.models.schemas import AgentCreate, AgentUpdate, AgentResponse
+from core.models.schemas import AgentCreate, AgentUpdate, AgentResponse
 
 
 @pytest.mark.parametrize("schema", [AgentCreate, AgentUpdate])
@@ -43,7 +43,7 @@ def test_role_summary_uses_effective_flags_and_owner_review():
 @pytest.mark.asyncio
 async def test_profile_projects_native_flags_without_stringifying_permission_set(monkeypatch):
     import json
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
     flags = next(p["flags"] for p in get_builtin_presets() if p["name"] == "Reporter")
     agent = SimpleNamespace(
         id="a", name="Agent", description=None, objective=None, is_active=True,

@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     ANALYTICS_FOUNDATION_CONTRACT_VERSION,
     AnalyticsExclusionSummary,
     AnalyticsFoundationQuery,
@@ -13,10 +13,10 @@ from okto_pulse.core.ports.analytics_foundation import (
     AnalyticsSourceAuthority,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.ports.analytics_provenance import (
+from core.ports.analytics_provenance import (
     AnalyticsProjectionCurrentness,
 )
-from okto_pulse.core.ports.board_kg_analytics import (
+from core.ports.board_kg_analytics import (
     BOARD_KG_ANALYTICS_CONTRACT_VERSION,
     BoardKgAnalyticsContractMismatch,
     BoardKgAnalyticsEvidence,
@@ -37,7 +37,7 @@ from okto_pulse.core.ports.board_kg_analytics import (
     BoardKgOperationalDomain,
     BoardKgProvenanceKind,
 )
-from okto_pulse.core.services.board_kg_analytics import (
+from core.services.board_kg_analytics import (
     BoardKgEffectivenessService,
 )
 

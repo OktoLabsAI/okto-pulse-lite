@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import pytest
 
-import okto_pulse.core.domain.guideline_lifecycle as guideline_lifecycle
-from okto_pulse.core.domain.guideline_semantic_exceptions import (
+import core.domain.guideline_lifecycle as guideline_lifecycle
+from core.domain.guideline_semantic_exceptions import (
     SemanticMetricWaiverEventType,
     SemanticMetricWaiverExpireReason,
     SemanticMetricWaiverStatus,

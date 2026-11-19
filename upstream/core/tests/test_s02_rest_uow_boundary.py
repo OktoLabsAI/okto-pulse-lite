@@ -73,5 +73,5 @@ def test_s02_generic_events_hub_has_no_sqlalchemy_or_database_factory() -> None:
     }
 
     assert not any(module.startswith("sqlalchemy") for module in modules)
-    assert "okto_pulse.core.infra.database" not in modules
+    assert "core.infra.database" not in modules
     assert "get_session_factory" not in source

@@ -8,15 +8,15 @@ from pydantic import ValidationError
 from sqlalchemy import select, func
 
 from sqlalchemy_test_models import Board, Spec, SpecHistory, DomainEventRow
-from okto_pulse.core.domain.criterion_verification import (
+from core.domain.criterion_verification import (
     criterion_verification_fields,
     validate_criterion_requirement_links,
     VERIFICATION_REQUIREMENT_FIELDS,
 )
-from okto_pulse.core.domain.permissions import get_builtin_presets, resolve_permissions
-from okto_pulse.core.models.schemas import SpecCreate, SpecUpdate
-from okto_pulse.core.services.main import SpecService
-from okto_pulse.core.services.spec_structured_entities import (
+from core.domain.permissions import get_builtin_presets, resolve_permissions
+from core.models.schemas import SpecCreate, SpecUpdate
+from core.services.main import SpecService
+from core.services.spec_structured_entities import (
     StructuredSpecEntityCommand,
     StructuredSpecEntityService,
 )
@@ -269,7 +269,7 @@ async def test_mcp_criterion_metadata_reaches_the_same_store(db_factory, monkeyp
     import json
     from types import SimpleNamespace
     from mcp_runtime_testing import register_mcp_test_runtime
-    from okto_pulse.core.mcp import server
+    from core.mcp import server
 
     board_id = await seed(db_factory)
     async with db_factory() as db:

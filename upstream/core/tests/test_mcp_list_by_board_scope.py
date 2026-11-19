@@ -10,13 +10,13 @@ from unittest.mock import AsyncMock, patch
 import pytest
 
 from mcp_runtime_testing import register_mcp_test_runtime
-from okto_pulse.core.application.use_cases.base import ActorContext, CommandValidationError
-from okto_pulse.core.application.use_cases.mcp_board_crud import (
+from core.application.use_cases.base import ActorContext, CommandValidationError
+from core.application.use_cases.mcp_board_crud import (
     McpListByBoardCommand,
     McpListByBoardUseCase,
     _strict_filter_bool,
 )
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     Board,
     Ideation,

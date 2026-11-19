@@ -7,11 +7,11 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.kg import global_discovery_writer as writer_module
-from okto_pulse.core.kg.global_discovery_recovery import (
+from core.kg import global_discovery_writer as writer_module
+from core.kg.global_discovery_recovery import (
     GlobalDiscoveryRecoveryService,
 )
-from okto_pulse.core.kg.global_discovery_writer import (
+from core.kg.global_discovery_writer import (
     DEFAULT_GLOBAL_DISCOVERY_WRITER_TTL_SECONDS,
     MAX_GLOBAL_DISCOVERY_WRITER_TTL_SECONDS,
     GlobalDiscoveryWriterFenceLost,

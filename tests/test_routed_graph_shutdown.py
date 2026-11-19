@@ -24,9 +24,9 @@ def test_worker_shutdown_closes_board_grafx_then_global_from_same_bundle(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
-    from okto_pulse.community.adapters import kg_shutdown
+    from pulse_lite.adapters import kg_shutdown
 
     board_path = tmp_path / "boards" / "a" / "grafx" / "generation-1"
     global_path = tmp_path / "global" / "grafx" / "generation-1"
@@ -70,9 +70,9 @@ def test_worker_shutdown_attempts_global_after_routed_board_close_failure(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
-    from okto_pulse.community.adapters import kg_shutdown
+    from pulse_lite.adapters import kg_shutdown
 
     board_path = tmp_path / "boards" / "a" / "grafx" / "generation-1"
     events: list[str] = []
@@ -112,8 +112,8 @@ def test_worker_shutdown_attempts_global_after_routed_board_close_failure(
 async def test_default_lifespan_shutdown_attempts_global_and_db_after_board_failure(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.community import app
-    from okto_pulse.community.adapters import composition
+    from pulse_lite import app
+    from pulse_lite.adapters import composition
 
     events: list[str] = []
 

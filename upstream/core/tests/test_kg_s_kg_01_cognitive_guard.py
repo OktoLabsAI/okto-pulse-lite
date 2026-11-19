@@ -27,7 +27,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.cognitive_policy import (
+from core.kg.cognitive_policy import (
     COGNITIVE_EDGE_TYPES,
     COGNITIVE_PROVENANCE_NODE_TYPES,
     DETERMINISTIC_EDGE_TYPES,
@@ -36,7 +36,7 @@ from okto_pulse.core.kg.cognitive_policy import (
     LayerViolationError,
     check_cognitive_edge_allowed,
 )
-from okto_pulse.core.kg.connectivity_guard import (
+from core.kg.connectivity_guard import (
     CANONICAL_LEARNING_WORKING_ONLY_REASON,
     MISSING_COGNITIVE_PROVENANCE_REASON,
     KGConnectivityOutcome,
@@ -44,13 +44,13 @@ from okto_pulse.core.kg.connectivity_guard import (
     KGNodeConnectivityGuard,
     KGNodeRef,
 )
-from okto_pulse.core.kg.primitives import (
+from core.kg.primitives import (
     KGPrimitiveError,
     add_edge_candidate,
     add_node_candidate,
     begin_consolidation,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     AddNodeCandidateRequest,
     BeginConsolidationRequest,
@@ -351,7 +351,7 @@ _FORBIDDEN_NEW_EDGE_NAMES = frozenset(
 
 def test_ts_kg_07_no_new_edge_names_introduced():
     from kg_schema_testing import MULTI_REL_TYPES, REL_TYPES
-    from okto_pulse.core.kg.schemas import KGEdgeType
+    from core.kg.schemas import KGEdgeType
 
     rel_names = {r[0] for r in REL_TYPES} | {m[0] for m in MULTI_REL_TYPES}
     dto_names = {e.value for e in KGEdgeType}
@@ -364,7 +364,7 @@ def test_ts_kg_07_no_new_edge_names_introduced():
 
 def test_ts_kg_07_taxonomy_reuses_validates_and_relates_to():
     from kg_schema_testing import relationship_endpoint_pairs
-    from okto_pulse.core.kg.schemas import KGEdgeType
+    from core.kg.schemas import KGEdgeType
 
     dto_names = {e.value for e in KGEdgeType}
     assert "validates" in dto_names

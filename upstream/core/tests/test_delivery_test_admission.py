@@ -2,11 +2,11 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.delivery_evidence import require_test_result_admission, evaluate_delivery_coverage, DeliveryContribution
-from okto_pulse.core.domain.enums import CardStatus, TestScenarioStatus as Result
+from core.domain.delivery_evidence import require_test_result_admission, evaluate_delivery_coverage, DeliveryContribution
+from core.domain.enums import CardStatus, TestScenarioStatus as Result
 from test_delivery_evidence_domain import SNAPSHOT as BASE, SCOPE
 from test_effective_delivery_coverage import case, planned_scenarios
-from okto_pulse.core.domain.effective_delivery_coverage import EffectiveDeliveryContext
+from core.domain.effective_delivery_coverage import EffectiveDeliveryContext
 
 inventory, implementations, tests = case()
 inventory = replace(inventory, rows=(replace(inventory.rows[0], contributions=inventory.rows[0].contributions[:1]),))

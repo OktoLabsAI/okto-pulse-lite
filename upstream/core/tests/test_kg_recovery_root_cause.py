@@ -18,10 +18,10 @@ import uuid
 import pytest
 import pytest_asyncio
 
-import okto_pulse.core.services.kg_health_service as kgh
-from okto_pulse.core.kg import health_state as hs
+import core.services.kg_health_service as kgh
+from core.kg import health_state as hs
 from sqlalchemy_test_models import Board
-from okto_pulse.core.services.kg_health_service import (
+from core.services.kg_health_service import (
     _build_kg_root_cause,
     _probe_rebuild_source_diagnostics,
     _probe_safe_write_diagnostics,
@@ -144,7 +144,7 @@ def test_root_cause_discovery_scope_matches_prefixed_classification_reason():
 
 def test_safe_write_probe_unknown_when_no_record(monkeypatch):
     monkeypatch.setattr(
-        "okto_pulse.core.kg.safe_write_lifecycle.get_lifecycle_counter_samples",
+        "core.kg.safe_write_lifecycle.get_lifecycle_counter_samples",
         lambda: [],
     )
     out = _probe_safe_write_diagnostics("board-x")
@@ -162,7 +162,7 @@ def test_safe_write_probe_reports_worst_and_drain_failure(monkeypatch):
         {"board_id": "other", "outcome": "boundary_violation", "count": 9},
     ]
     monkeypatch.setattr(
-        "okto_pulse.core.kg.safe_write_lifecycle.get_lifecycle_counter_samples",
+        "core.kg.safe_write_lifecycle.get_lifecycle_counter_samples",
         lambda: samples,
     )
     out = _probe_safe_write_diagnostics("board-x")
@@ -267,7 +267,7 @@ async def test_unavailable_source_drilldown_downgrades_healthy_to_at_risk(
 
 
 def test_canonical_debt_next_action_mapping():
-    from okto_pulse.core.services import canonical_debt_service as cds
+    from core.services import canonical_debt_service as cds
 
     f = cds._canonical_debt_next_action
     assert f("retry_scheduled", None) == "wait_for_scheduled_retry"
@@ -284,7 +284,7 @@ def test_canonical_debt_next_action_mapping():
 def test_canonical_debt_to_dict_includes_next_action():
     from types import SimpleNamespace
 
-    from okto_pulse.core.services.canonical_debt_service import canonical_debt_to_dict
+    from core.services.canonical_debt_service import canonical_debt_to_dict
 
     row = SimpleNamespace(
         id="cd1", board_id="b", artifact_type="spec", artifact_id="s1",
@@ -305,7 +305,7 @@ def test_canonical_debt_to_dict_includes_next_action():
 def test_dlq_row_to_dict_includes_next_action():
     from types import SimpleNamespace
 
-    from okto_pulse.core.services.dead_letter_inspector_service import _row_to_dict
+    from core.services.dead_letter_inspector_service import _row_to_dict
 
     row = SimpleNamespace(
         id="dl1", board_id="b", artifact_type="card", artifact_id="c1",
@@ -319,7 +319,7 @@ def test_dlq_row_to_dict_includes_next_action():
 
 
 def test_active_queue_next_action_mapping():
-    from okto_pulse.core.services.queue_health_service import _active_queue_next_action
+    from core.services.queue_health_service import _active_queue_next_action
 
     assert (
         _active_queue_next_action("backpressure", "running")

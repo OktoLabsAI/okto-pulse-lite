@@ -11,16 +11,16 @@ from sqlalchemy import insert, select, func, update
 
 from test_delivery_progress import db as _db
 from test_code_traceability_persistence import _attestation_bundle
-from okto_pulse.community.adapters.sqlalchemy_code_traceability import (
+from pulse_lite.adapters.sqlalchemy_code_traceability import (
     CommunitySqlAlchemyCodeInvestigationStore,
     CommunitySqlAlchemyCodeTraceabilityStore,
     _request_row,
     _receipt_row,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     Card,
     CodeInvestigationRequestRow,
@@ -32,24 +32,24 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     DomainEventRow,
     DomainEventHandlerExecution,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.code_traceability import (
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.code_traceability import (
     SubmitImplementationTargetExecutionUseCase,
 )
-from okto_pulse.core.application.use_cases.delivery_evidence import (
+from core.application.use_cases.delivery_evidence import (
     RecordCardDeliveryEvidenceUseCase,
 )
-from okto_pulse.core.models.delivery_evidence import (
+from core.models.delivery_evidence import (
     CardDeliveryEvidenceBatchCommand,
     CardDeliveryEvidenceCommand,
     DeliveryBatchEntryError,
 )
-from okto_pulse.core.services.code_investigation import (
+from core.services.code_investigation import (
     CodeInvestigationService,
     selector_scope_digest_for_card_targets,
 )
-from okto_pulse.core.services.implementation_targets import ImplementationTargetService
-from okto_pulse.core.domain.code_traceability import (
+from core.services.implementation_targets import ImplementationTargetService
+from core.domain.code_traceability import (
     code_investigation_observation_sha256_v2,
 )
 
@@ -149,7 +149,7 @@ async def composed(db, request):
         publish_domain_event=publish,
         agents=SimpleNamespace(agent_has_board_access=AsyncMock(return_value=True)),
     )
-    from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
     transaction = CommunityUnitOfWork(session)
     uow = SimpleNamespace(services=services, begin_write=transaction.begin_write,
         commit=AsyncMock(side_effect=transaction.commit), rollback=AsyncMock(side_effect=transaction.rollback))
@@ -341,7 +341,7 @@ async def test_invalid_origin_is_not_degraded_to_progress(composed):
 
 @pytest.mark.asyncio
 async def test_standalone_origin_keeps_its_commit_and_replay_contract(composed):
-    from okto_pulse.core.models.code_traceability import (
+    from core.models.code_traceability import (
         ImplementationTargetExecutionSubmission,
     )
 
@@ -373,12 +373,12 @@ async def test_rest_inline_and_mcp_replay_use_origin_composition(
     from contextlib import asynccontextmanager
     import httpx
     from test_code_traceability_rest import _projection_rest_app
-    from okto_pulse.community.api import code_traceability as api
-    from okto_pulse.core.application.use_cases import delivery_evidence as delivery_app
-    from okto_pulse.core.application.use_cases import code_traceability as origin_app
-    from okto_pulse.core.ports.authentication import Principal
-    from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-    from okto_pulse.core.mcp.code_traceability_tools import (
+    from pulse_lite.api import code_traceability as api
+    from core.application.use_cases import delivery_evidence as delivery_app
+    from core.application.use_cases import code_traceability as origin_app
+    from core.ports.authentication import Principal
+    from core.mcp.catalog import CoreMcpCatalog
+    from core.mcp.code_traceability_tools import (
         register_code_traceability_tools,
     )
 

@@ -9,23 +9,23 @@ from sqlalchemy.ext.asyncio import async_sessionmaker
 
 import test_adopted_delivery_report as adopted
 from test_native_delivery_currentness import advance_source
-from okto_pulse.community.adapters.mcp_auth import make_community_mcp_authenticator
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.mcp_auth import make_community_mcp_authenticator
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.adapters.sqlalchemy_models import (
     Agent, AgentBoard, Board, Card, CardDeliveryEvidenceRecordRow, PermissionPreset, Spec,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.mcp import server
-from okto_pulse.core.ports import McpCredential
-from okto_pulse.core.ports.mcp_resources import freeze_mcp_resource_catalog
-from okto_pulse.core.ports.permission_policy import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from core.domain.realm import RealmScope
+from core.mcp import server
+from core.ports import McpCredential
+from core.ports.mcp_resources import freeze_mcp_resource_catalog
+from core.ports.permission_policy import (
     builtin_permission_presets, flatten_permission_flags, get_permission_flag,
     registered_permission_flags, set_permission_flag,
 )
-from okto_pulse.core.runtime_registry import register_unit_of_work_factory
-from okto_pulse.core.services.main import AgentService
+from core.runtime_registry import register_unit_of_work_factory
+from core.services.main import AgentService
 
 ledger = adopted.ledger
 
@@ -100,9 +100,9 @@ async def test_executor_and_reviewer_handoff_preserves_report_and_grant_boundari
             seed.add(AgentBoard(id='grant-' + identity, agent_id=identity,
                 board_id=adopted.BOARD, granted_by='owner'))
         from datetime import datetime, timezone
-        from okto_pulse.community.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
-        from okto_pulse.core.domain.guideline_policy import PolicyEntityType
-        from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
+        from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
+        from core.domain.guideline_policy import PolicyEntityType
+        from core.domain.quality_canonicalization import canonical_sha256
 
         await seed.flush()
         await CommunitySqlAlchemySemanticGuidelineAssessment(seed).record_semantic_subject_mutation(
@@ -115,8 +115,8 @@ async def test_executor_and_reviewer_handoff_preserves_report_and_grant_boundari
         await seed.commit()
         await seed.close()
         register_unit_of_work_factory(CommunityUnitOfWorkFactory(factory))
-        from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-        from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
+        from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+        from core.ports.knowledge_propagation import register_knowledge_propagation_port
         register_knowledge_propagation_port(CommunitySqlAlchemyKnowledgePropagationStore(factory))
         server.register_mcp_authenticator(make_community_mcp_authenticator(session_factory=factory))
         server._permission_cache.clear()

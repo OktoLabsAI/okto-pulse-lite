@@ -1,5 +1,5 @@
 """Explicit submission bases: synthetic for pure contracts, native for writers."""
-from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
+from core.domain.spec_planning import SpecPlanningManifest
 
 
 def manifest_payload(spec_id, board_id="board-1", edition=1, version=1):
@@ -12,9 +12,9 @@ def manifest_payload(spec_id, board_id="board-1", edition=1, version=1):
 
 async def current_manifest(session, spec_id):
     from sqlalchemy import select
-    from okto_pulse.core.domain.realm import RealmScope
-    from okto_pulse.community.adapters.sqlalchemy_models import Spec
-    from okto_pulse.community.adapters.sqlalchemy_spec_planning_manifest import CommunitySpecPlanningManifest
+    from core.domain.realm import RealmScope
+    from pulse_lite.adapters.sqlalchemy_models import Spec
+    from pulse_lite.adapters.sqlalchemy_spec_planning_manifest import CommunitySpecPlanningManifest
 
     board_id = (await session.execute(select(Spec.board_id).where(Spec.id == spec_id))).scalar_one()
     manifest, = await CommunitySpecPlanningManifest(session, RealmScope.local()).read_many(

@@ -21,8 +21,8 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.server import (
+from core.mcp import server as mcp_server
+from core.mcp.server import (
     _decode_activity_cursor,
     _encode_activity_cursor,
 )

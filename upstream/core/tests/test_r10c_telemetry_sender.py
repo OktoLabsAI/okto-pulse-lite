@@ -19,9 +19,9 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.ports.telemetry import TelemetrySink
-from okto_pulse.core.telemetry.sender_registry import (
+from core.infra.config import CoreSettings
+from core.ports.telemetry import TelemetrySink
+from core.telemetry.sender_registry import (
     get_telemetry_sender,
     register_telemetry_sender_factory,
     reset_telemetry_sender_factory_for_tests,
@@ -48,9 +48,9 @@ def test_ts_025f3226_port_pure_and_registry_fail_closed(tmp_path, caplog):
     """R10-E Pass 2: registry has no factory → RuntimeError + structured error signal."""
     code = (
         "import sys\n"
-        "from okto_pulse.core.ports import TelemetrySink\n"
-        "heavy = [m for m in ('requests','okto_pulse.core.telemetry.sender',"
-        "'okto_pulse.community') if m in sys.modules]\n"
+        "from core.ports import TelemetrySink\n"
+        "heavy = [m for m in ('requests','core.telemetry.sender',"
+        "'pulse_lite') if m in sys.modules]\n"
         "assert heavy == [], heavy\n"
         "print('PURE_OK')\n"
     )
@@ -98,7 +98,7 @@ def test_registered_factory_short_circuits_fallback(tmp_path):
 # import-gate — blocks a new concrete sender / requests outside the allowlist.
 # ===========================================================================
 def test_sender_ownership_gate_blocks_new_concrete_and_requests(tmp_path):
-    from okto_pulse.core.application.boundary.telemetry_sender_ownership_gate import (
+    from core.application.boundary.telemetry_sender_ownership_gate import (
         LEDGERED_SENDER_FALLBACK,
         run_telemetry_sender_ownership_gate,
     )
@@ -119,7 +119,7 @@ def test_sender_ownership_gate_blocks_new_concrete_and_requests(tmp_path):
     tel.mkdir(parents=True)
     (tel / "rogue.py").write_text(
         "import requests\n"
-        "from okto_pulse.core.telemetry.sender import TelemetryBeaconSender as S\n"
+        "from core.telemetry.sender import TelemetryBeaconSender as S\n"
         "T = S\n"
         "def go(settings):\n    return T(settings, session=requests.Session())\n",
         encoding="utf-8",
@@ -132,7 +132,7 @@ def test_sender_ownership_gate_blocks_new_concrete_and_requests(tmp_path):
 
 
 def test_no_new_singleton():
-    from okto_pulse.core.application.boundary.singleton_gate import AntiSingletonGate
+    from core.application.boundary.singleton_gate import AntiSingletonGate
     sg = AntiSingletonGate().run()
     new_names = {n["name"] for n in sg.evidence["new_singletons"]}
     assert "_telemetry_sender_factory" not in new_names
@@ -162,8 +162,8 @@ _STALE_STAY_PATTERNS = (
 def test_guard_no_false_move_claims_in_core_sender_files():
     import re
 
-    import okto_pulse.core.application.boundary.telemetry_sender_ownership_gate as _g
-    import okto_pulse.core.telemetry.sender_registry as _r
+    import core.application.boundary.telemetry_sender_ownership_gate as _g
+    import core.telemetry.sender_registry as _r
 
     pats = [re.compile(p, re.IGNORECASE) for p in _FALSE_MOVE_PATTERNS]
     offenders: dict[str, list[str]] = {}

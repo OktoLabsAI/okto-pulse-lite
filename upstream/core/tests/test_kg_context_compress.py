@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import pytest
 
-from okto_pulse.core.kg.context_compress import (
+from core.kg.context_compress import (
     CompressionResult,
     compress_if_needed,
     default_token_count,

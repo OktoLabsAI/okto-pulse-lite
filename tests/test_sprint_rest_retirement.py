@@ -6,9 +6,9 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.router import api_router
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.router import api_router
 
 
 ROUTES = (
@@ -50,7 +50,7 @@ def test_direct_legacy_route_is_missing_before_dependencies(client, method, path
 
 
 def test_dedicated_router_and_request_schemas_are_not_shipped(client):
-    assert importlib.util.find_spec("okto_pulse.community.api.sprints") is None
+    assert importlib.util.find_spec("pulse_lite.api.sprints") is None
     document = client.app.openapi()
     for path in document["paths"]:
         assert not path.startswith("/api/v1/sprints/")

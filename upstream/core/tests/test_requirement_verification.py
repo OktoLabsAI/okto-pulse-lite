@@ -5,24 +5,24 @@ import copy
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.criterion_verification import (
+from core.domain.criterion_verification import (
     VERIFICATION_REQUIREMENT_FIELDS,
 )
-from okto_pulse.core.domain.requirement_verification import (
+from core.domain.requirement_verification import (
     RequirementVerification,
     requirement_verification_digest,
     validate_requirement_verification_references,
     verification_default_proposal,
 )
-from okto_pulse.core.domain.requirement_verification_resolution import (
+from core.domain.requirement_verification_resolution import (
     resolve_requirement_verification,
 )
-from okto_pulse.core.application.use_cases.requirement_verification import (
+from core.application.use_cases.requirement_verification import (
     GetRequirementVerificationCommand,
     RequirementVerificationReadError,
     project_requirement_verification,
 )
-from okto_pulse.core.models.schemas import (
+from core.models.schemas import (
     BusinessRule,
     IntegrationRequirement,
     ObservabilityRequirement,
@@ -464,7 +464,7 @@ def test_diamond_keeps_distinct_origins_without_duplicating_requirements():
 
 
 def test_limits_fail_closed_and_terminal_pagination_makes_progress(monkeypatch):
-    from okto_pulse.core.domain import requirement_verification_resolution as module
+    from core.domain import requirement_verification_resolution as module
 
     data = population()
     template = data["acceptance_criteria"][0]
@@ -506,11 +506,11 @@ async def test_real_writer_preserves_all_requirement_kinds_and_refusals_preserve
     from sqlalchemy import select, func
     from sqlalchemy_test_models import Spec, SpecHistory
     from test_criterion_verification import seed, create, criterion
-    from okto_pulse.core.domain.permissions import (
+    from core.domain.permissions import (
         get_builtin_presets,
         resolve_permissions,
     )
-    from okto_pulse.core.services.spec_structured_entities import (
+    from core.services.spec_structured_entities import (
         StructuredSpecEntityCommand,
         StructuredSpecEntityService,
     )

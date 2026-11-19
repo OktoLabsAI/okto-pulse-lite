@@ -5,18 +5,18 @@ import pytest
 from sqlalchemy import select, func, text, update, event
 from sqlalchemy.ext.asyncio import async_sessionmaker
 from sqlalchemy.exc import IntegrityError
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
 
 from test_delivery_progress import db
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Card, Spec, ActivityLog, DomainEventRow,
     TaskRequirementDecisionRow as Decision, TaskRequirementDecisionOperationRow as Operation,
 )
-from okto_pulse.community.adapters.readiness_invalidation_schema import install_readiness_invalidation_triggers
-from okto_pulse.core.application.use_cases.base import ActorContext, PermissionDeniedError
-from okto_pulse.core.application.use_cases.task_requirement_decision import GetTaskRequirementOptionsUseCase, RecordTaskRequirementDecisionUseCase, GetTaskRequirementHistoryUseCase
-from okto_pulse.core.models.task_requirement_decision import TaskRequirementOptionsQuery, TaskRequirementDecisionCommand, TaskRequirementHistoryQuery
+from pulse_lite.adapters.readiness_invalidation_schema import install_readiness_invalidation_triggers
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.task_requirement_decision import GetTaskRequirementOptionsUseCase, RecordTaskRequirementDecisionUseCase, GetTaskRequirementHistoryUseCase
+from core.models.task_requirement_decision import TaskRequirementOptionsQuery, TaskRequirementDecisionCommand, TaskRequirementHistoryQuery
 
 
 FLAGS = ['spec.entity.read', 'card.entity.read', 'code_traceability.evidence.read',

@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     AnalyticsExclusion,
     AnalyticsExclusionSummary,
     AnalyticsFilterClause,
@@ -12,7 +12,7 @@ from okto_pulse.core.ports.analytics_foundation import (
     AnalyticsPopulationScope,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.ports.spec_readiness import (
+from core.ports.spec_readiness import (
     SpecReadinessCheck,
     SpecReadinessCheckKind,
     SpecReadinessEvidenceState,
@@ -21,8 +21,8 @@ from okto_pulse.core.ports.spec_readiness import (
     SpecValidationMeasures,
     SpecValidationReadiness,
 )
-from okto_pulse.core.services.analytics_foundation import AnalyticsEvidenceBinding
-from okto_pulse.core.services.spec_readiness import (
+from core.services.analytics_foundation import AnalyticsEvidenceBinding
+from core.services.spec_readiness import (
     GovernedValidationEpisode,
     SpecReadinessService,
 )

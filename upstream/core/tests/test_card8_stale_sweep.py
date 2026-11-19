@@ -7,11 +7,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.events.handlers import kg_decay_tick
-from okto_pulse.core.kg import canonical_stale_reconciler as reconciler
-from okto_pulse.core.ports.consolidation import ConsolidationQueueRecord
-from okto_pulse.core.ports.stale_sweep import (
+from core.application.processors import consolidation
+from core.events.handlers import kg_decay_tick
+from core.kg import canonical_stale_reconciler as reconciler
+from core.ports.consolidation import ConsolidationQueueRecord
+from core.ports.stale_sweep import (
     StaleSweepBatchRequest,
     StaleSweepCandidate,
     StaleSweepRunAction,

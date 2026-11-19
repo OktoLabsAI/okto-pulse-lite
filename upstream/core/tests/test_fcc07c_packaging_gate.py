@@ -15,18 +15,18 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from okto_pulse.core.application.boundary.cli import main as boundary_cli_main
-from okto_pulse.core.application.boundary.conformance_matrix import (
+from core.application.boundary.cli import main as boundary_cli_main
+from core.application.boundary.conformance_matrix import (
     build_conformance_matrix,
 )
-from okto_pulse.core.application.boundary.dependency_conformance import (
+from core.application.boundary.dependency_conformance import (
     audit_dependency_conformance,
 )
-from okto_pulse.core.application.boundary.dependency_ledger import (
+from core.application.boundary.dependency_ledger import (
     build_dependency_ledger,
     normalize_token,
 )
-from okto_pulse.core.application.boundary.packaging_ownership_gate import (
+from core.application.boundary.packaging_ownership_gate import (
     OWNERSHIP_SURFACES,
     PackagingOwnershipGate,
     PackagingOwnershipGateInput,
@@ -289,14 +289,14 @@ def test_productive_community_import_blocks_via_import_boundary(tmp_path):
     pyproject, src = _repo(
         tmp_path,
         dependencies=[],
-        core_files={"application/use_case.py": "import okto_pulse.community.adapters\n"},
+        core_files={"application/use_case.py": "import pulse_lite.adapters\n"},
     )
 
     report = _run(tmp_path, pyproject, src, include_import_boundary=True)
 
     assert report.ok is False
     row = next(
-        r for r in report.blocking if r.symbol == "okto_pulse.community.adapters"
+        r for r in report.blocking if r.symbol == "pulse_lite.adapters"
     )
     assert row.surface == "source"
     assert row.classification == "community_owned"

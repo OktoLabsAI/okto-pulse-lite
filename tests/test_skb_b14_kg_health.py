@@ -7,15 +7,15 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.infra.database as database_module
-from okto_pulse.community.adapters.sqlalchemy_database import (
+import core.infra.database as database_module
+from pulse_lite.adapters.sqlalchemy_database import (
     get_engine,
     get_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_kg_health import (
+from pulse_lite.adapters.sqlalchemy_kg_health import (
     CommunitySqlAlchemyKGHealthReader,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
     Board,
     DomainEventHandlerExecution,

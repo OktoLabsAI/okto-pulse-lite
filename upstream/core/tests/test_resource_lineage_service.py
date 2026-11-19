@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import pytest
 from types import SimpleNamespace
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
-from okto_pulse.core.services.resource_lineage import (
+from core.services.resource_lineage import (
     AmbiguousResourceOrigin,
     LineageEntityRef,
     METRIC_DEDUP_GROUPS_TOTAL,

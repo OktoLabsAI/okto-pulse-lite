@@ -5,17 +5,17 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
-from okto_pulse.core.application.use_cases.policy_governance import ASSESSMENTS_READ
-from okto_pulse.core.application.use_cases.semantic_guideline_governance import (
+from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
+from core.application.use_cases.policy_governance import ASSESSMENTS_READ
+from core.application.use_cases.semantic_guideline_governance import (
     GetSemanticGuidelineAssessmentCommand, GetSemanticGuidelineAssessmentUseCase,
     ListSemanticGuidelineAssessmentsCommand, ListSemanticGuidelineAssessmentsUseCase,
     ListSemanticGuidelineFindingsCommand, ListSemanticGuidelineFindingsUseCase,
 )
-from okto_pulse.core.domain.guideline_policy import PolicyCurrentness
-from okto_pulse.core.domain.guideline_semantic_currentness import SemanticAssessmentCurrentness, SemanticAssessmentCurrentnessReason
-from okto_pulse.core.domain.guideline_semantic_projection import SemanticGuidelineProjection
-from okto_pulse.core.ports.guideline_policy import SemanticAssessmentListQuery, SemanticFindingListQuery, GuidelinePolicyInvalidCursor
+from core.domain.guideline_policy import PolicyCurrentness
+from core.domain.guideline_semantic_currentness import SemanticAssessmentCurrentness, SemanticAssessmentCurrentnessReason
+from core.domain.guideline_semantic_projection import SemanticGuidelineProjection
+from core.ports.guideline_policy import SemanticAssessmentListQuery, SemanticFindingListQuery, GuidelinePolicyInvalidCursor
 from test_native_semantic_history_currentness import _fixture
 
 

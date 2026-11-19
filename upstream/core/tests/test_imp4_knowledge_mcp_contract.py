@@ -10,21 +10,21 @@ from typing import Any, get_type_hints
 import pytest
 from pydantic import TypeAdapter, ValidationError
 
-from okto_pulse.core.application import knowledge_propagation_projection
-from okto_pulse.core.application import use_cases
-from okto_pulse.core.application.use_cases.base import EntityNotFoundError
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.outcome import coerce_mcp_tool_outcome
-from okto_pulse.core.models.knowledge_propagation import (
+from core.application import knowledge_propagation_projection
+from core.application import use_cases
+from core.application.use_cases.base import EntityNotFoundError
+from core.mcp import server
+from core.mcp.outcome import coerce_mcp_tool_outcome
+from core.models.knowledge_propagation import (
     KnowledgeAssignmentDropRequest,
     KnowledgeAssignmentRefreshRequest,
     KnowledgeAssignmentReplaceRequest,
     KnowledgePropagationEnvelopeV2,
 )
-from okto_pulse.core.ports.knowledge_propagation import (
+from core.ports.knowledge_propagation import (
     KnowledgePropagationPortError,
 )
-from okto_pulse.core.services.knowledge_propagation import (
+from core.services.knowledge_propagation import (
     KnowledgePropagationServiceError,
 )
 

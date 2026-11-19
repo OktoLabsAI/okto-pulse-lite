@@ -3,8 +3,8 @@ from sqlalchemy import update
 
 from test_delivery_inline_execution import composed as origin_composed, db as progress_db, command
 from test_delivery_progress import command as progress_command
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand, DeliveryEvidenceReadQuery
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand, DeliveryEvidenceReadQuery
 
 db = progress_db
 composed = origin_composed

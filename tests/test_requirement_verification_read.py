@@ -9,30 +9,30 @@ import pytest
 from fastmcp import Client
 from sqlalchemy import event, update
 
-from okto_pulse.community.adapters.mcp_host import CommunityMcpHostProvider
-from okto_pulse.community.adapters.sqlalchemy_models import Spec, Card
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.adapters.sqlalchemy_models import Spec, Card
+from pulse_lite.adapters.test_evidence import (
     CommunityTestEvidenceWriteVerifier,
 )
-from okto_pulse.core.ports.test_evidence import register_test_evidence_write_verifier
+from core.ports.test_evidence import register_test_evidence_write_verifier
 import test_evidence_v2_adapter as evidence_fixtures
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.inbound.rest_adapter import RESTAdapterContract
-from okto_pulse.core.application.use_cases.base import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
     EntityNotFoundError,
 )
-from okto_pulse.core.application.use_cases.requirement_verification import (
+from core.application.use_cases.requirement_verification import (
     GetRequirementVerificationCommand,
     GetRequirementVerificationUseCase,
 )
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.permissions import ALL_FLAGS
-from okto_pulse.core.ports.permission_policy import PermissionSet, set_permission_flag
-from okto_pulse.core.mcp import server
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.ports.mcp_resources import (
+from core.domain.execution_contract import new_execution_contract
+from core.domain.permissions import ALL_FLAGS
+from core.ports.permission_policy import PermissionSet, set_permission_flag
+from core.mcp import server
+from core.mcp.catalog import CoreMcpCatalog
+from core.ports.mcp_resources import (
     StaticMcpResourceCatalog,
     freeze_mcp_resource_catalog,
 )

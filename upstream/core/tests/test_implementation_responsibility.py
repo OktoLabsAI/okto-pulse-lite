@@ -5,14 +5,14 @@ from copy import deepcopy
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.domain.implementation_plan import (
+from core.domain.implementation_plan import (
     RequirementImplementationPlan,
     authored_contribution_card_ids,
 )
-from okto_pulse.core.domain.requirement_verification import (
+from core.domain.requirement_verification import (
     requirement_verification_digest,
 )
-from okto_pulse.core.ports.delivery_inventory import default_delivery_inventory_policy
+from core.ports.delivery_inventory import default_delivery_inventory_policy
 from test_requirement_verification import population, resolve, inherited
 
 
@@ -242,14 +242,14 @@ async def test_existing_structured_writer_persists_all_five_types_and_rejects_ba
     from sqlalchemy import select, func
     from sqlalchemy_test_models import Spec, Card, SpecHistory
     from test_criterion_verification import seed, create, criterion
-    from okto_pulse.core.domain.permissions import (
+    from core.domain.permissions import (
         get_builtin_presets,
         resolve_permissions,
     )
-    from okto_pulse.core.domain.criterion_verification import (
+    from core.domain.criterion_verification import (
         VERIFICATION_REQUIREMENT_FIELDS,
     )
-    from okto_pulse.core.services.spec_structured_entities import (
+    from core.services.spec_structured_entities import (
         StructuredSpecEntityCommand,
         StructuredSpecEntityService,
     )
@@ -394,7 +394,7 @@ async def test_existing_structured_writer_persists_all_five_types_and_rejects_ba
         )
         spec.status = "in_progress"
         await db.commit()
-        from okto_pulse.core.domain.human_validation_cycle import (
+        from core.domain.human_validation_cycle import (
             SubjectEditRequiresDraftError,
         )
 

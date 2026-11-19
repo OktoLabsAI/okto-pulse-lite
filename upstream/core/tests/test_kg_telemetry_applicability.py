@@ -5,16 +5,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.health_state import (
+from core.kg.health_state import (
     GraphTelemetry,
     HealthState,
     KGHealthStateClassifier,
     LockState,
     MetricStatus,
 )
-from okto_pulse.core.kg.interfaces.graph_runtime_store import GraphStorageFootprint
-from okto_pulse.core.kg.interfaces.storage_ref import StorageRef
-from okto_pulse.core.services import kg_health_service as service
+from core.kg.interfaces.graph_runtime_store import GraphStorageFootprint
+from core.kg.interfaces.storage_ref import StorageRef
+from core.services import kg_health_service as service
 
 
 def _classify(telemetry):

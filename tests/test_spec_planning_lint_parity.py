@@ -10,28 +10,28 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
-from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, Board, DomainEventRow, QualityAssessmentReceiptRow,
     Spec, SpecHistory, SpecValidationOperationReceiptRow,
 )
-from okto_pulse.community.adapters.sqlalchemy_quality_assessment import (
+from pulse_lite.adapters.sqlalchemy_quality_assessment import (
     CommunitySqlAlchemyQualityAssessmentPreflightReader,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.quality_assessment import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.quality_assessment import (
     GetRequirementLintPreflightCommand, GetRequirementLintPreflightUseCase,
     RecordRequirementLintCommand, RecordRequirementLintUseCase,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     FindingAnchorType, FindingSeverity, UnboundFindingAnchor, UnboundQualityFindingDraft,
 )
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
-from okto_pulse.core.mcp import server
-from okto_pulse.core.ports import relational_application
-from okto_pulse.core.services.main import SpecService
+from core.domain.realm import RealmScope
+from core.domain.spec_planning import SpecPlanningManifest
+from core.mcp import server
+from core.ports import relational_application
+from core.services.main import SpecService
 from test_spec_validation_native_gate import (
     db_factory, USER_ID, ACTOR, _decomposition_submit_data as decomposition_payload,
     _seed_native_checklist_board, _canonical_submit_data,
@@ -43,7 +43,7 @@ _NATIVE_LINT_GATE = SpecService._enforce_spec_requirement_lint_gate
 
 
 async def current_manifest(db, spec_id):
-    from okto_pulse.community.adapters.sqlalchemy_spec_planning_manifest import CommunitySpecPlanningManifest
+    from pulse_lite.adapters.sqlalchemy_spec_planning_manifest import CommunitySpecPlanningManifest
     spec = await db.get(Spec, spec_id)
     manifest, = await CommunitySpecPlanningManifest(db, RealmScope.local()).read_many(
         board_id=spec.board_id, spec_ids=(spec_id,),
@@ -58,7 +58,7 @@ def _validation_payload():
 
 @pytest_asyncio.fixture
 async def composition_client(db_factory, monkeypatch):
-    from okto_pulse.community.api import specs, allowed_transitions, auth_deps
+    from pulse_lite.api import specs, allowed_transitions, auth_deps
     # The reusable fixture bypasses lint for unrelated gate cases. This suite
     # restores the actual requirement-lint predicate before doing any work.
     monkeypatch.setattr(SpecService, '_enforce_spec_requirement_lint_gate', _NATIVE_LINT_GATE)

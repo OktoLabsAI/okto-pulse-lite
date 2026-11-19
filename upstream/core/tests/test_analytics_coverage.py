@@ -1,7 +1,7 @@
 """Coverage deduplicates exact current IDs and never counts old aliases."""
 
 import pytest
-from okto_pulse.community.api.analytics import _resolve_linked_criteria_to_indices
+from pulse_lite.api.analytics import _resolve_linked_criteria_to_indices
 
 AC_LIST = [{"id": f"ac_{index}", "text": f"Criterion {index}"} for index in range(10)]
 

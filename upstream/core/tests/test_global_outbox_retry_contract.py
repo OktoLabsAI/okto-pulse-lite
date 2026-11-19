@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock
 import pytest
 from sqlalchemy import text
 
-from okto_pulse.core.application.processors import global_outbox as worker_module
+from core.application.processors import global_outbox as worker_module
 from test_global_outbox_dead_letter_operations import _row
 
 

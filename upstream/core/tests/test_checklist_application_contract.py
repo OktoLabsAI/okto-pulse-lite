@@ -6,17 +6,17 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.application.use_cases.checklist import (
+from core.application.use_cases.checklist import (
     StartChecklistExecutionCommand,
     SubmitChecklistExecutionCommand,
     _preflight,
 )
-from okto_pulse.core.domain.checklist import (
+from core.domain.checklist import (
     ChecklistBinding,
     ChecklistMode,
     ChecklistSpecSnapshot,
 )
-from okto_pulse.core.services.checklist import ChecklistPortContractError
+from core.services.checklist import ChecklistPortContractError
 
 
 @pytest.mark.parametrize("field", ["expected_spec_edition", "idempotency_key", "binding_digest"])

@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 from fastapi import HTTPException
 
-from okto_pulse.community.api import specs
+from pulse_lite.api import specs
 
 
 class _Dump:

@@ -7,7 +7,7 @@ WITHOUT behavior drift.
 
 Consolidated proofs (Codex-mandated):
 - AST: all 33 spec tools strangled (no ``get_db_for_mcp``).
-- AST purity: ``mcp_spec_crud`` imports neither ``okto_pulse.core.mcp`` nor a
+- AST purity: ``mcp_spec_crud`` imports neither ``core.mcp`` nor a
   ``server.py`` helper.
 - AST commit-map: ``McpAddTestScenario`` commits in the use case; ``McpUpdate`` /
   ``McpDelete`` ``TestScenario`` do NOT (the service self-commits — no double commit).
@@ -34,7 +34,7 @@ import pytest
 from sqlalchemy import event, func, inspect, select
 from sqlalchemy.orm import Session
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,
@@ -126,14 +126,14 @@ def test_all_spec_tools_strangled():
 
 
 def test_mcp_spec_crud_is_transport_free():
-    from okto_pulse.core.application.use_cases import mcp_spec_crud
+    from core.application.use_cases import mcp_spec_crud
 
     src = Path(mcp_spec_crud.__file__).read_text(encoding="utf-8")
     bad = [
         (getattr(n, "module", None))
         for n in ast.walk(ast.parse(src))
         if isinstance(n, (ast.Import, ast.ImportFrom))
-        and (getattr(n, "module", None) or "").startswith("okto_pulse.core.mcp")
+        and (getattr(n, "module", None) or "").startswith("core.mcp")
     ]
     assert not bad, f"mcp_spec_crud must not import the MCP transport package: {bad}"
 
@@ -141,7 +141,7 @@ def test_mcp_spec_crud_is_transport_free():
 def test_test_scenario_commit_map_no_double_commit():
     """add commits in the use case; update/delete rely on SpecService self-commit and
     must NOT add a UoW commit (double-commit)."""
-    from okto_pulse.core.application.use_cases import mcp_spec_crud
+    from core.application.use_cases import mcp_spec_crud
 
     src = Path(mcp_spec_crud.__file__).read_text(encoding="utf-8")
     bodies = {
@@ -158,7 +158,7 @@ def test_test_scenario_commit_map_no_double_commit():
 
 
 def test_core_resolver_fr_then_tr_dedup_unresolved():
-    from okto_pulse.core.services.analytics_service import (
+    from core.services.analytics_service import (
         available_structured_ids,
         resolve_linked_requirement_tokens_to_fr_or_tr_ids,
     )
@@ -177,8 +177,8 @@ def test_core_resolver_fr_then_tr_dedup_unresolved():
 
 @pytest.mark.asyncio
 async def test_move_spec_refreshes_inside_transaction_before_commit() -> None:
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.core.application.use_cases.mcp_spec_crud import (
+    from core.application.use_cases.base import ActorContext
+    from core.application.use_cases.mcp_spec_crud import (
         McpMoveSpecCommand,
         McpMoveSpecUseCase,
     )
@@ -264,8 +264,8 @@ async def test_move_spec_refreshes_inside_transaction_before_commit() -> None:
 def test_api_contract_f9_f10_canonical_no_pydantic_url():
     from pydantic import ValidationError
 
-    from okto_pulse.core.mcp.server import _canonical_api_contract_error
-    from okto_pulse.core.models.schemas import ApiContract
+    from core.mcp.server import _canonical_api_contract_error
+    from core.models.schemas import ApiContract
 
     bad = {
         "id": "api_x",
@@ -290,7 +290,7 @@ def test_api_contract_f9_f10_canonical_no_pydantic_url():
 
 
 def _stub_ctx():
-    from okto_pulse.core.domain.permissions import get_builtin_presets, resolve_permissions
+    from core.domain.permissions import get_builtin_presets, resolve_permissions
     permissions = resolve_permissions(
         {"spec": {"qa": {"delete": True}}},
         next(p['flags'] for p in get_builtin_presets() if p['name'] == 'Spec'), None
@@ -314,12 +314,12 @@ def _auth():
 
 @pytest.fixture
 async def _seed():
-    from okto_pulse.core.domain.code_traceability import (
+    from core.domain.code_traceability import (
         DeliveryContext,
         DirectSpecDeliveryContextProvenance,
     )
-    from okto_pulse.core.infra.database import get_session_factory
-    from okto_pulse.core.domain.code_traceability import build_direct_spec_source_context_manifest
+    from core.infra.database import get_session_factory
+    from core.domain.code_traceability import build_direct_spec_source_context_manifest
 
     factory = get_session_factory()
     async with factory() as db:
@@ -388,7 +388,7 @@ async def _seed():
         db.add(spec)
         await db.flush()
         spec_id = spec.id
-        from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+        from core.domain.architecture_adoption import ArchitectureAdoptionScope
         spec.architecture_adoption = ArchitectureAdoptionScope(
             board_id=BOARD_ID, spec_id=spec_id, adopted_in_edition=4,
             actor_id=USER_ID, inherited_resource_ids=(),
@@ -470,7 +470,7 @@ async def test_update_spec_exposes_delivery_context_bootstrap(_seed) -> None:
 
 
 async def _call(tool: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     t = await mcp_server.mcp.get_tool(tool)
@@ -479,7 +479,7 @@ async def _call(tool: str, **kwargs) -> dict:
 
 async def _spec_mutation_state(spec_id: str) -> dict:
     """Capture persisted Spec state plus both mutation audit surfaces."""
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         spec = await db.get(Spec, spec_id)
@@ -582,7 +582,7 @@ async def test_move_spec_returns_committed_version(_seed) -> None:
     finally:
         event.remove(Session, "before_flush", bump_version_on_flush)
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         persisted = await db.get(Spec, _seed)
@@ -627,7 +627,7 @@ async def test_add_api_contract_roundtrip(_seed):
 
 @pytest.mark.asyncio
 async def test_get_spec_exposes_structured_families_and_archive_state(_seed):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         spec = await db.get(Spec, _seed)
@@ -979,7 +979,7 @@ async def test_link_task_foreign_card_fails_closed_without_audit(
 
 @pytest.mark.asyncio
 async def test_link_task_parents_same_board_roundtrip(_seed) -> None:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         spec = await db.get(Spec, _seed)
@@ -1054,7 +1054,7 @@ async def test_spec_qa_same_board_choice_answer_delete(_seed) -> None:
 
 @pytest.mark.asyncio
 async def test_spec_qa_child_must_belong_to_requested_spec_without_audit(_seed) -> None:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     other_spec_id = f"spec-qa-parent-{_seed[:8]}"
     other_qa_id = f"qa-other-parent-{_seed[:8]}"
@@ -1164,7 +1164,7 @@ async def test_spec_knowledge_same_board_lifecycle(_seed) -> None:
     )
     assert rejected["code"] == "knowledge_governance_invalid_metadata"
 
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async def kb_count() -> int:
         async with get_session_factory()() as db:

@@ -16,7 +16,7 @@ import os
 
 import pytest
 
-from okto_pulse.core.kg.interfaces import (
+from core.kg.interfaces import (
     GraphLifecycle,
     GraphRuntimeStore,
     GraphStatementResult,
@@ -24,7 +24,7 @@ from okto_pulse.core.kg.interfaces import (
     reset_registry_for_tests,
 )
 from kg_registry_testing import configure_test_kg_registry
-from okto_pulse.core.kg.schema_import_classification_gate import (
+from core.kg.schema_import_classification_gate import (
     run_kg_schema_import_classification_gate as run_gate,
 )
 
@@ -40,10 +40,10 @@ def _bid(tag: str) -> str:
 
 def test_gate_requires_runtime_lifecycle_ports_outside_adapter(tmp_path):
     (tmp_path / "p.py").write_text(
-        "from okto_pulse.core.kg.schema import board_kuzu_path\n", encoding="utf-8"
+        "from core.kg.schema import board_kuzu_path\n", encoding="utf-8"
     )
     (tmp_path / "l.py").write_text(
-        "from okto_pulse.core.kg.schema import close_all_connections\n", encoding="utf-8"
+        "from core.kg.schema import close_all_connections\n", encoding="utf-8"
     )
     report = run_gate(tmp_path)
     p = next(i for i in report.importers if i.file == "p.py")
@@ -56,7 +56,7 @@ def test_gate_blocks_premature_direct_kuzu_outside_adapter(tmp_path):
     # "moving Kùzu/Ladybug too early" surfaces as direct adapter-internal Kùzu
     # symbols used outside kg/providers/embedded.
     (tmp_path / "early.py").write_text(
-        "from okto_pulse.core.kg.schema import _open_kuzu_db\n", encoding="utf-8"
+        "from core.kg.schema import _open_kuzu_db\n", encoding="utf-8"
     )
     report = run_gate(tmp_path)
     early = next(i for i in report.importers if i.file == "early.py")

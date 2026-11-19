@@ -6,9 +6,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.primitives import KGPrimitiveError, _validate_local_edge_pair
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
-from okto_pulse.core.ports.mcp_resources import (
+from core.kg.primitives import KGPrimitiveError, _validate_local_edge_pair
+from core.kg.transaction import TransactionOrchestrator
+from core.ports.mcp_resources import (
     FORBIDDEN_COMMON_TERMS,
     scan_forbidden_text_surfaces,
 )
@@ -33,7 +33,7 @@ def _agent_doc_surface() -> str:
 
 
 def _agent_facing_common_surfaces() -> dict[str, str]:
-    from okto_pulse.core.mcp import server as mcp_server
+    from core.mcp import server as mcp_server
 
     base = Path(__file__).parents[1] / "src" / "okto_pulse" / "core" / "mcp"
     surfaces = {
@@ -47,7 +47,7 @@ def _agent_facing_common_surfaces() -> dict[str, str]:
 
 
 def _registered_tool_description_surfaces(mcp) -> dict[str, str]:
-    from okto_pulse.core.mcp.payload_budget import snapshot_tool_descriptions
+    from core.mcp.payload_budget import snapshot_tool_descriptions
 
     return {
         f"tool:{name}": description

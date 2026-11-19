@@ -24,14 +24,14 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_ledger import (
+from pulse_lite.adapters.sqlalchemy_delivery_ledger import (
     CommunitySqlAlchemyDeliveryLedger,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ArtifactDeletionTombstone,
     Board,
     ConsolidationQueue,
@@ -39,10 +39,10 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     GlobalUpdateOutbox,
     KGTakedownStateEvent,
 )
-from okto_pulse.community.adapters.sqlalchemy_takedown_telemetry import (
+from pulse_lite.adapters.sqlalchemy_takedown_telemetry import (
     CommunitySqlAlchemyTakedownTelemetry,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DeliveryAttemptEnvelope,
     DeliveryAttemptOutcome,
     DeliveryAttemptResult,
@@ -50,13 +50,13 @@ from okto_pulse.core.ports.delivery_ledger import (
     DeliveryTransferRequest,
     build_delivery_key,
 )
-from okto_pulse.core.ports.reconcile_intent import ReconcileIntentCreate
-from okto_pulse.core.ports.stale_sweep import (
+from core.ports.reconcile_intent import ReconcileIntentCreate
+from core.ports.stale_sweep import (
     StaleSweepBatchRequest,
     StaleSweepCandidate,
 )
-from okto_pulse.core.ports.takedown_telemetry import TakedownTelemetryQuery
-from okto_pulse.core.ports.tombstone import DeletionTombstoneAdvance
+from core.ports.takedown_telemetry import TakedownTelemetryQuery
+from core.ports.tombstone import DeletionTombstoneAdvance
 
 
 BOARD_ID = "spec-ts17-ts27-community-board"
@@ -432,7 +432,7 @@ def test_ts21_second_serve_instance_fails_before_worker_or_queue_touch(
 ) -> None:
     """TS21 uses a test-local live-owner lock; no server or worker is started."""
 
-    from okto_pulse.community import cli, serve_lock
+    from pulse_lite import cli, serve_lock
 
     data_dir = tmp_path / "ts21-data"
     database_path = data_dir / "data" / "pulse.db"
@@ -456,13 +456,13 @@ def test_ts21_second_serve_instance_fails_before_worker_or_queue_touch(
         encoding="utf-8",
     )
     run_calls: list[str] = []
-    fake_main = ModuleType("okto_pulse.community.main")
+    fake_main = ModuleType("pulse_lite.main")
 
     def _forbidden_run() -> None:
         run_calls.append("worker-started")
 
     fake_main.run = _forbidden_run  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, "okto_pulse.community.main", fake_main)
+    monkeypatch.setitem(sys.modules, "pulse_lite.main", fake_main)
     monkeypatch.setattr(cli, "_is_port_in_use", lambda _port: False)
     monkeypatch.setenv("DATA_DIR", str(data_dir))
     monkeypatch.setenv("OKTO_PULSE_NO_BANNER", "1")

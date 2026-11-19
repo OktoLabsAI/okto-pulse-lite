@@ -12,26 +12,26 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.sqlalchemy_checklist import (
+from pulse_lite.adapters.sqlalchemy_checklist import (
     CommunitySqlAlchemyChecklist,
 )
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.sqlalchemy_default_board_configuration import (
+from pulse_lite.adapters.sqlalchemy_default_board_configuration import (
     CommunitySqlAlchemyDefaultBoardConfigurationStore,
 )
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWork,
     build_community_unit_of_work_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog,
     Base,
     Board,
@@ -45,7 +45,7 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     DomainEventRow,
     Spec,
 )
-from okto_pulse.core.domain.checklist import (
+from core.domain.checklist import (
     SPECIFY_CHECKLIST_ITEM_IDS,
     SPECIFY_CHECKLIST_TEMPLATE_V1,
     ChecklistItemOutcome,
@@ -57,59 +57,59 @@ from okto_pulse.core.domain.checklist import (
     ChecklistSubmission,
     ChecklistTargetType,
 )
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.domain.permissions import get_builtin_presets
-from okto_pulse.core.events import EventBus
-from okto_pulse.core.events.handlers.checklist_binding_audit import (
+from core.domain.enums import SpecStatus
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
+from core.domain.realm import LOCAL_REALM_ID
+from core.domain.permissions import get_builtin_presets
+from core.events import EventBus
+from core.events.handlers.checklist_binding_audit import (
     ChecklistBindingAuditHandler,
 )
-from okto_pulse.core.events.types import ChecklistBindingChanged
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.application.use_cases.checklist import (
+from core.events.types import ChecklistBindingChanged
+from core.application.use_cases.base import ActorContext
+from core.application.use_cases.checklist import (
     StartChecklistExecutionCommand,
     StartChecklistExecutionUseCase,
     SubmitChecklistExecutionCommand,
     SubmitChecklistExecutionUseCase,
 )
-from okto_pulse.core.application.use_cases.admin_catalog import (
+from core.application.use_cases.admin_catalog import (
     DefaultBoardConfigCommand,
     GetBoardDefaultConfigDiffUseCase,
 )
-from okto_pulse.core.application.use_cases.create_board import (
+from core.application.use_cases.create_board import (
     CreateBoardCommand,
     CreateBoardUseCase,
 )
-from okto_pulse.core.application.use_cases.mcp_board_crud import (
+from core.application.use_cases.mcp_board_crud import (
     McpGetBoardDefaultConfigDiffCommand,
     McpGetBoardDefaultConfigDiffUseCase,
 )
-from okto_pulse.core.models import BoardCreate
-from okto_pulse.core.ports.checklist import (
+from core.models import BoardCreate
+from core.ports.checklist import (
     ChecklistListQuery,
     ChecklistPersistenceError,
     ChecklistSpecLifecycleConflict,
 )
-from okto_pulse.core.ports.default_board_configuration import (
+from core.ports.default_board_configuration import (
     register_default_board_configuration_store,
 )
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.ports.domain_event_delivery import (
     register_domain_event_publisher,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     register_relational_application_adapter,
 )
-from okto_pulse.core.runtime_registry import register_unit_of_work_factory
-from okto_pulse.core.services.checklist import (
+from core.runtime_registry import register_unit_of_work_factory
+from core.services.checklist import (
     ChecklistConflictError,
     ChecklistService,
 )
-from okto_pulse.core.services.default_board_configuration import (
+from core.services.default_board_configuration import (
     DefaultBoardConfigurationService,
 )
-from okto_pulse.core.services.ska_observability import (
+from core.services.ska_observability import (
     reset_ska_metric_samples_for_tests,
     ska_metric_samples,
 )
@@ -283,7 +283,7 @@ async def _complete(
 
 
 async def test_native_application_commands_preserve_start_submit_and_replay(session):
-    from okto_pulse.core.application.use_cases.checklist import GetChecklistBindingCommand, GetChecklistBindingUseCase
+    from core.application.use_cases.checklist import GetChecklistBindingCommand, GetChecklistBindingUseCase
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     adapter = CommunitySqlAlchemyChecklist(session)
     service = ChecklistService()
@@ -1275,7 +1275,7 @@ async def test_board_bootstrap_rolls_back_board_binding_history_and_outbox(
     session: AsyncSession,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import okto_pulse.core.events as events
+    import core.events as events
 
     register_relational_application_adapter(
         CommunityRelationalApplicationAdapter()

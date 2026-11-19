@@ -6,9 +6,9 @@ import pytest
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.core.ports.application_persistence import (
+from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from core.ports.application_persistence import (
     ApplicationFilter, ApplicationGroupCountQuery, ApplicationQuery, ApplicationRecord,
 )
 

@@ -7,16 +7,16 @@ import pytest
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from okto_pulse.community.adapters.sqlalchemy_models import ArchitectureDesign, Board, Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.application.use_cases.architecture_classification_review import (
+from pulse_lite.adapters.sqlalchemy_models import ArchitectureDesign, Board, Card, Spec
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.application.use_cases.architecture_classification_review import (
     GetArchitectureClassificationsCommand, GetArchitectureClassificationsUseCase,
 )
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.architecture_classification import ArchitectureClassificationBatch
-from okto_pulse.core.services.architecture_candidates import load_spec_architecture_candidates
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_classification import ArchitectureClassificationBatch
+from core.services.architecture_candidates import load_spec_architecture_candidates
 
 import test_architecture_classification_use_case as writes
 import test_architecture_classification_transports as transports
@@ -46,10 +46,10 @@ async def batch(db, spec_id, candidate, intent, key):
 
 async def allocated_ir_snapshot(db, ir_id):
     """Persist a Draft planning allocation, then read its actual Card inventory."""
-    from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-    from okto_pulse.core.domain.delivery_evidence import CardDeliveryScope
-    from okto_pulse.core.domain.execution_contract import new_execution_contract
-    from okto_pulse.core.domain.delivery_inventory import COLLECTIONS
+    from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+    from core.domain.delivery_evidence import CardDeliveryScope
+    from core.domain.execution_contract import new_execution_contract
+    from core.domain.delivery_inventory import COLLECTIONS
     spec = await db.get(Spec, 'spec', populate_existing=True)
     for _, field in COLLECTIONS:
         if getattr(spec, field) is None:
@@ -223,7 +223,7 @@ async def test_association_preserves_pending_local_delivery_and_rejects_foreign_
     assert saved['created_ir_ids'] == []
     inventory = await allocated_ir_snapshot(db, 'ir_existing')
     assert {item.binding.obligation_ref for item in inventory.obligations} == {'ir:ir_existing'}
-    from okto_pulse.core.domain.delivery_evidence import evaluate_delivery_coverage
+    from core.domain.delivery_evidence import evaluate_delivery_coverage
     assert not evaluate_delivery_coverage(inventory).allowed
     assert not inventory.implementations and not inventory.tests
     db.add(Spec(architecture_adoption=ArchitectureAdoptionScope(board_id="board", spec_id="foreign-spec", adopted_in_edition=1, actor_id="author", inherited_resource_ids=()).model_dump(mode="json"), id='foreign-spec', board_id='board', title='Other scope', created_by='author',
@@ -264,16 +264,16 @@ async def test_embedded_gate_instructions_remain_data_after_promotion(classified
     assert (spec.status, spec.validations, spec.evaluations, spec.execution_contract,
             spec.skip_delivery_evidence, spec.skip_test_coverage) == before
     assert directive in str(spec.integration_requirements)
-    from okto_pulse.core.services.main import SpecService
+    from core.services.main import SpecService
     with pytest.raises(ValueError, match='spec_execution_contract_required'):
         await SpecService(db).require_execution_contract_ready(spec)
 
 
 @pytest.mark.asyncio
 async def test_promoted_ir_cannot_be_dismissed_as_context_in_approved_scope(classified_context):
-    from okto_pulse.core.domain.human_validation_cycle import SubjectEditRequiresDraftError
-    from okto_pulse.core.ports.permission_policy import set_permission_flag
-    from okto_pulse.core.services.delivery_evidence import require_spec_delivery
+    from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
+    from core.ports.permission_policy import set_permission_flag
+    from core.services.delivery_evidence import require_spec_delivery
     from test_delivery_reused_impact import register_report_adapters
     db = classified_context
     register_report_adapters()
@@ -307,13 +307,13 @@ async def test_promoted_ir_cannot_be_dismissed_as_context_in_approved_scope(clas
 @pytest.mark.asyncio
 async def test_source_withdrawal_preserves_promoted_obligations_and_classification_history(classified_context, tmp_path):
     from types import SimpleNamespace
-    from okto_pulse.community.adapters.relational_effects import register_community_relational_effects
-    from okto_pulse.community.api.architecture import router
-    from okto_pulse.community.adapters.sqlalchemy_models import ArchitectureCandidateDecisionRow, DomainEventRow
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-    from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
-    from okto_pulse.core.services.delivery_evidence import require_spec_delivery
-    from okto_pulse.core.services.main import SpecService
+    from pulse_lite.adapters.relational_effects import register_community_relational_effects
+    from pulse_lite.api.architecture import router
+    from pulse_lite.adapters.sqlalchemy_models import ArchitectureCandidateDecisionRow, DomainEventRow
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+    from core.ports.knowledge_propagation import register_knowledge_propagation_port
+    from core.services.delivery_evidence import require_spec_delivery
+    from core.services.main import SpecService
     from test_delivery_reused_impact import register_report_adapters
     db = classified_context
     register_report_adapters()

@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from okto_pulse.core.ports.analytics_foundation import (
+from core.ports.analytics_foundation import (
     AnalyticsExclusion,
     AnalyticsExclusionSummary,
     AnalyticsFilterClause,
@@ -12,7 +12,7 @@ from okto_pulse.core.ports.analytics_foundation import (
     AnalyticsPopulationScope,
     AnalyticsUtcWindow,
 )
-from okto_pulse.core.ports.policy_resource_readiness import (
+from core.ports.policy_resource_readiness import (
     GovernanceCurrentness,
     PolicyAuthority,
     PolicyExceptionKind,
@@ -26,7 +26,7 @@ from okto_pulse.core.ports.policy_resource_readiness import (
     ResourceL2State,
     ResourceType,
 )
-from okto_pulse.core.services.policy_resource_readiness import (
+from core.services.policy_resource_readiness import (
     PolicyResourceReadinessService,
 )
 

@@ -18,9 +18,9 @@ import pytest
 from pydantic import TypeAdapter
 
 from mcp_runtime_testing import register_mcp_test_runtime
-from okto_pulse.core.application.use_cases.entity_pagination import EntityPageService
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.services.main import BoardService, IdeationService, RefinementService, SpecService, StoryService
+from core.application.use_cases.entity_pagination import EntityPageService
+from core.mcp import server as mcp_server
+from core.services.main import BoardService, IdeationService, RefinementService, SpecService, StoryService
 from sqlalchemy_test_models import (
     Board,
     Card,

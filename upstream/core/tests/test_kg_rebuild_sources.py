@@ -18,7 +18,7 @@ from source_reader_schema_testing import (
     insert_source_board,
 )
 
-from okto_pulse.core.kg.rebuild_confirmation import (
+from core.kg.rebuild_confirmation import (
     CANONICAL_OPERATIONS,
     ConfirmationOutcome,
     RebuildConfirmationStore,
@@ -27,11 +27,11 @@ from okto_pulse.core.kg.rebuild_confirmation import (
     get_confirmation_samples,
     reset_confirmation_counter,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import (
+from core.kg.interfaces.rebuild_audit_storage import (
     REBUILD_AUDIT_GLOBAL_BOARD_ID,
     RebuildAuditKey,
 )
-from okto_pulse.core.kg.rebuild_sources import (
+from core.kg.rebuild_sources import (
     CANONICAL_ARTIFACT_TYPES,
     EnumerationOutcome,
     KGRebuildSourceManifest,
@@ -42,10 +42,10 @@ from okto_pulse.core.kg.rebuild_sources import (
     get_enumeration_counter_labels,
     reset_enumeration_counter,
 )
-from okto_pulse.core.kg.source_maturity import classify_source_for_kg
+from core.kg.source_maturity import classify_source_for_kg
 
 _board_source_reader = pytest.importorskip(
-    "okto_pulse.community.adapters.board_source_reader",
+    "pulse_lite.adapters.board_source_reader",
     reason="AF-04 Community integration test requires the Community board source reader.",
 )
 BoardSourceStore = _board_source_reader.BoardSourceStore
@@ -777,7 +777,7 @@ def test_manifest_load_verified_rejects_identity_and_payload_tamper(
 def test_manifest_load_verified_recomputes_partition_hash_after_valid_digest(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.kg.rebuild_sources import _manifest_payload_digest
+    from core.kg.rebuild_sources import _manifest_payload_digest
 
     source_set = RebuildSourceEnumerator(source_store=lambda _b: [_row()]).enumerate(
         board_id="b1"
@@ -804,7 +804,7 @@ def test_manifest_load_verified_recomputes_partition_hash_after_valid_digest(
 
 def test_manifest_revalidate_detects_drift(tmp_path: Path):
     # Pure discovery and instrumented revalidation share the current contract.
-    from okto_pulse.core.kg.rebuild_sources import SourceSetRevalidation
+    from core.kg.rebuild_sources import SourceSetRevalidation
 
     enum_a = RebuildSourceEnumerator(source_store=lambda _b: [_row(id_="a")])
     source_a = enum_a.enumerate(board_id="b1")
@@ -1004,7 +1004,7 @@ def test_revoke_unconsumed_is_scope_bound_idempotent_and_burns_raw_token(
 def test_revoke_unconsumed_completes_receipt_before_unlink_crash_cut(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.kg.rebuild_audit import confirmation_fingerprint
+    from core.kg.rebuild_audit import confirmation_fingerprint
 
     store = _store(tmp_path)
     token = store.issue(
@@ -1255,7 +1255,7 @@ def test_canonical_operations_includes_rebuild_and_reset():
 def test_manifest_load_rejects_path_traversal_and_alias(tmp_path: Path):
     """val_d0da4a75 #2: malformed manifest_ref values must be rejected
     by the load path before any filesystem access."""
-    from okto_pulse.core.kg.rebuild_sources import KGRebuildSourceManifest
+    from core.kg.rebuild_sources import KGRebuildSourceManifest
 
     store = KGRebuildSourceManifest(base_dir=tmp_path)
     # Place a legitimate manifest so traversal targets are visible.
@@ -1286,7 +1286,7 @@ def test_manifest_load_rejects_path_traversal_and_alias(tmp_path: Path):
 def test_manifest_build_rejects_short_or_invalid_preflight_hash(tmp_path: Path):
     """val_d0da4a75 #3: KGRebuildSourceManifest.build validates
     preflight_hash as canonical sha256 hex 64 chars before building."""
-    from okto_pulse.core.kg.rebuild_sources import KGRebuildSourceManifest
+    from core.kg.rebuild_sources import KGRebuildSourceManifest
 
     enum = RebuildSourceEnumerator(source_store=lambda _b: [_row()])
     source_set = enum.enumerate(board_id="b1")
@@ -1297,7 +1297,7 @@ def test_manifest_build_rejects_short_or_invalid_preflight_hash(tmp_path: Path):
 
 
 def test_validate_preflight_hash_accepts_canonical():
-    from okto_pulse.core.kg.rebuild_sources import validate_preflight_hash
+    from core.kg.rebuild_sources import validate_preflight_hash
 
     canonical = "abcdef0123456789" * 4  # 64 hex chars
     assert validate_preflight_hash(canonical) == canonical
@@ -1308,7 +1308,7 @@ def test_validate_preflight_hash_accepts_canonical():
 
 
 def test_validate_manifest_ref_rejects_traversal_and_alias():
-    from okto_pulse.core.kg.rebuild_sources import validate_manifest_ref
+    from core.kg.rebuild_sources import validate_manifest_ref
 
     # Happy path: shape produced by build()
     validate_manifest_ref("rebuild_manifest_abc123_-XYZ")
@@ -1383,7 +1383,7 @@ def test_old_manifest_cannot_rebaseline_even_with_identical_current_hash(
     tmp_path, old_version
 ):
     from dataclasses import replace
-    from okto_pulse.core.kg.rebuild_sources import SourceSetRevalidation
+    from core.kg.rebuild_sources import SourceSetRevalidation
 
     source_set = RebuildSourceEnumerator(source_store=lambda _b: [_row()]).enumerate(
         board_id="b1"

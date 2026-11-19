@@ -17,7 +17,7 @@ import uuid
 from pathlib import Path
 
 
-from okto_pulse.core.mcp import server as mcp_server
+from core.mcp import server as mcp_server
 
 TOOL = "okto_pulse_kg_dead_letter_list"
 USER_ID = "dlq-mcp-r01a-agent"
@@ -67,7 +67,7 @@ async def _insert_dlq_row(db, board_id: str, idx: int) -> str:
 
 
 async def _call_tool(**kwargs) -> str:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     tool = await mcp_server.mcp.get_tool(TOOL)
@@ -115,7 +115,7 @@ def test_permission_cache_invalidation_baseline_intact() -> None:
     assert callable(getattr(mcp_server, "invalidate_agent_cache", None))
     assert callable(getattr(mcp_server, "_get_agent_ctx", None))
 
-    from okto_pulse.community.api import agents as agents_api
+    from pulse_lite.api import agents as agents_api
 
     tree = ast.parse(Path(agents_api.__file__).read_text(encoding="utf-8"))
     invalidating: set[str] = set()

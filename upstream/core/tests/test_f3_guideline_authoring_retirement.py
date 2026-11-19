@@ -6,28 +6,28 @@ import json
 
 import pytest
 
-from okto_pulse.core.application.use_cases.policy_governance import (
+from core.application.use_cases.policy_governance import (
     CreateGuidelineRevisionCommand, CreateGuidelineRevisionUseCase,
     METRICS_AUTHOR, REVISIONS_CREATE,
 )
-from okto_pulse.core.domain.guideline_lifecycle import (
+from core.domain.guideline_lifecycle import (
     GuidelinePatchCommand, GuidelineRevisionPatch,
     execute_guideline_patch,
 )
-from okto_pulse.core.domain.guideline_policy import PolicyEntityType, GuidelinePolicyContractError
-from okto_pulse.core.domain.guideline_import_export import (
+from core.domain.guideline_policy import PolicyEntityType, GuidelinePolicyContractError
+from core.domain.guideline_import_export import (
     GuidelineExportSnapshot, build_guideline_export_v3, guideline_export_payload,
     GuidelineImportExportError, guideline_export_json_bytes,
     parse_guideline_export, plan_guideline_import,
 )
-from okto_pulse.core.ports.guideline_policy import GuidelineRevisionReplay
+from core.ports.guideline_policy import GuidelineRevisionReplay
 from test_skb_b12_guideline_import_export_domain import (
     _aggregate, _envelope, _metric, _revision,
 )
 from test_skb_b13_policy_governance_use_cases import (
     NOW, _GovernanceUow, _UnboundGlobalPolicyPort, _owner_actor,
 )
-from okto_pulse.core.application.use_cases.guideline_import_export import (
+from core.application.use_cases.guideline_import_export import (
     ImportGuidelinePolicyCommand, ImportGuidelinePolicyUseCase,
 )
 from test_skb_b12_guideline_import_export_use_case import ACTOR, _Port, _Uow

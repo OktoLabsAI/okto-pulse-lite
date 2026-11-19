@@ -15,7 +15,7 @@ def test_global_version_flag_outputs_version_and_exits_cleanly():
             sys.executable,
             "-c",
             "import sys; sys.path.insert(0, r'{}'); "
-            "from okto_pulse.community.cli import main; main()".format(str(REPO_SRC)),
+            "from pulse_lite.cli import main; main()".format(str(REPO_SRC)),
             "--version",
         ],
         capture_output=True,

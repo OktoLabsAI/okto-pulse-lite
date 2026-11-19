@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.kg.interfaces import registry
-from okto_pulse.core.kg.tier_power import execute_cypher_read_only
+from core.kg.interfaces import registry
+from core.kg.tier_power import execute_cypher_read_only
 
 
 @pytest.mark.parametrize("include_working", [False, True])

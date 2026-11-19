@@ -8,36 +8,36 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import func, select, update
 
-from okto_pulse.core.application.processors.consolidation import _spec_to_dict
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.consolidation import _spec_to_dict
+from core.application.processors.deterministic_kg import (
     DeterministicWorker,
 )
-from okto_pulse.core.application.use_cases import (
+from core.application.use_cases import (
     CreateSpecCommand,
     CreateSpecUseCase,
     UpdateSpecCommand,
     UpdateSpecUseCase,
 )
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.enums import (
+from core.application.use_cases.base import ActorContext
+from core.domain.enums import (
     IdeationComplexity,
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.infra.database import get_session_factory
-from okto_pulse.core.models.schemas import SpecCreate, SpecMove, SpecUpdate
-from okto_pulse.core.services.effective_resource_propagation import (
+from core.domain.realm import LOCAL_REALM_ID
+from core.infra.database import get_session_factory
+from core.models.schemas import SpecCreate, SpecMove, SpecUpdate
+from core.services.effective_resource_propagation import (
     ResourceLineageResolutionError,
 )
-from okto_pulse.core.services.main import (
+from core.services.main import (
     IdeationService,
     RefinementService,
     SpecLineagePreflightError,
     SpecService,
 )
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeDeliveryContextRequired,
     CodeDeliveryContextOverrideReasonRequired,
     DeliveryContext,
@@ -618,7 +618,7 @@ async def test_refinement_derive_rechecks_reopened_ideation_before_preflights(
         raise AssertionError("artifact preflight must not run for invalid lineage")
 
     monkeypatch.setattr(
-        "okto_pulse.core.services.main.validate_artifact_selections",
+        "core.services.main.validate_artifact_selections",
         _unexpected_artifact_preflight,
     )
 
@@ -689,7 +689,7 @@ async def test_refinement_only_missing_ancestor_uses_typed_lineage_error(monkeyp
         return None
 
     monkeypatch.setattr(
-        "okto_pulse.core.services.main._application_get",
+        "core.services.main._application_get",
         _fake_get,
     )
 

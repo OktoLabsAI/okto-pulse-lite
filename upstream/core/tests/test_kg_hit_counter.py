@@ -20,8 +20,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from okto_pulse.core.composition import RuntimeComposition, runtime_composition_scope
-from okto_pulse.core.kg.kg_service import (
+from core.composition import RuntimeComposition, runtime_composition_scope
+from core.kg.kg_service import (
     HIT_FLUSH_THRESHOLD,
     KGService,
     _HIT_LOCKS,
@@ -31,7 +31,7 @@ from okto_pulse.core.kg.kg_service import (
     _hits_snapshot,
     _reset_hit_state_for_tests,
 )
-from okto_pulse.core.kg.guarded_write import GuardedWriteError
+from core.kg.guarded_write import GuardedWriteError
 
 
 class _StubBoardConnection:
@@ -69,7 +69,7 @@ def stub_conn():
 
     with (
         patch(
-            "okto_pulse.core.kg.kg_service._flush_to_graph",
+            "core.kg.kg_service._flush_to_graph",
             side_effect=(
                 lambda _board_id, _node_type, node_id, delta, _now_iso: (
                     conn.execute(
@@ -80,7 +80,7 @@ def stub_conn():
             ),
         ),
         patch(
-            "okto_pulse.core.kg.guarded_write.guarded_board_write",
+            "core.kg.guarded_write.guarded_board_write",
             _guard,
         ),
     ):
@@ -213,7 +213,7 @@ def test_runtime_compositions_do_not_share_hit_cache_state():
 async def test_possible_hit_autocommit_runs_lifecycle_before_error_is_swallowed(
     monkeypatch,
 ):
-    from okto_pulse.core.kg import guarded_write, kg_service
+    from core.kg import guarded_write, kg_service
 
     _reset_hit_state_for_tests()
     key = ("board-hit-partial", "node-hit-partial")
@@ -250,7 +250,7 @@ async def test_possible_hit_autocommit_runs_lifecycle_before_error_is_swallowed(
 async def test_hit_lifecycle_failure_is_visible_and_keeps_pending_counter(
     monkeypatch,
 ):
-    from okto_pulse.core.kg import guarded_write, kg_service
+    from core.kg import guarded_write, kg_service
 
     _reset_hit_state_for_tests()
     key = ("board-hit-lifecycle", "node-hit-lifecycle")

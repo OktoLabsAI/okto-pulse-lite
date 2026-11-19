@@ -8,10 +8,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.core.events.handlers.cognitive_extraction import (
+from core.events.handlers.cognitive_extraction import (
     CognitiveExtractionHandler,
 )
-from okto_pulse.core.events.types import CardMoved
+from core.events.types import CardMoved
 from sqlalchemy_test_models import CardType
 
 
@@ -75,7 +75,7 @@ async def test_to_status_not_done_short_circuits(caplog):
     handler = CognitiveExtractionHandler()
     sess = _make_session(card=_bug_card())
     event = _moved_event(to_status="in_progress")
-    with caplog.at_level(logging.INFO, logger="okto_pulse.core.events.cognitive_extraction"):
+    with caplog.at_level(logging.INFO, logger="core.events.cognitive_extraction"):
         await handler.handle(event, sess)
     assert sess.get.await_count == 0  # never even loaded the card
     assert not caplog.records
@@ -86,7 +86,7 @@ async def test_card_not_found_logs_skipped(caplog):
     handler = CognitiveExtractionHandler()
     sess = _make_session(card=None)
     event = _moved_event()
-    with caplog.at_level(logging.DEBUG, logger="okto_pulse.core.events.cognitive_extraction"):
+    with caplog.at_level(logging.DEBUG, logger="core.events.cognitive_extraction"):
         await handler.handle(event, sess)
     assert any("card_not_found" in r.message for r in caplog.records)
 
@@ -99,7 +99,7 @@ async def test_bug_done_short_action_plan_skips_learning(caplog):
         card=_bug_card(action_plan="a" * 30),
         board=_board(llm_config={"provider": "openai", "model": "x"}),
     )
-    with caplog.at_level(logging.INFO, logger="okto_pulse.core.events.cognitive_extraction"):
+    with caplog.at_level(logging.INFO, logger="core.events.cognitive_extraction"):
         await handler.handle(_moved_event(), sess)
     assert not any("learning" in r.message for r in caplog.records)
 
@@ -113,7 +113,7 @@ async def test_bug_done_no_llm_config_does_not_infer_learning(caplog, monkeypatc
         card=_bug_card(action_plan="x" * 200),
         board=_board(llm_config=None),
     )
-    with caplog.at_level(logging.INFO, logger="okto_pulse.core.events.cognitive_extraction"):
+    with caplog.at_level(logging.INFO, logger="core.events.cognitive_extraction"):
         await handler.handle(_moved_event(), sess)
     assert not any("learning" in r.message for r in caplog.records)
 
@@ -122,7 +122,7 @@ async def test_bug_done_no_llm_config_does_not_infer_learning(caplog, monkeypatc
 async def test_bug_done_with_llm_config_neither_infers_nor_enqueues(caplog, monkeypatch):
     """KG7.4/7.7: historical config cannot activate new inferred debt."""
     from unittest.mock import Mock
-    from okto_pulse.core.kg import cognitive_closeout_production
+    from core.kg import cognitive_closeout_production
     handler = CognitiveExtractionHandler()
     enqueue = Mock(side_effect=AssertionError("Done alone is not authored admission"))
     assert not hasattr(handler, "_maybe_extract_learning")
@@ -131,7 +131,7 @@ async def test_bug_done_with_llm_config_neither_infers_nor_enqueues(caplog, monk
         card=_bug_card(action_plan="x" * 200),
         board=_board(llm_config={"provider": "openai", "model": "gpt-4o-mini"}),
     )
-    with caplog.at_level(logging.INFO, logger="okto_pulse.core.events.cognitive_extraction"):
+    with caplog.at_level(logging.INFO, logger="core.events.cognitive_extraction"):
         await handler.handle(_moved_event(), sess)
     enqueue.assert_not_called()
     assert not any("learning" in r.message for r in caplog.records)
@@ -153,7 +153,7 @@ async def test_card_with_spec_emits_alternative_and_assumption(caplog):
         board=_board(llm_config=None),
         spec=spec,
     )
-    with caplog.at_level(logging.INFO, logger="okto_pulse.core.events.cognitive_extraction"):
+    with caplog.at_level(logging.INFO, logger="core.events.cognitive_extraction"):
         await handler.handle(_moved_event(), sess)
     alts = [r for r in caplog.records if "alternative.candidate" in r.message]
     asss = [r for r in caplog.records if "assumption.candidate" in r.message]
@@ -171,7 +171,7 @@ async def test_card_without_spec_skips_alt_assumption(caplog):
         ),
         board=_board(llm_config=None),
     )
-    with caplog.at_level(logging.INFO, logger="okto_pulse.core.events.cognitive_extraction"):
+    with caplog.at_level(logging.INFO, logger="core.events.cognitive_extraction"):
         await handler.handle(_moved_event(card_id="c2"), sess)
     assert not any(
         "alternative.candidate" in r.message or "assumption.candidate" in r.message

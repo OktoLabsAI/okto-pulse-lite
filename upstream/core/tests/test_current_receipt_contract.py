@@ -2,12 +2,12 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeTraceabilityContractError,
     SourceContextCurrentReceiptV2,
     aggregate_current_contextual_investigation_outcome_v2,
 )
-from okto_pulse.core.models.code_traceability import CodeInvestigationReceiptView
+from core.models.code_traceability import CodeInvestigationReceiptView
 from test_code_traceability_contracts import receipt
 
 

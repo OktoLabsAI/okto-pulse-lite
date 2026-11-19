@@ -16,7 +16,7 @@ human REST endpoint over a seeded open debt.
 
 from __future__ import annotations
 
-from okto_pulse.core.domain.permissions import PermissionSet
+from core.domain.permissions import PermissionSet
 
 from mcp_runtime_testing import register_mcp_test_runtime
 
@@ -33,22 +33,22 @@ from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWork
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_r5i5_"))
 
-import okto_pulse.community.api.cognitive_action_center as ac_api
-from okto_pulse.community.api.cognitive_action_center import (
+import pulse_lite.api.cognitive_action_center as ac_api
+from pulse_lite.api.cognitive_action_center import (
     CognitiveSkipRequest,
     record_cognitive_skip_endpoint,
 )
-from okto_pulse.core.kg.cognitive_readiness import CognitiveReadinessService
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.cognitive_readiness import CognitiveReadinessService
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
 )
-from okto_pulse.core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
-from okto_pulse.core.mcp import server as mcp_server
+from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Ideation, IdeationStatus
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
-from okto_pulse.core.services.human_control_metrics import (
+from core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.human_control_metrics import (
     get_human_control_required_count,
     get_human_control_required_labels,
     get_human_control_required_samples,
@@ -79,7 +79,7 @@ class _Ctx:
 
 
 async def _call(name: str, **kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
@@ -275,7 +275,7 @@ async def test_skip_never_masks_open_debt_in_verdict(db_factory, tmp_path):
 async def test_ambiguity_skip_does_not_mask_cognitive_technical_blocker(db_factory, tmp_path):
     # Domain isolation: an ambiguity-gate skip on an ideation must NOT affect a
     # card's cognitive/technical readiness (separate domains).
-    from okto_pulse.core.services.main import IdeationService
+    from core.services.main import IdeationService
 
     board, gen = _id("board"), "gen-1"
     ideation_id = _id("idea")

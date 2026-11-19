@@ -11,19 +11,19 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.community.adapters import mcp_host
-from okto_pulse.community.adapters.mcp_admission import (
+from pulse_lite.adapters import mcp_host
+from pulse_lite.adapters.mcp_admission import (
     McpAdmissionController,
     McpAdmissionPolicy,
     McpWorkClass,
     classify_mcp_tool,
 )
-from okto_pulse.community.adapters.mcp_host import (
+from pulse_lite.adapters.mcp_host import (
     CommunityMcpAdmissionMiddleware,
     CommunityMcpHostProvider,
 )
-from okto_pulse.core.mcp.catalog import CoreMcpCatalog
-from okto_pulse.core.ports.mcp_resources import (
+from core.mcp.catalog import CoreMcpCatalog
+from core.ports.mcp_resources import (
     StaticMcpResourceCatalog,
     freeze_mcp_resource_catalog,
 )
@@ -161,7 +161,7 @@ def test_materialized_host_installs_one_controller_without_gating_transport() ->
 
 
 def test_dual_server_keeps_api_ui_app_outside_mcp_admission() -> None:
-    from okto_pulse.community import main as community_main
+    from pulse_lite import main as community_main
 
     source = inspect.getsource(community_main._serve_dual)
     assert "uvicorn.Config(\n            module_app" in source

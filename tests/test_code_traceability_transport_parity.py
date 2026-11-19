@@ -17,18 +17,18 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.relational_application import (
+from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
-from okto_pulse.community.adapters.sqlalchemy_code_traceability_event_effects import (
+from pulse_lite.adapters.sqlalchemy_code_traceability_event_effects import (
     CommunitySqlAlchemyCodeTraceabilityEventEffects,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import ActivityLog, Base
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.community.api import code_traceability as rest_api
-from okto_pulse.community.auth import LocalAuthProvider
-from okto_pulse.core.application.use_cases.base import ActorContext
-from okto_pulse.core.domain.code_traceability import (
+from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Base
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.api import code_traceability as rest_api
+from pulse_lite.auth import LocalAuthProvider
+from core.application.use_cases.base import ActorContext
+from core.domain.code_traceability import (
     CodeInvestigationActorKindRequired,
     ContextualInvestigationOutcomeV2,
     CodeTraceabilityContextScope,
@@ -37,23 +37,23 @@ from okto_pulse.core.domain.code_traceability import (
     DeliveryContext,
     code_investigation_observation_sha256_v2,
 )
-from okto_pulse.core.domain.realm import LOCAL_REALM_ID
-from okto_pulse.core.mcp import code_traceability_tools as mcp_tools
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.mcp.outcome import McpOutcomeKind
-from okto_pulse.core.ports.authentication import (
+from core.domain.realm import LOCAL_REALM_ID
+from core.mcp import code_traceability_tools as mcp_tools
+from core.mcp import server as mcp_server
+from core.mcp.outcome import McpOutcomeKind
+from core.ports.authentication import (
     AuthenticationPort,
     Credential,
     Principal,
 )
-from okto_pulse.core.ports.code_investigation import (
+from core.ports.code_investigation import (
     CodeInvestigationRequestCreateResult,
 )
-from okto_pulse.core.ports.relational_application import (
+from core.ports.relational_application import (
     register_relational_application_adapter,
     reset_relational_application_adapter_for_tests,
 )
-from okto_pulse.core.services.code_investigation import (
+from core.services.code_investigation import (
     CodeInvestigationService,
     HmacCodeInvestigationChallengePolicy,
 )
@@ -740,7 +740,7 @@ async def test_contextual_interpretation_limit_rejection_is_transport_identical_
 async def test_projection_output_parity_covers_every_subject_profile_and_scope(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases.code_traceability import (
+    from core.application.use_cases.code_traceability import (
         GetCodeTraceabilityProjectionUseCase,
     )
 

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.rebuild_report import (
+from core.kg.rebuild_report import (
     RebuildReportPayload,
     RebuildReportStore,
     RebuildReportSummary,

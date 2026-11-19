@@ -9,19 +9,19 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import (
+from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphCorruption,
     GraphUnavailable,
 )
 from pydantic import ValidationError
 
-import okto_pulse.community.adapters.graph_backend_binding as binding_module
-from okto_pulse.community.adapters.graph_backend_binding import (
+import pulse_lite.adapters.graph_backend_binding as binding_module
+from pulse_lite.adapters.graph_backend_binding import (
     CommunityGraphBackendBindingStore,
     admit_grafx_database,
 )
-from okto_pulse.community.config import CommunitySettings
+from pulse_lite.config import CommunitySettings
 
 
 class _FakeGrafxDatabase:

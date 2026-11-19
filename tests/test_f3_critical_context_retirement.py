@@ -7,14 +7,14 @@ import pytest
 from sqlalchemy import event, update
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_critical_context import CommunitySqlAlchemyCriticalContextReader
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.sqlalchemy_models import ActivityLog, Board, Card, CardDependency, Spec
-from okto_pulse.community.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.services.critical_context_guard import ContextFingerprintProvider
+from pulse_lite.adapters.sqlalchemy_critical_context import CommunitySqlAlchemyCriticalContextReader
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Board, Card, CardDependency, Spec
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from core.domain.realm import RealmScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.execution_contract import new_execution_contract
+from core.services.critical_context_guard import ContextFingerprintProvider
 
 
 @pytest.mark.asyncio

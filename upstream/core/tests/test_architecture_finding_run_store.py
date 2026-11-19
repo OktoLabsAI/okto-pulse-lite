@@ -7,7 +7,7 @@ import uuid
 import pytest
 
 from sqlalchemy_test_models import ArchitectureDesign, Board, Ideation
-from okto_pulse.core.services.architecture import (
+from core.services.architecture import (
     ARCHITECTURE_FINDING_ACTIVE,
     ARCHITECTURE_FINDING_RESOLVED,
     ARCHITECTURE_FINDING_SUPERSEDED,

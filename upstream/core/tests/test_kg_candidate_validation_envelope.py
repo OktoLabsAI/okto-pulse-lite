@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.mcp.kg_tools import register_kg_tools
+from core.mcp.kg_tools import register_kg_tools
 
 
 class _MCPRegistryDouble:

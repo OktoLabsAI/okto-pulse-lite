@@ -21,6 +21,7 @@ def resolve_core_repo(community_repo: Path) -> Path:
         sibling_names = ("okto-pulse-core", "okto_labs_pulse_core")
     candidates = (
         Path(configured).expanduser() if configured else None,
+        community_repo,
         *(community_repo.parent / name for name in sibling_names),
         *(workspace_root / name for name in sibling_names),
     )
@@ -32,9 +33,8 @@ def resolve_core_repo(community_repo: Path) -> Path:
         if str(resolved) in checked:
             continue
         checked.append(str(resolved))
-        if (resolved / "pyproject.toml").is_file() and (
-            resolved / "src" / "okto_pulse" / "core"
-        ).is_dir():
+        packages = (resolved / "src" / "core", resolved / "src" / "okto_pulse" / "core")
+        if (resolved / "pyproject.toml").is_file() and any(path.is_dir() for path in packages):
             return resolved
     raise RuntimeError(
         "Unable to locate the paired Core repository. "

@@ -2,11 +2,11 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     RelationalProjectionActiveSetIntent,
     RelationalProjectionActiveRef,
 )
-from okto_pulse.core.kg.primitives import KGPrimitiveError, _validate_projection_intent_collection
+from core.kg.primitives import KGPrimitiveError, _validate_projection_intent_collection
 
 
 def intent(namespace):
@@ -51,8 +51,8 @@ def test_member_cannot_be_owned_by_two_namespaces():
 ])
 def test_memory_scenario_compensation_preserves_parallel_writers_and_is_repeatable(
         namespace, source_type, source_section, target_type, target_section, edge_type, rule):
-    from okto_pulse.core.kg.interfaces.graph_transaction import ProjectionActiveSetIntent
-    from okto_pulse.core.kg.providers.testing.memory_graph_store import InMemoryGraphStore, _InMemoryGraphTransactionScope
+    from core.kg.interfaces.graph_transaction import ProjectionActiveSetIntent
+    from core.kg.providers.testing.memory_graph_store import InMemoryGraphStore, _InMemoryGraphTransactionScope
     store = InMemoryGraphStore()
     for kind, identity, ref in [('Entity', 'root', 'spec:owner'), (source_type, 'ts', f'spec:owner:{source_section}:one'), (target_type, 'ac', f'spec:owner:{target_section}:one')]:
         store.create_node('board', kind, identity, {'source_artifact_ref': ref})
@@ -68,7 +68,7 @@ def test_memory_scenario_compensation_preserves_parallel_writers_and_is_repeatab
 
 
 def test_partial_spec_source_does_not_authorize_empty_scenario_replacement():
-    from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+    from core.application.processors.deterministic_kg import DeterministicWorker
     worker = DeterministicWorker()
     result = worker.process_spec({'id': 'owner', 'title': 'Partial', 'acceptance_criteria': []})
     assert not any(item.namespace == 'scenario_criteria' for item in result.relational_projection_active_set_intents)

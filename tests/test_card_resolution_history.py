@@ -4,11 +4,11 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Board, DomainEventRow
-from okto_pulse.core.kg.source_projection_metadata import latest_resolution_time
+from pulse_lite.adapters.sqlalchemy_models import Board, DomainEventRow
+from core.kg.source_projection_metadata import latest_resolution_time
 from test_governed_consolidation_enqueue_fence import _database
 
 
@@ -57,8 +57,8 @@ async def test_history_is_bounded_scoped_and_preserves_unknown(tmp_path):
 @pytest.mark.asyncio
 async def test_native_graph_resolution_is_replaced_and_cleared(tmp_path):
     from okto_grafx import connect
-    from okto_pulse.community.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
-    from okto_pulse.core.ports.consolidation import CardLifecycleTransition
+    from pulse_lite.adapters.grafx_graph_transaction import CommunityGrafxGraphTransaction
+    from core.ports.consolidation import CardLifecycleTransition
 
     with connect(tmp_path / "bug-graph") as graph:
         with graph.begin("write") as writer:

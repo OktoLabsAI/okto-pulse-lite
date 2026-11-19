@@ -4,8 +4,8 @@ from types import SimpleNamespace
 import pytest
 
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
-from okto_pulse.core.kg.interfaces.registry import get_kg_registry
-from okto_pulse.core.kg.tier_power import execute_natural_query, TierPowerError, _filter_natural_source_confidence
+from core.kg.interfaces.registry import get_kg_registry
+from core.kg.tier_power import execute_natural_query, TierPowerError, _filter_natural_source_confidence
 
 
 @pytest.mark.parametrize('minimum,expected', [(0.0, {'low', 'high'}), (0.8, {'high'}), (1.0, set())])
@@ -51,7 +51,7 @@ def test_vector_similarity_cannot_substitute_for_native_source_confidence(monkey
 
 @pytest.mark.parametrize('minimum', [-1, 2, True, None, '0.5', float('nan'), float('inf')])
 def test_invalid_confidence_is_refused_before_any_provider(monkeypatch, minimum):
-    from okto_pulse.core.kg.interfaces import registry
+    from core.kg.interfaces import registry
 
     def unexpected():
         raise AssertionError('provider must not be resolved')
@@ -63,7 +63,7 @@ def test_invalid_confidence_is_refused_before_any_provider(monkeypatch, minimum)
 
 
 def test_confidence_reader_failure_is_not_a_successful_empty_result(monkeypatch):
-    from okto_pulse.core.kg.interfaces import registry
+    from core.kg.interfaces import registry
 
     def refused(*args, **kwargs):
         raise RuntimeError('source reader unavailable')

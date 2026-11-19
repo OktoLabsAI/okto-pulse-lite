@@ -16,20 +16,20 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     RecoveryDispatchStage,
     RecoveryRuntimeConfigurationError,
     RecoveryStoreSchemaError,
     SQLAlchemyRecoveryRunStore,
 )
-from okto_pulse.community.adapters.relational_effects import (
+from pulse_lite.adapters.relational_effects import (
     CommunitySqlAlchemyRelationalEffects,
 )
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_domain_event_delivery import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_domain_event_delivery import (
     CommunitySqlAlchemyDomainEventPublisher,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     ConsolidationQueue,
     DomainEventHandlerExecution,
@@ -41,13 +41,13 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     GlobalUpdateOutbox,
     KGTickRun,
 )
-from okto_pulse.core.application.kg_tick import KGTickAdmissionDeferred
-from okto_pulse.core.events.handlers.kg_decay_tick import (
+from core.application.kg_tick import KGTickAdmissionDeferred
+from core.events.handlers.kg_decay_tick import (
     KGDailyTickHandler,
     publish_tick_events,
 )
-from okto_pulse.core.events.registry import register_handler
-from okto_pulse.core.kg.global_discovery_recovery_control import (
+from core.events.registry import register_handler
+from core.kg.global_discovery_recovery_control import (
     RecoveryInProgress,
     RecoveryPreparationCommand,
     RecoveryPreparedResult,
@@ -58,10 +58,10 @@ from okto_pulse.core.kg.global_discovery_recovery_control import (
     RecoveryTerminalOutcome,
     RecoveryWorkerResult,
 )
-from okto_pulse.core.ports.domain_event_delivery import (
+from core.ports.domain_event_delivery import (
     register_domain_event_publisher,
 )
-from okto_pulse.core.ports.relational_effects import (
+from core.ports.relational_effects import (
     register_relational_effects_port,
 )
 
@@ -1692,7 +1692,7 @@ async def test_prepared_cancellation_t2_rejects_changed_intent_tuple(
     )
     caplog.set_level(
         "WARNING",
-        logger="okto_pulse.community.global_discovery_recovery_worker",
+        logger="pulse_lite.global_discovery_recovery_worker",
     )
     try:
         prepared = _prepare_recovery(
@@ -1816,7 +1816,7 @@ async def test_permanent_settlement_error_keeps_fail_closed_slot_and_telemetry(
     )
     caplog.set_level(
         "ERROR",
-        logger="okto_pulse.community.global_discovery_recovery_worker",
+        logger="pulse_lite.global_discovery_recovery_worker",
     )
     try:
         queued, _ = store.admit_preparation(

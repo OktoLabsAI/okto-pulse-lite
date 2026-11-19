@@ -26,7 +26,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from okto_pulse.core.domain.amendment_eligibility import (
+from core.domain.amendment_eligibility import (
     AmendmentLineageState,
     AmendmentRevisionStatus,
     COVERAGE_CONFIRMATION_KEY,
@@ -40,17 +40,17 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.models.schemas import CardMove
-from okto_pulse.core.services.amendment_revision import AmendmentRevisionService
-from okto_pulse.core.services.amendment_revision_api import AmendmentRevisionApiService
-from okto_pulse.core.services.bug_regression_scenarios import (
+from core.models.schemas import CardMove
+from core.services.amendment_revision import AmendmentRevisionService
+from core.services.amendment_revision_api import AmendmentRevisionApiService
+from core.services.bug_regression_scenarios import (
     AmendmentLineageFact,
     BugRegressionGateDecision,
     BugRegressionRejectionReason,
     CoverageConfirmationFact,
     evaluate_coverage_confirmation_consumability,
 )
-from okto_pulse.core.services.main import CardOperationError, CardService
+from core.services.main import CardOperationError, CardService
 
 USER_ID = "bug02-matrix-agent"
 
@@ -142,7 +142,7 @@ async def _confirm(db, *, amendment_id, test_task_id, scenario_id):
 
 @pytest.mark.asyncio
 async def test_bug02_2_no_persist_and_gate_stays_blocked():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db)
@@ -186,7 +186,7 @@ async def test_bug02_2_no_persist_and_gate_stays_blocked():
 
 @pytest.mark.asyncio
 async def test_bug02_4a_binding_invalid_scenario_before_consumability():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db)
@@ -200,7 +200,7 @@ async def test_bug02_4a_binding_invalid_scenario_before_consumability():
 
 @pytest.mark.asyncio
 async def test_bug02_4b_precondition_unmet_before_consumability():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db, with_evidence=False)
@@ -214,7 +214,7 @@ async def test_bug02_4b_precondition_unmet_before_consumability():
 
 @pytest.mark.asyncio
 async def test_bug02_4c_amendment_mismatch_test_task_before_consumability():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db)
@@ -230,7 +230,7 @@ async def test_bug02_4c_amendment_mismatch_test_task_before_consumability():
 
 @pytest.mark.asyncio
 async def test_bug02_4d_test_task_not_done_before_consumability():
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
         ids = await _seed(db)

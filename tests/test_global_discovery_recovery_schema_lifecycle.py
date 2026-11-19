@@ -8,17 +8,17 @@ from pathlib import Path
 import pytest
 from sqlalchemy import create_engine, inspect
 
-import okto_pulse.community.adapters.global_discovery_recovery_worker as worker_module
-import okto_pulse.core.infra.database as database_module
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+import pulse_lite.adapters.global_discovery_recovery_worker as worker_module
+import core.infra.database as database_module
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     RecoveryStoreSchemaError,
     SQLAlchemyRecoveryRunStore,
 )
-from okto_pulse.community.adapters.relational_schema_lifecycle import (
+from pulse_lite.adapters.relational_schema_lifecycle import (
     register_community_relational_schema_lifecycle,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Base
-from okto_pulse.core.kg.global_discovery_recovery_control import (
+from pulse_lite.adapters.sqlalchemy_models import Base
+from core.kg.global_discovery_recovery_control import (
     RecoveryPreparationCommand,
     RecoveryProgressCounts,
     RecoveryRunBinding,

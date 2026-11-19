@@ -17,8 +17,8 @@ os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_gov_"))
 
 
 import sqlalchemy_test_models as _models  # noqa: F401
-from okto_pulse.core.infra.database import create_database, get_session_factory, init_db
-from okto_pulse.core.kg.governance import (
+from core.infra.database import create_database, get_session_factory, init_db
+from core.kg.governance import (
     clear_acl_violations_for_tests,
     get_acl_violations,
     log_acl_violation,
@@ -36,7 +36,7 @@ _initialized = False
 )
 async def _db():
     global _initialized
-    from okto_pulse.core.ports.relational_runtime import (
+    from core.ports.relational_runtime import (
         configure_database_runtime,
         resolve_database_runtime,
     )
@@ -96,7 +96,7 @@ class TestACLViolations:
 
 class TestRightToErasure:
     def test_erasure_lease_does_not_extend_writer_after_reservation_loss(self):
-        from okto_pulse.core.kg.governance import BoardErasureLease
+        from core.kg.governance import BoardErasureLease
 
         calls: list[str] = []
 
@@ -134,7 +134,7 @@ class TestRightToErasure:
         self,
         monkeypatch,
     ):
-        from okto_pulse.core.kg.global_discovery import clustering
+        from core.kg.global_discovery import clustering
 
         def _fail_cascade(*_args, **_kwargs):
             raise RuntimeError("cascade failed")
@@ -155,8 +155,8 @@ class TestRightToErasure:
     ):
         from types import SimpleNamespace
 
-        from okto_pulse.core.kg import governance
-        from okto_pulse.core.kg import single_writer_lock
+        from core.kg import governance
+        from core.kg import single_writer_lock
 
         released: list[tuple[str, str]] = []
 
@@ -217,7 +217,7 @@ class TestRightToErasure:
     ):
         from types import SimpleNamespace
 
-        from okto_pulse.core.kg import governance, single_writer_lock
+        from core.kg import governance, single_writer_lock
 
         class CleanupCrash(BaseException):
             pass
@@ -275,9 +275,9 @@ class TestRightToErasure:
         import asyncio
         from types import SimpleNamespace
 
-        from okto_pulse.core.kg import governance
-        from okto_pulse.core.kg import global_discovery_writer
-        from okto_pulse.core.kg import single_writer_lock
+        from core.kg import governance
+        from core.kg import global_discovery_writer
+        from core.kg import single_writer_lock
 
         released: list[tuple[str, str]] = []
 
@@ -333,7 +333,7 @@ class TestRightToErasure:
         import asyncio
         import threading
 
-        from okto_pulse.core.kg.global_discovery import clustering
+        from core.kg.global_discovery import clustering
 
         started = threading.Event()
         finish = threading.Event()
@@ -366,7 +366,7 @@ class TestRightToErasure:
         from concurrent.futures import ThreadPoolExecutor
         from threading import Lock
 
-        from okto_pulse.core.kg.governance import BoardErasureLease
+        from core.kg.governance import BoardErasureLease
 
         state_lock = Lock()
         active = 0

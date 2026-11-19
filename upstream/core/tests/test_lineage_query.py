@@ -1,8 +1,8 @@
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 import pytest
-from okto_pulse.core.ports.lineage_query import LineageNode, LineageRelation, LineageSnapshot, LineageQuery
-from okto_pulse.core.services.lineage_query import project_lineage
+from core.ports.lineage_query import LineageNode, LineageRelation, LineageSnapshot, LineageQuery
+from core.services.lineage_query import project_lineage
 
 QUERY = LineageQuery('board', 'spec:0', 'actor')
 
@@ -56,7 +56,7 @@ def test_source_unavailable_never_becomes_complete_because_queue_is_empty():
 
 
 def test_kg61_amendment_writer_does_not_project_whole_spec_supersedence():
-    from okto_pulse.core.application.processors.deterministic_kg import DeterministicWorker
+    from core.application.processors.deterministic_kg import DeterministicWorker
     result = DeterministicWorker().process_amendment({'id':'partial','board_id':'board',
         'original_spec_id':'original','revision_spec_id':'revision','origin_bug_id':'bug',
         'affected_task_ids':['affected'],'status':'done','lineage_state':'complete'})
@@ -95,7 +95,7 @@ def test_foreign_snapshot_and_missing_endpoints_fail_closed():
 
 
 def test_large_rows_cannot_bypass_serialized_payload_bound(monkeypatch):
-    import okto_pulse.core.services.lineage_query as module
+    import core.services.lineage_query as module
     monkeypatch.setattr(module,'MAX_LINEAGE_BYTES',10)
     with pytest.raises(ValueError,match='summary_payload_bound'):
         project_lineage(QUERY,chain())

@@ -5,8 +5,8 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 import pytest
 from pydantic import ValidationError
-from okto_pulse.core.mcp import server
-from okto_pulse.core.models.decision_impact import DecisionImpactRequest, DecisionImpactResponse
+from core.mcp import server
+from core.models.decision_impact import DecisionImpactRequest, DecisionImpactResponse
 from test_decision_impact import source, project
 from test_decision_impact_authorization import FLAGS
 

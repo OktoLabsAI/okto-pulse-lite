@@ -14,7 +14,7 @@ import uuid
 import pytest
 from native_subject_testing import record_native_subject_authority
 
-from okto_pulse.core.domain.code_traceability import DeliveryContext
+from core.domain.code_traceability import DeliveryContext
 from sqlalchemy_test_models import (
     Board,
     Ideation,
@@ -22,7 +22,7 @@ from sqlalchemy_test_models import (
     Refinement,
     RefinementStatus,
 )
-from okto_pulse.core.domain.quality_assessment import (
+from core.domain.quality_assessment import (
     AssessmentKind,
     AssessmentOrigin,
     AssessmentOutcome,
@@ -32,12 +32,12 @@ from okto_pulse.core.domain.quality_assessment import (
     AssessmentSubjectRef,
     AssessmentSubjectType,
 )
-from okto_pulse.core.domain.quality_canonicalization import canonical_sha256
-from okto_pulse.core.models.schemas import IdeationMove, RefinementMove
-from okto_pulse.core.ports.quality_assessment import (
+from core.domain.quality_canonicalization import canonical_sha256
+from core.models.schemas import IdeationMove, RefinementMove
+from core.ports.quality_assessment import (
     QualityAssessmentAdapterMissing,
 )
-from okto_pulse.core.services.ambiguity_assessment import (
+from core.services.ambiguity_assessment import (
     AMBIGUITY_SCALE,
     AmbiguityGateConfiguration,
     AmbiguityGateError,
@@ -46,8 +46,8 @@ from okto_pulse.core.services.ambiguity_assessment import (
     ambiguity_digest_set,
     ambiguity_versions_v1,
 )
-from okto_pulse.core.services.main import IdeationService, RefinementService
-from okto_pulse.core.services.resource_gate import (
+from core.services.main import IdeationService, RefinementService
+from core.services.resource_gate import (
     ResourceGateService,
     ResourceGateViolation,
 )

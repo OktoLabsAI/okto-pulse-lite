@@ -20,16 +20,16 @@ from pathlib import Path
 
 import pytest
 
-import okto_pulse.core.mcp.server as srv
-from okto_pulse.community.adapters.capability_descriptors import (
+import core.mcp.server as srv
+from pulse_lite.adapters.capability_descriptors import (
     classify_effective_catalog,
     derive_capability_descriptors,
 )
-from okto_pulse.community.adapters.resources import (
+from pulse_lite.adapters.resources import (
     register_and_freeze_community_resource_catalog,
 )
-from okto_pulse.core.composition import RuntimeComposition
-from okto_pulse.core.ports.capability_descriptor import capability_scope_violations
+from core.composition import RuntimeComposition
+from core.ports.capability_descriptor import capability_scope_violations
 
 
 def _composition(**overrides):
@@ -107,7 +107,7 @@ def test_ts_9913b93b_descriptors_derived_from_runtime_composition():
 def test_ts_bd58a427_golden_replay_resources_read_tooldoc_payload(
     active_runtime_registry,
 ):
-    from okto_pulse.core.mcp import payload_budget
+    from core.mcp import payload_budget
 
     baseline_uris = {s.uri for s in srv.effective_resource_catalog().specs()}
 
@@ -169,8 +169,8 @@ def test_ts_664985dd_legacy_and_new_provider_coexist():
 # ts_4cef79b5 (TS06) — scope: no SaaS provider, no MCP tool/auth/lifecycle drift.
 # ===========================================================================
 def test_ts_4cef79b5_scope_no_saas_no_mcp_drift():
-    import okto_pulse.community.adapters.capability_descriptors as comm_cd
-    import okto_pulse.core.ports.capability_descriptor as core_cd
+    import pulse_lite.adapters.capability_descriptors as comm_cd
+    import core.ports.capability_descriptor as core_cd
 
     # the real derived descriptor set has NO SaaS / multi-tenant provider.
     ds = derive_capability_descriptors(_composition(kg_registry="kg"))

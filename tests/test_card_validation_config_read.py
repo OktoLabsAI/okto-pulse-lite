@@ -6,18 +6,18 @@ import pytest
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.core.application.use_cases.base import ActorContext, EntityNotFoundError
-from okto_pulse.core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.services.resource_gate_contracts import ResourceGateNotFound
-from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+from pulse_lite.adapters.sqlalchemy_knowledge_propagation import CommunitySqlAlchemyKnowledgePropagationStore
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, Card, Spec
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase
+from core.domain.realm import RealmScope
+from core.services.resource_gate_contracts import ResourceGateNotFound
+from core.ports.knowledge_propagation import register_knowledge_propagation_port
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.ports.relational_services import register_resource_gate_adapter_factory
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
 
 
 @pytest.mark.asyncio

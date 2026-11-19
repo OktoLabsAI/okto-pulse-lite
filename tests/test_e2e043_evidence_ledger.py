@@ -6,7 +6,7 @@ import threading
 
 import pytest
 
-from okto_pulse.community.adapters import test_evidence as module
+from pulse_lite.adapters import test_evidence as module
 from test_evidence_v2_adapter import _produce
 
 
@@ -206,8 +206,8 @@ async def test_observation_retry_is_bounded_and_never_reexecutes_test(
 async def test_rest_busy_failure_matches_core_execution_contract(monkeypatch):
     from contextlib import nullcontext
     from fastapi import HTTPException
-    from okto_pulse.community.api import specs
-    from okto_pulse.core.domain.realm import RealmScope
+    from pulse_lite.api import specs
+    from core.domain.realm import RealmScope
 
     class IssuanceFactory:
         def resolve_realm_scope(self):

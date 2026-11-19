@@ -6,11 +6,11 @@ import time
 import pytest
 from sqlalchemy import func, select
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Card, ConsolidationAudit, ConsolidationQueue, IdeationQAItem,
     QAItem, RefinementQAItem, Spec, SpecQAItem,
 )
-from okto_pulse.core.application.processors.consolidation import ConsolidationProcessor
+from core.application.processors.consolidation import ConsolidationProcessor
 from test_projection_materialized_parity import materialize, relationship_set
 
 

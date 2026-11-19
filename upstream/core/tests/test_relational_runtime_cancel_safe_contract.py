@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from okto_pulse.core.ports.relational_runtime import (
+from core.ports.relational_runtime import (
     RelationalRuntime,
     cancel_safe_session,
     configure_database_runtime,

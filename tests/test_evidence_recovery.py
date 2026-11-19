@@ -5,16 +5,16 @@ import os
 
 import pytest
 
-from okto_pulse.community.adapters.evidence_recovery import (
+from pulse_lite.adapters.evidence_recovery import (
     evidence_capture_window, evidence_restore_window, verify_evidence_recovery,
 )
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier,
     CommunityTestVerificationReportIssuer,
 )
-from okto_pulse.core.ports.test_evidence import TestVerificationReportRequest as Request
+from core.ports.test_evidence import TestVerificationReportRequest as Request
 from verification_report_fixtures import report
-from okto_pulse.core.models.schemas import TestScenarioEvidence as Evidence
+from core.models.schemas import TestScenarioEvidence as Evidence
 
 
 async def issue(root):

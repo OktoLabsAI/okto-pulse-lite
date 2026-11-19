@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from okto_pulse.core.domain.code_traceability import (
+from core.domain.code_traceability import (
     CodeEvidenceSourceRole,
     CodeInvestigationReceiptCurrentness,
     CodeTraceabilityContext,
@@ -21,8 +21,8 @@ from okto_pulse.core.domain.code_traceability import (
     build_source_context_summary_v2,
     code_investigation_receipt_currentness,
 )
-from okto_pulse.core.models.schemas import CodeTraceabilitySettings
-from okto_pulse.core.services.code_traceability_gate import (
+from core.models.schemas import CodeTraceabilitySettings
+from core.services.code_traceability_gate import (
     CodeTraceabilityGateEvaluator,
     CodeTraceabilityGatePhase,
 )

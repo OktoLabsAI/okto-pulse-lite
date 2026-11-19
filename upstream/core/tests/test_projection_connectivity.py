@@ -2,10 +2,10 @@
 
 import pytest
 
-from okto_pulse.core.kg.logical_transfer import (
+from core.kg.logical_transfer import (
     LogicalNode, LogicalNodeType, LogicalPropertyDef, LogicalRelation, LogicalRelationLayout, LogicalSchema,
 )
-from okto_pulse.core.ports.projection_connectivity import observe_projection_connectivity
+from core.ports.projection_connectivity import observe_projection_connectivity
 
 
 TYPES = ('Entity', 'Decision', 'Learning', 'Bug')

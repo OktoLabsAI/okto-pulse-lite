@@ -7,14 +7,14 @@ import uuid
 from unittest.mock import AsyncMock, patch
 
 import pytest
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from mcp_runtime_testing import register_mcp_test_runtime
 from sqlalchemy import func, select
 
 from sqlalchemy_test_models import Board, Card, CardType, Spec, SpecStatus
-from okto_pulse.core.mcp import server as mcp_server
-from okto_pulse.core.models.schemas import CardCreate
-from okto_pulse.core.services.main import CardService
+from core.mcp import server as mcp_server
+from core.models.schemas import CardCreate
+from core.services.main import CardService
 
 
 USER_ID = "card-origin-invariant-agent"
@@ -22,7 +22,7 @@ USER_ID = "card-origin-invariant-agent"
 
 @pytest.fixture
 async def _origin_graph(_knowledge_propagation_empty_test_port, request):
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     token = uuid.uuid4().hex[:10]
     board_a = f"card-origin-a-{token}"
@@ -33,11 +33,11 @@ async def _origin_graph(_knowledge_propagation_empty_test_port, request):
     origin_b = f"card-origin-task-b-{token}"
     scenario_id = f"ts-card-origin-{token}"
     db_factory = get_session_factory()
-    from okto_pulse.community.adapters.sqlalchemy_knowledge_propagation import (
+    from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
         CommunitySqlAlchemyKnowledgePropagationStore,
     )
-    from okto_pulse.core.ports.knowledge_propagation import register_knowledge_propagation_port
-    from okto_pulse.core.domain.realm import RealmScope
+    from core.ports.knowledge_propagation import register_knowledge_propagation_port
+    from core.domain.realm import RealmScope
     previous_info = dict(db_factory.kw.get("info", {}))
     request.addfinalizer(lambda: db_factory.configure(info=previous_info))
     db_factory.configure(info={**previous_info, "realm_scope": RealmScope.local()})
@@ -253,7 +253,7 @@ def _stub_ctx():
 
 
 async def _call_create_card(**kwargs) -> dict:
-    from okto_pulse.core.infra.database import get_session_factory
+    from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
     tool = await mcp_server.mcp.get_tool("okto_pulse_create_card")

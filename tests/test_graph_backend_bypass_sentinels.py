@@ -6,12 +6,12 @@ import builtins
 from types import SimpleNamespace
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_lifecycle import PurgeReport
+from core.kg.interfaces.graph_lifecycle import PurgeReport
 
-from okto_pulse.community.adapters.board_rebuild_ingestion import (
+from pulse_lite.adapters.board_rebuild_ingestion import (
     CommunityBoardRebuildIngestionAdapter,
 )
-from okto_pulse.community.adapters.bug_cognitive_context import (
+from pulse_lite.adapters.bug_cognitive_context import (
     CommunityCanonicalBugNodeReader,
 )
 
@@ -56,7 +56,7 @@ class _RoutedGrafxLifecycle:
 async def test_default_bug_reader_resolves_the_current_routed_executor_lazily(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     selected = {"executor": _CypherExecutorProbe(0)}
     registry_calls: list[object] = []
@@ -74,7 +74,7 @@ async def test_default_bug_reader_resolves_the_current_routed_executor_lazily(
     forbidden_imports: list[str] = []
 
     def reject_kuzu_import(name, *args, **kwargs):
-        if name == "okto_pulse.community.adapters.kuzu_cypher_executor":
+        if name == "pulse_lite.adapters.kuzu_cypher_executor":
             forbidden_imports.append(name)
             raise AssertionError("default bug reader imported the Kuzu executor")
         return real_import(name, *args, **kwargs)
@@ -102,7 +102,7 @@ async def test_default_bug_reader_resolves_the_current_routed_executor_lazily(
 async def test_explicit_bug_reader_executor_never_consults_the_registry(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     monkeypatch.setattr(
         application_kg,
@@ -124,7 +124,7 @@ def test_rebuild_storage_preparation_always_delegates_to_routed_lifecycle(
     monkeypatch,
     tmp_path,
 ) -> None:
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     grafx_generation = tmp_path / "boards" / "board-grafx" / "grafx" / "generation-1"
     grafx_generation.mkdir(parents=True)
@@ -143,7 +143,7 @@ def test_rebuild_storage_preparation_always_delegates_to_routed_lifecycle(
     forbidden_imports: list[str] = []
 
     def reject_kuzu_runtime_import(name, *args, **kwargs):
-        if name == "okto_pulse.community.adapters.kg_runtime":
+        if name == "pulse_lite.adapters.kg_runtime":
             forbidden_imports.append(name)
             raise AssertionError("rebuild preparation imported the Kuzu runtime")
         return real_import(name, *args, **kwargs)
@@ -167,7 +167,7 @@ def test_rebuild_storage_preparation_always_delegates_to_routed_lifecycle(
 def test_rebuild_storage_preparation_propagates_routed_lifecycle_failure(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     lifecycle = _RoutedGrafxLifecycle(error=RuntimeError("routed_grafx_purge_failed"))
     monkeypatch.setattr(
@@ -188,7 +188,7 @@ def test_rebuild_storage_preparation_propagates_routed_lifecycle_failure(
 def test_rebuild_storage_preparation_propagates_post_purge_rematerialization_failure(
     monkeypatch,
 ) -> None:
-    from okto_pulse.core.services import application_kg
+    from core.services import application_kg
 
     events: list[str] = []
 

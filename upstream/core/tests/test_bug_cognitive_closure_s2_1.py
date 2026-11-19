@@ -15,19 +15,19 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from okto_pulse.core.kg.bug_cognitive_closure import (
+from core.kg.bug_cognitive_closure import (
     BugCognitiveActionLabel,
     project_bug_action_label,
 )
-from okto_pulse.core.kg.cognitive_closeout_gate import resolve_cognitive_source_refs
-from okto_pulse.core.kg.cognitive_readiness import CognitiveReasonCode
-from okto_pulse.core.kg.rebuild_audit import (
+from core.kg.cognitive_closeout_gate import resolve_cognitive_source_refs
+from core.kg.cognitive_readiness import CognitiveReasonCode
+from core.kg.rebuild_audit import (
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     CognitivePendingOutcomeType,
     normalize_cognitive_artifact_id,
 )
-from okto_pulse.core.kg.rebuild_generation import generate_kg_generation_id
+from core.kg.rebuild_generation import generate_kg_generation_id
 
 UUID_A = "11111111-1111-1111-1111-111111111111"
 

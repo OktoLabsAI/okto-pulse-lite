@@ -19,12 +19,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.services import main as main_service
-from okto_pulse.core.services.analytics_service import (
+from core.services import main as main_service
+from core.services.analytics_service import (
     _coverage_row_for_spec,
     spec_coverage_summary,
 )
-from okto_pulse.core.services.main import CardService
+from core.services.main import CardService
 
 
 # ---------------------------------------------------------------------------

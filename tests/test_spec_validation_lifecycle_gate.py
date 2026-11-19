@@ -10,7 +10,7 @@ import uuid
 from datetime import datetime
 import pytest
 from sqlalchemy import func, select
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     ChecklistValidationBindingSnapshotRow,
     DomainEventRow,
@@ -18,20 +18,20 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     SpecHistory,
     SpecStatus,
 )
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.human_validation_cycle import SubjectEditRequiresDraftError
-from okto_pulse.core.domain.spec_validation import (
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.domain.realm import RealmScope
+from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
+from core.domain.spec_validation import (
     RequirementLintRequired,
     SpecValidationGateNotReady,
 )
-from okto_pulse.core.models.schemas import SpecMove, SpecUpdate
-from okto_pulse.core.services.main import (
+from core.models.schemas import SpecMove, SpecUpdate
+from core.services.main import (
     CardService,
     SpecService,
     spec_is_content_locked,
 )
-from okto_pulse.core.services import main as main_service
+from core.services import main as main_service
 from test_spec_validation_native_gate import (
     db_factory as _native_db_factory,
     _seed_board,
@@ -51,9 +51,9 @@ db_factory = _native_db_factory
 
 def _new_spec(**fields):
     """Create a current direct-Spec fixture with explicit empty architecture scope."""
-    from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-    from okto_pulse.core.domain.execution_contract import new_execution_contract
-    from okto_pulse.core.domain.code_traceability import (
+    from core.domain.architecture_adoption import ArchitectureAdoptionScope
+    from core.domain.execution_contract import new_execution_contract
+    from core.domain.code_traceability import (
         DeliveryContext,
         DirectSpecDeliveryContextProvenance,
         build_direct_spec_source_context_manifest,
@@ -118,8 +118,8 @@ async def _commit(db):
         for board_id in new_board_ids:
             await _seed_native_checklist_board(db, board_id)
         if admitted_specs:
-            from okto_pulse.community.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
-            from okto_pulse.core.domain.checklist import ChecklistPhase, ChecklistTargetType
+            from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
+            from core.domain.checklist import ChecklistPhase, ChecklistTargetType
 
             adapter = CommunitySqlAlchemyChecklist(db)
             for spec in admitted_specs:
@@ -187,7 +187,7 @@ class TestStateGuard:
         db_factory,
         monkeypatch,
     ):
-        from okto_pulse.core.domain.code_traceability import (
+        from core.domain.code_traceability import (
             CodeTraceabilityContractError,
         )
 
@@ -1623,11 +1623,11 @@ class TestLockRelease:
     ):
         """validated -> in_progress -> done remains in the validated edition."""
 
-        from okto_pulse.community.adapters.rebuild_audit_storage import (
+        from pulse_lite.adapters.rebuild_audit_storage import (
             CommunityFileSystemRebuildAuditArtifactStore,
         )
-        from okto_pulse.core.kg.cognitive_closeout_gate import CognitiveCloseoutGate
-        from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
+        from core.kg.cognitive_closeout_gate import CognitiveCloseoutGate
+        from core.kg.rebuild_audit import CognitiveConsolidationItemStore
 
         gate = CognitiveCloseoutGate(
             store=CognitiveConsolidationItemStore(

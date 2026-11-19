@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.curation_policy import (
+from core.kg.curation_policy import (
     CURATION_LEVEL_AUTO,
     CURATION_LEVEL_FORBIDDEN,
     CURATION_LEVEL_PROPOSE_ONLY,

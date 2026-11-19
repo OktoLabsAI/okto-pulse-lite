@@ -7,13 +7,13 @@ from datetime import datetime, timezone
 
 import pytest
 
-from okto_pulse.core.application.use_cases.checklist import (
+from core.application.use_cases.checklist import (
     GetChecklistBindingUseCase,
     GetChecklistReceiptUseCase,
     StartChecklistExecutionUseCase,
     SubmitChecklistExecutionUseCase,
 )
-from okto_pulse.core.domain.checklist import (
+from core.domain.checklist import (
     SPECIFY_CHECKLIST_ITEM_IDS,
     SPECIFY_CHECKLIST_TEMPLATE_V1,
     ChecklistCommitResult,
@@ -26,9 +26,9 @@ from okto_pulse.core.domain.checklist import (
     ChecklistReceipt,
     ChecklistReceiptSource,
 )
-from okto_pulse.core.mcp import server
-from okto_pulse.core.services.checklist import ChecklistConflictError
-from okto_pulse.core.services.ska_observability import (
+from core.mcp import server
+from core.services.checklist import ChecklistConflictError
+from core.services.ska_observability import (
     METRIC_VALIDATION_EXTERNAL_COGNITION_UOW_DURATION_SECONDS,
     reset_ska_metric_samples_for_tests,
     ska_metric_samples,

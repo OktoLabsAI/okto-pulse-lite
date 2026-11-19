@@ -5,7 +5,7 @@ import importlib
 import pytest
 
 
-@pytest.mark.parametrize("module_name", ["okto_pulse.core.domain.enums", "okto_pulse.core.models"])
+@pytest.mark.parametrize("module_name", ["core.domain.enums", "core.models"])
 @pytest.mark.parametrize("name", ["SprintStatus", "SprintLaneType"])
 def test_retired_enums_are_absent_from_core_public_domain(module_name, name):
     module = importlib.import_module(module_name)

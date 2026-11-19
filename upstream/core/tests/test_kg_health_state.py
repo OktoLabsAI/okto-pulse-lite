@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from okto_pulse.core.kg.health_state import (
+from core.kg.health_state import (
     DEFAULT_BUFFER_AT_RISK_PCT,
     GraphTelemetry,
     HealthState,
@@ -18,7 +18,7 @@ from okto_pulse.core.kg.health_state import (
     LockState,
     MetricStatus,
 )
-from okto_pulse.core.kg.memory_pressure import (
+from core.kg.memory_pressure import (
     CORRELATION_WINDOW_MINUTES,
     FailureEvent,
     HIGH_WATER_MARK_THRESHOLD_PCT,

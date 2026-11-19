@@ -18,9 +18,9 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
-from okto_pulse.core.services.canonical_debt_service import upsert_canonical_debt
-from okto_pulse.core.services.kg_health_readiness_service import build_health_readiness
-from okto_pulse.core.services.main import (
+from core.services.canonical_debt_service import upsert_canonical_debt
+from core.services.kg_health_readiness_service import build_health_readiness
+from core.services.main import (
     CardService,
     _card_cognitive_entity_type,
     _cognitive_readiness_blocking_active,
@@ -31,7 +31,7 @@ USER_ID = "user-rkg06"
 
 
 def _enable_global_flag(monkeypatch, value=True):
-    from okto_pulse.core.infra import config as config_mod
+    from core.infra import config as config_mod
     monkeypatch.setattr(
         config_mod.get_settings(), "cognitive_readiness_blocking_enabled", value,
         raising=False)

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-import okto_pulse.core.kg.primitives as primitives
-import okto_pulse.core.kg.search as search
-from okto_pulse.core.kg.reconciliation import reconcile_candidate
-from okto_pulse.core.kg.schemas import (
+import core.kg.primitives as primitives
+import core.kg.search as search
+from core.kg.reconciliation import reconcile_candidate
+from core.kg.schemas import (
     NodeCandidate,
     ReconciliationOperation,
 )

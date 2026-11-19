@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from okto_pulse.core.kg.graph_export import (
+from core.kg.graph_export import (
     GraphExportError,
     export_board_jsonld,
 )
@@ -117,7 +117,7 @@ def test_s5_export_is_byte_deterministic(export_board):
 
 
 def test_s6_unreadable_graph_fails_structured_no_partial(export_board, monkeypatch):
-    import okto_pulse.core.kg.graph_export as ge
+    import core.kg.graph_export as ge
 
     def _boom(*args, **kwargs):
         raise RuntimeError("graph unreadable (injected)")
@@ -192,19 +192,19 @@ def test_s7_surfaces_contract():
     import inspect
 
     # MCP tool registered, within the R1.1 budget.
-    mod = importlib.import_module("okto_pulse.core.mcp.server")
+    mod = importlib.import_module("core.mcp.server")
     tools = _asyncio.run(mod.mcp.get_tools())
     tool = tools.get("okto_pulse_kg_export_jsonld")
     assert tool is not None
     assert len(tool.description or "") <= 900
 
     # F4 removes the CLI handler; the remaining MCP export is audited separately.
-    from okto_pulse.community import cli as community_cli
+    from pulse_lite import cli as community_cli
 
     assert not hasattr(community_cli, "cmd_kg_export")
 
     # D7: REST deliberately absent — no export route in the REST module.
-    from okto_pulse.community.api import kg_routes
+    from pulse_lite.api import kg_routes
 
     routes_src = inspect.getsource(kg_routes)
     assert "export_jsonld" not in routes_src

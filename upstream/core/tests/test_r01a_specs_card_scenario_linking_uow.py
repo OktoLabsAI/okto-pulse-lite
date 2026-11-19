@@ -28,17 +28,17 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
-from okto_pulse.community.api import specs as specs_api
-from okto_pulse.community.api.specs import router as specs_router
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.auth_deps import require_user
-from okto_pulse.core.domain.quality_canonicalization import (
+from pulse_lite.api import specs as specs_api
+from pulse_lite.api.specs import router as specs_router
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.auth_deps import require_user
+from core.domain.quality_canonicalization import (
     semantic_content_digest_v1,
 )
-from okto_pulse.core.infra.database import get_db, get_session_factory
+from core.infra.database import get_db, get_session_factory
 from semantic_spec_testing import semantic_spec_payload
 from sqlalchemy_test_models import Board, Card, SpecStatus
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
+from pulse_lite.adapters.sqlalchemy_models import Spec
 
 USER = "r01a-fu3c-s2-user"
 OTHER = "r01a-fu3c-s2-other"
@@ -54,8 +54,8 @@ _ENDPOINTS = (
 
 @pytest.fixture(autouse=True)
 def native_semantic_session(request):
-    from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-    from okto_pulse.core.domain.realm import RealmScope
+    from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+    from core.domain.realm import RealmScope
 
     factory = get_session_factory()
     previous_info = dict(factory.kw.get("info", {}))
@@ -101,8 +101,8 @@ async def _seed(
     bid = f"board-fu3cs2-{uuid.uuid4().hex[:8]}"
     sid = f"spec-fu3cs2-{uuid.uuid4().hex[:8]}"
     cid = f"card-fu3cs2-{uuid.uuid4().hex[:8]}"
-    from okto_pulse.core.application.use_cases.base import ActorContext
-    from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+    from core.application.use_cases.base import ActorContext
+    from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
         bind_semantic_subject_actor,
         materialize_pending_semantic_subject_mutations,
     )
@@ -296,13 +296,13 @@ async def test_card_spec_relation_preflight_blocks_service_mutation(
     card_spec_id: str | None,
     expected_entity: str,
 ) -> None:
-    from okto_pulse.core.application.use_cases import (
+    from core.application.use_cases import (
         LinkCardToSpecCommand,
         LinkCardToSpecUseCase,
         UnlinkCardFromSpecCommand,
         UnlinkCardFromSpecUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )
@@ -531,11 +531,11 @@ async def test_update_test_scenario_status_invalid_status_422(client) -> None:
 
 @pytest.mark.asyncio
 async def test_link_task_use_case_raises_for_missing_spec() -> None:
-    from okto_pulse.core.application.use_cases import (
+    from core.application.use_cases import (
         LinkTaskToScenarioCommand,
         LinkTaskToScenarioUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )
@@ -563,11 +563,11 @@ async def test_link_task_use_case_raises_for_missing_spec() -> None:
 async def test_unlink_task_fails_closed_before_either_write(
     spec_board: str, card_board: str | None, expected_entity: str
 ) -> None:
-    from okto_pulse.core.application.use_cases import (
+    from core.application.use_cases import (
         UnlinkTaskFromScenarioCommand,
         UnlinkTaskFromScenarioUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import (
+    from core.application.use_cases.base import (
         ActorContext,
         EntityNotFoundError,
     )
@@ -617,11 +617,11 @@ async def test_unlink_task_fails_closed_before_either_write(
 
 @pytest.mark.asyncio
 async def test_status_update_cross_board_is_governed_before_service_write() -> None:
-    from okto_pulse.core.application.use_cases import (
+    from core.application.use_cases import (
         SetTestScenarioStatusCommand,
         SetTestScenarioStatusUseCase,
     )
-    from okto_pulse.core.application.use_cases.base import ActorContext
+    from core.application.use_cases.base import ActorContext
 
     specs = SimpleNamespace(
         get_spec=AsyncMock(

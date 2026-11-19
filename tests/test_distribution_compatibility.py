@@ -9,7 +9,7 @@ import pytest
 
 
 def test_mismatched_core_refuses_before_creating_runtime_state(monkeypatch):
-    from okto_pulse.community import main
+    from pulse_lite import main
 
     original = metadata.version
     monkeypatch.setattr(metadata, "version", lambda name: "0.0.0" if name == "okto-pulse-core" else original(name))
@@ -19,15 +19,15 @@ def test_mismatched_core_refuses_before_creating_runtime_state(monkeypatch):
 
 
 def test_matching_installed_pair_is_admitted():
-    from okto_pulse.community.adapters.distribution_compatibility import require_compatible_core
+    from pulse_lite.adapters.distribution_compatibility import require_compatible_core
 
     require_compatible_core()
 
 
 @pytest.mark.parametrize("contract", [None, "pulse-edition-api/old"])
 def test_matching_versions_do_not_hide_an_incompatible_core_contract(monkeypatch, contract):
-    from okto_pulse.community import main
-    from okto_pulse.core.ports import edition_compatibility
+    from pulse_lite import main
+    from core.ports import edition_compatibility
 
     monkeypatch.setattr(edition_compatibility, "EDITION_API_CONTRACT", contract)
     monkeypatch.setattr(main, "_ensure_data_dir", lambda _: pytest.fail("contract mismatch reached runtime mutation"))
@@ -36,7 +36,7 @@ def test_matching_versions_do_not_hide_an_incompatible_core_contract(monkeypatch
 
 
 def test_direct_application_factory_cannot_bypass_pair_check(monkeypatch):
-    from okto_pulse.community.app import create_app
+    from pulse_lite.app import create_app
 
     original = metadata.version
     monkeypatch.setattr(metadata, "version", lambda name: "0.0.0" if name == "okto-pulse-core" else original(name))
@@ -51,13 +51,13 @@ from importlib import metadata
 original = metadata.version
 metadata.version = lambda name: "0.0.0" if name == "okto-pulse-core" else original(name)
 try:
-    import okto_pulse.community.main
+    import pulse_lite.main
 except RuntimeError as error:
     assert "paired_version_mismatch" in str(error), str(error)
 else:
     raise AssertionError("mismatched runtime imported")
-assert "okto_pulse.community.adapters.composition" not in sys.modules
-assert "okto_pulse.community.adapters.sqlalchemy_database" not in sys.modules
+assert "pulse_lite.adapters.composition" not in sys.modules
+assert "pulse_lite.adapters.sqlalchemy_database" not in sys.modules
 print("refused_before_composition")
 '''
     result = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=30)
@@ -68,14 +68,14 @@ print("refused_before_composition")
 def test_cold_adapter_package_is_lazy_and_preserves_public_exports():
     script = '''
 import json, sys
-import okto_pulse.community.adapters as adapters
-assert "okto_pulse.community.adapters.composition" not in sys.modules
+import pulse_lite.adapters as adapters
+assert "pulse_lite.adapters.composition" not in sys.modules
 assert len(adapters.__all__) == 59
 assert not any(part in name.lower() for name in adapters.__all__ for part in ("retirement", "migration", "legacy"))
 for name in adapters.__all__:
     assert name in dir(adapters)
     assert getattr(adapters, name) is getattr(adapters, name)
-from okto_pulse.community.adapters.board_source_reader import CommunityBoardSourceReader
+from pulse_lite.adapters.board_source_reader import CommunityBoardSourceReader
 assert adapters.CommunityBoardSourceReader is CommunityBoardSourceReader
 print(json.dumps({"exports": len(adapters.__all__)}))
 '''

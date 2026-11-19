@@ -3,28 +3,28 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from pathlib import Path
 
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.realm import RealmScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.realm import RealmScope
 
 import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.core_import_boundary import (
+from pulse_lite.adapters.core_import_boundary import (
     audit_community_core_import_boundary,
 )
-from okto_pulse.community.adapters.kg_operational import (
+from pulse_lite.adapters.kg_operational import (
     CommunityKGOperationalPorts,
     CommunitySqlAlchemyKGOperationalReadModel,
     CommunitySqlAlchemyKGWorkerAudit,
     CommunitySqlAlchemyKGWorkerQueue,
     register_community_kg_operational_ports,
 )
-from okto_pulse.community.adapters.sqlalchemy_base import Base
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import (
+from pulse_lite.adapters.sqlalchemy_base import Base
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Board,
     CanonicalDebt,
     ConsolidationAudit,
@@ -34,17 +34,17 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     KuzuNodeRef,
     Spec,
 )
-from okto_pulse.core.ports.kg_operational import (
+from core.ports.kg_operational import (
     KGQueueEntrySnapshot,
     get_kg_operational_read_model_port,
     get_kg_worker_audit_port,
     get_kg_worker_queue_port,
     reset_kg_operational_ports_for_tests,
 )
-from okto_pulse.core.domain.code_traceability_kg import (
+from core.domain.code_traceability_kg import (
     KGDeadLetterReprocessScope,
 )
-from okto_pulse.core.application.processors.dead_letter import build_attempt_entry
+from core.application.processors.dead_letter import build_attempt_entry
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 

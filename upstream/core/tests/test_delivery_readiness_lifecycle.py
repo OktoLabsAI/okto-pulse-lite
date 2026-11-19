@@ -6,28 +6,28 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 
-from okto_pulse.core.domain.enums import CardStatus, SpecStatus
-from okto_pulse.core.domain.guideline_policy import GuidelineEnforcement, PolicyEntityType, PolicySubjectRef
-from okto_pulse.core.domain.guideline_semantic_currentness import NativeSemanticAssessmentCurrentSnapshot
-from okto_pulse.core.domain.guideline_semantic_transition import (
+from core.domain.enums import CardStatus, SpecStatus
+from core.domain.guideline_policy import GuidelineEnforcement, PolicyEntityType, PolicySubjectRef
+from core.domain.guideline_semantic_currentness import NativeSemanticAssessmentCurrentSnapshot
+from core.domain.guideline_semantic_transition import (
     PolicyTransitionSnapshot, SemanticBindingComplianceSnapshot, evaluate_policy_transition,
 )
-from okto_pulse.core.models.delivery_readiness import ReadinessReadQuery
-from okto_pulse.core.ports.delivery_readiness import ReadinessAccessDenied, ReadinessReadError
-from okto_pulse.core.ports.guideline_policy import GuidelinePolicySubjectConflict
-from okto_pulse.core.services.delivery_readiness import EvaluatedDeliveryReadiness, PreparedDeliveryReadiness
-from okto_pulse.core.services.delivery_readiness_lifecycle import DeliveryReadinessLifecycleService
-from okto_pulse.core.services.gate_contracts import GateContractError
-from okto_pulse.core.services.main import CompletionInfrastructureUnavailable, GovernedCompletionBlocked
-from okto_pulse.core.services.resource_gate_contracts import ResourceGateViolation
-from okto_pulse.core.services.critical_context_guard import CriticalContextDecision, FullContextUnavailableError
+from core.models.delivery_readiness import ReadinessReadQuery
+from core.ports.delivery_readiness import ReadinessAccessDenied, ReadinessReadError
+from core.ports.guideline_policy import GuidelinePolicySubjectConflict
+from core.services.delivery_readiness import EvaluatedDeliveryReadiness, PreparedDeliveryReadiness
+from core.services.delivery_readiness_lifecycle import DeliveryReadinessLifecycleService
+from core.services.gate_contracts import GateContractError
+from core.services.main import CompletionInfrastructureUnavailable, GovernedCompletionBlocked
+from core.services.resource_gate_contracts import ResourceGateViolation
+from core.services.critical_context_guard import CriticalContextDecision, FullContextUnavailableError
 from test_delivery_obligation_assessment import snapshot
 from test_delivery_readiness_shared_evaluation import prepared
 from test_delivery_readiness_paging import Cursor
 
 
 def test_native_cognitive_factory_failure_is_typed_unavailability():
-    from okto_pulse.core.services.main import _evaluate_cognitive_closeout_or_raise
+    from core.services.main import _evaluate_cognitive_closeout_or_raise
 
     def unavailable():
         raise RuntimeError('Private infrastructure configuration')
@@ -308,8 +308,8 @@ async def test_card_native_cognitive_and_resource_checks_preserve_policy_basis_a
 @pytest.mark.asyncio
 @pytest.mark.parametrize('mode', ['blocking', 'advisory', 'unavailable'])
 async def test_native_traceability_reuses_policy_without_leaking_details_or_reducing_proof(mode):
-    from okto_pulse.core.domain.code_traceability import CodeTraceabilityEnforcement
-    from okto_pulse.core.services.code_traceability_gate import (
+    from core.domain.code_traceability import CodeTraceabilityEnforcement
+    from core.services.code_traceability_gate import (
         CodeTraceabilityGateEvaluation, CodeTraceabilityGateBlocker, CodeTraceabilityGatePhase,
         EvidenceDispositionCoverage, TargetEntityCoverage,
     )
@@ -425,7 +425,7 @@ async def test_native_critical_context_fingerprint_changes_snapshot_basis_withou
 
 @pytest.mark.asyncio
 async def test_task_validation_admission_is_native_lifecycle_deficit_not_proof_deficit():
-    from okto_pulse.core.services.card_errors import CardOperationError
+    from core.services.card_errors import CardOperationError
     batch, services, evaluator = card_environment()
     services.cards.validate_completion_admission.side_effect = CardOperationError(
         'task_validation_required', 'Private gate context')

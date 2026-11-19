@@ -8,26 +8,26 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import select
 
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ConsolidationQueue,
     GlobalDiscoveryDeliveryLedger,
     GlobalUpdateOutbox,
     KGTakedownStateEvent,
 )
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.kg.canonical_stale_reconciler import (
+from core.application.processors import consolidation
+from core.kg.canonical_stale_reconciler import (
     ALL_NODE_TYPES,
     StaleReconcileResult,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DeliveryAttemptEnvelope,
     DeliveryAttemptOutcome,
     DeliveryAttemptResult,
     DeliveryState,
     DeliveryTransferRequest,
 )
-from okto_pulse.core.ports.stale_sweep import StaleSweepRescheduleRequest
-from okto_pulse.core.ports.takedown_telemetry import (
+from core.ports.stale_sweep import StaleSweepRescheduleRequest
+from core.ports.takedown_telemetry import (
     TakedownState,
     TakedownTelemetryQuery,
 )
@@ -93,7 +93,7 @@ async def test_ts13_complete_scan_receipt_survives_transfer_and_query(
     async with telemetry_store.sessions() as session:
         session.add(_claimed_queue(request))
         await session.flush()
-        from okto_pulse.community.adapters.sqlalchemy_takedown_telemetry import (
+        from pulse_lite.adapters.sqlalchemy_takedown_telemetry import (
             stage_takedown_transition,
         )
 
@@ -214,7 +214,7 @@ async def test_ts16_degraded_transfer_redrives_attempt_one_then_delivers(
     async with telemetry_store.sessions() as session:
         session.add(_claimed_queue(request))
         await session.flush()
-        from okto_pulse.community.adapters.sqlalchemy_takedown_telemetry import (
+        from pulse_lite.adapters.sqlalchemy_takedown_telemetry import (
             stage_takedown_transition,
         )
 

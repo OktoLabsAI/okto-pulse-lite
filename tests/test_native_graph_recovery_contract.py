@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from okto_pulse.community.adapters import native_graph_recovery_snapshot as native
+from pulse_lite.adapters import native_graph_recovery_snapshot as native
 
 
 def artifact(tmp_path, mutate):

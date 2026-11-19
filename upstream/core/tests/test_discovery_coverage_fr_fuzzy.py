@@ -13,7 +13,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.services import discovery_executor
+from core.services import discovery_executor
 
 
 def _spec(*, scenarios: list[dict]) -> SimpleNamespace:

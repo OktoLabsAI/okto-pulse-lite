@@ -5,10 +5,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.core.domain.spec_planning import SpecPlanningManifest
-from okto_pulse.core.mcp import server
-from okto_pulse.core.services import main
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from core.domain.spec_planning import SpecPlanningManifest
+from core.mcp import server
+from core.services import main
 from test_spec_planning_lint_parity import (
     composition_client, db_factory, current_manifest, _validation_payload, _record_lint,
 )
@@ -64,7 +64,7 @@ async def test_composed_conclusion_rejects_each_unavailable_critical_context(
             permissions=['spec.read', 'spec.update', 'spec.entity.read', 'spec.entity.edit_fields',
                          'spec.interact_in.approved', 'spec.validation.submit', 'spec.evaluations.submit'],
         )))
-        from okto_pulse.core.domain.spec_evaluation import SpecEvaluationInput
+        from core.domain.spec_evaluation import SpecEvaluationInput
         tool = await server.mcp.get_tool('okto_pulse_submit_spec_validation')
         result = json.loads(await tool.fn(board_id=board_id, spec_id=spec_id, **{
             **payload,

@@ -6,22 +6,22 @@ from types import SimpleNamespace
 
 import pytest
 
-from okto_pulse.core.application.use_cases.base import (
+from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
 )
-from okto_pulse.core.application.use_cases.spec_crud import (
+from core.application.use_cases.spec_crud import (
     GetSpecCommand,
     GetSpecUseCase,
 )
-from okto_pulse.core.application.use_cases.spec_dependencies import (
+from core.application.use_cases.spec_dependencies import (
     AddSpecDependencyCommand,
     AddSpecDependencyUseCase,
     RemoveSpecDependencyCommand,
     RemoveSpecDependencyUseCase,
 )
-from okto_pulse.core.domain.enums import SpecStatus
-from okto_pulse.core.domain.spec_dependency import (
+from core.domain.enums import SpecStatus
+from core.domain.spec_dependency import (
     SpecDependencyReadiness,
     spec_dependency_readiness_projection,
 )
@@ -31,7 +31,7 @@ from okto_pulse.core.domain.spec_dependency import (
 async def test_get_spec_starts_snapshot_before_every_composite_projection_read(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_crud as module
+    from core.application.use_cases import spec_crud as module
 
     events: list[str] = []
     spec = SimpleNamespace(
@@ -96,7 +96,7 @@ async def test_mutation_use_case_enforces_transport_board_fence_before_authoriza
     monkeypatch: pytest.MonkeyPatch,
     operation: str,
 ) -> None:
-    from okto_pulse.core.application.use_cases import spec_dependencies as module
+    from core.application.use_cases import spec_dependencies as module
 
     events: list[str] = []
 

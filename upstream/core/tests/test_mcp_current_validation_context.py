@@ -10,20 +10,20 @@ import pytest_asyncio
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from mcp_runtime_testing import register_mcp_test_runtime
-from okto_pulse.community.adapters.sqlalchemy_models import Base, Board, Card, Spec
-from okto_pulse.community.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
-from okto_pulse.community.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from okto_pulse.community.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
-from okto_pulse.community.adapters.relational_application import CommunityRelationalApplicationAdapter
-from okto_pulse.community.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-from okto_pulse.core.ports.relational_services import register_resource_gate_adapter_factory
-from okto_pulse.core.ports.application_persistence import register_application_persistence_port
-from okto_pulse.core.ports.relational_application import register_relational_application_adapter
-from okto_pulse.core.domain.realm import RealmScope
-from okto_pulse.core.domain.architecture_adoption import ArchitectureAdoptionScope
-from okto_pulse.core.domain.enums import CardStatus, CardType, SpecStatus
-from okto_pulse.core.domain.execution_contract import new_execution_contract
-from okto_pulse.core.mcp import server
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, Card, Spec
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+from core.ports.relational_services import register_resource_gate_adapter_factory
+from core.ports.application_persistence import register_application_persistence_port
+from core.ports.relational_application import register_relational_application_adapter
+from core.domain.realm import RealmScope
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from core.domain.enums import CardStatus, CardType, SpecStatus
+from core.domain.execution_contract import new_execution_contract
+from core.mcp import server
 
 
 @pytest_asyncio.fixture

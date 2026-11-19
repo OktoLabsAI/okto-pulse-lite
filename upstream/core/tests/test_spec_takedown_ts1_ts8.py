@@ -26,60 +26,60 @@ from global_graph_testing import (
     reset_global_discovery_runtime_for_tests,
 )
 from kg_schema_testing import open_board_connection
-from okto_pulse.community.adapters.sqlalchemy_consolidation import (
+from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_ledger import (
+from pulse_lite.adapters.sqlalchemy_delivery_ledger import (
     CommunitySqlAlchemyDeliveryLedger,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ConsolidationQueue as CommunityConsolidationQueue,
 )
-from okto_pulse.core.application.processors import consolidation
-from okto_pulse.core.application.processors.consolidation import (
+from core.application.processors import consolidation
+from core.application.processors.consolidation import (
     ConsolidationProcessor,
 )
-from okto_pulse.core.application.processors.deterministic_kg import (
+from core.application.processors.deterministic_kg import (
     DeterministicWorker,
 )
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.canonical_stale_reconciler import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.canonical_stale_reconciler import (
     ALL_NODE_TYPES,
     COGNITIVE_NODE_TYPES,
     _source_identity_from_ref,
 )
-from okto_pulse.core.kg.primitives import _apply_graph_node_create
-from okto_pulse.core.kg.source_maturity import (
+from core.kg.primitives import _apply_graph_node_create
+from core.kg.source_maturity import (
     GRAPH_LAYER_CANONICAL,
     MATURITY_CANONICAL_ELIGIBLE,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
-from okto_pulse.core.ports.consolidation import (
+from core.kg.transaction import TransactionOrchestrator
+from core.ports.consolidation import (
     get_consolidation_persistence_port,
     register_consolidation_persistence_port,
 )
-from okto_pulse.core.ports.delivery_ledger import (
+from core.ports.delivery_ledger import (
     DeliveryState,
     get_delivery_ledger_port,
     register_delivery_ledger_port,
     reset_delivery_ledger_port_for_tests,
 )
-from okto_pulse.core.ports.reconcile_intent import (
+from core.ports.reconcile_intent import (
     get_reconcile_intent_port,
     register_reconcile_intent_port,
 )
-from okto_pulse.core.ports.stale_sweep import (
+from core.ports.stale_sweep import (
     StaleSweepScheduleRequest,
     register_stale_sweep_port,
     reset_stale_sweep_port_for_tests,
 )
-from okto_pulse.core.ports.tombstone import (
+from core.ports.tombstone import (
     get_tombstone_port,
     register_tombstone_port,
 )
-from okto_pulse.core.services import main as services_main
-from okto_pulse.core.services.canonical_debt_service import list_canonical_debt
-from okto_pulse.core.services.main import (
+from core.services import main as services_main
+from core.services.canonical_debt_service import list_canonical_debt
+from core.services.main import (
     CardService,
     IdeationService,
     RefinementService,
@@ -134,7 +134,7 @@ def _global_discovery_graph():
     from coordination_fakes import FakeWriteLockPort
     from global_graph_testing import global_discovery_writer_scope
     from kg_schema_testing import graph_composition
-    from okto_pulse.core.ports.coordination import (
+    from core.ports.coordination import (
         CoordinationProviderMissing,
         get_write_lock_port,
         register_coordination_providers,
@@ -478,7 +478,7 @@ async def test_ts45_targeted_intent_crash_retry_is_order_independent(
     requirement_id, _ = requirement
     observed = []
 
-    from okto_pulse.core.kg import canonical_stale_reconciler
+    from core.kg import canonical_stale_reconciler
 
     real_reconcile = canonical_stale_reconciler.reconcile_stale_canonical
     real_transfer = consolidation._transfer_stale_reconcile_ownership
@@ -1032,7 +1032,7 @@ async def test_spec_delete_mints_only_spec_takedown_without_sprint_lookup(
         await session.commit()
         await session.refresh(sprint)
 
-    from okto_pulse.core.services import main
+    from core.services import main
     original_list = main._application_list
 
     async def no_sprint_reads(db, artifact_type, **kwargs):
@@ -1145,7 +1145,7 @@ async def test_ts7_three_delete_uows_converge_independent_intents(
         assert len(intent_ids) == 3
         queue.target_entry_ids.update(intent_ids)
 
-        from okto_pulse.core.kg import canonical_stale_reconciler
+        from core.kg import canonical_stale_reconciler
 
         real_reconcile = canonical_stale_reconciler.reconcile_stale_canonical
         observed = []
@@ -1207,7 +1207,7 @@ async def _seed_named_done_spec(
 
 
 async def _drain_global_outbox(db_factory) -> int:
-    from okto_pulse.core.application.processors.global_outbox import (
+    from core.application.processors.global_outbox import (
         GlobalOutboxProcessor,
     )
 

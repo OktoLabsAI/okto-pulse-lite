@@ -7,8 +7,8 @@ from typing import Any
 
 import pytest
 
-from okto_pulse.core.infra.config import CoreSettings
-from okto_pulse.core.telemetry.settings import (
+from core.infra.config import CoreSettings
+from core.telemetry.settings import (
     resolve_telemetry_config,
     state_ref_for,
 )
@@ -98,7 +98,7 @@ def test_core_telemetry_has_no_local_metrics_or_beacon_defaults() -> None:
 
 
 def test_state_ref_requires_explicit_setting_or_provider(caplog) -> None:
-    from okto_pulse.core.telemetry.effect_config_registry import (
+    from core.telemetry.effect_config_registry import (
         reset_telemetry_effect_config_provider_for_tests,
     )
 
@@ -123,7 +123,7 @@ def test_state_ref_requires_explicit_setting_or_provider(caplog) -> None:
 def test_telemetry_effect_config_provider_supplies_runtime_defaults(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.telemetry.effect_config_registry import (
+    from core.telemetry.effect_config_registry import (
         register_telemetry_effect_config_provider,
         reset_telemetry_effect_config_provider_for_tests,
     )
@@ -152,17 +152,17 @@ def test_telemetry_effect_config_provider_supplies_runtime_defaults(
 def test_core_telemetry_service_runs_with_in_memory_ports_without_community(
     tmp_path: Path,
 ) -> None:
-    from okto_pulse.core.telemetry.event_store_registry import (
+    from core.telemetry.event_store_registry import (
         register_telemetry_event_store_factory,
         reset_telemetry_event_store_factory_for_tests,
     )
-    from okto_pulse.core.telemetry.schema import CURRENT_SCHEMA_VERSION
-    from okto_pulse.core.telemetry.service import TelemetryService
-    from okto_pulse.core.telemetry.effect_config_registry import (
+    from core.telemetry.schema import CURRENT_SCHEMA_VERSION
+    from core.telemetry.service import TelemetryService
+    from core.telemetry.effect_config_registry import (
         register_telemetry_effect_config_provider,
         reset_telemetry_effect_config_provider_for_tests,
     )
-    from okto_pulse.core.telemetry.telemetry_state_registry import (
+    from core.telemetry.telemetry_state_registry import (
         register_telemetry_state_carrier,
         reset_telemetry_state_carrier_for_tests,
     )

@@ -21,7 +21,7 @@ from __future__ import annotations
 import inspect
 from pathlib import Path
 
-from okto_pulse.core.kg.schema_import_classification_gate import (
+from core.kg.schema_import_classification_gate import (
     LEDGERED_EXCEPTIONS,
     _LEDGER_REASON_BY_CATEGORY,
     run_kg_schema_import_classification_gate,
@@ -121,13 +121,13 @@ def test_ts_fe24d781_migrated_surface_consumes_the_port_not_kg_schema():
     report = run_kg_schema_import_classification_gate()
     assert "services/main.py" not in {i.file for i in report.importers}
 
-    from okto_pulse.core.services import main as services_main
+    from core.services import main as services_main
 
     src = Path(inspect.getsourcefile(services_main)).read_text(encoding="utf-8")
     # The port is consumed...
     assert "graph_schema_manager.ensure_bootstrapped" in src
     # ...and the old direct kg.schema bootstrap import is gone.
-    assert "from okto_pulse.core.kg.schema import ensure_board_graph_bootstrapped" not in src
+    assert "from core.kg.schema import ensure_board_graph_bootstrapped" not in src
 
 
 def test_ts_fe24d781_class_a_sites_consume_graph_transaction_port():
@@ -141,10 +141,10 @@ def test_ts_fe24d781_class_a_sites_consume_graph_transaction_port():
     Since the R01A strangler (50e3193) only ``get_kg_metrics`` consumes the
     transaction port directly in the route module. Manual score tuning was
     retired by F4; surviving graph consumers retain the public port."""
-    import okto_pulse.community.api.kg_routes as kg_routes
-    import okto_pulse.core.application.kg_tick as kg_tick_application
-    import okto_pulse.core.kg.canonical_learning_partition as clp
-    import okto_pulse.core.kg.governance as kg_governance
+    import pulse_lite.api.kg_routes as kg_routes
+    import core.application.kg_tick as kg_tick_application
+    import core.kg.canonical_learning_partition as clp
+    import core.kg.governance as kg_governance
 
     # The Core application policy owns the force-rebuild graph transaction.
     tick_application_src = Path(inspect.getsourcefile(kg_tick_application)).read_text(
@@ -186,12 +186,12 @@ def test_ts_fe24d781_p2_04_consumers_use_ports_not_raw_graph_connections():
     """
 
     migrated_paths = [
-        "src/okto_pulse/core/events/handlers/cancellation_decay.py",
-        "src/okto_pulse/core/events/handlers/card_boost_recompute.py",
-        "src/okto_pulse/core/kg/tier_power.py",
-        "src/okto_pulse/core/kg/workers/cognitive_closeout.py",
-        "src/okto_pulse/core/services/cognitive_effectiveness_service.py",
-        "src/okto_pulse/core/services/discovery_executor.py",
+        "src/core/events/handlers/cancellation_decay.py",
+        "src/core/events/handlers/card_boost_recompute.py",
+        "src/core/kg/tier_power.py",
+        "src/core/kg/workers/cognitive_closeout.py",
+        "src/core/services/cognitive_effectiveness_service.py",
+        "src/core/services/discovery_executor.py",
     ]
     forbidden = {
         "open_board_connection",
@@ -204,13 +204,13 @@ def test_ts_fe24d781_p2_04_consumers_use_ports_not_raw_graph_connections():
         assert not any(symbol in src for symbol in forbidden), rel
 
     assert "graph_transaction.begin" in Path(
-        "src/okto_pulse/core/events/handlers/cancellation_decay.py"
+        "src/core/events/handlers/cancellation_decay.py"
     ).read_text(encoding="utf-8")
     assert "graph_transaction.begin" in Path(
-        "src/okto_pulse/core/events/handlers/card_boost_recompute.py"
+        "src/core/events/handlers/card_boost_recompute.py"
     ).read_text(encoding="utf-8")
     assert "execute_read_only" in Path(
-        "src/okto_pulse/core/kg/tier_power.py"
+        "src/core/kg/tier_power.py"
     ).read_text(encoding="utf-8")
 
 
@@ -231,7 +231,7 @@ def test_ts_fe24d781_transaction_ledger_reason_is_factually_correct():
 def test_ts_fe24d781_new_unledgered_consumer_blocks(tmp_path):
     rogue = tmp_path / "rogue_kg_consumer.py"
     rogue.write_text(
-        "from okto_pulse.core.kg.schema import open_board_connection\n"
+        "from core.kg.schema import open_board_connection\n"
         "def f(board_id):\n    return open_board_connection(board_id)\n",
         encoding="utf-8",
     )

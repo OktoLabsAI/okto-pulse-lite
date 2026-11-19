@@ -14,7 +14,7 @@ from typing import Callable
 
 import pytest
 
-from okto_pulse.core.kg.agent.heuristics import (
+from core.kg.agent.heuristics import (
     CONTRADICTS_CEILING,
     DEPENDS_ON_CEILING,
     DEPENDS_ON_FLOOR,
@@ -24,11 +24,11 @@ from okto_pulse.core.kg.agent.heuristics import (
     run_depends_on_heuristic,
     run_supersedence_heuristic,
 )
-from okto_pulse.core.kg.agent.heuristics.contradiction import (
+from core.kg.agent.heuristics.contradiction import (
     DecisionNeighbor,
     DecisionNode,
 )
-from okto_pulse.core.kg.agent.heuristics.depends_on import (
+from core.kg.agent.heuristics.depends_on import (
     DEPENDS_ON_MIN_SHARED_ENTITIES,
     CandidatePair,
 )

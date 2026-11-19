@@ -12,19 +12,19 @@ import pytest
 from sqlalchemy import delete, func, select, text, update
 from sqlalchemy.exc import IntegrityError
 
-import okto_pulse.community.app as _community_app  # noqa: F401
-import okto_pulse.core.infra.database as database_module
-from okto_pulse.community.adapters.current_relational_schema import (
+import pulse_lite.app as _community_app  # noqa: F401
+import core.infra.database as database_module
+from pulse_lite.adapters.current_relational_schema import (
     StorageFormatError, current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.sqlalchemy_database import (
     get_engine,
     get_session_factory,
 )
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import (
+from pulse_lite.adapters.sqlalchemy_guideline_policy import (
     CommunitySqlAlchemyGuidelinePolicy,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog,
     Base,
     Board,
@@ -41,7 +41,7 @@ from okto_pulse.community.adapters.sqlalchemy_models import (
     SemanticGuidelineBindingConfigurationRow,
     SemanticGuidelineRevisionRow,
 )
-from okto_pulse.core.domain.guideline_import_export import (
+from core.domain.guideline_import_export import (
     GuidelineBindingMaterialization,
     GuidelineExportAggregate,
     GuidelineExportBinding,
@@ -50,7 +50,7 @@ from okto_pulse.core.domain.guideline_import_export import (
     build_guideline_export_v3,
     plan_guideline_import,
 )
-from okto_pulse.core.domain.guideline_policy import (
+from core.domain.guideline_policy import (
     BoardGuidelineBinding,
     Guideline,
     GuidelineBindingProvenance,
@@ -63,7 +63,7 @@ from okto_pulse.core.domain.guideline_policy import (
     GuidelineScope,
     PolicyEntityType,
 )
-from okto_pulse.core.ports.guideline_policy import (
+from core.ports.guideline_policy import (
     GuidelinePolicyCasConflict,
     GuidelinePolicyDigestConflict,
     GuidelinePolicyRevisionConflict,
@@ -92,7 +92,7 @@ async def _fresh_database(path: Path, *, full_schema: bool = False) -> None:
     # adoption authority is covered by the full-schema governance suites.
     async with get_engine().begin() as connection:
         await connection.run_sync(Base.metadata.create_all)
-        definitions = json.loads(files("okto_pulse.community.adapters").joinpath(
+        definitions = json.loads(files("pulse_lite.adapters").joinpath(
             "current_relational_objects.json").read_text(encoding="utf-8"))
         for definition in definitions:
             if definition["table"] == "guideline_import_binding_candidates":

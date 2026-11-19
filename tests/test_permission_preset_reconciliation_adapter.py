@@ -8,13 +8,13 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from okto_pulse.community.adapters.permission_preset_reconciliation import (
+from pulse_lite.adapters.permission_preset_reconciliation import (
     reconcile_community_permission_presets,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import (
+from pulse_lite.adapters.sqlalchemy_models import (
     Base,
 )
-from okto_pulse.community.adapters.sqlalchemy_repositories import PermissionPreset
+from pulse_lite.adapters.sqlalchemy_repositories import PermissionPreset
 
 
 async def _factory():

@@ -6,8 +6,8 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-import okto_pulse.core.ports.global_discovery_recovery_control as recovery_contract
-from okto_pulse.community.adapters.global_discovery_recovery_worker import (
+import core.ports.global_discovery_recovery_control as recovery_contract
+from pulse_lite.adapters.global_discovery_recovery_worker import (
     CommunityRecoveryWorker,
 )
 

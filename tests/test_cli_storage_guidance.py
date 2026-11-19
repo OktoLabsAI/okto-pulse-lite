@@ -28,7 +28,7 @@ def test_incompatible_storage_guidance(tmp_path, command, explicit):
     if explicit:
         env["DATA_DIR"] = str(data)
     result = subprocess.run(
-        [sys.executable, "-m", "okto_pulse.community.cli", command],
+        [sys.executable, "-m", "pulse_lite.cli", command],
         cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60,
     )
     assert result.returncode == 2, result.stdout + result.stderr

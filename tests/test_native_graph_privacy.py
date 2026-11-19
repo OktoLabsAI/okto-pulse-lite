@@ -7,13 +7,13 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
-from okto_pulse.core.kg.interfaces.graph_runtime_store import GraphPurgeResult
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from core.kg.interfaces.graph_runtime_store import GraphPurgeResult
 
-from okto_pulse.community.adapters.graph_route_resolver import (
+from pulse_lite.adapters.graph_route_resolver import (
     CommunityGraphRouteSnapshot,
 )
-from okto_pulse.community.adapters.routed_board_graph_facades import (
+from pulse_lite.adapters.routed_board_graph_facades import (
     CommunityRoutedGraphRuntimeStore,
 )
 

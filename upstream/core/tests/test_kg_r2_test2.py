@@ -42,15 +42,15 @@ from r2_scenario_helpers import (
     seed_learning_with_canonical_bug,
 )
 
-from okto_pulse.core.kg import canonical_cognitive_preservation as ccp
-from okto_pulse.core.kg.canonical_cognitive_preservation import (
+from core.kg import canonical_cognitive_preservation as ccp
+from core.kg.canonical_cognitive_preservation import (
     restore_canonical_cognitive,
     snapshot_canonical_cognitive,
 )
-from okto_pulse.core.kg.rebuild_service import RebuildStepInput
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
+from core.kg.rebuild_service import RebuildStepInput
+from core.kg.blocking_io import run_blocking_graph_io
 from kg_schema_testing import bootstrap_board_graph
-from okto_pulse.core.kg.source_maturity import GRAPH_LAYER_WORKING
+from core.kg.source_maturity import GRAPH_LAYER_WORKING
 from kg_registry_testing import (
     RealBoardCypherExecutorForTests,
     RealBoardGraphLifecycleForTests,
@@ -59,14 +59,14 @@ from kg_registry_testing import (
 )
 
 _board_rebuild_ingestion = pytest.importorskip(
-    "okto_pulse.community.adapters.board_rebuild_ingestion",
+    "pulse_lite.adapters.board_rebuild_ingestion",
     reason="AF-04 Community integration test requires the Community rebuild ingestion adapter.",
 )
 BoardRebuildIngestionAdapter = _board_rebuild_ingestion.BoardRebuildIngestionAdapter
 
 @pytest.fixture(autouse=True)
 def _real_board_graph_registry(_kg_registry_test_fakes, _tmp_rebuild_dir):
-    from okto_pulse.community.adapters.rebuild_audit_storage import (
+    from pulse_lite.adapters.rebuild_audit_storage import (
         CommunityFileSystemRebuildAuditArtifactStore,
     )
     from kg_schema_testing import graph_composition
@@ -103,7 +103,7 @@ def _rebuild_req(board_id):
 def _empty_source_adapter():
     """Real adapter wired with an empty-source resolver (the validator-approved
     deterministic rebuild path). drain is instant because nothing is enqueued."""
-    from okto_pulse.core.ports.relational_runtime import resolve_database_runtime
+    from core.ports.relational_runtime import resolve_database_runtime
 
     db_path = resolve_database_runtime().local_database_path()
     assert db_path is not None
@@ -215,10 +215,10 @@ async def test_cognitive_preservation_degraded_records_fallback(db_factory, _tmp
 
     # The hold is operator-visible in the cognitive readiness store (the same
     # source the R7 canonical_partition_integrity drilldown reads).
-    from okto_pulse.core.kg.connectivity_guard import (
+    from core.kg.connectivity_guard import (
         CANONICAL_LEARNING_WORKING_ONLY_REASON,
     )
-    from okto_pulse.core.kg.rebuild_audit import CognitiveConsolidationItemStore
+    from core.kg.rebuild_audit import CognitiveConsolidationItemStore
     store = CognitiveConsolidationItemStore(base_dir=_tmp_rebuild_dir)
     gen = store.latest_generation(board_id)
     assert gen is not None
@@ -289,7 +289,7 @@ async def test_without_preservation_cognitive_node_is_lost():
         lambda: snapshot_canonical_cognitive(board_id),
         task_name="tests.r2.snapshot_negative_board",
     )
-    from okto_pulse.core.ports.relational_runtime import resolve_database_runtime
+    from core.ports.relational_runtime import resolve_database_runtime
 
     db_path = resolve_database_runtime().local_database_path()
     assert db_path is not None

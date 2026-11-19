@@ -31,35 +31,35 @@ from okto_grafx import Database, VectorValue, connect
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from okto_pulse.community.adapters.coordination import (
+from pulse_lite.adapters.coordination import (
     CommunityLocalWriteLockPort, CommunitySqlAlchemyClaimRepository,
 )
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
-from okto_pulse.community.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
-from okto_pulse.community.adapters.grafx_global_discovery import ensure_current_grafx_global_schema
-from okto_pulse.community.adapters.grafx_global_discovery_runtime import CommunityGrafxGlobalDiscoveryRuntime
-from okto_pulse.community.adapters.grafx_schema_manifest import GrafxSpaceManifest
-from okto_pulse.community.adapters.sqlalchemy_database import (
+from pulse_lite.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
+from pulse_lite.adapters.grafx_global_discovery import ensure_current_grafx_global_schema
+from pulse_lite.adapters.grafx_global_discovery_runtime import CommunityGrafxGlobalDiscoveryRuntime
+from pulse_lite.adapters.grafx_schema_manifest import GrafxSpaceManifest
+from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory, install_community_sqlite_pragmas,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_ledger import CommunitySqlAlchemyDeliveryLedger
-from okto_pulse.community.adapters.sqlalchemy_global_outbox import CommunitySqlAlchemyGlobalOutboxStore
-from okto_pulse.community.adapters.sqlalchemy_models import Board, GlobalDiscoveryDeliveryLedger, GlobalUpdateOutbox
-from okto_pulse.core.application.processors import global_outbox as worker_module
-from okto_pulse.core.application.processors.global_outbox import DIGESTED_NODE_TYPES, GlobalOutboxProcessor
-from okto_pulse.core.kg.global_discovery_writer import (
+from pulse_lite.adapters.sqlalchemy_delivery_ledger import CommunitySqlAlchemyDeliveryLedger
+from pulse_lite.adapters.sqlalchemy_global_outbox import CommunitySqlAlchemyGlobalOutboxStore
+from pulse_lite.adapters.sqlalchemy_models import Board, GlobalDiscoveryDeliveryLedger, GlobalUpdateOutbox
+from core.application.processors import global_outbox as worker_module
+from core.application.processors.global_outbox import DIGESTED_NODE_TYPES, GlobalOutboxProcessor
+from core.kg.global_discovery_writer import (
     GLOBAL_DISCOVERY_WRITER_SCOPE, assert_global_discovery_writer_fence,
     global_discovery_writer_scope,
 )
-from okto_pulse.core.kg.interfaces import KGProviderRegistry
-from okto_pulse.core.kg.interfaces import registry as registry_module
-from okto_pulse.core.kg.single_writer_lock import KGSingleWriterLock
-from okto_pulse.core.kg.write_barrier import require_global_write_token
-from okto_pulse.core.ports.coordination import register_coordination_providers
-from okto_pulse.core.ports.delivery_ledger import DeliveryAttemptEnvelope, DeliveryState
-from okto_pulse.core.ports.global_outbox import register_global_outbox_store
+from core.kg.interfaces import KGProviderRegistry
+from core.kg.interfaces import registry as registry_module
+from core.kg.single_writer_lock import KGSingleWriterLock
+from core.kg.write_barrier import require_global_write_token
+from core.ports.coordination import register_coordination_providers
+from core.ports.delivery_ledger import DeliveryAttemptEnvelope, DeliveryState
+from core.ports.global_outbox import register_global_outbox_store
 
 
 BOARDS = (

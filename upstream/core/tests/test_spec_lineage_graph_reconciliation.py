@@ -2,18 +2,18 @@ from __future__ import annotations
 
 import pytest
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.interfaces.graph_transaction import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.interfaces.graph_transaction import (
     SpecLineageEdgeSnapshot,
     SpecLineageParentIntent,
     SpecLineageReconciliationError,
     SpecLineageReconciliationReceipt,
 )
-from okto_pulse.core.kg.providers.testing.memory_graph_store import (
+from core.kg.providers.testing.memory_graph_store import (
     InMemoryGraphStore,
     _InMemoryGraphTransactionScope,
 )
-from okto_pulse.core.kg.transaction import TransactionOrchestrator
+from core.kg.transaction import TransactionOrchestrator
 
 
 BOARD_ID = "board-lineage"
@@ -101,7 +101,7 @@ def _has_edge(
 
 
 def test_spec_worker_emits_explicit_clear_intent_only_for_persisted_unlink() -> None:
-    from okto_pulse.core.application.processors.deterministic_kg import (
+    from core.application.processors.deterministic_kg import (
         DeterministicWorker,
     )
 
@@ -502,12 +502,12 @@ def test_graph_commit_preserves_lineage_error_and_avoids_double_compensation(
 ) -> None:
     from types import SimpleNamespace
 
-    from okto_pulse.core.kg import primitives
-    from okto_pulse.core.kg.providers.testing.embedding import (
+    from core.kg import primitives
+    from core.kg.providers.testing.embedding import (
         TestingStubEmbeddingProvider,
     )
-    from okto_pulse.core.kg.query_contract import KGEdgeType, KGNodeType
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.query_contract import KGEdgeType, KGNodeType
+    from core.kg.schemas import (
         EdgeCandidate,
         NodeCandidate,
         ReconciliationHint,
@@ -645,7 +645,7 @@ def test_legacy_ambiguous_edge_is_signaled_and_preserved() -> None:
 
 class _ToggleAuditRepository:
     def __init__(self) -> None:
-        from okto_pulse.core.kg.providers.testing.memory_audit_repo import (
+        from core.kg.providers.testing.memory_audit_repo import (
             InMemoryAuditRepository,
         )
 
@@ -679,8 +679,8 @@ def _lineage_commit_candidates(
     parent_kind: str,
     parent_id: str,
 ):
-    from okto_pulse.core.kg.query_contract import KGEdgeType, KGNodeType
-    from okto_pulse.core.kg.schemas import EdgeCandidate, NodeCandidate
+    from core.kg.query_contract import KGEdgeType, KGNodeType
+    from core.kg.schemas import EdgeCandidate, NodeCandidate
 
     spec_candidate = "spec_candidate"
     parent_candidate = f"{parent_kind}_candidate"
@@ -747,13 +747,13 @@ async def _commit_lineage_candidates(
     parent_kind: str,
     parent_id: str,
 ):
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         add_edge_candidate,
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         AddEdgeCandidateRequest,
         BeginConsolidationRequest,
         CommitConsolidationRequest,
@@ -799,16 +799,16 @@ async def _commit_lineage_candidates(
 
 
 async def _commit_lineage_clear(*, board_id: str):
-    from okto_pulse.core.kg.interfaces.graph_transaction import (
+    from core.kg.interfaces.graph_transaction import (
         SpecLineageParentIntent,
     )
-    from okto_pulse.core.kg.primitives import (
+    from core.kg.primitives import (
         add_edge_candidate,
         begin_consolidation,
         commit_consolidation,
         propose_reconciliation,
     )
-    from okto_pulse.core.kg.schemas import (
+    from core.kg.schemas import (
         AddEdgeCandidateRequest,
         BeginConsolidationRequest,
         CommitConsolidationRequest,
@@ -948,7 +948,7 @@ async def test_commit_audit_failure_restores_old_parent_before_removing_new(
 ) -> None:
     from kg_registry_testing import configure_real_graph_test_kg_registry
     import kg_schema_testing as graph_testing
-    from okto_pulse.core.kg import primitives
+    from core.kg import primitives
 
     board_id = "lineage-uow-compensation"
     audit = _ToggleAuditRepository()
@@ -1009,7 +1009,7 @@ async def test_clear_audit_failure_restores_old_parent_and_retry_converges(
 ) -> None:
     from kg_registry_testing import configure_real_graph_test_kg_registry
     import kg_schema_testing as graph_testing
-    from okto_pulse.core.kg import primitives
+    from core.kg import primitives
 
     board_id = "lineage-clear-uow-compensation"
     audit = _ToggleAuditRepository()
@@ -1072,8 +1072,8 @@ async def test_commit_restore_failure_aborts_generic_cleanup_and_keeps_new_paren
 ) -> None:
     from kg_registry_testing import configure_real_graph_test_kg_registry
     import kg_schema_testing as graph_testing
-    from okto_pulse.core.kg import primitives
-    from okto_pulse.core.kg.interfaces import get_kg_registry
+    from core.kg import primitives
+    from core.kg.interfaces import get_kg_registry
 
     board_id = "lineage-restore-failure"
     audit = _ToggleAuditRepository()
@@ -1178,16 +1178,16 @@ async def test_real_worker_lifecycle_explicit_clear_removes_only_spec_parent(
         configure_real_graph_and_data_test_kg_registry,
     )
     import kg_schema_testing as graph_testing
-    from okto_pulse.core.application.processors import consolidation
-    from okto_pulse.core.application.processors.consolidation import (
+    from core.application.processors import consolidation
+    from core.application.processors.consolidation import (
         ConsolidationProcessor,
     )
-    from okto_pulse.core.domain.enums import (
+    from core.domain.enums import (
         IdeationStatus,
         RefinementStatus,
         SpecStatus,
     )
-    from okto_pulse.core.kg.interfaces import get_kg_registry
+    from core.kg.interfaces import get_kg_registry
     from sqlalchemy_test_models import (
         Board,
         ConsolidationQueue,

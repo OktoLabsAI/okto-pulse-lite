@@ -10,12 +10,12 @@ import test_delivery_evidence_integration as delivery
 from test_delivery_net_impact import delta
 from test_native_delivery_authority import call, snapshot
 from test_skb_b08_guideline_impact_persistence import _authority
-from okto_pulse.community.adapters.sqlalchemy_guideline_policy import CommunitySqlAlchemyGuidelinePolicy
-from okto_pulse.community.adapters.sqlalchemy_models import Card
-from okto_pulse.core.domain.guideline_impact import GuidelineImpactPreviewCommand, plan_guideline_impact_preview
-from okto_pulse.core.domain.guideline_policy import GuidelineEnforcement
-from okto_pulse.core.models.schemas import ImpactEvidence
-from okto_pulse.core.ports.guideline_policy import GuidelinePolicyDigestConflict
+from pulse_lite.adapters.sqlalchemy_guideline_policy import CommunitySqlAlchemyGuidelinePolicy
+from pulse_lite.adapters.sqlalchemy_models import Card
+from core.domain.guideline_impact import GuidelineImpactPreviewCommand, plan_guideline_impact_preview
+from core.domain.guideline_policy import GuidelineEnforcement
+from core.models.schemas import ImpactEvidence
+from core.ports.guideline_policy import GuidelinePolicyDigestConflict
 
 ledger = delivery.ledger
 

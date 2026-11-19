@@ -12,7 +12,7 @@ from kg_schema_testing import (
     bootstrap_board_graph,
     close_all_connections,
 )
-from okto_pulse.core.kg.schema_contract import (
+from core.kg.schema_contract import (
     CANCELLATION_COLUMNS,
     NODE_TYPES,
     SCHEMA_VERSION,

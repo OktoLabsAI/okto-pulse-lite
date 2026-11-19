@@ -10,7 +10,7 @@ import httpx
 import pytest
 from sqlalchemy import update, text
 
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
+from pulse_lite.adapters.sqlalchemy_models import Spec
 import test_verification_start_transition as start
 
 adopted_context = start.adopted_context

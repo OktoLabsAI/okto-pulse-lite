@@ -3,11 +3,11 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from okto_pulse.community.api.auth_deps import require_principal
-from okto_pulse.community.api.deps import get_unit_of_work
-from okto_pulse.community.api.router import api_router
-from okto_pulse.community.adapters.sqlalchemy_kg_governance import CommunitySqlAlchemyKGGovernanceStore
-from okto_pulse.community.adapters.sqlalchemy_audit_repo import CommunityAuditRepository
+from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.router import api_router
+from pulse_lite.adapters.sqlalchemy_kg_governance import CommunitySqlAlchemyKGGovernanceStore
+from pulse_lite.adapters.sqlalchemy_audit_repo import CommunityAuditRepository
 
 
 @pytest.mark.parametrize("force", [False, True])

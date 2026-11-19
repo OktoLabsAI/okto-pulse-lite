@@ -23,12 +23,12 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from okto_pulse.core.mcp.server import (
+from core.mcp.server import (
     _canonical_api_contract_error,
     _validate_api_contract_write,
 )
-from okto_pulse.core.models.schemas import ApiContract
-from okto_pulse.core.services.spec_structured_entities import StructuredSpecEntityService
+from core.models.schemas import ApiContract
+from core.services.spec_structured_entities import StructuredSpecEntityService
 
 NO_URL = "errors.pydantic.dev"
 

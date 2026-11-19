@@ -51,7 +51,7 @@ def test_installed_spa_preserves_native_partial_delivery(tmp_path):
     api_port, mcp_port = _free_port(), _free_port()
     assert api_port != mcp_port
     env.update(OKTO_PULSE_PORT=str(api_port), OKTO_PULSE_MCP_PORT=str(mcp_port))
-    cli = [str(python), "-I", "-m", "okto_pulse.community.cli"]
+    cli = [str(python), "-I", "-m", "pulse_lite.cli"]
     initialized = _run_checked(cli + ["init"],
                                cwd=tmp_path, env=env, timeout=240)
     (tmp_path / "init.log").write_text(initialized.stdout + initialized.stderr, encoding="utf-8")

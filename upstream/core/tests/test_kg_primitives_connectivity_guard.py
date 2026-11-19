@@ -4,8 +4,8 @@ import uuid
 
 import pytest
 
-from okto_pulse.core.kg.blocking_io import run_blocking_graph_io
-from okto_pulse.core.kg.primitives import (
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.primitives import (
     KGPrimitiveError,
     _apply_graph_node_create,
     add_edge_candidate,
@@ -13,7 +13,7 @@ from okto_pulse.core.kg.primitives import (
     commit_consolidation,
     propose_reconciliation,
 )
-from okto_pulse.core.kg.schemas import (
+from core.kg.schemas import (
     AddEdgeCandidateRequest,
     BeginConsolidationRequest,
     CommitConsolidationRequest,
@@ -39,7 +39,7 @@ def _real_board_graph_registry(_kg_registry_test_fakes, monkeypatch):
         RealBoardGraphTransactionForTests,
         configure_test_kg_registry,
     )
-    import okto_pulse.core.services.kg_health_service as health_service
+    import core.services.kg_health_service as health_service
 
     async def _healthy(_board_id, _db, scheduler_control=None):
         return {
@@ -100,7 +100,7 @@ def _seed_learning_with_optional_parent(
     connected: bool,
 ) -> str:
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
 
     learning_id = f"learning_seed_{uuid.uuid4().hex[:12]}"
     entity_id = f"entity_seed_{uuid.uuid4().hex[:12]}"
@@ -165,7 +165,7 @@ def _count_learning_belongs_to(board_id: str, source_ref: str) -> int:
 
 def _seed_bug_with_parent(board_id: str, *, graph_layer: str = "canonical") -> str:
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
 
     bug_id = f"bug_seed_{uuid.uuid4().hex[:12]}"
     entity_id = f"entity_seed_{uuid.uuid4().hex[:12]}"
@@ -203,7 +203,7 @@ def _seed_bug_with_parent(board_id: str, *, graph_layer: str = "canonical") -> s
 
 def _seed_spec_root_and_decision(board_id: str, spec_ref: str) -> tuple[str, str]:
     from kg_schema_testing import open_board_connection
-    from okto_pulse.core.kg.transaction import TransactionOrchestrator
+    from core.kg.transaction import TransactionOrchestrator
 
     root_id = f"entity_seed_{uuid.uuid4().hex[:12]}"
     decision_id = f"decision_seed_{uuid.uuid4().hex[:12]}"
@@ -323,8 +323,8 @@ async def _begin_with_learning(
             agent_id=agent_id,
             db=db,
         )
-    from okto_pulse.core.kg.primitives import add_node_candidate
-    from okto_pulse.core.kg.schemas import AddNodeCandidateRequest
+    from core.kg.primitives import add_node_candidate
+    from core.kg.schemas import AddNodeCandidateRequest
 
     await add_node_candidate(
         AddNodeCandidateRequest(
@@ -520,7 +520,7 @@ async def test_degraded_graph_returns_contextual_error_without_opening_the_graph
     def forbidden_open(_board_id):
         raise AssertionError("degraded commit must not open the board graph")
 
-    import okto_pulse.core.services.kg_health_service as health_service
+    import core.services.kg_health_service as health_service
     import kg_schema_testing as kg_schema
 
     original_open = kg_schema.open_board_connection
@@ -640,8 +640,8 @@ async def test_commit_auto_attaches_cognitive_decision_to_source_root(
             db=db,
         )
 
-    from okto_pulse.core.kg.primitives import add_node_candidate
-    from okto_pulse.core.kg.schemas import AddNodeCandidateRequest
+    from core.kg.primitives import add_node_candidate
+    from core.kg.schemas import AddNodeCandidateRequest
 
     await add_node_candidate(
         AddNodeCandidateRequest(
@@ -728,8 +728,8 @@ async def test_commit_auto_attaches_cognitive_assumption_to_source_root(
             db=db,
         )
 
-    from okto_pulse.core.kg.primitives import add_node_candidate
-    from okto_pulse.core.kg.schemas import AddNodeCandidateRequest
+    from core.kg.primitives import add_node_candidate
+    from core.kg.schemas import AddNodeCandidateRequest
 
     await add_node_candidate(
         AddNodeCandidateRequest(

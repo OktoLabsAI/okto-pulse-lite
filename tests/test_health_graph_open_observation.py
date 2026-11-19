@@ -6,19 +6,19 @@ from types import SimpleNamespace
 
 import pytest
 from okto_grafx.errors import GrafxUnsupportedOperation
-from okto_pulse.community.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
-from okto_pulse.community.adapters.grafx_database_pool import GrafxDatabasePoolError
-from okto_pulse.community.adapters.routed_board_graph_composition import _GrafxBoardAccess
-from okto_pulse.community.adapters import routed_board_graph_composition as composition
-from okto_pulse.core.kg import interfaces
-from okto_pulse.core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
-from okto_pulse.core.services.kg_health_service import (
+from pulse_lite.adapters.grafx_cypher_executor import CommunityGrafxCypherExecutor
+from pulse_lite.adapters.grafx_database_pool import GrafxDatabasePoolError
+from pulse_lite.adapters.routed_board_graph_composition import _GrafxBoardAccess
+from pulse_lite.adapters import routed_board_graph_composition as composition
+from core.kg import interfaces
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
+from core.services.kg_health_service import (
     _GRAPH_HEALTH_PROBE,
     _PARITY_HEALTH_PROBE,
     _aggregate_graph_metrics,
     _run_health_probe_step,
 )
-from okto_pulse.core.services import kg_health_service as health
+from core.services import kg_health_service as health
 
 
 @pytest.fixture
