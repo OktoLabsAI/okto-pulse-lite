@@ -6990,12 +6990,7 @@ class KGEquivalenceLedger(Base):
 
 
 class KGCurationProposal(Base):
-    """Historical curation proposals retained after the maintenance CLI retirement.
-
-    Keep the schema and stored plans/hashes intact. Governed Board erasure still
-    includes these records; runtime composition no longer provides a proposal
-    writer or approval command.
-    """
+    """Board-scoped proposal records, including historical maintenance plans."""
 
     __tablename__ = "kg_curation_proposals"
     __table_args__ = (Index("idx_kg_curation_proposals_board", "board_id"),)

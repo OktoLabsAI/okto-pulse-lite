@@ -37,6 +37,7 @@ from pulse_lite.inbound.lite_mcp_cards import save_card
 from pulse_lite.inbound.lite_mcp_context import read_board_context
 from pulse_lite.inbound.lite_mcp_discovery import save_discovery
 from pulse_lite.inbound.lite_mcp_knowledge import search_knowledge
+from pulse_lite.inbound.lite_mcp_knowledge_proposals import propose_knowledge, read_knowledge_proposal
 from pulse_lite.inbound.lite_mcp_messages import post_message, read_thread
 from pulse_lite.inbound.lite_mcp_specs import save_spec
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
@@ -110,6 +111,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         return await read_dependencies(**scope, target_id=target_id)
     if target == "resource" and profile in {None, "full"} and "cursor" not in arguments:
         return await read_guide(**scope, target_id=target_id)
+    if target == "knowledge_proposal" and profile in {None, "full"}:
+        return await read_knowledge_proposal(**scope, target_id=target_id)
     if profile in {"questions", "discussion"}:
         return await read_thread(**scope, **page, target_type=target, target_id=target_id, profile=profile)
     if target not in {"context", "lineage", "resource"} and profile in {None, "summary", "full"}:
@@ -252,6 +255,7 @@ def build_lite_mcp_host(
         ("pulse_spec_save", "Create or edit a Spec with native lineage and validation.", save_spec, False, True),
         ("pulse_card_save", "Create or edit a Task, Test or Bug and its prerequisites.", save_card, False, True),
         ("pulse_knowledge_search", "Find canonical Knowledge or effective resources with source references.", search_knowledge, True, False),
+        ("pulse_knowledge_propose", "Record a pending Knowledge proposal with verified sources.", propose_knowledge, False, True),
     ):
         tool = _LiteTool(
             name=name, description=description,

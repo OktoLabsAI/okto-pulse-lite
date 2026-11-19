@@ -81,6 +81,25 @@ hits carry the effective scope and the native revision when available.
 Graph hits and unstamped resources carry a content fingerprint. A cursor
 is valid for the same query, scope and result revisions.
 
+## Knowledge proposals
+
+Use `pulse_knowledge_propose` with a board, `scope_ref`, a title and body,
+at least one source reference and a stable `request_id`. You can cite an
+entity, an effective resource, a Spec decision or a canonical graph node
+in the board. Copy the source's `revision` when you want the tool to detect
+a change since you reviewed it. A resource or decision can carry its own
+`scope_ref`. When omitted, the writer uses the proposal's scope.
+
+The writer verifies the citations and records their current revisions.
+For a global search hit it records the cited digest revision alongside
+the verified canonical graph revision.
+If you include `supersedes`, list the IDs of sources the proposal would
+replace. An accepted submission returns a proposal ID, revision 1 and
+status `pending`. Read it again using `pulse_read` with
+`target_type: "knowledge_proposal"` and its ID. The original request
+ID and body replay the same response.
+Other readers need access to the scope and cited sources.
+
 ## Corrective Bugs
 
 To add a `corrects` relation, send the Bug as `source` and its native origin

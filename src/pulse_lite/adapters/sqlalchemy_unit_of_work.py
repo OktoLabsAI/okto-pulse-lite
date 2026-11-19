@@ -273,8 +273,10 @@ class CommunityUnitOfWork:
         self.ideations = CommunityIdeationRepository(session, self.realm_scope)
         self.specs = CommunitySpecRepository(session, self.realm_scope)
         self.services = build_application_service_catalog(session)
+        from .sqlalchemy_lite_knowledge import CommunityLiteKnowledgeStore
         from .sqlalchemy_lite_progress import CommunityLiteProgressStore
 
+        self.lite_knowledge = CommunityLiteKnowledgeStore(session)
         self.lite_progress = CommunityLiteProgressStore(session)
         self.semantic_subject_projection = (
             CommunitySqlAlchemySemanticSubjectProjection(session)

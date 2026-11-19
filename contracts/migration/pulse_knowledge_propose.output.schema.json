@@ -10,13 +10,10 @@
           "$ref": "#/$defs/LiteKnowledgeProposal"
         },
         "revision": {
-          "type": "integer",
-          "minimum": 0
+          "const": 1
         },
         "status": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
+          "const": "pending"
         }
       },
       "additionalProperties": false,
@@ -78,11 +75,15 @@
       "properties": {
         "title": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 200
         },
         "body": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 20000
         },
         "supersedes": {
           "type": "array",
@@ -90,13 +91,166 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 255
-          }
+          },
+          "maxItems": 25,
+          "uniqueItems": true
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteKnowledgeScope"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "board",
+                  "story",
+                  "ideation",
+                  "refinement",
+                  "spec",
+                  "card",
+                  "task",
+                  "test",
+                  "bug",
+                  "knowledge_base",
+                  "architecture",
+                  "mockup",
+                  "decision",
+                  "kg_node"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "scope_ref": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "ideation",
+                      "refinement",
+                      "spec",
+                      "card",
+                      "task",
+                      "test",
+                      "bug"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "id"
+                ]
+              },
+              "revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  }
+                ]
+              },
+              "digest_revision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "id",
+              "revision"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 25
+        },
+        "revision": {
+          "const": 1
+        },
+        "status": {
+          "const": "pending"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
         }
       },
       "additionalProperties": false,
       "required": [
+        "id",
+        "board_id",
+        "scope_ref",
+        "source_refs",
         "title",
-        "body"
+        "body",
+        "supersedes",
+        "revision",
+        "status",
+        "created_by",
+        "created_at"
+      ]
+    },
+    "LiteKnowledgeScope": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "board",
+            "story",
+            "ideation",
+            "refinement",
+            "spec",
+            "card",
+            "task",
+            "test",
+            "bug"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
       ]
     }
   }

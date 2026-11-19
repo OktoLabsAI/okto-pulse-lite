@@ -227,6 +227,14 @@ and applies effective board permissions before search. The per-board query
 requests source details for its ranked hits using an existing graph.
 The shared graph query budget clamps the remainder to the configured
 timeout even when monotonic clock arithmetic rounds up at admission.
+
+`pulse_knowledge_propose` stores board-scoped updates in the existing
+curation proposal table with a new operation discriminator. It checks
+native work, effective resource and canonical graph references, pins
+their revisions, and writes the pending proposal and replay receipt in
+one SQLite transaction. The Lite read projection selects the new
+operation and verifies the stored plan digest. Native consolidation
+continues to compute reconciliation hints for existing callers.
 `GET /specs/{id}/validation-cycle` and the Lite writer use the same
 validation summary calculation.
 

@@ -38,7 +38,8 @@
         "bug",
         "context",
         "lineage",
-        "resource"
+        "resource",
+        "knowledge_proposal"
       ]
     },
     "profile": {
@@ -133,6 +134,42 @@
         "properties": {
           "target_type": {
             "const": "resource"
+          }
+        },
+        "required": [
+          "target_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "target_id"
+        ],
+        "properties": {
+          "profile": {
+            "const": "full"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cursor"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "knowledge_proposal"
           }
         },
         "required": [

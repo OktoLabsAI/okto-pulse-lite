@@ -147,7 +147,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/use_cases/mcp_card_crud.py"): ("M02/M06/M07", "Keep native Card creation and updates in the Lite writer's transaction."),
     ("core", "src/okto_pulse/core/application/use_cases/card_crud.py"): ("M02/M06/K04", "Keep native Card dependency writes in the Lite writer's transaction."),
     ("core", "src/okto_pulse/core/application/use_cases/knowledge_propagation.py"): ("M02/M06/K09", "Keep governed Card Knowledge creation in the Lite writer's transaction."),
-    ("core", "src/okto_pulse/core/kg/tier_power.py"): ("M02/M11", "Read current source details for ranked natural-query hits when requested by Lite."),
+    ("core", "src/okto_pulse/core/kg/tier_power.py"): ("M02/M11", "Read active source details for ranked hits and exact proposal citations."),
     ("core", "src/okto_pulse/core/kg/interfaces/graph_query_execution.py"): ("M02/M11", "Declare the existing-only query option used by Lite search."),
     ("core", "src/okto_pulse/core/mcp/__init__.py"): ("M02/M11", "Expose the native request-scoped global actor resolver to Lite search."),
     ("community", "src/okto_pulse/community/adapters/grafx_query_execution.py"): ("M08/M11", "Keep reported query time within the configured budget despite monotonic clock rounding."),
@@ -172,7 +172,7 @@ FILE_DELTAS = {
     },
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_checklist.py"): ("M03/M08", "Allow Checklist execution during the admitted review phase."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M08", "Freeze the Checklist binding on admission for direct Spec start."),
-    ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M03/M10", "Materialize native revisions before the Lite transport validates and commits the response."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M03/M10/M11", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction."),
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): ("M05/M08/R01/R02", "Describe progress validation and preserve author separation guidance."),
     ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M05/M08/R05", "Allow a native transition using recorded progress in the existing Delivery panel."),
     ("community", "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"): ("M05/M08/R05", "Keep the delivery report and offer a native transition using recorded progress."),
@@ -278,6 +278,9 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
         elif name == "kg_get_similar_nodes":
             justification = "Expose query-based similarity in Lite; preserve candidate-ID lookup in native sessions."
             verification = "PARTIAL text and semantic retrieval covered; native session input remains internal"
+        elif name == "kg_propose_reconciliation":
+            justification = "Expose durable Knowledge update proposals with source citations; preserve native reconciliation hints."
+            verification = "CHECKPOINT proposal storage, citations and replay; tests/test_lite_mcp_knowledge.py"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

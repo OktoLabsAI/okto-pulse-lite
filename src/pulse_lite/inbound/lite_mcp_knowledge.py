@@ -2,6 +2,7 @@
 
 import re
 from collections.abc import Mapping
+from contextlib import contextmanager
 
 from core.application.use_cases.authorization import PermissionRequirement, decide_authorization, require_all
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
@@ -34,6 +35,20 @@ _RESOURCE_SCOPES = frozenset({"ideation", "refinement", "spec", *_CARD_SCOPES})
 _RESOURCE_PERMISSIONS = {"knowledge_base": "knowledge", "architecture": "architecture", "mockup": "mockups"}
 
 
+@contextmanager
+def _knowledge_graph_errors():
+    try:
+        yield
+    except GraphQueryTimeout as exc:
+        raise LiteToolError("CONFLICT", "knowledge_search_timeout", "Knowledge retrieval reached its deadline.", retryable=True) from exc
+    except GraphQueryResourceLimit as exc:
+        raise LiteToolError("CONFLICT", "knowledge_search_budget", "Use a narrower Knowledge scope.") from exc
+    except GraphUnavailable as exc:
+        raise LiteToolError("CONFLICT", "knowledge_graph_unavailable", "The current Knowledge graph is unavailable.", retryable=True) from exc
+    except (GraphError, RuntimeProviderMissing, TierPowerError) as exc:
+        raise LiteToolError("STORE_INCOMPATIBLE", "knowledge_search_unavailable", "Knowledge retrieval is unavailable.") from exc
+
+
 def _excerpt(content: str, terms: list[str]) -> str:
     text = " ".join(content.split())
     positions = [position for term in terms if (position := text.casefold().find(term)) >= 0]
@@ -56,8 +71,14 @@ def _graph_hit(board_id: str, row: dict, terms: list[str]) -> dict:
     title = str(row.get("title") or row.get("node_type") or "Knowledge").strip() or "Knowledge"
     content = str(row.get("content") or row.get("summary") or title)
     identity = str(row.get("node_id") or row["id"])
+    return _hit(board_id, "kg_node", identity, title, content, terms, revision=_graph_revision(row))
+
+
+def _graph_revision(row: dict) -> str:
+    title = str(row.get("title") or row.get("node_type") or "Knowledge").strip() or "Knowledge"
+    content = str(row.get("content") or row.get("summary") or title)
     fingerprint = delivery_digest([title, content, str(row.get("source_updated_at") or ""), row.get("source_artifact_ref")])
-    return _hit(board_id, "kg_node", identity, title, content, terms, revision=f"sha256:{fingerprint}")
+    return f"sha256:{fingerprint}"
 
 
 async def _resolve_granted_board(uow: PulseUnitOfWork, actor: ActorContext, board_id: str) -> ActorContext | None:
@@ -94,24 +115,66 @@ async def _global_hits(uow: PulseUnitOfWork, actor: ActorContext, query: str, te
     return [_graph_hit(row["board_id"], row, terms) for row in rows if row.get("board_id") in allowed_boards]
 
 
-async def _board_hits(uow: PulseUnitOfWork, actor: ActorContext, board, query: str, terms: list[str]) -> list[dict]:
-    board_id = board.id
-    await require_all(actor, PermissionRequirement("kg.power.natural"), uow=uow, board_id=board_id)
+async def _require_graph_sources(uow: PulseUnitOfWork, actor: ActorContext, board_id: str) -> None:
     access = await EvaluateCodeTraceabilityKGReadAccessUseCase().execute(actor=actor, board_id=board_id, uow=uow)
     require_code_traceability_safe_arbitrary_query(access)
+
+
+async def _run_board_query(board, query, *, task_name: str):
     policy = KGQueryPolicy.from_settings(board.settings)
     execution = get_kg_registry().graph_query_execution
     if execution is None:
         raise LiteToolError("STORE_INCOMPATIBLE", "knowledge_query_unavailable", "The graph search runtime is unavailable.")
 
     def retrieve():
-        with execution.scope(board_id, timeout_ms=policy.effective_timeout(None), existing_only=True):
-            return enforce_query_response_budget(execute_natural_query(
-                board_id, query, limit=_GRAPH_WINDOW, graph_layer="canonical", include_source_details=True,
-            ))
+        with execution.scope(board.id, timeout_ms=policy.effective_timeout(None), existing_only=True):
+            return query()
 
-    result = await run_blocking_graph_io(retrieve, task_name="lite.knowledge.board")
-    return [_graph_hit(board_id, hit, terms) for hit in result["nodes"]]
+    return await run_blocking_graph_io(retrieve, task_name=task_name)
+
+
+async def _board_hits(uow: PulseUnitOfWork, actor: ActorContext, board, query: str, terms: list[str]) -> list[dict]:
+    await require_all(actor, PermissionRequirement("kg.power.natural"), uow=uow, board_id=board.id)
+    await _require_graph_sources(uow, actor, board.id)
+    result = await _run_board_query(board, lambda: enforce_query_response_budget(execute_natural_query(
+        board.id, query, limit=_GRAPH_WINDOW, graph_layer="canonical", include_source_details=True,
+    )), task_name="lite.knowledge.board")
+    return [_graph_hit(board.id, hit, terms) for hit in result["nodes"]]
+
+
+def _resource_read_allowed(actor: ActorContext, kind: str, resource_type: str) -> bool:
+    section = _RESOURCE_PERMISSIONS[resource_type]
+    return (kind == "card" and resource_type == "knowledge_base") or decide_authorization(
+        actor, PermissionRequirement(f"{kind}.{section}.read"),
+    ).allowed
+
+
+async def _effective_resource_rows(uow: PulseUnitOfWork, actor: ActorContext, target, resource_type: str):
+    reader = GetEffectiveResourcesUseCase()
+    cursor = None
+    while True:
+        page = (await reader.execute(GetEffectiveResourcesCommand(
+            target.board.id, target.native_kind, target.entity.id, "full", cursor, resource_type=resource_type,
+        ), actor=actor, uow=uow)).data
+        for row in page["items"]:
+            if row.get("representative_resource_id") and not row.get("stale") and not row.get("superseded"):
+                yield row
+        cursor = page["next_cursor"]
+        if cursor is None:
+            break
+
+
+def _resource_text(row: dict) -> str:
+    body = row.get("body")
+    if isinstance(body, Mapping):
+        return "\n".join(value for key in (
+            "description", "content", "global_description", "html_content", "mermaid_code",
+        ) if isinstance(value := body.get(key), str))
+    return body if isinstance(body, str) else ""
+
+
+def _resource_revision(row: dict, content: str) -> str:
+    return row.get("resource_version") or f"sha256:{delivery_digest([row.get('title'), content, row.get('provenance')])}"
 
 
 async def _resource_hits(
@@ -121,40 +184,25 @@ async def _resource_hits(
     kind = target.native_kind
     scope_ref = {"type": target.kind, "id": target.entity.id}
     allowed = [
-        resource_type for resource_type, section in _RESOURCE_PERMISSIONS.items()
-        if (kind == "card" and resource_type == "knowledge_base")
-        or decide_authorization(actor, PermissionRequirement(f"{kind}.{section}.read")).allowed
+        resource_type for resource_type in _RESOURCE_PERMISSIONS
+        if _resource_read_allowed(actor, kind, resource_type)
     ]
     if not allowed:
         raise PermissionDeniedError("Resource search requires read access to a resource kind.")
-    reader = GetEffectiveResourcesUseCase()
     ranked = []
     for resource_type in allowed:
-        cursor = None
-        while True:
-            page = (await reader.execute(GetEffectiveResourcesCommand(
-                board.id, kind, target.entity.id, "full", cursor, resource_type=resource_type,
-            ), actor=actor, uow=uow)).data
-            for row in page["items"]:
-                title, identity = row.get("title"), row.get("representative_resource_id")
-                if not title or not identity or row.get("stale") or row.get("superseded"):
-                    continue
-                body = row.get("body")
-                if isinstance(body, Mapping):
-                    body = "\n".join(value for key in (
-                        "description", "content", "global_description", "html_content", "mermaid_code",
-                    ) if isinstance(value := body.get(key), str))
-                content = body if isinstance(body, str) else ""
-                headline = title.casefold()
-                available = f"{headline}\n{content.casefold()}"
-                if not all(term in available for term in terms):
-                    continue
-                revision = row.get("resource_version") or f"sha256:{delivery_digest([title, content, row.get('provenance')])}"
-                hit = _hit(board.id, resource_type, identity, title, content, terms, revision=revision, scope=scope_ref)
-                ranked.append((-sum(term in headline for term in terms), headline, resource_type, identity, hit))
-            cursor = page["next_cursor"]
-            if cursor is None:
-                break
+        async for row in _effective_resource_rows(uow, actor, target, resource_type):
+            title, identity = row.get("title"), row["representative_resource_id"]
+            if not title:
+                continue
+            content = _resource_text(row)
+            headline = title.casefold()
+            available = f"{headline}\n{content.casefold()}"
+            if not all(term in available for term in terms):
+                continue
+            revision = _resource_revision(row, content)
+            hit = _hit(board.id, resource_type, identity, title, content, terms, revision=revision, scope=scope_ref)
+            ranked.append((-sum(term in headline for term in terms), headline, resource_type, identity, hit))
     ranked.sort(key=lambda item: item[:4])
     return [item[4] for item in ranked]
 
@@ -176,7 +224,7 @@ async def search_knowledge(arguments: dict, actor: ActorContext, uow: PulseUnitO
             raise EntityNotFoundError(kind, scope["id"])
         actor, board_id = scoped, entity.board_id
 
-    try:
+    with _knowledge_graph_errors():
         if board_id is None:
             hits = await _global_hits(uow, actor, query, terms)
         else:
@@ -187,15 +235,6 @@ async def search_knowledge(arguments: dict, actor: ActorContext, uow: PulseUnitO
                 if scope and scope["id"] != board_id:
                     raise EntityNotFoundError("board", scope["id"])
                 hits = await _board_hits(uow, actor, board, query, terms)
-    except GraphQueryTimeout as exc:
-        raise LiteToolError("CONFLICT", "knowledge_search_timeout", "The Knowledge search reached its deadline.", retryable=True) from exc
-    except GraphQueryResourceLimit as exc:
-        raise LiteToolError("CONFLICT", "knowledge_search_budget", "Use a narrower Knowledge search.") from exc
-    except GraphUnavailable as exc:
-        raise LiteToolError("CONFLICT", "knowledge_graph_unavailable", "The current Knowledge graph is unavailable.", retryable=True) from exc
-    except (GraphError, RuntimeProviderMissing, TierPowerError) as exc:
-        raise LiteToolError("STORE_INCOMPATIBLE", "knowledge_search_unavailable", "The graph search is unavailable.") from exc
-
     limit = arguments.get("limit", 25)
     fingerprint = delivery_digest([actor.realm_id, actor.actor_id, board_id, query, scope, limit, hits])
     offset = int(match[2]) if match else 0

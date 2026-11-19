@@ -1254,38 +1254,50 @@ def execute_natural_query(
 
 def _attach_natural_source_details(board_id: str, results: list[dict], graph_layer: str) -> list[dict]:
     """Read current title, body and source metadata for the ranked hits."""
-    from core.kg.cypher_templates import active_read_filter_clause
-    from core.kg.interfaces.registry import get_kg_registry
-
     ids_by_type: dict[str, list[str]] = {}
     for hit in results:
         if hit["node_type"] in NODE_TYPES:
             ids_by_type.setdefault(hit["node_type"], []).append(hit["node_id"])
+    details = read_graph_source_details(board_id, ids_by_type, graph_layer=graph_layer)
+    return [
+        {**hit, **details[key]}
+        for hit in results if (key := (hit["node_type"], hit["node_id"])) in details
+    ]
+
+
+def read_graph_source_details(
+    board_id: str, ids_by_type: dict[str, list[str]], *, graph_layer: str, include_code_traceability: bool = True,
+) -> dict[tuple[str, str], dict]:
+    """Read active graph sources by type and ID under the caller's query budget."""
+    from core.kg.cypher_templates import active_read_filter_clause, code_traceability_visibility_clause
+    from core.kg.interfaces.registry import get_kg_registry
+
     if not ids_by_type:
-        return []
+        return {}
 
     executor = get_kg_registry().cypher_executor
     if executor is None:
         raise TierPowerError("query_source_unavailable", "Source details could not be resolved.")
     details = {}
     for kind, identities in ids_by_type.items():
+        if kind not in NODE_TYPES:
+            raise ValueError("Invalid graph source type.")
         rows = executor.execute_read_only(
             board_id,
             f"MATCH (n:{kind}) WHERE n.id IN $ids "
             "AND n.graph_layer = $graph_layer AND coalesce(n.superseded_by, '') = '' "
             f"AND {active_read_filter_clause('n')} "
+            f"AND {code_traceability_visibility_clause('n')} "
             "RETURN n.id, n.title, n.content, n.source_artifact_ref, n.source_updated_at",
-            {"ids": identities, "graph_layer": graph_layer}, max_rows=len(identities),
+            {"ids": identities, "graph_layer": graph_layer, "include_code_traceability": include_code_traceability},
+            max_rows=len(identities),
         ).get("rows", [])
         for identity, title, content, source_ref, source_updated_at in rows:
             details[(kind, identity)] = {
                 "title": title, "content": content, "source_artifact_ref": source_ref,
                 "source_updated_at": source_updated_at,
             }
-    return [
-        {**hit, **details[key]}
-        for hit in results if (key := (hit["node_type"], hit["node_id"])) in details
-    ]
+    return details
 
 
 # Natural-query layer-audit buckets (spec e2598178, ac_6fabaaec). canonical /

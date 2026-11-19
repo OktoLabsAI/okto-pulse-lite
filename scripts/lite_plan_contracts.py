@@ -26,6 +26,8 @@ BOOLEAN = {"type": "boolean"}
 THREAD_REVISION = {"type": "integer", "minimum": 1, "maximum": 2**52}
 CARD_SCOPE_TYPES = ("card", "task", "test", "bug")
 QUESTION_SCOPE_TYPES = ("ideation", "refinement", "spec", *CARD_SCOPE_TYPES)
+KNOWLEDGE_SCOPE_TYPES = ("board", "story", *QUESTION_SCOPE_TYPES)
+KNOWLEDGE_SOURCE_TYPES = (*KNOWLEDGE_SCOPE_TYPES, "knowledge_base", "architecture", "mockup", "decision", "kg_node")
 
 
 def ref(name: str) -> dict:
@@ -452,7 +454,7 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_read": closed({
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
-            "target_type": choices(*targets["enum"], "context", "lineage", "resource"),
+            "target_type": choices(*targets["enum"], "context", "lineage", "resource", "knowledge_proposal"),
             "profile": choices("summary", "full", "effective", "dependencies", "questions", "discussion"),
         }, "board_id", "target_type", allOf=[
             {
@@ -480,6 +482,13 @@ def input_for(models: dict, tools: dict) -> dict:
             },
             {
                 "if": {"properties": {"target_type": constant("resource")}, "required": ["target_type"]},
+                "then": {
+                    "required": ["target_id"], "properties": {"profile": constant("full")},
+                    "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
+                },
+            },
+            {
+                "if": {"properties": {"target_type": constant("knowledge_proposal")}, "required": ["target_type"]},
                 "then": {
                     "required": ["target_id"], "properties": {"profile": constant("full")},
                     "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
@@ -570,8 +579,9 @@ def input_for(models: dict, tools: dict) -> dict:
             **paging,
         }, "query"),
         "pulse_knowledge_propose": closed({
-            **board, **request, "scope_ref": ref("LiteEntityReference"),
-            "proposal": ref("LiteKnowledgeProposal"), "source_refs": array(ref("LiteEntityReference"), minItems=1),
+            **spec_authoring, "scope_ref": ref("LiteKnowledgeScope"),
+            "proposal": ref("LiteKnowledgeProposalDraft"),
+            "source_refs": array(ref("LiteKnowledgeSource"), minItems=1, maxItems=25, uniqueItems=True),
         }, "board_id", "scope_ref", "request_id", "proposal", "source_refs"),
     }
 
@@ -581,6 +591,16 @@ def lite_models() -> dict:
         "text": TEXT,
         "status": choices("active", "superseded", "revoked"),
         "linked_task_ids": nullable(array(IDENTIFIER, uniqueItems=True)),
+    }
+    proposal_text = {
+        "title": TEXT | {"pattern": r"\S", "maxLength": 200},
+        "body": TEXT | {"pattern": r"\S", "maxLength": 20000},
+        "supersedes": array(IDENTIFIER, maxItems=25, uniqueItems=True),
+    }
+    citation = {
+        "type": choices(*KNOWLEDGE_SOURCE_TYPES), "id": IDENTIFIER,
+        "scope_ref": closed({"type": choices(*QUESTION_SCOPE_TYPES), "id": IDENTIFIER}, "type", "id"),
+        "revision": {"anyOf": [REVISION, IDENTIFIER]},
     }
     return {
         # SpecCreate exposes free-form objects for these rows. Use the typed
@@ -698,7 +718,21 @@ def lite_models() -> dict:
             "id": IDENTIFIER | {"pattern": r"\S"}, "label": TEXT | {"pattern": r"\S"},
             "recommended": BOOLEAN, "tradeoff": nullable({"type": "string"}),
         }, "id", "label"),
-        "LiteKnowledgeProposal": closed({"title": TEXT, "body": TEXT, "supersedes": array(IDENTIFIER)}, "title", "body"),
+        "LiteKnowledgeScope": closed({"type": choices(*KNOWLEDGE_SCOPE_TYPES), "id": IDENTIFIER}, "type", "id"),
+        "LiteKnowledgeSource": closed(citation, "type", "id", allOf=[{
+            "if": {"properties": {"type": choices(*KNOWLEDGE_SCOPE_TYPES, "kg_node")}},
+            "then": {"not": {"required": ["scope_ref"]}},
+        }]),
+        "LiteKnowledgeProposalDraft": closed(proposal_text, "title", "body"),
+        "LiteKnowledgeProposal": closed({
+            **proposal_text, "id": IDENTIFIER, "board_id": IDENTIFIER, "scope_ref": ref("LiteKnowledgeScope"),
+            "source_refs": array(closed({
+                **citation, "digest_revision": IDENTIFIER,
+            }, "type", "id", "revision"), minItems=1, maxItems=25),
+            "revision": constant(1), "status": constant("pending"),
+            "created_by": IDENTIFIER, "created_at": {"type": "string", "format": "date-time"},
+        }, "id", "board_id", "scope_ref", "source_refs", "title", "body", "supersedes",
+            "revision", "status", "created_by", "created_at"),
         "LiteError": closed({
             "code": choices("VALIDATION_ERROR", "CONFLICT", "POLICY_BLOCKED", "NOT_FOUND", "UNSUPPORTED_ACTION", "STORE_INCOMPATIBLE"),
             "message": TEXT, "details": {"type": "object"}, "retryable": BOOLEAN,
@@ -778,6 +812,7 @@ def output_for() -> dict:
         "pulse_read": {
             "result": {"anyOf": [
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
+                ref("LiteKnowledgeProposal"),
                 *(ref(name) for name in (
                     "BoardSummary", "StorySummary", "IdeationSummary", "RefinementSummary", "SpecSummary", "CardSummary",
                 )),
@@ -839,7 +874,9 @@ def output_for() -> dict:
             }, "board_id", "title", "excerpt", "source_ref", "revision"), maxItems=100),
             "next_cursor": nullable(CURSOR),
         },
-        "pulse_knowledge_propose": {"proposal": ref("LiteKnowledgeProposal"), "revision": REVISION, "status": IDENTIFIER},
+        "pulse_knowledge_propose": {
+            "proposal": ref("LiteKnowledgeProposal"), "revision": constant(1), "status": constant("pending"),
+        },
     }
     success = {name: closed(properties, *properties) for name, properties in fields.items()}
     success["pulse_next"] = next_guide

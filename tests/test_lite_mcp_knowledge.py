@@ -1,8 +1,9 @@
+import asyncio
 from types import SimpleNamespace
 
 from fastmcp import Client
 import pytest
-from sqlalchemy import update
+from sqlalchemy import select, update
 
 from core.application.use_cases.base import ActorContext
 from core.domain.realm import RealmScope
@@ -18,7 +19,10 @@ from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
-from pulse_lite.adapters.sqlalchemy_models import Agent, AgentBoard, ArchitectureDesign, Board, SpecKnowledgeBase
+from pulse_lite.adapters.sqlalchemy_lite_knowledge import CommunityLiteKnowledgeStore
+from pulse_lite.adapters.sqlalchemy_models import (
+    Agent, AgentBoard, ArchitectureDesign, Board, KGCurationProposal, SpecKnowledgeBase,
+)
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.config import CommunitySettings
 from test_grafx_graph_store import BOARD_ID, _attrs, real_store  # noqa: F401
@@ -27,7 +31,7 @@ from test_lite_mcp_spec_children import _draft_spec
 
 
 @pytest.mark.asyncio
-async def test_knowledge_search_reads_native_sources_and_binds_cursors(tmp_path, monkeypatch, real_store):
+async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monkeypatch, real_store):
     runtime = configure_community_database(f"sqlite+aiosqlite:///{tmp_path / 'knowledge.db'}")
     factory = runtime.session_factory
     await initialize_current_schema(runtime.engine, current_schema_contract())
@@ -73,6 +77,10 @@ async def test_knowledge_search_reads_native_sources_and_binds_cursors(tmp_path,
             **_attrs("Delivery rule", "spec:spec", "search", content=body),
             "graph_layer": layer, "revocation_reason": None,
         })
+    graph_store.create_node(BOARD_ID, "Decision", "hidden-code-source", {
+        **_attrs("Protected source", "spec:spec", "search", content="Code traceability evidence.", kind_of="code_evidence"),
+        "revocation_reason": None,
+    })
 
     global_slot = _DatabaseSlot(tmp_path / "global.grafx")
     discovery = _runtime(global_slot)
@@ -95,10 +103,17 @@ async def test_knowledge_search_reads_native_sources_and_binds_cursors(tmp_path,
                 AgentBoard(agent_id="agent", board_id=BOARD_ID, granted_by="owner"),
                 AgentBoard(agent_id="agent", board_id="restricted", granted_by="owner",
                            permission_overrides={"kg": {"query": {"global": False}}}),
-                _draft_spec(scoped, "spec", screen_mockups=[{
-                    "id": "screen", "title": "Overview", "html_content": "<main>Reconcile the ledger</main>",
-                }]),
+                _draft_spec(
+                    scoped, "spec",
+                    screen_mockups=[{"id": "screen", "title": "Overview", "html_content": "<main>Reconcile the ledger</main>"}],
+                    decisions=[{"id": "recorded-decision", "title": "Check state", "rationale": "Use the durable record."}],
+                ),
                 _draft_spec(scoped, "other"),
+                _draft_spec(ActorContext("elsewhere", "rest", board_id="foreign"), "foreign-spec"),
+                KGCurationProposal(
+                    proposal_id="maintenance-record", board_id=BOARD_ID, operation="dedup_entities",
+                    plan={"old": True}, proposal_hash="a" * 64, created_by="original", status="pending",
+                ),
             ])
             await session.flush()
             session.add(ArchitectureDesign(id="design", board_id=BOARD_ID, spec_id="spec", parent_type="spec",
@@ -114,14 +129,20 @@ async def test_knowledge_search_reads_native_sources_and_binds_cursors(tmp_path,
 
         host = build_lite_mcp_host(authorize, lambda actor: uows(actor=actor), resolve_global_actor=authorize_global)
         async with Client(host) as client:
-            async def search(arguments, *, error=None):
-                reply = await client.call_tool_mcp("pulse_knowledge_search", arguments)
+            async def call(name, arguments, *, error=None):
+                reply = await client.call_tool_mcp(name, arguments)
                 if error:
                     assert reply.isError, reply.content
                     assert reply.structuredContent["error"]["code"] == error, reply.structuredContent
                     return reply.structuredContent["error"]["details"]
                 assert not reply.isError, reply.content
                 return reply.structuredContent
+
+            async def search(arguments, *, error=None):
+                return await call("pulse_knowledge_search", arguments, error=error)
+
+            async def propose(arguments, *, error=None):
+                return await call("pulse_knowledge_propose", arguments, error=error)
 
             request = {"board_id": BOARD_ID, "scope": {"type": "spec", "id": "spec"}, "query": "Delivery", "limit": 1}
             first = await search(request)
@@ -150,9 +171,71 @@ async def test_knowledge_search_reads_native_sources_and_binds_cursors(tmp_path,
             await search({**request, "cursor": "bad"}, error="VALIDATION_ERROR")
             await search({**request, "scope": {"type": "spec", "id": "missing"}}, error="NOT_FOUND")
 
+            document = second["hits"][0]
+            draft = {
+                "board_id": BOARD_ID, "scope_ref": request["scope"], "request_id": "proposal-1",
+                "proposal": {"title": "Retry after recovery", "body": "Update the recovery guidance.", "supersedes": ["document-2"]},
+                "source_refs": [
+                    {**document["source_ref"], "scope_ref": document["scope_ref"], "revision": document["revision"]},
+                    {**grouped["hits"][0]["source_ref"], "revision": grouped["hits"][0]["revision"]},
+                    request["scope"],
+                    {"type": "decision", "id": "recorded-decision"},
+                ],
+            }
+            created, replay = await asyncio.gather(propose(draft), propose(draft))
+            assert created == replay
+            proposal = created["proposal"]
+            assert proposal["created_by"] == scoped.actor_id and proposal["status"] == "pending" and created["revision"] == 1
+            assert proposal["source_refs"][0]["revision"] == document["revision"]
+            assert proposal["source_refs"][1]["revision"] == native["hits"][0]["revision"]
+            assert proposal["source_refs"][1]["digest_revision"] == grouped["hits"][0]["revision"]
+            assert proposal["source_refs"][2]["revision"] >= 1
+            assert proposal["source_refs"][3]["scope_ref"] == request["scope"]
+            assert proposal["source_refs"][3]["revision"].startswith("sha256:")
+            reading = {"board_id": BOARD_ID, "target_type": "knowledge_proposal", "target_id": proposal["id"]}
+            assert (await call("pulse_read", reading))["result"] == proposal
+            await call("pulse_read", {**reading, "target_id": "maintenance-record"}, error="NOT_FOUND")
+            await propose({**draft, "proposal": {"title": "Different", "body": "Same request ID."}}, error="CONFLICT")
+            await propose({**draft, "source_refs": [], "request_id": "missing-sources"}, error="VALIDATION_ERROR")
+            await propose({
+                **draft, "request_id": "foreign-source", "source_refs": [{"type": "spec", "id": "foreign-spec"}],
+            }, error="NOT_FOUND")
+            await propose({
+                **draft, "request_id": "working-source", "source_refs": [{"type": "kg_node", "id": "knowledge-working"}],
+            }, error="NOT_FOUND")
+            invalid_replacement = await propose({
+                **draft, "request_id": "uncited", "source_refs": [request["scope"]],
+            }, error="VALIDATION_ERROR")
+            assert invalid_replacement["reason"] == "knowledge_replacement_uncited"
+            assert await search(request) == first
+            async with factory() as session:
+                rows = list((await session.scalars(select(KGCurationProposal))).all())
+                assert len(rows) == 2
+                historical = next(row for row in rows if row.proposal_id == "maintenance-record")
+                assert historical.plan == {"old": True} and historical.created_by == "original"
+
             current_actor = ActorContext("agent", "mcp", actor_kind="agent", board_id=BOARD_ID, realm_id="local",
                                          permissions=["board.read", "spec.entity.read"])
             await search(request, error="POLICY_BLOCKED")
+            await propose(draft, error="POLICY_BLOCKED")
+            await call("pulse_read", reading, error="POLICY_BLOCKED")
+            current_actor = ActorContext("agent", "mcp", actor_kind="agent", board_id=BOARD_ID, realm_id="local",
+                                         permissions=["board.read", "spec.entity.read", "kg.session.propose"])
+            limited_draft = {
+                **draft, "proposal": {"title": "Narrow source", "body": "Follow the current rule."},
+                "source_refs": [native["hits"][0]["source_ref"]], "request_id": "normal-readable-source",
+            }
+            assert (await propose(limited_draft))["status"] == "pending"
+            await propose({
+                **limited_draft, "request_id": "protected",
+                "source_refs": [{"type": "kg_node", "id": "hidden-code-source"}],
+            }, error="NOT_FOUND")
+            current_actor = ActorContext("reviewer", "mcp", actor_kind="agent", board_id=BOARD_ID, realm_id="local",
+                                         permissions=["board.read", "spec.entity.read", "kg.session.propose"])
+            await call("pulse_read", reading, error="POLICY_BLOCKED")
+            current_actor = ActorContext("reviewer", "mcp", actor_kind="agent", board_id=BOARD_ID, realm_id="local",
+                                         permissions=["*"])
+            assert (await call("pulse_read", reading))["result"] == proposal
             current_actor = scoped
             async with factory.begin() as session:
                 await session.execute(update(SpecKnowledgeBase).where(SpecKnowledgeBase.id == "document-2").values(
@@ -160,6 +243,35 @@ async def test_knowledge_search_reads_native_sources_and_binds_cursors(tmp_path,
                 ))
             stale = await search({**request, "cursor": first["next_cursor"]}, error="CONFLICT")
             assert stale["reason"] == "knowledge_cursor_stale"
+            stale = await propose({**draft, "request_id": "stale"}, error="CONFLICT")
+            assert stale["reason"] == "knowledge_source_changed"
+            assert await propose(draft) == created
+            await runtime.engine.dispose()
+            assert (await call("pulse_read", reading))["result"] == proposal
+
+            store_propose = CommunityLiteKnowledgeStore.propose
+
+            def invalid_projection(store, **values):
+                return {**store_propose(store, **values), "title": None}
+
+            rollback = {
+                **draft, "request_id": "rollback",
+                "proposal": {"title": "Rollback", "body": "Only a valid projection may commit."},
+                "source_refs": [request["scope"]],
+            }
+            with monkeypatch.context() as patch:
+                patch.setattr(CommunityLiteKnowledgeStore, "propose", invalid_projection)
+                invalid = await client.call_tool_mcp("pulse_knowledge_propose", rollback)
+                assert invalid.isError
+            async with factory() as session:
+                assert len(list((await session.scalars(select(KGCurationProposal))).all())) == 3
+            recovered = (await propose(rollback))["proposal"]
+            async with factory.begin() as session:
+                await session.execute(update(KGCurationProposal).where(KGCurationProposal.proposal_id == recovered["id"]).values(
+                    proposal_hash="b" * 64,
+                ))
+            corrupted = await call("pulse_read", {**reading, "target_id": recovered["id"]}, error="STORE_INCOMPATIBLE")
+            assert corrupted["reason"] == "knowledge_proposal_integrity"
     finally:
         global_slot.close()
         await runtime.engine.dispose()

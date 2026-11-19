@@ -7,4 +7,5 @@ you can access. Reuse the query, scope and limit with the returned cursor.
 
 Keep each hit's source reference and revision. Use
 `pulse_knowledge_propose` to submit a change with its source references.
-Review the proposal status before relying on it as effective Knowledge.
+Use `pulse_read` with target type `knowledge_proposal` and the returned
+ID to inspect the pending update and its pinned sources.
