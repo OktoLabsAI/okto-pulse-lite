@@ -33,7 +33,7 @@ from pulse_lite.adapters.resources import (
 )
 
 
-COMMUNITY_SRC = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "community"
+COMMUNITY_SRC = Path(__file__).resolve().parents[1] / "src" / "pulse_lite"
 COMMUNITY_SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
 
@@ -132,12 +132,19 @@ def test_a1_3_transaction_registry_is_active_composition_registry():
 def test_a1_3_main_and_gate_inject_active_composition_registry_by_source():
     # Static proof that production callers inject an explicit registry rather
     # than relying on an ambient fallback.
-    main_src = (COMMUNITY_SRC / "main.py").read_text(encoding="utf-8")
-    assert (
-        "register_and_freeze_community_resource_catalog(\n"
-        "                runtime_composition.runtime_values\n"
-        "            )"
-    ) in main_src or "runtime_composition.runtime_values" in main_src
+    main = ast.parse((COMMUNITY_SRC / "main.py").read_text(encoding="utf-8"))
+    composition_scopes = [
+        node for node in ast.walk(main)
+        if isinstance(node, ast.With) and any(
+            ast.unparse(item.context_expr) == "runtime_composition_scope(runtime_composition)"
+            for item in node.items
+        )
+    ]
+    assert any(
+        isinstance(node, ast.Call)
+        and ast.unparse(node) == "register_and_freeze_community_resource_catalog(runtime_composition.runtime_values)"
+        for scope in composition_scopes for node in ast.walk(scope)
+    )
 
     gate_src = (COMMUNITY_SCRIPTS / "release_artifact_gate.py").read_text(
         encoding="utf-8"

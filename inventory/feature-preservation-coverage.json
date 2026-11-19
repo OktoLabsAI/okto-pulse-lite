@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27047,
-    "MODIFY": 3241,
+    "KEEP": 27044,
+    "MODIFY": 3244,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -24533,7 +24533,7 @@
       "evidence": []
     },
     "files:community:tests/test_a1_cold_start_registry_injection.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_access_log_redaction.py": {
@@ -25457,7 +25457,7 @@
       "evidence": []
     },
     "files:community:tests/test_global_discovery_recovery_installed_e2e.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_global_discovery_recovery_lifespan.py": {
@@ -26885,7 +26885,7 @@
       "evidence": []
     },
     "files:community:tests/test_release_artifact_gate.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_release_credential_handoff.py": {

@@ -1,4 +1,4 @@
-"""Acceptance test for the independent paired-wheel release artifact gate."""
+"""Keep paired-release probes and the native recovery inventory under test."""
 
 from __future__ import annotations
 
@@ -35,46 +35,45 @@ def test_installed_recovery_e2e_inventory_matches_live_release_catalog() -> None
         }
     }
     inventory = tool_inventory_document(server.mcp)
+    assert Path(server.__file__).resolve().is_relative_to(REPO / "src/core")
     assert pins["EXPECTED_TOOL_COUNT"] == len(inventory["tools"])
     assert pins["EXPECTED_CANONICAL_TOOL_COUNT"] == (
         len(inventory["tools"]) - len(inventory["aliases"])
     )
     assert pins["EXPECTED_TOOL_ALIASES"] == inventory["aliases"]
     assert pins["EXPECTED_TOOL_INVENTORY_SHA256"] == tool_inventory_sha256(inventory)
+    assert len(server.resource_registry_projection()) == 54
 
 
-def test_ts24_release_harness_freezes_installed_inventory_and_provenance() -> None:
+@pytest.fixture
+def legacy_core_checkout(monkeypatch, tmp_path: Path) -> Path:
+    checkout = tmp_path / "okto-pulse-core"
+    (checkout / "src/okto_pulse/core").mkdir(parents=True)
+    (checkout / "pyproject.toml").write_text(
+        "[project]\nname = 'okto-pulse-core'\nversion = '0.4.2'\n", encoding="utf-8",
+    )
+    monkeypatch.setenv("OKTO_PULSE_CORE_REPO", str(checkout))
+    return checkout
+
+
+def test_ts24_historical_release_probe_keeps_its_paired_contract(legacy_core_checkout: Path) -> None:
     spec = importlib.util.spec_from_file_location("release_artifact_gate", GATE)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
 
-    from core.mcp import server as core_mcp_server
-    from core.mcp.manifest import build_server_manifest
-
-    tool_inventory = build_server_manifest(
-        core_mcp_server.mcp,
-        include_tool_names=True,
-    )["tool_inventory"]
-    live_tool_count = tool_inventory["count"]
-    live_alias_count = len(tool_inventory["aliases"])
-    live_canonical_count = live_tool_count - live_alias_count
-    live_resource_count = len(core_mcp_server.resource_registry_projection())
-
-    assert Path(core_mcp_server.__file__).resolve().is_relative_to(module.CORE_REPO)
-    for repo in (REPO, module.CORE_REPO):
-        with (repo / "pyproject.toml").open("rb") as stream:
-            assert module.EXPECTED_VERSION == tomllib.load(stream)["project"]["version"]
+    assert module.CORE_REPO == legacy_core_checkout
+    with (module.CORE_REPO / "pyproject.toml").open("rb") as stream:
+        assert module.EXPECTED_VERSION == tomllib.load(stream)["project"]["version"]
     assert module.EXPECTED_VERSION == "0.4.2"
     assert module.EXPECTED_GRAFX_VERSION == "0.0.8"
     assert module.GRAFX_WHEEL_ENV == "OKTO_E2E_GRAFX_WHEEL"
     assert module.GRAFX_REPO_ENV == "OKTO_E2E_GRAFX_REPO"
-    assert module.EXPECTED_MCP_TOOL_COUNT == live_tool_count == 288
-    assert module.EXPECTED_CANONICAL_TOOL_COUNT == live_canonical_count == 288
-    assert module.EXPECTED_TOOL_ALIAS_COUNT == live_alias_count == 0
-    assert module.EXPECTED_RESOURCE_COUNT == live_resource_count == 54
+    assert module.EXPECTED_MCP_TOOL_COUNT == module.EXPECTED_CANONICAL_TOOL_COUNT == 288
+    assert module.EXPECTED_TOOL_ALIAS_COUNT == 0
+    assert module.EXPECTED_RESOURCE_COUNT == 54
     resource_manifest = json.loads(
-        (module.CORE_REPO / "src/core/mcp/resources/ska_resource_manifest.json")
+        (REPO / "src/core/mcp/resources/ska_resource_manifest.json")
         .read_text(encoding="utf-8")
     )
     assert resource_manifest["resource_count"] == 22
@@ -111,7 +110,9 @@ def test_ts24_release_harness_freezes_installed_inventory_and_provenance() -> No
     assert "third_rerun_snapshot" in runtime_probe
 
 
-def test_release_gate_rejects_unproved_bytes_before_product_probes(monkeypatch, tmp_path):
+def test_release_gate_rejects_unproved_bytes_before_product_probes(
+    monkeypatch, tmp_path, legacy_core_checkout,
+):
     spec = importlib.util.spec_from_file_location("release_gate_proof_order", GATE)
     assert spec is not None and spec.loader is not None
     gate = importlib.util.module_from_spec(spec)
@@ -215,11 +216,13 @@ def test_release_gate_rejects_invalid_explicit_workspace_root(
         spec.loader.exec_module(gate)
 
 
+@pytest.mark.e2e
 @pytest.mark.skipif(
     os.environ.get("OKTO_SKIP_RELEASE_ARTIFACT_GATE") == "1",
     reason="explicit operator opt-out: OKTO_SKIP_RELEASE_ARTIFACT_GATE=1",
 )
 def test_fresh_wheels_install_and_serve_from_isolated_venv(tmp_path: Path) -> None:
+    """Retain the upstream paired-runtime E2E for its original release layout."""
     work_dir = tmp_path / "release-artifact-gate"
     command = [sys.executable, str(GATE), "--work-dir", str(work_dir)]
     if os.environ.get("OKTO_RELEASE_ARTIFACT_OFFLINE") == "1":

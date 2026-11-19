@@ -17,6 +17,7 @@ from urllib.error import URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
 from compare_lite_transplant_runtime import mcp, origin
+from verify_lite_wheel import verify_installed_wheel
 
 
 def port() -> int:
@@ -290,6 +291,8 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--python", type=Path)
+    parser.add_argument("--wheel", type=Path)
+    parser.add_argument("--source-root", type=Path, help="Exact build tree, defaulting to this checkout")
     parser.add_argument("--workdir", type=Path)
     parser.add_argument("--startup-timeout", type=float, default=90)
     parser.add_argument("--api-origin")
@@ -297,16 +300,23 @@ def main() -> None:
     parser.add_argument("--version")
     args = parser.parse_args()
     if args.api_origin or args.mcp_origin or args.version:
-        if not (args.api_origin and args.mcp_origin and args.version) or args.python or args.workdir:
+        if not (args.api_origin and args.mcp_origin and args.version) or any(
+            (args.python, args.wheel, args.source_root, args.workdir)
+        ):
             parser.error("pass --api-origin, --mcp-origin and --version together for a running server")
         api_key = os.environ.get("API_KEY")
         if not api_key:
             parser.error("API_KEY is required for a running server")
         result = smoke_live(args.api_origin, args.mcp_origin, args.version, api_key)
     else:
-        if not args.python or not args.workdir:
-            parser.error("pass --python and --workdir for an installed wheel")
-        result = smoke(args.python.resolve(strict=True), args.workdir.resolve(), args.startup_timeout)
+        if not args.python or not args.wheel or not args.workdir:
+            parser.error("pass --python, --wheel and --workdir for an installed wheel")
+        # Invoke the venv path even when its Python executable is a symlink.
+        python = args.python.absolute()
+        root = args.source_root or Path(__file__).resolve().parents[1]
+        provenance = verify_installed_wheel(args.wheel.resolve(strict=True), root, python)
+        result = smoke(python, args.workdir.resolve(), args.startup_timeout)
+        result["provenance"] = provenance
     print(json.dumps(result, indent=2))
 
 

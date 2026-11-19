@@ -37,9 +37,14 @@ jobs retain both test trees, and the build job qualifies the frontend,
 wheel and image independently. The tag workflow checks one project
 version and creates one Lite wheel. Its container gate consumes the
 bootstrap key once and checks the same MCP schemas as the installed-wheel
-smoke. The image keeps the existing health, log, scan, attestation and
-signature gates under the Lite image name. The remaining historical
-paired-wheel test is tracked in the acceptance report.
+smoke. Before starting the installed CLI, CI and release verify the wheel's
+complete runtime payload against the exact build tree, validate its
+`RECORD`, and compare the installed files and import origins in the isolated
+environment. That environment must contain the Lite distribution without
+separately installed Community and Core distributions. The image keeps
+the existing health, log, scan, attestation and signature gates under the
+Lite image name. The installed paired-runtime matrix is tracked separately
+in the [acceptance report](../ACCEPTANCE_REPORT.md).
 
 The new CLI defaults to `~/.pulse-lite` and accepts `--home` on `init` and
 `serve`. It claims the store under the existing process lock and verifies

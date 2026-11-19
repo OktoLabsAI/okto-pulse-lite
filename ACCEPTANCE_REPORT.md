@@ -139,10 +139,27 @@ once, verified the UI and REST health and matched the 19 tools, 38 schemas
 and eight resources. The two Core test modules affected by the Spec
 permission helper rename passed all 28 cases.
 
+The single-wheel job now checks the archive against the exact build tree,
+validates the wheel `RECORD` and compares the installed package bytes and
+origins before starting the CLI. The verified archive contained 1,464
+runtime files. All 1,468 wheel members that the installer leaves intact
+matched the isolated installation. The installed venv had only the Lite
+distribution for the product. The focused gate and cold-start run passed
+18 tests. This includes four archive rejection cases and a modified
+installed file rejection. The native catalog test matched the 290 tools
+and 54 resources measured independently on the pinned Core tag.
+The combined gate then passed from the same isolated installation.
+It verified three starts, including one from the restored full backup,
+and compared the legacy SQLite fixture bytes after refusal.
+
 Both workflow files passed `actionlint`. The Docker engine was unavailable
-for a container run. The historical paired-wheel test still expects a
-sibling Core checkout. Its test remains in the full selection, and the
-artifact job can run independently. A05 and the final CI run remain open.
+for a container run. The historical paired-runtime E2E still expects two
+distributions and retains its original storage and Grafx assertions.
+Those installed E2E scenarios still need verification in the single-wheel
+layout. The F16 closure audit also falls back to scanning the monorepo
+after failing to locate the old Community source path. The local run
+stopped at a missing entry under `frontend/node_modules`. A05 and the
+final CI run remain open.
 [Removal and release verification](inventory/r5-removal-release-verification.json).
 
 A81–A83 passed on the installed wheel. REST and MCP rejected Ideation and

@@ -6130,7 +6130,7 @@ files:community:tests/telemetry_behavioral/test_telemetry_publish_health_r5cc.py
 files:community:tests/telemetry_behavioral/test_telemetry_reason_codes.py,community,tests/telemetry_behavioral/test_telemetry_reason_codes.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/telemetry_behavioral/test_telemetry_retention.py,community,tests/telemetry_behavioral/test_telemetry_retention.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/telemetry_behavioral/test_telemetry_token_lifecycle.py,community,tests/telemetry_behavioral/test_telemetry_token_lifecycle.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_a1_cold_start_registry_injection.py,community,tests/test_a1_cold_start_registry_injection.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_a1_cold_start_registry_injection.py,community,tests/test_a1_cold_start_registry_injection.py,,MODIFY,M01/R07,Check runtime registry injection in the relocated startup module and preserve the paired probe guard.
 files:community:tests/test_access_log_redaction.py,community,tests/test_access_log_redaction.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_admin_namespace_rest_permission_projection.py,community,tests/test_admin_namespace_rest_permission_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_adopted_delivery_report.py,community,tests/test_adopted_delivery_report.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6361,7 +6361,7 @@ files:community:tests/test_frontend_release_version.py,community,tests/test_fron
 files:community:tests/test_global_discovery_bootstrap_marker.py,community,tests/test_global_discovery_bootstrap_marker.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_global_discovery_recovery_adapter.py,community,tests/test_global_discovery_recovery_adapter.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_global_discovery_recovery_context_propagation.py,community,tests/test_global_discovery_recovery_context_propagation.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_global_discovery_recovery_installed_e2e.py,community,tests/test_global_discovery_recovery_installed_e2e.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_global_discovery_recovery_installed_e2e.py,community,tests/test_global_discovery_recovery_installed_e2e.py,,MODIFY,M01/R07,Pin the native registry to the measured Core v0.4.3 inventory for installed recovery verification.
 files:community:tests/test_global_discovery_recovery_lifespan.py,community,tests/test_global_discovery_recovery_lifespan.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_global_discovery_recovery_preparation_operation.py,community,tests/test_global_discovery_recovery_preparation_operation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_global_discovery_recovery_protocol.py,community,tests/test_global_discovery_recovery_protocol.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6718,7 +6718,7 @@ files:community:tests/test_relational_application_adapter.py,community,tests/tes
 files:community:tests/test_relational_recovery_snapshot.py,community,tests/test_relational_recovery_snapshot.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_relational_schema_transaction.py,community,tests/test_relational_schema_transaction.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_relationship_layout_batching.py,community,tests/test_relationship_layout_batching.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_release_artifact_gate.py,community,tests/test_release_artifact_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_release_artifact_gate.py,community,tests/test_release_artifact_gate.py,,MODIFY,M01/R07,Keep the historical paired probes under test and qualify the current distribution through the single-wheel workflow.
 files:community:tests/test_release_credential_handoff.py,community,tests/test_release_credential_handoff.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_release_mcp_smoke.py,community,tests/test_release_mcp_smoke.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_release_projection_oracle.py,community,tests/test_release_projection_oracle.py,,KEEP,DEFAULT KEEP,Baseline preservation

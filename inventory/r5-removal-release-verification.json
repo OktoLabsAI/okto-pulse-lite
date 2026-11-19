@@ -38,7 +38,7 @@
     "R07": {
       "justification": "Publish Core and Community compatibility code as one Lite distribution from one checkout.",
       "effect": "The live workflows use the root project and single-wheel build. The retained release builder delegates without deleting the output directory. Production Compose identifies a Lite-only store volume.",
-      "verification": [".github/workflows/ci.yml", ".github/workflows/release.yml", "scripts/build-community-release.sh", "scripts/smoke_lite_wheel.py", "inventory/lite-ancestry-wheel-verification.json"]
+      "verification": [".github/workflows/ci.yml", ".github/workflows/release.yml", "scripts/build-community-release.sh", "scripts/smoke_lite_wheel.py", "scripts/verify_lite_wheel.py", "tests/test_lite_release_artifact.py", "inventory/lite-ancestry-wheel-verification.json"]
     },
     "R08": {
       "justification": "Reduce the public agent surface while preserving the operator's native UI and services.",
@@ -57,7 +57,14 @@
     "focused_lite_backend_passed": 31,
     "focused_frontend_passed": 152,
     "core_spec_permissions_and_requirements_passed": 28,
-    "selected_python_tests_collected": {"merged_application": 7795, "transplanted_core": 15672},
+    "selected_python_tests_collected": {"merged_application": 7799, "transplanted_core": 15672},
+    "release_artifact_and_registry_injection_tests_passed": 18,
+    "pinned_core_release_registry": {
+      "tools": 290,
+      "resources": 54,
+      "aliases": {},
+      "tool_inventory_sha256": "3bcaac044f088f67412fb41d1e9303c5c216425ab46b06866471ef9698bae899"
+    },
     "isolated_build": {
       "source": "Git archive of the monorepo, with the updated builder and README. No sibling Core or Community checkout.",
       "entry_point": "scripts/build-community-release.sh",
@@ -68,7 +75,16 @@
       "requires_separate_pulse_distribution": false,
       "fresh_install_live_release_smoke_passed": true,
       "lockfile_install_hash_check_and_pip_check_passed": true,
-      "live_release_smoke_on_locked_install_passed": true
+      "live_release_smoke_on_locked_install_passed": true,
+      "combined_provenance_and_runtime_smoke_passed": true,
+      "full_backup_and_restore_verified_files": 1681,
+      "byte_provenance": {
+        "runtime_members_equal_in_source_and_wheel": 1464,
+        "wheel_members_equal_after_installation_excluding_rewritten_record": 1468,
+        "payload_sha256": "938892a18fe972869f8b544ecc8f9bd2cdb60409ef6e36daee734673a805232b",
+        "record_verified": true,
+        "isolated_import_origins_verified": true
+      }
     },
     "installed_reference_wheel_sha256": "a1cb90d870c76ad96462d964bb164276648a1ea8c120c10e7f6d91a664811dab",
     "installed_reference_smoke": {"create_and_restart": true, "backup_and_restore": true, "rejected_unmarked_store_unchanged": true, "restored_files": 1681},
@@ -76,7 +92,8 @@
   },
   "remaining": [
     "Run the tagged container gate where a Docker daemon is available.",
-    "The inherited test_release_artifact_gate.py::test_ts24_release_harness_freezes_installed_inventory_and_provenance still expects a separate Core checkout. The complete Python execution remains open.",
+    "Verify the installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
+    "Adapt the F16 closure audit to the monorepo source boundary. Its current fallback scans the entire checkout and the local run stopped at a missing frontend/node_modules entry.",
     "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
   ]
 }

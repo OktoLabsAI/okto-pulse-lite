@@ -79,10 +79,11 @@ BOARD_CENSUS_SIZE = 1_500
 # Observe the full 600s product attempt plus bounded polling/shutdown slack.
 # This does not extend the worker budget or reduce the 1,500-Board census.
 PREPARATION_OBSERVER_TIMEOUT = 660
-EXPECTED_TOOL_COUNT = 288
-EXPECTED_CANONICAL_TOOL_COUNT = 288
+# Native registry measured at the pinned Core v0.4.3 tag.
+EXPECTED_TOOL_COUNT = 290
+EXPECTED_CANONICAL_TOOL_COUNT = 290
 EXPECTED_TOOL_INVENTORY_SHA256 = (
-    "a0b6c733bc1511e85b6a84d99896fc1159847ed45a44435dbc549a7220c933f9"
+    "3bcaac044f088f67412fb41d1e9303c5c216425ab46b06866471ef9698bae899"
 )
 EXPECTED_TOOL_ALIASES = {}
 

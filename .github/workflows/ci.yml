@@ -76,7 +76,8 @@ jobs:
           uv pip sync --require-hashes --python "$installed" "$RUNNER_TEMP/lite-runtime.txt"
           uv pip install --no-deps --python "$installed" "${wheels[0]}"
           uv pip check --python "$installed"
-          python -B scripts/smoke_lite_wheel.py --python "$installed" --workdir "$RUNNER_TEMP/lite-smoke"
+          python -B scripts/smoke_lite_wheel.py --python "$installed" --wheel "${wheels[0]}" \
+            --workdir "$RUNNER_TEMP/lite-smoke"
 
       - uses: docker/setup-buildx-action@v4
 
