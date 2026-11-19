@@ -13,7 +13,7 @@ from test_native_semantic_history_currentness import _fixture
 
 
 @pytest.mark.parametrize("enforcement,self_assessment,confidence_delta,cause", [
-    (GuidelineEnforcement.BLOCKING, True, 0, "assessor_separation_required"),
+    (GuidelineEnforcement.BLOCKING, True, 0, None),
     (GuidelineEnforcement.BLOCKING, False, 0, None),
     (GuidelineEnforcement.ADVISORY, True, 0, None),
     (GuidelineEnforcement.ADVISORY, False, 0, None),
@@ -21,7 +21,7 @@ from test_native_semantic_history_currentness import _fixture
     (GuidelineEnforcement.ADVISORY, True, -1, "confidence_below_minimum"),
     (GuidelineEnforcement.BLOCKING, True, -1, "confidence_below_minimum"),
 ])
-def test_native_admissibility_preserves_confidence_and_blocking_separation(enforcement, self_assessment, confidence_delta, cause):
+def test_native_admissibility_requires_confidence_regardless_of_assessor(enforcement, self_assessment, confidence_delta, cause):
     _, subject, binding, _ = _fixture()
     binding = replace(binding, enforcement=enforcement, configuration_digest=None)
     assessor = SemanticAssessmentAssessor(agent_id=subject.last_semantic_editor_id if self_assessment else "independent-reviewer")

@@ -46,7 +46,7 @@ A44,tool crosswalk sem órfão,PARTIAL,MCP_TOOL_CROSSWALK.csv
 A45,UI tem acesso a serviços não expostos no MCP,PASS,inventory/r5-mcp-rest-boundary-verification.json
 A46,erros tipados e idempotência,PARTIAL,tests/test_lite_completion.py; tests/test_lite_mcp_progress.py; tests/test_lite_mcp_spec_children.py; tests/test_lite_mcp_discovery.py; tests/test_lite_mcp_messages.py
 A47,concorrência otimista.,PARTIAL,tests/test_lite_completion.py; tests/test_lite_mcp_spec_children.py; tests/test_lite_mcp_discovery.py; tests/test_lite_mcp_messages.py
-A48,autor=avaliador permitido,PARTIAL,tests/test_lite_reviewer_attribution.py; tests/test_lite_ideation_lifecycle.py; tests/test_lite_mcp_messages.py; tests/test_executor_reviewer_handoff.py; tests/test_decision_reviews.py; ACCEPTANCE_REPORT.md
+A48,autor=avaliador permitido,PASS,tests/test_lite_reviewer_attribution.py; tests/test_lite_ideation_lifecycle.py; tests/test_lite_mcp_messages.py; tests/test_executor_reviewer_handoff.py; tests/test_decision_reviews.py; tests/test_native_semantic_admission.py; upstream/core/tests/test_native_semantic_admission.py; ACCEPTANCE_REPORT.md
 A49,sem aprovação humana obrigatória,PARTIAL,tests/test_lite_ideation_lifecycle.py; tests/test_lite_completion.py
 A50,gates estruturais ainda bloqueiam quando configurados,PASS,inventory/r5-gate-policy-verification.json
 A51,mesma Spec aceita novo escopo em andamento,PASS,inventory/r5-scope-amendment-verification.json

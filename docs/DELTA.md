@@ -124,6 +124,13 @@ Native integration tests cover both outcomes from the executing agent,
 the effective policy after a concurrent update, and attribution for an
 observation recorded by the Decision's author.
 
+Semantic Guidelines use the same actor policy for blocking and advisory
+assessments. The configured confidence and metric thresholds still
+govern admission and completion. Assessment records and replay preserve
+the actual submitting actor, subject edition, and binding revision.
+The existing REST and storage contracts retain their fields and the
+legacy inadmissibility code remains readable.
+
 Ideations can move directly from Draft to Evaluating and return to Draft for
 revision. The original Review path and the completion gates remain available.
 The transition permissions use a new introduction generation, keeping the

@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27003,
-    "MODIFY": 3285,
+    "KEEP": 26989,
+    "MODIFY": 3299,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -26541,7 +26541,7 @@
       "evidence": []
     },
     "files:community:tests/test_native_semantic_admission.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_native_semantic_graph_projection.py": {
@@ -33577,7 +33577,7 @@
       "evidence": []
     },
     "files:core:tests/test_af04_core_test_suite_import_gate.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af04_kg_registry_testing_contract_fake.py": {
@@ -33593,7 +33593,7 @@
       "evidence": []
     },
     "files:core:tests/test_af13_kg_scope_auth.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af14_agent_credentials_reveal_once.py": {
@@ -36585,7 +36585,7 @@
       "evidence": []
     },
     "files:core:tests/test_native_semantic_admission.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_native_semantic_history_application.py": {
@@ -37005,7 +37005,7 @@
       "evidence": []
     },
     "files:core:tests/test_r02_imp2_storage_bypass_gate_and_ledger.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_r03_imp1_inmemory_isolation.py": {
@@ -37585,7 +37585,7 @@
       "evidence": []
     },
     "files:core:tests/test_skb3_semantic_policy_transition_gate.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_skb_b04_guideline_lifecycle.py": {
@@ -59569,7 +59569,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_native_semantic_admission.py#test_native_admission_refuses_invalid_assessment_before_evidence": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_native_semantic_admission.py#test_native_assessment_rejects_non_exact_metrics_and_stale_fences": {
@@ -65833,11 +65833,11 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af04_core_test_suite_import_gate.py#test_af04_boundary_gate_import_smoke_does_not_load_community_package": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af04_core_test_suite_import_gate.py#test_af04_checked_out_core_and_community_modules_win_over_site_packages": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af04_core_test_suite_import_gate.py#test_af04_conftest_prefers_checked_out_edition_source_trees": {
@@ -65925,7 +65925,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af13_kg_scope_auth.py#test_core_kg_surfaces_do_not_hardcode_local_user": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af13_kg_scope_auth.py#test_global_search_exact_denial_precedes_board_resolution": {
@@ -65949,7 +65949,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af13_kg_scope_auth.py#test_mcp_kg_inventory_uses_scope_and_admin_gates": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af13_kg_scope_auth.py#test_rest_kg_board_routes_require_board_actor_dependency": {
@@ -93309,7 +93309,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_native_semantic_admission.py#test_native_admissibility_preserves_confidence_and_blocking_separation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_native_semantic_history_application.py#test_native_filtered_history_scans_beyond_200_and_binds_cursor_to_query": {
@@ -97409,7 +97409,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_r02_imp2_storage_bypass_gate_and_ledger.py#test_occurrence_allowlist_survives_line_shift": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_r02_imp2_storage_bypass_gate_and_ledger.py#test_occurrence_fingerprint_distinguishes_identical_calls_by_scope": {
@@ -102017,7 +102017,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_registry_preserves_thirteen_live_gate_edges_after_sprint_retirement": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_stale_blocking_receipt_is_fail_closed_with_specific_reasons": {

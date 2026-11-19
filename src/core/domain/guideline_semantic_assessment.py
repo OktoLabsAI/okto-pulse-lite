@@ -13,7 +13,6 @@ from core.domain.guideline_policy import (
     POLICY_VERSION_MAX_LENGTH,
     BoardGuidelineBinding,
     GuidelineBindingState,
-    GuidelineEnforcement,
     GuidelinePolicyContractError,
     GuidelineRevision,
     PolicySubjectSnapshot,
@@ -282,22 +281,11 @@ def validate_semantic_assessment_admissibility(
     binding: BoardGuidelineBinding,
     subject_snapshot: PolicySubjectSnapshot,
 ) -> None:
-    """Fail before constructing any receipt/result evidence."""
+    """Check confidence before evidence is written. Attribution remains auditable."""
 
     if confidence < binding.minimum_confidence:
         raise SemanticAssessmentInadmissibleError(
             SemanticAssessmentInadmissibilityCause.CONFIDENCE_BELOW_MINIMUM
-        )
-    last_editor_id = subject_snapshot.last_semantic_editor_id
-    if (
-        binding.enforcement is GuidelineEnforcement.BLOCKING
-        and assessor.agent_id == last_editor_id
-    ):
-        # Separation failures are a closed structural cause of
-        # inadmissibility, not an additional persisted state or public
-        # top-level diagnostic.
-        raise SemanticAssessmentInadmissibleError(
-            SemanticAssessmentInadmissibilityCause.ASSESSOR_SEPARATION_REQUIRED
         )
 
 

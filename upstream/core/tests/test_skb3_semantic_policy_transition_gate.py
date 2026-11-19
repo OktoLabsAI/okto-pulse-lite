@@ -234,7 +234,7 @@ def _human_skip(binding: SemanticBindingComplianceSnapshot):
     ).skip
 
 
-def test_registry_preserves_thirteen_live_gate_edges_after_sprint_retirement() -> None:
+def test_registry_keeps_semantic_gates_on_live_lite_edges() -> None:
     edges = {
         (entity_type, from_status, edge.to_status)
         for entity_type, lifecycle in SDLC_REGISTRY.items()
@@ -244,10 +244,10 @@ def test_registry_preserves_thirteen_live_gate_edges_after_sprint_retirement() -
     }
 
     assert "sprint" not in SDLC_REGISTRY
-    assert len(edges) == 13
     assert edges == {
         ("ideation", "evaluating", "done"),
         ("refinement", "approved", "done"),
+        ("refinement", "review", "done"),
         ("spec", "approved", "validated"),
         ("card", "in_progress", "done"),
         ("card", "validation", "done"),

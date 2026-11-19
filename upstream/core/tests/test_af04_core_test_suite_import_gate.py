@@ -20,6 +20,7 @@ from repository_checkout_testing import community_repo_for
 
 
 CORE_REPO_ROOT = Path(__file__).resolve().parents[1]
+CORE_SOURCE_ROOT = Path(__file__).resolve().parents[3] / "src"
 
 
 def _classification(
@@ -230,7 +231,7 @@ def test_af04_checked_out_core_and_community_modules_win_over_site_packages():
     core_origin = Path(core_config.__file__).resolve()
     community_origin = Path(community_config.__file__).resolve()
 
-    assert core_origin.is_relative_to(CORE_REPO_ROOT / "src"), core_origin
+    assert core_origin.is_relative_to(CORE_SOURCE_ROOT / "core"), core_origin
     assert community_origin.is_relative_to(community_src), community_origin
     assert "site-packages" not in str(core_origin).lower()
     assert "site-packages" not in str(community_origin).lower()
@@ -238,7 +239,7 @@ def test_af04_checked_out_core_and_community_modules_win_over_site_packages():
 
 def test_af04_boundary_gate_import_smoke_does_not_load_community_package():
     env = dict(os.environ)
-    env["PYTHONPATH"] = str(CORE_REPO_ROOT / "src")
+    env["PYTHONPATH"] = str(CORE_SOURCE_ROOT)
     code = (
         "import sys; "
         "from core.application.boundary.core_test_suite_import_gate "

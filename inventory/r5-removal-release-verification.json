@@ -174,6 +174,34 @@
         "locked_install_hash_check_and_pip_check_passed": true
       }
     },
+    "guideline_same_assessor_verification": {
+      "acceptance": "A48",
+      "authority": ["M03", "M08", "R02"],
+      "core_cases_passed": 63,
+      "storage_and_history_cases_passed": 36,
+      "rest_contract_and_attribution_cases_passed": 50,
+      "minimum_confidence_enforced_before_write": true,
+      "actor_attribution_and_idempotency_verified": true,
+      "third_core_run_before_boundary_corrections": {"passed": 208, "failed": 4},
+      "core_boundary_cases_passed_after_correction": 41,
+      "storage_occurrence_audit": {
+        "python_versions": ["3.11.14", "3.12.12", "3.13.1", "3.14.3"],
+        "scanned_files": 30,
+        "frozen_occurrence_keys_matched": 11,
+        "unregistered_occurrences": 0
+      },
+      "installed_wheel": {
+        "wheel_sha256": "aba64ab5f273deee643cf42a4f19c24670c1c55f9e953a97051796da111e4209",
+        "payload_sha256": "3eb5031852a52d801fce3c630d93670c6a63991304e77e84495182c45b0f98cc",
+        "source_members": 1466,
+        "installed_members": 1470,
+        "locked_install_hash_check_and_pip_check_passed": true,
+        "f16_ownership_rows": 9626,
+        "f16_findings": 0,
+        "f16_documentation_findings": 0,
+        "singleton_gate_scanned_file_count": 893
+      }
+    },
     "source_boundary_audit": {
       "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
       "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
@@ -235,7 +263,7 @@
   "remaining": [
     "Run the tagged container gate where a Docker daemon is available.",
     "Verify the installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
-    "Reconcile mandatory assessor separation in blocking semantic Guidelines assessments with A48 while preserving confidence, attribution, and currentness checks.",
+    "Reconcile A49 for boards with native Spec Validation enabled. The Review-to-execution edge still depends on an Approved status to submit the configured assessment.",
     "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
   ]
 }

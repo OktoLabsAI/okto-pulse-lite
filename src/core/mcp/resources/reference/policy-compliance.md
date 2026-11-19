@@ -72,9 +72,8 @@ assessment. The result and all metric evidence are written atomically.
 
 `policy_assessment_inadmissible` is non-retryable without remediation. Inspect
 `details.inadmissibility_cause`: `confidence_below_minimum` requires a new
-assessment with sufficient confidence; `assessor_separation_required` requires
-an independent assessor. The response deliberately exposes no editor or
-assessor identity.
+assessment with sufficient confidence. The response deliberately exposes no
+editor or assessor identity.
 
 ### Canonical agent journey
 
@@ -121,8 +120,8 @@ refused by admission, without conversion or automatic deletion.
 - A board threshold override replaces only that metric's default for that
   binding. `minimum` passes at score >= threshold; `maximum` passes at score <=
   threshold.
-- Blocking assessment requires an assessor independent from the subject's last
-  semantic editor. Advisory evidence does not require separation.
+- The subject's editor can also submit an assessment in blocking and advisory
+  modes. Assessment history records the submitting actor.
 - A result is Current only for the exact subject lifecycle edition. Returning
   the subject to `draft` increments the edition and moves every earlier result
   to Previous. Ordinary version, content, digest, binding, or policy drift

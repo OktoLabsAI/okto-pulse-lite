@@ -16,7 +16,7 @@ from core.domain.permissions import PermissionSet
 from core.domain.realm import LOCAL_REALM_ID
 
 
-CORE_ROOT = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+CORE_ROOT = Path(__file__).resolve().parents[3] / "src" / "core"
 
 
 def _global_query_permissions() -> PermissionSet:

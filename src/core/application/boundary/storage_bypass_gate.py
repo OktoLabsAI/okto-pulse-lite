@@ -241,6 +241,11 @@ def _canonical_ast_dump(node: ast.AST) -> str:
                 setattr(child, attr, None)
         if isinstance(child, ast.Call):
             child.keywords = sorted(child.keywords, key=lambda kw: kw.arg or "")
+        # Python 3.13 omits empty lists from ast.dump(). Use the same form on
+        # older supported versions so the frozen occurrence keys stay stable.
+        for field_name, value in ast.iter_fields(child):
+            if isinstance(value, list) and not value:
+                delattr(child, field_name)
     return ast.dump(cloned, annotate_fields=True, include_attributes=False)
 
 
@@ -263,6 +268,8 @@ def _fingerprint(
     relevant_imports: tuple[str, ...],
     enclosing_qualname: str,
 ) -> str:
+    if file_label.startswith("src/core/"):
+        file_label = "src/okto_pulse/core/" + file_label.removeprefix("src/core/")
     payload = "\n".join(
         [
             f"file={file_label}",

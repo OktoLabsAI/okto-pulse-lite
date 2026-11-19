@@ -81,6 +81,24 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_af04_core_test_suite_import_gate.py": {
+        "test_af04_checked_out_core_and_community_modules_win_over_site_packages",
+        "test_af04_boundary_gate_import_smoke_does_not_load_community_package",
+    },
+    "tests/test_af13_kg_scope_auth.py": {
+        "test_core_kg_surfaces_do_not_hardcode_local_user",
+        "test_mcp_kg_inventory_uses_scope_and_admin_gates",
+    },
+    "tests/test_native_semantic_admission.py": {
+        "test_native_admissibility_preserves_confidence_and_blocking_separation",
+        "test_native_admission_refuses_invalid_assessment_before_evidence",
+    },
+    "tests/test_r02_imp2_storage_bypass_gate_and_ledger.py": {
+        "test_occurrence_allowlist_survives_line_shift",
+    },
+    "tests/test_skb3_semantic_policy_transition_gate.py": {
+        "test_registry_preserves_thirteen_live_gate_edges_after_sprint_retirement",
+    },
     "tests/test_af03_llm_provider_bridge_cache.py": {
         "test_af03_inventoried_bridges_have_no_local_cache_and_keep_reset_wrapper",
     },
@@ -255,6 +273,33 @@ SCOPED_DELIVERY_PROGRESS_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/domain/guideline_semantic_assessment.py"): (
+        "M03/M08/R02", "Admit semantic assessments from the subject editor while retaining the confidence requirement.",
+    ),
+    ("core", "src/okto_pulse/core/mcp/resources/reference/policy-compliance.md"): (
+        "M03/M08/R02", "Describe same-editor assessment and the continuing confidence gate.",
+    ),
+    ("core", "tests/test_native_semantic_admission.py"): (
+        "M03/M08/R02", "Verify minimum confidence with the subject editor or a different assessor.",
+    ),
+    ("community", "tests/test_native_semantic_admission.py"): (
+        "M03/M08/R02", "Verify admission, assessor attribution, idempotency, and refusal before writing low-confidence evidence.",
+    ),
+    ("core", "tests/test_skb3_semantic_policy_transition_gate.py"): (
+        "M03/M04/M08/R01", "Verify the added Refinement transition evaluates the same semantic policy.",
+    ),
+    ("core", "src/okto_pulse/core/application/boundary/storage_bypass_gate.py"): (
+        "M01/R07", "Preserve the pinned storage-occurrence fingerprints across both package layouts and supported Python versions.",
+    ),
+    ("core", "tests/test_r02_imp2_storage_bypass_gate_and_ledger.py"): (
+        "M01/R07", "Verify the original storage ledger occurrence matches in both layouts.",
+    ),
+    ("core", "tests/test_af04_core_test_suite_import_gate.py"): (
+        "M01/R07", "Verify the current physical source roots during tests and in the import subprocess.",
+    ),
+    ("core", "tests/test_af13_kg_scope_auth.py"): (
+        "M01/R07", "Scan the relocated Core for the original KG scope authorization checks.",
+    ),
     ("community", "frontend/src/components/analytics/BoardDashboard.tsx"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "tests/test_delivery_readiness_batch.py"): (
         "A1-05", "Correct the copied query budget for the tagged, bounded amendment attribution lookup.",

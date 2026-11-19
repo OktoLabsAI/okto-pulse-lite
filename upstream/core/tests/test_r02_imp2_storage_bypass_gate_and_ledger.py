@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import textwrap
 
+import pytest
+
 from core.application.boundary.adapter_readiness_inventory import (
     STORAGE_PROVIDER_ORACLE_OPS,
     StorageProviderReadinessEvidence,
@@ -154,10 +156,11 @@ def test_gate_allowlist_ratchet_only_shrinks():
     )
 
 
-def test_occurrence_allowlist_survives_line_shift(tmp_path):
+@pytest.mark.parametrize("core_path", ["src/core", "src/okto_pulse/core"])
+def test_occurrence_allowlist_survives_line_shift(tmp_path, core_path):
     root = _write(
         tmp_path,
-        "src/core/mcp/server.py",
+        f"{core_path}/mcp/server.py",
         """
         def _load_bundled_text(relative_path):
             # Line shifts and comments are diagnostics only.
@@ -174,6 +177,7 @@ def test_occurrence_allowlist_survives_line_shift(tmp_path):
         o for o in report.occurrences if o.enclosing_qualname == "_load_bundled_text"
     )
     assert occurrence.line != 184
+    assert occurrence.file == f"{core_path}/mcp/server.py"
     assert occurrence.key() in STORAGE_BYPASS_OCCURRENCE_ALLOWLIST
 
 

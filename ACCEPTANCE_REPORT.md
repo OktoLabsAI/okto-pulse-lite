@@ -254,9 +254,31 @@ The wheel containing the rebuilt frontend passed the installed runtime smoke. It
 board and project across restart and restored a 1,681-file test backup to
 a separate home. The incompatible test store was preserved byte for byte.
 
-A48 remains partial. Task and Decision reviews now have same-agent
-coverage, while the blocking semantic Guidelines admission rule still
-requires a separate assessor.
+A48 passed. The subject's editor can submit a semantic Guidelines
+assessment in both blocking and advisory modes. Native SQLite tests
+demonstrate the stored assessor identity, exact subject edition, and
+idempotent replay after acceptance at the configured minimum confidence.
+Submissions below the minimum leave the assessment, metrics, findings,
+and event counts unchanged. The revision fences, metric thresholds and
+history tests passed. The focused runs recorded 63 Core tests, 36
+storage and history tests, and 50 REST contract and attribution tests
+passing.
+
+The wheel rebuilt for this change passed byte provenance and the
+installed F16 audit. F16 classified 9,626 ownership rows, scanned 893
+Core files for the singleton gate, and returned zero findings and zero
+documentation discrepancies.
+
+The four failures in the third Core run reproduced in the relocated
+source fixtures and the storage occurrence checker. Forty-one tests
+covering those suites and the storage ledger passed after correction.
+The checker scanned 30 files and matched all 11 frozen occurrence keys
+from the pinned Core on Python 3.11, 3.12, 3.13, and 3.14. Added and
+modified filesystem calls still fail the occurrence checks.
+
+A49 remains partial. The default setting blocks a start from Review
+until native validation is recorded. The validation command still
+requires an Approved Spec before it can record the assessment.
 
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private

@@ -21,12 +21,9 @@ from test_skb3_semantic_guideline_persistence import _seed_semantic_authority
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("self_assessment,low_confidence,cause", [
-    (True, False, "assessor_separation_required"),
-    (False, True, "confidence_below_minimum"),
-    (True, True, "confidence_below_minimum"),
-])
-async def test_native_admission_refuses_invalid_assessment_before_evidence(tmp_path, self_assessment, low_confidence, cause):
+@pytest.mark.parametrize("self_assessment", [False, True], ids=["different-assessor", "same-assessor"])
+@pytest.mark.parametrize("low_confidence", [False, True], ids=["at-minimum", "below-minimum"])
+async def test_native_admission_checks_confidence_and_preserves_assessor(tmp_path, self_assessment, low_confidence):
     engine = _engine(tmp_path / "native-admission.db")
     factory = build_community_session_factory(engine)
     await initialize_current_schema(engine, current_schema_contract())
@@ -40,17 +37,33 @@ async def test_native_admission_refuses_invalid_assessment_before_evidence(tmp_p
             )
             if self_assessment:
                 request = replace(request, assessor=replace(request.assessor, agent_id=subject.last_semantic_editor_id))
-            if low_confidence:
-                request = replace(request, confidence=authority[3].minimum_confidence - 1)
+            confidence = authority[3].minimum_confidence - int(low_confidence)
+            request = replace(request, confidence=confidence)
             models = (SemanticGuidelineAssessmentV2Row, SemanticGuidelineMetricResultV2Row,
                       SemanticGuidelineFindingV2Row, DomainEventRow)
             before = [await session.scalar(select(func.count()).select_from(model)) for model in models]
-            with pytest.raises(SemanticAssessmentInadmissibleError) as error:
-                await CommunitySqlAlchemySemanticGuidelineAssessmentV2(session).save_semantic_assessment_v2(request)
-            assert error.value.cause == cause
-            assert [await session.scalar(select(func.count()).select_from(model)) for model in models] == before
+            adapter = CommunitySqlAlchemySemanticGuidelineAssessmentV2(session)
+            if low_confidence:
+                with pytest.raises(SemanticAssessmentInadmissibleError) as error:
+                    await adapter.save_semantic_assessment_v2(request)
+                assert error.value.cause == "confidence_below_minimum"
+                expected = before
+            else:
+                saved = await adapter.save_semantic_assessment_v2(request)
+                expected = [await session.scalar(select(func.count()).select_from(model)) for model in models]
+                assert expected[0] == before[0] + 1
+                assert expected[1] == before[1] + len(request.metric_results)
+                assert expected[3] > before[3]
+                assert await adapter.save_semantic_assessment_v2(request) == saved
         async with factory() as session:
-            assert [await session.scalar(select(func.count()).select_from(model)) for model in models] == before
+            assert [await session.scalar(select(func.count()).select_from(model)) for model in models] == expected
+            if not low_confidence:
+                receipt = await CommunitySqlAlchemySemanticGuidelineAssessmentV2(session).get_semantic_assessment_v2(
+                    board_id=request.subject.board_id, receipt_id=saved.receipt_id,
+                )
+                assert receipt == saved.receipt
+                assert receipt.assessment_assessor_id == request.assessor.agent_id
+                assert receipt.subject == request.subject
     finally:
         await engine.dispose()
 
