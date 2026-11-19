@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27054,
-    "MODIFY": 3234,
+    "KEEP": 27047,
+    "MODIFY": 3241,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -16697,7 +16697,7 @@
       "evidence": []
     },
     "files:community:.dockerignore": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:.gitattributes": {
@@ -16717,7 +16717,7 @@
       "evidence": []
     },
     "files:community:.github/workflows/ci.yml": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:.github/workflows/claude-code-review.yml": {
@@ -16729,7 +16729,7 @@
       "evidence": []
     },
     "files:community:.github/workflows/release.yml": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:.gitignore": {
@@ -18825,7 +18825,7 @@
       "evidence": []
     },
     "files:community:docker-compose.prod.yml": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:docker-compose.yml": {
@@ -22549,7 +22549,7 @@
       "evidence": []
     },
     "files:community:scripts/build-community-release.sh": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:scripts/check_readiness_rollback.py": {
@@ -34725,7 +34725,7 @@
       "evidence": []
     },
     "files:core:tests/test_delivery_readiness_authorization.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_delivery_readiness_board_summary.py": {
@@ -35361,7 +35361,7 @@
       "evidence": []
     },
     "files:core:tests/test_ir_or_requirements.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_issue_92_sequential_receipts.py": {

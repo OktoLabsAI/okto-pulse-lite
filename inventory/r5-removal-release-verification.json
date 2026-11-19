@@ -1,0 +1,82 @@
+{
+  "acceptance": {"A05": "PARTIAL", "A92": "PENDING"},
+  "upstream": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "changes": {
+    "R01": {
+      "justification": "Allow a local actor to advance without a mandatory human approval.",
+      "effect": "Direct Ideation evaluation and Refinement completion paths retain configured structural checks. Optional review remains available.",
+      "verification": ["tests/test_lite_ideation_lifecycle.py", "tests/test_lite_completion.py", "inventory/r5-gate-policy-verification.json"]
+    },
+    "R02": {
+      "justification": "Let one actor perform the work and review it while retaining attribution.",
+      "effect": "Same-actor answers and reviewer admission are allowed. The stored enforce setting yields a warning and keeps the conflict references.",
+      "verification": ["tests/test_lite_reviewer_attribution.py", "tests/test_lite_mcp_messages.py", "frontend/src/components/layout/Header.board-settings.test.tsx"]
+    },
+    "R03": {
+      "justification": "Remove mandatory Lite receipt emission and role reservations from the forward workflow.",
+      "effect": "The Lite registry omits the two formal receipt emitters. Conclusion and transition tests pass with an empty formal proof ledger. Historical authority records remain readable.",
+      "verification": ["tests/test_lite_completion.py", "tests/test_lite_mcp_host.py", "MCP_TOOL_CROSSWALK.csv", "inventory/r5-code-evidence-verification.json"]
+    },
+    "R04": {
+      "justification": "Use local keys with binary board assignment for Lite access.",
+      "effect": "The Lite agent panel grants or revokes access without editing a preset or a ceiling. The installed read and project create remain available despite stored negative legacy flags.",
+      "verification": ["frontend/src/components/layout/AgentsModal.reveal-once.test.tsx", "tests/test_lite_mcp_host.py", "scripts/smoke_lite_wheel.py"]
+    },
+    "R05": {
+      "justification": "Keep user-recorded outcomes usable when no formal collector runs.",
+      "effect": "A scoped outcome can allow a configured completion check. The proof ledger and readiness views still read prior evidence.",
+      "verification": ["tests/test_lite_completion.py", "inventory/r5-scope-amendment-verification.json", "inventory/r5-analytics-preservation-verification.json"]
+    },
+    "R06": {
+      "justification": "Permit direct regression validation without forcing a Test Card for every workflow.",
+      "effect": "Eligible direct scenario links can satisfy the regression gate with a current pass. Test Cards retain native creation and linked scenario detail.",
+      "verification": ["tests/test_lite_bug_regression.py", "tests/test_lite_scenario_card_coverage.py", "inventory/r5-kanban-preservation-verification.json"]
+    },
+    "R07": {
+      "justification": "Publish Core and Community compatibility code as one Lite distribution from one checkout.",
+      "effect": "The live workflows use the root project and single-wheel build. The retained release builder delegates without deleting the output directory. Production Compose identifies a Lite-only store volume.",
+      "verification": [".github/workflows/ci.yml", ".github/workflows/release.yml", "scripts/build-community-release.sh", "scripts/smoke_lite_wheel.py", "inventory/lite-ancestry-wheel-verification.json"]
+    },
+    "R08": {
+      "justification": "Reduce the public agent surface while preserving the operator's native UI and services.",
+      "effect": "The installed registry has 19 named tools and eight resource URIs. The same runtime serves REST-only operations.",
+      "verification": ["tests/test_lite_mcp_host.py", "tests/test_lite_operational_resources.py", "inventory/r5-mcp-rest-boundary-verification.json"]
+    },
+    "A1-13": {
+      "justification": "Remove authoring of custom Guideline metrics and threshold overrides.",
+      "effect": "New revision, import and adoption requests cannot author those fields. Old immutable revisions, supported exports and existing settings retain their historical values.",
+      "verification": ["inventory/r5-a1-guideline-revision-verification.json", "inventory/r5-a1-guideline-import-verification.json", "inventory/r5-a1-guideline-overrides-verification.json"]
+    }
+  },
+  "latest_checks": {
+    "workflow_actionlint": "passed for CI and Release",
+    "production_compose_resolution": {"image": "pulse-lite:0.4.3", "target": "pypi-runtime", "volume": "pulse-lite-data:/data"},
+    "focused_lite_backend_passed": 31,
+    "focused_frontend_passed": 152,
+    "core_spec_permissions_and_requirements_passed": 28,
+    "selected_python_tests_collected": {"merged_application": 7795, "transplanted_core": 15672},
+    "isolated_build": {
+      "source": "Git archive of the monorepo, with the updated builder and README. No sibling Core or Community checkout.",
+      "entry_point": "scripts/build-community-release.sh",
+      "wheel_count": 1,
+      "wheel_sha256": "6b30aa750337effab29a453e414280e673c5d73afa6511ee3d17703e0912fb27",
+      "frontend_tree_sha256": "267d5b9d1f187534755840e566f0422c693cd6f3b299b7cce9b96d2c60409327",
+      "single_distribution_contains_core_lite_and_spa": true,
+      "requires_separate_pulse_distribution": false,
+      "fresh_install_live_release_smoke_passed": true,
+      "lockfile_install_hash_check_and_pip_check_passed": true,
+      "live_release_smoke_on_locked_install_passed": true
+    },
+    "installed_reference_wheel_sha256": "a1cb90d870c76ad96462d964bb164276648a1ea8c120c10e7f6d91a664811dab",
+    "installed_reference_smoke": {"create_and_restart": true, "backup_and_restore": true, "rejected_unmarked_store_unchanged": true, "restored_files": 1681},
+    "live_release_smoke": {"one_use_key_handoff": true, "spa_rest_and_mcp_read": true, "tools": 19, "schemas": 38, "resources": 8}
+  },
+  "remaining": [
+    "Run the tagged container gate where a Docker daemon is available.",
+    "The inherited test_release_artifact_gate.py::test_ts24_release_harness_freezes_installed_inventory_and_provenance still expects a separate Core checkout. The complete Python execution remains open.",
+    "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
+  ]
+}

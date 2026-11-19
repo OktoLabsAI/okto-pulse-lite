@@ -1,20 +1,19 @@
-# Prod compose — installs pinned okto-pulse==0.4.2 from PyPI.
-# No sibling repo needed. Build context = this repo only.
+# Prod compose installs the selected Pulse Lite release from PyPI.
 #
-# Usage (from okto-pulse/):
+# Usage from the repository root after the version is published on PyPI:
 #   docker compose -f docker-compose.prod.yml build
 #   docker compose -f docker-compose.prod.yml up -d
 
 services:
-  okto-pulse:
+  pulse-lite:
     build:
       context: .
       dockerfile: Dockerfile
       target: pypi-runtime
       args:
-        OKTO_PULSE_VERSION: "0.4.2"
-    image: okto-pulse:0.4.2
-    container_name: okto-pulse
+        PULSE_LITE_VERSION: "${PULSE_LITE_VERSION:-0.4.3}"
+    image: pulse-lite:${PULSE_LITE_VERSION:-0.4.3}
+    container_name: pulse-lite
     ports:
       - "127.0.0.1:8100:8100"
       - "127.0.0.1:8101:8101"
@@ -30,8 +29,8 @@ services:
       MCP_TRACE_ENABLED: "${MCP_TRACE_ENABLED:-}"
       MCP_TRACE_DIR: "${MCP_TRACE_DIR:-/data/mcp_traces}"
     volumes:
-      - okto-pulse-data:/data
+      - pulse-lite-data:/data
     restart: unless-stopped
 
 volumes:
-  okto-pulse-data:
+  pulse-lite-data:

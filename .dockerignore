@@ -1,6 +1,4 @@
-# When using docker-compose.yml (dev target), context = parent of okto-pulse/.
-# Patterns here are relative to that parent dir.
-# When using docker-compose.prod.yml, context = okto-pulse/. Patterns still work.
+# The Docker build context is the Pulse Lite repository root.
 
 # Git / VCS
 **/.git
@@ -16,6 +14,8 @@
 **/*.egg-info
 **/build
 **/dist
+.venv
+.worktrees
 
 # Local dev state / DBs
 **/dashboard.db
@@ -24,15 +24,12 @@
 **/*.db-wal
 **/.okto-pulse
 **/.okto-pulse-data
+**/.pulse-lite
 
 # Frontend build artifacts
-# (src/okto_pulse/community/frontend_dist/ is the embedded SPA and IS included)
-okto-pulse/frontend/dist
-okto-pulse/frontend/node_modules
-
-# Large backup/scratch sibling dirs at workspace root (25+ GB each — keep out of context)
-okto-pulse.013
-okto-pulse-core.013
+# src/pulse_lite/frontend_dist contains the embedded SPA.
+frontend/node_modules
+upstream
 
 # Editor / OS
 .DS_Store

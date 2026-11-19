@@ -3,7 +3,7 @@ A01,SHA/tag 0.4.3 de ambos fixados,PASS,BASELINE_LOCK.md
 A02,"inventário integral de ferramentas, REST, UI, domínio e gates",PARTIAL,inventory/source-census.json; inventory/baseline-contract-counts.json; GATE_MATRIX.csv
 A03,cobertura 100% das entradas inventariadas,PARTIAL,inventory/transplant-blob-coverage.json; inventory/feature-preservation-coverage.json
 A04,mudanças só em entradas MODIFY/REMOVE,PARTIAL,CHANGE_MATRIX.csv; inventory/module-relocation.csv
-A05,cada remoção tem justificativa/efeito e testes de ausência.,PENDING,
+A05,cada remoção tem justificativa/efeito e testes de ausência.,PARTIAL,inventory/r5-removal-release-verification.json
 A06,cinco abas idênticas,CHECKPOINT,UI_PRESERVATION_REPORT.md; frontend/tests/visual/r5-preservation.spec.ts
 A07,stories CRUD,PASS,inventory/r5-kanban-preservation-verification.json; tests/test_lite_mcp_discovery.py
 A08,ideation/refinement/spec/task CRUD,PARTIAL,tests/test_lite_mcp_discovery.py; tests/test_lite_completion.py; tests/test_lite_mcp_specs.py

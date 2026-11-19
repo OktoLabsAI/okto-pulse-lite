@@ -16,7 +16,7 @@ import time
 from urllib.error import URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
-from compare_lite_transplant_runtime import mcp
+from compare_lite_transplant_runtime import mcp, origin
 
 
 def port() -> int:
@@ -41,6 +41,44 @@ def wait_for_api(process: subprocess.Popen, opener, url: str, log: Path, startup
         except (OSError, URLError):
             time.sleep(0.5)
     raise TimeoutError(f"Installed server did not become healthy:\n{read(log)}")
+
+
+def verify_registry(registry: dict) -> None:
+    root = Path(__file__).resolve().parents[1]
+    contracts = root / "contracts" / "migration"
+    expected_tools = {path.name.removesuffix(".input.schema.json") for path in contracts.glob("*.input.schema.json")}
+    manifest = json.loads((root / "src/pulse_lite/resources/lite/manifest.json").read_text(encoding="utf-8"))
+    expected_resources = {entry["uri"] for entry in manifest["resources"]}
+    assert len(registry["tools"]) == len(expected_tools) == 19
+    assert len(registry["resources"]) == len(expected_resources) == 8
+    assert {entry["name"] for entry in registry["tools"]} == expected_tools
+    assert {entry["uri"] for entry in registry["resources"]} == expected_resources
+    for tool in registry["tools"]:
+        name = tool["name"]
+        for field, direction in (("inputSchema", "input"), ("outputSchema", "output")):
+            path = contracts / f"{name}.{direction}.schema.json"
+            assert tool[field] == json.loads(path.read_text(encoding="utf-8")), path.name
+
+
+def smoke_live(api_origin: str, mcp_origin: str, version: str, key: str) -> dict:
+    api, mcp_url = origin(api_origin), origin(mcp_origin) + "/mcp"
+    opener = build_opener(ProxyHandler({}))
+    with opener.open(api + "/health", timeout=10) as response:
+        assert json.load(response)["status"] == "healthy"
+    with opener.open(api, timeout=10) as response:
+        assert b"Okto Pulse" in response.read(), "Packaged SPA was not served"
+    with opener.open(api + "/api/v1/boards", timeout=10) as response:
+        board, = json.load(response)
+    registry = mcp(opener, mcp_url, api_key=key, probe_board_id=board["id"])
+    assert registry["server"]["version"] == version, registry["server"]
+    verify_registry(registry)
+    return {
+        "version": version,
+        "ui_rest_health_verified": True,
+        "authenticated_project_read": registry["authenticated_project_read"],
+        "tools": len(registry["tools"]),
+        "resources": len(registry["resources"]),
+    }
 
 
 def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
@@ -76,12 +114,6 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
     backups = workdir / "backups"
     backups.mkdir()
     opener = build_opener(ProxyHandler({}))
-    root = Path(__file__).resolve().parents[1]
-    contracts = root / "contracts" / "migration"
-    expected_tools = {path.name.removesuffix(".input.schema.json") for path in contracts.glob("*.input.schema.json")}
-    manifest = json.loads((root / "src/pulse_lite/resources/lite/manifest.json").read_text(encoding="utf-8"))
-    expected_resources = {entry["uri"] for entry in manifest["resources"]}
-    assert len(expected_tools) == 19 and len(expected_resources) == 8
     credential: str | None = None
     starter_board_id: str | None = None
 
@@ -171,13 +203,7 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                 with opener.open(url + "/api/v1/boards", timeout=10) as response:
                     board_ids = sorted(board["id"] for board in json.load(response))
                 assert board_ids == sorted([starter_board_id, project_id])
-                assert {entry["name"] for entry in registry["tools"]} == expected_tools
-                assert {entry["uri"] for entry in registry["resources"]} == expected_resources
-                for tool in registry["tools"]:
-                    name = tool["name"]
-                    for field, direction in (("inputSchema", "input"), ("outputSchema", "output")):
-                        path = contracts / f"{name}.{direction}.schema.json"
-                        assert tool[field] == json.loads(path.read_text(encoding="utf-8")), path.name
+                verify_registry(registry)
                 if attempt == 1:
                     refused = cli(
                         "storage", "backup", "--home", str(selected_home), "--output", str(backups),
@@ -263,11 +289,25 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--python", type=Path, required=True)
-    parser.add_argument("--workdir", type=Path, required=True)
+    parser.add_argument("--python", type=Path)
+    parser.add_argument("--workdir", type=Path)
     parser.add_argument("--startup-timeout", type=float, default=90)
+    parser.add_argument("--api-origin")
+    parser.add_argument("--mcp-origin")
+    parser.add_argument("--version")
     args = parser.parse_args()
-    print(json.dumps(smoke(args.python.resolve(strict=True), args.workdir.resolve(), args.startup_timeout), indent=2))
+    if args.api_origin or args.mcp_origin or args.version:
+        if not (args.api_origin and args.mcp_origin and args.version) or args.python or args.workdir:
+            parser.error("pass --api-origin, --mcp-origin and --version together for a running server")
+        api_key = os.environ.get("API_KEY")
+        if not api_key:
+            parser.error("API_KEY is required for a running server")
+        result = smoke_live(args.api_origin, args.mcp_origin, args.version, api_key)
+    else:
+        if not args.python or not args.workdir:
+            parser.error("pass --python and --workdir for an installed wheel")
+        result = smoke(args.python.resolve(strict=True), args.workdir.resolve(), args.startup_timeout)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

@@ -305,13 +305,14 @@ and the [historical CLI corrections](docs/CLI_ISSUE_CLOSEOUT_20260913.md).
 ### Published image
 
 ```bash
-docker run -d --name okto-pulse \
+docker run -d --name pulse-lite \
   -e HOST=0.0.0.0 \
   -e MCP_HOST=0.0.0.0 \
-  -p 8100:8100 \
-  -p 8101:8101 \
-  -v okto-pulse-data:/data \
-  ghcr.io/oktolabsai/okto-pulse:latest
+  -e DATA_DIR=/data \
+  -p 127.0.0.1:8100:8100 \
+  -p 127.0.0.1:8101:8101 \
+  -v pulse-lite-data:/data \
+  ghcr.io/oktolabsai/okto-pulse-lite:latest
 ```
 
 Then open `http://localhost:8100`. The first startup prints the newly created
@@ -321,14 +322,14 @@ and consume that explicit file with `api-key --handoff-file`.
 
 ### Compose
 
-Use the production compose file when you want a PyPI-based image:
+Use the production compose file once the selected Lite version is available on PyPI:
 
 ```bash
 docker compose -f docker-compose.prod.yml build
 docker compose -f docker-compose.prod.yml up -d
 ```
 
-Use the local compose file when hacking on the community package together with a sibling `okto-pulse-core` checkout:
+Use the local compose file to build the Lite image from this checkout:
 
 ```bash
 docker compose build
@@ -341,7 +342,7 @@ docker compose up -d
 | --- | --- | --- |
 | `HOST` | `127.0.0.1` | API/UI bind host. Use `0.0.0.0` in containers. |
 | `MCP_HOST` | `127.0.0.1` | MCP bind host. Use `0.0.0.0` in containers. |
-| `DATA_DIR` | `~/.okto-pulse` | SQLite database, uploads, graph storage and terms-acceptance root. Resolved from the explicit setting, then `DATA_DIR` in the environment or dotenv. |
+| `DATA_DIR` | `~/.pulse-lite` | SQLite database, uploads, graph storage and terms-acceptance root. Resolved from `--home`, the environment or dotenv. |
 | `CORS_ORIGINS` | `*` | Comma-separated allowed browser origins, e.g. `https://one.example,https://two.example`. Explicit values are preserved. Not authentication or a firewall. |
 | `KG_BASE_DIR` | derived from `DATA_DIR` | Per-board graph database location. |
 | `KG_GRAFX_DESCRIPTOR_REVALIDATION` | `generation` | Grafx process-local descriptor policy: `generation` or `strict`. |

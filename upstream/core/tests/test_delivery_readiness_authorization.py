@@ -5,7 +5,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from core.application.use_cases.spec_crud import _spec_update_permission_requirements
+from core.application.use_cases.spec_crud import spec_update_permission_requirements
 from core.models.schemas import SpecUpdate
 from core.application.use_cases.base import ActorContext, PermissionDeniedError
 from core.application.use_cases.spec_crud import UpdateSpecCommand, UpdateSpecUseCase
@@ -15,7 +15,7 @@ from core.application.use_cases.spec_crud import UpdateSpecCommand, UpdateSpecUs
 def test_G07_delivery_override_requires_coverage_authority_in_both_directions(enabled):
     current = SimpleNamespace(skip_delivery_evidence=not enabled)
     requested = SpecUpdate(skip_delivery_evidence=enabled)
-    assert "spec.entity.edit_coverage_flags" in _spec_update_permission_requirements(current, requested)
+    assert "spec.entity.edit_coverage_flags" in spec_update_permission_requirements(current, requested)
 
 
 @pytest.mark.asyncio

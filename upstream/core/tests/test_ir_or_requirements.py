@@ -10,7 +10,7 @@ import pytest
 from sqlalchemy import select
 
 from core.application.use_cases.spec_crud import (
-    _spec_update_permission_requirements,
+    spec_update_permission_requirements,
 )
 from core.application.processors.deterministic_kg import DeterministicWorker
 from core.mcp import server as mcp_server
@@ -71,7 +71,7 @@ def test_ir_or_spec_update_permissions_detect_create_edit_delete_and_links():
         ],
     )
 
-    requirements = _spec_update_permission_requirements(
+    requirements = spec_update_permission_requirements(
         spec,
         SpecUpdate(
             integration_requirements=[
@@ -95,7 +95,7 @@ def test_ir_or_spec_update_permissions_do_not_treat_default_materialization_as_e
         observability_requirements=[{"id": "or_1", "title": "Existing OR"}],
     )
 
-    requirements = _spec_update_permission_requirements(
+    requirements = spec_update_permission_requirements(
         spec,
         SpecUpdate(
             integration_requirements=[
@@ -119,7 +119,7 @@ def test_code_evidence_coverage_skip_uses_spec_coverage_permission() -> None:
     data = SpecUpdate(skip_code_evidence_coverage=True)
 
     assert data.model_dump(exclude_unset=True) == {"skip_code_evidence_coverage": True}
-    assert _spec_update_permission_requirements(SimpleNamespace(), data) == {
+    assert spec_update_permission_requirements(SimpleNamespace(), data) == {
         "spec.entity.edit_coverage_flags"
     }
 

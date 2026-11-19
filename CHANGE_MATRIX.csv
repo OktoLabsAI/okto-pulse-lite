@@ -4171,15 +4171,15 @@ domain:core:src/okto_pulse/core/telemetry/publish_health.py#_STATUS_MESSAGES@179
 domain:core:src/okto_pulse/core/telemetry/publish_health.py#_STATUS_RANK@53,core,src/okto_pulse/core/telemetry/publish_health.py,_STATUS_RANK@53,KEEP,DEFAULT KEEP,Baseline preservation
 domain:core:src/okto_pulse/core/telemetry/publish_health.py#derive_install_lifecycle,core,src/okto_pulse/core/telemetry/publish_health.py,derive_install_lifecycle,KEEP,DEFAULT KEEP,Baseline preservation
 domain:core:src/okto_pulse/core/testing/fake_saas_relational.py#FakeSaaSRelationalApplicationAdapter.quality_assessment_lifecycle,core,src/okto_pulse/core/testing/fake_saas_relational.py,FakeSaaSRelationalApplicationAdapter.quality_assessment_lifecycle,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:.dockerignore,community,.dockerignore,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:.dockerignore,community,.dockerignore,,MODIFY,M01/R07,Use the monorepo build context and exclude local runtime data and development dependencies.
 files:community:.gitattributes,community,.gitattributes,,MODIFY,M01,Keep packaged frontend bytes stable after the directory move.
 files:community:.github/CODEOWNERS,community,.github/CODEOWNERS,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/dependabot.yml,community,.github/dependabot.yml,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/pull_request_template.md,community,.github/pull_request_template.md,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:.github/workflows/ci.yml,community,.github/workflows/ci.yml,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:.github/workflows/ci.yml,community,.github/workflows/ci.yml,,MODIFY,M01/R07,Validate the merged sources and install one Lite wheel from the same checkout.
 files:community:.github/workflows/claude-code-review.yml,community,.github/workflows/claude-code-review.yml,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/workflows/claude.yml,community,.github/workflows/claude.yml,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:.github/workflows/release.yml,community,.github/workflows/release.yml,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:.github/workflows/release.yml,community,.github/workflows/release.yml,,MODIFY,M01/R07/M02/R08,Gate the Lite wheel and image on the same tag and use the installed Lite MCP contract.
 files:community:.gitignore,community,.gitignore,,MODIFY,M01,Apply the frontend asset rules at the new package path.
 files:community:.playwright-cli/card-E2E-0-4-3-Implement-isolated-delivery-classifier-complete.md,community,.playwright-cli/card-E2E-0-4-3-Implement-isolated-delivery-classifier-complete.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.playwright-cli/page-2026-10-08T21-22-08-728Z.yml,community,.playwright-cli/page-2026-10-08T21-22-08-728Z.yml,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -4703,7 +4703,7 @@ files:community:README.md,community,README.md,,MODIFY,M01,Link to the Lite insta
 files:community:SECURITY.md,community,SECURITY.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:TRADEMARKS.md,community,TRADEMARKS.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:build.sh,community,build.sh,,MODIFY,M01/R07,Build one wheel and verify the packaged frontend.
-files:community:docker-compose.prod.yml,community,docker-compose.prod.yml,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:docker-compose.prod.yml,community,docker-compose.prod.yml,,MODIFY,M01/M12/R07,Select the Lite distribution and a separate volume for PyPI-based containers.
 files:community:docker-compose.yml,community,docker-compose.yml,,MODIFY,M01/M12,Build from this repository and use a distinct Lite data volume.
 files:community:docs/AGENT_INSTRUCTIONS_AUDIT_2026_09_14.md,community,docs/AGENT_INSTRUCTIONS_AUDIT_2026_09_14.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:docs/ARCHITECTURE.md,community,docs/ARCHITECTURE.md,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -5634,7 +5634,7 @@ files:community:scripts/benchmark_readiness_fixture.py,community,scripts/benchma
 files:community:scripts/benchmark_write_overhead.py,community,scripts/benchmark_write_overhead.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/benchmarks/README.md,community,scripts/benchmarks/README.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/benchmarks/test_native_delivery.py,community,scripts/benchmarks/test_native_delivery.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:scripts/build-community-release.sh,community,scripts/build-community-release.sh,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:scripts/build-community-release.sh,community,scripts/build-community-release.sh,,MODIFY,M01/R07,Route the former release build command to the single Lite wheel builder.
 files:community:scripts/check_readiness_rollback.py,community,scripts/check_readiness_rollback.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/compare_mcp_measurements.py,community,scripts/compare_mcp_measurements.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/inspect_readiness_runtime.py,community,scripts/inspect_readiness_runtime.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -8678,7 +8678,7 @@ files:core:tests/test_delivery_progress_read.py,core,tests/test_delivery_progres
 files:core:tests/test_delivery_protocol_guidance.py,core,tests/test_delivery_protocol_guidance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_delivery_readiness_acceptance.py,core,tests/test_delivery_readiness_acceptance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_delivery_readiness_access.py,core,tests/test_delivery_readiness_access.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_delivery_readiness_authorization.py,core,tests/test_delivery_readiness_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_delivery_readiness_authorization.py,core,tests/test_delivery_readiness_authorization.py,,MODIFY,M02/M03,Use the shared Spec update permission helper in the original readiness tests.
 files:core:tests/test_delivery_readiness_board_summary.py,core,tests/test_delivery_readiness_board_summary.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_delivery_readiness_contracts.py,core,tests/test_delivery_readiness_contracts.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_delivery_readiness_diagnostics.py,core,tests/test_delivery_readiness_diagnostics.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -8837,7 +8837,7 @@ files:core:tests/test_implementation_responsibility.py,core,tests/test_implement
 files:core:tests/test_import_export_api.py,core,tests/test_import_export_api.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_inbound_adapters_09.py,core,tests/test_inbound_adapters_09.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_ir_or_contract_not_applicable.py,core,tests/test_ir_or_contract_not_applicable.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_ir_or_requirements.py,core,tests/test_ir_or_requirements.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_ir_or_requirements.py,core,tests/test_ir_or_requirements.py,,MODIFY,M02/M03,Use the shared Spec update permission helper in the original requirement tests.
 files:core:tests/test_issue_92_sequential_receipts.py,core,tests/test_issue_92_sequential_receipts.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg02_scenarios.py,core,tests/test_kg02_scenarios.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_03a_1_decision_enumeration.py,core,tests/test_kg_03a_1_decision_enumeration.py,,KEEP,DEFAULT KEEP,Baseline preservation

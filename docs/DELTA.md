@@ -32,6 +32,15 @@ component IDs whose names otherwise changed with their module names.
 The packaged SPA, API and MCP ran outside the checkout without Node on the
 runtime path.
 
+CI installs and tests the monorepo from one checkout. The separate Python
+jobs retain both test trees, and the build job qualifies the frontend,
+wheel and image independently. The tag workflow checks one project
+version and creates one Lite wheel. Its container gate consumes the
+bootstrap key once and checks the same MCP schemas as the installed-wheel
+smoke. The image keeps the existing health, log, scan, attestation and
+signature gates under the Lite image name. The remaining historical
+paired-wheel test is tracked in the acceptance report.
+
 The new CLI defaults to `~/.pulse-lite` and accepts `--home` on `init` and
 `serve`. It claims the store under the existing process lock and verifies
 that its storage paths stay inside the selected home. An unmarked SQLite

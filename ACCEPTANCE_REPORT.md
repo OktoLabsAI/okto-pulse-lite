@@ -125,6 +125,24 @@ the paired browser evidence confirms the Analytics and Guideline catalog
 workflows in the original UI. The five crosswalk entries link to the probe.
 [Installed REST and MCP verification](inventory/r5-mcp-rest-boundary-verification.json).
 
+The A05 audit now records the justification, observed effect and test
+references for R01–R08 and the Guideline metrics removal. The live R07
+pipeline uses the monorepo for CI and tagged releases. The production
+Compose configuration resolves the Lite distribution and its own volume.
+The isolated source archive built one wheel containing Core, Lite and
+the verified frontend. Its build used the retained release entry point.
+The wheel passed the smoke in a fresh environment with hash-verified
+dependencies from the lockfile. The probe consumed the key handoff exactly
+once, verified the UI and REST health and matched the 19 tools, 38 schemas
+and eight resources. The two Core test modules affected by the Spec
+permission helper rename passed all 28 cases.
+
+Both workflow files passed `actionlint`. The Docker engine was unavailable
+for a container run. The historical paired-wheel test still expects a
+sibling Core checkout. Its test remains in the full selection, and the
+artifact job can run independently. A05 and the final CI run remain open.
+[Removal and release verification](inventory/r5-removal-release-verification.json).
+
 A81–A83 passed on the installed wheel. REST and MCP rejected Ideation and
 Refinement completion with the Resource Gate reason, and the Spec start with
 the configured validation reason. Chromium verified those diagnostics in the
