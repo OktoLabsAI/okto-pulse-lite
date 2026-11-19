@@ -156,10 +156,25 @@ Both workflow files passed `actionlint`. The Docker engine was unavailable
 for a container run. The historical paired-runtime E2E still expects two
 distributions and retains its original storage and Grafx assertions.
 Those installed E2E scenarios still need verification in the single-wheel
-layout. The F16 closure audit also falls back to scanning the monorepo
-after failing to locate the old Community source path. The local run
-stopped at a missing entry under `frontend/node_modules`. A05 and the
-final CI run remain open.
+layout. A05 and the final CI run remain open.
+
+The F16 ownership audit now scans the relocated Core and adapter packages.
+The pinned tags produced 9,328 ownership rows and zero findings. The R5
+source produced 9,613 rows and 97 findings. The report identifies the
+remaining paired-distribution assumptions and access to private Core
+implementation. It keeps these findings blocking. The singleton, AF35-S5
+and rebuild storage checks passed.
+
+The Knowledge search and proposal handlers now use the Core application's
+typed graph accessors. The adapter import audit found two fewer private
+registry accesses, and the provenance audit found four fewer bridges.
+The 22 selected AF21 tests passed, including a rogue import fixture in
+the Lite tree. Both focused Knowledge tests passed, covering the typed
+unavailable error and live SQLite and Grafx search and citations. The
+Core checkout and boundary suite went from 47 to 49 passes compared with
+`832dc0ed`. The two fixed cases classify relocated Core paths. The same
+12 packaging and import gate cases failed on both revisions. The full-tree
+adapter boundary still has open findings.
 [Removal and release verification](inventory/r5-removal-release-verification.json).
 
 A81–A83 passed on the installed wheel. REST and MCP rejected Ideation and

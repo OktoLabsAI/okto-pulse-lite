@@ -30,6 +30,7 @@ from .graph_runtime_surface_gate import (
     GraphRuntimeSurfaceGateInput,
 )
 from .layer_resolver import LayerResolver
+from .repository_checkout import repository_package_path
 from .rebuild_audit_storage_gate import (
     rebuild_audit_storage_fallback_ledger,
     run_rebuild_audit_storage_gate,
@@ -118,7 +119,7 @@ class SaaSClosureReport:
 
 
 def _core_package_root(repo: Path) -> Path:
-    return repo / "src" / "okto_pulse" / "core"
+    return repository_package_path(repo, "core")
 
 
 def _import_targets(node: ast.AST) -> tuple[tuple[str, tuple[str, ...]], ...]:
@@ -159,6 +160,9 @@ def audit_core_import_ownership(
         if "__pycache__" in path.parts:
             continue
         relative = path.relative_to(core_repo / "src").as_posix()
+        policy_surface = path.relative_to(package_root).as_posix().startswith(
+            ("ports/", "domain/", "models/", "services/", "infra/", "application/use_cases/")
+        )
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         for node in ast.walk(tree):
             for target, symbols in _import_targets(node):
@@ -174,10 +178,6 @@ def audit_core_import_ownership(
                 metadata_discovery = target == "importlib.metadata" or (
                     target == "importlib" and "metadata" in symbols
                 )
-                policy_surface = relative.startswith(tuple(
-                    f"okto_pulse/core/{part}/" for part in
-                    ("ports", "domain", "models", "services", "infra", "application/use_cases")
-                ))
                 if target.startswith("."):
                     owner = "core"
                     classification = "core_internal"
@@ -190,13 +190,15 @@ def audit_core_import_ownership(
                     owner = "python-stdlib"
                     classification = "stdlib"
                     severity = "info"
-                elif target == "pulse_lite" or target.startswith(
-                    "pulse_lite."
+                elif root == "pulse_lite" or target == "okto_pulse.community" or target.startswith(
+                    "okto_pulse.community."
                 ):
                     owner = "community"
                     classification = "edition_implementation_reach_in"
                     severity = "blocking"
-                elif target == "okto_pulse" or target.startswith("core"):
+                elif root == "core" or target in {"okto_pulse", "okto_pulse.core"} or target.startswith(
+                    "okto_pulse.core."
+                ):
                     resolution = resolver.resolve_module(target.split(":", 1)[0])
                     owner = f"core:{resolution.layer}"
                     classification = "core_internal"

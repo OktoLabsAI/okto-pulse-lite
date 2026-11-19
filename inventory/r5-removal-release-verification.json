@@ -59,6 +59,33 @@
     "core_spec_permissions_and_requirements_passed": 28,
     "selected_python_tests_collected": {"merged_application": 7799, "transplanted_core": 15672},
     "release_artifact_and_registry_injection_tests_passed": 18,
+    "source_boundary_audit": {
+      "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "pinned_pair_ownership_rows": 9328,
+      "pinned_pair_findings": 0,
+      "r5_ownership_rows": 9613,
+      "r5_findings": 97,
+      "r5_core_source_import_rows": 8130,
+      "r5_adapter_to_core_import_rows": 1455,
+      "r5_adapter_private_reach_ins": {"before_knowledge_accessors": 4, "after_knowledge_accessors": 2},
+      "r5_adapter_boundary_violations": {"before_knowledge_accessors": 18, "after_knowledge_accessors": 16},
+      "r5_adapter_provenance_bridges": {"before_knowledge_accessors": 38, "after_knowledge_accessors": 34},
+      "r5_singleton_gate_status": "passed",
+      "r5_af35_s5_ok": true,
+      "r5_rebuild_storage_violation_count": 0,
+      "af21_selected_tests_passed": 22,
+      "knowledge_tests_passed": 2,
+      "core_checkout_and_boundary_tests": {
+        "control_commit": "832dc0ed",
+        "control_passed": 47,
+        "control_failed": 14,
+        "candidate_passed": 49,
+        "candidate_failed": 12,
+        "fixed": ["src/core/domain/x.py", "src/core/application/use_cases/y.py"],
+        "new_failures": 0
+      }
+    },
     "pinned_core_release_registry": {
       "tools": 290,
       "resources": 54,
@@ -93,7 +120,7 @@
   "remaining": [
     "Run the tagged container gate where a Docker daemon is available.",
     "Verify the installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
-    "Adapt the F16 closure audit to the monorepo source boundary. Its current fallback scans the entire checkout and the local run stopped at a missing frontend/node_modules entry.",
+    "Adapt the F16 dependency and conformance checks to the single distribution, and resolve the private source imports and adapter bridges that its monorepo scans now expose.",
     "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
   ]
 }

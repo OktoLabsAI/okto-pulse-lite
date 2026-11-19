@@ -276,7 +276,7 @@ def audit_community_adapter_provenance(
     root = (
         Path(source_root)
         if source_root is not None
-        else Path(__file__).resolve().parents[4]
+        else Path(__file__).resolve().parents[3]
     )
     return audit_adapter_provenance(
         root,

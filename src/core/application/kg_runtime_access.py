@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Any
+from core.kg.interfaces.global_discovery_runtime import GlobalDiscoveryRuntime
 from core.kg.interfaces.graph_query_execution import GraphQueryExecution
 from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
 
@@ -36,6 +37,10 @@ def resolve_graph_query_execution() -> GraphQueryExecution:
     if execution is None:
         raise GraphCapabilityUnavailable('Graph query execution budget is not configured.')
     return execution
+
+
+def require_global_discovery_runtime() -> GlobalDiscoveryRuntime:
+    return _registry().require_global_discovery_runtime()
 
 
 def resolve_bug_clusters_graph_read():

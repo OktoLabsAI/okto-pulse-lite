@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27044,
-    "MODIFY": 3244,
+    "KEEP": 27043,
+    "MODIFY": 3245,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -24569,7 +24569,7 @@
       "evidence": []
     },
     "files:community:tests/test_af21_core_import_boundary.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_af25_docs_truthfulness.py": {

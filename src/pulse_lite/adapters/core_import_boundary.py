@@ -16,6 +16,7 @@ from typing import Iterable
 from pulse_lite.adapters.adapter_provenance import (
     PUBLIC_CORE_CONTRACT_SURFACES,
 )
+from core.application.boundary.repository_checkout import repository_package_path
 
 PUBLIC_CORE_IMPORT_ALLOWLIST: tuple[str, ...] = PUBLIC_CORE_CONTRACT_SURFACES
 
@@ -445,10 +446,8 @@ def _resolves_to_private_core_module(module: str, symbol: str) -> bool:
 
 
 def _community_package_root(source_root: Path) -> Path:
-    candidate = source_root / "src" / "okto_pulse" / "community"
-    if candidate.exists():
-        return candidate
-    return source_root
+    candidate = repository_package_path(source_root, "community")
+    return candidate if candidate.is_dir() else source_root
 
 
 def _scan_imports(

@@ -1,11 +1,11 @@
 """Record versioned Knowledge proposals with checked, board-local citations."""
 
+from core.application.kg_runtime_access import require_global_discovery_runtime
 from core.application.use_cases.authorization import PermissionRequirement, decide_authorization, require_all
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.application.use_cases.code_traceability_kg_access import EvaluateCodeTraceabilityKGReadAccessUseCase
 from core.domain.delivery_inventory import delivery_digest
 from core.kg.blocking_io import run_blocking_graph_io
-from core.kg.interfaces.registry import get_kg_registry
 from core.kg.schema_contract import NODE_TYPES
 from core.kg.tier_power import read_graph_source_details
 from pulse_lite.adapters.sqlalchemy_lite_knowledge import InvalidKnowledgeProposalRecord
@@ -53,7 +53,7 @@ async def _graph_citations(uow: CommunityUnitOfWork, actor: ActorContext, board,
         return revisions
     if not decide_authorization(actor, _GLOBAL_READ).allowed:
         raise _stale_source()
-    runtime = get_kg_registry().require_global_discovery_runtime()
+    runtime = require_global_discovery_runtime()
     # A global hit carries the digest's revision. Validate the digest in its
     # current Board link, then pin the canonical node already read above.
     result = await run_blocking_graph_io(lambda: runtime.execute(

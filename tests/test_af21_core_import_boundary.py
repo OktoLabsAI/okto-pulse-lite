@@ -4,6 +4,8 @@ import ast
 import importlib.util
 from pathlib import Path
 
+from core.application.boundary.adapter_provenance import audit_adapter_provenance
+from core.application.boundary.saas_closure_report import audit_core_import_ownership
 from pulse_lite.adapters.core_import_boundary import (
     AF42_PRIVATE_REACH_IN_BASELINE,
     COMMUNITY_CORE_REACH_IN_LEDGER,
@@ -105,8 +107,7 @@ def test_board_kg_analytics_adapter_uses_only_the_public_analytics_facade() -> N
     adapter = (
         REPO_ROOT
         / "src"
-        / "okto_pulse"
-        / "community"
+        / "pulse_lite"
         / "adapters"
         / "sqlalchemy_analytics_evidence.py"
     )
@@ -117,8 +118,43 @@ def test_board_kg_analytics_adapter_uses_only_the_public_analytics_facade() -> N
     assert "core.services.kg_health_service" not in source
 
 
+def test_boundary_audits_scan_the_lite_package_and_preserve_private_import_checks(tmp_path: Path) -> None:
+    adapter = tmp_path / "src/pulse_lite/rogue.py"
+    adapter.parent.mkdir(parents=True)
+    adapter.write_text("from core.models.db import Card\n", encoding="utf-8")
+    unrelated = tmp_path / "frontend/node_modules/noise.py"
+    unrelated.parent.mkdir(parents=True)
+    unrelated.write_text("invalid Python!\n", encoding="utf-8")
+
+    imports = audit_community_core_import_boundary(tmp_path, ledger=())
+    assert not imports["ok"]
+    assert {row["file_path"] for row in imports["violations"]} == {"src/pulse_lite/rogue.py"}
+    provenance = audit_adapter_provenance(
+        tmp_path, public_core_surfaces=PUBLIC_CORE_IMPORT_ALLOWLIST,
+        private_core_surfaces=("core.models.db",),
+    )
+    assert not provenance["ok"]
+    assert all(row.get("category") != "source_not_parseable" for row in provenance["violations"])
+    assert {row["file_path"] for row in provenance["inventory"]} == {"src/pulse_lite/rogue.py"}
+
+
+def test_core_ownership_detects_policy_imports_in_relocated_core(tmp_path: Path) -> None:
+    policy = tmp_path / "src/core/domain/policy.py"
+    policy.parent.mkdir(parents=True)
+    policy.write_text(
+        "from importlib import metadata\nfrom core.application import use_cases\nimport coreutils\n",
+        encoding="utf-8",
+    )
+    rows = {row.target: row for row in audit_core_import_ownership(tmp_path)}
+    assert rows["importlib:metadata"].classification == "edition_metadata_discovery_in_core"
+    assert rows["importlib:metadata"].severity == "blocking"
+    assert rows["core.application:use_cases"].target_owner == "core:application"
+    assert rows["coreutils"].classification == "unowned_external_import"
+    assert {row.source for row in rows.values()} == {"core/domain/policy.py"}
+
+
 def test_af42_full_inventory_classifies_every_core_import(tmp_path: Path) -> None:
-    adapter = tmp_path / "src" / "okto_pulse" / "community" / "adapter.py"
+    adapter = tmp_path / "src/pulse_lite/adapter.py"
     adapter.parent.mkdir(parents=True)
     adapter.write_text(
         "from core.ports.runtime_workers import RuntimeWorkerRegistry\n"
@@ -158,7 +194,7 @@ def test_af42_full_inventory_classifies_every_core_import(tmp_path: Path) -> Non
 
 
 def test_af42_governed_baseline_growth_fails_closed(tmp_path: Path) -> None:
-    adapter = tmp_path / "src" / "okto_pulse" / "community" / "adapter.py"
+    adapter = tmp_path / "src/pulse_lite/adapter.py"
     adapter.parent.mkdir(parents=True)
     adapter.write_text(
         "from core.models.db import Card\n",
@@ -203,7 +239,7 @@ def test_af42_stale_or_incomplete_ledger_blocks_validation(tmp_path: Path) -> No
     )
 
     incomplete_root = tmp_path / "incomplete"
-    adapter = incomplete_root / "src" / "okto_pulse" / "community" / "adapter.py"
+    adapter = incomplete_root / "src/pulse_lite/adapter.py"
     adapter.parent.mkdir(parents=True)
     adapter.write_text(
         "from core.models.db import Card\n",
@@ -244,7 +280,7 @@ def test_ts_33e252d6_ledger_entries_have_withdrawal_criteria() -> None:
 
 
 def test_ts_7cc90963_new_private_core_import_fails_closed(tmp_path: Path) -> None:
-    rogue = tmp_path / "src" / "okto_pulse" / "community" / "rogue.py"
+    rogue = tmp_path / "src/pulse_lite/rogue.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
         "from core.models.db import Card\n",

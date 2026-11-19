@@ -101,6 +101,8 @@ class LayerResolver:
         # Drop a leading ``src/`` so wheel-relative and repo-relative paths agree.
         if text.startswith("src/"):
             text = text[len("src/") :]
+        if text.startswith("core/"):
+            text = f"okto_pulse/{text}"
         return text
 
     def resolve(self, path: str) -> LayerResolution:
@@ -119,16 +121,18 @@ class LayerResolver:
     def resolve_module(self, dotted: str) -> LayerResolution:
         """Resolve a dotted import (``core.kg.x``) to a layer.
 
-        Only ``okto_pulse`` internal modules are classifiable; third-party roots
+        Core modules in either package layout are classifiable. Third-party roots
         return ``unclassified`` (the import-boundary gate treats those via the
         framework allow/deny lists, not the layer matrix).
         """
-        if not dotted.startswith("okto_pulse"):
+        if dotted == "core":
+            return self.resolve("core/__init__.py")
+        if dotted.partition(".")[0] not in {"okto_pulse", "core"}:
             return LayerResolution(UNCLASSIFIED, requires_governance=False)
         as_path = dotted.replace(".", "/") + ".py"
         res = self.resolve(as_path)
         if res.layer is UNCLASSIFIED:
             # A package (``core.kg``) has no ``.py`` suffix match; retry
             # as a directory prefix.
-            return self.resolve(dotted.replace(".", "/") + "/")
+            return self.resolve(dotted.replace(".", "/") + "/__init__.py")
         return res

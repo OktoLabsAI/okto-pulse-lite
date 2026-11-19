@@ -11,11 +11,13 @@ from core.application.use_cases.code_traceability_kg_access import (
     require_code_traceability_safe_arbitrary_query,
 )
 from core.application.use_cases.operational_rest import GetEffectiveResourcesCommand, GetEffectiveResourcesUseCase
+from core.application.kg_runtime_access import resolve_graph_query_execution
 from core.composition import RuntimeProviderMissing
 from core.domain.delivery_inventory import delivery_digest
 from core.kg.blocking_io import run_blocking_graph_io
-from core.kg.interfaces.graph_errors import GraphError, GraphQueryResourceLimit, GraphQueryTimeout, GraphUnavailable
-from core.kg.interfaces.registry import get_kg_registry
+from core.kg.interfaces.graph_errors import (
+    GraphCapabilityUnavailable, GraphError, GraphQueryResourceLimit, GraphQueryTimeout, GraphUnavailable,
+)
 from core.kg.query_response_budget import enforce_query_response_budget
 from core.kg.tier_power import TierPowerError, execute_natural_query
 from core.ports.kg_query_policy import KGQueryPolicy
@@ -110,9 +112,12 @@ async def _require_graph_sources(uow: PulseUnitOfWork, actor: ActorContext, boar
 
 async def _run_board_query(board, query, *, task_name: str):
     policy = KGQueryPolicy.from_settings(board.settings)
-    execution = get_kg_registry().graph_query_execution
-    if execution is None:
-        raise LiteToolError("STORE_INCOMPATIBLE", "knowledge_query_unavailable", "The graph search runtime is unavailable.")
+    try:
+        execution = resolve_graph_query_execution()
+    except GraphCapabilityUnavailable as exc:
+        raise LiteToolError(
+            "STORE_INCOMPATIBLE", "knowledge_query_unavailable", "The graph search runtime is unavailable.",
+        ) from exc
 
     def retrieve():
         with execution.scope(board.id, timeout_ms=policy.effective_timeout(None), existing_only=True):

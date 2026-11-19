@@ -7,6 +7,7 @@ from sqlalchemy import select, update
 
 from core.application.use_cases.base import ActorContext
 from core.domain.realm import RealmScope
+from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
 from core.kg.interfaces.registry import get_kg_registry
 from core.ports.coordination import register_coordination_providers
 from core.ports.relational_application import register_relational_application_adapter
@@ -25,9 +26,24 @@ from pulse_lite.adapters.sqlalchemy_models import (
 )
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.config import CommunitySettings
+from pulse_lite.inbound import lite_mcp_knowledge
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from test_grafx_graph_store import BOARD_ID, _attrs, real_store  # noqa: F401
 from test_grafx_global_discovery_providers import _DatabaseSlot, _runtime, _seed, _vector
 from test_lite_mcp_spec_children import _draft_spec
+
+
+@pytest.mark.asyncio
+async def test_missing_graph_query_port_keeps_typed_lite_error(monkeypatch):
+    def missing_query_execution():
+        raise GraphCapabilityUnavailable("No graph query execution port.")
+
+    monkeypatch.setattr(lite_mcp_knowledge, "resolve_graph_query_execution", missing_query_execution)
+    with pytest.raises(LiteToolError) as caught:
+        await lite_mcp_knowledge._run_board_query(
+            SimpleNamespace(settings={}), None, task_name="lite.knowledge.test",
+        )
+    assert (caught.value.code, caught.value.reason) == ("STORE_INCOMPATIBLE", "knowledge_query_unavailable")
 
 
 @pytest.mark.asyncio

@@ -48,7 +48,7 @@ def build_community_saas_closure_report(
 
 
 def _default_community_repo() -> Path:
-    return Path(__file__).resolve().parents[3]
+    return Path(__file__).resolve().parents[2]
 
 
 def _default_core_repo(community_repo: Path) -> Path:

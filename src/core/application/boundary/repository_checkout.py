@@ -51,6 +51,12 @@ class RepositoryCheckoutNotFound(RuntimeError):
     """A required checkout was absent or an explicit override was invalid."""
 
 
+def repository_package_path(repo_root: Path, edition: RepositoryEdition) -> Path:
+    """Locate one package in a Lite or paired source tree."""
+    lite = repo_root / "src" / _LITE_PACKAGES[edition]
+    return lite if lite.is_dir() else repo_root.joinpath(*_PACKAGE_MARKER[edition])
+
+
 @dataclass(frozen=True, slots=True)
 class RepositoryCheckout:
     edition: RepositoryEdition

@@ -18,6 +18,8 @@ from core.ports.f13 import (
     AdapterProvenanceRegistration,
 )
 
+from .repository_checkout import repository_package_path
+
 PUBLIC_CONTRACT = "public_contract"
 GOVERNED_BRIDGE = "governed_temporary_bridge"
 UNGOVERNED_BRIDGE = "ungoverned_private_bridge"
@@ -254,8 +256,8 @@ class _ProvenanceVisitor(ast.NodeVisitor):
 
 
 def _community_root(source_root: Path) -> Path:
-    candidate = source_root / "src" / "okto_pulse" / "community"
-    return candidate if candidate.exists() else source_root
+    candidate = repository_package_path(source_root, "community")
+    return candidate if candidate.is_dir() else source_root
 
 
 def _scan(
