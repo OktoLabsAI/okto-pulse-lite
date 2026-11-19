@@ -15,7 +15,7 @@ the additional preservation cases.
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
 | A33–A40 | [External wheel](inventory/local-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), native graph fingerprints | Initialized and restarted outside the checkout. Verified backup and isolated restart. Relocation of persisted absolute references and final migrations remain pending. |
-| A41–A47 | Baseline MCP and REST schemas, 19 proposed inputs and outputs, read bindings for lineage and guides, crosswalk and schema diffs | The original catalog is still served. Final Lite registration, schema and concurrency evidence remain pending. |
+| A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), crosswalk and schema diffs | The isolated Lite host verifies its two read operations and eight lazy guides. The production listener still serves the baseline catalog. Write bindings and concurrency acceptance remain pending. |
 | A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, independent progress projection tests | A local user completed discovery with the Refinement gates and resumed an evaluated Spec in the same edition. Other Spec transitions, corrective Bugs and atomic progress reports remain pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Selected views compared at both sizes. Full visual coverage and final wheel verification remain pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
@@ -31,3 +31,9 @@ The storage and startup suite passed 138 cases. One legacy test hard-coded
 current schema 407 while the pinned implementation already declares 408. The
 corrected test passed on its own and confirmed the 405 → 406 copy keeps its
 source bytes and remains incompatible with direct startup.
+
+The focused MCP and traceability regression run passed 84 tests. It covered
+both hosts, HTTP board credentials, the exact SQLite dependency overlay,
+Spec collection paging, the Knowledge Workspace projection and guide
+fallback parity. The external wheel loaded all 38 draft schemas, two
+isolated read operations and eight guides.

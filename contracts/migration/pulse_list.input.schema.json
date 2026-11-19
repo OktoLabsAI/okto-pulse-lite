@@ -7,7 +7,7 @@
     "board_id": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 255
+      "maxLength": 36
     },
     "entity_type": {
       "type": "string",
@@ -73,6 +73,61 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "requirement",
+              "criterion",
+              "scenario",
+              "decision"
+            ]
+          }
+        },
+        "required": [
+          "entity_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "filter"
+        ],
+        "properties": {
+          "filter": {
+            "required": [
+              "parent_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "resource"
+          }
+        },
+        "required": [
+          "entity_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "filter"
+        ],
+        "properties": {
+          "filter": {
+            "required": [
+              "parent_id",
+              "parent_type"
+            ]
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -102,6 +157,34 @@
         "include_archived": {
           "type": "boolean",
           "default": false
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "functional",
+            "technical",
+            "business_rule",
+            "api_contract",
+            "integration",
+            "observability"
+          ]
+        },
+        "parent_type": {
+          "type": "string",
+          "enum": [
+            "ideation",
+            "refinement",
+            "spec",
+            "card"
+          ]
+        },
+        "resource_type": {
+          "type": "string",
+          "enum": [
+            "knowledge_base",
+            "architecture",
+            "mockup"
+          ]
         }
       },
       "additionalProperties": false

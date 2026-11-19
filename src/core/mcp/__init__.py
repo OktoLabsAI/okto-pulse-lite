@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from core.application.use_cases.base import ActorContext
 from core.mcp.server import (
     build_mcp_asgi_app,
     freeze_instruction_providers,
@@ -21,6 +22,17 @@ async def get_authenticated_agent_for_mcp() -> Any:
     from core.mcp.server import _get_authenticated_agent
 
     return await _get_authenticated_agent()
+
+
+async def resolve_board_actor_for_mcp(board_id: str) -> ActorContext | None:
+    """Resolve the current request's authenticated board actor."""
+    from core.inbound.mcp_adapter import MCPAdapterContract
+    from core.mcp.server import _get_agent_ctx
+
+    context = await _get_agent_ctx(board_id)
+    if context is None:
+        return None
+    return MCPAdapterContract.actor(context, board_id=board_id)
 
 
 def effective_resource_catalog() -> Any:
@@ -84,4 +96,5 @@ __all__ = [
     "register_scheduler_control_for_mcp",
     "register_resource_catalog",
     "resource_catalog_is_frozen",
+    "resolve_board_actor_for_mcp",
 ]

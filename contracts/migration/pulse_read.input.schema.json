@@ -7,7 +7,7 @@
     "board_id": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 255
+      "maxLength": 36
     },
     "target_id": {
       "type": "string",
@@ -73,12 +73,56 @@
           "target_id"
         ],
         "properties": {
+          "profile": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "dependencies"
+            ]
+          },
           "target_id": {
             "pattern": "^(spec|card|ideation|refinement|story|amendment_hotfix_revision):[^:\\s]+$"
           },
           "cursor": {
             "maxLength": 256
           }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "lineage"
+          },
+          "profile": {
+            "const": "dependencies"
+          }
+        },
+        "required": [
+          "target_type",
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_id": {
+            "pattern": "^(spec|card|ideation|refinement|story):[^:\\s]+$"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cursor"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
         }
       }
     },
@@ -96,7 +140,82 @@
       "then": {
         "required": [
           "target_id"
+        ],
+        "properties": {
+          "profile": {
+            "const": "full"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cursor"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "context"
+          }
+        },
+        "required": [
+          "target_type"
         ]
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "const": "effective"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "board"
+          }
+        },
+        "required": [
+          "target_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "profile": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "full"
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cursor"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -131,6 +250,20 @@
               "full"
             ]
           }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cursor"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
         }
       }
     }

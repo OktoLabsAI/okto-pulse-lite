@@ -1,0 +1,249 @@
+from contextlib import asynccontextmanager
+import json
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+
+from fastmcp import Client
+from jsonschema import Draft202012Validator
+import pytest
+from starlette.testclient import TestClient
+
+from core.application.use_cases.base import ActorContext
+from core.composition import RuntimeComposition, runtime_composition_scope
+from core.mcp import register_mcp_authenticator
+from core.ports.mcp_auth import AgentAuthSession
+from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_asgi_app, build_lite_mcp_host
+from pulse_lite.adapters.lite_operational_resources import operational_resources
+from pulse_lite.adapters.mcp_host import register_community_mcp_host
+from pulse_lite.inbound import lite_mcp_list
+
+
+@pytest.mark.asyncio
+async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
+    actor = ActorContext(
+        "alice", "mcp", actor_kind="agent", board_id="board-1", realm_id="local",
+        permissions=["board.read"],
+    )
+    resolve_actor = AsyncMock(return_value=actor)
+    board = SimpleNamespace(id="board-1", owner_id="alice", realm_id="local")
+    uow = SimpleNamespace(boards=SimpleNamespace(get=AsyncMock(return_value=board)))
+    openings = []
+
+    @asynccontextmanager
+    async def open_uow(resolved):
+        openings.append(resolved)
+        yield uow
+
+    host = build_lite_mcp_host(resolve_actor, open_uow)
+    async with Client(host) as client:
+        listed = {item.name: item for item in await client.list_tools()}
+        assert set(listed) == {"pulse_read", "pulse_list"}
+        schema_directory = Path(__file__).resolve().parents[1] / "contracts" / "migration"
+        for name, tool in listed.items():
+            for direction, advertised in (("input", tool.inputSchema), ("output", tool.outputSchema)):
+                exact = json.loads((schema_directory / f"{name}.{direction}.schema.json").read_text(encoding="utf-8"))
+                assert advertised == exact
+                Draft202012Validator.check_schema(exact)
+
+        resources = await client.list_resources()
+        assert {str(item.uri) for item in resources} == {item.uri for item in operational_resources()}
+        uri = "pulse-lite://guides/bootstrap"
+        arguments = {"board_id": "board-1", "target_type": "resource", "target_id": uri}
+
+        invalid = await client.call_tool_mcp("pulse_read", {**arguments, "unknown": "private-value"})
+        assert invalid.isError
+        assert invalid.structuredContent["error"]["code"] == "VALIDATION_ERROR"
+        assert "private-value" not in invalid.content[0].text
+        assert resolve_actor.await_count == 0
+        assert not openings
+
+        denied = await client.call_tool_mcp("pulse_read", {**arguments, "board_id": "board-2"})
+        assert denied.isError
+        assert denied.structuredContent["error"]["code"] == "NOT_FOUND"
+        assert not openings
+
+        result = await client.call_tool_mcp("pulse_read", arguments)
+        assert not result.isError
+        assert openings == [actor]
+        Draft202012Validator(listed["pulse_read"].outputSchema).validate(result.structuredContent)
+        native, = await client.read_resource(uri)
+        assert result.structuredContent["result"]["content"] == native.text
+        assert json.loads(result.content[0].text) == result.structuredContent
+
+        actor.permissions = []
+        forbidden = await client.call_tool_mcp("pulse_read", arguments)
+        assert forbidden.isError
+        assert forbidden.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+
+        missing_scope = await client.call_tool_mcp("pulse_list", {"board_id": "board-1", "entity_type": "resource"})
+        assert missing_scope.isError
+        assert missing_scope.structuredContent["error"]["code"] == "VALIDATION_ERROR"
+
+
+def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
+    identity = AgentAuthSession("alice", "Alice", True, metadata={"realm_id": "local"})
+    board = SimpleNamespace(id="board-1", owner_id="owner", realm_id="local")
+    grant = SimpleNamespace(agent_id="alice", agent_name="Alice", permissions=["board.read"])
+    executed = []
+
+    async def authenticate(credential):
+        if credential is not None and credential.source == "authorization_bearer" and credential.value == "test-only-key":
+            return identity
+        return None
+
+    async def has_access(agent_id, board_id):
+        return agent_id == identity.agent_id and board_id == board.id
+
+    async def lookup_board(board_id):
+        executed.append(board_id)
+        return board if board_id == board.id else None
+
+    @asynccontextmanager
+    async def open_uow(*, actor):
+        assert actor.actor_id == identity.agent_id
+        yield SimpleNamespace(
+            services=SimpleNamespace(agent_authentication=SimpleNamespace(
+                agent_has_board_access=has_access,
+                resolve_agent_permission_context=AsyncMock(return_value=grant),
+            )),
+            boards=SimpleNamespace(get=lookup_board),
+            commit=AsyncMock(),
+        )
+
+    composition = RuntimeComposition(
+        settings_provider=None, auth_provider=None, storage_provider=None, event_bus=None, uow_factory=open_uow,
+    )
+    with runtime_composition_scope(composition):
+        register_community_mcp_host()
+        register_mcp_authenticator(SimpleNamespace(authenticate=authenticate))
+
+    def body(response):
+        assert response.status_code == 200, response.text
+        if response.headers["content-type"].startswith("application/json"):
+            return response.json()
+        return json.loads(next(line[6:] for line in response.text.splitlines() if line.startswith("data: ")))
+
+    with TestClient(build_lite_mcp_asgi_app(composition)) as http:
+        headers = {"accept": "application/json, text/event-stream"}
+        init = http.post("/mcp", headers=headers, json={
+            "jsonrpc": "2.0", "id": 1, "method": "initialize",
+            "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                       "clientInfo": {"name": "transport test", "version": "1"}},
+        })
+        protocol = body(init)["result"]["protocolVersion"]
+        headers.update({"mcp-protocol-version": protocol, "mcp-session-id": init.headers["mcp-session-id"]})
+        ready = http.post("/mcp", headers=headers, json={"jsonrpc": "2.0", "method": "notifications/initialized"})
+        assert ready.status_code == 202
+
+        def call(board_id, request_id, *, with_key):
+            request_headers = {**headers, "authorization": "Bearer test-only-key"} if with_key else headers
+            return body(http.post("/mcp", headers=request_headers, json={
+                "jsonrpc": "2.0", "id": request_id, "method": "tools/call",
+                "params": {"name": "pulse_read", "arguments": {
+                    "board_id": board_id, "target_type": "resource", "target_id": "pulse-lite://guides/bootstrap",
+                }},
+            }))["result"]
+
+        accepted = call(board.id, 2, with_key=True)
+        assert not accepted["isError"]
+        assert accepted["structuredContent"]["result"]["name"] == "bootstrap"
+        for refused in (call(board.id, 3, with_key=False), call("board-2", 4, with_key=True)):
+            assert refused["isError"]
+            assert refused["structuredContent"]["error"]["code"] == "NOT_FOUND"
+        assert executed == [board.id]
+
+
+@pytest.mark.asyncio
+async def test_lite_spec_child_pages_keep_order_and_reject_stale_cursors(monkeypatch):
+    actor = ActorContext("alice", "mcp", actor_kind="agent", board_id="board-1", realm_id="local")
+    criteria = [
+        {"id": "ac_first", "text": "Pass the first test", "status": "active", "linked_task_ids": ["task-1"]},
+        {"id": "ac_second", "text": "Pass the second test", "status": "active", "linked_task_ids": ["task-2"]},
+    ]
+    read = AsyncMock(return_value={"result": {"acceptance_criteria": criteria}, "revision": 7})
+    monkeypatch.setattr(lite_mcp_list, "read_entity", read)
+    uow = object()
+
+    @asynccontextmanager
+    async def open_uow(resolved):
+        assert resolved is actor
+        yield uow
+
+    async with Client(build_lite_mcp_host(AsyncMock(return_value=actor), open_uow)) as client:
+        request = {
+            "board_id": "board-1", "entity_type": "criterion",
+            "filter": {"parent_id": "spec-1", "query": "pass"},
+            "projection": "full", "limit": 1,
+        }
+        missing_scope = {key: value for key, value in request.items() if key != "filter"}
+        refused = await client.call_tool_mcp("pulse_list", missing_scope)
+        assert refused.isError
+        assert refused.structuredContent["error"]["code"] == "VALIDATION_ERROR"
+        read.assert_not_awaited()
+
+        first = await client.call_tool_mcp("pulse_list", request)
+        assert not first.isError, first.content
+        assert first.structuredContent["total_hint"] == 2
+        assert first.structuredContent["items"][0]["detail"] == criteria[0]
+        read.assert_awaited_once_with(
+            board_id="board-1", target_type="spec", target_id="spec-1", actor=actor, uow=uow, profile="full",
+        )
+        follow_up = {**request, "cursor": first.structuredContent["next_cursor"]}
+        second = await client.call_tool_mcp("pulse_list", follow_up)
+        assert not second.isError
+        assert second.structuredContent["items"][0]["detail"] == criteria[1]
+        assert second.structuredContent["next_cursor"] is None
+        criteria[1]["text"] = "Pass the adjusted second test"
+        stale = await client.call_tool_mcp("pulse_list", follow_up)
+        assert stale.isError
+        assert stale.structuredContent["error"]["code"] == "CONFLICT"
+
+
+@pytest.mark.asyncio
+async def test_lite_resource_list_uses_the_workspace_resolver_and_revision():
+    actor = ActorContext(
+        "alice", "mcp", actor_kind="agent", board_id="board-1", realm_id="local",
+        permissions=["board.read", "spec.entity.read"],
+    )
+    board = SimpleNamespace(id="board-1", owner_id="owner", realm_id="local")
+    spec = SimpleNamespace(id="spec-1", board_id=board.id)
+    attachment = {
+        "resource_type": "knowledge_base", "resource_id": "kb-copy", "title": "Inherited guide",
+        "unique_resource_id": "knowledge_base:kb-root", "attachment_kind": "inherited_reference",
+        "source_entity_type": "refinement", "source_entity_id": "refinement-1",
+        "effective": True, "inherited": True,
+        "revision_stamp": {"root_id": "kb-root", "source_revision": "4", "source_content_sha256": "b" * 64},
+        "raw": {"relevance_links": [{"entity_type": "functional_requirement", "entity_id": "fr-1"}]},
+    }
+    resolve_lineage = AsyncMock(return_value=SimpleNamespace(to_dict=lambda: {"attachments": [attachment]}))
+    uow = SimpleNamespace(
+        begin_consistent_read=AsyncMock(),
+        boards=SimpleNamespace(get=AsyncMock(return_value=board)),
+        services=SimpleNamespace(
+            specs=SimpleNamespace(get_spec=AsyncMock(return_value=spec)),
+            resource_gate=SimpleNamespace(_resolve_resource_lineage=resolve_lineage),
+        ),
+    )
+
+    @asynccontextmanager
+    async def open_uow(resolved):
+        assert resolved is actor
+        yield uow
+
+    async with Client(build_lite_mcp_host(AsyncMock(return_value=actor), open_uow)) as client:
+        result = await client.call_tool_mcp("pulse_list", {
+            "board_id": board.id, "entity_type": "resource",
+            "filter": {"parent_type": "spec", "parent_id": spec.id, "resource_type": "knowledge_base"},
+        })
+        assert not result.isError, result.content
+        assert result.structuredContent["total_hint"] == 1
+        item, = result.structuredContent["items"]
+        assert item["versioned_projection_id"] == "knowledge_base:kb-root@4"
+        assert item["representative_resource_id"] == "kb-copy"
+        assert item["provenance"]["source_entity_id"] == "refinement-1"
+        assert item["relevance_links"] == attachment["raw"]["relevance_links"]
+        assert item["body_omitted_reason"] == "profile_summary"
+        resolve_lineage.assert_awaited_once_with(
+            board.id, "spec", spec.id, include_coverage=False, projection_profile="summary",
+        )

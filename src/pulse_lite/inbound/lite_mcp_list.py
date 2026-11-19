@@ -16,9 +16,11 @@ from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.entity_pagination import (
     ListEntityPageCommand, ListEntityUseCase, SURFACES,
 )
+from core.application.use_cases.operational_rest import GetEffectiveResourcesCommand, GetEffectiveResourcesUseCase
 from core.models.spec_coverage_query import Closed
 from core.ports.application_persistence import PAGE_OFFSET_MAX, ApplicationFilter, PageRequest
 from core.repositories import PulseUnitOfWork
+from core.services.spec_entity_canonicalization import spec_child_id, spec_child_text
 from pulse_lite.api.pagination import board_scope, search_groups
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET, read_entity
 
@@ -31,6 +33,19 @@ _SURFACE_BY_TYPE = {
     "spec": "spec_list",
     **dict.fromkeys(CARD_TYPE_BY_TARGET, "card_list"),
 }
+_SPEC_CHILD_FIELDS = {
+    "requirement": {
+        "functional": "functional_requirements",
+        "technical": "technical_requirements",
+        "business_rule": "business_rules",
+        "api_contract": "api_contracts",
+        "integration": "integration_requirements",
+        "observability": "observability_requirements",
+    },
+    "criterion": {"acceptance_criterion": "acceptance_criteria"},
+    "scenario": {"test_scenario": "test_scenarios"},
+    "decision": {"decision": "decisions"},
+}
 
 
 class LiteWorkListFilter(Closed):
@@ -39,6 +54,9 @@ class LiteWorkListFilter(Closed):
     parent_id: str | None = Field(default=None, min_length=1, max_length=255)
     assignee_id: str | None = Field(default=None, min_length=1, max_length=255)
     include_archived: bool = False
+    kind: Literal["functional", "technical", "business_rule", "api_contract", "integration", "observability"] | None = None
+    parent_type: Literal["ideation", "refinement", "spec", "card"] | None = None
+    resource_type: Literal["knowledge_base", "architecture", "mockup"] | None = None
 
 
 class LiteWorkListItem(Closed):
@@ -70,6 +88,10 @@ async def list_board_work(
     if type(limit) is not int or not 1 <= limit <= max_limit:
         raise ValueError("list_limit_invalid")
     filter = filter or LiteWorkListFilter()
+    if filter.kind is not None:
+        raise ValueError("list_kind_filter_unsupported")
+    if filter.parent_type is not None or filter.resource_type is not None:
+        raise ValueError("list_resource_filter_unsupported")
     surface_name = _SURFACE_BY_TYPE.get(entity_type)
     if surface_name is None:
         raise ValueError("list_entity_type_unsupported")
@@ -149,3 +171,115 @@ async def list_board_work(
     if items and next_offset < page.total_filtered and next_offset <= PAGE_OFFSET_MAX:
         next_cursor = f"list-v1:{fingerprint}:{next_offset}"
     return {"items": items, "next_cursor": next_cursor, "total_hint": page.total_filtered}
+
+
+async def list_spec_children(
+    *,
+    board_id: str,
+    entity_type: Literal["requirement", "criterion", "scenario", "decision"],
+    actor: ActorContext,
+    uow: PulseUnitOfWork,
+    filter: LiteWorkListFilter,
+    cursor: str | None = None,
+    limit: int = 25,
+    projection: Literal["summary", "full"] = "summary",
+) -> dict:
+    """Page a copy of one Spec's authored collections in their persisted order."""
+    if filter.parent_id is None:
+        raise ValueError("list_parent_required")
+    if filter.assignee_id is not None:
+        raise ValueError("list_assignee_filter_unsupported")
+    if filter.kind is not None and entity_type != "requirement":
+        raise ValueError("list_kind_filter_unsupported")
+    if filter.parent_type is not None or filter.resource_type is not None:
+        raise ValueError("list_resource_filter_unsupported")
+    result = await read_entity(
+        board_id=board_id, target_type="spec", target_id=filter.parent_id,
+        actor=actor, uow=uow, profile="full",
+    )
+    spec = result["result"]
+    items = []
+    content = []
+    needle = filter.query.casefold() if filter.query else None
+    for kind, field in _SPEC_CHILD_FIELDS[entity_type].items():
+        if filter.kind is not None and filter.kind != kind:
+            continue
+        for item in spec.get(field) or ():
+            child_id = spec_child_id(item)
+            if child_id is None:
+                raise ValueError("list_child_missing_identity")
+            if item.get("archived") and not filter.include_archived:
+                continue
+            if filter.status is not None and item.get("status") != filter.status:
+                continue
+            title = spec_child_text(item)
+            if needle is not None and needle not in f"{item.get('title') or ''} {title}".casefold():
+                continue
+            resolved = {
+                "id": child_id, "spec_id": filter.parent_id, "entity_type": entity_type, "kind": kind,
+                "title": item.get("title") or title, "status": item.get("status"),
+            }
+            if projection == "full":
+                resolved["detail"] = item
+            items.append(resolved)
+            content.append(item)
+
+    identity = [actor.realm_id, actor.source, actor.actor_id, board_id, entity_type, projection, limit,
+                filter.model_dump(mode="json")]
+    query_hash = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+    revision = sha256(json.dumps([result["revision"], content], sort_keys=True).encode()).hexdigest()
+    offset = 0
+    if cursor is not None:
+        match = re.fullmatch(r"spec-list-v1:([0-9a-f]{64}):([0-9a-f]{64}):([1-9][0-9]{0,8})", cursor)
+        if match is None or match[1] != query_hash:
+            raise ValueError("list_cursor_invalid")
+        if match[2] != revision:
+            raise ValueError("list_cursor_stale")
+        offset = int(match[3])
+        if offset >= len(items):
+            raise ValueError("list_cursor_invalid")
+    page = items[offset:offset + limit]
+    end = offset + len(page)
+    return {
+        "items": page, "total_hint": len(items),
+        "next_cursor": f"spec-list-v1:{query_hash}:{revision}:{end}" if end < len(items) else None,
+    }
+
+
+async def list_effective_resources(
+    *,
+    board_id: str,
+    actor: ActorContext,
+    uow: PulseUnitOfWork,
+    filter: LiteWorkListFilter,
+    cursor: str | None,
+    limit: int | None,
+    projection: Literal["summary", "full"],
+) -> dict:
+    if filter.parent_id is None or filter.parent_type is None:
+        raise ValueError("list_resource_scope_required")
+    if filter.status or filter.query or filter.assignee_id or filter.kind or filter.include_archived:
+        raise ValueError("list_resource_filter_unsupported")
+    await uow.begin_consistent_read()
+    if await load_accessible_board(uow, board_id, actor) is None:
+        raise EntityNotFoundError("board", board_id)
+    await require_all(
+        actor, PermissionRequirement("board.read"),
+        PermissionRequirement(f"{filter.parent_type}.entity.read"), uow=uow, board_id=board_id,
+    )
+    command = GetEffectiveResourcesCommand(
+        board_id, filter.parent_type, filter.parent_id, projection, cursor, limit,
+        filter.resource_type or "knowledge_base",
+    )
+    result = await GetEffectiveResourcesUseCase().execute(command, actor=actor, uow=uow)
+    page = result.data
+    fields = (
+        "resource_type", "canonical_unique_resource_id", "versioned_projection_id", "root_id",
+        "resource_version", "representative_resource_id", "title", "attachment_kind", "inherited",
+        "provenance", "stale", "superseded", "relevance_links", "body", "body_ref", "body_omitted_reason",
+    )
+    return {
+        "items": [{key: item[key] for key in fields if key in item} for item in page["items"]],
+        "next_cursor": page["next_cursor"],
+        "total_hint": page["total_count"],
+    }

@@ -7,6 +7,7 @@ import json
 
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import MCP_GROUPS, read_csv, read_json
+from pulse_lite.inbound.physical_identity import COMMUNITY_BOARD_ID_MAX_LENGTH
 
 
 INVENTORY = ROOT / "inventory"
@@ -178,14 +179,29 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_project_save": save("board_id", dto("BoardCreate"), dto("BoardUpdate", patch=True)),
         "pulse_list": closed({
             **board,
+            "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "entity_type": choices(*targets["enum"], "requirement", "criterion", "scenario", "resource", "decision"),
             "filter": ref("LiteFilter"), "projection": choices("summary", "full"), **paging,
-        }, "board_id", "entity_type", allOf=[{
-            "if": {"properties": {"projection": constant("full")}, "required": ["projection"]},
-            "then": {"properties": {"limit": {"maximum": 25}}},
-        }]),
+        }, "board_id", "entity_type", allOf=[
+            {
+                "if": {"properties": {"projection": constant("full")}, "required": ["projection"]},
+                "then": {"properties": {"limit": {"maximum": 25}}},
+            },
+            {
+                "if": {
+                    "properties": {"entity_type": choices("requirement", "criterion", "scenario", "decision")},
+                    "required": ["entity_type"],
+                },
+                "then": {"required": ["filter"], "properties": {"filter": {"required": ["parent_id"]}}},
+            },
+            {
+                "if": {"properties": {"entity_type": constant("resource")}, "required": ["entity_type"]},
+                "then": {"required": ["filter"], "properties": {"filter": {"required": ["parent_id", "parent_type"]}}},
+            },
+        ]),
         "pulse_read": closed({
             **board, "target_id": IDENTIFIER, **paging,
+            "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "target_type": choices(*targets["enum"], "context", "lineage", "resource"),
             "profile": choices("summary", "full", "effective", "dependencies"),
         }, "board_id", "target_type", allOf=[
@@ -194,14 +210,41 @@ def input_for(models: dict, tools: dict) -> dict:
                 "then": {
                     "required": ["target_id"],
                     "properties": {
+                        "profile": choices("summary", "dependencies"),
                         "target_id": {"pattern": r"^(spec|card|ideation|refinement|story|amendment_hotfix_revision):[^:\s]+$"},
                         "cursor": {"maxLength": 256},
                     },
                 },
             },
             {
+                "if": {
+                    "properties": {"target_type": constant("lineage"), "profile": constant("dependencies")},
+                    "required": ["target_type", "profile"],
+                },
+                "then": {
+                    "properties": {
+                        "target_id": {"pattern": r"^(spec|card|ideation|refinement|story):[^:\s]+$"},
+                    },
+                    "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
+                },
+            },
+            {
                 "if": {"properties": {"target_type": constant("resource")}, "required": ["target_type"]},
-                "then": {"required": ["target_id"]},
+                "then": {
+                    "required": ["target_id"], "properties": {"profile": constant("full")},
+                    "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
+                },
+            },
+            {
+                "if": {"properties": {"target_type": constant("context")}, "required": ["target_type"]},
+                "then": {"properties": {"profile": constant("effective")}},
+            },
+            {
+                "if": {"properties": {"target_type": constant("board")}, "required": ["target_type"]},
+                "then": {
+                    "properties": {"profile": choices("summary", "full")},
+                    "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
+                },
             },
             {
                 "if": {
@@ -213,6 +256,7 @@ def input_for(models: dict, tools: dict) -> dict:
                 "then": {
                     "required": ["target_id"],
                     "properties": {"profile": choices("summary", "full")},
+                    "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
                 },
             },
         ]),
@@ -278,11 +322,100 @@ def lite_models() -> dict:
             "verification": nullable(ref("RequirementVerification")),
         }, "text"),
         "LiteEntityReference": closed({"type": IDENTIFIER, "id": IDENTIFIER}, "type", "id"),
+        "LiteDependencyGraph": closed({
+            "board_id": IDENTIFIER, "view": constant("dependency"), "dependency_scope": constant("lineage"),
+            "selected": ref("LiteGraphSelection"),
+            "root_entity": closed({
+                "type": IDENTIFIER, "id": IDENTIFIER, "title": TEXT, "status": nullable(IDENTIFIER),
+            }, "type", "id", "title", "status"),
+            "resolution_path": array(ref("LiteEntityReference")),
+            "lineage_node_ids": array(IDENTIFIER), "lineage_entities": array(ref("LiteGraphSelection")),
+            "nodes": array(ref("LiteDependencyNode")),
+            "edges": array(closed({
+                "id": IDENTIFIER, "source": IDENTIFIER, "target": IDENTIFIER,
+                "relationship": constant("precedes"), "dependency_id": IDENTIFIER,
+            }, "id", "source", "target", "relationship", "dependency_id")),
+            "summary": {"type": "object", "additionalProperties": REVISION},
+            "warnings": array(TEXT),
+        }, "board_id", "view", "dependency_scope", "selected", "root_entity", "resolution_path",
+            "lineage_node_ids", "lineage_entities", "nodes", "edges", "summary", "warnings"),
+        "LiteGraphSelection": closed({
+            "entity_type": IDENTIFIER, "entity_id": IDENTIFIER,
+        }, "entity_type", "entity_id"),
+        "LiteDependencyNode": closed({
+            "id": IDENTIFIER, "entity_type": IDENTIFIER, "entity_id": IDENTIFIER,
+            "title": TEXT, "label": TEXT, "status": nullable(IDENTIFIER),
+            "stage": {"type": "integer"}, "card_type": choices("normal", "test", "bug"),
+            "summary": {"oneOf": [
+                closed({"archived": BOOLEAN, "edition": REVISION, "version": REVISION}, "archived", "edition", "version"),
+                closed({"archived": BOOLEAN, "spec_id": nullable(IDENTIFIER)}, "archived", "spec_id"),
+            ]},
+        }, "id", "entity_type", "entity_id", "title", "label", "status", "stage", "summary"),
         "LiteFilter": closed({
             "status": IDENTIFIER, "query": TEXT | {"maxLength": 500},
             "parent_id": IDENTIFIER, "assignee_id": IDENTIFIER,
             "include_archived": BOOLEAN | {"default": False},
+            "kind": choices("functional", "technical", "business_rule", "api_contract", "integration", "observability"),
+            "parent_type": choices("ideation", "refinement", "spec", "card"),
+            "resource_type": choices("knowledge_base", "architecture", "mockup"),
         }),
+        "LiteEffectiveResourceItem": closed({
+            "resource_type": choices("knowledge_base", "architecture", "mockup"),
+            "canonical_unique_resource_id": TEXT, "versioned_projection_id": TEXT, "root_id": TEXT,
+            "resource_version": nullable(TEXT), "representative_resource_id": nullable(TEXT),
+            "title": nullable(TEXT), "attachment_kind": nullable(TEXT), "inherited": BOOLEAN,
+            "provenance": closed({
+                name: nullable(TEXT) for name in (
+                    "source_entity_type", "source_entity_id", "source_entity_title",
+                    "origin_class", "source_revision", "source_content_sha256",
+                )
+            }, "source_entity_type", "source_entity_id", "source_entity_title",
+               "origin_class", "source_revision", "source_content_sha256"),
+            "stale": BOOLEAN, "superseded": BOOLEAN,
+            "relevance_links": array(ref("KnowledgeRelevanceLinkRequest")),
+            "body": {"type": ["object", "array", "string"]},
+            "body_ref": closed({
+                "resource_type": choices("knowledge_base", "architecture", "mockup"), "resource_id": nullable(TEXT),
+            }, "resource_type", "resource_id"),
+            "body_omitted_reason": IDENTIFIER,
+        }, "resource_type", "canonical_unique_resource_id", "versioned_projection_id", "root_id",
+           "resource_version", "representative_resource_id", "title", "attachment_kind", "inherited",
+           "provenance", "stale", "superseded", "relevance_links"),
+        "LiteSpecListItem": closed({
+            "id": IDENTIFIER, "spec_id": IDENTIFIER,
+            "entity_type": choices("requirement", "criterion", "scenario", "decision"),
+            "kind": choices("functional", "technical", "business_rule", "api_contract", "integration",
+                            "observability", "acceptance_criterion", "test_scenario", "decision"),
+            "title": {"type": "string"}, "status": nullable(IDENTIFIER),
+            "detail": {"type": "object"},
+        }, "id", "spec_id", "entity_type", "kind", "title", "status", allOf=[
+            {
+                "if": {"properties": {"kind": constant(kind)}, "required": ["kind"]},
+                "then": {"properties": {"entity_type": constant(entity_type), "detail": ref(dto)}},
+            }
+            for kind, entity_type, dto in (
+                ("functional", "requirement", "FunctionalRequirement"),
+                ("technical", "requirement", "TechnicalRequirement"),
+                ("business_rule", "requirement", "BusinessRule"),
+                ("api_contract", "requirement", "ApiContract"),
+                ("integration", "requirement", "IntegrationRequirement"),
+                ("observability", "requirement", "ObservabilityRequirement"),
+                ("acceptance_criterion", "criterion", "LiteCriterionDetail"),
+                ("test_scenario", "scenario", "TestScenario"),
+                ("decision", "decision", "Decision"),
+            )
+        ]),
+        "LiteCriterionDetail": {
+            "type": "object",
+            "required": ["id", "text"],
+            "properties": {
+                "id": IDENTIFIER, "text": TEXT, "title": nullable(TEXT), "locale": nullable(IDENTIFIER),
+                "status": nullable(IDENTIFIER), "notes": nullable({"type": "string"}),
+                "linked_task_ids": nullable(array(IDENTIFIER)),
+                "verification_profile": nullable(choices("functional", "integration", "technical", "operational")),
+                "requirement_links": nullable(array(ref("CriterionRequirementLink"))),
+            },
+        },
         "LiteCriterionResult": closed({
             "criterion_id": IDENTIFIER, "status": choices("done", "pending", "blocked"), "summary": TEXT,
         }, "criterion_id", "status"),
@@ -349,12 +482,14 @@ def output_for() -> dict:
             "changed_fields": array(IDENTIFIER), "effective_policy": ref("BoardSettings"),
         },
         "pulse_list": {
-            "items": array({"anyOf": [entity, ref("LiteWorkListItem")]}),
+            "items": array({"anyOf": [
+                entity, ref("BoardSummary"), ref("LiteWorkListItem"), ref("LiteSpecListItem"), ref("LiteEffectiveResourceItem"),
+            ]}),
             "next_cursor": nullable(CURSOR), "total_hint": nullable(REVISION),
         },
         "pulse_read": {
             "result": {"anyOf": [
-                entity, ref("LineageResponse"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
+                entity, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 *(ref(name) for name in (
                     "BoardSummary", "StorySummary", "IdeationSummary", "RefinementSummary", "SpecSummary", "CardSummary",
                 )),
@@ -506,17 +641,19 @@ def draft_examples() -> dict:
 
 def main() -> None:
     from jsonschema import Draft202012Validator
+    from core.domain.criterion_verification import CriterionRequirementLink
+    from core.models.knowledge_propagation import KnowledgeRelevanceLinkRequest
     from core.models.schemas import IdeationSummary
     from pulse_lite.inbound.lite_mcp_context import LiteBoardContext
     from pulse_lite.inbound.lite_mcp_list import LiteWorkListItem
 
     baseline = read_json(INVENTORY / "baseline-openapi.json")["components"]["schemas"]
     models = convert_refs(baseline) | lite_models()
-    for model in (LiteBoardContext, IdeationSummary, LiteWorkListItem):
+    for model in (LiteBoardContext, IdeationSummary, LiteWorkListItem, CriterionRequirementLink, KnowledgeRelevanceLinkRequest):
         projected = model.model_json_schema(mode="serialization")
         for name, definition in projected.pop("$defs", {}).items():
             models.setdefault(name, definition)
-        models[model.__name__] = projected
+        models.setdefault(model.__name__, projected)
     resource_schema = read_json(CONTRACTS / "operational-resource.schema.json")
     models["LiteOperationalResource"] = {
         key: value for key, value in resource_schema.items() if key not in {"$schema", "$id"}

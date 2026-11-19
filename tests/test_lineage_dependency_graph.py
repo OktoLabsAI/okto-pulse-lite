@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from contextlib import asynccontextmanager
+from functools import partial
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 from sqlalchemy import event, literal, select
@@ -24,6 +27,7 @@ from pulse_lite.adapters.sqlalchemy_models import (
     Spec,
     SpecDependency,
 )
+from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     CommunitySemanticSession,
 )
@@ -31,6 +35,7 @@ from pulse_lite.adapters.sqlalchemy_traceability_read_model import (
     build_lineage_graph,
 )
 from pulse_lite.api import traceability as traceability_api
+from core.application.use_cases.base import ActorContext
 from core.domain.realm import LOCAL_REALM_ID, RealmScope
 from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from core.domain.enums import (
@@ -875,6 +880,33 @@ async def test_lineage_scope_batches_every_lineage_seed_and_external_closure(
         edge["id"].startswith(("spec-dependency:", "card-dependency:"))
         for edge in graph["edges"]
     )
+    from fastmcp import Client
+
+    actor = ActorContext("owner", "mcp", actor_kind="agent", board_id=BOARD_ID,
+                         realm_id=LOCAL_REALM_ID, permissions=[
+                             "board.read", "spec.entity.read", "card.entity.read", "ideation.entity.read",
+                             "refinement.entity.read", "story.entity.read", "amendment.revision.read",
+                         ])
+
+    @asynccontextmanager
+    async def open_uow(resolved):
+        assert resolved is actor
+        async with factory() as session:
+            yield SimpleNamespace(
+                begin_consistent_read=AsyncMock(),
+                boards=SimpleNamespace(get=partial(session.get, Board)),
+                services=SimpleNamespace(build_lineage_graph=partial(build_lineage_graph, session)),
+            )
+
+    async with Client(build_lite_mcp_host(AsyncMock(return_value=actor), open_uow)) as client:
+        request = {"board_id": BOARD_ID, "target_type": "lineage", "target_id": "spec:spec-a", "profile": "dependencies"}
+        response = await client.call_tool_mcp("pulse_read", request)
+        assert not response.isError, response.content
+        assert response.structuredContent["result"] == graph
+        assert len(response.structuredContent["revision"]) == 64
+        unsupported_page = await client.call_tool_mcp("pulse_read", {**request, "limit": 1})
+        assert unsupported_page.isError
+        assert unsupported_page.structuredContent["error"]["code"] == "VALIDATION_ERROR"
     await engine.dispose()
 
 

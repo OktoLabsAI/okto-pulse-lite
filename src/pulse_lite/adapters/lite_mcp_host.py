@@ -1,0 +1,201 @@
+"""MCP protocol projection for the Lite operation contracts."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Awaitable, Callable
+from importlib.resources import files
+from pathlib import Path
+from typing import AsyncContextManager
+
+from fastmcp import FastMCP
+from fastmcp.tools.tool import Tool
+from jsonschema import Draft202012Validator
+from mcp.types import TextContent, ToolAnnotations
+from pydantic import PrivateAttr
+from starlette.types import ASGIApp
+
+from core.application.knowledge_workspace import KnowledgeWorkspaceProjectionError
+from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
+from core.composition import RuntimeComposition
+from core.mcp import resolve_board_actor_for_mcp
+from core.ports.traceability import TraceabilityReadError
+from core.repositories import PulseUnitOfWork
+from core.runtime_registry import resolve_unit_of_work_factory
+from pulse_lite.adapters.lite_operational_resources import register_operational_resources
+from pulse_lite.adapters.mcp_host import (
+    CommunityApiKeySessionMiddleware, CommunityMcpRuntimeCompositionMiddleware, _OutcomeToolResult,
+)
+from pulse_lite.inbound.lite_mcp_context import read_board_context
+from pulse_lite.inbound.lite_mcp_list import (
+    LiteWorkListFilter, list_board_work, list_effective_resources, list_spec_children,
+)
+from pulse_lite.inbound.lite_mcp_read import read_dependencies, read_entity, read_guide, read_lineage
+
+
+ResolveBoardActor = Callable[[str], Awaitable[ActorContext | None]]
+OpenUnitOfWork = Callable[[ActorContext], AsyncContextManager[PulseUnitOfWork]]
+_CONFLICT_REASONS = frozenset({
+    "context_cursor_stale", "lineage_cursor_stale", "lineage_source_changed", "list_cursor_stale",
+})
+_REQUEST_REASONS = frozenset({
+    "context_cursor_invalid", "lineage_cursor_invalid", "list_cursor_invalid",
+    "list_parent_filter_unsupported", "list_assignee_filter_unsupported",
+    "list_kind_filter_unsupported", "list_parent_required",
+    "list_resource_scope_required", "list_resource_filter_unsupported",
+})
+
+
+class UnsupportedRead(ValueError):
+    """A recognized request for a projection awaiting its service binding."""
+
+
+def _result(payload: dict, *, is_error: bool = False) -> _OutcomeToolResult:
+    return _OutcomeToolResult(
+        content=[TextContent(type="text", text=json.dumps(payload, ensure_ascii=False, separators=(",", ":")))],
+        structured_content=payload,
+        is_error=is_error,
+    )
+
+
+def _error(code: str, message: str, **details: str) -> _OutcomeToolResult:
+    return _result({
+        "error": {"code": code, "message": message, "details": details, "retryable": False},
+    }, is_error=True)
+
+
+def _schema(name: str, direction: str) -> dict:
+    filename = f"{name}.{direction}.schema.json"
+    packaged = files("pulse_lite").joinpath("resources", "mcp-contracts", filename)
+    if packaged.is_file():
+        return json.loads(packaged.read_text(encoding="utf-8"))
+    editable = Path(__file__).resolve().parents[3] / "contracts" / "migration" / filename
+    return json.loads(editable.read_text(encoding="utf-8"))
+
+
+async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+    target = arguments["target_type"]
+    target_id = arguments.get("target_id")
+    profile = arguments.get("profile")
+    scope = {"board_id": arguments["board_id"], "actor": actor, "uow": uow}
+    page = {"cursor": arguments.get("cursor"), "limit": arguments.get("limit", 25)}
+    if target == "context" and target_id in {None, arguments["board_id"]} and profile in {None, "effective"}:
+        return await read_board_context(**scope, **page)
+    if target == "lineage" and profile in {None, "summary"}:
+        return await read_lineage(**scope, **page, target_id=target_id)
+    if target == "lineage" and profile == "dependencies":
+        return await read_dependencies(**scope, target_id=target_id)
+    if target == "resource" and profile in {None, "full"} and "cursor" not in arguments:
+        return await read_guide(**scope, target_id=target_id)
+    if target not in {"context", "lineage", "resource"} and profile in {None, "summary", "full"}:
+        if "cursor" not in arguments and "limit" not in arguments:
+            return await read_entity(**scope, target_type=target, target_id=target_id, profile=profile or "summary")
+    raise UnsupportedRead("read_projection_unsupported")
+
+
+async def _list(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+    entity_type = arguments["entity_type"]
+    scope = {"board_id": arguments["board_id"], "actor": actor, "uow": uow}
+    projection = arguments.get("projection", "summary")
+    if entity_type == "board":
+        if arguments.get("filter") or "cursor" in arguments:
+            raise UnsupportedRead("board_list_filter_unsupported")
+        result = await read_entity(**scope, target_type="board", target_id=None, profile=projection)
+        return {"items": [result["result"]], "next_cursor": None, "total_hint": 1}
+    filter = LiteWorkListFilter.model_validate(arguments.get("filter", {}))
+    if entity_type == "resource":
+        return await list_effective_resources(
+            **scope, filter=filter, cursor=arguments.get("cursor"),
+            limit=arguments.get("limit"), projection=projection,
+        )
+    handler = list_spec_children if entity_type in {"requirement", "criterion", "scenario", "decision"} else list_board_work
+    return await handler(
+        **scope, entity_type=entity_type,
+        filter=filter,
+        cursor=arguments.get("cursor"), limit=arguments.get("limit", 25),
+        projection=projection,
+    )
+
+
+class _LiteReadTool(Tool):
+    _resolve_actor: ResolveBoardActor = PrivateAttr()
+    _open_uow: OpenUnitOfWork = PrivateAttr()
+    _handler: Callable[[dict, ActorContext, PulseUnitOfWork], Awaitable[dict]] = PrivateAttr()
+    _input_validator: Draft202012Validator = PrivateAttr()
+    _output_validator: Draft202012Validator = PrivateAttr()
+
+    async def run(self, arguments: dict) -> _OutcomeToolResult:
+        invalid = next(self._input_validator.iter_errors(arguments), None)
+        if invalid is not None:
+            return _error("VALIDATION_ERROR", "Arguments do not match the operation schema.", rule=str(invalid.validator))
+        board_id = arguments["board_id"]
+        try:
+            actor = await self._resolve_actor(board_id)
+            if actor is None or actor.board_id != board_id:
+                return _error("NOT_FOUND", "The board is unavailable to this credential.")
+            async with self._open_uow(actor) as uow:
+                payload = await self._handler(arguments, actor, uow)
+        except EntityNotFoundError:
+            return _error("NOT_FOUND", "The requested item is unavailable.")
+        except PermissionDeniedError:
+            return _error("POLICY_BLOCKED", "The credential cannot read this item.")
+        except KnowledgeWorkspaceProjectionError as exc:
+            if exc.status_code == 409:
+                return _error("CONFLICT", "The resource page could not be read.", reason=exc.code)
+            if exc.status_code == 400:
+                return _error("VALIDATION_ERROR", "The resource page request is invalid.", reason=exc.code)
+            raise
+        except TraceabilityReadError as exc:
+            if exc.status_code == 404:
+                return _error("NOT_FOUND", "The requested item is unavailable.")
+            if exc.status_code == 409:
+                return _error("CONFLICT", "The graph could not be read as a consistent snapshot.", reason=exc.code)
+            if exc.status_code == 400:
+                return _error("VALIDATION_ERROR", "The lineage request is invalid.", reason=exc.code)
+            raise
+        except UnsupportedRead as exc:
+            return _error("UNSUPPORTED_ACTION", "This projection is unavailable.", reason=str(exc))
+        except ValueError as exc:
+            reason = str(exc)
+            if reason in _CONFLICT_REASONS:
+                return _error("CONFLICT", "The data changed. Read the first page again.", reason=reason)
+            if reason in _REQUEST_REASONS:
+                return _error("VALIDATION_ERROR", "The filter or cursor is invalid.", reason=reason)
+            if reason == "list_child_missing_identity":
+                return _error("STORE_INCOMPATIBLE", "A stored Spec item is missing its identity.", reason=reason)
+            raise
+        if not self._output_validator.is_valid(payload):
+            raise RuntimeError("lite_output_contract_mismatch")
+        return _result(payload)
+
+
+def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWork) -> FastMCP:
+    """Build the Lite read projection for protocol verification before cutover."""
+    host = FastMCP("Pulse Lite", mask_error_details=True, strict_input_validation=False)
+    for name, description, handler in (
+        ("pulse_read", "Read a board-scoped entity, context, lineage or guide.", _read),
+        ("pulse_list", "List work within a board in bounded pages.", _list),
+    ):
+        tool = _LiteReadTool(
+            name=name, description=description,
+            parameters=_schema(name, "input"), output_schema=_schema(name, "output"),
+            annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False),
+        )
+        tool._resolve_actor = resolve_actor
+        tool._open_uow = open_uow
+        tool._handler = handler
+        tool._input_validator = Draft202012Validator(tool.parameters)
+        tool._output_validator = Draft202012Validator(tool.output_schema)
+        host.add_tool(tool)
+    register_operational_resources(host)
+    return host
+
+
+def build_lite_mcp_asgi_app(composition: RuntimeComposition) -> ASGIApp:
+    """Adapt the Lite catalog to the existing request credential and UoW ports."""
+    def open_uow(actor: ActorContext) -> AsyncContextManager[PulseUnitOfWork]:
+        return resolve_unit_of_work_factory()(actor=actor)
+
+    host = build_lite_mcp_host(resolve_board_actor_for_mcp, open_uow)
+    app = CommunityApiKeySessionMiddleware(host.http_app(transport="streamable-http"))
+    return CommunityMcpRuntimeCompositionMiddleware(app, composition)

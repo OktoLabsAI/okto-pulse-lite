@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from hashlib import sha256
+import json
 from typing import Literal
 
 from core.application.use_cases.authorization import PermissionRequirement, require_all
@@ -9,7 +11,8 @@ from core.application.use_cases.base import ActorContext, EntityNotFoundError
 from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase
 from core.application.use_cases.ideations_crud import GetIdeationCommand, GetIdeationUseCase
-from core.application.use_cases.lineage_query import LineageCommand, LineageUseCase
+from core.application.use_cases.lineage_query import LineageCommand, LineageUseCase, require_lineage_read
+from core.application.use_cases.operational_rest import GetLineageGraphCommand, GetLineageGraphUseCase
 from core.application.use_cases.refinements_crud import GetRefinementCommand, GetRefinementUseCase
 from core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase
 from core.models.lineage_query import LineageRequest, LineageResponse
@@ -18,6 +21,8 @@ from core.models.schemas import (
     RefinementResponse, RefinementSummary, SpecResponse, SpecSummary, StoryResponse, StorySummary,
 )
 from core.repositories import PulseUnitOfWork
+from core.ports.lineage_query import MAX_LINEAGE_BYTES
+from core.ports.traceability import TraceabilityReadError
 from pulse_lite.adapters.lite_operational_resources import read_operational_resource
 
 
@@ -114,6 +119,35 @@ async def read_lineage(
         "result": graph.model_dump(mode="json"),
         "revision": graph.projection_freshness.source_checkpoint,
         "provenance": [{"type": subject_type, "id": subject_id}],
+    }
+
+
+async def read_dependencies(
+    *,
+    board_id: str,
+    target_id: str,
+    actor: ActorContext,
+    uow: PulseUnitOfWork,
+) -> dict:
+    entity_type, entity_id = target_id.split(":", 1)
+    await uow.begin_consistent_read()
+    await require_lineage_read(board_id, actor=actor, uow=uow)
+    result = await GetLineageGraphUseCase().execute(
+        GetLineageGraphCommand(board_id, entity_type, entity_id, False, "dependency", "lineage"),
+        actor=actor, uow=uow,
+    )
+    graph = result.data
+    encoded = json.dumps(graph, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()
+    if len(encoded) > MAX_LINEAGE_BYTES:
+        raise TraceabilityReadError(
+            "lineage_dependency_payload_bound",
+            "The dependency snapshot exceeds the query resource limit.",
+            status_code=409,
+        )
+    return {
+        "result": graph,
+        "revision": sha256(encoded).hexdigest(),
+        "provenance": [{"type": entity_type, "id": entity_id}],
     }
 
 

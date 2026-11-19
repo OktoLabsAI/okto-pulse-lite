@@ -499,8 +499,7 @@ def test_community_main_builds_mcp_listener_from_community_adapter() -> None:
     source = (
         Path(__file__).resolve().parents[1]
         / "src"
-        / "okto_pulse"
-        / "community"
+        / "pulse_lite"
         / "main.py"
     ).read_text(encoding="utf-8")
 
@@ -508,14 +507,14 @@ def test_community_main_builds_mcp_listener_from_community_adapter() -> None:
     assert "from core.mcp import build_mcp_asgi_app" not in source
 
 
-def test_host_adapter_does_not_import_core_mcp_server() -> None:
+@pytest.mark.parametrize("adapter", ["mcp_host.py", "lite_mcp_host.py"])
+def test_host_adapter_does_not_import_core_mcp_server(adapter: str) -> None:
     source_path = (
         Path(__file__).resolve().parents[1]
         / "src"
-        / "okto_pulse"
-        / "community"
+        / "pulse_lite"
         / "adapters"
-        / "mcp_host.py"
+        / adapter
     )
     tree = ast.parse(source_path.read_text(encoding="utf-8"))
     modules = {

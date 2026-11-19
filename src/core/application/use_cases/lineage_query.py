@@ -21,15 +21,21 @@ class LineageCommand:
 
 class LineageUseCase:
     async def execute(self, command, *, actor, uow: PulseUnitOfWork):
-        board = await load_accessible_board(uow, command.board_id, actor)
-        if board is None:
-            raise EntityNotFoundError('board', command.board_id)
-        await require_all(actor, *(PermissionRequirement(flag) for flag in (
-            'board.read', 'spec.entity.read', 'card.entity.read', 'ideation.entity.read',
-            'refinement.entity.read', 'story.entity.read', 'amendment.revision.read',
-        )), uow=uow, board_id=command.board_id)
+        board = await require_lineage_read(command.board_id, actor=actor, uow=uow)
         query = LineageQuery(command.board_id, command.subject_ref,
             f'{actor.realm_id or LOCAL_REALM_ID}:{actor.actor_kind}:{actor.source}:{actor.actor_id}',
             command.limit, command.cursor, command.max_depth)
         policy = KGQueryPolicy.from_settings(getattr(board, 'settings', None))
         return await uow.services.analytics.lineage(query, timeout_ms=policy.effective_timeout(command.timeout_ms))
+
+
+async def require_lineage_read(board_id: str, *, actor, uow: PulseUnitOfWork):
+    """Authorize the complete set of entity families in a lineage projection."""
+    board = await load_accessible_board(uow, board_id, actor)
+    if board is None:
+        raise EntityNotFoundError("board", board_id)
+    await require_all(actor, *(PermissionRequirement(flag) for flag in (
+        "board.read", "spec.entity.read", "card.entity.read", "ideation.entity.read",
+        "refinement.entity.read", "story.entity.read", "amendment.revision.read",
+    )), uow=uow, board_id=board_id)
+    return board

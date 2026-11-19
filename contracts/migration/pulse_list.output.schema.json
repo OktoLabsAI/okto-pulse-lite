@@ -87,7 +87,16 @@
                 ]
               },
               {
+                "$ref": "#/$defs/BoardSummary"
+              },
+              {
                 "$ref": "#/$defs/LiteWorkListItem"
+              },
+              {
+                "$ref": "#/$defs/LiteSpecListItem"
+              },
+              {
+                "$ref": "#/$defs/LiteEffectiveResourceItem"
               }
             ]
           }
@@ -1533,6 +1542,75 @@
       "title": "BoardSettings",
       "description": "Board-level settings for governance rules."
     },
+    "BoardSummary": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "owner_id": {
+          "type": "string",
+          "title": "Owner Id"
+        },
+        "realm_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Realm Id"
+        },
+        "settings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoardSettings"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "owner_id",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "BoardSummary",
+      "description": "Schema for board summary (without nested items)."
+    },
     "BusinessRule": {
       "properties": {
         "verification": {
@@ -2567,6 +2645,49 @@
       ],
       "title": "ConclusionEntry",
       "description": "A single conclusion entry (full projection).\n\nRead-tolerant for ``impact_evidence`` (FR-3): a malformed or\nunknown-version stored block normalizes to ``None`` instead of failing\nthe card read. Write strictness lives in ``CardMove``/MCP input parsing,\nnever here."
+    },
+    "CriterionRequirementLink": {
+      "additionalProperties": false,
+      "description": "Same-Spec obligation identity and optional authored aspect of its condition.",
+      "properties": {
+        "requirement_type": {
+          "enum": [
+            "functional_requirement",
+            "technical_requirement",
+            "integration_requirement",
+            "observability_requirement",
+            "business_rule"
+          ],
+          "title": "Requirement Type",
+          "type": "string"
+        },
+        "requirement_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "aspect": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aspect"
+        }
+      },
+      "required": [
+        "requirement_type",
+        "requirement_id"
+      ],
+      "title": "CriterionRequirementLink",
+      "type": "object"
     },
     "Decision": {
       "properties": {
@@ -4485,6 +4606,363 @@
       "title": "IntegrationRequirement",
       "description": "An integration requirement for APIs, queues, SPs, MCP tools, events, or data contracts."
     },
+    "KnowledgeRelevanceEntityType": {
+      "type": "string",
+      "enum": [
+        "functional_requirement",
+        "acceptance_criterion",
+        "test_scenario"
+      ],
+      "title": "KnowledgeRelevanceEntityType"
+    },
+    "KnowledgeRelevanceLinkRequest": {
+      "properties": {
+        "entity_type": {
+          "$ref": "#/$defs/KnowledgeRelevanceEntityType"
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Entity Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "entity_type",
+        "entity_id"
+      ],
+      "title": "KnowledgeRelevanceLinkRequest",
+      "description": "Functional traceability link attached to a card assignment."
+    },
+    "LiteCriterionDetail": {
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verification_profile": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "functional",
+                "integration",
+                "technical",
+                "operational"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requirement_links": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CriterionRequirementLink"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "LiteEffectiveResourceItem": {
+      "type": "object",
+      "properties": {
+        "resource_type": {
+          "type": "string",
+          "enum": [
+            "knowledge_base",
+            "architecture",
+            "mockup"
+          ]
+        },
+        "canonical_unique_resource_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versioned_projection_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "representative_resource_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attachment_kind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inherited": {
+          "type": "boolean"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "source_entity_type": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_entity_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_entity_title": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "origin_class": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_revision": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_content_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "source_entity_type",
+            "source_entity_id",
+            "source_entity_title",
+            "origin_class",
+            "source_revision",
+            "source_content_sha256"
+          ]
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "superseded": {
+          "type": "boolean"
+        },
+        "relevance_links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KnowledgeRelevanceLinkRequest"
+          }
+        },
+        "body": {
+          "type": [
+            "object",
+            "array",
+            "string"
+          ]
+        },
+        "body_ref": {
+          "type": "object",
+          "properties": {
+            "resource_type": {
+              "type": "string",
+              "enum": [
+                "knowledge_base",
+                "architecture",
+                "mockup"
+              ]
+            },
+            "resource_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "resource_type",
+            "resource_id"
+          ]
+        },
+        "body_omitted_reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "resource_type",
+        "canonical_unique_resource_id",
+        "versioned_projection_id",
+        "root_id",
+        "resource_version",
+        "representative_resource_id",
+        "title",
+        "attachment_kind",
+        "inherited",
+        "provenance",
+        "stale",
+        "superseded",
+        "relevance_links"
+      ]
+    },
     "LiteError": {
       "type": "object",
       "properties": {
@@ -4516,6 +4994,271 @@
         "message",
         "details",
         "retryable"
+      ]
+    },
+    "LiteSpecListItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "entity_type": {
+          "type": "string",
+          "enum": [
+            "requirement",
+            "criterion",
+            "scenario",
+            "decision"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "functional",
+            "technical",
+            "business_rule",
+            "api_contract",
+            "integration",
+            "observability",
+            "acceptance_criterion",
+            "test_scenario",
+            "decision"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detail": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "spec_id",
+        "entity_type",
+        "kind",
+        "title",
+        "status"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "functional"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity_type": {
+                "const": "requirement"
+              },
+              "detail": {
+                "$ref": "#/$defs/FunctionalRequirement"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "technical"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity_type": {
+                "const": "requirement"
+              },
+              "detail": {
+                "$ref": "#/$defs/TechnicalRequirement"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "business_rule"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity_type": {
+                "const": "requirement"
+              },
+              "detail": {
+                "$ref": "#/$defs/BusinessRule"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "api_contract"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity_type": {
+                "const": "requirement"
+              },
+              "detail": {
+                "$ref": "#/$defs/ApiContract"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "integration"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity_type": {
+                "const": "requirement"
+              },
+              "detail": {
+                "$ref": "#/$defs/IntegrationRequirement"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "observability"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity_type": {
+                "const": "requirement"
+              },
+              "detail": {
+                "$ref": "#/$defs/ObservabilityRequirement"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "acceptance_criterion"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity_type": {
+                "const": "criterion"
+              },
+              "detail": {
+                "$ref": "#/$defs/LiteCriterionDetail"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "test_scenario"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity_type": {
+                "const": "scenario"
+              },
+              "detail": {
+                "$ref": "#/$defs/TestScenario"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "decision"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity_type": {
+                "const": "decision"
+              },
+              "detail": {
+                "$ref": "#/$defs/Decision"
+              }
+            }
+          }
+        }
       ]
     },
     "LiteWorkListItem": {

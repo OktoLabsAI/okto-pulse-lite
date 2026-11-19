@@ -47,6 +47,7 @@ dependencies = [
     # until the Community MCP host migrates to FastMCP 3 / joserfc.
     "authlib>=1.9.1,<2.0.0",
     "mcp>=1.20.0,<2.0.0",
+    "jsonschema>=4.20.0,<5.0.0",
     "uvicorn[standard]>=0.27.0,<1.0.0",
     "wsproto>=1.2.0,<2.0.0",
     "apscheduler>=3.10.0,<4.0.0",
@@ -104,11 +105,13 @@ artifacts = [
 include = [
     "src/core",
     "src/pulse_lite",
+    "contracts/migration",
     "README.md",
     "LICENSE",
     "CLA.md",
     "TRADEMARKS.md",
 ]
+
 artifacts = [
     "src/pulse_lite/frontend_dist/**",
     "src/pulse_lite/banner.txt",
@@ -117,6 +120,9 @@ artifacts = [
     "src/core/mcp/agent_instructions.md",
     "src/core/application/processors/tech_entities.yml",
 ]
+
+[tool.hatch.build.targets.wheel.force-include]
+"contracts/migration" = "pulse_lite/resources/mcp-contracts"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

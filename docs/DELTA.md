@@ -74,8 +74,7 @@ Eight versioned guide bodies, their byte budgets and content hashes are in
 and reads the guide body on demand. The guide and lineage bindings validate
 board access. A transport test compares the lineage page, direction and
 `precedes` provenance with the original REST route. The wheel at this
-checkpoint serves the original catalog while MCP transport registration is
-pending.
+checkpoint serves the original catalog while production cutover is pending.
 
 The board context binding reads the effective settings, pinned guideline
 revisions and design system link from the same database snapshot. It returns
@@ -85,8 +84,16 @@ pagination when the context changes.
 The work list binding reuses the Core board-scoped pagination surfaces for
 Stories, Ideations, Refinements, Specs, Tasks, Tests and Bugs. An isolated
 SQLite integration test compares the Story page order and total with REST.
-A separate MCP client test verifies eight guide entries, lazy body loading
-and exact content parity with the fallback reader.
+Spec collections keep their authored order and reject a cursor when the
+underlying content changes. Resource pages reuse the existing Knowledge
+Workspace projection and keep source revisions and structured relevance links.
+
+The test composition now verifies both read tools through the MCP protocol.
+The streamable HTTP test exercises request-scoped credential extraction,
+board access and unit-of-work binding. The dependency view returns the same
+native graph as the application service, including directional `precedes`
+edges. The MCP client also verifies that all eight guides load on demand and
+match the fallback reader. The production catalog cutover remains pending.
 
 The scope progress projection counts criterion completion and current
 scenario passes independently. Its tests cover orphan criteria, missing Card
