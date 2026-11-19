@@ -69,6 +69,11 @@ def _collection_obligations(
     return result
 
 
+def acceptance_criterion_obligations(values: list) -> tuple[DeliveryObligation, ...]:
+    """Expose the active criterion identities and their native content digests."""
+    return tuple(_collection_obligations("ac", values))
+
+
 def delivery_inventory(spec: object) -> tuple[DeliveryObligation, ...]:
     result = []
     for prefix, collection in COLLECTIONS:

@@ -10847,6 +10847,75 @@ class CardDeliveryEvidenceRecordRow(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
 
 
+class LiteMutationReceiptRow(Base):
+    """Immutable response to a board-scoped Lite mutation."""
+
+    __tablename__ = "lite_mutation_receipts"
+    __table_args__ = (
+        CheckConstraint("length(request_digest) = 64", name="ck_lite_mutation_request_digest"),
+    )
+    board_id: Mapped[str] = mapped_column(ForeignKey("boards.id", ondelete="CASCADE"), primary_key=True)
+    actor_kind: Mapped[str] = mapped_column(String(32), primary_key=True)
+    actor_id: Mapped[str] = mapped_column(String(255), primary_key=True)
+    operation: Mapped[str] = mapped_column(String(64), primary_key=True)
+    request_id: Mapped[str] = mapped_column(String(255), primary_key=True)
+    request_digest: Mapped[str] = mapped_column(String(64), nullable=False)
+    response: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+
+
+class LiteProgressResultRow(Base):
+    """Current declared result for a stable criterion or scenario within a Spec."""
+
+    __tablename__ = "lite_progress_results"
+    __table_args__ = (
+        CheckConstraint("kind IN ('criterion', 'scenario')", name="ck_lite_progress_kind"),
+        Index("ix_lite_progress_board", "board_id"),
+        Index("ix_lite_progress_card", "card_id"),
+    )
+    spec_id: Mapped[str] = mapped_column(ForeignKey("specs.id", ondelete="CASCADE"), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(16), primary_key=True)
+    item_id: Mapped[str] = mapped_column(String(255), primary_key=True)
+    board_id: Mapped[str] = mapped_column(ForeignKey("boards.id", ondelete="CASCADE"), nullable=False)
+    card_id: Mapped[str | None] = mapped_column(ForeignKey("cards.id", ondelete="SET NULL"), nullable=True)
+    subject_digest: Mapped[str] = mapped_column(String(80), nullable=False)
+    result: Mapped[dict] = mapped_column(JSON, nullable=False)
+    reported_by: Mapped[str] = mapped_column(String(255), nullable=False)
+    reported_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
+
+
+_LITE_PROGRESS_SCOPE_GUARD = """
+WHEN NOT EXISTS (SELECT 1 FROM specs WHERE id=NEW.spec_id AND board_id=NEW.board_id)
+  OR (NEW.card_id IS NOT NULL AND NOT EXISTS (
+      SELECT 1 FROM cards WHERE id=NEW.card_id AND board_id=NEW.board_id AND spec_id=NEW.spec_id
+  ))
+BEGIN SELECT RAISE(ABORT, 'lite_progress_scope_invalid'); END
+"""
+for _lite_progress_action in ("INSERT", "UPDATE"):
+    event.listen(
+        LiteProgressResultRow.__table__,
+        "after_create",
+        DDL(
+            f"CREATE TRIGGER trg_lite_progress_scope_{_lite_progress_action.lower()} "
+            f"BEFORE {_lite_progress_action} ON lite_progress_results {_LITE_PROGRESS_SCOPE_GUARD}"
+        ).execute_if(dialect="sqlite"),
+    )
+
+for _lite_receipt_action, _lite_receipt_condition in (
+    ("UPDATE", ""),
+    ("DELETE", "WHEN EXISTS (SELECT 1 FROM boards WHERE id=OLD.board_id)"),
+):
+    event.listen(
+        LiteMutationReceiptRow.__table__,
+        "after_create",
+        DDL(
+            f"CREATE TRIGGER trg_lite_mutation_receipt_{_lite_receipt_action.lower()} "
+            f"BEFORE {_lite_receipt_action} ON lite_mutation_receipts {_lite_receipt_condition} "
+            "BEGIN SELECT RAISE(ABORT, 'lite_mutation_receipt_immutable'); END"
+        ).execute_if(dialect="sqlite"),
+    )
+
+
 # Rows are immutable while board/card exist; inserts require the same Board.
 CARD_DELIVERY_GUARDS = {
     "scope": """BEFORE INSERT ON card_delivery_evidence_records

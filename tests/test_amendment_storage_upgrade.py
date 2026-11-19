@@ -6,12 +6,15 @@ import sqlite3
 import pytest
 
 from pulse_lite.adapters import amendment_storage_upgrade as upgrade
-from pulse_lite.adapters.current_relational_schema import APPLICATION_ID, StorageFormatError
+from pulse_lite.adapters.current_relational_schema import (
+    APPLICATION_ID, StorageFormatError, current_schema_contract, inspect_current_schema,
+)
 from pulse_lite.adapters.historical_relational_schema import (
     FORMAT408_SHA256, historical_schema_contract, inspect_historical_schema,
 )
 from pulse_lite.adapters.sqlite_verification_currentness import install_verification_currentness_functions
 from pulse_lite.adapters.storage_upgrade_v043 import StorageUpgradeError, _table_fingerprint
+from pulse_lite.adapters.lite_progress_storage_upgrade import upgrade_lite_progress_copy
 import test_verification_storage_upgrade as historical
 
 format406 = historical.format406
@@ -98,6 +101,30 @@ def test_existing406_conversion_keeps_frozen407_destination():
     assert historical.SCHEMA_VERSION == 407
     assert historical.current_schema_contract().objects == historical_schema_contract(407).objects
     assert historical.current_schema_contract().objects != historical_schema_contract(408).objects
+
+
+def test_lite_progress_copy_preserves_every_existing_object_and_row(source, tmp_path):
+    original = tmp_path / "unmodified408.db"
+    upgrade.upgrade_amendment_copy(source, original)
+    before = original.read_bytes()
+    output = tmp_path / "progress409.db"
+    report = upgrade_lite_progress_copy(original, output)
+    assert original.read_bytes() == before
+    assert report["source_schema_version"] == 408
+    assert report["target_schema_version"] == 409
+    assert report["source_schema_sha256"] == FORMAT408_SHA256
+    assert not report["installation_switched"]
+    with closing(sqlite3.connect(output)) as db, closing(sqlite3.connect(original)) as old:
+        assert not inspect_current_schema(db.cursor(), current_schema_contract())
+        assert set(report["preserved_tables"]) == {
+            row[1] for row in historical_schema_contract(408).objects if row[0] == "table"
+        }
+        for table in report["preserved_tables"]:
+            assert _table_fingerprint(db, table) == _table_fingerprint(old, table)
+        assert db.execute("SELECT count(*) FROM lite_mutation_receipts").fetchone() == (0,)
+        assert db.execute("SELECT count(*) FROM lite_progress_results").fetchone() == (0,)
+    with pytest.raises(StorageUpgradeError, match="unused_output_file_required"):
+        upgrade_lite_progress_copy(original, output)
 
 
 def test_populated_signed_history_receipts_and_waiver_are_preserved(legacy_source, tmp_path):

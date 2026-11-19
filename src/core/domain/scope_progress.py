@@ -13,6 +13,7 @@ class CriterionProgress:
     card_ids: frozenset[str]
     completed: bool
     active: bool = True
+    blocked: bool = False
 
 
 ScenarioState = Literal["passed", "failed", "blocked", "not_run", "stale"]
@@ -23,13 +24,15 @@ class ScenarioProgress:
     id: str
     card_ids: frozenset[str]
     status: ScenarioState
-    current_revision: int
-    validated_revision: int | None
+    current_revision: int | str | None
+    validated_revision: int | str | None
     active: bool = True
 
     @property
     def effective_status(self) -> ScenarioState:
-        if self.status == "passed" and self.validated_revision != self.current_revision:
+        if self.status in {"passed", "failed", "blocked"} and (
+            self.current_revision is None or self.validated_revision != self.current_revision
+        ):
             return "stale"
         return self.status
 
@@ -111,6 +114,7 @@ def project_scope_progress(
 
     pending = []
     cards_with_criteria = set()
+    completed = 0
     for criterion in selected_criteria:
         owners = active_cards & criterion.card_ids
         cards_with_criteria.update(owners)
@@ -119,11 +123,23 @@ def project_scope_progress(
                 f"criterion:{criterion.id}:unassigned", "criterion_unassigned",
                 "criterion", criterion.id, "link_criterion",
             ))
+        elif len(owners) > 1:
+            pending.append(ScopePending(
+                f"criterion:{criterion.id}:ambiguous", "criterion_ownership_ambiguous",
+                "criterion", criterion.id, "resolve_criterion_ownership",
+            ))
+        elif criterion.blocked:
+            pending.append(ScopePending(
+                f"criterion:{criterion.id}:blocked", "criterion_blocked",
+                "criterion", criterion.id, "resolve_criterion_blocker",
+            ))
         elif not criterion.completed:
             pending.append(ScopePending(
                 f"criterion:{criterion.id}:pending", "criterion_pending",
                 "criterion", criterion.id, "report_criterion_result",
             ))
+        else:
+            completed += 1
     selected_cards = active_cards if card_id is None else frozenset({card_id})
     for identifier in sorted(selected_cards - cards_with_criteria):
         pending.append(ScopePending(
@@ -142,7 +158,7 @@ def project_scope_progress(
         ))
 
     return ScopeProgress(
-        implementation=ProgressMetric(sum(item.completed for item in selected_criteria), len(selected_criteria)),
+        implementation=ProgressMetric(completed, len(selected_criteria)),
         validation=ProgressMetric(passed, len(selected_scenarios)),
         pending=tuple(pending),
     )

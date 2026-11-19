@@ -40,8 +40,14 @@ and SQLite backup passed the [installed wheel smoke](../inventory/local-wheel-sm
 
 The explicit 407 → 408 copy uses the frozen format 408 contract. Its 1,043
 SQLite definitions and digest match the pristine Community `v0.4.3` tag and
-the current R5 schema. The conversion validates the output before publishing
+the R5 transplant. The conversion validates the output before publishing
 it and verifies the source stays unchanged.
+
+Format 409 adds the Lite result heads and immutable board-scoped mutation
+receipts. `pulse-lite storage upgrade-copy` converts an exact 408 source into a
+new 409 file. It compares every predecessor schema definition and table
+fingerprint and checks the source bytes before publishing the verified copy.
+The legacy delivery evidence ledger keeps its original shape and semantics.
 
 ## Reviewer attribution and Q&A
 

@@ -49,7 +49,8 @@ def assert_serve_data_home_ready(settings: Any) -> Path:
     home = Path(settings.data_dir).expanduser().resolve()
     if home.is_relative_to((Path.home() / ".okto-pulse").resolve()):
         raise IncompatibleDataHomeError(
-            "STORE_INCOMPATIBLE: select a new Pulse Lite home. The upstream Pulse directory is reserved."
+            f"STORE_INCOMPATIBLE: {home} is reserved for upstream Pulse. "
+            "Select a new directory with 'pulse-lite init --home NEW_HOME'."
         )
     identity = _identity(settings, home)
     marker = home / STORE_MARKER
@@ -76,7 +77,8 @@ def assert_serve_data_home_ready(settings: Any) -> Path:
         )
         if populated or (home / identity["database"]).exists():
             raise IncompatibleDataHomeError(
-                "STORE_INCOMPATIBLE: existing data lacks a Pulse Lite store marker. Select a new home."
+                f"STORE_INCOMPATIBLE: existing data in {home} lacks a Pulse Lite store marker. "
+                "Select a new directory with 'pulse-lite init --home NEW_HOME'."
             )
     return home
 

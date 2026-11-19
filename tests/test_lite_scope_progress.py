@@ -1,5 +1,6 @@
 import pytest
 
+from core.application.lite_scope_progress import ProgressObservation, resolve_authored_progress_scope
 from core.domain.scope_progress import CriterionProgress, ScenarioProgress, project_scope_progress
 
 
@@ -58,3 +59,39 @@ def test_conflicting_projections_of_one_scenario_fail_closed():
             ],
             active_card_ids={"task1", "task2"},
         )
+
+
+def test_authored_scope_preserves_shared_results_and_marks_changed_scenario_stale():
+    criterion = {"id": "criterion", "text": "Save the result", "linked_task_ids": ["task"]}
+    scenario = {
+        "id": "scenario", "given": "An open card", "when": "I save the result",
+        "then": "It remains visible", "linked_criteria": ["criterion"], "linked_task_ids": ["bug"],
+    }
+    source = {"board_id": "board", "spec_id": "spec", "card_scenarios": {"task": ["scenario"], "bug": []}}
+    original = resolve_authored_progress_scope(**source, criteria=[criterion], scenarios=[scenario])
+    observations = {
+        ("criterion", "criterion"): ProgressObservation("task", original.criteria["criterion"].digest, "done"),
+        ("scenario", "scenario"): ProgressObservation("bug", original.scenarios["scenario"].digest, "passed"),
+    }
+    for card_id in (None, "task", "bug"):
+        selected = original.project(observations, card_id=card_id)
+        assert (selected.validation.completed, selected.validation.total) == (1, 1)
+
+    new_criterion = {"id": "additional", "text": "Show the saved result"}
+    extended = resolve_authored_progress_scope(
+        **source, criteria=[criterion, new_criterion], scenarios=[{**scenario, "title": "Editorial change"}],
+    ).project(observations)
+    assert extended.implementation.percent == 50
+    assert extended.validation.percent == 100
+
+    edited = resolve_authored_progress_scope(
+        **source, criteria=[criterion], scenarios=[{**scenario, "then": "It includes the author's name"}],
+    ).project(observations)
+    assert edited.validation.percent == 0
+    assert any(item.kind == "scenario_stale" for item in edited.pending)
+
+    reassigned = resolve_authored_progress_scope(
+        **source, criteria=[{**criterion, "linked_task_ids": ["task", "bug"]}], scenarios=[scenario],
+    ).project(observations)
+    assert reassigned.implementation.percent == 0
+    assert any(item.kind == "criterion_ownership_ambiguous" for item in reassigned.pending)

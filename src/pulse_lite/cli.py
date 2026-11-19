@@ -1303,7 +1303,7 @@ def main():
 
     sub_storage = subparsers.add_parser('storage', help='Explicit storage operations; startup never converts data')
     storage_commands = sub_storage.add_subparsers(dest='storage_command', required=True)
-    storage_upgrade = storage_commands.add_parser('upgrade-copy', help='Create a verified copy: format 405 to 406, 406 to 407, or 407 to 408')
+    storage_upgrade = storage_commands.add_parser('upgrade-copy', help='Create a verified copy: format 405 to 406, 406 to 407, 407 to 408, or 408 to 409')
     storage_upgrade.add_argument('--source-db', type=Path, required=True)
     storage_upgrade.add_argument('--output-db', type=Path, required=True, help='New file; existing files are never replaced')
     storage_upgrade.add_argument('--evidence-root', type=Path,
@@ -1553,22 +1553,18 @@ def main():
 
         settings = CommunitySettings()
         print(
-            "\nCannot start Pulse: incompatible stored data.\n"
+            "\nCannot start Pulse Lite: incompatible stored data.\n"
             f"Data home: {settings.data_dir}\n"
             "This location contains data in a different storage format. "
             "Data from earlier Pulse versions cannot be opened directly by this build.\n"
             f"Diagnostic: storage_format_incompatible:{exc.reason}\n\n"
-            "For an exact 0.4.2 database, create an explicit verified 0.4.3 copy:\n"
-            "  okto-pulse storage upgrade-copy --source-db ORIGINAL_DB --output-db NEW_DB\n"
+            "For a supported SQLite format, create an explicit verified copy:\n"
+            "  pulse-lite storage upgrade-copy --source-db ORIGINAL_DB --output-db NEW_DB\n"
             "This preserves the original, refuses schema drift and existing output files, "
             "and does not switch the active installation. Preserve the associated graph, "
             "uploads and metrics directories too.\n\n"
-            "To keep using this data home:\n"
-            "  1. Stop all Pulse processes using these data.\n"
-            "  2. Back up and manually rename the entire data home to an unused "
-            "backup location. Keep the backup to access with its original version.\n"
-            "  3. Run 'okto-pulse init', then 'okto-pulse serve' to create "
-            "a fresh installation at the same path.\n"
+            "For a fresh installation, select a separate directory with "
+            "'pulse-lite init --home NEW_HOME', then use 'pulse-lite serve --home NEW_HOME'.\n"
             "If DATABASE_URL, KG_BASE_DIR, UPLOAD_DIR or METRICS_DIR point outside "
             "the data home, preserve those locations too and select fresh paths "
             "before initializing.\n"
@@ -1642,7 +1638,10 @@ def cmd_storage_upgrade(args):
         from pulse_lite.adapters.current_relational_schema import _read_without_side_effects
         with _read_without_side_effects(args.source_db.expanduser().resolve()) as source:
             version = source.execute('PRAGMA main.user_version').fetchone()[0]
-        if version == 407:
+        if version == 408:
+            from pulse_lite.adapters.lite_progress_storage_upgrade import upgrade_lite_progress_copy
+            result = upgrade_lite_progress_copy(args.source_db, args.output_db)
+        elif version == 407:
             from pulse_lite.adapters.amendment_storage_upgrade import upgrade_amendment_copy
             result = upgrade_amendment_copy(args.source_db, args.output_db)
         elif version == 406:
@@ -1660,7 +1659,7 @@ def cmd_storage_upgrade(args):
     if args.json:
         print(json.dumps(result, ensure_ascii=True))
     else:
-        print(f"Verified 0.4.3 database copy: {result['output_database']}")
+        print(f"Verified database copy: {result['output_database']}")
         print(f"Preserved {len(result['preserved_tables'])} source tables. Source database unchanged.")
         print(f"Storage format: {result['source_schema_version']} -> {result['target_schema_version']}.")
         print('The active installation was not switched. Keep the original database and its associated data directories.')

@@ -12,11 +12,10 @@ import json
 from pathlib import Path
 import sys
 
-WORKSPACE = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(WORKSPACE / "okto-pulse" / "src"),
-                str(WORKSPACE / "okto-pulse-core" / "src")]
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 
-from okto_pulse.community.adapters.readiness_rollback_assessment import (  # noqa: E402
+from pulse_lite.adapters.readiness_rollback_assessment import (  # noqa: E402
     assess_readiness_rollback,
 )
 
