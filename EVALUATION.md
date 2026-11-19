@@ -22,7 +22,8 @@ The pinned baseline and installed Lite candidate each passed 18 targeted
 Playwright cases. Twenty-six of 32 viewport capture pairs are
 pixel-identical. The focused Analytics runs passed 111 frontend tests and
 42 backend tests. The upstream frontend suite reported 3,102 passes and
-three failures.
+three failures. The full Lite frontend suite passed 3,109 tests across
+306 files.
 [Baseline evidence](BASELINE_LOCK.md).
 [UI evidence](UI_PRESERVATION_REPORT.md).
 

@@ -337,6 +337,7 @@ fixture and restarted from a home created by the restore command.
 
 The focused Help and Header suite passed 70 tests. The paired browser run
 verifies Quickstart, mobile help navigation, theme persistence and the Lite
-About label. All 79 frontend files passed package verification.
+About label. All 79 frontend files passed package verification. The full Lite
+frontend suite passed 3,109 tests across 306 files.
 [Wheel evidence](inventory/lite-help-wheel-verification.json).
 [Browser evidence](UI_PRESERVATION_REPORT.md).

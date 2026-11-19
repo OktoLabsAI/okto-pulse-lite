@@ -21,6 +21,12 @@
     "differences": ["reviewer policy", "Help", "About"]
   },
   "focused_help_and_header_tests_passed": 70,
+  "vitest": {
+    "files_passed": 306,
+    "tests_passed": 3109,
+    "elapsed_seconds": 864.44,
+    "log_sha256": "8b66cff2b5cd2677dfbba9241ed8c708e5035b5e52a37d714ebaaa79e3996b36"
+  },
   "build_log_sha256": "617c65c9c579166520451698a18b587016ebbac4af924dec5ab2c1467b0f8a3c",
   "live_smoke_log_sha256": "a46f44b7040eafe99eb33f3e4bdde90289e02c7090da7b33ba78e66e0dabcabf",
   "browser_log_sha256": "eadff04ba33734101e9afb92772ef9703e5669e374ded9597c102469172d156f"

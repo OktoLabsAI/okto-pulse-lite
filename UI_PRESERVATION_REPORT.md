@@ -81,3 +81,6 @@ and mobile views of reviewer policy, Help and About.
 [Baseline captures](output/playwright/r5-public-baseline-help-verified).
 [Lite captures](output/playwright/r5-public-candidate-help-verified).
 [Pixel measurements](inventory/visual-comparison-lite-help.json).
+
+The complete Lite Vitest run passed 3,109 tests across 306 files.
+[Wheel and frontend verification](inventory/lite-help-wheel-verification.json).
