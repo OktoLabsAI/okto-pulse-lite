@@ -1,0 +1,58 @@
+{
+  "case": "A45",
+  "core_tag_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "community_tag_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lite_wheel_sha256": "a1cb90d870c76ad96462d964bb164276648a1ea8c120c10e7f6d91a664811dab",
+  "runtime": "Installed wheel, real Streamable MCP with a board-assigned local key, synthetic SQLite home.",
+  "tool_names": [
+    "pulse_card_save",
+    "pulse_criterion_save",
+    "pulse_decision_save",
+    "pulse_discovery_save",
+    "pulse_knowledge_propose",
+    "pulse_knowledge_search",
+    "pulse_list",
+    "pulse_message_post",
+    "pulse_next",
+    "pulse_project_save",
+    "pulse_read",
+    "pulse_relation_save",
+    "pulse_report_progress",
+    "pulse_requirement_save",
+    "pulse_resource_save",
+    "pulse_retire",
+    "pulse_scenario_save",
+    "pulse_spec_save",
+    "pulse_transition"
+  ],
+  "resource_uris": [
+    "pulse-lite://guides/bootstrap",
+    "pulse-lite://guides/discovery",
+    "pulse-lite://guides/execution",
+    "pulse-lite://guides/knowledge",
+    "pulse-lite://guides/progress",
+    "pulse-lite://guides/project-resources",
+    "pulse-lite://guides/recovery",
+    "pulse-lite://guides/specification"
+  ],
+  "mcp_dispatch": {
+    "okto_pulse_get_analytics": "unknown_tool",
+    "okto_pulse_create_guideline": "unknown_tool",
+    "okto_pulse_create_guideline_revision": "unknown_tool",
+    "okto_pulse_list_default_guideline_candidates": "unknown_tool",
+    "okto_pulse_update_default_guideline_refs": "unknown_tool"
+  },
+  "positive_mcp_control": "pulse_next resolved the assigned board.",
+  "crosswalk_destination_for_probed_tools": "REST/UI-only",
+  "contract_scope": "The pulse_read and pulse_list type enums omit the probed Analytics and Guideline catalog surfaces. Effective Guideline context and current board progress remain readable through their respective Lite contracts.",
+  "rest_on_same_runtime": [
+    "GET /api/v1/analytics/overview",
+    "GET /api/v1/boards/{board_id}/analytics/coverage/canonical",
+    "GET /api/v1/boards/{board_id}/analytics/delivery-intelligence",
+    "GET /api/v1/guidelines/default-candidates"
+  ],
+  "ui_and_persisted_behavior": [
+    "inventory/r5-analytics-preservation-verification.json",
+    "inventory/r5-guidelines-parity-verification.json"
+  ]
+}

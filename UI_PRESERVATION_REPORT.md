@@ -197,3 +197,12 @@ error response to report a failed removal.
 [Tagged captures](output/playwright/r5-guidelines-parity/baseline).
 [Lite captures](output/playwright/r5-guidelines-parity/lite).
 [Paired Guidelines verification](inventory/r5-guidelines-parity-verification.json).
+
+The paired Kanban comparison created all three Card types through the
+original modal and exercised the type filter, inline edit and dependency
+picker. After restart, the Test showed its linked scenario and the Bug
+showed the original Task in Done. The Stories comparison captured the
+restored Story with its edited description and verified it after restart.
+[Tagged captures](output/playwright/r5-kanban-preservation/baseline).
+[Lite captures](output/playwright/r5-kanban-preservation/lite).
+[Paired Kanban and Stories verification](inventory/r5-kanban-preservation-verification.json).

@@ -133,6 +133,14 @@ FORMAL_REMOVALS = {
     "submit_implementation_target_execution_receipt": "R03",
 }
 
+VERIFIED_UI_ONLY_TOOLS = frozenset({
+    "get_analytics",
+    "create_guideline",
+    "create_guideline_revision",
+    "list_default_guideline_candidates",
+    "update_default_guideline_refs",
+})
+
 
 POLICY_DELTAS = {
     "allow_agent_self_answering": (
@@ -420,7 +428,9 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
         use_cases = used_by_tool.get(row["id"], set())
         shared_routes = sorted({route for symbol in use_cases for route in routes_by_use_case[symbol]})
         verification = "PENDING implementation and equivalence tests"
-        if name in {
+        if name in VERIFIED_UI_ONLY_TOOLS:
+            verification = "PASS native UI and absent from Lite MCP; inventory/r5-mcp-rest-boundary-verification.json"
+        elif name in {
             "create_story", "update_story", "create_ideation", "update_ideation",
             "create_refinement", "update_refinement", "link_story_to_ideation",
         }:

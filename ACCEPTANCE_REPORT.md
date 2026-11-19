@@ -100,6 +100,31 @@ added. The focused run passed 89 backend tests and 160 frontend tests.
 Two Chromium cases passed on each runtime.
 [Paired Analytics verification](inventory/r5-analytics-preservation-verification.json).
 
+A07, A55, A63 and A64 passed. Both shipped frontends created a Task, Test
+and Bug in Kanban. Both saved an inline title edit, linked a dependency,
+hid and restored the Test with the type filter and deleted a disposable
+Task. Stories supported creation, search, inline editing, archive and
+restore. The native Story delete route implements archive, including
+removal from the active list. After restarting both processes, Chromium
+and REST recovered the same Story fields, Card dependency, Test scenario
+and Bug origin. Separate installed checks also verified Guidelines,
+Knowledge, scope progress and gate policy across restart.
+
+The installed Lite agent added, replayed and removed an explicit
+`corrects` relation for the Bug created by Chromium. REST and MCP kept
+the original Task in Done throughout, and the native origin reference
+still resolved after unlink. Three Chromium cases passed per runtime,
+along with 222 frontend and eight backend tests on Lite.
+[Paired Kanban and Stories verification](inventory/r5-kanban-preservation-verification.json).
+
+A45 passed against the installed wheel. Streamable MCP advertised 19
+tools and eight guides. A board-assigned agent could read the board guide
+and received an unknown-tool error for five old Analytics and Guideline
+catalog operations. Native REST reads succeeded on that runtime, while
+the paired browser evidence confirms the Analytics and Guideline catalog
+workflows in the original UI. The five crosswalk entries link to the probe.
+[Installed REST and MCP verification](inventory/r5-mcp-rest-boundary-verification.json).
+
 A81–A83 passed on the installed wheel. REST and MCP rejected Ideation and
 Refinement completion with the Resource Gate reason, and the Spec start with
 the configured validation reason. Chromium verified those diagnostics in the
