@@ -395,6 +395,11 @@ limit during concurrent suite runs and passed when rerun on its own.
 All 30 focused Code Traceability transport parity tests passed. The suite
 compares the real sealed Refinement snapshot in the REST and native MCP
 projections and verifies writer admission on both mutation transports.
+The authored-Learning recovery case passed on its own after an earlier
+concurrent run reported `pool_open_failed`. Both signed delivery closeout
+cases still fail with `delivery_current_verified_test_and_implementation_required`.
+The two failures reproduced with both original `v0.4.3` distributions
+installed from the pinned repositories.
 The cross-surface A92 audit remains open.
 
 The Knowledge search and proposal handlers now use the Core application's
