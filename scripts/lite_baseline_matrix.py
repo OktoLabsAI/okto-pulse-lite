@@ -144,6 +144,9 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/services/code_traceability_gate.py"): ("M03/M08", "Apply the Spec evidence disposition to a direct start."),
     ("core", "src/okto_pulse/core/services/gate_contracts.py"): ("M03/M08", "Identify the configured Spec validation prerequisite for a start from review."),
     ("core", "src/okto_pulse/core/application/use_cases/mcp_spec_crud.py"): ("M02/M03", "Keep native Spec create and update in the Lite writer's transaction."),
+    ("core", "src/okto_pulse/core/application/use_cases/mcp_card_crud.py"): ("M02/M06/M07", "Keep native Card creation and updates in the Lite writer's transaction."),
+    ("core", "src/okto_pulse/core/application/use_cases/card_crud.py"): ("M02/M06/K04", "Keep native Card dependency writes in the Lite writer's transaction."),
+    ("core", "src/okto_pulse/core/application/use_cases/knowledge_propagation.py"): ("M02/M06/K09", "Keep governed Card Knowledge creation in the Lite writer's transaction."),
     ("core", "src/okto_pulse/core/application/use_cases/spec_crud.py"): ("M02/M03", "Share native Spec update permissions with Lite authoring."),
     ("core", "src/okto_pulse/core/services/effective_resource_propagation.py"): ("M02/M03/K09", "Use native Knowledge assignments for the Lite Spec create path."),
     ("core", "src/okto_pulse/core/application/service_catalog.py"): ("M02/M03/K09", "Expose native Knowledge inheritance to the Spec create command."),
@@ -264,6 +267,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = "CHECKPOINT native Card and planning conversations; tests/test_lite_mcp_messages.py"
         elif destination == "pulse_spec_save":
             verification = "CHECKPOINT native Spec authoring and validation summary; tests/test_lite_mcp_specs.py"
+        elif destination == "pulse_card_save" or name in {"add_card_dependency", "remove_card_dependency"}:
+            verification = "CHECKPOINT native Card authoring, dependencies and REST reads; tests/test_lite_mcp_cards.py"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

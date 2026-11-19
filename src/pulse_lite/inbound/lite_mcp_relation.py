@@ -13,12 +13,15 @@ from core.application.use_cases.spec_dependencies import (
 )
 from core.domain.delivery_inventory import delivery_digest
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
-from core.repositories import PulseUnitOfWork
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.inbound.lite_mcp_cards import save_card_dependency
 from pulse_lite.inbound.lite_mcp_corrections import save_correction
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_progress import _accessible_board, _target, transition_revision
+from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
+
+_CARD_SCOPES = {*CARD_TYPE_BY_TARGET, "card"}
 
 
 class UnsupportedRelation(ValueError):
@@ -66,7 +69,7 @@ async def _link_discovery(arguments: dict, actor: ActorContext, uow: CommunityUn
     return response
 
 
-async def save_relation(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+async def save_relation(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     source = arguments["source"]
     target = arguments["target"]
     operation = arguments["operation"]
@@ -74,6 +77,8 @@ async def save_relation(arguments: dict, actor: ActorContext, uow: PulseUnitOfWo
         return await save_correction(arguments, actor, uow)
     if arguments["relation_type"] == "feeds_ideation":
         return await _link_discovery(arguments, actor, uow)
+    if arguments["relation_type"] == "precedes" and source["type"] in _CARD_SCOPES and target["type"] in _CARD_SCOPES:
+        return await save_card_dependency(arguments, actor, uow)
     if arguments["relation_type"] != "precedes" or source["type"] != "spec" or target["type"] != "spec":
         raise UnsupportedRelation("relation_binding_unavailable")
 

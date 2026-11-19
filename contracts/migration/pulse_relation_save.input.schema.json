@@ -185,6 +185,62 @@
       "if": {
         "properties": {
           "relation_type": {
+            "const": "precedes"
+          },
+          "source": {
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "card",
+                  "task",
+                  "test",
+                  "bug"
+                ]
+              }
+            }
+          },
+          "target": {
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "card",
+                  "task",
+                  "test",
+                  "bug"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected_revision": {
+            "minimum": 1
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "expected_edition"
+              ]
+            },
+            {
+              "required": [
+                "reason"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "relation_type": {
             "const": "corrects"
           }
         }

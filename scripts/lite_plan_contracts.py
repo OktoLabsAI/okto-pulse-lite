@@ -225,15 +225,46 @@ def input_for(models: dict, tools: dict) -> dict:
     }
 
     card_variants = []
+    knowledge_selection = dto("KnowledgePropagationEnvelopeV2")
+    for field in ("idempotency_key", "expected_revision"):
+        knowledge_selection["properties"].pop(field)
+    knowledge_selection["required"].remove("idempotency_key")
+    bug_fields = ("severity", "expected_behavior", "observed_behavior", "steps_to_reproduce", "action_plan")
     for kind in ("task", "test", "bug"):
         create = dto("CardCreate")
         patch = dto("CardUpdate", patch=True)
         for schema in (create, patch):
-            for field in ("board_id", "spec_id", "card_type"):
+            for field in ("board_id", "spec_id", "card_type", "screen_mockups", "skip_task_requirement_link_gate"):
                 schema["properties"].pop(field, None)
                 if field in schema.get("required", []):
                     schema["required"].remove(field)
-        card_variants.extend(save_variant("card_type", kind, "card_id", create, patch, spec_id=IDENTIFIER))
+            schema["properties"]["depends_on"] = array(IDENTIFIER, uniqueItems=True)
+            if kind != "bug":
+                for field in (*bug_fields, "origin_task_id", "linked_test_task_ids"):
+                    schema["properties"].pop(field, None)
+        create["properties"]["knowledge_propagation"] = knowledge_selection
+        patch["properties"].pop("position")
+        patch["properties"]["title"] = create["properties"]["title"]
+        patch["properties"]["priority"] = create["properties"]["priority"]
+        if kind == "test":
+            scenarios = array(IDENTIFIER, minItems=1)
+            create["properties"]["test_scenario_ids"] = scenarios
+            patch["properties"]["test_scenario_ids"] = scenarios
+            create["required"].append("test_scenario_ids")
+        if kind == "bug":
+            create["properties"].update({
+                "origin_task_id": IDENTIFIER,
+                "severity": choices("critical", "major", "minor"),
+                "expected_behavior": TEXT, "observed_behavior": TEXT,
+            })
+            patch["properties"]["severity"] = create["properties"]["severity"]
+            create["required"].extend(("origin_task_id", "severity", "expected_behavior", "observed_behavior"))
+        variants = save_variant(
+            "card_type", kind, "card_id", create, patch, board_id=spec_authoring["board_id"], spec_id=IDENTIFIER,
+        )
+        for variant in variants:
+            variant["properties"]["request_id"] = spec_authoring["request_id"]
+        card_variants.extend(variants)
 
     requirement_variants = []
     for kind, model in (
@@ -307,6 +338,17 @@ def input_for(models: dict, tools: dict) -> dict:
                 "if": {"properties": {"operation": constant("remove")}},
                 "then": {"required": ["reason"]},
                 "else": {"not": {"required": ["reason"]}},
+            },
+        },
+        {
+            "if": {"properties": {
+                "relation_type": constant("precedes"),
+                "source": {"properties": {"type": choices(*CARD_SCOPE_TYPES)}},
+                "target": {"properties": {"type": choices(*CARD_SCOPE_TYPES)}},
+            }},
+            "then": {
+                "properties": {"expected_revision": {"minimum": 1}},
+                "not": {"anyOf": [{"required": ["expected_edition"]}, {"required": ["reason"]}]},
             },
         },
         {
@@ -494,7 +536,7 @@ def input_for(models: dict, tools: dict) -> dict:
             "criterion_id", criterion, closed(criterion["properties"], minProperties=1),
         ),
         "pulse_scenario_save": versioned_spec_child("scenario_id", scenario_create, scenario_patch),
-        "pulse_card_save": {"oneOf": card_variants},
+        "pulse_card_save": {"type": "object", "oneOf": card_variants},
         "pulse_report_progress": closed({
             **board, "card_id": IDENTIFIER, **concurrent, "summary": TEXT,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},

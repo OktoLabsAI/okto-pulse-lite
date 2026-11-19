@@ -223,3 +223,19 @@ An offline wheel installed outside the checkout repeated the Spec
 integration on an independent SQLite database. It listed thirteen tools
 and eight guides, loaded version 3 of the specification guide and
 validated the 38 packaged schemas.
+
+The Card authoring integration creates a Task, Test and Bug in an
+in-progress Spec and edits them through the native writer. It checks
+Test scenario links, Bug origin and severity, selective Knowledge
+snapshots, board isolation and permission denials. A REST dependency
+removal invalidates the previous Card revision. Bulk replacement and
+single-edge `precedes` writes share the native graph, which reports the
+direction from prerequisite to dependent. A rejected cycle and an
+invalid staged response leave the Card and receipt unchanged.
+
+The Card integration passed on SQLite. A separate regression run passed
+98 tests across the isolated MCP host, planning, progress, completion,
+lineage and native Knowledge. The offline wheel installed outside the
+checkout repeated the Card integration on a new SQLite database, listed
+fourteen tools and eight guides, and validated all 38 packaged schemas.
+The active listener continues to use the baseline catalog.

@@ -121,6 +121,7 @@ class McpCreateCardUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpCreateCardResult:
         board = await load_accessible_board(uow, command.board_id, actor)
         if board is None:
@@ -146,6 +147,7 @@ class McpCreateCardUseCase:
             ),
             actor=actor,
             uow=uow,
+            commit_changes=commit_changes,
         )
         return McpCreateCardResult(None, knowledge_mutation=mutation)
 
@@ -216,6 +218,7 @@ class McpUpdateCardUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpUpdateCardResult:
         service = uow.services.cards
         existing = await _get_card_in_scope(
@@ -238,7 +241,8 @@ class McpUpdateCardUseCase:
             actor_name=actor.actor_name,
             activity_details=command.activity_details,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpUpdateCardResult(updated)
 
 

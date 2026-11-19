@@ -135,7 +135,7 @@ def _pending(item: ScopePending, target: dict, *, blocking: bool) -> dict:
 async def _guide(
     target: _Target, *, actor: ActorContext, uow: CommunityUnitOfWork,
     scope: AuthoredProgressScope | None = None, revision: int | None = None,
-    cursor: str | None = None, limit: int = 25,
+    cursor: str | None = None, limit: int | None = 25,
 ) -> dict:
     board_id = target.board.id
     entity_id = target.entity.id
@@ -250,7 +250,7 @@ async def _guide(
         offset = int(match[2])
         if offset >= len(pending):
             raise LiteToolError("VALIDATION_ERROR", "progress_cursor_invalid", "The guide cursor is invalid.")
-    end = offset + limit
+    end = len(pending) if limit is None else offset + limit
     return {
         **payload, "pending": pending[offset:end],
         "next_cursor": f"progress-v1:{identity}:{end}" if end < len(pending) else None,

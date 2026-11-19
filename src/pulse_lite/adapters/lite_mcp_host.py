@@ -33,6 +33,7 @@ from pulse_lite.adapters.mcp_host import (
     _OutcomeToolResult, _sqlite_contention_outcome,
 )
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
+from pulse_lite.inbound.lite_mcp_cards import save_card
 from pulse_lite.inbound.lite_mcp_context import read_board_context
 from pulse_lite.inbound.lite_mcp_discovery import save_discovery
 from pulse_lite.inbound.lite_mcp_messages import post_message, read_thread
@@ -229,7 +230,7 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
         ("pulse_list", "List work within a board in bounded pages.", _list, True, False),
         ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),
         ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),
-        ("pulse_relation_save", "Manage Spec precedence, corrective Bug links and Story origins.", save_relation, False, True),
+        ("pulse_relation_save", "Manage Spec and Card precedence, corrective Bug links and Story origins.", save_relation, False, True),
         ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),
         ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),
         ("pulse_requirement_save", "Create or edit a typed requirement in a Draft Spec.", save_requirement, False, True),
@@ -238,6 +239,7 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
         ("pulse_discovery_save", "Create or edit a Story, Ideation or Refinement.", save_discovery, False, True),
         ("pulse_message_post", "Post a native question, answer, Card comment or choice.", post_message, False, True),
         ("pulse_spec_save", "Create or edit a Spec with native lineage and validation.", save_spec, False, True),
+        ("pulse_card_save", "Create or edit a Task, Test or Bug and its prerequisites.", save_card, False, True),
     ):
         tool = _LiteTool(
             name=name, description=description,

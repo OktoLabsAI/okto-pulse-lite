@@ -439,6 +439,7 @@ class CreateCardKnowledgeV2UseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> KnowledgeMutationUseCaseResult:
         envelope = getattr(command.data, "knowledge_propagation", None)
         if not isinstance(envelope, KnowledgePropagationEnvelopeV2):
@@ -509,7 +510,8 @@ class CreateCardKnowledgeV2UseCase:
                 parent=parent,
                 receipt=preflight,
             )
-            await commit(uow)
+            if commit_changes:
+                await commit(uow)
             return _mutation_result(uow.services, preflight)
         if not isinstance(preflight, KnowledgeMutationPreparation):
             raise TypeError("knowledge_propagation_preflight_result_invalid")
@@ -536,7 +538,8 @@ class CreateCardKnowledgeV2UseCase:
             )
         )
         receipt = await uow.services.knowledge_propagation.mutate(preflight)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return _mutation_result(uow.services, receipt)
 
 

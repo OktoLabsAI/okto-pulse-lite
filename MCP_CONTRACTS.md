@@ -43,6 +43,26 @@ and conflict checks cover both endpoints. The integration test checks replay,
 conflicting arguments, concurrent writers, graph direction and tombstones in
 SQLite. See [the persistence test](tests/test_skm_spec_dependency_persistence.py).
 
+## Card authoring and precedence
+
+Use `pulse_card_save` with a board, owning Spec and `card_type` of `task`,
+`test` or `bug`. Omit `card_id` to create a Card in `not_started`.
+Tests need scenario IDs. Bugs need an origin from the owning Spec, a
+severity and the expected and observed behavior. An optional governed
+Knowledge selection can attach a reference or snapshot at creation.
+
+On edit, supply `card_id` and the current `revision` from `pulse_next`
+or the previous save as `expected_revision`. Missing fields preserve
+their values. An explicit `patch.depends_on` replaces the active Card's
+same-board prerequisite list. Send an empty list to clear its edges.
+The response includes the native Card and current blocking items.
+
+To change one `precedes` edge, call `pulse_relation_save` with the
+prerequisite as `source`, the dependent Card as `target` and the
+dependent Card's current `revision` as `expected_revision`. The native
+Card dependency guard checks both endpoints and rejects cycles.
+Retry the same arguments with the original `request_id` for exact replay.
+
 ## Corrective Bugs
 
 To add a `corrects` relation, send the Bug as `source` and its native origin

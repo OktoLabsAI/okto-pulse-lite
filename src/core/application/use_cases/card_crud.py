@@ -571,6 +571,7 @@ class AddCardDependencyUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> AddCardDependencyResult:
         service = uow.services.cards
         card = await _get_card_for_actor(
@@ -602,7 +603,8 @@ class AddCardDependencyUseCase:
 
         dep = await service.add_dependency(command.card_id, command.depends_on_id, actor_id=actor.actor_id)
         dependency_id = dep.id
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return AddCardDependencyResult(dependency_id)
 
 
@@ -630,6 +632,7 @@ class RemoveCardDependencyUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> RemoveCardDependencyResult:
         service = uow.services.cards
         source = await _load_card_for_actor(
@@ -663,7 +666,8 @@ class RemoveCardDependencyUseCase:
         )
         if not removed:
             raise EntityNotFoundError("dependency", command.card_id)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return RemoveCardDependencyResult()
 
 

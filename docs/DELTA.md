@@ -213,6 +213,12 @@ existing commands. The writer pins completed Refinement provenance,
 propagates eligible resources, verifies the current Spec version and
 uses the native scenario and mockup collection fences. The saved Spec,
 validation summary and replay receipt share the write transaction.
+
+`pulse_card_save` uses native Card authoring, traceability links and
+optional Knowledge selection. It can replace a Card's prerequisites in
+the same transaction as its content. A `precedes` edge between Cards
+uses the same native add and remove commands. Native changes to the
+dependency graph advance the dependent Card's revision for both tools.
 `GET /specs/{id}/validation-cycle` and the Lite writer use the same
 validation summary calculation.
 

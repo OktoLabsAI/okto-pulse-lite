@@ -27,9 +27,9 @@
     {
       "name": "execution",
       "uri": "pulse-lite://guides/execution",
-      "version": 3,
-      "sha256": "92fbeee76d3af96066f32d725627f6ce2fdf67565351cd3da0d633b5489a2cdb",
-      "content_bytes": 755,
+      "version": 4,
+      "sha256": "44633d4a1ef59378c11f2c0cb6d5c39569058a9bd734d47e08fd928f96d2170e",
+      "content_bytes": 551,
       "token_budget": 768
     },
     {
