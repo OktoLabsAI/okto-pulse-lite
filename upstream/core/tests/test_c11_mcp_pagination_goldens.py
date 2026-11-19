@@ -392,7 +392,7 @@ async def test_list_cards_by_status_empty_mode_exact_golden_and_archived_total(
             ["card_progress", "card_ns0", "card_ns1"],
         ),
         ("not_started", ["card_ns0", "card_ns1"]),
-        ("started", []),
+        ("in_progress", ["card_progress"]),
     ],
 )
 async def test_list_cards_by_status_modes_preserve_semantics_and_total_all(
@@ -422,14 +422,15 @@ async def test_list_cards_by_status_include_archived_is_explicit_and_projected(
     payload = await mcp_call(
         "okto_pulse_list_cards_by_status",
         board_id=c11_graph["board"],
-        status="started",
         include_archived=True,
     )
 
     assert payload["include_archived"] is True
     assert payload["total_all"] == 6
-    assert payload["filtered_count"] == 1
-    assert payload["cards"] == [_card_golden(c11_graph, "card_archived", "started", 0)]
+    assert payload["filtered_count"] == 6
+    assert [card for card in payload["cards"] if card["archived"]] == [
+        _card_golden(c11_graph, "card_archived", "started", 0),
+    ]
 
 
 @pytest.mark.asyncio
@@ -437,6 +438,7 @@ async def test_list_cards_by_status_include_archived_is_explicit_and_projected(
     "filter_args",
     [
         {"status": "not-a-status"},
+        {"status": "started"},
         {"priority": "not-a-priority"},
     ],
 )

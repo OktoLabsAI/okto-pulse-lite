@@ -37,7 +37,7 @@ A35,`src/core` interno,PASS,inventory/lite-ancestry-wheel-verification.json
 A36,`src/pulse_lite` interno,PASS,inventory/lite-ancestry-wheel-verification.json
 A37,UI+API+MCP no processo instalado,PASS,inventory/lite-ancestry-wheel-verification.json
 A38,`serve` auto-init idempotente,PASS,inventory/lite-ancestry-wheel-verification.json
-A39,SQLite/revisions/locks,CHECKPOINT,inventory/local-wheel-smoke.json
+A39,SQLite/revisions/locks,PASS,tests/test_relational_schema_transaction.py; tests/test_data_home_identity.py; tests/test_mcp_sqlite_contention_outcome.py; tests/test_uow_begin_write_by_http_method.py; tests/test_lite_mcp_projects.py
 A40,backup/recusa de stores incompatíveis.,PASS,inventory/lite-ancestry-wheel-verification.json; tests/test_joint_recovery_snapshot.py
 A41,19 tools exatamente,PASS,inventory/lite-ancestry-wheel-verification.json
 A42,8 resources exatamente,PASS,inventory/lite-ancestry-wheel-verification.json; tests/test_lite_operational_resources.py

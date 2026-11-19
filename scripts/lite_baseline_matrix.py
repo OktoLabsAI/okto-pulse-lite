@@ -87,6 +87,13 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_bug01_a2_confirm_consumability.py": {"test_a2_same_spec_inert_confirmation_rejected_before_persist"},
+    "tests/test_card5_worker_snapshot_lifecycle.py": {"test_cancelled_graph_scan_drains_before_lifecycle_and_reraise"},
+    "tests/test_c11_mcp_pagination_goldens.py": {
+        "test_list_cards_by_status_modes_preserve_semantics_and_total_all",
+        "test_list_cards_by_status_include_archived_is_explicit_and_projected",
+        "test_list_cards_by_status_rejects_invalid_enum_filters",
+    },
     "tests/test_board_governance_critical_context_wiring.py": {
         "test_card_move_resolves_full_context_before_status_mutation",
         "test_guard_disabled_records_decision_without_context_fingerprint",
@@ -384,6 +391,15 @@ FILE_DELTAS = {
     ("core", "tests/test_board_governance_observability.py"): (
         "M08/R02", "Verify safe metrics when an effective board context policy changes.",
     ),
+    ("core", "tests/test_c11_mcp_pagination_goldens.py"): (
+        "M03/M08", "Exercise active Card filters and retain explicit access to archived history.",
+    ),
+    ("core", "tests/test_bug01_a2_confirm_consumability.py"): (
+        "M01/A1-07", "Use a real criterion identity so the preserved test reaches the native regression consumability gate.",
+    ),
+    ("core", "tests/test_card5_worker_snapshot_lifecycle.py"): (
+        "M01/M11", "Verify the preserved off-loop durability step finishes under the writer fence before cancellation escapes.",
+    ),
     ("community", "docs/ARCHITECTURE.md"): (
         "M01/R07", "Record the measured relocated Community-to-Core import inventory.",
     ),
@@ -395,6 +411,9 @@ FILE_DELTAS = {
     ),
     ("community", "tests/test_architecture_start_transition.py"): (
         "M08/A1-06/A1-07", "Check the native blocker for a scenario with no linked active delivery cards.",
+    ),
+    ("community", "tests/test_data_home_identity.py"): (
+        "M12", "Isolate default database identity checks from the surrounding test runner configuration.",
     ),
     **{
         ("core", f"src/okto_pulse/core/{path}"): SPEC_VALIDATION_DELTA

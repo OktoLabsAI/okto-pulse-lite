@@ -291,6 +291,39 @@
         "preserved_unmarked_store": true
       }
     },
+    "single_distribution_audits": {
+      "source_commit": "4ce8865e",
+      "wheel_sha256": "26aedf3cbfe7c16f67d75aedb09079fec019e155366f7f8d4cf8b96d5ee91e10",
+      "payload_sha256": "adc5f6a6a836f78311893a007249150834386f935c7c239b30762c0fb0bf61a3",
+      "source_members": 1466,
+      "installed_members": 1470,
+      "af41_surfaces": ["manifest", "lock", "source", "ledger", "wheel"],
+      "af41_findings": 0,
+      "f16_ownership_rows": 9636,
+      "f16_findings": 0,
+      "f16_documentation_findings": 0,
+      "runtime_smoke": {
+        "tools": 19,
+        "resources": 8,
+        "restart": true,
+        "full_backup_restored": true,
+        "backup_source_files": 1681,
+        "preserved_unmarked_store": true
+      }
+    },
+    "sqlite_revision_and_lock_verification": {
+      "acceptance": "A39",
+      "tests_passed": 40,
+      "real_writer_contention_and_exactly_once_recovery": true,
+      "http_write_reservation_and_rollback": true,
+      "optimistic_board_revision": true,
+      "test_home_identity_and_lock": true
+    },
+    "baseline_fixture_reconciliation": {
+      "reproduced_on_pinned_core": ["amendment_consumability", "worker_cancellation"],
+      "amendment_and_worker_cases_passed": 5,
+      "card_filters_and_archived_projection_cases_passed": 17
+    },
     "source_boundary_audit": {
       "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
       "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",

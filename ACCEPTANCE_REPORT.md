@@ -328,6 +328,26 @@ findings. Its isolated smoke initially timed out at startup while the
 broad suites were active. A new test home with a longer startup window
 passed provenance, boot, restart and restore. The smoke restored 1,681
 files and preserved the bytes of the incompatible test store.
+The wheel for `4ce8865e` passed AF41 on the manifest, lock, source,
+ownership ledger and installed wheel. It also passed F16 with 9,636
+ownership rows and zero findings or documentation discrepancies. Its
+isolated smoke verified source and installed bytes, restart, restoration
+of 1,681 files and preservation of the unmarked test store.
+
+A39 passed all 40 SQLite, revision and lock tests. The run exercised write
+reservations, rollback and release on cancellation, real SQLite contention,
+typed retry responses and exactly-once recovery, HTTP write transaction
+boundaries, optimistic board revisions and ownership of the selected local
+data home. The data-home tests isolate their configured paths from the
+runner so each test exercises the store it names.
+
+The Card pagination follow-up passed 17 checks for active filters, explicit
+archived readback and closed input validation. Two failures also reproduced
+on the pinned Core with the same expected and observed behavior. The
+amendment fixture now supplies a current criterion identity so it reaches
+the regression-consumability guard. The worker fixture verifies that graph
+durability finishes off the event loop before cancellation is propagated
+and while the write lease remains held. Both modules passed all five cases.
 
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private
@@ -543,7 +563,7 @@ tests passed, including rollback and concurrent replay.
 | A01 | Both tag objects, commit IDs and tree hashes resolved from the upstream repositories | Pass |
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
-| A33–A40 | [Installed wheel and recovery](inventory/lite-ancestry-wheel-verification.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py) | A33–A38 and A40 passed. The CLI initialized, restarted and restored outside the checkout and refused the incompatible fixture. General SQLite revision and lock coverage remains tracked under A39. |
+| A33–A40 | [Installed wheel and recovery](inventory/lite-ancestry-wheel-verification.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [SQLite writer transactions](tests/test_relational_schema_transaction.py), [contention and recovery](tests/test_mcp_sqlite_contention_outcome.py) | All eight passed. The CLI initialized, restarted and restored outside the checkout. A39 passed the isolated 40-case SQLite, revision and lock run. |
 | A41–A47 | [Installed listener](inventory/lite-ancestry-wheel-verification.json), 19 inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence](tests/test_skm_spec_dependency_persistence.py), [Spec authoring](tests/test_lite_mcp_specs.py), [Spec child authoring](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), [native conversations](tests/test_lite_mcp_messages.py), [Card authoring](tests/test_lite_mcp_cards.py), [Knowledge search and proposals](tests/test_lite_mcp_knowledge.py), [retirement](tests/test_lite_mcp_retire.py), [project administration](tests/test_lite_mcp_projects.py), [resource authoring](tests/test_lite_mcp_resources.py), crosswalk and schema diffs | A41–A43 passed. The smoke checked the advertised schemas and authenticated a native project read on all three launches. Field-level preservation coverage remains in progress. |
 | A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress](tests/test_lite_mcp_progress.py), [corrective Bugs](tests/test_lite_mcp_corrections.py) and [native completion](tests/test_lite_completion.py) | The isolated host verifies atomic report and guide, shared scenarios and corrective Bugs. REST verifies scope extension in the active Spec edition and completion from current results. The tests include advisory and blocking boards, stale results and unassigned criteria. Final release acceptance remains pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Eighteen paired cases passed on each server. Twenty-six of 32 capture pairs are pixel-identical. The six differences cover reviewer policy, Help and About. Full visual and interaction coverage remains pending. |

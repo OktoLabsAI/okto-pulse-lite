@@ -19,6 +19,12 @@ from pulse_lite.data_home import (
 )
 
 
+@pytest.fixture(autouse=True)
+def use_test_storage_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("DATABASE_URL", "KG_BASE_DIR", "UPLOAD_DIR", "METRICS_DIR"):
+        monkeypatch.delenv(name, raising=False)
+
+
 def _clear_data_home_env(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("DATA_DIR", raising=False)
     monkeypatch.delenv("OKTO_PULSE_HOME", raising=False)

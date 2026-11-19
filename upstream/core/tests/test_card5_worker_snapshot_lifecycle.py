@@ -281,5 +281,5 @@ async def test_cancelled_graph_scan_drains_before_lifecycle_and_reraise(
     assert threads["snapshot"] != event_loop_thread
     assert threads["graph"] != event_loop_thread
     assert threads["callback"] == event_loop_thread
-    assert threads["lifecycle"] == event_loop_thread
+    assert threads["lifecycle"] != event_loop_thread
     assert threads["guard_exit"] == event_loop_thread

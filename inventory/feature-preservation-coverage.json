@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26905,
-    "MODIFY": 3383,
+    "KEEP": 26896,
+    "MODIFY": 3392,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -25081,7 +25081,7 @@
       "evidence": []
     },
     "files:community:tests/test_data_home_identity.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_decision_impact_read.py": {
@@ -34021,7 +34021,7 @@
       "evidence": []
     },
     "files:core:tests/test_bug01_a2_confirm_consumability.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_bug01_coverage_consumability.py": {
@@ -34117,7 +34117,7 @@
       "evidence": []
     },
     "files:core:tests/test_c11_mcp_pagination_goldens.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_c11_repository_checkout_resolution.py": {
@@ -34177,7 +34177,7 @@
       "evidence": []
     },
     "files:core:tests/test_card5_worker_snapshot_lifecycle.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_card6_delivery_ledger_contract.py": {
@@ -69301,7 +69301,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_bug01_a2_confirm_consumability.py#test_a2_same_spec_inert_confirmation_rejected_before_persist": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_bug01_coverage_consumability.py#test_cross_spec_claim_without_bug_membership_not_consumable": {
@@ -70061,7 +70061,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_c11_mcp_pagination_goldens.py#test_list_cards_by_status_include_archived_is_explicit_and_projected": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_c11_mcp_pagination_goldens.py#test_list_cards_by_status_invalid_window_returns_structured_error": {
@@ -70069,7 +70069,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_c11_mcp_pagination_goldens.py#test_list_cards_by_status_modes_preserve_semantics_and_total_all": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_c11_mcp_pagination_goldens.py#test_list_cards_by_status_optional_filters_are_server_side": {
@@ -70077,7 +70077,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_c11_mcp_pagination_goldens.py#test_list_cards_by_status_rejects_invalid_enum_filters": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_c11_mcp_pagination_goldens.py#test_list_cards_by_status_window_default_cap_offset_and_order": {
@@ -70481,7 +70481,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_card5_worker_snapshot_lifecycle.py#test_cancelled_graph_scan_drains_before_lifecycle_and_reraise": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_card5_worker_snapshot_lifecycle.py#test_exception_after_graph_callback_runs_lifecycle_before_reraise": {

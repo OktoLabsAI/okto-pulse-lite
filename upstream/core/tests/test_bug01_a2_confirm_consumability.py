@@ -65,12 +65,13 @@ async def _seed_same_spec_inert(db):
     db.add(Board(id=ids["board"], name="BUG-01 A2 Board", owner_id=USER_ID))
     db.add(Spec(
         id=ids["spec"], board_id=ids["board"], title="Bug spec", status=SpecStatus.DONE,
-        created_by=USER_ID, functional_requirements=["FR1"], acceptance_criteria=["AC1"],
+        created_by=USER_ID, functional_requirements=["FR1"],
+        acceptance_criteria=[{"id": "ac-inert", "text": "AC1"}],
         # The regression scenario lives on the BUG's OWN spec (same-spec) and is
         # NOT linked to the origin task -> Path A classifies it unrelated.
         test_scenarios=[{
             "id": ids["same_spec_scenario"], "title": "AC happy-path scenario",
-            "linked_criteria": [0], "status": "passed",
+            "linked_criteria": ["ac-inert"], "status": "passed",
         }],
         business_rules=[], api_contracts=[],
     ))
@@ -150,7 +151,7 @@ async def test_a2_same_spec_inert_confirmation_rejected_before_persist():
 
         # The new fail-closed code, NOT the old binding/precondition errors
         # (binding + reexecutable evidence are satisfied here).
-        assert exc.value.code == "coverage_not_gate_consumable"
+        assert exc.value.code == "coverage_not_gate_consumable", str(exc.value)
         facts = exc.value.facts or {}
         assert facts.get("routed_path") == "path_a"
         assert facts.get("resolver_reason") == "unrelated_scenario"
