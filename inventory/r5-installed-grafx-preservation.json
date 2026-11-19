@@ -1,0 +1,77 @@
+{
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "ce398c2b",
+  "wheel_sha256": "7ba256f68763126fe92783eda86efff337a7c36086b016a12f7c57a7b76f1801",
+  "grafx_version": "0.0.8",
+  "scope": "Physical tables, embedding spaces and recovery contracts opened read-only on copies.",
+  "homes": {
+    "baseline": {
+      "board": {
+        "catalogs_checked": 6,
+        "copies_checkpointed": 0,
+        "tables": 97,
+        "node_tables": 12,
+        "relationship_tables": 85,
+        "embedding_spaces": 11,
+        "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+        "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+      },
+      "global_discovery": {
+        "catalogs_checked": 1,
+        "copies_checkpointed": 0,
+        "tables": 11,
+        "node_tables": 4,
+        "relationship_tables": 7,
+        "embedding_spaces": 4,
+        "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+        "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+      }
+    },
+    "installed": {
+      "board": {
+        "catalogs_checked": 2,
+        "copies_checkpointed": 0,
+        "tables": 97,
+        "node_tables": 12,
+        "relationship_tables": 85,
+        "embedding_spaces": 11,
+        "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+        "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+      }
+    },
+    "initialized": {
+      "board": {
+        "catalogs_checked": 1,
+        "copies_checkpointed": 0,
+        "tables": 97,
+        "node_tables": 12,
+        "relationship_tables": 85,
+        "embedding_spaces": 11,
+        "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+        "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+      },
+      "global_discovery": {
+        "catalogs_checked": 1,
+        "copies_checkpointed": 1,
+        "tables": 11,
+        "node_tables": 4,
+        "relationship_tables": 7,
+        "embedding_spaces": 4,
+        "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+        "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+      }
+    },
+    "restored": {
+      "board": {
+        "catalogs_checked": 2,
+        "copies_checkpointed": 0,
+        "tables": 97,
+        "node_tables": 12,
+        "relationship_tables": 85,
+        "embedding_spaces": 11,
+        "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+        "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+      }
+    }
+  }
+}

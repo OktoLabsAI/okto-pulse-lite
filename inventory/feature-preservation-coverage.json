@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26839,
-    "MODIFY": 3449,
+    "KEEP": 26833,
+    "MODIFY": 3455,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -25005,7 +25005,7 @@
       "evidence": []
     },
     "files:community:tests/test_code_traceability_transport_parity.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_cognitive_closeout_source_observation.py": {
@@ -50697,7 +50697,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_code_traceability_transport_parity.py#test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_code_traceability_transport_parity.py#test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity": {
@@ -50709,19 +50709,19 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_code_traceability_transport_parity.py#test_local_rest_keeps_agent_only_start_human_and_returns_typed_403": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_code_traceability_transport_parity.py#test_local_rest_rejects_every_other_agent_submission_family": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_code_traceability_transport_parity.py#test_projection_output_parity_covers_every_subject_profile_and_scope": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_code_traceability_transport_parity.py#test_ts_comm_10_greenfield_absence_has_real_rest_mcp_parity": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_cognitive_closeout_source_observation.py#test_closeout_contract_does_not_accept_projected_graph_health": {

@@ -334,7 +334,13 @@ ownership rows and zero findings or documentation discrepancies. Its
 isolated smoke verified source and installed bytes, restart, restoration
 of 1,681 files and preservation of the unmarked test store.
 
-A66 passed on the same installed wheel. Starting against a disposable copy
+The wheel for `ce398c2b` passed the same external install, provenance,
+startup, restart and 1,681-file restore gates. It passed AF41 and F16 and
+refused a second init under a live local lock before creating the ownership
+marker or composing storage.
+[Installed release verification](inventory/r5-removal-release-verification.json).
+
+A66 passed on the `ce398c2b` installed wheel. Starting against a disposable copy
 of the actual Community format 408 database returned `STORE_INCOMPATIBLE`
 with exit code 2. The home still contained only `data/pulse.db` with the
 original SHA-256. The explicit 408 → 409 → 410 → 411 upgrades wrote fresh
@@ -374,12 +380,21 @@ checkpoint and cold reopen that preserve rows, a restorable snapshot and
 external WAL recovery that leaves the active database untouched. The init
 admission test also confirms that an existing live lock rejects another init
 before storage composition or creation of a Lite marker.
+The installed Grafx catalog comparison matched all 97 board tables, 11
+Global Discovery tables and their embedding spaces against the baseline.
+The restored home matched the two active board catalogs in the backed-up
+home. The Global Discovery fixture from explicit `init` required a
+checkpoint on its disposable copy before it could be opened read-only.
+[Installed Grafx catalog evidence](inventory/r5-installed-grafx-preservation.json).
 The 38 Board configuration and Decision review tests confirm the advisory
 fallback and preserved attribution and snapshots. All 93 retired-command
 tests passed against the Lite launcher, including the no-write cases. The
 standalone version test and 12 native documentation contract tests passed.
 The separate offline real-engine init test hit its 120-second subprocess
-limit during concurrent suite runs and remains open.
+limit during concurrent suite runs and passed when rerun on its own.
+All 30 focused Code Traceability transport parity tests passed. The suite
+compares the real sealed Refinement snapshot in the REST and native MCP
+projections and verifies writer admission on both mutation transports.
 The cross-surface A92 audit remains open.
 
 The Knowledge search and proposal handlers now use the Core application's

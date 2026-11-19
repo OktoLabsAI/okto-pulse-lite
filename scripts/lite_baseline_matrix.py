@@ -108,6 +108,13 @@ TEST_DELTA_SYMBOLS = {
         "test_operational_examples_do_not_teach_legacy_accessible_writes",
     },
     "tests/test_contextual_code_traceability_mcp.py": {"test_mcp_inventory_has_no_legacy_classification_mutation"},
+    "tests/test_code_traceability_transport_parity.py": {
+        "test_projection_output_parity_covers_every_subject_profile_and_scope",
+        "test_ts_comm_10_greenfield_absence_has_real_rest_mcp_parity",
+        "test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity",
+        "test_local_rest_keeps_agent_only_start_human_and_returns_typed_403",
+        "test_local_rest_rejects_every_other_agent_submission_family",
+    },
     "tests/test_degraded_kg_fallback.py": {
         "test_ts_dcf3aadd_kg_rule_exists_graph_state_keyed_kg_health_first",
         "test_ts_47cc9fc7_ac1_check_is_negative_wired",
@@ -729,6 +736,9 @@ FILE_DELTAS = {
     ("community", "tests/test_cli_removed_maintenance.py"): ("M01/R07", "Exercise the Lite console entry point and retain all retired-command no-write guards."),
     ("community", "tests/test_cli_init_lock_capability.py"): ("M01/M12", "Test init admission against a complete Lite home identity and a live local lock."),
     ("community", "tests/test_cli_version.py"): ("M01/R07", "Verify the version flag reports the single installed Lite distribution."),
+    ("community", "tests/test_code_traceability_transport_parity.py"): (
+        "M01/R07/A1-02", "Use the retained REST dependencies, writer admission and the sealed Refinement snapshot for transport parity.",
+    ),
     ("community", "tests/test_learning_materialization_writer.py"): ("M01/R07", "Resolve the Core graph test helpers from the unified and paired layouts."),
     ("community", "tests/test_af25_docs_truthfulness.py"): ("M01/R07", "Verify the relocated MCP host and keep the Core image patch guard."),
     ("community", "tests/test_af33_capstone_community_readiness.py"): ("M01/R07", "Compare the preserved Core contract and resolve historical inventory paths against the Lite adapters."),

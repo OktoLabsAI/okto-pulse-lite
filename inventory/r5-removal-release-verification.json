@@ -382,9 +382,26 @@
     "installed_reference_smoke": {"create_and_restart": true, "backup_and_restore": true, "rejected_unmarked_store_unchanged": true, "restored_files": 1681},
     "live_release_smoke": {"one_use_key_handoff": true, "spa_rest_and_mcp_read": true, "tools": 19, "schemas": 38, "resources": 8}
   },
+  "installed_init_admission_wheel": {
+    "source_commit": "ce398c2b",
+    "wheel_sha256": "7ba256f68763126fe92783eda86efff337a7c36086b016a12f7c57a7b76f1801",
+    "source_and_wheel_runtime_members": 1466,
+    "installed_member_count": 1470,
+    "payload_sha256": "102a8a0f5a93131d7ffcb253446f842d99b07961bf20c723ceb334c9de936605",
+    "locked_dependencies_verified": true,
+    "af41_passed": true,
+    "f16_ownership_rows": 9636,
+    "f16_findings": 0,
+    "f16_documentation_findings": 0,
+    "init_refused_live_local_lock_without_creating_marker": true,
+    "init_restart_and_external_wheel_smoke_passed": true,
+    "full_restore_files": 1681,
+    "sqlite_preservation": "inventory/r5-installed-sqlite-preservation.json",
+    "grafx_catalog_preservation": "inventory/r5-installed-grafx-preservation.json"
+  },
   "remaining": [
     "Run the tagged container gate where a Docker daemon is available.",
-    "Verify the installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
+    "Complete the remaining installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
     "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
   ]
 }

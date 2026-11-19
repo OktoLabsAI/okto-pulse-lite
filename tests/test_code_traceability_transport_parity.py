@@ -23,7 +23,7 @@ from pulse_lite.adapters.relational_application import (
 from pulse_lite.adapters.sqlalchemy_code_traceability_event_effects import (
     CommunitySqlAlchemyCodeTraceabilityEventEffects,
 )
-from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Base
+from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Base, RefinementSnapshot
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.api import code_traceability as rest_api
 from pulse_lite.auth import LocalAuthProvider
@@ -35,6 +35,10 @@ from core.domain.code_traceability import (
     CodeTraceabilityProjectionProfile,
     CodeTraceabilitySubjectType,
     DeliveryContext,
+    RefinementDeliveryContextProvenance,
+    RefinementSourceContextManifestV2,
+    SourceContextCurrentReceiptV2,
+    build_source_context_summary_v2,
     code_investigation_observation_sha256_v2,
 )
 from core.domain.realm import LOCAL_REALM_ID
@@ -398,6 +402,7 @@ class FakeUnitOfWork:
     def __init__(self) -> None:
         self.store = InvestigationStore()
         self.events: list[object] = []
+        self.write_count = 0
         self.commit_count = 0
         self.services = SimpleNamespace(
             boards=BoardService(),
@@ -408,6 +413,9 @@ class FakeUnitOfWork:
 
     async def _publish_domain_event(self, event: object) -> None:
         self.events.append(event)
+
+    async def begin_write(self) -> None:
+        self.write_count += 1
 
     async def commit(self) -> None:
         self.commit_count += 1
@@ -469,6 +477,7 @@ def rest_app(
 
     app.dependency_overrides[rest_api.require_principal] = principal
     app.dependency_overrides[rest_api.get_unit_of_work] = unit_of_work
+    app.dependency_overrides[rest_api.get_code_traceability_unit_of_work] = unit_of_work
     return app
 
 
@@ -909,6 +918,42 @@ async def test_ts_comm_10_greenfield_absence_has_real_rest_mcp_parity(
             head=head,
             expected_head_revision=None,
         )
+        provenance = RefinementDeliveryContextProvenance(
+            value=DeliveryContext.GREENFIELD,
+            source_refinement_id="refinement-greenfield",
+            source_refinement_version=3,
+        )
+        snapshot = RefinementSourceContextManifestV2(
+            refinement_id=provenance.source_refinement_id,
+            refinement_version=provenance.source_refinement_version,
+            summary=build_source_context_summary_v2(
+                delivery_context=provenance.value,
+                delivery_context_provenance=provenance,
+                current_investigation_outcomes=(contextual_receipt.contextual_outcome,),
+                evidence=(),
+            ),
+            current_receipts=(SourceContextCurrentReceiptV2(
+                receipt_id=contextual_receipt.id,
+                source_ref=contextual_receipt.source_ref,
+                generation=contextual_receipt.generation,
+                head_revision=head.revision,
+                payload_sha256=contextual_receipt.payload_sha256,
+                delivery_context=contextual_receipt.delivery_context,
+                contextual_outcome=contextual_receipt.contextual_outcome,
+                context_contract_version=contextual_receipt.context_contract_version,
+            ),),
+        )
+        session.add(RefinementSnapshot(
+            id="refinement-greenfield-snapshot",
+            refinement_id=snapshot.refinement_id,
+            version=snapshot.refinement_version,
+            title="Greenfield refinement",
+            delivery_context=provenance.value.value,
+            code_evidence_manifest=[],
+            source_context_manifest=snapshot.as_dict(),
+            source_context_sha256=snapshot.payload_sha256,
+            created_by="owner-1",
+        ))
         await session.commit()
 
     permissions = (
@@ -965,7 +1010,7 @@ async def test_ts_comm_10_greenfield_absence_has_real_rest_mcp_parity(
             context_scope="default",
         )
 
-    assert rest_response.status_code == 200
+    assert rest_response.status_code == 200, rest_response.text
     rest_payload = rest_response.json()
     assert rest_payload == mcp_payload
     assert rest_payload["source_context"]["delivery_context"] == "greenfield"
@@ -1085,6 +1130,7 @@ async def test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity
     assert tuple(rest_uow.store.requests.values()) == tuple(
         mcp_uow.store.requests.values()
     )
+    assert rest_uow.write_count == mcp_uow.write_count == 1
     assert rest_uow.commit_count == mcp_uow.commit_count == 1
     assert len(rest_uow.events) == len(mcp_uow.events) == 1
     assert event_snapshot(rest_uow.events[0]) == event_snapshot(mcp_uow.events[0])

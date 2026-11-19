@@ -84,6 +84,13 @@ bytes. The installed CLI refused a disposable copy of the original format
 408 home, which still contained only the untouched database.
 [SQLite schema and copy-upgrade evidence](../inventory/r5-installed-sqlite-preservation.json).
 
+The wheel also matched the baseline's 97 Grafx board tables and 11 Global
+Discovery tables, including their embedding-space definitions and logical
+recovery contracts. Both restored board catalogs match the backup source.
+The explicit `init` fixture's Global Discovery graph required a checkpoint
+on the disposable copy before the read-only comparison.
+[Grafx catalog evidence](../inventory/r5-installed-grafx-preservation.json).
+
 `pulse-lite storage restore-copy` verifies a full backup's files and current
 SQLite schema before publishing a new home. It resolves registered
 attachments from the captured board and upload layout and writes their new
