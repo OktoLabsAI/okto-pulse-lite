@@ -1318,6 +1318,10 @@ def main():
     storage_backup.add_argument("--snapshot-id", required=True, help="New backup name")
     storage_backup.add_argument("--full", action="store_true", help="Also capture the graph and local files while Pulse Lite is stopped")
     storage_backup.set_defaults(func=cmd_storage_backup)
+    storage_restore = storage_commands.add_parser("restore-copy", help="Verify and restore a full backup to a new home")
+    storage_restore.add_argument("--snapshot", type=Path, required=True, help="Full backup directory")
+    storage_restore.add_argument("--output-home", type=Path, required=True, help="New directory")
+    storage_restore.set_defaults(func=cmd_storage_restore, json=True)
 
     # init
     sub_init = subparsers.add_parser(
@@ -1631,6 +1635,19 @@ def cmd_storage_backup(args) -> None:
         "directory": str(snapshot.directory), "manifest_sha256": snapshot.manifest_sha256,
         "database_sha256": snapshot.database_sha256,
     }))
+
+
+def cmd_storage_restore(args) -> None:
+    from sqlite3 import DatabaseError
+
+    from pulse_lite.adapters.lite_home_backup import restore_home_backup
+
+    try:
+        result = restore_home_backup(args.snapshot, args.output_home)
+    except (OSError, RuntimeError, ValueError, DatabaseError) as exc:
+        print(f"Cannot restore Pulse Lite storage: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
+    print(json.dumps(result))
 
 
 def cmd_storage_upgrade(args):

@@ -14,7 +14,7 @@ the additional preservation cases.
 | A01 | Both tag objects, commit IDs and tree hashes resolved from the upstream repositories | Pass |
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
-| A33–A40 | [External wheel](inventory/lite-public-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized, restarted and restored outside the checkout. Verified backup and explicit 408 → 409 → 410 → 411 copies. Relocation of persisted absolute references and final recovery acceptance remain pending. |
+| A33–A40 | [External wheel](inventory/lite-restore-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized, restarted and restored outside the checkout. Verified backup, attachment rebinding on the copied database and explicit 408 → 409 → 410 → 411 copies. Release-wide recovery acceptance remains pending. |
 | A41–A47 | [Installed listener](inventory/lite-public-wheel-smoke.json), 19 inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence](tests/test_skm_spec_dependency_persistence.py), [Spec authoring](tests/test_lite_mcp_specs.py), [Spec child authoring](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), [native conversations](tests/test_lite_mcp_messages.py), [Card authoring](tests/test_lite_mcp_cards.py), [Knowledge search and proposals](tests/test_lite_mcp_knowledge.py), [retirement](tests/test_lite_mcp_retire.py), [project administration](tests/test_lite_mcp_projects.py), [resource authoring](tests/test_lite_mcp_resources.py), crosswalk and schema diffs | The installed CLI publishes nineteen operations and eight guides. The smoke checks the advertised schemas and authenticates a native project read on all three launches. Native tests cover optimistic revisions and replay. Final field-level preservation acceptance remains pending. |
 | A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress](tests/test_lite_mcp_progress.py), [corrective Bugs](tests/test_lite_mcp_corrections.py) and [native completion](tests/test_lite_completion.py) | The isolated host verifies atomic report and guide, shared scenarios and corrective Bugs. REST verifies scope extension in the active Spec edition and completion from current results. The tests include advisory and blocking boards, stale results and unassigned criteria. Final release acceptance remains pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Selected views compared at both sizes. Full visual coverage and final wheel verification remain pending. |
@@ -325,3 +325,11 @@ the existing transport boundaries. The installed run checks both listeners
 on loopback. It verifies first startup, restart, backup, restore and
 byte-preserving refusal of an incompatible SQLite fixture. See
 [the installed listener evidence](inventory/lite-public-wheel-smoke.json).
+
+`storage restore-copy` verifies the full backup and publishes a restored
+home at a new path. A native attachment test verifies rebinding to the
+copied object, the original database and backup database bytes, checksum
+failure and refusal to overwrite an existing home. Fifty-two focused
+tests passed. The external wheel ran that fixture and restarted from a
+home created by the restore command.
+[Installed restore evidence](inventory/lite-restore-wheel-smoke.json).

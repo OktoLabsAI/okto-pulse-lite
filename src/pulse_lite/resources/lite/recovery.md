@@ -8,7 +8,7 @@ explicit and preserve the source record and audit history.
 For an archived entity, read with `profile: "lifecycle"`. Use that
 revision with `pulse_retire` to restore the Story or parent tree.
 
-For an incompatible store, select a fresh Pulse Lite home for new work.
-Keep the source directory intact. Use the local storage backup command to
-capture a verified SQLite snapshot before maintenance. The native graph and
-file stores have separate recovery surfaces.
+For an incompatible store, choose a fresh home. Back up SQLite before
+maintenance. Stop Pulse Lite and use `storage backup --full` to include
+graphs and files. Use `storage restore-copy` to verify the backup and
+restore it to a new home.

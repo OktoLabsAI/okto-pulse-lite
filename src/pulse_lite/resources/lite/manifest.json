@@ -59,9 +59,9 @@
     {
       "name": "recovery",
       "uri": "pulse-lite://guides/recovery",
-      "version": 2,
-      "sha256": "cfc0fb717f80282ff4d7d3c6d3c699ead93197f7c4ee2414bdaccda6a602fa3a",
-      "content_bytes": 694,
+      "version": 3,
+      "sha256": "99e95f189e1cf5ff78520540170118a6010a75cf30cd8bd49fab54dfeb23cb7f",
+      "content_bytes": 665,
       "token_budget": 768
     }
   ]

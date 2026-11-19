@@ -49,6 +49,11 @@ new 409 file. It compares every predecessor schema definition and table
 fingerprint and checks the source bytes before publishing the verified copy.
 The legacy delivery evidence ledger keeps its original shape and semantics.
 
+`pulse-lite storage restore-copy` verifies a full backup's files and current
+SQLite schema before publishing a new home. It resolves registered
+attachments from the captured board and upload layout and writes their new
+paths into the copied database. [Installed restore evidence](../inventory/lite-restore-wheel-smoke.json).
+
 ## Reviewer attribution and Q&A
 
 Board settings retain the historical fields. A saved reviewer mode of

@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from contextlib import closing
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
+from pathlib import PurePosixPath, PureWindowsPath
 import re
+import sqlite3
 from tempfile import mkdtemp
 
 from filelock import FileLock
@@ -16,7 +19,9 @@ from pulse_lite.adapters.filesystem_erasure import (
     fsync_directory,
     reject_filesystem_alias_ancestry,
     remove_contained_tree,
+    validate_scope_id,
 )
+from pulse_lite.data_home import STORE_FORMAT, STORE_MARKER
 from pulse_lite.adapters.recovery_runtime_fence import offline_recovery_window
 from pulse_lite.adapters.relational_recovery_snapshot import (
     _digest,
@@ -134,3 +139,115 @@ def create_home_backup(
         finally:
             if stage.exists():
                 remove_contained_tree(stage, base_dir=output)
+
+
+def _relative_path(value: object) -> Path:
+    if not isinstance(value, str) or not value or "\\" in value:
+        raise ValueError("Invalid relative path in the backup")
+    path = PurePosixPath(value)
+    if path.is_absolute() or ".." in path.parts or PureWindowsPath(value).drive:
+        raise ValueError("Invalid relative path in the backup")
+    return Path(*path.parts)
+
+
+def _restore_attachment_paths(
+    database: Path, staged: Path, destination: Path, uploads: Path, hashes: dict[str, str],
+) -> int:
+    with closing(sqlite3.connect(database)) as connection:
+        connection.execute("BEGIN IMMEDIATE")
+        rows = connection.execute("""
+            SELECT attachments.id, attachments.path, attachments.filename, attachments.size, boards.id
+            FROM attachments
+            LEFT JOIN cards ON cards.id = attachments.card_id
+            LEFT JOIN boards ON boards.id = cards.board_id
+            ORDER BY attachments.id
+        """)
+        updated = 0
+        for attachment_id, old_path, filename, size, board_id in rows:
+            if not board_id or validate_scope_id(board_id) != board_id:
+                raise ValueError("An attachment has no valid board in the backup")
+            filename_path = _relative_path(filename)
+            if len(filename_path.parts) != 1:
+                raise ValueError("An attachment has an invalid filename in the backup")
+            relative = uploads / board_id / filename_path
+            encoded = relative.as_posix()
+            if encoded not in hashes or (staged / relative).stat().st_size != size:
+                raise ValueError("An attachment object is missing or has the wrong size")
+            recorded = PureWindowsPath(old_path) if PureWindowsPath(old_path).is_absolute() else PurePosixPath(old_path)
+            if (
+                not recorded.is_absolute() or ".." in recorded.parts
+                or tuple(recorded.parts[-len(relative.parts):]) != relative.parts
+            ):
+                raise ValueError("An attachment path disagrees with its captured object")
+            connection.execute(
+                "UPDATE attachments SET path = ? WHERE id = ?",
+                (str(destination / relative), attachment_id),
+            )
+            updated += 1
+        if connection.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
+            raise ValueError("The restored SQLite copy failed integrity verification")
+        connection.commit()
+    return updated
+
+
+def restore_home_backup(snapshot: Path, destination: Path) -> dict:
+    """Verify and publish a restored home at a fresh destination."""
+    from pulse_lite.adapters.current_relational_schema import current_schema_contract, require_current_database_file
+
+    snapshot = snapshot.expanduser()
+    destination = destination.expanduser()
+    reject_filesystem_alias_ancestry(snapshot)
+    reject_filesystem_alias_ancestry(destination)
+    snapshot = snapshot.resolve(strict=True)
+    destination = destination.resolve()
+    if destination.is_relative_to(snapshot) or destination.is_relative_to((Path.home() / ".okto-pulse").resolve()):
+        raise ValueError("Choose a new directory outside the backup and the original Pulse home")
+    if any((parent / STORE_MARKER).exists() for parent in destination.parents):
+        raise ValueError("Choose a destination outside an initialized Pulse Lite home")
+    if not destination.parent.is_dir():
+        raise ValueError("Choose an existing private parent directory for the restored home")
+    manifest_file = snapshot / "manifest.json"
+    reject_filesystem_alias_ancestry(manifest_file)
+    encoded = manifest_file.read_bytes()
+    manifest = json.loads(encoded)
+    if not isinstance(manifest, dict) or manifest.get("format") != "pulse-lite-home-backup/1":
+        raise ValueError("Use a full Pulse Lite home backup")
+    hashes = manifest.get("sha256")
+    if not isinstance(hashes, dict) or not hashes:
+        raise ValueError("The backup has no file checksums")
+    db_relative = _relative_path(manifest.get("database"))
+    if db_relative.as_posix() not in hashes or STORE_MARKER not in hashes:
+        raise ValueError("The backup is missing its database or store marker")
+
+    lock = destination.parent / ".pulse-lite-restore.lock"
+    reject_filesystem_alias_ancestry(lock)
+    with FileLock(str(lock), timeout=60):
+        if destination.exists():
+            raise FileExistsError("The restore destination already exists")
+        stage = Path(mkdtemp(prefix=f".{destination.name}.", suffix=".partial", dir=destination.parent))
+        try:
+            captured_home = snapshot / "home"
+            reject_filesystem_alias_ancestry(captured_home)
+            if not captured_home.is_dir() or _copy_files(captured_home, stage, set()) != hashes:
+                raise ValueError("Backup contents failed checksum verification")
+            identity = json.loads((stage / STORE_MARKER).read_text(encoding="utf-8"))
+            if not isinstance(identity, dict) or identity.get("format") != STORE_FORMAT or _relative_path(identity.get("database")) != db_relative:
+                raise ValueError("The backup store marker disagrees with the captured database")
+            database = stage / db_relative
+            require_current_database_file(f"sqlite+aiosqlite:///{database.as_posix()}", current_schema_contract())
+            uploads = _relative_path(identity.get("uploads"))
+            attachments = _restore_attachment_paths(database, stage, destination, uploads, hashes)
+            database_sha256 = _digest(database)
+            for directory, _, _ in os.walk(stage, topdown=False, onerror=_raise_walk_error):
+                fsync_directory(Path(directory))
+            if destination.exists():
+                raise FileExistsError("The restore destination already exists")
+            stage.rename(destination)
+            fsync_directory(destination.parent)
+            return {
+                "directory": str(destination), "manifest_sha256": sha256(encoded).hexdigest(),
+                "database_sha256": database_sha256, "restored_attachments": attachments,
+            }
+        finally:
+            if stage.exists():
+                remove_contained_tree(stage, base_dir=destination.parent)

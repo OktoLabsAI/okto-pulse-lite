@@ -8,7 +8,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import signal
 import socket
 import sqlite3
@@ -202,7 +201,9 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
     assert "already in use" in cli(*full_command, expect=2)
     assert (tree / "manifest.json").read_bytes() == encoded
     recovered_home = workdir / "recovered-home"
-    shutil.copytree(tree / "home", recovered_home)
+    restored = json.loads(cli("storage", "restore-copy", "--snapshot", str(tree), "--output-home", str(recovered_home)))
+    assert restored["manifest_sha256"] == recovery["manifest_sha256"]
+    assert (tree / "manifest.json").read_bytes() == encoded
     assert serve(3, recovered_home) == first
     assert (recovered_home / "uploads" / local_file.name).read_bytes() == local_file.read_bytes()
     return {"version": version, "runtime": first, "restart": True, "init": True,

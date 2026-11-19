@@ -39,9 +39,17 @@ of the data home. Use a private output directory outside both product data
 homes. The full backup contains configuration and may include credentials.
 
 A full backup includes a `home/` directory and a checksum manifest. Keep the
-printed manifest SHA-256 alongside your recovery records. SQLite rows may
-contain absolute paths to attachments. Recovery to a different path for
-stores with those references requires an explicit path migration.
+printed manifest SHA-256 alongside your recovery records. Restore a verified
+full backup into a new directory, then serve that directory.
+
+```sh
+pulse-lite storage restore-copy --snapshot /path/to/backups/before-upgrade --output-home /path/to/restored-home
+pulse-lite serve --home /path/to/restored-home
+```
+
+The restore verifies the captured files and updates attachment paths in the
+copied SQLite database. For a home with custom storage locations, use the
+same relative layout recorded in its store marker.
 
 The SQLite conversion command accepts only supported source schemas and
 creates a new database file for each step. For a schema at version 405, run
