@@ -1,0 +1,1133 @@
+"""Source enumerator + immutable manifest for KG rebuild (KG-02.2).
+
+This module implements three primitives that the rebuild flow chains
+in order — preflight reads them, confirm binds them, run consumes the
+manifest_ref + preflight_hash bound at confirm time:
+
+    RebuildSourceEnumerator.enumerate(board_id) -> RebuildSourceSet
+    KGRebuildSourceManifest.build(source_set, preflight_hash) -> Manifest
+    KGRebuildSourceManifest.load(manifest_ref) -> Manifest (read-only)
+
+Validator (val_efc6dd03) called out strict invariants:
+
+* TR4: enumeration excludes ``cancelled`` specs deterministically.
+* TR5: stable ordering by ``artifact_type, created_at, id, version``.
+* IR ir_1959b2e1: the manifest is the ONLY owner of
+  ``source_set_hash`` and ``preflight_hash`` — confirm/run consume
+  these via ``manifest_ref`` rather than recomputing from raw source.
+* No mutation: this module is pure orchestration + persistence of
+  an immutable manifest record on disk.
+
+The manifest is persisted as ``<base>/rebuild/manifests/<manifest_ref>.json``
+so the confirm endpoint can hand the operator a reference and the run
+endpoint can re-validate the same manifest before mutation.
+
+Counter ``kg_rebuild_source_enumeration_total`` (OR ``or_2d295e26`` /
+``or_01279a1c``) records ``success``, ``source_store_unavailable``,
+``unsupported_schema_version`` and ``source_set_hash_mismatch``
+outcomes with safe labels only.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import secrets
+from okto_pulse.core.runtime_context import runtime_lock, runtime_state
+from dataclasses import dataclass, field, replace
+from datetime import datetime, timezone
+from enum import Enum
+from typing import Any, Callable, Iterable, Mapping
+
+from okto_pulse.core.kg.board_source_store import SPEC_SOURCE_MANIFEST_VERSION
+from okto_pulse.core.kg.source_maturity import (
+    CANONICAL_ARTIFACT_TYPES,
+    DEFAULT_WORKING_TTL_DAYS,
+    DISPOSITION_CANONICAL,
+    DISPOSITION_LEGACY_UNKNOWN,
+    DISPOSITION_SKIPPED_BY_MATURITY,
+    DISPOSITION_SKIPPED_CANCELLED,
+    DISPOSITION_SKIPPED_EXPIRED_WORKING,
+    DISPOSITION_WORKING,
+    GRAPH_LAYER_CANONICAL,
+    MATURITY_CANONICAL_ELIGIBLE,
+    REBUILD_ARTIFACT_TYPES,
+    classify_source_for_kg,
+)
+from okto_pulse.core.kg.interfaces.rebuild_audit_storage import (
+    REBUILD_AUDIT_GLOBAL_BOARD_ID,
+    RebuildAuditArtifactStore,
+    RebuildAuditKey,
+)
+from okto_pulse.core.kg.rebuild_audit import (
+    resolve_rebuild_audit_artifact_store,
+)
+
+logger = logging.getLogger("okto_pulse.kg.rebuild_sources")
+
+
+REBUILD_DIRNAME = "rebuild"
+MANIFEST_DIRNAME = "manifests"
+MANIFEST_REF_PREFIX = "rebuild_manifest_"
+
+
+class RebuildSourceManifestVerificationError(RuntimeError):
+    """Base error for fail-closed recovery manifest loading."""
+
+
+class RebuildSourceManifestNotFoundError(RebuildSourceManifestVerificationError):
+    """The exact manifest reference has no durable artifact."""
+
+
+class RebuildSourceManifestIntegrityError(RebuildSourceManifestVerificationError):
+    """A durable manifest exists but its identity or payload is invalid."""
+
+
+# val_d0da4a75 rework: preflight_hash MUST be lowercase SHA256 hex
+# 64 chars. Centralised validator is the single source of truth — the
+# builder, the endpoint and any future caller use this.
+_PREFLIGHT_HASH_PATTERN = "0123456789abcdef"
+
+
+def validate_preflight_hash(value: str) -> str:
+    """Validate + return ``value`` as a canonical SHA256 hex.
+
+    Raises ``ValueError`` on anything that's not lowercase 64-char hex.
+    Centralised so the API, the manifest builder and any future caller
+    enforce the same shape.
+    """
+    if not isinstance(value, str):
+        raise ValueError("preflight_hash must be a string")
+    if len(value) != 64:
+        raise ValueError(f"preflight_hash must be 64 chars (got {len(value)})")
+    if any(c not in _PREFLIGHT_HASH_PATTERN for c in value):
+        raise ValueError("preflight_hash must be lowercase hex")
+    return value
+
+
+def validate_manifest_ref(value: str) -> str:
+    """Validate + return ``value`` as a canonical manifest_ref token.
+
+    Rejects path traversal (``/``, ``\\``, ``..``), absolute paths, NUL
+    bytes and anything outside the ``rebuild_manifest_<urlsafe>`` shape
+    that ``KGRebuildSourceManifest.build`` emits. Used by ``load`` so a
+    crafted ref like ``../manifests/<real>`` can't escape the dir.
+    """
+    if not isinstance(value, str):
+        raise ValueError("manifest_ref must be a string")
+    if not value.startswith(MANIFEST_REF_PREFIX):
+        raise ValueError(f"manifest_ref must start with {MANIFEST_REF_PREFIX!r}")
+    suffix = value[len(MANIFEST_REF_PREFIX) :]
+    if not suffix:
+        raise ValueError("manifest_ref suffix is empty")
+    # token_urlsafe produces only [A-Za-z0-9_-]. Allow that alphabet.
+    allowed = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-")
+    if any(c not in allowed for c in suffix):
+        raise ValueError("manifest_ref contains forbidden characters")
+    return value
+
+
+class EnumerationOutcome(str, Enum):
+    SUCCESS = "success"
+    SOURCE_STORE_UNAVAILABLE = "source_store_unavailable"
+    UNSUPPORTED_SCHEMA_VERSION = "unsupported_schema_version"
+    SOURCE_SET_HASH_MISMATCH = "source_set_hash_mismatch"
+
+
+@dataclass(frozen=True, slots=True)
+class RebuildSourceRow:
+    """One row of the deterministic source set.
+
+    Per IR ir_1959b2e1 contract: every row carries (artifact_type,
+    source_ref, source_version, content_hash, created_at, id). No
+    payload body — only the metadata needed to drive a deterministic
+    rebuild.
+    """
+
+    artifact_type: str
+    source_ref: str
+    source_version: str
+    content_hash: str
+    created_at: str  # ISO8601 UTC
+    id: str
+    source_artifact_status: str = ""
+    graph_layer: str = GRAPH_LAYER_CANONICAL
+    maturity_status: str = MATURITY_CANONICAL_ELIGIBLE
+    disposition: str = DISPOSITION_CANONICAL
+    reason_code: str = ""
+    expires_at: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "artifact_type": self.artifact_type,
+            "source_ref": self.source_ref,
+            "source_version": self.source_version,
+            "content_hash": self.content_hash,
+            "created_at": self.created_at,
+            "id": self.id,
+            "source_artifact_status": self.source_artifact_status,
+            "graph_layer": self.graph_layer,
+            "maturity_status": self.maturity_status,
+            "disposition": self.disposition,
+            "reason_code": self.reason_code,
+            "expires_at": self.expires_at,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class RebuildSourceSet:
+    """Read-only set of sources for a board.
+
+    ``has_non_deterministic_inputs`` flags rows with empty
+    ``content_hash`` (legacy or fallback) so the preflight UI surfaces
+    confirmation_required.
+    """
+
+    board_id: str
+    sources: tuple[RebuildSourceRow, ...]
+    skipped_cancelled_count: int
+    has_non_deterministic_inputs: bool
+    generated_at: str
+    working_sources: tuple[RebuildSourceRow, ...] = field(default_factory=tuple)
+    skipped_by_maturity: tuple[RebuildSourceRow, ...] = field(default_factory=tuple)
+    skipped_expired_working: tuple[RebuildSourceRow, ...] = field(default_factory=tuple)
+    legacy_unknown: tuple[RebuildSourceRow, ...] = field(default_factory=tuple)
+    # Spec MKG-A-S1 (FR5/TR5): deterministic digest of the durable cognitive
+    # source class ('cognitive_durable'). An empty store contributes no records
+    # to the source-set hash.
+    # These records are replay-only: they NEVER enter sources/
+    # materializable_sources (the consolidation enqueue path), the rebuild
+    # restores them literally via replay_durable_cognitive.
+    cognitive_durable_digest: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def eligible_count(self) -> int:
+        return len(self.sources)
+
+    @property
+    def materializable_sources(self) -> tuple[RebuildSourceRow, ...]:
+        """Sources that an explicit rebuild should materialize.
+
+        ``sources`` are canonical-eligible rows. ``working_sources`` and
+        ``skipped_by_maturity`` are still non-expired working graph rows, so
+        a corruption recovery rebuild must restore them with their
+        ``graph_layer=working`` metadata instead of dropping all immature
+        context. Expired/legacy/cancelled rows remain excluded.
+        """
+
+        return self.sources + self.working_sources + self.skipped_by_maturity
+
+    @property
+    def canonical_source_count(self) -> int:
+        return len(self.sources)
+
+    @property
+    def working_source_count(self) -> int:
+        return len(self.working_sources)
+
+    @property
+    def skipped_by_maturity_count(self) -> int:
+        return len(self.skipped_by_maturity)
+
+    @property
+    def skipped_expired_working_count(self) -> int:
+        return len(self.skipped_expired_working)
+
+    @property
+    def legacy_unknown_count(self) -> int:
+        return len(self.legacy_unknown)
+
+    @property
+    def layer_counts(self) -> dict[str, int]:
+        return {
+            "canonical": self.canonical_source_count,
+            "working": self.working_source_count + self.skipped_by_maturity_count,
+            "none": self.skipped_cancelled_count + self.legacy_unknown_count,
+            "expired_working": self.skipped_expired_working_count,
+        }
+
+    @property
+    def source_partition_counts(self) -> dict[str, int]:
+        return {
+            DISPOSITION_CANONICAL: self.canonical_source_count,
+            DISPOSITION_WORKING: self.working_source_count,
+            DISPOSITION_SKIPPED_BY_MATURITY: self.skipped_by_maturity_count,
+            DISPOSITION_SKIPPED_EXPIRED_WORKING: self.skipped_expired_working_count,
+            DISPOSITION_LEGACY_UNKNOWN: self.legacy_unknown_count,
+            DISPOSITION_SKIPPED_CANCELLED: self.skipped_cancelled_count,
+        }
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "board_id": self.board_id,
+            "sources": [s.to_dict() for s in self.sources],
+            "working_sources": [s.to_dict() for s in self.working_sources],
+            "skipped_by_maturity": [s.to_dict() for s in self.skipped_by_maturity],
+            "skipped_expired_working": [
+                s.to_dict() for s in self.skipped_expired_working
+            ],
+            "legacy_unknown": [s.to_dict() for s in self.legacy_unknown],
+            "skipped_cancelled_count": self.skipped_cancelled_count,
+            "has_non_deterministic_inputs": self.has_non_deterministic_inputs,
+            "generated_at": self.generated_at,
+            "eligible_count": self.eligible_count,
+            "canonical_source_count": self.canonical_source_count,
+            "working_source_count": self.working_source_count,
+            "skipped_by_maturity_count": self.skipped_by_maturity_count,
+            "skipped_expired_working_count": self.skipped_expired_working_count,
+            "legacy_unknown_count": self.legacy_unknown_count,
+            "layer_counts": self.layer_counts,
+            "source_partition_counts": self.source_partition_counts,
+            "cognitive_durable_digest": dict(self.cognitive_durable_digest),
+            "cognitive_durable_count": int(
+                self.cognitive_durable_digest.get("count", 0)
+            ),
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class RebuildSourceManifest:
+    """Immutable manifest record bound to a single preflight result."""
+
+    manifest_ref: str
+    board_id: str
+    source_set_hash: str
+    preflight_hash: str
+    sources: tuple[RebuildSourceRow, ...]
+    skipped_cancelled_count: int
+    has_non_deterministic_inputs: bool
+    created_at: str
+    # Current content/quality/RDL projection; unsupported versions are refused.
+    manifest_schema_version: int = SPEC_SOURCE_MANIFEST_VERSION
+    working_sources: tuple[RebuildSourceRow, ...] = field(default_factory=tuple)
+    skipped_by_maturity: tuple[RebuildSourceRow, ...] = field(default_factory=tuple)
+    skipped_expired_working: tuple[RebuildSourceRow, ...] = field(default_factory=tuple)
+    legacy_unknown: tuple[RebuildSourceRow, ...] = field(default_factory=tuple)
+    payload_digest: str = ""
+
+    @property
+    def materializable_sources(self) -> tuple[RebuildSourceRow, ...]:
+        return self.sources + self.working_sources + self.skipped_by_maturity
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "manifest_ref": self.manifest_ref,
+            "board_id": self.board_id,
+            "source_set_hash": self.source_set_hash,
+            "preflight_hash": self.preflight_hash,
+            "sources": [s.to_dict() for s in self.sources],
+            "working_sources": [s.to_dict() for s in self.working_sources],
+            "skipped_by_maturity": [s.to_dict() for s in self.skipped_by_maturity],
+            "skipped_expired_working": [
+                s.to_dict() for s in self.skipped_expired_working
+            ],
+            "legacy_unknown": [s.to_dict() for s in self.legacy_unknown],
+            "skipped_cancelled_count": self.skipped_cancelled_count,
+            "has_non_deterministic_inputs": self.has_non_deterministic_inputs,
+            "created_at": self.created_at,
+            "manifest_schema_version": self.manifest_schema_version,
+            "payload_digest": self.payload_digest,
+            "canonical_source_count": len(self.sources),
+            "working_source_count": len(self.working_sources),
+            "skipped_by_maturity_count": len(self.skipped_by_maturity),
+            "skipped_expired_working_count": len(self.skipped_expired_working),
+            "legacy_unknown_count": len(self.legacy_unknown),
+        }
+
+
+def _manifest_payload_digest(payload: Mapping[str, Any]) -> str:
+    """Bind every persisted manifest field, including the recovery cut."""
+
+    canonical = dict(payload)
+    canonical.pop("payload_digest", None)
+    return hashlib.sha256(
+        json.dumps(
+            canonical,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+        ).encode("utf-8")
+    ).hexdigest()
+
+
+# --- Counter (OR or_2d295e26 / or_01279a1c) -----------------------------------
+
+_ENUM_LABELS = ("board_id", "outcome", "reason")
+_enum_counter = runtime_state("kg.rebuild_sources.enum_counter", dict)
+_enum_counter_lock = runtime_lock("kg.rebuild_sources.enum_counter")
+
+
+def _bump_enum(*, board_id: str, outcome: str, reason: str) -> None:
+    key = (board_id, outcome, reason or "n/a")
+    with _enum_counter_lock:
+        _enum_counter[key] = _enum_counter.get(key, 0) + 1
+
+
+def get_enumeration_count(
+    board_id: str, outcome: str, *, reason: str | None = None
+) -> int:
+    with _enum_counter_lock:
+        total = 0
+        for (b, out, rsn), value in _enum_counter.items():
+            if b != board_id or out != outcome:
+                continue
+            if reason is not None and rsn != reason:
+                continue
+            total += value
+        return total
+
+
+def get_enumeration_samples() -> list[dict[str, Any]]:
+    with _enum_counter_lock:
+        return [
+            {"board_id": b, "outcome": out, "reason": rsn, "count": value}
+            for (b, out, rsn), value in _enum_counter.items()
+        ]
+
+
+def get_enumeration_counter_labels() -> tuple[str, ...]:
+    return _ENUM_LABELS
+
+
+def reset_enumeration_counter() -> None:
+    with _enum_counter_lock:
+        _enum_counter.clear()
+
+
+# --- Source enumerator -------------------------------------------------------
+
+# Adapter: source_store(board_id) -> list[dict] of raw rows. Production
+# wires it to the SQL queries against specs/refinements/etc; tests
+# inject in-memory lists.
+SourceStore = Callable[[str], list[dict[str, Any]]]
+
+
+def _row_from_raw(
+    row: dict[str, Any],
+    *,
+    classification,
+) -> RebuildSourceRow:
+    source_version = str(row.get("source_version") or row.get("version") or "")
+    return RebuildSourceRow(
+        artifact_type=classification.artifact_type,
+        source_ref=str(row.get("source_ref") or row.get("id") or ""),
+        source_version=source_version,
+        content_hash=str(row.get("content_hash") or ""),
+        created_at=str(row.get("created_at") or ""),
+        id=str(row.get("id") or ""),
+        source_artifact_status=classification.artifact_status,
+        graph_layer=classification.graph_layer,
+        maturity_status=classification.maturity_status,
+        disposition=classification.disposition,
+        reason_code=classification.reason_code,
+        expires_at=classification.expires_at,
+    )
+
+
+def _sort_source_rows(rows: list[RebuildSourceRow]) -> None:
+    # Stable ordering by partition vocabulary -> created_at -> id -> version.
+    artifact_rank = {t: i for i, t in enumerate(REBUILD_ARTIFACT_TYPES)}
+    rows.sort(
+        key=lambda r: (
+            artifact_rank.get(r.artifact_type, len(REBUILD_ARTIFACT_TYPES)),
+            r.created_at,
+            r.id,
+            r.source_version,
+        )
+    )
+
+
+def _row_working_ttl_days(row: dict[str, Any], *, default: int) -> int:
+    raw = (
+        row.get("working_ttl_days")
+        or row.get("kg_working_ttl_days")
+        or row.get("kg_working_source_ttl_days")
+        or default
+    )
+    try:
+        ttl = int(raw)
+    except (TypeError, ValueError):
+        return default
+    return ttl if ttl >= 0 else default
+
+
+@dataclass(frozen=True, slots=True)
+class RebuildSourceEnumerator:
+    """Stateless enumerator.
+
+    Per TR4: drops any row with ``status == 'cancelled'``. Per TR5:
+    sorts by ``(artifact_type rank, created_at, id, source_version)``.
+    The artifact_type rank uses ``CANONICAL_ARTIFACT_TYPES`` index so
+    ordering is independent of dict iteration order.
+    """
+
+    source_store: SourceStore
+    working_ttl_days: int = DEFAULT_WORKING_TTL_DAYS
+    cognitive_digest_provider: Callable[[str], dict[str, Any]] | None = None
+    now: datetime | None = None
+
+    def enumerate(self, *, board_id: str) -> RebuildSourceSet:
+        if not board_id:
+            raise ValueError("board_id is required")
+        try:
+            raw = self.source_store(board_id)
+        except Exception as exc:
+            _bump_enum(
+                board_id=board_id,
+                outcome=EnumerationOutcome.SOURCE_STORE_UNAVAILABLE.value,
+                reason="store_raised",
+            )
+            logger.warning(
+                "kg.rebuild_sources.store_unavailable board=%s err=%s",
+                board_id,
+                exc,
+            )
+            raise
+
+        skipped_cancelled = 0
+        eligible_rows: list[RebuildSourceRow] = []
+        working_rows: list[RebuildSourceRow] = []
+        skipped_by_maturity_rows: list[RebuildSourceRow] = []
+        skipped_expired_rows: list[RebuildSourceRow] = []
+        legacy_unknown_rows: list[RebuildSourceRow] = []
+        non_deterministic = False
+        for row in raw:
+            artifact_type = str(row.get("artifact_type") or "").strip().lower()
+            status = (
+                row.get("source_artifact_status")
+                or row.get("artifact_status")
+                or row.get("status")
+                or ""
+            )
+            content_hash = str(row.get("content_hash") or "")
+            classification = classify_source_for_kg(
+                artifact_type=artifact_type,
+                artifact_status=status,
+                content_hash=content_hash,
+                updated_at=row.get("updated_at") or row.get("created_at"),
+                working_ttl_days=_row_working_ttl_days(
+                    row,
+                    default=self.working_ttl_days,
+                ),
+                now=self.now,
+                has_minimal_evidence=bool(row.get("has_minimal_evidence", True)),
+                # Path B amendment (spec 7ea1e4be): canonical only at done AND
+                # complete lineage. Defaults True so non-amendment sources are
+                # unaffected (they never carry lineage_complete).
+                lineage_complete=bool(row.get("lineage_complete", True)),
+            )
+            if classification.disposition == DISPOSITION_SKIPPED_CANCELLED:
+                skipped_cancelled += 1
+                continue
+            row_model = _row_from_raw(row, classification=classification)
+            if classification.disposition == DISPOSITION_LEGACY_UNKNOWN:
+                non_deterministic = True
+                legacy_unknown_rows.append(row_model)
+                continue
+            if classification.disposition == DISPOSITION_CANONICAL:
+                eligible_rows.append(row_model)
+                continue
+            if classification.disposition == DISPOSITION_WORKING:
+                working_rows.append(row_model)
+                continue
+            if classification.disposition == DISPOSITION_SKIPPED_EXPIRED_WORKING:
+                skipped_expired_rows.append(row_model)
+                continue
+            skipped_by_maturity_rows.append(row_model)
+
+        for bucket in (
+            eligible_rows,
+            working_rows,
+            skipped_by_maturity_rows,
+            skipped_expired_rows,
+            legacy_unknown_rows,
+        ):
+            _sort_source_rows(bucket)
+
+        if legacy_unknown_rows:
+            # One bounded warning per enumeration.  Large legacy boards used to
+            # emit one line per row here (often hundreds of identical warnings),
+            # obscuring the actual worker failure that triggered the health
+            # enumeration.  Keep the full rows in ``RebuildSourceSet`` and retain
+            # an exact, deterministic type+reason breakdown in structured log
+            # metadata, while making log volume independent of row count.
+            grouped: dict[tuple[str, str], int] = {}
+            for legacy_row in legacy_unknown_rows:
+                key = (
+                    legacy_row.artifact_type or "unknown",
+                    legacy_row.reason_code or "unknown",
+                )
+                grouped[key] = grouped.get(key, 0) + 1
+            breakdown = [
+                {
+                    "artifact_type": artifact_type,
+                    "reason_code": reason_code,
+                    "count": count,
+                }
+                for (artifact_type, reason_code), count in sorted(grouped.items())
+            ]
+            logger.warning(
+                "kg.rebuild_sources.legacy_unknown board=%s count=%d breakdown=%s",
+                board_id,
+                len(legacy_unknown_rows),
+                json.dumps(breakdown, sort_keys=True, separators=(",", ":")),
+                extra={
+                    "event": "kg.rebuild_sources.legacy_unknown",
+                    "board_id": board_id,
+                    "legacy_unknown_count": len(legacy_unknown_rows),
+                    "legacy_unknown_breakdown": breakdown,
+                },
+            )
+
+        if skipped_by_maturity_rows or skipped_expired_rows:
+            logger.info(
+                "kg.rebuild_sources.maturity_skips board=%s canonical=%d "
+                "working=%d skipped_by_maturity=%d expired_working=%d",
+                board_id,
+                len(eligible_rows),
+                len(working_rows),
+                len(skipped_by_maturity_rows),
+                len(skipped_expired_rows),
+            )
+
+        _bump_enum(
+            board_id=board_id,
+            outcome=EnumerationOutcome.SUCCESS.value,
+            reason=("non_deterministic" if non_deterministic else "deterministic"),
+        )
+        return RebuildSourceSet(
+            board_id=board_id,
+            sources=tuple(eligible_rows),
+            skipped_cancelled_count=skipped_cancelled,
+            has_non_deterministic_inputs=non_deterministic,
+            generated_at=datetime.now(timezone.utc).isoformat(),
+            working_sources=tuple(working_rows),
+            skipped_by_maturity=tuple(skipped_by_maturity_rows),
+            skipped_expired_working=tuple(skipped_expired_rows),
+            legacy_unknown=tuple(legacy_unknown_rows),
+            cognitive_durable_digest=(
+                self.cognitive_digest_provider(board_id)
+                if self.cognitive_digest_provider is not None
+                else _cognitive_durable_digest(board_id)
+            ),
+        )
+
+
+def cognitive_durable_digest_from_rows(
+    records: Iterable[object],
+) -> dict[str, Any]:
+    """Hash preloaded durable cognitive rows using Core's canonical policy.
+
+    Community recovery captures these rows in its one relational snapshot.
+    Accepting mappings as well as the Core DTO keeps that snapshot payload
+    edition-neutral without duplicating classification or hashing rules.
+    """
+
+    from okto_pulse.core.ports.kg_cognitive_source import (
+        canonical_cognitive_source_fingerprint,
+        latest_cognitive_source_records,
+    )
+
+    def value(record: object, field: str, default: object = None) -> object:
+        if isinstance(record, Mapping):
+            return record.get(field, default)
+        return getattr(record, field, default)
+
+    normalized: list[dict[str, object]] = []
+    for record in latest_cognitive_source_records(records):
+        raw_payload = value(record, "payload")
+        if isinstance(raw_payload, str):
+            raw_payload = json.loads(raw_payload)
+        if not isinstance(raw_payload, Mapping):
+            raise ValueError("cognitive source payload must be a mapping")
+        raw_evidence_refs = value(record, "evidence_refs", ()) or ()
+        if isinstance(raw_evidence_refs, str):
+            parsed_refs = json.loads(raw_evidence_refs)
+            raw_evidence_refs = (
+                parsed_refs if isinstance(parsed_refs, list) else (parsed_refs,)
+            )
+        evidence_refs = tuple(str(ref) for ref in raw_evidence_refs)
+        source_revision = int(value(record, "source_revision", 0) or 0)
+        record_fingerprint = canonical_cognitive_source_fingerprint(
+            board_id=str(value(record, "board_id", "") or ""),
+            node_id=str(value(record, "node_id", "") or ""),
+            node_type=str(value(record, "node_type", "") or ""),
+            generation=int(value(record, "generation", 0) or 0),
+            payload=raw_payload,
+            evidence_refs=evidence_refs,
+        )
+        normalized.append(
+            {
+                "committed_at": str(value(record, "committed_at") or ""),
+                "node_id": str(value(record, "node_id") or ""),
+                "node_type": str(value(record, "node_type") or ""),
+                "generation": int(value(record, "generation") or 0),
+                "payload_hash": hashlib.sha256(
+                    json.dumps(
+                        dict(raw_payload),
+                        sort_keys=True,
+                        separators=(",", ":"),
+                        default=str,
+                    ).encode("utf-8")
+                ).hexdigest(),
+                "source_revision": source_revision,
+                "record_fingerprint": record_fingerprint,
+            }
+        )
+    if not normalized:
+        return {}
+    normalized.sort(
+        key=lambda row: (
+            str(row["committed_at"]),
+            str(row["node_id"]),
+            int(row["generation"]),
+        )
+    )
+    canonical: list[dict[str, object]] = []
+    for row in normalized:
+        item: dict[str, object] = {
+            "node_id": row["node_id"],
+            "node_type": row["node_type"],
+            "generation": row["generation"],
+            "payload_hash": row["payload_hash"],
+        }
+        # Base-only databases must retain the exact pre-ledger digest. Once a
+        # real append-only revision exists, bind both its ordinal and its
+        # evidence-aware semantic fingerprint into the manifest.
+        if int(row["source_revision"]) > 0:
+            item["source_revision"] = row["source_revision"]
+            item["record_fingerprint"] = row["record_fingerprint"]
+        canonical.append(item)
+    digest = hashlib.sha256(
+        json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    return {"count": len(canonical), "digest": digest}
+
+
+def _cognitive_durable_digest(board_id: str) -> dict[str, Any]:
+    """Deterministic digest of the durable cognitive class (spec MKG-A-S1 TR5).
+
+    Returns ``{}`` when no CognitiveSourceStore is registered (feature
+    absent) or when the board has no durable records — the source_set_hash
+    then stays byte-identical to the pre-feature composition. A registered
+    store that FAILS to read raises (fail-closed, contract api_33539a3f):
+    the rebuild reports a structured enumeration error, never a silent
+    partial manifest.
+    """
+
+    from okto_pulse.core.ports.kg_cognitive_source import (
+        LatestVerifiedCognitiveSourceReader,
+        resolve_cognitive_source_store,
+    )
+
+    store = resolve_cognitive_source_store()
+    if store is None:
+        return {}
+    from okto_pulse.core.kg.async_bridge import run_async_blocking
+
+    operation = (
+        store.enumerate_latest_verified
+        if isinstance(store, LatestVerifiedCognitiveSourceReader)
+        else store.enumerate
+    )
+    records = run_async_blocking(operation(board_id))
+    return cognitive_durable_digest_from_rows(records)
+
+
+# --- Manifest builder + store -----------------------------------------------
+
+
+def _compose_source_set_hash(source_set: RebuildSourceSet) -> str:
+    """SHA256 hex 64 chars over the canonical-ordered source partition.
+
+    Excludes ``generated_at`` and ``board_id`` from the input
+    (board_id is implicit; timestamp is non-deterministic). The hash
+    intentionally includes working/debt partitions so a status transition
+    from working->canonical changes the manifest binding even if the
+    content_hash stayed stable.
+    """
+    payload_dict = {
+        "sources": [s.to_dict() for s in source_set.sources],
+        "working_sources": [s.to_dict() for s in source_set.working_sources],
+        "skipped_by_maturity": [s.to_dict() for s in source_set.skipped_by_maturity],
+        "skipped_expired_working": [
+            s.to_dict() for s in source_set.skipped_expired_working
+        ],
+        "legacy_unknown": [s.to_dict() for s in source_set.legacy_unknown],
+        "skipped_cancelled_count": source_set.skipped_cancelled_count,
+        "source_partition_counts": source_set.source_partition_counts,
+    }
+    # Durable cognitive records participate in the same current source binding.
+    if source_set.cognitive_durable_digest.get("count"):
+        payload_dict["cognitive_durable"] = dict(source_set.cognitive_durable_digest)
+    payload = json.dumps(
+        payload_dict,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+class SourceSetRevalidation(str, Enum):
+    """Typed outcome of revalidating a live source set against a stored
+    manifest (card 5ec8c75c / dec_c8e418e7)."""
+
+    EQUIVALENT = "equivalent"
+    MANIFEST_DRIFT = "manifest_drift"
+
+
+@dataclass(frozen=True, slots=True)
+class RevalidationResult:
+    outcome: SourceSetRevalidation
+
+    @property
+    def is_drift(self) -> bool:
+        return self.outcome is SourceSetRevalidation.MANIFEST_DRIFT
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"outcome": self.outcome.value}
+
+
+@dataclass(frozen=True, slots=True)
+class KGRebuildSourceManifest:
+    """Sole owner of source_set_hash and preflight_hash binding.
+
+    ``build(source_set, preflight_hash)`` writes the immutable JSON
+    manifest to disk and returns the in-memory record. ``load(ref)``
+    reads it back. Confirm + run consume via these only.
+
+    ``base_dir`` is the same KG storage root used by quarantine — the
+    rebuild artifacts live under ``<base>/rebuild/manifests/``.
+    """
+
+    base_dir: object | None = None
+    artifact_store: RebuildAuditArtifactStore | None = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(
+            self,
+            "artifact_store",
+            resolve_rebuild_audit_artifact_store(
+                base_dir=self.base_dir,
+                artifact_store=self.artifact_store,
+            ),
+        )
+
+    @staticmethod
+    def _manifest_key(manifest_ref: str) -> RebuildAuditKey:
+        return RebuildAuditKey(
+            namespace="source_manifest",
+            board_id=REBUILD_AUDIT_GLOBAL_BOARD_ID,
+            artifact_id=manifest_ref,
+        )
+
+    def build(
+        self,
+        *,
+        source_set: RebuildSourceSet,
+        preflight_hash: str,
+    ) -> RebuildSourceManifest:
+        if not preflight_hash:
+            raise ValueError("preflight_hash is required to bind a manifest")
+        # val_d0da4a75 #3: enforce canonical sha256 hex 64 chars.
+        validate_preflight_hash(preflight_hash)
+
+        from okto_pulse.core.kg.board_source_store import (
+            SPEC_SOURCE_MANIFEST_VERSION,
+        )
+
+        manifest_ref = f"{MANIFEST_REF_PREFIX}{secrets.token_urlsafe(16)}"
+        source_set_hash = _compose_source_set_hash(source_set)
+        manifest = RebuildSourceManifest(
+            manifest_ref=manifest_ref,
+            board_id=source_set.board_id,
+            source_set_hash=source_set_hash,
+            preflight_hash=preflight_hash,
+            sources=source_set.sources,
+            skipped_cancelled_count=source_set.skipped_cancelled_count,
+            has_non_deterministic_inputs=source_set.has_non_deterministic_inputs,
+            created_at=datetime.now(timezone.utc).isoformat(),
+            manifest_schema_version=SPEC_SOURCE_MANIFEST_VERSION,
+            working_sources=source_set.working_sources,
+            skipped_by_maturity=source_set.skipped_by_maturity,
+            skipped_expired_working=source_set.skipped_expired_working,
+            legacy_unknown=source_set.legacy_unknown,
+        )
+        manifest = replace(
+            manifest,
+            payload_digest=_manifest_payload_digest(manifest.to_dict()),
+        )
+
+        self.artifact_store.write_json_atomic(
+            self._manifest_key(manifest_ref), manifest.to_dict()
+        )
+        logger.info(
+            "kg.rebuild_sources.manifest_built ref=%s board=%s "
+            "source_set_hash=%s preflight_hash=%s eligible=%d",
+            manifest_ref,
+            source_set.board_id,
+            source_set_hash[:12],
+            preflight_hash[:12],
+            len(source_set.sources),
+        )
+        return manifest
+
+    def validate_integrity(
+        self,
+        *,
+        manifest: RebuildSourceManifest,
+        expected_manifest_ref: str,
+        expected_board_id: str,
+        expected_preflight_hash: str,
+        cognitive_durable_digest: Mapping[str, Any] | None = None,
+    ) -> bool:
+        """Verify identity fields and recompute the hash from stored rows.
+
+        A declared ``source_set_hash`` is not authority by itself. Rebuild must
+        prove that the exact persisted partitions still compose that digest
+        before the manifest can authorize a queue or confirmation receipt.
+        """
+
+        from okto_pulse.core.kg.board_source_store import (
+            SPEC_SOURCE_MANIFEST_VERSION,
+        )
+
+        if manifest.manifest_ref != expected_manifest_ref:
+            return False
+        if manifest.board_id != expected_board_id:
+            return False
+        if manifest.preflight_hash != expected_preflight_hash:
+            return False
+        if (
+            type(manifest.manifest_schema_version) is not int
+            or manifest.manifest_schema_version != SPEC_SOURCE_MANIFEST_VERSION
+        ):
+            return False
+        if not manifest.payload_digest or not secrets.compare_digest(
+            manifest.payload_digest, _manifest_payload_digest(manifest.to_dict())
+        ):
+            return False
+        try:
+            created_at = datetime.fromisoformat(manifest.created_at)
+        except (TypeError, ValueError):
+            return False
+        if created_at.tzinfo is None:
+            return False
+        if manifest.has_non_deterministic_inputs != bool(manifest.legacy_unknown):
+            return False
+        reconstructed = RebuildSourceSet(
+            board_id=manifest.board_id,
+            sources=manifest.sources,
+            skipped_cancelled_count=manifest.skipped_cancelled_count,
+            has_non_deterministic_inputs=manifest.has_non_deterministic_inputs,
+            generated_at=manifest.created_at,
+            working_sources=manifest.working_sources,
+            skipped_by_maturity=manifest.skipped_by_maturity,
+            skipped_expired_working=manifest.skipped_expired_working,
+            legacy_unknown=manifest.legacy_unknown,
+            cognitive_durable_digest=dict(cognitive_durable_digest or {}),
+        )
+        return _compose_source_set_hash(reconstructed) == manifest.source_set_hash
+
+    def load(self, manifest_ref: str) -> RebuildSourceManifest | None:
+        # val_d0da4a75 #2: reject path-traversal / alias attempts.
+        try:
+            validate_manifest_ref(manifest_ref)
+        except ValueError:
+            return None
+        data = self.artifact_store.read_json(self._manifest_key(manifest_ref))
+        if data is None:
+            return None
+        try:
+            if (
+                type(data) is not dict
+                or type(data["manifest_schema_version"]) is not int
+                or data["manifest_schema_version"] != SPEC_SOURCE_MANIFEST_VERSION
+            ):
+                return None
+            partitions = (
+                "sources",
+                "working_sources",
+                "skipped_by_maturity",
+                "skipped_expired_working",
+                "legacy_unknown",
+            )
+            rows = {}
+            for partition in partitions:
+                if type(data[partition]) is not list:
+                    return None
+                parsed = []
+                for raw in data[partition]:
+                    if type(raw) is not dict:
+                        return None
+                    row = RebuildSourceRow(**raw)
+                    if (
+                        set(raw) != set(row.to_dict())
+                        or any(
+                            type(value) is not str
+                            for key, value in raw.items()
+                            if key != "expires_at"
+                        )
+                        or raw["expires_at"] is not None
+                        and type(raw["expires_at"]) is not str
+                    ):
+                        return None
+                    parsed.append(row)
+                rows[partition] = tuple(parsed)
+            for key in (
+                "skipped_cancelled_count",
+                "canonical_source_count",
+                "working_source_count",
+                "skipped_by_maturity_count",
+                "skipped_expired_working_count",
+                "legacy_unknown_count",
+            ):
+                if type(data[key]) is not int or data[key] < 0:
+                    return None
+            if type(data["has_non_deterministic_inputs"]) is not bool:
+                return None
+            for key in (
+                "manifest_ref",
+                "board_id",
+                "source_set_hash",
+                "preflight_hash",
+                "created_at",
+                "payload_digest",
+            ):
+                if type(data[key]) is not str or not data[key]:
+                    return None
+            manifest = RebuildSourceManifest(
+                manifest_ref=data["manifest_ref"],
+                board_id=data["board_id"],
+                source_set_hash=data["source_set_hash"],
+                preflight_hash=data["preflight_hash"],
+                skipped_cancelled_count=data["skipped_cancelled_count"],
+                has_non_deterministic_inputs=data["has_non_deterministic_inputs"],
+                created_at=data["created_at"],
+                manifest_schema_version=data["manifest_schema_version"],
+                payload_digest=data["payload_digest"],
+                **rows,
+            )
+            # Reject omitted/extra fields and inconsistent partition counters.
+            return manifest if manifest.to_dict() == data else None
+        except (KeyError, TypeError, ValueError):
+            return None
+
+    def load_verified(
+        self,
+        manifest_ref: str,
+        *,
+        expected_board_id: str,
+        expected_preflight_hash: str,
+        cognitive_digest: Mapping[str, Any] | None = None,
+    ) -> RebuildSourceManifest:
+        """Load one manifest and prove its complete recovery binding.
+
+        Missing storage and corrupt/tampered storage are intentionally distinct
+        typed failures so the offline executor can stop without guessing.  The
+        verification includes the canonical payload digest (therefore the cut
+        timestamp and nondeterministic-input flag), identity fields, schema,
+        every persisted source partition, and the cognitive durable digest.
+        """
+
+        try:
+            validate_manifest_ref(manifest_ref)
+        except ValueError as exc:
+            raise RebuildSourceManifestIntegrityError(
+                "rebuild_source_manifest_ref_invalid"
+            ) from exc
+        key = self._manifest_key(manifest_ref)
+        if not self.artifact_store.exists(key):
+            raise RebuildSourceManifestNotFoundError(
+                "rebuild_source_manifest_not_found"
+            )
+        manifest = self.load(manifest_ref)
+        if manifest is None:
+            raise RebuildSourceManifestIntegrityError(
+                "rebuild_source_manifest_payload_invalid"
+            )
+        if not self.validate_integrity(
+            manifest=manifest,
+            expected_manifest_ref=manifest_ref,
+            expected_board_id=expected_board_id,
+            expected_preflight_hash=expected_preflight_hash,
+            cognitive_durable_digest=cognitive_digest,
+        ):
+            raise RebuildSourceManifestIntegrityError(
+                "rebuild_source_manifest_integrity_invalid"
+            )
+        return manifest
+
+    def classify_revalidation(
+        self,
+        *,
+        manifest: RebuildSourceManifest,
+        current_source_set: RebuildSourceSet,
+    ) -> RevalidationResult:
+        """Compare the current source projection without mutation or conversion."""
+        if (
+            type(manifest.manifest_schema_version) is int
+            and manifest.manifest_schema_version == SPEC_SOURCE_MANIFEST_VERSION
+            and _compose_source_set_hash(current_source_set) == manifest.source_set_hash
+        ):
+            return RevalidationResult(SourceSetRevalidation.EQUIVALENT)
+        return RevalidationResult(SourceSetRevalidation.MANIFEST_DRIFT)
+
+    def revalidate(
+        self,
+        *,
+        manifest: RebuildSourceManifest,
+        current_source_set: RebuildSourceSet,
+    ) -> RevalidationResult:
+        """Apply the current comparison and record its bounded drift metric.
+
+        Discovery uses classify_revalidation when observation must be pure.
+        Neither entry point converts or writes a manifest.
+        """
+        result = self.classify_revalidation(
+            manifest=manifest, current_source_set=current_source_set
+        )
+        if result.is_drift:
+            supported = (
+                type(manifest.manifest_schema_version) is int
+                and manifest.manifest_schema_version == SPEC_SOURCE_MANIFEST_VERSION
+            )
+            _bump_enum(
+                board_id=manifest.board_id,
+                outcome=(
+                    EnumerationOutcome.SOURCE_SET_HASH_MISMATCH.value
+                    if supported
+                    else EnumerationOutcome.UNSUPPORTED_SCHEMA_VERSION.value
+                ),
+                reason="manifest_drift" if supported else "unsupported_manifest_schema",
+            )
+        return result
+
+
+__all__ = [
+    "CANONICAL_ARTIFACT_TYPES",
+    "EnumerationOutcome",
+    "KGRebuildSourceManifest",
+    "MANIFEST_DIRNAME",
+    "MANIFEST_REF_PREFIX",
+    "REBUILD_DIRNAME",
+    "REBUILD_ARTIFACT_TYPES",
+    "RebuildSourceEnumerator",
+    "RebuildSourceManifest",
+    "RebuildSourceManifestIntegrityError",
+    "RebuildSourceManifestNotFoundError",
+    "RebuildSourceManifestVerificationError",
+    "RebuildSourceRow",
+    "RebuildSourceSet",
+    "RevalidationResult",
+    "SourceSetRevalidation",
+    "SourceStore",
+    "cognitive_durable_digest_from_rows",
+    "get_enumeration_count",
+    "get_enumeration_counter_labels",
+    "get_enumeration_samples",
+    "reset_enumeration_counter",
+    "validate_manifest_ref",
+    "validate_preflight_hash",
+]

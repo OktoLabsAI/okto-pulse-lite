@@ -1,0 +1,106 @@
+"""Relational persistence boundary for KG governance policies."""
+
+from __future__ import annotations
+
+from okto_pulse.core.runtime_context import (
+    register_runtime_value,
+    require_runtime_value,
+    reset_runtime_values,
+)
+
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Any, Protocol
+
+
+
+
+
+
+@dataclass(frozen=True, slots=True)
+class BoardErasureJobFact:
+    """Durable continuation for physical erasure after the source commit."""
+
+    board_id: str
+    actor_id: str
+    attempts: int
+    last_error: str | None
+    next_attempt_at: datetime
+
+
+class KGGovernanceStore(Protocol):
+
+
+
+
+    async def purge_expired_audit(
+        self, context: Any, *, board_id: str, cutoff: datetime
+    ) -> int: ...
+
+    async def purge_board_metadata(self, context: Any, *, board_id: str) -> None: ...
+
+    async def stage_board_erasure_job(
+        self,
+        context: Any,
+        *,
+        board_id: str,
+        actor_id: str,
+    ) -> BoardErasureJobFact: ...
+
+    async def get_board_erasure_job(
+        self,
+        context: Any,
+        *,
+        board_id: str,
+    ) -> BoardErasureJobFact | None: ...
+
+    async def list_due_board_erasure_jobs(
+        self,
+        context: Any,
+        *,
+        now: datetime,
+        limit: int,
+    ) -> tuple[BoardErasureJobFact, ...]: ...
+
+    async def record_board_erasure_failure(
+        self,
+        context: Any,
+        *,
+        board_id: str,
+        error: str,
+        next_attempt_at: datetime,
+    ) -> None: ...
+
+    async def complete_board_erasure_job(
+        self,
+        context: Any,
+        *,
+        board_id: str,
+    ) -> bool: ...
+
+
+    async def commit(self, context: Any) -> None: ...
+
+
+_RUNTIME_KEY = "ports.kg_governance.store"
+
+
+def register_kg_governance_store(store: KGGovernanceStore) -> None:
+    register_runtime_value(_RUNTIME_KEY, store)
+
+
+def get_kg_governance_store() -> KGGovernanceStore:
+    return require_runtime_value(_RUNTIME_KEY, "kg_governance_store_not_configured")
+
+
+def reset_kg_governance_store_for_tests() -> None:
+    reset_runtime_values(_RUNTIME_KEY)
+
+
+__all__ = [
+    "BoardErasureJobFact",
+    "KGGovernanceStore",
+    "get_kg_governance_store",
+    "register_kg_governance_store",
+    "reset_kg_governance_store_for_tests",
+]

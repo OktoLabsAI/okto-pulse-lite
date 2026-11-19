@@ -1,0 +1,550 @@
+{
+  "canonicalization": "json-utf8-lf-sort-keys-v1",
+  "instruction_bundle": {
+    "allowed_template_links": [
+      "okto-pulse://workflows/"
+    ],
+    "content_sha256": "2d602853b6407d253b16915a235738f3c6ed8651de4384df8936b18e80015f81",
+    "cross_links": [
+      "okto-pulse://reference/card_types",
+      "okto-pulse://reference/code-traceability",
+      "okto-pulse://reference/destructive_ops",
+      "okto-pulse://reference/errors",
+      "okto-pulse://reference/kg-health",
+      "okto-pulse://reference/knowledge-governance",
+      "okto-pulse://reference/list_tools",
+      "okto-pulse://reference/multivalue",
+      "okto-pulse://reference/policy-compliance",
+      "okto-pulse://reference/project-structure",
+      "okto-pulse://reference/projection-profiles",
+      "okto-pulse://reference/quality-assessments",
+      "okto-pulse://reference/spec_gates",
+      "okto-pulse://reference/tool-families/qa_ask",
+      "okto-pulse://reference/tool-families/spec_entity_remove",
+      "okto-pulse://reference/tools_catalog",
+      "okto-pulse://reference/transitions",
+      "okto-pulse://workflows/cards",
+      "okto-pulse://workflows/ideations",
+      "okto-pulse://workflows/kg",
+      "okto-pulse://workflows/preflight",
+      "okto-pulse://workflows/refinements",
+      "okto-pulse://workflows/specs",
+      "okto-pulse://workflows/stories"
+    ],
+    "required_cross_links": [
+      "okto-pulse://reference/policy-compliance",
+      "okto-pulse://reference/quality-assessments"
+    ],
+    "required_headings": [
+      "## Quick Navigation",
+      "## Pre-Flight Checklist (READ FIRST)",
+      "## Available Tools — Critical Categories"
+    ],
+    "source": "okto_pulse/core/mcp/agent_instructions.md"
+  },
+  "manifest_sha256": "3e6851cc8e2273865dbea79d1a75f65c11e9f22e6f69584f6847ff2505edbc0d",
+  "manifest_version": "agent-resources/v2",
+  "resource_count": 22,
+  "resources": [
+    {
+      "content_sha256": "a0e0b45e69015627e84490b6bc82fa818164b7d349e061962b104a07653eee1d",
+      "cross_links": [
+        "okto-pulse://reference/errors",
+        "okto-pulse://reference/projection-profiles",
+        "okto-pulse://reference/tool-docs/card",
+        "okto-pulse://reference/tool-docs/code-traceability",
+        "okto-pulse://reference/transitions",
+        "okto-pulse://workflows/cards"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/errors",
+        "okto-pulse://reference/transitions",
+        "okto-pulse://reference/projection-profiles"
+      ],
+      "required_headings": [
+        "# Agent-mediated Code Traceability",
+        "## Delivery evidence",
+        "## Technical Evidence and Technical Anchors",
+        "## Evidence and Targets",
+        "## When the agent must record",
+        "## Mandatory external preflight",
+        "## Targets and Resolution receipts",
+        "## Operational examples",
+        "## Completion criteria",
+        "## Advisory mode is non-blocking, not no-op",
+        "## Security and untrusted code",
+        "## Errors and remediation"
+      ],
+      "uri": "okto-pulse://reference/code-traceability"
+    },
+    {
+      "content_sha256": "c62e0d063b4f50dc53b7fab57a9add5a246540fa8f80f38edeae83a93cf58821",
+      "cross_links": [
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/quality-assessments",
+        "okto-pulse://reference/tool-families/spec_entity_remove"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/quality-assessments"
+      ],
+      "required_headings": [
+        "## Rules of Engagement"
+      ],
+      "uri": "okto-pulse://reference/destructive_ops"
+    },
+    {
+      "content_sha256": "dcd61bc148adb64309e141099aa5b490d14edc58f5caa9bbff8a44f4522f191b",
+      "cross_links": [
+        "okto-pulse://reference/card_types",
+        "okto-pulse://reference/code-traceability",
+        "okto-pulse://reference/kg-health",
+        "okto-pulse://reference/knowledge-governance",
+        "okto-pulse://reference/list_tools",
+        "okto-pulse://reference/multivalue",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/projection-profiles",
+        "okto-pulse://reference/quality-assessments",
+        "okto-pulse://reference/transitions",
+        "okto-pulse://workflows/cards",
+        "okto-pulse://workflows/kg",
+        "okto-pulse://workflows/preflight"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/quality-assessments"
+      ],
+      "required_headings": [
+        "## SK-A Quality, Research Decisions, and Checklist"
+      ],
+      "uri": "okto-pulse://reference/errors"
+    },
+    {
+      "content_sha256": "3010bb858da05a27b908bb2d778759d6e41fcd8573b198a3682322d4e810b6c4",
+      "cross_links": [
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/quality-assessments"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/quality-assessments"
+      ],
+      "required_headings": [
+        "# Consolidated List Tools (P0.B)"
+      ],
+      "uri": "okto-pulse://reference/list_tools"
+    },
+    {
+      "content_sha256": "0adf268c3b99de914097ffb0cd4735caa4796fde99245ddad326989b451c7096",
+      "cross_links": [
+        "okto-pulse://reference/errors",
+        "okto-pulse://reference/projection-profiles",
+        "okto-pulse://reference/transitions",
+        "okto-pulse://workflows/kg"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/errors",
+        "okto-pulse://reference/transitions",
+        "okto-pulse://workflows/kg"
+      ],
+      "required_headings": [
+        "# Semantic guideline protocol",
+        "## Revision and adoption",
+        "## Recording an assessment",
+        "## Gate and lifecycle edition",
+        "## Lists, pagination and errors",
+        "## Capabilities and KG"
+      ],
+      "uri": "okto-pulse://reference/policy-compliance"
+    },
+    {
+      "content_sha256": "a77f63e230e31e53b36bc8884c323196da0523a9391dc0d801a212e096681944",
+      "cross_links": [
+        "okto-pulse://reference/code-traceability",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/quality-assessments",
+        "okto-pulse://workflows/preflight"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/quality-assessments"
+      ],
+      "required_headings": [
+        "# Projection Profiles & the Response Envelope"
+      ],
+      "uri": "okto-pulse://reference/projection-profiles"
+    },
+    {
+      "content_sha256": "011e465186964ef74907efb77ead12ef795e8664f27f9b7e982f464ecd8e4d3b",
+      "cross_links": [
+        "okto-pulse://reference/errors",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/projection-profiles",
+        "okto-pulse://reference/spec_gates",
+        "okto-pulse://reference/tool-docs/quality",
+        "okto-pulse://workflows/ideations",
+        "okto-pulse://workflows/preflight",
+        "okto-pulse://workflows/refinements",
+        "okto-pulse://workflows/specs"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/errors",
+        "okto-pulse://reference/projection-profiles",
+        "okto-pulse://reference/spec_gates",
+        "okto-pulse://reference/tool-docs/quality",
+        "okto-pulse://workflows/preflight"
+      ],
+      "required_headings": [
+        "# Quality assessments, pinpointing, and lifecycle results",
+        "## Subject and assessment matrix",
+        "## Mandatory pre-flight for a write",
+        "## Pinpoint findings and questions",
+        "## Lifecycle state and technical audit",
+        "## Reads, projections, and pagination",
+        "## Gate behavior and error parity",
+        "## Related resources"
+      ],
+      "uri": "okto-pulse://reference/quality-assessments"
+    },
+    {
+      "content_sha256": "3767772029ddd86254e7ecab3b140b8166acb7771ea9a162b4ba441345d64a7e",
+      "cross_links": [
+        "okto-pulse://reference/code-traceability",
+        "okto-pulse://reference/project-structure",
+        "okto-pulse://reference/tool-docs/code-traceability",
+        "okto-pulse://reference/tool-docs/spec",
+        "okto-pulse://reference/transitions"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/tool-docs/spec",
+        "okto-pulse://reference/transitions"
+      ],
+      "required_headings": [
+        "### Canonical Spec Validation scoring rubric",
+        "### Dimension boundaries — do not double-count automatically",
+        "### Evidence, justifications, and pinpoint anchors",
+        "### Calibrated examples",
+        "### Recommendation semantics",
+        "## Curated Spec Checklist Gate — `/specify/v1`"
+      ],
+      "uri": "okto-pulse://reference/spec_gates"
+    },
+    {
+      "content_sha256": "ce56a1e1f4a6be31af375abc96d2b425391a1a169dca2a99f674edfcc4632535",
+      "cross_links": [
+        "okto-pulse://reference/code-traceability"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/code-traceability"
+      ],
+      "required_headings": [
+        "# Tool docs — Code Traceability",
+        "## `okto_pulse_get_delivery_evidence`",
+        "## `okto_pulse_get_persisted_delivery_readiness`",
+        "## `okto_pulse_get_decision_reviews`",
+        "## `okto_pulse_record_decision_reviews`",
+        "## `okto_pulse_record_delivery_evidence`",
+        "## Technical Evidence versus Technical Anchors",
+        "## Mandatory operation and fence order",
+        "## `okto_pulse_submit_code_evidence`",
+        "## `okto_pulse_link_code_evidence`",
+        "## `okto_pulse_create_implementation_target`",
+        "## `okto_pulse_submit_implementation_target_resolution`",
+        "## `okto_pulse_submit_implementation_target_execution_receipt`",
+        "## Advisory outcome"
+      ],
+      "uri": "okto-pulse://reference/tool-docs/code-traceability"
+    },
+    {
+      "content_sha256": "f01c7220d79fe470093f8fe5ec2d03de475b443a46715140a333982fba6a3f23",
+      "cross_links": [
+        "okto-pulse://reference/policy-compliance"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/policy-compliance"
+      ],
+      "required_headings": [
+        "# Tool docs — `guideline`",
+        "## Governed policy tool conventions"
+      ],
+      "uri": "okto-pulse://reference/tool-docs/guideline"
+    },
+    {
+      "content_sha256": "489cbfea40c2a98da55a0e4f3ae15f04250e27f46a2de79f48685d3dae2e3798",
+      "cross_links": [
+        "okto-pulse://reference/quality-assessments"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/quality-assessments"
+      ],
+      "required_headings": [
+        "## `okto_pulse_record_ambiguity_assessment`",
+        "## `okto_pulse_record_requirement_lint`",
+        "## `okto_pulse_get_requirement_lint_preflight`",
+        "## `okto_pulse_get_current_quality_assessment`",
+        "## `okto_pulse_get_quality_assessment_receipt`",
+        "## `okto_pulse_list_quality_assessments`",
+        "## `okto_pulse_list_quality_findings`"
+      ],
+      "uri": "okto-pulse://reference/tool-docs/quality"
+    },
+    {
+      "content_sha256": "8ea6ac660acb49e9f55089715da763193719cee4c7059e382a2ca1118eaf0d8a",
+      "cross_links": [
+        "okto-pulse://reference/code-traceability",
+        "okto-pulse://reference/multivalue",
+        "okto-pulse://reference/tool-families/qa_ask",
+        "okto-pulse://workflows/refinements"
+      ],
+      "required_cross_links": [
+        "okto-pulse://workflows/refinements"
+      ],
+      "required_headings": [
+        "## `okto_pulse_append_research_decision`",
+        "## `okto_pulse_list_research_decisions`"
+      ],
+      "uri": "okto-pulse://reference/tool-docs/refinement"
+    },
+    {
+      "content_sha256": "202bb2f598148dbe89ed814fd2b63fc35e88b3a4f34d03b0c97bda2ba054f291",
+      "cross_links": [
+        "okto-pulse://reference/code-traceability",
+        "okto-pulse://reference/multivalue",
+        "okto-pulse://reference/project-structure",
+        "okto-pulse://reference/projection-profiles",
+        "okto-pulse://reference/spec_gates",
+        "okto-pulse://reference/tool-docs/code-traceability",
+        "okto-pulse://reference/tool-families/qa_ask",
+        "okto-pulse://reference/tool-families/spec_entity_remove",
+        "okto-pulse://workflows/specs"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/spec_gates"
+      ],
+      "required_headings": [
+        "## `okto_pulse_get_checklist_binding`",
+        "## `okto_pulse_start_checklist_execution`",
+        "## `okto_pulse_submit_checklist_execution`",
+        "## `okto_pulse_get_checklist_receipt`",
+        "## `okto_pulse_submit_spec_validation`"
+      ],
+      "uri": "okto-pulse://reference/tool-docs/spec"
+    },
+    {
+      "content_sha256": "e66da2197c1213948cc14de88284f52e8d3978425af2925b76b10c345ea2df12",
+      "cross_links": [
+        "okto-pulse://reference/card_types",
+        "okto-pulse://reference/code-traceability",
+        "okto-pulse://reference/multivalue",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/tool-docs/card"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/card_types"
+      ],
+      "required_headings": [
+        "## `okto_pulse_add_test_scenario`",
+        "## `okto_pulse_delete_test_scenario`",
+        "## `okto_pulse_list_test_scenarios`",
+        "## `okto_pulse_update_test_scenario`",
+        "## `okto_pulse_execute_test_scenario_evidence`",
+        "## `okto_pulse_update_test_scenario_status`"
+      ],
+      "uri": "okto-pulse://reference/tool-docs/test-scenario"
+    },
+    {
+      "content_sha256": "d0863fd68bb975c6ff8cae3af2b8995e4b03dce0b4e32df45d249ce627409c98",
+      "cross_links": [
+        "okto-pulse://reference/list_tools",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/tool-docs/activity",
+        "okto-pulse://reference/tool-docs/agent",
+        "okto-pulse://reference/tool-docs/analytics",
+        "okto-pulse://reference/tool-docs/api-contract",
+        "okto-pulse://reference/tool-docs/architecture",
+        "okto-pulse://reference/tool-docs/attachment",
+        "okto-pulse://reference/tool-docs/board",
+        "okto-pulse://reference/tool-docs/business-rule",
+        "okto-pulse://reference/tool-docs/card",
+        "okto-pulse://reference/tool-docs/code-traceability",
+        "okto-pulse://reference/tool-docs/comment",
+        "okto-pulse://reference/tool-docs/decision",
+        "okto-pulse://reference/tool-docs/guideline",
+        "okto-pulse://reference/tool-docs/ideation",
+        "okto-pulse://reference/tool-docs/integration-requirement",
+        "okto-pulse://reference/tool-docs/kg",
+        "okto-pulse://reference/tool-docs/knowledge",
+        "okto-pulse://reference/tool-docs/misc",
+        "okto-pulse://reference/tool-docs/mockup",
+        "okto-pulse://reference/tool-docs/observability-requirement",
+        "okto-pulse://reference/tool-docs/qa",
+        "okto-pulse://reference/tool-docs/quality",
+        "okto-pulse://reference/tool-docs/refinement",
+        "okto-pulse://reference/tool-docs/snapshot",
+        "okto-pulse://reference/tool-docs/spec",
+        "okto-pulse://reference/tool-docs/story",
+        "okto-pulse://reference/tool-docs/test-scenario",
+        "okto-pulse://reference/tool-docs/topic",
+        "okto-pulse://reference/tool-docs/traceability"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/tool-docs/quality",
+        "okto-pulse://reference/tool-docs/refinement",
+        "okto-pulse://reference/tool-docs/spec"
+      ],
+      "required_headings": [
+        "## Quality Assessments",
+        "## Refinements",
+        "## Specs — lifecycle & gates"
+      ],
+      "uri": "okto-pulse://reference/tools_catalog"
+    },
+    {
+      "content_sha256": "2ea46625cc8888d921ee9e3398ca427c7e183d47066c059491e0d8ed92ee4100",
+      "cross_links": [
+        "okto-pulse://reference/card_types",
+        "okto-pulse://reference/code-traceability",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/spec_gates",
+        "okto-pulse://workflows/ideations",
+        "okto-pulse://workflows/refinements",
+        "okto-pulse://workflows/stories"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/spec_gates"
+      ],
+      "required_headings": [
+        "## Spec transitions"
+      ],
+      "uri": "okto-pulse://reference/transitions"
+    },
+    {
+      "content_sha256": "4a5d963eb6169c5de68da38d68819e2c25e61ef9cd16084bd84d4e032181f704",
+      "cross_links": [
+        "okto-pulse://reference/card_types",
+        "okto-pulse://reference/code-traceability",
+        "okto-pulse://reference/knowledge-governance",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/quality-assessments",
+        "okto-pulse://reference/tool-docs/architecture",
+        "okto-pulse://reference/tool-docs/card",
+        "okto-pulse://reference/tool-docs/code-traceability"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/quality-assessments",
+        "okto-pulse://reference/policy-compliance"
+      ],
+      "required_headings": [
+        "### Quality evidence while executing a card",
+        "## 2.12 Agent-mediated implementation targets"
+      ],
+      "uri": "okto-pulse://workflows/cards"
+    },
+    {
+      "content_sha256": "063ebec1aa977cbf9867943f22b1bb8028b0872f8dc37b38125178cde9d5507f",
+      "cross_links": [
+        "okto-pulse://reference/knowledge-governance",
+        "okto-pulse://reference/list_tools",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/tool-docs/qa",
+        "okto-pulse://reference/tool-docs/quality"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/tool-docs/quality",
+        "okto-pulse://reference/policy-compliance"
+      ],
+      "required_headings": [
+        "## 2.1a Lifecycle Ambiguity Results and Pinpointing"
+      ],
+      "uri": "okto-pulse://workflows/ideations"
+    },
+    {
+      "content_sha256": "4f9878488fbb4a74156c80232e18109683b8ac76c77b84dc5d346cd8e2f3cb74",
+      "cross_links": [
+        "okto-pulse://reference/kg-health",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/quality-assessments",
+        "okto-pulse://reference/tool-docs/kg",
+        "okto-pulse://workflows/refinements"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/quality-assessments",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://workflows/refinements"
+      ],
+      "required_headings": [
+        "### SK-A relational authority and graph projection"
+      ],
+      "uri": "okto-pulse://workflows/kg"
+    },
+    {
+      "content_sha256": "5089fc956d3d05d8391b58498349ee30ff4eaa7ee151bd375410a1fa7bb69ddb",
+      "cross_links": [
+        "okto-pulse://reference/card_types",
+        "okto-pulse://reference/code-traceability",
+        "okto-pulse://reference/kg-health",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/project-structure",
+        "okto-pulse://reference/projection-profiles",
+        "okto-pulse://reference/quality-assessments",
+        "okto-pulse://reference/transitions",
+        "okto-pulse://workflows/cards"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/quality-assessments",
+        "okto-pulse://reference/policy-compliance"
+      ],
+      "required_headings": [
+        "### Quality Assessment pre-flight — before record/read/gate use"
+      ],
+      "uri": "okto-pulse://workflows/preflight"
+    },
+    {
+      "content_sha256": "ec48e9eb2cec660c3247324999620f83ab71da12c1e9a8103cc85f5f7cbaed24",
+      "cross_links": [
+        "okto-pulse://reference/code-traceability",
+        "okto-pulse://reference/knowledge-governance",
+        "okto-pulse://reference/list_tools",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/tool-docs/qa",
+        "okto-pulse://reference/tool-docs/quality"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/tool-docs/quality",
+        "okto-pulse://reference/policy-compliance"
+      ],
+      "required_headings": [
+        "## Lifecycle Ambiguity Results and Pinpointing",
+        "## Operational Research Decision Ledger",
+        "### Agent-mediated Code Traceability sequence"
+      ],
+      "uri": "okto-pulse://workflows/refinements"
+    },
+    {
+      "content_sha256": "4471f526b97737ecfe72a5f1449d05b00c7c18d3eeb8adb907222bd4702f3742",
+      "cross_links": [
+        "okto-pulse://reference/code-traceability",
+        "okto-pulse://reference/knowledge-governance",
+        "okto-pulse://reference/policy-compliance",
+        "okto-pulse://reference/project-structure",
+        "okto-pulse://reference/quality-assessments",
+        "okto-pulse://reference/spec_gates",
+        "okto-pulse://reference/tool-docs/mockup",
+        "okto-pulse://reference/tool-docs/quality",
+        "okto-pulse://workflows/cards",
+        "okto-pulse://workflows/kg"
+      ],
+      "required_cross_links": [
+        "okto-pulse://reference/spec_gates",
+        "okto-pulse://reference/tool-docs/quality",
+        "okto-pulse://reference/policy-compliance"
+      ],
+      "required_headings": [
+        "## 2.3a Detail Saturation — DO NOT Push Forward With Gaps",
+        "## 2.3d Agent-mediated Code Traceability",
+        "### Spec Quality — Canonical Agent Flow",
+        "#### Surface responsibilities",
+        "#### Agent flow by Spec status",
+        "#### Token-efficient read sequence",
+        "### The Spec Validation Gate"
+      ],
+      "uri": "okto-pulse://workflows/specs"
+    }
+  ]
+}
