@@ -350,7 +350,7 @@ def _fail_fast_if_server_running(operation: str) -> None:
         assert_no_live_server(CommunitySettings().data_dir, operation=operation)
     except ServeAlreadyRunningError as exc:
         print(
-            f"ERROR [serve-lock]: refusing '{operation}' while an okto-pulse "
+            f"ERROR [serve-lock]: refusing '{operation}' while a Pulse Lite "
             f"server is running.\n{exc}",
             file=sys.stderr,
         )
@@ -618,6 +618,7 @@ def cmd_init(args):
 
     settings = CommunitySettings()
     assert_serve_data_home_ready(settings)
+    _fail_fast_if_server_running("init")
     try:
         with acquire_serve_lock(settings):
             claim_lite_data_home(settings)

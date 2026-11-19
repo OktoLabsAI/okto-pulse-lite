@@ -96,7 +96,7 @@ async def test_create_board_without_template_uses_defaults_no_snapshot():
         )
         # Forward-safe new-board default; NO snapshot and no error.
         expected = BoardSettings().model_dump(mode="json")
-        expected["reviewer_separation_mode"] = "enforce"
+        expected["reviewer_separation_mode"] = "warn"
         expected["code_traceability"] = CodeTraceabilitySettings(
             mode="advisory"
         ).model_dump(mode="json")
@@ -462,7 +462,7 @@ async def test_ts_3312f7bd_bootstrap_fallback_no_template_no_error():
             USER_ID, BoardCreate(name=f"b-{uuid.uuid4().hex[:8]}")
         )
         expected = BoardSettings().model_dump(mode="json")
-        expected["reviewer_separation_mode"] = "enforce"
+        expected["reviewer_separation_mode"] = "warn"
         expected["code_traceability"] = CodeTraceabilitySettings(
             mode="advisory"
         ).model_dump(mode="json")

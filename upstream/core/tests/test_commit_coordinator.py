@@ -220,7 +220,9 @@ def _read_instructions() -> str:
     # Combined agent-facing doc surface: the slim index plus the lazily-loaded
     # resources. Post-0.2.1, KG commit-concurrency guidance lives in
     # resources/workflows/kg.md, not the index.
-    base = Path(__file__).resolve().parent.parent / "src/core/mcp"
+    from repository_checkout_testing import core_source_for
+
+    base = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
     parts = [(base / "agent_instructions.md").read_text(encoding="utf-8")]
     res = base / "resources"
     if res.is_dir():
@@ -242,9 +244,10 @@ def test_version_pinned_in_pyproject():
     the v0.2.0 release, this asserts only that pyproject still carries a
     well-formed semver, decoupling the test from future bumps."""
     import re
+    from core.application.boundary.repository_checkout import resolve_repository_checkout
 
-    core_pyproject = (
-        Path(__file__).resolve().parent.parent / "pyproject.toml"
-    ).read_text(encoding="utf-8")
-    match = re.search(r'^version\s*=\s*"(\d+\.\d+\.\d+)"', core_pyproject, re.MULTILINE)
+    checkout = resolve_repository_checkout("core", anchor_repo=Path(__file__).resolve().parents[1])
+    assert checkout is not None
+    manifest = (checkout.repo_root / "pyproject.toml").read_text(encoding="utf-8")
+    match = re.search(r'^version\s*=\s*"(\d+\.\d+\.\d+)"', manifest, re.MULTILINE)
     assert match, "pyproject.toml must declare a top-level semver version"

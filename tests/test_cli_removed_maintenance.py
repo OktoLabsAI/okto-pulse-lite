@@ -55,7 +55,7 @@ def test_retired_command_rejected_before_settings_or_dispatch(
     for name in vars(cli):
         if name.startswith("cmd_"):
             monkeypatch.setattr(cli, name, forbidden)
-    monkeypatch.setattr(sys, "argv", ["okto-pulse", *arguments])
+    monkeypatch.setattr(sys, "argv", ["pulse-lite", *arguments])
     with pytest.raises(SystemExit) as error:
         cli.main()
     assert error.value.code == 2
@@ -82,7 +82,7 @@ def test_retired_handlers_and_exclusive_reset_module_are_absent():
 
 
 def test_help_retains_product_setup_and_observation(monkeypatch, capsys):
-    monkeypatch.setattr(sys, "argv", ["okto-pulse", "--help"])
+    monkeypatch.setattr(sys, "argv", ["pulse-lite", "--help"])
     with pytest.raises(SystemExit) as error:
         cli.main()
     assert error.value.code == 0
@@ -108,12 +108,11 @@ def _tree(root):
 @pytest.mark.parametrize("arguments", RETIRED_ARGUMENTS)
 @pytest.mark.parametrize("existing", [False, True])
 def test_installed_launcher_rejects_without_touching_data(tmp_path, arguments, existing):
-    # No checkout path is injected into this child: exercise the wheel's console
-    # script after the paired source/wheel/install provenance preflight.
+    # Use the installed console script from a disposable working directory.
     launcher = Path(sysconfig.get_path("scripts")) / (
-        "okto-pulse.exe" if os.name == "nt" else "okto-pulse"
+        "pulse-lite.exe" if os.name == "nt" else "pulse-lite"
     )
-    assert launcher.is_file(), "install the paired wheels before this qualification"
+    assert launcher.is_file(), "install Pulse Lite before this qualification"
     data = tmp_path / "data-home"
     graph = tmp_path / "graph-home"
     if existing:
@@ -148,5 +147,7 @@ def test_current_guides_do_not_offer_retired_commands():
     root = Path(__file__).resolve().parents[1]
     for relative in ("README.md", "CLAUDE.md", "docs/kg-health.md"):
         text = (root / relative).read_text(encoding="utf-8")
-        for command in ("okto-pulse reset", "okto-pulse verify-pipeline", "okto-pulse kg "):
-            assert command not in text, (relative, command)
+        for programme in ("okto-pulse", "pulse-lite"):
+            for prefix in ("reset", "verify-pipeline", "kg "):
+                command = f"{programme} {prefix}"
+                assert command not in text, (relative, command)

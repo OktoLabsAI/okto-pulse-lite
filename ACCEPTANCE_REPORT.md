@@ -369,6 +369,11 @@ contextual code evidence guidance and MCP declarations, commit coordination
 and consolidation. The native contextual tool family still has the 26 entries
 declared in the pinned Core. Its native registry checks and the installed
 Lite public MCP smoke cover their respective surfaces.
+Six focused tests passed on the Grafx recovery contracts, including a real
+checkpoint and cold reopen that preserve rows, a restorable snapshot and
+external WAL recovery that leaves the active database untouched. The init
+admission test also confirms that an existing live lock rejects another init
+before storage composition or creation of a Lite marker.
 The cross-surface A92 audit remains open.
 
 The Knowledge search and proposal handlers now use the Core application's

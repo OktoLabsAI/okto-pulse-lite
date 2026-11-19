@@ -18,10 +18,9 @@ import re
 from pathlib import Path
 
 import pytest
+from repository_checkout_testing import core_source_for
 
-RESOURCES_DIR = (
-    Path(__file__).parent.parent / "src" / "okto_pulse" / "core" / "mcp" / "resources"
-)
+RESOURCES_DIR = core_source_for(Path(__file__).resolve().parents[1]) / "mcp/resources"
 KG_MD = RESOURCES_DIR / "workflows" / "kg.md"
 IDEATIONS_MD = RESOURCES_DIR / "workflows" / "ideations.md"
 
@@ -197,11 +196,11 @@ def test_ts_f3966e10_non_goal_fences():
 
 
 def test_ts_dc56000c_files_remain_valid_resources():
-    for md in (KG_MD, IDEATIONS_MD):
+    for md, version in ((KG_MD, "1.0"), (IDEATIONS_MD, "1.1")):
         content = md.read_text(encoding="utf-8")
         assert content.startswith("---"), f"{md.name} lost its frontmatter"
         m = re.match(r"^---\n(.*?)\n---", content, re.DOTALL)
-        assert m and 'version: "1.0"' in m.group(1), f"{md.name} frontmatter broken"
+        assert m and f'version: "{version}"' in m.group(1), f"{md.name} frontmatter broken"
 
     from core.mcp import server as _srv
 

@@ -87,6 +87,52 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_commit_coordinator.py": {
+        "test_instructions_drop_manual_serialisation_line", "test_version_pinned_in_pyproject",
+    },
+    "tests/test_cli_removed_maintenance.py": {
+        "test_retired_command_rejected_before_settings_or_dispatch",
+        "test_help_retains_product_setup_and_observation",
+        "test_installed_launcher_rejects_without_touching_data",
+        "test_current_guides_do_not_offer_retired_commands",
+    },
+    "tests/test_cli_init_lock_capability.py": {"test_init_refuses_live_runtime_before_composition"},
+    "tests/test_consolidation_enqueuer_race.py": {"test_legacy_select_then_insert_idiom_is_gone"},
+    "tests/test_contextual_code_evidence_guidance.py": {
+        "test_canonical_guidance_separates_as_is_evidence_from_to_be_intent",
+        "test_greenfield_absence_is_complete_and_earlier_formats_are_rejected",
+        "test_removed_classification_is_not_an_operational_instruction",
+        "test_effective_projection_and_frozen_spec_rebase_are_explicit",
+        "test_workflows_and_tool_docs_carry_the_contextual_contract",
+        "test_agent_bootstrap_contains_the_clean_context_safety_summary",
+        "test_operational_examples_do_not_teach_legacy_accessible_writes",
+    },
+    "tests/test_contextual_code_traceability_mcp.py": {"test_mcp_inventory_has_no_legacy_classification_mutation"},
+    "tests/test_degraded_kg_fallback.py": {
+        "test_ts_dcf3aadd_kg_rule_exists_graph_state_keyed_kg_health_first",
+        "test_ts_47cc9fc7_ac1_check_is_negative_wired",
+        "test_ts_13ab47d1_degrade_with_warning_not_a_violation",
+        "test_ts_be456c60_ordered_forward_path_and_graph_unavailable_expected",
+        "test_ts_bfb501d5_ideations_references_without_duplication",
+        "test_ts_f3966e10_non_goal_fences",
+        "test_ts_dc56000c_files_remain_valid_resources",
+    },
+    "tests/test_decision_review.py": {
+        "test_independence_unknown_or_same_author", "test_scope_executor_cannot_review_with_enforced_separation",
+    },
+    "tests/test_default_board_configuration.py": {
+        "test_create_board_without_template_uses_defaults_no_snapshot",
+        "test_ts_3312f7bd_bootstrap_fallback_no_template_no_error",
+    },
+    "tests/test_learning_materialization_writer.py": {
+        "test_authored_materialization_keeps_birth_and_replays_literal_revision",
+        "test_curated_projection_is_preserved_on_replay",
+        "test_materializer_preserves_unique_active_bug_identity",
+        "test_target_eligibility_is_rechecked_under_writer_fence",
+        "test_distinct_authored_create_never_supersedes_same_bug_learning",
+        "test_reopened_source_cannot_materialize_old_capture",
+        "test_conditional_append_failure_compensates_new_graph_node",
+    },
     "tests/test_bug01_a2_confirm_consumability.py": {"test_a2_same_spec_inert_confirmation_rejected_before_persist"},
     "tests/test_card5_worker_snapshot_lifecycle.py": {"test_cancelled_graph_scan_drains_before_lifecycle_and_reraise"},
     "tests/test_c11_mcp_pagination_goldens.py": {
@@ -362,8 +408,22 @@ FILE_DELTAS = {
             "test_analytics_contract_v2.py", "test_analytics_coverage_boundary.py",
             "test_api_contract_doc_drift_guard.py", "test_architecture_negative_wiring.py",
             "test_architecture_propagation_report_and_gate.py",
+            "test_commit_coordinator.py", "test_consolidation_enqueuer_race.py",
+            "test_contextual_code_evidence_guidance.py",
         )
     },
+    ("core", "tests/test_contextual_code_traceability_mcp.py"): (
+        "M01/R07", "Verify the 26 published native tool declarations and retain the legacy mutation exclusion.",
+    ),
+    ("core", "tests/test_degraded_kg_fallback.py"): (
+        "M01/R07", "Read the relocated registered workflows and verify each version published in the pinned Core.",
+    ),
+    ("core", "tests/test_decision_review.py"): (
+        "M04/M08/R02", "Verify decision attributions and conflict warnings without the retired enforcement mode.",
+    ),
+    ("core", "tests/test_default_board_configuration.py"): (
+        "M03/M08/R02", "Verify the advisory reviewer default and preserve versioned Board snapshots.",
+    ),
     ("core", "tests/test_af23_allowed_transitions.py"): (
         "M03/M04/M08/R01/A1-06", "Verify the ordered Review transitions for an authorized board agent.",
     ),
@@ -654,6 +714,9 @@ FILE_DELTAS = {
     ("community", "tests/test_executor_reviewer_handoff.py"): ("M04/M08/R02", "Verify same-agent review and audit history while retaining capability and rework checks."),
     ("community", "tests/test_task_review_currentness.py"): ("M04/M08/R02", "Verify a concurrent policy update governs the persisted reviewer attribution."),
     ("community", "tests/test_decision_reviews.py"): ("M04/M08/R02", "Verify authors can record attributed Decision observations and keep the version and source fences."),
+    ("community", "tests/test_cli_removed_maintenance.py"): ("M01/R07", "Exercise the Lite console entry point and retain all retired-command no-write guards."),
+    ("community", "tests/test_cli_init_lock_capability.py"): ("M01/M12", "Test init admission against a complete Lite home identity and a live local lock."),
+    ("community", "tests/test_learning_materialization_writer.py"): ("M01/R07", "Resolve the Core graph test helpers from the unified and paired layouts."),
     ("community", "tests/test_af25_docs_truthfulness.py"): ("M01/R07", "Verify the relocated MCP host and keep the Core image patch guard."),
     ("community", "tests/test_af33_capstone_community_readiness.py"): ("M01/R07", "Compare the preserved Core contract and resolve historical inventory paths against the Lite adapters."),
     ("community", "docs/ARCHITECTURE.md"): ("M01/R07", "Record the current unified package import audit."),

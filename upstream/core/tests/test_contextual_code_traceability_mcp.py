@@ -335,10 +335,10 @@ async def test_existing_mcp_handlers_route_all_three_v2_commands(monkeypatch) ->
 
 def test_mcp_inventory_has_no_legacy_classification_mutation() -> None:
     names = set(server._CODE_TRACEABILITY_TOOL_NAMES)
-    assert len(names) == 21
-    assert "okto_pulse_classify_legacy_code_evidence" not in {
-        tool.name for tool in server.mcp.iter_tools()
-    }
+    registered = {tool.name for tool in server.mcp.iter_tools()}
+    assert len(names) == 26
+    assert names <= registered
+    assert "okto_pulse_classify_legacy_code_evidence" not in registered
 
 
 @pytest.mark.asyncio

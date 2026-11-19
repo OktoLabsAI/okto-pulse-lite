@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from repository_checkout_testing import core_source_for
 
 
-ROOT = Path(__file__).resolve().parent.parent
-MCP_DIR = ROOT / "src" / "okto_pulse" / "core" / "mcp"
+MCP_DIR = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
 RESOURCES = MCP_DIR / "resources"
 
 

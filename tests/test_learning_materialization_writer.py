@@ -26,7 +26,8 @@ independent_gates = _independent_gates
 async def graph_runtime(runtime, independent_gates, monkeypatch, tmp_path):
     from core.application.boundary.repository_checkout import resolve_repository_checkout
     core = resolve_repository_checkout('core', anchor_repo=Path(__file__).resolve().parents[1])
-    monkeypatch.syspath_prepend(str(core.repo_root / 'tests'))
+    helpers = core.repo_root / 'upstream/core/tests'
+    monkeypatch.syspath_prepend(str(helpers if helpers.is_dir() else core.repo_root / 'tests'))
     monkeypatch.setenv('OKTO_PULSE_DATA_DIR', str(tmp_path))
     monkeypatch.setenv('KG_BASE_DIR', str(tmp_path / 'kg'))
     monkeypatch.setenv('KG_CLEANUP_ENABLED', 'false')

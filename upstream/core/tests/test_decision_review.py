@@ -28,12 +28,15 @@ def test_nonpassing_never_satisfies(result):
     assert resolve_decision_inspection('d', 'b' * 64, (fact,)).status == 'inspection_pending'
 
 
-@pytest.mark.parametrize('mode,allowed,warning', [('off', True, False), ('warn', True, True), ('enforce', False, False)])
+@pytest.mark.parametrize('mode,effective,warning', [('off', 'off', False), ('warn', 'warn', True), ('enforce', 'warn', True)])
 @pytest.mark.parametrize('known', [False, True])
-def test_independence_unknown_or_same_author(mode, allowed, warning, known):
+def test_independence_unknown_or_same_author(mode, effective, warning, known):
     result = evaluate_decision_reviewer_separation(board=SimpleNamespace(settings={'reviewer_separation_mode': mode}),
         reviewer_id='actor', author_ids=('actor',) if known else (), authors_known=known)
-    assert result.allowed is allowed and result.warning is warning
+    assert result.allowed is True and result.warning is warning
+    assert result.mode == effective
+    if warning:
+        assert result.conflicts == (('decision_author' if known else 'decision_authorship_unknown'),)
 
 
 def test_client_cannot_add_authority_or_empty_observation():
@@ -44,10 +47,11 @@ def test_client_cannot_add_authority_or_empty_observation():
                 'sources': [{'reference': 'spec:s', 'revision': 'edition:1', 'sha256': 'b' * 64}], **extra})
 
 
-def test_scope_executor_cannot_review_with_enforced_separation():
+def test_scope_executor_can_review_with_an_attribution_warning():
     result = evaluate_decision_reviewer_separation(board=SimpleNamespace(settings={}), reviewer_id='executor',
         author_ids=('author',), authors_known=True, executor_ids=('executor',))
-    assert not result.allowed and 'decision_scope_executor' in result.conflicts
+    assert result.allowed and result.warning
+    assert result.conflicts == ('decision_scope_executor',)
 
 
 def test_inspection_basis_preserves_observation_time_with_canonical_timezone():

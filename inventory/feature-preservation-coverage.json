@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26896,
-    "MODIFY": 3392,
+    "KEEP": 26852,
+    "MODIFY": 3436,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -24941,7 +24941,7 @@
       "evidence": []
     },
     "files:community:tests/test_cli_init_lock_capability.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_cli_issue_closeout.py": {
@@ -24949,7 +24949,7 @@
       "evidence": []
     },
     "files:community:tests/test_cli_removed_maintenance.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_cli_serve.py": {
@@ -26153,7 +26153,7 @@
       "evidence": []
     },
     "files:community:tests/test_learning_materialization_writer.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_learning_projection_identity.py": {
@@ -34477,7 +34477,7 @@
       "evidence": []
     },
     "files:core:tests/test_commit_coordinator.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_community_smoke_12b.py": {
@@ -34497,7 +34497,7 @@
       "evidence": []
     },
     "files:core:tests/test_consolidation_enqueuer_race.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_consolidation_post_commit_transaction_recovery.py": {
@@ -34525,7 +34525,7 @@
       "evidence": []
     },
     "files:core:tests/test_contextual_code_evidence_guidance.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_contextual_code_investigation_outcomes.py": {
@@ -34537,7 +34537,7 @@
       "evidence": []
     },
     "files:core:tests/test_contextual_code_traceability_mcp.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_copy_architecture_root_coverage_06.py": {
@@ -34605,7 +34605,7 @@
       "evidence": []
     },
     "files:core:tests/test_decision_review.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_decision_verification.py": {
@@ -34629,7 +34629,7 @@
       "evidence": []
     },
     "files:core:tests/test_default_board_configuration.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_default_cognitive_policy_authority.py": {
@@ -34637,7 +34637,7 @@
       "evidence": []
     },
     "files:core:tests/test_degraded_kg_fallback.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_delete_card_cascade.py": {
@@ -50397,7 +50397,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_cli_init_lock_capability.py#test_init_refuses_live_runtime_before_composition": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_cli_issue_closeout.py#test_direct_metrics_entry_also_validates_before_composition": {
@@ -50433,19 +50433,19 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_cli_removed_maintenance.py#test_current_guides_do_not_offer_retired_commands": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_cli_removed_maintenance.py#test_help_retains_product_setup_and_observation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_cli_removed_maintenance.py#test_installed_launcher_rejects_without_touching_data": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_cli_removed_maintenance.py#test_retired_command_rejected_before_settings_or_dispatch": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_cli_removed_maintenance.py#test_retired_handlers_and_exclusive_reset_module_are_absent": {
@@ -58133,15 +58133,15 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_learning_materialization_writer.py#test_authored_materialization_keeps_birth_and_replays_literal_revision": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_learning_materialization_writer.py#test_conditional_append_failure_compensates_new_graph_node": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_learning_materialization_writer.py#test_curated_projection_is_preserved_on_replay": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_learning_materialization_writer.py#test_current_history_reader_refuses_invalid_revision": {
@@ -58149,19 +58149,19 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_learning_materialization_writer.py#test_distinct_authored_create_never_supersedes_same_bug_learning": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_learning_materialization_writer.py#test_materializer_preserves_unique_active_bug_identity": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_learning_materialization_writer.py#test_reopened_source_cannot_materialize_old_capture": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_learning_materialization_writer.py#test_target_eligibility_is_rechecked_under_writer_fence": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_learning_projection_identity.py#test_deterministic_bug_identity_is_inspected_and_invalidated": {
@@ -73209,7 +73209,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_commit_coordinator.py#test_instructions_drop_manual_serialisation_line": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_commit_coordinator.py#test_non_lock_exception_is_not_retried": {
@@ -73233,7 +73233,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_commit_coordinator.py#test_version_pinned_in_pyproject": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_community_smoke_12b.py#test_community_rebuild_failure_blocks": {
@@ -73413,7 +73413,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_consolidation_enqueuer_race.py#test_legacy_select_then_insert_idiom_is_gone": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_consolidation_enqueuer_race.py#test_pre_delete_event_drained_after_tombstone_is_suppressed": {
@@ -73605,31 +73605,31 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_agent_bootstrap_contains_the_clean_context_safety_summary": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_canonical_guidance_separates_as_is_evidence_from_to_be_intent": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_effective_projection_and_frozen_spec_rebase_are_explicit": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_greenfield_absence_is_complete_and_earlier_formats_are_rejected": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_operational_examples_do_not_teach_legacy_accessible_writes": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_removed_classification_is_not_an_operational_instruction": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_workflows_and_tool_docs_carry_the_contextual_contract": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_contextual_code_investigation_outcomes.py#test_access_failure_never_becomes_absence_and_needs_specific_waiver": {
@@ -73717,7 +73717,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_contextual_code_traceability_mcp.py#test_mcp_inventory_has_no_legacy_classification_mutation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_contextual_code_traceability_mcp.py#test_mcp_projection_serializes_authored_context_without_classification_overlay": {
@@ -74265,7 +74265,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_decision_review.py#test_independence_unknown_or_same_author": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_decision_review.py#test_inspection_basis_preserves_observation_time_with_canonical_timezone": {
@@ -74277,7 +74277,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_decision_review.py#test_scope_executor_cannot_review_with_enforced_separation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_decision_verification.py#test_closed_contract_rejects_bypass_and_ambiguous_paths": {
@@ -74413,7 +74413,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_create_board_without_template_uses_defaults_no_snapshot": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_create_version_rejects_invalid_settings_payload": {
@@ -74477,7 +74477,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_ts_3312f7bd_bootstrap_fallback_no_template_no_error": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_ts_cdb70cc0_inline_guideline_default_blocks_activation": {
@@ -74521,7 +74521,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_degraded_kg_fallback.py#test_ts_13ab47d1_degrade_with_warning_not_a_violation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_degraded_kg_fallback.py#test_ts_22ba3c22_degraded_predicate_matches_backpressure": {
@@ -74529,27 +74529,27 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_degraded_kg_fallback.py#test_ts_47cc9fc7_ac1_check_is_negative_wired": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_degraded_kg_fallback.py#test_ts_be456c60_ordered_forward_path_and_graph_unavailable_expected": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_degraded_kg_fallback.py#test_ts_bfb501d5_ideations_references_without_duplication": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_degraded_kg_fallback.py#test_ts_dc56000c_files_remain_valid_resources": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_degraded_kg_fallback.py#test_ts_dcf3aadd_kg_rule_exists_graph_state_keyed_kg_health_first": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_degraded_kg_fallback.py#test_ts_f3966e10_non_goal_fences": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_delete_card_cascade.py#test_ac1_test_scenarios_linked_task_ids_cleaned": {

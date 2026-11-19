@@ -369,15 +369,10 @@ def test_legacy_select_then_insert_idiom_is_gone():
     a registered relational effects port. A future regression that copy-pastes
     the old idiom or dialect branch back into _enqueue_one gets caught here.
     """
-    src = (
-        Path(__file__).resolve().parent.parent
-        / "src"
-        / "okto_pulse"
-        / "core"
-        / "events"
-        / "handlers"
-        / "consolidation_enqueuer.py"
-    ).read_text(encoding="utf-8")
+    from repository_checkout_testing import core_source_for
+
+    source = core_source_for(Path(__file__).resolve().parents[1])
+    src = (source / "events/handlers/consolidation_enqueuer.py").read_text(encoding="utf-8")
     # session.add(ConsolidationQueue(...)) was the v1 INSERT path.
     assert "session.add(\n            ConsolidationQueue(" not in src, (
         "v1 SELECT-then-INSERT idiom returned to _enqueue_one — race fix regressed"
