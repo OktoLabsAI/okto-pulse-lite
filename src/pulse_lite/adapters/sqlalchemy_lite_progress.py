@@ -14,7 +14,7 @@ from core.domain.enums import CardStatus, CardType
 from core.domain.scope_progress import ScopeProgress
 from core.events.types import CardMoved, IdeationMoved, RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated
 from pulse_lite.adapters.sqlalchemy_models import (
-    Card, DomainEventRow, LiteCardProgressRevisionRow, LiteCorrectiveLinkRow,
+    ActivityLog, Card, DomainEventRow, LiteCardProgressRevisionRow, LiteCorrectiveLinkRow,
     LiteMutationReceiptRow, LiteProgressResultRow, Spec,
 )
 
@@ -40,6 +40,15 @@ class CommunityLiteProgressStore:
                 DomainEventRow.event_type == _LIFECYCLE_EVENTS[entity_kind],
                 DomainEventRow.payload_json[f"{entity_kind}_id"].as_string() == entity_id,
             ).order_by(literal_column("domain_events.rowid").desc()).limit(1)
+        )
+
+    async def discovery_edit_head(self, *, board_id: str, kind: str, identity: str) -> str | None:
+        return await self.session.scalar(
+            select(ActivityLog.id).where(
+                ActivityLog.board_id == board_id,
+                ActivityLog.action == f"{kind}_updated",
+                ActivityLog.details[f"{kind}_id"].as_string() == identity,
+            ).order_by(literal_column("activity_logs.rowid").desc()).limit(1)
         )
 
     async def card_revision(self, *, board_id: str, card_id: str) -> int | None:

@@ -17,6 +17,7 @@ from core.application.use_cases.entity_pagination import (
     ListEntityPageCommand, ListEntityUseCase, SURFACES,
 )
 from core.application.use_cases.operational_rest import GetEffectiveResourcesCommand, GetEffectiveResourcesUseCase
+from core.models.schemas import TopicResponse
 from core.models.spec_coverage_query import Closed
 from core.ports.application_persistence import PAGE_OFFSET_MAX, ApplicationFilter, PageRequest
 from core.repositories import PulseUnitOfWork
@@ -27,6 +28,7 @@ from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET, read_entity
 
 BoardWorkType = Literal["story", "ideation", "refinement", "spec", "task", "test", "bug"]
 _SURFACE_BY_TYPE = {
+    "topic": "mcp_topic_list",
     "story": "story_list",
     "ideation": "ideation_list",
     "refinement": "refinement_board",
@@ -74,7 +76,7 @@ class LiteWorkListItem(Closed):
 async def list_board_work(
     *,
     board_id: str,
-    entity_type: BoardWorkType,
+    entity_type: BoardWorkType | Literal["topic"],
     actor: ActorContext,
     uow: PulseUnitOfWork,
     filter: LiteWorkListFilter | None = None,
@@ -103,6 +105,8 @@ async def list_board_work(
         raise ValueError("list_parent_filter_unsupported")
     if filter.assignee_id and "assignee_id" not in surface.filter_fields:
         raise ValueError("list_assignee_filter_unsupported")
+    if entity_type == "topic" and (filter.query or filter.status):
+        raise ValueError("list_topic_filter_unsupported")
     scope = board_scope(board_id, include_archived=filter.include_archived)
     if filter.parent_id and surface.entity == "refinement":
         surface_name = "refinement_list"
@@ -153,7 +157,9 @@ async def list_board_work(
         row = record.values
         if row["board_id"] != board_id:
             raise ValueError("list_scope_mismatch")
-        if projection == "full":
+        if entity_type == "topic":
+            items.append(TopicResponse.model_validate(row).model_dump(mode="json"))
+        elif projection == "full":
             item = await read_entity(
                 board_id=board_id, target_type=entity_type, target_id=row["id"],
                 actor=actor, uow=uow, profile="full",

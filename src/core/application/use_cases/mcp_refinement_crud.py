@@ -82,7 +82,8 @@ class McpCreateRefinementUseCase:
     """
 
     async def execute(
-        self, command: McpCreateRefinementCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: McpCreateRefinementCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpCreateRefinementResult:
         ideation = await uow.services.ideations.get_ideation(command.ideation_id)
         if not ideation or ideation.board_id != actor.board_id:
@@ -94,7 +95,8 @@ class McpCreateRefinementUseCase:
             command.refinement_data,
             skip_ownership_check=True,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpCreateRefinementResult(refinement)
 
 
@@ -156,7 +158,8 @@ class McpUpdateRefinementUseCase:
     """Update a board-scoped refinement after a canonical-parent preflight."""
 
     async def execute(
-        self, command: McpUpdateRefinementCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: McpUpdateRefinementCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpUpdateRefinementResult:
         service = uow.services.refinements
         existing = await service.get_refinement(command.refinement_id)
@@ -168,7 +171,8 @@ class McpUpdateRefinementUseCase:
         )
         if not refinement:
             raise EntityNotFoundError("refinement", command.refinement_id)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpUpdateRefinementResult(refinement)
 
 

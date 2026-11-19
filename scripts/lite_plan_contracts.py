@@ -131,8 +131,24 @@ def input_for(models: dict, tools: dict) -> dict:
     targets = choices("board", "story", "ideation", "refinement", "spec", "task", "test", "bug")
     discovery_variants = []
     for model in ("Story", "Ideation", "Refinement"):
-        discovery_variants.extend(save_variant(
-            "kind", model.lower(), "entity_id", dto(f"{model}Create"), dto(f"{model}Update", patch=True),
+        shared = {
+            "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+            "kind": constant(model.lower()),
+            "request_id": IDENTIFIER | {"pattern": r"\S"},
+        }
+        create = dto(f"{model}Create")
+        patch = dto(f"{model}Update", patch=True)
+        for field in ("title", "description", "topic_id") if model == "Story" else ("title",):
+            patch["properties"][field] = create["properties"][field]
+        if model == "Story":
+            create["properties"]["status"] = constant("draft")
+        discovery_variants.extend((
+            closed({**shared, "patch": create}, *shared, "patch"),
+            closed({
+                **shared, "entity_id": IDENTIFIER,
+                "expected_revision": {"type": "integer", "minimum": 1, "maximum": 2**52},
+                "patch": patch,
+            }, *shared, "entity_id", "expected_revision", "patch"),
         ))
 
     card_variants = []
@@ -194,6 +210,18 @@ def input_for(models: dict, tools: dict) -> dict:
         "criterion_ids": array(IDENTIFIER, minItems=1, maxItems=100, uniqueItems=True),
         "scenario_ids": array(IDENTIFIER, minItems=1, maxItems=100, uniqueItems=True),
     }, "board_id", "source", "target", "relation_type", "operation", "request_id", "expected_revision", allOf=[
+        {
+            "if": {"properties": {"relation_type": constant("feeds_ideation")}},
+            "then": {
+                "properties": {
+                    "source": {"properties": {"type": constant("story")}},
+                    "target": {"properties": {"type": constant("ideation")}},
+                    "operation": constant("add"),
+                    "expected_revision": {"minimum": 1, "maximum": 2**52},
+                },
+                "not": {"anyOf": [{"required": ["expected_edition"]}, {"required": ["reason"]}]},
+            },
+        },
         {
             "if": {"properties": {
                 "relation_type": constant("precedes"),
@@ -286,7 +314,7 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_list": closed({
             **board,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
-            "entity_type": choices(*targets["enum"], "requirement", "criterion", "scenario", "resource", "decision"),
+            "entity_type": choices(*targets["enum"], "topic", "requirement", "criterion", "scenario", "resource", "decision"),
             "filter": ref("LiteFilter"), "projection": choices("summary", "full"), **paging,
         }, "board_id", "entity_type", allOf=[
             {
@@ -370,7 +398,7 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_type": targets, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
         }, "board_id", "target_type", "target_id"),
-        "pulse_discovery_save": {"oneOf": discovery_variants},
+        "pulse_discovery_save": {"type": "object", "oneOf": discovery_variants},
         "pulse_spec_save": save("spec_id", dto("SpecCreate"), dto("SpecUpdate", patch=True), **board),
         "pulse_requirement_save": {"oneOf": requirement_variants},
         "pulse_criterion_save": versioned_spec_child(
@@ -558,6 +586,10 @@ def lite_models() -> dict:
 
 def output_for() -> dict:
     discovery = {"anyOf": [ref(model) for model in ("StoryResponse", "IdeationResponse", "RefinementResponse")]}
+    discovery_relation = closed({
+        "source_ref": TEXT, "target_ref": TEXT, "provenance_ref": TEXT,
+        "relation": choices("derived_from", "feeds_ideation"),
+    }, "source_ref", "target_ref", "provenance_ref", "relation")
     resource = {"anyOf": [
         ref(model) for model in (
             "SpecKnowledgeResponse", "IdeationKnowledgeResponse", "RefinementKnowledgeResponse",
@@ -598,7 +630,8 @@ def output_for() -> dict:
         },
         "pulse_list": {
             "items": array({"anyOf": [
-                entity, ref("BoardSummary"), ref("LiteWorkListItem"), ref("LiteSpecListItem"), ref("LiteEffectiveResourceItem"),
+                entity, ref("BoardSummary"), ref("TopicResponse"),
+                ref("LiteWorkListItem"), ref("LiteSpecListItem"), ref("LiteEffectiveResourceItem"),
             ]}),
             "next_cursor": nullable(CURSOR), "total_hint": nullable(REVISION),
         },
@@ -613,7 +646,10 @@ def output_for() -> dict:
             "provenance": array(ref("LiteEntityReference")),
         },
         "pulse_next": next_guide["properties"],
-        "pulse_discovery_save": {"entity": discovery, "revision": REVISION, "relations": array(ref("RelationItem"))},
+        "pulse_discovery_save": {
+            "entity": discovery, "revision": {"type": "integer", "minimum": 1, "maximum": 2**52},
+            "relations": array(discovery_relation),
+        },
         "pulse_spec_save": {
             "spec": ref("SpecResponse"), "revision": REVISION,
             "validation_summary": nullable(ref("SpecValidationSummaryResponse")),

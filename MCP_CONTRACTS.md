@@ -121,6 +121,28 @@ receipt. The response gives the new state, the next transition revision
 and any visible gates. Repeat an identical request with the same
 `request_id` to recover its response, including after a later move.
 
+## Discovery authoring
+
+`pulse_discovery_save` creates or partially updates a Story, Ideation or
+Refinement through the native authoring commands. List a board's active
+topics with `pulse_list` and `entity_type: "topic"` to select the Story's
+required `topic_id`. A new Refinement requires a completed Ideation and
+the native delivery context. Use the existing lifecycle actions to
+advance or revise the work.
+
+Link a Ready Story to an editable Ideation with `pulse_relation_save`
+and `relation_type: "feeds_ideation"`. Supply the Story's current
+transition revision. The native command converts the Story and records
+its durable origin link.
+
+For edits, pass the saved result's `revision` or the current
+`pulse_next.transition_revision` as `expected_revision`. The token
+accounts for metadata-only updates as well as native content versions
+and lifecycle changes. Patches preserve omitted fields and may clear
+fields supported by the native editor. The response includes the full
+entity and its direct source and derivation edges. Repeat the same body
+and `request_id` for exact replay.
+
 ## Spec child authoring
 
 The criterion, scenario, requirement and decision save operations take the

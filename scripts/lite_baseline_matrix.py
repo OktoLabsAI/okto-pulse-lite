@@ -146,6 +146,12 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M03/M05/M07/M08/R06", "Project native Spec start, progress and regression gates."),
     **{
         ("core", f"src/okto_pulse/core/application/use_cases/{module}.py"): (
+            "M02/M03", "Let the Lite transport commit native discovery authoring with its request receipt.",
+        )
+        for module in ("mcp_ideation_crud", "mcp_refinement_crud", "mcp_resource_stories")
+    },
+    **{
+        ("core", f"src/okto_pulse/core/application/use_cases/{module}.py"): (
             "M03/M10", "Allow the Lite transport to commit the native move with its request receipt.",
         )
         for module in ("card_crud", "move_ideation", "refinements_crud", "spec_crud", "stories_crud")
@@ -241,6 +247,12 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
         ]
         use_cases = used_by_tool.get(row["id"], set())
         shared_routes = sorted({route for symbol in use_cases for route in routes_by_use_case[symbol]})
+        verification = "PENDING implementation and equivalence tests"
+        if name in {
+            "create_story", "update_story", "create_ideation", "update_ideation",
+            "create_refinement", "update_refinement", "link_story_to_ideation",
+        }:
+            verification = "CHECKPOINT native writer via Lite MCP; tests/test_lite_mcp_discovery.py"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,
@@ -248,7 +260,7 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             "schema_baseline": row["schema"], "rest_name_match_candidates": json.dumps(matches),
             "source_use_cases": json.dumps(sorted(use_cases)),
             "rest_shared_use_case_routes": json.dumps(shared_routes),
-            "contract_verification": "PENDING implementation and equivalence tests",
+            "contract_verification": verification,
         })
     write_csv(ROOT / "MCP_TOOL_CROSSWALK.csv", " ".join(rows[0]), rows)
     return rows

@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:okto:pulse-lite:r5:draft:pulse_discovery_save:input",
   "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "type": "object",
   "oneOf": [
     {
       "type": "object",
@@ -9,7 +10,7 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
         "kind": {
           "const": "story"
@@ -17,7 +18,8 @@
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "patch": {
           "type": "object",
@@ -85,8 +87,7 @@
               "title": "Labels"
             },
             "status": {
-              "$ref": "#/$defs/StoryStatus",
-              "default": "draft"
+              "const": "draft"
             },
             "assignee_id": {
               "anyOf": [
@@ -136,10 +137,16 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
         "kind": {
           "const": "story"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "entity_id": {
           "type": "string",
@@ -148,50 +155,25 @@
         },
         "expected_revision": {
           "type": "integer",
-          "minimum": 0
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
+          "minimum": 1,
+          "maximum": 4503599627370496
         },
         "patch": {
           "type": "object",
           "properties": {
             "title": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 500,
-                  "minLength": 1
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
               "title": "Title"
             },
             "description": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "minLength": 1
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "type": "string",
+              "minLength": 1,
               "title": "Description"
             },
             "topic_id": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "type": "string",
               "title": "Topic Id"
             },
             "actor": {
@@ -275,9 +257,9 @@
       "required": [
         "board_id",
         "kind",
+        "request_id",
         "entity_id",
         "expected_revision",
-        "request_id",
         "patch"
       ]
     },
@@ -287,7 +269,7 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
         "kind": {
           "const": "ideation"
@@ -295,7 +277,8 @@
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "patch": {
           "type": "object",
@@ -431,10 +414,16 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
         "kind": {
           "const": "ideation"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "entity_id": {
           "type": "string",
@@ -443,29 +432,18 @@
         },
         "expected_revision": {
           "type": "integer",
-          "minimum": 0
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
+          "minimum": 1,
+          "maximum": 4503599627370496
         },
         "patch": {
           "type": "object",
           "properties": {
             "title": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 500,
-                  "minLength": 1
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
               "title": "Title",
-              "description": "Novo titulo da ideacao (opcional)."
+              "description": "Titulo da ideacao (1-500 chars)."
             },
             "description": {
               "anyOf": [
@@ -579,9 +557,9 @@
       "required": [
         "board_id",
         "kind",
+        "request_id",
         "entity_id",
         "expected_revision",
-        "request_id",
         "patch"
       ]
     },
@@ -591,7 +569,7 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
         "kind": {
           "const": "refinement"
@@ -599,7 +577,8 @@
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "patch": {
           "type": "object",
@@ -805,10 +784,16 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
         "kind": {
           "const": "refinement"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "entity_id": {
           "type": "string",
@@ -817,29 +802,18 @@
         },
         "expected_revision": {
           "type": "integer",
-          "minimum": 0
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
+          "minimum": 1,
+          "maximum": 4503599627370496
         },
         "patch": {
           "type": "object",
           "properties": {
             "title": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 500,
-                  "minLength": 1
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
               "title": "Title",
-              "description": "Novo titulo do refinement (opcional)."
+              "description": "Titulo do refinement (1-500 chars)."
             },
             "description": {
               "anyOf": [
@@ -972,9 +946,9 @@
       "required": [
         "board_id",
         "kind",
+        "request_id",
         "entity_id",
         "expected_revision",
-        "request_id",
         "patch"
       ]
     }
@@ -1099,17 +1073,6 @@
       ],
       "title": "ScreenMockup",
       "description": "A single screen/view in the mockup set. Contains HTML+Tailwind content."
-    },
-    "StoryStatus": {
-      "type": "string",
-      "enum": [
-        "draft",
-        "triage",
-        "ready",
-        "converted"
-      ],
-      "title": "StoryStatus",
-      "description": "Story lifecycle status."
     }
   }
 }

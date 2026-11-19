@@ -219,7 +219,8 @@ class McpStoryMutationResult:
 
 class McpCreateStoryUseCase:
     async def execute(
-        self, command: McpCreateStoryCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: McpCreateStoryCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpStoryMutationResult:
 
         story = await uow.services.stories.create_story(
@@ -228,7 +229,8 @@ class McpCreateStoryUseCase:
             command.data,
             skip_ownership_check=True,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         if not story:
             return McpStoryMutationResult(board_not_found=True)
         return McpStoryMutationResult(story=story)
@@ -236,7 +238,8 @@ class McpCreateStoryUseCase:
 
 class McpUpdateStoryUseCase:
     async def execute(
-        self, command: McpUpdateStoryCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: McpUpdateStoryCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpStoryMutationResult:
         from core.services.story_permissions import story_update_permissions
 
@@ -253,7 +256,8 @@ class McpUpdateStoryUseCase:
             if perm_err:
                 return McpStoryMutationResult(perm_err=perm_err)
         story = await service.update_story(command.story_id, actor.actor_id, command.data)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         if not story or story.board_id != command.board_id:
             return McpStoryMutationResult(not_found=True)
         return McpStoryMutationResult(story=story)

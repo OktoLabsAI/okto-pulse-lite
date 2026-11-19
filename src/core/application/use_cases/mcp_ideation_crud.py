@@ -71,7 +71,8 @@ class McpCreateIdeationUseCase:
     and the id/title/status/version envelope."""
 
     async def execute(
-        self, command: McpCreateIdeationCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: McpCreateIdeationCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpCreateIdeationResult:
         if actor.board_id != command.board_id:
             return McpCreateIdeationResult(None)
@@ -82,7 +83,8 @@ class McpCreateIdeationUseCase:
             command.ideation_data,
             skip_ownership_check=True,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpCreateIdeationResult(ideation)
 
 
@@ -144,7 +146,8 @@ class McpUpdateIdeationUseCase:
     """Update a board-scoped ideation after a canonical-parent preflight."""
 
     async def execute(
-        self, command: McpUpdateIdeationCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: McpUpdateIdeationCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpUpdateIdeationResult:
         service = uow.services.ideations
         existing = await service.get_ideation(command.ideation_id)
@@ -156,7 +159,8 @@ class McpUpdateIdeationUseCase:
         )
         if not ideation:
             raise EntityNotFoundError("ideation", command.ideation_id)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpUpdateIdeationResult(ideation)
 
 
@@ -778,7 +782,8 @@ class McpLinkStoryToIdeationUseCase:
     or cross-board link is ``not_found``. Re-fetches the story after commit."""
 
     async def execute(
-        self, command: McpLinkStoryToIdeationCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: McpLinkStoryToIdeationCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpLinkStoryToIdeationResult:
 
         service = uow.services.stories
@@ -796,7 +801,8 @@ class McpLinkStoryToIdeationUseCase:
         if not link or link.board_id != command.board_id:
             return McpLinkStoryToIdeationResult(not_found=True)
         story = await service.get_story(command.story_id)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpLinkStoryToIdeationResult(link=link, story=story)
 
 

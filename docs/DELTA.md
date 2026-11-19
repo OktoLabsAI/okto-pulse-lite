@@ -185,3 +185,15 @@ On boards offering direct Spec start, entering review freezes the edition's
 Checklist configuration. The start still applies planning, Checklist,
 architecture, evaluation and dependency checks. Boards requiring semantic
 validation keep the native validation step before execution.
+
+The baseline's separate create and update tools for Story, Ideation and
+Refinement now share `pulse_discovery_save`. The Lite transport uses the
+same structured fields and native writers. Story topics are available
+through the existing paged read in `pulse_list`. A Refinement still uses
+its completed Ideation for scope, context and inherited resources.
+
+The older Story link command is available through `pulse_relation_save`
+as `feeds_ideation`. It persists the existing origin link and converts the
+Ready Story. REST can read the same edge. The Lite discovery revision
+includes native edit activity, which catches field changes that preserve
+the underlying semantic version.

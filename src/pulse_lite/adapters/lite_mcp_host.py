@@ -34,6 +34,7 @@ from pulse_lite.adapters.mcp_host import (
 )
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.inbound.lite_mcp_context import read_board_context
+from pulse_lite.inbound.lite_mcp_discovery import save_discovery
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_list import (
     LiteWorkListFilter, list_board_work, list_effective_resources, list_spec_children,
@@ -224,12 +225,13 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
         ("pulse_list", "List work within a board in bounded pages.", _list, True, False),
         ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),
         ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),
-        ("pulse_relation_save", "Add or remove Spec precedence and corrective Bug links.", save_relation, False, True),
+        ("pulse_relation_save", "Manage Spec precedence, corrective Bug links and Story origins.", save_relation, False, True),
         ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),
         ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),
         ("pulse_requirement_save", "Create or edit a typed requirement in a Draft Spec.", save_requirement, False, True),
         ("pulse_decision_save", "Create, edit or supersede a decision in a Draft Spec.", save_decision, False, True),
         ("pulse_transition", "Apply a governed lifecycle action to work on a board.", save_transition, False, True),
+        ("pulse_discovery_save", "Create or edit a Story, Ideation or Refinement.", save_discovery, False, True),
     ):
         tool = _LiteTool(
             name=name, description=description,

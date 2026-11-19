@@ -267,11 +267,16 @@ async def transition_revision(target: _Target, uow: CommunityUnitOfWork, *, revi
     head = await uow.lite_progress.lifecycle_event_head(
         board_id=target.board.id, entity_kind=target.native_kind, entity_id=target.entity.id,
     )
-    digest = delivery_digest({
+    basis = {
         "entity": target.entity.id, "kind": target.native_kind, "state": target.status,
         "revision": target.revision if revision is None else revision,
         "edition": getattr(target.entity, "edition", None), "head": head,
-    })
+    }
+    if target.native_kind in {"story", "ideation", "refinement"}:
+        basis["edit_head"] = await uow.lite_progress.discovery_edit_head(
+            board_id=target.board.id, kind=target.native_kind, identity=target.entity.id,
+        )
+    digest = delivery_digest(basis)
     # Thirteen hex digits keep the opaque revision exact in browser JSON.
     return int(digest[:13], 16) + 1
 

@@ -85,6 +85,54 @@
       "if": {
         "properties": {
           "relation_type": {
+            "const": "feeds_ideation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "properties": {
+              "type": {
+                "const": "story"
+              }
+            }
+          },
+          "target": {
+            "properties": {
+              "type": {
+                "const": "ideation"
+              }
+            }
+          },
+          "operation": {
+            "const": "add"
+          },
+          "expected_revision": {
+            "minimum": 1,
+            "maximum": 4503599627370496
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "expected_edition"
+              ]
+            },
+            {
+              "required": [
+                "reason"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "relation_type": {
             "const": "precedes"
           },
           "source": {

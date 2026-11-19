@@ -90,6 +90,9 @@
                 "$ref": "#/$defs/BoardSummary"
               },
               {
+                "$ref": "#/$defs/TopicResponse"
+              },
+              {
                 "$ref": "#/$defs/LiteWorkListItem"
               },
               {

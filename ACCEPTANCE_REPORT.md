@@ -15,7 +15,7 @@ the additional preservation cases.
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
 | A33–A40 | [External wheel](inventory/local-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized and restarted outside the checkout. Verified backup, isolated restart and explicit 408 → 409 → 410 → 411 copies. Relocation of persisted absolute references and final recovery acceptance remain pending. |
-| A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence tests](tests/test_skm_spec_dependency_persistence.py), [Spec authoring tests](tests/test_lite_mcp_spec_children.py), crosswalk and schema diffs | The isolated host verifies ten operations and eight guides. Spec precedence, progress reports, Spec child authoring and lifecycle transitions use optimistic revisions and replay. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
+| A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence tests](tests/test_skm_spec_dependency_persistence.py), [Spec authoring tests](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), crosswalk and schema diffs | The isolated host verifies eleven operations and eight guides. Spec precedence, progress reports, Spec child authoring, lifecycle transitions, discovery authoring and Story origins use optimistic revisions and replay. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
 | A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress](tests/test_lite_mcp_progress.py), [corrective Bugs](tests/test_lite_mcp_corrections.py) and [native completion](tests/test_lite_completion.py) | The isolated host verifies atomic report and guide, shared scenarios and corrective Bugs. REST verifies scope extension in the active Spec edition and completion from current results. The tests include advisory and blocking boards, stale results and unassigned criteria. Final release acceptance remains pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Selected views compared at both sizes. Full visual coverage and final wheel verification remain pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
@@ -169,3 +169,19 @@ The offline wheel repeated the lifecycle and concurrency integration from
 an external environment using a fresh format 411 SQLite database. Its
 isolated MCP catalog listed ten operations, returned all eight versioned
 guide bodies and passed schema validation for all 38 packaged files.
+
+The discovery integration uses MCP to create and edit Story, Ideation
+and Refinement records in a format 411 database. It pages Topics created
+through REST, detects a stale attempt after a REST edit and confirms
+the persisted Story origin through both transports. Two simultaneous
+metadata edits with the same request ID return the same response.
+Cross-board references, missing permissions and the native Draft and
+completed-parent gates were exercised. A deliberately invalid response
+forces the native write and receipt to roll back before a successful
+retry.
+
+The two regression runs passed 28 and 44 tests across discovery
+lifecycle, native pagination, corrective links, Spec precedence and
+lineage. The offline wheel reproduced the discovery integration outside
+the checkout. It listed eleven tools, loaded eight guides, verified
+version 3 of the discovery guide and validated the 38 packaged schemas.

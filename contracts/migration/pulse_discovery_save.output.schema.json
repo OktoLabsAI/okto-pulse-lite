@@ -21,12 +21,41 @@
         },
         "revision": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 1,
+          "maximum": 4503599627370496
         },
         "relations": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/RelationItem"
+            "type": "object",
+            "properties": {
+              "source_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "provenance_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "type": "string",
+                "enum": [
+                  "derived_from",
+                  "feeds_ideation"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "source_ref",
+              "target_ref",
+              "provenance_ref",
+              "relation"
+            ]
           }
         }
       },
@@ -1626,77 +1655,6 @@
       ],
       "title": "RefinementSummary",
       "description": "Schema for refinement summary."
-    },
-    "RelationItem": {
-      "properties": {
-        "kind": {
-          "type": "string",
-          "const": "structure_relation",
-          "title": "Kind"
-        },
-        "source_type": {
-          "type": "string",
-          "title": "Source Type"
-        },
-        "source_ref": {
-          "type": "string",
-          "title": "Source Ref"
-        },
-        "relation": {
-          "type": "string",
-          "title": "Relation"
-        },
-        "target_type": {
-          "type": "string",
-          "title": "Target Type"
-        },
-        "target_ref": {
-          "type": "string",
-          "title": "Target Ref"
-        },
-        "rule_id": {
-          "type": "string",
-          "title": "Rule Id"
-        },
-        "layer": {
-          "type": "string",
-          "title": "Layer"
-        },
-        "created_by": {
-          "type": "string",
-          "title": "Created By"
-        },
-        "observation": {
-          "type": "string",
-          "enum": [
-            "observed_expected",
-            "graph_only",
-            "not_found_in_projection"
-          ],
-          "title": "Observation"
-        },
-        "authority": {
-          "type": "string",
-          "const": "structural_observation_not_delivery_proof",
-          "title": "Authority"
-        }
-      },
-      "additionalProperties": false,
-      "type": "object",
-      "required": [
-        "kind",
-        "source_type",
-        "source_ref",
-        "relation",
-        "target_type",
-        "target_ref",
-        "rule_id",
-        "layer",
-        "created_by",
-        "observation",
-        "authority"
-      ],
-      "title": "RelationItem"
     },
     "ScreenMockup": {
       "properties": {
