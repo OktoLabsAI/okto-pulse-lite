@@ -8,4 +8,5 @@ revision before modifying an evaluated or active Spec.
 For example, use `pulse_requirement_save` to record an observability
 requirement and `pulse_criterion_save` to add an observable outcome. Link a
 scenario that exercises it. Use `pulse_next` to inspect missing links,
-effective gates and pending checks before a transition.
+effective gates and pending checks. In `pulse_transition`, use `evaluate` to
+enter review and `start` to begin execution after satisfying the Board gates.

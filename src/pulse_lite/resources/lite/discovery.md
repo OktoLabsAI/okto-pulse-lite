@@ -7,5 +7,5 @@ and revise. Return to the draft when an evaluation uncovers a material change.
 
 Use `pulse_discovery_save` with `kind` set to `story`, `ideation` or
 `refinement`. Post a question or reply with `pulse_message_post`; identify the
-parent message in `reply_to`. Use `pulse_transition` with the current entity
-revision to begin evaluation or request a material revision.
+parent message in `reply_to`. Pass the `transition_revision` from `pulse_next`
+as `expected_revision` in `pulse_transition` to evaluate or revise.

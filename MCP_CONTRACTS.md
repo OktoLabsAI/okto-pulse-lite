@@ -97,6 +97,30 @@ The existing Delivery panel offers a native transition using recorded
 progress. Operators can still submit a detailed execution report. The board
 impact evidence policy applies when it requires an execution report.
 
+## Lifecycle transitions
+
+`pulse_transition` takes a Board and an entity reference for a Story,
+Ideation, Refinement, Spec, Task, Test or Bug. Use the entity guide's
+`transition_revision` as `expected_revision`. Each move changes that
+revision, including when a pair of moves returns the entity to its
+original state. Use the existing `revision` for authoring and progress.
+
+The action names follow the Lite lifecycle. For example, `evaluate`
+sends a Draft Spec to review and `block` sends an active Card to On Hold.
+Use `cancel` with a reason. The active state and Card type determine
+which actions are available. A Card's `validate` and `complete` actions
+accept the native execution report fields when a Board policy needs them.
+
+`start` can move a Spec from review to execution after the native
+planning, Checklist, architecture, evaluation and dependency checks.
+On Boards with the semantic Spec Validation Gate enabled, admit the
+Spec to validation and submit the evidence before starting from Validated.
+
+One transaction records the native move, lifecycle history and request
+receipt. The response gives the new state, the next transition revision
+and any visible gates. Repeat an identical request with the same
+`request_id` to recover its response, including after a later move.
+
 ## Spec child authoring
 
 The criterion, scenario, requirement and decision save operations take the

@@ -69,6 +69,10 @@
               "type": "integer",
               "minimum": 0
             },
+            "transition_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
             "resources": {
               "type": "array",
               "items": {

@@ -821,6 +821,7 @@ class ListAllowedTransitionsUseCase:
     ) -> str | None:
         board = await services.boards.get_board(spec.board_id)
         board_settings = (getattr(board, "settings", None) or {}) if board else {}
+        direct_start = spec.status == SpecStatus.REVIEW and target_status == "in_progress"
 
         if target_status in {"validated", "in_progress"}:
             card_service = services.cards
@@ -830,14 +831,20 @@ class ListAllowedTransitionsUseCase:
             except ValueError as exc:
                 return self._exception_reason(exc)
 
-        if target_status == "validated":
-            if spec.status == SpecStatus.APPROVED and board_settings.get(
+        if target_status == "validated" or direct_start:
+            if (spec.status == SpecStatus.APPROVED or direct_start) and board_settings.get(
                 "require_spec_validation", True
             ):
-                return (
-                    "spec_validation_required: submit the Spec Validation Gate; "
-                    "direct approved→validated moves are not admitted."
-                )
+                if not direct_start:
+                    return (
+                        "spec_validation_required: submit the Spec Validation Gate; "
+                        "direct approved→validated moves are not admitted."
+                    )
+                from core.services.gate_contracts import spec_validation_gate_error
+
+                return self._exception_reason(spec_validation_gate_error(
+                    spec_id=spec.id, current_status=spec.status.value, target_status=target_status,
+                ))
             from core.services.checklist import ChecklistPortContractError, ChecklistService
 
             try:

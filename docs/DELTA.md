@@ -173,3 +173,15 @@ The existing report and evidence flows stay available, including configured
 impact evidence requirements. Format 411 keeps the progress revision
 separate from the semantic version used by the guideline engine. A 410
 source stays intact when preparing a verified 411 copy.
+
+`pulse_transition` delegates each Lite lifecycle action to its native move
+command. The revision from `pulse_next` combines the current entity revision
+with the latest native move event. This lets the transport reject a stale
+command even when the entity has since returned to the same state.
+The native history, lifecycle mutation and receipt commit together after
+response validation. An identical retry recovers the recorded result.
+
+On boards offering direct Spec start, entering review freezes the edition's
+Checklist configuration. The start still applies planning, Checklist,
+architecture, evaluation and dependency checks. Boards requiring semantic
+validation keep the native validation step before execution.

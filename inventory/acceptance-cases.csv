@@ -44,10 +44,10 @@ A42,8 resources exatamente,PARTIAL,tests/test_lite_operational_resources.py; tes
 A43,todos os schemas JSON validam,PARTIAL,contracts/migration/validated-examples.json
 A44,tool crosswalk sem órfão,PARTIAL,MCP_TOOL_CROSSWALK.csv
 A45,UI tem acesso a serviços não expostos no MCP,PENDING,
-A46,erros tipados e idempotência,PENDING,
-A47,concorrência otimista.,PENDING,
+A46,erros tipados e idempotência,PARTIAL,tests/test_lite_completion.py; tests/test_lite_mcp_progress.py; tests/test_lite_mcp_spec_children.py
+A47,concorrência otimista.,PARTIAL,tests/test_lite_completion.py; tests/test_lite_mcp_spec_children.py
 A48,autor=avaliador permitido,PARTIAL,tests/test_lite_reviewer_attribution.py; tests/test_lite_ideation_lifecycle.py
-A49,sem aprovação humana obrigatória,PARTIAL,tests/test_lite_ideation_lifecycle.py
+A49,sem aprovação humana obrigatória,PARTIAL,tests/test_lite_ideation_lifecycle.py; tests/test_lite_completion.py
 A50,gates estruturais ainda bloqueiam quando configurados,CHECKPOINT,tests/test_lite_completion.py
 A51,mesma Spec aceita novo escopo em andamento,PENDING,
 A52,recalcula percentuais sem apagar progressos,PARTIAL,tests/test_lite_scope_progress.py

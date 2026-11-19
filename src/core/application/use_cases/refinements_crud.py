@@ -383,7 +383,8 @@ class MoveRefinementUseCase:
     ``EntityNotFoundError("refinement")`` (→ 404). Re-fetches after commit."""
 
     async def execute(
-        self, command: MoveRefinementCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: MoveRefinementCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> MoveRefinementResult:
         service = uow.services.refinements
         existing = await _require_accessible_refinement(
@@ -413,6 +414,8 @@ class MoveRefinementUseCase:
                 refinement=refinement,
                 uow=uow,
             )
+        if not commit_changes:
+            return MoveRefinementResult(refinement)
         await commit(uow)
         return MoveRefinementResult(await service.get_refinement(command.refinement_id))
 

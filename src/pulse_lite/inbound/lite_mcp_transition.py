@@ -1,0 +1,143 @@
+"""Route Lite lifecycle verbs through the native move commands."""
+
+from dataclasses import replace
+import re
+
+from pydantic import ValidationError
+
+from core.application.use_cases.authorization import PermissionRequirement, require_all
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.application.use_cases.card_crud import MoveCardCommand, MoveCardUseCase
+from core.application.use_cases.move_ideation import MoveIdeationCommand, MoveIdeationUseCase
+from core.application.use_cases.refinements_crud import MoveRefinementCommand, MoveRefinementUseCase
+from core.application.use_cases.spec_crud import MoveSpecCommand, MoveSpecUseCase
+from core.application.use_cases.stories_crud import MoveStoryCommand, MoveStoryUseCase
+from core.domain.delivery_inventory import delivery_digest
+from core.domain.human_validation_cycle import LifecycleTransitionConflictError
+from core.domain.sdlc_registry import is_transition_allowed
+from core.models.schemas import CardMove, IdeationMove, RefinementMove, SpecMove, StoryMove
+from core.ports.guideline_policy import GuidelinePolicyVersionConflict
+from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+from pulse_lite.inbound.lite_mcp_progress import (
+    _Target, _accessible_board, _guide, _load_target_entity, _target, transition_revision,
+)
+
+
+_MOVES = {
+    "story": (StoryMove, MoveStoryCommand, MoveStoryUseCase),
+    "ideation": (IdeationMove, MoveIdeationCommand, MoveIdeationUseCase),
+    "refinement": (RefinementMove, MoveRefinementCommand, MoveRefinementUseCase),
+    "spec": (SpecMove, MoveSpecCommand, MoveSpecUseCase),
+    "card": (CardMove, MoveCardCommand, MoveCardUseCase),
+}
+
+LITE_TRANSITION_DESTINATIONS = {
+    "story": {
+        "evaluate": {"draft": "triage"}, "revise": {"triage": "draft", "ready": "triage"},
+        "complete": {"draft": "ready", "triage": "ready"},
+    },
+    "ideation": {
+        "evaluate": {"draft": "evaluating", "approved": "evaluating"},
+        "revise": {"review": "draft", "evaluating": "draft"},
+        "approve": {"review": "approved", "evaluating": "approved"},
+        "complete": {"evaluating": "done"}, "reopen": {"done": "draft", "cancelled": "draft"},
+    },
+    "refinement": {
+        "evaluate": {"draft": "review", "approved": "review"}, "revise": {"review": "draft"},
+        "approve": {"review": "approved"},
+        "complete": {"review": "done", "approved": "done"},
+        "reopen": {"done": "draft", "cancelled": "draft"},
+    },
+    "spec": {
+        "evaluate": {"draft": "review", "approved": "review"}, "approve": {"review": "approved"},
+        "revise": {"review": "draft", "approved": "draft", "validated": "draft",
+                   "in_progress": "draft", "done": "draft"},
+        "validate": {"approved": "validated", "in_progress": "validated"},
+        "start": {"review": "in_progress", "validated": "in_progress"},
+        "complete": {"in_progress": "done"}, "reopen": {"done": "in_progress", "cancelled": "draft"},
+    },
+    "card": {
+        "start": {"not_started": "in_progress"}, "block": {"in_progress": "on_hold", "validation": "on_hold"},
+        "resume": {"on_hold": "in_progress"}, "validate": {"in_progress": "validation"},
+        "complete": {"in_progress": "done", "validation": "done"},
+        "revise": {"in_progress": "not_started"},
+        "reopen": {"done": "in_progress", "rejected": "in_progress",
+                   "validation": "in_progress", "cancelled": "not_started"},
+    },
+}
+_ERROR_REASON = re.compile(r"[a-z][a-z0-9_]{2,100}")
+
+
+def _destination(target: _Target, action: str) -> str:
+    kind = target.native_kind
+    destination = "cancelled" if action == "cancel" else LITE_TRANSITION_DESTINATIONS[kind].get(action, {}).get(target.status)
+    card_type = target.entity.card_type if kind == "card" else None
+    if destination is None or not is_transition_allowed(kind, target.status, destination, card_type=card_type):
+        raise LiteToolError(
+            "UNSUPPORTED_ACTION", "transition_not_available", "This action is unavailable in the current lifecycle state.",
+        )
+    return destination
+
+
+async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    await uow.begin_write()
+    board_id, ref = arguments["board_id"], arguments["entity_ref"]
+    board = await _accessible_board(board_id, actor, uow)
+    expected = int(arguments["expected_revision"])
+    key = {
+        "actor": actor, "board_id": board_id, "operation": "pulse_transition",
+        "request_id": arguments["request_id"],
+        "request_digest": delivery_digest({**arguments, "expected_revision": expected}),
+    }
+    replay = await uow.lite_progress.recall(**key)
+    if replay is not None:
+        return replay
+    target = await _target(board_id, ref["type"], ref["id"], actor, uow, board=board)
+    if await transition_revision(target, uow) != expected:
+        raise LiteMutationConflict("transition_revision_changed")
+
+    destination = _destination(target, arguments["action"])
+    model, command, use_case = _MOVES[target.native_kind]
+    fields = {"status": destination, **arguments.get("report", {})}
+    if "reason" in arguments:
+        fields["cancellation_reason"] = arguments["reason"]
+    try:
+        data = model.model_validate(fields)
+    except ValidationError as exc:
+        raise LiteToolError("VALIDATION_ERROR", "invalid_move_fields", "The native move payload is invalid.") from exc
+    try:
+        await use_case().execute(
+            command(ref["id"], data), actor=actor, uow=uow, commit_changes=False,
+        )
+        await uow.prepare_mutation_result()
+    except (LifecycleTransitionConflictError, GuidelinePolicyVersionConflict) as exc:
+        raise LiteMutationConflict("transition_revision_changed") from exc
+    except ValueError as exc:
+        reason = getattr(exc, "code", None) or str(exc).split(":", 1)[0]
+        reason = reason if isinstance(reason, str) and _ERROR_REASON.fullmatch(reason) else "transition_rejected"
+        raise LiteToolError("POLICY_BLOCKED", reason, "The native lifecycle gate blocked this action.") from exc
+
+    entity = await _load_target_entity(uow, target.native_kind, ref["id"])
+    progress_revision = (
+        await uow.lite_progress.card_revision(board_id=board_id, card_id=entity.id)
+        if target.native_kind == "card" else None
+    )
+    updated = replace(
+        target, entity=entity, spec=entity if target.native_kind == "spec" else target.spec,
+        progress_revision=progress_revision,
+    )
+    try:
+        await require_all(actor, PermissionRequirement(
+            f"{target.native_kind}.entity.read", entity=target.native_kind, state=updated.status,
+        ), uow=uow, board_id=board_id)
+        guide = await _guide(updated, actor=actor, uow=uow)
+    except PermissionDeniedError:
+        gates = []
+        revision = await transition_revision(updated, uow)
+    else:
+        gates, revision = guide["gates"], guide["transition_revision"]
+    response = {"state": updated.status, "revision": revision, "gates": gates}
+    uow.lite_progress.remember(**key, response=response)
+    return response

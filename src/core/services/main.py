@@ -11872,8 +11872,12 @@ class SpecService:
             defer_success_audit=True,
         )
 
-        # Enforce coverage gates when moving to validated
-        if data.status == SpecStatus.VALIDATED:
+        starts_execution = transition_starts_spec_execution(spec.status, data.status)
+        direct_start = starts_execution and spec.status == SpecStatus.REVIEW
+        board_settings = (board.settings or {}) if board else {}
+        validation_required = board_settings.get("require_spec_validation", True)
+        # A direct start from review retains the configured planning checks.
+        if data.status == SpecStatus.VALIDATED or direct_start:
             card_service = CardService(self.db)
             await require_planning_coverage(card_service, spec, board, quality_enabled=False)
 
@@ -11882,10 +11886,7 @@ class SpecService:
             # from approvedâ†’validated is blocked so users/agents cannot bypass the
             # quality check. Reopening a validated/in_progress/done Spec to Draft
             # starts the next editable validation edition.
-            board_settings = (board.settings or {}) if board else {}
-            if spec.status == SpecStatus.APPROVED and board_settings.get(
-                "require_spec_validation", True
-            ):
+            if (spec.status == SpecStatus.APPROVED or direct_start) and validation_required:
                 # R4-IMP1: same block, normalized operational contract (GateContractError
                 # subclasses ValueError â€” no state-machine change, no auto-promotion).
                 from core.services.gate_contracts import (
@@ -11895,6 +11896,7 @@ class SpecService:
                 raise spec_validation_gate_error(
                     spec_id=spec.id,
                     current_status=spec.status.value,
+                    target_status=data.status.value,
                 )
 
             await self._enforce_spec_checklist_gate(
@@ -11910,10 +11912,10 @@ class SpecService:
                 phase="spec_validation",
             )
 
-        starts_execution = transition_starts_spec_execution(spec.status, data.status)
         if starts_execution:
-            card_service = CardService(self.db)
-            await require_planning_coverage(card_service, spec, board, quality_enabled=False)
+            if not direct_start:
+                card_service = CardService(self.db)
+                await require_planning_coverage(card_service, spec, board, quality_enabled=False)
 
             self._enforce_spec_evaluation_gate(spec, board)
 
@@ -11976,6 +11978,8 @@ class SpecService:
         # and start must see a rejection committed after its preview.
         spec = await self.get_spec(spec_id)
         if starts_execution:
+            if direct_start:
+                await self._enforce_spec_checklist_gate(spec, surface="move_spec")
             self._enforce_spec_evaluation_gate(spec, board)
 
         # Assessment writers serialize on the same subject row.  Re-evaluate
@@ -12056,7 +12060,12 @@ class SpecService:
             if (data.status == SpecStatus.DRAFT and old_status != SpecStatus.DRAFT)
             else "admit_validation"
             if (
-                data.status == SpecStatus.APPROVED and old_status != SpecStatus.APPROVED
+                (data.status == SpecStatus.APPROVED and old_status != SpecStatus.APPROVED)
+                or (
+                    data.status == SpecStatus.REVIEW
+                    and old_status == SpecStatus.DRAFT
+                    and not validation_required
+                )
             )
             else None
         )

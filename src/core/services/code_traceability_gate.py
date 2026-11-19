@@ -976,7 +976,7 @@ def phases_for_transition(
     ):
         return (CodeTraceabilityGatePhase.REFINEMENT_EVIDENCE,)
     if subject_type is CodeTraceabilitySubjectType.SPEC and (
-        (source, target) in {("draft", "review"), ("review", "approved")}
+        (source, target) in {("draft", "review"), ("review", "approved"), ("review", "in_progress")}
     ):
         return (CodeTraceabilityGatePhase.SPEC_EVIDENCE_DISPOSITION,)
     if subject_type is CodeTraceabilitySubjectType.CARD:

@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
@@ -8,26 +9,34 @@ import pytest
 from sqlalchemy import select
 
 from core.application.use_cases.base import ActorContext
+from core.domain.checklist import ChecklistMode
 from core.domain.code_traceability import (
     DeliveryContext, DirectSpecDeliveryContextProvenance, build_direct_spec_source_context_manifest,
 )
+from core.domain.delivery_inventory import COLLECTIONS
 from core.domain.enums import CardStatus, CardType, SpecStatus
 from core.domain.guideline_policy import PolicyEntityType
 from core.domain.quality_canonicalization import canonical_sha256
 from core.domain.realm import RealmScope
 from core.ports.relational_application import register_relational_application_adapter
+from core.services.checklist import ChecklistService
 from pulse_lite.adapters.composition import configure_community_kg_registry
-from pulse_lite.adapters.current_relational_schema import create_current_schema_objects, seed_current_schema_fences
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
 from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
+from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
-from pulse_lite.adapters.sqlalchemy_models import Board, Card, CardDeliveryEvidenceRecordRow, Spec
+from pulse_lite.adapters.sqlalchemy_models import (
+    Board, Card, CardDeliveryEvidenceRecordRow, DomainEventRow, Ideation, LiteMutationReceiptRow,
+    Refinement, Spec, Story, Topic,
+)
 from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
 from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.api import cards as cards_api, specs as specs_api
 from pulse_lite.config import CommunitySettings
+from pulse_lite.inbound import lite_mcp_transition
 
 from test_lite_mcp_spec_children import _draft_spec
 
@@ -41,12 +50,10 @@ async def _record_subject(session, *, board, kind, identity, change):
 
 
 @pytest.mark.asyncio
-async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path):
+async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, monkeypatch):
     runtime = configure_community_database(f"sqlite+aiosqlite:///{tmp_path / 'completion.db'}")
     factory = runtime.session_factory
-    async with runtime.engine.begin() as connection:
-        await connection.run_sync(create_current_schema_objects)
-        await connection.run_sync(seed_current_schema_fences)
+    await initialize_current_schema(runtime.engine, current_schema_contract())
     runtime_settings = CommunitySettings(
         data_dir=str(tmp_path / "data"), kg_base_dir=str(tmp_path / "kg"),
         kg_embedding_mode="stub", kg_embedding_dim=8,
@@ -60,6 +67,13 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path):
         "board.read", "card.entity.read", "spec.entity.read", "card.entity.manage_dependencies",
         "card.conclusion.write", "spec.tests.execute",
         "card.move.in_progress_to_done", "spec.move.in_progress_to_done",
+        "card.move.in_progress_to_on_hold", "card.move.on_hold_to_in_progress", "spec.move.review_to_in_progress",
+        "spec.move.draft_to_review",
+        "story.entity.read", "story.move.draft_to_triage", "story.move.triage_to_ready",
+        "ideation.entity.read", "ideation.move.draft_to_evaluating", "ideation.move.evaluating_to_draft",
+        "ideation.move.evaluating_to_cancelled", "ideation.move.cancelled_to_draft",
+        "refinement.entity.read", "refinement.move.draft_to_review",
+        "refinement.move.review_to_cancelled", "refinement.move.cancelled_to_draft",
     ]
     agents = {
         board: ActorContext("owner", "mcp", actor_kind="agent", board_id=board, realm_id="local",
@@ -69,6 +83,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path):
     settings = {
         "require_full_context_for_critical_actions": False, "skip_cognitive_consolidation": True,
         "skip_test_coverage_global": True, "skip_task_requirement_link_gate_global": True,
+        "auto_validate": True, "require_spec_validation": False,
     }
     scenario = {"id": "scenario", "title": "Verify behavior", "given": "An item",
                 "when": "It changes", "then": "It is saved", "linked_criteria": ["result"], "linked_task_ids": ["task"]}
@@ -101,6 +116,48 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path):
                       settings={**settings, "delivery_evidence_gate": "advisory", "require_task_validation": False}),
             ])
             await session.flush()
+            checklist = ChecklistService()
+            binding = checklist.prepare_binding(board_id="work", mode=ChecklistMode.OFF, current_binding=None)
+            await checklist.apply_binding(binding, previous_binding=None, persistence=CommunitySqlAlchemyChecklist(session))
+            session.add_all([
+                Topic(id="topic", board_id="work", name="Intake", created_by="owner"),
+                Ideation(id="idea", board_id="work", title="Candidate idea", created_by="owner"),
+            ])
+            await session.flush()
+            session.add_all([
+                Story(id="story", board_id="work", topic_id="topic", title="Intake", description="Understand work",
+                      created_by="owner"),
+                Refinement(id="plan", board_id="work", ideation_id="idea", title="Plan", in_scope=["Verify behavior"],
+                           delivery_context="greenfield", created_by="owner"),
+            ])
+            planned_fields = {field: [] for _, field in COLLECTIONS}
+            planned_fields.update(
+                functional_requirements=[{
+                    "id": "fr-plan", "text": "Show the result", "linked_task_ids": ["planned-task"],
+                    "verification": {"mode": "explicit", "required_profiles": ["functional"]},
+                    "implementation_plan": {"contributions": [{"card_id": "planned-task", "scope": "whole_requirement"}]},
+                }],
+                acceptance_criteria=[{
+                    "id": "ac-plan", "text": "The result is visible", "linked_task_ids": ["planned-task"],
+                    "verification_profile": "functional",
+                    "requirement_links": [
+                        {"requirement_type": "functional_requirement", "requirement_id": "fr-plan"},
+                        {"requirement_type": "business_rule", "requirement_id": "br-plan"},
+                    ],
+                }],
+                business_rules=[{
+                    "id": "br-plan", "title": "Show a saved result", "rule": "Show the current result",
+                    "when": "A value is saved", "then": "Show its current result",
+                    "linked_requirements": ["fr-plan"], "linked_task_ids": ["planned-task"],
+                    "verification": {"mode": "explicit", "required_profiles": ["functional"]},
+                    "implementation_plan": {"contributions": [{"card_id": "planned-task", "scope": "whole_requirement"}]},
+                }],
+                test_scenarios=[{
+                    "id": "scenario-plan", "title": "Verify the result", "scenario_type": "integration", "status": "ready",
+                    "given": "A saved value", "when": "It is opened", "then": "The result is visible",
+                    "verification_method": "automated_test", "linked_criteria": ["ac-plan"], "linked_task_ids": ["planned-test"],
+                }],
+            )
             for spec in (
                 _draft_spec(agents["work"], "spec", acceptance_criteria=[
                     {"id": "result", "text": "Save the item", "linked_task_ids": ["task"]},
@@ -110,8 +167,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path):
                     {"id": "orphan", "text": "An unassigned criterion"},
                 ]),
                 _draft_spec(agents["advisory"], "advisory-spec"),
+                _draft_spec(agents["work"], "ready-to-start", **planned_fields),
             ):
-                spec.status = SpecStatus.IN_PROGRESS
+                spec.status = SpecStatus.DRAFT if spec.id == "ready-to-start" else SpecStatus.IN_PROGRESS
                 context = DeliveryContext.GREENFIELD
                 provenance = DirectSpecDeliveryContextProvenance(
                     value=context, source_spec_id=spec.id, source_spec_version=1,
@@ -132,6 +190,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path):
                      card_type=CardType.TEST, status=CardStatus.IN_PROGRESS, test_scenario_ids=["scenario"]),
                 Card(id="unplanned", board_id="advisory", spec_id="advisory-spec", title="Advisory work",
                      created_by="owner", status=CardStatus.IN_PROGRESS),
+                Card(id="planned-task", board_id="work", spec_id="ready-to-start", title="Show result", created_by="owner"),
+                Card(id="planned-test", board_id="work", spec_id="ready-to-start", title="Verify result",
+                     created_by="owner", card_type=CardType.TEST, test_scenario_ids=["scenario-plan"]),
             ])
             await session.flush()
             session.add(Card(id="bug", board_id="work", spec_id="spec", title="Corrective Bug", created_by="owner",
@@ -143,8 +204,10 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path):
                 for resource in ("architecture", "mockup"):
                     await resources.save_not_applicable(board, "card", card_id, resource, "owner",
                                                         justification="Scope test fixture", source_channel="test")
-            for spec_id in ("spec", "orphan"):
+            for spec_id in ("spec", "orphan", "ready-to-start"):
                 await _record_subject(session, board="work", kind=PolicyEntityType.SPEC, identity=spec_id, change="create")
+            await _record_subject(session, board="work", kind=PolicyEntityType.IDEATION, identity="idea", change="create")
+            await _record_subject(session, board="work", kind=PolicyEntityType.REFINEMENT, identity="plan", change="create")
 
         async with (Client(build_lite_mcp_host(resolve_actor, open_uow)) as mcp,
                     AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as rest):
@@ -173,6 +236,56 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path):
                                   expected_revision=next_work["revision"], expected_spec_revision=next_work["spec_revision"],
                                   **results)
 
+            async def transition(kind, identity, action, request_id, revision=None, **fields):
+                if revision is None:
+                    revision = (await guide(kind, identity))["transition_revision"]
+                return await mcp.call_tool_mcp("pulse_transition", {
+                    "board_id": "work", "entity_ref": {"type": kind, "id": identity}, "action": action,
+                    "request_id": request_id, "expected_revision": revision, **fields,
+                })
+
+            assessment = await transition("spec", "ready-to-start", "evaluate", "evaluate-ready-spec")
+            assert not assessment.isError, assessment.content
+            assert assessment.structuredContent["state"] == "review"
+            revision = assessment.structuredContent["revision"]
+            assert revision == (await guide("spec", "ready-to-start"))["transition_revision"]
+
+            async with factory.begin() as session:
+                board = await session.get(Board, "work")
+                board.settings = {**board.settings, "require_spec_validation": True}
+            blocked_start = await transition("spec", "ready-to-start", "start", "start-from-review", revision)
+            assert blocked_start.structuredContent["error"]["details"]["reason"] == "spec_validation_gate_required"
+            native = await rest.post("/specs/ready-to-start/move", json={"status": "in_progress"})
+            assert native.status_code == 409
+            assert native.json()["detail"]["code"] == "spec_validation_gate_required"
+            async with factory.begin() as session:
+                board = await session.get(Board, "work")
+                board.settings = {**board.settings, "require_spec_validation": False}
+
+            planned = await transition("spec", "ready-to-start", "start", "start-from-review",
+                                       revision)
+            assert not planned.isError, planned.content
+            assert planned.structuredContent["state"] == "in_progress"
+            assert planned.structuredContent["revision"] == (await guide("spec", "ready-to-start"))["transition_revision"]
+
+            for kind, identity, expected_state in (
+                ("story", "story", "triage"), ("ideation", "idea", "evaluating"), ("refinement", "plan", "review"),
+            ):
+                evaluated = await transition(kind, identity, "evaluate", f"evaluate-{identity}")
+                assert not evaluated.isError, evaluated.content
+                assert evaluated.structuredContent["state"] == expected_state
+                assert evaluated.structuredContent["revision"] == (await guide(kind, identity))["transition_revision"]
+            story_ready = await transition("story", "story", "complete", "triage-complete")
+            assert story_ready.structuredContent["state"] == "ready"
+            for kind, identity in (("ideation", "idea"), ("refinement", "plan")):
+                denied = await transition(kind, identity, "cancel", f"missing-{identity}")
+                assert denied.structuredContent["error"]["code"] == "VALIDATION_ERROR"
+                cancelled = await transition(kind, identity, "cancel", f"cancel-{identity}", reason="Revisit scope")
+                assert not cancelled.isError, cancelled.content
+                assert cancelled.structuredContent["state"] == "cancelled"
+                draft = await transition(kind, identity, "reopen", f"reopen-{identity}")
+                assert draft.structuredContent["state"] == "draft"
+
             await tool("pulse_relation_save", relation_type="corrects", operation="add", request_id="corrects",
                        source={"type": "bug", "id": "bug"}, target={"type": "task", "id": "task"},
                        expected_revision=1, scenario_ids=["scenario"])
@@ -183,6 +296,24 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path):
             assert any(g["id"] == "card.done.scope_progress" and g["result"] == "fail" for g in before["gates"])
             assert any(item["kind"] == "transition_blocked" and item["reason"].startswith("scope_progress_incomplete:")
                        for item in before["pending"])
+            blocked = await transition("task", "task", "complete", "incomplete", before["transition_revision"])
+            assert blocked.structuredContent["error"]["details"]["reason"] == "scope_progress_incomplete"
+            held, concurrent_replay = await asyncio.gather(
+                transition("task", "task", "block", "hold", before["transition_revision"]),
+                transition("task", "task", "block", "hold", before["transition_revision"]),
+            )
+            assert concurrent_replay.structuredContent == held.structuredContent
+            assert not held.isError, held.content
+            assert held.structuredContent["state"] == "on_hold"
+            resumed = await transition("task", "task", "resume", "resume", held.structuredContent["revision"])
+            assert not resumed.isError, resumed.content
+            assert resumed.structuredContent["state"] == "in_progress"
+            assert resumed.structuredContent["revision"] != before["transition_revision"]
+            assert (await transition("task", "task", "block", "hold", before["transition_revision"])).structuredContent == held.structuredContent
+            reused = await transition("task", "task", "complete", "hold", before["transition_revision"])
+            assert reused.structuredContent["error"]["details"]["reason"] == "request_id_reused"
+            same_state_old_revision = await transition("task", "task", "block", "old-hold", before["transition_revision"])
+            assert same_state_old_revision.structuredContent["error"]["details"]["reason"] == "transition_revision_changed"
             advisory = await guide("task", "unplanned", "advisory")
             assert any(item["kind"] == "card_without_criteria" and not item["blocking"] for item in advisory["pending"])
             await move("card", "unplanned")
@@ -207,8 +338,36 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path):
                          scenario_results=[{"scenario_id": "scenario", "status": "passed", "validated_revision": 2}])
             await move("card", "task")
             await move("card", "test")
-            await move("card", "bug")
-            await move("spec", "spec")
+            bug_before = await guide("bug", "bug")
+            done_bug = await transition("bug", "bug", "complete", "done-bug", bug_before["transition_revision"])
+            assert not done_bug.isError, done_bug.content
+            assert done_bug.structuredContent["state"] == "done"
+            assert (await transition("bug", "bug", "complete", "done-bug", bug_before["transition_revision"])).structuredContent == done_bug.structuredContent
+
+            spec_before = await guide("spec", "spec")
+            original_guide = lite_mcp_transition._guide
+
+            async def malformed_output(*args, **kwargs):
+                output = await original_guide(*args, **kwargs)
+                return {**output, "gates": None}
+
+            with monkeypatch.context() as context:
+                context.setattr(lite_mcp_transition, "_guide", malformed_output)
+                rejected = await transition("spec", "spec", "complete", "final-spec", spec_before["transition_revision"])
+                assert rejected.isError
+            async with factory() as session:
+                assert (await session.get(Spec, "spec")).status == SpecStatus.IN_PROGRESS
+                assert await session.get(LiteMutationReceiptRow, (
+                    "work", "agent", "owner", "pulse_transition", "final-spec",
+                )) is None
+                assert not (await session.scalars(select(DomainEventRow.id).where(
+                    DomainEventRow.event_type == "spec.moved",
+                    DomainEventRow.payload_json["spec_id"].as_string() == "spec",
+                ))).all()
+            done_spec = await transition("spec", "spec", "complete", "final-spec", spec_before["transition_revision"])
+            assert not done_spec.isError, done_spec.content
+            assert done_spec.structuredContent["state"] == "done"
+            assert done_spec.structuredContent["revision"] == (await guide("spec", "spec"))["transition_revision"]
 
         async with factory() as session:
             assert await session.scalar(select(CardDeliveryEvidenceRecordRow.id)) is None

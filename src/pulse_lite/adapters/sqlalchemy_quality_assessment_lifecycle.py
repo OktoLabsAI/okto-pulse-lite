@@ -275,7 +275,7 @@ class CommunitySqlAlchemyQualityAssessmentLifecycle:
         # is reused by every read/write for that edition.
         if (
             subject.subject_type is AssessmentSubjectType.SPEC
-            and transition.after.status == "approved"
+            and transition.after.status in {"review", "approved"}
         ):
             from pulse_lite.adapters.sqlalchemy_checklist import (
                 CommunitySqlAlchemyChecklist,
@@ -290,6 +290,10 @@ class CommunitySqlAlchemyQualityAssessmentLifecycle:
                 target_type=ChecklistTargetType.SPEC,
                 phase=ChecklistPhase.SPEC_VALIDATION,
             )
+        if (
+            subject.subject_type is AssessmentSubjectType.SPEC
+            and transition.after.status == "approved"
+        ):
             from pulse_lite.adapters.sqlalchemy_quality_assessment import (
                 freeze_requirement_lint_validation_snapshot,
             )

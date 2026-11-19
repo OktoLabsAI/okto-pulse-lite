@@ -125,22 +125,31 @@ class GateContractError(ValueError):
 # ---------------------------------------------------------------------------
 
 
-def spec_validation_gate_error(*, spec_id: str, current_status: str) -> GateContractError:
+def spec_validation_gate_error(
+    *, spec_id: str, current_status: str, target_status: str = "validated",
+) -> GateContractError:
     """move_spec approved->validated direct is blocked when the Spec Validation
     Gate is on; the only path to validated is the semantic gate tool."""
-    return GateContractError(
-        code="spec_validation_gate_required",
-        message=(
+    review_start = current_status == "review" and target_status == "in_progress"
+    message = (
+        "Spec Validation Gate is enabled on this board. Admit the Spec for "
+        "validation, submit its evidence, then start execution."
+        if review_start
+        else (
             "Spec Validation Gate is enabled on this board. Direct "
             "approved→validated is blocked — submit a spec validation "
             "via okto_pulse_submit_spec_validation (or the IDE Validate "
             "button) to go through the semantic quality gate."
-        ),
+        )
+    )
+    return GateContractError(
+        code="spec_validation_gate_required",
+        message=message,
         gate_type=GATE_SPEC_VALIDATION,
         entity_type="spec",
         entity_id=spec_id,
         current_status=current_status,
-        blocked_transition=f"{current_status}->validated",
+        blocked_transition=f"{current_status}->{target_status}",
         required_status="validated",
         required_tool="okto_pulse_submit_spec_validation",
         follow_up_tool="okto_pulse_move_spec",
@@ -149,6 +158,10 @@ def spec_validation_gate_error(*, spec_id: str, current_status: str) -> GateCont
             "promotes the spec to validated. Direct move_spec to validated is blocked."
         ),
         next_action={
+            "tool": "okto_pulse_move_spec",
+            "params": {"spec_id": spec_id, "status": "approved"},
+            "hint": "Admit the Spec for the configured semantic validation.",
+        } if review_start else {
             "tool": "okto_pulse_submit_spec_validation",
             "params": {"spec_id": spec_id},
             "hint": "Run the semantic validation gate instead of moving directly.",

@@ -54,7 +54,8 @@ class MoveIdeationUseCase:
     """Change an ideation's status without any transport dependency."""
 
     async def execute(
-        self, command: MoveIdeationCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: MoveIdeationCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> MoveIdeationResult:
         service = uow.services.ideations
         # AmbiguityGateError (and any transition guard error) propagates to the
@@ -82,6 +83,8 @@ class MoveIdeationUseCase:
         )
         if ideation is None:
             raise EntityNotFoundError("ideation", command.ideation_id)
+        if not commit_changes:
+            return MoveIdeationResult(ideation=ideation)
         await commit(uow)
         ideation = await service.get_ideation(command.ideation_id)
         return MoveIdeationResult(ideation=ideation)

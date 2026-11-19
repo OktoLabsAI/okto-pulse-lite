@@ -289,6 +289,7 @@ SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
                 "review": [
                     _edge("draft", effects=_NEW_EDITION_EFFECTS),
                     _edge("approved"),
+                    _SPEC_START_EXECUTION,
                     _edge("cancelled", **_CANCEL),
                 ],
                 "approved": [

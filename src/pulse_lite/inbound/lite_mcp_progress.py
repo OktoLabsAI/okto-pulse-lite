@@ -68,13 +68,25 @@ class _Target:
         return int(timestamp.timestamp() * 1_000_000)
 
 
-async def _target(
-    board_id: str, kind: str, identity: str, actor: ActorContext, uow: CommunityUnitOfWork,
-) -> _Target:
+async def _accessible_board(board_id: str, actor: ActorContext, uow: CommunityUnitOfWork):
     board = await load_accessible_board(uow, board_id, actor)
     if board is None:
         raise EntityNotFoundError("board", board_id)
     await require_all(actor, PermissionRequirement("board.read"), uow=uow, board_id=board_id)
+    return board
+
+
+async def _load_target_entity(uow: CommunityUnitOfWork, kind: str, identity: str):
+    service_name = "stories" if kind == "story" else f"{kind}s"
+    service = getattr(uow.services, service_name)
+    return await getattr(service, f"get_{kind}")(identity)
+
+
+async def _target(
+    board_id: str, kind: str, identity: str, actor: ActorContext, uow: CommunityUnitOfWork, *, board=None,
+) -> _Target:
+    if board is None:
+        board = await _accessible_board(board_id, actor, uow)
 
     if kind == "board":
         if identity != board_id:
@@ -82,9 +94,7 @@ async def _target(
         return _Target(board, board, kind, kind, None)
 
     native_kind = "card" if kind in {*CARD_TYPE_BY_TARGET, "card"} else kind
-    service_name = "stories" if native_kind == "story" else f"{native_kind}s"
-    service = getattr(uow.services, service_name)
-    entity = await getattr(service, f"get_{native_kind}")(identity)
+    entity = await _load_target_entity(uow, native_kind, identity)
     if entity is None or entity.board_id != board_id or entity.archived:
         raise EntityNotFoundError(kind, identity)
     await require_all(actor, PermissionRequirement(
@@ -227,6 +237,8 @@ async def _guide(
                     continue
                 payload["related_bug"] = {"type": "bug", "id": bug_id}
                 break
+    if target.native_kind != "board":
+        payload["transition_revision"] = await transition_revision(target, uow, revision=revision)
     identity = delivery_digest({"board": board_id, "guide": payload, "pending": pending})
     offset = 0
     if cursor is not None:
@@ -249,6 +261,19 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
     await uow.begin_consistent_read()
     target = await _target(arguments["board_id"], arguments["target_type"], arguments["target_id"], actor, uow)
     return await _guide(target, actor=actor, uow=uow, cursor=arguments.get("cursor"), limit=int(arguments.get("limit", 25)))
+
+
+async def transition_revision(target: _Target, uow: CommunityUnitOfWork, *, revision: int | None = None) -> int:
+    head = await uow.lite_progress.lifecycle_event_head(
+        board_id=target.board.id, entity_kind=target.native_kind, entity_id=target.entity.id,
+    )
+    digest = delivery_digest({
+        "entity": target.entity.id, "kind": target.native_kind, "state": target.status,
+        "revision": target.revision if revision is None else revision,
+        "edition": getattr(target.entity, "edition", None), "head": head,
+    })
+    # Thirteen hex digits keep the opaque revision exact in browser JSON.
+    return int(digest[:13], 16) + 1
 
 
 async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:

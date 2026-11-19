@@ -3,71 +3,1009 @@
   "$id": "urn:okto:pulse-lite:r5:draft:pulse_transition:input",
   "$comment": "Migration draft. Verify against the final Lite transport before release.",
   "type": "object",
-  "properties": {
-    "board_id": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 255
-    },
-    "entity_ref": {
-      "$ref": "#/$defs/LiteEntityReference"
-    },
-    "reason": {
-      "type": "string",
-      "minLength": 1
-    },
-    "request_id": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 255
-    },
-    "expected_revision": {
-      "type": "integer",
-      "minimum": 0
-    },
-    "action": {
-      "type": "string",
-      "enum": [
-        "evaluate",
-        "revise",
-        "start",
-        "block",
-        "resume",
-        "validate",
-        "complete",
-        "cancel",
-        "reopen"
-      ]
-    }
-  },
-  "additionalProperties": false,
-  "required": [
-    "board_id",
-    "entity_ref",
-    "request_id",
-    "action",
-    "expected_revision"
-  ],
-  "$defs": {
-    "LiteEntityReference": {
+  "oneOf": [
+    {
       "type": "object",
       "properties": {
-        "type": {
+        "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
-        "id": {
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "story"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "evaluate",
+            "revise",
+            "complete"
+          ]
         }
       },
       "additionalProperties": false,
       "required": [
-        "type",
-        "id"
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action"
       ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "ideation"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "evaluate",
+            "revise",
+            "approve",
+            "complete",
+            "reopen",
+            "cancel"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "cancel"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "refinement"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "evaluate",
+            "revise",
+            "approve",
+            "complete",
+            "reopen",
+            "cancel"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "cancel"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "spec"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "evaluate",
+            "approve",
+            "revise",
+            "validate",
+            "start",
+            "complete",
+            "reopen",
+            "cancel"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "cancel"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "task",
+                "test",
+                "bug",
+                "card"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "report": {
+          "type": "object",
+          "properties": {
+            "conclusion": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Conclusion",
+              "description": "Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes."
+            },
+            "completeness": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Completeness",
+              "description": "0-100: quanto do trabalho planejado foi implementado (obrigatorio em validation/done)."
+            },
+            "completeness_justification": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Completeness Justification",
+              "description": "Justificativa para o score de completeness (obrigatorio em validation/done)."
+            },
+            "drift": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Drift",
+              "description": "0-100: o quanto a implementacao desviou do plano (0=exato, 100=completamente diferente)."
+            },
+            "drift_justification": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Drift Justification",
+              "description": "Justificativa para o score de drift — explica desvios do plano original."
+            },
+            "impact_evidence": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ImpactEvidence"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Evidencia declarada de impacto (schema v1, opcional): files/symbols/surfaces/tests/evidence_refs re-enumerados pelo autor no ato da conclusion. CLAIM, nao autoridade - o validador continua diffando a realidade. Fica FORA do oneOf de placement."
+            },
+            "delivery_selection": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DeliverySelectionInput"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "learning_submission": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/LearningSubmission"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional new Learning authored with a Bug execution report; initial source fence and all capture permissions required."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "conclusion",
+            "completeness",
+            "completeness_justification",
+            "drift",
+            "drift_justification"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "start",
+            "block",
+            "resume",
+            "validate",
+            "complete",
+            "revise",
+            "reopen",
+            "cancel"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "entity_ref",
+        "request_id",
+        "expected_revision",
+        "action"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "cancel"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "report"
+            ]
+          },
+          "then": {
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "validate",
+                  "complete"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "DeliverySelectionInput": {
+      "properties": {
+        "expected_card_version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Expected Card Version"
+        },
+        "expected_spec_edition": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Expected Spec Edition"
+        },
+        "expected_delivery_revision": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Expected Delivery Revision"
+        },
+        "record_ids": {
+          "items": {
+            "type": "string",
+            "maxLength": 512,
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "type": "array",
+          "maxItems": 200,
+          "title": "Record Ids"
+        },
+        "reuse_impact": {
+          "type": "boolean",
+          "title": "Reuse Impact",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "expected_card_version",
+        "expected_spec_edition",
+        "expected_delivery_revision",
+        "record_ids"
+      ],
+      "title": "DeliverySelectionInput"
+    },
+    "ImpactEvidence": {
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1,
+          "default": 1
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceFile"
+          },
+          "type": "array",
+          "maxItems": 200
+        },
+        "symbols": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceSymbol"
+          },
+          "type": "array",
+          "maxItems": 200
+        },
+        "surfaces": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceSurface"
+          },
+          "type": "array",
+          "maxItems": 50
+        },
+        "tests": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceTest"
+          },
+          "type": "array",
+          "maxItems": 100
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 50
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "ImpactEvidenceFile": {
+      "properties": {
+        "repo": {
+          "type": "string",
+          "enum": [
+            "core",
+            "community"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        },
+        "change_kind": {
+          "type": "string",
+          "enum": [
+            "created",
+            "modified",
+            "deleted",
+            "renamed"
+          ]
+        },
+        "previous_path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "repo",
+        "path",
+        "change_kind"
+      ]
+    },
+    "ImpactEvidenceSurface": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "rest_route",
+            "mcp_tool",
+            "mcp_resource",
+            "ui_component",
+            "table",
+            "cli_command",
+            "event",
+            "migration",
+            "other"
+          ]
+        },
+        "identifier": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "kind",
+        "identifier"
+      ]
+    },
+    "ImpactEvidenceSymbol": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "function",
+            "class",
+            "method",
+            "component",
+            "port",
+            "other"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "created",
+            "modified",
+            "deleted"
+          ]
+        },
+        "repo": {
+          "type": "string",
+          "enum": [
+            "core",
+            "community"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "action",
+        "repo",
+        "file"
+      ]
+    },
+    "ImpactEvidenceTest": {
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "added",
+            "updated"
+          ]
+        },
+        "repo": {
+          "type": "string",
+          "enum": [
+            "core",
+            "community"
+          ]
+        },
+        "test_file_path": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        },
+        "test_function": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scenario_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "action",
+        "repo",
+        "test_file_path"
+      ]
+    },
+    "LearningCreateIntent": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "create",
+          "title": "Kind"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "title": "LearningCreateIntent"
+    },
+    "LearningReuseIntent": {
+      "properties": {
+        "target_node_id": {
+          "type": "string",
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Target Node Id"
+        },
+        "target_generation": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Target Generation"
+        },
+        "expected_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Fingerprint"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 16384,
+          "minLength": 1,
+          "title": "Reason"
+        },
+        "kind": {
+          "type": "string",
+          "const": "reuse",
+          "title": "Kind"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "target_node_id",
+        "target_generation",
+        "expected_fingerprint",
+        "reason",
+        "kind"
+      ],
+      "title": "LearningReuseIntent"
+    },
+    "LearningSubmission": {
+      "properties": {
+        "capture_id": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Capture Id"
+        },
+        "expected_source_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Source Digest"
+        },
+        "expected_source_version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Expected Source Version"
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 65536,
+          "minLength": 1,
+          "title": "Content"
+        },
+        "context": {
+          "type": "string",
+          "maxLength": 65536,
+          "minLength": 1,
+          "title": "Context"
+        },
+        "applicability": {
+          "type": "string",
+          "maxLength": 65536,
+          "minLength": 1,
+          "title": "Applicability"
+        },
+        "scenario_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Scenario Ids"
+        },
+        "intent": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/LearningCreateIntent"
+                },
+                {
+                  "$ref": "#/$defs/LearningReuseIntent"
+                },
+                {
+                  "$ref": "#/$defs/LearningSupersedeIntent"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "kind",
+                "mapping": {
+                  "create": "#/components/schemas/LearningCreateIntent",
+                  "reuse": "#/components/schemas/LearningReuseIntent",
+                  "supersede": "#/components/schemas/LearningSupersedeIntent"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Intent"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "capture_id",
+        "expected_source_digest",
+        "expected_source_version",
+        "content",
+        "context",
+        "applicability",
+        "scenario_ids"
+      ],
+      "title": "LearningSubmission"
+    },
+    "LearningSupersedeIntent": {
+      "properties": {
+        "target_node_id": {
+          "type": "string",
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Target Node Id"
+        },
+        "target_generation": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Target Generation"
+        },
+        "expected_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Expected Fingerprint"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 16384,
+          "minLength": 1,
+          "title": "Reason"
+        },
+        "kind": {
+          "type": "string",
+          "const": "supersede",
+          "title": "Kind"
+        },
+        "scope": {
+          "type": "string",
+          "const": "source_bug",
+          "title": "Scope"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "target_node_id",
+        "target_generation",
+        "expected_fingerprint",
+        "reason",
+        "kind",
+        "scope"
+      ],
+      "title": "LearningSupersedeIntent"
     }
   }
 }

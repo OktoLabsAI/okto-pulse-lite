@@ -378,7 +378,8 @@ class MoveCardUseCase:
     card with its relationships loaded — exactly as the legacy endpoint did."""
 
     async def execute(
-        self, command: MoveCardCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: MoveCardCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> MoveCardResult:
         service = uow.services.cards
         existing = await _get_card_for_actor(
@@ -444,6 +445,8 @@ class MoveCardUseCase:
             card = await service.move_card(command.card_id, actor.actor_id, command.data)
             if not card:
                 raise EntityNotFoundError("card", command.card_id)
+            if not commit_changes:
+                return MoveCardResult(card)
             await commit(uow)
         except BaseException:
             if learning_submission is not None:

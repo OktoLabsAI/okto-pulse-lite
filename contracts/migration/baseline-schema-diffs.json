@@ -5963,6 +5963,7 @@
       "entity_ref",
       "expected_revision",
       "reason",
+      "report",
       "request_id"
     ],
     "verification": "pending field-level mapping and binding"
@@ -14321,6 +14322,7 @@
       "entity_ref",
       "expected_revision",
       "reason",
+      "report",
       "request_id"
     ],
     "verification": "pending field-level mapping and binding"
@@ -14367,6 +14369,7 @@
       "entity_ref",
       "expected_revision",
       "reason",
+      "report",
       "request_id"
     ],
     "verification": "pending field-level mapping and binding"
@@ -14413,6 +14416,7 @@
       "entity_ref",
       "expected_revision",
       "reason",
+      "report",
       "request_id"
     ],
     "verification": "pending field-level mapping and binding"
@@ -14459,6 +14463,7 @@
       "entity_ref",
       "expected_revision",
       "reason",
+      "report",
       "request_id"
     ],
     "verification": "pending field-level mapping and binding"
@@ -14500,6 +14505,7 @@
       "entity_ref",
       "expected_revision",
       "reason",
+      "report",
       "request_id"
     ],
     "verification": "pending field-level mapping and binding"
@@ -19602,6 +19608,7 @@
       "entity_ref",
       "expected_revision",
       "reason",
+      "report",
       "request_id"
     ],
     "verification": "pending field-level mapping and binding"

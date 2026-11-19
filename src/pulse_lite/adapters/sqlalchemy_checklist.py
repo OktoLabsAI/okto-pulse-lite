@@ -577,7 +577,7 @@ class CommunitySqlAlchemyChecklist:
             raise ChecklistSpecVersionConflict("checklist_spec_missing")
         if snapshot.archived:
             raise ChecklistSpecLifecycleConflict("checklist_spec_archived")
-        if snapshot.status != "approved":
+        if snapshot.status not in {"review", "approved"}:
             raise ChecklistSpecLifecycleConflict(
                 "checklist_spec_validation_admission_required"
             )
@@ -834,7 +834,7 @@ class CommunitySqlAlchemyChecklist:
             raise ChecklistSpecLifecycleConflict(
                 "checklist_spec_lifecycle_mismatch"
             )
-        if snapshot.status != "approved":
+        if snapshot.status not in {"review", "approved"}:
             raise ChecklistSpecLifecycleConflict(
                 "checklist_spec_validation_admission_required"
             )

@@ -11,25 +11,25 @@
     {
       "name": "discovery",
       "uri": "pulse-lite://guides/discovery",
-      "version": 1,
-      "sha256": "94a5d4ab1c9b1578f8ce8984d8f156465589855ca61e1c2fcd08ccd2aa428d3b",
-      "content_bytes": 617,
+      "version": 2,
+      "sha256": "6f8ac05ca18b4a95ca0946efbb644c7cd52ea263d060e407113201b5b9a160b2",
+      "content_bytes": 626,
       "token_budget": 768
     },
     {
       "name": "specification",
       "uri": "pulse-lite://guides/specification",
-      "version": 1,
-      "sha256": "b0e73fc7b056c6825278f69caed836dcd348d6cca886f36321f482ce2955abae",
-      "content_bytes": 564,
+      "version": 2,
+      "sha256": "a587dbc121f311c30a9bd02937d6711d020b6b58509acdee2afad43fc2fcde5d",
+      "content_bytes": 663,
       "token_budget": 768
     },
     {
       "name": "execution",
       "uri": "pulse-lite://guides/execution",
-      "version": 1,
-      "sha256": "dbafff289825acc8985f8581d4d7bad945e76c1c25e7f8d8975f72b118f5f27c",
-      "content_bytes": 531,
+      "version": 2,
+      "sha256": "08621780601d8bfa1abda3445b67f103b7159071e5697768602cd80380f607ad",
+      "content_bytes": 642,
       "token_budget": 768
     },
     {

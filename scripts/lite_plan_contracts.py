@@ -107,6 +107,8 @@ def versioned_spec_child(identity: str, create: dict, patch: dict, **scope: dict
 
 
 def input_for(models: dict, tools: dict) -> dict:
+    from pulse_lite.inbound.lite_mcp_transition import LITE_TRANSITION_DESTINATIONS
+
     def dto(name: str, *, patch: bool = False) -> dict:
         schema = models[name]
         constraints = {"minProperties": 1} if patch else {}
@@ -244,6 +246,41 @@ def input_for(models: dict, tools: dict) -> dict:
     target_actions = {
         **board, "entity_ref": ref("LiteEntityReference"), "reason": TEXT, **concurrent,
     }
+    report_fields = ("conclusion", "completeness", "completeness_justification", "drift", "drift_justification")
+    report = closed({
+        field: models["CardMove"]["properties"][field]
+        for field in (*report_fields, "impact_evidence", "delivery_selection", "learning_submission")
+    }, *report_fields)
+    transition_variants = []
+    for family in LITE_TRANSITION_DESTINATIONS:
+        actions = tuple(LITE_TRANSITION_DESTINATIONS[family])
+        entity_type = choices("task", "test", "bug", "card") if family == "card" else constant(family)
+        fields = {
+            "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+            "entity_ref": closed({"type": entity_type, "id": IDENTIFIER}, "type", "id"),
+            "request_id": IDENTIFIER | {"pattern": r"\S"},
+            "expected_revision": {"type": "integer", "minimum": 1, "maximum": 2**52},
+        }
+        required = tuple(fields)
+        rules = []
+        if family != "story":
+            actions += ("cancel",)
+            fields["reason"] = TEXT | {"pattern": r"\S"}
+            rules.append({
+                "if": {"properties": {"action": constant("cancel")}},
+                "then": {"required": ["reason"]},
+                "else": {"not": {"required": ["reason"]}},
+            })
+        if family == "card":
+            fields["report"] = report
+            rules.append({
+                "if": {"required": ["report"]},
+                "then": {"properties": {"action": choices("validate", "complete")}},
+            })
+        transition_variants.append(closed(
+            {**fields, "action": choices(*actions)}, *required, "action",
+            **({"allOf": rules} if rules else {}),
+        ))
     return {
         "pulse_project_save": save("board_id", dto("BoardCreate"), dto("BoardUpdate", patch=True)),
         "pulse_list": closed({
@@ -364,9 +401,7 @@ def input_for(models: dict, tools: dict) -> dict:
             "message_type": choices("comment", "question", "answer", "choice"),
             "body": TEXT, "reply_to": IDENTIFIER, "choices": array(ref("LiteChoice"), minItems=2),
         }, "board_id", "scope_ref", "request_id", "message_type", "body"),
-        "pulse_transition": closed({
-            **target_actions, "action": choices("evaluate", "revise", "start", "block", "resume", "validate", "complete", "cancel", "reopen"),
-        }, "board_id", "entity_ref", "request_id", "action", "expected_revision"),
+        "pulse_transition": {"type": "object", "oneOf": transition_variants},
         "pulse_retire": closed({
             **target_actions, "action": choices("archive", "cancel", "retire", "restore"),
         }, "board_id", "entity_ref", "request_id", "action", "expected_revision"),
@@ -544,7 +579,7 @@ def output_for() -> dict:
     next_guide = closed({
         "target": ref("LiteEntityReference"), "revision": REVISION, "lifecycle": IDENTIFIER,
         "policy": ref("BoardSettings"), "gates": outcomes,
-        "policy_revision": IDENTIFIER, "spec_revision": REVISION,
+        "policy_revision": IDENTIFIER, "spec_revision": REVISION, "transition_revision": REVISION,
         "resources": array(closed({
             "uri": IDENTIFIER, "revision": REVISION, "sha256": IDENTIFIER,
         }, "uri", "revision", "sha256")),

@@ -297,7 +297,8 @@ class MoveSpecUseCase:
     is ``EntityNotFoundError`` (404)."""
 
     async def execute(
-        self, command: MoveSpecCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: MoveSpecCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> MoveSpecResult:
         service = uow.services.specs
         existing = await _require_actor_board_spec(
@@ -316,6 +317,8 @@ class MoveSpecUseCase:
         spec = await service.move_spec(command.spec_id, actor.actor_id, command.data)
         if not spec:
             raise EntityNotFoundError("spec", command.spec_id)
+        if not commit_changes:
+            return MoveSpecResult(spec)
         await commit(uow)
         refreshed = await service.get_spec(command.spec_id)
         if not refreshed:

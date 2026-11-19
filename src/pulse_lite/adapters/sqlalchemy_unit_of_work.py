@@ -63,6 +63,7 @@ from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
 )
 from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     bind_semantic_subject_actor,
+    materialize_pending_semantic_subject_mutations,
     unbind_semantic_subject_actor,
 )
 from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import (
@@ -329,6 +330,14 @@ class CommunityUnitOfWork:
             cleanup.add_done_callback(_log_background_uow_cleanup_failure)
             raise
         return None
+
+    async def prepare_mutation_result(self) -> None:
+        """Materialize native revisions while the transaction remains open."""
+        try:
+            await self._application_persistence.flush(self._session)
+            await materialize_pending_semantic_subject_mutations(self._session)
+        except StaleDataError as exc:
+            raise GuidelinePolicyVersionConflict(SUBJECT_VERSION_CONFLICT_REASON) from exc
 
     async def commit(self) -> None:
         try:

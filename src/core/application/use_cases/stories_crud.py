@@ -630,7 +630,8 @@ class MoveStoryUseCase:
     ``get_story`` after commit."""
 
     async def execute(
-        self, command: MoveStoryCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: MoveStoryCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> MoveStoryResult:
         service = uow.services.stories
         existing = await service.get_story(command.story_id)
@@ -665,6 +666,8 @@ class MoveStoryUseCase:
         story = await service.move_story(command.story_id, actor.actor_id, command.data)
         if not story:
             raise EntityNotFoundError("story", command.story_id)
+        if not commit_changes:
+            return MoveStoryResult(story)
         await commit(uow)
         return MoveStoryResult(await service.get_story(command.story_id))
 

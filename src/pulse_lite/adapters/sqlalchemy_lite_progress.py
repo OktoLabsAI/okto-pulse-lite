@@ -4,7 +4,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import func, literal, select
+from sqlalchemy import func, literal, literal_column, select
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -12,7 +12,7 @@ from core.application.lite_scope_progress import AuthoredProgressScope, Progress
 from core.application.use_cases.base import ActorContext
 from core.domain.enums import CardStatus, CardType
 from core.domain.scope_progress import ScopeProgress
-from core.events.types import CardMoved, StructuredSpecEntityCreated
+from core.events.types import CardMoved, IdeationMoved, RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated
 from pulse_lite.adapters.sqlalchemy_models import (
     Card, DomainEventRow, LiteCardProgressRevisionRow, LiteCorrectiveLinkRow,
     LiteMutationReceiptRow, LiteProgressResultRow, Spec,
@@ -23,9 +23,24 @@ class LiteMutationConflict(ValueError):
     """The caller must refresh its scope or choose a new request ID."""
 
 
+_LIFECYCLE_EVENTS = {
+    "card": CardMoved.event_type, "ideation": IdeationMoved.event_type,
+    "refinement": RefinementMoved.event_type, "spec": SpecMoved.event_type, "story": StoryMoved.event_type,
+}
+
+
 class CommunityLiteProgressStore:
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
+
+    async def lifecycle_event_head(self, *, board_id: str, entity_kind: str, entity_id: str) -> str | None:
+        return await self.session.scalar(
+            select(DomainEventRow.id).where(
+                DomainEventRow.board_id == board_id,
+                DomainEventRow.event_type == _LIFECYCLE_EVENTS[entity_kind],
+                DomainEventRow.payload_json[f"{entity_kind}_id"].as_string() == entity_id,
+            ).order_by(literal_column("domain_events.rowid").desc()).limit(1)
+        )
 
     async def card_revision(self, *, board_id: str, card_id: str) -> int | None:
         revision = Card.policy_version + func.coalesce(LiteCardProgressRevisionRow.increments, 0)
