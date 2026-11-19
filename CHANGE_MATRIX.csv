@@ -6290,7 +6290,7 @@ files:community:tests/test_delivery_progress_read.py,community,tests/test_delive
 files:community:tests/test_delivery_protocol_budget.py,community,tests/test_delivery_protocol_budget.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_readiness_acceptance.py,community,tests/test_delivery_readiness_acceptance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_readiness_authorization.py,community,tests/test_delivery_readiness_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_delivery_readiness_batch.py,community,tests/test_delivery_readiness_batch.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_delivery_readiness_batch.py,community,tests/test_delivery_readiness_batch.py,,MODIFY,A1-05,"Correct the copied query budget for the tagged, bounded amendment attribution lookup."
 files:community:tests/test_delivery_readiness_closeout.py,community,tests/test_delivery_readiness_closeout.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_readiness_critical_context.py,community,tests/test_delivery_readiness_critical_context.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_readiness_cursor.py,community,tests/test_delivery_readiness_cursor.py,,KEEP,DEFAULT KEEP,Baseline preservation

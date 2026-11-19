@@ -70,6 +70,36 @@ matched after restart. The original Delivery readiness endpoint served its
 existing contract. Focused suites passed 17 backend and 88 frontend tests.
 [Installed verification](inventory/r5-board-scope-progress-verification.json).
 
+A28–A32 passed on the tagged and Lite runtimes. The original Analytics
+menu opened the populated overview. Changing the period from 30 to 7 days
+reduced the Spec count from three to two. The board title search still
+retrieved the older Spec. Spec, Bug and Ideation drilldowns and the
+Refinement deep link loaded their native detail. The Spec detail, focused
+Coverage view and filtered Delivery Intelligence view survived reload.
+
+The coverage comparison checked obligation counts, unique IDs and the
+unavailable denominator. With the added Lite criterion, canonical
+coverage found an eligible Card relationship and the Spec detail still
+showed that the criterion lacked a linked scenario. Native readiness
+reported the missing Spec validations. The Lite rollup showed 2 of 4
+implemented criteria and 1 of 3 passed scenarios, and opened the failing
+Bug scenario with its blocking reason.
+
+A54, A57 and A58 also passed. The recorded progress panel exposed the
+Card without an active criterion. The focused completion test showed the
+pending item under advisory policy, rejected Task and Test completion
+with a stale scenario and allowed them after a passing result at the new
+revision. The orphan criterion blocked Spec completion and the stored
+Spec remained in progress.
+
+Both runtimes executed 15 SELECTs in the readiness fact check and 18
+statements in the batch check. The tagged tests expected 14 and 17 and
+failed in six cases. The Lite tests now count the existing bounded
+amendment attribution read and still require a fixed budget as Cards are
+added. The focused run passed 89 backend tests and 160 frontend tests.
+Two Chromium cases passed on each runtime.
+[Paired Analytics verification](inventory/r5-analytics-preservation-verification.json).
+
 A81–A83 passed on the installed wheel. REST and MCP rejected Ideation and
 Refinement completion with the Resource Gate reason, and the Spec start with
 the configured validation reason. Chromium verified those diagnostics in the

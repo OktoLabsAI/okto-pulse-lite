@@ -195,6 +195,9 @@ SCOPED_DELIVERY_PROGRESS_DELTA = (
 
 FILE_DELTAS = {
     ("community", "frontend/src/components/analytics/BoardDashboard.tsx"): SCOPED_DELIVERY_PROGRESS_DELTA,
+    ("community", "tests/test_delivery_readiness_batch.py"): (
+        "A1-05", "Correct the copied query budget for the tagged, bounded amendment attribution lookup.",
+    ),
     ("community", "src/okto_pulse/community/api/router.py"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "frontend/src/components/specs/SpecCoveragePanel.tsx"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "frontend/src/services/api.ts"): (

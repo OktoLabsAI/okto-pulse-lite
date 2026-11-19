@@ -141,8 +141,16 @@ waits for the Analytics funnel before capture.
 
 The focused Analytics runs passed 111 frontend tests and 42 backend tests.
 They cover panel routing, coverage, delivery, Board dashboards, flow-health
-surfaces and the SQLite API contracts. Remaining browser evidence includes
-populated entity details and the full set of canvas and drilldown interactions.
+surfaces and the SQLite API contracts. The later populated comparison
+exercised the overview period, title search, Spec and Bug drilldown,
+Ideation and Refinement detail, coverage obligations and Delivery
+Intelligence filters. Both runtimes passed the two Chromium cases. The
+Lite capture also shows current criterion and scenario progress and the
+failed Bug scenario. The focused Analytics rerun passed 160 frontend and
+89 backend tests.
+[Tagged captures](output/playwright/r5-analytics-preservation/baseline).
+[Lite captures](output/playwright/r5-analytics-preservation/lite).
+[Paired Analytics verification](inventory/r5-analytics-preservation-verification.json).
 
 The wheel with the updated Help and About passed the same 18 paired
 Playwright cases on each server. The test opens Quickstart using the desktop
