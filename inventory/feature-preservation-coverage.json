@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26852,
-    "MODIFY": 3436,
+    "KEEP": 26839,
+    "MODIFY": 3449,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -24965,7 +24965,7 @@
       "evidence": []
     },
     "files:community:tests/test_cli_version.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_code_evidence_board_skip_persistence.py": {
@@ -34713,7 +34713,7 @@
       "evidence": []
     },
     "files:core:tests/test_delivery_protocol_guidance.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_delivery_readiness_acceptance.py": {
@@ -34881,7 +34881,7 @@
       "evidence": []
     },
     "files:core:tests/test_doc_multivalue_drift_guard.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_e2e043_bug_allocations.py": {
@@ -50473,7 +50473,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_cli_version.py#test_global_version_flag_outputs_version_and_exits_cleanly": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_code_evidence_board_skip_persistence.py#test_board_and_default_template_use_portable_json_schema": {
@@ -75109,15 +75109,15 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_delivery_protocol_guidance.py#test_documented_composed_handoff_uses_the_native_closed_report_contract": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_delivery_protocol_guidance.py#test_documented_test_batch_cannot_assert_its_own_verification": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_delivery_protocol_guidance.py#test_documented_test_batch_preserves_independent_associations": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_delivery_readiness_acceptance.py#test_D03_two_scenario_causes_count_the_shared_obligation_only_once": {
@@ -76617,27 +76617,27 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_doc_multivalue_drift_guard.py#test_ac1_strict_coercion_lines_reconciled": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_doc_multivalue_drift_guard.py#test_ac2_create_story_has_canonical_footer": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_doc_multivalue_drift_guard.py#test_ac3_link_task_prose_annotated": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_doc_multivalue_drift_guard.py#test_ac4_legitimate_usages_preserved": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_doc_multivalue_drift_guard.py#test_ac5_guard_is_load_bearing": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_doc_multivalue_drift_guard.py#test_ac6_production_code_byte_unchanged": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_e2e043_bug_allocations.py#test_bounded_history_fails_closed_without_partial_provenance": {

@@ -19,14 +19,14 @@ Covers the spec's six acceptance criteria:
 import re
 from pathlib import Path
 
+from repository_checkout_testing import core_source_for
+
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
 
-RESOURCES_DIR = (
-    Path(__file__).parent.parent / "src" / "okto_pulse" / "core" / "mcp" / "resources"
-)
-CORE_DIR = Path(__file__).parent.parent / "src" / "okto_pulse" / "core"
+CORE_DIR = core_source_for(Path(__file__).resolve().parents[1])
+RESOURCES_DIR = CORE_DIR / "mcp" / "resources"
 TOOLDOCS = RESOURCES_DIR / "reference" / "tool-docs"
 HELPERS = CORE_DIR / "mcp" / "helpers.py"
 SERVER = CORE_DIR / "mcp" / "server.py"

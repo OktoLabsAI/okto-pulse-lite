@@ -374,6 +374,12 @@ checkpoint and cold reopen that preserve rows, a restorable snapshot and
 external WAL recovery that leaves the active database untouched. The init
 admission test also confirms that an existing live lock rejects another init
 before storage composition or creation of a Lite marker.
+The 38 Board configuration and Decision review tests confirm the advisory
+fallback and preserved attribution and snapshots. All 93 retired-command
+tests passed against the Lite launcher, including the no-write cases. The
+standalone version test and 12 native documentation contract tests passed.
+The separate offline real-engine init test hit its 120-second subprocess
+limit during concurrent suite runs and remains open.
 The cross-surface A92 audit remains open.
 
 The Knowledge search and proposal handlers now use the Core application's

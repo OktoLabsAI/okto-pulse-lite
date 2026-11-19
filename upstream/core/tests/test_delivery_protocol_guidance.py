@@ -6,13 +6,15 @@ import re
 
 import pytest
 from pydantic import ValidationError
+from repository_checkout_testing import core_source_for
 
 from core.models.delivery_evidence import card_delivery_command
 
+TOOL_DOCS = core_source_for(Path(__file__).resolve().parents[1]) / "mcp/resources/reference/tool-docs"
+
 
 def test_documented_composed_handoff_uses_the_native_closed_report_contract():
-    resource = Path(__file__).resolve().parents[1] / (
-        "src/core/mcp/resources/reference/tool-docs/code-traceability.md")
+    resource = TOOL_DOCS / "code-traceability.md"
     section = resource.read_text(encoding="utf-8").split("### Minimal composed handoff", 1)[1]
     example = json.loads(re.search(r"```json\n(.*?)\n```", section, re.S).group(1))
     example["evidence"]["batch"]["entries"][0]["bindings"][0]["obligation_ref"] = "ac:ac_example"
@@ -27,8 +29,7 @@ def test_documented_composed_handoff_uses_the_native_closed_report_contract():
 
 
 def _exact_result_batch():
-    resource = Path(__file__).resolve().parents[1] / (
-        "src/core/mcp/resources/reference/tool-docs/card.md")
+    resource = TOOL_DOCS / "card.md"
     section = resource.read_text(encoding="utf-8").split(
         "#### Minimal exact-result association batch", 1)[1]
     return json.loads(re.search(r"```json\n(.*?)\n```", section, re.S).group(1))

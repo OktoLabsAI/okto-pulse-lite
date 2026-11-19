@@ -124,6 +124,17 @@ TEST_DELTA_SYMBOLS = {
         "test_create_board_without_template_uses_defaults_no_snapshot",
         "test_ts_3312f7bd_bootstrap_fallback_no_template_no_error",
     },
+    "tests/test_delivery_protocol_guidance.py": {
+        "test_documented_composed_handoff_uses_the_native_closed_report_contract",
+        "test_documented_test_batch_preserves_independent_associations",
+        "test_documented_test_batch_cannot_assert_its_own_verification",
+    },
+    "tests/test_doc_multivalue_drift_guard.py": {
+        "test_ac1_strict_coercion_lines_reconciled", "test_ac2_create_story_has_canonical_footer",
+        "test_ac3_link_task_prose_annotated", "test_ac4_legitimate_usages_preserved",
+        "test_ac5_guard_is_load_bearing", "test_ac6_production_code_byte_unchanged",
+    },
+    "tests/test_cli_version.py": {"test_global_version_flag_outputs_version_and_exits_cleanly"},
     "tests/test_learning_materialization_writer.py": {
         "test_authored_materialization_keeps_birth_and_replays_literal_revision",
         "test_curated_projection_is_preserved_on_replay",
@@ -409,7 +420,8 @@ FILE_DELTAS = {
             "test_api_contract_doc_drift_guard.py", "test_architecture_negative_wiring.py",
             "test_architecture_propagation_report_and_gate.py",
             "test_commit_coordinator.py", "test_consolidation_enqueuer_race.py",
-            "test_contextual_code_evidence_guidance.py",
+            "test_contextual_code_evidence_guidance.py", "test_delivery_protocol_guidance.py",
+            "test_doc_multivalue_drift_guard.py",
         )
     },
     ("core", "tests/test_contextual_code_traceability_mcp.py"): (
@@ -716,6 +728,7 @@ FILE_DELTAS = {
     ("community", "tests/test_decision_reviews.py"): ("M04/M08/R02", "Verify authors can record attributed Decision observations and keep the version and source fences."),
     ("community", "tests/test_cli_removed_maintenance.py"): ("M01/R07", "Exercise the Lite console entry point and retain all retired-command no-write guards."),
     ("community", "tests/test_cli_init_lock_capability.py"): ("M01/M12", "Test init admission against a complete Lite home identity and a live local lock."),
+    ("community", "tests/test_cli_version.py"): ("M01/R07", "Verify the version flag reports the single installed Lite distribution."),
     ("community", "tests/test_learning_materialization_writer.py"): ("M01/R07", "Resolve the Core graph test helpers from the unified and paired layouts."),
     ("community", "tests/test_af25_docs_truthfulness.py"): ("M01/R07", "Verify the relocated MCP host and keep the Core image patch guard."),
     ("community", "tests/test_af33_capstone_community_readiness.py"): ("M01/R07", "Compare the preserved Core contract and resolve historical inventory paths against the Lite adapters."),

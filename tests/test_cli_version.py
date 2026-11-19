@@ -1,9 +1,10 @@
-"""Unit tests for the global `okto-pulse --version` CLI flag."""
+"""Unit tests for the global `pulse-lite --version` CLI flag."""
 
 from __future__ import annotations
 
 import subprocess
 import sys
+from importlib.metadata import version
 from pathlib import Path
 
 REPO_SRC = Path(__file__).parent.parent / "src"
@@ -24,7 +25,6 @@ def test_global_version_flag_outputs_version_and_exits_cleanly():
     )
 
     assert result.returncode == 0
-    assert result.stdout.startswith("okto-pulse ")
-    assert "(okto-pulse-core " in result.stdout
+    assert result.stdout.strip() == f"pulse-lite {version('okto-pulse-lite')}"
     assert "unrecognized arguments" not in result.stderr
     assert "Version " not in result.stderr
