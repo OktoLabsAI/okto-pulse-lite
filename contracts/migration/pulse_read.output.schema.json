@@ -158,6 +158,9 @@
               "$ref": "#/$defs/LiteKnowledgeProposal"
             },
             {
+              "$ref": "#/$defs/LiteLifecycleState"
+            },
+            {
               "$ref": "#/$defs/BoardSummary"
             },
             {
@@ -6293,6 +6296,53 @@
       "required": [
         "type",
         "id"
+      ]
+    },
+    "LiteLifecycleState": {
+      "type": "object",
+      "properties": {
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "story",
+                "ideation",
+                "refinement",
+                "spec",
+                "card",
+                "task",
+                "test",
+                "bug"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "archived": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "entity_ref",
+        "status",
+        "archived"
       ]
     },
     "LiteOperationalResource": {

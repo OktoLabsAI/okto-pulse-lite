@@ -2182,8 +2182,8 @@
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_archive_tree": {
-    "destination": "REST/UI-only",
-    "authority": "M02/R08/K17",
+    "destination": "pulse_retire",
+    "authority": "M02/R08",
     "input_before": {
       "properties": {
         "board_id": {
@@ -2204,15 +2204,22 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": null,
-    "candidate_output_schema": null,
-    "same_envelope_names": [],
+    "candidate_input_schema": "pulse_retire.input.schema.json",
+    "candidate_output_schema": "pulse_retire.output.schema.json",
+    "same_envelope_names": [
+      "board_id"
+    ],
     "old_envelope_names_requiring_field_mapping": [
-      "board_id",
       "entity_id",
       "entity_type"
     ],
-    "new_envelope_names": [],
+    "new_envelope_names": [
+      "action",
+      "entity_ref",
+      "expected_revision",
+      "reason",
+      "request_id"
+    ],
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_ask": {
@@ -17851,8 +17858,8 @@
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_restore_tree": {
-    "destination": "REST/UI-only",
-    "authority": "M02/R08/K17",
+    "destination": "pulse_retire",
+    "authority": "M02/R08",
     "input_before": {
       "properties": {
         "board_id": {
@@ -17873,15 +17880,22 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": null,
-    "candidate_output_schema": null,
-    "same_envelope_names": [],
+    "candidate_input_schema": "pulse_retire.input.schema.json",
+    "candidate_output_schema": "pulse_retire.output.schema.json",
+    "same_envelope_names": [
+      "board_id"
+    ],
     "old_envelope_names_requiring_field_mapping": [
-      "board_id",
       "entity_id",
       "entity_type"
     ],
-    "new_envelope_names": [],
+    "new_envelope_names": [
+      "action",
+      "entity_ref",
+      "expected_revision",
+      "reason",
+      "request_id"
+    ],
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_retire_guideline": {

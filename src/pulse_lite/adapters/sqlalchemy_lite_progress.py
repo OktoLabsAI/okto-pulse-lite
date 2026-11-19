@@ -4,7 +4,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import func, literal, literal_column, select
+from sqlalchemy import func, literal, literal_column, or_, select
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -12,7 +12,9 @@ from core.application.lite_scope_progress import AuthoredProgressScope, Progress
 from core.application.use_cases.base import ActorContext
 from core.domain.enums import CardStatus, CardType
 from core.domain.scope_progress import ScopeProgress
-from core.events.types import CardMoved, IdeationMoved, RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated
+from core.events.types import (
+    ArtifactArchiveChanged, CardMoved, IdeationMoved, RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated,
+)
 from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, Card, Comment, DomainEventRow, Ideation, IdeationQAItem,
     LiteCardProgressRevisionRow, LiteCorrectiveLinkRow, LiteMutationReceiptRow,
@@ -61,10 +63,30 @@ class CommunityLiteProgressStore:
         return await self.session.scalar(
             select(DomainEventRow.id).where(
                 DomainEventRow.board_id == board_id,
-                DomainEventRow.event_type == _LIFECYCLE_EVENTS[entity_kind],
-                DomainEventRow.payload_json[f"{entity_kind}_id"].as_string() == entity_id,
+                or_(
+                    (DomainEventRow.event_type == _LIFECYCLE_EVENTS[entity_kind])
+                    & (DomainEventRow.payload_json[f"{entity_kind}_id"].as_string() == entity_id),
+                    (DomainEventRow.event_type == ArtifactArchiveChanged.event_type)
+                    & (DomainEventRow.payload_json["artifact_type"].as_string() == entity_kind)
+                    & (DomainEventRow.payload_json["artifact_id"].as_string() == entity_id),
+                ),
             ).order_by(literal_column("domain_events.rowid").desc()).limit(1)
         )
+
+    async def archive_checkpoint(self, *, board_id: str) -> int:
+        return await self.session.scalar(select(
+            func.coalesce(func.max(literal_column("domain_events.rowid")), 0),
+        ).where(
+            DomainEventRow.board_id == board_id, DomainEventRow.event_type == ArtifactArchiveChanged.event_type,
+        ))
+
+    async def archive_impacts(self, *, board_id: str, after: int) -> list[dict[str, str]]:
+        rowid = literal_column("domain_events.rowid")
+        rows = await self.session.scalars(select(DomainEventRow.payload_json).where(
+            DomainEventRow.board_id == board_id, DomainEventRow.event_type == ArtifactArchiveChanged.event_type,
+            rowid > after,
+        ).order_by(rowid))
+        return [{"type": payload["artifact_type"], "id": payload["artifact_id"]} for payload in rows]
 
     async def discovery_edit_head(self, *, board_id: str, kind: str, identity: str) -> str | None:
         return await self.session.scalar(

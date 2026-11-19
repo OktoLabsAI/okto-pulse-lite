@@ -84,6 +84,7 @@ async def _load_target_entity(uow: CommunityUnitOfWork, kind: str, identity: str
 
 async def _target(
     board_id: str, kind: str, identity: str, actor: ActorContext, uow: CommunityUnitOfWork, *, board=None,
+    include_archived: bool = False,
 ) -> _Target:
     if board is None:
         board = await _accessible_board(board_id, actor, uow)
@@ -95,7 +96,7 @@ async def _target(
 
     native_kind = "card" if kind in {*CARD_TYPE_BY_TARGET, "card"} else kind
     entity = await _load_target_entity(uow, native_kind, identity)
-    if entity is None or entity.board_id != board_id or entity.archived:
+    if entity is None or entity.board_id != board_id or (entity.archived and not include_archived):
         raise EntityNotFoundError(kind, identity)
     await require_all(actor, PermissionRequirement(
         f"{native_kind}.entity.read", entity=native_kind, state=entity_state(entity),
@@ -105,7 +106,7 @@ async def _target(
         if kind not in {"card", card_kind}:
             raise EntityNotFoundError(kind, identity)
         spec = await uow.services.specs.get_spec(entity.spec_id) if entity.spec_id else None
-        if entity.spec_id and (spec is None or spec.board_id != board_id or spec.archived):
+        if entity.spec_id and (spec is None or spec.board_id != board_id or (spec.archived and not include_archived)):
             raise EntityNotFoundError("spec", entity.spec_id)
         if spec is not None:
             await require_all(actor, PermissionRequirement(
@@ -272,6 +273,8 @@ async def transition_revision(target: _Target, uow: CommunityUnitOfWork, *, revi
         "revision": target.revision if revision is None else revision,
         "edition": getattr(target.entity, "edition", None), "head": head,
     }
+    if getattr(target.entity, "archived", False):
+        basis["archived"] = True
     if target.native_kind in {"story", "ideation", "refinement"}:
         basis["edit_head"] = await uow.lite_progress.discovery_edit_head(
             board_id=target.board.id, kind=target.native_kind, identity=target.entity.id,

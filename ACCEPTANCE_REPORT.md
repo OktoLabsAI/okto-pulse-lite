@@ -15,7 +15,7 @@ the additional preservation cases.
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
 | A33–A40 | [External wheel](inventory/local-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized and restarted outside the checkout. Verified backup, isolated restart and explicit 408 → 409 → 410 → 411 copies. Relocation of persisted absolute references and final recovery acceptance remain pending. |
-| A41–A47 | Baseline schemas, 19 inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence](tests/test_skm_spec_dependency_persistence.py), [Spec authoring](tests/test_lite_mcp_specs.py), [Spec child authoring](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), [native conversations](tests/test_lite_mcp_messages.py), [Card authoring](tests/test_lite_mcp_cards.py), [Knowledge search and proposals](tests/test_lite_mcp_knowledge.py), crosswalk and schema diffs | The isolated host verifies sixteen operations and eight guides. Native mutations exercise optimistic revisions and replay. Knowledge resolves current sources and stores pending proposals with their cited revisions. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
+| A41–A47 | Baseline schemas, 19 inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence](tests/test_skm_spec_dependency_persistence.py), [Spec authoring](tests/test_lite_mcp_specs.py), [Spec child authoring](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), [native conversations](tests/test_lite_mcp_messages.py), [Card authoring](tests/test_lite_mcp_cards.py), [Knowledge search and proposals](tests/test_lite_mcp_knowledge.py), [retirement](tests/test_lite_mcp_retire.py), crosswalk and schema diffs | The isolated host verifies seventeen operations and eight guides. Native mutations exercise optimistic revisions and replay, including archive and restore through MCP or REST. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
 | A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress](tests/test_lite_mcp_progress.py), [corrective Bugs](tests/test_lite_mcp_corrections.py) and [native completion](tests/test_lite_completion.py) | The isolated host verifies atomic report and guide, shared scenarios and corrective Bugs. REST verifies scope extension in the active Spec edition and completion from current results. The tests include advisory and blocking boards, stale results and unassigned criteria. Final release acceptance remains pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Selected views compared at both sizes. Full visual coverage and final wheel verification remain pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
@@ -30,8 +30,15 @@ passing behavior across those suites.
 The full pinned Core suite completed with 11,175 passes, 138 failures,
 10 skips and 4,459 errors. The session fixture attributed 4,458 setup errors
 to a test changing the process-level `DATABASE_URL` away from the isolated
-temporary database. The independent pinned Community run was still running
-at this checkpoint.
+temporary database.
+
+The pinned Community suite completed with 6,124 passes, 254 failures,
+4 skips and 1,341 errors. Some installed-wheel fixtures required an
+explicit Grafx 0.0.8 artifact. Later failures and setup errors reported
+file handle exhaustion on Windows. The run log is
+`../validation/okto-pulse-pytest.log`, with SHA-256
+`c07a6f756356d2603b21e1a088d54b338e7341a8c6eb3e71c3b9acfbcd181f62`.
+A clean full regression run remains pending.
 
 The storage and startup suite passed 138 cases. One legacy test hard-coded
 current schema 407 while the pinned implementation already declares 408. The
@@ -275,3 +282,16 @@ Grafx discovery, native Board erasure and retired-maintenance compatibility.
 The offline wheel listed sixteen tools and eight guides and validated all
 38 packaged schemas. The same search and proposal integration ran against
 the installed wheel outside the checkout.
+
+The retirement integration archives and restores a Spec with Task and
+Test descendants, then verifies the Story and Card lifecycle paths.
+It tests native changed-entity references, audit reasons, permission
+denials, cross-board roots and corrupt descendant links. A REST restore
+invalidates the previous MCP revision. Concurrent replay and invalid
+response rollback preserve the original work and relationships.
+
+The focused regression run passed 51 cases across the Lite protocol,
+native lifecycle, Card gates and Spec dependency REST paths. A separate
+native archive test passed for the quality-assessment lifecycle. The
+offline wheel exposed seventeen isolated tools, eight guides and 38
+valid schemas, and ran the retirement integration outside the checkout.

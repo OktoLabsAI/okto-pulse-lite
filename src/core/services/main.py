@@ -14337,7 +14337,8 @@ class StoryService:
         return await self.get_story(story_id)
 
     async def archive_story(
-        self, story_id: str, user_id: str, archived: bool = True
+        self, story_id: str, user_id: str, archived: bool = True, *,
+        reason: str | None = None, actor_type: str = "user",
     ) -> ApplicationRecord | None:
         story = await self.get_story(story_id)
         if not story:
@@ -14349,10 +14350,10 @@ class StoryService:
         await self._log_activity(
             board_id=story.board_id,
             action="story_archived" if archived else "story_restored",
-            actor_type="user",
+            actor_type=actor_type,
             actor_id=user_id,
             actor_name=actor_name,
-            details={"story_id": story.id},
+            details={"story_id": story.id, **({"reason": reason} if reason is not None else {})},
         )
         if archive_changed:
             from core.events import publish as event_publish
@@ -18715,9 +18716,19 @@ class ArchiveService:
 
         return tree
 
-    async def archive_tree(self, entity_type: str, entity_id: str) -> dict[str, int]:
+    @staticmethod
+    def _require_tree_board(tree: dict[str, list], board_id: str | None) -> None:
+        if board_id is not None and any(
+            entity.board_id != board_id for entities in tree.values() for entity in entities
+        ):
+            raise ValueError("archive_tree_scope_conflict")
+
+    async def archive_tree(
+        self, entity_type: str, entity_id: str, *, expected_board_id: str | None = None,
+    ) -> dict[str, int]:
         """Archive an entity and all its descendants."""
         tree = await self._resolve_tree(entity_type, entity_id)
+        self._require_tree_board(tree, expected_board_id)
         for card in tree["cards"]:
             require_card_operational_mutation_allowed(
                 card,
@@ -18906,7 +18917,9 @@ class ArchiveService:
             )
         return counts
 
-    async def restore_tree(self, entity_type: str, entity_id: str) -> dict[str, int]:
+    async def restore_tree(
+        self, entity_type: str, entity_id: str, *, expected_board_id: str | None = None,
+    ) -> dict[str, int]:
         """Restore an archived entity and all its descendants."""
         from core.domain.enums import (
             CardStatus,
@@ -18916,6 +18929,7 @@ class ArchiveService:
         )
 
         tree = await self._resolve_tree(entity_type, entity_id)
+        self._require_tree_board(tree, expected_board_id)
         for card in tree["cards"]:
             require_card_operational_mutation_allowed(
                 card,

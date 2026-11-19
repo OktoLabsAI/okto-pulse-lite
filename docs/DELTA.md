@@ -235,6 +235,12 @@ their revisions, and writes the pending proposal and replay receipt in
 one SQLite transaction. The Lite read projection selects the new
 operation and verifies the stored plan digest. Native consolidation
 continues to compute reconciliation hints for existing callers.
+
+`pulse_retire` calls the native Story archive, planning tree cascade,
+and cancellation or reopen command. The archive impacts come from
+the board's native archive events in the same SQLite transaction.
+Archive and restore events advance the lifecycle token consumed by
+both Lite mutation tools and the new read profile for archived work.
 `GET /specs/{id}/validation-cycle` and the Lite writer use the same
 validation summary calculation.
 

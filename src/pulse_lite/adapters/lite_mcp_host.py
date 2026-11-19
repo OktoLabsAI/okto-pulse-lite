@@ -47,6 +47,7 @@ from pulse_lite.inbound.lite_mcp_list import (
 from pulse_lite.inbound.lite_mcp_progress import next_progress, report_progress
 from pulse_lite.inbound.lite_mcp_read import read_dependencies, read_entity, read_guide, read_lineage
 from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
+from pulse_lite.inbound.lite_mcp_retire import read_lifecycle, retire_work
 from pulse_lite.inbound.lite_mcp_spec_children import save_criterion, save_decision, save_requirement, save_scenario
 from pulse_lite.inbound.lite_mcp_transition import save_transition
 
@@ -113,6 +114,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         return await read_guide(**scope, target_id=target_id)
     if target == "knowledge_proposal" and profile in {None, "full"}:
         return await read_knowledge_proposal(**scope, target_id=target_id)
+    if profile == "lifecycle":
+        return await read_lifecycle(**scope, target_type=target, target_id=target_id)
     if profile in {"questions", "discussion"}:
         return await read_thread(**scope, **page, target_type=target, target_id=target_id, profile=profile)
     if target not in {"context", "lineage", "resource"} and profile in {None, "summary", "full"}:
@@ -256,6 +259,7 @@ def build_lite_mcp_host(
         ("pulse_card_save", "Create or edit a Task, Test or Bug and its prerequisites.", save_card, False, True),
         ("pulse_knowledge_search", "Find canonical Knowledge or effective resources with source references.", search_knowledge, True, False),
         ("pulse_knowledge_propose", "Record a pending Knowledge proposal with verified sources.", propose_knowledge, False, True),
+        ("pulse_retire", "Archive, cancel or restore work through the native lifecycle.", retire_work, False, True),
     ):
         tool = _LiteTool(
             name=name, description=description,

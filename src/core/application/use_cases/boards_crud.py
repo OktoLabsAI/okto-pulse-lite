@@ -821,6 +821,7 @@ async def _record_tree_activity(
     entity_type: str,
     entity_id: str,
     counts: dict[str, int],
+    reason: str | None = None,
 ) -> None:
     await uow.services.boards._log_activity(
         board_id=board_id,
@@ -833,12 +834,13 @@ async def _record_tree_activity(
             "entity_type": entity_type,
             "entity_id": entity_id,
             "counts": counts,
+            **({"reason": reason} if reason is not None else {}),
         },
     )
 
 
 class ArchiveTreeCommand:
-    __slots__ = ("board_id", "entity_type", "entity_id", "record_activity")
+    __slots__ = ("board_id", "entity_type", "entity_id", "record_activity", "reason")
 
     def __init__(
         self,
@@ -847,11 +849,13 @@ class ArchiveTreeCommand:
         entity_id: str,
         *,
         record_activity: bool = False,
+        reason: str | None = None,
     ) -> None:
         self.board_id = board_id
         self.entity_type = entity_type
         self.entity_id = entity_id
         self.record_activity = record_activity
+        self.reason = reason
 
 
 class ArchiveTreeResult:
@@ -868,7 +872,8 @@ class ArchiveTreeUseCase:
     to map. Commits after the cascade — exactly as the legacy endpoint did."""
 
     async def execute(
-        self, command: ArchiveTreeCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: ArchiveTreeCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> ArchiveTreeResult:
         await _preflight_archive_root(uow, command, actor)
         await require_authorization(
@@ -879,9 +884,8 @@ class ArchiveTreeUseCase:
             uow=uow,
             board_id=command.board_id,
         )
-        counts = await uow.services.archives.archive_tree(
-            command.entity_type, command.entity_id
-        )
+        scope = {} if commit_changes else {"expected_board_id": command.board_id}
+        counts = await uow.services.archives.archive_tree(command.entity_type, command.entity_id, **scope)
         if command.record_activity:
             await _record_tree_activity(
                 uow,
@@ -891,13 +895,15 @@ class ArchiveTreeUseCase:
                 entity_type=command.entity_type,
                 entity_id=command.entity_id,
                 counts=counts,
+                reason=command.reason,
             )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return ArchiveTreeResult(counts)
 
 
 class RestoreTreeCommand:
-    __slots__ = ("board_id", "entity_type", "entity_id", "record_activity")
+    __slots__ = ("board_id", "entity_type", "entity_id", "record_activity", "reason")
 
     def __init__(
         self,
@@ -906,11 +912,13 @@ class RestoreTreeCommand:
         entity_id: str,
         *,
         record_activity: bool = False,
+        reason: str | None = None,
     ) -> None:
         self.board_id = board_id
         self.entity_type = entity_type
         self.entity_id = entity_id
         self.record_activity = record_activity
+        self.reason = reason
 
 
 class RestoreTreeResult:
@@ -927,7 +935,8 @@ class RestoreTreeUseCase:
     endpoint did."""
 
     async def execute(
-        self, command: RestoreTreeCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: RestoreTreeCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> RestoreTreeResult:
         await _preflight_archive_root(uow, command, actor)
         await require_authorization(
@@ -938,9 +947,8 @@ class RestoreTreeUseCase:
             uow=uow,
             board_id=command.board_id,
         )
-        counts = await uow.services.archives.restore_tree(
-            command.entity_type, command.entity_id
-        )
+        scope = {} if commit_changes else {"expected_board_id": command.board_id}
+        counts = await uow.services.archives.restore_tree(command.entity_type, command.entity_id, **scope)
         if command.record_activity:
             await _record_tree_activity(
                 uow,
@@ -950,8 +958,10 @@ class RestoreTreeUseCase:
                 entity_type=command.entity_type,
                 entity_id=command.entity_id,
                 counts=counts,
+                reason=command.reason,
             )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return RestoreTreeResult(counts)
 
 

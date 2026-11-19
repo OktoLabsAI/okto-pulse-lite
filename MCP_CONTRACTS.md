@@ -271,3 +271,23 @@ The wheel ships all 38 schema files. The active listener serves the baseline
 catalog during the migration. The
 [acceptance report](ACCEPTANCE_REPORT.md) tracks the remaining integration
 and operational validation.
+
+## Retirement and restoration
+
+Use `pulse_retire` for reversible withdrawal. `archive` and `retire`
+archive a Story or an Ideation, Refinement or Spec tree. Tree operations
+include the native descendant cascade. For Cards, `retire` uses the
+native cancellation transition. Use `cancel` for any supported native
+cancellation and include a reason.
+
+`restore` restores archived Stories and planning trees, or reopens
+cancelled work where its native lifecycle allows it. Restore an archived
+Card through its parent Spec. Supply the current `expected_revision`
+and a `request_id`. Read with `pulse_read` using `profile: "lifecycle"`
+to get the revision even when the target is archived. Active targets
+also expose this token as `pulse_next.transition_revision`.
+
+The write returns lifecycle status, archive state, updated revision and
+references for the entities changed. Archive operations and archive
+restorations record the optional reason. Reopening cancelled work uses
+the native reopen command and adds the optional reason to its activity history.

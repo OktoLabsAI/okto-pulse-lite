@@ -36,6 +36,7 @@
         "task",
         "test",
         "bug",
+        "card",
         "context",
         "lineage",
         "resource",
@@ -50,7 +51,8 @@
         "effective",
         "dependencies",
         "questions",
-        "discussion"
+        "discussion",
+        "lifecycle"
       ]
     }
   },
@@ -60,6 +62,71 @@
     "target_type"
   ],
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "lifecycle"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "required": [
+          "target_id"
+        ],
+        "properties": {
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "story",
+              "ideation",
+              "refinement",
+              "spec",
+              "card",
+              "task",
+              "test",
+              "bug"
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cursor"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "card"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "profile"
+        ],
+        "properties": {
+          "profile": {
+            "const": "lifecycle"
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {
@@ -335,7 +402,8 @@
               "type": "string",
               "enum": [
                 "summary",
-                "full"
+                "full",
+                "lifecycle"
               ]
             }
           },

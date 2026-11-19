@@ -99,35 +99,10 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
         raise LiteMutationConflict("transition_revision_changed")
 
     destination = _destination(target, arguments["action"])
-    model, command, use_case = _MOVES[target.native_kind]
     fields = {"status": destination, **arguments.get("report", {})}
     if "reason" in arguments:
         fields["cancellation_reason"] = arguments["reason"]
-    try:
-        data = model.model_validate(fields)
-    except ValidationError as exc:
-        raise LiteToolError("VALIDATION_ERROR", "invalid_move_fields", "The native move payload is invalid.") from exc
-    try:
-        await use_case().execute(
-            command(ref["id"], data), actor=actor, uow=uow, commit_changes=False,
-        )
-        await uow.prepare_mutation_result()
-    except (LifecycleTransitionConflictError, GuidelinePolicyVersionConflict) as exc:
-        raise LiteMutationConflict("transition_revision_changed") from exc
-    except ValueError as exc:
-        reason = getattr(exc, "code", None) or str(exc).split(":", 1)[0]
-        reason = reason if isinstance(reason, str) and _ERROR_REASON.fullmatch(reason) else "transition_rejected"
-        raise LiteToolError("POLICY_BLOCKED", reason, "The native lifecycle gate blocked this action.") from exc
-
-    entity = await _load_target_entity(uow, target.native_kind, ref["id"])
-    progress_revision = (
-        await uow.lite_progress.card_revision(board_id=board_id, card_id=entity.id)
-        if target.native_kind == "card" else None
-    )
-    updated = replace(
-        target, entity=entity, spec=entity if target.native_kind == "spec" else target.spec,
-        progress_revision=progress_revision,
-    )
+    updated = await _apply_move(target, fields, actor, uow)
     try:
         await require_all(actor, PermissionRequirement(
             f"{target.native_kind}.entity.read", entity=target.native_kind, state=updated.status,
@@ -141,3 +116,34 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
     response = {"state": updated.status, "revision": revision, "gates": gates}
     uow.lite_progress.remember(**key, response=response)
     return response
+
+
+async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> _Target:
+    model, command, use_case = _MOVES[target.native_kind]
+    identity = target.entity.id
+    board_id = target.board.id
+    try:
+        data = model.model_validate(fields)
+    except ValidationError as exc:
+        raise LiteToolError("VALIDATION_ERROR", "invalid_move_fields", "The native move payload is invalid.") from exc
+    try:
+        await use_case().execute(
+            command(identity, data), actor=actor, uow=uow, commit_changes=False,
+        )
+        await uow.prepare_mutation_result()
+    except (LifecycleTransitionConflictError, GuidelinePolicyVersionConflict) as exc:
+        raise LiteMutationConflict("transition_revision_changed") from exc
+    except ValueError as exc:
+        reason = getattr(exc, "code", None) or str(exc).split(":", 1)[0]
+        reason = reason if isinstance(reason, str) and _ERROR_REASON.fullmatch(reason) else "transition_rejected"
+        raise LiteToolError("POLICY_BLOCKED", reason, "The native lifecycle gate blocked this action.") from exc
+
+    entity = await _load_target_entity(uow, target.native_kind, identity)
+    progress_revision = (
+        await uow.lite_progress.card_revision(board_id=board_id, card_id=entity.id)
+        if target.native_kind == "card" else None
+    )
+    return replace(
+        target, entity=entity, spec=entity if target.native_kind == "spec" else target.spec,
+        progress_revision=progress_revision,
+    )

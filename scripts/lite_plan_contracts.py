@@ -28,6 +28,7 @@ CARD_SCOPE_TYPES = ("card", "task", "test", "bug")
 QUESTION_SCOPE_TYPES = ("ideation", "refinement", "spec", *CARD_SCOPE_TYPES)
 KNOWLEDGE_SCOPE_TYPES = ("board", "story", *QUESTION_SCOPE_TYPES)
 KNOWLEDGE_SOURCE_TYPES = (*KNOWLEDGE_SCOPE_TYPES, "knowledge_base", "architecture", "mockup", "decision", "kg_node")
+LIFECYCLE_SCOPE_TYPES = ("story", *QUESTION_SCOPE_TYPES)
 
 
 def ref(name: str) -> dict:
@@ -389,9 +390,25 @@ def input_for(models: dict, tools: dict) -> dict:
                 *required, "resource_id", "expected_revision",
             ))
 
-    target_actions = {
-        **board, "entity_ref": ref("LiteEntityReference"), "reason": TEXT, **concurrent,
-    }
+    retire_variants = []
+    for entity_types, actions in (
+        (("story",), ("archive", "retire", "restore")),
+        (("ideation", "refinement", "spec"), ("archive", "retire", "restore", "cancel")),
+        (CARD_SCOPE_TYPES, ("archive", "retire", "restore", "cancel")),
+    ):
+        fields = {
+            **spec_authoring,
+            "entity_ref": closed({"type": choices(*entity_types), "id": IDENTIFIER}, "type", "id"),
+            "expected_revision": {"type": "integer", "minimum": 1, "maximum": 2**52},
+            "action": choices(*actions),
+        }
+        required = tuple(fields)
+        fields["reason"] = TEXT | {"pattern": r"\S"}
+        reason_actions = ("cancel", "retire") if entity_types == CARD_SCOPE_TYPES else ("cancel",)
+        retire_variants.append(closed(fields, *required, allOf=[{
+            "if": {"properties": {"action": choices(*reason_actions)}},
+            "then": {"required": ["reason"]},
+        }]))
     report_fields = ("conclusion", "completeness", "completeness_justification", "drift", "drift_justification")
     report = closed({
         field: models["CardMove"]["properties"][field]
@@ -454,9 +471,21 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_read": closed({
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
-            "target_type": choices(*targets["enum"], "context", "lineage", "resource", "knowledge_proposal"),
-            "profile": choices("summary", "full", "effective", "dependencies", "questions", "discussion"),
+            "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal"),
+            "profile": choices("summary", "full", "effective", "dependencies", "questions", "discussion", "lifecycle"),
         }, "board_id", "target_type", allOf=[
+            {
+                "if": {"properties": {"profile": constant("lifecycle")}, "required": ["profile"]},
+                "then": {
+                    "required": ["target_id"],
+                    "properties": {"target_type": choices(*LIFECYCLE_SCOPE_TYPES)},
+                    "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
+                },
+            },
+            {
+                "if": {"properties": {"target_type": constant("card")}},
+                "then": {"required": ["profile"], "properties": {"profile": constant("lifecycle")}},
+            },
             {
                 "if": {"properties": {"target_type": constant("lineage")}, "required": ["target_type"]},
                 "then": {
@@ -523,7 +552,7 @@ def input_for(models: dict, tools: dict) -> dict:
                         "then": {"properties": {"target_type": choices("task", "test", "bug")}},
                     },
                     "else": {
-                        "properties": {"profile": choices("summary", "full")},
+                        "properties": {"profile": choices("summary", "full", "lifecycle")},
                         "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
                     },
                 },
@@ -567,9 +596,7 @@ def input_for(models: dict, tools: dict) -> dict:
         ),
         "pulse_message_post": message_input(),
         "pulse_transition": {"type": "object", "oneOf": transition_variants},
-        "pulse_retire": closed({
-            **target_actions, "action": choices("archive", "cancel", "retire", "restore"),
-        }, "board_id", "entity_ref", "request_id", "action", "expected_revision"),
+        "pulse_retire": {"type": "object", "oneOf": retire_variants},
         "pulse_knowledge_search": closed({
             "board_id": spec_authoring["board_id"],
             "query": TEXT | {"pattern": r"\S", "maxLength": NATURAL_QUERY_MAX_CHARS},
@@ -719,6 +746,10 @@ def lite_models() -> dict:
             "recommended": BOOLEAN, "tradeoff": nullable({"type": "string"}),
         }, "id", "label"),
         "LiteKnowledgeScope": closed({"type": choices(*KNOWLEDGE_SCOPE_TYPES), "id": IDENTIFIER}, "type", "id"),
+        "LiteLifecycleState": closed({
+            "entity_ref": closed({"type": choices(*LIFECYCLE_SCOPE_TYPES), "id": IDENTIFIER}, "type", "id"),
+            "status": IDENTIFIER, "archived": BOOLEAN,
+        }, "entity_ref", "status", "archived"),
         "LiteKnowledgeSource": closed(citation, "type", "id", allOf=[{
             "if": {"properties": {"type": choices(*KNOWLEDGE_SCOPE_TYPES, "kg_node")}},
             "then": {"not": {"required": ["scope_ref"]}},
@@ -812,7 +843,7 @@ def output_for() -> dict:
         "pulse_read": {
             "result": {"anyOf": [
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
-                ref("LiteKnowledgeProposal"),
+                ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"),
                 *(ref(name) for name in (
                     "BoardSummary", "StorySummary", "IdeationSummary", "RefinementSummary", "SpecSummary", "CardSummary",
                 )),
@@ -862,7 +893,12 @@ def output_for() -> dict:
         "pulse_decision_save": {"decision": ref("Decision"), "revision": REVISION, "supersedes": nullable(IDENTIFIER)},
         "pulse_message_post": {"message": message, "thread_revision": THREAD_REVISION},
         "pulse_transition": {"state": IDENTIFIER, "revision": REVISION, "gates": outcomes},
-        "pulse_retire": {"lifecycle_result": IDENTIFIER, "revision": REVISION, "impacts": array(ref("LiteEntityReference"))},
+        "pulse_retire": {
+            "lifecycle_result": choices("archived", "restored", "cancelled"),
+            "status": IDENTIFIER, "archived": BOOLEAN,
+            "revision": {"type": "integer", "minimum": 1, "maximum": 2**52},
+            "impacts": array(ref("LiteEntityReference")),
+        },
         "pulse_knowledge_search": {
             "hits": array(closed({
                 "board_id": IDENTIFIER,
