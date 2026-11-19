@@ -4697,7 +4697,7 @@ files:community:CHANGELOG.md,community,CHANGELOG.md,,KEEP,DEFAULT KEEP,Baseline 
 files:community:CLA.md,community,CLA.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:CLAUDE.md,community,CLAUDE.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:CONTRIBUTING.md,community,CONTRIBUTING.md,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:Dockerfile,community,Dockerfile,,MODIFY,M01/R07,Build and install the unified distribution.
+files:community:Dockerfile,community,Dockerfile,,MODIFY,M01/R07,Build and install the unified distribution with the required MCP schemas.
 files:community:LICENSE,community,LICENSE,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:README.md,community,README.md,,MODIFY,M01,"Link to the Lite install instructions, preserve upstream reference material and publish the monorepo F16 projection."
 files:community:SECURITY.md,community,SECURITY.md,,KEEP,DEFAULT KEEP,Baseline preservation

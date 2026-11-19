@@ -38,6 +38,7 @@ FROM base AS wheel-builder
 RUN pip install build
 COPY pyproject.toml README.md LICENSE CLA.md TRADEMARKS.md /src/pulse-lite/
 COPY src/ /src/pulse-lite/src/
+COPY contracts/migration/ /src/pulse-lite/contracts/migration/
 RUN python -m build --wheel --outdir /wheels /src/pulse-lite
 
 FROM base AS local-install

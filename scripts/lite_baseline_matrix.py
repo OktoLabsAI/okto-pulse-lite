@@ -698,7 +698,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/services/main.py"): ("M01/M05/R08", "Expose execution-scope validation through SpecService in the existing write transaction."),
     ("community", "scripts/build-community-release.sh"): ("M01/R07", "Route the former release build command to the single Lite wheel builder."),
     ("community", ".dockerignore"): ("M01/R07", "Use the monorepo build context and exclude local runtime data and development dependencies."),
-    ("community", "Dockerfile"): ("M01/R07", "Build and install the unified distribution."),
+    ("community", "Dockerfile"): ("M01/R07", "Build and install the unified distribution with the required MCP schemas."),
     ("community", "docker-compose.yml"): ("M01/M12", "Build from this repository and use a distinct Lite data volume."),
     ("community", "docker-compose.prod.yml"): ("M01/M12/R07", "Select the Lite distribution and a separate volume for PyPI-based containers."),
     ("community", ".gitattributes"): ("M01", "Keep packaged frontend bytes stable after the directory move."),
