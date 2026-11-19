@@ -1,19 +1,27 @@
-"""Scope-aware Lite authoring over the native criterion and scenario writers."""
+"""Scope-aware Lite authoring over the native Spec child writers."""
 
 from uuid import uuid4
+
+from pydantic import ConfigDict
 
 from core.application.use_cases.authorization import PermissionRequirement, require_all
 from core.application.use_cases.base import ActorContext, EntityNotFoundError
 from core.application.use_cases.board_access import load_accessible_board
+from core.application.use_cases.mcp_spec_crud import McpAddDecisionCommand, McpAddDecisionUseCase
 from core.application.use_cases.mutation_permissions import entity_state
 from core.domain.criterion_verification import CriterionVerification
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
-from core.models.schemas import SpecUpdate, TestScenario, scenario_collection_snapshot
+from core.domain.requirement_verification import VerificationQualifiedModel
+from core.models.schemas import Decision, SpecUpdate, TestScenario, scenario_collection_snapshot
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.services.analytics_service import resolve_linked_criteria_to_ids
 from core.services.main import SpecLockedError, validate_execution_scope_links
-from core.services.spec_structured_entities import StructuredSpecEntityCommand, StructuredSpecEntityErrorCode
+from core.services.spec_structured_entities import (
+    STRUCTURED_SPEC_ENTITY_FIELDS,
+    StructuredSpecEntityCommand,
+    StructuredSpecEntityErrorCode,
+)
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
@@ -29,7 +37,28 @@ class LiteCriterion(CriterionVerification):
     linked_task_ids: list[str] | None = None
 
 
-_CRITERION_ERRORS = {
+class LiteTextRequirement(VerificationQualifiedModel):
+    model_config = ConfigDict(json_schema_extra={"additionalProperties": False})
+
+    id: str
+    text: str
+    title: str | None = None
+    locale: str | None = None
+    status: str | None = None
+    notes: str | None = None
+    linked_task_ids: list[str] | None = None
+
+
+_REQUIREMENT_TYPES = {
+    "functional": "functional_requirement",
+    "technical": "technical_requirement",
+    "business_rule": "business_rule",
+    "api_contract": "api_contract",
+    "integration": "integration_requirement",
+    "observability": "observability_requirement",
+}
+
+_STRUCTURED_ERRORS = {
     StructuredSpecEntityErrorCode.AUTHORIZATION_DENIED: "POLICY_BLOCKED",
     StructuredSpecEntityErrorCode.SPEC_LOCKED: "POLICY_BLOCKED",
     StructuredSpecEntityErrorCode.ENTITY_NOT_FOUND: "NOT_FOUND",
@@ -38,28 +67,91 @@ _CRITERION_ERRORS = {
 }
 
 
-async def _criterion(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork, spec) -> dict:
-    criterion_id = arguments.get("criterion_id")
-    patch = arguments["patch"]
+async def _apply_structured(
+    actor: ActorContext, uow: CommunityUnitOfWork, spec, *,
+    entity_type: str, entity_id: str | None, patch: dict,
+) -> tuple[dict, int]:
     spec_service = uow.services.specs
     await validate_execution_scope_links(spec_service.db, spec, [patch])
     result = await uow.services.structured_specs.apply(StructuredSpecEntityCommand(
         board_id=spec.board_id, spec_id=spec.id, actor_id=actor.actor_id,
-        entity_type="acceptance_criterion", entity_id=criterion_id,
-        operation="update" if criterion_id else "create",
+        entity_type=entity_type, entity_id=entity_id,
+        operation="update" if entity_id else "create",
         payload=patch, expected_spec_version=spec.version, expected_spec_edition=spec.edition,
     ))
     if not result.success:
-        code = _CRITERION_ERRORS.get(result.error_code, "VALIDATION_ERROR")
-        raise LiteToolError(code, result.error_code or "invalid_criterion",
-                            "The Spec did not accept this criterion change.", retryable=code == "CONFLICT")
+        code = _STRUCTURED_ERRORS.get(result.error_code, "VALIDATION_ERROR")
+        raise LiteToolError(code, result.error_code or "invalid_spec_child",
+                            "The Spec did not accept this change.", retryable=code == "CONFLICT")
     saved_spec = await spec_service.get_spec(spec.id)
-    item = next(row for row in saved_spec.acceptance_criteria if row["id"] == result.entity_id)
+    collection = getattr(saved_spec, STRUCTURED_SPEC_ENTITY_FIELDS[entity_type])
+    item = next(row for row in collection if isinstance(row, dict) and row.get("id") == result.entity_id)
+    return item, result.spec_version
+
+
+async def _criterion(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork, spec) -> dict:
+    item, revision = await _apply_structured(
+        actor, uow, spec, entity_type="acceptance_criterion",
+        entity_id=arguments.get("criterion_id"), patch=arguments["patch"],
+    )
     criterion = LiteCriterion.model_validate({key: item[key] for key in LiteCriterion.model_fields if key in item})
     return {
         "criterion": criterion.model_dump(mode="json", exclude_unset=True),
-        "revision": result.spec_version,
+        "revision": revision,
         "ownership": [{"type": "card", "id": card_id} for card_id in criterion.linked_task_ids or ()],
+    }
+
+
+async def _requirement(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork, spec) -> dict:
+    kind = arguments["kind"]
+    item, revision = await _apply_structured(
+        actor, uow, spec, entity_type=_REQUIREMENT_TYPES[kind],
+        entity_id=arguments.get("requirement_id"), patch=arguments["patch"],
+    )
+    if kind in {"functional", "technical"}:
+        item = LiteTextRequirement.model_validate(item).model_dump(mode="json", exclude_unset=True)
+    return {"requirement": item, "revision": revision}
+
+
+async def _decision(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork, spec) -> dict:
+    patch = arguments["patch"]
+    supersedes = patch.get("supersedes_decision_id")
+    if supersedes is None:
+        item, revision = await _apply_structured(
+            actor, uow, spec, entity_type="decision",
+            entity_id=arguments.get("decision_id"), patch=patch,
+        )
+    else:
+        previous = next((row for row in spec.decisions or () if row.get("id") == supersedes), None)
+        if previous is None:
+            raise EntityNotFoundError("decision", supersedes)
+        if previous.get("status", "active") != "active":
+            raise LiteToolError("POLICY_BLOCKED", "decision_not_active", "Only an active decision can be superseded.")
+        service = uow.services.specs
+        await validate_execution_scope_links(service.db, spec, [patch])
+        decision_id = f"dec_{uuid4().hex}"
+        result = await McpAddDecisionUseCase().execute(
+            McpAddDecisionCommand(
+                spec.id, decision_id, patch["title"], patch["rationale"],
+                context=patch.get("context"), alternatives=patch.get("alternatives_considered"),
+                supersedes_decision_id=supersedes, linked_requirement_tokens=patch.get("linked_requirements"),
+                notes=patch.get("notes"), verification=patch.get("verification"),
+                linked_task_ids=patch.get("linked_task_ids"),
+            ),
+            actor=actor, uow=uow, commit_changes=False,
+        )
+        if result.unresolved_tokens:
+            raise LiteToolError("VALIDATION_ERROR", "unresolved_requirements", "Use requirements from the current Spec.")
+        if result.supersede_not_found:
+            raise EntityNotFoundError("decision", supersedes)
+        saved_spec = await service.get_spec(spec.id)
+        item = next(row for row in saved_spec.decisions if row["id"] == decision_id)
+        revision = saved_spec.version
+    decision = Decision.model_validate(item)
+    return {
+        "decision": decision.model_dump(mode="json"),
+        "revision": revision,
+        "supersedes": decision.supersedes_decision_id,
     }
 
 
@@ -104,10 +196,16 @@ async def _scenario(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
     return {"scenario": projected.model_dump(mode="json"), "revision": revision, "linked_cards": linked_cards}
 
 
+_WRITERS = {
+    "criterion": _criterion, "requirement": _requirement, "scenario": _scenario, "decision": _decision,
+}
+
+
 async def _save(
     arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork, *, child_type: str,
 ) -> dict:
-    board_id, spec_id = arguments["board_id"], arguments["spec_id"]
+    board_id = arguments["board_id"]
+    spec_id = arguments["scope_ref"]["id"] if child_type == "decision" else arguments["spec_id"]
     await uow.begin_write()
     board = await load_accessible_board(uow, board_id, actor)
     if board is None:
@@ -118,15 +216,21 @@ async def _save(
         raise EntityNotFoundError("spec", spec_id)
 
     updating = f"{child_type}_id" in arguments
-    if child_type == "criterion":
-        action = "update" if updating else "create"
-        permission = f"spec.structured_entity.acceptance_criterion.{action}"
+    if child_type == "scenario":
+        permissions = ["spec.tests.edit" if updating else "spec.tests.create"]
     else:
-        permission = "spec.tests.edit" if updating else "spec.tests.create"
+        entity_type = {"criterion": "acceptance_criterion", "decision": "decision"}.get(child_type)
+        if child_type == "requirement":
+            entity_type = _REQUIREMENT_TYPES[arguments["kind"]]
+        action = "update" if updating else "create"
+        permissions = [f"spec.structured_entity.{entity_type}.{action}"]
+        if child_type == "decision" and arguments["patch"].get("supersedes_decision_id"):
+            permissions.append("spec.structured_entity.decision.supersede")
     state = {"entity": "spec", "state": entity_state(spec)}
     await require_all(
         actor, PermissionRequirement("spec.entity.read", **state),
-        PermissionRequirement(permission, **state), uow=uow, board_id=board_id,
+        *(PermissionRequirement(permission, **state) for permission in permissions),
+        uow=uow, board_id=board_id,
     )
 
     expected = int(arguments["expected_revision"])
@@ -141,8 +245,7 @@ async def _save(
     if spec.version != expected:
         raise LiteMutationConflict("spec_revision_changed")
     try:
-        apply = _criterion if child_type == "criterion" else _scenario
-        response = await apply(arguments, actor, uow, spec)
+        response = await _WRITERS[child_type](arguments, actor, uow, spec)
     except LiteToolError:
         raise
     except (SubjectEditRequiresDraftError, SpecLockedError) as exc:
@@ -166,3 +269,11 @@ async def save_criterion(arguments: dict, actor: ActorContext, uow: CommunityUni
 
 async def save_scenario(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     return await _save(arguments, actor, uow, child_type="scenario")
+
+
+async def save_requirement(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    return await _save(arguments, actor, uow, child_type="requirement")
+
+
+async def save_decision(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    return await _save(arguments, actor, uow, child_type="decision")

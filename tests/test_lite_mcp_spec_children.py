@@ -18,8 +18,23 @@ from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressSt
 from pulse_lite.adapters.sqlalchemy_models import Board, Card, DomainEventRow, LiteMutationReceiptRow, Spec
 from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.inbound.lite_mcp_spec_children import _WRITERS
 
 from test_skm_spec_dependency_persistence import _database, _register_effect_ports
+
+
+def _draft_spec(actor, spec_id, **fields):
+    return Spec(
+        id=spec_id, board_id=actor.board_id, title=spec_id, status=SpecStatus.DRAFT, created_by=actor.actor_id,
+        architecture_adoption=ArchitectureAdoptionScope(
+            board_id=actor.board_id, spec_id=spec_id, adopted_in_edition=1,
+            actor_id=actor.actor_id, inherited_resource_ids=(),
+        ).model_dump(mode="json"),
+        execution_contract=new_execution_contract(
+            board_id=actor.board_id, spec_id=spec_id, edition=1, actor_id=actor.actor_id, origin="new_spec",
+        ),
+        **fields,
+    )
 
 
 @pytest.mark.asyncio
@@ -47,16 +62,9 @@ async def test_mcp_authors_spec_children_with_revision_and_atomic_replay(tmp_pat
             session.info["realm_scope"] = RealmScope.local()
             session.add(Board(id="board", name="Work", owner_id=actor.actor_id, realm_id="local"))
             await session.flush()
-            session.add(Spec(
-                id="spec", board_id="board", title="Spec", status=SpecStatus.DRAFT, created_by=actor.actor_id,
+            session.add(_draft_spec(
+                actor, "spec",
                 functional_requirements=[{"id": "fr_observe", "text": "Observe the saved record", "status": "active"}],
-                architecture_adoption=ArchitectureAdoptionScope(
-                    board_id="board", spec_id="spec", adopted_in_edition=1,
-                    actor_id=actor.actor_id, inherited_resource_ids=(),
-                ).model_dump(mode="json"),
-                execution_contract=new_execution_contract(
-                    board_id="board", spec_id="spec", edition=1, actor_id=actor.actor_id, origin="new_spec",
-                ),
             ))
             await session.flush()
             session.add(Card(id="card", board_id="board", spec_id="spec", title="Implement", created_by=actor.actor_id))
@@ -179,5 +187,177 @@ async def test_mcp_authors_spec_children_with_revision_and_atomic_replay(tmp_pat
             ))
             event, = events.all()
             assert event.payload_json["entity_id"] == extension.structuredContent["scenario"]["id"]
+    finally:
+        await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_mcp_saves_typed_requirements_and_preserves_the_decision_chain(tmp_path, monkeypatch):
+    engine, factory = await _database(tmp_path / "lite-spec-authoring.db")
+    _register_effect_ports()
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    register_structured_spec_store(CommunitySqlAlchemyStructuredSpecStore())
+    entity_types = ("functional_requirement", "technical_requirement", "business_rule", "api_contract",
+                    "integration_requirement", "observability_requirement", "decision")
+    permissions = [
+        "board.read", "spec.entity.read", "spec.structured_entity.decision.supersede",
+        *(f"spec.structured_entity.{entity_type}.{operation}"
+          for entity_type in entity_types for operation in ("create", "update")),
+    ]
+    actor = ActorContext("author", "mcp", actor_kind="agent", board_id="board", realm_id="local",
+                         permissions=permissions)
+
+    async def authorize(board_id):
+        return actor if board_id == actor.board_id else None
+
+    @asynccontextmanager
+    async def open_uow(resolved):
+        async with factory() as session, CommunityUnitOfWork(session, actor=resolved) as uow:
+            yield uow
+
+    try:
+        async with factory.begin() as session:
+            session.info["realm_scope"] = RealmScope.local()
+            session.add(Board(id="board", name="Work", owner_id=actor.actor_id, realm_id="local"))
+            await session.flush()
+            session.add_all([
+                _draft_spec(actor, "spec"),
+                _draft_spec(actor, "other", decisions=[
+                    {"id": "dec_other", "title": "Other", "rationale": "Separate context"},
+                ]),
+            ])
+            await session.flush()
+            session.add_all([
+                Card(id="card", board_id="board", spec_id="spec", title="Implement", created_by=actor.actor_id),
+                Card(id="other-card", board_id="board", spec_id="other", title="Separate", created_by=actor.actor_id),
+            ])
+
+        async with Client(build_lite_mcp_host(authorize, open_uow)) as client:
+            async def require(kind, **arguments):
+                return await client.call_tool_mcp("pulse_requirement_save", {
+                    "board_id": "board", "spec_id": "spec", "kind": kind, **arguments,
+                })
+
+            no_revision = await require("functional", request_id="no-revision", patch={"text": "Example"})
+            assert no_revision.isError
+            invalid_api = await require("api_contract", request_id="bad-http", expected_revision=1,
+                                        patch={"method": "NOT A VERB", "path": "/delivery"})
+            assert invalid_api.structuredContent["error"]["code"] == "VALIDATION_ERROR"
+            foreign_card = await require("functional", request_id="bad-card", expected_revision=1,
+                                         patch={"text": "Read", "linked_task_ids": ["other-card"]})
+            assert foreign_card.structuredContent["error"]["code"] == "VALIDATION_ERROR"
+
+            authored = {}
+            revision = 1
+            kinds = ("functional", "technical", "business_rule", "api_contract", "integration", "observability")
+            for kind in kinds:
+                patch = {
+                    "functional": lambda: {
+                        "text": "Summarize delivery", "linked_task_ids": ["card"], "locale": "en",
+                        "verification": {"mode": "explicit", "required_profiles": ["functional"]},
+                    },
+                    "technical": lambda: {"title": "Storage", "text": "Persist locally"},
+                    "business_rule": lambda: {
+                        "title": "Access", "rule": "Read only your board", "when": "Reading a board",
+                        "then": "Limit to own board", "linked_requirements": [authored["functional"]["id"]],
+                    },
+                    "api_contract": lambda: {
+                        "method": "GET", "path": "/delivery",
+                        "linked_rules": [authored["business_rule"]["id"]],
+                    },
+                    "integration": lambda: {
+                        "title": "Board events", "integration_type": "event",
+                        "linked_api_contracts": [authored["api_contract"]["id"]],
+                    },
+                    "observability": lambda: {
+                        "title": "Reads", "signal_type": "metric", "metric_name": "board_reads",
+                        "linked_integration_requirements": [authored["integration"]["id"]],
+                    },
+                }[kind]()
+                result = await require(kind, request_id=f"create-{kind}", expected_revision=revision, patch=patch)
+                assert not result.isError, (kind, result.content)
+                assert result.structuredContent["revision"] == revision + 1
+                item = result.structuredContent["requirement"]
+                for field in patch.keys() - {"verification"}:
+                    assert item[field] == patch[field]
+                revision += 1
+                edit = {"requirement_id": item["id"], "request_id": f"edit-{kind}",
+                        "expected_revision": revision, "patch": {"notes": "Reviewed"}}
+                changed = await require(kind, **edit)
+                assert not changed.isError, (kind, changed.content)
+                assert changed.structuredContent["requirement"] == {**item, "notes": "Reviewed"}
+                assert (await require(kind, **edit)).structuredContent == changed.structuredContent
+                authored[kind] = changed.structuredContent["requirement"]
+                revision += 1
+
+            async def decide(**arguments):
+                return await client.call_tool_mcp("pulse_decision_save", {
+                    "board_id": "board", "scope_ref": {"type": "spec", "id": "spec"}, **arguments,
+                })
+
+            created = await decide(
+                request_id="decision", expected_revision=revision,
+                patch={"title": "Persist in SQLite", "rationale": "Use local storage",
+                       "linked_requirements": [authored["technical"]["id"]]},
+            )
+            assert not created.isError, created.content
+            first = created.structuredContent["decision"]
+            revision += 1
+            changed = await decide(decision_id=first["id"], request_id="edit-decision", expected_revision=revision,
+                                   patch={"alternatives_considered": ["External service"]})
+            assert not changed.isError, changed.content
+            first = changed.structuredContent["decision"]
+            revision += 1
+
+            successor = {
+                "request_id": "supersede", "expected_revision": revision,
+                "patch": {"title": "Keep storage local", "rationale": "Simplify setup",
+                          "supersedes_decision_id": first["id"], "linked_task_ids": ["card"]},
+            }
+            rejected = await decide(**{
+                **successor, "patch": {**successor["patch"], "supersedes_decision_id": "dec_other"},
+            })
+            assert rejected.structuredContent["error"]["code"] == "NOT_FOUND"
+            actor.permissions = [p for p in permissions if p != "spec.structured_entity.decision.supersede"]
+            denied = await decide(**successor)
+            assert denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+            actor.permissions = permissions
+
+            write_decision = _WRITERS["decision"]
+
+            async def malformed_projection(*args):
+                response = await write_decision(*args)
+                return {**response, "decision": {}}
+
+            with monkeypatch.context() as context:
+                context.setitem(_WRITERS, "decision", malformed_projection)
+                failed = await decide(**successor)
+                assert failed.isError
+            async with factory() as session:
+                spec = await session.get(Spec, "spec")
+                assert spec.version == revision and spec.decisions[0]["status"] == "active"
+                assert await session.get(LiteMutationReceiptRow, (
+                    "board", "agent", "author", "pulse_decision_save", "supersede",
+                )) is None
+
+            superseded = await decide(**successor)
+            assert not superseded.isError, superseded.content
+            assert superseded.structuredContent["supersedes"] == first["id"]
+            assert superseded.structuredContent["decision"]["linked_task_ids"] == ["card"]
+            assert (await decide(**successor)).structuredContent == superseded.structuredContent
+            new_revision = superseded.structuredContent["revision"]
+            assert new_revision == revision + 1
+            fork = await decide(**{**successor, "expected_revision": new_revision, "request_id": "fork"})
+            assert fork.structuredContent["error"]["details"]["reason"] == "decision_not_active"
+            rewrite = await decide(decision_id=first["id"], request_id="rewrite", expected_revision=new_revision,
+                                   patch={"supersedes_decision_id": superseded.structuredContent["decision"]["id"]})
+            assert rewrite.isError
+
+        async with factory() as session:
+            spec = await session.get(Spec, "spec")
+            assert spec.version == new_revision and spec.edition == 1
+            assert spec.decisions == [{**first, "status": "superseded"}, superseded.structuredContent["decision"]]
+            assert spec.functional_requirements[0]["verification"]["mode"] == "explicit"
+            assert spec.observability_requirements[0]["linked_integration_requirements"] == [authored["integration"]["id"]]
     finally:
         await engine.dispose()

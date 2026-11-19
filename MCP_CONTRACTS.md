@@ -66,13 +66,23 @@ unrelated scope additions preserve results for the affected scope. The
 native completion gate integration and corrective ownership are tracked in the
 [acceptance report](ACCEPTANCE_REPORT.md).
 
-## Criterion and scenario authoring
+## Spec child authoring
 
-The two save operations take the current Spec `revision` as
-`expected_revision` for both creation and updates. Omit the child ID to
-create and pass it to update. Updates apply only the supplied fields, and
-the existing Draft rule governs changes to authored items. A new criterion
-or Draft scenario can be appended to a Spec in progress.
+The criterion, scenario, requirement and decision save operations take the
+current Spec `revision` as `expected_revision` for creation and updates.
+Omit the child ID to create and pass it to update. Updates apply only the
+supplied fields, and the existing Draft rule governs changes to authored
+items. A new criterion or Draft scenario can be appended to a Spec in progress.
+
+Use `pulse_requirement_save` with a `spec_id` and a supported kind. The six
+values are `functional`, `technical`, `business_rule`, `api_contract`,
+`integration` and `observability`. Native validation checks typed fields
+and references. Explicit Card links require Cards from the same Spec.
+
+Use `pulse_decision_save` with a Spec `scope_ref`. To supersede an active
+decision, create a successor with its ID in `patch.supersedes_decision_id`.
+The writer requires supersession permission, retains the predecessor with
+status `superseded` and returns its ID in `supersedes`.
 
 Criterion patches use the native `linked_task_ids`, `requirement_links` and
 `verification_profile` fields. Each requirement link identifies its type

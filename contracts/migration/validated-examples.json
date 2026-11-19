@@ -144,6 +144,7 @@
       "board_id": "board-1",
       "request_id": "request-1",
       "spec_id": "spec-1",
+      "expected_revision": 3,
       "kind": "functional",
       "patch": {
         "text": "Show a delivery summary"
@@ -153,6 +154,7 @@
       "board_id": "board-1",
       "request_id": "request-1",
       "spec_id": "spec-1",
+      "expected_revision": 3,
       "kind": "functional",
       "patch": {
         "text": "Show a delivery summary"
@@ -376,6 +378,7 @@
     "valid_input": {
       "board_id": "board-1",
       "request_id": "request-1",
+      "expected_revision": 3,
       "scope_ref": {
         "type": "spec",
         "id": "spec-1"
@@ -388,6 +391,7 @@
     "invalid_input": {
       "board_id": "board-1",
       "request_id": "request-1",
+      "expected_revision": 3,
       "scope_ref": {
         "type": "spec",
         "id": "spec-1"

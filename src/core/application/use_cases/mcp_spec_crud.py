@@ -939,6 +939,7 @@ class McpAddDecisionCommand:
         "alternatives",
         "supersedes_decision_id",
         "linked_requirement_tokens",
+        "linked_task_ids",
         "notes",
         "verification",
     )
@@ -956,6 +957,7 @@ class McpAddDecisionCommand:
         linked_requirement_tokens: list | None,
         notes: str | None,
         verification: dict | None = None,
+        linked_task_ids: list[str] | None = None,
     ) -> None:
         self.spec_id = spec_id
         self.dec_id = dec_id
@@ -965,6 +967,7 @@ class McpAddDecisionCommand:
         self.alternatives = alternatives
         self.supersedes_decision_id = supersedes_decision_id
         self.linked_requirement_tokens = linked_requirement_tokens
+        self.linked_task_ids = linked_task_ids
         self.notes = notes
         self.verification = verification
 
@@ -1012,6 +1015,7 @@ class McpAddDecisionUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpAddDecisionResult:
         from core.services.application_schemas import SpecUpdate
         from core.services.analytics_service import (
@@ -1041,9 +1045,9 @@ class McpAddDecisionUseCase:
         decisions = list(spec.decisions or [])
         if command.supersedes_decision_id:
             found_target = False
-            for d in decisions:
+            for index, d in enumerate(decisions):
                 if d.get("id") == command.supersedes_decision_id:
-                    d["status"] = "superseded"
+                    decisions[index] = {**d, "status": "superseded"}
                     found_target = True
                     break
             if not found_target:
@@ -1059,7 +1063,7 @@ class McpAddDecisionUseCase:
             "alternatives_considered": command.alternatives,
             "supersedes_decision_id": command.supersedes_decision_id or None,
             "linked_requirements": req_list,
-            "linked_task_ids": None,
+            "linked_task_ids": command.linked_task_ids,
             "status": "active",
             "notes": command.notes,
             "verification": command.verification,
@@ -1068,7 +1072,8 @@ class McpAddDecisionUseCase:
         await service.update_spec(
             command.spec_id, actor.actor_id, SpecUpdate(decisions=decisions)
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpAddDecisionResult(decision=decision, decisions_total=len(decisions))
 
 

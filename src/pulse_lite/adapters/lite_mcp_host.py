@@ -41,7 +41,7 @@ from pulse_lite.inbound.lite_mcp_list import (
 from pulse_lite.inbound.lite_mcp_progress import next_progress, report_progress
 from pulse_lite.inbound.lite_mcp_read import read_dependencies, read_entity, read_guide, read_lineage
 from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
-from pulse_lite.inbound.lite_mcp_spec_children import save_criterion, save_scenario
+from pulse_lite.inbound.lite_mcp_spec_children import save_criterion, save_decision, save_requirement, save_scenario
 
 
 ResolveBoardActor = Callable[[str], Awaitable[ActorContext | None]]
@@ -226,6 +226,8 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
         ("pulse_relation_save", "Add or remove a precedence relation between Specs.", save_relation, False, False),
         ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),
         ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),
+        ("pulse_requirement_save", "Create or edit a typed requirement in a Draft Spec.", save_requirement, False, True),
+        ("pulse_decision_save", "Create, edit or supersede a decision in a Draft Spec.", save_decision, False, True),
     ):
         tool = _LiteTool(
             name=name, description=description,

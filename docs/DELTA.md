@@ -140,3 +140,11 @@ immediate-commit behavior remains the default. The Lite adapter commits it
 with the receipt after validating the response. Both operations check the
 parent Spec revision and support exact retry on the existing format 409
 receipt table.
+
+`pulse_requirement_save` delegates all six requirement kinds to the native
+structured entity writer. It preserves the kind-specific content, stable
+identity and verified references. `pulse_decision_save` delegates ordinary
+edits to the same writer. Creation with a predecessor uses the native
+decision supersession use case and requires the separate supersession
+permission. Both tools commit the Spec revision, its history and the receipt
+together after response validation.

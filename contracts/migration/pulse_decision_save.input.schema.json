@@ -9,28 +9,59 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
         "scope_ref": {
-          "$ref": "#/$defs/LiteEntityReference"
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "spec"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
         },
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
         },
         "patch": {
           "type": "object",
           "properties": {
             "title": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "rationale": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "context": {
-              "default": "",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Context"
             },
             "alternatives_considered": {
               "anyOf": [
@@ -44,11 +75,12 @@
                   "type": "null"
                 }
               ],
-              "default": null
+              "title": "Alternatives Considered"
             },
             "supersedes_decision_id": {
-              "default": "",
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
             },
             "linked_requirements": {
               "anyOf": [
@@ -62,83 +94,42 @@
                   "type": "null"
                 }
               ],
-              "default": null
+              "title": "Linked Requirements"
             },
-            "notes": {
-              "default": "",
-              "type": "string"
-            },
-            "verification": {
+            "linked_task_ids": {
               "anyOf": [
                 {
-                  "properties": {
-                    "obligation_refs": {
-                      "items": {
-                        "maxLength": 255,
-                        "pattern": "^(fr|tr|br|ir|or|ac|api):[^:\\s]+$",
-                        "type": "string"
-                      },
-                      "maxItems": 100,
-                      "type": "array"
-                    },
-                    "inspection": {
-                      "anyOf": [
-                        {
-                          "properties": {
-                            "condition": {
-                              "maxLength": 2000,
-                              "minLength": 1,
-                              "pattern": "\\S",
-                              "type": "string"
-                            },
-                            "scope_refs": {
-                              "items": {
-                                "properties": {
-                                  "kind": {
-                                    "enum": [
-                                      "spec",
-                                      "obligation"
-                                    ],
-                                    "type": "string"
-                                  },
-                                  "id": {
-                                    "maxLength": 255,
-                                    "minLength": 1,
-                                    "pattern": "^\\S+$",
-                                    "type": "string"
-                                  }
-                                },
-                                "required": [
-                                  "kind",
-                                  "id"
-                                ],
-                                "type": "object"
-                              },
-                              "maxItems": 20,
-                              "minItems": 1,
-                              "type": "array"
-                            }
-                          },
-                          "required": [
-                            "condition",
-                            "scope_refs"
-                          ],
-                          "type": "object"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ],
-                      "default": null
-                    }
+                  "items": {
+                    "type": "string"
                   },
-                  "type": "object"
+                  "type": "array"
                 },
                 {
                   "type": "null"
                 }
               ],
-              "default": null
+              "title": "Linked Task Ids"
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Notes"
+            },
+            "verification": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DecisionVerification"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "additionalProperties": false,
@@ -153,6 +144,7 @@
         "board_id",
         "scope_ref",
         "request_id",
+        "expected_revision",
         "patch"
       ]
     },
@@ -162,21 +154,37 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
         "scope_ref": {
-          "$ref": "#/$defs/LiteEntityReference"
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "spec"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
         },
-        "decision_id": {
+        "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "expected_revision": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 1
         },
-        "request_id": {
+        "decision_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
@@ -185,14 +193,25 @@
           "type": "object",
           "properties": {
             "title": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "rationale": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "context": {
-              "default": "",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Context"
             },
             "alternatives_considered": {
               "anyOf": [
@@ -206,11 +225,7 @@
                   "type": "null"
                 }
               ],
-              "default": null
-            },
-            "supersedes_decision_id": {
-              "default": "",
-              "type": "string"
+              "title": "Alternatives Considered"
             },
             "linked_requirements": {
               "anyOf": [
@@ -224,83 +239,42 @@
                   "type": "null"
                 }
               ],
-              "default": null
+              "title": "Linked Requirements"
             },
-            "notes": {
-              "default": "",
-              "type": "string"
-            },
-            "verification": {
+            "linked_task_ids": {
               "anyOf": [
                 {
-                  "properties": {
-                    "obligation_refs": {
-                      "items": {
-                        "maxLength": 255,
-                        "pattern": "^(fr|tr|br|ir|or|ac|api):[^:\\s]+$",
-                        "type": "string"
-                      },
-                      "maxItems": 100,
-                      "type": "array"
-                    },
-                    "inspection": {
-                      "anyOf": [
-                        {
-                          "properties": {
-                            "condition": {
-                              "maxLength": 2000,
-                              "minLength": 1,
-                              "pattern": "\\S",
-                              "type": "string"
-                            },
-                            "scope_refs": {
-                              "items": {
-                                "properties": {
-                                  "kind": {
-                                    "enum": [
-                                      "spec",
-                                      "obligation"
-                                    ],
-                                    "type": "string"
-                                  },
-                                  "id": {
-                                    "maxLength": 255,
-                                    "minLength": 1,
-                                    "pattern": "^\\S+$",
-                                    "type": "string"
-                                  }
-                                },
-                                "required": [
-                                  "kind",
-                                  "id"
-                                ],
-                                "type": "object"
-                              },
-                              "maxItems": 20,
-                              "minItems": 1,
-                              "type": "array"
-                            }
-                          },
-                          "required": [
-                            "condition",
-                            "scope_refs"
-                          ],
-                          "type": "object"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ],
-                      "default": null
-                    }
+                  "items": {
+                    "type": "string"
                   },
-                  "type": "object"
+                  "type": "array"
                 },
                 {
                   "type": "null"
                 }
               ],
-              "default": null
+              "title": "Linked Task Ids"
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Notes"
+            },
+            "verification": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DecisionVerification"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "additionalProperties": false,
@@ -311,33 +285,93 @@
       "required": [
         "board_id",
         "scope_ref",
-        "decision_id",
-        "expected_revision",
         "request_id",
+        "expected_revision",
+        "decision_id",
         "patch"
       ]
     }
   ],
   "$defs": {
-    "LiteEntityReference": {
-      "type": "object",
+    "DecisionInspection": {
       "properties": {
-        "type": {
+        "condition": {
           "type": "string",
+          "maxLength": 2000,
           "minLength": 1,
-          "maxLength": 255
+          "pattern": "\\S",
+          "title": "Condition"
         },
-        "id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
+        "scope_refs": {
+          "items": {
+            "$ref": "#/$defs/DecisionInspectionScope"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Scope Refs"
         }
       },
       "additionalProperties": false,
+      "type": "object",
       "required": [
-        "type",
+        "condition",
+        "scope_refs"
+      ],
+      "title": "DecisionInspection"
+    },
+    "DecisionInspectionScope": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "obligation"
+          ],
+          "title": "Kind"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "kind",
         "id"
-      ]
+      ],
+      "title": "DecisionInspectionScope"
+    },
+    "DecisionVerification": {
+      "properties": {
+        "obligation_refs": {
+          "items": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^(fr|tr|br|ir|or|ac|api):[^:\\s]+$"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "title": "Obligation Refs"
+        },
+        "inspection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionInspection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "DecisionVerification"
     }
   }
 }

@@ -9,10 +9,7 @@
         "requirement": {
           "anyOf": [
             {
-              "$ref": "#/$defs/FunctionalRequirement"
-            },
-            {
-              "$ref": "#/$defs/TechnicalRequirement"
+              "$ref": "#/$defs/LiteTextRequirement"
             },
             {
               "$ref": "#/$defs/BusinessRule"
@@ -311,54 +308,6 @@
       "title": "BusinessRule",
       "description": "A business rule that governs system behavior."
     },
-    "FunctionalRequirement": {
-      "type": "object",
-      "properties": {
-        "text": {
-          "type": "string",
-          "minLength": 1
-        },
-        "status": {
-          "type": "string",
-          "enum": [
-            "active",
-            "superseded",
-            "revoked"
-          ]
-        },
-        "linked_task_ids": {
-          "anyOf": [
-            {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 255
-              },
-              "uniqueItems": true
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "title": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "text"
-      ]
-    },
     "ImplementationContribution": {
       "properties": {
         "card_id": {
@@ -631,6 +580,110 @@
         "retryable"
       ]
     },
+    "LiteTextRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "locale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locale"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linked Task Ids"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "LiteTextRequirement",
+      "type": "object"
+    },
     "ObservabilityRequirement": {
       "properties": {
         "verification": {
@@ -881,64 +934,6 @@
         "required_profiles"
       ],
       "title": "RequirementVerification"
-    },
-    "TechnicalRequirement": {
-      "type": "object",
-      "properties": {
-        "text": {
-          "type": "string",
-          "minLength": 1
-        },
-        "status": {
-          "type": "string",
-          "enum": [
-            "active",
-            "superseded",
-            "revoked"
-          ]
-        },
-        "linked_task_ids": {
-          "anyOf": [
-            {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 255
-              },
-              "uniqueItems": true
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "notes": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "verification": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/RequirementVerification"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "text"
-      ]
     },
     "VerificationInheritanceSelection": {
       "properties": {

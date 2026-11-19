@@ -15,7 +15,7 @@ the additional preservation cases.
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
 | A33–A40 | [External wheel](inventory/local-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized and restarted outside the checkout. Verified backup, isolated restart and an explicit 408 → 409 copy. Relocation of persisted absolute references and final migrations remain pending. |
-| A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence tests](tests/test_skm_spec_dependency_persistence.py), [Spec authoring tests](tests/test_lite_mcp_spec_children.py), crosswalk and schema diffs | The isolated host verifies seven operations and eight guides. Spec precedence, progress reports and criterion/scenario authoring use optimistic revisions and replay. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
+| A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence tests](tests/test_skm_spec_dependency_persistence.py), [Spec authoring tests](tests/test_lite_mcp_spec_children.py), crosswalk and schema diffs | The isolated host verifies nine operations and eight guides. Spec precedence, progress reports and Spec child authoring use optimistic revisions and replay. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
 | A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress projection](tests/test_lite_scope_progress.py) and [REST/MCP scope integration](tests/test_lite_mcp_progress.py) | The isolated host verifies atomic report and guide, shared scenarios, stale observations and scope recalculation. REST adds criteria and draft scenarios in the same active Spec edition and the UI sends the guarded scenario request. Completion gate integration, corrective Bugs and final release acceptance remain pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Selected views compared at both sizes. Full visual coverage and final wheel verification remain pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
@@ -26,6 +26,12 @@ empty evidence records a pending verification. The stock baseline Vitest run
 reported 3 failures and 3,102 passes. At the R5 collection checkpoint, Pytest
 discovered 15,674 Core and 7,752 Community tests. Collection does not establish
 passing behavior across those suites.
+
+The full pinned Core suite completed with 11,175 passes, 138 failures,
+10 skips and 4,459 errors. The session fixture attributed 4,458 setup errors
+to a test changing the process-level `DATABASE_URL` away from the isolated
+temporary database. The independent pinned Community run was still running
+at this checkpoint.
 
 The storage and startup suite passed 138 cases. One legacy test hard-coded
 current schema 407 while the pinned implementation already declares 408. The
@@ -105,3 +111,12 @@ scenario-edit response forces a rollback after the native writer stages
 its data and history. The installed wheel repeated this integration
 outside the checkout and advertised seven operations, eight guides and all
 38 schema files.
+
+The installed wheel exposed nine tools, eight guides and all 38 schema files
+outside the checkout. A fresh SQLite fixture exercised creation and edits for
+the six requirement kinds and linked them to governed Spec content. It also
+checked decision supersession, permission and scope denials, rollback after
+response validation, exact replay and preservation of the predecessor.
+The expanded source suite passed 74 tests. One inherited graph materialization
+case failed when its connectivity probe reached the deadline during
+consolidation.

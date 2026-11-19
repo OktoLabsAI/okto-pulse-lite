@@ -9,62 +9,106 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
-        },
-        "kind": {
-          "const": "functional"
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
         },
+        "kind": {
+          "const": "functional"
+        },
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
         },
         "patch": {
           "type": "object",
           "properties": {
-            "text": {
-              "type": "string",
-              "minLength": 1
-            },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked"
-              ]
-            },
-            "linked_task_ids": {
+            "verification": {
               "anyOf": [
                 {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 255
-                  },
-                  "uniqueItems": true
+                  "$ref": "#/$defs/RequirementVerification"
                 },
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "default": null
+            },
+            "implementation_plan": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RequirementImplementationPlan"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "title": {
               "anyOf": [
                 {
-                  "type": "string",
-                  "minLength": 1
+                  "type": "string"
                 },
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "default": null,
+              "title": "Title"
+            },
+            "locale": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locale"
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Notes"
+            },
+            "linked_task_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Linked Task Ids"
             }
           },
           "additionalProperties": false,
@@ -76,9 +120,10 @@
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
+        "kind",
         "request_id",
+        "expected_revision",
         "patch"
       ]
     },
@@ -88,26 +133,27 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
-        },
-        "kind": {
-          "const": "functional"
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
         },
-        "requirement_id": {
+        "kind": {
+          "const": "functional"
+        },
+        "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "expected_revision": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 1
         },
-        "request_id": {
+        "requirement_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
@@ -115,44 +161,83 @@
         "patch": {
           "type": "object",
           "properties": {
-            "text": {
-              "type": "string",
-              "minLength": 1
-            },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked"
-              ]
-            },
-            "linked_task_ids": {
+            "verification": {
               "anyOf": [
                 {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 255
-                  },
-                  "uniqueItems": true
+                  "$ref": "#/$defs/RequirementVerification"
                 },
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "default": null
+            },
+            "implementation_plan": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RequirementImplementationPlan"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "title": {
               "anyOf": [
                 {
-                  "type": "string",
-                  "minLength": 1
+                  "type": "string"
                 },
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "default": null,
+              "title": "Title"
+            },
+            "locale": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locale"
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Notes"
+            },
+            "linked_task_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Linked Task Ids"
             }
           },
           "additionalProperties": false,
@@ -162,11 +247,11 @@
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
-        "requirement_id",
-        "expected_revision",
+        "kind",
         "request_id",
+        "expected_revision",
+        "requirement_id",
         "patch"
       ]
     },
@@ -176,63 +261,29 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
-        },
-        "kind": {
-          "const": "technical"
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
         },
+        "kind": {
+          "const": "technical"
+        },
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
         },
         "patch": {
           "type": "object",
           "properties": {
-            "text": {
-              "type": "string",
-              "minLength": 1
-            },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked"
-              ]
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 255
-                  },
-                  "uniqueItems": true
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "minLength": 1
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
             "verification": {
               "anyOf": [
                 {
@@ -241,7 +292,75 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "default": null
+            },
+            "implementation_plan": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RequirementImplementationPlan"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Title"
+            },
+            "locale": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locale"
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Notes"
+            },
+            "linked_task_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Linked Task Ids"
             }
           },
           "additionalProperties": false,
@@ -253,9 +372,10 @@
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
+        "kind",
         "request_id",
+        "expected_revision",
         "patch"
       ]
     },
@@ -265,26 +385,27 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
-        },
-        "kind": {
-          "const": "technical"
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
         },
-        "requirement_id": {
+        "kind": {
+          "const": "technical"
+        },
+        "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "expected_revision": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 1
         },
-        "request_id": {
+        "requirement_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
@@ -292,45 +413,6 @@
         "patch": {
           "type": "object",
           "properties": {
-            "text": {
-              "type": "string",
-              "minLength": 1
-            },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked"
-              ]
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 255
-                  },
-                  "uniqueItems": true
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "minLength": 1
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
             "verification": {
               "anyOf": [
                 {
@@ -339,7 +421,75 @@
                 {
                   "type": "null"
                 }
-              ]
+              ],
+              "default": null
+            },
+            "implementation_plan": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RequirementImplementationPlan"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Title"
+            },
+            "locale": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Locale"
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Notes"
+            },
+            "linked_task_ids": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Linked Task Ids"
             }
           },
           "additionalProperties": false,
@@ -349,11 +499,11 @@
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
-        "requirement_id",
-        "expected_revision",
+        "kind",
         "request_id",
+        "expected_revision",
+        "requirement_id",
         "patch"
       ]
     },
@@ -361,6 +511,11 @@
       "type": "object",
       "properties": {
         "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
@@ -368,15 +523,15 @@
         "kind": {
           "const": "business_rule"
         },
-        "spec_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
         },
         "patch": {
           "type": "object",
@@ -400,10 +555,6 @@
                   "type": "null"
                 }
               ]
-            },
-            "id": {
-              "type": "string",
-              "title": "Id"
             },
             "title": {
               "type": "string",
@@ -449,16 +600,6 @@
               ],
               "title": "Linked Task Ids"
             },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked"
-              ],
-              "title": "Status",
-              "default": "active"
-            },
             "notes": {
               "anyOf": [
                 {
@@ -473,7 +614,6 @@
           },
           "additionalProperties": false,
           "required": [
-            "id",
             "title",
             "rule",
             "when",
@@ -484,9 +624,10 @@
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
+        "kind",
         "request_id",
+        "expected_revision",
         "patch"
       ]
     },
@@ -496,26 +637,27 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
-        },
-        "kind": {
-          "const": "business_rule"
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
         },
-        "requirement_id": {
+        "kind": {
+          "const": "business_rule"
+        },
+        "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "expected_revision": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 1
         },
-        "request_id": {
+        "requirement_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
@@ -542,10 +684,6 @@
                   "type": "null"
                 }
               ]
-            },
-            "id": {
-              "type": "string",
-              "title": "Id"
             },
             "title": {
               "type": "string",
@@ -591,16 +729,6 @@
               ],
               "title": "Linked Task Ids"
             },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked"
-              ],
-              "title": "Status",
-              "default": "active"
-            },
             "notes": {
               "anyOf": [
                 {
@@ -620,11 +748,11 @@
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
-        "requirement_id",
-        "expected_revision",
+        "kind",
         "request_id",
+        "expected_revision",
+        "requirement_id",
         "patch"
       ]
     },
@@ -634,28 +762,29 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
-        },
-        "kind": {
-          "const": "api_contract"
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
         },
+        "kind": {
+          "const": "api_contract"
+        },
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
         },
         "patch": {
           "type": "object",
           "properties": {
-            "id": {
-              "type": "string",
-              "title": "Id"
-            },
             "contract_type": {
               "type": "string",
               "enum": [
@@ -775,17 +904,6 @@
               ],
               "title": "Linked Task Ids"
             },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked",
-                "not_applicable"
-              ],
-              "title": "Status",
-              "default": "active"
-            },
             "notes": {
               "anyOf": [
                 {
@@ -798,18 +916,16 @@
               "title": "Notes"
             }
           },
-          "additionalProperties": false,
-          "required": [
-            "id"
-          ]
+          "additionalProperties": false
         }
       },
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
+        "kind",
         "request_id",
+        "expected_revision",
         "patch"
       ]
     },
@@ -819,37 +935,34 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
-        },
-        "kind": {
-          "const": "api_contract"
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
+        },
+        "kind": {
+          "const": "api_contract"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
         },
         "requirement_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
         },
-        "expected_revision": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
         "patch": {
           "type": "object",
           "properties": {
-            "id": {
-              "type": "string",
-              "title": "Id"
-            },
             "contract_type": {
               "type": "string",
               "enum": [
@@ -969,17 +1082,6 @@
               ],
               "title": "Linked Task Ids"
             },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked",
-                "not_applicable"
-              ],
-              "title": "Status",
-              "default": "active"
-            },
             "notes": {
               "anyOf": [
                 {
@@ -999,11 +1101,11 @@
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
-        "requirement_id",
-        "expected_revision",
+        "kind",
         "request_id",
+        "expected_revision",
+        "requirement_id",
         "patch"
       ]
     },
@@ -1011,6 +1113,11 @@
       "type": "object",
       "properties": {
         "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
@@ -1018,15 +1125,15 @@
         "kind": {
           "const": "integration"
         },
-        "spec_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
         },
         "patch": {
           "type": "object",
@@ -1050,10 +1157,6 @@
                   "type": "null"
                 }
               ]
-            },
-            "id": {
-              "type": "string",
-              "title": "Id"
             },
             "title": {
               "type": "string",
@@ -1189,17 +1292,6 @@
               ],
               "title": "Linked Task Ids"
             },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked",
-                "not_applicable"
-              ],
-              "title": "Status",
-              "default": "active"
-            },
             "notes": {
               "anyOf": [
                 {
@@ -1214,7 +1306,6 @@
           },
           "additionalProperties": false,
           "required": [
-            "id",
             "title"
           ]
         }
@@ -1222,9 +1313,10 @@
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
+        "kind",
         "request_id",
+        "expected_revision",
         "patch"
       ]
     },
@@ -1234,26 +1326,27 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
-        },
-        "kind": {
-          "const": "integration"
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
         },
-        "requirement_id": {
+        "kind": {
+          "const": "integration"
+        },
+        "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "expected_revision": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 1
         },
-        "request_id": {
+        "requirement_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
@@ -1280,10 +1373,6 @@
                   "type": "null"
                 }
               ]
-            },
-            "id": {
-              "type": "string",
-              "title": "Id"
             },
             "title": {
               "type": "string",
@@ -1419,17 +1508,6 @@
               ],
               "title": "Linked Task Ids"
             },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked",
-                "not_applicable"
-              ],
-              "title": "Status",
-              "default": "active"
-            },
             "notes": {
               "anyOf": [
                 {
@@ -1449,11 +1527,11 @@
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
-        "requirement_id",
-        "expected_revision",
+        "kind",
         "request_id",
+        "expected_revision",
+        "requirement_id",
         "patch"
       ]
     },
@@ -1463,20 +1541,25 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
-        },
-        "kind": {
-          "const": "observability"
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
         },
+        "kind": {
+          "const": "observability"
+        },
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
         },
         "patch": {
           "type": "object",
@@ -1500,10 +1583,6 @@
                   "type": "null"
                 }
               ]
-            },
-            "id": {
-              "type": "string",
-              "title": "Id"
             },
             "title": {
               "type": "string",
@@ -1624,17 +1703,6 @@
                 }
               ],
               "title": "Linked Task Ids"
-            },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked",
-                "not_applicable"
-              ],
-              "title": "Status",
-              "default": "active"
             },
             "notes": {
               "anyOf": [
@@ -1650,7 +1718,6 @@
           },
           "additionalProperties": false,
           "required": [
-            "id",
             "title"
           ]
         }
@@ -1658,9 +1725,10 @@
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
+        "kind",
         "request_id",
+        "expected_revision",
         "patch"
       ]
     },
@@ -1670,26 +1738,27 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
-        },
-        "kind": {
-          "const": "observability"
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
         },
-        "requirement_id": {
+        "kind": {
+          "const": "observability"
+        },
+        "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "expected_revision": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 1
         },
-        "request_id": {
+        "requirement_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
@@ -1716,10 +1785,6 @@
                   "type": "null"
                 }
               ]
-            },
-            "id": {
-              "type": "string",
-              "title": "Id"
             },
             "title": {
               "type": "string",
@@ -1841,17 +1906,6 @@
               ],
               "title": "Linked Task Ids"
             },
-            "status": {
-              "type": "string",
-              "enum": [
-                "active",
-                "superseded",
-                "revoked",
-                "not_applicable"
-              ],
-              "title": "Status",
-              "default": "active"
-            },
             "notes": {
               "anyOf": [
                 {
@@ -1871,11 +1925,11 @@
       "additionalProperties": false,
       "required": [
         "board_id",
-        "kind",
         "spec_id",
-        "requirement_id",
-        "expected_revision",
+        "kind",
         "request_id",
+        "expected_revision",
+        "requirement_id",
         "patch"
       ]
     }

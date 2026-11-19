@@ -93,10 +93,10 @@ def save(identity: str, create: dict, patch: dict, **scope: dict) -> dict:
     ]}
 
 
-def versioned_spec_child(identity: str, create: dict, patch: dict) -> dict:
+def versioned_spec_child(identity: str, create: dict, patch: dict, **scope: dict) -> dict:
     shared = {
         "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
-        "spec_id": IDENTIFIER,
+        **(scope or {"spec_id": IDENTIFIER}),
         "request_id": IDENTIFIER | {"pattern": r"\S"},
         "expected_revision": {"type": "integer", "minimum": 1},
     }
@@ -146,17 +146,23 @@ def input_for(models: dict, tools: dict) -> dict:
 
     requirement_variants = []
     for kind, model in (
-        ("functional", "FunctionalRequirement"), ("technical", "TechnicalRequirement"),
+        ("functional", "LiteTextRequirement"), ("technical", "LiteTextRequirement"),
         ("business_rule", "BusinessRule"), ("api_contract", "ApiContract"),
         ("integration", "IntegrationRequirement"), ("observability", "ObservabilityRequirement"),
     ):
-        if model not in models:
-            raise ValueError(f"Baseline requirement definition not found: {model}")
-        create = dto(model)
-        patch = closed(create["properties"], minProperties=1)
-        requirement_variants.extend(save_variant(
-            "kind", kind, "requirement_id", create, patch, spec_id=IDENTIFIER,
-        ))
+        fields = {key: value for key, value in models[model]["properties"].items() if key not in {"id", "status"}}
+        required = [key for key in models[model].get("required", []) if key in fields]
+        if model == "LiteTextRequirement":
+            fields["text"] = TEXT | {"pattern": r"\S"}
+        requirement_variants.extend(versioned_spec_child(
+            "requirement_id", closed(fields, *required), closed(fields, minProperties=1),
+            spec_id=IDENTIFIER, kind=constant(kind),
+        )["oneOf"])
+
+    decision_fields = {key: value for key, value in models["Decision"]["properties"].items() if key not in {"id", "status"}}
+    for key in ("title", "rationale"):
+        decision_fields[key] = TEXT | {"pattern": r"\S"}
+    decision_fields["supersedes_decision_id"] = IDENTIFIER
 
     scenario_create = previous_fields("add_test_scenario", "board_id", "spec_id")
     scenario_patch = previous_fields(
@@ -327,10 +333,11 @@ def input_for(models: dict, tools: dict) -> dict:
             anyOf=[{"required": [field]} for field in ("criterion_results", "scenario_results", "summary")]),
         "pulse_resource_save": {"oneOf": resource_variants},
         "pulse_relation_save": relation,
-        "pulse_decision_save": save(
-            "decision_id", previous_fields("add_decision", "board_id", "spec_id"),
-            previous_fields("add_decision", "board_id", "spec_id", patch=True),
-            **board, scope_ref=ref("LiteEntityReference"),
+        "pulse_decision_save": versioned_spec_child(
+            "decision_id", closed(decision_fields, "title", "rationale"),
+            closed({key: value for key, value in decision_fields.items() if key != "supersedes_decision_id"},
+                   minProperties=1),
+            scope_ref=closed({"type": constant("spec"), "id": IDENTIFIER}, "type", "id"),
         ),
         "pulse_message_post": closed({
             **board, **request, "scope_ref": ref("LiteEntityReference"),
@@ -502,9 +509,9 @@ def output_for() -> dict:
             "ArchitectureDesignResponse", "ScreenMockup", "AttachmentResponse",
         )
     ]}
+    typed_requirements = ("BusinessRule", "ApiContract", "IntegrationRequirement", "ObservabilityRequirement")
     requirement = {"anyOf": [
-        ref(model) for model in ("FunctionalRequirement", "TechnicalRequirement", "BusinessRule",
-                                 "ApiContract", "IntegrationRequirement", "ObservabilityRequirement")
+        ref(model) for model in ("FunctionalRequirement", "TechnicalRequirement", *typed_requirements)
     ]}
     entity = {"anyOf": [
         discovery, resource, requirement, ref("BoardResponse"), ref("CardResponse"),
@@ -556,7 +563,10 @@ def output_for() -> dict:
             "spec": ref("SpecResponse"), "revision": REVISION,
             "validation_summary": nullable(ref("SpecValidationSummaryResponse")),
         },
-        "pulse_requirement_save": {"requirement": requirement, "revision": REVISION},
+        "pulse_requirement_save": {
+            "requirement": {"anyOf": [ref(model) for model in ("LiteTextRequirement", *typed_requirements)]},
+            "revision": REVISION,
+        },
         "pulse_criterion_save": {
             "criterion": ref("LiteCriterion"),
             "revision": REVISION, "ownership": array(ref("LiteEntityReference")),
@@ -663,7 +673,9 @@ def draft_examples() -> dict:
             "patch": {"title": "Example story", "description": "Show delivery status", "topic_id": "topic-1"},
         },
         "pulse_spec_save": {**board, **request, "patch": {"title": "Example spec"}},
-        "pulse_requirement_save": {**spec, "kind": "functional", "patch": {"text": "Show a delivery summary"}},
+        "pulse_requirement_save": {
+            **spec, "expected_revision": 3, "kind": "functional", "patch": {"text": "Show a delivery summary"},
+        },
         "pulse_criterion_save": {**spec, "expected_revision": 3, "patch": {"text": "Lists current validation outcomes"}},
         "pulse_scenario_save": {
             **spec, "expected_revision": 3,
@@ -681,7 +693,8 @@ def draft_examples() -> dict:
             "relation_type": "precedes", "operation": "add", "expected_edition": 1,
         },
         "pulse_decision_save": {
-            **board, **request, "scope_ref": target, "patch": {"title": "Use SQLite", "rationale": "Local persistence"},
+            **board, **request, "expected_revision": 3, "scope_ref": target,
+            "patch": {"title": "Use SQLite", "rationale": "Local persistence"},
         },
         "pulse_message_post": {**board, **request, "scope_ref": target, "message_type": "question", "body": "Which board?"},
         "pulse_transition": {**board, **request, "entity_ref": target, "action": "start", "expected_revision": 2},
@@ -702,12 +715,12 @@ def main() -> None:
     from core.models.schemas import IdeationSummary
     from pulse_lite.inbound.lite_mcp_context import LiteBoardContext
     from pulse_lite.inbound.lite_mcp_list import LiteWorkListItem
-    from pulse_lite.inbound.lite_mcp_spec_children import LiteCriterion
+    from pulse_lite.inbound.lite_mcp_spec_children import LiteCriterion, LiteTextRequirement
 
     baseline = read_json(INVENTORY / "baseline-openapi.json")["components"]["schemas"]
     models = convert_refs(baseline) | lite_models()
     for model in (LiteBoardContext, IdeationSummary, LiteWorkListItem, CriterionRequirementLink,
-                  KnowledgeRelevanceLinkRequest, LiteCriterion):
+                  KnowledgeRelevanceLinkRequest, LiteCriterion, LiteTextRequirement):
         projected = model.model_json_schema(mode="serialization")
         for name, definition in projected.pop("$defs", {}).items():
             models.setdefault(name, definition)
