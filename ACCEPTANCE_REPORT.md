@@ -77,6 +77,25 @@ this checkpoint.
 [Architecture Mermaid evidence](inventory/r5-a1-mermaid-verification.json).
 [Installed REST and MCP schema diff](inventory/r5-mermaid-schema-diff.json).
 
+The installed regression suite caught a stale checksum in the updated
+`project-resources` guide. The corrected wheel returns version 4 within the
+original 768-byte budget. All eight packaged guides passed their manifest
+checks. The four operational-resource tests and the guide fallback
+regression passed.
+
+The A1-11 lineage checkpoint passed A09–A14 and A87 on the tagged
+Community UI and the installed Lite wheel. Three browser cases on each
+runtime exercised both graph modes, all 14 expected arrows in the overlay,
+dependency order, linked Bug details, source paths, minimap, status, zoom,
+pan, fullscreen, keyboard focus and the typed cycle warning. The browser
+sent no mutation requests from graph opening through the linked Bug detail.
+The five graph source tables were unchanged. The focused backend suites
+passed 54 cases on the tag and 59 in R5. The 29 focused Lite frontend tests
+also passed. The R5 backend suite includes native
+`pulse_relation_save` persistence and the reciprocal-write cycle guard.
+The mobile fullscreen header overlap is visible in both builds.
+[Native lineage evidence](inventory/r5-a1-lineage-verification.json).
+
 The installed Lite listener passed the read probe with a key carrying a
 legacy board-read denial. Both listeners used their default loopback binds on
 initial startup, restart and startup from a restored copy. The HTTP regression

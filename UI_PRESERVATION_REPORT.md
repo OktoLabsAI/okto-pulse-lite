@@ -48,13 +48,26 @@ passed against the tagged baseline and the R5 bundle after aligning its mock
 with the preservation harness. The fixture acknowledges the read-only
 workspace revision query and one initial board runtime activation. Opening
 the lineage graph and the connected Task detail produced no additional
-writes. Full dependency layout, cycle and canvas interaction coverage
-remains pending.
+writes.
 
 All 26 focused frontend tests for the lineage modal and its API client passed
 on R5. They cover the dependency overlay, branch lanes, Bug regression edges
 and directional routing. The packaged browser test verifies opening a linked
 Task detail.
+
+The [native lineage browser test](frontend/tests/e2e/installed-lineage.spec.ts)
+exercises the shipped React Flow modal against fresh SQLite stores on the tag
+and the installed wheel. It verifies both modes, every arrow in a branching and
+merging precedence graph, cross-Spec Task/Test dependencies, the linked Bug
+detail, source paths, minimap, status, zoom, pan, fullscreen and keyboard focus
+restoration. A separate fixture produces HTTP 409 and a recoverable cycle
+warning. The browser flow leaves the five graph source tables unchanged.
+The 430 px fullscreen capture shows the existing header overlap and clipped
+right edge in both builds. Desktop fullscreen is pixel-identical. The largest
+unmasked difference across the five paired captures is 0.1071%.
+[Native lineage evidence](inventory/r5-a1-lineage-verification.json).
+[Baseline captures](output/playwright/r5-native-lineage-baseline).
+[Lite captures](output/playwright/r5-native-lineage-lite).
 
 The paired run on the pinned server and the installed Lite listener passed
 18 Playwright cases on each server. It covers keyboard theme switching and
