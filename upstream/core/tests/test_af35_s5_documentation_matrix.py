@@ -13,8 +13,10 @@ from core.application.boundary.af35_s5_relational_final_gate import (
     run_af35_s5_relational_final_gate,
 )
 
+from repository_checkout_testing import core_source_for
+
 ROOT = Path(__file__).resolve().parents[1]
-CORE_ROOT = ROOT / "src" / "okto_pulse" / "core"
+CORE_ROOT = core_source_for(ROOT)
 DOC_PATH = ROOT / "docs" / "architecture" / "af35_relational_ownership_matrix.md"
 DOC_REF = "docs/architecture/af35_relational_ownership_matrix.md"
 

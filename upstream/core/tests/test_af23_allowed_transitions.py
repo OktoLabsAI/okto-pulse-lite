@@ -663,6 +663,8 @@ async def test_mcp_board_context_allows_authorized_non_owner_agent() -> None:
     assert [item["to_status"] for item in payload["allowed_transitions"]] == [
         "draft",
         "approved",
+        "validated",
+        "in_progress",
         "cancelled",
     ]
 

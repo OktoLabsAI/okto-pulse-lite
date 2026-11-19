@@ -172,8 +172,9 @@ async def test_path_b_docs_distinguish_content_locked_in_progress():
     # "only done/validated" / "rejects in_progress" claims must not survive.
     import re
     from pathlib import Path
+    from repository_checkout_testing import core_source_for
 
-    base = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core" / "mcp"
+    base = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
     files = {
         "errors.md": base / "resources" / "reference" / "errors.md",
         "cards.md": base / "resources" / "workflows" / "cards.md",

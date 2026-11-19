@@ -532,13 +532,14 @@ class CommunitySettingsParityReport:
         )
 
 
-def _default_source_root() -> Path:
-    return Path(__file__).resolve().parents[4]
-
-
 def _config_path(source_root: Path | None = None) -> Path:
-    root = source_root or _default_source_root()
-    return root / "okto_pulse" / "core" / "infra" / "config.py"
+    if source_root is None:
+        return Path(__file__).resolve().parents[2] / "infra/config.py"
+    if source_root.name == "core":
+        return source_root / "infra/config.py"
+    lite = source_root / "core"
+    core = lite if lite.is_dir() else source_root / "okto_pulse/core"
+    return core / "infra/config.py"
 
 
 def _env_var(setting_name: str) -> str:

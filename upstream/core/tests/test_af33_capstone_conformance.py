@@ -23,11 +23,11 @@ from core.application.boundary.capstone_conformance import (
 from core.application.boundary.dependency_ledger import (
     build_dependency_ledger,
 )
-from repository_checkout_testing import community_repo_for
+from repository_checkout_testing import community_repo_for, community_source_for, core_source_for
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-CORE_SOURCE_ROOT = REPO_ROOT / "src" / "okto_pulse" / "core"
+CORE_SOURCE_ROOT = core_source_for(REPO_ROOT)
 COMMUNITY_ROOT = community_repo_for(REPO_ROOT)
 
 
@@ -144,11 +144,7 @@ def test_af33_ledgers_require_owner_source_coverage_and_removal() -> None:
 
 
 def test_af33_real_tree_capstone_conformance_is_green() -> None:
-    community_source_root = (
-        COMMUNITY_ROOT / "src" / "okto_pulse" / "community"
-        if COMMUNITY_ROOT.exists()
-        else None
-    )
+    community_source_root = community_source_for(REPO_ROOT)
     report = build_capstone_conformance_report(
         core_source_root=CORE_SOURCE_ROOT,
         core_readme=(REPO_ROOT / "README.md").read_text(encoding="utf-8"),

@@ -169,10 +169,9 @@ def test_activity_cursor_reads_legacy_only_without_filter_scope():
 
 
 def test_resources_publish_temporal_category_and_cursor_contracts():
-    root = (
-        Path(__file__).parents[1]
-        / "src/core/mcp/resources/reference/tool-docs"
-    )
+    from repository_checkout_testing import core_source_for
+
+    root = core_source_for(Path(__file__).resolve().parents[1]) / "mcp/resources/reference/tool-docs"
     analytics = (root / "analytics.md").read_text(encoding="utf-8")
     activity = (root / "activity.md").read_text(encoding="utf-8")
 

@@ -312,6 +312,23 @@ the baseline diffs for 290 tools. The architecture resource integration
 passed Excalidraw and Mermaid authoring, and checked a Mermaid revision,
 exact replay and historical source readback.
 
+The follow-up repaired the CoreSettings, scheduler and AF41 auditors for
+the relocated packages. AF41 now uses the single-distribution ownership
+ledger for the Lite checkout. The paired Core manifest remains covered
+by its original ownership rule. The scheduler oracle examined 893
+production Python files from each of its default, source-root and
+package-root entry points. The AF33 capstone and CoreSettings checks
+passed together with the relocated paths. The focused governance run
+passed 22 cases, including Card start and evaluation context decisions.
+Five authoring checks verified Mermaid and Excalidraw in the schema and
+continued to reject unapproved diagram formats.
+
+The wheel for `243e3472` passed F16 with 9,635 ownership rows and no
+findings. Its isolated smoke initially timed out at startup while the
+broad suites were active. A new test home with a longer startup window
+passed provenance, boot, restart and restore. The smoke restored 1,681
+files and preserved the bytes of the incompatible test store.
+
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private
 registry accesses, and the provenance audit found four fewer bridges.

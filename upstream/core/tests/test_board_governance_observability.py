@@ -213,7 +213,7 @@ async def test_board_setting_change_records_safe_metric_sample(db_factory):
             board_id,
             user_id,
             BoardUpdate.model_validate(
-                {"settings": {"allow_agent_self_answering": True}}
+                {"settings": {"require_full_context_for_critical_actions": False}}
             ),
         )
         assert updated is not None
@@ -227,9 +227,9 @@ async def test_board_setting_change_records_safe_metric_sample(db_factory):
             "labels": {
                 "board_id": board_id,
                 "actor_id": user_id,
-                "setting_key": "allow_agent_self_answering",
-                "old_effective_value": False,
-                "new_effective_value": True,
+                "setting_key": "require_full_context_for_critical_actions",
+                "old_effective_value": True,
+                "new_effective_value": False,
                 "surface": "board_patch",
                 "outcome": "changed",
             },

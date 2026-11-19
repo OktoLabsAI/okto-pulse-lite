@@ -6,13 +6,14 @@ from pathlib import Path
 import tomllib
 
 import pytest
+from repository_checkout_testing import core_source_for
 
 
 CORE_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_af41_core_mcp_server_does_not_import_uvicorn_at_module_load() -> None:
-    server_path = CORE_ROOT / "src/core/mcp/server.py"
+    server_path = core_source_for(CORE_ROOT) / "mcp/server.py"
     tree = ast.parse(server_path.read_text(encoding="utf-8"))
 
     top_level_imports = [
@@ -149,7 +150,12 @@ def test_af41_runtime_ownership_gate_fails_closed_on_core_packaging_and_source(
 
 
 def test_af41_core_manifest_and_lock_do_not_directly_declare_server_runtime() -> None:
-    pyproject = tomllib.loads((CORE_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    manifest = CORE_ROOT / "pyproject.toml"
+    lockfile = CORE_ROOT / "uv.lock"
+    if core_source_for(CORE_ROOT).as_posix().endswith("/src/core"):
+        manifest = manifest.with_suffix(".toml.baseline")
+        lockfile = lockfile.with_suffix(".lock.baseline")
+    pyproject = tomllib.loads(manifest.read_text(encoding="utf-8"))
     deps = {
         dep.split("[", 1)[0].split(">", 1)[0].split("<", 1)[0].strip().lower()
         for dep in pyproject["project"]["dependencies"]
@@ -158,7 +164,7 @@ def test_af41_core_manifest_and_lock_do_not_directly_declare_server_runtime() ->
     assert "uvicorn" not in deps
     assert "wsproto" not in deps
 
-    lock = tomllib.loads((CORE_ROOT / "uv.lock").read_text(encoding="utf-8"))
+    lock = tomllib.loads(lockfile.read_text(encoding="utf-8"))
     core = next(pkg for pkg in lock["package"] if pkg["name"] == "okto-pulse-core")
     direct = {dep["name"] for dep in core.get("dependencies", [])}
     metadata = {dep["name"] for dep in core.get("metadata", {}).get("requires-dist", [])}

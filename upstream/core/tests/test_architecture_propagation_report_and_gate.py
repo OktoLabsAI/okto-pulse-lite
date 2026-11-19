@@ -49,7 +49,9 @@ from core.services.architecture_propagation_report import (
 from core.services.resource_gate import ResourceGateService
 
 USER_ID = "arch-propagation-propagated-user"
-_CORE = pathlib.Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+from repository_checkout_testing import core_source_for
+
+_CORE = core_source_for(pathlib.Path(__file__).resolve().parents[1])
 
 
 def _id(prefix: str) -> str:

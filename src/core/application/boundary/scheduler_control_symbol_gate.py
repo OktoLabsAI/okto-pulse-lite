@@ -27,16 +27,17 @@ class SchedulerControlSymbolFinding:
         }
 
 
-def _default_source_root() -> Path:
-    return Path(__file__).resolve().parents[4]
-
-
 def _core_root(source_root: Path | None) -> Path:
-    root = source_root or _default_source_root()
-    direct = root / "okto_pulse" / "core"
-    if direct.exists():
-        return direct
-    return root / "src" / "okto_pulse" / "core"
+    if source_root is None:
+        return Path(__file__).resolve().parents[2]
+    if source_root.name == "core":
+        return source_root
+    return next(
+        (root for root in (
+            source_root / "core", source_root / "okto_pulse/core", source_root / "src/core",
+        ) if root.is_dir()),
+        source_root / "src/okto_pulse/core",
+    )
 
 
 def _is_runtime_file(path: Path) -> bool:
@@ -62,13 +63,13 @@ class SchedulerControlSymbolGate:
                 severity="low",
                 owner="okto-pulse-core/runtime",
                 evidence={"error": "core_source_not_found", "source_root": str(root)},
-                promotion_criteria="Run against a source root containing okto_pulse/core.",
+                promotion_criteria="Run against a source root containing the Core package.",
             )
 
         for path in sorted(root.rglob("*.py")):
             if not _is_runtime_file(path):
                 continue
-            rel = path.relative_to(root.parent.parent).as_posix()
+            rel = (Path("okto_pulse/core") / path.relative_to(root)).as_posix()
             scanned_files.append(rel)
             try:
                 tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))

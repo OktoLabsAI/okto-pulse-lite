@@ -537,23 +537,17 @@ def _extract_marked_matrix(text: str) -> str | None:
 
 
 def _core_package_root(source_root: Path) -> Path:
-    candidate = source_root / "src" / "okto_pulse" / "core"
-    if candidate.exists():
-        return candidate
-    candidate = source_root / "okto_pulse" / "core"
-    if candidate.exists():
-        return candidate
-    return source_root
+    return next((candidate for candidate in (
+        source_root / "src/core", source_root / "core",
+        source_root / "src/okto_pulse/core", source_root / "okto_pulse/core",
+    ) if candidate.is_dir()), source_root)
 
 
 def _community_package_root(source_root: Path) -> Path:
-    candidate = source_root / "src" / "okto_pulse" / "community"
-    if candidate.exists():
-        return candidate
-    candidate = source_root / "okto_pulse" / "community"
-    if candidate.exists():
-        return candidate
-    return source_root
+    return next((candidate for candidate in (
+        source_root / "src/pulse_lite", source_root / "pulse_lite",
+        source_root / "src/okto_pulse/community", source_root / "okto_pulse/community",
+    ) if candidate.is_dir()), source_root)
 
 
 def _source_root_for_core_package(core_root: Path) -> Path:

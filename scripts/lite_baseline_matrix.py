@@ -87,6 +87,33 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_board_governance_critical_context_wiring.py": {
+        "test_card_move_resolves_full_context_before_status_mutation",
+        "test_guard_disabled_records_decision_without_context_fingerprint",
+        "test_full_context_failure_blocks_card_move_before_mutation",
+        "test_mcp_spec_evaluation_resolves_full_context_and_appends_evaluation",
+    },
+    "tests/test_board_governance_observability.py": {"test_board_setting_change_records_safe_metric_sample"},
+    "tests/test_af23_allowed_transitions.py": {"test_mcp_board_context_allows_authorized_non_owner_agent"},
+    "tests/test_af24_rest_mcp_parity.py": {"test_af24_residual_inventory_documents_metrics_and_summary_ownership"},
+    "tests/test_af33_capstone_conformance.py": {"test_af33_real_tree_capstone_conformance_is_green"},
+    "tests/test_af35_s1_service_facades.py": {
+        "test_af35_s1_service_facades_have_no_direct_relational_symbols",
+        "test_af35_s1_relational_bodies_are_explicit_repository_adapters",
+    },
+    "tests/test_af41_mcp_runner_ownership.py": {
+        "test_af41_core_mcp_server_does_not_import_uvicorn_at_module_load",
+        "test_af41_core_mcp_runtime_ownership_gate_passes_real_repo",
+        "test_af41_core_manifest_and_lock_do_not_directly_declare_server_runtime",
+        "test_af41_boundary_cli_exposes_mcp_runtime_ownership_gate",
+    },
+    "tests/test_architecture_mcp.py": {
+        "test_mcp_add_architecture_rejects_non_excalidraw_diagram_format",
+        "test_mcp_get_architecture_schema_exposes_authoring_contract",
+        "test_mcp_validate_architecture_payload_rejects_non_excalidraw_diagram_format",
+    },
+    "tests/test_architecture_repository.py": {"test_create_rejects_non_excalidraw_diagram_format"},
+    "tests/test_architecture_rest.py": {"test_rest_rejects_non_excalidraw_diagram_format"},
     "tests/test_af16_rebuild_audit_generation.py": {
         "test_af16_kg_health_current_generation_does_not_recreate_tempdir",
         "test_af16_rest_mcp_health_wire_generation_through_artifact_store",
@@ -318,8 +345,48 @@ FILE_DELTAS = {
         for name in (
             "repository_checkout_testing.py", "test_af16_rebuild_audit_generation.py",
             "test_af21_public_facades.py", "test_af22_actor_query_scope.py", "test_f09_graph_neutral_ports.py",
+            "test_af23_guidelines_scope.py", "test_af24_rest_mcp_parity.py",
+            "test_af29_durable_artifact_boundary.py", "test_af29_s2_kg_local_mechanics_boundary.py",
+            "test_af31_s3_telemetry_effect_boundaries.py", "test_af31_s4_core_settings_defaults.py",
+            "test_af33_capstone_conformance.py", "test_af35_s1_service_facades.py",
+            "test_af35_s5_documentation_matrix.py", "test_af35_s5_relational_final_gate.py",
+            "test_af41_mcp_runner_ownership.py", "test_agent_instructions_auto_copy.py",
+            "test_amendment_revision_api.py", "test_analytics_card_type.py",
+            "test_analytics_contract_v2.py", "test_analytics_coverage_boundary.py",
+            "test_api_contract_doc_drift_guard.py", "test_architecture_negative_wiring.py",
+            "test_architecture_propagation_report_and_gate.py",
         )
     },
+    ("core", "tests/test_af23_allowed_transitions.py"): (
+        "M03/M04/M08/R01/A1-06", "Verify the ordered Review transitions for an authorized board agent.",
+    ),
+    **{
+        ("core", f"tests/{name}"): (
+            "A1-10", "Preserve the authoring format guard after adding Mermaid and keeping Excalidraw.",
+        )
+        for name in ("test_architecture_mcp.py", "test_architecture_repository.py", "test_architecture_rest.py")
+    },
+    ("core", "src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py"): (
+        "M01/R07", "Read the actual CoreSettings source in paired and single-distribution layouts.",
+    ),
+    ("core", "src/okto_pulse/core/application/boundary/capstone_conformance.py"): (
+        "M01/R07", "Find the Core and Community packages in the single distribution before running the preserved gates.",
+    ),
+    ("core", "src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py"): (
+        "M01/R07", "Audit the actual Core scheduler boundary in both layouts and preserve its diagnostic paths.",
+    ),
+    ("core", "src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py"): (
+        "M01/R07", "Apply the single-distribution ownership ledger without granting server imports to Core.",
+    ),
+    ("core", "tests/test_board_governance_critical_context_wiring.py"): (
+        "M03/M08/A1-06", "Exercise the current Card start and Spec evaluation through the retained full-context guard.",
+    ),
+    ("core", "tests/test_board_governance_observability.py"): (
+        "M08/R02", "Verify safe metrics when an effective board context policy changes.",
+    ),
+    ("community", "docs/ARCHITECTURE.md"): (
+        "M01/R07", "Record the measured relocated Community-to-Core import inventory.",
+    ),
     ("core", "src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py"): (
         "M01/R07", "Scan the relocated Core package with the original rule set and fail the gate if no production files are found.",
     ),

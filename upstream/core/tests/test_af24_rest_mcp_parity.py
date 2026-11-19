@@ -430,8 +430,8 @@ def test_af24_residual_inventory_documents_metrics_and_summary_ownership() -> No
     inventory = inventory_path.read_text(encoding="utf-8")
 
     required_fragments = (
-        "src/core/services/activity_log.py:67",
-        "src/core/services/analytics_service.py:737",
+        "src/okto_pulse/core/services/activity_log.py:67",
+        "src/okto_pulse/core/services/analytics_service.py:737",
         "owner: core",
         "REST/MCP",
         "activity_log_summary",

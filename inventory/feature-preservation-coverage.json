@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26949,
-    "MODIFY": 3339,
+    "KEEP": 26905,
+    "MODIFY": 3383,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -33629,15 +33629,15 @@
       "evidence": []
     },
     "files:core:tests/test_af23_allowed_transitions.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af23_guidelines_scope.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af24_rest_mcp_parity.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af25_docs_truthfulness.py": {
@@ -33653,11 +33653,11 @@
       "evidence": []
     },
     "files:core:tests/test_af29_durable_artifact_boundary.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af29_s2_kg_local_mechanics_boundary.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af29_s3r_rebuild_audit_artifact_boundary.py": {
@@ -33673,11 +33673,11 @@
       "evidence": []
     },
     "files:core:tests/test_af31_s3_telemetry_effect_boundaries.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af31_s4_core_settings_defaults.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af31_scheduler_boundary.py": {
@@ -33685,7 +33685,7 @@
       "evidence": []
     },
     "files:core:tests/test_af33_capstone_conformance.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af34_s1_relational_runtime_facade.py": {
@@ -33693,7 +33693,7 @@
       "evidence": []
     },
     "files:core:tests/test_af35_s1_service_facades.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af35_s2_kg_operational_ports.py": {
@@ -33717,11 +33717,11 @@
       "evidence": []
     },
     "files:core:tests/test_af35_s5_documentation_matrix.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af35_s5_relational_final_gate.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_af38_rebuild_artifact_provider.py": {
@@ -33729,7 +33729,7 @@
       "evidence": []
     },
     "files:core:tests/test_af41_mcp_runner_ownership.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_agent_instruction_contracts.py": {
@@ -33737,7 +33737,7 @@
       "evidence": []
     },
     "files:core:tests/test_agent_instructions_auto_copy.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_allowed_transitions_mutation_parity_regressions.py": {
@@ -33777,7 +33777,7 @@
       "evidence": []
     },
     "files:core:tests/test_amendment_revision_api.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_amendment_revision_model.py": {
@@ -33789,11 +33789,11 @@
       "evidence": []
     },
     "files:core:tests/test_analytics_card_type.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_analytics_contract_v2.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_analytics_coverage.py": {
@@ -33801,7 +33801,7 @@
       "evidence": []
     },
     "files:core:tests/test_analytics_coverage_boundary.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_analytics_cycle_time_phase.py": {
@@ -33845,7 +33845,7 @@
       "evidence": []
     },
     "files:core:tests/test_api_contract_doc_drift_guard.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_application_use_cases_09.py": {
@@ -33897,11 +33897,11 @@
       "evidence": []
     },
     "files:core:tests/test_architecture_mcp.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_architecture_negative_wiring.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_architecture_observability.py": {
@@ -33921,15 +33921,15 @@
       "evidence": []
     },
     "files:core:tests/test_architecture_propagation_report_and_gate.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_architecture_repository.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_architecture_rest.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_architecture_rest_scope_hardening.py": {
@@ -33981,11 +33981,11 @@
       "evidence": []
     },
     "files:core:tests/test_board_governance_critical_context_wiring.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_board_governance_observability.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_board_governance_settings.py": {
@@ -66189,7 +66189,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af23_allowed_transitions.py#test_mcp_board_context_allows_authorized_non_owner_agent": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af23_allowed_transitions.py#test_policy_preview_is_redacted_without_assessment_leaf_and_full_with_it": {
@@ -66301,7 +66301,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af24_rest_mcp_parity.py#test_af24_residual_inventory_documents_metrics_and_summary_ownership": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af24_rest_mcp_parity.py#test_mcp_task_scenario_link_delegates_without_direct_json_or_orm_mutation": {
@@ -66509,7 +66509,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af33_capstone_conformance.py#test_af33_real_tree_capstone_conformance_is_green": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af34_s1_relational_runtime_facade.py#test_public_close_facade_delegates_to_registered_runtime": {
@@ -66533,11 +66533,11 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af35_s1_service_facades.py#test_af35_s1_relational_bodies_are_explicit_repository_adapters": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af35_s1_service_facades.py#test_af35_s1_service_facades_have_no_direct_relational_symbols": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af35_s2_kg_operational_ports.py#test_cognitive_action_center_gathers_debt_and_dlq_via_port": {
@@ -66709,7 +66709,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_boundary_cli_exposes_mcp_runtime_ownership_gate": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_core_dist_wheel_metadata_does_not_require_server_runtime": {
@@ -66717,7 +66717,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_core_manifest_and_lock_do_not_directly_declare_server_runtime": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_core_mcp_facade_does_not_export_legacy_runner": {
@@ -66725,11 +66725,11 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_core_mcp_runtime_ownership_gate_passes_real_repo": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_core_mcp_server_does_not_import_uvicorn_at_module_load": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_legacy_runner_warns_and_rejects_core_listener_startup": {
@@ -68185,7 +68185,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_add_architecture_rejects_non_excalidraw_diagram_format": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_add_list_get_import_and_dump_architecture": {
@@ -68217,7 +68217,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_get_architecture_schema_exposes_authoring_contract": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_rejects_invalid_architecture_payload_with_context": {
@@ -68245,7 +68245,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_validate_architecture_payload_rejects_non_excalidraw_diagram_format": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_validate_architecture_payload_reports_issues_warnings_and_fixes": {
@@ -68469,7 +68469,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_architecture_repository.py#test_create_rejects_non_excalidraw_diagram_format": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_architecture_repository.py#test_raw_writes_reject_invalid_boundaries_without_version_change": {
@@ -68549,7 +68549,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_architecture_rest.py#test_rest_rejects_non_excalidraw_diagram_format": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_architecture_rest.py#test_rest_save_requires_acknowledgement_for_structured_topology_warnings": {
@@ -68837,7 +68837,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_card_move_resolves_full_context_before_status_mutation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_create_card_resolves_parent_spec_context_before_insert": {
@@ -68845,11 +68845,11 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_full_context_failure_blocks_card_move_before_mutation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_guard_disabled_records_decision_without_context_fingerprint": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_mcp_spec_evaluation_failure_does_not_append_evaluation": {
@@ -68857,7 +68857,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_mcp_spec_evaluation_resolves_full_context_and_appends_evaluation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_read_only_mcp_paths_do_not_invoke_critical_context_guard": {
@@ -68873,7 +68873,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_board_governance_observability.py#test_board_setting_change_records_safe_metric_sample": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_board_governance_observability.py#test_context_fingerprint_is_audit_metadata_not_metric_label": {

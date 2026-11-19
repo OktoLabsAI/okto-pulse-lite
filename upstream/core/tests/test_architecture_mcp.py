@@ -81,14 +81,14 @@ def _architecture_diagrams() -> list[dict]:
     ]
 
 
-def _mermaid_diagrams() -> list[dict]:
+def _unsupported_authoring_diagrams() -> list[dict]:
     return [
         {
-            "id": "diagram-mermaid",
-            "title": "Mermaid context",
+            "id": "diagram-plantuml",
+            "title": "PlantUML context",
             "diagram_type": "context",
-            "format": "mermaid",
-            "adapter_payload": "graph TD\n  UI --> API",
+            "format": "plantuml",
+            "adapter_payload": "@startuml\nUI --> API\n@enduml",
         }
     ]
 
@@ -514,7 +514,7 @@ async def test_rest_and_mcp_save_acknowledgement_required_payloads_match_semanti
 
 
 @pytest.mark.asyncio
-async def test_mcp_add_architecture_rejects_non_excalidraw_diagram_format(_seed_spec_card):
+async def test_mcp_add_architecture_rejects_unsupported_authoring_format(_seed_spec_card):
     board_id, spec_id, _ = _seed_spec_card
 
     created = await _call(
@@ -522,14 +522,14 @@ async def test_mcp_add_architecture_rejects_non_excalidraw_diagram_format(_seed_
         board_id=board_id,
         parent_type="spec",
         parent_id=spec_id,
-        title="Mermaid Architecture",
-        global_description="Mermaid text belongs in entity descriptions, not diagram format.",
-        diagrams=_mermaid_diagrams(),
+        title="PlantUML Architecture",
+        global_description="This format can be referenced as descriptive text.",
+        diagrams=_unsupported_authoring_diagrams(),
     )
 
     assert "error" in created
-    assert "diagrams[0].format='mermaid' is unsupported" in created["error"]
-    assert "format='excalidraw_json'" in created["error"]
+    assert "diagrams[0].format='plantuml' is unsupported" in created["error"]
+    assert "format='mermaid' or format='excalidraw_json'" in created["error"]
 
 
 @pytest.mark.asyncio
@@ -540,9 +540,9 @@ async def test_mcp_get_architecture_schema_exposes_authoring_contract(_seed_spec
 
     assert schema_resp.get("success") is True, schema_resp
     schema = schema_resp["schema"]
-    assert schema["allowed_values"]["diagram.format"] == ["excalidraw_json"]
+    assert set(schema["allowed_values"]["diagram.format"]) == {"excalidraw_json", "mermaid"}
     assert schema["allowed_values"]["excalidraw.connectionType"] == ["direct", "elbow"]
-    assert "Mermaid" in " ".join(schema["root_contract"]["rules"])
+    assert "Prefer diagram.format='mermaid'" in " ".join(schema["root_contract"]["rules"])
     assert "mcp_server" in schema["entity_type_examples"]
     assert schema["entity_contract"]["anti_patterns"]
     assert schema["entity_contract"]["boundaries"]["type"] == "array"
@@ -663,7 +663,7 @@ async def test_mcp_validate_architecture_payload_reports_issues_warnings_and_fix
 
 
 @pytest.mark.asyncio
-async def test_mcp_validate_architecture_payload_rejects_non_excalidraw_diagram_format(_seed_spec_card):
+async def test_mcp_validate_architecture_payload_rejects_unsupported_authoring_format(_seed_spec_card):
     board_id, spec_id, _ = _seed_spec_card
 
     critique = await _call(
@@ -671,17 +671,17 @@ async def test_mcp_validate_architecture_payload_rejects_non_excalidraw_diagram_
         board_id=board_id,
         parent_type="spec",
         parent_id=spec_id,
-        title="Mermaid Architecture",
-        global_description="Mermaid text belongs in entity descriptions, not diagram format.",
-        diagrams=_mermaid_diagrams(),
+        title="PlantUML Architecture",
+        global_description="This format can be referenced as descriptive text.",
+        diagrams=_unsupported_authoring_diagrams(),
     )
 
     assert critique.get("success") is True, critique
     assert critique["valid"] is False
     joined_issues = "\n".join(critique["issues"])
-    assert "diagrams[0].format='mermaid' is unsupported" in joined_issues
-    assert "format='excalidraw_json'" in joined_issues
-    assert any("Mermaid" in item and "diagram formats" in item for item in critique["suggested_fixes"])
+    assert "diagrams[0].format='plantuml' is unsupported" in joined_issues
+    assert "format='mermaid' or format='excalidraw_json'" in joined_issues
+    assert any("mermaid" in item and "excalidraw" in item for item in critique["suggested_fixes"])
 
 
 @pytest.mark.asyncio

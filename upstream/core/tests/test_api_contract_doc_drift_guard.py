@@ -17,10 +17,11 @@ asymmetry note removed, so the guard is load-bearing, not vacuous.
 from __future__ import annotations
 
 from pathlib import Path
+from repository_checkout_testing import core_source_for
 
 DOC = (
-    Path(__file__).parent.parent
-    / "src" / "okto_pulse" / "core" / "mcp" / "resources"
+    core_source_for(Path(__file__).resolve().parents[1])
+    / "mcp" / "resources"
     / "reference" / "tool-docs" / "api-contract.md"
 )
 

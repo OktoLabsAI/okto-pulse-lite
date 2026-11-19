@@ -520,15 +520,15 @@ async def test_create_rejects_diagram_with_unknown_linked_entity(db_factory):
 
 
 @pytest.mark.asyncio
-async def test_create_rejects_non_excalidraw_diagram_format(db_factory):
+async def test_create_rejects_unsupported_architecture_authoring_format(db_factory):
     _, ideation_id = await _seed_ideation(db_factory)
     async with db_factory() as db:
         repo = ArchitectureDesignRepository(db)
         payload = _architecture_payload().model_dump(mode="json")
-        payload["diagrams"][0]["format"] = "mermaid"
-        payload["diagrams"][0]["adapter_payload"] = "graph TD\n  Repository --> Payload"
+        payload["diagrams"][0]["format"] = "plantuml"
+        payload["diagrams"][0]["adapter_payload"] = "@startuml\nRepository --> Payload\n@enduml"
 
-        with pytest.raises(ValueError, match=r"diagrams\[0\]\.format='mermaid' is unsupported"):
+        with pytest.raises(ValueError, match=r"diagrams\[0\]\.format='plantuml' is unsupported"):
             await repo.create("ideation", ideation_id, payload, USER_ID)
 
 

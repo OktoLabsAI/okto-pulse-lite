@@ -11,9 +11,10 @@ from core.application.boundary.core_settings_defaults_gate import (
     run_core_settings_defaults_gate,
 )
 from core.infra.config import CoreSettings
+from repository_checkout_testing import core_source_for
 
 
-CORE_SRC_ROOT = Path(__file__).resolve().parents[3] / "src" / "core"
+CORE_SRC_ROOT = core_source_for(Path(__file__).resolve().parents[1])
 CORE_CONFIG_SOURCE = (CORE_SRC_ROOT / "infra" / "config.py").read_text(
     encoding="utf-8"
 )

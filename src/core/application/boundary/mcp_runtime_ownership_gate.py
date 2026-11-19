@@ -13,6 +13,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from .distribution_dependency_ownership import (
+    audit_distribution_dependencies,
+    is_lite_distribution_checkout,
+)
 from .report import GateReport
 from .wheel_metadata import read_distribution_metadata
 
@@ -21,7 +25,7 @@ FORBIDDEN_CORE_MCP_RUNTIME_DEPENDENCIES: tuple[str, ...] = (
     "uvicorn",
     "wsproto",
 )
-McpRuntimeSurface = Literal["manifest", "lock", "source", "wheel"]
+McpRuntimeSurface = Literal["manifest", "lock", "source", "wheel", "ledger"]
 
 
 @dataclass(frozen=True)
@@ -125,12 +129,10 @@ class _ImportVisitor(ast.NodeVisitor):
         )
 
 
-def _default_source_root() -> Path:
-    return Path(__file__).resolve().parents[4]
-
-
 def _default_repo_root() -> Path:
-    return _default_source_root().parent
+    package_parent = Path(__file__).resolve().parents[3]
+    source = package_parent.parent if package_parent.name == "okto_pulse" else package_parent
+    return source.parent
 
 
 def _dependency_name(spec: str) -> str:
@@ -198,9 +200,9 @@ def _wheel_requires_dist_names(
 
 
 def _core_dir_from_source_root(source_root: Path) -> Path:
-    candidate = source_root / "okto_pulse" / "core"
-    if candidate.exists():
-        return candidate
+    for candidate in (source_root / "core", source_root / "okto_pulse/core"):
+        if candidate.is_dir():
+            return candidate
     return source_root
 
 
@@ -242,6 +244,33 @@ def _runtime_dep_remediation(dep: str) -> str:
     )
 
 
+def _audit_lite_runtime_ownership(repo: Path, wheel: Path | None) -> McpRuntimeOwnershipReport:
+    distribution = audit_distribution_dependencies(
+        core_repo=repo, community_repo=repo, lite_wheel=wheel,
+    )
+    paths = [repo / "pyproject.toml", repo / "uv.lock", repo / "src/core", repo / "src/pulse_lite"]
+    surfaces = ["manifest", "lock", "source", "ledger"]
+    if wheel is not None:
+        paths.append(wheel)
+        surfaces.append("wheel")
+    return McpRuntimeOwnershipReport(
+        ok=distribution.ok,
+        surfaces_audited=tuple(surfaces),
+        analyzed_paths=tuple(path.as_posix() for path in paths),
+        findings=tuple(
+            McpRuntimeOwnershipFinding(
+                surface=finding.surface,
+                dependency=finding.dependency,
+                diagnostic_code=finding.code,
+                location=finding.owner,
+                remediation=finding.detail,
+            )
+            for finding in distribution.findings
+        ),
+        allowed_source_imports=(),
+    )
+
+
 def run_mcp_runtime_ownership_gate(
     *,
     repo_root: Path | None = None,
@@ -252,6 +281,15 @@ def run_mcp_runtime_ownership_gate(
     lock_package_name: str = "okto-pulse-core",
 ) -> McpRuntimeOwnershipReport:
     repo = repo_root or _default_repo_root()
+    if (
+        pyproject_path is None
+        and lock_path is None
+        and source_root is None
+        and lock_package_name == "okto-pulse-core"
+        and is_lite_distribution_checkout(repo)
+    ):
+        return _audit_lite_runtime_ownership(repo, wheel_metadata_path)
+
     pyproject = pyproject_path or (repo / "pyproject.toml")
     lock = lock_path or (repo / "uv.lock")
     source = source_root or (repo / "src")

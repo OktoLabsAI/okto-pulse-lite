@@ -36,11 +36,12 @@ from core.domain.realm import LOCAL_REALM_ID
 from core.infra.database import get_db, get_session_factory
 from core.models.schemas import GuidelineCreate
 from core.ports.authentication import Principal
+from repository_checkout_testing import core_source_for
 
 USER = "af23-guidelines-user"
 OTHER = "af23-guidelines-other"
 PREFIX = "/api/v1"
-CORE_SRC_PATH = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+CORE_SRC_PATH = core_source_for(Path(__file__).resolve().parents[1])
 MCP_SERVER_PATH = CORE_SRC_PATH / "mcp" / "server.py"
 GUIDELINE_SERVICE_PATH = CORE_SRC_PATH / "services" / "main.py"
 GUIDELINES_REST_PATH = Path(guidelines_api.__file__)

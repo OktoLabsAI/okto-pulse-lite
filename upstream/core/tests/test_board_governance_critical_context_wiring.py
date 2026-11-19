@@ -106,7 +106,7 @@ async def test_card_move_resolves_full_context_before_status_mutation(db_factory
         moved = await CardService(db).move_card(
             card_id,
             USER_ID,
-            CardMove(status=CardStatus.STARTED),
+            CardMove(status=CardStatus.IN_PROGRESS),
             actor_name="BG Wiring User",
         )
         assert moved is not None
@@ -115,13 +115,13 @@ async def test_card_move_resolves_full_context_before_status_mutation(db_factory
     async with db_factory() as db:
         stored = await db.get(Card, card_id)
         assert stored is not None
-        assert stored.status == CardStatus.STARTED
+        assert stored.status == CardStatus.IN_PROGRESS
 
         logs = await _critical_logs(db, board_id=board_id, entity_id=card_id)
         assert len(logs) == 1
         details = logs[0].details
         assert details["entity_type"] == "card"
-        assert details["critical_action"] == "card.move_status"
+        assert details["critical_action"] == "card.start_implementation"
         assert details["outcome"] == "allow"
         assert details["reason"] == "full_context_resolved"
         assert details["context_profile"] == "full"
@@ -229,7 +229,7 @@ async def test_guard_disabled_records_decision_without_context_fingerprint(db_fa
         await CardService(db).move_card(
             card_id,
             USER_ID,
-            CardMove(status=CardStatus.STARTED),
+            CardMove(status=CardStatus.IN_PROGRESS),
             actor_name="BG Wiring User",
         )
         await db.commit()
@@ -273,7 +273,7 @@ async def test_full_context_failure_blocks_card_move_before_mutation(monkeypatch
             await CardService(db).move_card(
                 card_id,
                 USER_ID,
-                CardMove(status=CardStatus.STARTED),
+                CardMove(status=CardStatus.IN_PROGRESS),
                 actor_name="BG Wiring User",
             )
         await db.commit()
@@ -339,7 +339,7 @@ async def test_mcp_spec_evaluation_resolves_full_context_and_appends_evaluation(
         USER_ID,
         "BG Wiring Agent",
         board_id,
-        permissions=[],
+        permissions=["spec.evaluations.submit", "spec.entity.read"],
     )
 
     with patch.object(
@@ -355,16 +355,16 @@ async def test_mcp_spec_evaluation_resolves_full_context_and_appends_evaluation(
             granularity=95,
             granularity_justification="well split",
             dependency_coherence=95,
-            dependency_justification="coherent",
+            dependency_justification="dependencies are coherent",
             test_coverage_quality=95,
-            test_coverage_justification="covered",
+            test_coverage_justification="coverage is complete",
             overall_score=95,
             overall_justification="approved after guarded context resolution",
             recommendation="approve",
         )
 
     payload = json.loads(raw)
-    assert payload["success"] is True
+    assert payload.get("success") is True, payload
     assert payload["evaluation"]["recommendation"] == "approve"
 
     assert len(resolver.calls) == 1

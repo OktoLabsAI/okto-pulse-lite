@@ -28,9 +28,9 @@ from core.services.architecture_observability import (
     get_architecture_metric_labels,
 )
 from core.services.resource_gate import ResourceGateViolation
+from repository_checkout_testing import core_source_for
 
-ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "src" / "okto_pulse" / "core"
+SRC = core_source_for(Path(__file__).resolve().parents[1])
 
 
 def _read_core_source(relative_path: str) -> str:
@@ -234,7 +234,7 @@ def test_resource_gate_is_the_only_done_blocking_wiring_surface() -> None:
     for path in SRC.rglob("*.py"):
         text = path.read_text(encoding="utf-8")
         if blocker_token in text and path not in allowed_blocker_paths:
-            offenders.append(str(path.relative_to(ROOT)))
+            offenders.append(str(path.relative_to(SRC)))
     assert offenders == [], (
         "architecture_findings_block_done must be produced by ResourceGateService "
         f"and observed by the metric sink only; found duplicate wiring in {offenders}."

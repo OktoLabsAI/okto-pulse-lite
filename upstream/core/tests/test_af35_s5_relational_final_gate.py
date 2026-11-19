@@ -21,7 +21,9 @@ from core.application.boundary.af35_s5_relational_final_gate import (
     validate_af35_s5_relational_rows,
 )
 
-CORE_ROOT = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+from repository_checkout_testing import core_source_for
+
+CORE_ROOT = core_source_for(Path(__file__).resolve().parents[1])
 
 
 def test_af35_s5_final_report_passes_current_core_tree() -> None:

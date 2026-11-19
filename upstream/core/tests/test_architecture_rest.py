@@ -506,18 +506,18 @@ def test_rest_invalid_linked_entity_remains_blocking_issue_not_isolated_warning(
     assert "isolated_entity_node" not in [item["code"] for item in body["structured_warnings"]]
 
 
-def test_rest_rejects_non_excalidraw_diagram_format(_client_and_entities):
+def test_rest_rejects_unsupported_architecture_authoring_format(_client_and_entities):
     client, ids = _client_and_entities
-    body = _architecture_body("Mermaid Architecture")
-    body["diagrams"][0]["format"] = "mermaid"
-    body["diagrams"][0]["adapter_payload"] = "graph TD\n  UI --> API"
+    body = _architecture_body("PlantUML Architecture")
+    body["diagrams"][0]["format"] = "plantuml"
+    body["diagrams"][0]["adapter_payload"] = "@startuml\nUI --> API\n@enduml"
 
     critique = client.post("/api/v1/architecture/validate", json=body)
 
     assert critique.status_code == 200, critique.text
     validation = critique.json()
     assert validation["valid"] is False
-    assert "diagrams[0].format='mermaid' is unsupported" in "\n".join(validation["issues"])
+    assert "diagrams[0].format='plantuml' is unsupported" in "\n".join(validation["issues"])
 
     created = client.post(
         f"/api/v1/ideations/{ids['ideation_id']}/architecture",
@@ -525,7 +525,7 @@ def test_rest_rejects_non_excalidraw_diagram_format(_client_and_entities):
     )
 
     assert created.status_code == 422
-    assert "diagrams[0].format='mermaid' is unsupported" in created.json()["detail"]
+    assert "diagrams[0].format='plantuml' is unsupported" in created.json()["detail"]
 
 
 def test_copy_architecture_from_spec_to_card_does_not_mark_stale(_client_and_entities):

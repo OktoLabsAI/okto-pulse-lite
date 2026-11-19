@@ -265,6 +265,32 @@
       "architecture_resource_formats": ["mermaid", "excalidraw_json"],
       "integration": "tests/test_lite_mcp_resources.py"
     },
+    "relocated_runtime_auditors": {
+      "authority": ["M01", "R07", "M08", "A1-06", "A1-10"],
+      "initial_relocated_core_batch_passes": 108,
+      "core_settings_and_af33_capstone_followup_passes": 2,
+      "scheduler_production_files_scanned_per_entrypoint": 893,
+      "focused_context_and_analytics_passes": 8,
+      "governance_and_boundary_documentation_passes": 22,
+      "architecture_authoring_guard_passes": 5,
+      "boundary_wheel": {
+        "source_commit": "243e3472",
+        "wheel_sha256": "c5cde13f747fe7725b135a30fc76bcd731a085b049674daef95a4b8d65714e5f",
+        "payload_sha256": "12215b4926e283ed0db2878f194300cf19eb15f9266c3b0bc2c5687ab95cf28c",
+        "source_members": 1466,
+        "installed_members": 1470,
+        "f16_ownership_rows": 9635,
+        "f16_findings": 0,
+        "f16_documentation_findings": 0,
+        "fresh_test_home_retry_startup_timeout_seconds": 300,
+        "tools": 19,
+        "resources": 8,
+        "restart": true,
+        "full_backup_restored": true,
+        "backup_source_files": 1681,
+        "preserved_unmarked_store": true
+      }
+    },
     "source_boundary_audit": {
       "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
       "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",

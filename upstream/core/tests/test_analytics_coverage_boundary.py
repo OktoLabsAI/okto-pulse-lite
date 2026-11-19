@@ -6,10 +6,9 @@ import ast
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
-COVERAGE_CALCULATOR = (
-    ROOT / "src" / "okto_pulse" / "core" / "services" / "coverage_calculator.py"
-)
+from repository_checkout_testing import core_source_for
+
+COVERAGE_CALCULATOR = core_source_for(Path(__file__).resolve().parents[1]) / "services/coverage_calculator.py"
 
 FORBIDDEN_IMPORT_PREFIXES = (
     "fastapi",

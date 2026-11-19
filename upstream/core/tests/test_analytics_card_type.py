@@ -162,8 +162,9 @@ def test_audit_no_endswith_pattern_in_analytics_sources():
 
 def test_audit_card_type_enum_referenced_in_predicates():
     from pathlib import Path
+    from repository_checkout_testing import core_source_for
 
-    root = Path(__file__).parent.parent / "src" / "okto_pulse" / "core"
+    root = core_source_for(Path(__file__).resolve().parents[1])
     # Spec R01A REST-FU2f: the card-type predicates were consolidated into the
     # service (api/analytics.py is now a transport-free adapter with 0 relational
     # call-sites), so the enum-usage audit applies to the service layer.

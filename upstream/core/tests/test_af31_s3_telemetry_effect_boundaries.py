@@ -76,9 +76,9 @@ class _MemoryTelemetryStore:
 
 
 def _core_src(relative: str) -> str:
-    return (
-        Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core" / relative
-    ).read_text(encoding="utf-8")
+    from repository_checkout_testing import core_source_for
+
+    return (core_source_for(Path(__file__).resolve().parents[1]) / relative).read_text(encoding="utf-8")
 
 
 def test_core_telemetry_has_no_local_metrics_or_beacon_defaults() -> None:

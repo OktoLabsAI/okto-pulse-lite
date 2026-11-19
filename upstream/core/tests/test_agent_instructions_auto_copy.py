@@ -12,8 +12,11 @@ from pathlib import Path
 import pytest
 
 
-_INSTR = Path(__file__).resolve().parent.parent / "src" / "okto_pulse" / "core" / "mcp" / "agent_instructions.md"
-_RESOURCES = Path(__file__).resolve().parent.parent / "src" / "okto_pulse" / "core" / "mcp" / "resources"
+from repository_checkout_testing import core_source_for
+
+_MCP = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
+_INSTR = _MCP / "agent_instructions.md"
+_RESOURCES = _MCP / "resources"
 
 
 @pytest.fixture(scope="module")

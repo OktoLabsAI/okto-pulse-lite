@@ -9,7 +9,9 @@ from core.kg.interfaces.cognitive_pending_work import (
 from core.kg.workers.cognitive_closeout import CognitiveCloseoutWorker
 
 
-CORE_ROOT = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+from repository_checkout_testing import core_source_for
+
+CORE_ROOT = core_source_for(Path(__file__).resolve().parents[1])
 
 
 def _calls(path: Path) -> list[ast.Call]:

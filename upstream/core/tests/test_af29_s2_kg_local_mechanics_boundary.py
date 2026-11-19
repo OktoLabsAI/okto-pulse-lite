@@ -4,7 +4,9 @@ import re
 from pathlib import Path
 
 
-CORE_ROOT = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+from repository_checkout_testing import core_source_for
+
+CORE_ROOT = core_source_for(Path(__file__).resolve().parents[1])
 
 
 def test_af29_s2_core_kg_runtime_has_no_local_lock_or_quarantine_mechanics():
