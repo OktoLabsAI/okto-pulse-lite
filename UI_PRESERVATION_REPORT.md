@@ -71,3 +71,13 @@ The focused Analytics runs passed 111 frontend tests and 42 backend tests.
 They cover panel routing, coverage, delivery, Board dashboards, flow-health
 surfaces and the SQLite API contracts. Remaining browser evidence includes
 populated entity details and the full set of canvas and drilldown interactions.
+
+The wheel with the updated Help and About passed the same 18 paired
+Playwright cases on each server. The test opens Quickstart using the desktop
+navigation and the mobile topic selector. It verifies the Lite version label
+and license in About. The Header unit tests also check Grafx attribution.
+Twenty-six of 32 captures match exactly. The six differences are the desktop
+and mobile views of reviewer policy, Help and About.
+[Baseline captures](output/playwright/r5-public-baseline-help-verified).
+[Lite captures](output/playwright/r5-public-candidate-help-verified).
+[Pixel measurements](inventory/visual-comparison-lite-help.json).

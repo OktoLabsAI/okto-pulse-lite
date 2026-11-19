@@ -17,9 +17,9 @@ the additional preservation cases.
 | A33–A40 | [External wheel](inventory/lite-restore-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized, restarted and restored outside the checkout. Verified backup, attachment rebinding on the copied database and explicit 408 → 409 → 410 → 411 copies. Release-wide recovery acceptance remains pending. |
 | A41–A47 | [Installed listener](inventory/lite-public-wheel-smoke.json), 19 inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence](tests/test_skm_spec_dependency_persistence.py), [Spec authoring](tests/test_lite_mcp_specs.py), [Spec child authoring](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), [native conversations](tests/test_lite_mcp_messages.py), [Card authoring](tests/test_lite_mcp_cards.py), [Knowledge search and proposals](tests/test_lite_mcp_knowledge.py), [retirement](tests/test_lite_mcp_retire.py), [project administration](tests/test_lite_mcp_projects.py), [resource authoring](tests/test_lite_mcp_resources.py), crosswalk and schema diffs | The installed CLI publishes nineteen operations and eight guides. The smoke checks the advertised schemas and authenticates a native project read on all three launches. Native tests cover optimistic revisions and replay. Final field-level preservation acceptance remains pending. |
 | A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress](tests/test_lite_mcp_progress.py), [corrective Bugs](tests/test_lite_mcp_corrections.py) and [native completion](tests/test_lite_completion.py) | The isolated host verifies atomic report and guide, shared scenarios and corrective Bugs. REST verifies scope extension in the active Spec edition and completion from current results. The tests include advisory and blocking boards, stale results and unassigned criteria. Final release acceptance remains pending. |
-| A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Eighteen paired cases passed on each server. Twenty-seven of 32 capture pairs are pixel-identical. Theme persistence and Analytics loading are verified. Full visual and interaction coverage remains pending. |
+| A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Eighteen paired cases passed on each server. Twenty-six of 32 capture pairs are pixel-identical. The six differences cover reviewer policy, Help and About. Full visual and interaction coverage remains pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
-| A67–A68 | [External wheel installation](inventory/local-wheel-smoke.json), test evidence and preservation coverage | External installation passed at the packaging checkpoint. Final test coverage remains pending. |
+| A67–A68 | [External wheel installation](inventory/lite-help-wheel-verification.json), test evidence and preservation coverage | External installation, startup, restart and restore passed with the updated UI. Release-wide test coverage remains pending. |
 
 The source change matrix and coverage file track DEFAULT KEEP. A row with
 empty evidence records a pending verification. The stock baseline Vitest run
@@ -334,3 +334,9 @@ tests passed. A separate combined run passed 73 tests, including the native
 Grafx and SQLite recovery snapshots. The external wheel ran the attachment
 fixture and restarted from a home created by the restore command.
 [Installed restore evidence](inventory/lite-restore-wheel-smoke.json).
+
+The focused Help and Header suite passed 70 tests. The paired browser run
+verifies Quickstart, mobile help navigation, theme persistence and the Lite
+About label. All 79 frontend files passed package verification.
+[Wheel evidence](inventory/lite-help-wheel-verification.json).
+[Browser evidence](UI_PRESERVATION_REPORT.md).

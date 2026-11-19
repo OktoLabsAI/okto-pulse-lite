@@ -19,7 +19,7 @@ definitions, tool descriptions, instructions and model tokenization.
 [Lite contracts](contracts/migration).
 
 The pinned baseline and installed Lite candidate each passed 18 targeted
-Playwright cases. Twenty-seven of 32 viewport capture pairs are
+Playwright cases. Twenty-six of 32 viewport capture pairs are
 pixel-identical. The focused Analytics runs passed 111 frontend tests and
 42 backend tests. The upstream frontend suite reported 3,102 passes and
 three failures.

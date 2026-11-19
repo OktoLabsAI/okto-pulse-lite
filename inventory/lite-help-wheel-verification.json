@@ -1,0 +1,27 @@
+{
+  "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "wheel_sha256": "d9ea63ee699985f0a95e54faaa1975a0729f9836ca2ac2ec98041617e81862fa",
+  "frontend_tree_sha256": "94863e16a6fd5740786578166b9c163a391982e3dd0d4b7bfb787f3b0dae3632",
+  "frontend_files_verified": 79,
+  "runtime": {
+    "html_sha256": "fc263eca0cba82be74cbe8ebc2f3eebd2c1a327302403ad56fd911befb714eec",
+    "tools": 19,
+    "resources": 8,
+    "authenticated_project_read": true,
+    "restart": true,
+    "init": true,
+    "full_backup_restored": true,
+    "preserved_unmarked_store": true
+  },
+  "playwright": {
+    "baseline_cases_passed": 18,
+    "lite_cases_passed": 18,
+    "capture_pairs": 32,
+    "identical": 26,
+    "differences": ["reviewer policy", "Help", "About"]
+  },
+  "focused_help_and_header_tests_passed": 70,
+  "build_log_sha256": "617c65c9c579166520451698a18b587016ebbac4af924dec5ab2c1467b0f8a3c",
+  "live_smoke_log_sha256": "a46f44b7040eafe99eb33f3e4bdde90289e02c7090da7b33ba78e66e0dabcabf",
+  "browser_log_sha256": "eadff04ba33734101e9afb92772ef9703e5669e374ded9597c102469172d156f"
+}
