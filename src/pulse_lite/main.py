@@ -1284,13 +1284,12 @@ def create_community_app():
             make_community_mcp_authenticator,
         )
 
-        register_mcp_authenticator(
-            make_community_mcp_authenticator(
-                session_factory=_rc_session_factory,
-                session_scope_factory=_cancel_safe_rc_scope,
-                include_permissions=False,
-            )
+        agent_authenticator = make_community_mcp_authenticator(
+            session_factory=_rc_session_factory,
+            session_scope_factory=_cancel_safe_rc_scope,
+            include_permissions=False,
         )
+        register_mcp_authenticator(agent_authenticator)
         register_scheduler_control_for_mcp(scheduler_control)
 
         from pulse_lite.adapters.resources import (
@@ -1314,6 +1313,7 @@ def create_community_app():
         )
         app.state.mcp_cold_start_transaction = mcp_cold_start_transaction
         app.state.mcp_admission_policy = mcp_admission_policy
+        app.state.code_traceability_authenticator = agent_authenticator
 
         # System flags endpoint — used by the frontend to honor CLI/env terms
         # pre-acceptance.

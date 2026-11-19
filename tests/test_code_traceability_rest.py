@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import base64
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -24,6 +25,7 @@ from core.ports.code_traceability import (
     CodeTraceabilityRevisionConflict,
 )
 from core.ports.authentication import Principal
+from core.ports.mcp_auth import AgentAuthSession
 
 
 def test_transport_bodies_exclude_every_path_owned_identifier() -> None:
@@ -109,6 +111,7 @@ def _projection_rest_app(uow: object) -> FastAPI:
 
     app.dependency_overrides[api.require_principal] = principal
     app.dependency_overrides[api.get_unit_of_work] = unit_of_work
+    app.dependency_overrides[api.get_code_traceability_unit_of_work] = unit_of_work
     return app
 
 
@@ -298,7 +301,75 @@ def _write_rest_app(
 
     app.dependency_overrides[api.require_principal] = principal
     app.dependency_overrides[api.get_unit_of_work] = unit_of_work
+    app.dependency_overrides[api.get_code_traceability_unit_of_work] = unit_of_work
     return app
+
+
+@pytest.mark.asyncio
+async def test_code_evidence_rest_authenticates_active_agent_and_checks_board(monkeypatch) -> None:
+    from pulse_lite.api import deps
+
+    app = FastAPI()
+    app.include_router(api.router)
+    actors = []
+
+    async def local_principal() -> Principal:
+        return Principal(subject="local-user", realm_id="local", actor_kind="human")
+
+    async def authenticate(credential):
+        if credential.value in {"valid-key", "inactive-key"}:
+            return AgentAuthSession(
+                agent_id="agent-1",
+                agent_name="Test Agent",
+                is_active=credential.value == "valid-key",
+                metadata={"realm_id": "local"},
+            )
+        return None
+
+    async def agent_has_board_access(agent_id, board_id):
+        return (agent_id, board_id) == ("agent-1", "assigned")
+
+    class Factory:
+        def resolve_realm_scope(self):
+            return None
+
+        @asynccontextmanager
+        async def __call__(self, *, realm_scope, actor):
+            actors.append(actor)
+            yield SimpleNamespace(services=SimpleNamespace(agent_authentication=SimpleNamespace(
+                agent_has_board_access=agent_has_board_access,
+            )))
+
+    class ReadEvidence:
+        async def execute(self, command, *, actor, uow):
+            assert actor.board_id == command.query.board_id
+            return {"actor": actor.actor_id}
+
+    app.state.code_traceability_authenticator = SimpleNamespace(authenticate=authenticate)
+    app.dependency_overrides[api.require_principal] = local_principal
+    monkeypatch.setattr(deps, "get_unit_of_work_factory", lambda request: Factory())
+    monkeypatch.setattr(api, "ListCodeEvidenceUseCase", ReadEvidence)
+
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="http://test",
+    ) as client:
+        path = "/boards/assigned/code-evidence"
+        local = await client.get(path)
+        assert local.json() == {"actor": "local-user"}
+        auth = {"Authorization": "Bearer valid-key"}
+        agent = await client.get(path, headers=auth)
+        assert agent.json() == {"actor": "agent-1"}
+        denied = await client.get("/boards/unassigned/code-evidence", headers=auth)
+        assert denied.status_code == 404
+        assert denied.json()["detail"]["code"] == "not_found"
+        for invalid in ("Bearer bad-key", "Bearer inactive-key", "Basic valid-key", ""):
+            response = await client.get(path, headers={"Authorization": invalid})
+            assert response.status_code == 401
+            assert response.headers["WWW-Authenticate"] == "Bearer"
+
+    assert [(actor.actor_id, actor.board_id) for actor in actors] == [
+        ("local-user", "assigned"), ("agent-1", "assigned"), ("agent-1", "unassigned"),
+    ]
 
 
 

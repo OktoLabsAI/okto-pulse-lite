@@ -36,8 +36,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response,
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError, create_model
 
-from pulse_lite.api.auth_deps import require_principal
-from pulse_lite.api.deps import get_read_unit_of_work, get_unit_of_work
+from pulse_lite.api.auth_deps import require_code_traceability_principal, require_principal
+from pulse_lite.api.deps import (
+    get_code_traceability_unit_of_work,
+    get_read_unit_of_work,
+    get_unit_of_work,
+)
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from core import get_settings
 from core.application.use_cases.base import (
@@ -574,8 +578,8 @@ async def _execute(
 async def start_code_investigation(
     board_id: str,
     body: StartCodeInvestigationBody,
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     _require_agent_submission_principal(principal)
     return await _execute(
@@ -595,8 +599,8 @@ async def submit_code_investigation_receipt(
     board_id: str,
     request_id: str,
     body: CodeInvestigationReceiptBody,
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     _require_agent_submission_principal(principal)
     return await _execute(
@@ -622,8 +626,8 @@ async def list_code_investigation_receipts(
     outcome: ContextualInvestigationOutcomeV2 | None = None,
     cursor: str | None = None,
     limit: int = Query(50, ge=1, le=200),
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     binding = _cursor_binding(
         "code_investigation_receipts",
@@ -655,8 +659,8 @@ async def list_code_investigation_receipts(
 async def get_code_investigation_receipt(
     board_id: str,
     receipt_id: str,
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     return await _execute(
         GetCodeInvestigationReceiptUseCase(_investigation_service()),
@@ -693,8 +697,8 @@ async def revoke_code_investigation_receipt(
 async def submit_code_evidence(
     board_id: str,
     body: CodeEvidenceBody,
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     _require_agent_submission_principal(principal)
     return await _execute(
@@ -730,8 +734,8 @@ async def list_code_evidence(
     ),
     cursor: str | None = None,
     limit: int = Query(50, ge=1, le=200),
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     binding = _cursor_binding(
         "code_evidence",
@@ -770,8 +774,8 @@ async def get_code_evidence(
     profile: CodeTraceabilityProjectionProfile = (
         CodeTraceabilityProjectionProfile.DETAIL
     ),
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     return await _execute(
         GetCodeEvidenceUseCase(),
@@ -787,8 +791,8 @@ async def supersede_code_evidence(
     board_id: str,
     evidence_id: str,
     body: CodeEvidenceSupersessionBody,
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     _require_agent_submission_principal(principal)
     return await _execute(
@@ -835,8 +839,8 @@ async def link_code_evidence(
     board_id: str,
     spec_id: str,
     body: CodeEvidenceSpecLinkBody,
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     return await _execute(
         LinkCodeEvidenceToSpecUseCase(CodeEvidenceService()),
@@ -1219,8 +1223,8 @@ async def get_code_traceability_projection(
     context_scope: CodeTraceabilityContextScope = (
         CodeTraceabilityContextScope.DEFAULT
     ),
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     try:
         query = CodeTraceabilityProjectionQuery(

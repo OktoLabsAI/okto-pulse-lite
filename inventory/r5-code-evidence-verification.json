@@ -1,0 +1,81 @@
+{
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "writes": "Legacy MCP with the baseline's enrolled local agent",
+    "reads": "REST"
+  },
+  "lite": {
+    "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "wheel_sha256": "3688472843836be5565266b18d087ab6a4a249c209d03bb049ada5e07974ae56",
+    "writes": "REST with an active enrolled agent assigned to the board",
+    "reads": "REST with matching operator and agent projections"
+  },
+  "fixture": "Synthetic Git repository with the committed Python retry module and one assigned Refinement",
+  "matched_observations": {
+    "fingerprint": {
+      "declared_revision": "7cdd9791391ee8a5808af280f6d099e926440556",
+      "workspace_state_id": "fixture-layout-3013ad896009fadb",
+      "declared_dirty": false,
+      "reproducibility_claim": "committed",
+      "fingerprint_algorithm": "sha256",
+      "manifest_digest": "3013ad896009fadb29f157fc53c7331be743e274ea2cb0268a704e1218afd8b0",
+      "manifest_entry_count": 1
+    },
+    "source_identity_digest": "66db863672fd47156fab7fde646bb3f7a33d5745e75da63ea61b29d2a9abc9a8",
+    "receipt_acceptance": "accepted",
+    "receipt_currentness": "current",
+    "evidence": {
+      "relative_path": "src/retry.py",
+      "language": "python",
+      "source_role": "existing_scaffold",
+      "declared_source_content_sha256": "f2c847ac6766fd8cf9ffe484beb0fe3b163dfcaca1c9109ed8ae58e398a28beb",
+      "declared_file_blob_sha256": "f2c847ac6766fd8cf9ffe484beb0fe3b163dfcaca1c9109ed8ae58e398a28beb",
+      "excerpt_sha256": "f2c847ac6766fd8cf9ffe484beb0fe3b163dfcaca1c9109ed8ae58e398a28beb",
+      "baseline_provenance": {
+        "presence": "committed_snapshot",
+        "workspace_state_id": "fixture-layout-3013ad896009fadb"
+      }
+    },
+    "source_context": {
+      "delivery_context": "brownfield",
+      "delivery_context_provenance": {
+        "value": "brownfield",
+        "source_refinement_version": 1
+      },
+      "investigation_outcome": "evidence_applicable",
+      "role_counts": {
+        "current_implementation_count": 0,
+        "existing_scaffold_count": 1,
+        "existing_constraint_count": 0,
+        "reference_pattern_count": 0
+      },
+      "evidence_applicable": true,
+      "interpretation_rule": "Only current implementation Evidence represents existing delivered behavior; all other source roles provide context only.",
+      "items_not_current_implementation_count": 1,
+      "technical_details_available": true
+    }
+  },
+  "matched_openapi_operations": [
+    "GET /api/v1/boards/{board_id}/code-evidence",
+    "GET /api/v1/boards/{board_id}/code-evidence/{evidence_id}",
+    "GET /api/v1/boards/{board_id}/code-investigation-receipts",
+    "GET /api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}",
+    "GET /api/v1/boards/{board_id}/code-traceability-projection",
+    "POST /api/v1/boards/{board_id}/code-evidence",
+    "POST /api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede",
+    "POST /api/v1/boards/{board_id}/code-investigations",
+    "POST /api/v1/boards/{board_id}/code-investigations/{request_id}/receipts",
+    "POST /api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+  ],
+  "browser": {
+    "test": "frontend/tests/e2e/installed-code-evidence.spec.ts",
+    "baseline_passed": 1,
+    "lite_passed": 1,
+    "screenshots": "output/playwright/r5-code-evidence/"
+  },
+  "targeted_python_tests": {
+    "passed": 51,
+    "failed": 0
+  }
+}

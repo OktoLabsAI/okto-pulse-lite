@@ -13,7 +13,7 @@ from contextlib import AsyncExitStack, asynccontextmanager
 
 from fastapi import Depends, HTTPException, Request
 
-from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.auth_deps import require_code_traceability_principal, require_principal
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from core.ports.authentication import Principal
 from core.ports.scheduler import SchedulerControl
@@ -65,15 +65,38 @@ async def get_read_unit_of_work(
         yield uow
 
 
+async def get_code_traceability_unit_of_work(
+    request: Request,
+    board_id: str,
+    principal: Principal = Depends(require_code_traceability_principal),
+) -> AsyncIterator[PulseUnitOfWork]:
+    """Check the agent's assigned board in the transaction used by the route."""
+    async with _request_unit_of_work(
+        request, principal, write_intent=request.method in WRITE_HTTP_METHODS,
+        board_id=board_id,
+    ) as uow:
+        if principal.actor_kind == "agent" and not (
+            await uow.services.agent_authentication.agent_has_board_access(principal.subject, board_id)
+        ):
+            raise HTTPException(status_code=404, detail={
+                "code": "not_found",
+                "message": "Board not found",
+                "details": {},
+                "remediation": [],
+            })
+        yield uow
+
+
 @asynccontextmanager
 async def _request_unit_of_work(
     request: Request,
     principal: Principal,
     *,
     write_intent: bool,
+    board_id: str | None = None,
 ) -> AsyncIterator[PulseUnitOfWork]:
     factory = get_unit_of_work_factory(request)
-    actor = RESTAdapterContract.actor_from_principal(principal)
+    actor = RESTAdapterContract.actor_from_principal(principal, board_id=board_id)
     async with AsyncExitStack() as stack:
         try:
             realm_scope = factory.resolve_realm_scope()

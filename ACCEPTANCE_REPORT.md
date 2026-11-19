@@ -21,6 +21,14 @@ source inspection to the moved adapter. The final parity run and the
 remaining A69–A92 acceptance cases are tracked below.
 [Code intelligence baseline and test scope](docs/CODE_INTELLIGENCE_PRESERVATION.md).
 
+A69 passed on the installed wheel. A board-assigned agent used the native REST
+operations to register a workspace fingerprint and code evidence. The stored
+fields, currentness and source-role counts matched the same synthetic Git
+fixture authored through the tagged MCP tools. Both Chromium runs opened the
+Code Evidence and receipt panels. The focused backend suite passed 51 cases.
+A70–A74 remain pending for the rest of the Code Intelligence surfaces.
+[Installed Code Evidence verification](inventory/r5-code-evidence-verification.json).
+
 The A1-06 native Resource Gate checkpoint exercises blocked Ideation and
 Refinement completion over REST and Lite MCP, including unchanged lifecycle
 state and revision. The installed wheel returns a typed HTTP 409 for the

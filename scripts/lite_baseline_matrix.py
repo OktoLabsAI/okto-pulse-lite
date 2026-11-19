@@ -164,7 +164,31 @@ POLICY_DELTAS = {
     ),
 }
 
+CODE_ATTESTATION_ROUTES = frozenset({
+    "POST:/code-investigations",
+    "POST:/code-investigations/{request_id}/receipts",
+    "GET:/code-investigation-receipts",
+    "GET:/code-investigation-receipts/{receipt_id}",
+    "POST:/code-evidence",
+    "GET:/code-evidence",
+    "GET:/code-evidence/{evidence_id}",
+    "POST:/code-evidence/{evidence_id}/supersede",
+    "POST:/specs/{spec_id}/code-evidence-links",
+    "GET:/code-traceability-projection",
+})
+CODE_ATTESTATION_ROUTE_IDS = frozenset(
+    f"api_routes:community:{method}:/api/v1/boards/{{board_id}}{path}"
+    for method, path in (route.split(":", 1) for route in CODE_ATTESTATION_ROUTES)
+)
+CODE_ATTESTATION_DELTA = (
+    "M02/M14/A1-01/A1-02",
+    "Authenticate active local agent keys for Code Evidence REST operations on assigned boards.",
+)
+
 FILE_DELTAS = {
+    ("community", "src/okto_pulse/community/api/auth_deps.py"): CODE_ATTESTATION_DELTA,
+    ("community", "src/okto_pulse/community/api/deps.py"): CODE_ATTESTATION_DELTA,
+    ("community", "src/okto_pulse/community/api/code_traceability.py"): CODE_ATTESTATION_DELTA,
     ("community", "frontend/src/components/board/DesignSystemPanel.tsx"): ("A1-14", "Preserve structured tokens and rules when the editor loads a payload containing prose."),
     ("community", "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx"): ("A1-14", "Verify that editing prose preserves the structured fields from the native payload."),
     ("core", "src/okto_pulse/core/services/architecture.py"): ("A1-10", "Validate native Mermaid source and preserve it in design revision snapshots. Keep Excalidraw scene authoring and validation."),
@@ -187,7 +211,7 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/config.py"): ("M01/M12", "Resolve the new data home and bundled distribution version."),
     ("community", "src/okto_pulse/community/cli.py"): ("M01/M11/M12", "Add the Lite command, home selection and backup. Complete pending starter graph setup during init."),
     ("community", "src/okto_pulse/community/app.py"): ("M01", "Preserve published OpenAPI component IDs after internal module relocation."),
-    ("community", "src/okto_pulse/community/main.py"): ("M11/M12/M14", "Bootstrap the initial Board graph under Lite data-home ownership and compose active-key authentication for local MCP."),
+    ("community", "src/okto_pulse/community/main.py"): ("M11/M12/M14", "Bootstrap the initial Board graph under Lite data-home ownership and compose active-key authentication for local MCP and the bounded Code Evidence REST operations."),
     ("community", "src/okto_pulse/community/seed.py"): ("M11/M12", "Commit the initial graph bootstrap intent alongside the starter Board."),
     ("community", "tests/test_seed_demo.py"): ("M11/M12", "Verify that starter graph setup survives a restart or cancelled seed commit."),
     ("community", "tests/test_cli_init.py"): ("M01/M12", "Run the native graph bootstrap assertions against the relocated CLI and a valid isolated Lite home."),
@@ -551,6 +575,7 @@ def apply_source_delta(entry: dict) -> None:
     )
     if semantic and (
         entry["id"].startswith(("files:", "architecture:", "ui_components:", "frontend_test_files:"))
+        or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
         or entry["id"] in {
             "api_routes:community:GET:/api/v1/me/permissions",
             "api_routes:community:POST:/api/v1/ideations/{ideation_id}/move",

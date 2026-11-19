@@ -67,7 +67,7 @@ A65,packaging sem Node em runtime,PASS,inventory/lite-ancestry-wheel-verificatio
 A66,nenhum banco legado modificado,CHECKPOINT,inventory/local-wheel-smoke.json; scripts/smoke_lite_wheel.py
 A67,execução funcional de instalação fora do checkout,PASS,inventory/lite-ancestry-wheel-verification.json
 A68,logs e relatório de cobertura de preservação.,PARTIAL,inventory/feature-preservation-coverage.json
-A69,"Code fingerprint do 0.4.3 inventariado e funcional no Lite, com proveniência e consulta.",PENDING,
+A69,"Code fingerprint do 0.4.3 inventariado e funcional no Lite, com proveniência e consulta.",PASS,inventory/r5-code-evidence-verification.json
 A70,"Code Metrics originais preservadas com definição, cálculo e resultados verificáveis em fixtures do upstream.",PENDING,
 A71,"Referências de código/arquivos e identificação de projeto mantidas, sem perda em serialização/persistência.",PENDING,
 A72,Estrutura brownfield preservada e consultável no fluxo suportado pela origem.,PENDING,

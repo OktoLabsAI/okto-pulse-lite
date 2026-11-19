@@ -7,10 +7,14 @@ returns a pure ``Principal``.
 
 from __future__ import annotations
 
-from fastapi import Depends, HTTPException, status
+from dataclasses import replace
+
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from core import get_auth_provider
+from core.domain.code_traceability_kg import CODE_TRACEABILITY_KG_READ_PERMISSIONS
+from core.domain.realm import LOCAL_REALM_ID
 from core.ports.authentication import (
     AuthenticationError,
     AuthorizationDenied,
@@ -19,8 +23,18 @@ from core.ports.authentication import (
     MissingCredential,
     Principal,
 )
+from core.ports.mcp_auth import McpCredential, principal_from_auth_session
 
 security = HTTPBearer(auto_error=False)
+
+_CODE_ATTESTATION_PERMISSIONS = (
+    *CODE_TRACEABILITY_KG_READ_PERMISSIONS,
+    "code_traceability.investigation.start",
+    "code_traceability.investigation.receipt_submit",
+    "code_traceability.evidence.submit",
+    "code_traceability.evidence.supersede",
+    "code_traceability.spec_link.create",
+)
 
 
 def _as_http_error(error: AuthenticationError) -> HTTPException:
@@ -89,6 +103,32 @@ def require_principal(
 ) -> Principal:
     """Dependency marker for endpoints that require an authenticated principal."""
     return principal
+
+
+async def require_code_traceability_principal(
+    request: Request,
+    local_principal: Principal = Depends(require_principal),
+    credentials: HTTPAuthorizationCredentials | None = Depends(security),
+) -> Principal:
+    """Accept agent keys on the REST destinations for optional Code Evidence."""
+    if "authorization" not in request.headers:
+        return local_principal
+    if credentials is None:
+        raise _as_http_error(InvalidCredential())
+    authenticator = getattr(request.app.state, "code_traceability_authenticator", None)
+    if authenticator is None:
+        raise HTTPException(status_code=503, detail="Agent authentication unavailable")
+    session = await authenticator.authenticate(
+        McpCredential(source="authorization_bearer", value=credentials.credentials)
+    )
+    principal = principal_from_auth_session(session)
+    if principal is None or principal.realm_id != LOCAL_REALM_ID:
+        raise _as_http_error(InvalidCredential())
+    return replace(principal, claims={
+        **principal.claims,
+        "auth_channel": "rest",
+        "permissions": _CODE_ATTESTATION_PERMISSIONS,
+    })
 
 
 def require_user(user_id: str = Depends(get_current_user_id)) -> str:

@@ -2,8 +2,8 @@
   "total_inventory": 30289,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27097,
-    "MODIFY": 3189,
+    "KEEP": 27087,
+    "MODIFY": 3199,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -397,23 +397,23 @@
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-evidence": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-evidence/{evidence_id}": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-investigation-receipts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-traceability-projection": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/columns": {
@@ -1241,7 +1241,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/revoke": {
@@ -1249,7 +1249,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}/revoke": {
@@ -1257,11 +1257,11 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigations": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-traceability-waivers": {
@@ -1369,7 +1369,7 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase": {

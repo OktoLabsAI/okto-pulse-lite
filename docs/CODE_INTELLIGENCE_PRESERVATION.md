@@ -34,18 +34,38 @@ broader comparison of the native metrics and their original fixtures.
 | Spec and Card project structure | Native GET and PATCH `/api/v1/boards/{board_id}/specs/{spec_id}/project-structure` and GET `/api/v1/boards/{board_id}/cards/{card_id}/project-structure`. |
 | `okto_pulse_append_research_decision`, `okto_pulse_list_research_decisions` | Native POST and GET `/api/v1/refinements/{refinement_id}/research-decisions`. The generic `okto_pulse_add_decision` maps separately to `pulse_decision_save`. |
 
+The Code Evidence REST destinations accept `Authorization: Bearer <agent-key>`
+for an active local agent assigned to the board. The selected operations cover
+investigation and evidence submissions, scoped reads and creation of a Spec
+evidence link. Requests without that header continue to use the local operator.
+Agent submissions still enforce the original subject, revision and source
+checks. An invalid key returns 401 and a board outside the agent's assignment
+returns 404. The ten affected OpenAPI operation definitions match the tag.
+
 The first baseline run used isolated stores. The 78 Core cases cover the
 code traceability contracts, Project Structure model and research decisions.
 The 50 Community cases cover Code Evidence REST and storage, Project
 Structure writes and research decision transport. See the
 [suite names and hashes](../inventory/r5-addendum-baseline-tests.json).
 
-The same Community suite passed all 50 cases on the R5 checkout. One source
-inspection required the module's relocated path. Its forbidden-operation
-checks remained in place.
+The R5 checkout passed 51 focused cases, including a new REST regression for
+active and inactive credentials, board assignment and local operator access.
+The source-acquisition boundary inspection covers the relocated adapter.
 
-Pending evidence includes an installed brownfield scenario that captures the
-original and Lite Code Evidence, Project Structure and decision panels and
-compares persisted observations, links and supersession before and after
-restart. The route, tool and symbol references are in the
-[addendum crosswalk](../inventory/r5-addendum-crosswalk.csv).
+A69 passed using the same synthetic committed Git fixture on both runtimes.
+The tagged runtime wrote through the original MCP tools. The installed wheel
+wrote through REST and returned the same projection to the enrolled agent
+and the local operator. The two persisted observations matched on the
+declared revision, source identity, SHA-256 manifest and file digests,
+manifest count, receipt currentness and native counts by source role.
+Playwright opened the original Code Evidence and receipt panels on both
+runtimes. [Runtime evidence](../inventory/r5-code-evidence-verification.json).
+
+| Runtime | Code Evidence | Investigation receipt |
+| --- | --- | --- |
+| 0.4.3 | [Baseline panel](../output/playwright/r5-code-evidence/baseline/refinement-code-evidence.png) | [Baseline receipt](../output/playwright/r5-code-evidence/baseline/investigation-receipt.png) |
+| R5 | [Installed panel](../output/playwright/r5-code-evidence/candidate/refinement-code-evidence.png) | [Installed receipt](../output/playwright/r5-code-evidence/candidate/investigation-receipt.png) |
+
+A70–A74 still require broader metrics fixtures, project identification and
+structure, Spec links and decision history. The route, tool and symbol
+references are in the [addendum crosswalk](../inventory/r5-addendum-crosswalk.csv).
