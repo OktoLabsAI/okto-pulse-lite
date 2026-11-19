@@ -9,7 +9,16 @@
 
 ## 0. Hierarquia de autoridade, baseline e condições de início
 
-1. Este documento, o manifesto `CHANGE_MATRIX.csv`, `MCP_CONTRACTS.md` e os testes de preservação formam a especificação da R5; não usar instruções conflitantes da R3/R4 ou código do Lite anterior como requisito normativo.
+1. Este documento, a [adenda R5-A1](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md),
+   o manifesto `CHANGE_MATRIX.csv`, `MCP_CONTRACTS.md` e os testes de preservação
+   formam a especificação da R5. Para as áreas previstas na adenda, prevalecem
+   suas regras específicas e os aceites A69–A92 somam-se aos A01–A68. As duas
+   mudanças adicionais autorizadas são a autoria de novos diagramas
+   arquiteturais em Mermaid com fonte versionado e preview, e a retirada da
+   definição de métricas customizadas de Guidelines. O grafo interativo de
+   lineage/dependencies e `precedes`, os editores de recursos existentes, as
+   métricas nativas e o histórico de Guidelines permanecem sob DEFAULT KEEP.
+   A R5 e a adenda prevalecem sobre orientações conflitantes de R3/R4. O código anterior do Lite tem valor histórico.
 2. Os dois repositórios de origem são **`OktoLabsAI/okto-pulse-core`** (motor) e **`OktoLabsAI/okto-pulse`** (edição Community: frontend, CLI, persistência e adaptadores). **Referência `v0.4.3` em ambos**, conforme verificado no GitHub. Não confundir o segundo com a cópia antiga `TechridyAI/okto-pulse-community`, cujo `v0.4.3` não foi localizado.
 3. Na primeira execução, registrar os SHAs completos e hashes das árvores de ambos os tags, dependências travadas, versionamento real e testes existentes em `BASELINE_LOCK.md`. O conector confirmou os tags e arquivos citados, mas **não foi feita uma enumeração exaustiva de todo o checkout nem execução local dos testes** nesta autoria; o inventário do Codex é obrigatório para fechar a cobertura.
 4. **Código atual de `okto-pulse-lite`: não reutilizar como baseline.** Criar uma árvore limpa, copiar/refatorar o 0.4.3 e migrar apenas alterações expressamente aprovadas nesta especificação. Não apagar branches ou históricos dos repositórios de origem. Para qualquer exclusão destrutiva do checkout de trabalho, usar uma branch de reconstrução isolada e preservar o estado anterior em referência Git.

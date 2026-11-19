@@ -24,6 +24,16 @@ ADDENDUM_GATE_AUTHORITIES = {
     "spec_dependencies": "A1-06/A1-07",
     "human_control_required": "A1-06/A1-07",
 }
+GATE_POLICY_VERIFICATION = "inventory/r5-gate-policy-verification.json"
+GATE_TEST_EVIDENCE = {
+    "board_setting:delivery_evidence_gate": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
+    "board_setting:require_task_validation": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
+    "board_setting:require_spec_validation": GATE_POLICY_VERIFICATION,
+    "board_setting:require_test_task_for_bug": GATE_POLICY_VERIFICATION,
+    "gate_contract:spec_validation": GATE_POLICY_VERIFICATION,
+    "gate_contract:test_card_completion": GATE_POLICY_VERIFICATION,
+    "gate_contract:resource_gate": f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}",
+}
 UI_DELTA_SYMBOLS = {
     "frontend/src/components/analytics/BoardDashboard.tsx": {"<module>", "BoardDashboard"},
     "frontend/src/components/specs/SpecCoveragePanel.tsx": {"<module>", "SpecCoveragePanel"},
@@ -494,7 +504,7 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
         for edition, name in (("core", "okto-pulse-core"), ("community", "okto-pulse"))
         for source in (snapshots / name,)
         for directory in ("src", "tests")
-        for path in (source / directory).rglob("*.py")
+        for path in sorted((source / directory).rglob("*.py"), key=Path.as_posix)
     )
     for edition, source, file in python_sources:
         relative = file.relative_to(source).as_posix()
@@ -523,9 +533,7 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
                 "test_reference_candidates": json.dumps(tests[name]),
                 "disposition": "KEEP" if authority == "DEFAULT KEEP" else "MODIFY",
                 "authority": authority, "resulting_rule": resulting_rule,
-                "test_evidence": "tests/test_lite_completion.py" if field in {
-                    "delivery_evidence_gate", "require_task_validation",
-                } else "",
+                "test_evidence": GATE_TEST_EVIDENCE.get(f"board_setting:{field}", ""),
             })
             reference = schema.get("$ref", "").removeprefix("#/components/schemas/")
             if reference not in ancestors and schemas.get(reference, {}).get("properties"):
@@ -559,7 +567,7 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
                     "Remove mandatory human and identity admission conditions. Retain historical decisions."
                     if is_human else "Preserve the deterministic gate and decision contract."
                 ),
-                "test_evidence": "inventory/r5-a1-resource-gate-verification.json" if gate == "resource_gate" else "",
+                "test_evidence": GATE_TEST_EVIDENCE.get(f"gate_contract:{gate}", ""),
             })
     for row in rows:
         if row["id"].startswith("gate_contract:") and row["setting"] in ADDENDUM_GATE_AUTHORITIES:

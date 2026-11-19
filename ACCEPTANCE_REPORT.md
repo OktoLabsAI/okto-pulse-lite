@@ -17,8 +17,10 @@ pinned run passed 78 Core and 50 Community tests for code traceability,
 project structure and decision history. The pinned frontend passed 115
 additional cases across architecture, guidelines, Design System and
 mockups. The same 50 Community cases passed on Lite after adapting a
-source inspection to the moved adapter. The final parity run and the
-remaining A69–A92 acceptance cases are tracked below.
+source inspection to the moved adapter. A69–A91 have recorded checkpoint
+evidence. A92 remains pending until the final candidate audit reconciles all
+UI, REST, MCP and storage deltas with the matrix and completes the associated
+test runs.
 [Code intelligence baseline and test scope](docs/CODE_INTELLIGENCE_PRESERVATION.md).
 
 A69 passed on the installed wheel. A board-assigned agent used the native REST

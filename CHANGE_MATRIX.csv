@@ -1,12 +1,12 @@
 id,repository,path,symbol,disposition,authority,justification
 A1-01,core,src/okto_pulse/core/domain/code_traceability.py,ObservedWorkspaceStateRef,KEEP,A1-01,Preserve declared workspace provenance and currentness. Formal receipt removal affects the MCP workflow requirement.
-A1-02,core,src/okto_pulse/core/domain/code_traceability.py,ObservedWorkspaceStateRef.manifest_entry_count,KEEP,A1-02,Preserve native observations and their definitions. Verify whether a standalone repository metric catalog exists before classifying additional metrics.
+A1-02,core,src/okto_pulse/core/domain/code_traceability.py,ObservedWorkspaceStateRef.manifest_entry_count; active_source_context_role_counts_v2,KEEP,A1-02,Preserve the declared manifest count and the deterministic scoped source-role counts with their original currentness rules.
 A1-03,core,src/okto_pulse/core/domain/project_structure.py,ProjectStructureNode,KEEP,A1-03,"Preserve authored source structure, classification, ordinals, evidence and task/test references."
 A1-04,core,src/okto_pulse/core/domain/research_decision_ledger.py,ResearchDecisionEntry,KEEP,A1-04,"Preserve rationale, provenance and revisioned decision history across native surfaces."
 A1-05,community,src/okto_pulse/community/api/code_traceability.py,get_delivery_evidence,MODIFY,A1-05,Preserve delivery UI and drilldowns. Show independent R5 criterion and scenario metrics with native evidence still linked.
 A1-06,core,src/okto_pulse/core/services/gate_contracts.py,GATE_RESOURCE,MODIFY,A1-06,Preserve structural predicates and reasons. Apply the approved R5 lifecycle and governance delta.
 A1-07,core,src/okto_pulse/core/services/delivery_evidence.py,require_spec_delivery; require_card_delivery,MODIFY,A1-07,Enforce configured structural and result checks using R5 scope and current revisions.
-A1-08,community,src/okto_pulse/community/api/resource_gate.py,get_effective_resources; list_spec_knowledge; upload_attachment,KEEP,A1-08,"Preserve resource and KB authorship, lookup, preview and context links."
+A1-08,community,src/okto_pulse/community/api/resource_gate.py,get_effective_resources,KEEP,A1-08,"Preserve resource and KB authorship, lookup, preview and context links."
 A1-09,community,src/okto_pulse/community/api/screen_mockups.py,create_screen_mockup; update_screen_mockup,KEEP,A1-09,"Preserve rich content, editor, contextual binding and safe rendering. Retain mockup ancestry in native collection updates."
 A1-10,core,src/okto_pulse/core/services/architecture.py,SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT,MODIFY,A1-10,"Validate authored Mermaid before saving, retain exact source per design revision and render it in a sandboxed frame. Preserve Excalidraw authoring and imports."
 A1-11,community,src/okto_pulse/community/api/traceability.py,get_lineage_graph,KEEP,A1-11,"Preserve the React Flow graph, directional relations and read-only navigation."
