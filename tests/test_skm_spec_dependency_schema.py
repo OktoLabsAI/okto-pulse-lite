@@ -239,5 +239,5 @@ async def test_owned_delete_trigger_event_drift_is_rejected_fail_closed(
 def test_global_revision_census_includes_dependency_authority_once() -> None:
     assert GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES.count("spec_dependencies") == 1
     assert GLOBAL_DISCOVERY_SOURCE_TRIGGER_MANIFEST_VERSION == (
-        "gdsr-trigger-manifest-v9"
+        "gdsr-trigger-manifest-v10"
     )

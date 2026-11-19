@@ -6,10 +6,10 @@ import sqlite3
 import pytest
 
 from pulse_lite.adapters import amendment_storage_upgrade as upgrade
-from pulse_lite.adapters.current_relational_schema import (
-    APPLICATION_ID, StorageFormatError, current_schema_contract, inspect_current_schema,
+from pulse_lite.adapters.current_relational_schema import APPLICATION_ID, StorageFormatError
+from pulse_lite.adapters.historical_relational_schema import (
+    FORMAT408_SHA256, historical_schema_contract, inspect_historical_schema,
 )
-from pulse_lite.adapters.historical_relational_schema import historical_schema_contract, inspect_historical_schema
 from pulse_lite.adapters.sqlite_verification_currentness import install_verification_currentness_functions
 from pulse_lite.adapters.storage_upgrade_v043 import StorageUpgradeError, _table_fingerprint
 import test_verification_storage_upgrade as historical
@@ -42,9 +42,10 @@ def test_verified_copy_preserves_all_authoritative_rows_and_invalidates_readines
     result = upgrade.upgrade_amendment_copy(source, output)
     assert source.read_bytes() == original and not result['installation_switched']
     assert result['source_schema_version'] == 407 and result['target_schema_version'] == 408
+    assert result['target_schema_sha256'] == FORMAT408_SHA256
     with closing(sqlite3.connect(source)) as old, closing(sqlite3.connect(output)) as new:
         inspect_historical_schema(old.cursor(), version=407)
-        inspect_current_schema(new.cursor(), current_schema_contract())
+        inspect_historical_schema(new.cursor(), version=408)
         # Only DELETE gains the existing scoped erasure exception. UPDATE
         # history stays immutable, and the frozen source DDL is unchanged.
         for table in ('verification_reservations', 'verification_acceptances'):
@@ -80,9 +81,12 @@ def test_refuses_unknown_source_without_touching_it(source, tmp_path, drift):
 def test_failed_verification_never_publishes_partial_copy(source, tmp_path, monkeypatch):
     before = source.read_bytes()
     output = tmp_path / 'refused.db'
-    def refuse(*args):
-        raise StorageFormatError('controlled_target_verification_failure')
-    monkeypatch.setattr(upgrade, 'inspect_current_schema', refuse)
+    def refuse_target(cursor, contract=None, *, version=406):
+        if version == 408:
+            raise StorageFormatError('controlled_target_verification_failure')
+        return inspect_historical_schema(cursor, contract, version=version)
+
+    monkeypatch.setattr(upgrade, 'inspect_historical_schema', refuse_target)
     with pytest.raises(StorageUpgradeError):
         upgrade.upgrade_amendment_copy(source, output)
     assert source.read_bytes() == before and not output.exists()
@@ -93,7 +97,7 @@ def test_existing406_conversion_keeps_frozen407_destination():
     from pulse_lite.adapters import verification_storage_upgrade as historical
     assert historical.SCHEMA_VERSION == 407
     assert historical.current_schema_contract().objects == historical_schema_contract(407).objects
-    assert historical.current_schema_contract().objects != current_schema_contract().objects
+    assert historical.current_schema_contract().objects != historical_schema_contract(408).objects
 
 
 def test_populated_signed_history_receipts_and_waiver_are_preserved(legacy_source, tmp_path):

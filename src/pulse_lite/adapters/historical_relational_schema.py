@@ -9,27 +9,31 @@ from .current_relational_schema import APPLICATION_ID, RelationalSchemaContract,
 FORMAT406_SHA256 = "945cadedcd28c3f8fd196f13eb82037b5f3e2b8f19d3da5e43f4ab6bb6f5a9c0"
 FORMAT405_SHA256 = "9f69fa459c17edd0f0ff2537445fe4d8dc6ed61ff610ccd819b2aa55fb0c4929"
 FORMAT407_SHA256 = "0d30bff9f25fa2135290bd7bfb79dea0fb8ee125a61704fb099b2ffee2bae25e"
+FORMAT408_SHA256 = "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6"
 FORMAT406_NEW_TABLES = frozenset({"task_requirement_decisions", "task_requirement_decision_operations"})
 
 
-def historical_schema_contract(version=406):
-    if version == 407:
-        payload = json.loads(gzip.decompress(files(__package__).joinpath('format407_schema.json.gz').read_bytes()))
-        contract = RelationalSchemaContract(tuple(tuple(row) for row in payload['objects']))
-        if payload['schema_version'] != 407 or payload['schema_sha256'] != FORMAT407_SHA256 or contract.sha256 != FORMAT407_SHA256:
-            raise StorageFormatError('historical_contract')
-        return contract
-    payload = json.loads(gzip.decompress(files(__package__).joinpath("format406_schema.json.gz").read_bytes()))
+def _load_historical_contract(version: int, expected_digest: str) -> RelationalSchemaContract:
+    resource = files(__package__).joinpath(f"format{version}_schema.json.gz")
+    payload = json.loads(gzip.decompress(resource.read_bytes()))
     contract = RelationalSchemaContract(tuple(tuple(row) for row in payload["objects"]))
-    if payload["schema_version"] != 406 or payload["schema_sha256"] != FORMAT406_SHA256 or contract.sha256 != FORMAT406_SHA256:
+    if (payload["schema_version"] != version or payload["schema_sha256"] != expected_digest
+        or contract.sha256 != expected_digest):
         raise StorageFormatError("historical_contract")
+    return contract
+
+
+def historical_schema_contract(version=406):
+    digests = {406: FORMAT406_SHA256, 407: FORMAT407_SHA256, 408: FORMAT408_SHA256}
+    if version in digests:
+        return _load_historical_contract(version, digests[version])
     if version == 405:
+        contract = _load_historical_contract(406, FORMAT406_SHA256)
         contract = RelationalSchemaContract(tuple(row for row in contract.objects if row[2] not in FORMAT406_NEW_TABLES))
         if contract.sha256 != FORMAT405_SHA256:
             raise StorageFormatError("historical_contract")
-    elif version != 406:
-        raise StorageFormatError("historical_version")
-    return contract
+        return contract
+    raise StorageFormatError("historical_version")
 
 
 def inspect_historical_schema(cursor, contract=None, *, version=406):

@@ -46,3 +46,10 @@ test copies now exercise the transitions that the pinned registry actually
 offers. A third assertion now covers resuming a completed Spec in R5. The
 external wheel advertised three operations, eight guides and 38 schemas, and
 returned the typed validation envelope for an invalid write request.
+
+The format 408 contract matches all 1,043 schema definitions from the pristine
+Community tag. An external wheel converted a temporary 407 store, verified the
+408 fingerprint and preserved the exact source bytes. The storage regression
+run passed 112 tests. Its sole remaining assertion expected manifest v9 while
+the pristine Community tag already declares v10. The corrected census passed
+separately.

@@ -7,10 +7,7 @@ from pathlib import Path
 import sqlite3
 import tempfile
 
-from .current_relational_schema import (
-    SCHEMA_VERSION, StorageFormatError, _read_without_side_effects,
-    current_schema_contract, inspect_current_schema,
-)
+from .current_relational_schema import StorageFormatError, _read_without_side_effects
 from .historical_relational_schema import (
     FORMAT407_SHA256, historical_schema_contract, inspect_historical_schema,
 )
@@ -58,7 +55,7 @@ def _convert_copy(connection, target):
             raise StorageUpgradeError('source_rows_changed')
         if not events_before <= set(connection.execute('SELECT * FROM readiness_source_delta_event')):
             raise StorageUpgradeError('source_history_changed')
-        inspect_current_schema(connection.cursor(), target)
+        inspect_historical_schema(connection.cursor(), target, version=408)
         connection.commit()
     except BaseException:
         connection.rollback()
@@ -72,9 +69,7 @@ def upgrade_amendment_copy(source: Path, output: Path):
         raise StorageUpgradeError('source_file_required')
     if output.exists() or not output.parent.is_dir() or source == output:
         raise StorageUpgradeError('unused_output_file_required')
-    if SCHEMA_VERSION != 408:
-        raise StorageUpgradeError('target_version')
-    target = current_schema_contract()
+    target = historical_schema_contract(408)
     descriptor, name = tempfile.mkstemp(prefix='.pulse-amendment-upgrade-', suffix='.db', dir=output.parent)
     os.close(descriptor)
     pending = Path(name)

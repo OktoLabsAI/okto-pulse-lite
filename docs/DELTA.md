@@ -38,6 +38,11 @@ that its storage paths stay inside the selected home. An unmarked SQLite
 fixture was refused and its bytes stayed unchanged. Initialization, restart
 and SQLite backup passed the [installed wheel smoke](../inventory/local-wheel-smoke.json).
 
+The explicit 407 → 408 copy uses the frozen format 408 contract. Its 1,043
+SQLite definitions and digest match the pristine Community `v0.4.3` tag and
+the current R5 schema. The conversion validates the output before publishing
+it and verifies the source stays unchanged.
+
 ## Reviewer attribution and Q&A
 
 Board settings retain the historical fields. A saved reviewer mode of
