@@ -1208,6 +1208,18 @@ LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
     ),
 )
 
+_LITE_SPEC_REOPEN_TRANSITIONS = ("spec.move.done_to_in_progress",)
+LITE_SPEC_REOPEN_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
+    version="LITE-SPEC-REOPEN/v1",
+    leaves=_LITE_SPEC_REOPEN_TRANSITIONS,
+    preset_grants=_explicit_preset_grants(_LITE_SPEC_REOPEN_TRANSITIONS, {
+        "Spec": _LITE_SPEC_REOPEN_TRANSITIONS,
+    }),
+    historical_authorities=(
+        ("spec.move.done_to_in_progress", "spec.move.done_to_draft"),
+    ),
+)
+
 
 # Ordered oldest-to-newest.  Upgrade and normalization logic depends on this
 # order so that each introduction generation is classified independently.
@@ -1226,6 +1238,7 @@ PERMISSION_INTRODUCTION_MANIFESTS: tuple[PermissionIntroductionManifest, ...] = 
     READINESS_PERMISSION_INTRODUCTION_V1,
     LITE_IDEATION_PERMISSION_INTRODUCTION_V1,
     LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1,
+    LITE_SPEC_REOPEN_PERMISSION_INTRODUCTION_V1,
 )
 
 # Preserve the original generations for documents that still carry retired data.
@@ -1267,6 +1280,7 @@ PERMISSION_INTRODUCTION_MANIFESTS = tuple(
     READINESS_PERMISSION_INTRODUCTION_V1,
     LITE_IDEATION_PERMISSION_INTRODUCTION_V1,
     LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1,
+    LITE_SPEC_REOPEN_PERMISSION_INTRODUCTION_V1,
 ) = PERMISSION_INTRODUCTION_MANIFESTS
 
 

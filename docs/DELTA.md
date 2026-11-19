@@ -57,6 +57,10 @@ Approved to Done. Both paths retain validation of pending questions, ambiguity,
 resources, cognitive readiness, and code traceability. The existing approval
 path remains available for optional review.
 
+A completed Spec can resume execution in its current edition. The transition
+checks planning coverage, evaluation, execution readiness and dependencies
+under the existing fences. The prior review remains available in history.
+
 Spec planning coverage accepts a scenario linked to an active Task, Test or
 Bug. The regression gate accepts eligible direct Bug scenario links or a
 regression Test Card. For direct links, completion requires a conforming pass

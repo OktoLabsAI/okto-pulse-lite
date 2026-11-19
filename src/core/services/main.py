@@ -11820,11 +11820,8 @@ class SpecService:
                 phase="spec_validation",
             )
 
-        # Re-execute coverage gates + qualitative validation when moving to in_progress
-        if (
-            data.status == SpecStatus.IN_PROGRESS
-            and spec.status == SpecStatus.VALIDATED
-        ):
+        starts_execution = transition_starts_spec_execution(spec.status, data.status)
+        if starts_execution:
             card_service = CardService(self.db)
             await require_planning_coverage(card_service, spec, board, quality_enabled=False)
 
@@ -11860,12 +11857,10 @@ class SpecService:
         )
         await dependency_service.acquire_lifecycle_write_fence(board_id=spec.board_id)
 
-        if data.status == SpecStatus.IN_PROGRESS and spec.status == SpecStatus.VALIDATED:
+        if starts_execution:
             # Resolve the mutable Card/architecture population while holding the
             # same board fence as planning and delivery writers.
             await self.require_execution_contract_ready(spec)
-
-        if transition_starts_spec_execution(spec.status, data.status):
             await dependency_service.require_ready_for_execution(
                 board_id=spec.board_id,
                 spec_id=spec.id,
@@ -11890,7 +11885,7 @@ class SpecService:
         # content version. Reopen must retain concurrent reviews as Previous,
         # and start must see a rejection committed after its preview.
         spec = await self.get_spec(spec_id)
-        if data.status == SpecStatus.IN_PROGRESS and spec.status == SpecStatus.VALIDATED:
+        if starts_execution:
             self._enforce_spec_evaluation_gate(spec, board)
 
         # Assessment writers serialize on the same subject row.  Re-evaluate

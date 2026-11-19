@@ -897,7 +897,7 @@ class ListAllowedTransitionsUseCase:
                 }[verdict.blocker]
                 return f"{code}: {exc}"
 
-        if target_status == "in_progress" and spec.status == SpecStatus.VALIDATED:
+        if transition_starts_spec_execution(spec.status, target_status):
             try:
                 await services.specs.require_execution_contract_ready(spec)
             except ValueError as exc:

@@ -8,7 +8,7 @@ metadata, which makes UI affordances and automation explanations auditable.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum
 from types import MappingProxyType
 from typing import Literal, Mapping, Sequence
@@ -117,6 +117,17 @@ _REFINEMENT_COMPLETION = _edge(
         "transition_not_allowed",
     ),
     policy_compliance=True,
+)
+_SPEC_START_EXECUTION = _edge(
+    "in_progress",
+    gate="spec_evaluation",
+    preconditions=("spec_evaluation_ready", "spec_dependencies_ready"),
+    capabilities=("start",),
+    reason_codes=(
+        "spec_evaluation_required",
+        "spec_dependencies_incomplete",
+        "transition_not_allowed",
+    ),
 )
 _TEST_SCENARIO_PROGRESSION = dict(
     gate="test_scenario_progression",
@@ -307,20 +318,7 @@ SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
                     # the same edition. It preserves Current and does not
                     # unlock Spec content; only entering Draft does that.
                     _edge("approved"),
-                    _edge(
-                        "in_progress",
-                        gate="spec_evaluation",
-                        preconditions=(
-                            "spec_evaluation_ready",
-                            "spec_dependencies_ready",
-                        ),
-                        capabilities=("start",),
-                        reason_codes=(
-                            "spec_evaluation_required",
-                            "spec_dependencies_incomplete",
-                            "transition_not_allowed",
-                        ),
-                    ),
+                    _SPEC_START_EXECUTION,
                     _edge(
                         "draft",
                         gate="unlock_content",
@@ -360,6 +358,7 @@ SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
                     _edge("cancelled", **_CANCEL),
                 ],
                 "done": [
+                    replace(_SPEC_START_EXECUTION, capabilities=("start", "reopen")),
                     _edge(
                         "draft",
                         gate="reopen",

@@ -435,12 +435,9 @@ def transition_starts_spec_execution(
 ) -> bool:
     old_value = str(getattr(old_status, "value", old_status))
     new_value = str(getattr(new_status, "value", new_status))
-    # The canonical Spec lifecycle admits execution only from the validated
-    # state. Keep this predicate intentionally narrower than the Card predicate:
-    # legacy/admin-only jumps into ``in_progress`` must not silently acquire the
-    # current-edition execution marker through a preview or unrelated writer.
+    # A validated Spec can start. A completed Spec can resume in the same edition.
     return (
-        old_value == SpecStatus.VALIDATED.value
+        old_value in {SpecStatus.VALIDATED.value, SpecStatus.DONE.value}
         and new_value == SpecStatus.IN_PROGRESS.value
     )
 

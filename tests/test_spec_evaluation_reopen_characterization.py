@@ -11,6 +11,8 @@ import pytest
 from sqlalchemy import update, text
 
 from pulse_lite.adapters.sqlalchemy_models import Spec
+from pulse_lite.api.allowed_transitions import router as allowed_transitions
+from pulse_lite.api.auth_deps import get_realm_id
 import test_verification_start_transition as start
 
 adopted_context = start.adopted_context
@@ -76,6 +78,43 @@ async def test_new_approval_does_not_supersede_same_edition_rejection(classified
         assert listed.json()['active_count'] == 2
         result = await client.post('/api/v1/specs/spec/move', json={'status': 'in_progress'})
         assert result.status_code == 400 and 'reject' in result.text, result.text
+
+
+@pytest.mark.asyncio
+async def test_completed_spec_can_resume_execution_and_preserve_its_review(classified_context, tmp_path):
+    db = classified_context
+    app, _, _ = await start.four_profiles(db, tmp_path)
+    app.include_router(allowed_transitions, prefix="/api/v1")
+    app.dependency_overrides[get_realm_id] = lambda: "local"
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        await start.classify_all(client, db, "before-execution-resume")
+        await db.execute(update(Spec).where(Spec.id == "spec").values(status="validated", evaluations=[]))
+        await db.commit()
+        reviewed = await client.post("/api/v1/specs/spec/evaluations", json=start.semantic_evaluation(
+            True, "Review of the implementation scope before execution",
+        ))
+        assert reviewed.status_code == 201, reviewed.text
+        started = await client.post("/api/v1/specs/spec/move", json={"status": "in_progress"})
+        assert started.status_code == 200, started.text
+        # This fixture supplies a completed Spec for the reopen path.
+        await db.execute(update(Spec).where(Spec.id == "spec").values(status="done"))
+        await db.commit()
+        before = await db.get(Spec, "spec", populate_existing=True)
+        edition, evaluations = before.edition, deepcopy(before.evaluations)
+        preview = await client.get(f"/api/v1/boards/{before.board_id}/allowed-transitions", params={
+            "entity_type": "spec", "entity_id": "spec",
+        })
+        assert preview.status_code == 200, preview.text
+        action = next(
+            item for item in preview.json()["allowed_transitions"] if item["to_status"] == "in_progress"
+        )
+        assert action["blocked_reason"] is None
+        resumed = await client.post("/api/v1/specs/spec/move", json={"status": "in_progress"})
+        assert resumed.status_code == 200, resumed.text
+        assert resumed.json()["status"] == "in_progress"
+    after = await db.get(Spec, "spec", populate_existing=True)
+    assert after.edition == edition
+    assert after.evaluations == evaluations
 
 
 @pytest.mark.asyncio
