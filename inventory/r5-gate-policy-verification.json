@@ -1,0 +1,308 @@
+{
+  "authority": [
+    "M05",
+    "M07",
+    "M08",
+    "R06",
+    "A1-06",
+    "A1-07"
+  ],
+  "wheel_sha256": "85e53da516df4a3f16b36133908d018b318357ebc653f5650782eb90fc5e547d",
+  "frontend_tree_sha256": "f56cc920f8e188565fdf76f6ce0fe44c72bb896c44ea7f4998796a738eea5d7a",
+  "isolation": "Installed wheel outside the checkout, disposable initialized home, loopback REST and MCP.",
+  "configuration": {
+    "entry": "Header → Board → Board Config → Delivery Evidence Gate",
+    "change": "Clicked Blocking on My Board and observed the Board settings updated confirmation.",
+    "comparison": "Both boards held matching authored and recorded facts. Gate Comparison retained Advisory.",
+    "after_restart": "The stored settings, policy revisions and decisions matched before and after restarting the same wheel."
+  },
+  "before": {
+    "bug_blocking": {
+      "status": "in_progress",
+      "gate": "completion",
+      "reason": "missing_regression_test_task: create and link a fresh regression test card using one of the 1 eligible existing scenario(s) before starting this bug."
+    },
+    "bug_advisory": {
+      "status": "in_progress",
+      "gate": "completion",
+      "reason": "missing_regression_test_task: create and link a fresh regression test card using one of the 1 eligible existing scenario(s) before starting this bug."
+    },
+    "spec_ui": "The blocked In Progress action described its reason as 0 dependencies unfinished."
+  },
+  "current": {
+    "delivery": {
+      "gate-a": {
+        "policy": "blocking",
+        "scope": {
+          "task": {
+            "preview": {
+              "status": "in_progress",
+              "gate": "completion",
+              "reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items)."
+            },
+            "guide_gate": {
+              "id": "card.done.scope_progress",
+              "result": "fail",
+              "enabled": true,
+              "severity": "blocking"
+            },
+            "metrics": {
+              "implementation": {
+                "completed": 0,
+                "total": 1,
+                "percent": 0
+              },
+              "validation": {
+                "completed": 0,
+                "total": 0,
+                "percent": "unknown"
+              }
+            },
+            "transition_revision": 401324065761671,
+            "policy_revision": "3e9d2aced389458c27b13a377da2050b6c6e0510807d4b2a51dc37b5693dccf3",
+            "blocking_kinds": [
+              "criterion_pending",
+              "transition_blocked"
+            ],
+            "rest_move": 409,
+            "mcp_move": "POLICY_BLOCKED",
+            "blocked_item": "criterion_pending"
+          },
+          "test": {
+            "preview": {
+              "status": "in_progress",
+              "gate": "completion",
+              "reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items)."
+            },
+            "guide_gate": {
+              "id": "card.done.scope_progress",
+              "result": "fail",
+              "enabled": true,
+              "severity": "blocking"
+            },
+            "metrics": {
+              "implementation": {
+                "completed": 0,
+                "total": 0,
+                "percent": "unknown"
+              },
+              "validation": {
+                "completed": 0,
+                "total": 1,
+                "percent": 0
+              }
+            },
+            "transition_revision": 1283342858184310,
+            "policy_revision": "3e9d2aced389458c27b13a377da2050b6c6e0510807d4b2a51dc37b5693dccf3",
+            "blocking_kinds": [
+              "scenario_not_run",
+              "transition_blocked",
+              "transition_blocked"
+            ],
+            "rest_move": 409,
+            "mcp_move": "POLICY_BLOCKED",
+            "blocked_item": "scenario_not_run"
+          },
+          "bug": {
+            "preview": {
+              "status": "in_progress",
+              "gate": "completion",
+              "reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items)."
+            },
+            "guide_gate": {
+              "id": "card.done.scope_progress",
+              "result": "fail",
+              "enabled": true,
+              "severity": "blocking"
+            },
+            "metrics": {
+              "implementation": {
+                "completed": 0,
+                "total": 1,
+                "percent": 0
+              },
+              "validation": {
+                "completed": 1,
+                "total": 1,
+                "percent": 100
+              }
+            },
+            "transition_revision": 1684123003936177,
+            "policy_revision": "3e9d2aced389458c27b13a377da2050b6c6e0510807d4b2a51dc37b5693dccf3",
+            "blocking_kinds": [
+              "criterion_pending",
+              "transition_blocked",
+              "transition_blocked"
+            ],
+            "rest_move": 409,
+            "mcp_move": "POLICY_BLOCKED",
+            "blocked_item": "criterion_pending"
+          }
+        }
+      },
+      "gate-b": {
+        "policy": "advisory",
+        "scope": {
+          "task": {
+            "preview": {
+              "status": "in_progress",
+              "gate": "completion",
+              "reason": null
+            },
+            "guide_gate": {
+              "id": "card.done.scope_progress",
+              "result": "skipped",
+              "enabled": false,
+              "severity": "advisory"
+            },
+            "metrics": {
+              "implementation": {
+                "completed": 0,
+                "total": 1,
+                "percent": 0
+              },
+              "validation": {
+                "completed": 0,
+                "total": 0,
+                "percent": "unknown"
+              }
+            },
+            "transition_revision": 487896839413296,
+            "policy_revision": "61268e243e6addeaf00d654a10b435998232b0b439e9be99200ef050b7fe457f",
+            "blocking_kinds": []
+          },
+          "test": {
+            "preview": {
+              "status": "in_progress",
+              "gate": "completion",
+              "reason": null
+            },
+            "guide_gate": {
+              "id": "card.done.scope_progress",
+              "result": "skipped",
+              "enabled": false,
+              "severity": "advisory"
+            },
+            "metrics": {
+              "implementation": {
+                "completed": 0,
+                "total": 0,
+                "percent": "unknown"
+              },
+              "validation": {
+                "completed": 0,
+                "total": 1,
+                "percent": 0
+              }
+            },
+            "transition_revision": 2858347385672762,
+            "policy_revision": "61268e243e6addeaf00d654a10b435998232b0b439e9be99200ef050b7fe457f",
+            "blocking_kinds": [
+              "transition_blocked"
+            ]
+          },
+          "bug": {
+            "preview": {
+              "status": "in_progress",
+              "gate": "completion",
+              "reason": null
+            },
+            "guide_gate": {
+              "id": "card.done.scope_progress",
+              "result": "skipped",
+              "enabled": false,
+              "severity": "advisory"
+            },
+            "metrics": {
+              "implementation": {
+                "completed": 0,
+                "total": 1,
+                "percent": 0
+              },
+              "validation": {
+                "completed": 1,
+                "total": 1,
+                "percent": 100
+              }
+            },
+            "transition_revision": 1581091187365617,
+            "policy_revision": "61268e243e6addeaf00d654a10b435998232b0b439e9be99200ef050b7fe457f",
+            "blocking_kinds": [
+              "transition_blocked"
+            ]
+          }
+        }
+      }
+    },
+    "discovery": {
+      "ideation": {
+        "preview": {
+          "status": "evaluating",
+          "gate": "ideation_done",
+          "reason": "resource_gate_missing_resources: Cannot complete ideation 'gate-idea': missing mandatory resource(s): Architecture, Mockup. Attach the resource(s) or mark each one as N/A before completing."
+        },
+        "rest_move": 409,
+        "mcp_move": "POLICY_BLOCKED",
+        "reason": "resource_gate_missing_resources",
+        "transition_revision": 1849820693058638
+      },
+      "refinement": {
+        "preview": {
+          "status": "review",
+          "gate": "refinement_done",
+          "reason": "resource_gate_missing_resources: Cannot complete refinement 'gate-refinement': missing mandatory resource(s): Architecture, Mockup. Attach the resource(s) or mark each one as N/A before completing."
+        },
+        "rest_move": 409,
+        "mcp_move": "POLICY_BLOCKED",
+        "reason": "resource_gate_missing_resources",
+        "transition_revision": 2034180244062429
+      },
+      "spec": {
+        "preview": {
+          "status": "review",
+          "gate": "spec_evaluation",
+          "reason": "spec_validation_gate_required: Spec Validation Gate is enabled on this board. Admit the Spec for validation, submit its evidence, then start execution."
+        },
+        "rest_move": 409,
+        "mcp_move": "POLICY_BLOCKED",
+        "reason": "spec_validation_gate_required",
+        "transition_revision": 2935208267319937
+      }
+    }
+  },
+  "advisory_completion_after_restart": {
+    "task": {
+      "transport": "rest",
+      "status": "done"
+    },
+    "test": {
+      "transport": "mcp",
+      "status": "done"
+    },
+    "bug": {
+      "transport": "rest",
+      "status": "done"
+    }
+  },
+  "contract_comparison": {
+    "installed_openapi_identical": true,
+    "path_count": 346,
+    "mcp_contract_files_changed": false
+  },
+  "tests": {
+    "focused_backend_passed": 121,
+    "backend_completion_regressions_passed": 37,
+    "backend_ideation_refinement_and_spec_gate_regressions_passed": 84,
+    "focused_frontend_passed": 169,
+    "installed_chromium_passed": 2,
+    "installed_chromium_suite": "frontend/tests/e2e/installed-delivery-gates.spec.ts"
+  },
+  "screenshots": {
+    "output/playwright/r5-gate-policy/bug-delivery-advisory.png": "1eb8eb705d55bcb20de86e43cfd82cca55d3ef89c40d8107531f4ecf50ddb4e1",
+    "output/playwright/r5-gate-policy/bug-delivery-blocking.png": "7a3287a57e1039ac209fce22e467c20fa4f411bfeddcdb94e55d0c57bebcb466",
+    "output/playwright/r5-gate-policy/ideation-resource-gate.png": "2acdead49e9a8893482b936117be1fbc86bac279fb33af3edce9c1c6caaf2772",
+    "output/playwright/r5-gate-policy/refinement-resource-gate.png": "e084440ea7cd54d5e4268c49158144d890626448bca06eb9f1cb43b3a983ead2",
+    "output/playwright/r5-gate-policy/spec-validation-before.png": "7eae4959fc91987dcc828d0da2738f56a6058839b8375923ac3b183bc8f3203c",
+    "output/playwright/r5-gate-policy/spec-validation-gate.png": "47512580aab2ea2a7ea6658cd3b746865159beaf5ae1e2da5453f21d2a8ccffe"
+  }
+}

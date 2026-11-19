@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27079,
-    "MODIFY": 3209,
+    "KEEP": 27056,
+    "MODIFY": 3232,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -21265,7 +21265,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/specs/SpecModal.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/specs/SpecPlanningSummary.tsx": {
@@ -21409,7 +21409,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx": {
@@ -38933,7 +38933,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx": {
@@ -115393,79 +115393,79 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#CARD_STATUS_COLORS::231": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ChoiceAnswerForm::889": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ChoiceOptionsDisplay::864": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#HistoryTab::833": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ModalTab::177": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#QATab:QATab:962": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ReferenceSubTab::202": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ResourceSubTab::201": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SPEC_VALIDATION_REQUIRED_CODE::241": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STATUS_COLORS::221": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STATUS_ICON::211": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STRUCTURED_ENTITY_BY_FIELD::278": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModalProps::166": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecSnapshotReloadOptions::204": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#StructuredCollectionField::270": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#StructuredObjectEntity::262": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#TestScenariosTab::291": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecPlanningSummary.tsx#<module>::1": {
@@ -115833,7 +115833,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx#<module>::1": {

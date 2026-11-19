@@ -109,6 +109,19 @@ regression Test Card. For direct links, completion requires a conforming pass
 recorded after Bug creation. These paths keep the underlying configuration,
 scope checks and existing Test Card flows.
 
+## Transition gate diagnostics
+
+The Bug preview and write path use the same regression eligibility service.
+For a Bug with a current passed direct regression scenario, the preview
+reports remaining configured completion blockers from the recorded scope.
+The native transition probe calls the existing REST route and `pulse_next`.
+The REST and MCP response schemas retain their existing fields.
+
+The disabled In Progress action in the Spec modal describes the reason
+returned by the service. When the service reports blocked dependencies, the
+existing link still opens the Dependencies tab.
+[Installed gate and restart verification](../inventory/r5-gate-policy-verification.json).
+
 ## MCP preparation and progress
 
 Eight versioned guide bodies, their byte budgets and content hashes are in

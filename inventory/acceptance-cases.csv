@@ -14,8 +14,8 @@ A12,graph navigation + minimap + status,PASS,inventory/r5-a1-lineage-verificatio
 A13,zoom/pan/fullscreen,PASS,inventory/r5-a1-lineage-verification.json
 A14,ausência de escrita ao abrir diagrama.,PASS,inventory/r5-a1-lineage-verification.json
 A15,board settings sem perda de campos não removidos,PARTIAL,GATE_MATRIX.csv; frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx
-A16,"gates editáveis, persistentes e efetivos",PENDING,
-A17,duas policies diferentes decidem de forma diferente,PENDING,
+A16,"gates editáveis, persistentes e efetivos",PARTIAL,inventory/r5-gate-policy-verification.json
+A17,duas policies diferentes decidem de forma diferente,PASS,inventory/r5-gate-policy-verification.json
 A18,guidelines CRUD/revisões/escopos,PENDING,
 A19,guidelines entram no contexto,PARTIAL,tests/test_lineage_query_transport.py verifies the board context binding before MCP registration
 A20,design system CRUD e vinculação,PASS,inventory/r5-a1-design-resources-verification.json
@@ -48,7 +48,7 @@ A46,erros tipados e idempotência,PARTIAL,tests/test_lite_completion.py; tests/t
 A47,concorrência otimista.,PARTIAL,tests/test_lite_completion.py; tests/test_lite_mcp_spec_children.py; tests/test_lite_mcp_discovery.py; tests/test_lite_mcp_messages.py
 A48,autor=avaliador permitido,PARTIAL,tests/test_lite_reviewer_attribution.py; tests/test_lite_ideation_lifecycle.py; tests/test_lite_mcp_messages.py
 A49,sem aprovação humana obrigatória,PARTIAL,tests/test_lite_ideation_lifecycle.py; tests/test_lite_completion.py
-A50,gates estruturais ainda bloqueiam quando configurados,CHECKPOINT,tests/test_lite_completion.py
+A50,gates estruturais ainda bloqueiam quando configurados,PASS,inventory/r5-gate-policy-verification.json
 A51,mesma Spec aceita novo escopo em andamento,PENDING,
 A52,recalcula percentuais sem apagar progressos,PARTIAL,tests/test_lite_scope_progress.py
 A53,cenário compartilhado contado uma vez,PARTIAL,tests/test_lite_scope_progress.py
@@ -79,9 +79,9 @@ A77,Critério órfão e scenario não validado impedem false-positive de conclus
 A78,Scenario compartilhado conta apenas uma vez na Spec.,PASS,inventory/r5-scope-progress-verification.json
 A79,Mudança relevante de escopo/revisão invalida resultados stale e recalcula indicadores corretamente.,PASS,inventory/r5-scope-progress-verification.json
 A80,"`pulse_next` e `pulse_report_progress` mantêm idempotência, atomicidade, revisão e razões de bloqueio.",PASS,inventory/r5-scope-progress-verification.json
-A81,"Gates de Ideation, Refinement e Spec permanecem em serviço e na UI.",PARTIAL,inventory/r5-a1-resource-gate-verification.json
-A82,Gates de Task/Test/Bug/Delivery são configuráveis por board e bloqueiam transições indevidas.,PENDING,
-A83,"Duas políticas diferentes produzem resultados determinísticos distintos, persistidos após restart.",PENDING,
+A81,"Gates de Ideation, Refinement e Spec permanecem em serviço e na UI.",PASS,inventory/r5-gate-policy-verification.json
+A82,Gates de Task/Test/Bug/Delivery são configuráveis por board e bloqueiam transições indevidas.,PASS,inventory/r5-gate-policy-verification.json
+A83,"Duas políticas diferentes produzem resultados determinísticos distintos, persistidos após restart.",PASS,inventory/r5-gate-policy-verification.json
 A84,"Resources e KB mantêm CRUD, edição, preview, escopo, versão e links existentes.",PENDING,
 A85,"Mermaid arquitetural pode ser criado, renderizado e reeditado a partir do fonte versionado.",PASS,inventory/r5-a1-mermaid-verification.json
 A86,Erro de Mermaid não destrói resource anteriormente válido.,PASS,inventory/r5-a1-mermaid-verification.json

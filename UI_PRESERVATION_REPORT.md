@@ -55,6 +55,18 @@ were visible in the original Bug Delivery tab.
 [Board](output/playwright/r5-board-scope-progress/installed-board-progress.png),
 [Bug](output/playwright/r5-board-scope-progress/installed-bug-progress.png).
 
+Chromium opened Resource Gate in the original Ideation and Refinement
+Resources tabs and verified the missing Architecture and Mockup rows. In
+the Spec modal, the disabled In Progress action now describes the backend
+validation blocker. Board Config showed the persisted policy for both boards,
+and Bug Delivery showed the configured difference for identical progress.
+[Ideation](output/playwright/r5-gate-policy/ideation-resource-gate.png),
+[Refinement](output/playwright/r5-gate-policy/refinement-resource-gate.png),
+[Spec before](output/playwright/r5-gate-policy/spec-validation-before.png),
+[Spec after](output/playwright/r5-gate-policy/spec-validation-gate.png),
+[Blocking Bug](output/playwright/r5-gate-policy/bug-delivery-blocking.png),
+[Advisory Bug](output/playwright/r5-gate-policy/bug-delivery-advisory.png).
+
 The first R02 candidate passed the same 16 desktop and mobile cases.
 [Candidate captures](output/playwright/r5-candidate) and the
 [pixel measurements](inventory/visual-comparison.json) compare 28 viewport

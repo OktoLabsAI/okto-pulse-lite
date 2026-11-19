@@ -284,7 +284,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/ports/application_services.py"): ("M02/M03/K09", "Expose native Knowledge inheritance to the Spec create command."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py"): ("M02/M03", "Share the validation summary projection with the Lite writer in its transaction."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py"): ("M02/M03/K09", "Resolve eligible ancestor Knowledge for a Refinement fallback and preserve existing source assignments."),
-    ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M03/M05/M07/M08/R06", "Project native Spec start, progress and regression gates."),
+    ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M03/M05/M07/M08/R06/A1-07", "Project native Spec start and progress gates. Use the same recorded Bug regression results in preview and mutation."),
     **{
         ("core", f"src/okto_pulse/core/application/use_cases/{module}.py"): (
             "M02/M03", "Let the Lite transport commit native discovery authoring with its request receipt.",
@@ -303,6 +303,8 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): ("M05/M08/R01/R02", "Describe progress validation and preserve author separation guidance."),
     ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M05/M08/R05/A1-05", "Allow a native transition using recorded progress and show current criterion and scenario progress in the Delivery tab."),
     ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05", "Verify the native move using recorded progress in the existing Delivery panel."),
+    ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/A1-06", "Display the actual Spec start blocker and keep the dependency link when the dependency gate supplies blocking facts."),
+    ("community", "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx"): ("M08/A1-06", "Verify that the Spec start diagnostic uses the actual blocked gate."),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"): ("M06", "Verify Scenario authoring in the active Spec edition with optimistic snapshots."),
     ("community", "frontend/src/components/traceability/LineagePathsPanel.test.tsx"): ("M07", "Verify the corrective Bug edge and its declared source in the native lineage panel."),
     ("community", "frontend/src/components/traceability/lineageQueryTypes.ts"): ("M07", "Expose the native corrects relation in source lineage paths."),

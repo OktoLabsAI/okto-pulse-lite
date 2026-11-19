@@ -58,13 +58,18 @@ matched after restart. The original Delivery readiness endpoint served its
 existing contract. Focused suites passed 17 backend and 88 frontend tests.
 [Installed verification](inventory/r5-board-scope-progress-verification.json).
 
-The A1-06 native Resource Gate checkpoint exercises blocked Ideation and
-Refinement completion over REST and Lite MCP, including unchanged lifecycle
-state and revision. The installed wheel returns a typed HTTP 409 for the
-Ideation and completes a Refinement when its ancestor has valid N/A records.
-Sixteen focused regressions passed. A81 still requires browser and full
-gate coverage.
-[Resource Gate evidence](inventory/r5-a1-resource-gate-verification.json).
+A81–A83 passed on the installed wheel. REST and MCP rejected Ideation and
+Refinement completion with the Resource Gate reason, and the Spec start with
+the configured validation reason. Chromium verified those diagnostics in the
+original modals. Matching Task, Test and Bug scopes were blocked under
+Blocking and could move to Done under Advisory. The policy was changed using
+Board Config. Its values, revisions and decisions matched after restarting
+the same wheel. The Bug preview accepted the previously recorded passing
+regression scenario and identified the actual remaining implementation blocker.
+This also verifies A17 and A50. A16 remains partial because the installed
+edit and restart exercise covered the Delivery Evidence Gate control.
+Focused suites passed 121 backend, 169 frontend and two installed Chromium tests.
+[Installed gate verification](inventory/r5-gate-policy-verification.json).
 
 The A1-13 revision checkpoint keeps legacy guideline metric definitions
 available for inspection and omits authoring controls from the editor.

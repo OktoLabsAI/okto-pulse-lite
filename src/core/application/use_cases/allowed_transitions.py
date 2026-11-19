@@ -956,13 +956,18 @@ class ListAllowedTransitionsUseCase:
         if not bug_regression_gate_applies(facts):
             return False, None
 
+        direct_test_ids = getattr(card, "linked_test_task_ids", None) or []
+        if not direct_test_ids and await services.cards._has_direct_bug_regression(
+            card, require_passed=target == CardStatus.DONE,
+        ):
+            return True, None
+
         from core.services.amendment_revision import (
             AmendmentRevisionService,
         )
         from core.services.bug_regression_scenarios import (
             BugRegressionGateValidator,
             BugRegressionScenarioEligibilityResolver,
-            direct_regression_scenario_ready,
         )
         from core.services.main import (
             _amendment_regression_test_task_ids,
@@ -979,20 +984,13 @@ class ListAllowedTransitionsUseCase:
         )
         from core.services.amendment_coverage import current_amendment_facts
         amendment_facts = await current_amendment_facts(services.cards.db, amendment_rows)
-        effective_test_ids = list(
-            getattr(card, "linked_test_task_ids", None) or []
-        ) or _amendment_regression_test_task_ids(amendment_rows)
+        effective_test_ids = direct_test_ids or _amendment_regression_test_task_ids(amendment_rows)
         if not effective_test_ids:
             origin_task = (
                 await services.cards.get_card(card.origin_task_id)
                 if getattr(card, "origin_task_id", None)
                 else None
             )
-            if direct_regression_scenario_ready(
-                bug_card=card, spec=spec, origin_task=origin_task,
-                require_passed=target == CardStatus.DONE,
-            ):
-                return True, None
             eligibility = (
                 BugRegressionScenarioEligibilityResolver().resolve(
                     bug_card=card,

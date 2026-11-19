@@ -2141,15 +2141,12 @@ export function SpecModal({
   );
   const blockedStartTransition = policyTransitionPreview.status === 'ready'
     ? policyTransitionPreview.transitions.find((transition) => (
-      transition.to_status === 'in_progress'
-      && (
-        transition.reason_codes.includes('spec_dependencies_incomplete')
-        || transition.reason_codes.includes('spec_dependency_incomplete')
-        || (dependencyReadiness?.blocking_count ?? 0) > 0
-      )
-      && !isAllowedTransitionActionable(transition)
+      transition.to_status === 'in_progress' && !isAllowedTransitionActionable(transition)
     )) ?? null
     : null;
+  const dependencyBlockedStart = blockedStartTransition?.blocked_facts?.spec_id === spec.id
+    && (dependencyReadiness?.blocking_count ?? 0) > 0;
+  const startBlockDescriptionId = `spec-${spec.id}-start-blocked-reason`;
   const canSubmitValidation = (
     nextStatuses.includes('validated')
     || specValidationSubmissionRequired
@@ -2298,17 +2295,17 @@ export function SpecModal({
               <button
                 type="button"
                 disabled
-                aria-describedby={`spec-${spec.id}-dependency-blocked-reason`}
+                aria-describedby={startBlockDescriptionId}
                 className={`inline-flex cursor-not-allowed items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium opacity-55 ${STATUS_COLORS.in_progress}`}
               >
                 <ChevronRight size={12} />
                 {SPEC_STATUS_LABELS.in_progress}
               </button>
             )}
-            {blockedStartTransition && dependencyReadiness && (
+            {blockedStartTransition && dependencyBlockedStart && dependencyReadiness && (
               <button
                 type="button"
-                id={`spec-${spec.id}-dependency-blocked-reason`}
+                id={startBlockDescriptionId}
                 onClick={() => openDependencies('depends_on')}
                 className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300 dark:hover:bg-amber-900/40"
                 title={
@@ -2323,6 +2320,13 @@ export function SpecModal({
                   ? `blocked · ${archivedDependencyBlockerCount} archived`
                   : 'unfinished'}
               </button>
+            )}
+            {blockedStartTransition && !dependencyBlockedStart && (
+              <p id={startBlockDescriptionId} className="inline-flex items-center gap-1 text-xs text-amber-800 dark:text-amber-300">
+                <AlertTriangle size={12} aria-hidden="true" />
+                {blockedStartTransition.blocked_reason?.replace(/^[a-z][a-z0-9_]*:\s*/, '')
+                  || 'Review the Spec requirements before starting execution.'}
+              </p>
             )}
           </div>
         )}

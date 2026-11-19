@@ -34,6 +34,7 @@ from pulse_lite.adapters.sqlalchemy_models import (
 from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
 from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.api import allowed_transitions as transitions_api
 from pulse_lite.api import cards as cards_api, ideations as ideations_api, refinements as refinements_api, specs as specs_api
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_transition
@@ -102,10 +103,14 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         async with open_uow(ActorContext("owner", "rest", actor_kind="user", realm_id="local")) as uow:
             yield uow
 
-    for module, prefix in ((cards_api, "/cards"), (ideations_api, ""), (refinements_api, ""), (specs_api, "")):
+    for module, prefix in (
+        (cards_api, "/cards"), (ideations_api, ""), (refinements_api, ""), (specs_api, ""), (transitions_api, ""),
+    ):
         app.include_router(module.router, prefix=prefix)
         app.dependency_overrides[module.require_user] = lambda: "owner"
         app.dependency_overrides[module.get_unit_of_work] = rest_uow
+
+    app.dependency_overrides[transitions_api.get_realm_id] = lambda: "local"
 
     try:
         async with factory.begin() as session:
@@ -231,6 +236,15 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     assert isinstance(detail, dict) and detail.get("code") == "scope_progress_incomplete", result.text
                     assert failure in {item["kind"] for item in detail["details"]["pending"]}
 
+            async def bug_completion_preview():
+                response = await rest.get("/boards/work/allowed-transitions", params={
+                    "entity_type": "card", "entity_id": "bug",
+                })
+                assert response.status_code == 200, response.text
+                return next(
+                    edge for edge in response.json()["allowed_transitions"] if edge["to_status"] == "done"
+                )
+
             async def report(kind, identity, request_id, **results):
                 next_work = await guide(kind, identity)
                 return await tool("pulse_report_progress", card_id=identity, request_id=request_id,
@@ -335,8 +349,11 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             await move("card", "unplanned")
 
             await report("task", "task", "implementation", criterion_results=[{"criterion_id": "result", "status": "done"}])
-            await report("bug", "bug", "repair", criterion_results=[{"criterion_id": "repair", "status": "done"}],
+            await report("bug", "bug", "regression-only",
                          scenario_results=[{"scenario_id": "scenario", "status": "passed", "validated_revision": 1}])
+            assert (await bug_completion_preview())["blocked_reason"].startswith("scope_progress_incomplete:")
+            await move("card", "bug", failure="criterion_pending")
+            await report("bug", "bug", "repair", criterion_results=[{"criterion_id": "repair", "status": "done"}])
             async with factory() as session, CommunityUnitOfWork(session, actor=agents["work"]) as uow:
                 await uow.begin_write()
                 spec = await session.get(Spec, "spec")
@@ -354,7 +371,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                          scenario_results=[{"scenario_id": "scenario", "status": "passed", "validated_revision": 2}])
             await move("card", "task")
             await move("card", "test")
+            assert (await bug_completion_preview())["blocked_reason"] is None
             bug_before = await guide("bug", "bug")
+            assert "transition:done" in bug_before["next_actions"]
             done_bug = await transition("bug", "bug", "complete", "done-bug", bug_before["transition_revision"])
             assert not done_bug.isError, done_bug.content
             assert done_bug.structuredContent["state"] == "done"

@@ -294,6 +294,32 @@ describe('SpecModal Dependencies workspace', () => {
     expect(screen.getByText('Introduced in Spec v3')).toBeInTheDocument();
   });
 
+  it('describes the validation blocker without attributing it to dependencies', async () => {
+    apiMock.getSpec.mockResolvedValue({
+      ...spec,
+      status: 'review',
+      dependency_readiness: { ...readiness, can_start: true, blocking_count: 0 },
+    });
+    const transition = transitionEnvelope();
+    apiMock.getAllowedTransitions.mockResolvedValue({
+      ...transition,
+      current_status: 'review',
+      allowed_transitions: [{
+        ...transition.allowed_transitions[0],
+        gate: 'spec_evaluation',
+        blocked_reason: 'spec_validation_gate_required: Spec Validation Gate is enabled on this board.',
+        blocked_facts: null,
+        reason_codes: ['spec_dependencies_incomplete', 'spec_validation_gate_required'],
+      }],
+    });
+    renderModal();
+
+    const start = await screen.findByRole('button', { name: 'In Progress' });
+    expect(start).toBeDisabled();
+    expect(start).toHaveAccessibleDescription('Spec Validation Gate is enabled on this board.');
+    expect(screen.queryByRole('button', { name: /dependencies unfinished/i })).not.toBeInTheDocument();
+  });
+
   it('ignores an older dependency reload after a newer manual reload resolves first', async () => {
     const dependencyReload = deferred<Spec>();
     const manualReload = deferred<Spec>();
