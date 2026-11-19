@@ -14,8 +14,9 @@ from core.domain.enums import CardStatus, CardType
 from core.domain.scope_progress import ScopeProgress
 from core.events.types import CardMoved, IdeationMoved, RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated
 from pulse_lite.adapters.sqlalchemy_models import (
-    ActivityLog, Card, DomainEventRow, LiteCardProgressRevisionRow, LiteCorrectiveLinkRow,
-    LiteMutationReceiptRow, LiteProgressResultRow, Spec,
+    ActivityLog, Card, Comment, DomainEventRow, Ideation, IdeationQAItem,
+    LiteCardProgressRevisionRow, LiteCorrectiveLinkRow, LiteMutationReceiptRow,
+    LiteProgressResultRow, QAItem, Refinement, RefinementQAItem, Spec, SpecQAItem,
 )
 
 
@@ -27,11 +28,34 @@ _LIFECYCLE_EVENTS = {
     "card": CardMoved.event_type, "ideation": IdeationMoved.event_type,
     "refinement": RefinementMoved.event_type, "spec": SpecMoved.event_type, "story": StoryMoved.event_type,
 }
+_THREAD_PARENTS = {"card": Card, "ideation": Ideation, "refinement": Refinement, "spec": Spec}
+_QUESTION_MODELS = {"card": QAItem, "ideation": IdeationQAItem, "refinement": RefinementQAItem, "spec": SpecQAItem}
 
 
 class CommunityLiteProgressStore:
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
+
+    async def thread_parent(self, *, board_id: str, kind: str, identity: str):
+        model = _THREAD_PARENTS[kind]
+        columns = [model.status, model.archived]
+        if kind == "card":
+            columns.append(model.card_type)
+        return (await self.session.execute(select(*columns).where(
+            model.board_id == board_id, model.id == identity,
+        ))).one_or_none()
+
+    async def thread_records(self, *, kind: str, identity: str, discussion: bool):
+        model = Comment if discussion else _QUESTION_MODELS[kind]
+        records = await self.session.stream_scalars(
+            select(model).where(getattr(model, f"{kind}_id") == identity)
+            .order_by(model.created_at, model.id).execution_options(yield_per=100)
+        )
+        try:
+            async for record in records:
+                yield record
+        finally:
+            await records.close()
 
     async def lifecycle_event_head(self, *, board_id: str, entity_kind: str, entity_id: str) -> str | None:
         return await self.session.scalar(

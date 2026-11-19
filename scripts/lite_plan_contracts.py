@@ -23,6 +23,9 @@ REVISION = {"type": "integer", "minimum": 0}
 CURSOR = {"type": "string", "minLength": 1, "maxLength": 2048}
 LIMIT = {"type": "integer", "minimum": 1, "maximum": 100, "default": 25}
 BOOLEAN = {"type": "boolean"}
+THREAD_REVISION = {"type": "integer", "minimum": 1, "maximum": 2**52}
+CARD_SCOPE_TYPES = ("card", "task", "test", "bug")
+QUESTION_SCOPE_TYPES = ("ideation", "refinement", "spec", *CARD_SCOPE_TYPES)
 
 
 def ref(name: str) -> dict:
@@ -103,6 +106,44 @@ def versioned_spec_child(identity: str, create: dict, patch: dict, **scope: dict
     return {"oneOf": [
         closed({**shared, "patch": create}, *shared, "patch"),
         closed({**shared, identity: IDENTIFIER, "patch": patch}, *shared, identity, "patch"),
+    ]}
+
+
+def message_input() -> dict:
+    card = closed({"type": choices(*CARD_SCOPE_TYPES), "id": IDENTIFIER}, "type", "id")
+    target = closed({"type": choices(*QUESTION_SCOPE_TYPES), "id": IDENTIFIER}, "type", "id")
+    text = TEXT | {"pattern": r"\S"}
+    shared = {
+        "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+        "request_id": IDENTIFIER | {"pattern": r"\S"},
+    }
+    required = (*shared, "scope_ref", "message_type")
+    answer = {
+        **shared, "message_type": constant("answer"), "reply_to": IDENTIFIER,
+        "expected_revision": THREAD_REVISION, "body": text,
+        "selected": array(IDENTIFIER, minItems=1, uniqueItems=True),
+    }
+    answer_required = (*required, "reply_to", "expected_revision")
+    return {"type": "object", "oneOf": [
+        closed({**shared, "scope_ref": card, "message_type": constant("comment"), "body": text}, *required, "body"),
+        closed({**shared, "scope_ref": target, "message_type": constant("question"), "body": text}, *required, "body"),
+        closed({
+            **shared, "scope_ref": target, "message_type": constant("choice"), "body": text,
+            "choices": array(ref("LiteChoice"), minItems=2),
+            "choice_mode": choices("choice", "multi_choice"), "allow_free_text": BOOLEAN,
+        }, *required, "body", "choices"),
+        closed({
+            **answer, "scope_ref": target, "reply_kind": constant("question"),
+        }, *answer_required, allOf=[
+            {"anyOf": [{"required": ["body"]}, {"required": ["selected"]}]},
+            {
+                "if": {"properties": {"scope_ref": card}},
+                "then": {"required": ["body"], "not": {"required": ["selected"]}},
+            },
+        ]),
+        closed({
+            **answer, "scope_ref": card, "reply_kind": constant("choice_comment"),
+        }, *answer_required, "reply_kind", anyOf=[{"required": ["body"]}, {"required": ["selected"]}]),
     ]}
 
 
@@ -337,7 +378,7 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "target_type": choices(*targets["enum"], "context", "lineage", "resource"),
-            "profile": choices("summary", "full", "effective", "dependencies"),
+            "profile": choices("summary", "full", "effective", "dependencies", "questions", "discussion"),
         }, "board_id", "target_type", allOf=[
             {
                 "if": {"properties": {"target_type": constant("lineage")}, "required": ["target_type"]},
@@ -389,8 +430,18 @@ def input_for(models: dict, tools: dict) -> dict:
                 },
                 "then": {
                     "required": ["target_id"],
-                    "properties": {"profile": choices("summary", "full")},
-                    "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
+                    "if": {
+                        "properties": {"profile": choices("questions", "discussion")}, "required": ["profile"],
+                    },
+                    "then": {
+                        "properties": {"target_type": choices(*(kind for kind in QUESTION_SCOPE_TYPES if kind != "card"))},
+                        "if": {"properties": {"profile": constant("discussion")}},
+                        "then": {"properties": {"target_type": choices("task", "test", "bug")}},
+                    },
+                    "else": {
+                        "properties": {"profile": choices("summary", "full")},
+                        "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
+                    },
                 },
             },
         ]),
@@ -424,11 +475,7 @@ def input_for(models: dict, tools: dict) -> dict:
                    minProperties=1),
             scope_ref=closed({"type": constant("spec"), "id": IDENTIFIER}, "type", "id"),
         ),
-        "pulse_message_post": closed({
-            **board, **request, "scope_ref": ref("LiteEntityReference"),
-            "message_type": choices("comment", "question", "answer", "choice"),
-            "body": TEXT, "reply_to": IDENTIFIER, "choices": array(ref("LiteChoice"), minItems=2),
-        }, "board_id", "scope_ref", "request_id", "message_type", "body"),
+        "pulse_message_post": message_input(),
         "pulse_transition": {"type": "object", "oneOf": transition_variants},
         "pulse_retire": closed({
             **target_actions, "action": choices("archive", "cancel", "retire", "restore"),
@@ -561,7 +608,10 @@ def lite_models() -> dict:
             "scenario_id": IDENTIFIER, "status": choices("passed", "failed", "blocked", "not_run", "stale"),
             "validated_revision": REVISION, "notes": TEXT, "evidence": ref("TestScenarioEvidence"),
         }, "scenario_id", "status", "validated_revision"),
-        "LiteChoice": closed({"id": IDENTIFIER, "label": TEXT}, "id", "label"),
+        "LiteChoice": closed({
+            "id": IDENTIFIER | {"pattern": r"\S"}, "label": TEXT | {"pattern": r"\S"},
+            "recommended": BOOLEAN, "tradeoff": nullable({"type": "string"}),
+        }, "id", "label"),
         "LiteKnowledgeProposal": closed({"title": TEXT, "body": TEXT, "supersedes": array(IDENTIFIER)}, "title", "body"),
         "LiteError": closed({
             "code": choices("VALIDATION_ERROR", "CONFLICT", "POLICY_BLOCKED", "NOT_FOUND", "UNSUPPORTED_ACTION", "STORE_INCOMPATIBLE"),
@@ -607,6 +657,10 @@ def output_for() -> dict:
     message = {"anyOf": [ref(model) for model in (
         "CommentResponse", "QAResponse", "SpecQAResponse", "IdeationQAResponse", "RefinementQAResponse",
     )]}
+    thread = closed({
+        "thread": choices("questions", "discussion"), "items": array(message, maxItems=100),
+        "total_hint": REVISION, "next_cursor": nullable(CURSOR),
+    }, "thread", "items", "total_hint", "next_cursor")
     outcomes = array(ref("LiteGateResult"))
     next_guide = closed({
         "target": ref("LiteEntityReference"), "revision": REVISION, "lifecycle": IDENTIFIER,
@@ -637,7 +691,7 @@ def output_for() -> dict:
         },
         "pulse_read": {
             "result": {"anyOf": [
-                entity, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
+                entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 *(ref(name) for name in (
                     "BoardSummary", "StorySummary", "IdeationSummary", "RefinementSummary", "SpecSummary", "CardSummary",
                 )),
@@ -685,7 +739,7 @@ def output_for() -> dict:
             "revision": REVISION, "graph_impacts": array(ref("LiteEntityReference")),
         },
         "pulse_decision_save": {"decision": ref("Decision"), "revision": REVISION, "supersedes": nullable(IDENTIFIER)},
-        "pulse_message_post": {"message": message, "thread_revision": REVISION},
+        "pulse_message_post": {"message": message, "thread_revision": THREAD_REVISION},
         "pulse_transition": {"state": IDENTIFIER, "revision": REVISION, "gates": outcomes},
         "pulse_retire": {"lifecycle_result": IDENTIFIER, "revision": REVISION, "impacts": array(ref("LiteEntityReference"))},
         "pulse_knowledge_search": {

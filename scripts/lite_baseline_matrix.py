@@ -137,7 +137,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01", "Introduce Ideation lifecycle and Spec start permissions in separate generations."),
     ("core", "src/okto_pulse/core/domain/quality_assessment_lifecycle.py"): ("M03/M04/M08", "Recognize Spec review as the Checklist admission point for boards offering direct start."),
     ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M03/M08", "Apply the native dependency fence to Spec starts from review."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M03/M05/M07/M08/R01/R05/R06", "Use current scope for native completion and enforce configured gates for a Spec start from review."),
+    ("core", "src/okto_pulse/core/services/main.py"): ("M03/M05/M07/M08/R01/R05/R06", "Apply current-scope completion and Spec start gates, and use subsecond timestamps for Card discussion writes."),
     ("core", "src/okto_pulse/core/services/delivery_evidence.py"): ("M05/M08/R03/R05", "Use current scope results for Lite completion and keep evidence recording and projections."),
     ("core", "src/okto_pulse/core/services/delivery_readiness_lifecycle.py"): ("M05/M08", "Evaluate the same progress gate in native completion readiness."),
     ("core", "src/okto_pulse/core/services/bug_regression_scenarios.py"): ("M07/M08/R06", "Allow direct eligible regression scenarios while preserving fresh validation and scope."),
@@ -253,6 +253,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             "create_refinement", "update_refinement", "link_story_to_ideation",
         }:
             verification = "CHECKPOINT native writer via Lite MCP; tests/test_lite_mcp_discovery.py"
+        elif destination == "pulse_message_post" or name in {"list_comments", "list_qa", "get_choice_responses"}:
+            verification = "CHECKPOINT native Card and planning conversations; tests/test_lite_mcp_messages.py"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

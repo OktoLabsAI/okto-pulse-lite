@@ -35,6 +35,7 @@ from pulse_lite.adapters.mcp_host import (
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.inbound.lite_mcp_context import read_board_context
 from pulse_lite.inbound.lite_mcp_discovery import save_discovery
+from pulse_lite.inbound.lite_mcp_messages import post_message, read_thread
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_list import (
     LiteWorkListFilter, list_board_work, list_effective_resources, list_spec_children,
@@ -105,6 +106,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         return await read_dependencies(**scope, target_id=target_id)
     if target == "resource" and profile in {None, "full"} and "cursor" not in arguments:
         return await read_guide(**scope, target_id=target_id)
+    if profile in {"questions", "discussion"}:
+        return await read_thread(**scope, **page, target_type=target, target_id=target_id, profile=profile)
     if target not in {"context", "lineage", "resource"} and profile in {None, "summary", "full"}:
         if "cursor" not in arguments and "limit" not in arguments:
             return await read_entity(**scope, target_type=target, target_id=target_id, profile=profile or "summary")
@@ -232,6 +235,7 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
         ("pulse_decision_save", "Create, edit or supersede a decision in a Draft Spec.", save_decision, False, True),
         ("pulse_transition", "Apply a governed lifecycle action to work on a board.", save_transition, False, True),
         ("pulse_discovery_save", "Create or edit a Story, Ideation or Refinement.", save_discovery, False, True),
+        ("pulse_message_post", "Post a native question, answer, Card comment or choice.", post_message, False, True),
     ):
         tool = _LiteTool(
             name=name, description=description,

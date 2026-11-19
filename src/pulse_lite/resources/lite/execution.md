@@ -10,3 +10,6 @@ the original work and record the precise correction. Keep the original
 authorship and history. Use `pulse_next` to inspect unresolved blockers.
 Pass its `transition_revision` as `expected_revision` to `pulse_transition`
 when starting, blocking, resuming or completing a Card.
+
+Post comments and choices with `pulse_message_post`. Read them using
+`pulse_read` with `profile: "discussion"`.

@@ -15,7 +15,7 @@ the additional preservation cases.
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
 | A33–A40 | [External wheel](inventory/local-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized and restarted outside the checkout. Verified backup, isolated restart and explicit 408 → 409 → 410 → 411 copies. Relocation of persisted absolute references and final recovery acceptance remain pending. |
-| A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence tests](tests/test_skm_spec_dependency_persistence.py), [Spec authoring tests](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), crosswalk and schema diffs | The isolated host verifies eleven operations and eight guides. Spec precedence, progress reports, Spec child authoring, lifecycle transitions, discovery authoring and Story origins use optimistic revisions and replay. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
+| A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence tests](tests/test_skm_spec_dependency_persistence.py), [Spec authoring tests](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), [native conversation integration](tests/test_lite_mcp_messages.py), crosswalk and schema diffs | The isolated host verifies twelve operations and eight guides. Spec precedence, progress reports, Spec child authoring, lifecycle transitions, discovery authoring, Story origins and native conversations exercise optimistic revisions and replay. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
 | A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress](tests/test_lite_mcp_progress.py), [corrective Bugs](tests/test_lite_mcp_corrections.py) and [native completion](tests/test_lite_completion.py) | The isolated host verifies atomic report and guide, shared scenarios and corrective Bugs. REST verifies scope extension in the active Spec edition and completion from current results. The tests include advisory and blocking boards, stale results and unassigned criteria. Final release acceptance remains pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Selected views compared at both sizes. Full visual coverage and final wheel verification remain pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
@@ -185,3 +185,21 @@ lifecycle, native pagination, corrective links, Spec precedence and
 lineage. The offline wheel reproduced the discovery integration outside
 the checkout. It listed eleven tools, loaded eight guides, verified
 version 3 of the discovery guide and validated the 38 packaged schemas.
+
+The conversation integration creates native questions and answers on a
+Card, Ideation, Refinement and Spec, and exercises text comments and
+multi-choice polls on a Bug. REST reads the same planning records and
+updates the persisted poll response. An open question blocks evaluation,
+and the original author can resolve it and advance the Ideation.
+The integration covers choice validation, scope and permission denials,
+stale replies and cursors, concurrent replay and rollback of an invalid
+response. The discovery concurrency test now uses the same shared unit of
+work factory as the application and verifies both the saved label and
+the single native version advance.
+
+The targeted regression suite passed 26 tests, including the native
+concurrent Q&A test. The offline wheel repeated the conversation and
+discovery integrations outside the checkout with independent SQLite
+fixtures. The isolated catalog listed twelve tools and eight guides.
+The check loaded discovery guide version 4 and execution guide version 3
+and validated all 38 packaged schemas.

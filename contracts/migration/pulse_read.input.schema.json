@@ -47,7 +47,9 @@
         "summary",
         "full",
         "effective",
-        "dependencies"
+        "dependencies",
+        "questions",
+        "discussion"
       ]
     }
   },
@@ -242,28 +244,78 @@
         "required": [
           "target_id"
         ],
-        "properties": {
-          "profile": {
-            "type": "string",
-            "enum": [
-              "summary",
-              "full"
-            ]
-          }
-        },
-        "not": {
-          "anyOf": [
-            {
-              "required": [
-                "cursor"
-              ]
-            },
-            {
-              "required": [
-                "limit"
+        "if": {
+          "properties": {
+            "profile": {
+              "type": "string",
+              "enum": [
+                "questions",
+                "discussion"
               ]
             }
+          },
+          "required": [
+            "profile"
           ]
+        },
+        "then": {
+          "properties": {
+            "target_type": {
+              "type": "string",
+              "enum": [
+                "ideation",
+                "refinement",
+                "spec",
+                "task",
+                "test",
+                "bug"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "discussion"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target_type": {
+                "type": "string",
+                "enum": [
+                  "task",
+                  "test",
+                  "bug"
+                ]
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "profile": {
+              "type": "string",
+              "enum": [
+                "summary",
+                "full"
+              ]
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "cursor"
+                ]
+              },
+              {
+                "required": [
+                  "limit"
+                ]
+              }
+            ]
+          }
         }
       }
     }

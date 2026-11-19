@@ -8200,6 +8200,7 @@ class CommentService:
             }
         )
         comment.responses = responses
+        comment.updated_at = datetime.now(timezone.utc)
         await _application_flush(self.db)
         return comment
 
@@ -8212,6 +8213,7 @@ class CommentService:
             return None
 
         comment.content = data.content
+        comment.updated_at = datetime.now(timezone.utc)
         return comment
 
     async def delete_comment(self, comment_id: str, user_id: str) -> bool:

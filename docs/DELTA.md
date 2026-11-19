@@ -197,3 +197,13 @@ as `feeds_ideation`. It persists the existing origin link and converts the
 Ready Story. REST can read the same edge. The Lite discovery revision
 includes native edit activity, which catches field changes that preserve
 the underlying semantic version.
+
+`pulse_message_post` aggregates the baseline's question, answer,
+comment and choice writers. It delegates to the existing Q&A and Card
+discussion services, preserves native option metadata and records the
+mutation, activity and Lite receipt together. `pulse_read` pages native
+questions and Card discussions with a revision bound to their contents.
+
+Card comment edits and poll responses now write an explicit timestamp
+with subsecond precision. The thread revision can detect repeated
+responses with identical option IDs, including writes from REST.

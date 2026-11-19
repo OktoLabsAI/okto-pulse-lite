@@ -3,53 +3,431 @@
   "$id": "urn:okto:pulse-lite:r5:draft:pulse_message_post:input",
   "$comment": "Migration draft. Verify against the final Lite transport before release.",
   "type": "object",
-  "properties": {
-    "board_id": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 255
-    },
-    "request_id": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 255
-    },
-    "scope_ref": {
-      "$ref": "#/$defs/LiteEntityReference"
-    },
-    "message_type": {
-      "type": "string",
-      "enum": [
-        "comment",
-        "question",
-        "answer",
-        "choice"
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "scope_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "card",
+                "task",
+                "test",
+                "bug"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "message_type": {
+          "const": "comment"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "scope_ref",
+        "message_type",
+        "body"
       ]
     },
-    "body": {
-      "type": "string",
-      "minLength": 1
-    },
-    "reply_to": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 255
-    },
-    "choices": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/LiteChoice"
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "scope_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "ideation",
+                "refinement",
+                "spec",
+                "card",
+                "task",
+                "test",
+                "bug"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "message_type": {
+          "const": "question"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
       },
-      "minItems": 2
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "scope_ref",
+        "message_type",
+        "body"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "scope_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "ideation",
+                "refinement",
+                "spec",
+                "card",
+                "task",
+                "test",
+                "bug"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "message_type": {
+          "const": "choice"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LiteChoice"
+          },
+          "minItems": 2
+        },
+        "choice_mode": {
+          "type": "string",
+          "enum": [
+            "choice",
+            "multi_choice"
+          ]
+        },
+        "allow_free_text": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "scope_ref",
+        "message_type",
+        "body",
+        "choices"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "message_type": {
+          "const": "answer"
+        },
+        "reply_to": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "selected": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "ideation",
+                "refinement",
+                "spec",
+                "card",
+                "task",
+                "test",
+                "bug"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "reply_kind": {
+          "const": "question"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "scope_ref",
+        "message_type",
+        "reply_to",
+        "expected_revision"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "body"
+              ]
+            },
+            {
+              "required": [
+                "selected"
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "scope_ref": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "card",
+                      "task",
+                      "test",
+                      "bug"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "id"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "body"
+            ],
+            "not": {
+              "required": [
+                "selected"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "message_type": {
+          "const": "answer"
+        },
+        "reply_to": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "selected": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "card",
+                "task",
+                "test",
+                "bug"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "reply_kind": {
+          "const": "choice_comment"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "scope_ref",
+        "message_type",
+        "reply_to",
+        "expected_revision",
+        "reply_kind"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "body"
+          ]
+        },
+        {
+          "required": [
+            "selected"
+          ]
+        }
+      ]
     }
-  },
-  "additionalProperties": false,
-  "required": [
-    "board_id",
-    "scope_ref",
-    "request_id",
-    "message_type",
-    "body"
   ],
   "$defs": {
     "LiteChoice": {
@@ -58,37 +436,32 @@
         "id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "label": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "recommended": {
+          "type": "boolean"
+        },
+        "tradeoff": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false,
       "required": [
         "id",
         "label"
-      ]
-    },
-    "LiteEntityReference": {
-      "type": "object",
-      "properties": {
-        "type": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
-        "id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "type",
-        "id"
       ]
     }
   }

@@ -85,6 +85,64 @@
               ]
             },
             {
+              "type": "object",
+              "properties": {
+                "thread": {
+                  "type": "string",
+                  "enum": [
+                    "questions",
+                    "discussion"
+                  ]
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/CommentResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/QAResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/SpecQAResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/IdeationQAResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/RefinementQAResponse"
+                      }
+                    ]
+                  },
+                  "maxItems": 100
+                },
+                "total_hint": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "next_cursor": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "thread",
+                "items",
+                "total_hint",
+                "next_cursor"
+              ]
+            },
+            {
               "$ref": "#/$defs/LineageResponse"
             },
             {

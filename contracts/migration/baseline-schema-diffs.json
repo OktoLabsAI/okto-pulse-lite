@@ -547,10 +547,10 @@
     "candidate_input_schema": "pulse_message_post.input.schema.json",
     "candidate_output_schema": "pulse_message_post.output.schema.json",
     "same_envelope_names": [
+      "allow_free_text",
       "board_id"
     ],
     "old_envelope_names_requiring_field_mapping": [
-      "allow_free_text",
       "card_id",
       "comment_type",
       "options",
@@ -558,11 +558,15 @@
     ],
     "new_envelope_names": [
       "body",
+      "choice_mode",
       "choices",
+      "expected_revision",
       "message_type",
+      "reply_kind",
       "reply_to",
       "request_id",
-      "scope_ref"
+      "scope_ref",
+      "selected"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -599,12 +603,17 @@
       "content"
     ],
     "new_envelope_names": [
+      "allow_free_text",
       "body",
+      "choice_mode",
       "choices",
+      "expected_revision",
       "message_type",
+      "reply_kind",
       "reply_to",
       "request_id",
-      "scope_ref"
+      "scope_ref",
+      "selected"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -1706,18 +1715,22 @@
     "candidate_input_schema": "pulse_message_post.input.schema.json",
     "candidate_output_schema": "pulse_message_post.output.schema.json",
     "same_envelope_names": [
-      "board_id"
+      "board_id",
+      "selected"
     ],
     "old_envelope_names_requiring_field_mapping": [
       "answer",
       "ideation_id",
-      "qa_id",
-      "selected"
+      "qa_id"
     ],
     "new_envelope_names": [
+      "allow_free_text",
       "body",
+      "choice_mode",
       "choices",
+      "expected_revision",
       "message_type",
+      "reply_kind",
       "reply_to",
       "request_id",
       "scope_ref"
@@ -1757,12 +1770,17 @@
       "qa_id"
     ],
     "new_envelope_names": [
+      "allow_free_text",
       "body",
+      "choice_mode",
       "choices",
+      "expected_revision",
       "message_type",
+      "reply_kind",
       "reply_to",
       "request_id",
-      "scope_ref"
+      "scope_ref",
+      "selected"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -1810,18 +1828,22 @@
     "candidate_input_schema": "pulse_message_post.input.schema.json",
     "candidate_output_schema": "pulse_message_post.output.schema.json",
     "same_envelope_names": [
-      "board_id"
+      "board_id",
+      "selected"
     ],
     "old_envelope_names_requiring_field_mapping": [
       "answer",
       "qa_id",
-      "refinement_id",
-      "selected"
+      "refinement_id"
     ],
     "new_envelope_names": [
+      "allow_free_text",
       "body",
+      "choice_mode",
       "choices",
+      "expected_revision",
       "message_type",
+      "reply_kind",
       "reply_to",
       "request_id",
       "scope_ref"
@@ -1872,18 +1894,22 @@
     "candidate_input_schema": "pulse_message_post.input.schema.json",
     "candidate_output_schema": "pulse_message_post.output.schema.json",
     "same_envelope_names": [
-      "board_id"
+      "board_id",
+      "selected"
     ],
     "old_envelope_names_requiring_field_mapping": [
       "answer",
       "qa_id",
-      "selected",
       "spec_id"
     ],
     "new_envelope_names": [
+      "allow_free_text",
       "body",
+      "choice_mode",
       "choices",
+      "expected_revision",
       "message_type",
+      "reply_kind",
       "reply_to",
       "request_id",
       "scope_ref"
@@ -2227,12 +2253,17 @@
       "target_type"
     ],
     "new_envelope_names": [
+      "allow_free_text",
       "body",
+      "choice_mode",
       "choices",
+      "expected_revision",
       "message_type",
+      "reply_kind",
       "reply_to",
       "request_id",
-      "scope_ref"
+      "scope_ref",
+      "selected"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -2299,10 +2330,10 @@
     "candidate_input_schema": "pulse_message_post.input.schema.json",
     "candidate_output_schema": "pulse_message_post.output.schema.json",
     "same_envelope_names": [
+      "allow_free_text",
       "board_id"
     ],
     "old_envelope_names_requiring_field_mapping": [
-      "allow_free_text",
       "ideation_id",
       "options",
       "question",
@@ -2310,11 +2341,15 @@
     ],
     "new_envelope_names": [
       "body",
+      "choice_mode",
       "choices",
+      "expected_revision",
       "message_type",
+      "reply_kind",
       "reply_to",
       "request_id",
-      "scope_ref"
+      "scope_ref",
+      "selected"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -2381,10 +2416,10 @@
     "candidate_input_schema": "pulse_message_post.input.schema.json",
     "candidate_output_schema": "pulse_message_post.output.schema.json",
     "same_envelope_names": [
+      "allow_free_text",
       "board_id"
     ],
     "old_envelope_names_requiring_field_mapping": [
-      "allow_free_text",
       "options",
       "question",
       "question_type",
@@ -2392,11 +2427,15 @@
     ],
     "new_envelope_names": [
       "body",
+      "choice_mode",
       "choices",
+      "expected_revision",
       "message_type",
+      "reply_kind",
       "reply_to",
       "request_id",
-      "scope_ref"
+      "scope_ref",
+      "selected"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -2463,10 +2502,10 @@
     "candidate_input_schema": "pulse_message_post.input.schema.json",
     "candidate_output_schema": "pulse_message_post.output.schema.json",
     "same_envelope_names": [
+      "allow_free_text",
       "board_id"
     ],
     "old_envelope_names_requiring_field_mapping": [
-      "allow_free_text",
       "options",
       "question",
       "question_type",
@@ -2474,11 +2513,15 @@
     ],
     "new_envelope_names": [
       "body",
+      "choice_mode",
       "choices",
+      "expected_revision",
       "message_type",
+      "reply_kind",
       "reply_to",
       "request_id",
-      "scope_ref"
+      "scope_ref",
+      "selected"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -17715,17 +17758,21 @@
     "candidate_input_schema": "pulse_message_post.input.schema.json",
     "candidate_output_schema": "pulse_message_post.output.schema.json",
     "same_envelope_names": [
-      "board_id"
+      "board_id",
+      "selected"
     ],
     "old_envelope_names_requiring_field_mapping": [
       "comment_id",
-      "free_text",
-      "selected"
+      "free_text"
     ],
     "new_envelope_names": [
+      "allow_free_text",
       "body",
+      "choice_mode",
       "choices",
+      "expected_revision",
       "message_type",
+      "reply_kind",
       "reply_to",
       "request_id",
       "scope_ref"

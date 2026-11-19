@@ -143,6 +143,26 @@ fields supported by the native editor. The response includes the full
 entity and its direct source and derivation edges. Repeat the same body
 and `request_id` for exact replay.
 
+## Questions and discussion
+
+Use `pulse_message_post` with `message_type: "question"` on an
+Ideation, Refinement, Spec or Card. The same author can answer using
+`message_type: "answer"`, the question ID as `reply_to` and the current
+thread revision as `expected_revision`. Planning questions and answers
+use the native Draft rules, and open questions still gate evaluation.
+
+On a Card, `comment` posts text and `choice` creates a native discussion
+poll. On an Ideation, Refinement or Spec, `choice` creates a Q&A item.
+Use `choice_mode` for single or multiple selections and `selected` for
+the chosen option IDs. Set `reply_kind: "choice_comment"` when answering
+a Card poll. Plain Card comments and Card Q&A use separate threads.
+
+Read the thread with `pulse_read`, the subject reference, and
+`profile: "questions"` or `profile: "discussion"`. The read result
+includes `revision` and a cursor tied to that snapshot. The mutation
+returns the saved native record and `thread_revision`. Retry an
+identical mutation with its original `request_id` for exact replay.
+
 ## Spec child authoring
 
 The criterion, scenario, requirement and decision save operations take the

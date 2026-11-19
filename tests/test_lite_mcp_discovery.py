@@ -1,5 +1,4 @@
 import asyncio
-from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastmcp import Client
@@ -17,7 +16,7 @@ from pulse_lite.adapters.relational_effects import register_community_relational
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
 from pulse_lite.adapters.sqlalchemy_models import Board, Ideation, LiteMutationReceiptRow, Topic
 from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
-from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.api import stories as story_api
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_discovery
@@ -35,6 +34,7 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
     register_community_relational_effects(settings=settings)
     configure_community_kg_registry(factory, settings=settings)
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    uow_factory = CommunityUnitOfWorkFactory(factory)
     permissions = [
         "board.read", "topic.entity.read", "ideation.move.draft_to_evaluating", "ideation.move.evaluating_to_done",
         "story.move.draft_to_triage", "story.move.triage_to_ready", "story.links.ideation",
@@ -50,10 +50,8 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
     async def resolve_actor(board_id):
         return current_actor if board_id == "work" else None
 
-    @asynccontextmanager
-    async def open_uow(actor):
-        async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
-            yield uow
+    def open_uow(actor):
+        return uow_factory(actor=actor)
 
     async def rest_uow():
         async with open_uow(ActorContext("owner", "rest", actor_kind="user", realm_id="local")) as uow:
@@ -151,7 +149,8 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             ))
             assert duplicate[0] == duplicate[1]
             assert duplicate[0]["revision"] != idea["revision"]
-            assert duplicate[0]["entity"]["version"] == idea["entity"]["version"]
+            assert duplicate[0]["entity"]["version"] == idea["entity"]["version"] + 1
+            assert duplicate[0]["entity"]["labels"] == ["orders"]
             assert (await expect_error(
                 "CONFLICT", "pulse_discovery_save", kind="ideation", request_id="idea-label", entity_id=idea_id,
                 expected_revision=idea["revision"], patch={"labels": []},
