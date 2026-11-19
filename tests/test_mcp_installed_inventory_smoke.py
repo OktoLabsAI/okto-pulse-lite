@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from importlib.metadata import version
+from pathlib import Path
 
 import pytest
 from fastmcp import Client
@@ -17,6 +18,11 @@ from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
 from pulse_lite.adapters.resources import (
     register_and_freeze_community_resource_catalog,
 )
+
+BASELINE_SCHEMAS = Path(__file__).resolve().parents[1] / "inventory" / "baseline-mcp-schemas.json"
+# Measured on the pinned 290-tool FastMCP host with the same cl100k_base encoding.
+BASELINE_TOOLS_TOKENS = 50_842
+BASELINE_INITIAL_TOKENS = 53_586
 
 
 @pytest.mark.asyncio
@@ -45,8 +51,8 @@ async def test_live_catalog_initialize_tools_list_and_manifest_agree(
     frozen_ska_tools = {entry["name"] for entry in build_ska_tool_manifest()["tools"]}
 
     assert initialized.serverInfo.version == core_version == community_version
-    assert version("okto-pulse-core") == initialized.serverInfo.version
-    assert version("okto-pulse") == initialized.serverInfo.version
+    assert version("okto-pulse-lite") == initialized.serverInfo.version
+    assert set(names) == json.loads(BASELINE_SCHEMAS.read_bytes()).keys()
     expected = tool_inventory_document(server.mcp)
     assert names == expected["tools"]
     assert aliases == expected["aliases"]
@@ -88,7 +94,7 @@ async def test_initial_public_footprint_under_unchanged_budget(
         instructions = client.initialize_result.instructions or ""
 
     assert {tool.name for tool in listed} == {tool.name for tool in server.mcp.iter_tools()}
-    assert len(listed) == 288
+    assert {tool.name for tool in listed} == json.loads(BASELINE_SCHEMAS.read_bytes()).keys()
     assert instructions == server.mcp.instructions
     enc = tiktoken.get_encoding("cl100k_base")
     instructions_tokens = len(enc.encode(instructions))
@@ -100,8 +106,8 @@ async def test_initial_public_footprint_under_unchanged_budget(
     record_property("instructions_tokens", instructions_tokens)
     record_property("tools_tokens", tools_tokens)
     assert instructions_tokens <= 10_000
-    assert tools_tokens <= 50_800, f"tools/list metadata {tools_tokens} exceeds 50.8K guard"
-    assert instructions_tokens + tools_tokens <= 53_500, (
-        f"Combined initial footprint exceeds 53.5K guard "
+    assert tools_tokens <= BASELINE_TOOLS_TOKENS, f"tools/list metadata {tools_tokens} exceeds the pinned host"
+    assert instructions_tokens + tools_tokens <= BASELINE_INITIAL_TOKENS, (
+        f"Combined initial footprint exceeds the pinned host "
         f"(instructions={instructions_tokens}, tools={tools_tokens})"
     )

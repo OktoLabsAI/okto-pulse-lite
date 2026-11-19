@@ -400,6 +400,15 @@ concurrent run reported `pool_open_failed`. Both signed delivery closeout
 cases still fail with `delivery_current_verified_test_and_implementation_required`.
 The two failures reproduced with both original `v0.4.3` distributions
 installed from the pinned repositories.
+The installed MCP audit reconciled all 290 pinned tool names with the
+retained native registry and all 19 published Lite tools with their 38
+versioned schemas. The native schema delta consists of three field
+descriptions in the Delivery report input. Sixteen legacy tools now have
+explicit destinations across 23 installed REST operations. The 42 Story,
+Topic and derivation tests and 152 Quality Assessment and policy-waiver
+tests passed. A44 remains partial with 41 REST/UI-only rows that still
+need a route candidate and with field-level mappings still in progress.
+[Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json).
 The cross-surface A92 audit remains open.
 
 The Knowledge search and proposal handlers now use the Core application's

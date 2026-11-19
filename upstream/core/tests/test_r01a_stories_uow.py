@@ -39,7 +39,8 @@ from pulse_lite.api.deps import get_unit_of_work
 from pulse_lite.api.stories import router as stories_router
 from pulse_lite.api.auth_deps import get_realm_id, require_user
 from core.domain.realm import LOCAL_REALM_ID
-from core.infra.database import get_db, get_session_factory
+from core.infra.database import get_session_factory
+from core.runtime_registry import resolve_unit_of_work_factory
 
 USER = "r01a-fu6-s2-user"
 OTHER = "r01a-fu6-s2-other"
@@ -70,11 +71,11 @@ def client():
     app.include_router(stories_router, prefix=PREFIX)
     session_factory = get_session_factory()
 
-    async def _override_db():
+    async def _override_uow():
         async with session_factory() as session:
-            yield session
+            yield resolve_unit_of_work_factory().wrap(session)
 
-    app.dependency_overrides[get_db] = _override_db
+    app.dependency_overrides[get_unit_of_work] = _override_uow
     app.dependency_overrides[require_user] = lambda: USER
     app.dependency_overrides[get_realm_id] = lambda: LOCAL_REALM_ID
     return TestClient(app)
@@ -189,6 +190,19 @@ async def test_topic_create_list_update_delete(client) -> None:
     renamed = client.patch(f"{PREFIX}/topics/{tid}", json={"name": "Topic A2"})
     assert renamed.status_code == 200, renamed.text
     assert renamed.json()["name"] == "Topic A2"
+
+    archived = client.patch(f"{PREFIX}/topics/{tid}", json={"archived": True})
+    assert archived.status_code == 200, archived.text
+    assert archived.json()["archived"] is True
+    assert tid not in {topic["id"] for topic in client.get(f"{PREFIX}/boards/{bid}/topics").json()}
+    with_archived = client.get(f"{PREFIX}/boards/{bid}/topics", params={"include_archived": True})
+    assert with_archived.status_code == 200, with_archived.text
+    assert next(topic for topic in with_archived.json() if topic["id"] == tid)["archived"] is True
+
+    restored = client.patch(f"{PREFIX}/topics/{tid}", json={"archived": False})
+    assert restored.status_code == 200, restored.text
+    assert restored.json()["archived"] is False
+    assert tid in {topic["id"] for topic in client.get(f"{PREFIX}/boards/{bid}/topics").json()}
 
     deleted = client.delete(f"{PREFIX}/topics/{tid}")
     assert deleted.status_code == 200, deleted.text

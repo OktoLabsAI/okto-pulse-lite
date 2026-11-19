@@ -1,0 +1,172 @@
+{
+  "baseline_tool_count": 290,
+  "native_tool_count": 290,
+  "unchanged_native_tool_schema_count": 289,
+  "native_schema_changes": {
+    "okto_pulse_record_delivery_evidence": {
+      "core_input_schema": [
+        "/properties/evidence/$defs/DeliveryReportMove/properties/completeness/description",
+        "/properties/evidence/$defs/DeliveryReportMove/properties/completeness_justification/description",
+        "/properties/evidence/$defs/DeliveryReportMove/properties/conclusion/description"
+      ],
+      "published_input_schema": [
+        "/properties/evidence/$defs/DeliveryReportMove/properties/completeness/description",
+        "/properties/evidence/$defs/DeliveryReportMove/properties/completeness_justification/description",
+        "/properties/evidence/$defs/DeliveryReportMove/properties/conclusion/description"
+      ]
+    }
+  },
+  "public_tools": [
+    "pulse_card_save",
+    "pulse_criterion_save",
+    "pulse_decision_save",
+    "pulse_discovery_save",
+    "pulse_knowledge_propose",
+    "pulse_knowledge_search",
+    "pulse_list",
+    "pulse_message_post",
+    "pulse_next",
+    "pulse_project_save",
+    "pulse_read",
+    "pulse_relation_save",
+    "pulse_report_progress",
+    "pulse_requirement_save",
+    "pulse_resource_save",
+    "pulse_retire",
+    "pulse_scenario_save",
+    "pulse_spec_save",
+    "pulse_transition"
+  ],
+  "destination_counts": {
+    "FORMAL_REMOVAL": 2,
+    "REST/UI-only": 181,
+    "pulse_card_save": 2,
+    "pulse_decision_save": 1,
+    "pulse_discovery_save": 6,
+    "pulse_knowledge_propose": 1,
+    "pulse_knowledge_search": 3,
+    "pulse_list": 14,
+    "pulse_message_post": 11,
+    "pulse_next": 5,
+    "pulse_project_save": 3,
+    "pulse_read": 25,
+    "pulse_relation_save": 6,
+    "pulse_report_progress": 1,
+    "pulse_requirement_save": 5,
+    "pulse_resource_save": 8,
+    "pulse_retire": 4,
+    "pulse_scenario_save": 2,
+    "pulse_spec_save": 2,
+    "pulse_transition": 8
+  },
+  "formal_removals": [
+    "okto_pulse_submit_code_investigation_receipt",
+    "okto_pulse_submit_implementation_target_execution_receipt"
+  ],
+  "installed_rest_routes_for_verified_destinations": {
+    "okto_pulse_archive_topic": [
+      "PATCH /api/v1/topics/{topic_id}"
+    ],
+    "okto_pulse_convert_stories_to_ideation": [
+      "POST /api/v1/boards/{board_id}/stories/convert-to-ideation"
+    ],
+    "okto_pulse_derive_spec_from_ideation": [
+      "POST /api/v1/ideations/{ideation_id}/derive-spec"
+    ],
+    "okto_pulse_derive_spec_from_refinement": [
+      "POST /api/v1/refinements/{refinement_id}/derive-spec"
+    ],
+    "okto_pulse_get_current_quality_assessment": [
+      "GET /api/v1/ideations/{ideation_id}/quality-assessments/current",
+      "GET /api/v1/refinements/{refinement_id}/quality-assessments/current",
+      "GET /api/v1/specs/{spec_id}/quality-assessments/current"
+    ],
+    "okto_pulse_get_semantic_guideline_waiver": [
+      "GET /api/v1/boards/{board_id}/policy-waivers/{waiver_id}"
+    ],
+    "okto_pulse_list_quality_assessments": [
+      "GET /api/v1/ideations/{ideation_id}/quality-assessments",
+      "GET /api/v1/refinements/{refinement_id}/quality-assessments",
+      "GET /api/v1/specs/{spec_id}/quality-assessments"
+    ],
+    "okto_pulse_list_quality_findings": [
+      "GET /api/v1/ideations/{ideation_id}/quality-findings",
+      "GET /api/v1/refinements/{refinement_id}/quality-findings",
+      "GET /api/v1/specs/{spec_id}/quality-findings",
+      "GET /api/v1/quality-assessment-receipts/{receipt_id}/findings"
+    ],
+    "okto_pulse_list_semantic_guideline_waiver_events": [
+      "GET /api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events"
+    ],
+    "okto_pulse_list_semantic_guideline_waivers": [
+      "GET /api/v1/boards/{board_id}/policy-waivers"
+    ],
+    "okto_pulse_record_ambiguity_assessment": [
+      "POST /api/v1/ideations/{ideation_id}/quality-assessments",
+      "POST /api/v1/refinements/{refinement_id}/quality-assessments"
+    ],
+    "okto_pulse_request_semantic_guideline_waiver": [
+      "POST /api/v1/boards/{board_id}/policy-waivers"
+    ],
+    "okto_pulse_restore_topic": [
+      "PATCH /api/v1/topics/{topic_id}"
+    ],
+    "okto_pulse_revalidate_semantic_guideline_waiver": [
+      "POST /api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate"
+    ],
+    "okto_pulse_review_semantic_guideline_waiver": [
+      "POST /api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review"
+    ],
+    "okto_pulse_revoke_semantic_guideline_waiver": [
+      "POST /api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke"
+    ]
+  },
+  "rest_ui_only_without_route_candidates": [
+    "okto_pulse_annotate_mockup",
+    "okto_pulse_confirm_amendment_coverage",
+    "okto_pulse_copy_mockups_to_card",
+    "okto_pulse_copy_qa_to_card",
+    "okto_pulse_delete_screen_mockup",
+    "okto_pulse_delete_test_scenario",
+    "okto_pulse_get_activity_log",
+    "okto_pulse_get_analytics",
+    "okto_pulse_get_architecture_design_schema",
+    "okto_pulse_get_my_profile",
+    "okto_pulse_get_task_conclusions",
+    "okto_pulse_get_unseen_summary",
+    "okto_pulse_kg_abort_consolidation",
+    "okto_pulse_kg_add_edge_candidate",
+    "okto_pulse_kg_add_node_candidate",
+    "okto_pulse_kg_begin_consolidation",
+    "okto_pulse_kg_clear_cognitive_skip",
+    "okto_pulse_kg_commit_consolidation",
+    "okto_pulse_kg_evaluate_bug_cognitive_closure",
+    "okto_pulse_kg_evaluate_cognitive_readiness",
+    "okto_pulse_kg_explain_constraint",
+    "okto_pulse_kg_find_similar_decisions",
+    "okto_pulse_kg_get_decision_history",
+    "okto_pulse_kg_get_learning_from_bugs",
+    "okto_pulse_kg_get_supersedence_chain",
+    "okto_pulse_kg_list_alternatives",
+    "okto_pulse_kg_query_cypher",
+    "okto_pulse_kg_query_reflective",
+    "okto_pulse_kg_record_cognitive_skip",
+    "okto_pulse_kg_takedown_status",
+    "okto_pulse_kg_update_cognitive_pending_item",
+    "okto_pulse_kg_verify_grounding",
+    "okto_pulse_list_agents",
+    "okto_pulse_list_board_members",
+    "okto_pulse_list_my_mentions",
+    "okto_pulse_list_snapshots",
+    "okto_pulse_mark_as_seen",
+    "okto_pulse_remove_spec_entity",
+    "okto_pulse_resolve_bug_regression_scenarios",
+    "okto_pulse_update_my_profile",
+    "okto_pulse_update_spec_entity"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "ce398c2b",
+  "wheel_sha256": "7ba256f68763126fe92783eda86efff337a7c36086b016a12f7c57a7b76f1801",
+  "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
+}

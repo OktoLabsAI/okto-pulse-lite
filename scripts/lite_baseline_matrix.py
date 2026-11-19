@@ -142,6 +142,11 @@ TEST_DELTA_SYMBOLS = {
         "test_ac5_guard_is_load_bearing", "test_ac6_production_code_byte_unchanged",
     },
     "tests/test_cli_version.py": {"test_global_version_flag_outputs_version_and_exits_cleanly"},
+    "tests/test_mcp_installed_inventory_smoke.py": {
+        "test_live_catalog_initialize_tools_list_and_manifest_agree",
+        "test_initial_public_footprint_under_unchanged_budget",
+    },
+    "tests/test_r01a_stories_uow.py": {"test_topic_create_list_update_delete"},
     "tests/test_learning_materialization_writer.py": {
         "test_authored_materialization_keeps_birth_and_replays_literal_revision",
         "test_curated_projection_is_preserved_on_replay",
@@ -345,6 +350,73 @@ VERIFIED_UI_ONLY_TOOLS = frozenset({
     "update_default_guideline_refs",
 })
 
+VERIFIED_REST_DESTINATIONS = {
+    "archive_topic": (
+        ("PATCH:/api/v1/topics/{topic_id}",), "archived=true",
+        "upstream/core/tests/test_r01a_stories_uow.py::test_topic_create_list_update_delete",
+    ),
+    "restore_topic": (
+        ("PATCH:/api/v1/topics/{topic_id}",), "archived=false",
+        "upstream/core/tests/test_r01a_stories_uow.py::test_topic_create_list_update_delete",
+    ),
+    "convert_stories_to_ideation": (
+        ("POST:/api/v1/boards/{board_id}/stories/convert-to-ideation",), "Story IDs, links and selected mockups",
+        "upstream/core/tests/test_story_refinement_rest_regressions.py::test_story_conversion_endpoint_returns_success_after_persisting",
+    ),
+    "derive_spec_from_ideation": (
+        ("POST:/api/v1/ideations/{ideation_id}/derive-spec",), "Ideation and native Knowledge selection",
+        "tests/test_knowledge_propagation_rest_routes.py::test_ideation_derive_uses_native_receipt_and_preserves_delivery_context",
+    ),
+    "derive_spec_from_refinement": (
+        ("POST:/api/v1/refinements/{refinement_id}/derive-spec",), "Refinement and native Knowledge selection",
+        "tests/test_knowledge_propagation_rest_routes.py::test_refinement_derive_v2_uses_bounded_retry_and_receipt_projection",
+    ),
+    "record_ambiguity_assessment": (
+        ("POST:/api/v1/ideations/{ideation_id}/quality-assessments",
+         "POST:/api/v1/refinements/{refinement_id}/quality-assessments"),
+        "closed assessment payload and separate replay response",
+        "tests/test_quality_assessment_routes_contract.py::test_api01_success_and_replay_are_separate",
+    ),
+    "get_current_quality_assessment": (
+        ("GET:/api/v1/ideations/{ideation_id}/quality-assessments/current",
+         "GET:/api/v1/refinements/{refinement_id}/quality-assessments/current",
+         "GET:/api/v1/specs/{spec_id}/quality-assessments/current"),
+        "subject-specific current assessment and gate projection",
+        "tests/test_quality_assessment_routes_contract.py::test_api14_uses_the_shared_current_gate_projection",
+    ),
+    "list_quality_assessments": (
+        ("GET:/api/v1/ideations/{ideation_id}/quality-assessments",
+         "GET:/api/v1/refinements/{refinement_id}/quality-assessments",
+         "GET:/api/v1/specs/{spec_id}/quality-assessments"),
+        "subject-specific assessment lists and typed filters",
+        "tests/test_quality_assessment_routes_contract.py::test_quality_rest_optional_kind_filter_obeys_subject_matrix",
+    ),
+    "list_quality_findings": (
+        ("GET:/api/v1/ideations/{ideation_id}/quality-findings",
+         "GET:/api/v1/refinements/{refinement_id}/quality-findings",
+         "GET:/api/v1/specs/{spec_id}/quality-findings",
+         "GET:/api/v1/quality-assessment-receipts/{receipt_id}/findings"),
+        "subject and receipt finding pages",
+        "tests/test_quality_assessment_routes_contract.py::test_quality_rest_pagination_is_typed_400",
+    ),
+    **{
+        f"{operation}_semantic_guideline_waiver{suffix}": (
+            (f"{method}:/api/v1/boards/{{board_id}}/policy-waivers{route}",),
+            f"{operation} with the native policy waiver use case",
+            "tests/test_skb_b13_policy_governance_rest.py; tests/test_native_semantic_waiver_use_cases.py",
+        )
+        for operation, suffix, method, route in (
+            ("list", "s", "GET", ""),
+            ("request", "", "POST", ""),
+            ("get", "", "GET", "/{waiver_id}"),
+            ("list", "_events", "GET", "/{waiver_id}/events"),
+            ("review", "", "POST", "/{waiver_id}/review"),
+            ("revalidate", "", "POST", "/{waiver_id}/revalidate"),
+            ("revoke", "", "POST", "/{waiver_id}/revoke"),
+        )
+    },
+}
+
 
 POLICY_DELTAS = {
     "allow_agent_self_answering": (
@@ -442,6 +514,9 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_default_board_configuration.py"): (
         "M03/M08/R02", "Verify the advisory reviewer default and preserve versioned Board snapshots.",
+    ),
+    ("core", "tests/test_r01a_stories_uow.py"): (
+        "M02/R08/K17", "Verify that the retained Topic REST action archives and restores the same persisted Topic.",
     ),
     ("core", "tests/test_af23_allowed_transitions.py"): (
         "M03/M04/M08/R01/A1-06", "Verify the ordered Review transitions for an authorized board agent.",
@@ -736,6 +811,9 @@ FILE_DELTAS = {
     ("community", "tests/test_cli_removed_maintenance.py"): ("M01/R07", "Exercise the Lite console entry point and retain all retired-command no-write guards."),
     ("community", "tests/test_cli_init_lock_capability.py"): ("M01/M12", "Test init admission against a complete Lite home identity and a live local lock."),
     ("community", "tests/test_cli_version.py"): ("M01/R07", "Verify the version flag reports the single installed Lite distribution."),
+    ("community", "tests/test_mcp_installed_inventory_smoke.py"): (
+        "M01/R07", "Validate the installed Lite version and the native catalog against the measured tag inventory.",
+    ),
     ("community", "tests/test_code_traceability_transport_parity.py"): (
         "M01/R07/A1-02", "Use the retained REST dependencies, writer admission and the sealed Refinement snapshot for transport parity.",
     ),
@@ -804,8 +882,9 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
         for symbol in symbols:
             routes_by_use_case[symbol].append(route_id)
     known = {row["name"].removeprefix("okto_pulse_") for row in tools}
-    if unknown := (mcp_mapping.keys() | FORMAL_REMOVALS.keys()) - known:
+    if unknown := (mcp_mapping.keys() | FORMAL_REMOVALS.keys() | VERIFIED_REST_DESTINATIONS.keys()) - known:
         raise ValueError(f"Unknown baseline tools: {sorted(unknown)}")
+    route_ids = {route["id"] for route in routes}
 
     rows = []
     for row in tools:
@@ -835,8 +914,15 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
         ]
         use_cases = used_by_tool.get(row["id"], set())
         shared_routes = sorted({route for symbol in use_cases for route in routes_by_use_case[symbol]})
+        verified_routes = []
         verification = "PENDING implementation and equivalence tests"
-        if name in VERIFIED_UI_ONLY_TOOLS:
+        if name in VERIFIED_REST_DESTINATIONS:
+            method_routes, mapping, test = VERIFIED_REST_DESTINATIONS[name]
+            verified_routes = [f"api_routes:community:{method_route}" for method_route in method_routes]
+            if destination != "REST/UI-only" or not route_ids.issuperset(verified_routes):
+                raise ValueError(f"Invalid verified REST destinations for {old_tool}: {verified_routes}")
+            verification = f"CHECKPOINT native REST {mapping}; {test}"
+        elif name in VERIFIED_UI_ONLY_TOOLS:
             verification = "PASS native UI and absent from Lite MCP; inventory/r5-mcp-rest-boundary-verification.json"
         elif name in {
             "create_story", "update_story", "create_ideation", "update_ideation",
@@ -868,6 +954,7 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             "schema_baseline": row["schema"], "rest_name_match_candidates": json.dumps(matches),
             "source_use_cases": json.dumps(sorted(use_cases)),
             "rest_shared_use_case_routes": json.dumps(shared_routes),
+            "rest_verified_routes": json.dumps(verified_routes),
             "contract_verification": verification,
         })
     write_csv(ROOT / "MCP_TOOL_CROSSWALK.csv", " ".join(rows[0]), rows)

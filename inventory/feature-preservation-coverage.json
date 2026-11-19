@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26833,
-    "MODIFY": 3455,
+    "KEEP": 26828,
+    "MODIFY": 3460,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -26309,7 +26309,7 @@
       "evidence": []
     },
     "files:community:tests/test_mcp_installed_inventory_smoke.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_mcp_measurement_comparison.py": {
@@ -36961,7 +36961,7 @@
       "evidence": []
     },
     "files:core:tests/test_r01a_stories_uow.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_r01a_teeth_negative_gates.py": {
@@ -59061,11 +59061,11 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_mcp_installed_inventory_smoke.py#test_initial_public_footprint_under_unchanged_budget": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_mcp_installed_inventory_smoke.py#test_live_catalog_initialize_tools_list_and_manifest_agree": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_mcp_measurement_comparison.py#test_fewer_tools_can_cost_more_bytes_and_tokens": {
@@ -97041,7 +97041,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_r01a_stories_uow.py#test_topic_create_list_update_delete": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_r01a_stories_uow.py#test_update_story_200_and_missing_404": {
