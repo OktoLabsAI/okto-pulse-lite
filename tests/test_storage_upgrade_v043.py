@@ -55,7 +55,9 @@ def test_verified_copy_preserves_all_business_rows_and_never_opens_old_database_
     result = upgrade.upgrade_copy_v043(source, output)
     assert result['source_database_unchanged'] and not result['installation_switched']
     assert source.read_bytes() == before
-    assert result['source_schema_version'] == 405 and result['target_schema_version'] == 406 and SCHEMA_VERSION == 407
+    assert result['source_schema_version'] == 405
+    assert result['target_schema_version'] == 406
+    assert result['target_schema_version'] < SCHEMA_VERSION
     assert result['freshness_fence']['revision'] == result['freshness_fence']['previous_revision'] + 1
     assert result['freshness_fence']['manifest'] == 'gdsr-trigger-manifest-v10'
     with closing(sqlite3.connect(output)) as connection:
@@ -63,7 +65,7 @@ def test_verified_copy_preserves_all_business_rows_and_never_opens_old_database_
         assert connection.execute("SELECT status,version,context FROM specs WHERE id='s'").fetchone() == ('done',7,'Original context: ação ✓\nKeep every receipt.')
         assert connection.execute("SELECT status,details FROM cards WHERE id='c'").fetchone() == ('done','Existing history\u0000and exact text')
         assert all(connection.execute('SELECT count(*) FROM '+upgrade._quoted(table)).fetchone()[0] == 0 for table in upgrade.NEW_TABLES)
-    # The historical step remains 405->406; a separate explicit copy admits 407.
+    # The historical step remains 405->406. Current startup requires the later explicit migrations.
     with pytest.raises(StorageFormatError, match='version'):
         require_current_database_file('sqlite:///' + output.as_posix(), contract)
     assert result['preserved_tables']['specs']['rows'] == 1

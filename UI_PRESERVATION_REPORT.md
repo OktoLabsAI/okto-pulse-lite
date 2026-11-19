@@ -50,3 +50,8 @@ workspace revision query and one initial board runtime activation. Opening
 the lineage graph and the connected Task detail produced no additional
 writes. Full dependency layout, cycle and canvas interaction coverage
 remains pending.
+
+All 26 focused frontend tests for the lineage modal and its API client passed
+on R5. They cover the dependency overlay, branch lanes, Bug regression edges
+and directional routing. The packaged browser test verifies opening a linked
+Task detail.

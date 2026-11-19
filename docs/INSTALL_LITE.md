@@ -42,3 +42,16 @@ A full backup includes a `home/` directory and a checksum manifest. Keep the
 printed manifest SHA-256 alongside your recovery records. SQLite rows may
 contain absolute paths to attachments. Recovery to a different path for
 stores with those references requires an explicit path migration.
+
+The SQLite conversion command accepts only supported source schemas and
+creates a new database file for each step. For a schema at version 405, run
+405 → 406, then 406 → 407, then 407 → 408. Pass the output of each step as
+the source of the next step. Keep each output path distinct.
+
+```sh
+pulse-lite storage upgrade-copy --source-db /path/to/source.db --output-db /path/to/new-copy.db
+```
+
+The 406 → 407 step accepts `--evidence-root` for the source's evidence
+directory. Converting a database creates a verified file and leaves store
+activation to a separate operation.

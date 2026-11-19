@@ -26,3 +26,8 @@ empty evidence records a pending verification. The stock baseline Vitest run
 reported 3 failures and 3,102 passes. At the R5 collection checkpoint, Pytest
 discovered 15,674 Core and 7,752 Community tests. Collection does not establish
 passing behavior across those suites.
+
+The storage and startup suite passed 138 cases. One legacy test hard-coded
+current schema 407 while the pinned implementation already declares 408. The
+corrected test passed on its own and confirmed the 405 → 406 copy keeps its
+source bytes and remains incompatible with direct startup.

@@ -30,8 +30,8 @@ def read(path: Path) -> str:
     return re.sub(r"dash_[a-zA-Z0-9]+", "[local test key]", path.read_text(encoding="utf-8", errors="replace"))
 
 
-def wait_for_api(process: subprocess.Popen, opener, url: str, log: Path) -> None:
-    deadline = time.monotonic() + 90
+def wait_for_api(process: subprocess.Popen, opener, url: str, log: Path, startup_timeout: float) -> None:
+    deadline = time.monotonic() + startup_timeout
     while time.monotonic() < deadline:
         if process.poll() is not None:
             raise RuntimeError(f"Installed application exited:\n{read(log)}")
@@ -44,7 +44,7 @@ def wait_for_api(process: subprocess.Popen, opener, url: str, log: Path) -> None
     raise TimeoutError(f"Installed server did not become healthy:\n{read(log)}")
 
 
-def smoke(python: Path, workdir: Path) -> dict:
+def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
     scripts = python.parent
     executable = scripts / ("pulse-lite.exe" if os.name == "nt" else "pulse-lite")
     environment = os.environ.copy()
@@ -85,7 +85,7 @@ def smoke(python: Path, workdir: Path) -> dict:
         url = f"http://127.0.0.1:{api_port}"
         log = workdir / f"serve-{attempt}.log"
         args = [
-            str(python), "-I", "-m", "pulse_lite.cli", "serve", "--home", str(selected_home),
+            str(python), "-I", "-u", "-m", "pulse_lite.cli", "serve", "--home", str(selected_home),
             "--api-port", str(api_port), "--mcp-port", str(mcp_port), "--accept-terms",
         ]
         kwargs = (
@@ -96,7 +96,7 @@ def smoke(python: Path, workdir: Path) -> dict:
             process = subprocess.Popen(args, cwd=workdir, env=environment, stdout=output,
                                        stderr=subprocess.STDOUT, **kwargs)
             try:
-                wait_for_api(process, opener, url, log)
+                wait_for_api(process, opener, url, log, startup_timeout)
                 with opener.open(url, timeout=10) as response:
                     html = response.read()
                 assert b"Okto Pulse" in html, "Packaged SPA was not served"
@@ -184,8 +184,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--python", type=Path, required=True)
     parser.add_argument("--workdir", type=Path, required=True)
+    parser.add_argument("--startup-timeout", type=float, default=90)
     args = parser.parse_args()
-    print(json.dumps(smoke(args.python.resolve(strict=True), args.workdir.resolve()), indent=2))
+    print(json.dumps(smoke(args.python.resolve(strict=True), args.workdir.resolve(), args.startup_timeout), indent=2))
 
 
 if __name__ == "__main__":

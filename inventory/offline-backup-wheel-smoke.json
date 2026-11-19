@@ -14,5 +14,13 @@
   "verified_full_backup_manifest_and_files": true,
   "booted_isolated_copy_with_same_board_and_fixture_file": true,
   "native_graphs": "Separate integration test reopened board and global native graphs from the backup and verified both logical fingerprints.",
-  "attachment_path_relocation": "Pending for stores with persisted absolute file paths."
+  "attachment_path_relocation": "Pending for stores with persisted absolute file paths.",
+  "locked_dependency_retest": {
+    "source_commit": "4e63834dd0473a42213a4c65875ce82325e9bf02",
+    "wheel_sha256": "c1daae1c29d2b2174448464f32c5bdf34cf894417adf08f9592934b39f510120",
+    "fresh_external_environment": true,
+    "runtime_dependencies_from_lock": 122,
+    "cold_start_with_90_second_timeout": "Timed out while concurrent test suites were running.",
+    "retry_with_180_second_timeout": "Startup, restart, refusal of an incompatible home, offline backup and isolated recovery passed."
+  }
 }
