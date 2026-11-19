@@ -21,7 +21,7 @@ from core.repositories import PulseUnitOfWork
 from pulse_lite.adapters.lite_operational_resources import read_operational_resource
 
 
-_CARD_TYPES = {"task": "normal", "test": "test", "bug": "bug"}
+CARD_TYPE_BY_TARGET = {"task": "normal", "test": "test", "bug": "bug"}
 _DETAIL_USE_CASES = {
     "ideation": (GetIdeationUseCase, GetIdeationCommand),
     "refinement": (GetRefinementUseCase, GetRefinementCommand),
@@ -47,7 +47,7 @@ async def read_entity(
     uow: PulseUnitOfWork,
     profile: Literal["summary", "full"] = "summary",
 ) -> dict:
-    entity_type = "card" if target_type in _CARD_TYPES else target_type
+    entity_type = "card" if target_type in CARD_TYPE_BY_TARGET else target_type
     if target_type == "card" or entity_type not in _ENTITY_MODELS or profile not in {"summary", "full"}:
         raise ValueError("entity_read_profile_unsupported")
     if entity_type == "board":
@@ -76,7 +76,7 @@ async def read_entity(
         row = getattr(result, entity_type)
     if row is None or (entity_type != "board" and row.board_id != board_id):
         raise EntityNotFoundError(target_type, target_id)
-    if entity_type == "card" and row.card_type != _CARD_TYPES[target_type]:
+    if entity_type == "card" and row.card_type != CARD_TYPE_BY_TARGET[target_type]:
         raise EntityNotFoundError(target_type, target_id)
 
     summary_model, full_model = _ENTITY_MODELS[entity_type]

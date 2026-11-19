@@ -54,6 +54,27 @@
     "board_id",
     "entity_type"
   ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "projection": {
+            "const": "full"
+          }
+        },
+        "required": [
+          "projection"
+        ]
+      },
+      "then": {
+        "properties": {
+          "limit": {
+            "maximum": 25
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
     "LiteFilter": {
       "type": "object",
@@ -65,7 +86,8 @@
         },
         "query": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 500
         },
         "parent_id": {
           "type": "string",
@@ -76,6 +98,10 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 255
+        },
+        "include_archived": {
+          "type": "boolean",
+          "default": false
         }
       },
       "additionalProperties": false

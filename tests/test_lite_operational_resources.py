@@ -37,3 +37,31 @@ def test_each_guide_matches_its_contract_and_metadata():
 def test_unknown_guide_is_not_resolved_as_a_file():
     with pytest.raises(KeyError):
         resources.read_operational_resource("pulse-lite://guides/../bootstrap")
+
+
+@pytest.mark.asyncio
+async def test_mcp_resource_projection_matches_fallback_reads_without_eager_bodies(monkeypatch):
+    from fastmcp import Client, FastMCP
+
+    reads = []
+    read_document = resources.read_operational_resource
+
+    def observed_read(uri):
+        reads.append(uri)
+        return read_document(uri)
+
+    monkeypatch.setattr(resources, "read_operational_resource", observed_read)
+    host = FastMCP("Pulse Lite resources")
+    resources.register_operational_resources(host)
+    async with Client(host) as client:
+        listed = {str(resource.uri): resource for resource in await client.list_resources()}
+        assert reads == []
+        assert set(listed) == {guide.uri for guide in resources.operational_resources()}
+        for guide in resources.operational_resources():
+            entry = listed[guide.uri]
+            assert entry.mimeType == "text/markdown"
+            assert entry.meta["pulseLite"]["version"] == guide.version
+            assert entry.meta["pulseLite"]["sha256"] == guide.sha256
+            native, = await client.read_resource(guide.uri)
+            assert native.text == read_document(guide.uri)["content"]
+        assert reads == [guide.uri for guide in resources.operational_resources()]

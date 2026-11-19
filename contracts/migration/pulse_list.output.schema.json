@@ -13,74 +13,81 @@
               {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/StoryResponse"
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/StoryResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/IdeationResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/RefinementResponse"
+                      }
+                    ]
                   },
                   {
-                    "$ref": "#/$defs/IdeationResponse"
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/SpecKnowledgeResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/IdeationKnowledgeResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/RefinementKnowledgeResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/ArchitectureDesignResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/ScreenMockup"
+                      },
+                      {
+                        "$ref": "#/$defs/AttachmentResponse"
+                      }
+                    ]
                   },
                   {
-                    "$ref": "#/$defs/RefinementResponse"
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/FunctionalRequirement"
+                      },
+                      {
+                        "$ref": "#/$defs/TechnicalRequirement"
+                      },
+                      {
+                        "$ref": "#/$defs/BusinessRule"
+                      },
+                      {
+                        "$ref": "#/$defs/ApiContract"
+                      },
+                      {
+                        "$ref": "#/$defs/IntegrationRequirement"
+                      },
+                      {
+                        "$ref": "#/$defs/ObservabilityRequirement"
+                      }
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/BoardResponse"
+                  },
+                  {
+                    "$ref": "#/$defs/CardResponse"
+                  },
+                  {
+                    "$ref": "#/$defs/SpecResponse"
+                  },
+                  {
+                    "$ref": "#/$defs/Decision"
+                  },
+                  {
+                    "$ref": "#/$defs/TestScenario"
                   }
                 ]
               },
               {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/SpecKnowledgeResponse"
-                  },
-                  {
-                    "$ref": "#/$defs/IdeationKnowledgeResponse"
-                  },
-                  {
-                    "$ref": "#/$defs/RefinementKnowledgeResponse"
-                  },
-                  {
-                    "$ref": "#/$defs/ArchitectureDesignResponse"
-                  },
-                  {
-                    "$ref": "#/$defs/ScreenMockup"
-                  },
-                  {
-                    "$ref": "#/$defs/AttachmentResponse"
-                  }
-                ]
-              },
-              {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/FunctionalRequirement"
-                  },
-                  {
-                    "$ref": "#/$defs/TechnicalRequirement"
-                  },
-                  {
-                    "$ref": "#/$defs/BusinessRule"
-                  },
-                  {
-                    "$ref": "#/$defs/ApiContract"
-                  },
-                  {
-                    "$ref": "#/$defs/IntegrationRequirement"
-                  },
-                  {
-                    "$ref": "#/$defs/ObservabilityRequirement"
-                  }
-                ]
-              },
-              {
-                "$ref": "#/$defs/BoardResponse"
-              },
-              {
-                "$ref": "#/$defs/CardResponse"
-              },
-              {
-                "$ref": "#/$defs/SpecResponse"
-              },
-              {
-                "$ref": "#/$defs/Decision"
-              },
-              {
-                "$ref": "#/$defs/TestScenario"
+                "$ref": "#/$defs/LiteWorkListItem"
               }
             ]
           }
@@ -4510,6 +4517,84 @@
         "details",
         "retryable"
       ]
+    },
+    "LiteWorkListItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "board_id": {
+          "title": "Board Id",
+          "type": "string"
+        },
+        "entity_type": {
+          "enum": [
+            "story",
+            "ideation",
+            "refinement",
+            "spec",
+            "task",
+            "test",
+            "bug"
+          ],
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "assignee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assignee Id"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Id"
+        },
+        "archived": {
+          "title": "Archived",
+          "type": "boolean"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "board_id",
+        "entity_type",
+        "title",
+        "status",
+        "assignee_id",
+        "parent_id",
+        "archived",
+        "updated_at"
+      ],
+      "title": "LiteWorkListItem",
+      "type": "object"
     },
     "MissingLinkContext": {
       "properties": {

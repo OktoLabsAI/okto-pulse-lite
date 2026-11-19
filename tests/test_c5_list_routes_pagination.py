@@ -29,6 +29,8 @@ from pulse_lite.api.ideations import router as ideations_router
 from pulse_lite.api.refinements import router as refinements_router
 from pulse_lite.api.specs import router as specs_router
 from pulse_lite.api.stories import router as stories_router
+from pulse_lite.inbound.lite_mcp_list import LiteWorkListFilter, list_board_work
+from core.application.use_cases.base import ActorContext
 from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from core.domain.realm import RealmScope
 from core.ports.application_persistence import (
@@ -350,6 +352,29 @@ def client(tmp_path: Path):
             register_application_persistence_port(previous)
         else:
             reset_application_persistence_port_for_tests()
+
+
+def test_lite_story_page_matches_the_existing_rest_order_and_scope(client: TestClient):
+    response = client.get("/api/v1/boards/b1/stories", params={"limit": 25, "search": "Story"})
+    assert response.status_code == 200, response.text
+    rest = response.json()
+    actor = ActorContext(
+        "local-agent", "mcp", actor_kind="agent", board_id="b1", realm_id="local",
+        permissions=["board.read", "story.entity.read"],
+    )
+
+    async def load_page():
+        async for uow in client.app.dependency_overrides[get_unit_of_work]():
+            return await list_board_work(
+                board_id="b1", entity_type="story", actor=actor, uow=uow,
+                filter=LiteWorkListFilter(query="Story"), limit=25,
+            )
+
+    lite = asyncio.run(load_page())
+    assert lite["total_hint"] > 0
+    assert lite["total_hint"] == rest["total_filtered"]
+    assert [item["id"] for item in lite["items"]] == [item["id"] for item in rest["items"]]
+    assert {item["board_id"] for item in lite["items"]} == {"b1"}
 
 
 @pytest.mark.parametrize(("path", "active_total"), LIST_CASES)

@@ -180,7 +180,10 @@ def input_for(models: dict, tools: dict) -> dict:
             **board,
             "entity_type": choices(*targets["enum"], "requirement", "criterion", "scenario", "resource", "decision"),
             "filter": ref("LiteFilter"), "projection": choices("summary", "full"), **paging,
-        }, "board_id", "entity_type"),
+        }, "board_id", "entity_type", allOf=[{
+            "if": {"properties": {"projection": constant("full")}, "required": ["projection"]},
+            "then": {"properties": {"limit": {"maximum": 25}}},
+        }]),
         "pulse_read": closed({
             **board, "target_id": IDENTIFIER, **paging,
             "target_type": choices(*targets["enum"], "context", "lineage", "resource"),
@@ -275,7 +278,11 @@ def lite_models() -> dict:
             "verification": nullable(ref("RequirementVerification")),
         }, "text"),
         "LiteEntityReference": closed({"type": IDENTIFIER, "id": IDENTIFIER}, "type", "id"),
-        "LiteFilter": closed({"status": IDENTIFIER, "query": TEXT, "parent_id": IDENTIFIER, "assignee_id": IDENTIFIER}),
+        "LiteFilter": closed({
+            "status": IDENTIFIER, "query": TEXT | {"maxLength": 500},
+            "parent_id": IDENTIFIER, "assignee_id": IDENTIFIER,
+            "include_archived": BOOLEAN | {"default": False},
+        }),
         "LiteCriterionResult": closed({
             "criterion_id": IDENTIFIER, "status": choices("done", "pending", "blocked"), "summary": TEXT,
         }, "criterion_id", "status"),
@@ -341,7 +348,10 @@ def output_for() -> dict:
             "board": ref("BoardResponse"), "revision": REVISION,
             "changed_fields": array(IDENTIFIER), "effective_policy": ref("BoardSettings"),
         },
-        "pulse_list": {"items": array(entity), "next_cursor": nullable(CURSOR), "total_hint": nullable(REVISION)},
+        "pulse_list": {
+            "items": array({"anyOf": [entity, ref("LiteWorkListItem")]}),
+            "next_cursor": nullable(CURSOR), "total_hint": nullable(REVISION),
+        },
         "pulse_read": {
             "result": {"anyOf": [
                 entity, ref("LineageResponse"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
@@ -498,10 +508,11 @@ def main() -> None:
     from jsonschema import Draft202012Validator
     from core.models.schemas import IdeationSummary
     from pulse_lite.inbound.lite_mcp_context import LiteBoardContext
+    from pulse_lite.inbound.lite_mcp_list import LiteWorkListItem
 
     baseline = read_json(INVENTORY / "baseline-openapi.json")["components"]["schemas"]
     models = convert_refs(baseline) | lite_models()
-    for model in (LiteBoardContext, IdeationSummary):
+    for model in (LiteBoardContext, IdeationSummary, LiteWorkListItem):
         projected = model.model_json_schema(mode="serialization")
         for name, definition in projected.pop("$defs", {}).items():
             models.setdefault(name, definition)

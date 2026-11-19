@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from functools import cache
+from functools import cache, partial
 from hashlib import sha256
 from importlib.resources import files
 import json
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from fastmcp import FastMCP
 
 
 MIME_TYPE = "text/markdown"
@@ -57,3 +61,19 @@ def read_operational_resource(uri: str) -> dict:
     if len(payload) != resource.content_bytes or sha256(payload).hexdigest() != resource.sha256:
         raise ValueError(f"Pulse Lite resource differs from its manifest: {resource.name}")
     return {**asdict(resource), "mime_type": MIME_TYPE, "content": content}
+
+
+def _read_guide_body(uri: str) -> str:
+    return read_operational_resource(uri)["content"]
+
+
+def register_operational_resources(host: FastMCP) -> None:
+    """Expose only manifest metadata until the client reads a specific guide."""
+    for guide in operational_resources():
+        host.resource(
+            guide.uri,
+            name=guide.name,
+            title=guide.name.replace("-", " ").title(),
+            mime_type=MIME_TYPE,
+            meta={"pulseLite": asdict(guide)},
+        )(partial(_read_guide_body, guide.uri))

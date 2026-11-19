@@ -82,6 +82,12 @@ revisions and design system link from the same database snapshot. It returns
 the guideline selection reason and content digest and invalidates guideline
 pagination when the context changes.
 
+The work list binding reuses the Core board-scoped pagination surfaces for
+Stories, Ideations, Refinements, Specs, Tasks, Tests and Bugs. An isolated
+SQLite integration test compares the Story page order and total with REST.
+A separate MCP client test verifies eight guide entries, lazy body loading
+and exact content parity with the fallback reader.
+
 The scope progress projection counts criterion completion and current
 scenario passes independently. Its tests cover orphan criteria, missing Card
 criteria, shared scenarios, stale results and denominator changes. Atomic
