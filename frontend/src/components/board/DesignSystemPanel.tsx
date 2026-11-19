@@ -43,7 +43,9 @@ function normalizeGateMode(value: unknown): GateMode {
 
 function contentFromPayload(payload: Record<string, unknown> | null | undefined) {
   if (!payload) return '';
-  if (typeof payload.content === 'string') return payload.content;
+  if (typeof payload.content === 'string' && Object.keys(payload).length === 1) {
+    return payload.content;
+  }
   return JSON.stringify(payload, null, 2);
 }
 

@@ -2,8 +2,8 @@
   "total_inventory": 30289,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27103,
-    "MODIFY": 3183,
+    "KEEP": 27097,
+    "MODIFY": 3189,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -19521,7 +19521,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/board/DesignSystemPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": {
@@ -19541,7 +19541,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/board/codeTraceabilitySettings.ts": {
@@ -38169,7 +38169,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/board/refinementAmbiguitySettings.test.ts": {
@@ -107669,11 +107669,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#DesignSystemPanel:DesignSystemPanel:75": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#GateMode::36": {
@@ -107709,7 +107709,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/board/codeTraceabilitySettings.ts#<module>::1": {

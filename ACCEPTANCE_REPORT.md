@@ -96,6 +96,24 @@ also passed. The R5 backend suite includes native
 The mobile fullscreen header overlap is visible in both builds.
 [Native lineage evidence](inventory/r5-a1-lineage-verification.json).
 
+The A1-09 and A1-14 checkpoint exercised the native Design System catalog
+and HTML mockup flow on the tagged server and the installed wheel. Both
+retained the pinned v1 after the catalog advanced to v2. Relinking adopted
+v2. The blocking gate rejected a v1 mockup without advancing the Spec.
+The v2 mockup kept its design reference through editing and effective
+resource lookup. Its mobile and desktop previews displayed the authored
+token color. The tested script and event-handler markup was removed from
+the preview and from the native REST edit.
+
+The installed wheel corrected the inherited editor behavior for a record
+with both prose and structured tokens. The revised payload survived a full
+REST readback. An assigned agent's `pulse_read` context matched the active
+v2 pin and gate. Three tagged backend tests, four Lite backend tests and
+39 focused Lite frontend tests passed. The paired REST probe also
+verified Story and Ideation associations. A20, A21, A25 and A91 passed.
+A88 still requires native Refinement and derived Card coverage.
+[Design System and mockup evidence](inventory/r5-a1-design-resources-verification.json).
+
 The installed Lite listener passed the read probe with a key carrying a
 legacy board-read denial. Both listeners used their default loopback binds on
 initial startup, restart and startup from a restored copy. The HTTP regression

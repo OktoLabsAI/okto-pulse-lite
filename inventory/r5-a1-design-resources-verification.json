@@ -1,0 +1,140 @@
+{
+  "authority": [
+    "A1-09",
+    "A1-14"
+  ],
+  "acceptance": {
+    "A20": "PASS",
+    "A21": "PASS",
+    "A25": "PASS",
+    "A88": "PARTIAL",
+    "A91": "PASS"
+  },
+  "baseline": {
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "shipped_frontend": true,
+    "backend_tests_passed": 3
+  },
+  "lite": {
+    "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "wheel_sha256": "09407427eeb2278ce96275769bb4e3c6acca7474cbf72f4cbadada6038b79f27",
+    "frontend_tree_sha256": "2302d72e3cc8c6e78b983bb102e89804b4b2bfa80a0954edbdca54c956928d7f",
+    "packaged_frontend_files_verified": 80,
+    "backend_tests_passed": 4,
+    "frontend_tests_passed": 39
+  },
+  "suites": {
+    "backend": [
+      "tests/test_spec_lineage_design_system_conformance.py",
+      "tests/test_lite_mcp_resources.py"
+    ],
+    "frontend": [
+      "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx",
+      "frontend/src/components/specs/__tests__/MockupsTab.designsystem.test.tsx",
+      "frontend/src/components/specs/__tests__/MockupsTab.synchronization.test.tsx",
+      "frontend/src/services/api.designSystems.test.tsx"
+    ],
+    "browser": "frontend/tests/e2e/installed-design-resources.spec.ts"
+  },
+  "browser": {
+    "engine": "Chromium",
+    "fresh_homes": true,
+    "common_flow_passed_on": [
+      "tag",
+      "installed wheel"
+    ],
+    "original_stores_used": false,
+    "api_response_interception": false,
+    "global_catalog_roundtrip": [
+      "structured tokens and component rules",
+      "version advanced from 1 to 2 on edit",
+      "installed Lite removed a separate record after confirming its stored revision"
+    ],
+    "inline_catalog_roundtrip": [
+      "plain text",
+      "board scope",
+      "absent from a second board's catalog",
+      "deleted after readback"
+    ],
+    "pin_precedence": [
+      "board link pins v1 across catalog v2",
+      "new board inherits v1",
+      "unlinking that board reveals v1 default snapshot",
+      "relinking starter board pins v2"
+    ],
+    "mockup": [
+      "stale v1 rejected by blocking gate with HTTP 422 and unchanged Spec version",
+      "v2 reference and evidence saved",
+      "draft preview and native REST edit remove the tested script and event-handler markup",
+      "native REST edit advances Spec version and keeps reference and resource identity",
+      "effective resources map to the authored Spec",
+      "desktop and mobile preview preserve class and token color",
+      "UI deletes the Spec mockup"
+    ],
+    "mixed_payload_editor": "The tagged editor shows only prose. The installed Lite editor loads and saves prose, tokens and component rules together, with identical structured readback through REST."
+  },
+  "paired_rest_associations": [
+    "story",
+    "ideation"
+  ],
+  "installed_mcp_context": {
+    "tool": "pulse_read",
+    "target_type": "context",
+    "source": "board_link",
+    "pinned_version": 2,
+    "catalog_version": 2,
+    "version_is_current": true,
+    "gate_mode": "blocking",
+    "mandate": true
+  },
+  "ui_source_check": {
+    "paths_in_baseline": 736,
+    "declared_deltas_verified": 36
+  },
+  "visual": {
+    "baseline": "output/playwright/r5-native-design-baseline",
+    "lite": "output/playwright/r5-native-design-lite",
+    "masked": false,
+    "differences": [
+      {
+        "image": "design-system.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 0
+      },
+      {
+        "image": "mockup-desktop.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 1457,
+        "difference_bounds": [
+          381,
+          427,
+          640,
+          446
+        ]
+      },
+      {
+        "image": "mockup-mobile.png",
+        "viewport": [
+          430,
+          932
+        ],
+        "pixels_changed": 1457,
+        "difference_bounds": [
+          61,
+          442,
+          320,
+          461
+        ]
+      }
+    ],
+    "difference_scope": "Generated Design System UUID in the mockup badge."
+  },
+  "remaining_scope": "Complete A88 with native Refinement and derived read-only Card mockup flows."
+}

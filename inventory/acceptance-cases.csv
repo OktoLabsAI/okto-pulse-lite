@@ -18,12 +18,12 @@ A16,"gates editáveis, persistentes e efetivos",PENDING,
 A17,duas policies diferentes decidem de forma diferente,PENDING,
 A18,guidelines CRUD/revisões/escopos,PENDING,
 A19,guidelines entram no contexto,PARTIAL,tests/test_lineage_query_transport.py verifies the board context binding before MCP registration
-A20,design system CRUD e vinculação,PARTIAL,tests/test_spec_lineage_design_system_conformance.py; UI_PRESERVATION_REPORT.md
-A21,mockup aplica versão correta do design system,PENDING,
+A20,design system CRUD e vinculação,PASS,inventory/r5-a1-design-resources-verification.json
+A21,mockup aplica versão correta do design system,PASS,inventory/r5-a1-design-resources-verification.json
 A22,Help e About intactos.,CHECKPOINT,UI_PRESERVATION_REPORT.md
 A23,KB CRUD/preview,PARTIAL,tests/test_spec_c_knowledge_workspace_backend.py
 A24,Mermaid/diagrama CRUD/preview,PASS,inventory/r5-a1-mermaid-verification.json
-A25,HTML mockup CRUD/sanitização/preview,PENDING,
+A25,HTML mockup CRUD/sanitização/preview,PASS,inventory/r5-a1-design-resources-verification.json
 A26,recursos em detalhe de entidade,PENDING,
 A27,links cruzados não quebrados,PENDING,
 A28,página Analytics acessível,CHECKPOINT,UI_PRESERVATION_REPORT.md
@@ -86,8 +86,8 @@ A84,"Resources e KB mantêm CRUD, edição, preview, escopo, versão e links exi
 A85,"Mermaid arquitetural pode ser criado, renderizado e reeditado a partir do fonte versionado.",PASS,inventory/r5-a1-mermaid-verification.json
 A86,Erro de Mermaid não destrói resource anteriormente válido.,PASS,inventory/r5-a1-mermaid-verification.json
 A87,"Lineage/dependencies/`precedes` preservados em sua UI e motor original, independentes de Mermaid.",PASS,inventory/r5-a1-lineage-verification.json
-A88,"Mockup HTML/artefatos suportados mantêm editor, preview seguro e vínculo à entidade.",PENDING,
+A88,"Mockup HTML/artefatos suportados mantêm editor, preview seguro e vínculo à entidade.",PARTIAL,inventory/r5-a1-design-resources-verification.json
 A89,"Guidelines mantêm CRUD, versões, escopos, associação e resolução de precedência.",PENDING,
 A90,"Definição de **métricas customizáveis associadas a guidelines** deixa de existir na UI e em contratos novos, sem remover métricas nativas ou dados legados sem política.",PASS,inventory/r5-a1-guideline-revision-verification.json; inventory/r5-a1-guideline-import-verification.json; inventory/r5-a1-guideline-overrides-verification.json
-A91,"Design System mantém CRUD, conteúdo estruturado, versões, associação e aplicação nos mockups.",PENDING,
+A91,"Design System mantém CRUD, conteúdo estruturado, versões, associação e aplicação nos mockups.",PASS,inventory/r5-a1-design-resources-verification.json
 A92,Diff de UI/REST/MCP/storage e testes demonstram nenhuma remoção colateral fora da matriz.,PENDING,

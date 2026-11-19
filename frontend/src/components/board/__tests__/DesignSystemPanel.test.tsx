@@ -169,6 +169,29 @@ describe('DesignSystemPanel', () => {
     expect(screen.getByTestId('dsp-inline-i1')).toBeInTheDocument();
   });
 
+  it('keeps structured tokens and rules while editing a payload with prose', async () => {
+    const payload = {
+      content: 'Use compact controls.',
+      tokens: { spacing: { compact: '8px' } },
+      components: { toolbar: { gap: 'spacing.compact' } },
+    };
+    apiMock.listDesignSystems.mockImplementation((scope: string) => Promise.resolve(
+      scope === 'global' ? [ds({ payload: undefined, payload_available: true })] : [],
+    ));
+    apiMock.getDesignSystem.mockResolvedValue(ds({ payload }));
+    render(<DesignSystemPanel boardId="b1" onClose={() => {}} />);
+
+    fireEvent.click(await screen.findByTestId('dsp-edit-g1'));
+    const editor = await screen.findByTestId('dsp-new-content');
+    expect(editor).toHaveValue(JSON.stringify(payload, null, 2));
+    const edited = { ...payload, content: 'Use compact controls on narrow viewports.' };
+    fireEvent.change(editor, { target: { value: JSON.stringify(edited) } });
+    fireEvent.click(screen.getByTestId('dsp-save-edit'));
+    await waitFor(() => expect(apiMock.updateDesignSystem).toHaveBeenCalledWith(
+      'g1', { title: 'DS1', payload: edited },
+    ));
+  });
+
   it('keeps catalog, board-link, and default-config reads independent and blocks denied actions', async () => {
     permissionState.allowed = new Set(['design_system.entity.read']);
 

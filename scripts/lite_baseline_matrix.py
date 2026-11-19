@@ -25,6 +25,9 @@ ADDENDUM_GATE_AUTHORITIES = {
     "human_control_required": "A1-06/A1-07",
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/board/DesignSystemPanel.tsx": {
+        "<module>", "DesignSystemPanel",
+    },
     "frontend/src/components/architecture/ArchitectureTab.tsx": {
         "<module>", "makeBlankDiagram", "ArchitectureTab",
     },
@@ -162,6 +165,8 @@ POLICY_DELTAS = {
 }
 
 FILE_DELTAS = {
+    ("community", "frontend/src/components/board/DesignSystemPanel.tsx"): ("A1-14", "Preserve structured tokens and rules when the editor loads a payload containing prose."),
+    ("community", "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx"): ("A1-14", "Verify that editing prose preserves the structured fields from the native payload."),
     ("core", "src/okto_pulse/core/services/architecture.py"): ("A1-10", "Validate native Mermaid source and preserve it in design revision snapshots. Keep Excalidraw scene authoring and validation."),
     ("core", "src/okto_pulse/core/application/use_cases/architecture_crud.py"): ("A1-10", "Use native syntax validation and expose exact versioned Mermaid source behind existing design access."),
     ("community", "src/okto_pulse/community/api/architecture.py"): ("A1-10", "Accept authored Mermaid and optionally read its source from a design version."),

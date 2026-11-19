@@ -350,6 +350,15 @@ after a rejected syntax error.
 The SDLC lineage contract remains under A1-11.
 [Addendum crosswalk](../inventory/r5-addendum-crosswalk.csv).
 
+## Design System editor
+
+`DesignSystemPanel.tsx` displays a mixed payload as editable structured JSON.
+Previously the editor displayed only the `content` string when a payload also
+contained tokens or component rules. Saving from that editor could replace
+the full record with the text. Payloads consisting solely of `content` still
+open in the plain-text editor. The existing REST payload, version fields,
+catalog scopes and board pins serve both authoring forms.
+
 ## Resource Gate transition errors
 
 The native Ideation and Refinement transition routes project a Resource Gate

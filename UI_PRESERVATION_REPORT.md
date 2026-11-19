@@ -69,6 +69,16 @@ unmasked difference across the five paired captures is 0.1071%.
 [Baseline captures](output/playwright/r5-native-lineage-baseline).
 [Lite captures](output/playwright/r5-native-lineage-lite).
 
+The [native Design System and mockup test](frontend/tests/e2e/installed-design-resources.spec.ts)
+traverses the header catalog and Spec Resources on both installed builds.
+The populated Design System panel is pixel-identical. The desktop and
+430 px mockup previews differ by 1,457 pixels each, all within the
+generated Design System UUID in the badge. The Lite editor also
+round-trips prose and structured tokens in one payload.
+[Design System and mockup evidence](inventory/r5-a1-design-resources-verification.json).
+[Baseline captures](output/playwright/r5-native-design-baseline).
+[Lite captures](output/playwright/r5-native-design-lite).
+
 The paired run on the pinned server and the installed Lite listener passed
 18 Playwright cases on each server. It covers keyboard theme switching and
 persistence across reload at desktop and mobile widths. Twenty-seven of

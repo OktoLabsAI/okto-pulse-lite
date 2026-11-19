@@ -10,7 +10,8 @@ from lite_baseline_inventory import ROOT, git, write_json
 from lite_baseline_matrix import read_csv
 
 
-ADDED_VERIFICATION = {
+ADDED_FRONTEND_PATHS = {
+    "frontend/src/components/architecture/ArchitectureMermaidPreview.tsx": "A1-10",
     "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": "M13",
 }
 
@@ -26,8 +27,8 @@ def verify() -> dict:
     entries = changed.decode().removesuffix("\0").split("\0") if changed else []
     evidence = []
     for change, path in zip(entries[::2], entries[1::2], strict=True):
-        if change == "A" and path in ADDED_VERIFICATION:
-            evidence.append({"change": change, "path": path, "authority": ADDED_VERIFICATION[path]})
+        if change == "A" and path in ADDED_FRONTEND_PATHS:
+            evidence.append({"change": change, "path": path, "authority": ADDED_FRONTEND_PATHS[path]})
             continue
         row = dispositions.get(path)
         expected = {"M": "MODIFY", "D": "REMOVE"}.get(change)
