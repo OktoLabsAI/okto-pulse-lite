@@ -11,7 +11,7 @@ from core.domain.delivery_inventory import delivery_digest
 from core.domain.spec_dependency import SpecDependencyOperationError
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.application.errors import CardOperationError
-from core.services.story_permissions import story_state
+from core.domain.story_permissions import story_state
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError

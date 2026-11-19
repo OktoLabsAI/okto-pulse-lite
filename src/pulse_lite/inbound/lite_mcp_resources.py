@@ -27,7 +27,7 @@ from core.application.use_cases.mcp_mockups_copy_lists import (
 from core.application.use_cases.mutation_permissions import card_requirement, entity_state
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
-from core.infra.storage import get_storage_provider
+from core import get_storage_provider
 from core.models.schemas import (
     ArchitectureDesignCreate,
     ArchitectureDesignUpdate,

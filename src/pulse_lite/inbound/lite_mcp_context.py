@@ -18,8 +18,8 @@ from core.domain.guideline_policy import GuidelineBindingProvenance, GuidelineEn
 from core.models.schemas import BoardSettings
 from core.models.spec_coverage_query import Closed
 from core.repositories import PulseUnitOfWork
-from core.services.board_governance import BoardGovernanceService
-from core.services.reviewer_separation import resolve_reviewer_separation_mode
+from core.application.board_policy import resolve_board_governance
+from core.ports.reviewer_policy import resolve_reviewer_separation_mode
 
 
 class LiteGuidelineContext(Closed):
@@ -84,7 +84,7 @@ def _guideline_ref(item: dict) -> LiteGuidelineContext:
 
 
 def effective_board_policy(board) -> BoardSettings:
-    resolved = BoardGovernanceService.from_settings(board.settings)
+    resolved = resolve_board_governance(board.settings)
     reviewer_mode, _ = resolve_reviewer_separation_mode(board)
     return BoardSettings.model_validate({
         **resolved.settings,

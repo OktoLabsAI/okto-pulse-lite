@@ -23,7 +23,7 @@ from core.inbound.guideline_policy_error import project_guideline_policy_error
 from core.models import BoardCreate, BoardSummary, BoardUpdate
 from core.models.schemas import BoardSettings
 from core.ports.guideline_policy import GuidelinePolicyPersistenceError
-from core.services.board_governance import BoardGovernanceService
+from core.application.board_policy import normalize_board_settings
 from core.services.default_board_configuration import DefaultBoardConfigurationError
 from core.services.design_system import DesignSystemError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
@@ -58,7 +58,7 @@ def _board_fields(patch: dict, board) -> dict:
         return values
     policy = patch["gate_policy"]
     if board is not None:
-        current = BoardGovernanceService.normalize_settings(board.settings)
+        current = normalize_board_settings(board.settings)
         policy = {key: _merge_nested(current[key], value) if isinstance(current.get(key), dict) and isinstance(value, dict)
                   else value for key, value in policy.items()}
     # Validate each authored field and leave whole-policy validation to the
@@ -175,7 +175,7 @@ async def save_project(arguments: dict, actor: ActorContext, uow: CommunityUnitO
         previous, previous_refs, revision = await _project_snapshot(board, uow)
         if revision != arguments["expected_revision"]:
             raise LiteMutationConflict("project_revision_changed")
-        previous_settings = BoardGovernanceService.normalize_settings(board.settings)
+        previous_settings = normalize_board_settings(board.settings)
 
     try:
         fields = _board_fields(patch, board)
@@ -229,7 +229,7 @@ async def save_project(arguments: dict, actor: ActorContext, uow: CommunityUnitO
     else:
         changed = [key for key in ("name", "description") if result["board"][key] != previous["board"][key]]
         changed.extend(key for key in refs if refs[key] != previous_refs[key])
-        current_settings = BoardGovernanceService.normalize_settings(board.settings)
+        current_settings = normalize_board_settings(board.settings)
         changed.extend(
             f"gate_policy.{key}" for key, value in result["effective_policy"].items()
             if value != previous["effective_policy"][key] or current_settings[key] != previous_settings[key]

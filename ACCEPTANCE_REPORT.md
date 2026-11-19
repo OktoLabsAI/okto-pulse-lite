@@ -193,9 +193,39 @@ The Lite MCP host and handlers now resolve typed errors through existing
 Core application and domain interfaces. The 12 targeted MCP cases
 passed. F16 confirmed both the distribution and the Core matrix on the
 fresh wheel. Source findings fell from 26 to 15 and adapter provenance
-bridges from 34 to 26. Private Core access and transitional budget
-findings still block F16. The singleton, AF35-S5 and rebuild storage
-checks passed.
+bridges from 34 to 26 at `88216342`. The singleton, AF35-S5 and rebuild
+storage checks passed.
+
+F16 now passes on the R5 source and from the installed wheel. It classifies
+9,626 ownership rows with zero findings, zero adapter bridges, zero
+transitional allowances and an exact README projection. The Lite handlers
+use the existing reviewer and storage interfaces and share the Core's
+board, Story and completion policy. Spec Card links still use the
+native validation in the active write transaction. Knowledge keeps
+canonical provenance and the native response budget. The wheel gate in
+CI and release now runs the installed F16 command.
+
+The first packaged smoke run hit its 90-second startup limit. The retry
+passed in an empty temporary directory with a 240-second startup window,
+which CI and release now use. The installed wheel reported 19 MCP tools
+and 8 resources. The test verified persistent project and board identity
+after restart and after restoring a complete 1,681-file backup to a
+separate home. It also verified that an incompatible test database was
+rejected and preserved byte for byte. The installed package provenance
+matched 1,466 source members and 1,470 installed members.
+
+Eleven focused Lite tests passed across projects, Stories, retirement,
+Specs, completion, progress, Knowledge and Resources. The F16, AF21 and
+F13 boundary checks passed. Before updating the inherited fixtures, the
+native board and reviewer test pair returned the same 43 passes and
+12 failures as `88216342`.
+
+The reconciled board governance suite passed all 10 cases. It verifies
+that a stored `false` remains readable while effective policy permits
+repeat authorship. It also checks that modifying an effective
+critical-context setting preserves unrelated settings and records the
+change. Nine inherited reviewer cases remain open, including the
+relocated resource fixture. A92 and the full suite remain open.
 
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private

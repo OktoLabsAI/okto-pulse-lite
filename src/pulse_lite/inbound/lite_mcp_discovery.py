@@ -22,7 +22,7 @@ from core.models.schemas import (
 )
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.ports.lineage_query import LineageRelation
-from core.services.story_permissions import story_update_permissions
+from core.domain.story_permissions import story_update_permissions
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError

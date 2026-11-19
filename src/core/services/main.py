@@ -10438,6 +10438,10 @@ class SpecService:
                 },
             )
 
+    async def validate_scope_links(self, spec: ApplicationRecord, items: list[dict]) -> None:
+        """Validate Card links using this Spec service's active transaction."""
+        await validate_execution_scope_links(self.db, spec, items)
+
     async def update_spec(
         self,
         spec_id: str,

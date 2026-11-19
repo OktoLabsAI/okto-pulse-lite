@@ -43,6 +43,16 @@ def require_global_discovery_runtime() -> GlobalDiscoveryRuntime:
     return _registry().require_global_discovery_runtime()
 
 
+def search_canonical_knowledge_sources(board_id: str, query: str, *, limit: int) -> dict[str, Any]:
+    """Run a board-scoped natural query with provenance and a bounded response."""
+    from core.kg.query_response_budget import enforce_query_response_budget
+    from core.kg.tier_power import execute_natural_query
+
+    return enforce_query_response_budget(execute_natural_query(
+        board_id, query, limit=limit, graph_layer="canonical", include_source_details=True,
+    ))
+
+
 def resolve_bug_clusters_graph_read():
     """Resolve the optional typed cluster reader without exposing registry internals."""
     from core.ports.bug_clusters import BugClustersGraphReadPort

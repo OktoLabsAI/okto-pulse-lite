@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from typing import Any
 
+from core.application.board_policy import BoardGovernanceSettings as BoardGovernanceSettings
+from core.application.board_policy import normalize_board_settings
 from core.models.schemas import BoardSettings, CodeTraceabilitySettings
 from core.ports.domain_event_delivery import (
     get_domain_event_fact_reader,
@@ -22,15 +23,6 @@ GOVERNANCE_SETTING_KEYS = (
 QA_SELF_ANSWER_DENIED_ACTION = "qa_self_answer_denied"
 QA_SELF_ANSWER_DENIED_METRIC = METRIC_QA_SELF_ANSWER_DENIED
 SELF_ANSWERING_NOT_ALLOWED_REASON = "self_answering_not_allowed"
-
-
-@dataclass(frozen=True)
-class BoardGovernanceSettings:
-    """Effective board governance policy resolved from stored settings."""
-
-    allow_agent_self_answering: bool
-    require_full_context_for_critical_actions: bool
-    settings: dict[str, Any]
 
 
 class QASelfAnsweringNotAllowedError(ValueError):
@@ -52,30 +44,14 @@ class BoardGovernanceService:
     def __init__(self, db: object | None = None):
         self.db = db
 
-    @staticmethod
-    def normalize_settings(
-        settings: dict[str, Any] | BoardSettings | None,
-    ) -> dict[str, Any]:
-        """Validate stored and authored settings against the current contract."""
-
-        if isinstance(settings, BoardSettings):
-            return settings.model_dump(mode="json")
-        raw = dict(settings or {})
-        return BoardSettings.model_validate(raw).model_dump(mode="json")
+    normalize_settings = staticmethod(normalize_board_settings)
 
     @classmethod
     def from_settings(
         cls,
         settings: dict[str, Any] | BoardSettings | None,
     ) -> BoardGovernanceSettings:
-        normalized = cls.normalize_settings(settings)
-        return BoardGovernanceSettings(
-            allow_agent_self_answering=True,
-            require_full_context_for_critical_actions=bool(
-                normalized.get("require_full_context_for_critical_actions", True)
-            ),
-            settings=normalized,
-        )
+        return BoardGovernanceSettings.from_normalized(cls.normalize_settings(settings))
 
     @classmethod
     def authorize_qa_answer(

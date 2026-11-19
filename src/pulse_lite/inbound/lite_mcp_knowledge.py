@@ -11,15 +11,14 @@ from core.application.use_cases.code_traceability_kg_access import (
     require_code_traceability_safe_arbitrary_query,
 )
 from core.application.use_cases.operational_rest import GetEffectiveResourcesCommand, GetEffectiveResourcesUseCase
-from core.application.kg_runtime_access import resolve_graph_query_execution
+from core.application.kg_runtime_access import resolve_graph_query_execution, search_canonical_knowledge_sources
 from core.composition import RuntimeProviderMissing
 from core.domain.delivery_inventory import delivery_digest
 from core.kg.blocking_io import run_blocking_graph_io
 from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable, GraphError, GraphQueryResourceLimit, GraphQueryTimeout, GraphUnavailable,
 )
-from core.kg.query_response_budget import enforce_query_response_budget
-from core.kg.tier_power import TierPowerError, execute_natural_query
+from core.kg.tier_power import TierPowerError
 from core.ports.kg_query_policy import KGQueryPolicy
 from core.repositories import PulseUnitOfWork
 from core.services.application_kg import query_global
@@ -129,9 +128,11 @@ async def _run_board_query(board, query, *, task_name: str):
 async def _board_hits(uow: PulseUnitOfWork, actor: ActorContext, board, query: str, terms: list[str]) -> list[dict]:
     await require_all(actor, PermissionRequirement("kg.power.natural"), uow=uow, board_id=board.id)
     await _require_graph_sources(uow, actor, board.id)
-    result = await _run_board_query(board, lambda: enforce_query_response_budget(execute_natural_query(
-        board.id, query, limit=_GRAPH_WINDOW, graph_layer="canonical", include_source_details=True,
-    )), task_name="lite.knowledge.board")
+    result = await _run_board_query(
+        board,
+        lambda: search_canonical_knowledge_sources(board.id, query, limit=_GRAPH_WINDOW),
+        task_name="lite.knowledge.board",
+    )
     return [_graph_hit(board.id, hit, terms) for hit in result["nodes"]]
 
 

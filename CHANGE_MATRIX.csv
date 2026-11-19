@@ -885,7 +885,7 @@ architecture:core:src/okto_pulse/core/application/ideation_scope.py,core,src/okt
 architecture:core:src/okto_pulse/core/application/kg_events_hub.py,core,src/okto_pulse/core/application/kg_events_hub.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/application/kg_operations.py,core,src/okto_pulse/core/application/kg_operations.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/application/kg_rebuild.py,core,src/okto_pulse/core/application/kg_rebuild.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-architecture:core:src/okto_pulse/core/application/kg_runtime_access.py,core,src/okto_pulse/core/application/kg_runtime_access.py,,MODIFY,M01/R08/A1-08,Expose the typed discovery runtime through the existing application accessors for Knowledge citations.
+architecture:core:src/okto_pulse/core/application/kg_runtime_access.py,core,src/okto_pulse/core/application/kg_runtime_access.py,,MODIFY,M01/R08/A1-08,Expose the typed discovery runtime and canonical bounded Knowledge search.
 architecture:core:src/okto_pulse/core/application/kg_tick.py,core,src/okto_pulse/core/application/kg_tick.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/application/knowledge_propagation_projection.py,core,src/okto_pulse/core/application/knowledge_propagation_projection.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/application/knowledge_workspace.py,core,src/okto_pulse/core/application/knowledge_workspace.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -1653,7 +1653,7 @@ architecture:core:src/okto_pulse/core/services/spec_readiness.py,core,src/okto_p
 architecture:core:src/okto_pulse/core/services/spec_readiness_read_model.py,core,src/okto_pulse/core/services/spec_readiness_read_model.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/services/spec_resource_propagation.py,core,src/okto_pulse/core/services/spec_resource_propagation.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/services/spec_structured_entities.py,core,src/okto_pulse/core/services/spec_structured_entities.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-architecture:core:src/okto_pulse/core/services/story_permissions.py,core,src/okto_pulse/core/services/story_permissions.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+architecture:core:src/okto_pulse/core/services/story_permissions.py,core,src/okto_pulse/core/services/story_permissions.py,,MODIFY,M01/R08,Reuse the domain permission rules and preserve existing imports.
 architecture:core:src/okto_pulse/core/services/task_delivery_summary.py,core,src/okto_pulse/core/services/task_delivery_summary.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/services/task_requirement_decision.py,core,src/okto_pulse/core/services/task_requirement_decision.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/services/test_scenario_lifecycle.py,core,src/okto_pulse/core/services/test_scenario_lifecycle.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -4176,10 +4176,10 @@ files:community:.gitattributes,community,.gitattributes,,MODIFY,M01,Keep package
 files:community:.github/CODEOWNERS,community,.github/CODEOWNERS,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/dependabot.yml,community,.github/dependabot.yml,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/pull_request_template.md,community,.github/pull_request_template.md,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:.github/workflows/ci.yml,community,.github/workflows/ci.yml,,MODIFY,M01/R07,Validate the merged sources and install one Lite wheel from the same checkout.
+files:community:.github/workflows/ci.yml,community,.github/workflows/ci.yml,,MODIFY,M01/R07,Validate the merged sources and run F16 from the installed Lite wheel.
 files:community:.github/workflows/claude-code-review.yml,community,.github/workflows/claude-code-review.yml,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/workflows/claude.yml,community,.github/workflows/claude.yml,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:.github/workflows/release.yml,community,.github/workflows/release.yml,,MODIFY,M01/R07/M02/R08,Gate the Lite wheel and image on the same tag and use the installed Lite MCP contract.
+files:community:.github/workflows/release.yml,community,.github/workflows/release.yml,,MODIFY,M01/R07/M02/R08,"Gate the Lite wheel and image on the same tag, including installed F16 and the Lite MCP contract."
 files:community:.gitignore,community,.gitignore,,MODIFY,M01,Apply the frontend asset rules at the new package path.
 files:community:.playwright-cli/card-E2E-0-4-3-Implement-isolated-delivery-classifier-complete.md,community,.playwright-cli/card-E2E-0-4-3-Implement-isolated-delivery-classifier-complete.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.playwright-cli/page-2026-10-08T21-22-08-728Z.yml,community,.playwright-cli/page-2026-10-08T21-22-08-728Z.yml,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -4699,7 +4699,7 @@ files:community:CLAUDE.md,community,CLAUDE.md,,KEEP,DEFAULT KEEP,Baseline preser
 files:community:CONTRIBUTING.md,community,CONTRIBUTING.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:Dockerfile,community,Dockerfile,,MODIFY,M01/R07,Build and install the unified distribution.
 files:community:LICENSE,community,LICENSE,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:README.md,community,README.md,,MODIFY,M01,Link to the Lite install instructions and preserve upstream reference material.
+files:community:README.md,community,README.md,,MODIFY,M01,"Link to the Lite install instructions, preserve upstream reference material and publish the monorepo F16 projection."
 files:community:SECURITY.md,community,SECURITY.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:TRADEMARKS.md,community,TRADEMARKS.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:build.sh,community,build.sh,,MODIFY,M01/R07,Build one wheel and verify the packaged frontend.
@@ -7455,7 +7455,7 @@ files:core:src/okto_pulse/core/application/ideation_scope.py,core,src/okto_pulse
 files:core:src/okto_pulse/core/application/kg_events_hub.py,core,src/okto_pulse/core/application/kg_events_hub.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/application/kg_operations.py,core,src/okto_pulse/core/application/kg_operations.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/application/kg_rebuild.py,core,src/okto_pulse/core/application/kg_rebuild.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:core:src/okto_pulse/core/application/kg_runtime_access.py,core,src/okto_pulse/core/application/kg_runtime_access.py,,MODIFY,M01/R08/A1-08,Expose the typed discovery runtime through the existing application accessors for Knowledge citations.
+files:core:src/okto_pulse/core/application/kg_runtime_access.py,core,src/okto_pulse/core/application/kg_runtime_access.py,,MODIFY,M01/R08/A1-08,Expose the typed discovery runtime and canonical bounded Knowledge search.
 files:core:src/okto_pulse/core/application/kg_tick.py,core,src/okto_pulse/core/application/kg_tick.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/application/knowledge_propagation_projection.py,core,src/okto_pulse/core/application/knowledge_propagation_projection.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/application/knowledge_workspace.py,core,src/okto_pulse/core/application/knowledge_workspace.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -8284,7 +8284,7 @@ files:core:src/okto_pulse/core/services/spec_readiness.py,core,src/okto_pulse/co
 files:core:src/okto_pulse/core/services/spec_readiness_read_model.py,core,src/okto_pulse/core/services/spec_readiness_read_model.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/services/spec_resource_propagation.py,core,src/okto_pulse/core/services/spec_resource_propagation.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/services/spec_structured_entities.py,core,src/okto_pulse/core/services/spec_structured_entities.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:core:src/okto_pulse/core/services/story_permissions.py,core,src/okto_pulse/core/services/story_permissions.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+files:core:src/okto_pulse/core/services/story_permissions.py,core,src/okto_pulse/core/services/story_permissions.py,,MODIFY,M01/R08,Reuse the domain permission rules and preserve existing imports.
 files:core:src/okto_pulse/core/services/task_delivery_summary.py,core,src/okto_pulse/core/services/task_delivery_summary.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/services/task_requirement_decision.py,core,src/okto_pulse/core/services/task_requirement_decision.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/services/test_scenario_lifecycle.py,core,src/okto_pulse/core/services/test_scenario_lifecycle.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -8494,7 +8494,7 @@ files:core:tests/test_board_erasure_processor.py,core,tests/test_board_erasure_p
 files:core:tests/test_board_governance_critical_context_guard.py,core,tests/test_board_governance_critical_context_guard.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_board_governance_critical_context_wiring.py,core,tests/test_board_governance_critical_context_wiring.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_board_governance_observability.py,core,tests/test_board_governance_observability.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_board_governance_settings.py,core,tests/test_board_governance_settings.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_board_governance_settings.py,core,tests/test_board_governance_settings.py,,MODIFY,M04/R01/R02,Verify repeat authorship and preserve the historical setting and audit of effective board changes.
 files:core:tests/test_board_kg_analytics.py,core,tests/test_board_kg_analytics.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_board_kg_analytics_use_case.py,core,tests/test_board_kg_analytics_use_case.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_board_kg_effectiveness.py,core,tests/test_board_kg_effectiveness.py,,KEEP,DEFAULT KEEP,Baseline preservation

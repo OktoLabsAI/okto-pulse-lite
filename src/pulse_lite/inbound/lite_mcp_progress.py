@@ -14,7 +14,7 @@ from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.mutation_permissions import entity_state
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
-from core.services.lite_completion import LiteCompletion, evaluate_completion
+from core.application.lite_scope_progress import LiteCompletion, evaluate_completion
 from pulse_lite.adapters.lite_operational_resources import operational_resources
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork

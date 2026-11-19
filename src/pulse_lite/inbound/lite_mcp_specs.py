@@ -18,7 +18,6 @@ from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.services.effective_resource_propagation import ResourceLineageResolutionError, ResourcePropagationError
 from core.services.knowledge_propagation import KnowledgePropagationServiceError
 from core.application.errors import SpecLineagePreflightError
-from core.services.main import validate_execution_scope_links
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
@@ -72,7 +71,7 @@ async def _validate_new_card_links(uow: CommunityUnitOfWork, existing, data: Spe
         return
     if existing is None:
         raise LiteToolError("VALIDATION_ERROR", "spec_card_links_require_saved_spec", "Save the Spec before linking its Cards.")
-    await validate_execution_scope_links(uow.services.specs.db, existing, [{"linked_task_ids": sorted(additions)}])
+    await uow.services.specs.validate_scope_links(existing, [{"linked_task_ids": sorted(additions)}])
 
 
 async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:

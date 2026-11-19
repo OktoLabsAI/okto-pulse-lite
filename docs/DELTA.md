@@ -51,8 +51,10 @@ compares the single distribution's manifest, lock and optional wheel
 while requiring each direct import to belong to its source package.
 The historical paired audit remains available for the original layout.
 The Core matrix now reads Lite package metadata and distinguishes edition
-declarations in that distribution from direct imports in Core. F16 still
-reports private-access and transitional budget findings.
+declarations in that distribution from direct imports in Core. The F16
+audit passes with zero private-access findings and zero transitional
+allowances. CI and release run it against the installed wheel and
+verify the README projection.
 Knowledge search and proposal citation checks use the existing application
 graph boundary and its typed runtime ports.
 [Source audit evidence](../inventory/r5-removal-release-verification.json).

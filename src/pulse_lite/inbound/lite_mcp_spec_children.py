@@ -17,7 +17,6 @@ from core.models.schemas import Decision, SpecUpdate, TestScenario, scenario_col
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.services.analytics_service import resolve_linked_criteria_to_ids
 from core.domain.spec_content_lock import SpecLockedError
-from core.services.main import validate_execution_scope_links
 from core.services.spec_structured_entities import (
     STRUCTURED_SPEC_ENTITY_FIELDS,
     StructuredSpecEntityCommand,
@@ -73,7 +72,7 @@ async def _apply_structured(
     entity_type: str, entity_id: str | None, patch: dict,
 ) -> tuple[dict, int]:
     spec_service = uow.services.specs
-    await validate_execution_scope_links(spec_service.db, spec, [patch])
+    await spec_service.validate_scope_links(spec, [patch])
     result = await uow.services.structured_specs.apply(StructuredSpecEntityCommand(
         board_id=spec.board_id, spec_id=spec.id, actor_id=actor.actor_id,
         entity_type=entity_type, entity_id=entity_id,
@@ -129,7 +128,7 @@ async def _decision(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
         if previous.get("status", "active") != "active":
             raise LiteToolError("POLICY_BLOCKED", "decision_not_active", "Only an active decision can be superseded.")
         service = uow.services.specs
-        await validate_execution_scope_links(service.db, spec, [patch])
+        await service.validate_scope_links(spec, [patch])
         decision_id = f"dec_{uuid4().hex}"
         result = await McpAddDecisionUseCase().execute(
             McpAddDecisionCommand(
@@ -170,7 +169,7 @@ async def _scenario(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
         scenario = edited["scenario"]
         revision = (await service.get_spec(spec.id)).version
     else:
-        await validate_execution_scope_links(service.db, spec, [patch])
+        await service.validate_scope_links(spec, [patch])
         fields = {**patch, "id": f"ts_{uuid4().hex}", "status": "draft"}
         if links := patch.get("linked_criteria"):
             resolved, unresolved = resolve_linked_criteria_to_ids(links, spec.acceptance_criteria or [])

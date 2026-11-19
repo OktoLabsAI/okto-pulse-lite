@@ -92,6 +92,38 @@
       "f16_findings": {"before": 26, "after": 15},
       "adapter_provenance_bridges": {"before": 34, "after": 26}
     },
+    "terminal_f16_audit": {
+      "wheel_sha256": "fd9f10aefb2e057fc2faf7b5fd3585953161d8d553a0937882a7c9ea2af0cde7",
+      "ownership_rows": 9626,
+      "source_findings": 0,
+      "installed_findings": 0,
+      "installed_readme_projection_findings": 0,
+      "adapter_provenance_bridges": 0,
+      "transitional_budgets_nonzero": 0,
+      "locked_install_hash_check_and_pip_check_passed": true,
+      "installed_wheel_smoke": {
+        "first_run_startup_timeout_seconds": 90,
+        "retry_startup_timeout_seconds": 240,
+        "retry_passed": true,
+        "source_member_count": 1466,
+        "installed_member_count": 1470,
+        "payload_sha256": "21a54e9f569127270b18463265672f7743a94d4d710b9e642267970493645463",
+        "public_mcp_tools": 19,
+        "public_mcp_resources": 8,
+        "backup_source_files": 1681,
+        "full_backup_restored": true,
+        "preserved_incompatible_test_store": true
+      },
+      "focused_lite_runtime_cases_passed": 11,
+      "f16_af21_and_f13_tests_passed": 28,
+      "board_governance_tests_passed_after_reconciliation": 10,
+      "native_board_and_reviewer_comparison_before_fixture_reconciliation": {
+        "control_commit": "88216342",
+        "control_passed": 43,
+        "candidate_passed": 43,
+        "same_failing_cases": 12
+      }
+    },
     "source_boundary_audit": {
       "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
       "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
@@ -153,7 +185,7 @@
   "remaining": [
     "Run the tagged container gate where a Docker daemon is available.",
     "Verify the installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
-    "Resolve the private Core source imports, adapter bridges, transitional budgets and README projection findings that F16 reports.",
+    "Reconcile nine inherited native reviewer cases with the authorized R5 transitions and the relocated resource paths.",
     "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
   ]
 }
