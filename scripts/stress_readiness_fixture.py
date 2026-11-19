@@ -44,23 +44,23 @@ from sqlalchemy.ext.asyncio import create_async_engine
 from benchmark_readiness_fixture import (
     seed, percentile, register_fixture_verifier, enrich_mixed_fixture, audit_fixture,
 )
-from okto_pulse.community.adapters.current_relational_schema import SCHEMA_VERSION
-from okto_pulse.community.adapters import readiness_projection_worker as worker_module
-from okto_pulse.community.adapters.readiness_projection_worker import ReadinessProjectionProcessor
-from okto_pulse.community.adapters.sqlalchemy_persisted_readiness import CommunityPersistedReadinessStore
-from okto_pulse.community.adapters.sqlalchemy_database import install_community_sqlite_pragmas
-from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import (
+from pulse_lite.adapters.current_relational_schema import SCHEMA_VERSION
+from pulse_lite.adapters import readiness_projection_worker as worker_module
+from pulse_lite.adapters.readiness_projection_worker import ReadinessProjectionProcessor
+from pulse_lite.adapters.sqlalchemy_persisted_readiness import CommunityPersistedReadinessStore
+from pulse_lite.adapters.sqlalchemy_database import install_community_sqlite_pragmas
+from pulse_lite.adapters.sqlalchemy_delivery_readiness import (
     CommunityDeliveryReadinessReader, CommunityReadinessClock,
 )
-from okto_pulse.community.adapters.worker_runners import TrackedBlockingExecution
-from okto_pulse.community.api import code_traceability as readiness_api
-from okto_pulse.core.ports.authentication import Principal
-from okto_pulse.core.ports.delivery_readiness import ReadinessActor
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
-from okto_pulse.core.ports.test_evidence import reset_test_evidence_write_verifier_for_tests
-from okto_pulse.core.services.delivery_readiness import DeliveryReadinessService
-from okto_pulse.core.services.persisted_delivery_readiness import build_readiness_generation
-from okto_pulse.core.services import persisted_delivery_readiness as evaluator_module
+from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
+from pulse_lite.api import code_traceability as readiness_api
+from core.ports.authentication import Principal
+from core.ports.delivery_readiness import ReadinessActor
+from core.ports.permission_policy import registered_permission_flags
+from core.ports.test_evidence import reset_test_evidence_write_verifier_for_tests
+from core.services.delivery_readiness import DeliveryReadinessService
+from core.services.persisted_delivery_readiness import build_readiness_generation
+from core.services import persisted_delivery_readiness as evaluator_module
 
 
 def _distribution(samples: list[float]) -> dict[str, float] | None:
@@ -515,7 +515,7 @@ async def run(path: Path, args: argparse.Namespace) -> dict:
                 publish_phases_ms['source_to_publish'].append(float(record.args[11]))
 
     phase_logger = logging.getLogger(
-        'okto_pulse.community.adapters.sqlalchemy_delivery_readiness')
+        'pulse_lite.adapters.sqlalchemy_delivery_readiness')
     previous_log_level = phase_logger.level
     previous_propagate = phase_logger.propagate
     phase_handler = ReadPhaseHandler()

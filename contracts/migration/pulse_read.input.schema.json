@@ -55,5 +55,49 @@
   "required": [
     "board_id",
     "target_type"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "lineage"
+          }
+        },
+        "required": [
+          "target_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "target_id"
+        ],
+        "properties": {
+          "target_id": {
+            "pattern": "^(spec|card|ideation|refinement|story|amendment_hotfix_revision):[^:\\s]+$"
+          },
+          "cursor": {
+            "maxLength": 256
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "resource"
+          }
+        },
+        "required": [
+          "target_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "target_id"
+        ]
+      }
+    }
   ]
 }

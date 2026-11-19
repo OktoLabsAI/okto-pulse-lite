@@ -31,30 +31,30 @@ WORKSPACE = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(WORKSPACE / 'okto-pulse' / 'src'),
                 str(WORKSPACE / 'okto-pulse-core' / 'src')]
 
-from okto_pulse.community.adapters.current_relational_schema import (
+from pulse_lite.adapters.current_relational_schema import (
     APPLICATION_ID, SCHEMA_VERSION, create_current_schema_objects,
     seed_current_schema_fences,
 )
-from okto_pulse.community.adapters.sqlalchemy_database import build_community_session_factory
-from okto_pulse.community.adapters.readiness_projection_worker import ReadinessProjectionProcessor
-from okto_pulse.community.adapters.sqlalchemy_delivery_readiness import (
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
+from pulse_lite.adapters.readiness_projection_worker import ReadinessProjectionProcessor
+from pulse_lite.adapters.sqlalchemy_delivery_readiness import (
     CommunityDeliveryReadinessReader, CommunityReadinessClock,
 )
-from okto_pulse.community.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
-from okto_pulse.core.models.delivery_evidence import CardDeliveryEvidenceCommand
-from okto_pulse.community.adapters.worker_runners import TrackedBlockingExecution
-from okto_pulse.community.adapters.test_evidence import (
+from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
+from core.models.delivery_evidence import CardDeliveryEvidenceCommand
+from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
+from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier,
     CommunityTestVerificationReportIssuer,
 )
-from okto_pulse.community.adapters.sqlalchemy_models import Spec
-from okto_pulse.core.domain.delivery_inventory import COLLECTIONS, delivery_digest
-from okto_pulse.core.ports.permission_policy import registered_permission_flags
-from okto_pulse.core.ports.test_evidence import (
+from pulse_lite.adapters.sqlalchemy_models import Spec
+from core.domain.delivery_inventory import COLLECTIONS, delivery_digest
+from core.ports.permission_policy import registered_permission_flags
+from core.ports.test_evidence import (
     TestVerificationReportRequest, register_test_evidence_write_verifier,
     reset_test_evidence_write_verifier_for_tests,
 )
-from okto_pulse.core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
 
 
 def percentile(values: list[float], percentile_value: float) -> float:

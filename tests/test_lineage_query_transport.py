@@ -1,4 +1,6 @@
 from datetime import datetime, timezone
+import json
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 import pytest
@@ -6,10 +8,12 @@ import pytest_asyncio
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 from pulse_lite.api import analytics
+from pulse_lite.adapters.lite_operational_resources import operational_resources, read_operational_resource
 from pulse_lite.api.auth_deps import require_user
 from pulse_lite.api.deps import get_unit_of_work
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
-from core.application.use_cases.base import ActorContext
+from pulse_lite.inbound.lite_mcp_read import read_guide, read_lineage
+from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.kg.interfaces.graph_errors import GraphQueryTimeout
 from core.ports.lineage_query import LineageSnapshot, LineageNode, LineageRelation
 from core.ports.traceability import TraceabilityReadError
@@ -39,7 +43,7 @@ async def api(monkeypatch):
     app.dependency_overrides[require_user] = lambda:'user'
     app.dependency_overrides[get_unit_of_work] = lambda:uow
     async with AsyncClient(transport=ASGITransport(app=app),base_url='http://test') as client:
-        yield SimpleNamespace(client=client,actor=actor,operation=operation,calls=calls)
+        yield SimpleNamespace(client=client,actor=actor,operation=operation,calls=calls,uow=uow)
 
 
 @pytest.mark.asyncio
@@ -88,3 +92,52 @@ async def test_failures_are_sanitized_not_empty_success(api,error,status,code):
 async def test_closed_bounds_precede_aggregation(api,params):
     assert (await api.client.get(URL,params={'subject_ref':'spec:0',**params})).status_code == 422
     api.operation.assert_not_called()
+
+
+def _output_validator():
+    from jsonschema import Draft202012Validator
+
+    path = Path(__file__).resolve().parents[1] / "contracts/migration/pulse_read.output.schema.json"
+    return Draft202012Validator(json.loads(path.read_text(encoding="utf-8")))
+
+
+@pytest.mark.asyncio
+async def test_lite_read_lineage_preserves_rest_page_and_relation_direction(api):
+    rest = await api.client.get(URL, params={"subject_ref": "spec:0", "limit": 1})
+    assert rest.status_code == 200
+    result = await read_lineage(
+        board_id="board", target_id="spec:0", actor=api.actor, uow=api.uow, limit=1,
+    )
+    _output_validator().validate(result)
+    graph = result["result"]
+    rest_graph = rest.json()
+    for key in ("scope", "counts", "items", "next_cursor"):
+        assert graph[key] == rest_graph[key]
+    assert graph["items"][0]["path"] == [{
+        "source_ref": "spec:0", "target_ref": "spec:1",
+        "relation": "precedes", "provenance_ref": "dependency:0", "direction": "outgoing",
+    }]
+    assert result["revision"] == graph["projection_freshness"]["source_checkpoint"]
+    assert result["provenance"] == [{"type": "spec", "id": "0"}]
+    second = await read_lineage(
+        board_id="board", target_id="spec:0", actor=api.actor, uow=api.uow,
+        limit=1, cursor=graph["next_cursor"],
+    )
+    assert second["result"]["items"][0]["subject_ref"] == "spec:2"
+
+
+@pytest.mark.asyncio
+async def test_lite_read_guides_uses_same_versioned_content_with_board_access(api):
+    validator = _output_validator()
+    for guide in operational_resources():
+        result = await read_guide(board_id="board", target_id=guide.uri, actor=api.actor, uow=api.uow)
+        validator.validate(result)
+        assert result["result"] == read_operational_resource(guide.uri)
+        assert result["revision"] == guide.version
+
+    with pytest.raises(EntityNotFoundError):
+        await read_guide(board_id="another-board", target_id=guide.uri, actor=api.actor, uow=api.uow)
+
+    api.actor.permissions.remove("board.read")
+    with pytest.raises(PermissionDeniedError):
+        await read_guide(board_id="board", target_id=guide.uri, actor=api.actor, uow=api.uow)

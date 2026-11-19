@@ -185,7 +185,22 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_id": IDENTIFIER, **paging,
             "target_type": choices(*targets["enum"], "context", "lineage", "resource"),
             "profile": choices("summary", "full", "effective", "dependencies"),
-        }, "board_id", "target_type"),
+        }, "board_id", "target_type", allOf=[
+            {
+                "if": {"properties": {"target_type": constant("lineage")}, "required": ["target_type"]},
+                "then": {
+                    "required": ["target_id"],
+                    "properties": {
+                        "target_id": {"pattern": r"^(spec|card|ideation|refinement|story|amendment_hotfix_revision):[^:\s]+$"},
+                        "cursor": {"maxLength": 256},
+                    },
+                },
+            },
+            {
+                "if": {"properties": {"target_type": constant("resource")}, "required": ["target_type"]},
+                "then": {"required": ["target_id"]},
+            },
+        ]),
         "pulse_next": closed({
             **board, "target_type": targets, "target_id": IDENTIFIER, **paging,
         }, "board_id", "target_type", "target_id"),
@@ -317,7 +332,8 @@ def output_for() -> dict:
         "pulse_list": {"items": array(entity), "next_cursor": nullable(CURSOR), "total_hint": nullable(REVISION)},
         "pulse_read": {
             "result": {"anyOf": [entity, ref("LineageResponse"), ref("BoardSettings"), ref("LiteOperationalResource")]},
-            "revision": REVISION, "provenance": array(ref("LiteEntityReference")),
+            "revision": {"anyOf": [REVISION, IDENTIFIER]},
+            "provenance": array(ref("LiteEntityReference")),
         },
         "pulse_next": next_guide["properties"],
         "pulse_discovery_save": {"entity": discovery, "revision": REVISION, "relations": array(ref("RelationItem"))},
@@ -423,7 +439,7 @@ def draft_examples() -> dict:
     return {
         "pulse_project_save": {**request, "patch": {"name": "Demo"}},
         "pulse_list": {**board, "entity_type": "story"},
-        "pulse_read": {**board, "target_type": "lineage", "target_id": "spec-1"},
+        "pulse_read": {**board, "target_type": "lineage", "target_id": "spec:spec-1"},
         "pulse_next": {**board, "target_type": "spec", "target_id": "spec-1"},
         "pulse_discovery_save": {
             **board, **request, "kind": "story",
