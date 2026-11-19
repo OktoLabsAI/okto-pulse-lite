@@ -1986,6 +1986,25 @@ async def _require_spec_unlocked(db: Any, spec_id: str) -> None:
         )
 
 
+async def validate_execution_scope_links(db: Any, spec: Any, items: list[dict]) -> None:
+    """New execution scope may link only to active Cards of the same Spec."""
+    card_ids = {card_id for item in items for card_id in (item.get("linked_task_ids") or ())}
+    if not card_ids:
+        return
+    cards = await _application_list(db, "card", filters=(
+        _apf("id", "in", card_ids),
+        _apf("board_id", "eq", spec.board_id),
+        _apf("spec_id", "eq", spec.id),
+        _apf("archived", "eq", False),
+    ))
+    active_ids = {
+        card.id for card in cards
+        if getattr(card.status, "value", card.status) != CardStatus.CANCELLED.value
+    }
+    if active_ids != card_ids:
+        raise ValueError("linked_task_ids must identify active Cards of this Spec.")
+
+
 def _amendment_regression_test_task_ids(amendment_rows: list) -> list[str]:
     """Regression test task ids contributed by ELIGIBLE Path B amendments.
 
@@ -10366,9 +10385,9 @@ class SpecService:
     ) -> Spec | None:
         """Update a spec. Bumps version on content changes. Records field-level diffs.
 
-        The primary lifecycle rule is Draft-only mutation. A non-Draft Spec
-        raises ``SubjectEditRequiresDraftError`` before any write; reopening to
-        Draft starts a new validation edition. The legacy active-validation
+        General content mutation requires Draft. During execution, a caller
+        holding the current scenario snapshot can append draft scenarios in
+        the same edition. The legacy active-validation
         lock remains a defense-in-depth compatibility check and may still raise
         ``SpecLockedError``. All content tools (business rules, contracts,
         scenarios, mockups, knowledge) flow through this method via the public
@@ -10387,9 +10406,6 @@ class SpecService:
             raise ValueError(
                 "This spec is archived. Restore it first before making changes."
             )
-        require_draft_mutation(spec, subject_type="spec")
-        await _require_spec_unlocked(self.db, spec_id)
-
         update_data = data.model_dump(exclude_unset=True)
         # This precondition belongs to scenario/mockup collection authoring.
         # It is command metadata, never content, history or a general Spec CAS.
@@ -10397,6 +10413,18 @@ class SpecService:
         expected_scenario_snapshot = update_data.pop("expected_scenario_snapshot", None)
         expected_mockup_snapshot = update_data.pop("expected_mockup_snapshot", None)
         replacing_scenarios = update_data.get("test_scenarios") is not None
+        extending_scenarios = (
+            isinstance(data, SpecUpdate)
+            and spec.status == SpecStatus.IN_PROGRESS
+            and set(update_data) == {"test_scenarios"}
+            and replacing_scenarios
+            and expected_collection_version is not None
+            and expected_scenario_snapshot is not None
+        )
+        if not extending_scenarios:
+            require_draft_mutation(spec, subject_type="spec")
+            await _require_spec_unlocked(self.db, spec_id)
+        added_scenarios: list[dict] = []
         if replacing_scenarios or update_data.get("screen_mockups") is not None:
             collection_base = spec.version if expected_collection_version is None else expected_collection_version
             scenario_snapshot = expected_scenario_snapshot or (scenario_collection_snapshot(
@@ -10875,6 +10903,20 @@ class SpecService:
                 update_data["test_scenarios"],
                 spec.test_scenarios,
             )
+            if extending_scenarios:
+                existing = list(spec.test_scenarios or [])
+                submitted = update_data["test_scenarios"]
+                if len(submitted) <= len(existing) or scenario_collection_snapshot(
+                    board_id=spec.board_id, spec_id=spec.id, edition=spec.edition,
+                    version=spec.version, scenarios=submitted[:len(existing)],
+                ) != expected_scenario_snapshot:
+                    require_draft_mutation(spec, subject_type="spec")
+                added_scenarios = submitted[len(existing):]
+                for item in added_scenarios:
+                    if item.get("status") not in (None, "draft") or item.get("evidence") is not None:
+                        raise ValueError("A scenario added during execution must start in Draft without execution evidence.")
+                await validate_execution_scope_links(self.db, spec, added_scenarios)
+                update_data["test_scenarios"] = [*existing, *added_scenarios]
             # B10 policy-transition fence: a public whole-list replacement is
             # a content API, never an alternate scenario lifecycle writer.
             # Existing status changes and newly-imported terminal/execution
@@ -10989,11 +11031,13 @@ class SpecService:
         # Fail-closed scenario_type service gate â€” defense in depth (spec
         # ac16b3c9, FR2/IR). Closes the same whole-list bypass for scenario_type:
         # any caller (UI full-list, REST PUT or MCP) replacing test_scenarios must
-        # not carry any invalid scenario_type, including unchanged stored values;
-        # runs BEFORE any mutation/flush and never normalizes.
+        # not carry any invalid scenario_type, including unchanged stored values.
+        # The execution append has already pinned its unchanged prefix. Check
+        # its new records while leaving older persisted shapes alone.
         if update_data.get("test_scenarios") is not None:
             validate_scenario_types_for_write(
-                update_data["test_scenarios"], spec.test_scenarios
+                added_scenarios if extending_scenarios else update_data["test_scenarios"],
+                None if extending_scenarios else spec.test_scenarios,
             )
 
         # NC-9 (test-theater) service gate â€” defense in depth (spec 6f1e75bf,
@@ -11110,6 +11154,21 @@ class SpecService:
                 ),
                 session=self.db,
             )
+
+        if added_scenarios:
+            from core.events import publish as event_publish
+            from core.events.types import StructuredSpecEntityCreated
+            from core.services.spec_structured_entities import canonical_spec_child_ref
+
+            for item in added_scenarios:
+                await event_publish(StructuredSpecEntityCreated(
+                    board_id=spec.board_id, actor_id=user_id, spec_id=spec.id,
+                    entity_type="test_scenario", entity_id=item["id"],
+                    child_ref=canonical_spec_child_ref(spec.id, "test_scenario", item["id"]),
+                    operation="create", spec_version=spec.version,
+                    changed_fields=["test_scenarios"],
+                    projection_card_ids=list(item.get("linked_task_ids") or ()),
+                ), session=self.db)
 
         actor_name = await resolve_actor_name(self.db, user_id, spec.board_id)
         await self._log_activity(

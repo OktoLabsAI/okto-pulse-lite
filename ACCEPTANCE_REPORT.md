@@ -16,7 +16,7 @@ the additional preservation cases.
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
 | A33–A40 | [External wheel](inventory/local-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized and restarted outside the checkout. Verified backup, isolated restart and an explicit 408 → 409 copy. Relocation of persisted absolute references and final migrations remain pending. |
 | A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence tests](tests/test_skm_spec_dependency_persistence.py), crosswalk and schema diffs | The isolated host verifies five operations and eight guides. Spec precedence and progress reports use optimistic revisions and replay. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
-| A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress projection](tests/test_lite_scope_progress.py) and [MCP progress transaction](tests/test_lite_mcp_progress.py) | The isolated MCP host verifies atomic report and guide, shared scenarios, stale observations and scope recalculation. Completion gate integration, live authoring in progress and corrective Bugs remain pending. |
+| A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress projection](tests/test_lite_scope_progress.py) and [REST/MCP scope integration](tests/test_lite_mcp_progress.py) | The isolated host verifies atomic report and guide, shared scenarios, stale observations and scope recalculation. REST adds criteria and draft scenarios in the same active Spec edition and the UI sends the guarded scenario request. Completion gate integration, corrective Bugs and final release acceptance remain pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Selected views compared at both sizes. Full visual coverage and final wheel verification remain pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
 | A67–A68 | [External wheel installation](inventory/local-wheel-smoke.json), test evidence and preservation coverage | External installation passed at the packaging checkpoint. Final test coverage remains pending. |
@@ -68,12 +68,31 @@ The MCP progress integration compared the committed response with a fresh
 guide. It covers authorization, exact replay, same-request payload conflict,
 shared scenario writer contention, stale pagination, semantic invalidation,
 scope extension and a recorded scenario creation after Card completion.
-The test uses real SQLite state and seeds the completed Card and scenario
-creation history. The authoring path for growing an active Spec still
-requires verification.
+The first checkpoint seeded the completed Card and scenario creation history
+in SQLite.
 
 The focused integration suite passed 109 tests. Eleven host, progress and
 contention tests passed after adding the retryable HTTP conflict for a busy
 SQLite writer. The external wheel loaded all 38 schemas, eight guides and
 five tools, returned a board guide and produced the typed contention
 envelope for a progress report.
+
+The scope-authoring checkpoint uses the existing REST endpoints to add a
+criterion and scenario and records the actual scenario creation event. It
+preserves the Spec's previous edition, validation and authored items. It
+rejects missing or stale revisions, existing item edits and evidence on a
+new scenario. The MCP integration then records the first result on the
+completed Card and keeps its lifecycle. The targeted frontend suite
+passed 52 tests, including the existing Tests tab's request for an
+executing Spec.
+
+The targeted Python suite passed 53 tests, including native creation of
+Task, Test and Bug Cards in an active Spec through REST and MCP. The
+scope-authoring and progress integration also passed outside the checkout
+against the installed wheel and a new SQLite fixture.
+
+The wider run found 63 failures in the inherited structured-authoring and
+scenario REST suites. A detached comparison at `2758f3af` reproduced the
+same 63 failing test IDs. Running only those two suites in both trees
+reproduced the same 51 failures in each. Fixture authorization and runtime
+composition remain open items for the full acceptance run.

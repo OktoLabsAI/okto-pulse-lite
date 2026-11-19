@@ -29,8 +29,9 @@ from test_knowledge_propagation_parent_adapter import _native_spec
 @pytest.mark.parametrize('transport', ['rest', 'mcp'])
 @pytest.mark.parametrize('card_type', ['normal', 'test', 'bug'])
 @pytest.mark.parametrize('initial_status', [None, 'not_started'])
+@pytest.mark.parametrize('spec_status', ['approved', 'in_progress'])
 async def test_public_create_enters_planning_once(
-    tmp_path, monkeypatch, transport, card_type, initial_status,
+    tmp_path, monkeypatch, transport, card_type, initial_status, spec_status,
 ):
     engine = build_community_engine(f"sqlite+aiosqlite:///{tmp_path / 'planned-create.db'}")
     sessions = build_community_session_factory(engine)
@@ -69,7 +70,7 @@ async def test_public_create_enters_planning_once(
                          preset_id='planned-author', permission_flags={}))
             db.add(AgentBoard(id='grant', board_id='board', agent_id='owner', granted_by='owner'))
             db.add(_native_spec(id='spec', board_id='board', title='Spec', created_by='owner',
-                                status='approved', test_scenarios=[
+                                status=spec_status, test_scenarios=[
                                     {'id': 'one', 'title': 'One', 'status': 'draft', 'linked_task_ids': []},
                                 ]))
             if card_type == 'bug':
@@ -113,6 +114,7 @@ async def test_public_create_enters_planning_once(
             cards = (await db.scalars(select(Card))).all()
             events = (await db.scalars(select(DomainEventRow))).all()
             spec = await db.get(Spec, 'spec')
+            assert spec.status.value == spec_status
             assert len(cards) == (2 if card_type == 'bug' else 1)
             created = next(card for card in cards if card.title == 'Planned Card')
             assert created.card_type.value == card_type

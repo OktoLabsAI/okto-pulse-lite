@@ -4,20 +4,27 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastmcp import Client
+from fastapi import FastAPI
+from httpx import ASGITransport, AsyncClient
 import pytest
 from sqlalchemy import select
 
 from core.application.use_cases.base import ActorContext
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from core.domain.enums import CardStatus, CardType, SpecStatus
+from core.domain.execution_contract import new_execution_contract
 from core.domain.realm import RealmScope
 from core.events import publish as event_publish
 from core.events.types import CardMoved, StructuredSpecEntityCreated
 from core.ports.relational_application import register_relational_application_adapter
+from core.ports.structured_spec import register_structured_spec_store
 from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
-from pulse_lite.adapters.sqlalchemy_models import Board, Card, LiteMutationReceiptRow, Spec
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, DomainEventRow, LiteMutationReceiptRow, Spec
+from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound import lite_mcp_progress
+from pulse_lite.api import specs as specs_api
 
 from test_skm_spec_dependency_persistence import _database, _register_effect_ports
 
@@ -27,6 +34,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
     engine, factory = await _database(tmp_path / "lite-mcp-progress.db")
     _register_effect_ports()
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    register_structured_spec_store(CommunitySqlAlchemyStructuredSpecStore())
     permissions = ["board.read", "card.entity.read", "spec.entity.read", "card.conclusion.write", "spec.tests.execute"]
     actor = ActorContext("operator", "mcp", actor_kind="agent", board_id="board", realm_id="local",
                          permissions=permissions)
@@ -39,6 +47,15 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
         async with factory() as session, CommunityUnitOfWork(session, actor=resolved) as uow:
             yield uow
 
+    async def rest_uow():
+        async with open_uow(ActorContext("operator", "rest", actor_kind="user", realm_id="local")) as uow:
+            yield uow
+
+    rest = FastAPI()
+    rest.include_router(specs_api.router, prefix="/api/v1")
+    rest.dependency_overrides[specs_api.require_user] = lambda: "operator"
+    rest.dependency_overrides[specs_api.get_unit_of_work] = rest_uow
+
     try:
         async with factory.begin() as session:
             session.info["realm_scope"] = RealmScope.local()
@@ -46,6 +63,9 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             await session.flush()
             session.add(Spec(
                 id="spec", board_id="board", title="Work specification", status=SpecStatus.IN_PROGRESS,
+                execution_contract=new_execution_contract(
+                    board_id="board", spec_id="spec", edition=1, actor_id="operator", origin="new_spec",
+                ),
                 created_by="operator", acceptance_criteria=[
                     {"id": "criterion", "text": "Save the item", "linked_task_ids": ["task"]},
                     {"id": "unowned", "text": "Retain the original"},
@@ -53,10 +73,10 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                     "id": "shared", "title": "Save", "given": "An active item",
                     "when": "It is saved", "then": "It is persisted",
                     "linked_criteria": ["criterion"], "linked_task_ids": ["test"],
-                }], architecture_adoption={
-                    "board_id": "board", "spec_id": "spec", "adopted_in_edition": 1,
-                    "actor_id": "operator", "inherited_resource_ids": [],
-                },
+                }], architecture_adoption=ArchitectureAdoptionScope(
+                    board_id="board", spec_id="spec", adopted_in_edition=1,
+                    actor_id="operator", inherited_resource_ids=(),
+                ).model_dump(mode="json"),
             ))
             await session.flush()
             session.add_all([
@@ -178,26 +198,77 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                 card = await session.get(Card, "task")
                 card.status = CardStatus.DONE
                 spec_row = await session.get(Spec, "spec")
-                scenario = {
-                    **spec_row.test_scenarios[0], "id": "new-scenario", "linked_task_ids": ["task"],
-                }
-                spec_row.test_scenarios = [*spec_row.test_scenarios, scenario]
+                spec_row.current_validation_id = "original-evaluation"
+                spec_row.validations = [{"id": "original-evaluation", "outcome": "success", "edition": spec_row.edition}]
+                existing_criteria = spec_row.acceptance_criteria
+                existing_scenarios = spec_row.test_scenarios
                 completed = datetime.now(timezone.utc) - timedelta(minutes=1)
                 await event_publish(CardMoved(
                     board_id="board", actor_id=actor.actor_id, card_id="task", spec_id="spec",
                     from_status="in_progress", to_status="done", occurred_at=completed,
                 ), session=session)
-                await event_publish(StructuredSpecEntityCreated(
-                    board_id="board", actor_id=actor.actor_id, spec_id="spec",
-                    entity_type="test_scenario", entity_id="new-scenario", child_ref="spec:scenario:new-scenario",
-                    operation="create", spec_version=spec_row.version + 1,
-                    occurred_at=completed + timedelta(seconds=1),
-                ), session=session)
                 await uow.commit()
+
+            async with AsyncClient(transport=ASGITransport(app=rest), base_url="http://testserver") as rest_client:
+                path = "/api/v1/specs/spec"
+                initial = await rest_client.get(path)
+                assert initial.status_code == 200, initial.text
+                initial = initial.json()
+                revision, edition = initial["version"], initial["edition"]
+
+                criteria_path = f"{path}/structured-entities/acceptance_criterion"
+                criterion = {"text": "Check the saved value with a fresh read", "linked_task_ids": ["task"]}
+                missing_revision = await rest_client.post(criteria_path, json={"payload": criterion})
+                assert missing_revision.status_code == 409, missing_revision.text
+                created = await rest_client.post(criteria_path, json={
+                    "payload": criterion, "expected_spec_version": revision,
+                })
+                assert created.status_code == 200, created.text
+                criterion_id = created.json()["entity_id"]
+                assert created.json()["spec_version"] == revision + 1
+                refused_edit = await rest_client.patch(f"{criteria_path}/{criterion_id}", json={
+                    "payload": {"text": "Replace a criterion"}, "expected_spec_version": revision + 1,
+                })
+                assert refused_edit.status_code == 409, refused_edit.text
+
+                base = (await rest_client.get(path)).json()
+                originals = base["test_scenarios"]
+                scenario = {
+                    "id": "new-scenario", "title": "Fresh read", "given": "The value was saved",
+                    "when": "I read it again", "then": "The saved value is present", "scenario_type": "integration",
+                    "status": "draft", "linked_criteria": [criterion_id], "linked_task_ids": ["task"],
+                }
+                fence = {"expected_spec_version": base["version"], "expected_scenario_snapshot": base["scenario_snapshot"]}
+                refused_replacement = await rest_client.patch(path, json={
+                    **fence, "test_scenarios": [{**originals[0], "title": "Replace the earlier scenario"}, scenario],
+                })
+                assert refused_replacement.status_code == 409, refused_replacement.text
+                refused_proof = await rest_client.patch(path, json={
+                    **fence, "test_scenarios": [*originals, {**scenario, "evidence": {"replay_command": "example"}}],
+                })
+                assert refused_proof.status_code == 422, refused_proof.text
+                appended = await rest_client.patch(path, json={**fence, "test_scenarios": [*originals, scenario]})
+                assert appended.status_code == 200, appended.text
+                assert appended.json()["edition"] == edition and appended.json()["status"] == "in_progress"
+                assert appended.json()["version"] == base["version"] + 1
+                stale_write = await rest_client.patch(path, json={**fence, "test_scenarios": [*originals, scenario]})
+                assert stale_write.status_code == 409, stale_write.text
+
+            async with factory() as session:
+                stored = await session.get(Spec, "spec")
+                assert stored.acceptance_criteria[:-1] == existing_criteria
+                assert stored.test_scenarios[:-1] == existing_scenarios
+                assert stored.current_validation_id == "original-evaluation"
+                scenario_events = await session.scalars(select(DomainEventRow).where(
+                    DomainEventRow.event_type == StructuredSpecEntityCreated.event_type,
+                    DomainEventRow.payload_json["entity_id"].as_string() == "new-scenario",
+                ))
+                assert len(scenario_events.all()) == 1
 
             done_guide = await guide("task", "task")
             assert not done_guide.isError, done_guide.content
             done_payload = done_guide.structuredContent
+            assert done_payload["metrics"]["implementation"] == {"completed": 1, "total": 2, "percent": 50}
             revisions = {
                 "expected_revision": done_payload["revision"], "expected_spec_revision": done_payload["spec_revision"],
             }

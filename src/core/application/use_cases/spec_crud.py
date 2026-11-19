@@ -710,6 +710,8 @@ class RunStructuredSpecEntityUseCase:
             StructuredSpecEntityCommand,
         )
 
+        if command.entity_type == "acceptance_criterion" and command.operation == "create":
+            await uow.begin_write()
         spec = await _require_actor_board_spec(uow, command.spec_id, actor, write=True)
         permission_set = await uow.services.resolve_user_permissions(
             actor.actor_id,

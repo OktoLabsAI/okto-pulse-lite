@@ -121,3 +121,13 @@ active scope, and validates and serializes the updated guide before commit.
 Replays return the original snapshot. Shared scenario results advance the
 revision of each linked active Card. Completed Cards accept an initial result
 only when native history records the scenario's creation after completion.
+
+The existing structured-criterion create and scenario collection endpoints
+can extend an executing Spec. The criterion write requires its current Spec
+version and accepts one owner in the Spec's active Card scope. The scenario
+write requires the current collection snapshot and version. It accepts the
+existing prefix plus new Draft scenarios without execution evidence. The writes
+keep the Spec edition, validation record and prior structured content. The
+Add Test Scenario panel sends the same snapshot-backed request. Native
+scenario creation events provide the history required for a first result on
+a completed Card.

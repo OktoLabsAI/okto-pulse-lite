@@ -819,6 +819,25 @@ describe('SpecModal Activity tab', () => {
     ]) fireEvent.change(screen.getByPlaceholderText(placeholder), { target: { value } });
   }
 
+  it('appends a draft scenario to an executing Spec using the current snapshot', async () => {
+    const existing: TestScenario = {
+      id: 'ts-existing', title: 'Keep the tested scenario', given: 'G', when: 'W', then: 'T',
+      scenario_type: 'integration', status: 'ready', notes: null, linked_criteria: [], linked_task_ids: [],
+    };
+    const executing: Spec = { ...spec, status: 'in_progress', test_scenarios: [existing] };
+    apiMock.getSpec.mockResolvedValue(executing);
+    apiMock.updateSpec.mockResolvedValueOnce({ ...executing, version: executing.version + 1 });
+    render(<SpecModal specId={spec.id} boardId={spec.board_id} onClose={vi.fn()} onChanged={vi.fn()} />);
+    await openScenarioDraft();
+    fireEvent.click(screen.getByRole('button', { name: 'Add Scenario' }));
+    await waitFor(() => expect(apiMock.updateSpec).toHaveBeenCalledTimes(1));
+    const submitted = apiMock.updateSpec.mock.calls[0][1];
+    expect(submitted.expected_spec_version).toBe(executing.version);
+    expect(submitted.expected_scenario_snapshot).toBe(executing.scenario_snapshot);
+    expect(submitted.test_scenarios[0]).toEqual(existing);
+    expect(submitted.test_scenarios[1]).toMatchObject({ title: 'Preserve this authored scenario', status: 'draft' });
+  });
+
   it('requires review of the authored scenario base after a method edit refreshes the Spec', async () => {
     const scenario: TestScenario = { id: 'ts-method', title: 'Observe the condition', given: 'G', when: 'W', then: 'T', scenario_type: 'manual', status: 'ready', notes: null, linked_criteria: [], linked_task_ids: [] };
     const initial = { ...spec, test_scenarios: [scenario] };

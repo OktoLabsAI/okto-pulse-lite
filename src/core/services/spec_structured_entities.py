@@ -63,6 +63,7 @@ from core.services.main import (
     SpecService,
     _require_spec_unlocked,
     _validate_spec_linked_refs,
+    validate_execution_scope_links,
     resolve_actor_name,
 )
 
@@ -576,9 +577,15 @@ class StructuredSpecEntityService:
                 command, StructuredSpecEntityErrorCode.UNSUPPORTED_OPERATION
             )
 
+        status = str(getattr(spec.status, "value", spec.status))
+        execution_append = (
+            status == "in_progress"
+            and command.entity_type == "acceptance_criterion"
+            and command.operation == "create"
+            and not command.preview_only
+        )
         relation_only = self._is_project_structure_relation_only(command)
         if relation_only:
-            status = str(getattr(spec.status, "value", spec.status))
             if status not in _PROJECT_STRUCTURE_RELATION_STATUSES:
                 return self._failure(
                     command,
@@ -586,13 +593,13 @@ class StructuredSpecEntityService:
                     "Task/Test Project structure links are allowed only while the "
                     "Spec is draft, approved, validated, in_progress, or done.",
                 )
-        else:
+        elif not execution_append:
             require_draft_mutation(spec, subject_type="spec")
 
         if command.entity_type == "project_structure_node":
             return await self._mutate_project_structure(spec, command)
 
-        failure = await self._check_semantic_fence(spec, command)
+        failure = await self._check_semantic_fence(spec, command, execution_append=execution_append)
         if failure is not None:
             return failure
 
@@ -633,9 +640,24 @@ class StructuredSpecEntityService:
                 command=command,
                 current_items=current_items,
             )
+            if execution_append:
+                card_ids = new_items[-1].get("linked_task_ids", [])
+                if not isinstance(card_ids, list) or any(
+                    not isinstance(card_id, str) or not card_id.strip() for card_id in card_ids
+                ):
+                    raise ValueError("linked_task_ids must be a list of Card IDs.")
+                if len(set(card_ids)) > 1:
+                    raise ValueError("A new criterion can have only one Card owner.")
             update_data = {field_name: new_items}
 
             update_data = await self._prepare_semantic_update(spec, update_data)
+            if execution_append:
+                # A scope extension must preserve existing objects exactly.
+                new_item = update_data[field_name][-1]
+                if new_item["status"] != "active":
+                    raise ValueError("A criterion added during execution must be active.")
+                await validate_execution_scope_links(self.db, spec, [new_item])
+                update_data = {field_name: [*current_items, new_item]}
             if command.operation == "create" and field_name in dict(SPEC_REQUIREMENT_FIELDS):
                 created = update_data[field_name] or []
                 entity_id = spec_child_id(created[-1]) if created else entity_id
@@ -819,7 +841,15 @@ class StructuredSpecEntityService:
 
     async def _check_semantic_fence(
         self, spec: StructuredSpecRecord, command: StructuredSpecEntityCommand,
+        *, execution_append: bool = False,
     ) -> StructuredSpecEntityResult | None:
+        if execution_append and (
+            type(command.expected_spec_version) is not int or command.expected_spec_version < 1
+        ):
+            return self._failure(
+                command, StructuredSpecEntityErrorCode.VERSION_CONFLICT,
+                "An exact Spec revision is required to append criteria during execution.",
+            )
         if (
             command.expected_spec_version is not None
             and command.expected_spec_version != spec.version
@@ -840,6 +870,8 @@ class StructuredSpecEntityService:
                 f"found {getattr(spec, 'edition', None)}.",
             )
 
+        if execution_append:
+            return None
         try:
             await _require_spec_unlocked(self.db, spec.id)
         except SpecLockedError as exc:
