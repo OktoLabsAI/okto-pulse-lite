@@ -17,6 +17,11 @@ was captured in `archive/pulse-lite-r4-before-r5` at
 `6b88dcb4b267b16637ce4778e429a9c62ead5266`. The original working tree and index
 were preserved. All probes use isolated stores.
 
+[R5-A1](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md) uses the same two
+tags. The supplied source has SHA-256
+`1e14c53467af2b57d7c4df9535d84b28ee08725457347636f0752e5e68feec0f`.
+[Addendum crosswalk](inventory/r5-addendum-crosswalk.csv).
+
 ## Dependencies
 
 Both upstream Python distributions report `0.4.3` and require Python 3.11 or

@@ -1,4 +1,19 @@
 id,repository,path,symbol,disposition,authority,justification
+A1-01,core,src/okto_pulse/core/domain/code_traceability.py,ObservedWorkspaceStateRef,KEEP,A1-01,Preserve declared workspace provenance and currentness. Formal receipt removal affects the MCP workflow requirement.
+A1-02,core,src/okto_pulse/core/domain/code_traceability.py,ObservedWorkspaceStateRef.manifest_entry_count,KEEP,A1-02,Preserve native observations and their definitions. Verify whether a standalone repository metric catalog exists before classifying additional metrics.
+A1-03,core,src/okto_pulse/core/domain/project_structure.py,ProjectStructureNode,KEEP,A1-03,"Preserve authored source structure, classification, ordinals, evidence and task/test references."
+A1-04,core,src/okto_pulse/core/domain/research_decision_ledger.py,ResearchDecisionEntry,KEEP,A1-04,"Preserve rationale, provenance and revisioned decision history across native surfaces."
+A1-05,community,src/okto_pulse/community/api/code_traceability.py,get_delivery_evidence,MODIFY,A1-05,Preserve delivery UI and drilldowns. Show independent R5 criterion and scenario metrics with native evidence still linked.
+A1-06,core,src/okto_pulse/core/services/gate_contracts.py,GATE_RESOURCE,MODIFY,A1-06,Preserve structural predicates and reasons. Apply the approved R5 lifecycle and governance delta.
+A1-07,core,src/okto_pulse/core/services/delivery_evidence.py,require_spec_delivery; require_card_delivery,MODIFY,A1-07,Enforce configured structural and result checks using R5 scope and current revisions.
+A1-08,community,src/okto_pulse/community/api/resource_gate.py,get_effective_resources,KEEP,A1-08,"Preserve resource and KB authorship, lookup, preview and context links."
+A1-09,community,src/okto_pulse/community/api/screen_mockups.py,create_screen_mockup; update_screen_mockup,KEEP,A1-09,"Preserve rich content, editor, contextual binding and safe rendering."
+A1-10,core,src/okto_pulse/core/services/architecture.py,SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT,MODIFY,A1-10,"Enable authored Mermaid source, safe preview and edit/revision flow. Preserve legacy diagrams and Excalidraw controls."
+A1-11,community,src/okto_pulse/community/api/traceability.py,get_lineage_graph,KEEP,A1-11,"Preserve the React Flow graph, directional relations and read-only navigation."
+A1-12,core,src/okto_pulse/core/domain/guideline_policy.py,GuidelineRevision,KEEP,A1-12,"Preserve guideline management, versioned policies, effective context and history."
+A1-13,core,src/okto_pulse/core/domain/guideline_lifecycle.py,GuidelineRevisionPatch.metrics (definition only),REMOVE,A1-13,"Remove new definitions and editing. Preserve old revisions, historical data and nondestructive handling of unrelated partial patches."
+A1-14,community,src/okto_pulse/community/api/design_systems.py,list_design_systems; link_board_design_system,KEEP,A1-14,Preserve version resolution and use by mockups.
+A1-15,community,frontend/src/components/board/BoardSettingsForm.tsx,BoardSettingsForm,KEEP,A1-15,"Keep original entry points, settings and gates. A1-05/06/07/10/13 specify the only changes here."
 api_routes:community:DELETE:/api/v1/agents/{agent_id},community,src/okto_pulse/community/api/agents.py,delete_agent,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:community:DELETE:/api/v1/agents/{agent_id}/boards/{board_id},community,src/okto_pulse/community/api/agents.py,revoke_board_access,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:community:DELETE:/api/v1/architecture/{design_id},community,src/okto_pulse/community/api/architecture.py,delete_architecture_design,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
@@ -10988,15 +11003,15 @@ gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePe
 gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.get_preset,core,src/okto_pulse/core/testing/fake_saas_relational.py,_FakePermissionPresetGateway.get_preset,KEEP,DEFAULT KEEP,Baseline preservation
 gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.list_presets,core,src/okto_pulse/core/testing/fake_saas_relational.py,_FakePermissionPresetGateway.list_presets,KEEP,DEFAULT KEEP,Baseline preservation
 gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.update_preset,core,src/okto_pulse/core/testing/fake_saas_relational.py,_FakePermissionPresetGateway.update_preset,KEEP,DEFAULT KEEP,Baseline preservation
-gate_contract:cognitive_readiness,core,src/okto_pulse/core/services/gate_contracts.py,cognitive_readiness,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
-gate_contract:human_control_required,core,src/okto_pulse/core/services/gate_contracts.py,human_control_required,MODIFY,M04/M08/R01/R02,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
-gate_contract:resource_gate,core,src/okto_pulse/core/services/gate_contracts.py,resource_gate,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
-gate_contract:spec_checklist,core,src/okto_pulse/core/services/gate_contracts.py,spec_checklist,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
-gate_contract:spec_dependencies,core,src/okto_pulse/core/services/gate_contracts.py,spec_dependencies,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
-gate_contract:spec_qualitative_evaluation,core,src/okto_pulse/core/services/gate_contracts.py,spec_qualitative_evaluation,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
-gate_contract:spec_validation,core,src/okto_pulse/core/services/gate_contracts.py,spec_validation,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
-gate_contract:state_transition,core,src/okto_pulse/core/services/gate_contracts.py,state_transition,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
-gate_contract:test_card_completion,core,src/okto_pulse/core/services/gate_contracts.py,test_card_completion,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:cognitive_readiness,core,src/okto_pulse/core/services/gate_contracts.py,cognitive_readiness,KEEP,DEFAULT KEEP/A1-06/A1-07,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:human_control_required,core,src/okto_pulse/core/services/gate_contracts.py,human_control_required,MODIFY,M04/M08/R01/R02/A1-06/A1-07,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:resource_gate,core,src/okto_pulse/core/services/gate_contracts.py,resource_gate,KEEP,DEFAULT KEEP/A1-06/A1-07,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:spec_checklist,core,src/okto_pulse/core/services/gate_contracts.py,spec_checklist,KEEP,DEFAULT KEEP/A1-06,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:spec_dependencies,core,src/okto_pulse/core/services/gate_contracts.py,spec_dependencies,KEEP,DEFAULT KEEP/A1-06/A1-07,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:spec_qualitative_evaluation,core,src/okto_pulse/core/services/gate_contracts.py,spec_qualitative_evaluation,KEEP,DEFAULT KEEP/A1-06,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:spec_validation,core,src/okto_pulse/core/services/gate_contracts.py,spec_validation,KEEP,DEFAULT KEEP/A1-06,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:state_transition,core,src/okto_pulse/core/services/gate_contracts.py,state_transition,KEEP,DEFAULT KEEP/A1-06/A1-07,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:test_card_completion,core,src/okto_pulse/core/services/gate_contracts.py,test_card_completion,KEEP,DEFAULT KEEP/A1-07,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 mcp_resource:community:okto-pulse://reference/card_types,community,src/okto_pulse/community/adapters/resources.py,reference/card_types,MODIFY,M02,Retain source documentation with the approved MCP exposure change.
 mcp_resource:community:okto-pulse://reference/code-traceability,community,src/okto_pulse/community/adapters/resources.py,reference/code-traceability,MODIFY,M02,Retain source documentation with the approved MCP exposure change.
 mcp_resource:community:okto-pulse://reference/destructive_ops,community,src/okto_pulse/community/adapters/resources.py,reference/destructive_ops,MODIFY,M02,Retain source documentation with the approved MCP exposure change.
@@ -11311,7 +11326,7 @@ mcp_tools:core:okto_pulse_start_checklist_execution,core,src/okto_pulse/core/mcp
 mcp_tools:core:okto_pulse_start_code_investigation,core,src/okto_pulse/core/mcp/code_traceability_tools.py,okto_pulse_start_code_investigation,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_submit_checklist_execution,core,src/okto_pulse/core/mcp/server.py,okto_pulse_submit_checklist_execution,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_submit_code_evidence,core,src/okto_pulse/core/mcp/code_traceability_tools.py,okto_pulse_submit_code_evidence,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
-mcp_tools:core:okto_pulse_submit_code_investigation_receipt,core,src/okto_pulse/core/mcp/code_traceability_tools.py,okto_pulse_submit_code_investigation_receipt,REMOVE,R03,Apply the approved change to MCP exposure.
+mcp_tools:core:okto_pulse_submit_code_investigation_receipt,core,src/okto_pulse/core/mcp/code_traceability_tools.py,okto_pulse_submit_code_investigation_receipt,REMOVE,R03/A1-01,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_submit_implementation_target_execution_receipt,core,src/okto_pulse/core/mcp/code_traceability_tools.py,okto_pulse_submit_implementation_target_execution_receipt,REMOVE,R03,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_submit_implementation_target_resolution,core,src/okto_pulse/core/mcp/code_traceability_tools.py,okto_pulse_submit_implementation_target_resolution,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_submit_spec_evaluation,core,src/okto_pulse/core/mcp/server.py,okto_pulse_submit_spec_evaluation,MODIFY,M02/R08,Apply the approved change to MCP exposure.

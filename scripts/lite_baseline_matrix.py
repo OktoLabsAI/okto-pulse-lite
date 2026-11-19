@@ -13,6 +13,17 @@ from lite_baseline_inventory import ROOT, write_csv, write_json
 
 
 INVENTORY = ROOT / "inventory"
+ADDENDUM_GATE_AUTHORITIES = {
+    "spec_validation": "A1-06",
+    "spec_checklist": "A1-06",
+    "spec_qualitative_evaluation": "A1-06",
+    "test_card_completion": "A1-07",
+    "resource_gate": "A1-06/A1-07",
+    "cognitive_readiness": "A1-06/A1-07",
+    "state_transition": "A1-06/A1-07",
+    "spec_dependencies": "A1-06/A1-07",
+    "human_control_required": "A1-06/A1-07",
+}
 MCP_GROUPS = {
     "pulse_project_save": ("link_board_design_system", "unlink_board_design_system", "unlink_guideline_from_board"),
     "pulse_list": (
@@ -273,6 +284,12 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             destination = "FORMAL_REMOVAL"
             authority = FORMAL_REMOVALS[name]
             justification = "Remove formal receipt emission; preserve historical records and deterministic validation."
+            if name == "submit_code_investigation_receipt":
+                authority += "/A1-01"
+                justification = (
+                    "Remove mandatory receipt emission from the Lite MCP workflow. Keep optional native REST "
+                    "submission and lookup for the original workspace fingerprint and provenance."
+                )
         else:
             destination = "REST/UI-only"
             authority = "M02/R08/K17"
@@ -408,6 +425,9 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
                 ),
                 "test_evidence": "",
             })
+    for row in rows:
+        if row["id"].startswith("gate_contract:") and row["setting"] in ADDENDUM_GATE_AUTHORITIES:
+            row["authority"] += f'/{ADDENDUM_GATE_AUTHORITIES[row["setting"]]}'
     write_csv(ROOT / "GATE_MATRIX.csv", " ".join(rows[0]), rows)
     return rows
 
@@ -496,6 +516,12 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
             })
     for row in matrix:
         apply_source_delta(row)
+    for row in read_csv(INVENTORY / "r5-addendum-crosswalk.csv"):
+        matrix.append({
+            "id": row["id"], "repository": row["repository"], "path": row["path"],
+            "symbol": row["baseline_symbol"], "disposition": row["disposition"],
+            "authority": row["id"], "justification": row["justification"],
+        })
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
         raise ValueError("Duplicate surface in change matrix")

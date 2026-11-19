@@ -1,0 +1,25 @@
+{
+  "core": {
+    "commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "passed": 78,
+    "suite_files": [
+      "tests/test_code_traceability_contracts.py",
+      "tests/test_project_structure.py",
+      "tests/test_research_decision_ledger.py"
+    ],
+    "log_sha256": "d90d5b76193249f72ac6493d232a0e5117bc6729d9913632edaa4b70f6c6da8b"
+  },
+  "community": {
+    "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "passed": 50,
+    "suite_files": [
+      "tests/test_code_traceability_rest.py",
+      "tests/test_code_traceability_persistence.py",
+      "tests/test_project_structure_community_persistence.py",
+      "tests/test_research_decision_ledger_route.py"
+    ],
+    "log_sha256": "de8a6d623ee4c81cd7abc4da74145ee0f955361618b6e8c2e455b287e1cc8814"
+  },
+  "isolated_stores": true,
+  "scope": "Upstream evidence for selected A1-01 to A1-04 contracts"
+}

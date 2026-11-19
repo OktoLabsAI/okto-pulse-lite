@@ -321,3 +321,19 @@ the reveal-once Agent connection flow. The Agents & MCP topic points to the
 eight guides and describes the public catalog of 19 operations using the active
 tool names. About displays the Lite edition and packaged application version
 alongside the inherited Grafx attribution, license and notices.
+
+## Architecture diagrams and Mermaid
+
+The pinned `ArchitectureDiagramFormat` describes legacy format variants
+including Mermaid. The active 0.4.3 architecture authoring validator
+accepts `excalidraw_json` and directs Mermaid to descriptive text. The
+existing `ArchitectureDiagramEditor` edits native Excalidraw scenes. The
+Markdown renderer can display Mermaid in descriptive content.
+
+R5-A1 adds authored Mermaid source to the native architecture resource path.
+The existing `ArchitectureDesign` envelope, diagram payload read and design
+revision fences are the starting points for the change. Source validation
+and safe preview must precede a committed replacement. The acceptance covers
+create, edit, readback, malformed input and the existing Excalidraw path.
+The SDLC lineage contract remains under A1-11.
+[Addendum crosswalk](../inventory/r5-addendum-crosswalk.csv).

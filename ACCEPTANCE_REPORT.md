@@ -5,9 +5,19 @@ the exact upstream tags in [BASELINE_LOCK.md](BASELINE_LOCK.md). The R5
 implementation and final acceptance run are in progress.
 
 [acceptance-cases.csv](inventory/acceptance-cases.csv) lists the 68 initial
-requirements individually. A checkpoint result covers the behavior and build
+requirements and the 24 additional cases from the
+[R5-A1 addendum](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md). A checkpoint
+result covers the behavior and build
 identified in its evidence. The release requires the final candidate run and
 the additional preservation cases.
+
+The [R5-A1 crosswalk](inventory/r5-addendum-crosswalk.csv) ties the 15
+addendum entries to pinned symbols, consumers and test targets. The first
+pinned run passed 78 Core and 50 Community tests for code traceability,
+project structure and decision history. The baseline run establishes the
+upstream contracts for those suites. Lite parity runs, browser captures,
+and A69–A92 acceptance remain pending.
+[Code intelligence baseline and test scope](docs/CODE_INTELLIGENCE_PRESERVATION.md).
 
 The installed Lite listener passed the read probe with a key carrying a
 legacy board-read denial. Both listeners used their default loopback binds on

@@ -1,13 +1,73 @@
 {
-  "total_inventory": 30274,
+  "total_inventory": 30289,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27178,
-    "MODIFY": 3094,
-    "REMOVE": 2,
+    "KEEP": 27188,
+    "MODIFY": 3098,
+    "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
   "surfaces": {
+    "A1-01": {
+      "disposition": "KEEP",
+      "evidence": []
+    },
+    "A1-02": {
+      "disposition": "KEEP",
+      "evidence": []
+    },
+    "A1-03": {
+      "disposition": "KEEP",
+      "evidence": []
+    },
+    "A1-04": {
+      "disposition": "KEEP",
+      "evidence": []
+    },
+    "A1-05": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "A1-06": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "A1-07": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "A1-08": {
+      "disposition": "KEEP",
+      "evidence": []
+    },
+    "A1-09": {
+      "disposition": "KEEP",
+      "evidence": []
+    },
+    "A1-10": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "A1-11": {
+      "disposition": "KEEP",
+      "evidence": []
+    },
+    "A1-12": {
+      "disposition": "KEEP",
+      "evidence": []
+    },
+    "A1-13": {
+      "disposition": "REMOVE",
+      "evidence": []
+    },
+    "A1-14": {
+      "disposition": "KEEP",
+      "evidence": []
+    },
+    "A1-15": {
+      "disposition": "KEEP",
+      "evidence": []
+    },
     "api_routes:community:DELETE:/api/v1/agents/{agent_id}": {
       "disposition": "KEEP",
       "evidence": []
