@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -949,6 +950,159 @@ async def test_b04_native_restart_reuses_revision_and_inline_binding(
                 )
                 == 0
             )
+
+
+@pytest.mark.asyncio
+async def test_lite_adoption_preserves_legacy_thresholds_and_exact_replay(tmp_path: Path) -> None:
+    await _fresh_database(tmp_path / "lite-board-thresholds.sqlite3")
+    now = datetime(2026, 7, 29, 19, 0, tzinfo=timezone.utc)
+    board_id, guideline_id = "board-legacy-thresholds", "guideline-legacy-thresholds"
+    draft = _revision(
+        guideline_id=guideline_id, revision_id="legacy-thresholds-revision-1",
+        number=1, semantic_version="1.0.0", at=now, parent_revision_id=None,
+    )
+    retained_metric, = draft.metrics
+    removed_metric = replace(retained_metric, metric_id="old-evidence", code="old_evidence")
+    revision = replace(draft, metrics=(retained_metric, removed_metric), revision_digest=None)
+    next_revision = _revision(
+        guideline_id=guideline_id, revision_id="legacy-thresholds-revision-2",
+        number=2, semantic_version="2.0.0", at=now + timedelta(seconds=2),
+        parent_revision_id=revision.revision_id,
+    )
+    owner = revision.created_by
+    original_overrides = {"old_evidence": 62, "segregation": 77}
+    legacy_preview = {
+        "proposed_priority": 1,
+        "proposed_enforcement": "blocking",
+        "proposed_minimum_confidence": 70,
+        "idempotency_key": "legacy-preview",
+        "to_revision_id": revision.revision_id,
+    }
+
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    try:
+        async with get_session_factory()() as session:
+            session.add(Board(realm_id="local", id=board_id, name="Existing board", owner_id=owner))
+            policy = CommunitySqlAlchemyGuidelinePolicy(session)
+            await policy.create_guideline(
+                guideline=Guideline(
+                    guideline_id=guideline_id, owner_id=owner,
+                    scope=GuidelineScope.GLOBAL, created_at=now,
+                ),
+                initial_revision=revision,
+                initial_head=_head(revision, at=now + timedelta(seconds=1)),
+                idempotency_key="legacy-guideline", request_digest="8" * 64,
+            )
+            await session.commit()
+            service = GuidelineService(session)
+            common = {"board_id": board_id, "guideline_id": guideline_id}
+            first = await service.preview_guideline_revision_impact(
+                **{**legacy_preview, "proposed_enforcement": GuidelineEnforcement.BLOCKING},
+                **common, requested_by=owner,
+                proposed_metric_threshold_overrides=original_overrides,
+            )
+            first_adoption = {
+                "impact_receipt_id": first.impact_receipt_id,
+                "impact_digest": first.impact_digest,
+                "idempotency_key": "legacy-adoption",
+            }
+            initial_binding, _ = await service.adopt_guideline_revision(
+                **common, **first_adoption, actor_id=owner, actor_type="user",
+            )
+            await policy.append_revision_cas(
+                revision=next_revision,
+                next_head=_head(next_revision, at=now + timedelta(seconds=3)),
+                expected_head_revision=1,
+                idempotency_key="legacy-append", request_digest="9" * 64,
+            )
+            edited = {
+                **legacy_preview, "proposed_priority": 2, "proposed_minimum_confidence": 81,
+                "to_revision_id": next_revision.revision_id, "idempotency_key": "lite-preview",
+            }
+            pending = await service.preview_guideline_revision_impact(
+                **{
+                    **edited, "proposed_enforcement": GuidelineEnforcement.BLOCKING,
+                    "idempotency_key": "legacy-unconsumed-preview",
+                },
+                **common, requested_by=owner,
+                proposed_metric_threshold_overrides={"segregation": 94},
+            )
+            await session.commit()
+    finally:
+        reset_relational_application_adapter_for_tests()
+
+    app = FastAPI()
+    app.include_router(policy_governance_router)
+    app.dependency_overrides[require_principal] = lambda: Principal(
+        subject=owner, realm_id="local", actor_kind="human",
+        claims={"permissions": {
+            "spec": {"entity": {"read": True, "edit_fields": True}},
+            "guidelines": {
+                "read": True, "impact": {"preview": True}, "adoption": {"manage": True},
+            },
+        }},
+    )
+
+    async def uow_dependency():
+        register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+        try:
+            async with get_session_factory()() as session, CommunityUnitOfWork(session, realm_id="local") as uow:
+                yield uow
+        finally:
+            reset_relational_application_adapter_for_tests()
+
+    app.dependency_overrides[get_unit_of_work] = uow_dependency
+    root = f"/boards/{board_id}/guidelines/{guideline_id}"
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        refused = await client.post(f"{root}/adoptions", json={
+            "impact_receipt_id": pending.impact_receipt_id,
+            "impact_digest": pending.impact_digest,
+            "idempotency_key": "blocked-legacy-adoption",
+        })
+        assert refused.status_code == 409, refused.text
+        assert refused.json()["detail"]["details"]["reason_code"] == (
+            "guideline_impact_metric_overrides_read_only"
+        )
+        preview = await client.post(f"{root}/impact-previews", json=edited)
+        assert preview.status_code == 201, preview.text
+        receipt = preview.json()["receipt"]
+        assert receipt["proposed_metric_threshold_overrides"] == {"segregation": 77}
+        assert receipt["expected_binding_revision"] == initial_binding.binding_revision
+        request = {
+            "impact_receipt_id": receipt["impact_receipt_id"],
+            "impact_digest": receipt["impact_digest"],
+            "idempotency_key": "lite-adoption",
+        }
+        adoption = await client.post(f"{root}/adoptions", json=request)
+        assert adoption.status_code == 200, adoption.text
+        binding = adoption.json()["binding"]
+        assert binding["revision_id"] == next_revision.revision_id
+        assert binding["priority"] == 2
+        assert binding["minimum_confidence"] == 81
+        assert binding["metric_threshold_overrides"] == {"segregation": 77}
+
+        await get_engine().dispose()
+        original = await client.post(f"{root}/impact-previews", json=legacy_preview)
+        assert original.status_code == 201, original.text
+        assert original.json()["receipt"]["impact_digest"] == first.impact_digest
+        assert original.json()["receipt"]["proposed_metric_threshold_overrides"] == original_overrides
+        replay = await client.post(f"{root}/adoptions", json=first_adoption)
+        assert replay.status_code == 200, replay.text
+        assert replay.json()["binding"]["metric_threshold_overrides"] == original_overrides
+        assert replay.json()["binding"]["binding_revision"] == initial_binding.binding_revision
+        repeat = await client.post(f"{root}/impact-previews", json=edited)
+        assert repeat.status_code == 201, repeat.text
+        assert repeat.json()["receipt"]["impact_digest"] == receipt["impact_digest"]
+        repeat_adoption = await client.post(f"{root}/adoptions", json=request)
+        assert repeat_adoption.status_code == 200, repeat_adoption.text
+        assert repeat_adoption.json()["binding"]["configuration_digest"] == binding["configuration_digest"]
+
+    async with get_session_factory()() as session:
+        current = await CommunitySqlAlchemyGuidelinePolicy(session).get_binding(
+            board_id=board_id, guideline_id=guideline_id,
+        )
+        assert current.binding_revision == initial_binding.binding_revision + 1
+        assert current.metric_threshold_overrides == {"segregation": 77}
 
 
 @pytest.mark.asyncio

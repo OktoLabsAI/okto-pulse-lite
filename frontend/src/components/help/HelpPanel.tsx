@@ -1140,8 +1140,8 @@ update, but is never adopted automatically.
 
 1. Select **Add to board** (or **Configure for this board** for an existing
    binding).
-2. Choose **Advisory** or **Blocking**, the minimum assessment confidence, and
-   optional board overrides for metric thresholds.
+2. Choose **Advisory** or **Blocking** and set the minimum assessment
+   confidence. Review the effective thresholds for legacy metrics.
 3. Review the impact preview and its affected targets, artifacts, and waivers.
 4. If authority changed while the dialog was open, refresh and review a new
    preview before confirming.
@@ -1281,9 +1281,8 @@ When adding or updating a guideline on a board:
 1. Choose **Advisory** to record findings without blocking, or **Blocking** to
    participate in supported transition gates.
 2. Set minimum assessment confidence from 0 to 100.
-3. Keep each metric's revision default or enable a board-specific threshold
-   override. Overrides use the stable metric key and never include
-   \`confidence\`.
+3. Review the effective thresholds. Existing board overrides carry forward by
+   metric key when that key is present in the target revision.
 4. Generate a fresh impact preview.
 5. Confirm adoption only while the preview digest and binding head remain
    current.

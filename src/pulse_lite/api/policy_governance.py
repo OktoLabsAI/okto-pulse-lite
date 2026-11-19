@@ -657,17 +657,6 @@ class PreviewGuidelineImpactRequest(_ClosedModel):
     proposed_priority: int = Field(ge=0, le=POLICY_SQL_INTEGER_MAX)
     proposed_enforcement: GuidelineEnforcement
     proposed_minimum_confidence: int = Field(ge=0, le=100)
-    proposed_metric_threshold_overrides: dict[
-        Annotated[
-            str,
-            StringConstraints(
-                min_length=1,
-                max_length=POLICY_METRIC_CODE_MAX_LENGTH,
-                pattern=_METRIC_CODE_PATTERN,
-            ),
-        ],
-        Annotated[int, Field(ge=0, le=100)],
-    ] = Field(default_factory=dict)
     idempotency_key: str = Field(
         min_length=1,
         max_length=POLICY_IDEMPOTENCY_KEY_MAX_LENGTH,
@@ -1667,6 +1656,10 @@ def _adapt_values(
             content=patch.get("content"),
             tags=(tuple(patch["tags"]) if patch.get("tags") is not None else None),
         )
+    if operation == "preview_impact":
+        adapted["proposed_metric_threshold_overrides"] = None
+    if operation == "adopt_revision":
+        adapted["preserve_metric_overrides"] = True
     if operation == "list_impact_items":
         guideline_id = adapted.pop("guideline_id")
         item_kind = adapted.pop("item_kind", None)

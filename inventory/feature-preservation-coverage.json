@@ -2,8 +2,8 @@
   "total_inventory": 30289,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27136,
-    "MODIFY": 3150,
+    "KEEP": 27119,
+    "MODIFY": 3167,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1289,11 +1289,11 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire": {
@@ -19953,7 +19953,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx": {
@@ -19965,11 +19965,11 @@
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/GuidelinesPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": {
@@ -27037,7 +27037,7 @@
       "evidence": []
     },
     "files:community:tests/test_skb3_semantic_policy_governance_rest.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_skb3_semantic_subject_writer_bridge.py": {
@@ -38317,7 +38317,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": {
@@ -109349,7 +109349,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#AdoptedGuidelineBindingAuthority:AdoptedGuidelineBindingAuthority:75": {
@@ -109365,15 +109365,15 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:default:1462": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialogProps:GuidelineImpactDialogProps:84": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#ImpactItemRow::145": {
@@ -109381,7 +109381,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#MetricOverrideCard::232": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#RevisionState::55": {
@@ -109541,7 +109541,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GLOBAL_PAGE_SIZE::65": {
@@ -109549,7 +109549,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanelProps::59": {
@@ -109561,7 +109561,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#RevisionEditorSelection::67": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#Tab::64": {
@@ -109569,7 +109569,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx#<module>::1": {
@@ -120681,7 +120681,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#PreviewGuidelineImpactRequest:PreviewGuidelineImpactRequest:722": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#RedactedPolicyComplianceTransitionDecision:RedactedPolicyComplianceTransitionDecision:100": {

@@ -115,7 +115,7 @@ async def _edit_guidelines(board_id: str, changes: list[dict], key: str, actor: 
                 PreviewGuidelineImpactCommand(
                     board_id=board_id, guideline_id=guideline_id, to_revision_id=change["revision_id"],
                     proposed_priority=change["priority"], proposed_enforcement=GuidelineEnforcement(change["enforcement"]),
-                    proposed_minimum_confidence=change["minimum_confidence"], proposed_metric_threshold_overrides={},
+                    proposed_minimum_confidence=change["minimum_confidence"], proposed_metric_threshold_overrides=None,
                     idempotency_key=f"lite_project_preview:{mutation_key}",
                 ), actor=actor, uow=uow, commit_changes=False,
             )
@@ -125,6 +125,7 @@ async def _edit_guidelines(board_id: str, changes: list[dict], key: str, actor: 
         await AdoptGuidelineRevisionUseCase().execute(
             AdoptGuidelineRevisionCommand(
                 board_id, guideline_id, receipt_id, digest, f"lite_project_adopt:{mutation_key}",
+                preserve_metric_overrides=True,
             ), actor=actor, uow=uow, commit_changes=False,
         )
 

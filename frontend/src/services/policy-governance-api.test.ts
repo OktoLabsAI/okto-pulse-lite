@@ -85,9 +85,6 @@ describe('policy-governance-api', () => {
       proposed_priority: 3,
       proposed_enforcement: 'blocking',
       proposed_minimum_confidence: 80,
-      proposed_metric_threshold_overrides: {
-        title_clarity: 75,
-      },
       idempotency_key: 'impact-1',
       to_revision_id: 'revision-2',
     });
@@ -130,9 +127,6 @@ describe('policy-governance-api', () => {
       proposed_priority: 3,
       proposed_enforcement: 'blocking',
       proposed_minimum_confidence: 80,
-      proposed_metric_threshold_overrides: {
-        title_clarity: 75,
-      },
       idempotency_key: 'impact-1',
       to_revision_id: 'revision-2',
     });

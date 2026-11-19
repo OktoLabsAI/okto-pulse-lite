@@ -129,10 +129,7 @@ function grant(...permissions: string[]) {
   permissionState.allowed = new Set(permissions);
 }
 
-function renderEditor(
-  latest = revision(),
-  initialSection?: 'metrics',
-) {
+function renderEditor(latest = revision()) {
   policyApiMock.listGuidelineRevisions.mockResolvedValue({
     items: [latest],
     limit: 10,
@@ -148,7 +145,6 @@ function renderEditor(
         revisionId: 'revision-1',
         bindingRevision: 4,
       }}
-      initialSection={initialSection}
       onClose={vi.fn()}
       onChanged={vi.fn()}
     />,
@@ -247,7 +243,7 @@ describe('GuidelineRevisionEditor', () => {
   it('opens the dedicated semantic help from the editor', async () => {
     const listener = vi.fn();
     window.addEventListener(CONTEXTUAL_HELP_EVENT, listener);
-    renderEditor(revision(), 'metrics');
+    renderEditor();
     await screen.findByText('Semantic metrics');
 
     fireEvent.click(screen.getByTestId('semantic-metrics-help'));

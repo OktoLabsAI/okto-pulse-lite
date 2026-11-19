@@ -186,12 +186,12 @@ function grant(...permissions: string[]) {
 function renderDialog({
   metrics = [metric],
   adopted = true,
-  onAddSemanticMetrics = vi.fn(),
+  overrides = {},
   onAdopted = vi.fn<(response: GuidelineAdoptionResponse) => void>(),
 }: {
   metrics?: GuidelineMetric[];
   adopted?: boolean;
-  onAddSemanticMetrics?: () => void;
+  overrides?: Record<string, number>;
   onAdopted?: (response: GuidelineAdoptionResponse) => void;
 } = {}) {
   policyApiMock.getGuidelineRevision.mockResolvedValue(authority(metrics));
@@ -216,13 +216,11 @@ function renderDialog({
           : undefined}
         initialEnforcement="advisory"
         initialMinimumConfidence={70}
-        initialMetricThresholdOverrides={{}}
-        onAddSemanticMetrics={onAddSemanticMetrics}
+        initialMetricThresholdOverrides={overrides}
         onClose={vi.fn()}
         onAdopted={onAdopted}
       />,
     ),
-    onAddSemanticMetrics,
     onAdopted,
   };
 }
@@ -242,27 +240,27 @@ describe('GuidelineImpactDialog semantic board configuration', () => {
     policyApiMock.adoptGuidelineRevision.mockResolvedValue(adoption());
   });
 
-  it('previews the exact semantic configuration without legacy aliases', async () => {
+  it('previews enforcement and confidence changes with read-only legacy thresholds', async () => {
     policyApiMock.previewGuidelineImpact.mockResolvedValue(preview({
       enforcement: 'blocking',
       minimumConfidence: 82,
       overrides: { evidence_strength: 76 },
     }));
-    renderDialog();
+    renderDialog({ overrides: { evidence_strength: 76, historical_quality: 57 } });
     expect(await screen.findByText('Evidence strength')).toBeInTheDocument();
     expect(screen.getByText(/Confidence is system-owned/i)).toBeInTheDocument();
+    expect(screen.getByText('Legacy board override')).toBeInTheDocument();
+    expect(screen.getByText('Effective threshold 76')).toBeInTheDocument();
+    expect(screen.getByTestId('guideline-impact-orphan-overrides'))
+      .toHaveTextContent('historical_quality (57)');
+    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Evidence strength threshold value'))
+      .not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Blocking/i }));
     fireEvent.change(
       screen.getByLabelText('Minimum assessment confidence value'),
       { target: { value: '82' } },
-    );
-    fireEvent.click(
-      screen.getByRole('switch', { name: 'Guideline default' }),
-    );
-    fireEvent.change(
-      screen.getByLabelText('Evidence strength threshold value'),
-      { target: { value: '76' } },
     );
     fireEvent.click(screen.getByTestId('guideline-impact-preview'));
 
@@ -274,9 +272,6 @@ describe('GuidelineImpactDialog semantic board configuration', () => {
           proposed_priority: 2,
           proposed_enforcement: 'blocking',
           proposed_minimum_confidence: 82,
-          proposed_metric_threshold_overrides: {
-            evidence_strength: 76,
-          },
           idempotency_key: expect.stringMatching(
             /^guideline-impact-preview-/,
           ),
@@ -332,13 +327,13 @@ describe('GuidelineImpactDialog semantic board configuration', () => {
     expect(screen.getByTestId('guideline-impact-adopt')).toBeDisabled();
   });
 
-  it('keeps context-only adoption understandable and links to metric authoring', async () => {
-    const { onAddSemanticMetrics } = renderDialog({ metrics: [] });
+  it('explains context-only adoption with the existing enforcement rules', async () => {
+    renderDialog({ metrics: [] });
     expect(await screen.findByText(/Context only · no scored metric/i))
       .toBeInTheDocument();
 
-    fireEvent.click(screen.getByTestId('guideline-impact-add-metrics'));
-    expect(onAddSemanticMetrics).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('button', { name: 'Add semantic metrics' }))
+      .not.toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: /Blocking/i }),
     ).toBeDisabled();

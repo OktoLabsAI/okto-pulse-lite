@@ -17801,6 +17801,7 @@ class GuidelineService:
             plan_guideline_impact_preview,
         )
         from core.domain.guideline_policy import (
+            GuidelineBindingState,
             GuidelineEnforcement,
             GuidelineScope,
         )
@@ -17842,6 +17843,18 @@ class GuidelineService:
         )
         if current is not None and before is None:
             raise RuntimeError("guideline_binding_revision_mismatch")
+        if proposed_metric_threshold_overrides is None:
+            target_codes = {metric.code for metric in target.metrics}
+            existing_overrides = (
+                current.metric_threshold_overrides
+                if current is not None and current.state is GuidelineBindingState.ACTIVE
+                else {}
+            )
+            proposed_metric_threshold_overrides = {
+                code: threshold
+                for code, threshold in existing_overrides.items()
+                if code in target_codes
+            }
         active_bindings = await policy.list_bindings(board_id=board_id)
         active_revisions = []
         for binding in active_bindings:
@@ -17940,22 +17953,23 @@ class GuidelineService:
             idempotency_key=idempotency_key,
         )
         if replay is not None:
+            if not isinstance(replay, GuidelineImpactPreviewReplay):
+                raise GuidelinePolicyIdempotencyConflict(
+                    "guideline_impact_idempotency_evidence_missing"
+                )
+            overrides = proposed_metric_threshold_overrides
+            if overrides is None:
+                overrides = replay.receipt.proposed_metric_threshold_overrides
             expected_request_digest = guideline_impact_preview_request_digest_v1(
                 board_id=board_id,
                 guideline_id=guideline_id,
                 proposed_priority=proposed_priority,
                 proposed_enforcement=proposed_enforcement,
                 proposed_minimum_confidence=proposed_minimum_confidence,
-                proposed_metric_threshold_overrides=(
-                    proposed_metric_threshold_overrides
-                ),
+                proposed_metric_threshold_overrides=overrides,
                 requested_by=requested_by,
                 requested_to_revision_id=to_revision_id,
             )
-            if not isinstance(replay, GuidelineImpactPreviewReplay):
-                raise GuidelinePolicyIdempotencyConflict(
-                    "guideline_impact_idempotency_evidence_missing"
-                )
             if replay.request_digest != expected_request_digest:
                 raise GuidelinePolicyIdempotencyConflict(
                     "guideline_impact_idempotency_payload_mismatch"
@@ -17995,6 +18009,7 @@ class GuidelineService:
         occurred_at: datetime | None = None,
         owner_id: str | None = None,
         query_scope: QueryScope | None = None,
+        preserve_metric_overrides: bool = False,
     ) -> tuple[Any, Any]:
         """Consume one current receipt into exactly one audited adoption."""
 
@@ -18086,13 +18101,23 @@ class GuidelineService:
                 proposed_enforcement=receipt.proposed_enforcement,
                 proposed_minimum_confidence=(receipt.proposed_minimum_confidence),
                 proposed_metric_threshold_overrides=(
-                    receipt.proposed_metric_threshold_overrides
+                    None
+                    if preserve_metric_overrides
+                    else receipt.proposed_metric_threshold_overrides
                 ),
                 requested_by=receipt.requested_by,
                 requested_at=event_at,
                 idempotency_key=f"currentness:{idempotency_key}",
                 to_revision_id=receipt.to_revision_id,
             )
+            if (
+                preserve_metric_overrides
+                and current_plan.receipt.proposed_metric_threshold_overrides
+                != receipt.proposed_metric_threshold_overrides
+            ):
+                raise GuidelinePolicyCasConflict(
+                    "guideline_impact_metric_overrides_read_only"
+                )
             current_binding = await policy.get_binding(
                 board_id=board_id,
                 guideline_id=guideline_id,

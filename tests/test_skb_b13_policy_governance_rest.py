@@ -512,14 +512,12 @@ def test_impact_preview_encodes_frozen_metric_mapping_without_http_500() -> None
             "proposed_priority": 3,
             "proposed_enforcement": "advisory",
             "proposed_minimum_confidence": 80,
-            "proposed_metric_threshold_overrides": {
-                "architecture_segregation": 85,
-            },
             "idempotency_key": "impact:mappingproxy:b13",
         },
     )
 
     assert response.status_code == 201
+    assert "proposed_metric_threshold_overrides" not in facade.calls[0][1]
     assert response.json()["receipt"] == {
         "impact_receipt_id": "impact-b13",
         "board_id": "board-b13",

@@ -17,8 +17,8 @@ pinned run passed 78 Core and 50 Community tests for code traceability,
 project structure and decision history. The pinned frontend passed 115
 additional cases across architecture, guidelines, Design System and
 mockups. The same 50 Community cases passed on Lite after adapting a
-source inspection to the moved adapter. Full Lite parity, browser
-captures and A69–A92 acceptance remain pending.
+source inspection to the moved adapter. The final parity run and the
+remaining A69–A92 acceptance cases are tracked below.
 [Code intelligence baseline and test scope](docs/CODE_INTELLIGENCE_PRESERVATION.md).
 
 The A1-06 native Resource Gate checkpoint exercises blocked Ideation and
@@ -47,9 +47,22 @@ retain the original immutable revision. The SQLite test verifies mixed
 package rejection, dry-run, append and readback after reconnection. The
 focused suites passed 61 backend and 42 frontend tests. The installed wheel
 served the SPA and verified the split schemas, rejection of a legacy
-package, an effect-free dry-run and text import. A90 remains partial
-pending board-level override restrictions and browser comparison.
+package, an effect-free dry-run and text import.
 [Guideline import evidence](inventory/r5-a1-guideline-import-verification.json).
+
+The A1-13 board checkpoint makes effective legacy thresholds read-only.
+The preview inherits overrides for keys in the target revision, and
+adoption rejects an unconsumed receipt that would change those values.
+Committed historical receipts still replay exactly after SQLite
+reconnection. The focused suites passed 118 backend and 83 frontend
+tests, including native assessment and binding persistence. The browser
+comparison verified the two affected dialogs against the pinned
+Community release. In Lite, an operator published a text
+revision, previewed and adopted it, and retained a legacy limit of 76
+while changing the native confidence setting to 81. The installed wheel
+rejected explicit threshold maps and returned the same definitions in
+the old and new revisions. A90 passed at this checkpoint.
+[Guideline board adoption evidence](inventory/r5-a1-guideline-overrides-verification.json).
 
 The installed Lite listener passed the read probe with a key carrying a
 legacy board-read denial. Both listeners used their default loopback binds on

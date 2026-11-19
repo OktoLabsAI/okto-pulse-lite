@@ -14,7 +14,6 @@ import {
   FileWarning,
   Gauge,
   Loader2,
-  Plus,
   RefreshCw,
   ShieldCheck,
   ShieldOff,
@@ -48,9 +47,9 @@ import {
   isGuidelineImpactPreviewResponse,
   isGuidelineRevisionAuthorityForTarget,
 } from './guidelineImpactModel';
-import { isValidCustomMetricCode } from './semanticMetricEditorModel';
 
 const DEFAULT_MINIMUM_CONFIDENCE = 70;
+const NO_METRIC_OVERRIDES: GuidelineMetricThresholdOverrides = {};
 
 type RevisionState =
   | {
@@ -93,7 +92,6 @@ export interface GuidelineImpactDialogProps {
   initialMinimumConfidence?: number;
   initialMetricThresholdOverrides?: GuidelineMetricThresholdOverrides;
   autoPreview?: boolean;
-  onAddSemanticMetrics?: () => void;
   onClose: () => void;
   onAdopted: (
     response: GuidelineAdoptionResponse,
@@ -229,19 +227,14 @@ function EnforcementOption({
   );
 }
 
-function MetricOverrideCard({
+function MetricThresholdCard({
   metric,
   value,
-  disabled,
-  onChange,
 }: {
   metric: GuidelineMetric;
-  value: string | undefined;
-  disabled: boolean;
-  onChange: (next: string | undefined) => void;
+  value: number | undefined;
 }) {
   const overridden = value !== undefined;
-  const effective = overridden ? value : String(metric.default_threshold);
   return (
     <article className="rounded-xl border border-surface-200 p-3 dark:border-surface-700">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -255,47 +248,19 @@ function MetricOverrideCard({
               : 'Lower is better · passes at or below'}
           </p>
         </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={overridden}
-          disabled={disabled}
-          onClick={() => onChange(
-            overridden ? undefined : String(metric.default_threshold),
-          )}
+        <span
           className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${
             overridden
               ? 'bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200'
               : 'bg-surface-100 text-surface-600 dark:bg-surface-800 dark:text-surface-300'
-          } disabled:opacity-40`}
+          }`}
         >
-          {overridden ? 'Board override' : 'Guideline default'}
-        </button>
+          {overridden ? 'Legacy board override' : 'Guideline default'}
+        </span>
       </div>
-      <div className="mt-3 flex items-center gap-3">
-        <input
-          type="range"
-          min={0}
-          max={100}
-          step={1}
-          aria-label={`${metric.title} threshold`}
-          value={effective}
-          disabled={disabled || !overridden}
-          onChange={(event) => onChange(event.target.value)}
-          className="min-w-0 flex-1 accent-violet-600 disabled:opacity-40"
-        />
-        <input
-          type="number"
-          min={0}
-          max={100}
-          step={1}
-          aria-label={`${metric.title} threshold value`}
-          value={effective}
-          disabled={disabled || !overridden}
-          onChange={(event) => onChange(event.target.value)}
-          className="w-20 rounded-md border border-surface-300 bg-white px-2 py-1.5 text-center text-sm font-semibold text-surface-900 disabled:bg-surface-100 disabled:text-surface-500 dark:border-surface-700 dark:bg-surface-950 dark:text-white dark:disabled:bg-surface-800"
-        />
-      </div>
+      <p className="mt-3 text-sm font-semibold text-surface-900 dark:text-white">
+        Effective threshold {value ?? metric.default_threshold}
+      </p>
       <p className="mt-2 text-[10px] text-surface-500">
         Guideline default: {metric.default_threshold} · key{' '}
         <span className="font-mono">{metric.code}</span>
@@ -314,9 +279,8 @@ export function GuidelineImpactDialog({
   adoptedBinding,
   initialEnforcement,
   initialMinimumConfidence = DEFAULT_MINIMUM_CONFIDENCE,
-  initialMetricThresholdOverrides = {},
+  initialMetricThresholdOverrides = NO_METRIC_OVERRIDES,
   autoPreview = false,
-  onAddSemanticMetrics,
   onClose,
   onAdopted,
 }: GuidelineImpactDialogProps) {
@@ -326,13 +290,6 @@ export function GuidelineImpactDialog({
     useState<GuidelineEnforcement>(initialEnforcement);
   const [minimumConfidenceInput, setMinimumConfidenceInput] = useState(
     String(initialMinimumConfidence),
-  );
-  const [overrideInputs, setOverrideInputs] = useState<Record<string, string>>(
-    Object.fromEntries(
-      Object.entries(initialMetricThresholdOverrides).map(
-        ([code, threshold]) => [code, String(threshold)],
-      ),
-    ),
   );
   const [revisionState, setRevisionState] = useState<RevisionState>({
     scope: '',
@@ -364,24 +321,6 @@ export function GuidelineImpactDialog({
   const autoPreviewAttemptRef = useRef('');
 
   const minimumConfidence = parseScore(minimumConfidenceInput);
-  const parsedOverrides = useMemo(() => {
-    const result: GuidelineMetricThresholdOverrides = {};
-    const normalizedCodes = new Set<string>();
-    for (const [code, input] of Object.entries(overrideInputs)) {
-      const normalizedCode = code.toLowerCase();
-      const score = parseScore(input);
-      if (
-        score === null
-        || !isValidCustomMetricCode(code)
-        || normalizedCodes.has(normalizedCode)
-      ) {
-        return null;
-      }
-      normalizedCodes.add(normalizedCode);
-      result[code] = score;
-    }
-    return canonicalOverrides(result);
-  }, [overrideInputs]);
 
   const authorityReady = (
     !permissions.isLoading
@@ -523,14 +462,17 @@ export function GuidelineImpactDialog({
     () => new Set(metrics.map((metric) => metric.code)),
     [metrics],
   );
-  const unknownOverrideCodes = Object.keys(overrideInputs).filter(
+  const inheritedOverrides = useMemo(
+    () => canonicalOverrides(Object.fromEntries(
+      Object.entries(initialMetricThresholdOverrides)
+        .filter(([code]) => metricCodes.has(code)),
+    )),
+    [initialMetricThresholdOverrides, metricCodes],
+  );
+  const historicalOverrideCodes = Object.keys(initialMetricThresholdOverrides).filter(
     (code) => !metricCodes.has(code),
   );
-  const configurationValid = (
-    minimumConfidence !== null
-    && parsedOverrides !== null
-    && unknownOverrideCodes.length === 0
-  );
+  const configurationValid = minimumConfidence !== null;
   const contextOnly = revisionAuthority !== null && metrics.length === 0;
   const sameAdoptedRevision = Boolean(
     adoptedBinding
@@ -542,8 +484,7 @@ export function GuidelineImpactDialog({
     && configurationValid
     && enforcement === initialEnforcement
     && minimumConfidence === initialMinimumConfidence
-    && parsedOverrides !== null
-    && sameOverrides(parsedOverrides, initialMetricThresholdOverrides)
+    && sameOverrides(inheritedOverrides, initialMetricThresholdOverrides)
   );
 
   const currentSignature = JSON.stringify([
@@ -555,7 +496,7 @@ export function GuidelineImpactDialog({
     adoptedBinding?.bindingRevision ?? null,
     enforcement,
     minimumConfidence,
-    parsedOverrides,
+    inheritedOverrides,
   ]);
   const currentSignatureRef = useRef(currentSignature);
   currentSignatureRef.current = currentSignature;
@@ -598,7 +539,6 @@ export function GuidelineImpactDialog({
       previewActiveRef.current
       || !canPreview
       || !configurationValid
-      || parsedOverrides === null
       || minimumConfidence === null
       || revisionAuthority === null
       || hasNoProposedChanges
@@ -638,7 +578,6 @@ export function GuidelineImpactDialog({
           proposed_priority: proposedPriority,
           proposed_enforcement: enforcement,
           proposed_minimum_confidence: minimumConfidence,
-          proposed_metric_threshold_overrides: parsedOverrides,
           idempotency_key: previewIntentRef.current.idempotencyKey,
           to_revision_id: targetRevisionId,
         },
@@ -658,7 +597,7 @@ export function GuidelineImpactDialog({
         proposedPriority,
         proposedEnforcement: enforcement,
         proposedMinimumConfidence: minimumConfidence,
-        proposedMetricThresholdOverrides: parsedOverrides,
+        proposedMetricThresholdOverrides: inheritedOverrides,
         bindingId: adoptedBinding?.bindingId ?? null,
         bindingRevision: adoptedBinding?.bindingRevision ?? null,
         fromRevisionId: adoptedBinding?.revisionId ?? null,
@@ -710,7 +649,7 @@ export function GuidelineImpactDialog({
     guidelineId,
     hasNoProposedChanges,
     minimumConfidence,
-    parsedOverrides,
+    inheritedOverrides,
     proposedPriority,
     revisionAuthority,
     targetRevisionId,
@@ -1029,17 +968,6 @@ export function GuidelineImpactDialog({
                   Confidence is system-owned and never appears as a custom
                   metric or override.
                 </div>
-                {contextOnly && onAddSemanticMetrics && (
-                  <button
-                    type="button"
-                    onClick={onAddSemanticMetrics}
-                    data-testid="guideline-impact-add-metrics"
-                    className="mt-3 inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-violet-300 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 hover:bg-violet-100 dark:border-violet-600 dark:bg-violet-500/10 dark:text-violet-200"
-                  >
-                    <Plus size={14} aria-hidden="true" />
-                    Add semantic metrics
-                  </button>
-                )}
               </section>
             </aside>
 
@@ -1143,66 +1071,34 @@ export function GuidelineImpactDialog({
                       Metric thresholds
                     </h4>
                     <p className="mt-1 text-[11px] text-surface-500">
-                      Keep each guideline default or enable a board-specific
-                      override. Overrides are keyed by the metric’s stable key.
+                      Existing board overrides carry forward by metric key.
                     </p>
                     <div className="mt-3 grid gap-3 xl:grid-cols-2">
                       {metrics.map((metric) => (
-                        <MetricOverrideCard
+                        <MetricThresholdCard
                           key={metric.metric_id}
                           metric={metric}
-                          value={overrideInputs[metric.code]}
-                          disabled={busy || !canPreview}
-                          onChange={(next) => setOverrideInputs((current) => {
-                            if (next === undefined) {
-                              const updated = { ...current };
-                              delete updated[metric.code];
-                              return updated;
-                            }
-                            return { ...current, [metric.code]: next };
-                          })}
+                          value={inheritedOverrides[metric.code]}
                         />
                       ))}
                     </div>
                   </div>
                 )}
 
-                {unknownOverrideCodes.length > 0 && (
+                {revisionAuthority && historicalOverrideCodes.length > 0 && (
                   <div
-                    role="alert"
                     className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-700 dark:bg-amber-950/20 dark:text-amber-200"
                     data-testid="guideline-impact-orphan-overrides"
                   >
                     <p className="font-semibold">
-                      This update removes metrics with board overrides.
+                      Some overrides apply to the previous revision only.
                     </p>
                     <p className="mt-1">
-                      Remove the stale overrides before previewing:{' '}
-                      {unknownOverrideCodes.join(', ')}.
+                      {historicalOverrideCodes.map((code) => (
+                        `${code} (${initialMetricThresholdOverrides[code]})`
+                      )).join(', ')}
                     </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {unknownOverrideCodes.map((code) => (
-                        <button
-                          key={code}
-                          type="button"
-                          disabled={busy}
-                          onClick={() => setOverrideInputs((current) => {
-                            const updated = { ...current };
-                            delete updated[code];
-                            return updated;
-                          })}
-                          className="rounded-md border border-amber-400 px-2 py-1 font-semibold"
-                        >
-                          Remove {code}
-                        </button>
-                      ))}
-                    </div>
                   </div>
-                )}
-                {parsedOverrides === null && (
-                  <p role="alert" className="mt-3 text-xs text-red-600 dark:text-red-300">
-                    Every metric override must be a whole number from 0 to 100.
-                  </p>
                 )}
               </section>
 

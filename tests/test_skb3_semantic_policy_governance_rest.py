@@ -21,7 +21,6 @@ from pulse_lite.api.policy_governance import (
     ClosedSemanticSkipDetail,
     ClosedSemanticWaiverDetail,
     GuidelineExportMetricV3,
-    GuidelineMetricRequest,
     PreviewGuidelineImpactRequest,
     RecordSemanticGuidelineAssessmentV2Request,
     SemanticAssessmentPageResponse,
@@ -197,28 +196,14 @@ def _guideline_metric_payload(metric_code: str) -> dict:
         "A-B_C.1:V2",
     ],
 )
-def test_rest_metric_code_accepts_exact_core_alphabet_across_inputs(
+def test_rest_historical_metric_record_accepts_exact_core_alphabet(
     metric_code: str,
 ) -> None:
-    metric = GuidelineMetricRequest.model_validate(
-        _guideline_metric_payload(metric_code)
-    )
-    impact = PreviewGuidelineImpactRequest.model_validate(
-        {
-            "proposed_priority": 0,
-            "proposed_enforcement": "blocking",
-            "proposed_minimum_confidence": 80,
-            "proposed_metric_threshold_overrides": {metric_code: 75},
-            "idempotency_key": "impact-skb3",
-        }
-    )
-    imported_metric = GuidelineExportMetricV3.model_validate(
+    exported_metric = GuidelineExportMetricV3.model_validate(
         _guideline_metric_payload(metric_code)
     )
 
-    assert metric.code == metric_code
-    assert impact.proposed_metric_threshold_overrides == {metric_code: 75}
-    assert imported_metric.code == metric_code
+    assert exported_metric.code == metric_code
 
 
 @pytest.mark.parametrize(
@@ -237,27 +222,35 @@ def test_rest_metric_code_accepts_exact_core_alphabet_across_inputs(
         "metric\ncode",
     ],
 )
-def test_rest_metric_code_rejects_values_outside_core_alphabet(
+def test_rest_historical_metric_record_rejects_codes_outside_core_alphabet(
     metric_code: str,
 ) -> None:
-    with pytest.raises(ValidationError):
-        GuidelineMetricRequest.model_validate(
-            _guideline_metric_payload(metric_code)
-        )
-    with pytest.raises(ValidationError):
-        PreviewGuidelineImpactRequest.model_validate(
-            {
-                "proposed_priority": 0,
-                "proposed_enforcement": "blocking",
-                "proposed_minimum_confidence": 80,
-                "proposed_metric_threshold_overrides": {metric_code: 75},
-                "idempotency_key": "impact-skb3",
-            }
-        )
     with pytest.raises(ValidationError):
         GuidelineExportMetricV3.model_validate(
             _guideline_metric_payload(metric_code)
         )
+
+
+@pytest.mark.parametrize("overrides", [{}, None, {"Title.Clarity:v2": 75}])
+def test_impact_preview_rejects_board_metric_threshold_authoring(overrides) -> None:
+    facade = _Facade()
+    client, _ = _client(facade)
+    response = client.post(
+        f"/api/v1/boards/{_BOARD_ID}/guidelines/guideline-skb3/impact-previews",
+        json={
+            "proposed_priority": 0,
+            "proposed_enforcement": "blocking",
+            "proposed_minimum_confidence": 80,
+            "proposed_metric_threshold_overrides": overrides,
+            "idempotency_key": "impact-skb3",
+        },
+    )
+    assert response.status_code == 400, response.text
+    assert response.json()["detail"]["code"] == "validation_failed"
+    assert facade.calls == []
+    schema = _openapi()["components"]["schemas"][PreviewGuidelineImpactRequest.__name__]
+    assert schema["additionalProperties"] is False
+    assert "proposed_metric_threshold_overrides" not in schema["properties"]
 
 
 def test_semantic_router_has_unique_atomic_route_inventory() -> None:

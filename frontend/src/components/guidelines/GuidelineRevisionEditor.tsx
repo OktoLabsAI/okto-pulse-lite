@@ -52,7 +52,6 @@ export interface GuidelineRevisionEditorProps {
   guideline: Guideline;
   adoptedRevision?: AdoptedGuidelineRevision;
   successorOptions?: GuidelineSuccessorOption[];
-  initialSection?: 'metrics';
   onClose: () => void;
   onChanged: () => void | Promise<void>;
 }
@@ -361,7 +360,6 @@ export function GuidelineRevisionEditor({
   guideline,
   adoptedRevision,
   successorOptions = [],
-  initialSection,
   onClose,
   onChanged,
 }: GuidelineRevisionEditorProps) {
@@ -405,8 +403,6 @@ export function GuidelineRevisionEditor({
     useState<GuidelineVersionBump>('patch');
   const [currentHeadRevision, setCurrentHeadRevision] =
     useState<number | null>(null);
-  const metricsSectionRef = useRef<HTMLElement | null>(null);
-  const initialSectionAppliedRef = useRef(false);
   const seenHistoryCursorsRef = useRef(new Set<string>());
   const revisionAttempt = useRef<{ fingerprint: string; key: string } | null>(null);
 
@@ -492,32 +488,6 @@ export function GuidelineRevisionEditor({
     if (permissions.isLoading) return;
     void loadFirstPage();
   }, [loadFirstPage, permissions.isLoading]);
-
-  useEffect(() => {
-    if (
-      initialSection !== 'metrics'
-      || initialSectionAppliedRef.current
-      || loading
-      || !latest
-      || !metricsSectionRef.current
-    ) {
-      return undefined;
-    }
-    initialSectionAppliedRef.current = true;
-    const focusMetrics = () => {
-      metricsSectionRef.current?.scrollIntoView?.({
-        behavior: 'smooth',
-        block: 'start',
-      });
-      metricsSectionRef.current?.focus({ preventScroll: true });
-    };
-    if (typeof requestAnimationFrame === 'function') {
-      const frame = requestAnimationFrame(focusMetrics);
-      return () => cancelAnimationFrame(frame);
-    }
-    const timeout = window.setTimeout(focusMetrics, 0);
-    return () => window.clearTimeout(timeout);
-  }, [initialSection, latest, loading]);
 
   const changeSummary = useMemo(() => {
     if (!latest) return [];
@@ -932,7 +902,6 @@ export function GuidelineRevisionEditor({
                       <p className="mt-1 text-sm text-gray-500">
                         Choose the SemVer impact of this immutable revision.
                         Previous revisions remain available in history.
-                        Adding a custom metric requires at least a minor bump.
                       </p>
                     </div>
                     <button
@@ -991,10 +960,7 @@ export function GuidelineRevisionEditor({
                 </section>
 
                 <section
-                  ref={metricsSectionRef}
-                  tabIndex={-1}
                   aria-labelledby="guideline-semantic-metrics-title"
-                  className="scroll-mt-6 focus:outline-none"
                 >
                   <h3
                     id="guideline-semantic-metrics-title"

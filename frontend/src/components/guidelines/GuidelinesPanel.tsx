@@ -67,7 +67,6 @@ const GLOBAL_PAGE_SIZE = 50;
 interface RevisionEditorSelection {
   guideline: Guideline;
   adoptedRevision?: AdoptedGuidelineRevision;
-  initialSection?: 'metrics';
 }
 
 interface ImpactDialogSelection {
@@ -435,7 +434,6 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
   const openRevisionEditor = (
     guideline: Guideline,
     entry?: BoardGuidelineEntry,
-    initialSection?: 'metrics',
   ) => {
     if (!canReadRevisions) {
       toast.error('Guideline revision read permission is required');
@@ -443,7 +441,6 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
     }
     setRevisionEditor({
       guideline,
-      ...(initialSection ? { initialSection } : {}),
       ...(entry?.guideline.semantic_version
         ? {
             adoptedRevision: {
@@ -605,24 +602,6 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
   ) => {
     toast.success('Guideline updated on this board');
     await refreshPolicyUi();
-  };
-
-  const openSemanticMetricsEditor = () => {
-    if (!impactDialog) return;
-    const entry = entries.find(
-      (item) => item.guideline.id === impactDialog.guidelineId,
-    );
-    const guideline = entry?.guideline ?? globals.find(
-      (item) => item.id === impactDialog.guidelineId,
-    );
-    if (!guideline) {
-      toast.error(
-        'This guideline is no longer available. Refresh the catalog and try again.',
-      );
-      return;
-    }
-    setImpactDialog(null);
-    openRevisionEditor(guideline, entry, 'metrics');
   };
 
   const filteredGlobals = globals.filter(g =>
@@ -1305,7 +1284,6 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
           boardId={boardId}
           guideline={revisionEditor.guideline}
           adoptedRevision={revisionEditor.adoptedRevision}
-          initialSection={revisionEditor.initialSection}
           successorOptions={successorOptions}
           onClose={() => setRevisionEditor(null)}
           onChanged={refreshPolicyUi}
@@ -1328,7 +1306,6 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
             impactDialog.initialMetricThresholdOverrides
           }
           autoPreview
-          onAddSemanticMetrics={openSemanticMetricsEditor}
           onClose={() => setImpactDialog(null)}
           onAdopted={handleAdopted}
         />

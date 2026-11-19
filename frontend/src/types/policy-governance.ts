@@ -720,7 +720,6 @@ export interface PreviewGuidelineImpactRequest {
   proposed_priority: number;
   proposed_enforcement: GuidelineEnforcement;
   proposed_minimum_confidence: number;
-  proposed_metric_threshold_overrides: GuidelineMetricThresholdOverrides;
   idempotency_key: string;
   to_revision_id?: string | null;
   requested_at?: string | null;

@@ -748,7 +748,7 @@ class PreviewGuidelineImpactCommand:
     proposed_priority: int
     proposed_enforcement: GuidelineEnforcement
     proposed_minimum_confidence: int
-    proposed_metric_threshold_overrides: Mapping[str, int]
+    proposed_metric_threshold_overrides: Mapping[str, int] | None
     idempotency_key: str
     to_revision_id: str | None = None
     requested_at: datetime | None = None
@@ -783,28 +783,27 @@ class PreviewGuidelineImpactCommand:
             not isinstance(self.proposed_minimum_confidence, int)
             or isinstance(self.proposed_minimum_confidence, bool)
             or not 0 <= self.proposed_minimum_confidence <= 100
-            or not isinstance(self.proposed_metric_threshold_overrides, Mapping)
         ):
             raise ValueError("guideline_impact_semantic_configuration_invalid")
-        normalized_overrides: dict[str, int] = {}
-        for metric_code, threshold in self.proposed_metric_threshold_overrides.items():
-            code = _required_text(
-                metric_code,
-                "guideline_impact_metric_code_invalid",
+        if self.proposed_metric_threshold_overrides is not None:
+            if not isinstance(self.proposed_metric_threshold_overrides, Mapping):
+                raise ValueError("guideline_impact_semantic_configuration_invalid")
+            normalized_overrides: dict[str, int] = {}
+            for metric_code, threshold in self.proposed_metric_threshold_overrides.items():
+                code = _required_text(metric_code, "guideline_impact_metric_code_invalid")
+                if (
+                    code in normalized_overrides
+                    or not isinstance(threshold, int)
+                    or isinstance(threshold, bool)
+                    or not 0 <= threshold <= 100
+                ):
+                    raise ValueError("guideline_impact_metric_threshold_override_invalid")
+                normalized_overrides[code] = threshold
+            object.__setattr__(
+                self,
+                "proposed_metric_threshold_overrides",
+                dict(sorted(normalized_overrides.items())),
             )
-            if (
-                code in normalized_overrides
-                or not isinstance(threshold, int)
-                or isinstance(threshold, bool)
-                or not 0 <= threshold <= 100
-            ):
-                raise ValueError("guideline_impact_metric_threshold_override_invalid")
-            normalized_overrides[code] = threshold
-        object.__setattr__(
-            self,
-            "proposed_metric_threshold_overrides",
-            dict(sorted(normalized_overrides.items())),
-        )
         object.__setattr__(
             self,
             "to_revision_id",
@@ -883,6 +882,7 @@ class AdoptGuidelineRevisionCommand:
     impact_digest: str
     idempotency_key: str
     occurred_at: datetime | None = None
+    preserve_metric_overrides: bool = False
 
     def __post_init__(self) -> None:
         for name, max_length in (
@@ -1316,6 +1316,7 @@ class AdoptGuidelineRevisionUseCase:
                 actor_type=_actor_type(actor),
                 idempotency_key=command.idempotency_key,
                 occurred_at=occurred_at,
+                preserve_metric_overrides=command.preserve_metric_overrides,
             )
 
         binding, receipt = await _write(uow, mutate) if commit_changes else await mutate()

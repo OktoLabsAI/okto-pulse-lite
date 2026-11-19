@@ -114,7 +114,7 @@ describe('HelpPanel Policy Governance guide', () => {
       /Context-only revisions/i,
     );
     expect(dialog).toHaveTextContent(
-      /Overrides use the stable metric key and never include confidence/i,
+      /Existing board overrides carry forward by metric key/i,
     );
     expect(dialog).toHaveTextContent(
       /stale preview or binding-head conflict requires a new preview/i,
