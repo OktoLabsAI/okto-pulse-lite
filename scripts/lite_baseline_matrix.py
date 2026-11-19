@@ -129,7 +129,14 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/config.py"): ("M01/M12", "Resolve the new data home and bundled distribution version."),
     ("community", "src/okto_pulse/community/cli.py"): ("M01/M12", "Add the Lite command, home selection, safe startup and SQLite backup."),
     ("community", "src/okto_pulse/community/app.py"): ("M01", "Preserve published OpenAPI component IDs after internal module relocation."),
-    ("community", "src/okto_pulse/community/main.py"): ("M12", "Require the Lite store guard for direct local startup."),
+    ("community", "src/okto_pulse/community/main.py"): ("M12/M14", "Require the Lite store guard and compose active-key authentication for local MCP."),
+    ("community", "src/okto_pulse/community/auth.py"): ("M14/R04", "Identify the authenticated local operator independently from enrolled agents."),
+    ("community", "src/okto_pulse/community/adapters/mcp_auth.py"): ("M14/R04", "Use the active key lookup for Lite MCP and resolve board access separately."),
+    ("community", "src/okto_pulse/community/adapters/relational_application.py"): ("M14/R04", "Resolve the local operator without inherited agent policy and retain preset records."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py"): ("M14/R04", "Resolve authenticated local ownership without inheriting an agent preset."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py"): ("M14/R04", "Resolve the local operator independently from enrolled agents while checking board membership."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py"): ("M14/R04", "Use local operator authority for assessment evidence while checking board membership."),
+    ("community", "src/okto_pulse/community/api/me.py"): ("M14/R04", "Describe the local operator projection while retaining the REST response schema."),
     ("core", "src/okto_pulse/core/services/reviewer_separation.py"): ("M04/M08/R02", "Keep attribution and use advisory warning modes."),
     ("core", "src/okto_pulse/core/services/board_governance.py"): ("M03/R02", "Allow repeat Q&A authorship while preserving stored settings."),
     ("core", "src/okto_pulse/core/models/schemas.py"): ("M03/M08/R02", "Use Lite reviewer and Q&A defaults; continue decoding legacy values."),
@@ -150,7 +157,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/use_cases/knowledge_propagation.py"): ("M02/M06/K09", "Keep governed Card Knowledge creation in the Lite writer's transaction."),
     ("core", "src/okto_pulse/core/kg/tier_power.py"): ("M02/M11", "Read active source details for ranked hits and exact proposal citations."),
     ("core", "src/okto_pulse/core/kg/interfaces/graph_query_execution.py"): ("M02/M11", "Declare the existing-only query option used by Lite search."),
-    ("core", "src/okto_pulse/core/mcp/__init__.py"): ("M02/M11", "Expose the native request-scoped global actor resolver to Lite search."),
+    ("core", "src/okto_pulse/core/mcp/__init__.py"): ("M02/M11/M14", "Expose request-scoped authentication for Lite board access and Knowledge search."),
     ("community", "src/okto_pulse/community/adapters/grafx_query_execution.py"): ("M08/M11", "Keep reported query time within the configured budget despite monotonic clock rounding."),
     ("core", "src/okto_pulse/core/application/use_cases/spec_crud.py"): ("M02/M03", "Share native Spec update permissions with Lite authoring."),
     ("core", "src/okto_pulse/core/services/effective_resource_propagation.py"): ("M02/M03/K09", "Use native Knowledge assignments for the Lite Spec create path."),
@@ -176,10 +183,21 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M03/M10/M11", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction."),
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): ("M05/M08/R01/R02", "Describe progress validation and preserve author separation guidance."),
     ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M05/M08/R05", "Allow a native transition using recorded progress in the existing Delivery panel."),
+    ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05", "Verify the native move using recorded progress in the existing Delivery panel."),
+    ("community", "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"): ("M06", "Verify Scenario authoring in the active Spec edition with optimistic snapshots."),
+    ("community", "frontend/src/components/traceability/LineagePathsPanel.test.tsx"): ("M07", "Verify the corrective Bug edge and its declared source in the native lineage panel."),
+    ("community", "frontend/src/components/traceability/lineageQueryTypes.ts"): ("M07", "Expose the native corrects relation in source lineage paths."),
     ("community", "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"): ("M05/M08/R05", "Keep the delivery report and offer a native transition using recorded progress."),
     ("community", "frontend/src/components/board/reviewerSeparationSettings.ts"): ("M08/R02", "Display the historical enforce setting as advisory."),
     ("community", "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"): ("M08/R02", "Test the updated author-separation controls."),
     ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): ("M08/R02", "Test versioned author attribution settings."),
+    ("community", "frontend/src/components/layout/AgentsModal.tsx"): ("M14/R04", "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors."),
+    ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),
+    ("community", "frontend/src/components/layout/Header.tsx"): ("M13/M14/R04", "Update About and remove the former agent preset menu item. Keep the board and other settings."),
+    ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04", "Document Lite operations, local agent credentials and board assignment."),
+    ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): ("M14/R04", "Verify normal board settings remain reachable after removing the preset menu."),
+    ("community", "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"): ("M14/R04", "Verify the checklist remains reachable through the local operator's board."),
+    ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M14/R04", "Verify guideline authority follows the local operator's board access."),
 }
 
 
@@ -436,7 +454,10 @@ def apply_source_delta(entry: dict) -> None:
         path.startswith("src/okto_pulse/core/") if edition == "core"
         else path.startswith("src/okto_pulse/community/")
     )
-    if semantic and entry["id"].startswith(("files:", "architecture:", "ui_components:")):
+    if semantic and (
+        entry["id"].startswith(("files:", "architecture:", "ui_components:", "frontend_test_files:"))
+        or entry["id"] == "api_routes:community:GET:/api/v1/me/permissions"
+    ):
         entry.update(disposition="MODIFY", authority=semantic[0], justification=semantic[1])
     elif moved and entry["id"].startswith(("files:", "architecture:")):
         entry.update(

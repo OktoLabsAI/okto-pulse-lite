@@ -17,7 +17,7 @@ import logging
 from time import perf_counter, process_time
 
 from pydantic import BaseModel
-from sqlalchemy import and_, case, event, or_, select
+from sqlalchemy import and_, case, event, null, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
@@ -32,6 +32,7 @@ from pulse_lite.adapters.sqlalchemy_models import (
     CodeInvestigationReceiptRevocationRow as Revocation,
     TaskRequirementDecisionRow as TaskRequirementDecision,
 )
+from pulse_lite.auth import is_local_operator, local_operator_permissions
 from core.domain.delivery_evidence import (
     CardDeliveryScope, DeliveryEvidenceSnapshot, DeliveryObligation, DeliveryScope,
 )
@@ -131,9 +132,13 @@ def _digest(value):
 
 def _resolve_readiness_policy(*, actor, board_id, realm_id, owner_id, share,
                               agent_flags, preset_id, presets, board_overrides):
-    permissions = resolve_agent_permission_facts(
-        agent_flags=agent_flags, preset_id=preset_id, presets=presets,
-        board_overrides=board_overrides)
+    permissions = (
+        local_operator_permissions()
+        if actor.actor_kind != 'agent' and is_local_operator(actor.actor_id, realm_id)
+        else resolve_agent_permission_facts(
+            agent_flags=agent_flags, preset_id=preset_id, presets=presets, board_overrides=board_overrides,
+        )
+    )
     spec_write_access = board_membership_allows_read(
         owner_id=owner_id, actor_id=actor.actor_id,
         share_permission=share,
@@ -492,7 +497,7 @@ class CommunityDeliveryReadinessReader:
         if not boards or (boards[0].realm_id or LOCAL_REALM_ID) != realm_id:
             raise ReadinessReadError('readiness_scope_mismatch')
         board = boards[0]
-        binding, share = None, None
+        agent, binding, share = None, None, None
         if actor.actor_kind == 'agent':
             agents = await self._rows(session, select(Agent).where(Agent.id == actor.actor_id,
                 Agent.is_active.is_(True)), 1, counts)
@@ -512,14 +517,13 @@ class CommunityDeliveryReadinessReader:
                 share_permission=share)
             if not member:
                 raise ReadinessReadError('readiness_scope_mismatch')
-            # Match the existing REST resolve_user_permissions lookup exactly:
-            # user policy follows its first created Agent, otherwise defaults.
-            agent = (await session.scalars(select(Agent).where(Agent.created_by == actor.actor_id).limit(1))).first()
-            counts['facts'] += int(agent is not None)
-            if agent is not None:
-                bindings = await self._rows(session, select(AgentBoard).where(
-                    AgentBoard.agent_id == agent.id, AgentBoard.board_id == board_id), 1, counts)
-                binding = bindings[0] if bindings else None
+            if not is_local_operator(actor.actor_id, realm_id):
+                agent = (await session.scalars(select(Agent).where(Agent.created_by == actor.actor_id).limit(1))).first()
+                counts['facts'] += int(agent is not None)
+                if agent is not None:
+                    bindings = await self._rows(session, select(AgentBoard).where(
+                        AgentBoard.agent_id == agent.id, AgentBoard.board_id == board_id), 1, counts)
+                    binding = bindings[0] if bindings else None
         if not member:
             raise ReadinessReadError('readiness_scope_mismatch')
         presets = await self._rows(session, select(PermissionPreset).order_by(PermissionPreset.id), 5000, counts
@@ -560,8 +564,10 @@ class CommunityDeliveryReadinessReader:
                 owner_id=identity.owner_id, actor_id=actor.actor_id,
                 verified_agent_board_access=True)
         else:
-            first_agent_id = select(Agent.id).where(
-                Agent.created_by == actor.actor_id).limit(1).scalar_subquery()
+            first_agent_id = (
+                null() if is_local_operator(actor.actor_id, realm_id)
+                else select(Agent.id).where(Agent.created_by == actor.actor_id).limit(1).scalar_subquery()
+            )
             identity = (await session.execute(select(
                 Board.owner_id, Board.realm_id, BoardShare.permission,
                 Agent.id.label('agent_id'), Agent.permission_flags,

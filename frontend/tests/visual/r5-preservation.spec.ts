@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -10,11 +10,11 @@ const viewports = {
   mobile: { width: 390, height: 844 },
 };
 
-async function capture(page: Page, name: string) {
+async function capture(page: Page, name: string, mask: Locator[] = []) {
   if (screenshots) {
     await mkdir(screenshots, { recursive: true });
     await page.evaluate(() => window.scrollTo(0, window.scrollY));
-    await page.screenshot({ path: path.join(screenshots, name + '.png'), animations: 'disabled' });
+    await page.screenshot({ path: path.join(screenshots, name + '.png'), animations: 'disabled', mask });
   }
 }
 
@@ -79,6 +79,31 @@ for (const [variant, viewport] of Object.entries(viewports)) {
       await capture(page, `${variant}-dark-header-menu`);
       await page.getByRole('button', { name: 'Light Mode', exact: true }).press('Enter');
       await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
+    });
+
+    test('Agents preserves key setup and board access', async ({ page }) => {
+      await openBoard(page);
+      await openMenu(page);
+      const presets = page.getByRole('button', { name: 'Presets', exact: true });
+      if (expectLiteHelp) await expect(presets).toHaveCount(0);
+      else await expect(presets).toBeVisible();
+      await page.getByRole('button', { name: 'Agents', exact: true }).press('Enter');
+      const agents = page.locator('[data-tour-id="agents.modal.entry"]');
+      await expect(agents.getByRole('heading', { name: 'Agents' })).toBeVisible();
+      const create = agents.getByRole('button', { name: 'New Agent' });
+      await expect(create).toBeEnabled();
+      await create.press('Enter');
+      await expect(agents.getByRole('button', { name: 'Create Agent' })).toBeEnabled();
+      await expect(agents.getByPlaceholder('Ex: Claude Assistant')).toBeVisible();
+      if (expectLiteHelp) await expect(agents.getByText('Permission Preset', { exact: true })).toHaveCount(0);
+      else await expect(agents.getByText('Permission Preset', { exact: true })).toBeVisible();
+      await capture(page, `${variant}-agents-key-setup`);
+      await agents.getByRole('button', { name: 'Cancel' }).press('Enter');
+      await agents.getByRole('button', { name: 'Board Access' }).press('Enter');
+      await expect(agents.getByText('Board ID:', { exact: true })).toBeVisible();
+      await expect(agents.getByRole('button', { name: 'Grant Access' })).toBeVisible();
+      await expect(agents.getByText('Loading...', { exact: true })).toHaveCount(0);
+      await capture(page, `${variant}-agents-board-access`, [agents.locator('code').first()]);
     });
 
     for (const [entry, panel] of [

@@ -84,3 +84,19 @@ and mobile views of reviewer policy, Help and About.
 
 The complete Lite Vitest run passed 3,109 tests across 306 files.
 [Wheel and frontend verification](inventory/lite-help-wheel-verification.json).
+
+The local access checkpoint passed 20 browser cases on each server. The
+added desktop and mobile cases open Agents from the header, reach the
+credential form and open Board Access. The baseline shows the role preset
+controls and Lite exposes the key form and binary board assignment.
+Capture masks cover the generated Board ID in the two Board Access pairs.
+Nineteen of 36 pairs match exactly. The changed pairs include the prior
+Help, About and reviewer policy deltas, header menus and agent controls.
+Desktop Stories differed by five pixels. Mobile Guidelines captured loading
+on Lite and the empty catalog on the baseline. Mobile Knowledge Graph
+captures show loading and an error. Both server logs report HTTP 503 for
+board graph activation, so this run verifies the entry point only.
+[Baseline captures](output/playwright/r5-operator-baseline).
+[Lite captures](output/playwright/r5-operator-candidate).
+[Pixel measurements](inventory/visual-comparison-lite-operator.json).
+[Source audit](inventory/ui-preservation-source.json).

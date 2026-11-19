@@ -43,17 +43,7 @@ async def get_my_permissions(
     realm_id: str | None = Depends(get_realm_id),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
 ) -> PermissionsResponse:
-    """Return the authenticated user's effective permission flags for a board.
-
-    Flags are resolved via ``resolve_permissions(agent_flags, preset_flags,
-    board_overrides)`` — the exact same path used by runtime permission
-    checks. Board overrides that restrict flags (ceiling model) appear as
-    ``False``.
-
-    Only native flags and preset lineage are resolved. Missing introduced
-    permissions remain fail-closed. The explicit local Full Control sentinel
-    remains available for agents without a preset or direct override.
-    """
+    """Return the authenticated operator's capabilities on an accessible board."""
     try:
         result = await GetMyPermissionsUseCase().execute(
             GetMyPermissionsCommand(board_id=board_id),

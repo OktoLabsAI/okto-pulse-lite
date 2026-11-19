@@ -43,7 +43,7 @@ describe('HelpPanel Curated Spec Checklist guide', () => {
       /does not alter existing boards/i,
     );
     expect(guideHeading.parentElement).toHaveTextContent(
-      /board:read.*spec\.checklist\.read/i,
+      /Use the Checklist panel to inspect or execute checklist items/i,
     );
   });
 });

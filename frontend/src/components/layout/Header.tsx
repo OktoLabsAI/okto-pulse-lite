@@ -5,7 +5,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { authAdapter, portalAdapter } from '@/adapters';
-import { Plus, Users, Share2, RefreshCw, PanelLeftClose, PanelLeftOpen, Moon, Sun, Settings, BookOpen, BarChart3, Menu, ChevronDown, HelpCircle, Info, X, Shield, Network, Activity, Trash2, AlertTriangle, Palette } from 'lucide-react';
+import { Plus, Users, Share2, RefreshCw, PanelLeftClose, PanelLeftOpen, Moon, Sun, Settings, BookOpen, BarChart3, Menu, ChevronDown, HelpCircle, Info, X, Network, Activity, Trash2, AlertTriangle, Palette } from 'lucide-react';
 import { GuidelinesPanel } from '@/components/guidelines';
 import { DefaultBoardConfigPanel } from '@/components/board/DefaultBoardConfigPanel';
 import { DesignSystemPanel } from '@/components/board/DesignSystemPanel';
@@ -21,7 +21,6 @@ import {
   subscribeContextualHelp,
   type HelpSectionId,
 } from '@/components/help';
-import { PresetListModal } from '@/components/permissions';
 import { KnowledgeGraphPage } from '@/components/knowledge';
 import { GrafxBranding } from '@/components/shared/GrafxBranding';
 import { MetricsSettingsPanel } from '@/components/layout/MetricsSettingsPanel';
@@ -123,7 +122,6 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
   const [localShowHelp, setLocalShowHelp] = useState(false);
   const [helpInitialSection, setHelpInitialSection] = useState<HelpSectionId | undefined>();
   const [showAbout, setShowAbout] = useState(false);
-  const [showPresets, setShowPresets] = useState(false);
   const [localShowKnowledgeGraph, setLocalShowKnowledgeGraph] = useState(false);
   const [boardGuidelineCount, setBoardGuidelineCount] = useState<number | null>(null);
   const [boardGuidelinesLoadFailed, setBoardGuidelinesLoadFailed] = useState(false);
@@ -503,15 +501,6 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                       </button>
                     )}
 
-                    {/* Presets */}
-                    <button
-                      onClick={() => { setShowMenu(false); setShowPresets(true); }}
-                      className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2"
-                    >
-                      <Shield size={14} />
-                      Presets
-                    </button>
-
                     {/* Product settings for the current Board. */}
                     <button
                       onClick={() => { setShowMenu(false); setBoardSettingsTab('board'); setShowSettings(true); }}
@@ -745,10 +734,6 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
           boardId={currentBoard?.id}
           onClose={() => setShowMetricsSettings(false)}
         />
-      )}
-
-      {showPresets && (
-        <PresetListModal onClose={() => setShowPresets(false)} />
       )}
 
       {showKnowledgeGraph && currentBoard && (

@@ -77,7 +77,7 @@ describe('HelpPanel Policy Governance guide', () => {
     );
     expect(dialog).toHaveTextContent(/Advisory findings never block/i);
     expect(dialog).toHaveTextContent(
-      /Full Control receives all introduced leaves/i,
+      /checks the local operator's access to the board and applies its configured guideline policy/i,
     );
     expect(dialog).toHaveTextContent(/guidelines\.metrics\.author/i);
     expect(dialog).toHaveTextContent(/guidelines\.assessments\.read/i);

@@ -111,7 +111,19 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                     board_ids = sorted(board["id"] for board in json.load(response))
                 assert board_ids, "First startup did not seed a board"
                 if credential is None:
-                    legacy_flags = {"board": {"read": False, "admin": {"create": False}}}
+                    legacy_flags = {
+                        "board": {"read": False, "admin": {"create": False}},
+                        "topic": {"entity": {"create": False}},
+                    }
+                    with opener.open(url + "/api/v1/agents", timeout=10) as response:
+                        for existing_agent in json.load(response):
+                            patch = Request(
+                                f"{url}/api/v1/agents/{existing_agent['id']}",
+                                json.dumps({"permission_flags": legacy_flags}).encode("utf-8"),
+                                {"Content-Type": "application/json"}, method="PATCH",
+                            )
+                            with opener.open(patch, timeout=10) as updated:
+                                assert json.load(updated)["permission_flags"] == legacy_flags
                     enrollment = Request(
                         url + "/api/v1/agents", json.dumps({
                             "name": "Disposable MCP smoke", "permission_flags": legacy_flags,
@@ -125,6 +137,19 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                     with opener.open(grant, timeout=10) as response:
                         assert response.status == 201
                     credential = agent["reveal_once_secret"]
+                    topic = Request(
+                        f"{url}/api/v1/boards/{board_ids[0]}/topics", b'{"name":"Local operator smoke"}',
+                        {"Content-Type": "application/json"}, method="POST",
+                    )
+                    with opener.open(topic, timeout=10) as response:
+                        assert response.status == 201
+                with opener.open(url + f"/api/v1/me/permissions?board_id={board_ids[0]}", timeout=10) as response:
+                    permissions = json.load(response)
+                    assert permissions["preset_name"] is None
+                    assert permissions["flags"]["board"]["read"] is True
+                    assert permissions["flags"]["topic"]["entity"]["create"] is True
+                with opener.open(f"{url}/api/v1/boards/{board_ids[0]}/topics", timeout=10) as response:
+                    assert "Local operator smoke" in {topic["name"] for topic in json.load(response)}
                 registry = mcp(
                     opener, f"http://127.0.0.1:{mcp_port}/mcp", api_key=credential, probe_board_id=board_ids[0],
                 )
@@ -146,6 +171,7 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                     "boards": board_ids, "html_sha256": hashlib.sha256(html).hexdigest(),
                     "tools": len(registry["tools"]), "resources": len(registry["resources"]),
                     "authenticated_project_read": registry["authenticated_project_read"],
+                    "local_operator_topic_persisted": True,
                 }
             finally:
                 if process.poll() is None:

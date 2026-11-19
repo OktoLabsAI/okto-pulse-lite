@@ -16,8 +16,18 @@ covers missing credentials, missing board assignments and cross-realm
 requests. The focused run passed 28 cases. Its project fixture resolved the
 human's test permissions through the inherited agent lookup, then passed
 along with the discovery workflow after binding the test owner to the board.
-The inherited permission controls in the REST/UI are part of the pending R04
-work. [Installed checkpoint](inventory/lite-local-mcp-access-verification.json).
+[Installed MCP checkpoint](inventory/lite-local-mcp-access-verification.json).
+
+The local operator now gets board authority from the edition identity and
+board membership. The updated wheel created and recovered a Story Topic
+after seeding agent permissions that denied topic creation. The existing
+capability response schema continues to serve the UI. The project and
+board-access regressions passed alongside 79 targeted frontend tests. The
+broader run passed 99 cases. Eight SQL query-count assertions reproduced with
+the same observed counts at the previous R5 commit. The paired browser run
+observed HTTP 503 on board graph activation in both versions. The readiness
+query budgets and functional browser graph acceptance remain open.
+[Local access evidence](inventory/lite-local-operator-verification.json).
 
 | Scope | Evidence | Result |
 |---|---|---|

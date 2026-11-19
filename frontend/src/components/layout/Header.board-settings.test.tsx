@@ -756,6 +756,8 @@ describe('Header Board settings resource automation', () => {
     openHeaderMenu();
     const create = screen.getByRole('button', { name: 'New Dashboard' });
     const agents = screen.getByRole('button', { name: 'Agents' });
+    expect(screen.queryByRole('button', { name: 'Presets' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Board' })).toBeEnabled();
     expect(create).toBeDisabled();
     expect(agents).toBeDisabled();
     fireEvent.click(create);

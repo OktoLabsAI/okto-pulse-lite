@@ -285,8 +285,18 @@ Project edits also require the board owner to match the key's issuing owner
 or the agent itself. Project creation assigns the new board to the caller.
 Unscoped Knowledge search queries only boards assigned to the key in the
 local realm. Native lifecycle, content and concurrency checks still apply.
-Existing credentials and board assignments are reused. The inherited REST and
-human administration surfaces retain the stored presets and permission records.
+Existing credentials and board assignments are reused. The Agents dialog
+manages key creation and rotation and grants or revokes whole-board access.
+The header no longer lists the former preset manager. The existing preset
+records and compatibility endpoints preserve access to legacy data.
+
+The local human operator's capabilities come from the server-issued identity.
+Earlier releases derived the operator's board-scoped capabilities from the
+first agent enrolled under that user. The REST capability response, workflow
+operations, delivery readiness and quality projections now resolve local
+operator authority directly. Board ownership, realm boundaries and share
+types still constrain each operation. The REST response keeps the same fields
+and reports a null preset name for the local operator.
 
 ## Help and About
 

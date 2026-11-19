@@ -19,6 +19,7 @@ from pulse_lite.adapters.sqlalchemy_knowledge_propagation import (
 from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     materialize_pending_semantic_subject_mutations,
 )
+from pulse_lite.auth import is_local_operator, local_operator_permissions
 from pulse_lite.sql_like import SQL_LIKE_ESCAPE
 from core.ports.application_persistence import (
     ApplicationFilter,
@@ -785,6 +786,9 @@ class CommunitySqlAlchemyApplicationPersistence:
         self, context: Any, *, user_id: str, board_id: str
     ) -> Any:
         """Load policy facts within the existing compact relational query budget."""
+        realm = context.info.get("realm_scope")
+        if is_local_operator(user_id, getattr(realm, "realm_id", None)):
+            return local_operator_permissions()
         row = (await context.execute(select(
             models.Agent.permission_flags, models.Agent.preset_id,
             models.AgentBoard.permission_overrides,

@@ -2,8 +2,8 @@
   "total_inventory": 30274,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27235,
-    "MODIFY": 3037,
+    "KEEP": 27180,
+    "MODIFY": 3092,
     "REMOVE": 2,
     "UNDECIDED_BLOCKING": 0
   },
@@ -829,7 +829,7 @@
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/me/permissions": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/me/system-flags": {
@@ -19957,7 +19957,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/help/HelpPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/help/__tests__/ContextualHelpLink.test.tsx": {
@@ -19973,7 +19973,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/help/__tests__/HelpPanel.deliveryStatus.test.tsx": {
@@ -19989,7 +19989,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/help/__tests__/HelpPanel.rejectedLifecycle.test.tsx": {
@@ -20125,7 +20125,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/kanban/__tests__/CardScenarioReferenceNotice.test.tsx": {
@@ -20473,11 +20473,11 @@
       "evidence": []
     },
     "files:community:frontend/src/components/layout/AgentsModal.reveal-once.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/layout/AgentsModal.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/layout/CreateBoardModal.tsx": {
@@ -20485,11 +20485,11 @@
       "evidence": []
     },
     "files:community:frontend/src/components/layout/Header.board-settings.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/layout/Header.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -21337,7 +21337,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
@@ -21485,7 +21485,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/traceability/LineagePathsPanel.tsx": {
@@ -21513,7 +21513,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/traceability/lineageQueryTypes.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/traceability/lineageStatusStyle.ts": {
@@ -38093,7 +38093,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/BoardStageContent.test.tsx": {
@@ -38105,7 +38105,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": {
@@ -38293,7 +38293,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.deliveryStatus.test.tsx": {
@@ -38309,7 +38309,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.rejectedLifecycle.test.tsx": {
@@ -38361,7 +38361,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/CardScenarioReferenceNotice.test.tsx": {
@@ -38509,11 +38509,11 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/layout/AgentsModal.reveal-once.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/layout/Header.board-settings.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -38861,7 +38861,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
@@ -38933,7 +38933,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": {
@@ -109721,43 +109721,43 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#GuidedToursContent::81": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanelProps::43": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_BASE_URL::16": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_PORT::25": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_URL_EXAMPLE::17": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_URL_EXAMPLE_KEY::18": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#Section::50": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#WEB_URL::26": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/__tests__/ContextualHelpLink.test.tsx#<module>::1": {
@@ -109773,7 +109773,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.deliveryStatus.test.tsx#<module>::1": {
@@ -109789,11 +109789,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx#NestedHelpHarness::8": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.rejectedLifecycle.test.tsx#<module>::1": {
@@ -110441,11 +110441,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx#STATUS_LABELS_FOR_TEST::354": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/CardScenarioReferenceNotice.test.tsx#<module>::1": {
@@ -111853,35 +111853,35 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.reveal-once.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModalProps::65": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#MCP_CONSUMERS::27": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#McpFormat::24": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#PermissionBaseReviewNotice::74": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#Tab::25": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#<module>::1": {
@@ -111897,19 +111897,19 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/Header.board-settings.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#HeaderProps::40": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#<module>::1": {
@@ -115757,11 +115757,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx#ValidationGateOverrideProps::12": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx#<module>::1": {
@@ -116241,7 +116241,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/traceability/LineagePathsPanel.tsx#<module>::1": {
@@ -116297,19 +116297,19 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#LineagePathStep:LineagePathStep:4": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#LineageQuery:LineageQuery:1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#SourceLineageResponse:SourceLineageResponse:9": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/traceability/lineageStatusStyle.ts#<module>::1": {

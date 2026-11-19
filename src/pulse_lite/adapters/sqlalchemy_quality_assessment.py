@@ -446,6 +446,7 @@ async def _quality_actor_permissions(
     from pulse_lite.adapters.relational_application import (
         CommunityAgentAuthenticationGateway,
     )
+    from pulse_lite.auth import is_local_operator, local_operator_permissions
 
     agent = await session.get(Agent, actor_id)
     if agent is not None:
@@ -460,7 +461,7 @@ async def _quality_actor_permissions(
 
     access = (
         await session.execute(
-            select(Board.owner_id, BoardShare.permission)
+            select(Board.owner_id, BoardShare.permission, Board.realm_id)
             .outerjoin(
                 BoardShare,
                 and_(
@@ -473,13 +474,15 @@ async def _quality_actor_permissions(
     ).one_or_none()
     if access is None:
         return None, None
-    owner_id, share_permission = access
+    owner_id, share_permission, board_realm = access
     if owner_id == actor_id:
         access_level = "owner"
     elif share_permission in {"viewer", "editor", "admin"}:
         access_level = str(share_permission)
     else:
         return None, None
+    if is_local_operator(actor_id, board_realm):
+        return local_operator_permissions(), access_level
     permissions = (
         await CommunitySqlAlchemyApplicationPersistence().resolve_user_permissions(
             session,

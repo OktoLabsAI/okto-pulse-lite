@@ -52,6 +52,7 @@ from pulse_lite.adapters.sqlalchemy_repositories import (
 from pulse_lite.adapters.permission_policy import (
     CommunityPermissionPolicyAdapter,
 )
+from pulse_lite.auth import is_local_operator, local_operator_permissions
 from pulse_lite.adapters.sqlalchemy_quality_assessment import (
     AuthorityDigestResolver,
     CommunitySqlAlchemyQualityAssessment,
@@ -118,6 +119,11 @@ class CommunityPermissionPresetGateway:
     async def get_effective_permissions(
         self, *, user_id: str, board_id: str
     ) -> EffectivePermissions:
+        realm = self._session.info.get("realm_scope")
+        if is_local_operator(user_id, getattr(realm, "realm_id", None)):
+            return EffectivePermissions(
+                board_id=board_id, preset_name=None, flags=local_operator_permissions().flags,
+            )
         agent = (await self._session.execute(
             select(Agent).where(Agent.created_by == user_id).limit(1)
         )).scalar_one_or_none()

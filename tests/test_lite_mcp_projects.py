@@ -19,6 +19,7 @@ from pulse_lite.adapters.relational_effects import register_community_relational
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
 from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Agent, AgentBoard, Board, ChecklistBindingRow
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from pulse_lite.auth import LOCAL_OPERATOR_ID
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound.lite_mcp_access import local_mcp_actor, resolve_granted_board
 
@@ -34,7 +35,7 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
     configure_community_kg_registry(runtime.session_factory, settings=settings)
     register_relational_application_adapter(CommunityRelationalApplicationAdapter(enable_lite_progress_completion=True))
     uows = CommunityUnitOfWorkFactory(runtime.session_factory)
-    owner = ActorContext("human", "rest", realm_id="local", permissions=["board.read", "board.admin.edit"])
+    owner = ActorContext(LOCAL_OPERATOR_ID, "rest", actor_kind="human", realm_id="local")
     agent = local_mcp_actor(Principal(
         "creator", realm_id="local", actor_kind="agent", claims={"agent_name": "Executor"},
     ))
@@ -51,7 +52,7 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
         await initialize_current_schema(runtime.engine, current_schema_contract())
         async with runtime.session_factory.begin() as session:
             session.add_all([
-                Agent(id="creator", name="Executor", created_by="human", api_key="test-marker", api_key_hash="test-hash",
+                Agent(id="creator", name="Executor", created_by=owner.actor_id, api_key="test-marker", api_key_hash="test-hash",
                       permission_flags=legacy_flags),
                 Board(id="foreign", name="Another owner's project", owner_id="someone", realm_id="local"),
             ])
@@ -59,8 +60,8 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
             session.add(AgentBoard(board_id="foreign", agent_id="creator", granted_by="someone"))
 
         async with uows(actor=owner) as uow:
-            design = await uow.services.design_systems.create_design_system("human", title="House design")
-            guideline = await uow.services.guidelines.create_guideline("human", GuidelineCreate(
+            design = await uow.services.design_systems.create_design_system(owner.actor_id, title="House design")
+            guideline = await uow.services.guidelines.create_guideline(owner.actor_id, GuidelineCreate(
                 title="Accessibility", content="Provide an accessible name for each control.", scope="global",
             ))
             guideline_id = guideline.id
@@ -90,7 +91,7 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
             created, duplicate = await asyncio.gather(call(**creation), call(**creation))
             assert created == duplicate
             board_id = created["board"]["id"]
-            assert created["board"]["owner_id"] == "human"
+            assert created["board"]["owner_id"] == owner.actor_id
             assert not created["effective_policy"]["require_task_validation"]
             assert "guidelines" in created["changed_fields"]
             assert (await call(**{**creation, "patch": {"name": "Reused"}}, error="CONFLICT"))["reason"] == "request_id_reused"
@@ -122,14 +123,10 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
             assert not edited["effective_policy"]["require_task_validation"]
             assert (await read())["revision"] == edited["revision"]
 
-            board_owner = ActorContext(
-                owner.actor_id, "rest", actor_kind="human", board_id=board_id,
-                realm_scope=owner.realm_scope, permissions=owner.permissions,
-            )
-            async with uows(actor=board_owner) as uow:
+            async with uows(actor=owner) as uow:
                 await UpdateBoardUseCase().execute(
                     UpdateBoardCommand(board_id, BoardUpdate(description="Direct native edit")),
-                    actor=board_owner, uow=uow,
+                    actor=owner, uow=uow,
                 )
             stale = await call(**{**edit, "request_id": "stale"}, error="CONFLICT")
             assert stale["reason"] == "project_revision_changed"

@@ -12,6 +12,8 @@ from pulse_lite.adapters.relational_application import CommunityAgentAuthenticat
 from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
 from pulse_lite.adapters.sqlalchemy_delivery_readiness import CommunityDeliveryReadinessReader
 from pulse_lite.adapters.sqlalchemy_models import Agent, AgentBoard, BoardShare, Card, PermissionPreset, Spec
+from pulse_lite.adapters.sqlalchemy_quality_assessment import _quality_actor_permissions
+from pulse_lite.auth import LOCAL_OPERATOR_ID
 from core.domain.delivery_assessment import assess_obligation_delivery, aggregate_delivery_metrics
 from core.ports.delivery_readiness import ReadinessAccessDenied, ReadinessActor, ReadinessReadError
 from core.ports.permission_policy import registered_permission_flags
@@ -151,6 +153,33 @@ async def test_persisted_access_matches_human_agent_policy_inheritance(ledger):
         {'queries': 0, 'facts': 0})
     actual = await native_reader._access_persisted(session, actor, delivery.BOARD_ID)
     assert actual == expected
+
+
+async def test_local_operator_projections_use_board_access_independently_of_agent_preset(ledger):
+    session, _, _ = ledger
+    await setup(session)
+    actor = ReadinessActor(LOCAL_OPERATOR_ID, 'human', 'local')
+    await session.execute(update(Agent).where(Agent.id == ACTOR.actor_id).values(
+        created_by=actor.actor_id, preset_id=None,
+        permission_flags={'spec': {'entity': {'read': False}}},
+    ))
+    await session.commit()
+    native_reader = reader(session)
+    with pytest.raises(ReadinessReadError, match='readiness_scope_mismatch'):
+        await native_reader._access_persisted(session, actor, delivery.BOARD_ID)
+    assert await _quality_actor_permissions(session, actor_id=actor.actor_id, board_id=delivery.BOARD_ID) == (None, None)
+
+    session.add(BoardShare(id='operator-share', board_id=delivery.BOARD_ID, user_id=actor.actor_id,
+        realm_id='local', permission='viewer', shared_by='owner'))
+    await session.commit()
+    access = await native_reader._access(session, actor, delivery.BOARD_ID, {'queries': 0, 'facts': 0})
+    assert access == await native_reader._access_persisted(session, actor, delivery.BOARD_ID)
+    assert access.allows('spec.entity.read')
+    assert not access.spec_write_access
+    permissions, access_level = await _quality_actor_permissions(
+        session, actor_id=actor.actor_id, board_id=delivery.BOARD_ID,
+    )
+    assert access_level == 'viewer' and permissions.has('spec.entity.read')
 
 
 @pytest.mark.parametrize('realm_id', ['local', 'tenant-readiness'])

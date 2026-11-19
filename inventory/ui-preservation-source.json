@@ -1,0 +1,96 @@
+{
+  "baseline": "refs/tags/upstream/community/v0.4.3",
+  "original_paths": 736,
+  "changes": [
+    {
+      "change": "M",
+      "path": "frontend/src/components/board/BoardSettingsForm.tsx",
+      "authority": "M05/M08/R01/R02"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+      "authority": "M08/R02"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
+      "authority": "M08/R02"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/board/reviewerSeparationSettings.ts",
+      "authority": "M08/R02"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx",
+      "authority": "M05/M08/R05"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/help/HelpPanel.tsx",
+      "authority": "M13/M14/R04"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx",
+      "authority": "M14/R04"
+    },
+    {
+      "change": "A",
+      "path": "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx",
+      "authority": "M13"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx",
+      "authority": "M14/R04"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/kanban/CardModal.tsx",
+      "authority": "M05/M08/R05"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/kanban/__tests__/CardModal.test.tsx",
+      "authority": "M05/M08/R05"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+      "authority": "M14/R04"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/layout/AgentsModal.tsx",
+      "authority": "M14/R04"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/layout/Header.board-settings.test.tsx",
+      "authority": "M14/R04"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/layout/Header.tsx",
+      "authority": "M13/M14/R04"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx",
+      "authority": "M06"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/traceability/LineagePathsPanel.test.tsx",
+      "authority": "M07"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/traceability/lineageQueryTypes.ts",
+      "authority": "M07"
+    }
+  ]
+}

@@ -526,6 +526,9 @@ In **Menu** (☰) → **Agents** → **"Board Access"** tab:
 - **Grant Access** — select an agent from the dropdown
 - **Revoke** — remove an agent's access
 
+Every assigned agent can perform the same workflow operations within that board.
+The board's settings govern its workflow gates.
+
 ### API key management
 
 - **Reveal key** — New and regenerated keys are shown once in the Agents panel
@@ -1206,13 +1209,12 @@ waiver-event history is append-only.
 | Waivers | \`guidelines.waiver.*\` |
 
 Menus, tabs and actions remain hidden or disabled until current board authority
-is known. A missing capability, malformed permission response or custom deny
-does not inherit access. Full Control receives all introduced leaves; other
-presets receive only their explicit matrix.
+is known. Pulse Lite checks the local operator's access to the board and applies
+its configured guideline policy.
 
 ### Recover safely
 
-- **Permission denied** — request the exact capability; unchanged retry is not recovery.
+- **Permission denied** — check your board access and the operation's requirements.
 - **Invalid cursor** — restart from the first page with a new snapshot.
 - **Conflict** — refresh the exact revision, preview or binding head and review again; do not auto-replay.
 - **Under-bump** — choose at least the minimum version returned by the server.
@@ -1688,7 +1690,7 @@ Turning off the score-based gate does not turn off this checklist. Select the **
 
 Only an authenticated human with board write authority can change the current board's checklist mode. Changing the Global Default requires catalog admin/operator authority. Agents cannot change the board binding or the checklist mode carried by a Global Default.
 
-Agent permissions are cumulative: inspection requires both \`board:read\` and \`spec.checklist.read\`; execution requires both \`specs:update\` and \`spec.checklist.execute\`. **Full Control** and **Spec** presets can read and execute; **Validator**, **QA**, **Reporter**, **Sprint Manager**, and **Executor** have read access by default.
+Use the Checklist panel to inspect or execute checklist items. Pulse Lite applies the effective checklist mode when evaluating a Spec transition.
 
 ### Defaults
 
