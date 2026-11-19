@@ -1,6 +1,8 @@
 """Transaction-bound Lite progress, corrective work and mutation receipts."""
 
-from dataclasses import replace
+from collections import defaultdict
+from collections.abc import AsyncIterator
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -10,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.application.lite_scope_progress import AuthoredProgressScope, ProgressObservation, resolve_authored_progress_scope
 from core.application.use_cases.base import ActorContext
-from core.domain.enums import CardStatus, CardType
+from core.domain.enums import CardStatus, CardType, SpecStatus
 from core.domain.scope_progress import ScopeProgress
 from core.events.types import (
     ArtifactArchiveChanged, CardMoved, IdeationMoved, RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated,
@@ -33,6 +35,19 @@ _LIFECYCLE_EVENTS = {
 _THREAD_PARENTS = {"card": Card, "ideation": Ideation, "refinement": Refinement, "spec": Spec}
 _QUESTION_MODELS = {"card": QAItem, "ideation": IdeationQAItem, "refinement": RefinementQAItem, "spec": SpecQAItem}
 _PROJECT_GRAPH_PREFIX = "lite.project.pending_graph."
+_PROGRESS_BATCH_SIZE = 32
+
+
+@dataclass(frozen=True, slots=True)
+class SpecProgressSource:
+    id: str
+    title: str
+    version: int
+    status: SpecStatus
+    skip_delivery_evidence: bool
+    card_states: frozenset[CardStatus]
+    scope: AuthoredProgressScope
+    progress: ScopeProgress
 
 
 class CommunityLiteProgressStore:
@@ -174,23 +189,26 @@ class CommunityLiteProgressStore:
         ).one_or_none()
         if spec is None:
             return None
-        cards = await self.session.execute(
+        cards = (await self.session.execute(
             select(Card.id, Card.test_scenario_ids, Card.card_type).where(*self._active_cards(board_id, spec_id))
-        )
-        card_rows = cards.all()
+        )).all()
+        corrections = await self.corrective_links(board_id=board_id, spec_id=spec_id) if include_corrections else []
+        return self._build_scope(board_id, spec_id, spec, cards, corrections)
+
+    @staticmethod
+    def _build_scope(board_id: str, spec_id: str, spec, cards, corrections) -> AuthoredProgressScope:
         scope = resolve_authored_progress_scope(
             board_id=board_id,
             spec_id=spec_id,
             criteria=spec.acceptance_criteria or [],
             scenarios=spec.test_scenarios or [],
-            card_scenarios={identity: links or [] for identity, links, _ in card_rows},
+            card_scenarios={row.id: row.test_scenario_ids or [] for row in cards},
             implementation_card_ids=frozenset(
-                identity for identity, _, card_type in card_rows if card_type != CardType.TEST
+                row.id for row in cards if row.card_type != CardType.TEST
             ),
         )
-        if not include_corrections:
+        if not corrections:
             return scope
-        corrections = await self.corrective_links(board_id=board_id, spec_id=spec_id)
         criteria, scenarios = dict(scope.criteria), dict(scope.scenarios)
         for link in corrections:
             if not {link.bug_id, link.origin_id} <= scope.card_ids:
@@ -204,6 +222,58 @@ class CommunityLiteProgressStore:
                 if authored and link.origin_id in authored.card_ids:
                     scenarios[identity] = replace(effective, card_ids=effective.card_ids | {link.bug_id})
         return replace(scope, criteria=criteria, scenarios=scenarios)
+
+    async def board_spec_progress(self, board_id: str) -> AsyncIterator[SpecProgressSource]:
+        """Read only progress inputs, in checked batches within the caller's snapshot."""
+        specs = select(
+            Spec.id, Spec.title, Spec.version, Spec.status, Spec.skip_delivery_evidence,
+            Spec.acceptance_criteria, Spec.test_scenarios,
+        ).where(
+            Spec.board_id == board_id, Spec.archived.is_(False), Spec.status != SpecStatus.CANCELLED,
+        ).order_by(Spec.id).limit(_PROGRESS_BATCH_SIZE)
+        after = None
+        while True:
+            batch = (await self.session.execute(specs if after is None else specs.where(Spec.id > after))).all()
+            if not batch:
+                break
+            spec_ids = [row.id for row in batch]
+            cards = defaultdict(list)
+            for row in await self.session.execute(
+                select(Card.spec_id, Card.id, Card.test_scenario_ids, Card.card_type, Card.status).where(
+                    *self._active_board_cards(board_id), Card.spec_id.in_(spec_ids),
+                )
+            ):
+                cards[row.spec_id].append(row)
+            corrections = defaultdict(list)
+            links = await self.session.scalars(
+                select(LiteCorrectiveLinkRow).where(
+                    LiteCorrectiveLinkRow.board_id == board_id,
+                    LiteCorrectiveLinkRow.spec_id.in_(spec_ids),
+                    LiteCorrectiveLinkRow.removed_at.is_(None),
+                ).order_by(LiteCorrectiveLinkRow.created_at, LiteCorrectiveLinkRow.id)
+            )
+            for link in links:
+                corrections[link.spec_id].append(link)
+            observations = defaultdict(dict)
+            for row in await self.session.execute(
+                select(LiteProgressResultRow.spec_id, LiteProgressResultRow.kind, LiteProgressResultRow.item_id,
+                       LiteProgressResultRow.card_id, LiteProgressResultRow.subject_digest, LiteProgressResultRow.result).where(
+                    LiteProgressResultRow.board_id == board_id, LiteProgressResultRow.spec_id.in_(spec_ids),
+                )
+            ):
+                observations[row.spec_id][(row.kind, row.item_id)] = ProgressObservation(
+                    row.card_id, row.subject_digest, row.result["status"],
+                )
+            for spec in batch:
+                spec_cards = cards[spec.id]
+                scope = self._build_scope(board_id, spec.id, spec, spec_cards, corrections[spec.id])
+                yield SpecProgressSource(
+                    spec.id, spec.title, spec.version, spec.status, spec.skip_delivery_evidence,
+                    frozenset(row.status for row in spec_cards), scope, scope.project(observations[spec.id]),
+                )
+            if len(batch) < _PROGRESS_BATCH_SIZE:
+                break
+            after = batch[-1].id
 
     async def corrective_links(self, *, board_id: str, spec_id: str) -> list[LiteCorrectiveLinkRow]:
         return list(await self.session.scalars(
@@ -284,11 +354,15 @@ class CommunityLiteProgressStore:
         ))
 
     @staticmethod
-    def _active_cards(board_id: str, spec_id: str) -> tuple:
+    def _active_board_cards(board_id: str) -> tuple:
         return (
-            Card.board_id == board_id, Card.spec_id == spec_id,
+            Card.board_id == board_id,
             Card.archived.is_(False), Card.status != CardStatus.CANCELLED,
         )
+
+    @classmethod
+    def _active_cards(cls, board_id: str, spec_id: str) -> tuple:
+        return (*cls._active_board_cards(board_id), Card.spec_id == spec_id)
 
     async def project(
         self, scope: AuthoredProgressScope, *, board_id: str, spec_id: str, card_id: str | None = None,

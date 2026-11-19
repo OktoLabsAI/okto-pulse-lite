@@ -48,6 +48,13 @@ The Test Card rendered the zero implementation denominator as Unknown.
 [Task](output/playwright/r5-scope-progress/installed-task-progress.png),
 [Test](output/playwright/r5-scope-progress/installed-test-progress.png).
 
+On the updated wheel, Chromium opened Recorded scope progress in Delivery
+Intelligence. The dashboard requested the aggregate when opened and the
+Spec row exposed the failed scenario. The same failure and the Card revision
+were visible in the original Bug Delivery tab.
+[Board](output/playwright/r5-board-scope-progress/installed-board-progress.png),
+[Bug](output/playwright/r5-board-scope-progress/installed-bug-progress.png).
+
 The first R02 candidate passed the same 16 desktop and mobile cases.
 [Candidate captures](output/playwright/r5-candidate) and the
 [pixel measurements](inventory/visual-comparison.json) compare 28 viewport

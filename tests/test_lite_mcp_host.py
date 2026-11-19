@@ -144,6 +144,11 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         executed.append(board_id)
         return {board.id: board, tenant_board.id: tenant_board}.get(board_id)
 
+    async def empty_board_progress(board_id):
+        assert board_id == board.id
+        for source in ():
+            yield source
+
     @asynccontextmanager
     async def open_uow(*, actor):
         assert actor.actor_id == identity.agent_id
@@ -153,6 +158,7 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
                 list_accessible_board_ids_for_agent=AsyncMock(return_value=[]),
             )),
             boards=SimpleNamespace(get=lookup_board),
+            lite_progress=SimpleNamespace(board_spec_progress=empty_board_progress),
             commit=AsyncMock(),
             begin_consistent_read=AsyncMock(),
             begin_write=AsyncMock(side_effect=OperationalError(None, None, sqlite3.OperationalError("database is locked"))),

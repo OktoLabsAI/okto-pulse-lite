@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { ScopeProgress } from '@/types/scope-progress';
+import type { BoardScopeProgress, ScopeProgress } from '@/types/scope-progress';
 import type { DeliveryReadiness, DeliveryReadinessBoardSummary, PersistedReadinessProjection, ReadinessQuery, ReadinessResponse, ReadinessDetail } from '@/types/delivery-readiness';
 import type { DecisionReviewInput, DecisionReviewProjection } from '@/types/decision-reviews';
 import type { ArchitectureCandidatesResponse } from '@/types/architecture-candidates';
@@ -611,6 +611,15 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
       if (options.cursor) query.set('cursor', options.cursor);
       return apiClient.fetchJson<ScopeProgress>(
         `/boards/${encodeURIComponent(boardId)}/specs/${encodeURIComponent(specId)}/scope-progress?${query}`,
+        { signal },
+      );
+    },
+
+    async getBoardScopeProgress(boardId: string, cursor?: string, signal?: AbortSignal): Promise<BoardScopeProgress> {
+      const query = new URLSearchParams();
+      if (cursor) query.set('cursor', cursor);
+      return apiClient.fetchJson<BoardScopeProgress>(
+        `/boards/${encodeURIComponent(boardId)}/scope-progress?${query}`,
         { signal },
       );
     },

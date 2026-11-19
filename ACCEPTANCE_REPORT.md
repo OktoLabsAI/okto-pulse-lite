@@ -49,10 +49,14 @@ unrun-scenario reasons. A material scenario change was projected as stale
 in the transaction-bound test and its REST read. The installed wheel
 also rejected an old cursor after the Spec scope grew.
 
-A75 is partial. Chromium confirmed the recorded progress panels in the
-installed Spec, Task and Test views. The aggregate Board view and an
-installed Bug view check remain open.
-[Runtime evidence](inventory/r5-scope-progress-verification.json).
+A75 passed on the installed wheel. Chromium checked the separate counts and
+revisions in the Board, Spec, Task, Test and Bug views. The Board matched the
+MCP guide at 2 of 4 completed criteria and 1 of 3 passed scenarios. The Bug
+showed 1 of 1 completed criteria and a failed scenario that blocked
+completion. The Board, Spec and Bug REST results and the Board MCP guide
+matched after restart. The original Delivery readiness endpoint served its
+existing contract. Focused suites passed 17 backend and 88 frontend tests.
+[Installed verification](inventory/r5-board-scope-progress-verification.json).
 
 The A1-06 native Resource Gate checkpoint exercises blocked Ideation and
 Refinement completion over REST and Lite MCP, including unchanged lifecycle

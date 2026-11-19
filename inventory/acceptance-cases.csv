@@ -73,7 +73,7 @@ A71,"Referências de código/arquivos e identificação de projeto mantidas, sem
 A72,Estrutura brownfield preservada e consultável no fluxo suportado pela origem.,PASS,inventory/r5-brownfield-decision-verification.json
 A73,Vínculos code intelligence → Refinement/Spec/decisão acessíveis onde existentes no upstream.,PASS,inventory/r5-brownfield-decision-verification.json
 A74,"Decisões arquiteturais com revisão, vínculos e supersedência testadas.",PASS,inventory/r5-brownfield-decision-verification.json
-A75,"Delivery apresenta implementação e validação separadamente, com denominador e revisão.",PARTIAL,inventory/r5-scope-progress-verification.json
+A75,"Delivery apresenta implementação e validação separadamente, com denominador e revisão.",PASS,inventory/r5-board-scope-progress-verification.json
 A76,Denominador zero retorna `unknown` e não conclui automaticamente.,PASS,inventory/r5-scope-progress-verification.json
 A77,Critério órfão e scenario não validado impedem false-positive de conclusão quando gates aplicáveis.,PASS,inventory/r5-scope-progress-verification.json
 A78,Scenario compartilhado conta apenas uma vez na Spec.,PASS,inventory/r5-scope-progress-verification.json

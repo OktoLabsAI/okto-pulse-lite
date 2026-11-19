@@ -447,6 +447,7 @@ api_routes:dependency:HEAD:/docs,dependency,fastapi.applications,swagger_ui_html
 api_routes:dependency:HEAD:/docs/oauth2-redirect,dependency,fastapi.applications,swagger_ui_redirect,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:dependency:HEAD:/openapi.json,dependency,fastapi.applications,openapi,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:dependency:HEAD:/redoc,dependency,fastapi.applications,redoc_html,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
+api_routes:lite:GET:/api/v1/boards/{board_id}/scope-progress,lite,src/pulse_lite/api/scope_progress.py,get_board_scope_progress,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
 api_routes:lite:GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress,lite,src/pulse_lite/api/scope_progress.py,get_scope_progress,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
 architecture:community:src/okto_pulse/community/__init__.py,community,src/okto_pulse/community/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/acceptance.py,community,src/okto_pulse/community/acceptance.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -4815,7 +4816,7 @@ files:community:frontend/src/assets/pulse-wordmark-light.svg,community,frontend/
 files:community:frontend/src/assets/pulse-wordmark.svg,community,frontend/src/assets/pulse-wordmark.svg,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx,community,frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/components/analytics/AnalyticsPage.tsx,community,frontend/src/components/analytics/AnalyticsPage.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:frontend/src/components/analytics/BoardDashboard.tsx,community,frontend/src/components/analytics/BoardDashboard.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:frontend/src/components/analytics/BoardDashboard.tsx,community,frontend/src/components/analytics/BoardDashboard.tsx,,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
 files:community:frontend/src/components/analytics/Breadcrumb.tsx,community,frontend/src/components/analytics/Breadcrumb.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/components/analytics/BugClustersView.test.tsx,community,frontend/src/components/analytics/BugClustersView.test.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/components/analytics/BugClustersView.tsx,community,frontend/src/components/analytics/BugClustersView.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -26561,10 +26562,10 @@ ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#<mod
 ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsLevel::34,community,frontend/src/components/analytics/AnalyticsPage.tsx,AnalyticsLevel,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
 ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205,community,frontend/src/components/analytics/AnalyticsPage.tsx,AnalyticsPage,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
 ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsState::45,community,frontend/src/components/analytics/AnalyticsPage.tsx,AnalyticsState,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
-ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#<module>::1,community,frontend/src/components/analytics/BoardDashboard.tsx,<module>,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
+ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#<module>::1,community,frontend/src/components/analytics/BoardDashboard.tsx,<module>,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
 ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#AgentRow::195,community,frontend/src/components/analytics/BoardDashboard.tsx,AgentRow,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
 ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#AnalyticsEntityCatalogKind::294,community,frontend/src/components/analytics/BoardDashboard.tsx,AnalyticsEntityCatalogKind,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
-ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365,community,frontend/src/components/analytics/BoardDashboard.tsx,BoardDashboard,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
+ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365,community,frontend/src/components/analytics/BoardDashboard.tsx,BoardDashboard,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
 ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboardProps::235,community,frontend/src/components/analytics/BoardDashboard.tsx,BoardDashboardProps,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
 ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#DashboardMetricHelp::306,community,frontend/src/components/analytics/BoardDashboard.tsx,DashboardMetricHelp,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
 ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#EntityItem::204,community,frontend/src/components/analytics/BoardDashboard.tsx,EntityItem,KEEP,DEFAULT KEEP,Preserve the Community UI surface.

@@ -12,7 +12,7 @@ from core.repositories import PulseUnitOfWork
 from pulse_lite.api.auth_deps import require_principal
 from pulse_lite.api.deps import get_read_unit_of_work
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
-from pulse_lite.inbound.lite_mcp_progress import read_scope_progress
+from pulse_lite.inbound.lite_mcp_progress import read_board_scope_progress, read_scope_progress
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 
 router = APIRouter(prefix="/boards", tags=["delivery-progress"])
@@ -48,6 +48,56 @@ class ScopeProgressResponse(BaseModel):
     next_cursor: str | None
 
 
+class BoardSpecProgressView(BaseModel):
+    spec_id: str
+    title: str
+    spec_revision: int
+    lifecycle: str
+    implementation: ScopeProgressMetric
+    validation: ScopeProgressMetric
+    blocking_count: int
+    pending_count: int
+
+
+class BoardScopeProgressResponse(BaseModel):
+    board_id: str
+    revision: int
+    snapshot_id: str
+    implementation: ScopeProgressMetric
+    validation: ScopeProgressMetric
+    blocking_count: int
+    total_specs: int
+    specs: list[BoardSpecProgressView]
+    next_cursor: str | None
+
+
+def _progress_error(exc: EntityNotFoundError | PermissionDeniedError | LiteToolError) -> HTTPException:
+    if isinstance(exc, LiteToolError):
+        return HTTPException(
+            status_code=409 if exc.code == "CONFLICT" else 400,
+            detail={"code": exc.reason, "message": str(exc)},
+        )
+    return RESTAdapterContract.http_error(exc)
+
+
+@router.get("/{board_id}/scope-progress", response_model=BoardScopeProgressResponse)
+async def get_board_scope_progress(
+    board_id: str,
+    principal: Annotated[Principal, Depends(require_principal)],
+    uow: Annotated[PulseUnitOfWork, Depends(get_read_unit_of_work)],
+    cursor: Annotated[str | None, Query(max_length=96)] = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 25,
+) -> dict:
+    """Count the current active Spec scopes and return one page of Spec summaries."""
+    actor = RESTAdapterContract.actor_from_principal(principal, board_id=board_id)
+    try:
+        return await read_board_scope_progress(
+            board_id=board_id, actor=actor, uow=uow, cursor=cursor, limit=limit,
+        )
+    except (EntityNotFoundError, PermissionDeniedError, LiteToolError) as exc:
+        raise _progress_error(exc) from exc
+
+
 @router.get("/{board_id}/specs/{spec_id}/scope-progress", response_model=ScopeProgressResponse)
 async def get_scope_progress(
     board_id: str,
@@ -65,10 +115,5 @@ async def get_scope_progress(
             board_id=board_id, spec_id=spec_id, card_id=card_id, actor=actor,
             uow=uow, cursor=cursor, limit=limit,
         )
-    except (EntityNotFoundError, PermissionDeniedError) as exc:
-        raise RESTAdapterContract.http_error(exc) from exc
-    except LiteToolError as exc:
-        raise HTTPException(
-            status_code=409 if exc.code == "CONFLICT" else 400,
-            detail={"code": exc.reason, "message": str(exc)},
-        ) from exc
+    except (EntityNotFoundError, PermissionDeniedError, LiteToolError) as exc:
+        raise _progress_error(exc) from exc

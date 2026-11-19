@@ -27,3 +27,26 @@ export interface ScopeProgress {
   items: ScopeProgressItem[];
   next_cursor: string | null;
 }
+
+export interface BoardSpecProgress {
+  spec_id: string;
+  title: string;
+  spec_revision: number;
+  lifecycle: string;
+  implementation: ScopeProgressMetric;
+  validation: ScopeProgressMetric;
+  blocking_count: number;
+  pending_count: number;
+}
+
+export interface BoardScopeProgress {
+  board_id: string;
+  revision: number;
+  snapshot_id: string;
+  implementation: ScopeProgressMetric;
+  validation: ScopeProgressMetric;
+  blocking_count: number;
+  total_specs: number;
+  specs: BoardSpecProgress[];
+  next_cursor: string | null;
+}

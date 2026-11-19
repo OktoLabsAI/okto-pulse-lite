@@ -72,6 +72,14 @@ navigation, evidence and history remain available through their existing
 endpoints and panels.
 [Installed OpenAPI comparison](../inventory/r5-scope-progress-openapi-diff.json).
 
+Delivery Intelligence → Recorded scope progress opens the Board projection.
+The Board REST route and `pulse_next` for a Board share the same snapshot
+revision and sum completed criteria and passed scenarios over their own
+denominators. Archived and cancelled Specs are excluded. Each row shows the
+Spec revision and blocking count and opens the criterion and scenario details.
+The dashboard loads this projection when the section is opened.
+[Installed Board contract comparison](../inventory/r5-board-scope-progress-openapi-diff.json).
+
 ## Reviewer attribution and Q&A
 
 Board settings retain the historical fields. A saved reviewer mode of

@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { READINESS_CHANGED } from '@/lib/readinessEvents';
 import { useDashboardApi } from '@/services/api';
-import type { ScopeProgress, ScopeProgressItem, ScopeProgressMetric } from '@/types/scope-progress';
+import type { BoardScopeProgress, ScopeProgress, ScopeProgressItem, ScopeProgressMetric } from '@/types/scope-progress';
 
 const statusLabels: Record<ScopeProgressItem['status'], string> = {
   done: 'Done',
@@ -37,7 +37,7 @@ function ProgressMetric({ label, unit, value }: { label: string; unit: string; v
 }
 
 export function ScopeProgressPanel({ boardId, specId, cardId, revision, active = true }: {
-  boardId: string; specId: string; cardId?: string; revision?: number | string; active?: boolean;
+  boardId: string; specId?: string; cardId?: string; revision?: number | string; active?: boolean;
 }) {
   const api = useDashboardApi();
   const heading = useId();
@@ -46,7 +46,8 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   const [page, setPage] = useState<{ scope: string; cursor: string; snapshot: string }>();
   const requestedPage = page?.scope === scope ? page : undefined;
   const key = JSON.stringify([scope, requestedPage?.cursor]);
-  const [result, setResult] = useState<{ key: string; value?: ScopeProgress; failed?: true }>();
+  const [result, setResult] = useState<{ key: string; value?: ScopeProgress | BoardScopeProgress; failed?: true }>();
+  const [expandedSpec, setExpandedSpec] = useState<{ snapshot: string; id: string }>();
   const current = result?.key === key ? result : undefined;
   const value = current?.value;
 
@@ -59,10 +60,14 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   useEffect(() => {
     if (!active) return;
     const controller = new AbortController();
-    void Promise.resolve().then(() => api.getScopeProgress(boardId, specId, {
-      cardId, cursor: requestedPage?.cursor,
-    }, controller.signal)).then(response => {
-      if (response.board_id !== boardId || response.spec_id !== specId || response.card_id !== (cardId ?? null)
+    void Promise.resolve().then<ScopeProgress | BoardScopeProgress>(() => specId
+      ? api.getScopeProgress(boardId, specId, { cardId, cursor: requestedPage?.cursor }, controller.signal)
+      : api.getBoardScopeProgress(boardId, requestedPage?.cursor, controller.signal),
+    ).then(response => {
+      const wrongScope = 'spec_id' in response
+        ? response.spec_id !== specId || response.card_id !== (cardId ?? null)
+        : specId !== undefined;
+      if (response.board_id !== boardId || wrongScope
         || (requestedPage && response.snapshot_id !== requestedPage.snapshot)) throw new Error('Progress scope changed');
       if (!controller.signal.aborted) setResult({ key, value: response });
     }).catch(() => {
@@ -72,19 +77,24 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
   }, [active, api, boardId, cardId, key, requestedPage, specId]);
 
   if (!active) return null;
+  const board = value && 'specs' in value ? value : undefined;
+  const subject = value && 'items' in value ? value : undefined;
   return <section aria-labelledby={heading} className="space-y-3 rounded-xl border border-gray-200 p-4 text-sm dark:border-gray-700">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <h4 id={heading} className="font-semibold">Recorded progress</h4>
+      <h4 id={heading} className="font-semibold">{specId ? 'Recorded progress' : 'Board progress'}</h4>
       <button type="button" className="btn btn-secondary text-xs" onClick={() => setRefresh(current => current + 1)}>
         Refresh progress
       </button>
     </div>
     {current?.failed ? <p role="status">Progress unavailable. Refresh to check the current scope.</p>
       : value ? <>
-        <p className="text-xs text-gray-600 dark:text-gray-400">
-          Spec revision {value.spec_revision}{cardId && ` · Card revision ${value.revision}`}
-          {' · '}{value.lifecycle.replace(/_/g, ' ')}
-        </p>
+        {subject && <p className="text-xs text-gray-600 dark:text-gray-400">
+          Spec revision {subject.spec_revision}{cardId && ` · Card revision ${subject.revision}`}
+          {' · '}{subject.lifecycle.replace(/_/g, ' ')}
+        </p>}
+        {board && <p className="text-xs text-gray-600 dark:text-gray-400">
+          Board revision {board.revision} · {board.total_specs} Specs in scope
+        </p>}
         <div className="grid gap-3 sm:grid-cols-2">
           <ProgressMetric label="Implementation" unit="criteria completed" value={value.implementation} />
           <ProgressMetric label="Validation" unit="scenarios passed" value={value.validation} />
@@ -92,10 +102,25 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
         {value.blocking_count > 0 && <p className="text-amber-700 dark:text-amber-400">
           Blocking items {value.blocking_count}
         </p>}
-        {value.items.length > 0 && <details open={requestedPage ? true : undefined}>
+        {board && board.specs.length > 0 && <ul aria-label="Spec progress" className="divide-y divide-gray-200 dark:divide-gray-700">
+          {board.specs.map(spec => {
+            const open = expandedSpec?.snapshot === board.snapshot_id && expandedSpec.id === spec.spec_id;
+            return <li key={spec.spec_id} className="space-y-2 py-2">
+              <button type="button" aria-expanded={open} className="break-words text-left font-medium text-blue-700 dark:text-blue-300"
+                onClick={() => setExpandedSpec(open ? undefined : { snapshot: board.snapshot_id, id: spec.spec_id })}>
+                {spec.title}
+              </button>
+              <p className="text-xs text-gray-600 dark:text-gray-400">
+                Revision {spec.spec_revision} · {spec.lifecycle.replace(/_/g, ' ')} · {spec.pending_count} pending · {spec.blocking_count} blocking
+              </p>
+              {open && <ScopeProgressPanel boardId={boardId} specId={spec.spec_id} revision={spec.spec_revision} />}
+            </li>;
+          })}
+        </ul>}
+        {(subject?.items.length ?? 0) > 0 && <details open={requestedPage ? true : undefined}>
           <summary className="cursor-pointer text-sm font-medium">Criteria and scenarios</summary>
           <ul className="mt-2 divide-y divide-gray-200 dark:divide-gray-700">
-            {value.items.map(item => <li key={`${item.kind}:${item.id}`} className="break-words py-2">
+            {subject?.items.map(item => <li key={`${item.kind}:${item.id}`} className="break-words py-2">
               <p className="font-medium">{item.label}</p>
               <p className="text-xs text-gray-600 dark:text-gray-400">
                 {kindLabels[item.kind]} · {statusLabels[item.status]}{item.blocking && ' · Blocks completion'}
@@ -103,16 +128,16 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
               {item.reason && <p className="text-xs">{item.reason}</p>}
             </li>)}
           </ul>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {requestedPage && <button type="button" className="btn btn-secondary text-xs" onClick={() => setPage(undefined)}>
-              First items
-            </button>}
-            {value.next_cursor && <button type="button" className="btn btn-secondary text-xs"
-              onClick={() => setPage({ scope, cursor: value.next_cursor!, snapshot: value.snapshot_id })}>
-              Next items
-            </button>}
-          </div>
         </details>}
+        {(requestedPage || value.next_cursor) && <div className="flex flex-wrap gap-2">
+          {requestedPage && <button type="button" className="btn btn-secondary text-xs" onClick={() => setPage(undefined)}>
+            {board ? 'First Specs' : 'First items'}
+          </button>}
+          {value.next_cursor && <button type="button" className="btn btn-secondary text-xs"
+            onClick={() => setPage({ scope, cursor: value.next_cursor!, snapshot: value.snapshot_id })}>
+            {board ? 'Next Specs' : 'Next items'}
+          </button>}
+        </div>}
       </> : <p role="status">Loading progress…</p>}
   </section>;
 }

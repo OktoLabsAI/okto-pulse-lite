@@ -2,6 +2,7 @@
 
 from dataclasses import asdict, dataclass
 from datetime import timezone
+from hashlib import sha256
 import re
 from typing import Any
 
@@ -176,6 +177,24 @@ async def _guide(
     reference = {"type": target.kind, "id": entity_id}
     revision = target.revision if revision is None else revision
     policy = effective_board_policy(target.board).model_dump(mode="json")
+    if target.native_kind == "board":
+        progress = await _board_assessment(
+            target.board, actor, uow, cursor=cursor, limit=25 if limit is None else limit,
+            purpose="guide",
+        )
+        return {
+            "target": reference, "revision": progress["revision"], "lifecycle": target.status,
+            "policy": policy, "policy_revision": delivery_digest(policy), "gates": [],
+            "metrics": {phase: progress[phase] for phase in ("implementation", "validation")},
+            "pending": progress["pending"], "total_pending": progress["total_pending"],
+            "next_cursor": progress["next_cursor"],
+            "next_actions": ["read_spec_progress"] if progress["total_pending"] else [],
+            "resources": [
+                {"uri": guide.uri, "revision": guide.version, "sha256": guide.sha256}
+                for guide in operational_resources()
+                if guide.name in {"discovery", "progress", "project-resources"}
+            ],
+        }
     card_id = entity_id if target.native_kind == "card" else None
     progress, completion, scope = await _scope_assessment(target, actor, uow, scope)
     blockers = set(completion.blockers if completion else progress.pending)
@@ -256,18 +275,105 @@ async def _guide(
 
 
 def _page(items: list[dict], identity: str, cursor: str | None, limit: int | None) -> tuple[list[dict], str | None]:
-    offset = 0
-    if cursor is not None:
-        match = _CURSOR.fullmatch(cursor)
-        if match is None:
-            raise LiteToolError("VALIDATION_ERROR", "progress_cursor_invalid", "The guide cursor is invalid.")
-        if match[1] != identity:
-            raise LiteToolError("CONFLICT", "progress_cursor_stale", "The guide changed. Read the first page again.", retryable=True)
-        offset = int(match[2])
-        if offset >= len(items):
-            raise LiteToolError("VALIDATION_ERROR", "progress_cursor_invalid", "The guide cursor is invalid.")
+    cursor_id, offset = _parse_cursor(cursor)
+    _check_cursor(cursor_id, identity, offset, len(items))
     end = len(items) if limit is None else offset + limit
     return items[offset:end], f"progress-v1:{identity}:{end}" if end < len(items) else None
+
+
+def _parse_cursor(cursor: str | None) -> tuple[str | None, int]:
+    if cursor is None:
+        return None, 0
+    match = _CURSOR.fullmatch(cursor)
+    if match is None:
+        raise LiteToolError("VALIDATION_ERROR", "progress_cursor_invalid", "The progress cursor is invalid.")
+    return match[1], int(match[2])
+
+
+def _check_cursor(cursor_id: str | None, identity: str, offset: int, total: int) -> None:
+    if cursor_id is None:
+        return
+    if cursor_id != identity:
+        raise LiteToolError("CONFLICT", "progress_cursor_stale", "Progress changed. Read the first page again.", retryable=True)
+    if offset >= total:
+        raise LiteToolError("VALIDATION_ERROR", "progress_cursor_invalid", "The progress cursor is invalid.")
+
+
+async def _board_assessment(
+    board, actor: ActorContext, uow: CommunityUnitOfWork, *, cursor: str | None, limit: int, purpose: str,
+) -> dict:
+    """Fold the active Spec scopes while retaining only the requested page."""
+    cursor_id, offset = _parse_cursor(cursor)
+    policy = effective_board_policy(board).model_dump(mode="json")
+    transcript = sha256(delivery_digest({"board": board.id, "policy": policy}).encode("ascii"))
+    checked: set[tuple[str, str]] = set()
+    implemented = criteria = passed = scenarios = blockers = 0
+    spec_count = pending_specs = 0
+    rows = []
+    async for source in uow.lite_progress.board_spec_progress(board.id):
+        states = {("spec", source.status.value), *(("card", state.value) for state in source.card_states)}
+        missing = states - checked
+        if missing:
+            await require_all(actor, *(
+                PermissionRequirement(f"{kind}.entity.read", entity=kind, state=state)
+                for kind, state in sorted(missing)
+            ), uow=uow, board_id=board.id)
+            checked.update(missing)
+        progress = source.progress
+        completion = evaluate_completion(progress, source.scope, spec=source, board=board)
+        implemented += progress.implementation.completed
+        criteria += progress.implementation.total
+        passed += progress.validation.completed
+        scenarios += progress.validation.total
+        blockers += len(completion.blockers)
+        summary = {
+            "spec_id": source.id, "title": source.title, "spec_revision": source.version,
+            "lifecycle": source.status.value,
+            "implementation": _metric(progress.implementation),
+            "validation": _metric(progress.validation),
+            "blocking_count": len(completion.blockers), "pending_count": len(completion.pending),
+        }
+        transcript.update(delivery_digest({
+            "spec": summary, "items": [asdict(item) for item in progress.items],
+            "blockers": [item.id for item in completion.blockers],
+            "pending": [item.id for item in completion.pending],
+        }).encode("ascii"))
+        if purpose == "summary" and offset <= spec_count < offset + limit:
+            rows.append(summary)
+        spec_count += 1
+        if completion.pending:
+            if purpose == "guide" and offset <= pending_specs < offset + limit:
+                rows.append({
+                    "id": f"spec:{source.id}:progress", "kind": "spec_delivery_pending",
+                    "source_ref": {"type": "spec", "id": source.id}, "blocking": bool(completion.blockers),
+                    "reason": f"{len(completion.pending)} pending progress items, {len(completion.blockers)} blocking.",
+                    "next_action": "read_spec_progress",
+                })
+            pending_specs += 1
+
+    snapshot_id = transcript.hexdigest()
+    identity = delivery_digest({"snapshot": snapshot_id, "purpose": purpose})
+    total = spec_count if purpose == "summary" else pending_specs
+    _check_cursor(cursor_id, identity, offset, total)
+    end = offset + len(rows)
+    details = {"specs": rows, "total_specs": spec_count} if purpose == "summary" else {
+        "pending": rows, "total_pending": pending_specs,
+    }
+    return {
+        **details, "board_id": board.id, "snapshot_id": snapshot_id,
+        "revision": int(snapshot_id[:13], 16) + 1,
+        "implementation": _metric(ProgressMetric(implemented, criteria)),
+        "validation": _metric(ProgressMetric(passed, scenarios)),
+        "blocking_count": blockers, "next_cursor": f"progress-v1:{identity}:{end}" if end < total else None,
+    }
+
+
+async def read_board_scope_progress(
+    *, board_id: str, actor: ActorContext, uow: CommunityUnitOfWork, cursor: str | None, limit: int,
+) -> dict:
+    await uow.begin_consistent_read()
+    board = await _accessible_board(board_id, actor, uow)
+    return await _board_assessment(board, actor, uow, cursor=cursor, limit=limit, purpose="summary")
 
 
 async def read_scope_progress(

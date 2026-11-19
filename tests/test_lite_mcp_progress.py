@@ -33,6 +33,7 @@ from test_skm_spec_dependency_persistence import _database, _register_effect_por
 
 @pytest.mark.asyncio
 async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr("pulse_lite.adapters.sqlalchemy_lite_progress._PROGRESS_BATCH_SIZE", 1)
     engine, factory = await _database(tmp_path / "lite-mcp-progress.db")
     _register_effect_ports()
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
@@ -68,6 +69,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
         async with factory.begin() as session:
             session.info["realm_scope"] = RealmScope.local()
             session.add(Board(id="board", name="Work", owner_id="operator", realm_id="local"))
+            session.add(Board(id="other", name="Other", owner_id="elsewhere", realm_id="local"))
             await session.flush()
             session.add(Spec(
                 id="spec", board_id="board", title="Work specification", status=SpecStatus.IN_PROGRESS,
@@ -86,6 +88,23 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                     actor_id="operator", inherited_resource_ids=(),
                 ).model_dump(mode="json"),
             ))
+            for identity, board_id, status, archived in (
+                ("second", "board", SpecStatus.IN_PROGRESS, False),
+                ("archived", "board", SpecStatus.IN_PROGRESS, True),
+                ("cancelled", "board", SpecStatus.CANCELLED, False),
+                ("foreign", "other", SpecStatus.IN_PROGRESS, False),
+            ):
+                session.add(Spec(
+                    id=identity, board_id=board_id, title=identity, status=status, archived=archived,
+                    created_by="operator", acceptance_criteria=[{"id": f"{identity}-criterion", "text": "Other item"}],
+                    test_scenarios=[{
+                        "id": f"{identity}-scenario", "title": "Other scenario", "given": "An item",
+                        "when": "It changes", "then": "The change is visible",
+                    }], architecture_adoption=ArchitectureAdoptionScope(
+                        board_id=board_id, spec_id=identity, adopted_in_edition=1,
+                        actor_id="operator", inherited_resource_ids=(),
+                    ).model_dump(mode="json"),
+                ))
             await session.flush()
             session.add_all([
                 Card(id="task", board_id="board", spec_id="spec", title="Save", created_by="operator",
@@ -192,6 +211,31 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert (await rest_client.get(scope_path.replace("/specs/spec/", "/specs/other/"), params={
                 "card_id": "task",
             })).status_code == 404
+            board_path = "/api/v1/boards/board/scope-progress"
+            response = await rest_client.get(board_path, params={"limit": 1})
+            assert response.status_code == 200, response.text
+            board_page = response.json()
+            assert board_page["total_specs"] == 2
+            assert board_page["implementation"] == {"completed": 1, "total": 3, "percent": 33}
+            assert board_page["validation"] == {"completed": 1, "total": 2, "percent": 50}
+            assert [item["spec_id"] for item in board_page["specs"]] == ["second"]
+            board_second = (await rest_client.get(board_path, params={"cursor": board_page["next_cursor"]})).json()
+            assert [item["spec_id"] for item in board_second["specs"]] == ["spec"]
+            assert board_second["snapshot_id"] == board_page["snapshot_id"]
+            board_guide = await guide("board", "board", limit=1)
+            assert not board_guide.isError, board_guide.content
+            guide_data = board_guide.structuredContent
+            assert guide_data["metrics"] == {phase: board_page[phase] for phase in ("implementation", "validation")}
+            assert guide_data["revision"] == board_page["revision"]
+            assert guide_data["total_pending"] == 2
+            assert guide_data["pending"][0]["source_ref"] == {"type": "spec", "id": "second"}
+            assert (await rest_client.get(board_path.replace("/board/", "/other/"))).status_code == 404
+            crossed = await rest_client.get(board_path, params={"cursor": guide_data["next_cursor"]})
+            assert crossed.status_code == 409
+            actor.permissions = [permission for permission in permissions if permission != "card.entity.read"]
+            unreadable = await guide("board", "board")
+            assert unreadable.isError
+            actor.permissions = permissions
 
             # The same scenario is one result head. Both Cards cannot submit
             # independently at the version that preceded the shared result.
@@ -231,6 +275,12 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert recomputed["validation"] == changed["metrics"]["validation"]
             scenario_state = next(item for item in recomputed["items"] if item["id"] == "shared")
             assert scenario_state["status"] == "stale"
+            outdated_board = await rest_client.get(board_path, params={"cursor": board_page["next_cursor"]})
+            assert outdated_board.status_code == 409
+            current_board = (await rest_client.get(board_path)).json()
+            assert current_board["revision"] != board_page["revision"]
+            assert current_board["implementation"] == {"completed": 1, "total": 4, "percent": 25}
+            assert current_board["validation"] == {"completed": 0, "total": 2, "percent": 0}
             obsolete = await report(**{**competing, "expected_revision": 3}, request_id="old-scope")
             assert obsolete.isError and obsolete.structuredContent["error"]["details"]["reason"] == "spec_revision_changed"
 

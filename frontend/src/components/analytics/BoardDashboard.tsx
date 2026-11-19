@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useDashboardApi } from '@/services/api';
 import { PulseLoader } from '@/components/shared/PulseLoader';
+import { ScopeProgressPanel } from '@/components/code-traceability/ScopeProgressPanel';
 import { CanonicalCoveragePanel } from './CanonicalCoveragePanel';
 import { FlowHealthSummary } from './FlowHealthSummary';
 import { KgEffectivenessPanel } from './KgEffectivenessPanel';
@@ -374,6 +375,7 @@ export function BoardDashboard({
 }: BoardDashboardProps) {
   const api = useDashboardApi();
   const [loading, setLoading] = useState(true);
+  const [progressBoard, setProgressBoard] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const [funnel, setFunnel] = useState<FunnelData | null>(null);
@@ -1419,6 +1421,10 @@ export function BoardDashboard({
       <section aria-labelledby="delivery-intelligence-heading" className="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-700 dark:bg-gray-800" data-testid="delivery-summary">
         <h3 id="delivery-intelligence-heading" className="text-sm font-semibold">Delivery Intelligence</h3>
         <p className="mt-1 text-xs text-gray-500">Delivery metrics and contribution by role.</p>
+        <details key={boardId} className="mt-3" onToggle={event => setProgressBoard(event.currentTarget.open ? boardId : null)}>
+          <summary className="mb-2 cursor-pointer text-sm font-medium">Recorded scope progress</summary>
+          {progressBoard === boardId && <ScopeProgressPanel boardId={boardId} />}
+        </details>
         <button type="button" onClick={onOpenDeliveryIntelligence} disabled={!onOpenDeliveryIntelligence} className="mt-3 rounded-md border border-blue-200 px-3 py-2 text-xs font-semibold text-blue-700 disabled:opacity-50 dark:border-blue-800 dark:text-blue-300">Open full view</button>
       </section>
     </div>

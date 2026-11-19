@@ -25,6 +25,7 @@ ADDENDUM_GATE_AUTHORITIES = {
     "human_control_required": "A1-06/A1-07",
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/analytics/BoardDashboard.tsx": {"<module>", "BoardDashboard"},
     "frontend/src/components/specs/SpecCoveragePanel.tsx": {"<module>", "SpecCoveragePanel"},
     "frontend/src/services/api.ts": {"<module>", "createDashboardApi"},
     "frontend/src/components/board/DesignSystemPanel.tsx": {
@@ -193,6 +194,7 @@ SCOPED_DELIVERY_PROGRESS_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("community", "frontend/src/components/analytics/BoardDashboard.tsx"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "src/okto_pulse/community/api/router.py"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "frontend/src/components/specs/SpecCoveragePanel.tsx"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "frontend/src/services/api.ts"): SCOPED_DELIVERY_PROGRESS_DELTA,
@@ -644,13 +646,17 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
             "symbol": row["baseline_symbol"], "disposition": row["disposition"],
             "authority": row["id"], "justification": row["justification"],
         })
-    matrix.append({
-        "id": "api_routes:lite:GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress",
-        "repository": "lite", "path": "src/pulse_lite/api/scope_progress.py",
-        "symbol": "get_scope_progress", "disposition": "MODIFY",
-        "authority": SCOPED_DELIVERY_PROGRESS_DELTA[0],
-        "justification": SCOPED_DELIVERY_PROGRESS_DELTA[1],
-    })
+    for path, handler in (
+        ("{board_id}/specs/{spec_id}/scope-progress", "get_scope_progress"),
+        ("{board_id}/scope-progress", "get_board_scope_progress"),
+    ):
+        matrix.append({
+            "id": f"api_routes:lite:GET:/api/v1/boards/{path}",
+            "repository": "lite", "path": "src/pulse_lite/api/scope_progress.py",
+            "symbol": handler, "disposition": "MODIFY",
+            "authority": SCOPED_DELIVERY_PROGRESS_DELTA[0],
+            "justification": SCOPED_DELIVERY_PROGRESS_DELTA[1],
+        })
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
         raise ValueError("Duplicate surface in change matrix")
