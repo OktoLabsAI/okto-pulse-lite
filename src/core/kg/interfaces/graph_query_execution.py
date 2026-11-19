@@ -4,7 +4,9 @@ from typing import Protocol
 
 
 class GraphQueryExecution(Protocol):
-    def scope(self, board_id: str, *, timeout_ms: int) -> AbstractContextManager[None]:
+    def scope(
+        self, board_id: str, *, timeout_ms: int, existing_only: bool = False,
+    ) -> AbstractContextManager[None]:
         """Constrain all synchronous reads in one already-authorized query.
 
         The edition shares one finite deadline across statements, retries and
@@ -16,6 +18,7 @@ class GraphQueryExecution(Protocol):
         must never be converted into a complete empty answer. These limits do
         not alter internal rebuild-reader policies outside the query scope.
         Timeout is an integer in 1..30000ms, already narrowed by Board policy.
+        An existing-only query may read a prepared graph without creating one.
         Callers must drain the owned worker on cancellation; a scope does not
         promise preemption of arbitrary external providers or operating-system I/O.
         """

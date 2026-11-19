@@ -10,6 +10,17 @@ from core.domain.realm import LOCAL_REALM_ID
 from test_kg_power_rest_authorization import _actor, _permission_set, BOARD_ID
 
 
+def test_remaining_time_never_rounds_above_the_board_budget(monkeypatch):
+    from pulse_lite.adapters import grafx_query_execution
+
+    monkeypatch.setattr(grafx_query_execution, "time", SimpleNamespace(monotonic=lambda: 1_000_000.0))
+    execution = grafx_query_execution.CommunityGraphQueryExecution()
+    with execution.scope(BOARD_ID, timeout_ms=800):
+        assert execution.remaining(BOARD_ID) == 0.8
+        with execution.scope(BOARD_ID, timeout_ms=30000):
+            assert execution.remaining(BOARD_ID) == 0.8
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize('door', ['cypher', 'search', 'analytics'])
 @pytest.mark.parametrize('requested,expected', [(None, 800), (30000, 800), (12, 12)])

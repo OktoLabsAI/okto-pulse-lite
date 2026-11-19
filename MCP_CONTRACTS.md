@@ -63,6 +63,24 @@ dependent Card's current `revision` as `expected_revision`. The native
 Card dependency guard checks both endpoints and rejects cycles.
 Retry the same arguments with the original `request_id` for exact replay.
 
+## Knowledge search
+
+`pulse_knowledge_search` accepts a `query` of up to 2,000 characters.
+With a `board_id` or a Board `scope`, it searches up to 100 ranked hits in
+the board's canonical graph using the native query policy. Without either,
+it searches the global discovery index for matching canonical digests in
+boards the credential can read.
+
+An Ideation, Refinement, Spec or Card `scope` searches the native effective
+Knowledge, architecture and mockup collections by title and available text.
+Pass a `board_id` to bind the entity to that board, or omit it to resolve
+the board from the entity and recheck the credential there.
+
+Each hit includes its board, source, bounded excerpt and revision. Resource
+hits carry the effective scope and the native revision when available.
+Graph hits and unstamped resources carry a content fingerprint. A cursor
+is valid for the same query, scope and result revisions.
+
 ## Corrective Bugs
 
 To add a `corrects` relation, send the Bug as `source` and its native origin

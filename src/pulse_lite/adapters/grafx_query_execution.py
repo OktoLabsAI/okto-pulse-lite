@@ -9,7 +9,7 @@ from core.kg.interfaces.graph_errors import GraphQueryTimeout
 
 class CommunityGraphQueryExecution:
     def __init__(self):
-        self._active: ContextVar[tuple[str, float, bool] | None] = ContextVar(
+        self._active: ContextVar[tuple[str, float, bool, float] | None] = ContextVar(
             'grafx_foreground_query_deadline', default=None)
 
     @contextmanager
@@ -24,13 +24,15 @@ class CommunityGraphQueryExecution:
         if type(existing_only) is not bool:
             raise ValueError('query_existing_only_requires_boolean')
         parent = self._active.get()
-        local_deadline = time.monotonic() + timeout_ms / 1000
+        budget_seconds = timeout_ms / 1000
+        local_deadline = time.monotonic() + budget_seconds
         deadline = min(local_deadline, deadline) if deadline is not None else local_deadline
         if parent is not None:
             self.remaining(board_id)
             deadline = min(deadline, parent[1])
             existing_only = existing_only or parent[2]
-        token = self._active.set((board_id, deadline, existing_only))
+            budget_seconds = min(budget_seconds, parent[3])
+        token = self._active.set((board_id, deadline, existing_only, budget_seconds))
         try:
             self.remaining(board_id)
             yield
@@ -48,7 +50,8 @@ class CommunityGraphQueryExecution:
         remaining = active[1] - time.monotonic()
         if remaining <= 0:
             raise GraphQueryTimeout('Board query execution deadline exceeded.')
-        return remaining
+        # Adding a small timeout to a large monotonic reading may round up.
+        return min(remaining, active[3])
 
     def deadline(self, board_id: str) -> float | None:
         self.remaining(board_id)

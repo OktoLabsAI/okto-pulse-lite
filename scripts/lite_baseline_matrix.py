@@ -69,7 +69,7 @@ MCP_GROUPS = {
         "evaluate_ideation", "submit_spec_evaluation",
     ),
     "pulse_retire": ("archive_story", "restore_story"),
-    "pulse_knowledge_search": ("kg_query_natural", "kg_get_similar_nodes"),
+    "pulse_knowledge_search": ("kg_query_natural", "kg_query_global", "kg_get_similar_nodes"),
     "pulse_knowledge_propose": ("kg_propose_reconciliation",),
 }
 
@@ -147,6 +147,10 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/use_cases/mcp_card_crud.py"): ("M02/M06/M07", "Keep native Card creation and updates in the Lite writer's transaction."),
     ("core", "src/okto_pulse/core/application/use_cases/card_crud.py"): ("M02/M06/K04", "Keep native Card dependency writes in the Lite writer's transaction."),
     ("core", "src/okto_pulse/core/application/use_cases/knowledge_propagation.py"): ("M02/M06/K09", "Keep governed Card Knowledge creation in the Lite writer's transaction."),
+    ("core", "src/okto_pulse/core/kg/tier_power.py"): ("M02/M11", "Read current source details for ranked natural-query hits when requested by Lite."),
+    ("core", "src/okto_pulse/core/kg/interfaces/graph_query_execution.py"): ("M02/M11", "Declare the existing-only query option used by Lite search."),
+    ("core", "src/okto_pulse/core/mcp/__init__.py"): ("M02/M11", "Expose the native request-scoped global actor resolver to Lite search."),
+    ("community", "src/okto_pulse/community/adapters/grafx_query_execution.py"): ("M08/M11", "Keep reported query time within the configured budget despite monotonic clock rounding."),
     ("core", "src/okto_pulse/core/application/use_cases/spec_crud.py"): ("M02/M03", "Share native Spec update permissions with Lite authoring."),
     ("core", "src/okto_pulse/core/services/effective_resource_propagation.py"): ("M02/M03/K09", "Use native Knowledge assignments for the Lite Spec create path."),
     ("core", "src/okto_pulse/core/application/service_catalog.py"): ("M02/M03/K09", "Expose native Knowledge inheritance to the Spec create command."),
@@ -269,6 +273,11 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = "CHECKPOINT native Spec authoring and validation summary; tests/test_lite_mcp_specs.py"
         elif destination == "pulse_card_save" or name in {"add_card_dependency", "remove_card_dependency"}:
             verification = "CHECKPOINT native Card authoring, dependencies and REST reads; tests/test_lite_mcp_cards.py"
+        elif name in {"kg_query_natural", "kg_query_global"}:
+            verification = "CHECKPOINT native Knowledge retrieval dispatch and permissions; tests/test_lite_mcp_knowledge.py"
+        elif name == "kg_get_similar_nodes":
+            justification = "Expose query-based similarity in Lite; preserve candidate-ID lookup in native sessions."
+            verification = "PARTIAL text and semantic retrieval covered; native session input remains internal"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

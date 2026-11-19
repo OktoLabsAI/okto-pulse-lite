@@ -881,6 +881,7 @@ def execute_natural_query(
     compress_if_over_tokens: int = 0,
     compress_llm_fn=None,
     approx_token_count_fn=None,
+    include_source_details: bool = False,
 ) -> dict:
     """Hybrid search: embed query -> HNSW k-NN -> 1-hop traversal -> ranking.
 
@@ -1145,9 +1146,13 @@ def execute_natural_query(
     # Final ordering: fusion preserves RRF; others sort by similarity
     # desc (decompose respects union order except for the final
     # deterministic sort by similarity).
-    if applied_strategy != "fusion":
+    if applied_strategy != "fusion" and include_source_details:
+        all_results.sort(key=lambda row: (-row["similarity"], row["node_type"], row["node_id"]))
+    elif applied_strategy != "fusion":
         all_results.sort(key=lambda x: x["similarity"], reverse=True)
     results = all_results[:limit]
+    if include_source_details:
+        results = _attach_natural_source_details(board_id, results, graph_layer)
 
     # Parent-doc enrichment (ideação fe55ff7c). Runs AFTER the ordering
     # so we only hit the DB for the top-limit rows. Orphans / malformed
@@ -1245,6 +1250,42 @@ def execute_natural_query(
             "filtered_out": filtered_out,
         }
     return resp
+
+
+def _attach_natural_source_details(board_id: str, results: list[dict], graph_layer: str) -> list[dict]:
+    """Read current title, body and source metadata for the ranked hits."""
+    from core.kg.cypher_templates import active_read_filter_clause
+    from core.kg.interfaces.registry import get_kg_registry
+
+    ids_by_type: dict[str, list[str]] = {}
+    for hit in results:
+        if hit["node_type"] in NODE_TYPES:
+            ids_by_type.setdefault(hit["node_type"], []).append(hit["node_id"])
+    if not ids_by_type:
+        return []
+
+    executor = get_kg_registry().cypher_executor
+    if executor is None:
+        raise TierPowerError("query_source_unavailable", "Source details could not be resolved.")
+    details = {}
+    for kind, identities in ids_by_type.items():
+        rows = executor.execute_read_only(
+            board_id,
+            f"MATCH (n:{kind}) WHERE n.id IN $ids "
+            "AND n.graph_layer = $graph_layer AND coalesce(n.superseded_by, '') = '' "
+            f"AND {active_read_filter_clause('n')} "
+            "RETURN n.id, n.title, n.content, n.source_artifact_ref, n.source_updated_at",
+            {"ids": identities, "graph_layer": graph_layer}, max_rows=len(identities),
+        ).get("rows", [])
+        for identity, title, content, source_ref, source_updated_at in rows:
+            details[(kind, identity)] = {
+                "title": title, "content": content, "source_artifact_ref": source_ref,
+                "source_updated_at": source_updated_at,
+            }
+    return [
+        {**hit, **details[key]}
+        for hit in results if (key := (hit["node_type"], hit["node_id"])) in details
+    ]
 
 
 # Natural-query layer-audit buckets (spec e2598178, ac_6fabaaec). canonical /

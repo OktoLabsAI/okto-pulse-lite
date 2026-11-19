@@ -45,7 +45,7 @@ async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
             "pulse_read", "pulse_list", "pulse_relation_save", "pulse_next", "pulse_report_progress",
             "pulse_criterion_save", "pulse_scenario_save", "pulse_requirement_save", "pulse_decision_save",
             "pulse_transition", "pulse_discovery_save", "pulse_message_post", "pulse_spec_save",
-            "pulse_card_save",
+            "pulse_card_save", "pulse_knowledge_search",
         }
         assert listed["pulse_relation_save"].annotations.readOnlyHint is False
         schema_directory = Path(__file__).resolve().parents[1] / "contracts" / "migration"
@@ -96,7 +96,7 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         id="board-1", owner_id="owner", realm_id="local", settings={},
         updated_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
     )
-    grant = SimpleNamespace(agent_id="alice", agent_name="Alice", permissions=["board.read"])
+    grant = SimpleNamespace(agent_id="alice", agent_name="Alice", permissions=["board.read", "kg.query.global"])
     executed = []
 
     async def authenticate(credential):
@@ -117,6 +117,7 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         yield SimpleNamespace(
             services=SimpleNamespace(agent_authentication=SimpleNamespace(
                 agent_has_board_access=has_access,
+                list_accessible_board_ids_for_agent=AsyncMock(return_value=[]),
                 resolve_agent_permission_context=AsyncMock(return_value=grant),
             )),
             boards=SimpleNamespace(get=lookup_board),
@@ -156,7 +157,9 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
             request_headers = {**headers, "authorization": "Bearer test-only-key"} if with_key else headers
             return body(http.post("/mcp", headers=request_headers, json={
                 "jsonrpc": "2.0", "id": request_id, "method": "tools/call",
-                "params": {"name": name, "arguments": {"board_id": board_id, **arguments}},
+                "params": {"name": name, "arguments": (
+                    {"board_id": board_id, **arguments} if board_id is not None else arguments
+                )},
             }))["result"]
 
         accepted = call(board.id, 2, with_key=True)
@@ -184,6 +187,13 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         assert busy["structuredContent"]["error"]["retryable"] is True
         assert busy["structuredContent"]["error"]["details"]["reason"] == "persistence_busy"
         assert executed == [board.id, board.id]
+        query = {"query": "Delivery"}
+        anonymous = call(None, 8, with_key=False, name="pulse_knowledge_search", arguments=query)
+        assert anonymous["isError"]
+        assert anonymous["structuredContent"]["error"]["code"] == "NOT_FOUND"
+        authenticated = call(None, 9, with_key=True, name="pulse_knowledge_search", arguments=query)
+        assert not authenticated["isError"], authenticated
+        assert authenticated["structuredContent"] == {"hits": [], "next_cursor": None}
 
 
 @pytest.mark.asyncio

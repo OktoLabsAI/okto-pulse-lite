@@ -35,6 +35,15 @@ async def resolve_board_actor_for_mcp(board_id: str) -> ActorContext | None:
     return MCPAdapterContract.actor(context, board_id=board_id)
 
 
+async def resolve_global_actor_for_mcp() -> ActorContext | None:
+    """Resolve request identity and global flags, without a board grant."""
+    from core.inbound.mcp_adapter import MCPAdapterContract
+    from core.mcp.server import _get_global_agent_ctx
+
+    context = await _get_global_agent_ctx()
+    return None if context is None else MCPAdapterContract.actor(context)
+
+
 def effective_resource_catalog() -> Any:
     """Return the effective MCP resource catalog through the public facade."""
     from core.mcp.server import effective_resource_catalog as _catalog
@@ -97,4 +106,5 @@ __all__ = [
     "register_resource_catalog",
     "resource_catalog_is_frozen",
     "resolve_board_actor_for_mcp",
+    "resolve_global_actor_for_mcp",
 ]

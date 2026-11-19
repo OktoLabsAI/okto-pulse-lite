@@ -15,7 +15,7 @@ the additional preservation cases.
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
 | A33–A40 | [External wheel](inventory/local-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized and restarted outside the checkout. Verified backup, isolated restart and explicit 408 → 409 → 410 → 411 copies. Relocation of persisted absolute references and final recovery acceptance remain pending. |
-| A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence tests](tests/test_skm_spec_dependency_persistence.py), [Spec authoring](tests/test_lite_mcp_specs.py), [Spec child authoring](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), [native conversations](tests/test_lite_mcp_messages.py), crosswalk and schema diffs | The isolated host verifies thirteen operations and eight guides. Spec precedence, progress reports, Spec and child authoring, lifecycle transitions, discovery authoring, Story origins and native conversations exercise optimistic revisions and replay. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
+| A41–A47 | Baseline schemas, 19 inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence](tests/test_skm_spec_dependency_persistence.py), [Spec authoring](tests/test_lite_mcp_specs.py), [Spec child authoring](tests/test_lite_mcp_spec_children.py), [discovery authoring](tests/test_lite_mcp_discovery.py), [native conversations](tests/test_lite_mcp_messages.py), [Card authoring](tests/test_lite_mcp_cards.py), [Knowledge search](tests/test_lite_mcp_knowledge.py), crosswalk and schema diffs | The isolated host verifies fifteen operations and eight guides. Native mutations exercise optimistic revisions and replay. Knowledge search covers source revisions, cursor invalidation and scoped access. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
 | A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress](tests/test_lite_mcp_progress.py), [corrective Bugs](tests/test_lite_mcp_corrections.py) and [native completion](tests/test_lite_completion.py) | The isolated host verifies atomic report and guide, shared scenarios and corrective Bugs. REST verifies scope extension in the active Spec edition and completion from current results. The tests include advisory and blocking boards, stale results and unassigned criteria. Final release acceptance remains pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Selected views compared at both sizes. Full visual coverage and final wheel verification remain pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
@@ -239,3 +239,25 @@ lineage and native Knowledge. The offline wheel installed outside the
 checkout repeated the Card integration on a new SQLite database, listed
 fourteen tools and eight guides, and validated all 38 packaged schemas.
 The active listener continues to use the baseline catalog.
+
+The Knowledge search integration uses native SQLite effective resources,
+a Grafx board graph, and the Grafx global discovery index. It verifies
+current Knowledge, architecture, mockup and graph hits with source
+references. It excludes working graph records and global digests from a
+board without a grant or with a restrictive board override. The same test
+exercises entity scope with or without an explicit board, page reuse,
+permission errors and invalidation after an edit to a source.
+
+The REST query-policy tests found a Windows rounding case in the shared
+monotonic deadline. The adapter now clamps the remaining interval to the
+configured budget. A controlled clock test verifies the cap for the
+original scope and a nested query.
+
+The focused regression run passed 66 tests across MCP, native resources,
+Grafx discovery and graph query limits.
+
+The offline wheel was installed outside the checkout. It listed fifteen
+isolated tools and eight guides, loaded version 2 of the Knowledge guide
+and validated all 38 packaged schemas. Eleven tests passed in that
+environment, including the SQLite and Grafx search integration and the
+REST query-policy tests.

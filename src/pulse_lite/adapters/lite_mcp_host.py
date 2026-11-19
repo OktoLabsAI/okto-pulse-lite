@@ -23,7 +23,7 @@ from core.domain.spec_dependency import SpecDependencyOperationError
 from core.inbound.spec_dependency_error import (
     SpecDependencyErrorCategory, project_spec_dependency_error, spec_dependency_error_category,
 )
-from core.mcp import resolve_board_actor_for_mcp
+from core.mcp import resolve_board_actor_for_mcp, resolve_global_actor_for_mcp
 from core.ports.traceability import TraceabilityReadError
 from core.repositories import PulseUnitOfWork
 from core.runtime_registry import resolve_unit_of_work_factory
@@ -36,6 +36,7 @@ from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.inbound.lite_mcp_cards import save_card
 from pulse_lite.inbound.lite_mcp_context import read_board_context
 from pulse_lite.inbound.lite_mcp_discovery import save_discovery
+from pulse_lite.inbound.lite_mcp_knowledge import search_knowledge
 from pulse_lite.inbound.lite_mcp_messages import post_message, read_thread
 from pulse_lite.inbound.lite_mcp_specs import save_spec
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
@@ -50,6 +51,7 @@ from pulse_lite.inbound.lite_mcp_transition import save_transition
 
 
 ResolveBoardActor = Callable[[str], Awaitable[ActorContext | None]]
+ResolveGlobalActor = Callable[[], Awaitable[ActorContext | None]]
 OpenUnitOfWork = Callable[[ActorContext], AsyncContextManager[PulseUnitOfWork]]
 _CONFLICT_REASONS = frozenset({
     "context_cursor_stale", "lineage_cursor_stale", "lineage_source_changed", "list_cursor_stale",
@@ -142,6 +144,7 @@ async def _list(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
 
 class _LiteTool(Tool):
     _resolve_actor: ResolveBoardActor = PrivateAttr()
+    _resolve_global_actor: ResolveGlobalActor | None = PrivateAttr(default=None)
     _open_uow: OpenUnitOfWork = PrivateAttr()
     _handler: Callable[[dict, ActorContext, PulseUnitOfWork], Awaitable[dict]] = PrivateAttr()
     _input_validator: Draft202012Validator = PrivateAttr()
@@ -152,9 +155,15 @@ class _LiteTool(Tool):
         invalid = next(self._input_validator.iter_errors(arguments), None)
         if invalid is not None:
             return _error("VALIDATION_ERROR", "Arguments do not match the operation schema.", rule=str(invalid.validator))
-        board_id = arguments["board_id"]
+        board_id = arguments.get("board_id")
+        scope = arguments.get("scope")
+        if board_id is None and scope and scope.get("type") == "board":
+            board_id = scope["id"]
         try:
-            actor = await self._resolve_actor(board_id)
+            if board_id is not None:
+                actor = await self._resolve_actor(board_id)
+            else:
+                actor = await self._resolve_global_actor() if self._resolve_global_actor else None
             if actor is None or actor.board_id != board_id:
                 return _error("NOT_FOUND", "The board is unavailable to this credential.")
             async with self._open_uow(actor) as uow:
@@ -222,7 +231,9 @@ class _LiteTool(Tool):
         return response
 
 
-def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWork) -> FastMCP:
+def build_lite_mcp_host(
+    resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWork, *, resolve_global_actor: ResolveGlobalActor | None = None,
+) -> FastMCP:
     """Build the Lite catalog for protocol verification before cutover."""
     host = FastMCP("Pulse Lite", mask_error_details=True, strict_input_validation=False)
     for name, description, handler, read_only, commit_on_success in (
@@ -240,6 +251,7 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
         ("pulse_message_post", "Post a native question, answer, Card comment or choice.", post_message, False, True),
         ("pulse_spec_save", "Create or edit a Spec with native lineage and validation.", save_spec, False, True),
         ("pulse_card_save", "Create or edit a Task, Test or Bug and its prerequisites.", save_card, False, True),
+        ("pulse_knowledge_search", "Find canonical Knowledge or effective resources with source references.", search_knowledge, True, False),
     ):
         tool = _LiteTool(
             name=name, description=description,
@@ -247,6 +259,8 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
             annotations=ToolAnnotations(readOnlyHint=read_only, destructiveHint=not read_only),
         )
         tool._resolve_actor = resolve_actor
+        if name == "pulse_knowledge_search":
+            tool._resolve_global_actor = resolve_global_actor
         tool._open_uow = open_uow
         tool._handler = handler
         tool._commit_on_success = commit_on_success
@@ -262,6 +276,6 @@ def build_lite_mcp_asgi_app(composition: RuntimeComposition) -> ASGIApp:
     def open_uow(actor: ActorContext) -> AsyncContextManager[PulseUnitOfWork]:
         return resolve_unit_of_work_factory()(actor=actor)
 
-    host = build_lite_mcp_host(resolve_board_actor_for_mcp, open_uow)
+    host = build_lite_mcp_host(resolve_board_actor_for_mcp, open_uow, resolve_global_actor=resolve_global_actor_for_mcp)
     app = CommunityApiKeySessionMiddleware(host.http_app(transport="streamable-http"))
     return CommunityMcpRuntimeCompositionMiddleware(app, composition)

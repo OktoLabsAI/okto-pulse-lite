@@ -219,6 +219,14 @@ optional Knowledge selection. It can replace a Card's prerequisites in
 the same transaction as its content. A `precedes` edge between Cards
 uses the same native add and remove commands. Native changes to the
 dependency graph advance the dependent Card's revision for both tools.
+
+`pulse_knowledge_search` reuses the native canonical graph and global
+discovery index for semantic search and the Knowledge Workspace reader
+for an explicit entity scope. The global path resolves current board grants
+and applies effective board permissions before search. The per-board query
+requests source details for its ranked hits using an existing graph.
+The shared graph query budget clamps the remainder to the configured
+timeout even when monotonic clock arithmetic rounds up at admission.
 `GET /specs/{id}/validation-cycle` and the Lite writer use the same
 validation summary calculation.
 

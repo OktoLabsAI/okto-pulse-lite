@@ -148,6 +148,7 @@ def message_input() -> dict:
 
 
 def input_for(models: dict, tools: dict) -> dict:
+    from core.mcp.kg_query_safety import NATURAL_QUERY_MAX_CHARS
     from pulse_lite.inbound.lite_mcp_transition import LITE_TRANSITION_DESTINATIONS
 
     def dto(name: str, *, patch: bool = False) -> dict:
@@ -561,7 +562,12 @@ def input_for(models: dict, tools: dict) -> dict:
             **target_actions, "action": choices("archive", "cancel", "retire", "restore"),
         }, "board_id", "entity_ref", "request_id", "action", "expected_revision"),
         "pulse_knowledge_search": closed({
-            **board, "query": TEXT, "scope": ref("LiteEntityReference"), **paging,
+            "board_id": spec_authoring["board_id"],
+            "query": TEXT | {"pattern": r"\S", "maxLength": NATURAL_QUERY_MAX_CHARS},
+            "scope": closed({
+                "type": choices("board", "ideation", "refinement", "spec", *CARD_SCOPE_TYPES), "id": IDENTIFIER,
+            }, "type", "id"),
+            **paging,
         }, "query"),
         "pulse_knowledge_propose": closed({
             **board, **request, "scope_ref": ref("LiteEntityReference"),
@@ -823,8 +829,14 @@ def output_for() -> dict:
         "pulse_transition": {"state": IDENTIFIER, "revision": REVISION, "gates": outcomes},
         "pulse_retire": {"lifecycle_result": IDENTIFIER, "revision": REVISION, "impacts": array(ref("LiteEntityReference"))},
         "pulse_knowledge_search": {
-            "hits": array(closed({"title": TEXT, "excerpt": TEXT, "source_ref": ref("LiteEntityReference"),
-                                   "revision": REVISION}, "title", "excerpt", "source_ref", "revision")),
+            "hits": array(closed({
+                "board_id": IDENTIFIER,
+                "title": TEXT | {"maxLength": 160},
+                "excerpt": TEXT | {"maxLength": 400},
+                "source_ref": ref("LiteEntityReference"),
+                "scope_ref": ref("LiteEntityReference"),
+                "revision": IDENTIFIER,
+            }, "board_id", "title", "excerpt", "source_ref", "revision"), maxItems=100),
             "next_cursor": nullable(CURSOR),
         },
         "pulse_knowledge_propose": {"proposal": ref("LiteKnowledgeProposal"), "revision": REVISION, "status": IDENTIFIER},

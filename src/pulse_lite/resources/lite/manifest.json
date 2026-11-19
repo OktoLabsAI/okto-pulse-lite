@@ -51,9 +51,9 @@
     {
       "name": "knowledge",
       "uri": "pulse-lite://guides/knowledge",
-      "version": 1,
-      "sha256": "dbfebc2d450455ae3e2b9b7588aabc533baed38f9d274904f3b8b37070d34c7e",
-      "content_bytes": 521,
+      "version": 2,
+      "sha256": "51c091e45f43f85b8f5000ae54537acdd9447c28e9f5dde0f2de3e007c7dcd6d",
+      "content_bytes": 507,
       "token_budget": 768
     },
     {
