@@ -67,6 +67,13 @@ and Bug Delivery showed the configured difference for identical progress.
 [Blocking Bug](output/playwright/r5-gate-policy/bug-delivery-blocking.png),
 [Advisory Bug](output/playwright/r5-gate-policy/bug-delivery-advisory.png).
 
+The shipped baseline and the installed Lite wheel showed the same rendered
+Markdown and resource revision in the Spec and Card Knowledge Workspace.
+Chromium uploaded and downloaded the same Card attachment and reopened its
+original Resources tab after restart.
+[Baseline Knowledge and attachment panels](output/playwright/r5-knowledge-resources/baseline),
+[Lite Knowledge and attachment panels](output/playwright/r5-knowledge-resources/lite).
+
 The first R02 candidate passed the same 16 desktop and mobile cases.
 [Candidate captures](output/playwright/r5-candidate) and the
 [pixel measurements](inventory/visual-comparison.json) compare 28 viewport

@@ -21,11 +21,11 @@ A19,guidelines entram no contexto,PARTIAL,tests/test_lineage_query_transport.py 
 A20,design system CRUD e vinculação,PASS,inventory/r5-a1-design-resources-verification.json
 A21,mockup aplica versão correta do design system,PASS,inventory/r5-a1-design-resources-verification.json
 A22,Help e About intactos.,CHECKPOINT,UI_PRESERVATION_REPORT.md
-A23,KB CRUD/preview,PARTIAL,tests/test_spec_c_knowledge_workspace_backend.py
+A23,KB CRUD/preview,PASS,inventory/r5-knowledge-resources-verification.json
 A24,Mermaid/diagrama CRUD/preview,PASS,inventory/r5-a1-mermaid-verification.json
 A25,HTML mockup CRUD/sanitização/preview,PASS,inventory/r5-a1-design-resources-verification.json
-A26,recursos em detalhe de entidade,PARTIAL,inventory/r5-a1-design-resources-verification.json; inventory/r5-a1-mockup-ancestry-verification.json
-A27,links cruzados não quebrados,PARTIAL,inventory/r5-a1-lineage-verification.json; inventory/r5-a1-mockup-ancestry-verification.json
+A26,recursos em detalhe de entidade,PARTIAL,inventory/r5-a1-design-resources-verification.json; inventory/r5-a1-mockup-ancestry-verification.json; inventory/r5-knowledge-resources-verification.json
+A27,links cruzados não quebrados,PARTIAL,inventory/r5-a1-lineage-verification.json; inventory/r5-a1-mockup-ancestry-verification.json; inventory/r5-knowledge-resources-verification.json
 A28,página Analytics acessível,CHECKPOINT,UI_PRESERVATION_REPORT.md
 A29,overview e filtros,PENDING,
 A30,coverage correta,PARTIAL,tests/test_spec_coverage_read.py
@@ -82,7 +82,7 @@ A80,"`pulse_next` e `pulse_report_progress` mantêm idempotência, atomicidade, 
 A81,"Gates de Ideation, Refinement e Spec permanecem em serviço e na UI.",PASS,inventory/r5-gate-policy-verification.json
 A82,Gates de Task/Test/Bug/Delivery são configuráveis por board e bloqueiam transições indevidas.,PASS,inventory/r5-gate-policy-verification.json
 A83,"Duas políticas diferentes produzem resultados determinísticos distintos, persistidos após restart.",PASS,inventory/r5-gate-policy-verification.json
-A84,"Resources e KB mantêm CRUD, edição, preview, escopo, versão e links existentes.",PENDING,
+A84,"Resources e KB mantêm CRUD, edição, preview, escopo, versão e links existentes.",PASS,inventory/r5-knowledge-resources-verification.json
 A85,"Mermaid arquitetural pode ser criado, renderizado e reeditado a partir do fonte versionado.",PASS,inventory/r5-a1-mermaid-verification.json
 A86,Erro de Mermaid não destrói resource anteriormente válido.,PASS,inventory/r5-a1-mermaid-verification.json
 A87,"Lineage/dependencies/`precedes` preservados em sua UI e motor original, independentes de Mermaid.",PASS,inventory/r5-a1-lineage-verification.json

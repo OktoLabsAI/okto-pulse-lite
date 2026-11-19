@@ -71,6 +71,19 @@ edit and restart exercise covered the Delivery Evidence Gate control.
 Focused suites passed 121 backend, 169 frontend and two installed Chromium tests.
 [Installed gate verification](inventory/r5-gate-policy-verification.json).
 
+A23 and A84 passed on the pinned baseline and the installed Lite wheel.
+The native Ideation, Refinement and Spec routes confirmed Knowledge creation,
+listing, preview, deletion and provenance. Chromium created and removed
+Spec Knowledge and uploaded, downloaded and deleted Card attachments. It
+reopened the retained Knowledge and attachment after restart on both runtimes.
+The same fixture verified separate reference and snapshot assignments, exact
+request replay, stale revision rejection and board isolation. On the installed
+Lite wheel, MCP listing matched REST and a Knowledge content edit remained
+searchable at the same source after restart. Fifteen routes and 27 referenced
+schemas matched the pinned OpenAPI. Focused runs passed 28 baseline backend,
+36 Lite backend and 53 frontend tests.
+[Paired Knowledge and Resources verification](inventory/r5-knowledge-resources-verification.json).
+
 The A1-13 revision checkpoint keeps legacy guideline metric definitions
 available for inspection and omits authoring controls from the editor.
 The closed REST patch accepts title, content and tags. Attempts to write

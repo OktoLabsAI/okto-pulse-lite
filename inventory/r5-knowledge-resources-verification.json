@@ -1,0 +1,214 @@
+{
+  "authority": [
+    "K09",
+    "A1-08"
+  ],
+  "upstream": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "shipped_frontend": true
+  },
+  "lite_wheel_sha256": "85e53da516df4a3f16b36133908d018b318357ebc653f5650782eb90fc5e547d",
+  "frontend_tree_sha256": "f56cc920f8e188565fdf76f6ce0fe44c72bb896c44ea7f4998796a738eea5d7a",
+  "isolation": "Two disposable homes. Both served their real frontends over loopback. No route interception.",
+  "native_crud": {
+    "ideation": {
+      "create": 201,
+      "read": 200,
+      "preview": "# Native recovery",
+      "delete": 204,
+      "read_after_delete": 404,
+      "resource_version": "1"
+    },
+    "refinement": {
+      "create": 201,
+      "read": 200,
+      "preview": "# Native recovery",
+      "delete": 204,
+      "read_after_delete": 404,
+      "resource_version": "1"
+    },
+    "spec": {
+      "created_in_ui": true,
+      "read_and_list": true,
+      "markdown_preview": true,
+      "deleted_in_ui": true,
+      "read_after_delete": 404
+    },
+    "attachment": {
+      "uploaded_downloaded_and_deleted_in_ui": true,
+      "read_after_delete": 404,
+      "different_board": 404,
+      "bytes": 54
+    }
+  },
+  "native_reference_and_snapshot": {
+    "scopeRevision": 2,
+    "items": [
+      {
+        "mode": "reference",
+        "resource_version": "1",
+        "stale": false,
+        "inherited": true,
+        "attachment_kind": "inherited_reference",
+        "source_type": "spec",
+        "source_revision": "1",
+        "content": "# Recovery steps\n\nUse the saved reference before retrying."
+      },
+      {
+        "mode": "snapshot",
+        "resource_version": "1",
+        "stale": false,
+        "inherited": true,
+        "attachment_kind": "inherited_reference",
+        "source_type": "spec",
+        "source_revision": "1",
+        "content": "# Recovery steps\n\nUse the saved reference before retrying."
+      }
+    ],
+    "canonicalDigestVerified": true,
+    "attachmentBytes": 54,
+    "stale_assignment_rejected": 409,
+    "same_assignment_replayed": true,
+    "different_board_effective_resources": 404,
+    "restart_equal_on_both_runtimes": true,
+    "upstream_projection": "The Workspace returns inherited_reference for both modes on these fixtures. The assignment endpoint preserves the distinct reference and snapshot modes.",
+    "temporal_regression_tests": "tests/test_spec_b_knowledge_propagation_e2e.py"
+  },
+  "installed_mcp": {
+    "reference": {
+      "source_id": "f20f5aac-eafb-4706-94e2-7ee4d1e0eac0",
+      "root_id": "71beb144-6fda-4206-87e9-5454bb5fb5a7",
+      "revision": "1",
+      "digest": "6f14f105133f4a6c065a0c7d07f786049f2f3b438ab52e0c375ed7fd897512af"
+    },
+    "snapshot": {
+      "source_id": "f20f5aac-eafb-4706-94e2-7ee4d1e0eac0",
+      "root_id": "71beb144-6fda-4206-87e9-5454bb5fb5a7",
+      "revision": "1",
+      "digest": "6f14f105133f4a6c065a0c7d07f786049f2f3b438ab52e0c375ed7fd897512af"
+    },
+    "mcp_edit": {
+      "title": "Revised workbook",
+      "resource_id": "c3c276ce-c7f0-4ce0-ada6-588071218b23",
+      "revision": "50d8156568f987790b32737387b4295e5800fa8809eef200534528fc8720dc38",
+      "source_hash": "631d50c926e81cd735b0223372449099e3eda054165e111058f90cc6e007a2b8",
+      "search_match": {
+        "type": "knowledge_base",
+        "id": "c3c276ce-c7f0-4ce0-ada6-588071218b23"
+      }
+    },
+    "list_matches_rest": true,
+    "read_matches_native_content": true,
+    "edit_replayed_and_stale_revision_rejected": true,
+    "restart_equal": true
+  },
+  "openapi": {
+    "identical_routes": {
+      "/api/v1/cards/{card_id}/knowledge-assignments": [
+        "GET",
+        "PUT"
+      ],
+      "/api/v1/cards/{card_id}/knowledge-assignments/drop": [
+        "POST"
+      ],
+      "/api/v1/cards/{card_id}/knowledge-assignments/refresh": [
+        "POST"
+      ],
+      "/api/v1/cards/{card_id}/knowledge": [
+        "GET"
+      ],
+      "/api/v1/cards/{card_id}/knowledge/{kb_id}": [
+        "GET"
+      ],
+      "/api/v1/cards/{card_id}/knowledge/{kb_id}/download": [
+        "GET"
+      ],
+      "/api/v1/ideations/{ideation_id}/knowledge": [
+        "GET",
+        "POST"
+      ],
+      "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}": [
+        "DELETE",
+        "GET"
+      ],
+      "/api/v1/refinements/{refinement_id}/knowledge": [
+        "GET",
+        "POST"
+      ],
+      "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}": [
+        "DELETE",
+        "GET"
+      ],
+      "/api/v1/specs/{spec_id}/knowledge": [
+        "GET",
+        "POST"
+      ],
+      "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}": [
+        "DELETE",
+        "GET"
+      ],
+      "/api/v1/attachments/{board_id}/{card_id}": [
+        "POST"
+      ],
+      "/api/v1/attachments/{board_id}/{card_id}/{attachment_id}": [
+        "DELETE",
+        "GET"
+      ],
+      "/api/v1/resource-gate/{entity_type}/{entity_id}/effective-resources": [
+        "GET"
+      ]
+    },
+    "identical_reachable_schemas": [
+      "AttachmentResponse",
+      "Body_upload_attachment_api_v1_attachments__board_id___card_id__post",
+      "HTTPValidationError",
+      "IdeationKnowledgeCreate",
+      "IdeationKnowledgeResponse",
+      "IdeationKnowledgeSummary",
+      "KnowledgeAssignmentDropRequest",
+      "KnowledgeAssignmentRefreshRequest",
+      "KnowledgeAssignmentReplaceRequest",
+      "KnowledgeAssignmentState",
+      "KnowledgeAssignmentTechnicalProjection",
+      "KnowledgeMutationAssignmentResponse",
+      "KnowledgeMutationResponse",
+      "KnowledgePropagationMode",
+      "KnowledgeRefreshItemResponse",
+      "KnowledgeRefreshResponse",
+      "KnowledgeRelevanceEntityType",
+      "KnowledgeRelevanceLinkRequest",
+      "KnowledgeSelectionState",
+      "KnowledgeTechnicalReadResponse",
+      "RefinementKnowledgeCreate",
+      "RefinementKnowledgeResponse",
+      "RefinementKnowledgeSummary",
+      "SpecKnowledgeCreate",
+      "SpecKnowledgeResponse",
+      "SpecKnowledgeSummary",
+      "ValidationError"
+    ]
+  },
+  "unchanged_ui_component_sources": [
+    "resources/KnowledgeWorkspace.tsx",
+    "specs/SpecKnowledgeResources.tsx",
+    "refinements/RefinementResourcesPanel.tsx",
+    "kanban/CardKnowledgeTab.tsx",
+    "kanban/CardResourcesPanel.tsx"
+  ],
+  "tests": {
+    "baseline_pytest_passed": 28,
+    "lite_pytest_passed": 36,
+    "lite_vitest_passed": 53,
+    "chromium_passed_each_runtime": 2,
+    "browser_suite": "frontend/tests/e2e/installed-knowledge-resources.spec.ts"
+  },
+  "screenshots": {
+    "output/playwright/r5-knowledge-resources/baseline/card-attachments.png": "968209f8971ff3c6e3b975fbd8cc9bcfcf3f802141514be95a89127f3452c043",
+    "output/playwright/r5-knowledge-resources/baseline/card-knowledge.png": "f178d2181c8fbe16308c9cc832db32d48054512771c4a1dd52cdc2dc2b657428",
+    "output/playwright/r5-knowledge-resources/baseline/spec-knowledge.png": "d81e905e7fb0aa2cdcfce236d5ecd4bf9d8914a18dcd4b70021ff96e38c0d046",
+    "output/playwright/r5-knowledge-resources/lite/card-attachments.png": "968209f8971ff3c6e3b975fbd8cc9bcfcf3f802141514be95a89127f3452c043",
+    "output/playwright/r5-knowledge-resources/lite/card-knowledge.png": "3495f9e349df763fb2851e717e31db56ada88370e39862a63f6604c1105c36f4",
+    "output/playwright/r5-knowledge-resources/lite/spec-knowledge.png": "0ae8d042479159ce24881264fdcf7a620a8f7fa03180ec4f6535627b748ff713"
+  }
+}
