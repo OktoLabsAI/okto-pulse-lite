@@ -14,7 +14,7 @@ from pulse_lite.api.auth_deps import require_user
 from pulse_lite.api.deps import get_unit_of_work
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from pulse_lite.inbound.lite_mcp_context import read_board_context
-from pulse_lite.inbound.lite_mcp_read import read_guide, read_lineage
+from pulse_lite.inbound.lite_mcp_read import read_entity, read_guide, read_lineage
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.kg.interfaces.graph_errors import GraphQueryTimeout
 from core.ports.lineage_query import LineageSnapshot, LineageNode, LineageRelation
@@ -199,3 +199,38 @@ async def test_lite_board_context_preserves_effective_policies_and_exact_resourc
     api.actor.permissions.remove("design_system.board_link.read")
     with pytest.raises(PermissionDeniedError):
         await read_board_context(**arguments)
+
+
+@pytest.mark.asyncio
+async def test_lite_entity_reads_use_bounded_board_and_story_projections(api):
+    now = datetime.now(timezone.utc)
+    board = await api.uow.boards.get("board")
+    board.name, board.description, board.created_at, board.updated_at = "Read board", None, now, now
+    api.uow.begin_consistent_read = AsyncMock()
+    story = SimpleNamespace(
+        id="story-1", board_id="board", topic_id="topic-1", title="Deliver current results",
+        description="Explain the active result.", actor=None, goal=None, benefit=None, labels=[],
+        status="draft", assignee_id=None, created_by="owner", created_at=now, updated_at=now,
+        topic=SimpleNamespace(id="topic-1", board_id="board", name="Delivery", description=None,
+                              created_by="owner", created_at=now, updated_at=now),
+    )
+    api.uow.services.stories = SimpleNamespace(get_story=AsyncMock(return_value=story))
+    scope = {"board_id": "board", "actor": api.actor, "uow": api.uow}
+    validator = _output_validator()
+
+    board_read = await read_entity(**scope, target_type="board", target_id=None)
+    validator.validate(board_read)
+    assert board_read["result"]["name"] == "Read board"
+    assert set(board_read["result"]).isdisjoint({"agents", "cards"})
+
+    arguments = {**scope, "target_type": "story", "target_id": story.id}
+    summary = await read_entity(**arguments)
+    full = await read_entity(**arguments, profile="full")
+    validator.validate(summary)
+    validator.validate(full)
+    assert summary["revision"] == full["revision"] == now.isoformat()
+    assert "topic" not in summary["result"]
+    assert full["result"]["topic"]["name"] == "Delivery"
+    story.board_id = "unrelated-board"
+    with pytest.raises(EntityNotFoundError):
+        await read_entity(**arguments)

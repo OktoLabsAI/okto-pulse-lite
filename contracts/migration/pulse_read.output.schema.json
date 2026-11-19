@@ -92,6 +92,24 @@
             },
             {
               "$ref": "#/$defs/LiteOperationalResource"
+            },
+            {
+              "$ref": "#/$defs/BoardSummary"
+            },
+            {
+              "$ref": "#/$defs/StorySummary"
+            },
+            {
+              "$ref": "#/$defs/IdeationSummary"
+            },
+            {
+              "$ref": "#/$defs/RefinementSummary"
+            },
+            {
+              "$ref": "#/$defs/SpecSummary"
+            },
+            {
+              "$ref": "#/$defs/CardSummary"
             }
           ]
         },
@@ -1532,6 +1550,75 @@
       "title": "BoardSettings",
       "description": "Board-level settings for governance rules."
     },
+    "BoardSummary": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "owner_id": {
+          "type": "string",
+          "title": "Owner Id"
+        },
+        "realm_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Realm Id"
+        },
+        "settings": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoardSettings"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "owner_id",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "BoardSummary",
+      "description": "Schema for board summary (without nested items)."
+    },
     "BusinessRule": {
       "properties": {
         "verification": {
@@ -2189,6 +2276,271 @@
       ],
       "title": "CardScenarioReferenceContext"
     },
+    "CardSummary": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "spec_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Spec Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "validation",
+            "rejected",
+            "on_hold",
+            "done",
+            "cancelled"
+          ],
+          "title": "Status"
+        },
+        "priority": {
+          "$ref": "#/$defs/CardPriority"
+        },
+        "position": {
+          "type": "integer",
+          "title": "Position"
+        },
+        "assignee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assignee Id"
+        },
+        "created_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Created By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        },
+        "due_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Due Date"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Labels"
+        },
+        "test_scenario_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Test Scenario Ids"
+        },
+        "conclusions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ConclusionEntrySummary"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Conclusions"
+        },
+        "card_type": {
+          "$ref": "#/$defs/CardType"
+        },
+        "origin_task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Origin Task Id"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Severity"
+        },
+        "linked_test_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Test Task Ids"
+        },
+        "archived": {
+          "type": "boolean",
+          "title": "Archived"
+        },
+        "open_qa_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Open Qa Count"
+        },
+        "current_rejection_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Rejection Kind"
+        },
+        "current_rejection_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Rejection Id"
+        },
+        "current_rejection_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Rejection Code"
+        },
+        "current_rejection_summary": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1024
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Rejection Summary"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "board_id",
+        "spec_id",
+        "title",
+        "description",
+        "status",
+        "priority",
+        "position",
+        "assignee_id",
+        "created_by",
+        "created_at",
+        "updated_at",
+        "due_date",
+        "labels",
+        "test_scenario_ids",
+        "conclusions",
+        "card_type",
+        "origin_task_id",
+        "severity",
+        "linked_test_task_ids",
+        "archived"
+      ],
+      "title": "CardSummary",
+      "description": "Canonical lean card projection used by native column batches and pages.\n\nPersisted fields are explicit at the transport boundary. Sensitive\nprojections such as ``open_qa_count`` are omitted when the actor lacks\ntheir dedicated read capability."
+    },
     "CardSummaryForSpec": {
       "properties": {
         "id": {
@@ -2242,6 +2594,16 @@
       ],
       "title": "CardSummaryForSpec",
       "description": "Minimal card summary used inside spec responses."
+    },
+    "CardType": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "bug",
+        "test"
+      ],
+      "title": "CardType",
+      "description": "Card type enum — normal task, bug, or test."
     },
     "ChoiceOption": {
       "properties": {
@@ -2566,6 +2928,64 @@
       ],
       "title": "ConclusionEntry",
       "description": "A single conclusion entry (full projection).\n\nRead-tolerant for ``impact_evidence`` (FR-3): a malformed or\nunknown-version stored block normalizes to ``None`` instead of failing\nthe card read. Write strictness lives in ``CardMove``/MCP input parsing,\nnever here."
+    },
+    "ConclusionEntrySummary": {
+      "properties": {
+        "text": {
+          "type": "string",
+          "title": "Text"
+        },
+        "author_id": {
+          "type": "string",
+          "title": "Author Id"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "completeness": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Completeness"
+        },
+        "completeness_justification": {
+          "type": "string",
+          "title": "Completeness Justification"
+        },
+        "drift": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Drift"
+        },
+        "drift_justification": {
+          "type": "string",
+          "title": "Drift Justification"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "move_to_validation",
+            "move_to_done"
+          ],
+          "title": "Source"
+        }
+      },
+      "type": "object",
+      "required": [
+        "text",
+        "author_id",
+        "created_at",
+        "completeness",
+        "completeness_justification",
+        "drift",
+        "drift_justification",
+        "source"
+      ],
+      "title": "ConclusionEntrySummary",
+      "description": "Lean conclusion entry for paginated projections (FR-4/AC-5).\n\nDeliberately has NO ``impact_evidence`` field: the block is served only\nby the full projections (CardResponse, get_task_conclusions). Parsing a\nstored dict that carries the block simply ignores it here."
     },
     "Decision": {
       "properties": {
@@ -4002,6 +4422,203 @@
       ],
       "title": "IdeationStatus",
       "description": "Ideation lifecycle status."
+    },
+    "IdeationSummary": {
+      "description": "Schema for ideation summary.",
+      "properties": {
+        "scope_assessment": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope Assessment"
+        },
+        "open_qa_count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Open Qa Count"
+        },
+        "active_refinement_count": {
+          "default": 0,
+          "title": "Active Refinement Count",
+          "type": "integer"
+        },
+        "active_spec_count": {
+          "default": 0,
+          "title": "Active Spec Count",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "board_id": {
+          "title": "Board Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "problem_statement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Problem Statement"
+        },
+        "complexity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdeationComplexity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/IdeationStatus"
+        },
+        "edition": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Edition",
+          "type": "integer"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "assignee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assignee Id"
+        },
+        "created_by": {
+          "title": "Created By",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Labels"
+        },
+        "architecture_designs": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ArchitectureDesignSummary"
+          },
+          "title": "Architecture Designs",
+          "type": "array"
+        },
+        "archived": {
+          "default": false,
+          "title": "Archived",
+          "type": "boolean"
+        },
+        "pre_archive_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pre Archive Status"
+        },
+        "skip_ambiguity_gate": {
+          "default": false,
+          "title": "Skip Ambiguity Gate",
+          "type": "boolean"
+        },
+        "skip_ambiguity_gate_edition": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skip Ambiguity Gate Edition"
+        }
+      },
+      "required": [
+        "id",
+        "board_id",
+        "title",
+        "description",
+        "problem_statement",
+        "complexity",
+        "status",
+        "version",
+        "assignee_id",
+        "created_by",
+        "created_at",
+        "updated_at",
+        "labels"
+      ],
+      "title": "IdeationSummary",
+      "type": "object"
     },
     "ImpactEvidence": {
       "properties": {

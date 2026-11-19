@@ -98,6 +98,41 @@
           "target_id"
         ]
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "story",
+              "ideation",
+              "refinement",
+              "spec",
+              "task",
+              "test",
+              "bug"
+            ]
+          }
+        },
+        "required": [
+          "target_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "target_id"
+        ],
+        "properties": {
+          "profile": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "full"
+            ]
+          }
+        }
+      }
     }
   ]
 }

@@ -200,6 +200,18 @@ def input_for(models: dict, tools: dict) -> dict:
                 "if": {"properties": {"target_type": constant("resource")}, "required": ["target_type"]},
                 "then": {"required": ["target_id"]},
             },
+            {
+                "if": {
+                    "properties": {
+                        "target_type": choices("story", "ideation", "refinement", "spec", "task", "test", "bug"),
+                    },
+                    "required": ["target_type"],
+                },
+                "then": {
+                    "required": ["target_id"],
+                    "properties": {"profile": choices("summary", "full")},
+                },
+            },
         ]),
         "pulse_next": closed({
             **board, "target_type": targets, "target_id": IDENTIFIER, **paging,
@@ -331,7 +343,12 @@ def output_for() -> dict:
         },
         "pulse_list": {"items": array(entity), "next_cursor": nullable(CURSOR), "total_hint": nullable(REVISION)},
         "pulse_read": {
-            "result": {"anyOf": [entity, ref("LineageResponse"), ref("LiteBoardContext"), ref("LiteOperationalResource")]},
+            "result": {"anyOf": [
+                entity, ref("LineageResponse"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
+                *(ref(name) for name in (
+                    "BoardSummary", "StorySummary", "IdeationSummary", "RefinementSummary", "SpecSummary", "CardSummary",
+                )),
+            ]},
             "revision": {"anyOf": [REVISION, IDENTIFIER]},
             "provenance": array(ref("LiteEntityReference")),
         },
@@ -479,14 +496,16 @@ def draft_examples() -> dict:
 
 def main() -> None:
     from jsonschema import Draft202012Validator
+    from core.models.schemas import IdeationSummary
     from pulse_lite.inbound.lite_mcp_context import LiteBoardContext
 
     baseline = read_json(INVENTORY / "baseline-openapi.json")["components"]["schemas"]
     models = convert_refs(baseline) | lite_models()
-    board_context = LiteBoardContext.model_json_schema(mode="serialization")
-    for name, model in board_context.pop("$defs").items():
-        models.setdefault(name, model)
-    models["LiteBoardContext"] = board_context
+    for model in (LiteBoardContext, IdeationSummary):
+        projected = model.model_json_schema(mode="serialization")
+        for name, definition in projected.pop("$defs", {}).items():
+            models.setdefault(name, definition)
+        models[model.__name__] = projected
     resource_schema = read_json(CONTRACTS / "operational-resource.schema.json")
     models["LiteOperationalResource"] = {
         key: value for key, value in resource_schema.items() if key not in {"$schema", "$id"}
