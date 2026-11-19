@@ -9,7 +9,7 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
@@ -19,22 +19,35 @@
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1
         },
         "patch": {
           "type": "object",
           "properties": {
             "title": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "given": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "when": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "then": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "scenario_type": {
               "default": "integration",
@@ -82,6 +95,23 @@
                 }
               ],
               "default": null
+            },
+            "linked_task_ids": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "uniqueItems": true,
+                  "maxItems": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
           },
           "additionalProperties": false,
@@ -98,6 +128,7 @@
         "board_id",
         "spec_id",
         "request_id",
+        "expected_revision",
         "patch"
       ]
     },
@@ -107,23 +138,24 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
         "spec_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
         },
-        "scenario_id": {
+        "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "expected_revision": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 1
         },
-        "request_id": {
+        "scenario_id": {
           "type": "string",
           "minLength": 1,
           "maxLength": 255
@@ -132,20 +164,24 @@
           "type": "object",
           "properties": {
             "title": {
-              "default": "",
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "given": {
-              "default": "",
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "when": {
-              "default": "",
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "then": {
-              "default": "",
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
             },
             "scenario_type": {
               "default": null,
@@ -178,18 +214,17 @@
               "type": "string"
             },
             "clear": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "notes",
+                  "linked_criteria",
+                  "verification_method"
+                ]
+              },
+              "uniqueItems": true,
+              "minItems": 1
             },
             "verification_method": {
               "anyOf": [
@@ -217,9 +252,9 @@
       "required": [
         "board_id",
         "spec_id",
-        "scenario_id",
-        "expected_revision",
         "request_id",
+        "expected_revision",
+        "scenario_id",
         "patch"
       ]
     }

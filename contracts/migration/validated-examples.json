@@ -173,6 +173,7 @@
       "board_id": "board-1",
       "request_id": "request-1",
       "spec_id": "spec-1",
+      "expected_revision": 3,
       "patch": {
         "text": "Lists current validation outcomes"
       }
@@ -181,6 +182,7 @@
       "board_id": "board-1",
       "request_id": "request-1",
       "spec_id": "spec-1",
+      "expected_revision": 3,
       "patch": {
         "text": "Lists current validation outcomes"
       },
@@ -200,6 +202,7 @@
       "board_id": "board-1",
       "request_id": "request-1",
       "spec_id": "spec-1",
+      "expected_revision": 3,
       "patch": {
         "title": "Delivery summary",
         "given": "A board",
@@ -211,6 +214,7 @@
       "board_id": "board-1",
       "request_id": "request-1",
       "spec_id": "spec-1",
+      "expected_revision": 3,
       "patch": {
         "title": "Delivery summary",
         "given": "A board",

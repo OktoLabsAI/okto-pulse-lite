@@ -7,23 +7,7 @@
       "type": "object",
       "properties": {
         "criterion": {
-          "type": "object",
-          "properties": {
-            "id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "text": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "id",
-            "text"
-          ]
+          "$ref": "#/$defs/LiteCriterion"
         },
         "revision": {
           "type": "integer",
@@ -57,6 +41,165 @@
     }
   ],
   "$defs": {
+    "CriterionRequirementLink": {
+      "additionalProperties": false,
+      "description": "Same-Spec obligation identity and optional authored aspect of its condition.",
+      "properties": {
+        "requirement_type": {
+          "enum": [
+            "functional_requirement",
+            "technical_requirement",
+            "integration_requirement",
+            "observability_requirement",
+            "business_rule"
+          ],
+          "title": "Requirement Type",
+          "type": "string"
+        },
+        "requirement_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "aspect": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Aspect"
+        }
+      },
+      "required": [
+        "requirement_type",
+        "requirement_id"
+      ],
+      "title": "CriterionRequirementLink",
+      "type": "object"
+    },
+    "LiteCriterion": {
+      "additionalProperties": false,
+      "properties": {
+        "verification_profile": {
+          "anyOf": [
+            {
+              "enum": [
+                "functional",
+                "integration",
+                "technical",
+                "operational"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verification Profile"
+        },
+        "requirement_links": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/CriterionRequirementLink"
+              },
+              "maxItems": 100,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requirement Links"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "locale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locale"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linked Task Ids"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "LiteCriterion",
+      "type": "object"
+    },
     "LiteEntityReference": {
       "type": "object",
       "properties": {

@@ -32,14 +32,16 @@ from pulse_lite.adapters.mcp_host import (
     CommunityApiKeySessionMiddleware, CommunityMcpRuntimeCompositionMiddleware,
     _OutcomeToolResult, _sqlite_contention_outcome,
 )
-from pulse_lite.adapters.sqlalchemy_lite_progress import LiteProgressConflict
+from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.inbound.lite_mcp_context import read_board_context
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_list import (
     LiteWorkListFilter, list_board_work, list_effective_resources, list_spec_children,
 )
-from pulse_lite.inbound.lite_mcp_progress import LiteProgressError, next_progress, report_progress
+from pulse_lite.inbound.lite_mcp_progress import next_progress, report_progress
 from pulse_lite.inbound.lite_mcp_read import read_dependencies, read_entity, read_guide, read_lineage
 from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
+from pulse_lite.inbound.lite_mcp_spec_children import save_criterion, save_scenario
 
 
 ResolveBoardActor = Callable[[str], Awaitable[ActorContext | None]]
@@ -186,13 +188,13 @@ class _LiteTool(Tool):
             return _error("UNSUPPORTED_ACTION", "This projection is unavailable.", reason=str(exc))
         except UnsupportedRelation as exc:
             return _error("UNSUPPORTED_ACTION", "This relation is unavailable.", reason=str(exc))
-        except LiteProgressError as exc:
+        except LiteToolError as exc:
             return _error(exc.code, str(exc), retryable=exc.retryable, reason=exc.reason)
-        except LiteProgressConflict as exc:
+        except LiteMutationConflict as exc:
             reason = str(exc)
             if reason == "request_id_reused":
-                return _error("CONFLICT", "Use a new request ID for different report contents.", reason=reason)
-            return _error("CONFLICT", "The progress scope changed. Refresh the guide.", retryable=True, reason=reason)
+                return _error("CONFLICT", "Use a new request ID for different contents.", reason=reason)
+            return _error("CONFLICT", "The scope changed. Refresh the current revision.", retryable=True, reason=reason)
         except OperationalError as exc:
             if _sqlite_contention_outcome(exc) is None:
                 raise
@@ -216,12 +218,14 @@ class _LiteTool(Tool):
 def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWork) -> FastMCP:
     """Build the Lite catalog for protocol verification before cutover."""
     host = FastMCP("Pulse Lite", mask_error_details=True, strict_input_validation=False)
-    for name, description, handler, read_only in (
-        ("pulse_read", "Read a board-scoped entity, context, lineage or guide.", _read, True),
-        ("pulse_list", "List work within a board in bounded pages.", _list, True),
-        ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True),
-        ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False),
-        ("pulse_relation_save", "Add or remove a precedence relation between Specs.", save_relation, False),
+    for name, description, handler, read_only, commit_on_success in (
+        ("pulse_read", "Read a board-scoped entity, context, lineage or guide.", _read, True, False),
+        ("pulse_list", "List work within a board in bounded pages.", _list, True, False),
+        ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),
+        ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),
+        ("pulse_relation_save", "Add or remove a precedence relation between Specs.", save_relation, False, False),
+        ("pulse_criterion_save", "Create an implementation criterion or edit a Draft criterion.", save_criterion, False, True),
+        ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),
     ):
         tool = _LiteTool(
             name=name, description=description,
@@ -231,7 +235,7 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
         tool._resolve_actor = resolve_actor
         tool._open_uow = open_uow
         tool._handler = handler
-        tool._commit_on_success = handler is report_progress
+        tool._commit_on_success = commit_on_success
         tool._input_validator = Draft202012Validator(tool.parameters)
         tool._output_validator = Draft202012Validator(tool.output_schema)
         host.add_tool(tool)

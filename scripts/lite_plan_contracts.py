@@ -93,6 +93,19 @@ def save(identity: str, create: dict, patch: dict, **scope: dict) -> dict:
     ]}
 
 
+def versioned_spec_child(identity: str, create: dict, patch: dict) -> dict:
+    shared = {
+        "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+        "spec_id": IDENTIFIER,
+        "request_id": IDENTIFIER | {"pattern": r"\S"},
+        "expected_revision": {"type": "integer", "minimum": 1},
+    }
+    return {"oneOf": [
+        closed({**shared, "patch": create}, *shared, "patch"),
+        closed({**shared, identity: IDENTIFIER, "patch": patch}, *shared, identity, "patch"),
+    ]}
+
+
 def input_for(models: dict, tools: dict) -> dict:
     def dto(name: str, *, patch: bool = False) -> dict:
         schema = models[name]
@@ -149,9 +162,19 @@ def input_for(models: dict, tools: dict) -> dict:
     scenario_patch = previous_fields(
         "update_test_scenario", "board_id", "spec_id", "scenario_id", "expected_spec_version", patch=True,
     )
+    cards = array(IDENTIFIER, uniqueItems=True, maxItems=100)
+    for fields in (scenario_create["properties"], scenario_patch["properties"]):
+        for key in ("title", "given", "when", "then"):
+            fields[key] = TEXT | {"pattern": r"\S"}
+    scenario_create["properties"]["linked_task_ids"] = nullable(cards)
+    scenario_patch["properties"]["clear"] = array(
+        choices("notes", "linked_criteria", "verification_method"), uniqueItems=True, minItems=1,
+    )
     criterion = closed({
-        "text": TEXT, "requirement_ids": array(IDENTIFIER, uniqueItems=True),
-        "card_ids": array(IDENTIFIER, uniqueItems=True),
+        **{key: field for key, field in models["LiteCriterion"]["properties"].items()
+           if key not in {"id", "status"}},
+        "text": TEXT | {"pattern": r"\S"},
+        "linked_task_ids": nullable(cards),
     }, "text")
     relation = closed({
         **board, "source": ref("LiteEntityReference"), "target": ref("LiteEntityReference"),
@@ -287,10 +310,10 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_discovery_save": {"oneOf": discovery_variants},
         "pulse_spec_save": save("spec_id", dto("SpecCreate"), dto("SpecUpdate", patch=True), **board),
         "pulse_requirement_save": {"oneOf": requirement_variants},
-        "pulse_criterion_save": save(
-            "criterion_id", criterion, closed(criterion["properties"], minProperties=1), **scope,
+        "pulse_criterion_save": versioned_spec_child(
+            "criterion_id", criterion, closed(criterion["properties"], minProperties=1),
         ),
-        "pulse_scenario_save": save("scenario_id", scenario_create, scenario_patch, **scope),
+        "pulse_scenario_save": versioned_spec_child("scenario_id", scenario_create, scenario_patch),
         "pulse_card_save": {"oneOf": card_variants},
         "pulse_report_progress": closed({
             **board, "card_id": IDENTIFIER, **concurrent, "summary": TEXT,
@@ -535,7 +558,7 @@ def output_for() -> dict:
         },
         "pulse_requirement_save": {"requirement": requirement, "revision": REVISION},
         "pulse_criterion_save": {
-            "criterion": closed({"id": IDENTIFIER, "text": TEXT}, "id", "text"),
+            "criterion": ref("LiteCriterion"),
             "revision": REVISION, "ownership": array(ref("LiteEntityReference")),
         },
         "pulse_scenario_save": {"scenario": ref("TestScenario"), "revision": REVISION, "linked_cards": array(IDENTIFIER)},
@@ -641,9 +664,10 @@ def draft_examples() -> dict:
         },
         "pulse_spec_save": {**board, **request, "patch": {"title": "Example spec"}},
         "pulse_requirement_save": {**spec, "kind": "functional", "patch": {"text": "Show a delivery summary"}},
-        "pulse_criterion_save": {**spec, "patch": {"text": "Lists current validation outcomes"}},
+        "pulse_criterion_save": {**spec, "expected_revision": 3, "patch": {"text": "Lists current validation outcomes"}},
         "pulse_scenario_save": {
-            **spec, "patch": {"title": "Delivery summary", "given": "A board", "when": "I open it", "then": "I see status"},
+            **spec, "expected_revision": 3,
+            "patch": {"title": "Delivery summary", "given": "A board", "when": "I open it", "then": "I see status"},
         },
         "pulse_card_save": {**spec, "card_type": "task", "patch": {"title": "Show the delivery summary"}},
         "pulse_report_progress": {
@@ -678,10 +702,12 @@ def main() -> None:
     from core.models.schemas import IdeationSummary
     from pulse_lite.inbound.lite_mcp_context import LiteBoardContext
     from pulse_lite.inbound.lite_mcp_list import LiteWorkListItem
+    from pulse_lite.inbound.lite_mcp_spec_children import LiteCriterion
 
     baseline = read_json(INVENTORY / "baseline-openapi.json")["components"]["schemas"]
     models = convert_refs(baseline) | lite_models()
-    for model in (LiteBoardContext, IdeationSummary, LiteWorkListItem, CriterionRequirementLink, KnowledgeRelevanceLinkRequest):
+    for model in (LiteBoardContext, IdeationSummary, LiteWorkListItem, CriterionRequirementLink,
+                  KnowledgeRelevanceLinkRequest, LiteCriterion):
         projected = model.model_json_schema(mode="serialization")
         for name, definition in projected.pop("$defs", {}).items():
             models.setdefault(name, definition)

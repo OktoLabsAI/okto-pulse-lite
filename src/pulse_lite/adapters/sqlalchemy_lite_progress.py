@@ -14,7 +14,7 @@ from core.events.types import CardMoved, StructuredSpecEntityCreated
 from pulse_lite.adapters.sqlalchemy_models import Card, DomainEventRow, LiteMutationReceiptRow, LiteProgressResultRow, Spec
 
 
-class LiteProgressConflict(ValueError):
+class LiteMutationConflict(ValueError):
     """The caller must refresh its scope or choose a new request ID."""
 
 
@@ -30,7 +30,7 @@ class CommunityLiteProgressStore:
         if row is None:
             return None
         if row.request_digest != request_digest:
-            raise LiteProgressConflict("request_id_reused")
+            raise LiteMutationConflict("request_id_reused")
         return row.response
 
     def remember(
@@ -77,6 +77,15 @@ class CommunityLiteProgressStore:
         return tuple(await self.session.scalars(
             select(Card.status).where(*self._active_cards(board_id, spec_id)).distinct().order_by(Card.status)
         ))
+
+    async def scenario_card_links(
+        self, *, board_id: str, spec_id: str, scenario_id: str, declared_card_ids: frozenset[str],
+    ) -> list[str]:
+        cards = await self.session.execute(
+            select(Card.id, Card.test_scenario_ids).where(*self._active_cards(board_id, spec_id))
+        )
+        return sorted(identity for identity, links in cards
+                      if identity in declared_card_ids or scenario_id in (links or ()))
 
     async def scenarios_created_after_completion(
         self, *, board_id: str, spec_id: str, card_id: str, scenario_ids: tuple[str, ...],
@@ -139,7 +148,7 @@ class CommunityLiteProgressStore:
             where=LiteProgressResultRow.board_id == board_id,
         ).returning(LiteProgressResultRow.item_id))
         if stored_id is None:
-            raise LiteProgressConflict("result_scope_changed")
+            raise LiteMutationConflict("result_scope_changed")
 
     async def advance_card_revision(
         self, *, board_id: str, spec_id: str, card_id: str, expected_revision: int,
@@ -154,7 +163,7 @@ class CommunityLiteProgressStore:
             ).values(policy_version=Card.policy_version + 1).returning(Card.policy_version)
         )
         if revision is None:
-            raise LiteProgressConflict("card_revision_changed")
+            raise LiteMutationConflict("card_revision_changed")
         return revision
 
     async def advance_related_card_revisions(

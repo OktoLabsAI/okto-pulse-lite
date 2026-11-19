@@ -14,18 +14,11 @@ from core.application.use_cases.mutation_permissions import entity_state
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
 from pulse_lite.adapters.lite_operational_resources import operational_resources
-from pulse_lite.adapters.sqlalchemy_lite_progress import LiteProgressConflict
+from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_context import effective_board_policy
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
-
-
-class LiteProgressError(ValueError):
-    def __init__(self, code: str, reason: str, message: str, *, retryable: bool = False) -> None:
-        super().__init__(message)
-        self.code = code
-        self.reason = reason
-        self.retryable = retryable
 
 
 _PENDING_REASONS = {
@@ -201,12 +194,12 @@ async def _guide(
     if cursor is not None:
         match = _CURSOR.fullmatch(cursor)
         if match is None:
-            raise LiteProgressError("VALIDATION_ERROR", "progress_cursor_invalid", "The guide cursor is invalid.")
+            raise LiteToolError("VALIDATION_ERROR", "progress_cursor_invalid", "The guide cursor is invalid.")
         if match[1] != identity:
-            raise LiteProgressError("CONFLICT", "progress_cursor_stale", "The guide changed. Read the first page again.", retryable=True)
+            raise LiteToolError("CONFLICT", "progress_cursor_stale", "The guide changed. Read the first page again.", retryable=True)
         offset = int(match[2])
         if offset >= len(pending):
-            raise LiteProgressError("VALIDATION_ERROR", "progress_cursor_invalid", "The guide cursor is invalid.")
+            raise LiteToolError("VALIDATION_ERROR", "progress_cursor_invalid", "The guide cursor is invalid.")
     end = offset + limit
     return {
         **payload, "pending": pending[offset:end],
@@ -225,7 +218,7 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
     board_id, card_id = arguments["board_id"], arguments["card_id"]
     target = await _target(board_id, "card", card_id, actor, uow)
     if target.spec is None:
-        raise LiteProgressError("POLICY_BLOCKED", "progress_spec_required", "Link the Card to a Spec before reporting progress.")
+        raise LiteToolError("POLICY_BLOCKED", "progress_spec_required", "Link the Card to a Spec before reporting progress.")
     criteria = arguments.get("criterion_results", [])
     scenarios = arguments.get("scenario_results", [])
     permissions = [PermissionRequirement("card.conclusion.write")]
@@ -251,18 +244,18 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
     if replay is not None:
         return replay
     if target.revision != expected_revision:
-        raise LiteProgressConflict("card_revision_changed")
+        raise LiteMutationConflict("card_revision_changed")
     if target.spec.version != expected_spec_revision:
-        raise LiteProgressConflict("spec_revision_changed")
+        raise LiteMutationConflict("spec_revision_changed")
     if entity_state(target.spec) != "in_progress" or target.status == "cancelled":
-        raise LiteProgressError("POLICY_BLOCKED", "progress_lifecycle", "Report progress on an active Card in a Spec in progress.")
+        raise LiteToolError("POLICY_BLOCKED", "progress_lifecycle", "Report progress on an active Card in a Spec in progress.")
 
     scope = await store.authored_scope(board_id=board_id, spec_id=spec_id)
     if scope is None or card_id not in scope.card_ids:
         raise EntityNotFoundError("card", card_id)
     done = target.status == "done"
     if done and (criteria or not scenarios):
-        raise LiteProgressError("POLICY_BLOCKED", "progress_reopen_required", "Reopen the Card or report its implementation through a corrective Bug.")
+        raise LiteToolError("POLICY_BLOCKED", "progress_reopen_required", "Reopen the Card or report its implementation through a corrective Bug.")
     heads = await store.results(board_id=board_id, spec_id=spec_id) if done else {}
     new_scenarios = await store.scenarios_created_after_completion(
         board_id=board_id, spec_id=spec_id, card_id=card_id,
@@ -273,18 +266,18 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
     for kind, patches, subjects in (("criterion", criteria, scope.criteria), ("scenario", scenarios, scope.scenarios)):
         ids = [patch[f"{kind}_id"] for patch in patches]
         if len(ids) != len(set(ids)):
-            raise LiteProgressError("VALIDATION_ERROR", "duplicate_progress_item", "Each result may appear only once in a report.")
+            raise LiteToolError("VALIDATION_ERROR", "duplicate_progress_item", "Each result may appear only once in a report.")
         for item_id, patch in zip(ids, patches, strict=True):
             subject = subjects.get(item_id)
             if subject is None or card_id not in subject.card_ids:
                 raise EntityNotFoundError(kind, item_id)
             if subject.digest is None or (kind == "criterion" and len(subject.card_ids) != 1):
-                raise LiteProgressError("POLICY_BLOCKED", "progress_scope_unresolved", "Resolve the item's ownership or authored references before reporting.")
+                raise LiteToolError("POLICY_BLOCKED", "progress_scope_unresolved", "Resolve the item's ownership or authored references before reporting.")
             if kind == "scenario":
                 if patch["validated_revision"] != expected_spec_revision:
-                    raise LiteProgressConflict("scenario_revision_changed")
+                    raise LiteMutationConflict("scenario_revision_changed")
                 if done and (item_id not in new_scenarios or (kind, item_id) in heads):
-                    raise LiteProgressError("POLICY_BLOCKED", "progress_reopen_required", "Only a newly authored scenario can receive its first result on a completed Card.")
+                    raise LiteToolError("POLICY_BLOCKED", "progress_reopen_required", "Only a newly authored scenario can receive its first result on a completed Card.")
                 related_ids.update(subject.card_ids)
             updates.append((kind, item_id, subject.digest, patch))
 

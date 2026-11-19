@@ -131,3 +131,12 @@ keep the Spec edition, validation record and prior structured content. The
 Add Test Scenario panel sends the same snapshot-backed request. Native
 scenario creation events provide the history required for a first result on
 a completed Card.
+
+`pulse_criterion_save` calls the structured child writer, preserving the
+typed requirement references, verification profile and Card links.
+`pulse_scenario_save` calls the guarded Spec scenario append on creation and
+the native scenario body editor on an update. The body editor's existing
+immediate-commit behavior remains the default. The Lite adapter commits it
+with the receipt after validating the response. Both operations check the
+parent Spec revision and support exact retry on the existing format 409
+receipt table.

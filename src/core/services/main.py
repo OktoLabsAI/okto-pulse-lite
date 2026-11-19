@@ -9715,6 +9715,7 @@ class SpecService:
         linked_criteria: list[str] | None = None,
         notes: str | None = None,
         clear: list[str] | None = None,
+        commit_changes: bool = True,
     ) -> dict:
         """Edit the BODY of a test scenario (spec 6f1e75bf, FR2/FR5).
 
@@ -9857,7 +9858,8 @@ class SpecService:
                 },
             ),
         )
-        await _application_commit(self.db)
+        if commit_changes:
+            await _application_commit(self.db)
         logging.getLogger("okto_pulse.spec.test_scenario").info(
             "test_scenario.body_changed scenario=%s spec=%s fields=%s invalidated=%s",
             scenario_id,

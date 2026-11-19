@@ -66,6 +66,24 @@ unrelated scope additions preserve results for the affected scope. The
 native completion gate integration and corrective ownership are tracked in the
 [acceptance report](ACCEPTANCE_REPORT.md).
 
+## Criterion and scenario authoring
+
+The two save operations take the current Spec `revision` as
+`expected_revision` for both creation and updates. Omit the child ID to
+create and pass it to update. Updates apply only the supplied fields, and
+the existing Draft rule governs changes to authored items. A new criterion
+or Draft scenario can be appended to a Spec in progress.
+
+Criterion patches use the native `linked_task_ids`, `requirement_links` and
+`verification_profile` fields. Each requirement link identifies its type
+and ID in the same Spec. A new scenario can cite existing criterion IDs and
+link to active Cards of that Spec. Scenario body edits use the native
+`clear` list for `notes`, `linked_criteria` or `verification_method`.
+
+Retry with the same body and `request_id` to recover the exact response.
+The change, its history and the receipt commit together after successful
+response validation.
+
 The wheel ships all 38 schema files. The active listener serves the baseline
 catalog during the migration. The
 [acceptance report](ACCEPTANCE_REPORT.md) tracks the remaining integration
