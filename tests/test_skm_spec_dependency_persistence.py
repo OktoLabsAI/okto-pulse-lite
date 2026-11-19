@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import asyncio
+from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
-from core.domain.architecture_adoption import ArchitectureAdoptionScope
+from fastmcp import Client
 from sqlalchemy import event, func, select, text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
@@ -16,6 +17,9 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
+from pulse_lite.adapters import sqlalchemy_traceability_read_model
+from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
     statement_budget,
@@ -50,6 +54,8 @@ from pulse_lite.adapters.sqlalchemy_traceability_read_model import (
 from pulse_lite.adapters.sqlalchemy_unit_of_work import (
     CommunityUnitOfWork,
 )
+from core.application.use_cases.base import ActorContext
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from core.domain.enums import SpecStatus
 from core.domain.realm import RealmScope
 from core.domain.spec_dependency import (
@@ -66,6 +72,8 @@ from core.ports.application_persistence import (
 from core.ports.domain_event_delivery import (
     register_domain_event_publisher,
 )
+from core.ports.relational_application import register_relational_application_adapter
+from core.ports.relational_services import register_traceability_adapter
 from core.services.spec_dependency import SpecDependencyService
 
 
@@ -470,6 +478,113 @@ async def test_incoming_lifecycle_guard_keeps_one_bounded_probe_row(
     assert len({row.source_spec_id for row in rows}) == 101
     assert len(oversized_request) == 101
     await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_lite_spec_precedence_uses_the_native_graph_revision_and_receipts(tmp_path: Path) -> None:
+    engine, factory = await _database(tmp_path / "lite-precedence.db")
+    await _seed(factory)
+    _register_effect_ports()
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    register_traceability_adapter(sqlalchemy_traceability_read_model)
+    permissions = [
+        "board.read", "spec.entity.read", "spec.entity.manage_dependencies",
+        "card.entity.read", "ideation.entity.read", "refinement.entity.read",
+        "story.entity.read", "amendment.revision.read",
+    ]
+    actor = ActorContext("agent-1", "mcp", actor_kind="agent", actor_name="Agent",
+                         board_id=BOARD_ID, realm_id="local", permissions=permissions)
+
+    async def resolve_actor(board_id):
+        return actor if board_id == BOARD_ID else None
+
+    @asynccontextmanager
+    async def open_uow(resolved):
+        async with factory() as session, CommunityUnitOfWork(session, actor=resolved) as uow:
+            yield uow
+
+    source = {"type": "spec", "id": DONE_ID}
+    target = {"type": "spec", "id": SOURCE_ID}
+    add = {
+        "board_id": BOARD_ID, "source": source, "target": target, "relation_type": "precedes",
+        "operation": "add", "request_id": "edge-create", "expected_revision": 1, "expected_edition": 1,
+    }
+    graph_request = {
+        "board_id": BOARD_ID, "target_type": "lineage", "target_id": f"spec:{SOURCE_ID}", "profile": "dependencies",
+    }
+    try:
+        async with Client(build_lite_mcp_host(resolve_actor, open_uow)) as client:
+            async def save(arguments):
+                return await client.call_tool_mcp("pulse_relation_save", arguments)
+
+            actor.permissions = [p for p in permissions if p != "spec.entity.manage_dependencies"]
+            denied = await save(add)
+            assert denied.isError and denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+            actor.permissions = permissions
+
+            unsupported = await save({**add, "relation_type": "corrects"})
+            assert unsupported.isError and unsupported.structuredContent["error"]["code"] == "UNSUPPORTED_ACTION"
+
+            missing_target = await save({**add, "source": {"type": "spec", "id": "hidden-spec"}})
+            assert missing_target.isError and missing_target.structuredContent["error"]["code"] == "NOT_FOUND"
+            wrong_edition = await save({**add, "expected_edition": 2})
+            assert wrong_edition.isError and wrong_edition.structuredContent["error"]["code"] == "CONFLICT"
+
+            added = await save(add)
+            assert not added.isError, added.content
+            assert added.structuredContent["revision"] == 2
+            assert added.structuredContent["graph_impacts"] == [source, target]
+            relation = added.structuredContent["relation"]
+            assert relation == {"id": relation["id"], "type": "precedes", "operation": "add", "source": source, "target": target}
+            assert (await save(add)).structuredContent == added.structuredContent
+
+            graph = await client.call_tool_mcp("pulse_read", graph_request)
+            assert not graph.isError, graph.content
+            edge, = graph.structuredContent["result"]["edges"]
+            assert (edge["source"], edge["target"], edge["dependency_id"]) == (f"spec:{DONE_ID}", f"spec:{SOURCE_ID}", relation["id"])
+
+            reused = await save({**add, "source": {"type": "spec", "id": BLOCKED_ID}})
+            assert reused.isError and reused.structuredContent["error"]["code"] == "CONFLICT"
+            assert reused.structuredContent["error"]["details"]["remediation"] == "use_a_new_idempotency_key"
+            stale = await save({**add, "request_id": "stale-edge"})
+            assert stale.isError and stale.structuredContent["error"]["code"] == "CONFLICT"
+            assert stale.structuredContent["error"]["details"]["reason"] == "spec_dependency_version_conflict"
+            assert stale.structuredContent["error"]["retryable"] is True
+
+            remove = {**add, "operation": "remove", "request_id": "edge-remove", "expected_revision": 2}
+            invalid = await save(remove)
+            assert invalid.isError and invalid.structuredContent["error"]["code"] == "VALIDATION_ERROR"
+            remove["reason"] = "Precedence is no longer needed."
+            removed = await save(remove)
+            assert not removed.isError, removed.content
+            assert removed.structuredContent["relation"] == {**relation, "operation": "remove"}
+            assert removed.structuredContent["revision"] == 3
+            assert (await save(remove)).structuredContent == removed.structuredContent
+            assert (await save(add)).structuredContent == added.structuredContent
+
+            graph = await client.call_tool_mcp("pulse_read", graph_request)
+            assert not graph.isError, graph.content
+            assert graph.structuredContent["result"]["edges"] == []
+
+            attempts = await asyncio.gather(*(
+                save({**add, "request_id": request_id, "expected_revision": 3})
+                for request_id in ("concurrent-a", "concurrent-b")
+            ))
+            committed, = [attempt for attempt in attempts if not attempt.isError]
+            conflicted, = [attempt for attempt in attempts if attempt.isError]
+            assert committed.structuredContent["revision"] == 4
+            assert committed.structuredContent["relation"]["id"] != relation["id"]
+            assert conflicted.structuredContent["error"]["details"]["reason"] == "spec_dependency_version_conflict"
+
+        async with factory() as session:
+            dependency = await session.get(SpecDependency, relation["id"])
+            assert dependency is not None and not dependency.active
+            assert dependency.removal_reason == remove["reason"]
+            assert (await session.get(Spec, SOURCE_ID)).version == 4
+            assert (await session.get(Spec, DONE_ID)).version == 1
+            assert await session.scalar(select(func.count()).select_from(SpecDependencyOperation)) == 3
+    finally:
+        await engine.dispose()
 
 
 @pytest.mark.asyncio

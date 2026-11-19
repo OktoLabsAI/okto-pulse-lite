@@ -389,7 +389,7 @@ class SpecDependencyService:
         *,
         board_id: str,
         source_spec_id: str,
-        dependency_id: str,
+        dependency_id: str | None,
         reason: str,
         expected_spec_version: int,
         expected_spec_edition: int,
@@ -398,8 +398,19 @@ class SpecDependencyService:
         actor_type: str,
         actor_name: str | None,
         expected_spec_status: SpecStatus | str | None = None,
+        authorized_target_snapshot: SpecDependencySpecSnapshot | None = None,
     ) -> SpecDependencyMutationReceipt:
         idempotency_key = _require_idempotency_key(idempotency_key)
+        if (dependency_id is None) == (authorized_target_snapshot is None):
+            raise SpecDependencyOperationError(
+                "invalid_spec_dependency_request",
+                "Provide a dependency ID or an authorized prerequisite.",
+            )
+        identity = (
+            {"target_spec_id": authorized_target_snapshot.id}
+            if authorized_target_snapshot is not None
+            else {"dependency_id": dependency_id}
+        )
         normalized_reason = reason.strip()
         if not normalized_reason:
             raise SpecDependencyOperationError(
@@ -416,7 +427,7 @@ class SpecDependencyService:
             {
                 "board_id": board_id,
                 "source_spec_id": source_spec_id,
-                "dependency_id": dependency_id,
+                **identity,
                 "reason": normalized_reason,
                 "expected_spec_version": expected_spec_version,
                 "expected_spec_edition": expected_spec_edition,
@@ -434,21 +445,41 @@ class SpecDependencyService:
         if replay is not None:
             return _assert_replay_matches(replay, request_digest)
 
-        source = _require_expected_snapshot(
-            await self.persistence.get_spec_snapshot(
+        endpoint_ids = {source_spec_id}
+        if authorized_target_snapshot is not None:
+            endpoint_ids.add(authorized_target_snapshot.id)
+        snapshots = {
+            spec_id: await self.persistence.get_spec_snapshot(
                 board_id=board_id,
-                spec_id=source_spec_id,
+                spec_id=spec_id,
                 for_update=True,
-            ),
+            )
+            for spec_id in sorted(endpoint_ids)
+        }
+        source = _require_expected_snapshot(
+            snapshots[source_spec_id],
             spec_id=source_spec_id,
             expected_version=expected_spec_version,
             expected_edition=expected_spec_edition,
             expected_status=expected_spec_status,
         )
-        dependency = await self.persistence.get_dependency(
-            board_id=board_id,
-            dependency_id=dependency_id,
-        )
+        if authorized_target_snapshot is not None:
+            target = snapshots[authorized_target_snapshot.id]
+            if not _target_matches_authorized_snapshot(target, authorized_target_snapshot):
+                raise SpecDependencyOperationError(
+                    "dependency_target_unavailable",
+                    "Dependency target is unavailable.",
+                    facts={"spec_id": source_spec_id},
+                )
+            dependency = await self.persistence.find_active_dependency(
+                board_id=board_id,
+                source_spec_id=source_spec_id,
+                target_spec_id=authorized_target_snapshot.id,
+            )
+        else:
+            assert dependency_id is not None
+            dependency = await self.persistence.get_dependency(board_id=board_id, dependency_id=dependency_id)
+            target = None
         if (
             dependency is None
             or not dependency.active
@@ -457,13 +488,14 @@ class SpecDependencyService:
             raise SpecDependencyOperationError(
                 "spec_dependency_not_found",
                 "Active Spec dependency was not found.",
-                facts={"dependency_id": dependency_id},
+                facts=identity,
             )
 
-        target = await self.persistence.get_spec_snapshot(
-            board_id=board_id,
-            spec_id=dependency.target_spec_id,
-        )
+        if authorized_target_snapshot is None:
+            target = await self.persistence.get_spec_snapshot(
+                board_id=board_id,
+                spec_id=dependency.target_spec_id,
+            )
         target_satisfied = target is not None and spec_dependency_is_satisfied(
             target.status,
             target_archived=target.archived,
@@ -471,7 +503,7 @@ class SpecDependencyService:
 
         removed = await self.persistence.tombstone_dependency(
             board_id=board_id,
-            dependency_id=dependency_id,
+            dependency_id=dependency.id,
             removed_at=datetime.now(timezone.utc),
             removed_by=actor_id,
             removed_by_type=actor_type,

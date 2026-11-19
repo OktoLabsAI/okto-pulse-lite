@@ -1480,10 +1480,7 @@ def test_done_is_the_only_satisfying_target_and_cycle_check_is_directed() -> Non
 
 def test_every_card_execution_start_or_resume_edge_uses_dependency_blocker() -> None:
     gated_edges = {
-        (CardStatus.NOT_STARTED, CardStatus.STARTED),
         (CardStatus.NOT_STARTED, CardStatus.IN_PROGRESS),
-        (CardStatus.STARTED, CardStatus.IN_PROGRESS),
-        (CardStatus.ON_HOLD, CardStatus.STARTED),
         (CardStatus.ON_HOLD, CardStatus.IN_PROGRESS),
         (CardStatus.VALIDATION, CardStatus.IN_PROGRESS),
         (CardStatus.REJECTED, CardStatus.IN_PROGRESS),
@@ -1514,15 +1511,12 @@ def test_every_card_execution_start_or_resume_edge_uses_dependency_blocker() -> 
         assert decision.block is not None
         assert decision.block.code == "spec_dependencies_incomplete"
 
-    # The registry's normal-card-only rollback edge is intentionally excluded
-    # from Test/Bug execution semantics and therefore from precedence gating.
-    to_started = [
-        edge
-        for edge in transition_contracts("card", "in_progress")
-        if edge.to_status == "started"
-    ]
-    assert len(to_started) == 1
-    assert to_started[0].card_types == ("normal",)
+    # Started remains readable for migration. The registry no longer offers it
+    # as an execution entry or rollback state.
+    for status in (CardStatus.NOT_STARTED, CardStatus.ON_HOLD, CardStatus.IN_PROGRESS):
+        assert not transition_starts_card_execution(status, CardStatus.STARTED)
+        assert all(edge.to_status != "started" for edge in transition_contracts("card", status.value))
+    assert not transition_starts_card_execution(CardStatus.STARTED, CardStatus.IN_PROGRESS)
 
 
 def test_spec_gate_readiness_surfaces_precedence_as_active_gate() -> None:
@@ -1613,16 +1607,16 @@ def test_spec_dependency_mcp_resource_documents_the_three_tool_contract() -> Non
     assert "`spec.entity.read`" in remove_docs
 
 
-def test_only_validated_to_in_progress_starts_spec_execution() -> None:
+def test_validated_and_done_specs_can_enter_execution() -> None:
     assert transition_starts_spec_execution(
         SpecStatus.VALIDATED,
         SpecStatus.IN_PROGRESS,
     )
+    assert transition_starts_spec_execution(SpecStatus.DONE, SpecStatus.IN_PROGRESS)
     for source_status in (
         SpecStatus.DRAFT,
         SpecStatus.REVIEW,
         SpecStatus.APPROVED,
-        SpecStatus.DONE,
         SpecStatus.CANCELLED,
         SpecStatus.IN_PROGRESS,
     ):
@@ -2227,7 +2221,7 @@ async def test_allowed_transition_and_mutation_gate_share_exact_blocking_facts(
         CardTransitionFacts(
             card_id="card-1",
             old_status=CardStatus.NOT_STARTED,
-            new_status=CardStatus.STARTED,
+            new_status=CardStatus.IN_PROGRESS,
             spec_id="source",
             spec_dependency_blockers=(blocker,),
             spec_dependency_blocking_count=1,

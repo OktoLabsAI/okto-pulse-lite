@@ -95,6 +95,13 @@ native graph as the application service, including directional `precedes`
 edges. The MCP client also verifies that all eight guides load on demand and
 match the fallback reader. The production catalog cutover remains pending.
 
+`pulse_relation_save` routes Spec-to-Spec `precedes` mutations through the
+native Core dependency service. It preserves the prerequisite-to-dependent
+graph direction, checks the dependent Spec revision and edition and uses the
+same SQLite ledger, audit trail and graph read model as the preserved REST
+surface. Endpoint-based removal resolves the active edge inside the native
+transaction. Card relations and `corrects` still require bindings.
+
 The scope progress projection counts criterion completion and current
 scenario passes independently. Its tests cover orphan criteria, missing Card
 criteria, shared scenarios, stale results and denominator changes. Atomic

@@ -471,8 +471,10 @@
       "depends_on_id"
     ],
     "new_envelope_names": [
+      "expected_edition",
       "expected_revision",
       "operation",
+      "reason",
       "relation_type",
       "request_id",
       "source",
@@ -1310,8 +1312,10 @@
       "spec_id"
     ],
     "new_envelope_names": [
+      "expected_edition",
       "expected_revision",
       "operation",
+      "reason",
       "relation_type",
       "request_id",
       "source",
@@ -10873,8 +10877,10 @@
       "story_id"
     ],
     "new_envelope_names": [
+      "expected_edition",
       "expected_revision",
       "operation",
+      "reason",
       "relation_type",
       "request_id",
       "source",
@@ -10925,8 +10931,10 @@
       "target_type"
     ],
     "new_envelope_names": [
+      "expected_edition",
       "expected_revision",
       "operation",
+      "reason",
       "relation_type",
       "request_id",
       "source",
@@ -17203,8 +17211,10 @@
       "depends_on_id"
     ],
     "new_envelope_names": [
+      "expected_edition",
       "expected_revision",
       "operation",
+      "reason",
       "relation_type",
       "request_id",
       "source",
@@ -17256,17 +17266,18 @@
     "candidate_input_schema": "pulse_relation_save.input.schema.json",
     "candidate_output_schema": "pulse_relation_save.output.schema.json",
     "same_envelope_names": [
-      "board_id"
+      "board_id",
+      "reason"
     ],
     "old_envelope_names_requiring_field_mapping": [
       "dependency_id",
       "expected_spec_edition",
       "expected_spec_version",
       "idempotency_key",
-      "reason",
       "spec_id"
     ],
     "new_envelope_names": [
+      "expected_edition",
       "expected_revision",
       "operation",
       "relation_type",

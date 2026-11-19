@@ -7,6 +7,7 @@ import json
 
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import MCP_GROUPS, read_csv, read_json
+from core.domain.spec_dependency import SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH
 from pulse_lite.inbound.physical_identity import COMMUNITY_BOARD_ID_MAX_LENGTH
 
 
@@ -155,7 +156,26 @@ def input_for(models: dict, tools: dict) -> dict:
     relation = closed({
         **board, "source": ref("LiteEntityReference"), "target": ref("LiteEntityReference"),
         "relation_type": IDENTIFIER, "operation": choices("add", "remove"), **concurrent,
-    }, "board_id", "source", "target", "relation_type", "operation", "request_id", "expected_revision")
+        "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+        "request_id": IDENTIFIER | {"pattern": r"\S"},
+        "expected_edition": {"type": "integer", "minimum": 1},
+        "reason": TEXT | {"maxLength": SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH, "pattern": r"\S"},
+    }, "board_id", "source", "target", "relation_type", "operation", "request_id", "expected_revision", allOf=[
+        {
+            "if": {"properties": {
+                "relation_type": constant("precedes"),
+                "source": {"properties": {"type": constant("spec")}},
+                "target": {"properties": {"type": constant("spec")}},
+            }},
+            "then": {
+                "required": ["expected_edition"],
+                "properties": {"expected_revision": {"minimum": 1}},
+                "if": {"properties": {"operation": constant("remove")}},
+                "then": {"required": ["reason"]},
+                "else": {"not": {"required": ["reason"]}},
+            },
+        },
+    ])
     resource_variants = []
     for kind, model in (
         ("knowledge", "SpecKnowledgeCreate"), ("diagram", "ArchitectureDesignCreate"),
@@ -522,6 +542,7 @@ def output_for() -> dict:
         },
         "pulse_relation_save": {
             "relation": closed({
+                "id": IDENTIFIER,
                 "source": ref("LiteEntityReference"), "target": ref("LiteEntityReference"),
                 "type": IDENTIFIER, "operation": choices("add", "remove"),
             }, "source", "target", "type", "operation"),
@@ -622,7 +643,7 @@ def draft_examples() -> dict:
         },
         "pulse_relation_save": {
             **board, **request, "expected_revision": 2, "source": target, "target": {"type": "spec", "id": "spec-2"},
-            "relation_type": "precedes", "operation": "add",
+            "relation_type": "precedes", "operation": "add", "expected_edition": 1,
         },
         "pulse_decision_save": {
             **board, **request, "scope_ref": target, "patch": {"title": "Use SQLite", "rationale": "Local persistence"},

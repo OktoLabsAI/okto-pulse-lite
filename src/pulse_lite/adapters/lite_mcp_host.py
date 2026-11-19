@@ -18,6 +18,10 @@ from starlette.types import ASGIApp
 from core.application.knowledge_workspace import KnowledgeWorkspaceProjectionError
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.composition import RuntimeComposition
+from core.domain.spec_dependency import SpecDependencyOperationError
+from core.inbound.spec_dependency_error import (
+    SpecDependencyErrorCategory, project_spec_dependency_error, spec_dependency_error_category,
+)
 from core.mcp import resolve_board_actor_for_mcp
 from core.ports.traceability import TraceabilityReadError
 from core.repositories import PulseUnitOfWork
@@ -31,6 +35,7 @@ from pulse_lite.inbound.lite_mcp_list import (
     LiteWorkListFilter, list_board_work, list_effective_resources, list_spec_children,
 )
 from pulse_lite.inbound.lite_mcp_read import read_dependencies, read_entity, read_guide, read_lineage
+from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
 
 
 ResolveBoardActor = Callable[[str], Awaitable[ActorContext | None]]
@@ -44,6 +49,11 @@ _REQUEST_REASONS = frozenset({
     "list_kind_filter_unsupported", "list_parent_required",
     "list_resource_scope_required", "list_resource_filter_unsupported",
 })
+_RELATION_ERROR_CODES = {
+    SpecDependencyErrorCategory.INVALID_ARGUMENT: "VALIDATION_ERROR",
+    SpecDependencyErrorCategory.NOT_FOUND: "NOT_FOUND",
+    SpecDependencyErrorCategory.CONFLICT: "CONFLICT",
+}
 
 
 class UnsupportedRead(ValueError):
@@ -58,9 +68,9 @@ def _result(payload: dict, *, is_error: bool = False) -> _OutcomeToolResult:
     )
 
 
-def _error(code: str, message: str, **details: str) -> _OutcomeToolResult:
+def _error(code: str, message: str, *, retryable: bool = False, **details: object) -> _OutcomeToolResult:
     return _result({
-        "error": {"code": code, "message": message, "details": details, "retryable": False},
+        "error": {"code": code, "message": message, "details": details, "retryable": retryable},
     }, is_error=True)
 
 
@@ -117,7 +127,7 @@ async def _list(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
     )
 
 
-class _LiteReadTool(Tool):
+class _LiteTool(Tool):
     _resolve_actor: ResolveBoardActor = PrivateAttr()
     _open_uow: OpenUnitOfWork = PrivateAttr()
     _handler: Callable[[dict, ActorContext, PulseUnitOfWork], Awaitable[dict]] = PrivateAttr()
@@ -138,7 +148,16 @@ class _LiteReadTool(Tool):
         except EntityNotFoundError:
             return _error("NOT_FOUND", "The requested item is unavailable.")
         except PermissionDeniedError:
-            return _error("POLICY_BLOCKED", "The credential cannot read this item.")
+            return _error("POLICY_BLOCKED", "The credential cannot perform this operation.")
+        except SpecDependencyOperationError as exc:
+            code = _RELATION_ERROR_CODES.get(spec_dependency_error_category(exc))
+            if code is None:
+                raise
+            public = project_spec_dependency_error(exc)
+            details = {"reason": public["code"]}
+            if "remediation" in public:
+                details["remediation"] = public["remediation"]
+            return _error(code, public["message"], retryable=public["retryable"], **details)
         except KnowledgeWorkspaceProjectionError as exc:
             if exc.status_code == 409:
                 return _error("CONFLICT", "The resource page could not be read.", reason=exc.code)
@@ -155,6 +174,8 @@ class _LiteReadTool(Tool):
             raise
         except UnsupportedRead as exc:
             return _error("UNSUPPORTED_ACTION", "This projection is unavailable.", reason=str(exc))
+        except UnsupportedRelation as exc:
+            return _error("UNSUPPORTED_ACTION", "This relation is unavailable.", reason=str(exc))
         except ValueError as exc:
             reason = str(exc)
             if reason in _CONFLICT_REASONS:
@@ -170,16 +191,17 @@ class _LiteReadTool(Tool):
 
 
 def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWork) -> FastMCP:
-    """Build the Lite read projection for protocol verification before cutover."""
+    """Build the Lite catalog for protocol verification before cutover."""
     host = FastMCP("Pulse Lite", mask_error_details=True, strict_input_validation=False)
-    for name, description, handler in (
-        ("pulse_read", "Read a board-scoped entity, context, lineage or guide.", _read),
-        ("pulse_list", "List work within a board in bounded pages.", _list),
+    for name, description, handler, read_only in (
+        ("pulse_read", "Read a board-scoped entity, context, lineage or guide.", _read, True),
+        ("pulse_list", "List work within a board in bounded pages.", _list, True),
+        ("pulse_relation_save", "Add or remove a precedence relation between Specs.", save_relation, False),
     ):
-        tool = _LiteReadTool(
+        tool = _LiteTool(
             name=name, description=description,
             parameters=_schema(name, "input"), output_schema=_schema(name, "output"),
-            annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False),
+            annotations=ToolAnnotations(readOnlyHint=read_only, destructiveHint=not read_only),
         )
         tool._resolve_actor = resolve_actor
         tool._open_uow = open_uow

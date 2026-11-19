@@ -337,7 +337,8 @@
         "id": "spec-2"
       },
       "relation_type": "precedes",
-      "operation": "add"
+      "operation": "add",
+      "expected_edition": 1
     },
     "invalid_input": {
       "board_id": "board-1",
@@ -353,6 +354,7 @@
       },
       "relation_type": "precedes",
       "operation": "add",
+      "expected_edition": 1,
       "unexpected_field": true
     },
     "valid_error_output": {

@@ -38,7 +38,8 @@ async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
     host = build_lite_mcp_host(resolve_actor, open_uow)
     async with Client(host) as client:
         listed = {item.name: item for item in await client.list_tools()}
-        assert set(listed) == {"pulse_read", "pulse_list"}
+        assert set(listed) == {"pulse_read", "pulse_list", "pulse_relation_save"}
+        assert listed["pulse_relation_save"].annotations.readOnlyHint is False
         schema_directory = Path(__file__).resolve().parents[1] / "contracts" / "migration"
         for name, tool in listed.items():
             for direction, advertised in (("input", tool.inputSchema), ("output", tool.outputSchema)):

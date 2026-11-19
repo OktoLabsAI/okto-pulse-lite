@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from typing import Any
 
 from core.application.use_cases.authorization import (
     PermissionRequirement,
@@ -66,6 +67,28 @@ async def _require_dependency_permission(
         uow=uow,
         board_id=str(getattr(spec, "board_id")),
     )
+
+
+async def _require_visible_prerequisite(
+    actor: ActorContext, uow: PulseUnitOfWork, source: Any, target_spec_id: str,
+) -> SpecDependencySpecSnapshot:
+    try:
+        target = await _require_actor_board_spec(uow, target_spec_id, actor, write=False)
+        await _require_dependency_permission(actor, uow, target, write=False)
+    except (EntityNotFoundError, PermissionDeniedError) as exc:
+        raise SpecDependencyOperationError(
+            "dependency_target_unavailable",
+            "Dependency target is unavailable.",
+            facts={"spec_id": source.id},
+        ) from exc
+    if target.board_id != source.board_id:
+        raise SpecDependencyOperationError(
+            "cross_board_dependency_forbidden",
+            "Operational Spec dependencies cannot cross board boundaries.",
+            remediation="choose_a_prerequisite_from_the_same_board",
+            facts={"spec_id": source.id, "target_spec_id": target.id},
+        )
+    return _authorized_dependency_target_snapshot(target)
 
 
 def _dependency_permission_requirement(
@@ -164,33 +187,7 @@ class AddSpecDependencyUseCase:
         # and target leaves are checked independently so state-scoped presets
         # cannot mutate an endpoint they are not allowed to read.
         await _require_dependency_permission(actor, uow, source, write=False)
-        try:
-            target = await _require_actor_board_spec(
-                uow,
-                command.target_spec_id,
-                actor,
-                write=False,
-            )
-            await _require_dependency_permission(actor, uow, target, write=False)
-        except (EntityNotFoundError, PermissionDeniedError) as exc:
-            # AC-05: do not disclose whether a referenced prerequisite exists
-            # outside the actor's visible board or leaf scope. The source
-            # checks above deliberately retain their ordinary contracts.
-            raise SpecDependencyOperationError(
-                "dependency_target_unavailable",
-                "Dependency target is unavailable.",
-                facts={"spec_id": source.id},
-            ) from exc
-        if target.board_id != source.board_id:
-            raise SpecDependencyOperationError(
-                "cross_board_dependency_forbidden",
-                "Operational Spec dependencies cannot cross board boundaries.",
-                remediation="choose_a_prerequisite_from_the_same_board",
-                facts={
-                    "spec_id": source.id,
-                    "target_spec_id": target.id,
-                },
-            )
+        target = await _require_visible_prerequisite(actor, uow, source, command.target_spec_id)
         receipt = await uow.services.spec_dependencies.add_dependency(
             board_id=source.board_id,
             source_spec_id=source.id,
@@ -202,7 +199,7 @@ class AddSpecDependencyUseCase:
             actor_type=_actor_type(actor),
             actor_name=await _actor_name(actor, uow, source.board_id),
             expected_spec_status=source.status,
-            authorized_target_snapshot=_authorized_dependency_target_snapshot(target),
+            authorized_target_snapshot=target,
         )
         await commit(uow)
         return AddSpecDependencyResult(receipt)
@@ -211,12 +208,13 @@ class AddSpecDependencyUseCase:
 @dataclass(frozen=True, slots=True)
 class RemoveSpecDependencyCommand:
     spec_id: str
-    dependency_id: str
+    dependency_id: str | None
     reason: str
     expected_spec_version: int
     expected_spec_edition: int
     idempotency_key: str
     board_id: str | None = None
+    target_spec_id: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -243,6 +241,10 @@ class RemoveSpecDependencyUseCase:
         # with add so a principal cannot operate on a hidden source by UUID and
         # recover dependency metadata from the mutation receipt.
         await _require_dependency_permission(actor, uow, source, write=False)
+        target = None
+        if command.target_spec_id is not None:
+            target = await _require_visible_prerequisite(actor, uow, source, command.target_spec_id)
+        pair = {"authorized_target_snapshot": target} if target is not None else {}
         receipt = await uow.services.spec_dependencies.remove_dependency(
             board_id=source.board_id,
             source_spec_id=source.id,
@@ -255,6 +257,7 @@ class RemoveSpecDependencyUseCase:
             actor_type=_actor_type(actor),
             actor_name=await _actor_name(actor, uow, source.board_id),
             expected_spec_status=source.status,
+            **pair,
         )
         await commit(uow)
         return RemoveSpecDependencyResult(receipt)

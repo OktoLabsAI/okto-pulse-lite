@@ -9,6 +9,11 @@
         "relation": {
           "type": "object",
           "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
             "source": {
               "$ref": "#/$defs/LiteEntityReference"
             },
