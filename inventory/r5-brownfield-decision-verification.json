@@ -1,0 +1,172 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "candidate_product_commit": "1fe6aa716ad7196f1c243a72f15d6fa6cb9bcb62",
+  "candidate_wheel_sha256": "3688472843836be5565266b18d087ab6a4a249c209d03bb049ada5e07974ae56",
+  "metrics_fixtures": {
+    "baseline_passed": 32,
+    "lite_passed": 32,
+    "pinned_files": {
+      "test_contextual_code_lifecycle_projection.py": "63a266207a7d68648940f17fb8c5d3dbd6870ebe80263a6bfb0de8f36b21d3eb",
+      "test_contextual_code_evidence_contracts.py": "25b1cfdb74a673136de1c07aff7293b2515bb5d40b2978e3ac555b7c214246b8",
+      "test_current_source_context_contract.py": "3873f36b5006f878bfa77b1490e85dd6c9b896f5e0bcd3f2c625c1905f879307"
+    },
+    "lite_fixture_delta": "Imports resolve through the relocated core package."
+  },
+  "architecture_candidate_review": {
+    "baseline_passed": 20,
+    "lite_passed": 20
+  },
+  "lite_focused_suites": {
+    "files": [
+      "test_contextual_code_evidence_projection.py",
+      "test_architecture_candidates_integration.py",
+      "test_sqlalchemy_research_decision_ledger.py"
+    ],
+    "passed": 42
+  },
+  "verified_in_both_runtimes": [
+    "Replayed the project-structure batch with the original idempotency key.",
+    "Verified an immutable decision predecessor, matching replay and rejection of a stale head.",
+    "Read the original file, evidence link, tree, scoped Task projection and decision revisions after restart.",
+    "Matched the decision link digest with the persisted evidence payload digest on each runtime.",
+    "Checked the frozen decision derivation in the disposable SQLite database opened read-only."
+  ],
+  "matched_projection_with_run_generated_ids_normalized": {
+    "spec_decision": {
+      "title": "Centralize the retry policy",
+      "rationale": "The code scaffold provides a shared retry entry point.",
+      "context": "Brownfield retry module",
+      "alternatives_considered": [
+        "Per-call configuration"
+      ],
+      "linked_requirements": null,
+      "linked_task_ids": null,
+      "status": "active",
+      "notes": null,
+      "verification": null
+    },
+    "prior_decision_title": "Retry configuration near call sites",
+    "code_path": "src/retry.py",
+    "code_content_sha256": "f2c847ac6766fd8cf9ffe484beb0fe3b163dfcaca1c9109ed8ae58e398a28beb",
+    "source_identity_digest": "66db863672fd47156fab7fde646bb3f7a33d5745e75da63ea61b29d2a9abc9a8",
+    "task_structure": [
+      {
+        "node": {
+          "id": "psn_fixture_src",
+          "parent_id": null,
+          "position": 0,
+          "kind": "folder",
+          "name": "src",
+          "note": "",
+          "classification": "as_is",
+          "state": "existing",
+          "interpretation_limit": null,
+          "status": "active",
+          "task_references": [],
+          "test_references": [],
+          "evidence_ids": []
+        },
+        "depth": 1,
+        "direct": false,
+        "context_only": true,
+        "reference_role": null
+      },
+      {
+        "node": {
+          "id": "psn_fixture_retry",
+          "parent_id": "psn_fixture_src",
+          "position": 0,
+          "kind": "file",
+          "name": "retry.py",
+          "note": "",
+          "classification": "reference_scaffold",
+          "state": "existing",
+          "interpretation_limit": "Shows the retry default and its source location.",
+          "status": "active",
+          "task_references": [
+            {
+              "task_id": "retry task",
+              "role": "read",
+              "classification_at_link": "reference_scaffold"
+            }
+          ],
+          "test_references": [],
+          "evidence_ids": [
+            "retry evidence"
+          ]
+        },
+        "depth": 2,
+        "direct": true,
+        "context_only": false,
+        "reference_role": "read"
+      }
+    ],
+    "link": {
+      "entity_type": "decision",
+      "relation_type": "motivates",
+      "rationale": "The committed source locates the shared retry function."
+    },
+    "ledger": {
+      "head_revision": 2,
+      "predecessor_status": "investigating",
+      "resolved_content": {
+        "unknown": "Should the retry policy use a centralized setting?",
+        "status": "resolved",
+        "anchor": {
+          "anchor_type": "qa",
+          "anchor_ref": "retry question"
+        },
+        "evidence_refs": [
+          "retry evidence"
+        ],
+        "alternatives": [
+          "Central function",
+          "Per-call configuration"
+        ],
+        "decision": "Keep the central retry function",
+        "rationale": "The committed retry module already centralizes the policy.",
+        "confidence": 0.95,
+        "evidence_absence_justification": null
+      },
+      "frozen_decision_reference_count": 1
+    }
+  },
+  "runtimes": {
+    "baseline": {
+      "snapshot_sha256_before_and_after_restart": "0fc310eb039cafe7eea275e6c741de2641f56e354d7b0b06d7fb0450882cdb27",
+      "source_context_sha256": "de4250f2e2601114ee97a0564c767ddf4c3285530ea958805977620d70e16bab",
+      "structure_digest": "62602e0049473888937d0fdaa279f6163de47b8a01d6f3be3fd1e485c48e4869",
+      "linked_evidence_payload_sha256": "3f50544b25af34005544f7d1357d9be05ba954fb4dffcc5ecddc57331749feb6",
+      "structure_revision": 2,
+      "spec_version": 7,
+      "decision_head_revision": 2,
+      "spec_derivation_revision": 8,
+      "screenshots": {
+        "output/playwright/r5-brownfield/baseline/brownfield-project-structure.png": "0376aa2dea58c578446864f7f74719a77016773f0b471563e3a16581bc07c5b3",
+        "output/playwright/r5-brownfield/baseline/research-decision-history.png": "c5aa22f9725642ca5a2ad2de56176f492da4891cf74606151ca67f9254ad30f4",
+        "output/playwright/r5-brownfield/baseline/spec-decision-supersedence.png": "ea59773c4adf5b83a40b89d0a3205bd0697b17e3fc6107dfcd9c98afcc5db05e"
+      }
+    },
+    "candidate": {
+      "snapshot_sha256_before_and_after_restart": "d0d0500f47395fd892c4e4adcf2f956819c3fa5aac0f3dc6fc4cf0fa8b4d2918",
+      "source_context_sha256": "5200b44e649f174ab6431114cd01a77d67f2fe1941f407c920577d77099ed91c",
+      "structure_digest": "ded12082ba0ef5851cd2b034c6241eaed69e5c340c8c0ee043e5783f47305267",
+      "linked_evidence_payload_sha256": "f6779003fa0f7b8f1b899c90d2d88314eefbe13466966b7c9f496861b38df72d",
+      "structure_revision": 2,
+      "spec_version": 7,
+      "decision_head_revision": 2,
+      "spec_derivation_revision": 8,
+      "screenshots": {
+        "output/playwright/r5-brownfield/candidate/brownfield-project-structure.png": "c5cf7da3c79fd654d3ec1a198074d3263e083b2994cc018daa7aeaf811c66730",
+        "output/playwright/r5-brownfield/candidate/research-decision-history.png": "ffeb9d36adfdd6ea2a62a0f99f430dcde5a1a78ed6fd40cd719414372543a1e8",
+        "output/playwright/r5-brownfield/candidate/spec-decision-supersedence.png": "cf0bcfc99b385d91ba52c4bba4e7c2ec3329418b3cb4f83739418a0484d75471"
+      }
+    }
+  },
+  "browser": {
+    "baseline_passed": 1,
+    "lite_passed": 1,
+    "test": "frontend/tests/e2e/installed-code-evidence.spec.ts"
+  }
+}

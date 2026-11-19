@@ -34,6 +34,12 @@ HTML. The freshly rebuilt bundle generated a different HTML asset reference.
 The exact transplant check compares the shipped bundle from the tag.
 [Runtime evidence](inventory/transplant-runtime-comparison.json).
 
+The paired installed Chromium test opened the original Project Structure,
+Research decisions and Spec Decisions panels after restarting both runtimes.
+The structure view showed the linked Task and Code Evidence. The decision
+views showed the persisted predecessor, rationale and alternatives.
+[Paired captures](docs/CODE_INTELLIGENCE_PRESERVATION.md).
+
 The first R02 candidate passed the same 16 desktop and mobile cases.
 [Candidate captures](output/playwright/r5-candidate) and the
 [pixel measurements](inventory/visual-comparison.json) compare 28 viewport

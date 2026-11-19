@@ -10,22 +10,30 @@ against the pinned [Core and Community 0.4.3 tags](../BASELINE_LOCK.md).
 | `CodeEvidenceSelectorInput`, `CodeEvidenceSubmission` | Typed selector, optional relative path, language, symbol/signature and paired line bounds. Cited content carries source hashes and an investigation receipt. | `code_evidence`, `code_evidence_spec_links` and disposition rows. Code Evidence panel and Spec evidence views. |
 | `ProjectStructureNode` | Stable node and parent IDs, name, position, kind, classification, state, status, interpretation limit, Task/Test references and Evidence IDs | Native nullable `Spec.project_structure` JSON and revisioned mutation receipts. Spec structure tab and Card projection. |
 | `ResearchDecisionEntry` | Immutable ledger entry, predecessor ID, Board, Refinement and version, authored content, creator and creation time | Research decision ledger and Refinement decisions UI. Supersession appends a new entry. |
+| `ResearchDecisionDerivation`, `Decision`, `CodeEvidenceSpecLink` | Frozen decision references from the Refinement version used for derivation, Spec decision rationale and alternatives, predecessor ID, evidence relationship and evidence payload digest | `research_decision_derivations`, the Spec structured decisions, and `code_evidence_spec_links`. Spec Decisions and Code Evidence Matrix. |
 
 The fingerprint is a declared source observation. The investigation service
 validates and persists claims under the Board and request, and lookup returns
 the recorded observation and currentness. The service opens no repository.
-The manifest entry count is part of the declared source state and appears in
-the original Code Evidence panel. The native `SourceContextRoleCountsV2`
-projection counts qualifying Evidence as current implementation, existing
-scaffold, existing constraint or reference pattern.
+The manifest entry count is declared by the agent and appears in the
+original Code Evidence panel. Core
+[`active_source_context_role_counts_v2`](../src/core/domain/code_traceability.py)
+increments the counter for each active, scoped record according to its role.
+The roles are current implementation, existing scaffold, existing constraint
+and reference pattern. The total is their sum. The count outside current
+implementation is the sum of the three contextual roles. The original
+five-record fixture gives one per role, a total of four and three contextual
+records. The fifth record is revoked and excluded.
 
 Standalone repository lines-of-code and cyclomatic-complexity catalogs
 are `NOT_IN_BASELINE` within the checked surfaces. A Git search of both
 tags covered Core sources, Community REST and persistence, the frontend
 and documentation. The route census found KG, readiness and local
 telemetry metrics. The Code Evidence DTOs and investigation service carry
-declared source observations and evidence counts. A70 remains open for
-broader comparison of the native metrics and their original fixtures.
+declared source observations and evidence counts. The 32 original metric
+and projection cases passed on the pinned Core and on Lite with relocated
+imports. They cover inactive records, profile-stable counts, empty scope and
+the original currentness rules. [Pinned fixtures and checksums](../inventory/r5-brownfield-decision-verification.json).
 
 | Upstream access | R5 destination |
 | --- | --- |
@@ -33,6 +41,7 @@ broader comparison of the native metrics and their original fixtures.
 | `okto_pulse_submit_code_evidence`, `okto_pulse_get_code_evidence`, `okto_pulse_link_code_evidence` | Native REST Code Evidence collection, details and Spec evidence links. |
 | Spec and Card project structure | Native GET and PATCH `/api/v1/boards/{board_id}/specs/{spec_id}/project-structure` and GET `/api/v1/boards/{board_id}/cards/{card_id}/project-structure`. |
 | `okto_pulse_append_research_decision`, `okto_pulse_list_research_decisions` | Native POST and GET `/api/v1/refinements/{refinement_id}/research-decisions`. The generic `okto_pulse_add_decision` maps separately to `pulse_decision_save`. |
+| Code Evidence links to structured decisions | Native POST `/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links` and GET the board's `code-traceability-projection` using the current Spec version. |
 
 The Code Evidence REST destinations accept `Authorization: Bearer <agent-key>`
 for an active local agent assigned to the board. The selected operations cover
@@ -66,6 +75,27 @@ runtimes. [Runtime evidence](../inventory/r5-code-evidence-verification.json).
 | 0.4.3 | [Baseline panel](../output/playwright/r5-code-evidence/baseline/refinement-code-evidence.png) | [Baseline receipt](../output/playwright/r5-code-evidence/baseline/investigation-receipt.png) |
 | R5 | [Installed panel](../output/playwright/r5-code-evidence/candidate/refinement-code-evidence.png) | [Installed receipt](../output/playwright/r5-code-evidence/candidate/investigation-receipt.png) |
 
-A70–A74 still require broader metrics fixtures, project identification and
-structure, Spec links and decision history. The route, tool and symbol
-references are in the [addendum crosswalk](../inventory/r5-addendum-crosswalk.csv).
+Both runtimes reopened the same disposable stores after process shutdown.
+The board, opaque source reference and declared source identity still resolved
+to the same Refinement and file. The derived Spec retained the frozen
+brownfield context, the evidence link that motivates its structured decision,
+and the typed folder and file nodes. The Task projection returned the file
+as its direct reference and the folder as context. A repeated tree batch
+returned the original revision. The mounted tree displayed both the Task
+and the Code Evidence references.
+
+The Refinement research ledger preserved its immutable predecessor and
+current head across retries and restart. A stale predecessor write failed.
+The derived Spec retained the frozen reference to that head in SQLite.
+The Spec Decisions tab showed the rationale, alternative and superseded
+decision ID. The separate architecture classification review suite passed
+20 cases on the tag and 20 on the Lite checkout.
+[Brownfield and decision evidence](../inventory/r5-brownfield-decision-verification.json).
+
+| Runtime | Project structure | Research history | Spec decision |
+| --- | --- | --- | --- |
+| 0.4.3 | [Structure with references](../output/playwright/r5-brownfield/baseline/brownfield-project-structure.png) | [Immutable revisions](../output/playwright/r5-brownfield/baseline/research-decision-history.png) | [Predecessor and rationale](../output/playwright/r5-brownfield/baseline/spec-decision-supersedence.png) |
+| R5 | [Structure with references](../output/playwright/r5-brownfield/candidate/brownfield-project-structure.png) | [Immutable revisions](../output/playwright/r5-brownfield/candidate/research-decision-history.png) | [Predecessor and rationale](../output/playwright/r5-brownfield/candidate/spec-decision-supersedence.png) |
+
+The route, tool and symbol references are in the
+[addendum crosswalk](../inventory/r5-addendum-crosswalk.csv).

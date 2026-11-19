@@ -26,8 +26,18 @@ operations to register a workspace fingerprint and code evidence. The stored
 fields, currentness and source-role counts matched the same synthetic Git
 fixture authored through the tagged MCP tools. Both Chromium runs opened the
 Code Evidence and receipt panels. The focused backend suite passed 51 cases.
-A70–A74 remain pending for the rest of the Code Intelligence surfaces.
 [Installed Code Evidence verification](inventory/r5-code-evidence-verification.json).
+
+A70–A74 passed against the code intelligence surfaces inventoried in the tags.
+The 32 original metrics and projection cases passed on both Core packages.
+The paired runtimes retained the original file reference, brownfield Spec
+structure and scoped Task projection across restart. The evidence link
+still resolved to the Spec decision and its payload digest. The Refinement
+ledger kept both immutable revisions and the derived Spec kept its frozen
+decision source. Chromium verified Code Evidence references in the tree
+and the decision screens. The architecture classification review suite
+passed 20 cases on each checkout.
+[Brownfield verification](inventory/r5-brownfield-decision-verification.json).
 
 The A1-06 native Resource Gate checkpoint exercises blocked Ideation and
 Refinement completion over REST and Lite MCP, including unchanged lifecycle

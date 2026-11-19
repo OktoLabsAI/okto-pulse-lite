@@ -68,11 +68,11 @@ A66,nenhum banco legado modificado,CHECKPOINT,inventory/local-wheel-smoke.json; 
 A67,execução funcional de instalação fora do checkout,PASS,inventory/lite-ancestry-wheel-verification.json
 A68,logs e relatório de cobertura de preservação.,PARTIAL,inventory/feature-preservation-coverage.json
 A69,"Code fingerprint do 0.4.3 inventariado e funcional no Lite, com proveniência e consulta.",PASS,inventory/r5-code-evidence-verification.json
-A70,"Code Metrics originais preservadas com definição, cálculo e resultados verificáveis em fixtures do upstream.",PENDING,
-A71,"Referências de código/arquivos e identificação de projeto mantidas, sem perda em serialização/persistência.",PENDING,
-A72,Estrutura brownfield preservada e consultável no fluxo suportado pela origem.,PENDING,
-A73,Vínculos code intelligence → Refinement/Spec/decisão acessíveis onde existentes no upstream.,PENDING,
-A74,"Decisões arquiteturais com revisão, vínculos e supersedência testadas.",PENDING,
+A70,"Code Metrics originais preservadas com definição, cálculo e resultados verificáveis em fixtures do upstream.",PASS,inventory/r5-brownfield-decision-verification.json
+A71,"Referências de código/arquivos e identificação de projeto mantidas, sem perda em serialização/persistência.",PASS,inventory/r5-brownfield-decision-verification.json
+A72,Estrutura brownfield preservada e consultável no fluxo suportado pela origem.,PASS,inventory/r5-brownfield-decision-verification.json
+A73,Vínculos code intelligence → Refinement/Spec/decisão acessíveis onde existentes no upstream.,PASS,inventory/r5-brownfield-decision-verification.json
+A74,"Decisões arquiteturais com revisão, vínculos e supersedência testadas.",PASS,inventory/r5-brownfield-decision-verification.json
 A75,"Delivery apresenta implementação e validação separadamente, com denominador e revisão.",PENDING,
 A76,Denominador zero retorna `unknown` e não conclui automaticamente.,PENDING,
 A77,Critério órfão e scenario não validado impedem false-positive de conclusão quando gates aplicáveis.,PENDING,
