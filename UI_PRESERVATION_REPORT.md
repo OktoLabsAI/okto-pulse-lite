@@ -79,6 +79,15 @@ round-trips prose and structured tokens in one payload.
 [Baseline captures](output/playwright/r5-native-design-baseline).
 [Lite captures](output/playwright/r5-native-design-lite).
 
+The mockup ancestry browser case opens the Refinement editor and the
+derived Card on the exact tag and installed wheel. The Lite Card retained
+its copied preview after the source Spec changed. The Card Resources panel
+exposed the preview and no add or delete control. Captures cover the
+Refinement editor and the Card Resources panel at desktop and 430 px.
+[Mockup ancestry evidence](inventory/r5-a1-mockup-ancestry-verification.json).
+[Baseline captures](output/playwright/r5-mockup-ancestry-baseline).
+[Lite captures](output/playwright/r5-mockup-ancestry-lite).
+
 The paired run on the pinned server and the installed Lite listener passed
 18 Playwright cases on each server. It covers keyboard theme switching and
 persistence across reload at desktop and mobile widths. Twenty-seven of

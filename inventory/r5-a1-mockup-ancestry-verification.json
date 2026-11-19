@@ -1,0 +1,65 @@
+{
+  "authority": "A1-09",
+  "acceptance": {
+    "A26": "PARTIAL",
+    "A27": "PARTIAL",
+    "A88": "PASS"
+  },
+  "baseline": {
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "original_root_lost_after_collection_replace": true,
+    "browser_characterization_passed": 1,
+    "characterization_switch": "PULSE_R5_EXPECT_TAGGED_MOCKUP_ORIGIN_LOSS=1"
+  },
+  "lite": {
+    "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "wheel_sha256": "d298c0d0a7c1c2a1c31edef409a8b26c9ec66555f1517b670e77319dc90005f9",
+    "browser_cases_passed": 3,
+    "focused_backend_cases_passed": 20
+  },
+  "suites": {
+    "browser": "frontend/tests/e2e/installed-design-resources.spec.ts",
+    "backend": [
+      "tests/test_spec_b_knowledge_propagation_e2e.py",
+      "tests/test_spec_c_knowledge_workspace_backend.py",
+      "tests/test_lite_mcp_resources.py",
+      "tests/test_spec_lineage_design_system_conformance.py"
+    ]
+  },
+  "fixture": {
+    "original_stores_used": false,
+    "native_ideation_and_refinement_transitions": true,
+    "native_refinement_to_spec_derivation": true,
+    "native_spec_to_card_autocopy": true,
+    "design_system_gate": "blocking"
+  },
+  "verified": {
+    "refinement_add_preserves_existing_copy": "native UI full-collection PATCH",
+    "refinement_edit_persists_sanitized_html": "native single-resource REST PATCH",
+    "spec_collection_edit_preserves_provenance": "native optimistic PATCH using version and mockup snapshot",
+    "effective_ancestry": [
+      "ideation",
+      "refinement",
+      "spec",
+      "card"
+    ],
+    "original_root_and_immediate_source_ids_read_from_sqlite": true,
+    "new_local_mockup_has_independent_identity": true,
+    "card_patch_screen_mockup_status": 409,
+    "card_patch_general_collection_status": 409,
+    "card_ui_authoring_controls_absent": true,
+    "card_snapshot_retained_after_spec_edit": true,
+    "original_ideation_html_retained": true,
+    "refinement_and_card_visual_previews": true
+  },
+  "captures": {
+    "baseline": "output/playwright/r5-mockup-ancestry-baseline",
+    "lite": "output/playwright/r5-mockup-ancestry-lite",
+    "views": [
+      "refinement-mockups.png",
+      "card-mockup-ancestry.png",
+      "card-mockup-ancestry-mobile.png"
+    ]
+  }
+}

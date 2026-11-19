@@ -227,7 +227,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01", "Introduce Ideation lifecycle and Spec start permissions in separate generations."),
     ("core", "src/okto_pulse/core/domain/quality_assessment_lifecycle.py"): ("M03/M04/M08", "Recognize Spec review as the Checklist admission point for boards offering direct start."),
     ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M03/M08", "Apply the native dependency fence to Spec starts from review."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/R01/R05/R06/A1-13", "Apply current-scope gates, use subsecond Card discussion timestamps, fence Lite archive trees to their board and inherit active legacy thresholds during guideline adoption."),
+    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/R01/R05/R06/A1-09/A1-13", "Apply current-scope gates, use subsecond Card discussion timestamps, fence Lite archive trees to their board, retain stored mockup provenance during collection edits and inherit active legacy thresholds during guideline adoption."),
     ("core", "src/okto_pulse/core/application/use_cases/boards_crud.py"): ("M02/M03", "Stage native archive and restore cascades with their Lite activity and replay receipt."),
     ("core", "src/okto_pulse/core/services/delivery_evidence.py"): ("M05/M08/R03/R05", "Use current scope results for Lite completion and keep evidence recording and projections."),
     ("core", "src/okto_pulse/core/services/delivery_readiness_lifecycle.py"): ("M05/M08", "Evaluate the same progress gate in native completion readiness."),

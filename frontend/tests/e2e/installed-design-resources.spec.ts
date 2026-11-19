@@ -2,6 +2,7 @@ import { expect, test, type APIResponse, type Page, type Response } from '@playw
 
 const enabled = process.env.PULSE_INSTALLED_DESIGN_RESOURCES_TEST === '1';
 const mixedEditor = process.env.PULSE_R5_EXPECT_MIXED_EDITOR === '1';
+const taggedMockupOriginLoss = process.env.PULSE_R5_EXPECT_TAGGED_MOCKUP_ORIGIN_LOSS === '1';
 const label = process.env.PULSE_R5_RESOURCE_CASE || 'Resource fixture';
 const exact = { exact: true } as const;
 const firstPayload = {
@@ -224,4 +225,165 @@ test('native editor round-trips prose together with structured tokens', async ({
   await panel.getByTestId(`dsp-delete-${created.id}`).click();
   expect((await remove).status()).toBe(204);
   expect((await page.request.get(path)).status()).toBe(404);
+});
+
+test('native Refinement editing and Card snapshots preserve mockup ancestry', async ({ page }, info) => {
+  test.setTimeout(120_000);
+  const boards = await json(await page.request.get('/api/v1/boards'));
+  const starter = boards.find((board: { name: string }) => board.name === 'My Board');
+  expect(starter).toBeDefined();
+  const board = `/api/v1/boards/${starter.id}`;
+  const urlBoardId = encodeURIComponent(starter.id);
+  const system = await json(await page.request.post('/api/v1/design-systems', {
+    data: { title: `${label} Ancestry Tokens`, scope: 'global', payload: firstPayload },
+  }));
+  await json(await page.request.post(`${board}/design-system`, { data: { design_system_id: system.id } }));
+  await json(await page.request.patch(board, { data: { settings: {
+    require_ideation_ambiguity_gate: false,
+    require_refinement_ambiguity_gate: false,
+    design_system_gate_mode: 'blocking',
+    auto_derive_spec_resources_enabled: true,
+    auto_derive_spec_resource_types: ['mockup'],
+  } } }));
+
+  const idea = await json(await page.request.post(`${board}/ideations`, { data: {
+    title: `${label} Ancestry Idea`,
+    description: 'Keep the checkout mockup traceable from discovery through delivery.',
+  } }), 201);
+  const parentTitle = `${label} Source Preview`;
+  const designRef = { design_system_id: system.id, version: system.version };
+  const parent = await json(await page.request.post(`/api/v1/ideation/${idea.id}/screen-mockups`, { data: {
+    title: parentTitle,
+    html_content: '<main class="p-4"><h1>Original checkout</h1></main>',
+    design_system_ref: system.id, design_system_version: system.version,
+    design_system_evidence: 'Uses the compact spacing token.',
+  } }), 201);
+  expect(parent.design_system_gate.outcome).toBe('pass');
+  await json(await page.request.post(`/api/v1/resource-gate/ideation/${idea.id}/not-applicable?board_id=${urlBoardId}`, {
+    data: { resource_type: 'architecture', justification: 'This UI fixture has no architecture diagram.', source_channel: 'ui' },
+  }));
+  for (const status of ['review', 'approved', 'evaluating', 'done']) {
+    expect((await json(await page.request.post(`/api/v1/ideations/${idea.id}/move`, { data: { status } }))).status).toBe(status);
+  }
+  const refinement = await json(await page.request.post(`/api/v1/ideations/${idea.id}/refinements`, { data: {
+    title: `${label} Ancestry Refinement`, ideation_id: idea.id, delivery_context: 'greenfield',
+    in_scope: ['Preview the checkout and preserve the source link.'],
+  } }), 201);
+  const refinementPath = `/api/v1/refinements/${refinement.id}`;
+  const copied = refinement.screen_mockups.find((item: { title: string }) => item.title === parentTitle);
+  expect(copied).toMatchObject({ design_system_ref: designRef, html_content: parent.screen.html_content });
+  expect(copied.id).not.toBe(parent.screen.id);
+
+  await page.goto('/?accept_terms=1');
+  await page.getByRole('button', { name: 'My Board', ...exact }).click();
+  await page.getByRole('button', { name: 'Refinements', ...exact }).click();
+  await page.getByText(refinement.title, exact).click();
+  await page.getByRole('tab', { name: /^Resources/ }).click();
+  const panel = page.getByTestId('refinement-resources-panel');
+  await expect(panel.frameLocator(`iframe[title="${parentTitle}"]`).getByRole('heading', { name: 'Original checkout' })).toBeVisible();
+  await panel.getByRole('button', { name: 'Add', ...exact }).click();
+  const localTitle = `${label} Refinement Draft Preview`;
+  await panel.getByPlaceholder('e.g. Login Page').fill(localTitle);
+  await panel.getByTestId('mockup-ds-ref').fill(system.id);
+  await panel.getByTestId('mockup-ds-version').fill(String(system.version));
+  await panel.getByTestId('mockup-ds-evidence').fill('Uses the compact spacing token.');
+  await panel.locator('textarea').fill('<main><h1>Refinement draft</h1></main>');
+  const createPreview = responseFor(page, 'PATCH', refinementPath);
+  await panel.getByRole('button', { name: 'Add Mockup', ...exact }).click();
+  const savedRefinement = await json(await createPreview);
+  const local = savedRefinement.screen_mockups.find((item: { title: string }) => item.title === localTitle);
+  expect(local).toMatchObject({ design_system_ref: designRef });
+  await expect(panel.frameLocator(`iframe[title="${localTitle}"]`).getByRole('heading', { name: 'Refinement draft' })).toBeVisible();
+  await page.screenshot({ path: info.outputPath('refinement-mockups.png'), animations: 'disabled' });
+  const revised = '<main class="p-4"><h1 onclick="">Revised checkout</h1><script type="text/plain">inert fixture</script></main>';
+  const update = await json(await page.request.patch(`/api/v1/refinement/${refinement.id}/screen-mockups/${copied.id}`, {
+    data: { html_content: revised },
+  }));
+  expect(update.screen).toMatchObject({ id: copied.id, design_system_ref: designRef });
+  expect(update.screen.html_content).not.toMatch(/<script|onclick/i);
+  expect((await json(await page.request.get(`/api/v1/ideations/${idea.id}`))).screen_mockups[0].html_content)
+    .toBe(parent.screen.html_content);
+
+  for (const status of ['review', 'approved', 'done']) {
+    expect((await json(await page.request.post(`${refinementPath}/move`, { data: { status } }))).status).toBe(status);
+  }
+  const derived = await json(await page.request.post(`${refinementPath}/derive-spec`));
+  const specPath = `/api/v1/specs/${derived.spec_id}`;
+  const spec = await json(await page.request.get(specPath));
+  expect(spec.refinement_id).toBe(refinement.id);
+  const specMockup = spec.screen_mockups.find((item: { title: string }) => item.title === parentTitle);
+  expect(specMockup).toMatchObject({ design_system_ref: designRef, html_content: update.screen.html_content });
+
+  const created = await json(await page.request.post(`${board}/cards`, { data: {
+    title: `${label} Ancestry Card`, spec_id: spec.id,
+  } }), 201);
+  const cardPath = `/api/v1/cards/${created.card.id}`;
+  const card = await json(await page.request.get(cardPath));
+  expect(card.spec_id).toBe(spec.id);
+  expect(card.screen_mockups.find((item: { title: string }) => item.title === parentTitle)).toMatchObject(specMockup);
+  type Projection = {
+    root_id: string;
+    representative_resource_id: string;
+    physical_attachments: { source_entity_type: string }[];
+  };
+  async function mockupProjections(entityType: 'card' | 'spec', entityId: string) {
+    const path = `/api/v1/resource-gate/${entityType}/${entityId}/effective-resources?board_id=${urlBoardId}&profile=full&resource_type=mockup`;
+    const projections: Projection[] = [];
+    let workspace = await json(await page.request.get(path));
+    const total = workspace.total_count;
+    for (let index = 0; index < total; index += 1) {
+      expect(workspace.items).toHaveLength(1);
+      projections.push(...workspace.items);
+      if (!workspace.next_cursor) break;
+      workspace = await json(await page.request.get(`${path}&cursor=${encodeURIComponent(workspace.next_cursor)}`));
+    }
+    expect(projections).toHaveLength(total);
+    expect(workspace.next_cursor).toBeNull();
+    return projections;
+  }
+  const projections = await mockupProjections('card', card.id);
+  const projected = projections.find(item => item.representative_resource_id === specMockup.id);
+  const root = taggedMockupOriginLoss ? copied.id : parent.screen.id;
+  expect(projected).toMatchObject({ root_id: root });
+  const ancestry = new Set(projections.filter(item => item.root_id === root)
+    .flatMap(item => item.physical_attachments.map(attachment => attachment.source_entity_type)));
+  expect([...ancestry].sort()).toEqual(taggedMockupOriginLoss
+    ? ['card', 'refinement', 'spec']
+    : ['card', 'ideation', 'refinement', 'spec']);
+
+  const denied = await page.request.patch(`/api/v1/card/${card.id}/screen-mockups/${specMockup.id}`, {
+    data: { html_content: '<main>Disallowed card edit</main>' },
+  });
+  expect(denied.status()).toBe(409);
+  expect((await json(await page.request.get(cardPath))).screen_mockups).toEqual(card.screen_mockups);
+
+  const currentSpec = await json(await page.request.get(specPath));
+  const editedMockups = currentSpec.screen_mockups.map((item: { id: string }) => item.id === specMockup.id
+    ? { ...item, html_content: '<main><h1>Spec-only revision</h1></main>' }
+    : item);
+  const editedSpec = await json(await page.request.patch(specPath, { data: {
+    expected_spec_version: currentSpec.version, expected_mockup_snapshot: currentSpec.mockup_snapshot,
+    screen_mockups: editedMockups,
+  } }));
+  expect(editedSpec.screen_mockups).toEqual(editedMockups);
+  expect((await mockupProjections('spec', spec.id)).find(item => item.representative_resource_id === specMockup.id))
+    .toMatchObject({ root_id: taggedMockupOriginLoss ? specMockup.id : parent.screen.id });
+  expect((await json(await page.request.get(cardPath))).screen_mockups).toEqual(card.screen_mockups);
+
+  await page.goto('/?accept_terms=1');
+  await page.getByRole('button', { name: 'My Board', ...exact }).click();
+  await page.getByRole('button', { name: 'Tasks', ...exact }).click();
+  await page.getByText(card.title, exact).click();
+  await page.getByRole('tab', { name: /^Resources/ }).click();
+  const cardPanel = page.getByTestId('card-resources-panel');
+  await cardPanel.getByRole('button', { name: new RegExp(parentTitle, 'i') }).click();
+  const checkout = cardPanel.frameLocator(`iframe[title="${parentTitle}"]`).getByRole('heading', { name: 'Revised checkout' });
+  await expect(checkout).toBeVisible();
+  await expect(cardPanel.getByTestId('mockup-ds-badge')).toContainText(`v${system.version}`);
+  await expect(cardPanel.getByRole('button', { name: /^(Add|Add Mockup)$/ })).toHaveCount(0);
+  await expect(cardPanel.getByTitle('Delete mockup', exact)).toHaveCount(0);
+  await page.screenshot({ path: info.outputPath('card-mockup-ancestry.png'), animations: 'disabled' });
+  await page.setViewportSize({ width: 430, height: 932 });
+  await expect(checkout).toBeVisible();
+  await page.screenshot({ path: info.outputPath('card-mockup-ancestry-mobile.png'), animations: 'disabled' });
 });

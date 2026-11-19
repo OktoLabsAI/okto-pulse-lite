@@ -136,5 +136,6 @@
     ],
     "difference_scope": "Generated Design System UUID in the mockup badge."
   },
-  "remaining_scope": "Complete A88 with native Refinement and derived read-only Card mockup flows."
+  "remaining_scope": "Complete A88 with native Refinement and derived read-only Card mockup flows.",
+  "followup_evidence": "inventory/r5-a1-mockup-ancestry-verification.json"
 }

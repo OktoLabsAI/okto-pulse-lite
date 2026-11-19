@@ -359,6 +359,17 @@ the full record with the text. Payloads consisting solely of `content` still
 open in the plain-text editor. The existing REST payload, version fields,
 catalog scopes and board pins serve both authoring forms.
 
+## Mockup lineage on collection edits
+
+The public `ScreenMockup` shape carries authorable fields. The 0.4.3
+full-collection update used that shape as the stored record and could
+discard the parent and root of a copied mockup. Core now retains stored
+metadata for surviving IDs in Story, Ideation, Refinement and Spec
+collections. The existing patch still controls the authored values and
+the collection membership. The Card preview continues to show the
+governed snapshot copied from its Spec. A direct Card write remains
+rejected by the existing guard.
+
 ## Resource Gate transition errors
 
 The native Ideation and Refinement transition routes project a Resource Gate

@@ -166,6 +166,7 @@ from core.models.schemas import (
     RefinementQAAnswer,
     RefinementQACreate,
     RefinementUpdate,
+    ScreenMockup,
     SpecCreate,
     SpecKnowledgeCreate,
     SpecKnowledgeUpdate,
@@ -2035,6 +2036,23 @@ def _amendment_regression_test_task_ids(amendment_rows: list) -> list[str]:
 # ---------------------------------------------------------------------------
 # Artifact propagation utility
 # ---------------------------------------------------------------------------
+
+
+def _serialize_mockup_update(
+    stored: list[dict] | None, submitted: list
+) -> list[dict]:
+    """Retain stored provenance when a public mockup collection is replaced."""
+    authored_fields = ScreenMockup.model_fields
+    metadata = {
+        item["id"]: {key: value for key, value in item.items() if key not in authored_fields}
+        for item in stored or []
+        if isinstance(item, dict) and item.get("id")
+    }
+    result = []
+    for item in submitted:
+        payload = item.model_dump() if hasattr(item, "model_dump") else item
+        result.append({**metadata.get(payload.get("id"), {}), **payload})
+    return result
 
 
 def _legacy_filter_mockups(
@@ -11106,6 +11124,9 @@ class SpecService:
         # untouched mockups are skipped; screens already gated by the MCP tool in this
         # transaction are skipped. Blocking raises pre-persist; advisory audits.
         if update_data.get("screen_mockups") is not None:
+            update_data["screen_mockups"] = _serialize_mockup_update(
+                spec.screen_mockups, update_data["screen_mockups"]
+            )
             from core.services.design_system import (
                 gate_entity_screen_mockups,
             )
@@ -14249,10 +14270,9 @@ class StoryService:
             "screen_mockups" in update_data
             and update_data["screen_mockups"] is not None
         ):
-            update_data["screen_mockups"] = [
-                item.model_dump() if hasattr(item, "model_dump") else item
-                for item in update_data["screen_mockups"]
-            ]
+            update_data["screen_mockups"] = _serialize_mockup_update(
+                story.screen_mockups, update_data["screen_mockups"]
+            )
             # MockupDesignSystemGate (spec 3a006f65) â€” defense in depth pre-persist.
             from core.services.design_system import (
                 gate_entity_screen_mockups,
@@ -14872,10 +14892,9 @@ class IdeationService:
             "screen_mockups" in update_data
             and update_data["screen_mockups"] is not None
         ):
-            update_data["screen_mockups"] = [
-                s.model_dump() if hasattr(s, "model_dump") else s
-                for s in update_data["screen_mockups"]
-            ]
+            update_data["screen_mockups"] = _serialize_mockup_update(
+                ideation.screen_mockups, update_data["screen_mockups"]
+            )
             # MockupDesignSystemGate (spec 3a006f65) â€” defense in depth pre-persist.
             from core.services.design_system import (
                 gate_entity_screen_mockups,
@@ -16302,10 +16321,9 @@ class RefinementService:
             "screen_mockups" in update_data
             and update_data["screen_mockups"] is not None
         ):
-            update_data["screen_mockups"] = [
-                s.model_dump() if hasattr(s, "model_dump") else s
-                for s in update_data["screen_mockups"]
-            ]
+            update_data["screen_mockups"] = _serialize_mockup_update(
+                refinement.screen_mockups, update_data["screen_mockups"]
+            )
             # MockupDesignSystemGate (spec 3a006f65) â€” defense in depth pre-persist.
             from core.services.design_system import (
                 gate_entity_screen_mockups,

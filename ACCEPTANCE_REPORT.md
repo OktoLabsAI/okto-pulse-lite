@@ -111,8 +111,19 @@ REST readback. An assigned agent's `pulse_read` context matched the active
 v2 pin and gate. Three tagged backend tests, four Lite backend tests and
 39 focused Lite frontend tests passed. The paired REST probe also
 verified Story and Ideation associations. A20, A21, A25 and A91 passed.
-A88 still requires native Refinement and derived Card coverage.
 [Design System and mockup evidence](inventory/r5-a1-design-resources-verification.json).
+
+The A88 follow-up found an upstream loss of mockup ancestry on collection
+edits. Adding a mockup in Refinement discarded lineage metadata on the
+existing copy. The corrected wheel retained the original root through
+native Ideation, Refinement, Spec and Card operations. The Card remained
+read-only in the UI and rejected both direct patch routes with HTTP 409.
+Its snapshot stayed unchanged after editing the Spec collection. Both
+storage observations used read-only connections to disposable SQLite
+files. The upstream characterization and all three installed browser
+cases passed their respective expectations. Twenty focused backend
+tests passed. A88 passed in the corrected wheel.
+[Mockup ancestry evidence](inventory/r5-a1-mockup-ancestry-verification.json).
 
 The installed Lite listener passed the read probe with a key carrying a
 legacy board-read denial. Both listeners used their default loopback binds on
