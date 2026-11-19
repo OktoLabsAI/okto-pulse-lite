@@ -1196,6 +1196,18 @@ LITE_IDEATION_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
     ),
 )
 
+_LITE_REFINEMENT_TRANSITIONS = ("refinement.move.review_to_done",)
+LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1 = PermissionIntroductionManifest(
+    version="LITE-REFINEMENT-TRANSITIONS/v1",
+    leaves=_LITE_REFINEMENT_TRANSITIONS,
+    preset_grants=_explicit_preset_grants(_LITE_REFINEMENT_TRANSITIONS, {
+        "Spec": _LITE_REFINEMENT_TRANSITIONS,
+    }),
+    historical_authorities=(
+        ("refinement.move.review_to_done", "refinement.move.approved_to_done"),
+    ),
+)
+
 
 # Ordered oldest-to-newest.  Upgrade and normalization logic depends on this
 # order so that each introduction generation is classified independently.
@@ -1213,6 +1225,7 @@ PERMISSION_INTRODUCTION_MANIFESTS: tuple[PermissionIntroductionManifest, ...] = 
     CARD_STATUS_UNIFICATION_PERMISSION_INTRODUCTION_V1,
     READINESS_PERMISSION_INTRODUCTION_V1,
     LITE_IDEATION_PERMISSION_INTRODUCTION_V1,
+    LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1,
 )
 
 # Preserve the original generations for documents that still carry retired data.
@@ -1253,6 +1266,7 @@ PERMISSION_INTRODUCTION_MANIFESTS = tuple(
     CARD_STATUS_UNIFICATION_PERMISSION_INTRODUCTION_V1,
     READINESS_PERMISSION_INTRODUCTION_V1,
     LITE_IDEATION_PERMISSION_INTRODUCTION_V1,
+    LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1,
 ) = PERMISSION_INTRODUCTION_MANIFESTS
 
 

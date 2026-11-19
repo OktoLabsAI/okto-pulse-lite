@@ -1,10 +1,13 @@
 from core.domain.enums import IdeationStatus
+from core.domain.code_traceability import CodeTraceabilitySubjectType
 from core.domain.pending_qa import planning_qa_transition_requires_answers
 from core.domain.permissions import (
     LITE_IDEATION_PERMISSION_INTRODUCTION_V1,
+    LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1,
     SDLC_TRANSITION_PERMISSION_INTRODUCTION_V1,
 )
 from core.domain.sdlc_registry import transition_contracts, transition_map, transition_permission_flag
+from core.services.code_traceability_gate import phases_for_transition
 
 
 def test_ideation_can_enter_evaluation_and_return_to_draft():
@@ -31,6 +34,19 @@ def test_new_transitions_use_a_separate_permission_generation():
     assert set(introduced.leaves) == expected
     assert set(introduced.leaves).isdisjoint(SDLC_TRANSITION_PERMISSION_INTRODUCTION_V1.leaves)
     assert set(dict(introduced.preset_grants)["Spec"]) == expected
+
+
+def test_refinement_can_complete_from_review_with_the_existing_gates():
+    direct = next(edge for edge in transition_contracts("refinement", "review") if edge.to_status == "done")
+    approved = next(edge for edge in transition_contracts("refinement", "approved") if edge.to_status == "done")
+    assert direct == approved
+    assert planning_qa_transition_requires_answers("refinement", "done")
+    assert phases_for_transition(CodeTraceabilitySubjectType.REFINEMENT, "review", "done") == (
+        phases_for_transition(CodeTraceabilitySubjectType.REFINEMENT, "approved", "done")
+    )
+    leaf = transition_permission_flag("refinement", "review", "done")
+    assert LITE_REFINEMENT_PERMISSION_INTRODUCTION_V1.leaves == (leaf,)
+    assert leaf not in SDLC_TRANSITION_PERMISSION_INTRODUCTION_V1.leaves
 
 
 def test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation(tmp_path, monkeypatch):
@@ -72,3 +88,33 @@ def test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation(tmp_pat
         assert reopened["edition"] == target["edition"] + 1
         qa = checked(client.get(path + "/qa"))
         assert [item["id"] for item in qa] == [question["id"]]
+
+        def mark_not_applicable(kind, entity_id, resource_types):
+            for resource_type in resource_types:
+                checked(client.post(
+                    f"/api/v1/resource-gate/{kind}/{entity_id}/not-applicable",
+                    params={"board_id": board["id"]},
+                    json={
+                        "resource_type": resource_type,
+                        "justification": "This delivery only changes a result display label.",
+                        "source_channel": "ui",
+                    },
+                ))
+
+        mark_not_applicable("ideation", target["id"], ("architecture", "mockup"))
+        checked(client.post(path + "/move", json={"status": "evaluating"}))
+        checked(client.post(path + "/move", json={"status": "done"}))
+
+        refinement = checked(client.post(path + "/refinements", json={
+            "ideation_id": target["id"],
+            "title": "Refine model-result display",
+            "in_scope": ["Show the result for the current revision"],
+            "delivery_context": "greenfield",
+        }), 201)
+        refinement_path = f"/api/v1/refinements/{refinement['id']}"
+        mark_not_applicable("refinement", refinement["id"], ("architecture", "mockup", "knowledge_base"))
+        checked(client.post(refinement_path + "/move", json={"status": "review"}))
+        finished = checked(client.post(refinement_path + "/move", json={"status": "done"}))
+        assert finished["status"] == "done"
+        assert finished["edition"] == refinement["edition"]
+        assert checked(client.get(refinement_path + "/snapshots"))

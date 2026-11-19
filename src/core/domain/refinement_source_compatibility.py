@@ -16,7 +16,7 @@ MAX_NEUTRAL_AUDITS = 256
 MAX_HISTORY_ROWS = MAX_TRANSITIONS + MAX_NEUTRAL_AUDITS
 _MISSING = object()
 FORWARD_MOVES = frozenset(
-    {("draft", "review"), ("review", "approved"), ("approved", "done")}
+    {("draft", "review"), ("review", "approved"), ("review", "done"), ("approved", "done")}
 )
 _CONTENT_FIELDS = (
     "id",

@@ -103,6 +103,21 @@ _NEW_EDITION_EFFECTS = (
     "current_validations_cleared",
     "activity_logged",
 )
+_REFINEMENT_COMPLETION = _edge(
+    "done",
+    gate="refinement_done",
+    preconditions=("ambiguity_gate_ready", "resource_gate_ready", "cognitive_gate_ready"),
+    capabilities=("complete",),
+    reason_codes=(
+        "ambiguity_assessment_missing",
+        "ambiguity_assessment_stale",
+        "ambiguity_score_exceeds_threshold",
+        "resource_gate_blocked",
+        "cognitive_gate_blocked",
+        "transition_not_allowed",
+    ),
+    policy_compliance=True,
+)
 _TEST_SCENARIO_PROGRESSION = dict(
     gate="test_scenario_progression",
     preconditions=("authenticated_test_evidence",),
@@ -218,29 +233,12 @@ SDLC_REGISTRY: Mapping[str, LifecycleDefinition] = MappingProxyType(
                 "review": [
                     _edge("draft", effects=_NEW_EDITION_EFFECTS),
                     _edge("approved"),
+                    _REFINEMENT_COMPLETION,
                     _edge("cancelled", **_CANCEL),
                 ],
                 "approved": [
                     _edge("review"),
-                    _edge(
-                        "done",
-                        gate="refinement_done",
-                        preconditions=(
-                            "ambiguity_gate_ready",
-                            "resource_gate_ready",
-                            "cognitive_gate_ready",
-                        ),
-                        capabilities=("complete",),
-                        reason_codes=(
-                            "ambiguity_assessment_missing",
-                            "ambiguity_assessment_stale",
-                            "ambiguity_score_exceeds_threshold",
-                            "resource_gate_blocked",
-                            "cognitive_gate_blocked",
-                            "transition_not_allowed",
-                        ),
-                        policy_compliance=True,
-                    ),
+                    _REFINEMENT_COMPLETION,
                     _edge("cancelled", **_CANCEL),
                 ],
                 "done": [

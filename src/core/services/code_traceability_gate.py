@@ -972,7 +972,7 @@ def phases_for_transition(
     source = from_status.strip().lower()
     target = to_status.strip().lower()
     if subject_type is CodeTraceabilitySubjectType.REFINEMENT and (
-        (source, target) in {("review", "approved"), ("approved", "done")}
+        (source, target) in {("review", "approved"), ("review", "done"), ("approved", "done")}
     ):
         return (CodeTraceabilityGatePhase.REFINEMENT_EVIDENCE,)
     if subject_type is CodeTraceabilitySubjectType.SPEC and (

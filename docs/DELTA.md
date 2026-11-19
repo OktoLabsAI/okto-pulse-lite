@@ -52,6 +52,11 @@ revision. The original Review path and the completion gates remain available.
 The transition permissions use a new introduction generation, keeping the
 historical permission fingerprint.
 
+Refinements can move from Review to Done under the same completion policy as
+Approved to Done. Both paths retain validation of pending questions, ambiguity,
+resources, cognitive readiness, and code traceability. The existing approval
+path remains available for optional review.
+
 Spec planning coverage accepts a scenario linked to an active Task, Test or
 Bug. The regression gate accepts eligible direct Bug scenario links or a
 regression Test Card. For direct links, completion requires a conforming pass
@@ -62,9 +67,11 @@ scope checks and existing Test Card flows.
 
 Eight versioned guide bodies, their byte budgets and content hashes are in
 `src/pulse_lite/resources/lite`. The resource provider lists manifest metadata
-and reads the guide body on demand. Transport registration and the
-`pulse_read` fallback remain pending. The wheel at this checkpoint serves the
-original catalog.
+and reads the guide body on demand. The guide and lineage bindings validate
+board access. A transport test compares the lineage page, direction and
+`precedes` provenance with the original REST route. The wheel at this
+checkpoint serves the original catalog while MCP transport registration is
+pending.
 
 The scope progress projection counts criterion completion and current
 scenario passes independently. Its tests cover orphan criteria, missing Card
