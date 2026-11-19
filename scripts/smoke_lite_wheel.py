@@ -83,9 +83,18 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
     expected_resources = {entry["uri"] for entry in manifest["resources"]}
     assert len(expected_tools) == 19 and len(expected_resources) == 8
     credential: str | None = None
+    starter_board_id: str | None = None
+
+    def require_ready_graph(url: str, board_id: str) -> None:
+        activation = Request(f"{url}/api/v1/boards/{board_id}/runtime/activate", method="POST")
+        with opener.open(activation, timeout=30) as response:
+            assert json.load(response) == {"board_id": board_id, "state": "ready"}
+        with opener.open(f"{url}/api/v1/kg/boards/{board_id}/graph", timeout=20) as response:
+            graph = json.load(response)
+            assert graph["nodes"] == [] and graph["edges"] == []
 
     def serve(attempt: int, selected_home: Path = home) -> dict:
-        nonlocal credential
+        nonlocal credential, starter_board_id
         api_port, mcp_port = port(), port()
         while api_port == mcp_port:
             mcp_port = port()
@@ -109,13 +118,10 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                 assert b"Okto Pulse" in html, "Packaged SPA was not served"
                 with opener.open(url + "/api/v1/boards", timeout=10) as response:
                     board_ids = sorted(board["id"] for board in json.load(response))
-                assert board_ids, "First startup did not seed a board"
-                activation = Request(f"{url}/api/v1/boards/{board_ids[0]}/runtime/activate", method="POST")
-                with opener.open(activation, timeout=30) as response:
-                    assert json.load(response) == {"board_id": board_ids[0], "state": "ready"}
-                with opener.open(f"{url}/api/v1/kg/boards/{board_ids[0]}/graph", timeout=20) as response:
-                    graph = json.load(response)
-                    assert graph["nodes"] == [] and graph["edges"] == []
+                if starter_board_id is None:
+                    starter_board_id, = board_ids
+                assert starter_board_id in board_ids
+                require_ready_graph(url, starter_board_id)
                 if credential is None:
                     legacy_flags = {
                         "board": {"read": False, "admin": {"create": False}},
@@ -139,26 +145,32 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                     with opener.open(enrollment, timeout=10) as response:
                         agent = json.load(response)
                     assert agent["agent"]["permission_flags"] == legacy_flags
-                    grant = Request(f"{url}/api/v1/agents/{agent['agent']['id']}/boards/{board_ids[0]}", method="POST")
+                    grant = Request(f"{url}/api/v1/agents/{agent['agent']['id']}/boards/{starter_board_id}", method="POST")
                     with opener.open(grant, timeout=10) as response:
                         assert response.status == 201
                     credential = agent["reveal_once_secret"]
                     topic = Request(
-                        f"{url}/api/v1/boards/{board_ids[0]}/topics", b'{"name":"Local operator smoke"}',
+                        f"{url}/api/v1/boards/{starter_board_id}/topics", b'{"name":"Local operator smoke"}',
                         {"Content-Type": "application/json"}, method="POST",
                     )
                     with opener.open(topic, timeout=10) as response:
                         assert response.status == 201
-                with opener.open(url + f"/api/v1/me/permissions?board_id={board_ids[0]}", timeout=10) as response:
+                with opener.open(url + f"/api/v1/me/permissions?board_id={starter_board_id}", timeout=10) as response:
                     permissions = json.load(response)
                     assert permissions["preset_name"] is None
                     assert permissions["flags"]["board"]["read"] is True
                     assert permissions["flags"]["topic"]["entity"]["create"] is True
-                with opener.open(f"{url}/api/v1/boards/{board_ids[0]}/topics", timeout=10) as response:
+                with opener.open(f"{url}/api/v1/boards/{starter_board_id}/topics", timeout=10) as response:
                     assert "Local operator smoke" in {topic["name"] for topic in json.load(response)}
                 registry = mcp(
-                    opener, f"http://127.0.0.1:{mcp_port}/mcp", api_key=credential, probe_board_id=board_ids[0],
+                    opener, f"http://127.0.0.1:{mcp_port}/mcp", api_key=credential,
+                    probe_board_id=starter_board_id, probe_project_create=True,
                 )
+                project_id = registry["created_project_id"]
+                require_ready_graph(url, project_id)
+                with opener.open(url + "/api/v1/boards", timeout=10) as response:
+                    board_ids = sorted(board["id"] for board in json.load(response))
+                assert board_ids == sorted([starter_board_id, project_id])
                 assert {entry["name"] for entry in registry["tools"]} == expected_tools
                 assert {entry["uri"] for entry in registry["resources"]} == expected_resources
                 for tool in registry["tools"]:
@@ -178,6 +190,8 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                     "tools": len(registry["tools"]), "resources": len(registry["resources"]),
                     "authenticated_project_read": registry["authenticated_project_read"],
                     "board_graph_ready": True,
+                    "created_project_id": project_id,
+                    "created_project_graph_ready": True,
                     "local_operator_topic_persisted": True,
                 }
             finally:

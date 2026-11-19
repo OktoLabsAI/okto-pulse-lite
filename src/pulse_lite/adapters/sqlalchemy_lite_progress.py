@@ -4,7 +4,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import func, literal, literal_column, or_, select
+from sqlalchemy import delete, func, literal, literal_column, or_, select
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,7 +16,7 @@ from core.events.types import (
     ArtifactArchiveChanged, CardMoved, IdeationMoved, RefinementMoved, SpecMoved, StoryMoved, StructuredSpecEntityCreated,
 )
 from pulse_lite.adapters.sqlalchemy_models import (
-    ActivityLog, Card, Comment, DomainEventRow, Ideation, IdeationQAItem,
+    ActivityLog, AppSetting, Board, Card, Comment, DomainEventRow, Ideation, IdeationQAItem,
     LiteCardProgressRevisionRow, LiteCorrectiveLinkRow, LiteMutationReceiptRow,
     LiteProgressResultRow, QAItem, Refinement, RefinementQAItem, Spec, SpecQAItem,
 )
@@ -32,6 +32,7 @@ _LIFECYCLE_EVENTS = {
 }
 _THREAD_PARENTS = {"card": Card, "ideation": Ideation, "refinement": Refinement, "spec": Spec}
 _QUESTION_MODELS = {"card": QAItem, "ideation": IdeationQAItem, "refinement": RefinementQAItem, "spec": SpecQAItem}
+_PROJECT_GRAPH_PREFIX = "lite.project.pending_graph."
 
 
 class CommunityLiteProgressStore:
@@ -104,6 +105,24 @@ class CommunityLiteProgressStore:
                 ActivityLog.action.in_(("board_created", "board_updated", "lite_project_saved")),
             ).order_by(literal_column("activity_logs.rowid").desc()).limit(1)
         )
+
+    def stage_project_graph(self, board_id: str) -> None:
+        self.session.add(AppSetting(key=f"{_PROJECT_GRAPH_PREFIX}{board_id}", value=board_id))
+
+    async def project_graph_pending(self, board_id: str, realm_id: str | None) -> bool:
+        key = await self.session.scalar(
+            select(AppSetting.key).join(Board, Board.id == AppSetting.value).where(
+                AppSetting.key == f"{_PROJECT_GRAPH_PREFIX}{board_id}",
+                Board.id == board_id,
+                Board.realm_id == realm_id,
+            )
+        )
+        return key is not None
+
+    async def complete_project_graph(self, board_id: str) -> None:
+        await self.session.execute(delete(AppSetting).where(
+            AppSetting.key == f"{_PROJECT_GRAPH_PREFIX}{board_id}", AppSetting.value == board_id,
+        ))
 
     async def card_revision(self, *, board_id: str, card_id: str) -> int | None:
         revision = Card.policy_version + func.coalesce(LiteCardProgressRevisionRow.increments, 0)

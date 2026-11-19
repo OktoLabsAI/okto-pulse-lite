@@ -241,5 +241,7 @@ async def save_project(arguments: dict, actor: ActorContext, uow: CommunityUnitO
             await uow.synchronize()
             _, _, revision = await _project_snapshot(board, uow)
     response = {**result, "revision": revision, "changed_fields": sorted(changed)}
+    if create:
+        uow.lite_progress.stage_project_graph(board_id)
     uow.lite_progress.remember(**receipt_key, response=response)
     return response

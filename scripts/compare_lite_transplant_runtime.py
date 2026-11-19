@@ -26,7 +26,10 @@ def fetch(opener, url: str) -> bytes:
         return response.read()
 
 
-def mcp(opener, url: str, *, api_key: str | None = None, probe_board_id: str | None = None) -> dict:
+def mcp(
+    opener, url: str, *, api_key: str | None = None, probe_board_id: str | None = None,
+    probe_project_create: bool = False,
+) -> dict:
     session_id = None
     protocol = None
     sequence = 0
@@ -104,6 +107,14 @@ def mcp(opener, url: str, *, api_key: str | None = None, probe_board_id: str | N
         assert response["structuredContent"]["result"]["board"]["id"] == probe_board_id
         assert len(response["structuredContent"]["revision"]) == 64
         registry["authenticated_project_read"] = True
+    if probe_project_create:
+        project = call("tools/call", {
+            "name": "pulse_project_save", "arguments": {
+                "request_id": "installed-project-graph", "patch": {"name": "MCP project smoke"},
+            },
+        })
+        assert not project["isError"], project
+        registry["created_project_id"] = project["structuredContent"]["board"]["id"]
     return registry
 
 

@@ -262,6 +262,12 @@ authenticated Agent appears in its audit history. A Board edit checks the
 revision from the project read profile. Design system linking and guideline
 adoption use their normal permissions and native revision controls.
 
+Project creation commits the graph setup record with the Board and its
+mutation receipt. The MCP listener initializes the native graph after that
+commit and returns success when setup completes. An interrupted setup can
+resume by replaying the original creation request. The same request ID with
+different arguments still conflicts. Earlier Boards retain their graph state.
+
 `pulse_resource_save` stages native Knowledge, Architecture Design and
 mockup saves. Attachment saves compensate the file write if the SQLite
 transaction rolls back. The native resource read profile gives clients the

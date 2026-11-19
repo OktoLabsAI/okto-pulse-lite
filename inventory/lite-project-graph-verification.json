@@ -1,0 +1,23 @@
+{
+  "wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+  "wheel_sha256": "3d5f4a19c315f31978702ad7837f50a6cb6deb03dc09020ca61fef84784d0786",
+  "installed_smoke": {
+    "starter_and_project_graphs_activated_and_read_after_fresh_start": true,
+    "starter_and_project_graphs_activated_and_read_after_restart": true,
+    "starter_and_project_graphs_activated_and_read_from_restored_copy": true,
+    "restored_request_preserved_project_identity": true,
+    "full_backup_files_verified": 1681,
+    "preserved_unmarked_store": true,
+    "log_sha256": "a06c722ee4d38b51a59ce9e02317880319c409f9b878e928c4d537b0abff4e5e"
+  },
+  "interrupted_creation": {
+    "pending_state_survived_restart": true,
+    "replay_preserved_project_and_receipt": true,
+    "replayed_project_graph_activated": true,
+    "log_sha256": "3277929e23e02f3b75d899b18ca09f6637296f3a25935ba912605e7cc04731ca"
+  },
+  "regressions": {
+    "focused_native_tests_passed": 33,
+    "log_sha256": "2c9a726a2ba3975d1566ca5e010d8bb4fb096e04333ff449ca0cf502bd873954"
+  }
+}

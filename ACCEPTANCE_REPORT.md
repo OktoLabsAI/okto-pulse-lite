@@ -40,6 +40,16 @@ desktop and mobile. This verifies the starter Board path. Native reads
 and recovery for the remaining graph cases require further evidence.
 [Starter graph evidence](inventory/lite-starter-graph-verification.json).
 
+Projects created through `pulse_project_save` now initialize a native Board
+graph before returning success. An injected transient failure left one
+project and one replay receipt. After restarting the installed wheel,
+resubmitting the same request initialized that project's graph, preserved
+the receipt, and cleared the pending record. The full installed smoke
+activated and read both Board graphs through REST on the initial launch,
+restart, and launch from a restored backup. Thirty-three focused native
+tests passed, including rollback and concurrent replay.
+[Project graph evidence](inventory/lite-project-graph-verification.json).
+
 | Scope | Evidence | Result |
 |---|---|---|
 | A01 | Both tag objects, commit IDs and tree hashes resolved from the upstream repositories | Pass |

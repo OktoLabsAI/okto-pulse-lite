@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 from collections.abc import Awaitable, Callable
 from importlib.resources import files
 from pathlib import Path
 from typing import AsyncContextManager
+from weakref import WeakValueDictionary
 
 from fastmcp import FastMCP
 from fastmcp.tools.tool import Tool
@@ -18,16 +20,20 @@ from starlette.types import ASGIApp
 
 from core.application.knowledge_workspace import KnowledgeWorkspaceProjectionError
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
-from core.composition import RuntimeComposition
+from core.composition import RuntimeComposition, RuntimeProviderMissing
 from core.domain.spec_dependency import SpecDependencyOperationError
 from core.inbound.spec_dependency_error import (
     SpecDependencyErrorCategory, project_spec_dependency_error, spec_dependency_error_category,
 )
+from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.guarded_write import GuardedWriteError
+from core.kg.interfaces.graph_errors import GraphError
 from core.mcp import get_authenticated_principal_for_mcp
 from core.ports.mcp_trace import McpTraceSink
 from core.ports.traceability import TraceabilityReadError
 from core.repositories import PulseUnitOfWork
 from core.runtime_registry import resolve_unit_of_work_factory
+from core.services.application_kg import get_current_provider_registry
 from pulse_lite import __version__
 from pulse_lite.adapters.lite_operational_resources import register_operational_resources
 from pulse_lite.adapters.mcp_admission import McpAdmissionController, McpAdmissionPolicy, McpAdmissionRejected, McpWorkClass
@@ -169,6 +175,7 @@ class _LiteTool(Tool):
     _input_validator: Draft202012Validator = PrivateAttr()
     _output_validator: Draft202012Validator = PrivateAttr()
     _commit_on_success: bool = PrivateAttr(default=False)
+    _finish_project_create: Callable[[str, ActorContext], Awaitable[None]] | None = PrivateAttr(default=None)
 
     async def run(self, arguments: dict) -> _OutcomeToolResult:
         invalid = next(self._input_validator.iter_errors(arguments), None)
@@ -192,6 +199,8 @@ class _LiteTool(Tool):
                 response = _result(payload)
                 if self._commit_on_success:
                     await uow.commit()
+            if board_id is None and self._finish_project_create is not None:
+                await self._finish_project_create(payload["board"]["id"], actor)
         except EntityNotFoundError:
             return _error("NOT_FOUND", "The requested item is unavailable.")
         except PermissionDeniedError:
@@ -272,6 +281,36 @@ def build_lite_mcp_host(
         instructions="Start with pulse-lite://guides/bootstrap. Use pulse_next for applicable gates and next actions.",
         mask_error_details=True, strict_input_validation=False,
     )
+    project_graph_locks: WeakValueDictionary[str, asyncio.Lock] = WeakValueDictionary()
+
+    async def finish_project_create(board_id: str, actor: ActorContext) -> None:
+        # The Board and its replay receipt are already committed. Serializing
+        # callers for this board prevents concurrent retries from racing DDL.
+        lock = project_graph_locks.setdefault(board_id, asyncio.Lock())
+        async with lock:
+            async with open_uow(actor) as uow:
+                if not await uow.lite_progress.project_graph_pending(board_id, actor.realm_id):
+                    return
+
+            def initialize() -> None:
+                schemas = get_current_provider_registry().graph_schema_manager
+                asyncio.run(schemas.ensure_bootstrapped(board_id))
+
+            try:
+                await run_blocking_graph_io(initialize, task_name="lite.project_graph.initialize")
+            except (GraphError, GuardedWriteError, RuntimeProviderMissing) as exc:
+                retryable = getattr(exc, "retryable", False) is True
+                message = "Project graph setup is pending. Retry with the same request ID and body."
+                if not retryable:
+                    message = "The saved project requires graph storage recovery."
+                raise LiteToolError(
+                    "CONFLICT" if retryable else "STORE_INCOMPATIBLE",
+                    "project_graph_initialization_pending", message, retryable=retryable,
+                ) from exc
+            async with open_uow(actor) as uow:
+                await uow.lite_progress.complete_project_graph(board_id)
+                await uow.commit()
+
     admission_classes = {}
     for name, description, handler, read_only, commit_on_success in (
         ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
@@ -305,6 +344,8 @@ def build_lite_mcp_host(
         tool._open_uow = open_uow
         tool._handler = handler
         tool._commit_on_success = commit_on_success
+        if name == "pulse_project_save":
+            tool._finish_project_create = finish_project_create
         tool._input_validator = Draft202012Validator(tool.parameters)
         tool._output_validator = Draft202012Validator(tool.output_schema)
         host.add_tool(tool)

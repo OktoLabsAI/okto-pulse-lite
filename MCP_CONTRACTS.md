@@ -28,6 +28,15 @@ changed cursors. Model and transport evidence is in
 [`test_lite_mcp_host.py`](tests/test_lite_mcp_host.py) and
 [`test_lineage_dependency_graph.py`](tests/test_lineage_dependency_graph.py).
 
+## Project creation
+
+Omit `board_id` from `pulse_project_save` to create a Board. Keep its
+`request_id` and the submitted patch for retries. A successful new
+creation means the Board and its native graph are available. A retryable
+`project_graph_initialization_pending` conflict means the Board was saved
+and its graph still needs initialization. Resend the original creation
+request to resume and recover the same Board ID.
+
 ## Spec precedence
 
 `pulse_relation_save` can add and remove a `precedes` edge between Specs in

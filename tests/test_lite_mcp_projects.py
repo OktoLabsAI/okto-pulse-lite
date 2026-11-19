@@ -8,9 +8,12 @@ from core.application.use_cases.base import ActorContext
 from core.application.use_cases.boards_crud import UpdateBoardCommand, UpdateBoardUseCase
 from core.application.use_cases.policy_governance import PreviewGuidelineImpactCommand, PreviewGuidelineImpactUseCase
 from core.domain.guideline_policy import GuidelineEnforcement
+from core.kg.interfaces.graph_errors import GraphLockContention
+from core.kg.interfaces.graph_runtime_store import GraphRuntimeObservationState
 from core.models.schemas import BoardUpdate, GuidelineCreate
 from core.ports.authentication import Principal
 from core.ports.relational_application import register_relational_application_adapter
+from core.services.application_kg import get_current_provider_registry
 from pulse_lite.adapters.composition import configure_community_kg_registry
 from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
 from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
@@ -25,7 +28,7 @@ from pulse_lite.inbound.lite_mcp_access import local_mcp_actor, resolve_granted_
 
 
 @pytest.mark.asyncio
-async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
+async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, monkeypatch):
     runtime = configure_community_database(f"sqlite+aiosqlite:///{tmp_path / 'projects.db'}")
     settings = CommunitySettings(
         data_dir=str(tmp_path / "data"), kg_base_dir=str(tmp_path / "kg"),
@@ -33,6 +36,20 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
     )
     register_community_relational_effects(settings=settings)
     configure_community_kg_registry(runtime.session_factory, settings=settings)
+    registry = get_current_provider_registry()
+    native_bootstrap = registry.graph_schema_manager.ensure_bootstrapped
+    attempts = []
+    fail_next = False
+
+    async def observe_bootstrap(board_id):
+        nonlocal fail_next
+        attempts.append(board_id)
+        if fail_next:
+            fail_next = False
+            raise GraphLockContention("test contention")
+        await native_bootstrap(board_id)
+
+    monkeypatch.setattr(registry.graph_schema_manager, "ensure_bootstrapped", observe_bootstrap)
     register_relational_application_adapter(CommunityRelationalApplicationAdapter(enable_lite_progress_completion=True))
     uows = CommunityUnitOfWorkFactory(runtime.session_factory)
     owner = ActorContext(LOCAL_OPERATOR_ID, "rest", actor_kind="human", realm_id="local")
@@ -91,6 +108,12 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
             created, duplicate = await asyncio.gather(call(**creation), call(**creation))
             assert created == duplicate
             board_id = created["board"]["id"]
+            assert attempts == [board_id]
+            assert registry.graph_runtime_store.graph_state(board_id).normalized_state is (
+                GraphRuntimeObservationState.PRESENT_READABLE_CANDIDATE
+            )
+            assert await call(**creation) == created
+            assert attempts == [board_id]
             assert created["board"]["owner_id"] == owner.actor_id
             assert not created["effective_policy"]["require_task_validation"]
             assert "guidelines" in created["changed_fields"]
@@ -147,7 +170,26 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path):
             assert context["effective_guidelines"] == []
 
             await call(request_id="failed-create", patch={"name": "Discard", "design_system": "missing"}, error="NOT_FOUND")
-            await call(request_id="failed-create", patch={"name": "Valid"})
+            assert attempts == [board_id]
+            fail_next = True
+            recovered_request = {"request_id": "failed-create", "patch": {"name": "Valid"}}
+            retry = await client.call_tool_mcp("pulse_project_save", recovered_request)
+            assert retry.structuredContent["error"] == {
+                "code": "CONFLICT",
+                "message": "Project graph setup is pending. Retry with the same request ID and body.",
+                "details": {"reason": "project_graph_initialization_pending"},
+                "retryable": True,
+            }
+            pending_id = attempts[-1]
+            async with uows(actor=agent) as uow:
+                assert await uow.lite_progress.project_graph_pending(pending_id, "local")
+                assert not await uow.lite_progress.project_graph_pending(pending_id, "foreign")
+            assert (await call(**{**recovered_request, "patch": {"name": "Wrong"}}, error="CONFLICT"))["reason"] == "request_id_reused"
+            recovered = await call(**recovered_request)
+            assert recovered["board"]["id"] == pending_id
+            assert attempts == [board_id, pending_id, pending_id]
+            async with uows(actor=agent) as uow:
+                assert not await uow.lite_progress.project_graph_pending(pending_id, "local")
 
         async with runtime.session_factory.begin() as session:
             checklist = await session.scalar(select(ChecklistBindingRow).where(ChecklistBindingRow.board_id == board_id))
