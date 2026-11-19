@@ -175,13 +175,27 @@ The full F14 distribution suites passed 19 tests. The installed Core
 probe imported its modules from the Lite wheel with adapter packages
 blocked and edition runtime dependencies absent.
 
-F16 now reports 26 blocking findings. The F14 distribution section
-passes. The standalone Core conformance matrix still flags five
-edition-owned dependencies in the combined manifest. The remaining
-findings cover private Core access and transitional budgets. The
-singleton, AF35-S5 and rebuild storage checks passed. The F16 command
-accepted the actual Lite wheel and returned a nonzero status for the
-remaining audit findings and two README projection findings.
+At `04d0d257`, F16 reported 26 blocking findings. Its F14 distribution
+section passed. The Core matrix still flagged five declarations in the
+combined manifest, and the README projection had two outstanding findings.
+
+The Core conformance matrix now checks the Lite manifest, the Lite lock
+entry and the supplied Lite wheel. It accepts the five edition-owned
+declarations on all three package surfaces and still rejects those
+imports in Core. The source import gate inspected 891 Core files, with
+zero boundary violations and zero unclassified layers. Fixtures also
+reject a foreign wheel, an adapter dependency imported inside Core,
+and an unclassified file. All 40 selected Core regression cases passed,
+including the legacy edition import probe and the preserved architecture
+documents. Eight Lite packaging and conformance cases passed.
+
+The Lite MCP host and handlers now resolve typed errors through existing
+Core application and domain interfaces. The 12 targeted MCP cases
+passed. F16 confirmed both the distribution and the Core matrix on the
+fresh wheel. Source findings fell from 26 to 15 and adapter provenance
+bridges from 34 to 26. Private Core access and transitional budget
+findings still block F16. The singleton, AF35-S5 and rebuild storage
+checks passed.
 
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private

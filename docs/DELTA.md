@@ -50,7 +50,9 @@ F16 scans `src/core` and `src/pulse_lite` in the monorepo. Its F14 audit
 compares the single distribution's manifest, lock and optional wheel
 while requiring each direct import to belong to its source package.
 The historical paired audit remains available for the original layout.
-F16 still reports standalone Core conformance and private-access findings.
+The Core matrix now reads Lite package metadata and distinguishes edition
+declarations in that distribution from direct imports in Core. F16 still
+reports private-access and transitional budget findings.
 Knowledge search and proposal citation checks use the existing application
 graph boundary and its typed runtime ports.
 [Source audit evidence](../inventory/r5-removal-release-verification.json).

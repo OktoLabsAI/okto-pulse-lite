@@ -28,6 +28,12 @@ from .dependency_conformance import (
     audit_dependency_conformance,
 )
 from .dependency_ledger import LedgerEntry, build_dependency_ledger, normalize_token
+from .distribution_dependency_ownership import (
+    CORE_DISTRIBUTION,
+    CORE_FORBIDDEN_DISTRIBUTION_IMPORT_PREFIXES,
+    LITE_DISTRIBUTION,
+    is_lite_distribution_manifest,
+)
 from .gates import ImportBoundaryGate, ImportBoundaryGateInput
 
 MatrixClassification = Literal[
@@ -183,7 +189,10 @@ def build_conformance_matrix(
 
     if include_import_boundary:
         boundary_report = ImportBoundaryGate().run(
-            ImportBoundaryGateInput(source_root=source_root, mode=import_boundary_mode)
+            ImportBoundaryGateInput(
+                source_root=source_root or ((repo_root / "src") if repo_root is not None else None),
+                mode=import_boundary_mode,
+            )
         )
         rows.extend(
             _rows_from_import_boundary(
@@ -191,6 +200,21 @@ def build_conformance_matrix(
                 entries_by_key=entries_by_key,
                 token_to_adapters=token_to_adapters,
             )
+        )
+        rows.extend(
+            ConformanceMatrixRow(
+                module=module,
+                symbol_or_dependency=module,
+                surface="source",
+                classification="unknown",
+                adapter_key=None,
+                owning_fcc_or_wave=None,
+                evidence_field_impact=None,
+                severity="blocking",
+                remediation="Classify the Core module by its architectural responsibility.",
+                diagnostic_code="unclassified_core_layer",
+            )
+            for module in boundary_report.evidence.get("unclassified_layers", ())
         )
 
     for reference in source_import_references:
@@ -411,7 +435,8 @@ def _rows_from_core_common_baseline(
     for token in sorted(CORE_COMMON_BASELINE_TOKENS.intersection(manifest_deps)):
         if ("manifest", token) not in already_projected:
             rows.append(_core_common_row(token, "manifest"))
-    lock_deps = _lock_core_direct_dependencies(lock)
+    package_name = LITE_DISTRIBUTION if is_lite_distribution_manifest(pyproject) else CORE_DISTRIBUTION
+    lock_deps = _lock_core_direct_dependencies(lock, package_name)
     if lock_deps is not None:
         for token in sorted(CORE_COMMON_BASELINE_TOKENS.intersection(lock_deps)):
             if ("lock", token) not in already_projected:
@@ -475,12 +500,11 @@ def _rows_from_import_boundary(
         location = f"{module}:{line}" if line else module
         token = normalize_token(imported.split(".")[0])
         adapter_keys = token_to_adapters.get(token, ())
-        classification = (
-            "community_owned"
-            if imported == "pulse_lite"
-            or imported.startswith("pulse_lite.")
-            else "violation"
+        edition_import = any(
+            imported == prefix or imported.startswith(f"{prefix}.")
+            for prefix in CORE_FORBIDDEN_DISTRIBUTION_IMPORT_PREFIXES
         )
+        classification = "community_owned" if edition_import else "violation"
         severity: MatrixSeverity = (
             "blocking" if str(raw.get("status")) in {"blocking", "reject"} else "warning"
         )

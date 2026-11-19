@@ -45,13 +45,11 @@ from core.application.boundary.dependency_ledger import (
     build_dependency_ledger,
     normalize_token,
 )
-from repository_checkout_testing import community_repo_for
 
 CONF_PY = Path(_conf_mod.__file__)
 LEDGER_PY = Path(_ledger_mod.__file__)
-SRC_ROOT = CONF_PY.resolve().parents[4]  # .../src
+SRC_ROOT = CONF_PY.resolve().parents[3]  # .../src
 REPO_ROOT = SRC_ROOT.parent
-COMMUNITY_ROOT = community_repo_for(REPO_ROOT)
 
 
 # --------------------------------------------------------------------------- #
@@ -110,7 +108,7 @@ def test_ts_c2f39229_asyncpg_removed_from_core_default():
     assert "asyncpg" not in names, "asyncpg still declared as a core direct dependency"
 
     lock = tomllib.loads((REPO_ROOT / "uv.lock").read_text(encoding="utf-8"))
-    core = next(p for p in lock["package"] if p["name"] == "okto-pulse-core")
+    core = next(p for p in lock["package"] if p["name"] == pyproject["project"]["name"])
     lock_dep_names = {d["name"] for d in core.get("dependencies", [])}
     assert "asyncpg" not in lock_dep_names, "uv.lock still lists asyncpg as a core direct dep"
 
@@ -132,7 +130,7 @@ def test_af05_aiofiles_removed_from_core_runtime_surfaces():
     assert "aiofiles" not in names, "aiofiles still declared as a core direct dependency"
 
     lock = tomllib.loads((REPO_ROOT / "uv.lock").read_text(encoding="utf-8"))
-    core = next(p for p in lock["package"] if p["name"] == "okto-pulse-core")
+    core = next(p for p in lock["package"] if p["name"] == pyproject["project"]["name"])
     lock_dep_names = {d["name"] for d in core.get("dependencies", [])}
     assert "aiofiles" not in lock_dep_names, "uv.lock still lists aiofiles as a core direct dep"
 
@@ -207,7 +205,7 @@ def test_ts_3a5d3275_explicit_wheel_metadata_with_removed_token_fails_closed(tmp
     meta = tmp_path / "METADATA"
     meta.write_text(
         "Metadata-Version: 2.1\n"
-        "Name: okto-pulse-core\n"
+        "Name: okto-pulse-lite\n"
         "Version: 0.3.0\n"
         "Requires-Dist: asyncpg>=0.29\n",
         encoding="utf-8",
@@ -514,14 +512,10 @@ def test_report_is_actionable_and_serialisable():
 
 
 def test_af05_readmes_document_dependency_owner_matrix():
-    community_architecture_path = COMMUNITY_ROOT / "docs" / "ARCHITECTURE.md"
-    if not community_architecture_path.exists():
-        pytest.skip("Community sibling repo not available for architecture matrix check")
-
     core_architecture = (
-        REPO_ROOT / "docs" / "ARCHITECTURE-OVERVIEW.md"
+        REPO_ROOT / "upstream/core/docs/ARCHITECTURE-OVERVIEW.md"
     ).read_text(encoding="utf-8")
-    community_architecture = community_architecture_path.read_text(encoding="utf-8")
+    community_architecture = (REPO_ROOT / "docs/ARCHITECTURE.md").read_text(encoding="utf-8")
 
     for text in (core_architecture, community_architecture):
         assert "AF-05/AF40 dependency owner matrix" in text

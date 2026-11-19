@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27041,
-    "MODIFY": 3247,
+    "KEEP": 27038,
+    "MODIFY": 3250,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -34013,11 +34013,11 @@
       "evidence": []
     },
     "files:core:tests/test_boundary_audit_12.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_boundary_wheel_metadata_input.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_bug01_a2_confirm_consumability.py": {
@@ -37029,7 +37029,7 @@
       "evidence": []
     },
     "files:core:tests/test_r05e_dependency_conformance.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_r05e_imp2_build_reinstall_smoke.py": {

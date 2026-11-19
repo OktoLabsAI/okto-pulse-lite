@@ -15,6 +15,8 @@ from core.application.boundary.distribution_dependency_ownership import (
     audit_distribution_dependencies,
     build_lite_distribution_dependency_ledger,
 )
+from core.application.boundary.conformance_matrix import build_conformance_matrix
+from core.application.boundary.dependency_conformance import audit_dependency_conformance
 from scripts.verify_lite_wheel import verify_installed_wheel
 
 
@@ -64,6 +66,84 @@ def test_build_script_verifies_frontend_before_building_one_wheel() -> None:
         < script.index('uv build --wheel "$@"')
     )
     assert sum("build --wheel" in line for line in script) == 1
+
+
+@pytest.fixture
+def lite_conformance_tree(tmp_path: Path) -> Path:
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\nname = "okto-pulse-lite"\ndependencies = ["requests"]\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "uv.lock").write_text(
+        '[[package]]\nname = "okto-pulse-lite"\ndependencies = [{ name = "requests" }]\n',
+        encoding="utf-8",
+    )
+    package = tmp_path / "src/core/domain"
+    package.mkdir(parents=True)
+    (package / "policy.py").write_text("VALUE = 1\n", encoding="utf-8")
+    metadata = tmp_path / "METADATA"
+    metadata.write_text(
+        "Metadata-Version: 2.3\nName: okto-pulse-lite\nVersion: 0.4.3\nRequires-Dist: requests\n",
+        encoding="utf-8",
+    )
+    return metadata
+
+
+def test_conformance_accepts_edition_declaration_on_lite_package_surfaces(
+    lite_conformance_tree: Path,
+) -> None:
+    root = lite_conformance_tree.parent
+    report = audit_dependency_conformance(repo_root=root, wheel_metadata_path=lite_conformance_tree)
+    assert report.ok, report.as_dict()
+    assert "source" in report.surfaces_audited
+    assert {
+        finding.surface for finding in report.findings
+        if finding.diagnostic_code == "edition_dependency_in_lite_distribution"
+    } == {"manifest", "lock", "wheel"}
+
+    manifest = root / "pyproject.toml"
+    manifest.write_text(
+        manifest.read_text(encoding="utf-8").replace('"requests"', '"requests", "numpy"'),
+        encoding="utf-8",
+    )
+    report = audit_dependency_conformance(repo_root=root, wheel_metadata_path=lite_conformance_tree)
+    assert [(row.surface, row.token) for row in report.violations] == [("manifest", "numpy")]
+
+
+def test_conformance_rejects_core_use_of_edition_package_in_lite_tree(
+    lite_conformance_tree: Path,
+) -> None:
+    root = lite_conformance_tree.parent
+    (root / "src/core/domain/policy.py").write_text(
+        "import requests\nfrom pulse_lite.cli import main\n",
+        encoding="utf-8",
+    )
+    report = build_conformance_matrix(repo_root=root, wheel_metadata_path=lite_conformance_tree)
+    assert not report.ok
+    denied = {row.symbol_or_dependency for row in report.rows if row.severity == "blocking"}
+    assert {"requests", "pulse_lite.cli"} <= denied
+
+
+def test_conformance_reports_unclassified_lite_core_file(lite_conformance_tree: Path) -> None:
+    root = lite_conformance_tree.parent
+    (root / "src/core/new_surface.py").write_text("VALUE = 1\n", encoding="utf-8")
+    report = build_conformance_matrix(repo_root=root, wheel_metadata_path=lite_conformance_tree)
+    assert [(row.module, row.diagnostic_code) for row in report.rows if row.severity == "blocking"] == [
+        ("core/new_surface.py", "unclassified_core_layer"),
+    ]
+
+
+def test_lite_conformance_refuses_foreign_wheel_metadata(lite_conformance_tree: Path) -> None:
+    lite_conformance_tree.write_text(
+        lite_conformance_tree.read_text(encoding="utf-8").replace("Name: okto-pulse-lite", "Name: okto-pulse-core"),
+        encoding="utf-8",
+    )
+    report = audit_dependency_conformance(
+        repo_root=lite_conformance_tree.parent, wheel_metadata_path=lite_conformance_tree,
+    )
+    assert [(row.surface, row.diagnostic_code) for row in report.violations] == [
+        ("wheel", "wheel_metadata_unavailable"),
+    ]
 
 
 @pytest.mark.parametrize("surface", ["source", "wheel"])

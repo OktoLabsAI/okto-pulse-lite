@@ -401,7 +401,8 @@ def build_saas_closure_report(
         pyproject_path=core / "pyproject.toml",
         lock_path=core / "uv.lock",
         source_root=core / "src",
-        audit_wheel=False,
+        wheel_metadata_path=Path(lite_wheel) if lite_wheel else None,
+        audit_wheel=lite_wheel is not None,
     )
     for row in matrix.rows:
         if row.severity == "blocking":

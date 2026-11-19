@@ -16,7 +16,7 @@ from core.domain.delivery_inventory import delivery_digest
 from core.domain.spec_content_lock import SpecLockedError
 from core.models.schemas import CardCreate, CardUpdate
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
-from core.services.card_errors import CardOperationError
+from core.application.errors import CardOperationError
 from core.services.knowledge_propagation import KnowledgePropagationServiceError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork

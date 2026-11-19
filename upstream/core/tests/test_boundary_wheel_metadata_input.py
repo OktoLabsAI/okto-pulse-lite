@@ -24,10 +24,10 @@ from core.application.boundary.wheel_metadata import (
 )
 
 
-def _metadata(*requirements: str) -> bytes:
+def _metadata(*requirements: str, distribution: str = "okto-pulse-core") -> bytes:
     headers = [
         "Metadata-Version: 2.4",
-        "Name: okto-pulse-core",
+        f"Name: {distribution}",
         "Version: 0.3.0",
         *(f"Requires-Dist: {requirement}" for requirement in requirements),
         "",
@@ -169,7 +169,10 @@ def test_explicit_wheel_is_authoritative_for_removed_dependency(
 ) -> None:
     wheel = _wheel(
         tmp_path / "removed.whl",
-        [("okto_pulse_core-0.dist-info/METADATA", _metadata("asyncpg>=0.29"))],
+        [(
+            "okto_pulse_lite-0.3.0.dist-info/METADATA",
+            _metadata("asyncpg>=0.29", distribution="okto-pulse-lite"),
+        )],
     )
 
     report = audit_dependency_conformance(wheel_metadata_path=wheel)
@@ -190,6 +193,16 @@ def test_cli_commands_accept_the_same_wheel_archive(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
+    repo = tmp_path / "paired-core"
+    (repo / "src/okto_pulse/core").mkdir(parents=True)
+    (repo / "pyproject.toml").write_text(
+        '[project]\nname = "okto-pulse-core"\ndependencies = ["pydantic", "PyYAML"]\n',
+        encoding="utf-8",
+    )
+    (repo / "uv.lock").write_text(
+        '[[package]]\nname = "okto-pulse-core"\ndependencies = [{ name = "pydantic" }, { name = "pyyaml" }]\n',
+        encoding="utf-8",
+    )
     wheel = _wheel(
         tmp_path / "clean.whl",
         [
@@ -207,7 +220,10 @@ def test_cli_commands_accept_the_same_wheel_archive(
         "mcp-runtime-ownership",
     ):
         assert (
-            boundary_cli([command, "--wheel-metadata", str(wheel), "--format", "json"])
+            boundary_cli([
+                command, "--repo-root", str(repo), "--source-root", str(repo / "src"),
+                "--wheel-metadata", str(wheel), "--format", "json",
+            ])
             == 0
         )
         capsys.readouterr()

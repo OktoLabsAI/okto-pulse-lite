@@ -16,7 +16,8 @@ from core.domain.requirement_verification import VerificationQualifiedModel
 from core.models.schemas import Decision, SpecUpdate, TestScenario, scenario_collection_snapshot
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.services.analytics_service import resolve_linked_criteria_to_ids
-from core.services.main import SpecLockedError, validate_execution_scope_links
+from core.domain.spec_content_lock import SpecLockedError
+from core.services.main import validate_execution_scope_links
 from core.services.spec_structured_entities import (
     STRUCTURED_SPEC_ENTITY_FIELDS,
     StructuredSpecEntityCommand,

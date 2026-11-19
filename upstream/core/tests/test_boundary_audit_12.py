@@ -563,8 +563,8 @@ if TYPE_CHECKING:
     )
 
     assert {violation.imported for violation in violations} == {
+        "okto_pulse.community",
         "pulse_lite.adapters",
-        "pulse_lite",
         "pulse_lite.runtime",
         "pulse_lite.types",
     }

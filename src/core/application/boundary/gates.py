@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
+from .distribution_dependency_ownership import CORE_FORBIDDEN_DISTRIBUTION_IMPORT_PREFIXES
 from .import_matrix import (
     MATRIX_VERSION,
     AllowDenyRule,
@@ -51,9 +52,6 @@ DEFAULT_REQUIRED_CORE_RESOURCES: tuple[str, ...] = (
 #: Core must never import an edition implementation, including underneath
 #: ``TYPE_CHECKING``.  This is deliberately matched only on AST Import and
 #: ImportFrom nodes; prose, docstrings and example string literals are inert.
-_CORE_FORBIDDEN_EDITION_IMPORT_PREFIXES: tuple[str, ...] = (
-    "pulse_lite",
-)
 _CORE_EDITION_IMPORT_RULE = AllowDenyRule(
     status_on_violation="blocking",
     owner="okto-pulse-core/architecture",
@@ -162,8 +160,8 @@ class ImportBoundaryGate:
 
     def run(self, gate_input: ImportBoundaryGateInput | None = None) -> GateReport:
         gate_input = gate_input or ImportBoundaryGateInput()
-        root = Path(gate_input.source_root) if gate_input.source_root else _default_source_root()
-        core_root = root / "okto_pulse"
+        root = Path(gate_input.source_root) if gate_input.source_root else Path(__file__).resolve().parents[3]
+        core_root = root / "core" if (root / "core").is_dir() else root / "okto_pulse"
         violations: list[ImportViolation] = []
         unclassified: set[str] = set()
         scanned = 0
@@ -296,7 +294,7 @@ class ImportBoundaryGate:
     def _is_forbidden_core_edition_import(dotted: str) -> bool:
         return any(
             dotted == prefix or dotted.startswith(prefix + ".")
-            for prefix in _CORE_FORBIDDEN_EDITION_IMPORT_PREFIXES
+            for prefix in CORE_FORBIDDEN_DISTRIBUTION_IMPORT_PREFIXES
         )
 
     @staticmethod

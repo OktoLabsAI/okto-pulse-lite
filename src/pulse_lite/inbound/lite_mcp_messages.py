@@ -15,8 +15,7 @@ from core.models.schemas import (
 )
 from core.ports.application_persistence import PAGE_OFFSET_MAX
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
-from core.services.board_governance import QASelfAnsweringNotAllowedError
-from core.services.qa_selection import QASelectionError
+from core.application.errors import QASelectionError, QASelfAnsweringNotAllowedError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError

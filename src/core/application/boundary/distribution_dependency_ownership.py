@@ -368,7 +368,10 @@ def build_lite_distribution_dependency_ledger() -> tuple[DistributionDependency,
 
 
 def is_lite_distribution_checkout(repo: Path) -> bool:
-    manifest = repo / "pyproject.toml"
+    return is_lite_distribution_manifest(repo / "pyproject.toml")
+
+
+def is_lite_distribution_manifest(manifest: Path) -> bool:
     if not manifest.is_file():
         return False
     project = tomllib.loads(manifest.read_text(encoding="utf-8")).get("project", {})
@@ -785,5 +788,6 @@ __all__ = [
     "build_distribution_dependency_ledger",
     "build_lite_distribution_dependency_ledger",
     "is_lite_distribution_checkout",
+    "is_lite_distribution_manifest",
     "normalize_distribution",
 ]

@@ -17,7 +17,8 @@ from core.models.schemas import SpecCreate, SpecUpdate
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.services.effective_resource_propagation import ResourceLineageResolutionError, ResourcePropagationError
 from core.services.knowledge_propagation import KnowledgePropagationServiceError
-from core.services.main import SpecLineagePreflightError, validate_execution_scope_links
+from core.application.errors import SpecLineagePreflightError
+from core.services.main import validate_execution_scope_links
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError

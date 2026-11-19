@@ -35,6 +35,7 @@ from __future__ import annotations
 import ast
 import tomllib
 from dataclasses import dataclass, field
+from email.parser import Parser
 from importlib import metadata as importlib_metadata
 from pathlib import Path
 from typing import Literal
@@ -49,6 +50,12 @@ from .dependency_ledger import (
     entry_missing_fields,
     ledger_index,
     normalize_token,
+)
+from .distribution_dependency_ownership import (
+    CORE_DISTRIBUTION,
+    LITE_DISTRIBUTION,
+    build_lite_distribution_dependency_ledger,
+    is_lite_distribution_manifest,
 )
 from .wheel_metadata import read_distribution_metadata
 
@@ -158,7 +165,7 @@ class DependencyConformanceReport:
 # --------------------------------------------------------------------------- #
 def _default_source_root() -> Path:
     # .../src/core/application/boundary/dependency_conformance.py -> src/
-    return Path(__file__).resolve().parents[4]
+    return Path(__file__).resolve().parents[3]
 
 
 def _default_repo_root() -> Path:
@@ -268,6 +275,7 @@ def _wheel_requires(
     *,
     wheel_metadata_path: Path | None,
     distribution_name: str,
+    expected_distribution: str | None = None,
 ) -> tuple[dict[str, bool] | None, str]:
     """Direct deps declared by the installed/built wheel -> ``{norm: is_optional}``.
 
@@ -283,11 +291,12 @@ def _wheel_requires(
         text, source = read_distribution_metadata(Path(wheel_metadata_path))
         if text is None:
             return None, source
-        requires = [
-            line[len("Requires-Dist:") :].strip()
-            for line in text.splitlines()
-            if line.startswith("Requires-Dist:")
-        ]
+        metadata = Parser().parsestr(text)
+        if expected_distribution is not None and normalize_token(
+            metadata.get("Name", "")
+        ) != normalize_token(expected_distribution):
+            return None, f"{source}: expected distribution {expected_distribution}"
+        requires = metadata.get_all("Requires-Dist", [])
     else:
         try:
             requires = importlib_metadata.distribution(distribution_name).requires
@@ -318,8 +327,8 @@ def audit_dependency_conformance(
     source_root: Path | None = None,
     wheel_metadata_path: Path | None = None,
     audit_wheel: bool = True,
-    distribution_name: str = "okto-pulse-core",
-    lock_package_name: str = "okto-pulse-core",
+    distribution_name: str | None = None,
+    lock_package_name: str | None = None,
     ledger: tuple[LedgerEntry, ...] | None = None,
     governed_tokens: frozenset[str] | None = None,
 ) -> DependencyConformanceReport:
@@ -330,10 +339,19 @@ def audit_dependency_conformance(
     real ``okto-pulse-core`` repo.
     """
     repo = repo_root or _default_repo_root()
-    src = source_root or _default_source_root()
+    src = source_root or (repo / "src" if repo_root is not None else _default_source_root())
     pyproject = pyproject_path or (repo / "pyproject.toml")
     lock = lock_path or (repo / "uv.lock")
-    core_dir = src / "okto_pulse" / "core"
+    core_dir = src / "core" if (src / "core").is_dir() else src / "okto_pulse" / "core"
+    lite = is_lite_distribution_manifest(pyproject)
+    project_name = LITE_DISTRIBUTION if lite else CORE_DISTRIBUTION
+    edition_dependencies = frozenset()
+    if lite:
+        lite_ledger = build_lite_distribution_dependency_ledger()
+        core_deps = {normalize_token(entry.distribution) for entry in lite_ledger if entry.source_owner == "core"}
+        edition_dependencies = frozenset(
+            normalize_token(entry.distribution) for entry in lite_ledger if entry.source_owner == "community"
+        ) - core_deps
 
     led = ledger if ledger is not None else build_dependency_ledger()
     index = ledger_index(led)
@@ -438,14 +456,25 @@ def audit_dependency_conformance(
     if pyproject.exists():
         surfaces.append("manifest")
         analyzed.append(pyproject.as_posix())
-        _audit_dependency_surface("manifest", manifest_deps, governed, index, findings)
+        _audit_dependency_surface("manifest", manifest_deps, governed, index, findings, edition_dependencies)
 
     # --- lock surface ----------------------------------------------------------
-    lock_deps = _lock_core_direct_dependencies(lock, lock_package_name)
+    lock_deps = _lock_core_direct_dependencies(lock, lock_package_name or project_name)
     if lock_deps is not None:
         surfaces.append("lock")
         analyzed.append(lock.as_posix())
-        _audit_dependency_surface("lock", lock_deps, governed, index, findings)
+        _audit_dependency_surface("lock", lock_deps, governed, index, findings, edition_dependencies)
+    elif lite:
+        findings.append(AuditFinding(
+            surface="lock",
+            token=lock_package_name or project_name,
+            diagnostic_code="lock_package_missing",
+            severity="blocking",
+            origin="direct_dependency",
+            location=lock.as_posix(),
+            classification=None,
+            remediation="Restore the lock entry for the audited Lite distribution.",
+        ))
 
     # --- source surface --------------------------------------------------------
     source_imports = _scan_source_imports(core_dir)
@@ -528,7 +557,8 @@ def audit_dependency_conformance(
     if audit_wheel:
         wheel_deps, wheel_source = _wheel_requires(
             wheel_metadata_path=wheel_metadata_path,
-            distribution_name=distribution_name,
+            distribution_name=distribution_name or project_name,
+            expected_distribution=project_name if lite else None,
         )
         surfaces.append("wheel")
         analyzed.append(wheel_source)
@@ -596,6 +626,8 @@ def audit_dependency_conformance(
                                 ),
                             )
                         )
+                elif _is_packaged_by_edition(entry, edition_dependencies, is_optional):
+                    findings.append(_edition_dependency_finding("wheel", token, wheel_source))
                 elif entry.classification in EXTERNAL_OWNER_CLASSIFICATIONS:
                     findings.append(
                         AuditFinding(
@@ -715,6 +747,7 @@ def _audit_dependency_surface(
     governed: frozenset[str],
     index: dict[str, LedgerEntry],
     findings: list[AuditFinding],
+    edition_dependencies: frozenset[str] = frozenset(),
 ) -> None:
     """Classify each governed direct dependency on a manifest/lock surface."""
     for token, is_optional in sorted(deps.items()):
@@ -754,6 +787,8 @@ def _audit_dependency_surface(
                     ),
                 )
             )
+        elif _is_packaged_by_edition(entry, edition_dependencies, is_optional):
+            findings.append(_edition_dependency_finding(surface, token, surface))
         elif entry.classification in EXTERNAL_OWNER_CLASSIFICATIONS:
             findings.append(
                 AuditFinding(
@@ -784,6 +819,29 @@ def _audit_dependency_surface(
                     remediation=None,
                 )
             )
+
+
+def _is_packaged_by_edition(
+    entry: LedgerEntry, dependencies: frozenset[str], is_optional: bool,
+) -> bool:
+    return (
+        entry.classification == "community_owned"
+        and normalize_token(entry.token) in dependencies
+        and not is_optional
+    )
+
+
+def _edition_dependency_finding(surface: AuditSurface, token: str, location: str) -> AuditFinding:
+    return AuditFinding(
+        surface=surface,
+        token=token,
+        diagnostic_code="edition_dependency_in_lite_distribution",
+        severity="accepted",
+        origin="wheel_metadata" if surface == "wheel" else "direct_dependency",
+        location=location,
+        classification="community_owned",
+        remediation=None,
+    )
 
 
 # --------------------------------------------------------------------------- #

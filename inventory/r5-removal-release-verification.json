@@ -75,6 +75,23 @@
       "f16_readme_projection_findings": 2,
       "f16_findings": {"before_f14_r5": 97, "after_f14_r5": 26}
     },
+    "unified_core_conformance_audit": {
+      "wheel_sha256": "0e640b601e698d0a31428ee9b1616c27ddc2e0739ec6c7adc36f5e21feb57e34",
+      "source_to_wheel_runtime_members_equal": 1464,
+      "payload_sha256": "22b8b55556cda8a17fd72fd6494851517b3f580228d5b1d4829b06bc9106bed0",
+      "audited_surfaces": ["ledger", "manifest", "lock", "source", "wheel"],
+      "accepted_edition_dependency_declarations": 15,
+      "core_files_scanned": 891,
+      "core_import_boundary_violations": 0,
+      "unclassified_core_files": 0,
+      "core_conformance_regression_tests_passed": 40,
+      "lite_conformance_and_distribution_tests_passed": 8,
+      "mcp_tests_passed": 12,
+      "f16_distribution_report_ok": true,
+      "f16_conformance_matrix_ok": true,
+      "f16_findings": {"before": 26, "after": 15},
+      "adapter_provenance_bridges": {"before": 34, "after": 26}
+    },
     "source_boundary_audit": {
       "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
       "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
@@ -136,7 +153,7 @@
   "remaining": [
     "Run the tagged container gate where a Docker daemon is available.",
     "Verify the installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
-    "Adapt the standalone Core conformance matrix to the unified manifest and resolve the private source imports and adapter bridges that F16 reports.",
+    "Resolve the private Core source imports, adapter bridges, transitional budgets and README projection findings that F16 reports.",
     "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
   ]
 }

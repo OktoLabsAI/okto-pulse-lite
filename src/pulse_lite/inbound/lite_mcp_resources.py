@@ -44,7 +44,7 @@ from core.services.architecture import (
     ArchitectureVersionConflict,
     ArchitectureWarningAcknowledgementRequired,
 )
-from core.services.card_errors import CardOperationError
+from core.application.errors import CardOperationError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError

@@ -26,7 +26,7 @@ from core.inbound.spec_dependency_error import (
     SpecDependencyErrorCategory, project_spec_dependency_error, spec_dependency_error_category,
 )
 from core.kg.blocking_io import run_blocking_graph_io
-from core.kg.guarded_write import GuardedWriteError
+from core.application.graph_write_contracts import GuardedWriteError
 from core.kg.interfaces.graph_errors import GraphError
 from core.mcp import get_authenticated_principal_for_mcp
 from core.ports.mcp_trace import McpTraceSink

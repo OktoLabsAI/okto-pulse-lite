@@ -10,7 +10,7 @@ from core.application.use_cases.boards_crud import (
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.spec_dependency import SpecDependencyOperationError
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
-from core.services.card_errors import CardOperationError
+from core.application.errors import CardOperationError
 from core.services.story_permissions import story_state
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
