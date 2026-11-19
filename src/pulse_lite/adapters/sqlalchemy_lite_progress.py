@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -10,7 +10,8 @@ from core.application.lite_scope_progress import AuthoredProgressScope, Progress
 from core.application.use_cases.base import ActorContext
 from core.domain.enums import CardStatus
 from core.domain.scope_progress import ScopeProgress
-from pulse_lite.adapters.sqlalchemy_models import Card, LiteMutationReceiptRow, LiteProgressResultRow, Spec
+from core.events.types import CardMoved, StructuredSpecEntityCreated
+from pulse_lite.adapters.sqlalchemy_models import Card, DomainEventRow, LiteMutationReceiptRow, LiteProgressResultRow, Spec
 
 
 class LiteProgressConflict(ValueError):
@@ -62,12 +63,7 @@ class CommunityLiteProgressStore:
         if spec is None:
             return None
         cards = await self.session.execute(
-            select(Card.id, Card.test_scenario_ids).where(
-                Card.board_id == board_id,
-                Card.spec_id == spec_id,
-                Card.archived.is_(False),
-                Card.status != CardStatus.CANCELLED,
-            )
+            select(Card.id, Card.test_scenario_ids).where(*self._active_cards(board_id, spec_id))
         )
         return resolve_authored_progress_scope(
             board_id=board_id,
@@ -75,6 +71,43 @@ class CommunityLiteProgressStore:
             criteria=spec.acceptance_criteria or [],
             scenarios=spec.test_scenarios or [],
             card_scenarios={identity: links or [] for identity, links in cards},
+        )
+
+    async def active_card_states(self, *, board_id: str, spec_id: str) -> tuple[CardStatus, ...]:
+        return tuple(await self.session.scalars(
+            select(Card.status).where(*self._active_cards(board_id, spec_id)).distinct().order_by(Card.status)
+        ))
+
+    async def scenarios_created_after_completion(
+        self, *, board_id: str, spec_id: str, card_id: str, scenario_ids: tuple[str, ...],
+    ) -> frozenset[str]:
+        payload = DomainEventRow.payload_json
+        completed_at = await self.session.scalar(
+            select(func.max(DomainEventRow.occurred_at)).where(
+                DomainEventRow.board_id == board_id,
+                DomainEventRow.event_type == CardMoved.event_type,
+                payload["card_id"].as_string() == card_id,
+                payload["to_status"].as_string() == CardStatus.DONE.value,
+            )
+        )
+        if completed_at is None:
+            return frozenset()
+        identity = payload["entity_id"].as_string()
+        return frozenset(await self.session.scalars(
+            select(identity).where(
+                DomainEventRow.board_id == board_id,
+                DomainEventRow.event_type == StructuredSpecEntityCreated.event_type,
+                payload["spec_id"].as_string() == spec_id,
+                payload["entity_type"].as_string() == "test_scenario",
+                identity.in_(scenario_ids),
+            ).group_by(identity).having(func.min(DomainEventRow.occurred_at) > completed_at)
+        ))
+
+    @staticmethod
+    def _active_cards(board_id: str, spec_id: str) -> tuple:
+        return (
+            Card.board_id == board_id, Card.spec_id == spec_id,
+            Card.archived.is_(False), Card.status != CardStatus.CANCELLED,
         )
 
     async def project(
@@ -123,3 +156,13 @@ class CommunityLiteProgressStore:
         if revision is None:
             raise LiteProgressConflict("card_revision_changed")
         return revision
+
+    async def advance_related_card_revisions(
+        self, *, board_id: str, spec_id: str, card_ids: frozenset[str],
+    ) -> None:
+        if card_ids:
+            await self.session.execute(
+                update(Card).where(
+                    *self._active_cards(board_id, spec_id), Card.id.in_(card_ids),
+                ).values(policy_version=Card.policy_version + 1)
+            )

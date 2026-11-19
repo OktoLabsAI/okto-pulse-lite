@@ -43,6 +43,29 @@ and conflict checks cover both endpoints. The integration test checks replay,
 conflicting arguments, concurrent writers, graph direction and tombstones in
 SQLite. See [the persistence test](tests/test_skm_spec_dependency_persistence.py).
 
+## Progress and next actions
+
+`pulse_next` returns the current target lifecycle, native transition
+previews, effective board policy, versioned guide references and paginated
+pending items. Implementation and validation use separate denominators.
+A Spec counts a shared scenario once. A Card counts the scenarios linked to
+it and the criteria it owns. A zero denominator returns `unknown`.
+
+To report progress, pass the Card guide's `revision` as `expected_revision`
+and its `spec_revision` as `expected_spec_revision`. A scenario patch also
+supplies the Spec revision that was used to validate it as
+`validated_revision`. The report stores result patches and optional metadata
+and returns the updated guide in the same transaction. A shared scenario
+write advances the revisions of its linked active Cards. Repeat the same
+request body and `request_id` to recover the original response.
+
+The Card retains its lifecycle state. A completed Card can receive the first
+result of a scenario whose creation history follows the Card's completion.
+Semantic changes invalidate prior scenario results. Editorial changes and
+unrelated scope additions preserve results for the affected scope. The
+native completion gate integration and corrective ownership are tracked in the
+[acceptance report](ACCEPTANCE_REPORT.md).
+
 The wheel ships all 38 schema files. The active listener serves the baseline
 catalog during the migration. The
 [acceptance report](ACCEPTANCE_REPORT.md) tracks the remaining integration

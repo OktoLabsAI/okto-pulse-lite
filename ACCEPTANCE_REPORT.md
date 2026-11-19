@@ -15,8 +15,8 @@ the additional preservation cases.
 | A02–A05 | Git file census, runtime MCP and REST inventories, TypeScript AST census, board settings and gate contract census, change matrix and crosswalk | Partial. Complete behavioral inventory and evidence of the applied delta remain pending. |
 | A06–A32 | Build, upstream suites, [paired visual verification](inventory/visual-comparison.json), REST lineage and knowledge checks | Core navigation and selected behaviors verified. Remaining views and entity workflows require coverage. |
 | A33–A40 | [External wheel](inventory/local-wheel-smoke.json), [offline recovery checkpoint](inventory/offline-backup-wheel-smoke.json), [verified SQLite copies](tests/test_amendment_storage_upgrade.py), native graph fingerprints | Initialized and restarted outside the checkout. Verified backup, isolated restart and an explicit 408 → 409 copy. Relocation of persisted absolute references and final migrations remain pending. |
-| A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence tests](tests/test_skm_spec_dependency_persistence.py), crosswalk and schema diffs | The isolated host verifies two read operations, eight lazy guides and `precedes` writes between Specs with optimistic revisions and replay. The production listener serves the baseline catalog. Remaining write bindings and release acceptance are pending. |
-| A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress projection](tests/test_lite_scope_progress.py) and [transaction tests](tests/test_lite_progress_storage.py) | Authored criterion ownership, shared scenarios and stale observations project from the active scope. Result, Card revision and mutation receipt commit or roll back together in SQLite. The public report and guide bindings and corrective Bugs remain pending. |
+| A41–A47 | Baseline schemas, 19 proposed inputs and outputs, [Lite protocol tests](tests/test_lite_mcp_host.py), [Spec dependency persistence tests](tests/test_skm_spec_dependency_persistence.py), crosswalk and schema diffs | The isolated host verifies five operations and eight guides. Spec precedence and progress reports use optimistic revisions and replay. The production listener serves the baseline catalog. Remaining bindings and release acceptance are pending. |
+| A48–A58 | Reviewer and Q&A policy, REST Ideation, Refinement and Spec reopen paths, [progress projection](tests/test_lite_scope_progress.py) and [MCP progress transaction](tests/test_lite_mcp_progress.py) | The isolated MCP host verifies atomic report and guide, shared scenarios, stale observations and scope recalculation. Completion gate integration, live authoring in progress and corrective Bugs remain pending. |
 | A59–A65 | [Desktop and mobile Playwright comparison](UI_PRESERVATION_REPORT.md), restart and external wheel evidence | Selected views compared at both sizes. Full visual coverage and final wheel verification remain pending. |
 | A66 | Inventory probes and test server explicitly use new directories | Baseline probes isolated. Verification of the final candidate remains pending. |
 | A67–A68 | [External wheel installation](inventory/local-wheel-smoke.json), test evidence and preservation coverage | External installation passed at the packaging checkpoint. Final test coverage remains pending. |
@@ -61,5 +61,19 @@ identical. The storage and MCP regression suite passed 86 tests. The
 transaction test verifies a rollback after computing the response, one
 commit across concurrent identical requests, payload conflicts, rejection of
 out-of-scope results and immutable receipts. It exercises the new storage
-adapter directly. A56 still requires an MCP call returning the committed
-`pulse_next` snapshot.
+adapter directly.
+
+The MCP progress integration compared the committed response with a fresh
+`pulse_next` read and verified rollback when the output schema rejects the
+guide. It covers authorization, exact replay, same-request payload conflict,
+shared scenario writer contention, stale pagination, semantic invalidation,
+scope extension and a recorded scenario creation after Card completion.
+The test uses real SQLite state and seeds the completed Card and scenario
+creation history. The authoring path for growing an active Spec still
+requires verification.
+
+The focused integration suite passed 109 tests. Eleven host, progress and
+contention tests passed after adding the retryable HTTP conflict for a busy
+SQLite writer. The external wheel loaded all 38 schemas, eight guides and
+five tools, returned a board guide and produced the typed contention
+envelope for a progress report.

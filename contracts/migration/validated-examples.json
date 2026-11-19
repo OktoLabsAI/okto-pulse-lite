@@ -263,6 +263,7 @@
       "request_id": "request-1",
       "expected_revision": 2,
       "card_id": "card-1",
+      "expected_spec_revision": 3,
       "criterion_results": [
         {
           "criterion_id": "criterion-1",
@@ -275,6 +276,7 @@
       "request_id": "request-1",
       "expected_revision": 2,
       "card_id": "card-1",
+      "expected_spec_revision": 3,
       "criterion_results": [
         {
           "criterion_id": "criterion-1",

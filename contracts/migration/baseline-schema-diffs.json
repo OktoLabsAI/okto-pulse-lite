@@ -22251,6 +22251,7 @@
       "card_id",
       "criterion_results",
       "expected_revision",
+      "expected_spec_revision",
       "request_id",
       "scenario_results",
       "summary"

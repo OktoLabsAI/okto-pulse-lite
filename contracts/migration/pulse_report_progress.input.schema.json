@@ -7,7 +7,7 @@
     "board_id": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 255
+      "maxLength": 36
     },
     "card_id": {
       "type": "string",
@@ -17,29 +17,36 @@
     "request_id": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 255
+      "maxLength": 255,
+      "pattern": "\\S"
     },
     "expected_revision": {
       "type": "integer",
-      "minimum": 0
+      "minimum": 1
     },
     "summary": {
       "type": "string",
       "minLength": 1
+    },
+    "expected_spec_revision": {
+      "type": "integer",
+      "minimum": 1
     },
     "criterion_results": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/LiteCriterionResult"
       },
-      "minItems": 1
+      "minItems": 1,
+      "maxItems": 100
     },
     "scenario_results": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/LiteScenarioResult"
       },
-      "minItems": 1
+      "minItems": 1,
+      "maxItems": 100
     }
   },
   "additionalProperties": false,
@@ -47,7 +54,8 @@
     "board_id",
     "card_id",
     "request_id",
-    "expected_revision"
+    "expected_revision",
+    "expected_spec_revision"
   ],
   "anyOf": [
     {

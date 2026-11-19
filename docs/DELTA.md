@@ -113,7 +113,11 @@ same SQLite ledger, audit trail and graph read model as the preserved REST
 surface. Endpoint-based removal resolves the active edge inside the native
 transaction. Card relations and `corrects` still require bindings.
 
-The scope progress projection counts criterion completion and current
-scenario passes independently. Its tests cover orphan criteria, missing Card
-criteria, shared scenarios, stale results and denominator changes. Atomic
-reporting and the application and transport bindings remain pending.
+The Lite host exposes the independent scope metrics through `pulse_next`
+and implements `pulse_report_progress` on the verified format 409 store.
+It reuses native transition previews and board governance settings. A report
+validates the Card and Spec revisions, records only items in the Card's
+active scope, and validates and serializes the updated guide before commit.
+Replays return the original snapshot. Shared scenario results advance the
+revision of each linked active Card. Completed Cards accept an initial result
+only when native history records the scenario's creation after completion.

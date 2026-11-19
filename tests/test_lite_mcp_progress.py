@@ -1,0 +1,213 @@
+import asyncio
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from fastmcp import Client
+import pytest
+from sqlalchemy import select
+
+from core.application.use_cases.base import ActorContext
+from core.domain.enums import CardStatus, CardType, SpecStatus
+from core.domain.realm import RealmScope
+from core.events import publish as event_publish
+from core.events.types import CardMoved, StructuredSpecEntityCreated
+from core.ports.relational_application import register_relational_application_adapter
+from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, LiteMutationReceiptRow, Spec
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.inbound import lite_mcp_progress
+
+from test_skm_spec_dependency_persistence import _database, _register_effect_ports
+
+
+@pytest.mark.asyncio
+async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_path: Path, monkeypatch):
+    engine, factory = await _database(tmp_path / "lite-mcp-progress.db")
+    _register_effect_ports()
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    permissions = ["board.read", "card.entity.read", "spec.entity.read", "card.conclusion.write", "spec.tests.execute"]
+    actor = ActorContext("operator", "mcp", actor_kind="agent", board_id="board", realm_id="local",
+                         permissions=permissions)
+
+    async def resolve_actor(board_id):
+        return actor if board_id == actor.board_id else None
+
+    @asynccontextmanager
+    async def open_uow(resolved):
+        async with factory() as session, CommunityUnitOfWork(session, actor=resolved) as uow:
+            yield uow
+
+    try:
+        async with factory.begin() as session:
+            session.info["realm_scope"] = RealmScope.local()
+            session.add(Board(id="board", name="Work", owner_id="operator", realm_id="local"))
+            await session.flush()
+            session.add(Spec(
+                id="spec", board_id="board", title="Work specification", status=SpecStatus.IN_PROGRESS,
+                created_by="operator", acceptance_criteria=[
+                    {"id": "criterion", "text": "Save the item", "linked_task_ids": ["task"]},
+                    {"id": "unowned", "text": "Retain the original"},
+                ], test_scenarios=[{
+                    "id": "shared", "title": "Save", "given": "An active item",
+                    "when": "It is saved", "then": "It is persisted",
+                    "linked_criteria": ["criterion"], "linked_task_ids": ["test"],
+                }], architecture_adoption={
+                    "board_id": "board", "spec_id": "spec", "adopted_in_edition": 1,
+                    "actor_id": "operator", "inherited_resource_ids": [],
+                },
+            ))
+            await session.flush()
+            session.add_all([
+                Card(id="task", board_id="board", spec_id="spec", title="Save", created_by="operator",
+                     status=CardStatus.NOT_STARTED, test_scenario_ids=["shared"]),
+                Card(id="test", board_id="board", spec_id="spec", title="Test save", created_by="operator",
+                     status=CardStatus.NOT_STARTED, card_type=CardType.TEST),
+            ])
+
+        async with Client(build_lite_mcp_host(resolve_actor, open_uow)) as client:
+            async def guide(kind, identity, **paging):
+                return await client.call_tool_mcp("pulse_next", {
+                    "board_id": "board", "target_type": kind, "target_id": identity, **paging,
+                })
+
+            async def report(card_id="task", **arguments):
+                return await client.call_tool_mcp("pulse_report_progress", {
+                    "board_id": "board", "card_id": card_id, **arguments,
+                })
+
+            before = await guide("task", "task", limit=1)
+            assert not before.isError, before.content
+            snapshot = before.structuredContent
+            assert snapshot["lifecycle"] == "not_started"
+            assert snapshot["metrics"]["implementation"]["percent"] == 0
+            assert snapshot["metrics"]["validation"]["percent"] == 0
+            cursor = snapshot["next_cursor"]
+            assert cursor
+            second = await guide("task", "task", cursor=cursor, limit=1)
+            assert not second.isError and second.structuredContent["pending"] != snapshot["pending"]
+            version = snapshot["revision"]
+            spec_revision = snapshot["spec_revision"]
+            arguments = {
+                "request_id": "report-1", "expected_revision": version, "expected_spec_revision": spec_revision,
+                "criterion_results": [{"criterion_id": "criterion", "status": "done"}],
+                "scenario_results": [{"scenario_id": "shared", "status": "passed", "validated_revision": spec_revision}],
+                "summary": "Saved and checked.",
+            }
+            actor.permissions = [permission for permission in permissions if permission != "spec.tests.execute"]
+            denied = await report(**arguments)
+            assert denied.isError and denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+            actor.permissions = permissions
+            unauthorized = await report(**{**arguments, "criterion_results": [{"criterion_id": "unowned", "status": "done"}]})
+            assert unauthorized.isError and unauthorized.structuredContent["error"]["code"] == "NOT_FOUND"
+
+            native_guide = lite_mcp_progress._guide
+
+            async def malformed(*args, **kwargs):
+                return {**await native_guide(*args, **kwargs), "unexpected": True}
+
+            with monkeypatch.context() as context:
+                context.setattr(lite_mcp_progress, "_guide", malformed)
+                rejected = await report(**arguments)
+                assert rejected.isError
+            async with factory() as session:
+                assert (await session.get(Card, "task")).policy_version == version
+                assert (await session.get(Card, "test")).policy_version == 1
+                assert (await session.scalars(select(LiteMutationReceiptRow))).all() == []
+
+            committed = await report(**arguments)
+            assert not committed.isError, committed.content
+            payload = committed.structuredContent
+            assert payload["card_revision"] == version + 1
+            assert payload["committed_results"]["summary"] == arguments["summary"]
+            assert payload["next"]["lifecycle"] == "not_started"
+            assert payload["next"]["metrics"]["implementation"]["percent"] == 100
+            assert payload["next"]["metrics"]["validation"]["percent"] == 100
+            assert payload["next"] == (await guide("task", "task")).structuredContent
+            assert payload == (await report(**arguments)).structuredContent
+            reused = await report(**{**arguments, "summary": "Different request"})
+            assert reused.isError and reused.structuredContent["error"]["details"]["reason"] == "request_id_reused"
+            stale_cursor = await guide("task", "task", cursor=cursor, limit=1)
+            assert stale_cursor.isError and stale_cursor.structuredContent["error"]["code"] == "CONFLICT"
+            shared = await guide("test", "test")
+            assert not shared.isError, shared.content
+            assert shared.structuredContent["revision"] == 2
+            assert shared.structuredContent["metrics"]["validation"] == {"completed": 1, "total": 1, "percent": 100}
+            spec = await guide("spec", "spec")
+            assert not spec.isError, spec.content
+            assert spec.structuredContent["metrics"]["implementation"] == {"completed": 1, "total": 2, "percent": 50}
+            assert spec.structuredContent["metrics"]["validation"]["total"] == 1
+
+            # The same scenario is one result head. Both Cards cannot submit
+            # independently at the version that preceded the shared result.
+            competing = {
+                "expected_revision": 2, "expected_spec_revision": spec_revision,
+                "scenario_results": arguments["scenario_results"],
+            }
+            race = await asyncio.gather(
+                report("task", **competing, request_id="from-task"),
+                report("test", **competing, request_id="from-test"),
+            )
+            success, = [item for item in race if not item.isError]
+            conflict, = [item for item in race if item.isError]
+            assert success.structuredContent["card_revision"] == 3
+            assert conflict.structuredContent["error"]["details"]["reason"] == "card_revision_changed"
+
+            async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+                await uow.begin_write()
+                spec_row = await session.get(Spec, "spec")
+                spec_row.acceptance_criteria = [
+                    *spec_row.acceptance_criteria, {"id": "additional", "text": "Show the saved item"},
+                ]
+                spec_row.test_scenarios = [{**spec_row.test_scenarios[0], "then": "It returns with its name"}]
+                await uow.commit()
+
+            changed = await guide("spec", "spec")
+            assert not changed.isError, changed.content
+            changed = changed.structuredContent
+            assert changed["spec_revision"] > spec_revision
+            assert changed["metrics"]["implementation"] == {"completed": 1, "total": 3, "percent": 33}
+            assert changed["metrics"]["validation"] == {"completed": 0, "total": 1, "percent": 0}
+            assert "scenario_stale" in {item["kind"] for item in changed["pending"]}
+            obsolete = await report(**{**competing, "expected_revision": 3}, request_id="old-scope")
+            assert obsolete.isError and obsolete.structuredContent["error"]["details"]["reason"] == "spec_revision_changed"
+
+            async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+                await uow.begin_write()
+                card = await session.get(Card, "task")
+                card.status = CardStatus.DONE
+                spec_row = await session.get(Spec, "spec")
+                scenario = {
+                    **spec_row.test_scenarios[0], "id": "new-scenario", "linked_task_ids": ["task"],
+                }
+                spec_row.test_scenarios = [*spec_row.test_scenarios, scenario]
+                completed = datetime.now(timezone.utc) - timedelta(minutes=1)
+                await event_publish(CardMoved(
+                    board_id="board", actor_id=actor.actor_id, card_id="task", spec_id="spec",
+                    from_status="in_progress", to_status="done", occurred_at=completed,
+                ), session=session)
+                await event_publish(StructuredSpecEntityCreated(
+                    board_id="board", actor_id=actor.actor_id, spec_id="spec",
+                    entity_type="test_scenario", entity_id="new-scenario", child_ref="spec:scenario:new-scenario",
+                    operation="create", spec_version=spec_row.version + 1,
+                    occurred_at=completed + timedelta(seconds=1),
+                ), session=session)
+                await uow.commit()
+
+            done_guide = await guide("task", "task")
+            assert not done_guide.isError, done_guide.content
+            done_payload = done_guide.structuredContent
+            revisions = {
+                "expected_revision": done_payload["revision"], "expected_spec_revision": done_payload["spec_revision"],
+            }
+            old_scenario = await report(**revisions, request_id="old-scenario-done",
+                scenario_results=[{"scenario_id": "shared", "status": "passed", "validated_revision": done_payload["spec_revision"]}])
+            assert old_scenario.isError and old_scenario.structuredContent["error"]["details"]["reason"] == "progress_reopen_required"
+            new_scenario = await report(**revisions, request_id="new-scenario-done",
+                scenario_results=[{"scenario_id": "new-scenario", "status": "passed", "validated_revision": done_payload["spec_revision"]}])
+            assert not new_scenario.isError, new_scenario.content
+            assert new_scenario.structuredContent["next"]["lifecycle"] == "done"
+            assert new_scenario.structuredContent["next"]["metrics"]["validation"]["percent"] == 50
+    finally:
+        await engine.dispose()

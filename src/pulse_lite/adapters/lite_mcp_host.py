@@ -13,6 +13,7 @@ from fastmcp.tools.tool import Tool
 from jsonschema import Draft202012Validator
 from mcp.types import TextContent, ToolAnnotations
 from pydantic import PrivateAttr
+from sqlalchemy.exc import OperationalError
 from starlette.types import ASGIApp
 
 from core.application.knowledge_workspace import KnowledgeWorkspaceProjectionError
@@ -28,12 +29,15 @@ from core.repositories import PulseUnitOfWork
 from core.runtime_registry import resolve_unit_of_work_factory
 from pulse_lite.adapters.lite_operational_resources import register_operational_resources
 from pulse_lite.adapters.mcp_host import (
-    CommunityApiKeySessionMiddleware, CommunityMcpRuntimeCompositionMiddleware, _OutcomeToolResult,
+    CommunityApiKeySessionMiddleware, CommunityMcpRuntimeCompositionMiddleware,
+    _OutcomeToolResult, _sqlite_contention_outcome,
 )
+from pulse_lite.adapters.sqlalchemy_lite_progress import LiteProgressConflict
 from pulse_lite.inbound.lite_mcp_context import read_board_context
 from pulse_lite.inbound.lite_mcp_list import (
     LiteWorkListFilter, list_board_work, list_effective_resources, list_spec_children,
 )
+from pulse_lite.inbound.lite_mcp_progress import LiteProgressError, next_progress, report_progress
 from pulse_lite.inbound.lite_mcp_read import read_dependencies, read_entity, read_guide, read_lineage
 from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
 
@@ -133,6 +137,7 @@ class _LiteTool(Tool):
     _handler: Callable[[dict, ActorContext, PulseUnitOfWork], Awaitable[dict]] = PrivateAttr()
     _input_validator: Draft202012Validator = PrivateAttr()
     _output_validator: Draft202012Validator = PrivateAttr()
+    _commit_on_success: bool = PrivateAttr(default=False)
 
     async def run(self, arguments: dict) -> _OutcomeToolResult:
         invalid = next(self._input_validator.iter_errors(arguments), None)
@@ -145,6 +150,11 @@ class _LiteTool(Tool):
                 return _error("NOT_FOUND", "The board is unavailable to this credential.")
             async with self._open_uow(actor) as uow:
                 payload = await self._handler(arguments, actor, uow)
+                if not self._output_validator.is_valid(payload):
+                    raise RuntimeError("lite_output_contract_mismatch")
+                response = _result(payload)
+                if self._commit_on_success:
+                    await uow.commit()
         except EntityNotFoundError:
             return _error("NOT_FOUND", "The requested item is unavailable.")
         except PermissionDeniedError:
@@ -176,6 +186,21 @@ class _LiteTool(Tool):
             return _error("UNSUPPORTED_ACTION", "This projection is unavailable.", reason=str(exc))
         except UnsupportedRelation as exc:
             return _error("UNSUPPORTED_ACTION", "This relation is unavailable.", reason=str(exc))
+        except LiteProgressError as exc:
+            return _error(exc.code, str(exc), retryable=exc.retryable, reason=exc.reason)
+        except LiteProgressConflict as exc:
+            reason = str(exc)
+            if reason == "request_id_reused":
+                return _error("CONFLICT", "Use a new request ID for different report contents.", reason=reason)
+            return _error("CONFLICT", "The progress scope changed. Refresh the guide.", retryable=True, reason=reason)
+        except OperationalError as exc:
+            if _sqlite_contention_outcome(exc) is None:
+                raise
+            if self._commit_on_success:
+                return _error("CONFLICT", "The store is busy. Retry the same request ID and body.",
+                              retryable=True, reason="persistence_busy")
+            return _error("CONFLICT", "The store is busy. Check the current state before retrying.",
+                          reason="persistence_busy")
         except ValueError as exc:
             reason = str(exc)
             if reason in _CONFLICT_REASONS:
@@ -185,9 +210,7 @@ class _LiteTool(Tool):
             if reason == "list_child_missing_identity":
                 return _error("STORE_INCOMPATIBLE", "A stored Spec item is missing its identity.", reason=reason)
             raise
-        if not self._output_validator.is_valid(payload):
-            raise RuntimeError("lite_output_contract_mismatch")
-        return _result(payload)
+        return response
 
 
 def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWork) -> FastMCP:
@@ -196,6 +219,8 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
     for name, description, handler, read_only in (
         ("pulse_read", "Read a board-scoped entity, context, lineage or guide.", _read, True),
         ("pulse_list", "List work within a board in bounded pages.", _list, True),
+        ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True),
+        ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False),
         ("pulse_relation_save", "Add or remove a precedence relation between Specs.", save_relation, False),
     ):
         tool = _LiteTool(
@@ -206,6 +231,7 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
         tool._resolve_actor = resolve_actor
         tool._open_uow = open_uow
         tool._handler = handler
+        tool._commit_on_success = handler is report_progress
         tool._input_validator = Draft202012Validator(tool.parameters)
         tool._output_validator = Draft202012Validator(tool.output_schema)
         host.add_tool(tool)

@@ -282,6 +282,7 @@ def input_for(models: dict, tools: dict) -> dict:
         ]),
         "pulse_next": closed({
             **board, "target_type": targets, "target_id": IDENTIFIER, **paging,
+            "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
         }, "board_id", "target_type", "target_id"),
         "pulse_discovery_save": {"oneOf": discovery_variants},
         "pulse_spec_save": save("spec_id", dto("SpecCreate"), dto("SpecUpdate", patch=True), **board),
@@ -293,9 +294,13 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_card_save": {"oneOf": card_variants},
         "pulse_report_progress": closed({
             **board, "card_id": IDENTIFIER, **concurrent, "summary": TEXT,
-            "criterion_results": array(ref("LiteCriterionResult"), minItems=1),
-            "scenario_results": array(ref("LiteScenarioResult"), minItems=1),
-        }, "board_id", "card_id", "request_id", "expected_revision",
+            "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+            "request_id": IDENTIFIER | {"pattern": r"\S"},
+            "expected_revision": {"type": "integer", "minimum": 1},
+            "expected_spec_revision": {"type": "integer", "minimum": 1},
+            "criterion_results": array(ref("LiteCriterionResult"), minItems=1, maxItems=100),
+            "scenario_results": array(ref("LiteScenarioResult"), minItems=1, maxItems=100),
+        }, "board_id", "card_id", "request_id", "expected_revision", "expected_spec_revision",
             anyOf=[{"required": [field]} for field in ("criterion_results", "scenario_results", "summary")]),
         "pulse_resource_save": {"oneOf": resource_variants},
         "pulse_relation_save": relation,
@@ -489,13 +494,18 @@ def output_for() -> dict:
     next_guide = closed({
         "target": ref("LiteEntityReference"), "revision": REVISION, "lifecycle": IDENTIFIER,
         "policy": ref("BoardSettings"), "gates": outcomes,
+        "policy_revision": IDENTIFIER, "spec_revision": REVISION,
+        "resources": array(closed({
+            "uri": IDENTIFIER, "revision": REVISION, "sha256": IDENTIFIER,
+        }, "uri", "revision", "sha256")),
         "metrics": closed({
             "implementation": ref("LiteMetric"), "validation": ref("LiteMetric"),
         }, "implementation", "validation"),
         "pending": array(ref("LitePending")), "total_pending": REVISION,
         "next_cursor": nullable(CURSOR), "next_actions": array(IDENTIFIER, maxItems=3),
         "related_bug": ref("LiteEntityReference"),
-    }, "target", "revision", "lifecycle", "policy", "gates", "metrics", "pending", "total_pending", "next_actions")
+    }, "target", "revision", "lifecycle", "policy", "policy_revision", "gates", "metrics",
+       "pending", "total_pending", "next_cursor", "next_actions", "resources")
     fields = {
         "pulse_project_save": {
             "board": ref("BoardResponse"), "revision": REVISION,
@@ -533,6 +543,7 @@ def output_for() -> dict:
         "pulse_report_progress": {
             "committed_results": closed({
                 "criteria": array(ref("LiteCriterionResult")), "scenarios": array(ref("LiteScenarioResult")),
+                "summary": TEXT,
             }, "criteria", "scenarios"),
             "card_revision": REVISION, "next": next_guide,
         },
@@ -636,7 +647,7 @@ def draft_examples() -> dict:
         },
         "pulse_card_save": {**spec, "card_type": "task", "patch": {"title": "Show the delivery summary"}},
         "pulse_report_progress": {
-            **card, "criterion_results": [{"criterion_id": "criterion-1", "status": "done"}],
+            **card, "expected_spec_revision": 3, "criterion_results": [{"criterion_id": "criterion-1", "status": "done"}],
         },
         "pulse_resource_save": {
             **board, **request, "scope_ref": target, "resource_type": "attachment", "content_ref": "attachment-1",

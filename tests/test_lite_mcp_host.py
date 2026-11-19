@@ -1,12 +1,15 @@
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 import json
 from pathlib import Path
+import sqlite3
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 from fastmcp import Client
 from jsonschema import Draft202012Validator
 import pytest
+from sqlalchemy.exc import OperationalError
 from starlette.testclient import TestClient
 
 from core.application.use_cases.base import ActorContext
@@ -38,7 +41,9 @@ async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
     host = build_lite_mcp_host(resolve_actor, open_uow)
     async with Client(host) as client:
         listed = {item.name: item for item in await client.list_tools()}
-        assert set(listed) == {"pulse_read", "pulse_list", "pulse_relation_save"}
+        assert set(listed) == {
+            "pulse_read", "pulse_list", "pulse_relation_save", "pulse_next", "pulse_report_progress",
+        }
         assert listed["pulse_relation_save"].annotations.readOnlyHint is False
         schema_directory = Path(__file__).resolve().parents[1] / "contracts" / "migration"
         for name, tool in listed.items():
@@ -84,7 +89,10 @@ async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
 
 def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
     identity = AgentAuthSession("alice", "Alice", True, metadata={"realm_id": "local"})
-    board = SimpleNamespace(id="board-1", owner_id="owner", realm_id="local")
+    board = SimpleNamespace(
+        id="board-1", owner_id="owner", realm_id="local", settings={},
+        updated_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+    )
     grant = SimpleNamespace(agent_id="alice", agent_name="Alice", permissions=["board.read"])
     executed = []
 
@@ -110,6 +118,8 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
             )),
             boards=SimpleNamespace(get=lookup_board),
             commit=AsyncMock(),
+            begin_consistent_read=AsyncMock(),
+            begin_write=AsyncMock(side_effect=OperationalError(None, None, sqlite3.OperationalError("database is locked"))),
         )
 
     composition = RuntimeComposition(
@@ -137,13 +147,13 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         ready = http.post("/mcp", headers=headers, json={"jsonrpc": "2.0", "method": "notifications/initialized"})
         assert ready.status_code == 202
 
-        def call(board_id, request_id, *, with_key):
+        def call(board_id, request_id, *, with_key, name="pulse_read", arguments=None):
+            if arguments is None:
+                arguments = {"target_type": "resource", "target_id": "pulse-lite://guides/bootstrap"}
             request_headers = {**headers, "authorization": "Bearer test-only-key"} if with_key else headers
             return body(http.post("/mcp", headers=request_headers, json={
                 "jsonrpc": "2.0", "id": request_id, "method": "tools/call",
-                "params": {"name": "pulse_read", "arguments": {
-                    "board_id": board_id, "target_type": "resource", "target_id": "pulse-lite://guides/bootstrap",
-                }},
+                "params": {"name": name, "arguments": {"board_id": board_id, **arguments}},
             }))["result"]
 
         accepted = call(board.id, 2, with_key=True)
@@ -153,6 +163,24 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
             assert refused["isError"]
             assert refused["structuredContent"]["error"]["code"] == "NOT_FOUND"
         assert executed == [board.id]
+        next_board = call(board.id, 5, with_key=True, name="pulse_next", arguments={
+            "target_type": "board", "target_id": board.id,
+        })
+        assert not next_board["isError"]
+        assert next_board["structuredContent"]["target"] == {"type": "board", "id": board.id}
+        assert next_board["structuredContent"]["metrics"]["implementation"]["percent"] == "unknown"
+        report = {
+            "card_id": "card-1", "request_id": "report-1", "expected_revision": 1,
+            "expected_spec_revision": 1, "summary": "Still working",
+        }
+        no_credential = call(board.id, 6, with_key=False, name="pulse_report_progress", arguments=report)
+        assert no_credential["isError"]
+        assert no_credential["structuredContent"]["error"]["code"] == "NOT_FOUND"
+        busy = call(board.id, 7, with_key=True, name="pulse_report_progress", arguments=report)
+        assert busy["isError"]
+        assert busy["structuredContent"]["error"]["retryable"] is True
+        assert busy["structuredContent"]["error"]["details"]["reason"] == "persistence_busy"
+        assert executed == [board.id, board.id]
 
 
 @pytest.mark.asyncio

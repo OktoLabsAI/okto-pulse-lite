@@ -20,6 +20,10 @@
               "items": {
                 "$ref": "#/$defs/LiteScenarioResult"
               }
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
             }
           },
           "additionalProperties": false,
@@ -54,6 +58,43 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/LiteGateResult"
+              }
+            },
+            "policy_revision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "spec_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "resources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "uri": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "uri",
+                  "revision",
+                  "sha256"
+                ]
               }
             },
             "metrics": {
@@ -113,11 +154,14 @@
             "revision",
             "lifecycle",
             "policy",
+            "policy_revision",
             "gates",
             "metrics",
             "pending",
             "total_pending",
-            "next_actions"
+            "next_cursor",
+            "next_actions",
+            "resources"
           ]
         }
       },

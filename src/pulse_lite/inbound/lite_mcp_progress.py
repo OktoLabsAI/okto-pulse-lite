@@ -1,0 +1,310 @@
+"""Compose the Lite progress guide with native access and lifecycle previews."""
+
+from dataclasses import asdict, dataclass
+from datetime import timezone
+import re
+from typing import Any
+
+from core.application.lite_scope_progress import AuthoredProgressScope
+from core.application.use_cases.allowed_transitions import ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase
+from core.application.use_cases.authorization import PermissionRequirement, require_all
+from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.application.use_cases.board_access import load_accessible_board
+from core.application.use_cases.mutation_permissions import entity_state
+from core.domain.delivery_inventory import delivery_digest
+from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
+from pulse_lite.adapters.lite_operational_resources import operational_resources
+from pulse_lite.adapters.sqlalchemy_lite_progress import LiteProgressConflict
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.inbound.lite_mcp_context import effective_board_policy
+from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
+
+
+class LiteProgressError(ValueError):
+    def __init__(self, code: str, reason: str, message: str, *, retryable: bool = False) -> None:
+        super().__init__(message)
+        self.code = code
+        self.reason = reason
+        self.retryable = retryable
+
+
+_PENDING_REASONS = {
+    "criterion_unassigned": "The criterion has no active Card owner.",
+    "criterion_ownership_ambiguous": "Multiple active Cards are assigned to this criterion.",
+    "criterion_blocked": "The Card owner reported that the criterion is blocked.",
+    "criterion_pending": "The current criterion has no completed result.",
+    "card_without_criteria": "The Card has no active implementation criterion.",
+    "card_without_spec": "The Card does not belong to a Spec.",
+    "scenario_failed": "The latest scenario result failed.",
+    "scenario_blocked": "The latest scenario result is blocked.",
+    "scenario_not_run": "The current scenario has no recorded result.",
+    "scenario_stale": "The last result does not cover the current scenario.",
+}
+_NEXT_STATES = frozenset({"evaluating", "review", "validated", "in_progress", "validation", "done"})
+_CURSOR = re.compile(r"progress-v1:([0-9a-f]{64}):([1-9][0-9]{0,8})")
+_TARGET_BY_CARD_TYPE = {kind: target for target, kind in CARD_TYPE_BY_TARGET.items()}
+
+
+@dataclass(frozen=True, slots=True)
+class _Target:
+    board: Any
+    entity: Any
+    kind: str
+    native_kind: str
+    spec: Any | None
+
+    @property
+    def status(self) -> str:
+        return entity_state(self.entity) or "active"
+
+    @property
+    def revision(self) -> int:
+        if self.native_kind == "card":
+            return self.entity.policy_version
+        version = getattr(self.entity, "version", None)
+        if version is not None:
+            return version
+        timestamp = self.entity.updated_at
+        if timestamp.tzinfo is None:
+            timestamp = timestamp.replace(tzinfo=timezone.utc)
+        return int(timestamp.timestamp() * 1_000_000)
+
+
+async def _target(
+    board_id: str, kind: str, identity: str, actor: ActorContext, uow: CommunityUnitOfWork,
+) -> _Target:
+    board = await load_accessible_board(uow, board_id, actor)
+    if board is None:
+        raise EntityNotFoundError("board", board_id)
+    await require_all(actor, PermissionRequirement("board.read"), uow=uow, board_id=board_id)
+
+    if kind == "board":
+        if identity != board_id:
+            raise EntityNotFoundError("board", identity)
+        return _Target(board, board, kind, kind, None)
+
+    native_kind = "card" if kind in {*CARD_TYPE_BY_TARGET, "card"} else kind
+    service_name = "stories" if native_kind == "story" else f"{native_kind}s"
+    service = getattr(uow.services, service_name)
+    entity = await getattr(service, f"get_{native_kind}")(identity)
+    if entity is None or entity.board_id != board_id or entity.archived:
+        raise EntityNotFoundError(kind, identity)
+    await require_all(actor, PermissionRequirement(
+        f"{native_kind}.entity.read", entity=native_kind, state=entity_state(entity),
+    ), uow=uow, board_id=board_id)
+    if native_kind == "card":
+        card_kind = _TARGET_BY_CARD_TYPE[str(getattr(entity.card_type, "value", entity.card_type))]
+        if kind not in {"card", card_kind}:
+            raise EntityNotFoundError(kind, identity)
+        spec = await uow.services.specs.get_spec(entity.spec_id) if entity.spec_id else None
+        if entity.spec_id and (spec is None or spec.board_id != board_id or spec.archived):
+            raise EntityNotFoundError("spec", entity.spec_id)
+        if spec is not None:
+            await require_all(actor, PermissionRequirement(
+                "spec.entity.read", entity="spec", state=entity_state(spec),
+            ), uow=uow, board_id=board_id)
+        return _Target(board, entity, card_kind, native_kind, spec)
+    return _Target(board, entity, kind, native_kind, entity if native_kind == "spec" else None)
+
+
+def _metric(metric: ProgressMetric) -> dict:
+    return {**asdict(metric), "percent": metric.percent}
+
+
+def _pending(item: ScopePending, target: dict) -> dict:
+    source = dict(type=item.source_type, id=item.source_id)
+    if source["type"] == "card" and source["id"] == target["id"]:
+        source = target
+    return {
+        "id": item.id, "kind": item.kind, "source_ref": source, "blocking": True,
+        "reason": _PENDING_REASONS[item.kind], "next_action": item.next_action,
+    }
+
+
+async def _guide(
+    target: _Target, *, actor: ActorContext, uow: CommunityUnitOfWork,
+    scope: AuthoredProgressScope | None = None, revision: int | None = None,
+    cursor: str | None = None, limit: int = 25,
+) -> dict:
+    board_id = target.board.id
+    entity_id = target.entity.id
+    reference = {"type": target.kind, "id": entity_id}
+    revision = target.revision if revision is None else revision
+    policy = effective_board_policy(target.board).model_dump(mode="json")
+    progress = ScopeProgress(ProgressMetric(0, 0), ProgressMetric(0, 0), ())
+    card_id = entity_id if target.native_kind == "card" else None
+    if target.spec is not None:
+        spec_id = target.spec.id
+        if scope is None:
+            scope = await uow.lite_progress.authored_scope(board_id=board_id, spec_id=spec_id)
+        if scope is None:
+            raise EntityNotFoundError("spec", spec_id)
+        if card_id is None:
+            states = await uow.lite_progress.active_card_states(board_id=board_id, spec_id=spec_id)
+            await require_all(actor, *(
+                PermissionRequirement("card.entity.read", entity="card", state=state.value)
+                for state in states
+            ), uow=uow, board_id=board_id)
+        if card_id is None or card_id in scope.card_ids:
+            progress = await uow.lite_progress.project(scope, board_id=board_id, spec_id=spec_id, card_id=card_id)
+    elif card_id is not None:
+        progress = ScopeProgress(progress.implementation, progress.validation, (
+            ScopePending(f"card:{card_id}:no_spec", "card_without_spec", "card", card_id, "link_spec"),
+        ))
+    pending = [_pending(item, reference) for item in progress.pending]
+    gates, recommended = [], []
+    if target.native_kind != "board":
+        preview = await ListAllowedTransitionsUseCase().execute(
+            ListAllowedTransitionsCommand(board_id, target.native_kind, entity_id=entity_id),
+            actor=actor, uow=uow,
+        )
+        for transition in preview.read_model.allowed_transitions:
+            action = f"transition:{transition.to_status}"
+            gate_id = f"{target.native_kind}.{transition.to_status}.{transition.gate}"
+            if transition.blocked_reason:
+                pending.append({
+                    "id": gate_id, "kind": "transition_blocked", "source_ref": reference,
+                    "blocking": True, "reason": transition.blocked_reason, "next_action": "resolve_gate",
+                })
+            elif transition.to_status in _NEXT_STATES and (
+                transition.to_status != "done" or not progress.pending
+            ):
+                recommended.append(action)
+            gated = bool(transition.blocked_reason or transition.policy_compliance or transition.gate != "none")
+            gates.append({
+                "id": gate_id, "enabled": gated, "severity": "blocking" if gated else "advisory",
+                "scope": reference, "revision": revision,
+                "evaluation_reason": transition.blocked_reason or (
+                    "The transition preview allows this edge." if gated else "This edge has no configured gate."
+                ),
+                "result": "fail" if transition.blocked_reason else ("pass" if gated else "skipped"),
+            })
+
+    guide_names = {"progress", "project-resources"}
+    guide_names.add("execution" if target.native_kind == "card" else
+                    "specification" if target.native_kind == "spec" else "discovery")
+    payload = {
+        "target": reference, "revision": revision, "lifecycle": target.status,
+        "policy": policy, "policy_revision": delivery_digest(policy), "gates": gates,
+        "metrics": {"implementation": _metric(progress.implementation), "validation": _metric(progress.validation)},
+        "total_pending": len(pending),
+        "next_actions": list(dict.fromkeys([item["next_action"] for item in pending] + recommended))[:3],
+        "resources": [
+            {"uri": guide.uri, "revision": guide.version, "sha256": guide.sha256}
+            for guide in operational_resources() if guide.name in guide_names
+        ],
+    }
+    if target.spec is not None:
+        payload["spec_revision"] = target.spec.version
+    identity = delivery_digest({"board": board_id, "guide": payload, "pending": pending})
+    offset = 0
+    if cursor is not None:
+        match = _CURSOR.fullmatch(cursor)
+        if match is None:
+            raise LiteProgressError("VALIDATION_ERROR", "progress_cursor_invalid", "The guide cursor is invalid.")
+        if match[1] != identity:
+            raise LiteProgressError("CONFLICT", "progress_cursor_stale", "The guide changed. Read the first page again.", retryable=True)
+        offset = int(match[2])
+        if offset >= len(pending):
+            raise LiteProgressError("VALIDATION_ERROR", "progress_cursor_invalid", "The guide cursor is invalid.")
+    end = offset + limit
+    return {
+        **payload, "pending": pending[offset:end],
+        "next_cursor": f"progress-v1:{identity}:{end}" if end < len(pending) else None,
+    }
+
+
+async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    await uow.begin_consistent_read()
+    target = await _target(arguments["board_id"], arguments["target_type"], arguments["target_id"], actor, uow)
+    return await _guide(target, actor=actor, uow=uow, cursor=arguments.get("cursor"), limit=int(arguments.get("limit", 25)))
+
+
+async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    await uow.begin_write()
+    board_id, card_id = arguments["board_id"], arguments["card_id"]
+    target = await _target(board_id, "card", card_id, actor, uow)
+    if target.spec is None:
+        raise LiteProgressError("POLICY_BLOCKED", "progress_spec_required", "Link the Card to a Spec before reporting progress.")
+    criteria = arguments.get("criterion_results", [])
+    scenarios = arguments.get("scenario_results", [])
+    permissions = [PermissionRequirement("card.conclusion.write")]
+    if scenarios:
+        permissions.append(PermissionRequirement("spec.tests.execute"))
+    await require_all(actor, *permissions, uow=uow, board_id=board_id)
+
+    spec_id = target.spec.id
+    expected_revision = int(arguments["expected_revision"])
+    expected_spec_revision = int(arguments["expected_spec_revision"])
+    # Draft JSON Schema treats equivalent integral JSON values as integers.
+    scenarios = [{**patch, "validated_revision": int(patch["validated_revision"])} for patch in scenarios]
+    store = uow.lite_progress
+    key = {
+        "actor": actor, "board_id": board_id, "operation": "pulse_report_progress",
+        "request_id": arguments["request_id"],
+        "request_digest": delivery_digest({
+            **arguments, "expected_revision": expected_revision, "expected_spec_revision": expected_spec_revision,
+            "scenario_results": scenarios, "spec_id": spec_id,
+        }),
+    }
+    replay = await store.recall(**key)
+    if replay is not None:
+        return replay
+    if target.revision != expected_revision:
+        raise LiteProgressConflict("card_revision_changed")
+    if target.spec.version != expected_spec_revision:
+        raise LiteProgressConflict("spec_revision_changed")
+    if entity_state(target.spec) != "in_progress" or target.status == "cancelled":
+        raise LiteProgressError("POLICY_BLOCKED", "progress_lifecycle", "Report progress on an active Card in a Spec in progress.")
+
+    scope = await store.authored_scope(board_id=board_id, spec_id=spec_id)
+    if scope is None or card_id not in scope.card_ids:
+        raise EntityNotFoundError("card", card_id)
+    done = target.status == "done"
+    if done and (criteria or not scenarios):
+        raise LiteProgressError("POLICY_BLOCKED", "progress_reopen_required", "Reopen the Card or report its implementation through a corrective Bug.")
+    heads = await store.results(board_id=board_id, spec_id=spec_id) if done else {}
+    new_scenarios = await store.scenarios_created_after_completion(
+        board_id=board_id, spec_id=spec_id, card_id=card_id,
+        scenario_ids=tuple(patch["scenario_id"] for patch in scenarios),
+    ) if done else frozenset()
+    updates = []
+    related_ids = set()
+    for kind, patches, subjects in (("criterion", criteria, scope.criteria), ("scenario", scenarios, scope.scenarios)):
+        ids = [patch[f"{kind}_id"] for patch in patches]
+        if len(ids) != len(set(ids)):
+            raise LiteProgressError("VALIDATION_ERROR", "duplicate_progress_item", "Each result may appear only once in a report.")
+        for item_id, patch in zip(ids, patches, strict=True):
+            subject = subjects.get(item_id)
+            if subject is None or card_id not in subject.card_ids:
+                raise EntityNotFoundError(kind, item_id)
+            if subject.digest is None or (kind == "criterion" and len(subject.card_ids) != 1):
+                raise LiteProgressError("POLICY_BLOCKED", "progress_scope_unresolved", "Resolve the item's ownership or authored references before reporting.")
+            if kind == "scenario":
+                if patch["validated_revision"] != expected_spec_revision:
+                    raise LiteProgressConflict("scenario_revision_changed")
+                if done and (item_id not in new_scenarios or (kind, item_id) in heads):
+                    raise LiteProgressError("POLICY_BLOCKED", "progress_reopen_required", "Only a newly authored scenario can receive its first result on a completed Card.")
+                related_ids.update(subject.card_ids)
+            updates.append((kind, item_id, subject.digest, patch))
+
+    revision = await store.advance_card_revision(
+        board_id=board_id, spec_id=spec_id, card_id=card_id, expected_revision=expected_revision,
+    )
+    await store.advance_related_card_revisions(
+        board_id=board_id, spec_id=spec_id, card_ids=frozenset(related_ids - {card_id}),
+    )
+    for kind, item_id, digest, patch in updates:
+        await store.record_result(
+            actor=actor, board_id=board_id, spec_id=spec_id, card_id=card_id,
+            kind=kind, item_id=item_id, subject_digest=digest, result=patch,
+        )
+    committed = {"criteria": criteria, "scenarios": scenarios}
+    if "summary" in arguments:
+        committed["summary"] = arguments["summary"]
+    response = {
+        "card_revision": revision, "committed_results": committed,
+        "next": await _guide(target, actor=actor, uow=uow, scope=scope, revision=revision),
+    }
+    store.remember(**key, response=response)
+    return response

@@ -83,6 +83,16 @@ def _guideline_ref(item: dict) -> LiteGuidelineContext:
     )
 
 
+def effective_board_policy(board) -> BoardSettings:
+    resolved = BoardGovernanceService.from_settings(board.settings)
+    reviewer_mode, _ = resolve_reviewer_separation_mode(board)
+    return BoardSettings.model_validate({
+        **resolved.settings,
+        "allow_agent_self_answering": resolved.allow_agent_self_answering,
+        "reviewer_separation_mode": reviewer_mode,
+    })
+
+
 async def read_board_context(
     *,
     board_id: str,
@@ -98,13 +108,7 @@ async def read_board_context(
     if board is None:
         raise EntityNotFoundError("board", board_id)
     await require_all(actor, PermissionRequirement("board.read"), uow=uow, board_id=board_id)
-    resolved = BoardGovernanceService.from_settings(board.settings)
-    reviewer_mode, _ = resolve_reviewer_separation_mode(board)
-    policy = BoardSettings.model_validate({
-        **resolved.settings,
-        "allow_agent_self_answering": resolved.allow_agent_self_answering,
-        "reviewer_separation_mode": reviewer_mode,
-    })
+    policy = effective_board_policy(board)
 
     design = await GetBoardDesignSystemUseCase().execute(
         DesignSystemCommand(board_id=board_id), actor=actor, uow=uow,
