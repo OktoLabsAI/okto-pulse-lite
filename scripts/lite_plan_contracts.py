@@ -7,6 +7,7 @@ import json
 
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import MCP_GROUPS, read_csv, read_json
+from core.domain.guideline_policy import GUIDELINE_ID_MAX_LENGTH, GUIDELINE_REVISION_ID_MAX_LENGTH, POLICY_IMPACT_RECEIPT_ID_MAX_LENGTH
 from core.domain.spec_dependency import SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH
 from pulse_lite.inbound.physical_identity import COMMUNITY_BOARD_ID_MAX_LENGTH
 
@@ -20,6 +21,7 @@ DEFINITION_REF = "#/$defs/"
 IDENTIFIER = {"type": "string", "minLength": 1, "maxLength": 255}
 TEXT = {"type": "string", "minLength": 1}
 REVISION = {"type": "integer", "minimum": 0}
+SHA256 = {"type": "string", "pattern": "^[0-9a-f]{64}$"}
 CURSOR = {"type": "string", "minLength": 1, "maxLength": 2048}
 LIMIT = {"type": "integer", "minimum": 1, "maximum": 100, "default": 25}
 BOOLEAN = {"type": "boolean"}
@@ -147,6 +149,42 @@ def message_input() -> dict:
         closed({
             **answer, "scope_ref": card, "reply_kind": constant("choice_comment"),
         }, *answer_required, "reply_kind", anyOf=[{"required": ["body"]}, {"required": ["selected"]}]),
+    ]}
+
+
+def project_save_input(models: dict) -> dict:
+    guideline = IDENTIFIER | {"maxLength": GUIDELINE_ID_MAX_LENGTH}
+    initial = closed({
+        "action": constant("bind"), "guideline_id": guideline,
+        "revision_id": IDENTIFIER | {"maxLength": GUIDELINE_REVISION_ID_MAX_LENGTH},
+        "priority": {"type": "integer", "minimum": 0, "maximum": 2**31 - 1},
+        "enforcement": choices("advisory", "blocking"),
+        "minimum_confidence": {"type": "integer", "minimum": 0, "maximum": 100},
+    }, "action", "guideline_id", "revision_id", "priority", "enforcement", "minimum_confidence")
+    adoption = closed({
+        "action": constant("adopt"), "guideline_id": guideline, "impact_digest": SHA256,
+        "impact_receipt_id": IDENTIFIER | {"maxLength": POLICY_IMPACT_RECEIPT_ID_MAX_LENGTH},
+    }, "action", "guideline_id", "impact_digest", "impact_receipt_id")
+    unlink = closed({"action": constant("unlink"), "guideline_id": guideline}, "action", "guideline_id")
+    common = {
+        "name": models["BoardCreate"]["properties"]["name"] | {"pattern": r"\S"},
+        "description": nullable({"type": "string"}),
+        "gate_policy": closed(models["BoardSettings"]["properties"], minProperties=1),
+        "design_system": nullable(IDENTIFIER),
+    }
+    request_id = IDENTIFIER | {"pattern": r"\S"}
+    return {"type": "object", "oneOf": [
+        closed({"request_id": request_id, "patch": closed({
+            **common, "guidelines": array(initial, minItems=1, maxItems=20, uniqueItems=True),
+        }, "name")}, "request_id", "patch"),
+        closed({
+            "request_id": request_id,
+            "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+            "expected_revision": SHA256,
+            "patch": closed({
+                **common, "guidelines": array({"oneOf": [adoption, unlink]}, minItems=1, maxItems=1),
+            }, minProperties=1),
+        }, "request_id", "board_id", "expected_revision", "patch"),
     ]}
 
 
@@ -445,7 +483,7 @@ def input_for(models: dict, tools: dict) -> dict:
             **({"allOf": rules} if rules else {}),
         ))
     return {
-        "pulse_project_save": save("board_id", dto("BoardCreate"), dto("BoardUpdate", patch=True)),
+        "pulse_project_save": project_save_input(models),
         "pulse_list": closed({
             **board,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
@@ -472,8 +510,12 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal"),
-            "profile": choices("summary", "full", "effective", "dependencies", "questions", "discussion", "lifecycle"),
+            "profile": choices("summary", "full", "effective", "dependencies", "questions", "discussion", "lifecycle", "project"),
         }, "board_id", "target_type", allOf=[
+            {
+                "if": {"properties": {"profile": constant("project")}, "required": ["profile"]},
+                "then": {"properties": {"target_type": constant("board")}},
+            },
             {
                 "if": {"properties": {"profile": constant("lifecycle")}, "required": ["profile"]},
                 "then": {
@@ -530,7 +572,7 @@ def input_for(models: dict, tools: dict) -> dict:
             {
                 "if": {"properties": {"target_type": constant("board")}, "required": ["target_type"]},
                 "then": {
-                    "properties": {"profile": choices("summary", "full")},
+                    "properties": {"profile": choices("summary", "full", "project")},
                     "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
                 },
             },
@@ -830,7 +872,7 @@ def output_for() -> dict:
        "pending", "total_pending", "next_cursor", "next_actions", "resources")
     fields = {
         "pulse_project_save": {
-            "board": ref("BoardResponse"), "revision": REVISION,
+            "board": ref("BoardSummary"), "revision": SHA256,
             "changed_fields": array(IDENTIFIER), "effective_policy": ref("BoardSettings"),
         },
         "pulse_list": {
@@ -844,6 +886,7 @@ def output_for() -> dict:
             "result": {"anyOf": [
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"),
+                closed({"board": ref("BoardSummary"), "effective_policy": ref("BoardSettings")}, "board", "effective_policy"),
                 *(ref(name) for name in (
                     "BoardSummary", "StorySummary", "IdeationSummary", "RefinementSummary", "SpecSummary", "CardSummary",
                 )),

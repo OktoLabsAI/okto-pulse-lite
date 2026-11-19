@@ -919,7 +919,8 @@ class DeleteDesignSystemUseCase:
 
 class LinkBoardDesignSystemUseCase:
     async def execute(
-        self, command: DesignSystemCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: DesignSystemCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True, resource_owner_id: str | None = None,
     ) -> DataResult:
 
         await _require_design_system_board(
@@ -928,7 +929,7 @@ class LinkBoardDesignSystemUseCase:
             actor,
             write=True,
         )
-        await uow.services.design_systems.require_design_system(
+        design_system = await uow.services.design_systems.require_design_system(
             (command.payload or {})["design_system_id"]
         )
         await require_authorization(
@@ -942,16 +943,20 @@ class LinkBoardDesignSystemUseCase:
         link = await uow.services.design_systems.link_design_system_to_board(
             command.board_id,
             (command.payload or {})["design_system_id"],
-            owner_id=actor.actor_id,
+            owner_id=resource_owner_id
+            if resource_owner_id is not None and design_system.owner_id == resource_owner_id
+            else actor.actor_id,
             board_access_authorized=True,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return DataResult(link)
 
 
 class UnlinkBoardDesignSystemUseCase:
     async def execute(
-        self, command: DesignSystemCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: DesignSystemCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> DataResult:
 
         await _require_design_system_board(
@@ -971,7 +976,7 @@ class UnlinkBoardDesignSystemUseCase:
         unlinked = await uow.services.design_systems.unlink_design_system_from_board(
             command.board_id
         )
-        if unlinked:
+        if unlinked and commit_changes:
             await commit(uow)
         return DataResult(unlinked)
 

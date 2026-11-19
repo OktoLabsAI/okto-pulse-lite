@@ -156,6 +156,8 @@ async def _require_owned_board(
     uow: PulseUnitOfWork,
     board_id: str,
     actor: ActorContext,
+    *,
+    expected_owner_id: str | None = None,
 ) -> Any:
     """Preflight an owner-only REST board mutation.
 
@@ -169,7 +171,8 @@ async def _require_owned_board(
         actor,
         allowed_share_permissions=(),
     )
-    if board is None or getattr(board, "owner_id", None) != actor.actor_id:
+    owner = actor.actor_id if expected_owner_id is None else expected_owner_id
+    if board is None or getattr(board, "owner_id", None) != owner:
         raise EntityNotFoundError("board", board_id)
     return board
 
@@ -408,9 +411,12 @@ class UpdateBoardUseCase:
     loaded and effective settings attached — exactly as the legacy endpoint did."""
 
     async def execute(
-        self, command: UpdateBoardCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: UpdateBoardCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True, expected_owner_id: str | None = None,
     ) -> UpdateBoardResult:
-        current = await _require_owned_board(uow, command.board_id, actor)
+        current = await _require_owned_board(
+            uow, command.board_id, actor, expected_owner_id=expected_owner_id,
+        )
         await require_authorization(
             actor,
             PermissionRequirement(
@@ -447,10 +453,19 @@ class UpdateBoardUseCase:
             command.board_id,
             actor.actor_id,
             command.data,
-            query_scope=_query_scope_for_actor(actor, board_id=command.board_id),
+            query_scope=_query_scope_for_actor(
+                actor, board_id=command.board_id, require_ownership=commit_changes,
+                allowed_board_ids=None if commit_changes else {command.board_id},
+            ),
+            **({} if commit_changes else {
+                "include_relationships": False,
+                "actor_type": "agent" if actor.actor_kind == "agent" else "user",
+            }),
         )
         if not board:
             raise EntityNotFoundError("board", command.board_id)
+        if not commit_changes:
+            return UpdateBoardResult(board)
         await commit(uow)
         board = await service.get_board(
             command.board_id,

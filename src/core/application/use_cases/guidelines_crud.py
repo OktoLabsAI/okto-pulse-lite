@@ -339,6 +339,7 @@ class UnlinkBoardGuidelineUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> UnlinkBoardGuidelineResult:
         require_policy_governance_capabilities(actor, ADOPTION_MANAGE)
         query_scope = await _ensure_board(uow, command.board_id, actor, write=True)
@@ -357,7 +358,8 @@ class UnlinkBoardGuidelineUseCase:
         )
         if not unlinked:
             raise EntityNotFoundError("link", command.guideline_id)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return UnlinkBoardGuidelineResult()
 
 

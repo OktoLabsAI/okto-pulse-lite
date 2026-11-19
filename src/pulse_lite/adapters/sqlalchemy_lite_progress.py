@@ -97,6 +97,14 @@ class CommunityLiteProgressStore:
             ).order_by(literal_column("activity_logs.rowid").desc()).limit(1)
         )
 
+    async def project_edit_head(self, *, board_id: str) -> str | None:
+        return await self.session.scalar(
+            select(ActivityLog.id).where(
+                ActivityLog.board_id == board_id,
+                ActivityLog.action.in_(("board_created", "board_updated", "lite_project_saved")),
+            ).order_by(literal_column("activity_logs.rowid").desc()).limit(1)
+        )
+
     async def card_revision(self, *, board_id: str, card_id: str) -> int | None:
         revision = Card.policy_version + func.coalesce(LiteCardProgressRevisionRow.increments, 0)
         return await self.session.scalar(

@@ -2666,7 +2666,9 @@ class BoardService:
         self.db = db
 
     async def create_board(
-        self, user_id: str, data: BoardCreate, realm_id: str | None = None
+        self, user_id: str, data: BoardCreate, realm_id: str | None = None,
+        *, board_id: str | None = None, owner_id: str | None = None,
+        actor_type: str = "user", bootstrap_graph: bool = True,
     ) -> ApplicationRecord:
         """Create a new board."""
         from core.services.default_board_configuration import (
@@ -2690,9 +2692,10 @@ class BoardService:
         )
         board = _new_application_record(
             "board",
+            **({"id": board_id} if board_id is not None else {}),
             name=data.name,
             description=data.description,
-            owner_id=user_id,
+            owner_id=user_id if owner_id is None else owner_id,
             realm_id=realm_id,
             settings=effective_settings,
             default_config_snapshot=snapshot_meta,
@@ -2702,7 +2705,7 @@ class BoardService:
         await self._log_activity(
             board_id=board.id,
             action="board_created",
-            actor_type="user",
+            actor_type=actor_type,
             actor_id=user_id,
             actor_name=actor_name,
             details={"name": data.name},
@@ -2712,7 +2715,7 @@ class BoardService:
             await self._log_activity(
                 board_id=board.id,
                 action=BOARD_EVENT_APPLIED,
-                actor_type="user",
+                actor_type=actor_type,
                 actor_id=user_id,
                 actor_name=actor_name,
                 details={
@@ -2725,7 +2728,7 @@ class BoardService:
             await self._log_activity(
                 board_id=board.id,
                 action=BOARD_EVENT_FALLBACK,
-                actor_type="user",
+                actor_type=actor_type,
                 actor_id=user_id,
                 actor_name=actor_name,
                 details={"reason": "no_active_default_board_configuration"},
@@ -2740,6 +2743,8 @@ class BoardService:
             actor=user_id,
             template_snapshot=snapshot_meta,
         )
+        if not bootstrap_graph:
+            return board
         # Eagerly bootstrap the per-board graph backend graph. This keeps board
         # creation on the slow path (~1-2s) so subsequent consolidation /
         # MCP query paths stay on the hot path.
@@ -2770,6 +2775,7 @@ class BoardService:
         binding: Any,
         previous_binding: Any | None,
         change_source: str,
+        actor_type: str = "user",
     ) -> None:
         """Stage the A3 activity history and durable event in this transaction."""
 
@@ -2795,7 +2801,7 @@ class BoardService:
         await self._log_activity(
             board_id=board_id,
             action="spec_checklist_binding_changed",
-            actor_type="user",
+            actor_type=actor_type,
             actor_id=actor_id,
             actor_name=actor_name,
             details=details,
@@ -2823,6 +2829,7 @@ class BoardService:
         user_id: str | None = None,
         *,
         query_scope: QueryScope | None = None,
+        include_relationships: bool = True,
     ) -> ApplicationRecord | None:
         """Get a board by ID with all relationships."""
         clauses = _board_scope_clauses(
@@ -2844,7 +2851,7 @@ class BoardService:
                 "cards.qa_items",
                 "cards.comments",
                 "cards.architecture_designs",
-            ),
+            ) if include_relationships else (),
             limit=1,
         )
         return rows[0] if rows else None
@@ -2951,9 +2958,12 @@ class BoardService:
         data: BoardUpdate,
         *,
         query_scope: QueryScope | None = None,
+        include_relationships: bool = True,
+        actor_type: str = "user",
     ) -> ApplicationRecord | None:
         """Update a board."""
-        board = await self.get_board(board_id, user_id, query_scope=query_scope)
+        options = {} if include_relationships else {"include_relationships": False}
+        board = await self.get_board(board_id, user_id, query_scope=query_scope, **options)
         if not board:
             return None
 
@@ -3019,7 +3029,7 @@ class BoardService:
                 await self._log_activity(
                     board_id=board_id,
                     action="board_governance_setting_changed",
-                    actor_type="user",
+                    actor_type=actor_type,
                     actor_id=user_id,
                     actor_name=actor_name,
                     details=details,
@@ -3035,7 +3045,7 @@ class BoardService:
         await self._log_activity(
             board_id=board_id,
             action="board_updated",
-            actor_type="user",
+            actor_type=actor_type,
             actor_id=user_id,
             actor_name=actor_name,
             details=update_data,

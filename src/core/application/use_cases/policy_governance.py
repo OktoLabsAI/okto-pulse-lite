@@ -1201,6 +1201,7 @@ class PreviewGuidelineImpactUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> PreviewGuidelineImpactResult:
         _require_capability(actor, IMPACT_PREVIEW)
         await _require_board(uow, command.board_id, actor, write=True)
@@ -1227,7 +1228,8 @@ class PreviewGuidelineImpactUseCase:
                 requested_at=requested_at,
             )
 
-        return PreviewGuidelineImpactResult(await _write(uow, mutate))
+        receipt = await _write(uow, mutate) if commit_changes else await mutate()
+        return PreviewGuidelineImpactResult(receipt)
 
 
 class GetGuidelineImpactUseCase:
@@ -1293,6 +1295,7 @@ class AdoptGuidelineRevisionUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> AdoptGuidelineRevisionResult:
         _require_capability(actor, ADOPTION_MANAGE)
         await _require_board(uow, command.board_id, actor, write=True)
@@ -1315,7 +1318,7 @@ class AdoptGuidelineRevisionUseCase:
                 occurred_at=occurred_at,
             )
 
-        binding, receipt = await _write(uow, mutate)
+        binding, receipt = await _write(uow, mutate) if commit_changes else await mutate()
         return AdoptGuidelineRevisionResult(binding, receipt)
 
 

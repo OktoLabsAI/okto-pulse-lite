@@ -45,6 +45,7 @@ from pulse_lite.inbound.lite_mcp_list import (
     LiteWorkListFilter, list_board_work, list_effective_resources, list_spec_children,
 )
 from pulse_lite.inbound.lite_mcp_progress import next_progress, report_progress
+from pulse_lite.inbound.lite_mcp_projects import read_project, save_project
 from pulse_lite.inbound.lite_mcp_read import read_dependencies, read_entity, read_guide, read_lineage
 from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
 from pulse_lite.inbound.lite_mcp_retire import read_lifecycle, retire_work
@@ -106,6 +107,10 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
     page = {"cursor": arguments.get("cursor"), "limit": arguments.get("limit", 25)}
     if target == "context" and target_id in {None, arguments["board_id"]} and profile in {None, "effective"}:
         return await read_board_context(**scope, **page)
+    if target == "board" and profile == "project":
+        if target_id not in {None, arguments["board_id"]}:
+            raise EntityNotFoundError("board", target_id)
+        return await read_project(**scope)
     if target == "lineage" and profile in {None, "summary"}:
         return await read_lineage(**scope, **page, target_id=target_id)
     if target == "lineage" and profile == "dependencies":
@@ -243,6 +248,7 @@ def build_lite_mcp_host(
     """Build the Lite catalog for protocol verification before cutover."""
     host = FastMCP("Pulse Lite", mask_error_details=True, strict_input_validation=False)
     for name, description, handler, read_only, commit_on_success in (
+        ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
         ("pulse_read", "Read a board-scoped entity, context, lineage or guide.", _read, True, False),
         ("pulse_list", "List work within a board in bounded pages.", _list, True, False),
         ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),
@@ -267,7 +273,7 @@ def build_lite_mcp_host(
             annotations=ToolAnnotations(readOnlyHint=read_only, destructiveHint=not read_only),
         )
         tool._resolve_actor = resolve_actor
-        if name == "pulse_knowledge_search":
+        if name in {"pulse_knowledge_search", "pulse_project_save"}:
             tool._resolve_global_actor = resolve_global_actor
         tool._open_uow = open_uow
         tool._handler = handler

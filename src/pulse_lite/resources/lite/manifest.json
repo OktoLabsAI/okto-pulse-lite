@@ -43,9 +43,9 @@
     {
       "name": "project-resources",
       "uri": "pulse-lite://guides/project-resources",
-      "version": 1,
-      "sha256": "7eb61ffd872c1da5f7f2aef68b1cfdc973e697a914a118812552dc240fe891eb",
-      "content_bytes": 563,
+      "version": 2,
+      "sha256": "8dff5f399fb173e91a361cac997b1f2d68512134980301d040c46e948c677a89",
+      "content_bytes": 601,
       "token_budget": 768
     },
     {

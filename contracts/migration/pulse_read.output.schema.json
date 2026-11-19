@@ -161,6 +161,22 @@
               "$ref": "#/$defs/LiteLifecycleState"
             },
             {
+              "type": "object",
+              "properties": {
+                "board": {
+                  "$ref": "#/$defs/BoardSummary"
+                },
+                "effective_policy": {
+                  "$ref": "#/$defs/BoardSettings"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "board",
+                "effective_policy"
+              ]
+            },
+            {
               "$ref": "#/$defs/BoardSummary"
             },
             {

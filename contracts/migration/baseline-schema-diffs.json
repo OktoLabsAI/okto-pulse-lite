@@ -10786,8 +10786,8 @@
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_link_board_design_system": {
-    "destination": "REST/UI-only",
-    "authority": "M02/R08/K17",
+    "destination": "pulse_project_save",
+    "authority": "M02/R08",
     "input_before": {
       "properties": {
         "board_id": {
@@ -10804,14 +10804,19 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": null,
-    "candidate_output_schema": null,
-    "same_envelope_names": [],
+    "candidate_input_schema": "pulse_project_save.input.schema.json",
+    "candidate_output_schema": "pulse_project_save.output.schema.json",
+    "same_envelope_names": [
+      "board_id"
+    ],
     "old_envelope_names_requiring_field_mapping": [
-      "board_id",
       "design_system_id"
     ],
-    "new_envelope_names": [],
+    "new_envelope_names": [
+      "expected_revision",
+      "patch",
+      "request_id"
+    ],
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_link_code_evidence": {
@@ -20537,8 +20542,8 @@
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_unlink_board_design_system": {
-    "destination": "REST/UI-only",
-    "authority": "M02/R08/K17",
+    "destination": "pulse_project_save",
+    "authority": "M02/R08",
     "input_before": {
       "properties": {
         "board_id": {
@@ -20551,13 +20556,17 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": null,
-    "candidate_output_schema": null,
-    "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
+    "candidate_input_schema": "pulse_project_save.input.schema.json",
+    "candidate_output_schema": "pulse_project_save.output.schema.json",
+    "same_envelope_names": [
       "board_id"
     ],
-    "new_envelope_names": [],
+    "old_envelope_names_requiring_field_mapping": [],
+    "new_envelope_names": [
+      "expected_revision",
+      "patch",
+      "request_id"
+    ],
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_unlink_code_evidence": {
@@ -20608,8 +20617,8 @@
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_unlink_guideline_from_board": {
-    "destination": "REST/UI-only",
-    "authority": "M02/R08/K17",
+    "destination": "pulse_project_save",
+    "authority": "M02/R08",
     "input_before": {
       "properties": {
         "board_id": {
@@ -20626,14 +20635,19 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": null,
-    "candidate_output_schema": null,
-    "same_envelope_names": [],
+    "candidate_input_schema": "pulse_project_save.input.schema.json",
+    "candidate_output_schema": "pulse_project_save.output.schema.json",
+    "same_envelope_names": [
+      "board_id"
+    ],
     "old_envelope_names_requiring_field_mapping": [
-      "board_id",
       "guideline_id"
     ],
-    "new_envelope_names": [],
+    "new_envelope_names": [
+      "expected_revision",
+      "patch",
+      "request_id"
+    ],
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_update_architecture_design": {

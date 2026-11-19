@@ -93,7 +93,8 @@ class CreateBoardUseCase:
         return mode
 
     async def execute(
-        self, command: CreateBoardCommand, *, actor: ActorContext, uow: PulseUnitOfWork
+        self, command: CreateBoardCommand, *, actor: ActorContext, uow: PulseUnitOfWork,
+        commit_changes: bool = True, board_id: str | None = None, owner_id: str | None = None,
     ) -> CreateBoardResult:
         service = uow.services.boards
         await require_authorization(
@@ -113,8 +114,13 @@ class CreateBoardUseCase:
                 raise PermissionDeniedError(
                     "Cognitive and query policy overrides require an authenticated human."
                 )
+        actor_type = "agent" if actor.actor_kind == "agent" else "user"
+        options = {} if commit_changes else {
+            "board_id": board_id, "owner_id": owner_id,
+            "actor_type": actor_type, "bootstrap_graph": False,
+        }
         board = await service.create_board(
-            actor.actor_id, command.data, realm_id=actor.realm_id
+            actor.actor_id, command.data, realm_id=actor.realm_id, **options,
         )
         # TR10: only boards created after A3 activation receive a snapshotted
         # advisory /specify/v1 binding. Legacy boards deliberately remain
@@ -136,7 +142,10 @@ class CreateBoardUseCase:
             binding=checklist_binding,
             previous_binding=None,
             change_source="board_bootstrap",
+            **({} if commit_changes else {"actor_type": actor_type}),
         )
+        if not commit_changes:
+            return CreateBoardResult(board=board)
         await commit(uow)
         # Re-fetch with relationships loaded (mirrors api/boards.py:create_board).
         board = await service.get_board(board.id)

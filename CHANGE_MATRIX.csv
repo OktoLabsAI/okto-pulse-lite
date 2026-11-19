@@ -11226,7 +11226,7 @@ mcp_tools:core:okto_pulse_kg_schema_info,core,src/okto_pulse/core/mcp/kg_power_t
 mcp_tools:core:okto_pulse_kg_takedown_status,core,src/okto_pulse/core/mcp/server.py,okto_pulse_kg_takedown_status,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_kg_update_cognitive_pending_item,core,src/okto_pulse/core/mcp/kg_tools.py,okto_pulse_kg_update_cognitive_pending_item,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_kg_verify_grounding,core,src/okto_pulse/core/mcp/kg_power_tools.py,okto_pulse_kg_verify_grounding,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
-mcp_tools:core:okto_pulse_link_board_design_system,core,src/okto_pulse/core/mcp/server.py,okto_pulse_link_board_design_system,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
+mcp_tools:core:okto_pulse_link_board_design_system,core,src/okto_pulse/core/mcp/server.py,okto_pulse_link_board_design_system,MODIFY,M02/R08,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_link_code_evidence,core,src/okto_pulse/core/mcp/code_traceability_tools.py,okto_pulse_link_code_evidence,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_link_story_to_ideation,core,src/okto_pulse/core/mcp/server.py,okto_pulse_link_story_to_ideation,MODIFY,M02/R08,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_link_task,core,src/okto_pulse/core/mcp/server.py,okto_pulse_link_task,MODIFY,M02/R08,Apply the approved change to MCP exposure.
@@ -11319,9 +11319,9 @@ mcp_tools:core:okto_pulse_submit_spec_validation,core,src/okto_pulse/core/mcp/se
 mcp_tools:core:okto_pulse_submit_task_validation,core,src/okto_pulse/core/mcp/server.py,okto_pulse_submit_task_validation,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_supersede_code_evidence,core,src/okto_pulse/core/mcp/code_traceability_tools.py,okto_pulse_supersede_code_evidence,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_transition_amendment_revision,core,src/okto_pulse/core/mcp/server.py,okto_pulse_transition_amendment_revision,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
-mcp_tools:core:okto_pulse_unlink_board_design_system,core,src/okto_pulse/core/mcp/server.py,okto_pulse_unlink_board_design_system,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
+mcp_tools:core:okto_pulse_unlink_board_design_system,core,src/okto_pulse/core/mcp/server.py,okto_pulse_unlink_board_design_system,MODIFY,M02/R08,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_unlink_code_evidence,core,src/okto_pulse/core/mcp/code_traceability_tools.py,okto_pulse_unlink_code_evidence,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
-mcp_tools:core:okto_pulse_unlink_guideline_from_board,core,src/okto_pulse/core/mcp/server.py,okto_pulse_unlink_guideline_from_board,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.
+mcp_tools:core:okto_pulse_unlink_guideline_from_board,core,src/okto_pulse/core/mcp/server.py,okto_pulse_unlink_guideline_from_board,MODIFY,M02/R08,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_update_architecture_design,core,src/okto_pulse/core/mcp/server.py,okto_pulse_update_architecture_design,MODIFY,M02/R08,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_update_card,core,src/okto_pulse/core/mcp/server.py,okto_pulse_update_card,MODIFY,M02/R08,Apply the approved change to MCP exposure.
 mcp_tools:core:okto_pulse_update_comment,core,src/okto_pulse/core/mcp/server.py,okto_pulse_update_comment,MODIFY,M02/R08/K17,Apply the approved change to MCP exposure.

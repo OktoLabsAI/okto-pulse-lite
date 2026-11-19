@@ -45,7 +45,7 @@ async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
             "pulse_read", "pulse_list", "pulse_relation_save", "pulse_next", "pulse_report_progress",
             "pulse_criterion_save", "pulse_scenario_save", "pulse_requirement_save", "pulse_decision_save",
             "pulse_transition", "pulse_discovery_save", "pulse_message_post", "pulse_spec_save",
-            "pulse_card_save", "pulse_knowledge_search", "pulse_knowledge_propose", "pulse_retire",
+            "pulse_card_save", "pulse_knowledge_search", "pulse_knowledge_propose", "pulse_retire", "pulse_project_save",
         }
         assert listed["pulse_relation_save"].annotations.readOnlyHint is False
         schema_directory = Path(__file__).resolve().parents[1] / "contracts" / "migration"
@@ -194,6 +194,11 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         authenticated = call(None, 9, with_key=True, name="pulse_knowledge_search", arguments=query)
         assert not authenticated["isError"], authenticated
         assert authenticated["structuredContent"] == {"hits": [], "next_cursor": None}
+        project = {"request_id": "new-board", "patch": {"name": "Project"}}
+        anonymous = call(None, 10, with_key=False, name="pulse_project_save", arguments=project)
+        assert anonymous["structuredContent"]["error"]["code"] == "NOT_FOUND"
+        busy = call(None, 11, with_key=True, name="pulse_project_save", arguments=project)
+        assert busy["structuredContent"]["error"]["details"]["reason"] == "persistence_busy"
 
 
 @pytest.mark.asyncio

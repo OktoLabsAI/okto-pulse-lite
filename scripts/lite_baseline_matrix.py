@@ -14,7 +14,7 @@ from lite_baseline_inventory import ROOT, write_csv, write_json
 
 INVENTORY = ROOT / "inventory"
 MCP_GROUPS = {
-    "pulse_project_save": (),
+    "pulse_project_save": ("link_board_design_system", "unlink_board_design_system", "unlink_guideline_from_board"),
     "pulse_list": (
         "list_my_boards", "list_by_board", "list_cards_by_status", "list_api_contracts",
         "list_test_scenarios", "list_integration_requirements", "list_observability_requirements",
