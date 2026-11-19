@@ -207,6 +207,7 @@ def resource_content_ref(kind: dict, scope: dict) -> dict:
 
 def resource_save_input(models: dict) -> dict:
     from core.services.architecture import SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT
+    from core.services.architecture_mermaid import MERMAID_FORMAT, MERMAID_MAX_SOURCE_LENGTH
     from pulse_lite.inbound.lite_mcp_resources import MAX_ATTACHMENT_BYTES
 
     nonblank = TEXT | {"pattern": r"\S"}
@@ -225,9 +226,21 @@ def resource_save_input(models: dict) -> dict:
             "id", "title", "diagram_type", "format", "is_conceptual", "connectivity_justifications",
             "adapter_payload", "description", "order_index",
         )},
-        "format": constant(SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT),
-        "adapter_payload": {"type": "object", "required": ["elements"], "properties": {"elements": array({"type": "object"})}},
-    }, "title", "format", "adapter_payload")
+        "format": {"enum": [MERMAID_FORMAT, SUPPORTED_ARCHITECTURE_DIAGRAM_FORMAT]},
+        "adapter_payload": {},
+    }, "title", "format", "adapter_payload", allOf=[{
+        "if": {"properties": {"format": constant(MERMAID_FORMAT)}, "required": ["format"]},
+        "then": {"properties": {"adapter_payload": nonblank | {
+            "minLength": 1,
+            "maxLength": MERMAID_MAX_SOURCE_LENGTH,
+            "description": "Editable Mermaid source.",
+        }}},
+        "else": {"properties": {"adapter_payload": {
+            "type": "object",
+            "required": ["elements"],
+            "properties": {"elements": array({"type": "object"})},
+        }}},
+    }])
     mockup = {
         "title": title, "description": nonblank, "screen_type": IDENTIFIER,
         "design_system_ref": IDENTIFIER, "design_system_version": {"type": "integer", "minimum": 1},
@@ -235,7 +248,8 @@ def resource_save_input(models: dict) -> dict:
     }
     families = {
         "knowledge": (knowledge, ("title",), nonblank | {"maxLength": 262144}),
-        "diagram": (architecture, ("title", "global_description"), array(diagram, minItems=1, maxItems=25)),
+        "diagram": (architecture, ("title", "global_description"),
+                    array(ref("ArchitectureDiagramSource"), minItems=1, maxItems=25)),
         "mockup": (mockup, ("title",), nonblank | {"maxLength": 262144}),
         "attachment": ({"filename": nonblank, "mime_type": mime}, ("filename", "mime_type"),
                        TEXT | {"maxLength": 4 * ((MAX_ATTACHMENT_BYTES + 2) // 3)}),
@@ -260,7 +274,7 @@ def resource_save_input(models: dict) -> dict:
         variants.append(closed({**edit, "patch": partial}, *edit, "patch"))
         for contents_name, contents in choices_of_content.items():
             variants.append(closed({**edit, contents_name: contents, "patch": partial}, *edit, contents_name))
-    return {"type": "object", "oneOf": variants}
+    return {"type": "object", "oneOf": variants, "$defs": {"ArchitectureDiagramSource": diagram}}
 
 
 def resource_save_output() -> dict:

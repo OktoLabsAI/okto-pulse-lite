@@ -306,6 +306,12 @@ production files and rejected an empty directory. All six built-in presets
 resolved with the corrected registry. The full Core and Community reruns
 are in progress.
 
+Regenerating the MCP contracts reproduced all 40 published schema artifacts
+as JSON, including 19 input schemas, 19 output schemas, the examples and
+the baseline diffs for 290 tools. The architecture resource integration
+passed Excalidraw and Mermaid authoring, and checked a Mermaid revision,
+exact replay and historical source readback.
+
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private
 registry accesses, and the provenance audit found four fewer bridges.

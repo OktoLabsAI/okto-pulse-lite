@@ -255,6 +255,16 @@
       "preset_cleanup_preserves_active_draft_to_evaluating_flag": true,
       "full_suite_reruns": "in_progress"
     },
+    "mcp_schema_regeneration": {
+      "authority": ["M02", "R08", "A1-10"],
+      "input_schemas": 19,
+      "output_schemas": 19,
+      "baseline_tool_diffs": 290,
+      "checked_schema_artifacts": 40,
+      "semantic_differences": 0,
+      "architecture_resource_formats": ["mermaid", "excalidraw_json"],
+      "integration": "tests/test_lite_mcp_resources.py"
+    },
     "source_boundary_audit": {
       "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
       "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
