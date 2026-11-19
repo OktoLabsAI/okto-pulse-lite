@@ -46,9 +46,11 @@ the existing health, log, scan, attestation and signature gates under the
 Lite image name. The installed paired-runtime matrix is tracked separately
 in the [acceptance report](../ACCEPTANCE_REPORT.md).
 
-F16 scans `src/core` and `src/pulse_lite` in the monorepo. The same ownership
-rules can still inspect the paired source layout. The report now surfaces
-the remaining split-distribution requirements and private Core access.
+F16 scans `src/core` and `src/pulse_lite` in the monorepo. Its F14 audit
+compares the single distribution's manifest, lock and optional wheel
+while requiring each direct import to belong to its source package.
+The historical paired audit remains available for the original layout.
+F16 still reports standalone Core conformance and private-access findings.
 Knowledge search and proposal citation checks use the existing application
 graph boundary and its typed runtime ports.
 [Source audit evidence](../inventory/r5-removal-release-verification.json).

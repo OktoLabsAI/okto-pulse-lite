@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27043,
-    "MODIFY": 3245,
+    "KEEP": 27041,
+    "MODIFY": 3247,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -25393,7 +25393,7 @@
       "evidence": []
     },
     "files:community:tests/test_f14_distribution_packaging.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_f15_sqlite_only_boundary.py": {
@@ -35037,7 +35037,7 @@
       "evidence": []
     },
     "files:core:tests/test_f14_distribution_dependency_ownership.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_f15_persistence_edition_gate.py": {

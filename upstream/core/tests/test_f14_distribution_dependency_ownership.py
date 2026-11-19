@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+import tomllib
 import zipfile
 from pathlib import Path
 
@@ -12,40 +13,40 @@ import core.application.boundary.distribution_dependency_ownership as dependency
 from core.application.boundary.distribution_dependency_ownership import (
     COMMUNITY_DISTRIBUTION,
     CORE_DISTRIBUTION,
+    LITE_DISTRIBUTION,
     audit_distribution_dependencies,
     build_distribution_dependency_ledger,
-)
-from core.application.boundary.repository_checkout import (
-    resolve_repository_checkout,
+    build_lite_distribution_dependency_ledger,
 )
 from core.ports.f14 import EditionPort
 
 
-CORE_REPO = Path(__file__).resolve().parents[1]
-_COMMUNITY_CHECKOUT = resolve_repository_checkout(
-    "community",
-    anchor_repo=CORE_REPO,
-)
-assert _COMMUNITY_CHECKOUT is not None
-COMMUNITY_REPO = _COMMUNITY_CHECKOUT.repo_root
+REPO = Path(__file__).resolve().parents[3]
 
 
 @pytest.fixture(scope="module")
-def current_wheels(tmp_path_factory):
-    """Audit wheels from this exact sibling pair, never a stale release in dist/."""
-    output = tmp_path_factory.mktemp("f14-current-wheels")
-    wheels = []
-    for name, repo in (("core", CORE_REPO), ("community", COMMUNITY_REPO)):
-        destination = output / name
-        subprocess.run(
-            [sys.executable, "-m", "build", "--wheel", "--no-isolation",
-             "--outdir", str(destination)],
-            cwd=repo, check=True, capture_output=True, text=True,
-        )
-        built = tuple(destination.glob("*.whl"))
-        assert len(built) == 1, built
-        wheels.append(built[0])
-    return tuple(wheels)
+def current_wheel(tmp_path_factory):
+    """Audit the single wheel built from this checkout."""
+    output = tmp_path_factory.mktemp("f14-current-wheel")
+    subprocess.run(
+        ["uv", "build", "--wheel", "--out-dir", str(output)],
+        cwd=REPO, check=True, capture_output=True, text=True,
+    )
+    wheel, = output.glob("*.whl")
+    return wheel
+
+
+@pytest.fixture
+def paired_repos(tmp_path: Path) -> dict[str, Path]:
+    """Supply the historical package layout to the paired wheel checks."""
+    repos = {}
+    for edition, distribution in (("core", CORE_DISTRIBUTION), ("community", COMMUNITY_DISTRIBUTION)):
+        repo = tmp_path / edition
+        (repo / "src" / "okto_pulse" / edition).mkdir(parents=True)
+        (repo / "pyproject.toml").write_text(f'[project]\nname = "{distribution}"\n', encoding="utf-8")
+        (repo / "uv.lock").write_text(f'[[package]]\nname = "{distribution}"\n', encoding="utf-8")
+        repos[f"{edition}_repo"] = repo
+    return repos
 
 
 def _write_core_wheel(path: Path, members: dict[str, str]) -> None:
@@ -113,8 +114,12 @@ def test_f14_lock_preserves_requested_empty_extras_without_hiding_resolved_drift
     assert dependency_ownership._lock_dependencies(lock, "consumer") == {"engine": expected}
 
 
-def test_f14_graph_dependency_is_owned_only_by_community() -> None:
-    ledger = build_distribution_dependency_ledger()
+@pytest.mark.parametrize(("build_ledger", "distribution"), [
+    (build_distribution_dependency_ledger, COMMUNITY_DISTRIBUTION),
+    (build_lite_distribution_dependency_ledger, LITE_DISTRIBUTION),
+])
+def test_f14_graph_dependency_is_owned_only_by_community(build_ledger, distribution) -> None:
+    ledger = build_ledger()
     graph_entries = [
         entry for entry in ledger
         if entry.normalized_distribution in {"okto-grafx", "ladybug", "kuzu"}
@@ -122,68 +127,53 @@ def test_f14_graph_dependency_is_owned_only_by_community() -> None:
     assert len(graph_entries) == 1
     graph = graph_entries[0]
     assert graph.normalized_distribution == "okto-grafx"
-    assert graph.declared_by == COMMUNITY_DISTRIBUTION
+    assert graph.declared_by == distribution
     assert graph.source_owner == "community"
     assert graph.import_tokens == ("okto_grafx",)
     assert graph.required_extras == ("accel",)
     assert all(path.startswith("src/pulse_lite/") for path in graph.source_paths)
 
 
-def test_f14_contract_and_all_distribution_surfaces_are_conformant(current_wheels) -> None:
+def test_f14_contract_and_all_distribution_surfaces_are_conformant(current_wheel) -> None:
     assert EditionPort is not None
     report = audit_distribution_dependencies(
-        core_repo=CORE_REPO,
-        community_repo=COMMUNITY_REPO,
-        core_wheel=current_wheels[0],
-        community_wheel=current_wheels[1],
+        core_repo=REPO,
+        community_repo=REPO,
+        lite_wheel=current_wheel,
     )
 
     assert report.ok, report.as_dict()
-    assert report.observed[CORE_DISTRIBUTION]["manifest"] == (
-        "orjson",
-        "pydantic",
-        "pydantic-core",
-        "pyyaml",
-        "typing-extensions",
-    )
-    assert report.observed[CORE_DISTRIBUTION]["manifest"] == report.observed[
-        CORE_DISTRIBUTION
-    ]["lock"]
-    assert report.observed[CORE_DISTRIBUTION]["manifest"] == report.observed[
-        CORE_DISTRIBUTION
-    ]["wheel"]
-    assert report.observed[COMMUNITY_DISTRIBUTION]["manifest"] == report.observed[
-        COMMUNITY_DISTRIBUTION
-    ]["lock"]
-    assert report.observed[COMMUNITY_DISTRIBUTION]["manifest"] == report.observed[
-        COMMUNITY_DISTRIBUTION
-    ]["wheel"]
+    observed = report.observed[LITE_DISTRIBUTION]
+    assert observed["expected"] == observed["manifest"] == observed["lock"] == observed["wheel"]
+    assert {"orjson", "pydantic", "pydantic-core", "pyyaml", "typing-extensions"} <= set(observed["wheel"])
+    for owner in ("core", "community"):
+        assert report.observed[owner]["source_imports"] == report.observed[owner]["wheel_imports"]
 
 
 @pytest.mark.parametrize('owner, dependency', [
-    (COMMUNITY_DISTRIBUTION, 'fastapi'),
-    (CORE_DISTRIBUTION, 'orjson'),
-    (COMMUNITY_DISTRIBUTION, 'orjson'),
+    ("community", "fastapi"),
+    ("core", "orjson"),
+    ("community", "orjson"),
 ])
 def test_f14_gate_fails_closed_when_a_runtime_dependency_loses_ownership(owner, dependency) -> None:
     ledger = tuple(
         entry
-        for entry in build_distribution_dependency_ledger()
+        for entry in build_lite_distribution_dependency_ledger()
         if not (
-            entry.declared_by == owner
+            entry.source_owner == owner
             and entry.normalized_distribution == dependency
         )
     )
 
     report = audit_distribution_dependencies(
-        core_repo=CORE_REPO,
-        community_repo=COMMUNITY_REPO,
+        core_repo=REPO,
+        community_repo=REPO,
         ledger=ledger,
     )
 
-    codes = {(finding.code, finding.dependency) for finding in report.findings}
-    assert ("dependency_unowned", dependency) in codes
-    assert ("source_import_unowned", dependency) in codes
+    codes = {(finding.owner, finding.code, finding.dependency) for finding in report.findings}
+    assert (owner, "source_import_unowned", dependency) in codes
+    assert ((LITE_DISTRIBUTION, "dependency_unowned", dependency) in codes) == (dependency == "fastapi")
 
 
 def test_f14_source_scan_detects_community_imports_without_literal_false_positives(
@@ -205,12 +195,13 @@ def test_f14_source_scan_detects_community_imports_without_literal_false_positiv
 
     imports = dependency_ownership._source_imports(
         source_root,
-        forbidden_prefixes=("pulse_lite",),
+        forbidden_prefixes=dependency_ownership.CORE_FORBIDDEN_DISTRIBUTION_IMPORT_PREFIXES,
     )
 
-    assert set(imports) == {"pulse_lite"}
-    assert len(imports["pulse_lite"]) == 3
-    assert all("rogue.py:" in row for row in imports["pulse_lite"])
+    assert set(imports) == {"pulse_lite", "okto_pulse.community"}
+    assert len(imports["pulse_lite"]) == 2
+    assert len(imports["okto_pulse.community"]) == 1
+    assert all("rogue.py:" in row for locations in imports.values() for row in locations)
 
 
 def test_f14_dependency_graph_rejects_core_to_community_edge(
@@ -236,8 +227,8 @@ def test_f14_dependency_graph_rejects_core_to_community_edge(
     )
 
     report = audit_distribution_dependencies(
-        core_repo=CORE_REPO,
-        community_repo=COMMUNITY_REPO,
+        core_repo=REPO,
+        community_repo=REPO,
     )
 
     assert (
@@ -248,6 +239,7 @@ def test_f14_dependency_graph_rejects_core_to_community_edge(
 
 def test_f14_tampered_core_wheel_rejects_community_package_member(
     tmp_path: Path,
+    paired_repos: dict[str, Path],
 ) -> None:
     wheel = tmp_path / "okto_pulse_core-0.3.3-py3-none-any.whl"
     _write_core_wheel(
@@ -259,8 +251,7 @@ def test_f14_tampered_core_wheel_rejects_community_package_member(
     )
 
     report = audit_distribution_dependencies(
-        core_repo=CORE_REPO,
-        community_repo=COMMUNITY_REPO,
+        **paired_repos,
         core_wheel=wheel,
     )
 
@@ -279,6 +270,7 @@ def test_f14_tampered_core_wheel_rejects_community_package_member(
 
 def test_f14_tampered_core_wheel_ast_rejects_imports_but_not_literals(
     tmp_path: Path,
+    paired_repos: dict[str, Path],
 ) -> None:
     wheel = tmp_path / "okto_pulse_core-0.3.3-py3-none-any.whl"
     _write_core_wheel(
@@ -298,8 +290,7 @@ def test_f14_tampered_core_wheel_ast_rejects_imports_but_not_literals(
     )
 
     report = audit_distribution_dependencies(
-        core_repo=CORE_REPO,
-        community_repo=COMMUNITY_REPO,
+        **paired_repos,
         core_wheel=wheel,
     )
 
@@ -322,22 +313,31 @@ def test_f14_tampered_core_wheel_ast_rejects_imports_but_not_literals(
     os.environ.get("OKTO_RUN_F14_WHEEL_SMOKE") != "1",
     reason="Set OKTO_RUN_F14_WHEEL_SMOKE=1 for clean-wheel acceptance.",
 )
-def test_core_wheel_imports_in_clean_environment_without_edition_runtimes(
+def test_packaged_core_imports_in_clean_environment_without_edition_runtimes(
     tmp_path: Path,
-    current_wheels,
+    current_wheel,
 ) -> None:
     venv = tmp_path / "core-venv"
     subprocess.run(
         ["uv", "venv", str(venv), "--python", sys.executable],
         check=True,
-        cwd=CORE_REPO,
+        cwd=REPO,
     )
     python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     subprocess.run(
-        ["uv", "pip", "install", "--python", str(python), "--no-deps", str(current_wheels[0])],
+        ["uv", "pip", "install", "--python", str(python), "--no-deps", str(current_wheel)],
         check=True,
-        cwd=CORE_REPO,
+        cwd=REPO,
     )
+    core_deps = {
+        entry.normalized_distribution for entry in build_lite_distribution_dependency_ledger()
+        if entry.source_owner == "core"
+    }
+    manifest = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))
+    requirements = [
+        requirement for requirement in manifest["project"]["dependencies"]
+        if dependency_ownership._parse_requirement(requirement)[0] in core_deps
+    ]
     subprocess.run(
         [
             "uv",
@@ -345,21 +345,31 @@ def test_core_wheel_imports_in_clean_environment_without_edition_runtimes(
             "install",
             "--python",
             str(python),
-            "pydantic>=2.12,<2.14",
-            "PyYAML>=6,<7",
+            *requirements,
         ],
         check=True,
-        cwd=CORE_REPO,
+        cwd=REPO,
     )
     script = r"""
 import importlib
 import importlib.util
+import importlib.abc
 import pkgutil
-import core
+import sys
 
 blocked = ("fastapi", "starlette", "sqlalchemy", "aiosqlite", "mcp", "fastmcp")
 present = [name for name in blocked if importlib.util.find_spec(name) is not None]
 assert not present, present
+
+class CoreOnly(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname.split(".", 1)[0] == "pulse_lite":
+            raise AssertionError(f"Core tried to load an adapter: {fullname}")
+        return None
+
+sys.meta_path.insert(0, CoreOnly())
+import core
+
 loaded = []
 for module in pkgutil.walk_packages(core.__path__, "core."):
     importlib.import_module(module.name)
@@ -368,11 +378,19 @@ assert loaded
 print(f"core_clean_imports={len(loaded)} blocked_present={present}")
 """
     result = subprocess.run(
-        [str(python), "-c", script],
+        [str(python), "-I", "-c", script],
         check=True,
         capture_output=True,
         text=True,
         cwd=tmp_path,
-        env={**os.environ, "PYTHONPATH": ""},
+        env={
+            **os.environ,
+            "PYTHONPATH": "",
+            "DATA_DIR": str(tmp_path / "data"),
+            "DATABASE_URL": "",
+            "KG_BASE_DIR": "",
+            "UPLOAD_DIR": "",
+            "METRICS_DIR": "",
+        },
     )
     assert "blocked_present=[]" in result.stdout

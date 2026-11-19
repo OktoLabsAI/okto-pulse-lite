@@ -18,10 +18,11 @@ from .af35_s5_relational_final_gate import run_af35_s5_relational_final_gate
 from .conformance_matrix import build_conformance_matrix
 from .dependency_ledger import CANONICAL_TEMPORARY_EXCEPTION_TOKENS
 from .distribution_dependency_ownership import (
-    CORE_DISTRIBUTION,
     DistributionDependency,
     audit_distribution_dependencies,
     build_distribution_dependency_ledger,
+    build_lite_distribution_dependency_ledger,
+    is_lite_distribution_checkout,
 )
 from .gates import IMPORT_BOUNDARY_BASELINE_LEDGER
 from .graph_runtime_surface_gate import (
@@ -138,7 +139,7 @@ def _distribution_by_import_token(
     for entry in ledger:
         for token in entry.import_tokens:
             current = result.get(token)
-            if current is None or entry.declared_by == CORE_DISTRIBUTION:
+            if current is None or entry.source_owner == "core":
                 result[token] = entry
     return result
 
@@ -151,7 +152,10 @@ def audit_core_import_ownership(
     """Classify every absolute/relative import statement in productive Core."""
 
     package_root = _core_package_root(core_repo)
-    ledger = tuple(dependency_ledger or build_distribution_dependency_ledger())
+    ledger = tuple(dependency_ledger or (
+        build_lite_distribution_dependency_ledger()
+        if is_lite_distribution_checkout(core_repo) else build_distribution_dependency_ledger()
+    ))
     dependency_by_token = _distribution_by_import_token(ledger)
     resolver = LayerResolver()
     rows: list[OwnershipRow] = []
@@ -209,7 +213,7 @@ def audit_core_import_ownership(
                         owner = "unowned"
                         classification = "unowned_external_import"
                         severity = "blocking"
-                    elif entry.declared_by != CORE_DISTRIBUTION:
+                    elif entry.source_owner != "core":
                         owner = entry.source_owner
                         classification = "edition_dependency_in_core"
                         severity = "blocking"
@@ -365,10 +369,15 @@ def build_saas_closure_report(
     community_provenance_report: Mapping[str, Any] | None,
     core_wheel: str | Path | None = None,
     community_wheel: str | Path | None = None,
+    lite_wheel: str | Path | None = None,
 ) -> SaaSClosureReport:
     core = Path(core_repo).resolve()
     community = Path(community_repo).resolve()
-    ledger = build_distribution_dependency_ledger()
+    ledger = (
+        build_lite_distribution_dependency_ledger()
+        if core == community and is_lite_distribution_checkout(core)
+        else build_distribution_dependency_ledger()
+    )
     rows = list(audit_core_import_ownership(core, dependency_ledger=ledger))
     rows.extend(_distribution_rows(ledger))
     rows.extend(_community_rows(community_import_report))
@@ -379,6 +388,7 @@ def build_saas_closure_report(
         community_repo=community,
         core_wheel=Path(core_wheel) if core_wheel else None,
         community_wheel=Path(community_wheel) if community_wheel else None,
+        lite_wheel=Path(lite_wheel) if lite_wheel else None,
         ledger=ledger,
     )
     findings.extend(

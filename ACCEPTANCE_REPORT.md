@@ -158,12 +158,30 @@ distributions and retains its original storage and Grafx assertions.
 Those installed E2E scenarios still need verification in the single-wheel
 layout. A05 and the final CI run remain open.
 
-The F16 ownership audit now scans the relocated Core and adapter packages.
-The pinned tags produced 9,328 ownership rows and zero findings. The R5
-source produced 9,613 rows and 97 findings. The report identifies the
-remaining paired-distribution assumptions and access to private Core
-implementation. It keeps these findings blocking. The singleton, AF35-S5
-and rebuild storage checks passed.
+The F16 ownership audit scans the relocated Core and adapter packages. The
+pinned tags produced 9,328 ownership rows and zero findings. At `a63ec7d3`,
+R5 produced 9,613 rows and 97 findings.
+
+The F14 distribution audit now passes on the R5 source and freshly built
+wheel. All 26 direct dependencies agree across the ownership ledger,
+project manifest, lock and wheel metadata. Both package trees match their
+wheel import inventories. The pinned paired sources also passed the
+historical F14 audit. The installed Lite test verified the wheel bytes and
+import origins, ran `uv pip check`, used a disposable data directory and
+read OpenAPI from the installed app. Fixtures reject both forms of the
+Core-to-adapter import and Core imports of the adapter-owned Grafx
+dependency, whether introduced in source or in the wheel.
+The full F14 distribution suites passed 19 tests. The installed Core
+probe imported its modules from the Lite wheel with adapter packages
+blocked and edition runtime dependencies absent.
+
+F16 now reports 26 blocking findings. The F14 distribution section
+passes. The standalone Core conformance matrix still flags five
+edition-owned dependencies in the combined manifest. The remaining
+findings cover private Core access and transitional budgets. The
+singleton, AF35-S5 and rebuild storage checks passed. The F16 command
+accepted the actual Lite wheel and returned a nonzero status for the
+remaining audit findings and two README projection findings.
 
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private

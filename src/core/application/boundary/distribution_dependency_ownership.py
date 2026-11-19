@@ -12,16 +12,22 @@ import re
 import sys
 import tomllib
 import zipfile
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from email.message import Message
+from email.parser import BytesParser
 from pathlib import Path
 from typing import Literal
 
+from .repository_checkout import repository_package_path
 
 CORE_DISTRIBUTION = "okto-pulse-core"
 COMMUNITY_DISTRIBUTION = "okto-pulse"
+LITE_DISTRIBUTION = "okto-pulse-lite"
 LEDGER_VERSION = "F14.2"
+LITE_LEDGER_VERSION = "F14.2-R5"
 CORE_FORBIDDEN_DISTRIBUTION_IMPORT_PREFIXES: tuple[str, ...] = (
     "pulse_lite",
+    "okto_pulse.community",
 )
 
 SourceOwner = Literal["core", "community"]
@@ -332,6 +338,43 @@ def build_distribution_dependency_ledger() -> tuple[DistributionDependency, ...]
     )
 
 
+def build_lite_distribution_dependency_ledger() -> tuple[DistributionDependency, ...]:
+    """Keep both source owners under the single R5 declaring distribution."""
+    return (
+        *(
+            replace(entry, declared_by=LITE_DISTRIBUTION)
+            for entry in build_distribution_dependency_ledger()
+            if entry.normalized_distribution != CORE_DISTRIBUTION
+        ),
+        _entry(
+            "anyio", LITE_DISTRIBUTION, "core", ("anyio",), "direct",
+            ("src/core/application/use_cases/architecture_crud.py", "src/core/services/architecture.py"),
+            rationale="Architecture authoring validates Mermaid source off the application event loop.",
+            removal_criterion="Preserve off-loop validation using a replacement thread executor.",
+        ),
+        _entry(
+            "mini-racer", LITE_DISTRIBUTION, "core", ("py_mini_racer",), "direct",
+            ("src/core/services/architecture_mermaid.py",),
+            rationale="The local Mermaid parser runs in an isolated JavaScript context.",
+            removal_criterion="Replace Mermaid validation with equivalent syntax, execution and resource bounds.",
+        ),
+        _entry(
+            "jsonschema", LITE_DISTRIBUTION, "community", ("jsonschema",), "direct",
+            ("src/pulse_lite/adapters/lite_mcp_host.py",),
+            rationale="The Lite host validates output schemas before publishing a tool result.",
+            removal_criterion="Replace the host's JSON Schema validation with equivalent contract enforcement.",
+        ),
+    )
+
+
+def is_lite_distribution_checkout(repo: Path) -> bool:
+    manifest = repo / "pyproject.toml"
+    if not manifest.is_file():
+        return False
+    project = tomllib.loads(manifest.read_text(encoding="utf-8")).get("project", {})
+    return normalize_distribution(project.get("name", "")) == LITE_DISTRIBUTION
+
+
 def _parse_requirement(spec: str) -> tuple[str, tuple[str, ...]]:
     match = re.match(r"\s*([A-Za-z0-9_.-]+)(?:\[([^]]+)\])?", spec)
     if match is None:
@@ -375,17 +418,17 @@ def _lock_dependencies(path: Path, package_name: str) -> dict[str, tuple[str, ..
     return rows
 
 
-def _wheel_dependencies(path: Path) -> dict[str, tuple[str, ...]]:
+def _wheel_metadata(path: Path) -> Message:
     with zipfile.ZipFile(path) as archive:
         metadata_name = next(
             name for name in archive.namelist() if name.endswith(".dist-info/METADATA")
         )
-        metadata = archive.read(metadata_name).decode("utf-8")
+        return BytesParser().parsebytes(archive.read(metadata_name))
+
+
+def _wheel_dependencies(path: Path) -> dict[str, tuple[str, ...]]:
     rows: dict[str, tuple[str, ...]] = {}
-    for line in metadata.splitlines():
-        if not line.startswith("Requires-Dist:"):
-            continue
-        requirement = line.removeprefix("Requires-Dist:").strip()
+    for requirement in _wheel_metadata(path).get_all("Requires-Dist", []):
         # Optional dependency groups are serialized into wheel metadata with an
         # ``extra == ...`` marker.  They are install-time development/features
         # surfaces, not unconditional runtime dependencies of the distribution.
@@ -401,6 +444,7 @@ def _ast_import_tokens(
     tree: ast.AST,
     *,
     forbidden_prefixes: tuple[str, ...] = (),
+    internal_roots: tuple[str, ...] = ("okto_pulse",),
 ) -> tuple[tuple[str, int], ...]:
     observed: list[tuple[str, int]] = []
     for node in ast.walk(tree):
@@ -427,7 +471,7 @@ def _ast_import_tokens(
                 None,
             )
             token = forbidden_prefix or module.split(".")[0]
-            if token in sys.stdlib_module_names or token == "okto_pulse":
+            if forbidden_prefix is None and (token in sys.stdlib_module_names or token in internal_roots):
                 continue
             observed.append((token, node.lineno))
     return tuple(observed)
@@ -438,6 +482,7 @@ def _wheel_imports(
     *,
     package_prefix: str,
     forbidden_prefixes: tuple[str, ...] = (),
+    internal_roots: tuple[str, ...] = ("okto_pulse",),
 ) -> dict[str, tuple[str, ...]]:
     """AST-scan packaged Python, independent of the source checkout."""
 
@@ -455,6 +500,7 @@ def _wheel_imports(
             for token, line in _ast_import_tokens(
                 tree,
                 forbidden_prefixes=forbidden_prefixes,
+                internal_roots=internal_roots,
             ):
                 observed.setdefault(token, []).append(f"{normalized}:{line}")
     return {token: tuple(rows) for token, rows in sorted(observed.items())}
@@ -485,6 +531,7 @@ def _source_imports(
     root: Path,
     *,
     forbidden_prefixes: tuple[str, ...] = (),
+    internal_roots: tuple[str, ...] = ("okto_pulse",),
 ) -> dict[str, tuple[str, ...]]:
     observed: dict[str, list[str]] = {}
     for path in sorted(root.rglob("*.py")):
@@ -494,6 +541,7 @@ def _source_imports(
         for token, line in _ast_import_tokens(
             tree,
             forbidden_prefixes=forbidden_prefixes,
+            internal_roots=internal_roots,
         ):
             observed.setdefault(token, []).append(f"{path.as_posix()}:{line}")
     return {token: tuple(locations) for token, locations in sorted(observed.items())}
@@ -524,29 +572,77 @@ def _compare_surface(
             )
 
 
+def _audit_import_ownership(
+    *,
+    owner: SourceOwner,
+    surface: str,
+    imports: dict[str, tuple[str, ...]],
+    entries: tuple[DistributionDependency, ...],
+    manifests: dict[str, dict[str, tuple[str, ...]]],
+    findings: list[DependencyFinding],
+) -> None:
+    import_index = {
+        token: entry
+        for entry in entries
+        if entry.source_owner == owner and entry.import_mode == "direct"
+        for token in entry.import_tokens
+    }
+    for token, locations in imports.items():
+        if owner == "core" and token in CORE_FORBIDDEN_DISTRIBUTION_IMPORT_PREFIXES:
+            findings.append(DependencyFinding("forbidden_distribution_edge", owner, surface, token, locations[0]))
+            continue
+        entry = import_index.get(token)
+        if entry is None:
+            findings.append(DependencyFinding("source_import_unowned", owner, surface, token, locations[0]))
+            continue
+        if entry.normalized_distribution not in manifests.get(entry.declared_by, {}):
+            findings.append(DependencyFinding("hidden_transitive_dependency", owner, surface, token, locations[0]))
+    for token, entry in import_index.items():
+        if token not in imports:
+            findings.append(DependencyFinding("ledger_direct_import_stale", owner, surface, entry.distribution, token))
+
+
 def audit_distribution_dependencies(
     *,
     core_repo: Path,
     community_repo: Path,
     core_wheel: Path | None = None,
     community_wheel: Path | None = None,
+    lite_wheel: Path | None = None,
     ledger: tuple[DistributionDependency, ...] | None = None,
 ) -> DistributionDependencyReport:
     """Audit ownership and parity across source, manifest, lock, and wheels."""
 
-    entries = ledger or build_distribution_dependency_ledger()
+    lite = core_repo.resolve() == community_repo.resolve() and is_lite_distribution_checkout(core_repo)
+    if lite and (core_wheel is not None or community_wheel is not None):
+        raise ValueError("Use lite_wheel for the Pulse Lite distribution audit")
+    if not lite and lite_wheel is not None:
+        raise ValueError("lite_wheel requires the Pulse Lite monorepo")
+    entries = ledger or (
+        build_lite_distribution_dependency_ledger() if lite else build_distribution_dependency_ledger()
+    )
     findings: list[DependencyFinding] = []
-    repos = {CORE_DISTRIBUTION: core_repo, COMMUNITY_DISTRIBUTION: community_repo}
-    owners = {
-        "core": core_repo / "src" / "okto_pulse" / "core",
-        "community": community_repo / "src" / "okto_pulse" / "community",
+    repos = (
+        {LITE_DISTRIBUTION: core_repo}
+        if lite else {CORE_DISTRIBUTION: core_repo, COMMUNITY_DISTRIBUTION: community_repo}
+    )
+    owners: dict[SourceOwner, Path] = {
+        "core": repository_package_path(core_repo, "core"),
+        "community": repository_package_path(community_repo, "community"),
     }
-    wheels = {CORE_DISTRIBUTION: core_wheel, COMMUNITY_DISTRIBUTION: community_wheel}
+    package_roots = {"core": owners["core"], "pulse_lite": owners["community"]}
+    wheels = {LITE_DISTRIBUTION: lite_wheel} if lite else {
+        CORE_DISTRIBUTION: core_wheel, COMMUNITY_DISTRIBUTION: community_wheel,
+    }
     observed: dict[str, dict[str, tuple[str, ...]]] = {}
+    manifests = {name: _manifest_dependencies(repo / "pyproject.toml") for name, repo in repos.items()}
+    internal_roots = ("okto_pulse", "core", "pulse_lite")
 
-    ledger_keys: set[tuple[str, str]] = set()
+    ledger_keys: set[tuple[str, ...]] = set()
     for entry in entries:
         key = (entry.declared_by, entry.normalized_distribution)
+        if lite:
+            key += (entry.source_owner,)
         if key in ledger_keys:
             findings.append(DependencyFinding("ledger_duplicate", entry.declared_by, "ledger", entry.distribution, "Duplicate distribution ownership row."))
         ledger_keys.add(key)
@@ -557,16 +653,25 @@ def audit_distribution_dependencies(
             findings.append(DependencyFinding("ledger_owner_unknown", entry.declared_by, "ledger", entry.distribution, "Unknown declaring distribution."))
             continue
         for source_path in entry.source_paths:
-            if not (repo / source_path).exists():
+            path = Path(source_path)
+            if len(path.parts) >= 2 and path.parts[0] == "src" and path.parts[1] in package_roots:
+                path = package_roots[path.parts[1]].joinpath(*path.parts[2:])
+            else:
+                path = repo / path
+            if not path.exists():
                 findings.append(DependencyFinding("ledger_source_missing", entry.declared_by, "ledger", entry.distribution, source_path))
 
     for distribution, repo in repos.items():
-        expected = {
-            entry.normalized_distribution: tuple(sorted(entry.required_extras))
-            for entry in entries
-            if entry.declared_by == distribution
-        }
-        manifest = _manifest_dependencies(repo / "pyproject.toml")
+        expected: dict[str, tuple[str, ...]] = {}
+        for entry in entries:
+            if entry.declared_by != distribution:
+                continue
+            name = entry.normalized_distribution
+            extras = tuple(sorted(entry.required_extras))
+            if name in expected and expected[name] != extras:
+                findings.append(DependencyFinding("ledger_conflicting_extras", distribution, "ledger", name, "Logical owners disagree on the direct dependency extras."))
+            expected[name] = extras
+        manifest = manifests[distribution]
         lock = _lock_dependencies(repo / "uv.lock", distribution)
         observed[distribution] = {
             "expected": tuple(sorted(expected)),
@@ -620,8 +725,32 @@ def audit_distribution_dependencies(
                                     location,
                                 )
                             )
+                if lite:
+                    metadata = _wheel_metadata(wheel)
+                    project = tomllib.loads((repo / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+                    identity = (normalize_distribution(metadata.get("Name", "")), metadata["Version"])
+                    if identity != (distribution, project["version"]):
+                        findings.append(DependencyFinding("wheel_identity_mismatch", distribution, "wheel", distribution, "Wheel must identify the Lite project at its declared version."))
+                    with zipfile.ZipFile(wheel) as archive:
+                        members = set(archive.namelist())
+                    for owner, package in (("core", "core"), ("community", "pulse_lite")):
+                        if f"{package}/__init__.py" not in members:
+                            findings.append(DependencyFinding("wheel_package_missing", owner, "wheel", package, "Expected package is absent."))
+                        imports = _wheel_imports(
+                            wheel,
+                            package_prefix=package,
+                            forbidden_prefixes=CORE_FORBIDDEN_DISTRIBUTION_IMPORT_PREFIXES if owner == "core" else (),
+                            internal_roots=internal_roots,
+                        )
+                        observed.setdefault(owner, {})["wheel_imports"] = tuple(sorted(imports))
+                        _audit_import_ownership(
+                            owner=owner, surface="wheel", imports=imports,
+                            entries=entries, manifests=manifests, findings=findings,
+                        )
 
     for owner, source_root in owners.items():
+        if lite and not (source_root / "__init__.py").is_file():
+            findings.append(DependencyFinding("source_package_missing", owner, "source", source_root.name, "Expected package is absent."))
         imports = _source_imports(
             source_root,
             forbidden_prefixes=(
@@ -629,42 +758,16 @@ def audit_distribution_dependencies(
                 if owner == "core"
                 else ()
             ),
+            internal_roots=internal_roots,
         )
         observed.setdefault(owner, {})["source_imports"] = tuple(sorted(imports))
-        import_index = {
-            token: entry
-            for entry in entries
-            if entry.source_owner == owner and entry.import_mode == "direct"
-            for token in entry.import_tokens
-        }
-        for token, locations in imports.items():
-            if (
-                owner == "core"
-                and token in CORE_FORBIDDEN_DISTRIBUTION_IMPORT_PREFIXES
-            ):
-                findings.append(
-                    DependencyFinding(
-                        "forbidden_distribution_edge",
-                        owner,
-                        "source",
-                        token,
-                        locations[0],
-                    )
-                )
-                continue
-            entry = import_index.get(token)
-            if entry is None:
-                findings.append(DependencyFinding("source_import_unowned", owner, "source", token, locations[0]))
-                continue
-            manifest_owner = _manifest_dependencies(repos[entry.declared_by] / "pyproject.toml")
-            if entry.normalized_distribution not in manifest_owner:
-                findings.append(DependencyFinding("hidden_transitive_dependency", owner, "source", token, locations[0]))
-        for token, entry in import_index.items():
-            if token not in imports:
-                findings.append(DependencyFinding("ledger_direct_import_stale", owner, "source", entry.distribution, token))
+        _audit_import_ownership(
+            owner=owner, surface="source", imports=imports,
+            entries=entries, manifests=manifests, findings=findings,
+        )
 
     return DistributionDependencyReport(
-        ledger_version=LEDGER_VERSION,
+        ledger_version=LITE_LEDGER_VERSION if lite else LEDGER_VERSION,
         findings=tuple(findings),
         observed=observed,
     )
@@ -674,10 +777,13 @@ __all__ = [
     "COMMUNITY_DISTRIBUTION",
     "CORE_DISTRIBUTION",
     "LEDGER_VERSION",
+    "LITE_DISTRIBUTION",
     "DependencyFinding",
     "DistributionDependency",
     "DistributionDependencyReport",
     "audit_distribution_dependencies",
     "build_distribution_dependency_ledger",
+    "build_lite_distribution_dependency_ledger",
+    "is_lite_distribution_checkout",
     "normalize_distribution",
 ]

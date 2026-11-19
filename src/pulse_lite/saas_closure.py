@@ -31,6 +31,7 @@ def build_community_saas_closure_report(
     community_repo: str | Path,
     core_wheel: str | Path | None = None,
     community_wheel: str | Path | None = None,
+    lite_wheel: str | Path | None = None,
 ) -> SaaSClosureReport:
     """Compose Community evidence into the Core-owned canonical report."""
 
@@ -44,6 +45,7 @@ def build_community_saas_closure_report(
         community_provenance_report=provenance_report,
         core_wheel=core_wheel,
         community_wheel=community_wheel,
+        lite_wheel=lite_wheel,
     )
 
 
@@ -84,6 +86,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--community-repo", type=Path)
     parser.add_argument("--core-wheel", type=Path)
     parser.add_argument("--community-wheel", type=Path)
+    parser.add_argument("--lite-wheel", type=Path)
     parser.add_argument("--format", choices=("json", "text", "readme"), default="text")
     parser.add_argument(
         "--no-verify-readmes",
@@ -99,6 +102,7 @@ def main(argv: list[str] | None = None) -> int:
         community_repo=community_repo,
         core_wheel=args.core_wheel,
         community_wheel=args.community_wheel,
+        lite_wheel=args.lite_wheel,
     )
     documentation_findings = ()
     if not args.no_verify_readmes:

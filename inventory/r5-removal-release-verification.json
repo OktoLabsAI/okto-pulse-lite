@@ -59,6 +59,22 @@
     "core_spec_permissions_and_requirements_passed": 28,
     "selected_python_tests_collected": {"merged_application": 7799, "transplanted_core": 15672},
     "release_artifact_and_registry_injection_tests_passed": 18,
+    "distribution_ownership_audit": {
+      "ledger": "F14.2-R5",
+      "direct_dependencies_matching_ledger_manifest_lock_and_wheel": 26,
+      "source_and_wheel_external_import_tokens": {"core": 7, "community": 18},
+      "wheel_sha256": "a58a6ee042ea01e1776dd28f7cc53b6f1fe6cd61e6f8e89e0b9850acf4c5f4c8",
+      "pinned_pair_source_audit_passed": true,
+      "pinned_pair_direct_dependencies": {"core": 5, "community": 23},
+      "lite_installed_app_suite_passed": 5,
+      "core_distribution_suite_passed": 14,
+      "packaged_core_imported_without_edition_runtimes": true,
+      "final_focused_source_and_wheel_edge_tests_passed": 4,
+      "f16_distribution_report_ok": true,
+      "f16_actual_wheel_cli_exit_code": 1,
+      "f16_readme_projection_findings": 2,
+      "f16_findings": {"before_f14_r5": 97, "after_f14_r5": 26}
+    },
     "source_boundary_audit": {
       "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
       "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
@@ -120,7 +136,7 @@
   "remaining": [
     "Run the tagged container gate where a Docker daemon is available.",
     "Verify the installed storage and Grafx scenarios from the historical paired-runtime E2E in the single-wheel layout. The complete Python execution remains open.",
-    "Adapt the F16 dependency and conformance checks to the single distribution, and resolve the private source imports and adapter bridges that its monorepo scans now expose.",
+    "Adapt the standalone Core conformance matrix to the unified manifest and resolve the private source imports and adapter bridges that F16 reports.",
     "Complete the exhaustive preservation audit for A92 and resolve remaining acceptance checkpoints."
   ]
 }
