@@ -49,12 +49,12 @@ A47,concorrência otimista.,PARTIAL,tests/test_lite_completion.py; tests/test_li
 A48,autor=avaliador permitido,PARTIAL,tests/test_lite_reviewer_attribution.py; tests/test_lite_ideation_lifecycle.py; tests/test_lite_mcp_messages.py
 A49,sem aprovação humana obrigatória,PARTIAL,tests/test_lite_ideation_lifecycle.py; tests/test_lite_completion.py
 A50,gates estruturais ainda bloqueiam quando configurados,PASS,inventory/r5-gate-policy-verification.json
-A51,mesma Spec aceita novo escopo em andamento,PENDING,
-A52,recalcula percentuais sem apagar progressos,PARTIAL,tests/test_lite_scope_progress.py
-A53,cenário compartilhado contado uma vez,PARTIAL,tests/test_lite_scope_progress.py
+A51,mesma Spec aceita novo escopo em andamento,PASS,inventory/r5-scope-amendment-verification.json
+A52,recalcula percentuais sem apagar progressos,PASS,inventory/r5-scope-amendment-verification.json
+A53,cenário compartilhado contado uma vez,PASS,inventory/r5-scope-amendment-verification.json
 A54,resultados stale não aprovam,CHECKPOINT,tests/test_lite_completion.py
 A55,Bug corrects não reabre automaticamente original,CHECKPOINT,tests/test_lite_mcp_corrections.py
-A56,report + next atômico,PENDING,
+A56,report + next atômico,PASS,inventory/r5-scope-amendment-verification.json
 A57,Card sem critérios aparece como pendência,CHECKPOINT,tests/test_lite_completion.py
 A58,Spec com critérios órfãos não obtém conclusão falsa.,CHECKPOINT,tests/test_lite_completion.py
 A59,interface desktop comparada baseline por screenshots,CHECKPOINT,inventory/visual-comparison.json

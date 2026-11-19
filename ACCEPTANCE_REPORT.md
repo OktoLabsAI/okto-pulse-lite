@@ -49,6 +49,18 @@ unrun-scenario reasons. A material scenario change was projected as stale
 in the transaction-bound test and its REST read. The installed wheel
 also rejected an old cursor after the Spec scope grew.
 
+A51–A53 and A56 passed. Adding a criterion through REST kept the Spec in
+progress and advanced its revision. Implementation went from 1 of 2 to
+1 of 3 and the completed criterion stayed done. Validation stayed at 1
+of 2, with the shared Task and Test scenario counted once. REST and MCP
+agreed, and the REST snapshot matched after restart. A rejected mixed
+MCP report left the guide intact. A successful report returned the same
+guide as a separate read and replayed the same receipt. Nine pytest cases
+passed, including rollback when the resulting guide fails validation.
+The separate native readiness route reported a retryable projection delay
+after amendment and returned `delivery-readiness/v1` on the next read.
+[Scope amendment and atomic report evidence](inventory/r5-scope-amendment-verification.json).
+
 A75 passed on the installed wheel. Chromium checked the separate counts and
 revisions in the Board, Spec, Task, Test and Bug views. The Board matched the
 MCP guide at 2 of 4 completed criteria and 1 of 3 passed scenarios. The Bug
