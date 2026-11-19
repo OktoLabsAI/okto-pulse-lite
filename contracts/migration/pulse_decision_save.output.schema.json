@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_decision_save:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "revision",
+        "supersedes"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "Decision": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "rationale": {
+          "type": "string",
+          "title": "Rationale"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Context"
+        },
+        "alternatives_considered": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Alternatives Considered"
+        },
+        "supersedes_decision_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supersedes Decision Id"
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Requirements"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Task Ids"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "superseded",
+            "revoked"
+          ],
+          "title": "Status",
+          "default": "active"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        },
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "rationale"
+      ],
+      "title": "Decision",
+      "description": "A decision formalized on a spec — causal/contextual choice.\n\nDifferent from BusinessRule (which is prescriptive, \"system DEVE do X\"):\na Decision records *why* a choice was made, with alternatives and\nsupersedence. Formalized so the spec carries full traceability and the\nvalidation gate can optionally require linked tasks."
+    },
+    "DecisionInspection": {
+      "properties": {
+        "condition": {
+          "type": "string",
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Condition"
+        },
+        "scope_refs": {
+          "items": {
+            "$ref": "#/$defs/DecisionInspectionScope"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Scope Refs"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "condition",
+        "scope_refs"
+      ],
+      "title": "DecisionInspection"
+    },
+    "DecisionInspectionScope": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "obligation"
+          ],
+          "title": "Kind"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "DecisionInspectionScope"
+    },
+    "DecisionVerification": {
+      "properties": {
+        "obligation_refs": {
+          "items": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^(fr|tr|br|ir|or|ac|api):[^:\\s]+$"
+          },
+          "type": "array",
+          "maxItems": 100,
+          "title": "Obligation Refs"
+        },
+        "inspection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DecisionInspection"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "DecisionVerification"
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    }
+  }
+}

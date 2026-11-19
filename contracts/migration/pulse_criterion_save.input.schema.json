@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_criterion_save:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "uniqueItems": true
+            },
+            "card_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "spec_id",
+        "request_id",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "criterion_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "uniqueItems": true
+            },
+            "card_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "spec_id",
+        "criterion_id",
+        "expected_revision",
+        "request_id",
+        "patch"
+      ]
+    }
+  ]
+}

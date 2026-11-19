@@ -1,0 +1,91 @@
+import { expect, test, type Page } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+
+const screenshots = process.env.PULSE_R5_SCREENSHOTS;
+const stages = ['Stories', 'Ideations', 'Refinements', 'Specs', 'Tasks'];
+const viewports = {
+  desktop: { width: 1440, height: 1000 },
+  mobile: { width: 390, height: 844 },
+};
+
+async function capture(page: Page, name: string) {
+  if (screenshots) {
+    await mkdir(screenshots, { recursive: true });
+    await page.screenshot({ path: path.join(screenshots, name + '.png'), animations: 'disabled' });
+  }
+}
+
+async function openBoard(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem('okto.onboarding.completed.v1', 'true');
+    localStorage.setItem('okto-pulse:metrics-opt-in-prompt-dismissed:1.1.0', '2026-11-18T00:00:00.000Z');
+    localStorage.setItem('okto.guided-help.progress.v1', JSON.stringify({
+      schemaVersion: 1, updatedAt: '2026-11-18T00:00:00.000Z', skippedAll: true,
+      skippedAllAt: '2026-11-18T00:00:00.000Z', tours: {},
+    }));
+  });
+  await page.goto('/');
+  const dismiss = page.getByRole('button', { name: 'Not now', exact: true });
+  if (await dismiss.isVisible()) await dismiss.click();
+  const navigation = page.getByRole('group', { name: 'Board views' });
+  await expect(navigation).toBeVisible();
+  const notice = page.getByRole('button', { name: 'Dismiss notification', exact: true }).first();
+  if (await notice.isVisible()) await notice.click({ timeout: 3_000 });
+  return navigation;
+}
+
+async function openMenu(page: Page) {
+  const button = page.getByRole('banner').locator('button').filter({ has: page.locator('svg.lucide-menu') });
+  await button.click();
+  await expect(page.getByRole('button', { name: 'Help', exact: true })).toBeVisible();
+}
+
+for (const [variant, viewport] of Object.entries(viewports)) {
+  test.describe(variant, () => {
+    test.use({ viewport, colorScheme: 'light' });
+
+    test('stage order and navigation', async ({ page }) => {
+      const navigation = await openBoard(page);
+      const labels = await navigation.getByRole('button').allTextContents();
+      expect(labels.map((label) => label.trim())).toEqual(stages);
+      for (const stage of stages) {
+        const button = navigation.getByRole('button', { name: stage, exact: true });
+        if (variant === 'mobile') await button.press('Enter');
+        else await button.click();
+        await expect(button).toHaveAttribute('aria-pressed', 'true');
+        await capture(page, `${variant}-${stage.toLowerCase()}`);
+      }
+    });
+
+    for (const [entry, panel] of [
+      ['Board', 'board-settings'],
+      ['Guidelines', 'guidelines'],
+      ['Design System', 'design-system'],
+      ['Knowledge Graph', 'knowledge-graph'],
+      ['Analytics', 'analytics'],
+      ['Help', 'help'],
+      ['About', 'about'],
+    ]) {
+      test(`header opens ${entry}`, async ({ page }) => {
+        await openBoard(page);
+        await openMenu(page);
+        if (entry === 'Board') await capture(page, `${variant}-header-menu`);
+        const item = page.getByRole('button', { name: entry, exact: true });
+        if (variant === 'mobile') await item.press('Enter');
+        else await item.click();
+        if (entry === 'Board') {
+          await expect(page.getByTestId('board-settings-modal')).toBeVisible();
+          await expect(page.getByRole('tab', { name: 'Board Config' })).toBeVisible();
+        } else if (entry === 'About') {
+          await expect(page.getByText('Elastic License 2.0', { exact: false }).first()).toBeVisible();
+        } else if (entry === 'Help') {
+          await expect(page.getByRole('button', { name: 'Close help', exact: true })).toBeVisible();
+        } else {
+          await expect(page.getByRole('heading', { name: new RegExp(entry, 'i') }).first()).toBeVisible();
+        }
+        await capture(page, `${variant}-${panel}`);
+      });
+    }
+  });
+}

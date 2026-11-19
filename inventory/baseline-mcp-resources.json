@@ -1,0 +1,326 @@
+{
+  "okto-pulse://reference/card_types": {
+    "name": "reference/card_types",
+    "description": "Card types — normal/test/bug rules.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/code-traceability": {
+    "name": "reference/code-traceability",
+    "description": "Agent-mediated Code Evidence, Target resolution, overlap, and receipt protocol.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/destructive_ops": {
+    "name": "reference/destructive_ops",
+    "description": "Destructive operations governance.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/errors": {
+    "name": "reference/errors",
+    "description": "MCP errors matrix com fixes canônicos.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/kg-health": {
+    "name": "reference/kg-health",
+    "description": "Full KG health contract: payload fields, when to consult, must-not-do.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/knowledge-governance": {
+    "name": "reference/knowledge-governance",
+    "description": "Canonical Knowledge Base authority, placement, metadata, and promotion policy.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/list_tools": {
+    "name": "reference/list_tools",
+    "description": "Consolidated polymorphic list_* tools.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/multivalue": {
+    "name": "reference/multivalue",
+    "description": "Multi-value parameter input shapes.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/policy-compliance": {
+    "name": "reference/policy-compliance",
+    "description": "Versioned guideline, compliance, waiver, and policy-projection protocol.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/project-structure": {
+    "name": "reference/project-structure",
+    "description": "Canonical Spec Project structure classification, mutation, projection, and export protocol.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/projection-profiles": {
+    "name": "reference/projection-profiles",
+    "description": "Projection profiles (summary/detail/full) + response envelope (SC1).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/quality-assessments": {
+    "name": "reference/quality-assessments",
+    "description": "Quality assessments, pinpointed findings, currentness, and pagination.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/spec_gates": {
+    "name": "reference/spec_gates",
+    "description": "Spec validation gate + evaluation gates.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/activity": {
+    "name": "reference/tool-docs/activity",
+    "description": "Full long-form docs for activity tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/agent": {
+    "name": "reference/tool-docs/agent",
+    "description": "Full long-form docs for agent tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/analytics": {
+    "name": "reference/tool-docs/analytics",
+    "description": "Full long-form docs for analytics tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/api-contract": {
+    "name": "reference/tool-docs/api-contract",
+    "description": "Full long-form docs for api-contract tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/architecture": {
+    "name": "reference/tool-docs/architecture",
+    "description": "Full long-form docs for architecture tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/attachment": {
+    "name": "reference/tool-docs/attachment",
+    "description": "Full long-form docs for attachment tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/board": {
+    "name": "reference/tool-docs/board",
+    "description": "Full long-form docs for board tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/business-rule": {
+    "name": "reference/tool-docs/business-rule",
+    "description": "Full long-form docs for business-rule tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/card": {
+    "name": "reference/tool-docs/card",
+    "description": "Full long-form docs for card tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/code-traceability": {
+    "name": "reference/tool-docs/code-traceability",
+    "description": "Long-form docs for the typed Code Traceability tool family.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/comment": {
+    "name": "reference/tool-docs/comment",
+    "description": "Full long-form docs for comment tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/decision": {
+    "name": "reference/tool-docs/decision",
+    "description": "Full long-form docs for decision tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/guideline": {
+    "name": "reference/tool-docs/guideline",
+    "description": "Full long-form docs for guideline tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/ideation": {
+    "name": "reference/tool-docs/ideation",
+    "description": "Full long-form docs for ideation tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/integration-requirement": {
+    "name": "reference/tool-docs/integration-requirement",
+    "description": "Full long-form docs for integration-requirement tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/kg": {
+    "name": "reference/tool-docs/kg",
+    "description": "Full long-form docs for kg tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/knowledge": {
+    "name": "reference/tool-docs/knowledge",
+    "description": "Full long-form docs for knowledge tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/misc": {
+    "name": "reference/tool-docs/misc",
+    "description": "Full long-form docs for misc tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/mockup": {
+    "name": "reference/tool-docs/mockup",
+    "description": "Full long-form docs for mockup tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/observability-requirement": {
+    "name": "reference/tool-docs/observability-requirement",
+    "description": "Full long-form docs for observability-requirement tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/qa": {
+    "name": "reference/tool-docs/qa",
+    "description": "Full long-form docs for qa tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/quality": {
+    "name": "reference/tool-docs/quality",
+    "description": "Full long-form docs for quality-assessment tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/refinement": {
+    "name": "reference/tool-docs/refinement",
+    "description": "Full long-form docs for refinement tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/snapshot": {
+    "name": "reference/tool-docs/snapshot",
+    "description": "Full long-form docs for snapshot tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/spec": {
+    "name": "reference/tool-docs/spec",
+    "description": "Full long-form docs for spec tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/story": {
+    "name": "reference/tool-docs/story",
+    "description": "Full long-form docs for story tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/test-scenario": {
+    "name": "reference/tool-docs/test-scenario",
+    "description": "Full long-form docs for test-scenario tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/topic": {
+    "name": "reference/tool-docs/topic",
+    "description": "Full long-form docs for topic tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-docs/traceability": {
+    "name": "reference/tool-docs/traceability",
+    "description": "Full long-form docs for traceability tools (args/returns/examples).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-families/qa_ask": {
+    "name": "reference/tool-families/qa_ask",
+    "description": "R4 consolidated Q&A ask: target_types and per-target authorization.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tool-families/spec_entity_remove": {
+    "name": "reference/tool-families/spec_entity_remove",
+    "description": "R4 consolidated spec-entity removal: target_types, aliases, soft-delete asymmetry.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/tools_catalog": {
+    "name": "reference/tools_catalog",
+    "description": "Full MCP tool catalog grouped by domain.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://reference/transitions": {
+    "name": "reference/transitions",
+    "description": "Status transitions matrix — cards/specs.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://server-manifest": {
+    "name": "server-manifest",
+    "description": "Server version/build and deterministic installed tool count, hash, and alias inventory.",
+    "mime_type": "application/json",
+    "enabled": true
+  },
+  "okto-pulse://workflows/cards": {
+    "name": "workflows/cards",
+    "description": "Cards workflow — impl/bug/test execution.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://workflows/ideations": {
+    "name": "workflows/ideations",
+    "description": "Ideations workflow — scope + ambiguity-killer.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://workflows/kg": {
+    "name": "workflows/kg",
+    "description": "KG query timing, consolidation and closeout; Community Grafx health and runtime notes.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://workflows/preflight": {
+    "name": "workflows/preflight",
+    "description": "Pre-Flight Checklist — session/entity/card/resource-gate pre-flight sequences (READ FIRST).",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://workflows/refinements": {
+    "name": "workflows/refinements",
+    "description": "Refinements workflow — deep investigation.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://workflows/specs": {
+    "name": "workflows/specs",
+    "description": "Specs workflow — saturation, gate, evaluation.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  },
+  "okto-pulse://workflows/stories": {
+    "name": "workflows/stories",
+    "description": "Stories & Topics workflow — pre-ideation intake.",
+    "mime_type": "text/markdown",
+    "enabled": true
+  }
+}

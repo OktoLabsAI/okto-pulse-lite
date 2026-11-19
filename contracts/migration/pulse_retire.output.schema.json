@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_retire:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "lifecycle_result": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "impacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LiteEntityReference"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "lifecycle_result",
+        "revision",
+        "impacts"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "LiteEntityReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+# Pulse Lite R5 upstream baseline
+
+Both annotated tags were resolved against the repositories' GitHub remotes with
+`git ls-remote <origin> 'refs/tags/v0.4.3*'`. Local tag objects and peeled commits
+matched both responses. The source census verified analyzed source bytes against
+the corresponding Git blob IDs.
+
+| Repository | Annotated tag object | Commit | Tree |
+|---|---|---|---|
+| OktoLabsAI/okto-pulse-core | `5fffe10ea295e871036f23db35d917c749b89a2a` | `58d9f64b18e46951eb86aecd2df38d7c6c5a99f5` | `f6b6b93c9809271aa3b4970cabcaf1e3962be857` |
+| OktoLabsAI/okto-pulse | `eadf46123dbeb1017e33b213cc9e2febeae83239` | `d2bfa4d235dfc4e522fcb94588fe9640c2795cad` | `57b9a204414dbbaf015e63895bf7bdad27fb12ef` |
+
+The local refs are `refs/tags/upstream/core/v0.4.3` and
+`refs/tags/upstream/community/v0.4.3`. The R5 worktree starts at the Community
+commit. The R4 worktree, including pending tracked and untracked source files,
+was captured in `archive/pulse-lite-r4-before-r5` at
+`6b88dcb4b267b16637ce4778e429a9c62ead5266`. The original working tree and index
+were preserved. All probes use isolated stores.
+
+## Dependencies
+
+Both upstream Python distributions report `0.4.3` and require Python 3.11 or
+later. [baseline-identity.json](inventory/baseline-identity.json) records the
+dependency constraints and SHA-256 of the project manifests and lockfiles. The
+Core lock contains 159 entries and the Community lock contains 156. The
+Community frontend reports `0.4.3` and uses npm lockfile format 3. The exact
+frontend sources compiled with Node 24.15.0 after `npm ci`.
+
+## Measured inventory
+
+| Evidence | Count | Source |
+|---|---:|---|
+| Core Git blobs | 2,649 | Recursive Git tree |
+| Community Git blobs | 2,689 | Recursive Git tree |
+| MCP tools | 290 | Core registry and materialized Community transport, with equal name sets |
+| MCP resources | 54 | Materialized Community transport |
+| HTTP method/route pairs | 433 | Community application registrations with OpenAPI cross-check |
+| Python test declarations | 14,763 | Python source AST, before pytest parametrization and collection |
+| Frontend test files | 330 | Pinned file manifest |
+| Frontend test/group declarations | 2,614 | TypeScript source AST, before runner parametrization and collection |
+
+The MCP and REST inventories were extracted with Python 3.11.14, Pydantic
+2.13.3, FastAPI 0.136.1, FastMCP 2.14.7 and MCP 1.27.0. The probe constructs the
+Community application without running its lifespan and records whether each
+transport tool publishes an output schema. The counts reflect the registries
+before request-time authorization filters.
+
+## Reproduction
+
+Create byte-preserving source archives with
+`git -c core.autocrlf=false archive` using the two local upstream refs.
+Extract them into sibling directories named `okto-pulse-core` and
+`okto-pulse`. Run the following from the R5 worktree. For the contract probe
+use the Community lock's dependency environment.
+
+```sh
+python -B scripts/lite_baseline_inventory.py --snapshots <snapshots>
+python -B scripts/lite_baseline_contracts.py --snapshots <snapshots>
+node scripts/lite_baseline_ui.mjs <snapshots>/okto-pulse
+python -B scripts/lite_baseline_matrix.py --snapshots <snapshots>
+```
+
+The inventory records declarations and registrations. Runtime test outcomes,
+screenshot coverage and tool-by-tool migration evidence are tracked separately.
+The pinned Community baseline includes tests of the retirement of Sprint
+endpoints, graph nodes and UI stages. Preserve the capabilities present in the
+pinned sources and record that upstream condition when evaluating Sprint.
+
+The baseline preservation run uses the same UI source and the
+[disposable server evidence](UI_PRESERVATION_REPORT.md). The two upstream
+Python suites run from detached checkouts of these same commits.

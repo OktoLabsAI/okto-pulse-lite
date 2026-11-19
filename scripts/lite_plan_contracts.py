@@ -1,0 +1,525 @@
+"""Draft the R5 transport contracts from the frozen application schemas."""
+
+from __future__ import annotations
+
+from copy import deepcopy
+import json
+
+from lite_baseline_inventory import ROOT, write_json
+from lite_baseline_matrix import MCP_GROUPS, read_csv, read_json
+
+
+INVENTORY = ROOT / "inventory"
+CONTRACTS = ROOT / "contracts"
+DRAFT = "https://json-schema.org/draft/2020-12/schema"
+COMPONENT_REF = "#/components/schemas/"
+DEFINITION_REF = "#/$defs/"
+
+IDENTIFIER = {"type": "string", "minLength": 1, "maxLength": 255}
+TEXT = {"type": "string", "minLength": 1}
+REVISION = {"type": "integer", "minimum": 0}
+CURSOR = {"type": "string", "minLength": 1, "maxLength": 2048}
+LIMIT = {"type": "integer", "minimum": 1, "maximum": 100, "default": 25}
+BOOLEAN = {"type": "boolean"}
+
+
+def ref(name: str) -> dict:
+    return {"$ref": DEFINITION_REF + name}
+
+
+def closed(properties: dict, *required: str, **constraints: object) -> dict:
+    schema = {"type": "object", "properties": properties, "additionalProperties": False}
+    if required:
+        schema["required"] = list(required)
+    return schema | constraints
+
+
+def array(items: dict, **constraints: object) -> dict:
+    return {"type": "array", "items": items, **constraints}
+
+
+def choices(*values: str) -> dict:
+    return {"type": "string", "enum": list(values)}
+
+
+def constant(value: str) -> dict:
+    return {"const": value}
+
+
+def nullable(schema: dict) -> dict:
+    return {"anyOf": [schema, {"type": "null"}]}
+
+
+def convert_refs(item):
+    if isinstance(item, dict):
+        return {
+            key: value.replace(COMPONENT_REF, DEFINITION_REF, 1)
+            if key == "$ref" and value.startswith(COMPONENT_REF) else convert_refs(value)
+            for key, value in item.items()
+        }
+    if isinstance(item, list):
+        return [convert_refs(value) for value in item]
+    return item
+
+
+def save_variant(
+    discriminator: str,
+    value: str,
+    identity: str,
+    create: dict,
+    patch: dict,
+    **scope: dict,
+) -> tuple[dict, dict]:
+    shared = {"board_id": IDENTIFIER, discriminator: constant(value), **scope}
+    required = tuple(shared)
+    return (
+        closed({**shared, "request_id": IDENTIFIER, "patch": create}, *required, "request_id", "patch"),
+        closed(
+            {**shared, identity: IDENTIFIER, "expected_revision": REVISION, "request_id": IDENTIFIER, "patch": patch},
+            *required, identity, "expected_revision", "request_id", "patch",
+        ),
+    )
+
+
+def save(identity: str, create: dict, patch: dict, **scope: dict) -> dict:
+    return {"oneOf": [
+        closed({**scope, "request_id": IDENTIFIER, "patch": create}, *scope, "request_id", "patch"),
+        closed(
+            {**scope, identity: IDENTIFIER, "expected_revision": REVISION, "request_id": IDENTIFIER, "patch": patch},
+            *scope, identity, "expected_revision", "request_id", "patch",
+        ),
+    ]}
+
+
+def input_for(models: dict, tools: dict) -> dict:
+    def dto(name: str, *, patch: bool = False) -> dict:
+        schema = models[name]
+        constraints = {"minProperties": 1} if patch else {}
+        return closed(deepcopy(schema["properties"]), *schema.get("required", []), **constraints)
+
+    def previous_fields(operation: str, *excluded: str, patch: bool = False) -> dict:
+        schema = tools[f"okto_pulse_{operation}"]["published_input_schema"]
+        properties = {name: field for name, field in schema["properties"].items() if name not in excluded}
+        required = [] if patch else [name for name in schema.get("required", []) if name in properties]
+        metadata = {"$defs": schema["$defs"]} if "$defs" in schema else {}
+        if patch:
+            metadata["minProperties"] = 1
+        return closed(properties, *required, **metadata)
+
+    board = {"board_id": IDENTIFIER}
+    scope = {**board, "spec_id": IDENTIFIER}
+    request = {"request_id": IDENTIFIER}
+    concurrent = {**request, "expected_revision": REVISION}
+    paging = {"cursor": CURSOR, "limit": LIMIT}
+    targets = choices("board", "story", "ideation", "refinement", "spec", "task", "test", "bug")
+    discovery_variants = []
+    for model in ("Story", "Ideation", "Refinement"):
+        discovery_variants.extend(save_variant(
+            "kind", model.lower(), "entity_id", dto(f"{model}Create"), dto(f"{model}Update", patch=True),
+        ))
+
+    card_variants = []
+    for kind in ("task", "test", "bug"):
+        create = dto("CardCreate")
+        patch = dto("CardUpdate", patch=True)
+        for schema in (create, patch):
+            for field in ("board_id", "spec_id", "card_type"):
+                schema["properties"].pop(field, None)
+                if field in schema.get("required", []):
+                    schema["required"].remove(field)
+        card_variants.extend(save_variant("card_type", kind, "card_id", create, patch, spec_id=IDENTIFIER))
+
+    requirement_variants = []
+    for kind, model in (
+        ("functional", "FunctionalRequirement"), ("technical", "TechnicalRequirement"),
+        ("business_rule", "BusinessRule"), ("api_contract", "ApiContract"),
+        ("integration", "IntegrationRequirement"), ("observability", "ObservabilityRequirement"),
+    ):
+        if model not in models:
+            raise ValueError(f"Baseline requirement definition not found: {model}")
+        create = dto(model)
+        patch = closed(create["properties"], minProperties=1)
+        requirement_variants.extend(save_variant(
+            "kind", kind, "requirement_id", create, patch, spec_id=IDENTIFIER,
+        ))
+
+    scenario_create = previous_fields("add_test_scenario", "board_id", "spec_id")
+    scenario_patch = previous_fields(
+        "update_test_scenario", "board_id", "spec_id", "scenario_id", "expected_spec_version", patch=True,
+    )
+    criterion = closed({
+        "text": TEXT, "requirement_ids": array(IDENTIFIER, uniqueItems=True),
+        "card_ids": array(IDENTIFIER, uniqueItems=True),
+    }, "text")
+    relation = closed({
+        **board, "source": ref("LiteEntityReference"), "target": ref("LiteEntityReference"),
+        "relation_type": IDENTIFIER, "operation": choices("add", "remove"), **concurrent,
+    }, "board_id", "source", "target", "relation_type", "operation", "request_id", "expected_revision")
+    resource_variants = []
+    for kind, model in (
+        ("knowledge", "SpecKnowledgeCreate"), ("diagram", "ArchitectureDesignCreate"),
+        ("mockup", "ScreenMockup"), ("attachment", None),
+    ):
+        patch = dto(model, patch=True) if model else closed({"filename": TEXT, "mime_type": IDENTIFIER})
+        for rule in ("content", "content_ref"):
+            fields = {**board, "scope_ref": ref("LiteEntityReference"),
+                      "resource_type": constant(kind), rule: TEXT, "patch": patch, **request}
+            required = ("board_id", "scope_ref", "resource_type", rule, "request_id")
+            resource_variants.append(closed(fields, *required))
+            resource_variants.append(closed(
+                {**fields, "resource_id": IDENTIFIER, "expected_revision": REVISION},
+                *required, "resource_id", "expected_revision",
+            ))
+
+    target_actions = {
+        **board, "entity_ref": ref("LiteEntityReference"), "reason": TEXT, **concurrent,
+    }
+    return {
+        "pulse_project_save": save("board_id", dto("BoardCreate"), dto("BoardUpdate", patch=True)),
+        "pulse_list": closed({
+            **board,
+            "entity_type": choices(*targets["enum"], "requirement", "criterion", "scenario", "resource", "decision"),
+            "filter": ref("LiteFilter"), "projection": choices("summary", "full"), **paging,
+        }, "board_id", "entity_type"),
+        "pulse_read": closed({
+            **board, "target_id": IDENTIFIER, **paging,
+            "target_type": choices(*targets["enum"], "context", "lineage", "resource"),
+            "profile": choices("summary", "full", "effective", "dependencies"),
+        }, "board_id", "target_type"),
+        "pulse_next": closed({
+            **board, "target_type": targets, "target_id": IDENTIFIER, **paging,
+        }, "board_id", "target_type", "target_id"),
+        "pulse_discovery_save": {"oneOf": discovery_variants},
+        "pulse_spec_save": save("spec_id", dto("SpecCreate"), dto("SpecUpdate", patch=True), **board),
+        "pulse_requirement_save": {"oneOf": requirement_variants},
+        "pulse_criterion_save": save(
+            "criterion_id", criterion, closed(criterion["properties"], minProperties=1), **scope,
+        ),
+        "pulse_scenario_save": save("scenario_id", scenario_create, scenario_patch, **scope),
+        "pulse_card_save": {"oneOf": card_variants},
+        "pulse_report_progress": closed({
+            **board, "card_id": IDENTIFIER, **concurrent, "summary": TEXT,
+            "criterion_results": array(ref("LiteCriterionResult"), minItems=1),
+            "scenario_results": array(ref("LiteScenarioResult"), minItems=1),
+        }, "board_id", "card_id", "request_id", "expected_revision",
+            anyOf=[{"required": [field]} for field in ("criterion_results", "scenario_results", "summary")]),
+        "pulse_resource_save": {"oneOf": resource_variants},
+        "pulse_relation_save": relation,
+        "pulse_decision_save": save(
+            "decision_id", previous_fields("add_decision", "board_id", "spec_id"),
+            previous_fields("add_decision", "board_id", "spec_id", patch=True),
+            **board, scope_ref=ref("LiteEntityReference"),
+        ),
+        "pulse_message_post": closed({
+            **board, **request, "scope_ref": ref("LiteEntityReference"),
+            "message_type": choices("comment", "question", "answer", "choice"),
+            "body": TEXT, "reply_to": IDENTIFIER, "choices": array(ref("LiteChoice"), minItems=2),
+        }, "board_id", "scope_ref", "request_id", "message_type", "body"),
+        "pulse_transition": closed({
+            **target_actions, "action": choices("evaluate", "revise", "start", "block", "resume", "validate", "complete", "cancel", "reopen"),
+        }, "board_id", "entity_ref", "request_id", "action", "expected_revision"),
+        "pulse_retire": closed({
+            **target_actions, "action": choices("archive", "cancel", "retire", "restore"),
+        }, "board_id", "entity_ref", "request_id", "action", "expected_revision"),
+        "pulse_knowledge_search": closed({
+            **board, "query": TEXT, "scope": ref("LiteEntityReference"), **paging,
+        }, "query"),
+        "pulse_knowledge_propose": closed({
+            **board, **request, "scope_ref": ref("LiteEntityReference"),
+            "proposal": ref("LiteKnowledgeProposal"), "source_refs": array(ref("LiteEntityReference"), minItems=1),
+        }, "board_id", "scope_ref", "request_id", "proposal", "source_refs"),
+    }
+
+
+def lite_models() -> dict:
+    text_requirement = {
+        "text": TEXT,
+        "status": choices("active", "superseded", "revoked"),
+        "linked_task_ids": nullable(array(IDENTIFIER, uniqueItems=True)),
+    }
+    return {
+        # SpecCreate exposes free-form objects for these rows. Use the typed
+        # fields from SpecTextRequirement and TechnicalRequirement in the UI.
+        "FunctionalRequirement": closed({
+            **text_requirement, "title": nullable(TEXT),
+        }, "text"),
+        "TechnicalRequirement": closed({
+            **text_requirement, "notes": nullable(TEXT),
+            "verification": nullable(ref("RequirementVerification")),
+        }, "text"),
+        "LiteEntityReference": closed({"type": IDENTIFIER, "id": IDENTIFIER}, "type", "id"),
+        "LiteFilter": closed({"status": IDENTIFIER, "query": TEXT, "parent_id": IDENTIFIER, "assignee_id": IDENTIFIER}),
+        "LiteCriterionResult": closed({
+            "criterion_id": IDENTIFIER, "status": choices("done", "pending", "blocked"), "summary": TEXT,
+        }, "criterion_id", "status"),
+        "LiteScenarioResult": closed({
+            "scenario_id": IDENTIFIER, "status": choices("passed", "failed", "blocked", "not_run", "stale"),
+            "validated_revision": REVISION, "notes": TEXT, "evidence": ref("TestScenarioEvidence"),
+        }, "scenario_id", "status", "validated_revision"),
+        "LiteChoice": closed({"id": IDENTIFIER, "label": TEXT}, "id", "label"),
+        "LiteKnowledgeProposal": closed({"title": TEXT, "body": TEXT, "supersedes": array(IDENTIFIER)}, "title", "body"),
+        "LiteError": closed({
+            "code": choices("VALIDATION_ERROR", "CONFLICT", "POLICY_BLOCKED", "NOT_FOUND", "UNSUPPORTED_ACTION", "STORE_INCOMPATIBLE"),
+            "message": TEXT, "details": {"type": "object"}, "retryable": BOOLEAN,
+        }, "code", "message", "details", "retryable"),
+        "LiteMetric": closed({
+            "completed": {"type": "integer", "minimum": 0},
+            "total": {"type": "integer", "minimum": 0},
+            "percent": {"oneOf": [{"type": "integer", "minimum": 0, "maximum": 100}, constant("unknown")]},
+        }, "completed", "total", "percent"),
+        "LitePending": closed({
+            "id": IDENTIFIER, "kind": IDENTIFIER, "source_ref": ref("LiteEntityReference"),
+            "blocking": BOOLEAN, "reason": TEXT, "next_action": IDENTIFIER,
+        }, "id", "kind", "source_ref", "blocking", "reason", "next_action"),
+        "LiteGateResult": closed({
+            "id": IDENTIFIER, "enabled": BOOLEAN, "severity": choices("advisory", "blocking"),
+            "scope": ref("LiteEntityReference"), "revision": REVISION,
+            "evaluation_reason": TEXT, "result": choices("pass", "fail", "skipped"),
+        }, "id", "enabled", "scope", "revision", "evaluation_reason", "result"),
+    }
+
+
+def output_for() -> dict:
+    discovery = {"anyOf": [ref(model) for model in ("StoryResponse", "IdeationResponse", "RefinementResponse")]}
+    resource = {"anyOf": [
+        ref(model) for model in (
+            "SpecKnowledgeResponse", "IdeationKnowledgeResponse", "RefinementKnowledgeResponse",
+            "ArchitectureDesignResponse", "ScreenMockup", "AttachmentResponse",
+        )
+    ]}
+    requirement = {"anyOf": [
+        ref(model) for model in ("FunctionalRequirement", "TechnicalRequirement", "BusinessRule",
+                                 "ApiContract", "IntegrationRequirement", "ObservabilityRequirement")
+    ]}
+    entity = {"anyOf": [
+        discovery, resource, requirement, ref("BoardResponse"), ref("CardResponse"),
+        ref("SpecResponse"), ref("Decision"), ref("TestScenario"),
+    ]}
+    message = {"anyOf": [ref(model) for model in (
+        "CommentResponse", "QAResponse", "SpecQAResponse", "IdeationQAResponse", "RefinementQAResponse",
+    )]}
+    outcomes = array(ref("LiteGateResult"))
+    next_guide = closed({
+        "target": ref("LiteEntityReference"), "revision": REVISION, "lifecycle": IDENTIFIER,
+        "policy": ref("BoardSettings"), "gates": outcomes,
+        "metrics": closed({
+            "implementation": ref("LiteMetric"), "validation": ref("LiteMetric"),
+        }, "implementation", "validation"),
+        "pending": array(ref("LitePending")), "total_pending": REVISION,
+        "next_cursor": nullable(CURSOR), "next_actions": array(IDENTIFIER, maxItems=3),
+        "related_bug": ref("LiteEntityReference"),
+    }, "target", "revision", "lifecycle", "policy", "gates", "metrics", "pending", "total_pending", "next_actions")
+    fields = {
+        "pulse_project_save": {
+            "board": ref("BoardResponse"), "revision": REVISION,
+            "changed_fields": array(IDENTIFIER), "effective_policy": ref("BoardSettings"),
+        },
+        "pulse_list": {"items": array(entity), "next_cursor": nullable(CURSOR), "total_hint": nullable(REVISION)},
+        "pulse_read": {
+            "result": {"anyOf": [entity, ref("LineageResponse"), ref("BoardSettings"), TEXT]},
+            "revision": REVISION, "provenance": array(ref("LiteEntityReference")),
+        },
+        "pulse_next": next_guide["properties"],
+        "pulse_discovery_save": {"entity": discovery, "revision": REVISION, "relations": array(ref("RelationItem"))},
+        "pulse_spec_save": {
+            "spec": ref("SpecResponse"), "revision": REVISION,
+            "validation_summary": nullable(ref("SpecValidationSummaryResponse")),
+        },
+        "pulse_requirement_save": {"requirement": requirement, "revision": REVISION},
+        "pulse_criterion_save": {
+            "criterion": closed({"id": IDENTIFIER, "text": TEXT}, "id", "text"),
+            "revision": REVISION, "ownership": array(ref("LiteEntityReference")),
+        },
+        "pulse_scenario_save": {"scenario": ref("TestScenario"), "revision": REVISION, "linked_cards": array(IDENTIFIER)},
+        "pulse_card_save": {"card": ref("CardResponse"), "revision": REVISION, "blockers": array(ref("LitePending"))},
+        "pulse_report_progress": {
+            "committed_results": closed({
+                "criteria": array(ref("LiteCriterionResult")), "scenarios": array(ref("LiteScenarioResult")),
+            }, "criteria", "scenarios"),
+            "card_revision": REVISION, "next": next_guide,
+        },
+        "pulse_resource_save": {
+            "resource": resource, "revision": REVISION,
+            "preview": closed({"content_ref": TEXT, "mime_type": IDENTIFIER, "hash": IDENTIFIER}),
+        },
+        "pulse_relation_save": {
+            "relation": closed({
+                "source": ref("LiteEntityReference"), "target": ref("LiteEntityReference"),
+                "type": IDENTIFIER, "operation": choices("add", "remove"),
+            }, "source", "target", "type", "operation"),
+            "revision": REVISION, "graph_impacts": array(ref("LiteEntityReference")),
+        },
+        "pulse_decision_save": {"decision": ref("Decision"), "revision": REVISION, "supersedes": nullable(IDENTIFIER)},
+        "pulse_message_post": {"message": message, "thread_revision": REVISION},
+        "pulse_transition": {"state": IDENTIFIER, "revision": REVISION, "gates": outcomes},
+        "pulse_retire": {"lifecycle_result": IDENTIFIER, "revision": REVISION, "impacts": array(ref("LiteEntityReference"))},
+        "pulse_knowledge_search": {
+            "hits": array(closed({"title": TEXT, "excerpt": TEXT, "source_ref": ref("LiteEntityReference"),
+                                   "revision": REVISION}, "title", "excerpt", "source_ref", "revision")),
+            "next_cursor": nullable(CURSOR),
+        },
+        "pulse_knowledge_propose": {"proposal": ref("LiteKnowledgeProposal"), "revision": REVISION, "status": IDENTIFIER},
+    }
+    success = {name: closed(properties, *properties) for name, properties in fields.items()}
+    success["pulse_next"] = next_guide
+    error = closed({"error": ref("LiteError")}, "error")
+    return {name: {"oneOf": [payload, error]} for name, payload in success.items()}
+
+
+def hoist_defs(schema: object) -> tuple[object, dict]:
+    """Move per-operation legacy definitions to the draft document root."""
+    definitions = {}
+
+    def visit(node):
+        if isinstance(node, dict):
+            for name, value in node.get("$defs", {}).items():
+                put_definition(name, visit(value))
+            return {key: visit(value) for key, value in node.items() if key != "$defs"}
+        if isinstance(node, list):
+            return [visit(value) for value in node]
+        return node
+
+    def put_definition(name, value):
+        if name in definitions and definitions[name] != value:
+            raise ValueError(f"Conflicting baseline definitions for {name}")
+        definitions[name] = value
+
+    return visit(schema), definitions
+
+
+def bundle(name: str, schema: dict, models: dict) -> dict:
+    body, local_models = hoist_defs(schema)
+    available = models | local_models
+    used = {}
+
+    def visit(node):
+        if isinstance(node, dict):
+            reference = node.get("$ref", "")
+            if reference.startswith(DEFINITION_REF):
+                key = reference.removeprefix(DEFINITION_REF)
+                if key not in used:
+                    used[key] = available[key]
+                    visit(used[key])
+            for value in node.values():
+                visit(value)
+        elif isinstance(node, list):
+            for value in node:
+                visit(value)
+
+    visit(body)
+    return {
+        "$schema": DRAFT, "$id": f"urn:okto:pulse-lite:r5:draft:{name}",
+        "$comment": "Migration draft. Verify against the final Lite transport before release.",
+        **body, **({"$defs": dict(sorted(used.items()))} if used else {}),
+    }
+
+
+def draft_examples() -> dict:
+    board = {"board_id": "board-1"}
+    request = {"request_id": "request-1"}
+    spec = {**board, **request, "spec_id": "spec-1"}
+    card = {**board, **request, "expected_revision": 2, "card_id": "card-1"}
+    target = {"type": "spec", "id": "spec-1"}
+    return {
+        "pulse_project_save": {**request, "patch": {"name": "Demo"}},
+        "pulse_list": {**board, "entity_type": "story"},
+        "pulse_read": {**board, "target_type": "lineage", "target_id": "spec-1"},
+        "pulse_next": {**board, "target_type": "spec", "target_id": "spec-1"},
+        "pulse_discovery_save": {
+            **board, **request, "kind": "story",
+            "patch": {"title": "Example story", "description": "Show delivery status", "topic_id": "topic-1"},
+        },
+        "pulse_spec_save": {**board, **request, "patch": {"title": "Example spec"}},
+        "pulse_requirement_save": {**spec, "kind": "functional", "patch": {"text": "Show a delivery summary"}},
+        "pulse_criterion_save": {**spec, "patch": {"text": "Lists current validation outcomes"}},
+        "pulse_scenario_save": {
+            **spec, "patch": {"title": "Delivery summary", "given": "A board", "when": "I open it", "then": "I see status"},
+        },
+        "pulse_card_save": {**spec, "card_type": "task", "patch": {"title": "Show the delivery summary"}},
+        "pulse_report_progress": {
+            **card, "criterion_results": [{"criterion_id": "criterion-1", "status": "done"}],
+        },
+        "pulse_resource_save": {
+            **board, **request, "scope_ref": target, "resource_type": "attachment", "content_ref": "attachment-1",
+        },
+        "pulse_relation_save": {
+            **board, **request, "expected_revision": 2, "source": target, "target": {"type": "spec", "id": "spec-2"},
+            "relation_type": "precedes", "operation": "add",
+        },
+        "pulse_decision_save": {
+            **board, **request, "scope_ref": target, "patch": {"title": "Use SQLite", "rationale": "Local persistence"},
+        },
+        "pulse_message_post": {**board, **request, "scope_ref": target, "message_type": "question", "body": "Which board?"},
+        "pulse_transition": {**board, **request, "entity_ref": target, "action": "start", "expected_revision": 2},
+        "pulse_retire": {**board, **request, "entity_ref": target, "action": "archive", "expected_revision": 2},
+        "pulse_knowledge_search": {"query": "Delivery summary"},
+        "pulse_knowledge_propose": {
+            **board, **request, "scope_ref": target,
+            "proposal": {"title": "Delivery summary", "body": "Record its supported metrics"},
+            "source_refs": [target],
+        },
+    }
+
+
+def main() -> None:
+    from jsonschema import Draft202012Validator
+
+    baseline = read_json(INVENTORY / "baseline-openapi.json")["components"]["schemas"]
+    models = convert_refs(baseline) | lite_models()
+    tools = read_json(INVENTORY / "baseline-mcp-schemas.json")
+    inputs = input_for(models, tools)
+    outputs = output_for()
+    if inputs.keys() != MCP_GROUPS.keys() or inputs.keys() != outputs.keys():
+        raise ValueError("The 19 operations and the crosswalk targets differ")
+    folder = CONTRACTS / "migration"
+    folder.mkdir(parents=True, exist_ok=True)
+    examples = draft_examples()
+    standard_error = {
+        "error": {"code": "NOT_FOUND", "message": "Entity not found", "details": {}, "retryable": False},
+    }
+    cases = {}
+    for name, schema in inputs.items():
+        published_input = bundle(name + ":input", schema, models)
+        published_output = bundle(name + ":output", outputs[name], models)
+        Draft202012Validator.check_schema(published_input)
+        Draft202012Validator.check_schema(published_output)
+        valid = examples[name]
+        invalid = {**valid, "unexpected_field": True}
+        validator = Draft202012Validator(published_input)
+        if error := next(validator.iter_errors(valid), None):
+            detail = "; ".join(item.message for item in error.context[:4]) or error.message
+            raise ValueError(f"{name} has an invalid draft example: {detail}")
+        if validator.is_valid(invalid):
+            raise ValueError(f"{name} accepted unknown envelope fields")
+        Draft202012Validator(published_output).validate(standard_error)
+        cases[name] = {"valid_input": valid, "invalid_input": invalid, "valid_error_output": standard_error}
+        write_json(folder / f"{name}.input.schema.json", published_input)
+        write_json(folder / f"{name}.output.schema.json", published_output)
+    write_json(folder / "validated-examples.json", cases)
+
+    rows = read_csv(ROOT / "MCP_TOOL_CROSSWALK.csv")
+    diffs = {}
+    for row in rows:
+        name, target = row["old_tool"], row["destination"]
+        original = tools[name]
+        before = set(original["published_input_schema"].get("properties", {}))
+        candidates = inputs.get(target)
+        variants = candidates.get("oneOf", [candidates]) if candidates else []
+        after = {field for variant in variants for field in variant.get("properties", {})}
+        diffs[name] = {
+            "destination": target, "authority": row["authority"],
+            "input_before": original["published_input_schema"],
+            "output_before": original["published_output_schema"],
+            "candidate_input_schema": f"{target}.input.schema.json" if candidates else None,
+            "candidate_output_schema": f"{target}.output.schema.json" if candidates else None,
+            "same_envelope_names": sorted(before & after),
+            "old_envelope_names_requiring_field_mapping": sorted(before - after),
+            "new_envelope_names": sorted(after - before),
+            "verification": "pending field-level mapping and binding",
+        }
+    write_json(folder / "baseline-schema-diffs.json", diffs)
+    print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_read:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "type": "object",
+  "properties": {
+    "board_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "cursor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25
+    },
+    "target_type": {
+      "type": "string",
+      "enum": [
+        "board",
+        "story",
+        "ideation",
+        "refinement",
+        "spec",
+        "task",
+        "test",
+        "bug",
+        "context",
+        "lineage",
+        "resource"
+      ]
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "summary",
+        "full",
+        "effective",
+        "dependencies"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "board_id",
+    "target_type"
+  ]
+}

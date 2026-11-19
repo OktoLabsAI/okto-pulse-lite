@@ -1,0 +1,32 @@
+# R5 UI preservation
+
+The R5 branch starts at the pinned Community commit
+`d2bfa4d235dfc4e522fcb94588fe9640c2795cad`. The frontend source census
+checks the Git blob of each scanned module. It records imports, exported
+symbols, component areas, and candidate REST call sites. See
+[ui_components.csv](inventory/ui_components.csv) and
+[frontend_api_calls.csv](inventory/frontend_api_calls.csv).
+
+The baseline passed `npm ci` and `npm run build` with Node 24.15.0. Vite
+produced 78 contract-listed assets. The packaged tree checksum reported by the
+upstream build was
+`ed7f461e00aff7b4fd68d1bb81080c7e359b51daae4ca0dc5de7062c650c723e`.
+
+[The R5 preservation spec](frontend/tests/visual/r5-preservation.spec.ts)
+captures the original five stages, header menu, Board settings, Guidelines,
+Design System, Knowledge Graph, Analytics, Help and About at 1440 × 1000 and
+390 × 844. The viewport images are in
+[`output/playwright/r5-baseline`](output/playwright/r5-baseline). The browser
+runs against a disposable baseline installation seeded by the original CLI.
+The settings capture covers the entry panel. Entity detail states, canvas
+interactions, theme coverage and per-view visual comparisons remain pending.
+
+Baseline Vitest measured 3,102 passed and 3 failed tests across 305 test files.
+The failures were in `HelpPanel.resourceGate.test.tsx` and two foreign Spec
+context cases in `CardModal.test.tsx`. The upstream browser run against the
+disposable packaged-matching server measured 8 passed, 26 failed, 2 skipped and
+1 that did not run. This run included the upstream graph, historical archive,
+onboarding, lineage and delivery suites. The R5 preservation spec is measured
+separately.
+
+Candidate screenshots, pixel comparisons and full UI parity are pending.

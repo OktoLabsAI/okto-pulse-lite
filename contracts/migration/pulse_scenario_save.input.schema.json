@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_scenario_save:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "given": {
+              "type": "string"
+            },
+            "when": {
+              "type": "string"
+            },
+            "then": {
+              "type": "string"
+            },
+            "scenario_type": {
+              "default": "integration",
+              "description": "Scenario kind: unit, integration, e2e, manual, or negative. Use negative for invalid, forbidden, or denial paths that the product is expected to reject.",
+              "enum": [
+                "unit",
+                "integration",
+                "e2e",
+                "manual",
+                "negative"
+              ],
+              "type": "string"
+            },
+            "linked_criteria": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "notes": {
+              "default": "",
+              "type": "string"
+            },
+            "verification_method": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "automated_test",
+                    "static_analysis",
+                    "inspection",
+                    "demonstration"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "given",
+            "when",
+            "then"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "spec_id",
+        "request_id",
+        "patch"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "spec_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "default": "",
+              "type": "string"
+            },
+            "given": {
+              "default": "",
+              "type": "string"
+            },
+            "when": {
+              "default": "",
+              "type": "string"
+            },
+            "then": {
+              "default": "",
+              "type": "string"
+            },
+            "scenario_type": {
+              "default": null,
+              "description": "Scenario kind: unit, integration, e2e, manual, or negative. Use negative for invalid, forbidden, or denial paths that the product is expected to reject. Omit to preserve the current type.",
+              "enum": [
+                "unit",
+                "integration",
+                "e2e",
+                "manual",
+                "negative"
+              ],
+              "type": "string"
+            },
+            "linked_criteria": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "notes": {
+              "default": "",
+              "type": "string"
+            },
+            "clear": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "verification_method": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "automated_test",
+                    "static_analysis",
+                    "inspection",
+                    "demonstration"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "spec_id",
+        "scenario_id",
+        "expected_revision",
+        "request_id",
+        "patch"
+      ]
+    }
+  ]
+}

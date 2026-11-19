@@ -1,0 +1,14 @@
+{
+  "python": "3.11.14",
+  "dependencies": {
+    "fastapi": "0.136.1",
+    "fastmcp": "2.14.7",
+    "mcp": "1.27.0",
+    "pydantic": "2.13.3"
+  },
+  "core_and_transport_tool_count": 290,
+  "community_resource_count": 54,
+  "http_route_method_count": 433,
+  "websocket_route_count": 0,
+  "scope": "Registration and contract introspection only. No app lifespan, store, or tools called."
+}

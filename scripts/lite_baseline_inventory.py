@@ -1,0 +1,259 @@
+"""Generate the R5 source census from the two pinned upstream Git trees."""
+
+from __future__ import annotations
+
+import argparse
+import ast
+from collections import Counter
+import csv
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import tomllib
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BASELINES = {
+    "core": (
+        "okto-pulse-core",
+        "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+        "f6b6b93c9809271aa3b4970cabcaf1e3962be857",
+    ),
+    "community": (
+        "okto-pulse",
+        "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "57b9a204414dbbaf015e63895bf7bdad27fb12ef",
+    ),
+}
+
+
+def git(*args: str) -> bytes:
+    return subprocess.check_output(["git", "-C", str(ROOT), *args])
+
+
+def write_csv(path: Path, fields: str, rows: list[dict]) -> None:
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields.split(), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def write_json(path: Path, payload: object) -> None:
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+class Inventory:
+    def __init__(self) -> None:
+        self.surfaces: dict[str, list[dict]] = {}
+
+    def add(self, surface: str, repo: str, path: str, symbol: str = "", **details: object) -> None:
+        key = f"{surface}:{repo}:{path}"
+        if symbol:
+            key += f"#{symbol}"
+        self.surfaces.setdefault(surface, []).append({
+            "id": key, "repository": repo, "path": path, "symbol": symbol,
+            "disposition": "KEEP", **details,
+        })
+
+    def write(self, directory: Path) -> None:
+        entries = [row for rows in self.surfaces.values() for row in rows]
+        ids = {row["id"] for row in entries}
+        if len(ids) != len(entries):
+            duplicates = Counter(row["id"] for row in entries)
+            raise ValueError([key for key, count in duplicates.items() if count > 1])
+        for surface, rows in self.surfaces.items():
+            write_csv(directory / f"{surface}.csv", " ".join(rows[0]), rows)
+        matrix = [
+            {field: row[field] for field in ("id", "repository", "path", "symbol", "disposition")}
+            | {"authority": "DEFAULT KEEP", "justification": "Baseline preservation"}
+            for row in sorted(entries, key=lambda row: row["id"])
+        ]
+        write_csv(
+            directory / "SOURCE_CHANGE_MATRIX.csv",
+            "id repository path symbol disposition authority justification", matrix,
+        )
+        write_json(directory / "source-census.json", {
+            "counts": {name: len(rows) for name, rows in sorted(self.surfaces.items())},
+            "total": len(ids),
+            "dispositions": dict(Counter(row["disposition"] for row in entries)),
+        })
+
+
+def tree_files(ref: str) -> dict[str, tuple[str, str, int]]:
+    files = {}
+    for entry in git("ls-tree", "-rlz", ref).split(b"\0"):
+        if not entry:
+            continue
+        metadata, path = entry.decode("utf-8").split("\t", 1)
+        mode, kind, blob, size = metadata.split()
+        if kind != "blob":
+            raise ValueError(f"Unexpected tree entry {kind}: {path}")
+        files[path] = (mode, blob, int(size))
+    return files
+
+
+FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
+REVIEW_TERMS = re.compile(
+    r"gate|threshold|readiness|validation|attestation|receipt|separation|approval",
+    re.IGNORECASE,
+)
+DOMAIN_TERMS = re.compile(
+    r"relationship|relation_type|precedes|lifecycle|transition|migrat|constraint|status",
+    re.IGNORECASE,
+)
+
+
+def expression(node: ast.AST | None) -> str:
+    return ast.unparse(node) if node is not None else ""
+
+
+def class_fields(node: ast.ClassDef) -> str:
+    fields = {}
+    for item in node.body:
+        if isinstance(item, ast.AnnAssign):
+            fields[expression(item.target)] = {
+                "annotation": expression(item.annotation), "default": expression(item.value),
+            }
+        elif isinstance(item, ast.Assign):
+            for target in item.targets:
+                if isinstance(target, ast.Name) and not target.id.startswith("_"):
+                    fields[target.id] = {"default": expression(item.value)}
+    return json.dumps(fields, ensure_ascii=False)
+
+
+def python_inventory(inventory: Inventory, repo: str, path: str, source: str) -> None:
+    module = ast.parse(source, filename=path)
+    parts = PurePosixPath(path).parts
+    is_tests = parts[0] == "tests"
+    is_product = parts[0] == "src"
+    if is_product:
+        imports = sorted({
+            node.module or "." * node.level
+            for node in ast.walk(module) if isinstance(node, ast.ImportFrom)
+        } | {alias.name for node in ast.walk(module) if isinstance(node, ast.Import) for alias in node.names})
+        layer = parts[3] if len(parts) > 4 else "composition"
+        inventory.add("architecture", repo, path, layer=layer, imports=json.dumps(imports))
+
+    declarations = [(node.name, node) for node in module.body if isinstance(node, (*FUNCTIONS, ast.ClassDef))]
+    for owner in module.body:
+        if isinstance(owner, ast.ClassDef):
+            declarations.extend(
+                (f"{owner.name}.{node.name}", node) for node in owner.body if isinstance(node, FUNCTIONS)
+            )
+    seen: set[str] = set()
+    for name, node in declarations:
+        if name in seen:
+            name = f"{name}@{node.lineno}"
+        seen.add(name)
+        if is_tests and isinstance(node, FUNCTIONS) and node.name.startswith("test_"):
+            inventory.add(
+                "test_baseline", repo, path, name, line=node.lineno, runner="pytest",
+                markers=json.dumps([expression(item) for item in node.decorator_list]),
+            )
+        if not is_product:
+            continue
+        if isinstance(node, ast.ClassDef) and (
+            layer in {"domain", "models", "kg"} or DOMAIN_TERMS.search(name)
+        ):
+            inventory.add(
+                "domain", repo, path, name, line=node.lineno,
+                kind="class", bases=json.dumps([expression(base) for base in node.bases]),
+                fields=class_fields(node),
+            )
+        if isinstance(node, FUNCTIONS) and REVIEW_TERMS.search(name):
+            inventory.add(
+                "gate_candidates", repo, path, name, line=node.lineno,
+                signature=expression(node.args), returns=expression(node.returns),
+            )
+        if isinstance(node, FUNCTIONS) and DOMAIN_TERMS.search(name):
+            inventory.add(
+                "domain", repo, path, name, line=node.lineno, kind="function",
+                bases="", fields=json.dumps({"signature": expression(node.args), "returns": expression(node.returns)}),
+            )
+    if is_product:
+        for node in module.body:
+            if isinstance(node, (ast.Assign, ast.AnnAssign)):
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                for target in targets:
+                    if isinstance(target, ast.Name) and DOMAIN_TERMS.search(target.id):
+                        inventory.add(
+                            "domain", repo, path, f"{target.id}@{node.lineno}", line=node.lineno,
+                            kind="assignment", bases="", fields=json.dumps({"expression": expression(node.value)}),
+                        )
+
+
+RESOURCE_PATH = re.compile(
+    r"resource|attachment|mockup|diagram|guideline|design.system|knowledge|frontend/public/",
+    re.IGNORECASE,
+)
+JS_TEST = re.compile(r"\.(?:test|spec)\.[cm]?[jt]sx?$")
+
+
+def scan_tag(inventory: Inventory, repo: str, snapshot: Path) -> dict:
+    slug, expected_commit, expected_tree = BASELINES[repo]
+    ref = f"refs/tags/upstream/{repo}/v0.4.3"
+    commit = git("rev-parse", f"{ref}^{{commit}}").decode().strip()
+    tree = git("rev-parse", f"{ref}^{{tree}}").decode().strip()
+    if (commit, tree) != (expected_commit, expected_tree):
+        raise ValueError(f"Unexpected upstream identity: {repo} {commit} {tree}")
+    files = tree_files(ref)
+    for path, (mode, blob, size) in files.items():
+        inventory.add("files", repo, path, mode=mode, git_blob=blob, bytes=size)
+        relative = PurePosixPath(path)
+        if RESOURCE_PATH.search(path) or relative.suffix in {".svg", ".png", ".mermaid", ".mmd", ".woff2"}:
+            inventory.add("resource_candidates", repo, path, git_blob=blob)
+        if not path.startswith(("src/", "tests/", "frontend/")):
+            continue
+        # The snapshots are created by git archive for runtime probes. For the
+        # source scan, also verify every analyzed byte against its Git blob.
+        if relative.suffix == ".py" and path.startswith(("src/", "tests/")):
+            raw = (snapshot / path).read_bytes()
+            if hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() != blob:
+                raise ValueError(f"Snapshot bytes differ from the pinned blob: {repo}:{path}")
+            python_inventory(inventory, repo, path, raw.decode("utf-8-sig"))
+        elif path.startswith("frontend/") and JS_TEST.search(path):
+            inventory.add("frontend_test_files", repo, path, git_blob=blob)
+
+    def checksum(name: str) -> str:
+        return hashlib.sha256(git("show", f"{ref}:{name}")).hexdigest()
+
+    project = tomllib.loads(git("show", f"{ref}:pyproject.toml").decode())["project"]
+    lock = tomllib.loads(git("show", f"{ref}:uv.lock").decode())
+    locks = {"pyproject.toml": checksum("pyproject.toml"), "uv.lock": checksum("uv.lock")}
+    if "frontend/package-lock.json" in files:
+        locks["frontend/package-lock.json"] = checksum("frontend/package-lock.json")
+        locks["frontend/package.json"] = checksum("frontend/package.json")
+    return {
+        "repository": f"OktoLabsAI/{slug}", "git_ref": ref,
+        "git_tag_object": git("rev-parse", ref).decode().strip(),
+        "git_commit": commit, "git_tree": tree,
+        "files": len(files), "project_name": project["name"], "version": project["version"],
+        "requires_python": project["requires-python"], "runtime_dependencies": project["dependencies"],
+        "locked_packages": len(lock["package"]), "sha256": locks,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshots", type=Path, required=True)
+    parser.add_argument("--output", type=Path, default=ROOT / "inventory")
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    inventory = Inventory()
+    versions = {
+        repo: scan_tag(inventory, repo, args.snapshots / slug)
+        for repo, (slug, _, _) in BASELINES.items()
+    }
+    inventory.write(args.output)
+    write_json(args.output / "baseline-identity.json", {
+        "origins": versions,
+        "previous_lite_snapshot": git(
+            "rev-parse", "refs/heads/archive/pulse-lite-r4-before-r5",
+        ).decode().strip(),
+    })
+
+
+if __name__ == "__main__":
+    main()

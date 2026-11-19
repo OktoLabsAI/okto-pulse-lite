@@ -1,0 +1,559 @@
+{
+  "pulse_project_save": {
+    "valid_input": {
+      "request_id": "request-1",
+      "patch": {
+        "name": "Demo"
+      }
+    },
+    "invalid_input": {
+      "request_id": "request-1",
+      "patch": {
+        "name": "Demo"
+      },
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_list": {
+    "valid_input": {
+      "board_id": "board-1",
+      "entity_type": "story"
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "entity_type": "story",
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_read": {
+    "valid_input": {
+      "board_id": "board-1",
+      "target_type": "lineage",
+      "target_id": "spec-1"
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "target_type": "lineage",
+      "target_id": "spec-1",
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_next": {
+    "valid_input": {
+      "board_id": "board-1",
+      "target_type": "spec",
+      "target_id": "spec-1"
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "target_type": "spec",
+      "target_id": "spec-1",
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_discovery_save": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "kind": "story",
+      "patch": {
+        "title": "Example story",
+        "description": "Show delivery status",
+        "topic_id": "topic-1"
+      }
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "kind": "story",
+      "patch": {
+        "title": "Example story",
+        "description": "Show delivery status",
+        "topic_id": "topic-1"
+      },
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_spec_save": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "patch": {
+        "title": "Example spec"
+      }
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "patch": {
+        "title": "Example spec"
+      },
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_requirement_save": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "spec_id": "spec-1",
+      "kind": "functional",
+      "patch": {
+        "text": "Show a delivery summary"
+      }
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "spec_id": "spec-1",
+      "kind": "functional",
+      "patch": {
+        "text": "Show a delivery summary"
+      },
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_criterion_save": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "spec_id": "spec-1",
+      "patch": {
+        "text": "Lists current validation outcomes"
+      }
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "spec_id": "spec-1",
+      "patch": {
+        "text": "Lists current validation outcomes"
+      },
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_scenario_save": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "spec_id": "spec-1",
+      "patch": {
+        "title": "Delivery summary",
+        "given": "A board",
+        "when": "I open it",
+        "then": "I see status"
+      }
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "spec_id": "spec-1",
+      "patch": {
+        "title": "Delivery summary",
+        "given": "A board",
+        "when": "I open it",
+        "then": "I see status"
+      },
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_card_save": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "spec_id": "spec-1",
+      "card_type": "task",
+      "patch": {
+        "title": "Show the delivery summary"
+      }
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "spec_id": "spec-1",
+      "card_type": "task",
+      "patch": {
+        "title": "Show the delivery summary"
+      },
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_report_progress": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "expected_revision": 2,
+      "card_id": "card-1",
+      "criterion_results": [
+        {
+          "criterion_id": "criterion-1",
+          "status": "done"
+        }
+      ]
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "expected_revision": 2,
+      "card_id": "card-1",
+      "criterion_results": [
+        {
+          "criterion_id": "criterion-1",
+          "status": "done"
+        }
+      ],
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_resource_save": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "scope_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "resource_type": "attachment",
+      "content_ref": "attachment-1"
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "scope_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "resource_type": "attachment",
+      "content_ref": "attachment-1",
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_relation_save": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "expected_revision": 2,
+      "source": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "target": {
+        "type": "spec",
+        "id": "spec-2"
+      },
+      "relation_type": "precedes",
+      "operation": "add"
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "expected_revision": 2,
+      "source": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "target": {
+        "type": "spec",
+        "id": "spec-2"
+      },
+      "relation_type": "precedes",
+      "operation": "add",
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_decision_save": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "scope_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "patch": {
+        "title": "Use SQLite",
+        "rationale": "Local persistence"
+      }
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "scope_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "patch": {
+        "title": "Use SQLite",
+        "rationale": "Local persistence"
+      },
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_message_post": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "scope_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "message_type": "question",
+      "body": "Which board?"
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "scope_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "message_type": "question",
+      "body": "Which board?",
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_transition": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "entity_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "action": "start",
+      "expected_revision": 2
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "entity_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "action": "start",
+      "expected_revision": 2,
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_retire": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "entity_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "action": "archive",
+      "expected_revision": 2
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "entity_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "action": "archive",
+      "expected_revision": 2,
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_knowledge_search": {
+    "valid_input": {
+      "query": "Delivery summary"
+    },
+    "invalid_input": {
+      "query": "Delivery summary",
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  },
+  "pulse_knowledge_propose": {
+    "valid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "scope_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "proposal": {
+        "title": "Delivery summary",
+        "body": "Record its supported metrics"
+      },
+      "source_refs": [
+        {
+          "type": "spec",
+          "id": "spec-1"
+        }
+      ]
+    },
+    "invalid_input": {
+      "board_id": "board-1",
+      "request_id": "request-1",
+      "scope_ref": {
+        "type": "spec",
+        "id": "spec-1"
+      },
+      "proposal": {
+        "title": "Delivery summary",
+        "body": "Record its supported metrics"
+      },
+      "source_refs": [
+        {
+          "type": "spec",
+          "id": "spec-1"
+        }
+      ],
+      "unexpected_field": true
+    },
+    "valid_error_output": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "Entity not found",
+        "details": {},
+        "retryable": false
+      }
+    }
+  }
+}

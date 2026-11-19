@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_transition:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "type": "object",
+  "properties": {
+    "board_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "entity_ref": {
+      "$ref": "#/$defs/LiteEntityReference"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "expected_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "evaluate",
+        "revise",
+        "start",
+        "block",
+        "resume",
+        "validate",
+        "complete",
+        "cancel",
+        "reopen"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "board_id",
+    "entity_ref",
+    "request_id",
+    "action",
+    "expected_revision"
+  ],
+  "$defs": {
+    "LiteEntityReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    }
+  }
+}

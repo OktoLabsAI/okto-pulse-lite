@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_list:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "type": "object",
+  "properties": {
+    "board_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "board",
+        "story",
+        "ideation",
+        "refinement",
+        "spec",
+        "task",
+        "test",
+        "bug",
+        "requirement",
+        "criterion",
+        "scenario",
+        "resource",
+        "decision"
+      ]
+    },
+    "filter": {
+      "$ref": "#/$defs/LiteFilter"
+    },
+    "projection": {
+      "type": "string",
+      "enum": [
+        "summary",
+        "full"
+      ]
+    },
+    "cursor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "board_id",
+    "entity_type"
+  ],
+  "$defs": {
+    "LiteFilter": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "assignee_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

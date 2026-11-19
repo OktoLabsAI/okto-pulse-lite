@@ -1,0 +1,2504 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_discovery_save:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "entity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StoryResponse"
+            },
+            {
+              "$ref": "#/$defs/IdeationResponse"
+            },
+            {
+              "$ref": "#/$defs/RefinementResponse"
+            }
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelationItem"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "entity",
+        "revision",
+        "relations"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "ArchitectureDesignSummary": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "parent_type": {
+          "type": "string",
+          "enum": [
+            "ideation",
+            "refinement",
+            "spec",
+            "card"
+          ],
+          "title": "Parent Type"
+        },
+        "parent_id": {
+          "type": "string",
+          "title": "Parent Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "version": {
+          "type": "integer",
+          "title": "Version"
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Ref"
+        },
+        "source_design_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Design Id"
+        },
+        "source_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Version"
+        },
+        "stale": {
+          "type": "boolean",
+          "title": "Stale",
+          "default": false
+        },
+        "breaking_change_flag": {
+          "type": "boolean",
+          "title": "Breaking Change Flag",
+          "default": false
+        },
+        "requires_arch_review": {
+          "type": "boolean",
+          "title": "Requires Arch Review",
+          "default": false
+        },
+        "diagrams_count": {
+          "type": "integer",
+          "title": "Diagrams Count",
+          "default": 0
+        },
+        "adapter_payload_refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Adapter Payload Refs"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "board_id",
+        "parent_type",
+        "parent_id",
+        "title",
+        "version",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "ArchitectureDesignSummary",
+      "description": "Lightweight architecture design summary without heavy diagram payloads."
+    },
+    "DeliveryContext": {
+      "type": "string",
+      "enum": [
+        "brownfield",
+        "greenfield",
+        "hybrid"
+      ],
+      "title": "DeliveryContext",
+      "description": "Implementation context inherited by a Spec from its Refinement."
+    },
+    "DirectSpecDeliveryContextProvenance": {
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/DeliveryContext"
+        },
+        "source_spec_id": {
+          "type": "string",
+          "title": "Source Spec Id"
+        },
+        "source_spec_version": {
+          "type": "integer",
+          "title": "Source Spec Version"
+        }
+      },
+      "type": "object",
+      "required": [
+        "value",
+        "source_spec_id",
+        "source_spec_version"
+      ],
+      "title": "DirectSpecDeliveryContextProvenance",
+      "description": "Context explicitly authored on a Spec with no Refinement source."
+    },
+    "IdeationComplexity": {
+      "type": "string",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "title": "IdeationComplexity",
+      "description": "Ideation complexity level — determines whether refinements are needed."
+    },
+    "IdeationKnowledgeSummary": {
+      "properties": {
+        "governance_metadata": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Governance Metadata"
+        },
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "ideation_id": {
+          "type": "string",
+          "title": "Ideation Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "mime_type": {
+          "type": "string",
+          "title": "Mime Type"
+        },
+        "source_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Type"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Id"
+        },
+        "source_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Title"
+        },
+        "source_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Version"
+        },
+        "source_kb_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Kb Id"
+        },
+        "root_source_kb_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Root Source Kb Id"
+        },
+        "immediate_parent_kb_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Immediate Parent Kb Id"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Hash"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "governance": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Governance",
+          "readOnly": true
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "ideation_id",
+        "title",
+        "description",
+        "mime_type",
+        "created_at",
+        "governance"
+      ],
+      "title": "IdeationKnowledgeSummary",
+      "description": "Lightweight ideation KB summary (without content)."
+    },
+    "IdeationQAChoiceOption": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "label": {
+          "type": "string",
+          "title": "Label"
+        },
+        "recommended": {
+          "type": "boolean",
+          "title": "Recommended",
+          "default": false
+        },
+        "tradeoff": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tradeoff"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "IdeationQAChoiceOption",
+      "description": "A single option in an ideation Q&A choice question."
+    },
+    "IdeationQAResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "ideation_id": {
+          "type": "string",
+          "title": "Ideation Id"
+        },
+        "question": {
+          "type": "string",
+          "title": "Question"
+        },
+        "question_type": {
+          "type": "string",
+          "title": "Question Type",
+          "default": "text"
+        },
+        "choices": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/IdeationQAChoiceOption"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Choices"
+        },
+        "allow_free_text": {
+          "type": "boolean",
+          "title": "Allow Free Text",
+          "default": false
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answer"
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected"
+        },
+        "asked_by": {
+          "type": "string",
+          "title": "Asked By"
+        },
+        "answered_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "answered_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "ideation_id",
+        "question",
+        "answer",
+        "asked_by",
+        "answered_by",
+        "created_at",
+        "answered_at"
+      ],
+      "title": "IdeationQAResponse",
+      "description": "Schema for ideation Q&A response."
+    },
+    "IdeationResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "problem_statement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Problem Statement"
+        },
+        "proposed_approach": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proposed Approach"
+        },
+        "scope_assessment": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Scope Assessment"
+        },
+        "complexity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdeationComplexity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "screen_mockups": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ScreenMockup"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Screen Mockups"
+        },
+        "status": {
+          "$ref": "#/$defs/IdeationStatus"
+        },
+        "edition": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Edition",
+          "default": 1
+        },
+        "version": {
+          "type": "integer",
+          "title": "Version"
+        },
+        "assignee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assignee Id"
+        },
+        "created_by": {
+          "type": "string",
+          "title": "Created By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Labels"
+        },
+        "archived": {
+          "type": "boolean",
+          "title": "Archived",
+          "default": false
+        },
+        "pre_archive_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pre Archive Status"
+        },
+        "skip_ambiguity_gate": {
+          "type": "boolean",
+          "title": "Skip Ambiguity Gate",
+          "default": false
+        },
+        "skip_ambiguity_gate_edition": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Skip Ambiguity Gate Edition"
+        },
+        "cancellation_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cancellation Reason"
+        },
+        "cancelled_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cancelled At"
+        },
+        "cancelled_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cancelled By"
+        },
+        "refinements": {
+          "items": {
+            "$ref": "#/$defs/RefinementSummary"
+          },
+          "type": "array",
+          "title": "Refinements",
+          "default": []
+        },
+        "stories": {
+          "items": {
+            "$ref": "#/$defs/StorySummary"
+          },
+          "type": "array",
+          "title": "Stories",
+          "default": []
+        },
+        "specs": {
+          "items": {
+            "$ref": "#/$defs/SpecSummary"
+          },
+          "type": "array",
+          "title": "Specs",
+          "default": []
+        },
+        "knowledge_bases": {
+          "items": {
+            "$ref": "#/$defs/IdeationKnowledgeSummary"
+          },
+          "type": "array",
+          "title": "Knowledge Bases",
+          "default": []
+        },
+        "architecture_designs": {
+          "items": {
+            "$ref": "#/$defs/ArchitectureDesignSummary"
+          },
+          "type": "array",
+          "title": "Architecture Designs",
+          "default": []
+        },
+        "qa_items": {
+          "items": {
+            "$ref": "#/$defs/IdeationQAResponse"
+          },
+          "type": "array",
+          "title": "Qa Items",
+          "default": []
+        },
+        "qa_readiness": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Qa Readiness"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "board_id",
+        "title",
+        "description",
+        "problem_statement",
+        "proposed_approach",
+        "scope_assessment",
+        "complexity",
+        "status",
+        "version",
+        "assignee_id",
+        "created_by",
+        "created_at",
+        "updated_at",
+        "labels"
+      ],
+      "title": "IdeationResponse",
+      "description": "Schema for full ideation response."
+    },
+    "IdeationStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "evaluating",
+        "done",
+        "cancelled"
+      ],
+      "title": "IdeationStatus",
+      "description": "Ideation lifecycle status."
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    },
+    "MockupAnnotation": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "text": {
+          "type": "string",
+          "title": "Text"
+        },
+        "author_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Author Id"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "MockupAnnotation",
+      "description": "A design note attached to a screen."
+    },
+    "RefinementKnowledgeSummary": {
+      "properties": {
+        "governance_metadata": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Governance Metadata"
+        },
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "refinement_id": {
+          "type": "string",
+          "title": "Refinement Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "mime_type": {
+          "type": "string",
+          "title": "Mime Type"
+        },
+        "source_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Type"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Id"
+        },
+        "source_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Title"
+        },
+        "source_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Version"
+        },
+        "source_kb_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Kb Id"
+        },
+        "root_source_kb_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Root Source Kb Id"
+        },
+        "immediate_parent_kb_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Immediate Parent Kb Id"
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Hash"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "governance": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Governance",
+          "readOnly": true
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "refinement_id",
+        "title",
+        "description",
+        "mime_type",
+        "created_at",
+        "governance"
+      ],
+      "title": "RefinementKnowledgeSummary",
+      "description": "Lightweight refinement KB summary (without content)."
+    },
+    "RefinementQAChoiceOption": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "label": {
+          "type": "string",
+          "title": "Label"
+        },
+        "recommended": {
+          "type": "boolean",
+          "title": "Recommended",
+          "default": false
+        },
+        "tradeoff": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tradeoff"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "RefinementQAChoiceOption",
+      "description": "A single option in a refinement Q&A choice question."
+    },
+    "RefinementQAResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "refinement_id": {
+          "type": "string",
+          "title": "Refinement Id"
+        },
+        "question": {
+          "type": "string",
+          "title": "Question"
+        },
+        "question_type": {
+          "type": "string",
+          "title": "Question Type",
+          "default": "text"
+        },
+        "choices": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/RefinementQAChoiceOption"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Choices"
+        },
+        "allow_free_text": {
+          "type": "boolean",
+          "title": "Allow Free Text",
+          "default": false
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answer"
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected"
+        },
+        "asked_by": {
+          "type": "string",
+          "title": "Asked By"
+        },
+        "answered_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "answered_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "refinement_id",
+        "question",
+        "answer",
+        "asked_by",
+        "answered_by",
+        "created_at",
+        "answered_at"
+      ],
+      "title": "RefinementQAResponse",
+      "description": "Schema for refinement Q&A response."
+    },
+    "RefinementResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "ideation_id": {
+          "type": "string",
+          "title": "Ideation Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "in_scope": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "In Scope"
+        },
+        "out_of_scope": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Out Of Scope"
+        },
+        "analysis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Analysis"
+        },
+        "decisions": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Decisions"
+        },
+        "screen_mockups": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ScreenMockup"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Screen Mockups"
+        },
+        "status": {
+          "$ref": "#/$defs/RefinementStatus"
+        },
+        "edition": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Edition",
+          "default": 1
+        },
+        "version": {
+          "type": "integer",
+          "title": "Version"
+        },
+        "delivery_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryContext"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assignee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assignee Id"
+        },
+        "created_by": {
+          "type": "string",
+          "title": "Created By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Labels"
+        },
+        "archived": {
+          "type": "boolean",
+          "title": "Archived",
+          "default": false
+        },
+        "pre_archive_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pre Archive Status"
+        },
+        "skip_ambiguity_gate": {
+          "type": "boolean",
+          "title": "Skip Ambiguity Gate",
+          "default": false
+        },
+        "skip_ambiguity_gate_edition": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Skip Ambiguity Gate Edition"
+        },
+        "cancellation_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cancellation Reason"
+        },
+        "cancelled_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cancelled At"
+        },
+        "cancelled_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cancelled By"
+        },
+        "specs": {
+          "items": {
+            "$ref": "#/$defs/SpecSummary"
+          },
+          "type": "array",
+          "title": "Specs",
+          "default": []
+        },
+        "knowledge_bases": {
+          "items": {
+            "$ref": "#/$defs/RefinementKnowledgeSummary"
+          },
+          "type": "array",
+          "title": "Knowledge Bases",
+          "default": []
+        },
+        "architecture_designs": {
+          "items": {
+            "$ref": "#/$defs/ArchitectureDesignSummary"
+          },
+          "type": "array",
+          "title": "Architecture Designs",
+          "default": []
+        },
+        "qa_items": {
+          "items": {
+            "$ref": "#/$defs/RefinementQAResponse"
+          },
+          "type": "array",
+          "title": "Qa Items",
+          "default": []
+        },
+        "qa_readiness": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Qa Readiness"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "ideation_id",
+        "board_id",
+        "title",
+        "description",
+        "in_scope",
+        "out_of_scope",
+        "analysis",
+        "decisions",
+        "status",
+        "version",
+        "assignee_id",
+        "created_by",
+        "created_at",
+        "updated_at",
+        "labels"
+      ],
+      "title": "RefinementResponse",
+      "description": "Schema for full refinement response."
+    },
+    "RefinementStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "done",
+        "cancelled"
+      ],
+      "title": "RefinementStatus",
+      "description": "Refinement lifecycle status."
+    },
+    "RefinementSummary": {
+      "properties": {
+        "open_qa_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Open Qa Count"
+        },
+        "active_spec_count": {
+          "type": "integer",
+          "title": "Active Spec Count",
+          "default": 0
+        },
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "ideation_id": {
+          "type": "string",
+          "title": "Ideation Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "status": {
+          "$ref": "#/$defs/RefinementStatus"
+        },
+        "edition": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Edition",
+          "default": 1
+        },
+        "version": {
+          "type": "integer",
+          "title": "Version"
+        },
+        "delivery_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryContext"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assignee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assignee Id"
+        },
+        "created_by": {
+          "type": "string",
+          "title": "Created By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Labels"
+        },
+        "archived": {
+          "type": "boolean",
+          "title": "Archived",
+          "default": false
+        },
+        "pre_archive_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pre Archive Status"
+        },
+        "skip_ambiguity_gate": {
+          "type": "boolean",
+          "title": "Skip Ambiguity Gate",
+          "default": false
+        },
+        "skip_ambiguity_gate_edition": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Skip Ambiguity Gate Edition"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "ideation_id",
+        "board_id",
+        "title",
+        "description",
+        "status",
+        "version",
+        "assignee_id",
+        "created_by",
+        "created_at",
+        "updated_at",
+        "labels"
+      ],
+      "title": "RefinementSummary",
+      "description": "Schema for refinement summary."
+    },
+    "RelationItem": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "structure_relation",
+          "title": "Kind"
+        },
+        "source_type": {
+          "type": "string",
+          "title": "Source Type"
+        },
+        "source_ref": {
+          "type": "string",
+          "title": "Source Ref"
+        },
+        "relation": {
+          "type": "string",
+          "title": "Relation"
+        },
+        "target_type": {
+          "type": "string",
+          "title": "Target Type"
+        },
+        "target_ref": {
+          "type": "string",
+          "title": "Target Ref"
+        },
+        "rule_id": {
+          "type": "string",
+          "title": "Rule Id"
+        },
+        "layer": {
+          "type": "string",
+          "title": "Layer"
+        },
+        "created_by": {
+          "type": "string",
+          "title": "Created By"
+        },
+        "observation": {
+          "type": "string",
+          "enum": [
+            "observed_expected",
+            "graph_only",
+            "not_found_in_projection"
+          ],
+          "title": "Observation"
+        },
+        "authority": {
+          "type": "string",
+          "const": "structural_observation_not_delivery_proof",
+          "title": "Authority"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "kind",
+        "source_type",
+        "source_ref",
+        "relation",
+        "target_type",
+        "target_ref",
+        "rule_id",
+        "layer",
+        "created_by",
+        "observation",
+        "authority"
+      ],
+      "title": "RelationItem"
+    },
+    "ScreenMockup": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "screen_type": {
+          "type": "string",
+          "title": "Screen Type",
+          "default": "page"
+        },
+        "html_content": {
+          "type": "string",
+          "title": "Html Content",
+          "default": ""
+        },
+        "annotations": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/MockupAnnotation"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Annotations"
+        },
+        "order": {
+          "type": "integer",
+          "title": "Order",
+          "default": 0
+        },
+        "design_system_ref": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Design System Ref"
+        },
+        "design_system_evidence": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Design System Evidence"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "ScreenMockup",
+      "description": "A single screen/view in the mockup set. Contains HTML+Tailwind content."
+    },
+    "SpecDeliveryContextProvenance": {
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/DeliveryContext"
+        },
+        "inherited_value": {
+          "$ref": "#/$defs/DeliveryContext"
+        },
+        "source_refinement_id": {
+          "type": "string",
+          "title": "Source Refinement Id"
+        },
+        "source_refinement_version": {
+          "type": "integer",
+          "title": "Source Refinement Version"
+        },
+        "override_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Override Reason"
+        }
+      },
+      "type": "object",
+      "required": [
+        "value",
+        "inherited_value",
+        "source_refinement_id",
+        "source_refinement_version"
+      ],
+      "title": "SpecDeliveryContextProvenance",
+      "description": "Versioned provenance for the delivery context materialized on a Spec."
+    },
+    "SpecStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "validated",
+        "in_progress",
+        "done",
+        "cancelled"
+      ],
+      "title": "SpecStatus",
+      "description": "Spec lifecycle status."
+    },
+    "SpecSummary": {
+      "properties": {
+        "open_qa_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Open Qa Count"
+        },
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "status": {
+          "$ref": "#/$defs/SpecStatus"
+        },
+        "edition": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Edition",
+          "description": "Human-facing Spec edition; advances only when re-entering draft.",
+          "default": 1
+        },
+        "last_started_edition": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Started Edition",
+          "description": "Most recent human lifecycle edition that began execution."
+        },
+        "version": {
+          "type": "integer",
+          "title": "Version",
+          "description": "Technical revision used for concurrency and currentness."
+        },
+        "assignee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assignee Id"
+        },
+        "created_by": {
+          "type": "string",
+          "title": "Created By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Labels"
+        },
+        "ideation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ideation Id"
+        },
+        "refinement_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Refinement Id"
+        },
+        "source_refinement_snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Refinement Snapshot Id"
+        },
+        "source_refinement_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Refinement Version"
+        },
+        "delivery_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliveryContext"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delivery_context_provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpecDeliveryContextProvenance"
+            },
+            {
+              "$ref": "#/$defs/DirectSpecDeliveryContextProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Delivery Context Provenance"
+        },
+        "source_context_manifest": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Context Manifest"
+        },
+        "source_context_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Context Sha256"
+        },
+        "architecture_designs": {
+          "items": {
+            "$ref": "#/$defs/ArchitectureDesignSummary"
+          },
+          "type": "array",
+          "title": "Architecture Designs",
+          "default": []
+        },
+        "archived": {
+          "type": "boolean",
+          "title": "Archived",
+          "default": false
+        },
+        "pre_archive_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pre Archive Status"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "board_id",
+        "title",
+        "description",
+        "status",
+        "version",
+        "assignee_id",
+        "created_by",
+        "created_at",
+        "updated_at",
+        "labels"
+      ],
+      "title": "SpecSummary",
+      "description": "Schema for spec summary (without nested cards)."
+    },
+    "StoryIdeationLinkResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "story_id": {
+          "type": "string",
+          "title": "Story Id"
+        },
+        "ideation_id": {
+          "type": "string",
+          "title": "Ideation Id"
+        },
+        "created_by": {
+          "type": "string",
+          "title": "Created By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "board_id",
+        "story_id",
+        "ideation_id",
+        "created_by",
+        "created_at"
+      ],
+      "title": "StoryIdeationLinkResponse",
+      "description": "Schema for the simple Story-Ideation link."
+    },
+    "StoryResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "topic_id": {
+          "type": "string",
+          "title": "Topic Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description"
+        },
+        "actor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor"
+        },
+        "goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Goal"
+        },
+        "benefit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Benefit"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Labels"
+        },
+        "status": {
+          "$ref": "#/$defs/StoryStatus"
+        },
+        "assignee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assignee Id"
+        },
+        "created_by": {
+          "type": "string",
+          "title": "Created By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        },
+        "archived": {
+          "type": "boolean",
+          "title": "Archived",
+          "default": false
+        },
+        "pre_archive_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pre Archive Status"
+        },
+        "screen_mockups": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ScreenMockup"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Screen Mockups"
+        },
+        "ideation_links": {
+          "items": {
+            "$ref": "#/$defs/StoryIdeationLinkResponse"
+          },
+          "type": "array",
+          "title": "Ideation Links",
+          "default": []
+        },
+        "topic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TopicResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "board_id",
+        "topic_id",
+        "title",
+        "description",
+        "actor",
+        "goal",
+        "benefit",
+        "labels",
+        "status",
+        "assignee_id",
+        "created_by",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "StoryResponse",
+      "description": "Full Story response."
+    },
+    "StoryStatus": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "triage",
+        "ready",
+        "converted"
+      ],
+      "title": "StoryStatus",
+      "description": "Story lifecycle status."
+    },
+    "StorySummary": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "topic_id": {
+          "type": "string",
+          "title": "Topic Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description"
+        },
+        "actor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actor"
+        },
+        "goal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Goal"
+        },
+        "benefit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Benefit"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Labels"
+        },
+        "status": {
+          "$ref": "#/$defs/StoryStatus"
+        },
+        "assignee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assignee Id"
+        },
+        "created_by": {
+          "type": "string",
+          "title": "Created By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        },
+        "archived": {
+          "type": "boolean",
+          "title": "Archived",
+          "default": false
+        },
+        "pre_archive_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pre Archive Status"
+        },
+        "screen_mockups": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ScreenMockup"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Screen Mockups"
+        },
+        "ideation_links": {
+          "items": {
+            "$ref": "#/$defs/StoryIdeationLinkResponse"
+          },
+          "type": "array",
+          "title": "Ideation Links",
+          "default": []
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "board_id",
+        "topic_id",
+        "title",
+        "description",
+        "actor",
+        "goal",
+        "benefit",
+        "labels",
+        "status",
+        "assignee_id",
+        "created_by",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "StorySummary",
+      "description": "Schema for Story list responses."
+    },
+    "TopicResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "archived": {
+          "type": "boolean",
+          "title": "Archived",
+          "default": false
+        },
+        "created_by": {
+          "type": "string",
+          "title": "Created By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "board_id",
+        "name",
+        "description",
+        "created_by",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "TopicResponse",
+      "description": "Schema for Topic responses."
+    }
+  }
+}

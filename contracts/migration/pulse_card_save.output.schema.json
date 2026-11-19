@@ -1,0 +1,1955 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_card_save:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "card": {
+          "$ref": "#/$defs/CardResponse"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LitePending"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "card",
+        "revision",
+        "blockers"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "ArchitectureDesignSummary": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "parent_type": {
+          "type": "string",
+          "enum": [
+            "ideation",
+            "refinement",
+            "spec",
+            "card"
+          ],
+          "title": "Parent Type"
+        },
+        "parent_id": {
+          "type": "string",
+          "title": "Parent Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "version": {
+          "type": "integer",
+          "title": "Version"
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Ref"
+        },
+        "source_design_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Design Id"
+        },
+        "source_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Version"
+        },
+        "stale": {
+          "type": "boolean",
+          "title": "Stale",
+          "default": false
+        },
+        "breaking_change_flag": {
+          "type": "boolean",
+          "title": "Breaking Change Flag",
+          "default": false
+        },
+        "requires_arch_review": {
+          "type": "boolean",
+          "title": "Requires Arch Review",
+          "default": false
+        },
+        "diagrams_count": {
+          "type": "integer",
+          "title": "Diagrams Count",
+          "default": 0
+        },
+        "adapter_payload_refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Adapter Payload Refs"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "board_id",
+        "parent_type",
+        "parent_id",
+        "title",
+        "version",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "ArchitectureDesignSummary",
+      "description": "Lightweight architecture design summary without heavy diagram payloads."
+    },
+    "AttachmentResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "card_id": {
+          "type": "string",
+          "title": "Card Id"
+        },
+        "filename": {
+          "type": "string",
+          "title": "Filename"
+        },
+        "original_filename": {
+          "type": "string",
+          "title": "Original Filename"
+        },
+        "mime_type": {
+          "type": "string",
+          "title": "Mime Type"
+        },
+        "size": {
+          "type": "integer",
+          "title": "Size"
+        },
+        "uploaded_by": {
+          "type": "string",
+          "title": "Uploaded By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "card_id",
+        "filename",
+        "original_filename",
+        "mime_type",
+        "size",
+        "uploaded_by",
+        "created_at"
+      ],
+      "title": "AttachmentResponse",
+      "description": "Schema for attachment response."
+    },
+    "CardPriority": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "very_high",
+        "high",
+        "medium",
+        "low",
+        "none"
+      ],
+      "title": "CardPriority",
+      "description": "Card priority levels."
+    },
+    "CardResponse": {
+      "properties": {
+        "missing_link_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MissingLinkContext"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "readOnly": true
+        },
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "spec_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Spec Id"
+        },
+        "scenario_reference_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CardScenarioReferenceContext"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Authorized current scenario-reference read; null means not observed.",
+          "readOnly": true
+        },
+        "validation_config": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResolvedTaskValidationConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Effective Core task-validation policy for this read; null when its source is unavailable.",
+          "readOnly": true
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "details": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Details"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "validation",
+            "rejected",
+            "on_hold",
+            "done",
+            "cancelled"
+          ],
+          "title": "Status"
+        },
+        "subject_version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Subject Version",
+          "description": "Current card policy-subject revision; pass this value as expected_subject_version when recording an assessment."
+        },
+        "priority": {
+          "$ref": "#/$defs/CardPriority"
+        },
+        "position": {
+          "type": "integer",
+          "title": "Position"
+        },
+        "assignee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assignee Id"
+        },
+        "created_by": {
+          "type": "string",
+          "title": "Created By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        },
+        "due_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Due Date"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Labels"
+        },
+        "test_scenario_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Test Scenario Ids"
+        },
+        "screen_mockups": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ScreenMockup"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Screen Mockups"
+        },
+        "knowledge_bases": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Knowledge Bases"
+        },
+        "conclusions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ConclusionEntry"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Conclusions"
+        },
+        "architecture_designs": {
+          "items": {
+            "$ref": "#/$defs/ArchitectureDesignSummary"
+          },
+          "type": "array",
+          "title": "Architecture Designs",
+          "default": []
+        },
+        "attachments": {
+          "items": {
+            "$ref": "#/$defs/AttachmentResponse"
+          },
+          "type": "array",
+          "title": "Attachments",
+          "default": []
+        },
+        "qa_items": {
+          "items": {
+            "$ref": "#/$defs/QAResponse"
+          },
+          "type": "array",
+          "title": "Qa Items",
+          "default": []
+        },
+        "comments": {
+          "items": {
+            "$ref": "#/$defs/CommentResponse"
+          },
+          "type": "array",
+          "title": "Comments",
+          "default": []
+        },
+        "card_type": {
+          "type": "string",
+          "title": "Card Type",
+          "default": "normal"
+        },
+        "origin_task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Origin Task Id"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Severity"
+        },
+        "expected_behavior": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Behavior"
+        },
+        "observed_behavior": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observed Behavior"
+        },
+        "steps_to_reproduce": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Steps To Reproduce"
+        },
+        "action_plan": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Action Plan"
+        },
+        "linked_test_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Test Task Ids"
+        },
+        "skip_task_requirement_link_gate": {
+          "type": "boolean",
+          "title": "Skip Task Requirement Link Gate",
+          "default": false
+        },
+        "validations": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Validations"
+        },
+        "rejection_records": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Rejection Records"
+        },
+        "current_rejection_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Rejection Kind"
+        },
+        "current_rejection_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Rejection Id"
+        },
+        "current_rejection_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Rejection Code"
+        },
+        "current_rejection_summary": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1024
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Rejection Summary"
+        },
+        "archived": {
+          "type": "boolean",
+          "title": "Archived",
+          "default": false
+        },
+        "pre_archive_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pre Archive Status"
+        },
+        "cancellation_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cancellation Reason"
+        },
+        "cancelled_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cancelled At"
+        },
+        "cancelled_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cancelled By"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "board_id",
+        "title",
+        "description",
+        "details",
+        "status",
+        "subject_version",
+        "priority",
+        "position",
+        "assignee_id",
+        "created_by",
+        "created_at",
+        "updated_at",
+        "due_date",
+        "labels"
+      ],
+      "title": "CardResponse",
+      "description": "Schema for card response."
+    },
+    "CardScenarioReferenceContext": {
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "card-scenario-reference-context/v1",
+          "title": "Contract Version",
+          "default": "card-scenario-reference-context/v1"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "available",
+            "not_authorized",
+            "unavailable"
+          ],
+          "title": "Status"
+        },
+        "source_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Fingerprint"
+        },
+        "finding_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finding Count"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/ScenarioReferenceFindingView"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "title": "Findings"
+        },
+        "truncated": {
+          "type": "boolean",
+          "title": "Truncated",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "title": "CardScenarioReferenceContext"
+    },
+    "ChoiceOption": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "label": {
+          "type": "string",
+          "title": "Label"
+        },
+        "recommended": {
+          "type": "boolean",
+          "title": "Recommended",
+          "default": false
+        },
+        "tradeoff": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tradeoff"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "ChoiceOption",
+      "description": "A single option in a choice board."
+    },
+    "ChoiceResponse": {
+      "properties": {
+        "responder_id": {
+          "type": "string",
+          "title": "Responder Id"
+        },
+        "responder_name": {
+          "type": "string",
+          "title": "Responder Name"
+        },
+        "selected": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Selected",
+          "default": []
+        },
+        "free_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Free Text"
+        }
+      },
+      "type": "object",
+      "required": [
+        "responder_id",
+        "responder_name"
+      ],
+      "title": "ChoiceResponse",
+      "description": "A response to a choice board."
+    },
+    "CommentResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "card_id": {
+          "type": "string",
+          "title": "Card Id"
+        },
+        "content": {
+          "type": "string",
+          "title": "Content"
+        },
+        "author_id": {
+          "type": "string",
+          "title": "Author Id"
+        },
+        "comment_type": {
+          "type": "string",
+          "title": "Comment Type",
+          "default": "text"
+        },
+        "choices": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ChoiceOption"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Choices"
+        },
+        "responses": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ChoiceResponse"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Responses"
+        },
+        "allow_free_text": {
+          "type": "boolean",
+          "title": "Allow Free Text",
+          "default": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "card_id",
+        "content",
+        "author_id",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "CommentResponse",
+      "description": "Schema for comment response."
+    },
+    "ConclusionEntry": {
+      "properties": {
+        "text": {
+          "type": "string",
+          "title": "Text"
+        },
+        "author_id": {
+          "type": "string",
+          "title": "Author Id"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "completeness": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Completeness"
+        },
+        "completeness_justification": {
+          "type": "string",
+          "title": "Completeness Justification"
+        },
+        "drift": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Drift"
+        },
+        "drift_justification": {
+          "type": "string",
+          "title": "Drift Justification"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "move_to_validation",
+            "move_to_done"
+          ],
+          "title": "Source"
+        },
+        "impact_evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImpactEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delivery_manifest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DeliverySelectionManifest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "required": [
+        "text",
+        "author_id",
+        "created_at",
+        "completeness",
+        "completeness_justification",
+        "drift",
+        "drift_justification",
+        "source"
+      ],
+      "title": "ConclusionEntry",
+      "description": "A single conclusion entry (full projection).\n\nRead-tolerant for ``impact_evidence`` (FR-3): a malformed or\nunknown-version stored block normalizes to ``None`` instead of failing\nthe card read. Write strictness lives in ``CardMove``/MCP input parsing,\nnever here."
+    },
+    "DeliveryImpactBasis": {
+      "properties": {
+        "source_ref": {
+          "type": "string",
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Ref"
+        },
+        "source_identity_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Identity Sha256"
+        },
+        "base_revision": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+          "title": "Base Revision"
+        },
+        "result_revision": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+          "title": "Result Revision"
+        },
+        "observation_receipt_id": {
+          "type": "string",
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Observation Receipt Id"
+        },
+        "record_ids": {
+          "items": {
+            "type": "string",
+            "maxLength": 512,
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "type": "array",
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Record Ids"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "source_ref",
+        "source_identity_sha256",
+        "base_revision",
+        "result_revision",
+        "observation_receipt_id",
+        "record_ids"
+      ],
+      "title": "DeliveryImpactBasis"
+    },
+    "DeliverySelectedRecord": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "implementation",
+            "test",
+            "progress"
+          ],
+          "title": "Kind"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "sha256"
+      ],
+      "title": "DeliverySelectedRecord"
+    },
+    "DeliverySelectionManifest": {
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "card-delivery-selection/v2",
+          "title": "Contract Version"
+        },
+        "board_id": {
+          "type": "string",
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Board Id"
+        },
+        "card_id": {
+          "type": "string",
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Card Id"
+        },
+        "spec_id": {
+          "type": "string",
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Spec Id"
+        },
+        "spec_edition": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Spec Edition"
+        },
+        "card_version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Card Version"
+        },
+        "delivery_revision": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Delivery Revision"
+        },
+        "scope_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Scope Sha256"
+        },
+        "impact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Impact Sha256"
+        },
+        "records": {
+          "items": {
+            "$ref": "#/$defs/DeliverySelectedRecord"
+          },
+          "type": "array",
+          "maxItems": 200,
+          "title": "Records"
+        },
+        "impact_basis": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DeliveryImpactBasis"
+              },
+              "type": "array",
+              "maxItems": 200,
+              "minItems": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Impact Basis"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "contract_version",
+        "board_id",
+        "card_id",
+        "spec_id",
+        "spec_edition",
+        "card_version",
+        "delivery_revision",
+        "scope_sha256",
+        "impact_sha256",
+        "records",
+        "impact_basis",
+        "sha256"
+      ],
+      "title": "DeliverySelectionManifest"
+    },
+    "ImpactEvidence": {
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "const": 1,
+          "default": 1
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceFile"
+          },
+          "type": "array",
+          "maxItems": 200
+        },
+        "symbols": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceSymbol"
+          },
+          "type": "array",
+          "maxItems": 200
+        },
+        "surfaces": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceSurface"
+          },
+          "type": "array",
+          "maxItems": 50
+        },
+        "tests": {
+          "items": {
+            "$ref": "#/$defs/ImpactEvidenceTest"
+          },
+          "type": "array",
+          "maxItems": 100
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "maxItems": 50
+        }
+      },
+      "additionalProperties": false,
+      "type": "object"
+    },
+    "ImpactEvidenceFile": {
+      "properties": {
+        "repo": {
+          "type": "string",
+          "enum": [
+            "core",
+            "community"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        },
+        "change_kind": {
+          "type": "string",
+          "enum": [
+            "created",
+            "modified",
+            "deleted",
+            "renamed"
+          ]
+        },
+        "previous_path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2000,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "repo",
+        "path",
+        "change_kind"
+      ]
+    },
+    "ImpactEvidenceSurface": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "rest_route",
+            "mcp_tool",
+            "mcp_resource",
+            "ui_component",
+            "table",
+            "cli_command",
+            "event",
+            "migration",
+            "other"
+          ]
+        },
+        "identifier": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "kind",
+        "identifier"
+      ]
+    },
+    "ImpactEvidenceSymbol": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "function",
+            "class",
+            "method",
+            "component",
+            "port",
+            "other"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "created",
+            "modified",
+            "deleted"
+          ]
+        },
+        "repo": {
+          "type": "string",
+          "enum": [
+            "core",
+            "community"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "action",
+        "repo",
+        "file"
+      ]
+    },
+    "ImpactEvidenceTest": {
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "added",
+            "updated"
+          ]
+        },
+        "repo": {
+          "type": "string",
+          "enum": [
+            "core",
+            "community"
+          ]
+        },
+        "test_file_path": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1
+        },
+        "test_function": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scenario_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "action",
+        "repo",
+        "test_file_path"
+      ]
+    },
+    "LiteEntityReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    },
+    "LitePending": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "source_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "source_ref",
+        "blocking",
+        "reason",
+        "next_action"
+      ]
+    },
+    "MissingLinkContext": {
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "available",
+            "not_authorized",
+            "unavailable"
+          ],
+          "title": "Status"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "advisory",
+                "blocking"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mode"
+        },
+        "authority": {
+          "type": "string",
+          "const": "relational_source",
+          "title": "Authority",
+          "default": "relational_source"
+        },
+        "would_block_done": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Would Block Done"
+        },
+        "finding_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finding Count"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/MissingLinkFindingView"
+          },
+          "type": "array",
+          "maxItems": 20,
+          "title": "Findings"
+        },
+        "truncated": {
+          "type": "boolean",
+          "title": "Truncated",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "title": "MissingLinkContext",
+      "description": "An authorized observation, never an input to a later transition."
+    },
+    "MissingLinkFindingView": {
+      "properties": {
+        "source_ref": {
+          "type": "string",
+          "title": "Source Ref"
+        },
+        "field": {
+          "type": "string",
+          "title": "Field"
+        },
+        "target_ref": {
+          "type": "string",
+          "title": "Target Ref"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "target_absent",
+            "target_ambiguous",
+            "target_out_of_scope"
+          ],
+          "title": "Reason"
+        },
+        "correction_operation": {
+          "type": "string",
+          "title": "Correction Operation"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "source_ref",
+        "field",
+        "target_ref",
+        "reason",
+        "correction_operation"
+      ],
+      "title": "MissingLinkFindingView"
+    },
+    "MockupAnnotation": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "text": {
+          "type": "string",
+          "title": "Text"
+        },
+        "author_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Author Id"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "MockupAnnotation",
+      "description": "A design note attached to a screen."
+    },
+    "QAResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "card_id": {
+          "type": "string",
+          "title": "Card Id"
+        },
+        "question": {
+          "type": "string",
+          "title": "Question"
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answer"
+        },
+        "asked_by": {
+          "type": "string",
+          "title": "Asked By"
+        },
+        "answered_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "answered_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "card_id",
+        "question",
+        "answer",
+        "asked_by",
+        "answered_by",
+        "created_at",
+        "answered_at"
+      ],
+      "title": "QAResponse",
+      "description": "Schema for Q&A response."
+    },
+    "ResolvedTaskValidationConfig": {
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "title": "Required"
+        },
+        "min_confidence": {
+          "type": "integer",
+          "title": "Min Confidence"
+        },
+        "min_completeness": {
+          "type": "integer",
+          "title": "Min Completeness"
+        },
+        "max_drift": {
+          "type": "integer",
+          "title": "Max Drift"
+        },
+        "resolved_from": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "board",
+            "default"
+          ],
+          "title": "Resolved From"
+        },
+        "resolved_sources": {
+          "$ref": "#/$defs/ResolvedTaskValidationSources"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "required",
+        "min_confidence",
+        "min_completeness",
+        "max_drift",
+        "resolved_from",
+        "resolved_sources"
+      ],
+      "title": "ResolvedTaskValidationConfig",
+      "description": "Read projection of the Core policy; never an editable Card override."
+    },
+    "ResolvedTaskValidationSources": {
+      "properties": {
+        "required": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "board",
+            "default"
+          ],
+          "title": "Required"
+        },
+        "min_confidence": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "board",
+            "default"
+          ],
+          "title": "Min Confidence"
+        },
+        "min_completeness": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "board",
+            "default"
+          ],
+          "title": "Min Completeness"
+        },
+        "max_drift": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "board",
+            "default"
+          ],
+          "title": "Max Drift"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "required",
+        "min_confidence",
+        "min_completeness",
+        "max_drift"
+      ],
+      "title": "ResolvedTaskValidationSources"
+    },
+    "ScenarioReferenceFindingView": {
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "title": "Finding Id"
+        },
+        "source_selector": {
+          "type": "string",
+          "title": "Source Selector"
+        },
+        "target_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Ref"
+        },
+        "reason_code": {
+          "type": "string",
+          "enum": [
+            "parent_absent",
+            "target_absent",
+            "target_ambiguous",
+            "source_disagreement"
+          ],
+          "title": "Reason Code"
+        },
+        "correction_surface": {
+          "type": "string",
+          "enum": [
+            "card_scenario_links",
+            "spec_test_scenarios",
+            "card_and_spec_scenario_links"
+          ],
+          "title": "Correction Surface"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "finding_id",
+        "source_selector",
+        "target_ref",
+        "reason_code",
+        "correction_surface"
+      ],
+      "title": "ScenarioReferenceFindingView"
+    },
+    "ScreenMockup": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "screen_type": {
+          "type": "string",
+          "title": "Screen Type",
+          "default": "page"
+        },
+        "html_content": {
+          "type": "string",
+          "title": "Html Content",
+          "default": ""
+        },
+        "annotations": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/MockupAnnotation"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Annotations"
+        },
+        "order": {
+          "type": "integer",
+          "title": "Order",
+          "default": 0
+        },
+        "design_system_ref": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Design System Ref"
+        },
+        "design_system_evidence": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Design System Evidence"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "ScreenMockup",
+      "description": "A single screen/view in the mockup set. Contains HTML+Tailwind content."
+    }
+  }
+}

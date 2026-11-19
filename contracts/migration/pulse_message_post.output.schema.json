@@ -1,0 +1,746 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_message_post:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "message": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CommentResponse"
+            },
+            {
+              "$ref": "#/$defs/QAResponse"
+            },
+            {
+              "$ref": "#/$defs/SpecQAResponse"
+            },
+            {
+              "$ref": "#/$defs/IdeationQAResponse"
+            },
+            {
+              "$ref": "#/$defs/RefinementQAResponse"
+            }
+          ]
+        },
+        "thread_revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "message",
+        "thread_revision"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "ChoiceOption": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "label": {
+          "type": "string",
+          "title": "Label"
+        },
+        "recommended": {
+          "type": "boolean",
+          "title": "Recommended",
+          "default": false
+        },
+        "tradeoff": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tradeoff"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "ChoiceOption",
+      "description": "A single option in a choice board."
+    },
+    "ChoiceResponse": {
+      "properties": {
+        "responder_id": {
+          "type": "string",
+          "title": "Responder Id"
+        },
+        "responder_name": {
+          "type": "string",
+          "title": "Responder Name"
+        },
+        "selected": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Selected",
+          "default": []
+        },
+        "free_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Free Text"
+        }
+      },
+      "type": "object",
+      "required": [
+        "responder_id",
+        "responder_name"
+      ],
+      "title": "ChoiceResponse",
+      "description": "A response to a choice board."
+    },
+    "CommentResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "card_id": {
+          "type": "string",
+          "title": "Card Id"
+        },
+        "content": {
+          "type": "string",
+          "title": "Content"
+        },
+        "author_id": {
+          "type": "string",
+          "title": "Author Id"
+        },
+        "comment_type": {
+          "type": "string",
+          "title": "Comment Type",
+          "default": "text"
+        },
+        "choices": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ChoiceOption"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Choices"
+        },
+        "responses": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ChoiceResponse"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Responses"
+        },
+        "allow_free_text": {
+          "type": "boolean",
+          "title": "Allow Free Text",
+          "default": false
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "card_id",
+        "content",
+        "author_id",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "CommentResponse",
+      "description": "Schema for comment response."
+    },
+    "IdeationQAChoiceOption": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "label": {
+          "type": "string",
+          "title": "Label"
+        },
+        "recommended": {
+          "type": "boolean",
+          "title": "Recommended",
+          "default": false
+        },
+        "tradeoff": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tradeoff"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "IdeationQAChoiceOption",
+      "description": "A single option in an ideation Q&A choice question."
+    },
+    "IdeationQAResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "ideation_id": {
+          "type": "string",
+          "title": "Ideation Id"
+        },
+        "question": {
+          "type": "string",
+          "title": "Question"
+        },
+        "question_type": {
+          "type": "string",
+          "title": "Question Type",
+          "default": "text"
+        },
+        "choices": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/IdeationQAChoiceOption"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Choices"
+        },
+        "allow_free_text": {
+          "type": "boolean",
+          "title": "Allow Free Text",
+          "default": false
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answer"
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected"
+        },
+        "asked_by": {
+          "type": "string",
+          "title": "Asked By"
+        },
+        "answered_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "answered_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "ideation_id",
+        "question",
+        "answer",
+        "asked_by",
+        "answered_by",
+        "created_at",
+        "answered_at"
+      ],
+      "title": "IdeationQAResponse",
+      "description": "Schema for ideation Q&A response."
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    },
+    "QAResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "card_id": {
+          "type": "string",
+          "title": "Card Id"
+        },
+        "question": {
+          "type": "string",
+          "title": "Question"
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answer"
+        },
+        "asked_by": {
+          "type": "string",
+          "title": "Asked By"
+        },
+        "answered_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "answered_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "card_id",
+        "question",
+        "answer",
+        "asked_by",
+        "answered_by",
+        "created_at",
+        "answered_at"
+      ],
+      "title": "QAResponse",
+      "description": "Schema for Q&A response."
+    },
+    "RefinementQAChoiceOption": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "label": {
+          "type": "string",
+          "title": "Label"
+        },
+        "recommended": {
+          "type": "boolean",
+          "title": "Recommended",
+          "default": false
+        },
+        "tradeoff": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tradeoff"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "RefinementQAChoiceOption",
+      "description": "A single option in a refinement Q&A choice question."
+    },
+    "RefinementQAResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "refinement_id": {
+          "type": "string",
+          "title": "Refinement Id"
+        },
+        "question": {
+          "type": "string",
+          "title": "Question"
+        },
+        "question_type": {
+          "type": "string",
+          "title": "Question Type",
+          "default": "text"
+        },
+        "choices": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/RefinementQAChoiceOption"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Choices"
+        },
+        "allow_free_text": {
+          "type": "boolean",
+          "title": "Allow Free Text",
+          "default": false
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answer"
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected"
+        },
+        "asked_by": {
+          "type": "string",
+          "title": "Asked By"
+        },
+        "answered_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "answered_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "refinement_id",
+        "question",
+        "answer",
+        "asked_by",
+        "answered_by",
+        "created_at",
+        "answered_at"
+      ],
+      "title": "RefinementQAResponse",
+      "description": "Schema for refinement Q&A response."
+    },
+    "SpecQAChoiceOption": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "label": {
+          "type": "string",
+          "title": "Label"
+        },
+        "recommended": {
+          "type": "boolean",
+          "title": "Recommended",
+          "default": false
+        },
+        "tradeoff": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tradeoff"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "SpecQAChoiceOption",
+      "description": "A single option in a spec Q&A choice question."
+    },
+    "SpecQAResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "spec_id": {
+          "type": "string",
+          "title": "Spec Id"
+        },
+        "question": {
+          "type": "string",
+          "title": "Question"
+        },
+        "question_type": {
+          "type": "string",
+          "title": "Question Type",
+          "default": "text"
+        },
+        "choices": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/SpecQAChoiceOption"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Choices"
+        },
+        "allow_free_text": {
+          "type": "boolean",
+          "title": "Allow Free Text",
+          "default": false
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answer"
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selected"
+        },
+        "asked_by": {
+          "type": "string",
+          "title": "Asked By"
+        },
+        "answered_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered By"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "answered_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Answered At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "spec_id",
+        "question",
+        "answer",
+        "asked_by",
+        "answered_by",
+        "created_at",
+        "answered_at"
+      ],
+      "title": "SpecQAResponse",
+      "description": "Schema for spec Q&A response."
+    }
+  }
+}

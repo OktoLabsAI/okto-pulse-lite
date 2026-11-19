@@ -1,0 +1,2135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_resource_save:input",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "knowledge"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "description": "Titulo do item de knowledge base (1-500 chars)."
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description",
+              "description": "Descricao resumida do conteudo do KB item."
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Content",
+              "description": "Conteudo do KB item (markdown por padrao)."
+            },
+            "mime_type": {
+              "type": "string",
+              "title": "Mime Type",
+              "description": "MIME type do conteudo: 'text/markdown', 'text/plain', etc.",
+              "default": "text/markdown"
+            },
+            "governance_metadata": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Governance Metadata",
+              "description": "Envelope opcional e versionado de governanca semantica. A validacao canonica ocorre no servico de aplicacao."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content",
+        "request_id"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "knowledge"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "description": "Titulo do item de knowledge base (1-500 chars)."
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description",
+              "description": "Descricao resumida do conteudo do KB item."
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Content",
+              "description": "Conteudo do KB item (markdown por padrao)."
+            },
+            "mime_type": {
+              "type": "string",
+              "title": "Mime Type",
+              "description": "MIME type do conteudo: 'text/markdown', 'text/plain', etc.",
+              "default": "text/markdown"
+            },
+            "governance_metadata": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Governance Metadata",
+              "description": "Envelope opcional e versionado de governanca semantica. A validacao canonica ocorre no servico de aplicacao."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content",
+        "request_id",
+        "resource_id",
+        "expected_revision"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "knowledge"
+        },
+        "content_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "description": "Titulo do item de knowledge base (1-500 chars)."
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description",
+              "description": "Descricao resumida do conteudo do KB item."
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Content",
+              "description": "Conteudo do KB item (markdown por padrao)."
+            },
+            "mime_type": {
+              "type": "string",
+              "title": "Mime Type",
+              "description": "MIME type do conteudo: 'text/markdown', 'text/plain', etc.",
+              "default": "text/markdown"
+            },
+            "governance_metadata": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Governance Metadata",
+              "description": "Envelope opcional e versionado de governanca semantica. A validacao canonica ocorre no servico de aplicacao."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content_ref",
+        "request_id"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "knowledge"
+        },
+        "content_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title",
+              "description": "Titulo do item de knowledge base (1-500 chars)."
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description",
+              "description": "Descricao resumida do conteudo do KB item."
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Content",
+              "description": "Conteudo do KB item (markdown por padrao)."
+            },
+            "mime_type": {
+              "type": "string",
+              "title": "Mime Type",
+              "description": "MIME type do conteudo: 'text/markdown', 'text/plain', etc.",
+              "default": "text/markdown"
+            },
+            "governance_metadata": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Governance Metadata",
+              "description": "Envelope opcional e versionado de governanca semantica. A validacao canonica ocorre no servico de aplicacao."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "content"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content_ref",
+        "request_id",
+        "resource_id",
+        "expected_revision"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "diagram"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "global_description": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Global Description"
+            },
+            "entities": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureEntity"
+              },
+              "type": "array",
+              "title": "Entities"
+            },
+            "interfaces": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureInterface"
+              },
+              "type": "array",
+              "title": "Interfaces"
+            },
+            "diagrams": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureDiagram"
+              },
+              "type": "array",
+              "title": "Diagrams"
+            },
+            "source_ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Ref"
+            },
+            "source_version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Version"
+            },
+            "source_design_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Design Id"
+            },
+            "stale": {
+              "type": "boolean",
+              "title": "Stale",
+              "default": false
+            },
+            "breaking_change_flag": {
+              "type": "boolean",
+              "title": "Breaking Change Flag",
+              "default": false
+            },
+            "requires_arch_review": {
+              "type": "boolean",
+              "title": "Requires Arch Review",
+              "default": false
+            },
+            "architecture_warning_acknowledgement": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "global_description"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content",
+        "request_id"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "diagram"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "global_description": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Global Description"
+            },
+            "entities": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureEntity"
+              },
+              "type": "array",
+              "title": "Entities"
+            },
+            "interfaces": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureInterface"
+              },
+              "type": "array",
+              "title": "Interfaces"
+            },
+            "diagrams": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureDiagram"
+              },
+              "type": "array",
+              "title": "Diagrams"
+            },
+            "source_ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Ref"
+            },
+            "source_version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Version"
+            },
+            "source_design_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Design Id"
+            },
+            "stale": {
+              "type": "boolean",
+              "title": "Stale",
+              "default": false
+            },
+            "breaking_change_flag": {
+              "type": "boolean",
+              "title": "Breaking Change Flag",
+              "default": false
+            },
+            "requires_arch_review": {
+              "type": "boolean",
+              "title": "Requires Arch Review",
+              "default": false
+            },
+            "architecture_warning_acknowledgement": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "global_description"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content",
+        "request_id",
+        "resource_id",
+        "expected_revision"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "diagram"
+        },
+        "content_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "global_description": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Global Description"
+            },
+            "entities": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureEntity"
+              },
+              "type": "array",
+              "title": "Entities"
+            },
+            "interfaces": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureInterface"
+              },
+              "type": "array",
+              "title": "Interfaces"
+            },
+            "diagrams": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureDiagram"
+              },
+              "type": "array",
+              "title": "Diagrams"
+            },
+            "source_ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Ref"
+            },
+            "source_version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Version"
+            },
+            "source_design_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Design Id"
+            },
+            "stale": {
+              "type": "boolean",
+              "title": "Stale",
+              "default": false
+            },
+            "breaking_change_flag": {
+              "type": "boolean",
+              "title": "Breaking Change Flag",
+              "default": false
+            },
+            "requires_arch_review": {
+              "type": "boolean",
+              "title": "Requires Arch Review",
+              "default": false
+            },
+            "architecture_warning_acknowledgement": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "global_description"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content_ref",
+        "request_id"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "diagram"
+        },
+        "content_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 1,
+              "title": "Title"
+            },
+            "global_description": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Global Description"
+            },
+            "entities": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureEntity"
+              },
+              "type": "array",
+              "title": "Entities"
+            },
+            "interfaces": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureInterface"
+              },
+              "type": "array",
+              "title": "Interfaces"
+            },
+            "diagrams": {
+              "items": {
+                "$ref": "#/$defs/ArchitectureDiagram"
+              },
+              "type": "array",
+              "title": "Diagrams"
+            },
+            "source_ref": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Ref"
+            },
+            "source_version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Version"
+            },
+            "source_design_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Design Id"
+            },
+            "stale": {
+              "type": "boolean",
+              "title": "Stale",
+              "default": false
+            },
+            "breaking_change_flag": {
+              "type": "boolean",
+              "title": "Breaking Change Flag",
+              "default": false
+            },
+            "requires_arch_review": {
+              "type": "boolean",
+              "title": "Requires Arch Review",
+              "default": false
+            },
+            "architecture_warning_acknowledgement": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ArchitectureWarningAcknowledgementRequest"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "global_description"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content_ref",
+        "request_id",
+        "resource_id",
+        "expected_revision"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "mockup"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "title": {
+              "type": "string",
+              "title": "Title"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description"
+            },
+            "screen_type": {
+              "type": "string",
+              "title": "Screen Type",
+              "default": "page"
+            },
+            "html_content": {
+              "type": "string",
+              "title": "Html Content",
+              "default": ""
+            },
+            "annotations": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/MockupAnnotation"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Annotations"
+            },
+            "order": {
+              "type": "integer",
+              "title": "Order",
+              "default": 0
+            },
+            "design_system_ref": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Design System Ref"
+            },
+            "design_system_evidence": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Design System Evidence"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content",
+        "request_id"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "mockup"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "title": {
+              "type": "string",
+              "title": "Title"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description"
+            },
+            "screen_type": {
+              "type": "string",
+              "title": "Screen Type",
+              "default": "page"
+            },
+            "html_content": {
+              "type": "string",
+              "title": "Html Content",
+              "default": ""
+            },
+            "annotations": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/MockupAnnotation"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Annotations"
+            },
+            "order": {
+              "type": "integer",
+              "title": "Order",
+              "default": 0
+            },
+            "design_system_ref": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Design System Ref"
+            },
+            "design_system_evidence": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Design System Evidence"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content",
+        "request_id",
+        "resource_id",
+        "expected_revision"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "mockup"
+        },
+        "content_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "title": {
+              "type": "string",
+              "title": "Title"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description"
+            },
+            "screen_type": {
+              "type": "string",
+              "title": "Screen Type",
+              "default": "page"
+            },
+            "html_content": {
+              "type": "string",
+              "title": "Html Content",
+              "default": ""
+            },
+            "annotations": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/MockupAnnotation"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Annotations"
+            },
+            "order": {
+              "type": "integer",
+              "title": "Order",
+              "default": 0
+            },
+            "design_system_ref": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Design System Ref"
+            },
+            "design_system_evidence": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Design System Evidence"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content_ref",
+        "request_id"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "mockup"
+        },
+        "content_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "title": {
+              "type": "string",
+              "title": "Title"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Description"
+            },
+            "screen_type": {
+              "type": "string",
+              "title": "Screen Type",
+              "default": "page"
+            },
+            "html_content": {
+              "type": "string",
+              "title": "Html Content",
+              "default": ""
+            },
+            "annotations": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/MockupAnnotation"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Annotations"
+            },
+            "order": {
+              "type": "integer",
+              "title": "Order",
+              "default": 0
+            },
+            "design_system_ref": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Design System Ref"
+            },
+            "design_system_evidence": {
+              "anyOf": [
+                {},
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Design System Evidence"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title"
+          ],
+          "minProperties": 1
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content_ref",
+        "request_id",
+        "resource_id",
+        "expected_revision"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "attachment"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mime_type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content",
+        "request_id"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "attachment"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mime_type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content",
+        "request_id",
+        "resource_id",
+        "expected_revision"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "attachment"
+        },
+        "content_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mime_type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content_ref",
+        "request_id"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "resource_type": {
+          "const": "attachment"
+        },
+        "content_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mime_type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "resource_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "scope_ref",
+        "resource_type",
+        "content_ref",
+        "request_id",
+        "resource_id",
+        "expected_revision"
+      ]
+    }
+  ],
+  "$defs": {
+    "ArchitectureDiagram": {
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Title"
+        },
+        "diagram_type": {
+          "type": "string",
+          "enum": [
+            "context",
+            "container",
+            "component",
+            "sequence",
+            "deployment",
+            "data_flow",
+            "other"
+          ],
+          "title": "Diagram Type",
+          "default": "other"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "excalidraw_json",
+            "mermaid",
+            "svg",
+            "plantuml",
+            "c4",
+            "raw"
+          ],
+          "title": "Format",
+          "default": "excalidraw_json"
+        },
+        "is_conceptual": {
+          "type": "boolean",
+          "title": "Is Conceptual",
+          "default": false
+        },
+        "connectivity_justifications": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Connectivity Justifications"
+        },
+        "adapter_payload_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Adapter Payload Ref"
+        },
+        "adapter_payload": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Adapter Payload"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "order_index": {
+          "type": "integer",
+          "title": "Order Index",
+          "default": 0
+        },
+        "content_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content Hash"
+        },
+        "preview_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Preview Ref"
+        },
+        "render_metadata": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Render Metadata"
+        },
+        "size_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Size Bytes"
+        },
+        "source_diagram_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Diagram Id"
+        },
+        "source_payload_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Payload Ref"
+        }
+      },
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "title": "ArchitectureDiagram",
+      "description": "Diagram metadata embedded in the architecture envelope."
+    },
+    "ArchitectureEntity": {
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Name"
+        },
+        "entity_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Entity Type"
+        },
+        "responsibility": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Responsibility"
+        },
+        "boundaries": {
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "type": "array",
+          "title": "Boundaries"
+        },
+        "technologies": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Technologies"
+        },
+        "relationships": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Relationships"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "title": "ArchitectureEntity",
+      "description": "Structured architecture entity description."
+    },
+    "ArchitectureInterface": {
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Name"
+        },
+        "endpoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Endpoint"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "participants": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Participants"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Direction"
+        },
+        "protocol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Protocol"
+        },
+        "contract_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Contract Type"
+        },
+        "request_schema": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Schema"
+        },
+        "response_schema": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Response Schema"
+        },
+        "event_schema": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Event Schema"
+        },
+        "error_contract": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error Contract"
+        },
+        "schema_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Schema Ref"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "title": "ArchitectureInterface",
+      "description": "Structured architecture interface or contract boundary."
+    },
+    "ArchitectureWarningAcknowledgementRequest": {
+      "properties": {
+        "accepted": {
+          "type": "boolean",
+          "title": "Accepted",
+          "default": false
+        },
+        "warning_keys": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Warning Keys"
+        },
+        "statement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Statement"
+        }
+      },
+      "type": "object",
+      "title": "ArchitectureWarningAcknowledgementRequest",
+      "description": "Explicit authoring acknowledgement for warning-bearing architecture saves."
+    },
+    "LiteEntityReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "MockupAnnotation": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "text": {
+          "type": "string",
+          "title": "Text"
+        },
+        "author_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Author Id"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "MockupAnnotation",
+      "description": "A design note attached to a screen."
+    }
+  }
+}

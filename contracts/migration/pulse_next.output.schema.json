@@ -1,0 +1,711 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:okto:pulse-lite:r5:draft:pulse_next:output",
+  "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lifecycle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "policy": {
+          "$ref": "#/$defs/BoardSettings"
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LiteGateResult"
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "implementation": {
+              "$ref": "#/$defs/LiteMetric"
+            },
+            "validation": {
+              "$ref": "#/$defs/LiteMetric"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "implementation",
+            "validation"
+          ]
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LitePending"
+          }
+        },
+        "total_pending": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "maxItems": 3
+        },
+        "related_bug": {
+          "$ref": "#/$defs/LiteEntityReference"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "revision",
+        "lifecycle",
+        "policy",
+        "gates",
+        "metrics",
+        "pending",
+        "total_pending",
+        "next_actions"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "error": {
+          "$ref": "#/$defs/LiteError"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ]
+    }
+  ],
+  "$defs": {
+    "AnalyticsSettings": {
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1,
+          "title": "Version",
+          "default": 1
+        },
+        "flow_health": {
+          "$ref": "#/$defs/FlowHealthSettings"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "AnalyticsSettings",
+      "description": "Closed board-level Analytics policy envelope (schema version 1)."
+    },
+    "BoardSettings": {
+      "properties": {
+        "analytics": {
+          "$ref": "#/$defs/AnalyticsSettings"
+        },
+        "max_scenarios_per_card": {
+          "type": "integer",
+          "title": "Max Scenarios Per Card",
+          "default": 3
+        },
+        "skip_test_coverage_global": {
+          "type": "boolean",
+          "title": "Skip Test Coverage Global",
+          "default": false
+        },
+        "skip_rules_coverage_global": {
+          "type": "boolean",
+          "title": "Skip Rules Coverage Global",
+          "default": false
+        },
+        "skip_trs_coverage_global": {
+          "type": "boolean",
+          "title": "Skip Trs Coverage Global",
+          "default": false
+        },
+        "skip_code_evidence_coverage_global": {
+          "type": "boolean",
+          "title": "Skip Code Evidence Coverage Global",
+          "default": false
+        },
+        "skip_contract_coverage_global": {
+          "type": "boolean",
+          "title": "Skip Contract Coverage Global",
+          "default": false
+        },
+        "skip_ir_coverage_global": {
+          "type": "boolean",
+          "title": "Skip Ir Coverage Global",
+          "default": false
+        },
+        "skip_or_coverage_global": {
+          "type": "boolean",
+          "title": "Skip Or Coverage Global",
+          "default": false
+        },
+        "skip_task_requirement_link_gate_global": {
+          "type": "boolean",
+          "title": "Skip Task Requirement Link Gate Global",
+          "default": false
+        },
+        "skip_decisions_coverage_global": {
+          "type": "boolean",
+          "title": "Skip Decisions Coverage Global",
+          "default": false
+        },
+        "skip_cognitive_consolidation": {
+          "type": "boolean",
+          "title": "Skip Cognitive Consolidation",
+          "default": false
+        },
+        "bug_learning_closeout": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ],
+          "title": "Bug Learning Closeout",
+          "default": "advisory"
+        },
+        "missing_link_gate": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ],
+          "title": "Missing Link Gate",
+          "default": "advisory"
+        },
+        "kg_query_timeout_ms": {
+          "type": "integer",
+          "maximum": 30000.0,
+          "minimum": 1.0,
+          "title": "Kg Query Timeout Ms",
+          "default": 15000
+        },
+        "allow_agent_self_answering": {
+          "type": "boolean",
+          "title": "Allow Agent Self Answering",
+          "default": false
+        },
+        "require_full_context_for_critical_actions": {
+          "type": "boolean",
+          "title": "Require Full Context For Critical Actions",
+          "default": true
+        },
+        "reviewer_separation_mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "warn",
+            "enforce"
+          ],
+          "title": "Reviewer Separation Mode",
+          "default": "enforce"
+        },
+        "lint_languages": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "pt-BR",
+              "en-US",
+              "es-ES",
+              "de-DE",
+              "fr-FR"
+            ]
+          },
+          "type": "array",
+          "title": "Lint Languages"
+        },
+        "impact_evidence_mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "advisory",
+            "require"
+          ],
+          "title": "Impact Evidence Mode",
+          "default": "off"
+        },
+        "design_system_gate_mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "advisory",
+            "blocking"
+          ],
+          "title": "Design System Gate Mode",
+          "default": "off"
+        },
+        "code_traceability": {
+          "$ref": "#/$defs/CodeTraceabilitySettings"
+        },
+        "delivery_evidence_gate": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ],
+          "title": "Delivery Evidence Gate",
+          "default": "blocking"
+        },
+        "require_task_validation": {
+          "type": "boolean",
+          "title": "Require Task Validation",
+          "default": true
+        },
+        "min_confidence": {
+          "type": "integer",
+          "title": "Min Confidence",
+          "default": 70
+        },
+        "min_completeness": {
+          "type": "integer",
+          "title": "Min Completeness",
+          "default": 80
+        },
+        "max_drift": {
+          "type": "integer",
+          "title": "Max Drift",
+          "default": 50
+        },
+        "require_spec_validation": {
+          "type": "boolean",
+          "title": "Require Spec Validation",
+          "default": true
+        },
+        "min_spec_confidence": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Min Spec Confidence",
+          "default": 70
+        },
+        "min_spec_clarity": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Min Spec Clarity",
+          "default": 80
+        },
+        "min_spec_assertiveness": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Min Spec Assertiveness",
+          "default": 80
+        },
+        "min_spec_decidability": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Min Spec Decidability",
+          "default": 80
+        },
+        "max_spec_ambiguity": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Max Spec Ambiguity",
+          "default": 30
+        },
+        "require_ideation_ambiguity_gate": {
+          "type": "boolean",
+          "title": "Require Ideation Ambiguity Gate",
+          "default": false
+        },
+        "max_ideation_ambiguity": {
+          "type": "integer",
+          "title": "Max Ideation Ambiguity",
+          "default": 3
+        },
+        "require_refinement_ambiguity_gate": {
+          "type": "boolean",
+          "title": "Require Refinement Ambiguity Gate",
+          "default": false
+        },
+        "max_refinement_ambiguity": {
+          "type": "integer",
+          "title": "Max Refinement Ambiguity",
+          "default": 3
+        },
+        "require_spec_resource_task_coverage": {
+          "type": "boolean",
+          "title": "Require Spec Resource Task Coverage",
+          "default": true
+        },
+        "auto_derive_spec_resources_enabled": {
+          "type": "boolean",
+          "title": "Auto Derive Spec Resources Enabled",
+          "default": false
+        },
+        "auto_derive_spec_resource_types": {
+          "items": {
+            "$ref": "#/$defs/SpecResourceType"
+          },
+          "type": "array",
+          "title": "Auto Derive Spec Resource Types"
+        },
+        "require_test_task_for_bug": {
+          "type": "boolean",
+          "title": "Require Test Task For Bug",
+          "default": true
+        },
+        "bug_test_gate_min_severity": {
+          "type": "string",
+          "title": "Bug Test Gate Min Severity",
+          "default": "minor"
+        },
+        "skip_test_evidence_global": {
+          "type": "boolean",
+          "title": "Skip Test Evidence Global",
+          "default": false
+        }
+      },
+      "type": "object",
+      "title": "BoardSettings",
+      "description": "Board-level settings for governance rules."
+    },
+    "CodeTraceabilityEnforcement": {
+      "type": "string",
+      "enum": [
+        "advisory",
+        "blocking"
+      ],
+      "title": "CodeTraceabilityEnforcement",
+      "description": "Closed board-level enforcement for agent-mediated traceability.\n\nCode Traceability is always evaluated.  ``ADVISORY`` records actionable\nfindings without rejecting a lifecycle transition, while ``BLOCKING``\nturns the same findings into gate blockers.  Historical ``off`` values\nare a persistence compatibility concern and are deliberately not part of\nthis authored domain contract."
+    },
+    "CodeTraceabilitySettings": {
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/CodeTraceabilityEnforcement",
+          "default": "advisory"
+        },
+        "evidence_attestation": {
+          "type": "string",
+          "enum": [
+            "none",
+            "preferred",
+            "required"
+          ],
+          "title": "Evidence Attestation",
+          "default": "preferred"
+        },
+        "target_resolution": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "required",
+            "required_current_receipt"
+          ],
+          "title": "Target Resolution",
+          "default": "advisory"
+        },
+        "accepted_attestor_policy": {
+          "type": "string",
+          "enum": [
+            "granular_permission",
+            "granular_permission_and_board_allowlist"
+          ],
+          "title": "Accepted Attestor Policy",
+          "default": "granular_permission"
+        },
+        "minimum_trust": {
+          "type": "string",
+          "enum": [
+            "single_attestation",
+            "corroborated"
+          ],
+          "title": "Minimum Trust",
+          "default": "single_attestation"
+        },
+        "preflight_freshness_seconds": {
+          "type": "integer",
+          "maximum": 86400.0,
+          "minimum": 60.0,
+          "title": "Preflight Freshness Seconds",
+          "default": 1800
+        },
+        "overlap_policy": {
+          "type": "string",
+          "enum": [
+            "off",
+            "warn",
+            "block_parallel"
+          ],
+          "title": "Overlap Policy",
+          "default": "warn"
+        },
+        "observed_state_policy": {
+          "type": "string",
+          "enum": [
+            "allow_dirty_attestation",
+            "require_committed_attestation"
+          ],
+          "title": "Observed State Policy",
+          "default": "allow_dirty_attestation"
+        },
+        "receipt_content": {
+          "type": "string",
+          "enum": [
+            "metadata_only",
+            "safe_excerpt"
+          ],
+          "title": "Receipt Content",
+          "default": "safe_excerpt"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "CodeTraceabilitySettings",
+      "description": "Board policy for agent-attested code traceability.\n\nThis policy never grants Pulse permission to inspect a repository.  It\nonly governs bounded attestations submitted by an authenticated external\nagent and the projections derived from accepted receipts."
+    },
+    "FlowHealthSettings": {
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Version",
+          "default": 1
+        },
+        "general_stale_hours": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "General Stale Hours",
+          "default": 72
+        },
+        "rejected_stale_hours": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Rejected Stale Hours",
+          "default": 96
+        },
+        "overrides": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "backlog",
+              "pending",
+              "in_progress",
+              "rejected",
+              "done"
+            ]
+          },
+          "type": "object",
+          "title": "Overrides"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "FlowHealthSettings",
+      "description": "Closed, revisioned board policy for Flow Health analytics.\n\n``version`` is the policy revision used by the governed settings write\ncontract.  It is deliberately distinct from the fixed Analytics settings\nschema version.  Thresholds are whole hours and match the canonical Flow\nHealth defaults published by Core."
+    },
+    "LiteEntityReference": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "LiteError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "CONFLICT",
+            "POLICY_BLOCKED",
+            "NOT_FOUND",
+            "UNSUPPORTED_ACTION",
+            "STORE_INCOMPATIBLE"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "details",
+        "retryable"
+      ]
+    },
+    "LiteGateResult": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "blocking"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evaluation_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "skipped"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "enabled",
+        "scope",
+        "revision",
+        "evaluation_reason",
+        "result"
+      ]
+    },
+    "LiteMetric": {
+      "type": "object",
+      "properties": {
+        "completed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "percent": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "const": "unknown"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "completed",
+        "total",
+        "percent"
+      ]
+    },
+    "LitePending": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "source_ref": {
+          "$ref": "#/$defs/LiteEntityReference"
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "source_ref",
+        "blocking",
+        "reason",
+        "next_action"
+      ]
+    },
+    "SpecResourceType": {
+      "type": "string",
+      "enum": [
+        "knowledge_base",
+        "architecture",
+        "mockup"
+      ],
+      "title": "SpecResourceType",
+      "description": "Resource types supported by Spec-to-card auto propagation."
+    }
+  }
+}
