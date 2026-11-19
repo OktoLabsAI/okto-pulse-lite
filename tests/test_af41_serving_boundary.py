@@ -54,7 +54,7 @@ async def test_af41_serve_dual_builds_two_uvicorn_servers_with_community_trace(
     monkeypatch, tmp_path,
 ) -> None:
     import pulse_lite.adapters.mcp_trace as trace_mod
-    import pulse_lite.adapters.mcp_host as host_mod
+    import pulse_lite.adapters.lite_mcp_host as host_mod
     from pulse_lite import main as main_mod
     from pulse_lite.runtime import AccessLogQueryRedactionMiddleware
 
@@ -88,17 +88,13 @@ async def test_af41_serve_dual_builds_two_uvicorn_servers_with_community_trace(
         return trace_sink
 
     def fake_build_mcp_asgi_app(
+        composition,
         *,
-        catalog,
-        resource_catalog,
-        projection_identity,
+        admission_policy,
         trace_sink=None,
-        composition=None,
     ):
-        assert catalog is not None
         assert composition is main_mod.app.state.runtime_composition
-        assert resource_catalog.is_frozen is True
-        assert resource_catalog.identity == projection_identity
+        assert admission_policy is main_mod.app.state.mcp_admission_policy
         trace_args.append(trace_sink)
         return "mcp-asgi-app"
 
@@ -121,7 +117,7 @@ async def test_af41_serve_dual_builds_two_uvicorn_servers_with_community_trace(
     monkeypatch.setattr(main_mod, "_lock_heartbeat_loop", fake_heartbeat_loop)
     monkeypatch.setattr(main_mod, "_log_ready_servers", lambda _api, _mcp: None)
     monkeypatch.setattr(trace_mod, "build_mcp_trace_sink_from_env", fake_trace_sink_from_env)
-    monkeypatch.setattr(host_mod, "build_community_mcp_asgi_app", fake_build_mcp_asgi_app)
+    monkeypatch.setattr(host_mod, "build_lite_mcp_asgi_app", fake_build_mcp_asgi_app)
     monkeypatch.setenv("MCP_HOST", "0.0.0.0")
 
     await main_mod._serve_dual(api_port=8210, mcp_port=8211)

@@ -15,7 +15,7 @@ import sqlite3
 import subprocess
 import time
 from urllib.error import URLError
-from urllib.request import ProxyHandler, build_opener
+from urllib.request import ProxyHandler, Request, build_opener
 
 from compare_lite_transplant_runtime import mcp
 
@@ -51,13 +51,15 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
     for key in (
         "DATA_DIR", "DATABASE_URL", "KG_BASE_DIR", "UPLOAD_DIR", "METRICS_DIR",
         "PYTHONPATH", "PORT", "MCP_PORT", "PUBLIC_API_PORT", "PUBLIC_MCP_PORT",
-        "PUBLIC_HOST", "HOST", "MCP_HOST",
+        "PUBLIC_HOST", "HOST", "MCP_HOST", "MCP_TRACE_ENABLED", "MCP_TRACE_DIR",
     ):
         environment.pop(key, None)
     environment.update(
         PATH=os.defpath,
         KG_EMBEDDING_MODE="stub",
         KG_CLEANUP_ENABLED="false",
+        HOST="127.0.0.1",
+        MCP_HOST="127.0.0.1",
         OKTO_PULSE_NO_BANNER="1",
         PYTHONIOENCODING="utf-8",
     )
@@ -77,8 +79,16 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
     backups = workdir / "backups"
     backups.mkdir()
     opener = build_opener(ProxyHandler({}))
+    root = Path(__file__).resolve().parents[1]
+    contracts = root / "contracts" / "migration"
+    expected_tools = {path.name.removesuffix(".input.schema.json") for path in contracts.glob("*.input.schema.json")}
+    manifest = json.loads((root / "src/pulse_lite/resources/lite/manifest.json").read_text(encoding="utf-8"))
+    expected_resources = {entry["uri"] for entry in manifest["resources"]}
+    assert len(expected_tools) == 19 and len(expected_resources) == 8
+    credential: str | None = None
 
     def serve(attempt: int, selected_home: Path = home) -> dict:
+        nonlocal credential
         api_port, mcp_port = port(), port()
         while api_port == mcp_port:
             mcp_port = port()
@@ -103,7 +113,27 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                 with opener.open(url + "/api/v1/boards", timeout=10) as response:
                     board_ids = sorted(board["id"] for board in json.load(response))
                 assert board_ids, "First startup did not seed a board"
-                registry = mcp(opener, f"http://127.0.0.1:{mcp_port}/mcp")
+                if credential is None:
+                    enrollment = Request(
+                        url + "/api/v1/agents", b'{"name":"Disposable MCP smoke"}',
+                        {"Content-Type": "application/json"}, method="POST",
+                    )
+                    with opener.open(enrollment, timeout=10) as response:
+                        agent = json.load(response)
+                    grant = Request(f"{url}/api/v1/agents/{agent['agent']['id']}/boards/{board_ids[0]}", method="POST")
+                    with opener.open(grant, timeout=10) as response:
+                        assert response.status == 201
+                    credential = agent["reveal_once_secret"]
+                registry = mcp(
+                    opener, f"http://127.0.0.1:{mcp_port}/mcp", api_key=credential, probe_board_id=board_ids[0],
+                )
+                assert {entry["name"] for entry in registry["tools"]} == expected_tools
+                assert {entry["uri"] for entry in registry["resources"]} == expected_resources
+                for tool in registry["tools"]:
+                    name = tool["name"]
+                    for field, direction in (("inputSchema", "input"), ("outputSchema", "output")):
+                        path = contracts / f"{name}.{direction}.schema.json"
+                        assert tool[field] == json.loads(path.read_text(encoding="utf-8")), path.name
                 if attempt == 1:
                     refused = cli(
                         "storage", "backup", "--home", str(selected_home), "--output", str(backups),
@@ -114,6 +144,7 @@ def smoke(python: Path, workdir: Path, startup_timeout: float) -> dict:
                 return {
                     "boards": board_ids, "html_sha256": hashlib.sha256(html).hexdigest(),
                     "tools": len(registry["tools"]), "resources": len(registry["resources"]),
+                    "authenticated_project_read": registry["authenticated_project_read"],
                 }
             finally:
                 if process.poll() is None:

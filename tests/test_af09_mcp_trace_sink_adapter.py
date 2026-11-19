@@ -110,7 +110,7 @@ def test_community_main_injects_env_built_trace_sink() -> None:
 
     source = Path(spec.origin).read_text(encoding="utf-8")
     assert "build_mcp_trace_sink_from_env" in source
-    assert "build_community_mcp_asgi_app(" in source
+    assert "build_lite_mcp_asgi_app(" in source
     assert "trace_sink=build_mcp_trace_sink_from_env()" in source
 
 

@@ -28,7 +28,7 @@ import uvicorn
 
 import pulse_lite as community_package
 import pulse_lite.app as community_app_module
-import pulse_lite.adapters.mcp_host as mcp_host_module
+import pulse_lite.adapters.lite_mcp_host as lite_mcp_host_module
 import pulse_lite.adapters.resources as community_resources
 import pulse_lite.adapters.runtime_composition as composition_module
 import pulse_lite.runtime as community_runtime_module
@@ -330,15 +330,14 @@ async def test_failed_community_cold_start_publishes_nothing_atomically(
     elif stage == "community_host_materialization":
 
         def _fail_host_materialization(
-            _self: object,
-            _catalog: object,
+            *_args: object,
             **_kwargs: object,
         ) -> object:
             raise _InjectedColdStartFailure(stage)
 
         monkeypatch.setattr(
-            mcp_host_module.CommunityMcpHostProvider,
-            "materialize_catalog",
+            lite_mcp_host_module,
+            "build_lite_mcp_host",
             _fail_host_materialization,
         )
 

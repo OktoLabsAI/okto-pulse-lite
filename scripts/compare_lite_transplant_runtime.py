@@ -26,7 +26,7 @@ def fetch(opener, url: str) -> bytes:
         return response.read()
 
 
-def mcp(opener, url: str) -> dict:
+def mcp(opener, url: str, *, api_key: str | None = None, probe_board_id: str | None = None) -> dict:
     session_id = None
     protocol = None
     sequence = 0
@@ -44,6 +44,8 @@ def mcp(opener, url: str) -> dict:
             headers["Mcp-Session-Id"] = session_id
         if protocol is not None:
             headers["MCP-Protocol-Version"] = protocol
+        if api_key is not None:
+            headers["Authorization"] = f"Bearer {api_key}"
         request = Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers)
         with opener.open(request, timeout=25) as response:
             session_id = response.headers.get("Mcp-Session-Id") or session_id
@@ -87,11 +89,22 @@ def mcp(opener, url: str) -> dict:
             seen.add(cursor)
             params = {"cursor": cursor}
 
-    return {
+    registry = {
         "server": handshake["serverInfo"],
         "tools": sorted(pages("tools/list", "tools"), key=lambda item: item["name"]),
         "resources": sorted(pages("resources/list", "resources"), key=lambda item: item["uri"]),
     }
+    if probe_board_id is not None:
+        response = call("tools/call", {
+            "name": "pulse_read", "arguments": {
+                "board_id": probe_board_id, "target_type": "board", "profile": "project",
+            },
+        })
+        assert not response["isError"], response
+        assert response["structuredContent"]["result"]["board"]["id"] == probe_board_id
+        assert len(response["structuredContent"]["revision"]) == 64
+        registry["authenticated_project_read"] = True
+    return registry
 
 
 def compare(baseline: str, baseline_mcp: str, candidate: str, candidate_mcp: str) -> dict:

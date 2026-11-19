@@ -248,3 +248,26 @@ The Lite create path inherits effective Knowledge from the Refinement or
 its eligible ancestor as native versioned snapshots. The Spec writer
 preserves the existing Resource Gate and native
 propagation of mockups and architecture.
+
+## Project and resource authoring
+
+`pulse_project_save` stages the native Board, checklist and scoped Agent
+grant in one SQLite transaction. The enrolling user owns the Board and the
+authenticated Agent appears in its audit history. A Board edit checks the
+revision from the project read profile. Design system linking and guideline
+adoption use their normal permissions and native revision controls.
+
+`pulse_resource_save` stages native Knowledge, Architecture Design and
+mockup saves. Attachment saves compensate the file write if the SQLite
+transaction rolls back. The native resource read profile gives clients the
+current revision and a board-scoped copy reference. The UI provides rich
+previews and the REST API serves attachment downloads.
+
+## Public MCP listener
+
+`pulse_lite/main.py` serves the Lite FastMCP projection on the CLI MCP port.
+The listener uses the existing runtime composition, API key sessions, bounded
+admission and trace sink. The active catalog publishes the 19 Lite operations
+and eight guides. The REST API and the Lite operations call the same Core
+services. The installed smoke verifies the catalog after startup, restart and
+restoration of a new data home. [Wheel evidence](../inventory/lite-public-wheel-smoke.json).

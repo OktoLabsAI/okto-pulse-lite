@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 import json
@@ -18,8 +19,39 @@ from core.mcp import register_mcp_authenticator
 from core.ports.mcp_auth import AgentAuthSession
 from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_asgi_app, build_lite_mcp_host
 from pulse_lite.adapters.lite_operational_resources import operational_resources
+from pulse_lite.adapters.mcp_admission import McpAdmissionPolicy
 from pulse_lite.adapters.mcp_host import register_community_mcp_host
 from pulse_lite.inbound import lite_mcp_list
+
+
+@pytest.mark.asyncio
+async def test_lite_admission_saturation_uses_the_public_error_contract():
+    actor = ActorContext("owner", "mcp", actor_kind="agent", board_id="work", realm_id="local", permissions=["board.read"])
+    board = SimpleNamespace(id="work", owner_id="owner", realm_id="local")
+    uow = SimpleNamespace(boards=SimpleNamespace(get=AsyncMock(return_value=board)))
+    entered, release = asyncio.Event(), asyncio.Event()
+
+    @asynccontextmanager
+    async def open_uow(_actor):
+        entered.set()
+        await release.wait()
+        yield uow
+
+    policy = McpAdmissionPolicy(max_active=1, max_active_per_session=1, max_queued=0, max_queued_per_session=0)
+    host = build_lite_mcp_host(AsyncMock(return_value=actor), open_uow, admission_policy=policy)
+    arguments = {"board_id": "work", "target_type": "resource", "target_id": "pulse-lite://guides/bootstrap"}
+    async with Client(host) as client:
+        first = asyncio.create_task(client.call_tool_mcp("pulse_read", arguments))
+        try:
+            await asyncio.wait_for(entered.wait(), timeout=3)
+            busy = await client.call_tool_mcp("pulse_read", arguments)
+            assert busy.isError
+            error = busy.structuredContent["error"]
+            assert error["code"] == "CONFLICT" and error["retryable"] is True
+            assert error["details"] == {"reason": "mcp_admission_saturated", "retry_after_ms": policy.retry_after_ms}
+        finally:
+            release.set()
+        assert not (await first).isError
 
 
 @pytest.mark.asyncio

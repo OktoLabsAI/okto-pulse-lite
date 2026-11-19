@@ -1087,7 +1087,7 @@ def create_community_app():
     )
 
     register_community_coordination_providers()
-    configure_community_mcp_admission(settings)
+    mcp_admission_policy = configure_community_mcp_admission(settings)
     register_community_mcp_host()
     database_runtime = configure_community_database(
         settings.database_url,
@@ -1301,6 +1301,7 @@ def create_community_app():
             edition_routers=(metrics_router,),
         )
         app.state.mcp_cold_start_transaction = mcp_cold_start_transaction
+        app.state.mcp_admission_policy = mcp_admission_policy
 
         # System flags endpoint — used by the frontend to honor CLI/env terms
         # pre-acceptance.
@@ -1609,9 +1610,7 @@ async def _serve_dual(api_port: int, mcp_port: int) -> None:
     transaction = module_app.state.mcp_cold_start_transaction
 
     try:
-        from pulse_lite.adapters.mcp_host import (
-            build_community_mcp_asgi_app,
-        )
+        from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_asgi_app
         from pulse_lite.adapters.resources import (
             CommunityMcpColdStartTransaction,
         )
@@ -1619,7 +1618,6 @@ async def _serve_dual(api_port: int, mcp_port: int) -> None:
             build_mcp_trace_sink_from_env,
         )
         from core.composition import runtime_composition_scope
-        from core.mcp import mcp
 
         if not isinstance(transaction, CommunityMcpColdStartTransaction):
             raise RuntimeError("community_mcp_cold_start_transaction_missing")
@@ -1630,15 +1628,11 @@ async def _serve_dual(api_port: int, mcp_port: int) -> None:
         uvicorn_shutdown_timeout = int(math.ceil(shutdown_timeout))
 
         with runtime_composition_scope(composition):
-            frozen_resources, projection_identity = (
-                transaction.require_frozen_projection()
-            )
-            mcp_asgi_app = build_community_mcp_asgi_app(
-                catalog=mcp,
-                resource_catalog=frozen_resources,
-                projection_identity=projection_identity,
+            transaction.require_frozen_projection()
+            mcp_asgi_app = build_lite_mcp_asgi_app(
+                composition,
+                admission_policy=module_app.state.mcp_admission_policy,
                 trace_sink=build_mcp_trace_sink_from_env(),
-                composition=composition,
             )
 
         api_config = uvicorn.Config(

@@ -24,14 +24,18 @@ from core.inbound.spec_dependency_error import (
     SpecDependencyErrorCategory, project_spec_dependency_error, spec_dependency_error_category,
 )
 from core.mcp import resolve_board_actor_for_mcp, resolve_global_actor_for_mcp
+from core.ports.mcp_trace import McpTraceSink
 from core.ports.traceability import TraceabilityReadError
 from core.repositories import PulseUnitOfWork
 from core.runtime_registry import resolve_unit_of_work_factory
+from pulse_lite import __version__
 from pulse_lite.adapters.lite_operational_resources import register_operational_resources
+from pulse_lite.adapters.mcp_admission import McpAdmissionController, McpAdmissionPolicy, McpAdmissionRejected, McpWorkClass
 from pulse_lite.adapters.mcp_host import (
-    CommunityApiKeySessionMiddleware, CommunityMcpRuntimeCompositionMiddleware,
+    CommunityApiKeySessionMiddleware, CommunityMcpAdmissionMiddleware, CommunityMcpRuntimeCompositionMiddleware,
     _OutcomeToolResult, _sqlite_contention_outcome,
 )
+from pulse_lite.adapters.mcp_trace_middleware import install_trace_sink
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.inbound.lite_mcp_cards import save_card
 from pulse_lite.inbound.lite_mcp_context import read_board_context
@@ -245,11 +249,29 @@ class _LiteTool(Tool):
         return response
 
 
+class _LiteAdmissionMiddleware(CommunityMcpAdmissionMiddleware):
+    @staticmethod
+    def _busy_result(
+        *, tool_name: str, arguments: dict, rejected: McpAdmissionRejected,
+    ) -> _OutcomeToolResult:
+        return _error(
+            "CONFLICT", "MCP tool capacity is busy. Retry after the advertised delay.",
+            retryable=True, reason="mcp_admission_saturated", retry_after_ms=rejected.retry_after_ms,
+        )
+
+
 def build_lite_mcp_host(
-    resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWork, *, resolve_global_actor: ResolveGlobalActor | None = None,
+    resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWork, *,
+    resolve_global_actor: ResolveGlobalActor | None = None,
+    admission_policy: McpAdmissionPolicy | None = None,
 ) -> FastMCP:
-    """Build the Lite catalog for protocol verification before cutover."""
-    host = FastMCP("Pulse Lite", mask_error_details=True, strict_input_validation=False)
+    """Publish the Lite tool schemas and operational guides."""
+    host = FastMCP(
+        "Pulse Lite", version=__version__,
+        instructions="Start with pulse-lite://guides/bootstrap. Use pulse_next for applicable gates and next actions.",
+        mask_error_details=True, strict_input_validation=False,
+    )
+    admission_classes = {}
     for name, description, handler, read_only, commit_on_success in (
         ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
@@ -285,15 +307,27 @@ def build_lite_mcp_host(
         tool._input_validator = Draft202012Validator(tool.parameters)
         tool._output_validator = Draft202012Validator(tool.output_schema)
         host.add_tool(tool)
+        admission_classes[name] = McpWorkClass.READER if read_only else McpWorkClass.WRITER
     register_operational_resources(host)
+    if admission_policy is not None:
+        host.add_middleware(_LiteAdmissionMiddleware(
+            McpAdmissionController(admission_policy), admission_classes=admission_classes,
+        ))
     return host
 
 
-def build_lite_mcp_asgi_app(composition: RuntimeComposition) -> ASGIApp:
+def build_lite_mcp_asgi_app(
+    composition: RuntimeComposition, *, admission_policy: McpAdmissionPolicy | None = None,
+    trace_sink: McpTraceSink | None = None,
+) -> ASGIApp:
     """Adapt the Lite catalog to the existing request credential and UoW ports."""
     def open_uow(actor: ActorContext) -> AsyncContextManager[PulseUnitOfWork]:
         return resolve_unit_of_work_factory()(actor=actor)
 
-    host = build_lite_mcp_host(resolve_board_actor_for_mcp, open_uow, resolve_global_actor=resolve_global_actor_for_mcp)
+    host = build_lite_mcp_host(
+        resolve_board_actor_for_mcp, open_uow, resolve_global_actor=resolve_global_actor_for_mcp,
+        admission_policy=admission_policy or McpAdmissionPolicy(),
+    )
+    install_trace_sink(host, trace_sink)
     app = CommunityApiKeySessionMiddleware(host.http_app(transport="streamable-http"))
     return CommunityMcpRuntimeCompositionMiddleware(app, composition)
