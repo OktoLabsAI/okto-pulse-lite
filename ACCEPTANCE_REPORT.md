@@ -423,6 +423,15 @@ Core checkout and boundary suite went from 47 to 49 passes compared with
 adapter boundary still has open findings.
 [Removal and release verification](inventory/r5-removal-release-verification.json).
 
+A15 passed. The installed OpenAPI retains all 58 fields across Board Settings,
+Code Traceability, Analytics and Flow Health. Both TypeScript settings
+interfaces match the pinned declarations. The form retained all 32 remaining
+settings rows in order. M03/R02 removed the self-answering control, and the
+approved self-answering and reviewer defaults account for the schema delta.
+The Board Settings, default configuration and Header suites passed all 115
+tests on a serial rerun after one test timed out in the concurrent run.
+[Installed settings evidence](inventory/r5-installed-board-settings-preservation.json).
+
 A81–A83 passed on the installed wheel. REST and MCP rejected Ideation and
 Refinement completion with the Resource Gate reason, and the Spec start with
 the configured validation reason. Chromium verified those diagnostics in the
