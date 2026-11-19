@@ -57,6 +57,7 @@ from pulse_lite.adapters.sqlalchemy_quality_assessment import (
 from core.models.schemas import SpecValidationResponse
 from core.application.service_catalog import build_application_service_catalog
 from core.domain.spec_validation import require_spec_validation_edition
+from core.domain.spec_planning_readiness import SpecPlanningReadiness, SpecValidationSummary
 from core.domain.quality_assessment import (
     AssessmentKind,
     AssessmentSubjectType,
@@ -125,7 +126,7 @@ class _ValidationCycleAccess:
         return section in self.visible_sections
 
     def has(self, permission: str) -> bool:
-        checker = getattr(self.permissions, "has", None)
+        checker = getattr(self.permissions, "has", self.permissions)
         return bool(callable(checker) and checker(permission))
 
     @property
@@ -1391,6 +1392,34 @@ def _spec_remaining_actions(
     return tuple(actions)
 
 
+async def _spec_planning_summary(
+    session: AsyncSession, subject: Spec, access: _ValidationCycleAccess,
+    current: ValidationCycleResultSummary | None, checks: tuple[ValidationCycleCheckSummary, ...],
+) -> tuple[SpecPlanningReadiness, SpecValidationSummary]:
+    from core.domain.spec_planning_readiness import build_spec_validation_summary
+    from core.services.spec_planning_readiness import count_effective_planning_exceptions
+
+    services = build_application_service_catalog(session)
+    spec = await services.specs.get_spec(subject.id)
+    board = await services.boards.get_board(subject.board_id)
+    planning = await services.specs.get_planning_readiness(
+        spec, board, can_read=access.has, can_act=access.has,
+    )
+    policy_check = next((item for item in checks if item.result_type is ValidationCycleResultType.POLICY_COMPLIANCE), None)
+    policy_counts = None if policy_check is None else policy_check.details.get("counts")
+    summary = build_spec_validation_summary(
+        planning=planning, edition=int(subject.edition), subject_status=_value(subject.status),
+        current_validation_edition=None if current is None else current.subject_edition,
+        current_validation_outcome=None if current is None else current.status,
+        exception_count=count_effective_planning_exceptions(
+            spec=spec, board=board, planning=planning,
+            policy_counts=policy_counts, can_read_waivers=access.has("guidelines.waiver.read"),
+        ),
+        can_conclude=access.has("spec.validation.submit"),
+    )
+    return planning, summary
+
+
 class CommunitySqlAlchemyValidationCycleReader:
     """Read only human lifecycle state; technical evidence is lazy."""
 
@@ -1398,6 +1427,23 @@ class CommunitySqlAlchemyValidationCycleReader:
         if not callable(session_factory):
             raise TypeError("validation_cycle_session_factory_invalid")
         self._session_factory = session_factory
+
+    @staticmethod
+    async def spec_summary_in_transaction(
+        session: AsyncSession, *, board_id: str, spec_id: str, can: Callable[[str], bool],
+    ) -> dict:
+        """Project permission-filtered validation facts on the caller's transaction."""
+        subject = await session.scalar(select(Spec).where(Spec.id == spec_id, Spec.board_id == board_id))
+        if subject is None:
+            raise ValidationCycleSubjectNotFound()
+        access = _ValidationCycleAccess(
+            can, tuple(section for section, permission in _SPEC_SECTION_PERMISSIONS if can(permission)),
+        )
+        pointer = _current_spec_validation_record(subject) if access.can(ValidationCycleResultType.SPEC_VALIDATION) else None
+        current = None if pointer is None else _spec_result(pointer)
+        checks, _ = await CommunitySqlAlchemyValidationCycleReader._spec_checks(session, subject, access=access)
+        _, summary = await _spec_planning_summary(session, subject, access, current, checks)
+        return summary.to_dict()
 
     @staticmethod
     def _require_local(realm_scope: RealmScope) -> None:
@@ -2071,29 +2117,7 @@ class CommunitySqlAlchemyValidationCycleReader:
         planning = None
         validation_summary = None
         if include_planning:
-            # The public catalog binds native judgments to this read snapshot.
-            # It does not create a UoW, register providers or own this transaction.
-            services = build_application_service_catalog(session)
-            native_spec = await services.specs.get_spec(subject.id)
-            native_board = await services.boards.get_board(subject.board_id)
-            planning = await services.specs.get_planning_readiness(
-                native_spec, native_board, can_read=access.has, can_act=access.has,
-            )
-            from core.domain.spec_planning_readiness import build_spec_validation_summary
-            from core.services.spec_planning_readiness import count_effective_planning_exceptions
-
-            policy_check = next((item for item in checks if item.result_type is ValidationCycleResultType.POLICY_COMPLIANCE), None)
-            policy_counts = None if policy_check is None else policy_check.details.get("counts")
-            validation_summary = build_spec_validation_summary(
-                planning=planning, edition=edition, subject_status=status,
-                current_validation_edition=None if current is None else current.subject_edition,
-                current_validation_outcome=None if current is None else current.status,
-                exception_count=count_effective_planning_exceptions(
-                    spec=native_spec, board=native_board, planning=planning,
-                    policy_counts=policy_counts, can_read_waivers=access.has("guidelines.waiver.read"),
-                ),
-                can_conclude=access.has("spec.validation.submit"),
-            )
+            planning, validation_summary = await _spec_planning_summary(session, subject, access, current, checks)
         manifest = None
         if validation_visible:
             manifest, = await CommunitySpecPlanningManifest(session, RealmScope.local()).read_many(
@@ -2409,8 +2433,8 @@ class CommunitySqlAlchemyValidationCycleReader:
             result[spec_id] = tuple(checks), actions
         return result
 
+    @staticmethod
     async def _spec_checks(
-        self,
         session: AsyncSession,
         subject: Spec,
         *,

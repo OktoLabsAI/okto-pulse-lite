@@ -983,6 +983,14 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
             owner_column == parent.parent_id,
             model.id.in_(source_ids),
         )
+        if matched != len(source_ids) and parent.parent_type is KnowledgeParentType.REFINEMENT:
+            ancestors = await self._refinement_ancestor_sources(context, parent=parent, requested_ids=set(source_ids))
+            if ancestors:
+                matched += await self._lock_rows(
+                    context, IdeationKnowledgeBase,
+                    IdeationKnowledgeBase.ideation_id == ancestors[0].ideation_id,
+                    IdeationKnowledgeBase.id.in_([row.id for row in ancestors]),
+                )
         if matched != len(source_ids):
             raise KnowledgePropagationPortError(
                 "knowledge_propagation_preflight_stale",
@@ -1171,7 +1179,36 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
         ).scalar_one_or_none()
 
     @staticmethod
+    async def _refinement_ancestor_sources(
+        context: Any, *, parent: KnowledgeParentKey, requested_ids: set[str],
+        retained_ids: set[str] | None = None,
+    ) -> tuple[IdeationKnowledgeBase, ...]:
+        if not requested_ids:
+            return ()
+        # The completed Refinement's direct collection takes precedence. Keep
+        # already-bound ancestor sources resolvable if direct Knowledge is added.
+        has_direct = select(RefinementKnowledgeBase.id).where(
+            RefinementKnowledgeBase.refinement_id == parent.parent_id,
+        ).exists()
+        rows = await context.scalars(
+            select(IdeationKnowledgeBase)
+            .join(Ideation, Ideation.id == IdeationKnowledgeBase.ideation_id)
+            .join(Refinement, Refinement.ideation_id == Ideation.id)
+            .where(
+                Refinement.id == parent.parent_id, Refinement.board_id == parent.board_id,
+                Ideation.board_id == parent.board_id,
+                IdeationKnowledgeBase.id.in_(requested_ids),
+                or_(~has_direct, IdeationKnowledgeBase.id.in_(retained_ids or ())),
+                or_(Ideation.archived.is_(False), IdeationKnowledgeBase.id.in_(retained_ids or ())),
+            )
+            .order_by(IdeationKnowledgeBase.id)
+            .execution_options(populate_existing=True)
+        )
+        return tuple(rows.all())
+
+    @classmethod
     async def _parent_source_rows(
+        cls,
         context: Any,
         *,
         parent: KnowledgeParentKey,
@@ -1188,7 +1225,7 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
         else:
             model = SpecKnowledgeBase
             owner_column = SpecKnowledgeBase.spec_id
-        return tuple(
+        rows = tuple(
             (
                 (
                     await context.execute(
@@ -1205,6 +1242,11 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
                 .all()
             )
         )
+        if parent.parent_type is KnowledgeParentType.REFINEMENT:
+            missing = set(requested_ids) - {str(row.id) for row in rows}
+            if missing:
+                rows += await cls._refinement_ancestor_sources(context, parent=parent, requested_ids=missing)
+        return rows
 
     async def _effective_spec_parent_sources(
         self,
@@ -1802,6 +1844,15 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
             ).root_id
             by_root.setdefault(root_id, []).append(row)
 
+        ancestor_by_id = {}
+        refinement_id = getattr(target_row, "refinement_id", None)
+        if target.target_type is KnowledgeTargetType.SPEC and refinement_id:
+            parent = KnowledgeParentKey(target.board_id, "refinement", refinement_id)
+            retained = set(root_bindings.values())
+            ancestor_rows = await self._refinement_ancestor_sources(
+                context, parent=parent, requested_ids=(set(requested_ids) | retained) - by_id.keys(), retained_ids=retained,
+            )
+            ancestor_by_id = {str(row.id): row for row in ancestor_rows}
         resolved: list[KnowledgeSelectableSource] = []
         for requested_id in requested_ids:
             bound = _bound_assignment(requested_id, assignment_bindings)
@@ -1840,6 +1891,9 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
                     root_id=requested_id,
                     known_parent_root_by_id=known_parent_roots,
                 )
+            if row is None:
+                source_id = requested_id if bound is None else bound.assignment.source_knowledge_id
+                row = ancestor_by_id.get(source_id)
             if row is not None:
                 resolved.append(_selectable_source(requested_id, row))
                 continue

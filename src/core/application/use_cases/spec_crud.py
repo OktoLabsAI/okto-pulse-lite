@@ -525,7 +525,7 @@ def _requirement_change_permissions(
     return required
 
 
-def _spec_update_permission_requirements(spec, data: SpecUpdate) -> set[str]:
+def spec_update_permission_requirements(spec, data: SpecUpdate) -> set[str]:
     fields_set = set(
         getattr(data, "model_fields_set", None)
         or getattr(data, "__fields_set__", set())
@@ -599,7 +599,7 @@ class UpdateSpecUseCase:
             uow, command.spec_id, actor, write=True
         )
 
-        required = _spec_update_permission_requirements(existing, command.data)
+        required = spec_update_permission_requirements(existing, command.data)
         if required:
             permission_set = await uow.services.resolve_user_permissions(
                 actor.actor_id,

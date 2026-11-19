@@ -143,6 +143,13 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/services/bug_regression_scenarios.py"): ("M07/M08/R06", "Allow direct eligible regression scenarios while preserving fresh validation and scope."),
     ("core", "src/okto_pulse/core/services/code_traceability_gate.py"): ("M03/M08", "Apply the Spec evidence disposition to a direct start."),
     ("core", "src/okto_pulse/core/services/gate_contracts.py"): ("M03/M08", "Identify the configured Spec validation prerequisite for a start from review."),
+    ("core", "src/okto_pulse/core/application/use_cases/mcp_spec_crud.py"): ("M02/M03", "Keep native Spec create and update in the Lite writer's transaction."),
+    ("core", "src/okto_pulse/core/application/use_cases/spec_crud.py"): ("M02/M03", "Share native Spec update permissions with Lite authoring."),
+    ("core", "src/okto_pulse/core/services/effective_resource_propagation.py"): ("M02/M03/K09", "Use native Knowledge assignments for the Lite Spec create path."),
+    ("core", "src/okto_pulse/core/application/service_catalog.py"): ("M02/M03/K09", "Expose native Knowledge inheritance to the Spec create command."),
+    ("core", "src/okto_pulse/core/ports/application_services.py"): ("M02/M03/K09", "Expose native Knowledge inheritance to the Spec create command."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py"): ("M02/M03", "Share the validation summary projection with the Lite writer in its transaction."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py"): ("M02/M03/K09", "Resolve eligible ancestor Knowledge for a Refinement fallback and preserve existing source assignments."),
     ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M03/M05/M07/M08/R06", "Project native Spec start, progress and regression gates."),
     **{
         ("core", f"src/okto_pulse/core/application/use_cases/{module}.py"): (
@@ -255,6 +262,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = "CHECKPOINT native writer via Lite MCP; tests/test_lite_mcp_discovery.py"
         elif destination == "pulse_message_post" or name in {"list_comments", "list_qa", "get_choice_responses"}:
             verification = "CHECKPOINT native Card and planning conversations; tests/test_lite_mcp_messages.py"
+        elif destination == "pulse_spec_save":
+            verification = "CHECKPOINT native Spec authoring and validation summary; tests/test_lite_mcp_specs.py"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

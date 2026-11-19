@@ -36,6 +36,7 @@ from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.inbound.lite_mcp_context import read_board_context
 from pulse_lite.inbound.lite_mcp_discovery import save_discovery
 from pulse_lite.inbound.lite_mcp_messages import post_message, read_thread
+from pulse_lite.inbound.lite_mcp_specs import save_spec
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_list import (
     LiteWorkListFilter, list_board_work, list_effective_resources, list_spec_children,
@@ -236,6 +237,7 @@ def build_lite_mcp_host(resolve_actor: ResolveBoardActor, open_uow: OpenUnitOfWo
         ("pulse_transition", "Apply a governed lifecycle action to work on a board.", save_transition, False, True),
         ("pulse_discovery_save", "Create or edit a Story, Ideation or Refinement.", save_discovery, False, True),
         ("pulse_message_post", "Post a native question, answer, Card comment or choice.", post_message, False, True),
+        ("pulse_spec_save", "Create or edit a Spec with native lineage and validation.", save_spec, False, True),
     ):
         tool = _LiteTool(
             name=name, description=description,

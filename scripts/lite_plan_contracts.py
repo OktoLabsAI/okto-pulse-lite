@@ -192,6 +192,38 @@ def input_for(models: dict, tools: dict) -> dict:
             }, *shared, "entity_id", "expected_revision", "patch"),
         ))
 
+    spec_create = dto("SpecCreate")
+    spec_patch = dto("SpecUpdate", patch=True)
+    spec_create["properties"]["status"] = constant("draft")
+    spec_create["allOf"] = [{
+        "if": {"properties": {"refinement_id": {"type": "null"}}},
+        "then": {
+            "required": ["delivery_context"],
+            "properties": {"delivery_context": {"not": {"type": "null"}}},
+        },
+    }]
+    spec_patch["properties"].pop("project_structure")
+    spec_patch["properties"].pop("expected_spec_version")
+    spec_patch["allOf"] = []
+    for collection, fence in (
+        ("test_scenarios", "expected_scenario_snapshot"), ("screen_mockups", "expected_mockup_snapshot"),
+    ):
+        spec_patch["properties"][collection]["not"] = {"type": "null"}
+        spec_patch["properties"][fence]["not"] = {"type": "null"}
+        spec_patch["allOf"].append({
+            "if": {"required": [collection]},
+            "then": {"required": [fence]},
+            "else": {"not": {"required": [fence]}},
+        })
+    for model in (spec_create, spec_patch):
+        model["properties"]["title"]["not"] = {"type": "null"}
+        for parent in ("ideation_id", "refinement_id"):
+            model["properties"][parent] = nullable(IDENTIFIER)
+    spec_authoring = {
+        "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
+        "request_id": IDENTIFIER | {"pattern": r"\S"},
+    }
+
     card_variants = []
     for kind in ("task", "test", "bug"):
         create = dto("CardCreate")
@@ -450,7 +482,13 @@ def input_for(models: dict, tools: dict) -> dict:
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
         }, "board_id", "target_type", "target_id"),
         "pulse_discovery_save": {"type": "object", "oneOf": discovery_variants},
-        "pulse_spec_save": save("spec_id", dto("SpecCreate"), dto("SpecUpdate", patch=True), **board),
+        "pulse_spec_save": {"type": "object", "oneOf": [
+            closed({**spec_authoring, "patch": spec_create}, *spec_authoring, "patch"),
+            closed({
+                **spec_authoring, "spec_id": IDENTIFIER,
+                "expected_revision": {"type": "integer", "minimum": 1}, "patch": spec_patch,
+            }, *spec_authoring, "spec_id", "expected_revision", "patch"),
+        ]},
         "pulse_requirement_save": {"oneOf": requirement_variants},
         "pulse_criterion_save": versioned_spec_child(
             "criterion_id", criterion, closed(criterion["properties"], minProperties=1),
@@ -706,7 +744,7 @@ def output_for() -> dict:
         },
         "pulse_spec_save": {
             "spec": ref("SpecResponse"), "revision": REVISION,
-            "validation_summary": nullable(ref("SpecValidationSummaryResponse")),
+            "validation_summary": ref("SpecValidationSummaryResponse"),
         },
         "pulse_requirement_save": {
             "requirement": {"anyOf": [ref(model) for model in ("LiteTextRequirement", *typed_requirements)]},
@@ -818,7 +856,7 @@ def draft_examples() -> dict:
             **board, **request, "kind": "story",
             "patch": {"title": "Example story", "description": "Show delivery status", "topic_id": "topic-1"},
         },
-        "pulse_spec_save": {**board, **request, "patch": {"title": "Example spec"}},
+        "pulse_spec_save": {**board, **request, "patch": {"title": "Example spec", "delivery_context": "greenfield"}},
         "pulse_requirement_save": {
             **spec, "expected_revision": 3, "kind": "functional", "patch": {"text": "Show a delivery summary"},
         },

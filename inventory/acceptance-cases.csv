@@ -6,7 +6,7 @@ A04,mudanças só em entradas MODIFY/REMOVE,PARTIAL,CHANGE_MATRIX.csv; inventory
 A05,cada remoção tem justificativa/efeito e testes de ausência.,PENDING,
 A06,cinco abas idênticas,CHECKPOINT,UI_PRESERVATION_REPORT.md; frontend/tests/visual/r5-preservation.spec.ts
 A07,stories CRUD,PARTIAL,tests/test_lite_mcp_discovery.py
-A08,ideation/refinement/spec/task CRUD,PARTIAL,tests/test_lite_mcp_discovery.py; tests/test_lite_completion.py
+A08,ideation/refinement/spec/task CRUD,PARTIAL,tests/test_lite_mcp_discovery.py; tests/test_lite_completion.py; tests/test_lite_mcp_specs.py
 A09,modal de lineage acessível,PARTIAL,tests/test_spec_lineage_error_contract.py; tests/test_lineage_query_transport.py
 A10,`precedes` persistido e renderizado,PENDING,
 A11,modos lineage/dependencies,PENDING,

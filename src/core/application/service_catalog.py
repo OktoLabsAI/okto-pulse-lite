@@ -1139,6 +1139,7 @@ class CoreApplicationServiceCatalog:
         architecture_design_ids: list[str] | None = None,
         architecture_propagation_mode: str = "copy",
         resolved_lineage: object | None = None,
+        native_knowledge: bool = False,
     ) -> dict[str, object]:
         from core.services.effective_resource_propagation import (
             propagate_effective_resources_to_spec,
@@ -1155,6 +1156,7 @@ class CoreApplicationServiceCatalog:
             architecture_design_ids=architecture_design_ids,
             architecture_propagation_mode=architecture_propagation_mode,
             resolved_lineage=resolved_lineage,
+            native_knowledge=native_knowledge,
         )
 
     async def resolve_effective_spec_parent_lineage(

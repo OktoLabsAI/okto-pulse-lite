@@ -166,6 +166,7 @@ class McpUpdateSpecUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpUpdateSpecResult:
         await _require_actor_board_spec(uow.services.specs, command.spec_id, actor)
         spec = await uow.services.specs.update_spec(
@@ -173,7 +174,8 @@ class McpUpdateSpecUseCase:
         )
         if not spec:
             raise EntityNotFoundError("spec", command.spec_id)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpUpdateSpecResult(spec)
 
 
@@ -279,7 +281,7 @@ class McpDeriveSpecUseCase:
 class McpCreateSpecCommand:
     __slots__ = ("board_id", "spec_data", "refinement_id")
 
-    def __init__(self, board_id: str, spec_data: Any, refinement_id: str) -> None:
+    def __init__(self, board_id: str, spec_data: Any, refinement_id: str | None) -> None:
         self.board_id = board_id
         self.spec_data = spec_data
         self.refinement_id = refinement_id
@@ -324,6 +326,8 @@ class McpCreateSpecUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
+        native_knowledge: bool = False,
     ) -> McpCreateSpecResult:
         from core.services.effective_resource_propagation import (
             ResourceLineageResolutionError,
@@ -368,6 +372,7 @@ class McpCreateSpecUseCase:
                         refinement_id=command.refinement_id,
                         user_id=actor.actor_id,
                         resolved_lineage=resolved_lineage,
+                        **({"native_knowledge": True} if native_knowledge else {}),
                     )
                 )
             except ResourceLineageResolutionError as exc:
@@ -375,7 +380,8 @@ class McpCreateSpecUseCase:
             except ResourcePropagationError as exc:
                 return McpCreateSpecResult(spec, propagation_error=exc)
 
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpCreateSpecResult(spec, resource_propagation)
 
 

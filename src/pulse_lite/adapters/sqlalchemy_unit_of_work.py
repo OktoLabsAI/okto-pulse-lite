@@ -27,7 +27,7 @@ composition root registers ``build_community_unit_of_work_factory(...)`` as the
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from contextlib import AbstractAsyncContextManager
 import logging
 import sys
@@ -338,6 +338,13 @@ class CommunityUnitOfWork:
             await materialize_pending_semantic_subject_mutations(self._session)
         except StaleDataError as exc:
             raise GuidelinePolicyVersionConflict(SUBJECT_VERSION_CONFLICT_REASON) from exc
+
+    async def spec_validation_summary(self, *, board_id: str, spec_id: str, can: Callable[[str], bool]) -> dict:
+        from .sqlalchemy_validation_cycle import CommunitySqlAlchemyValidationCycleReader
+
+        return await CommunitySqlAlchemyValidationCycleReader.spec_summary_in_transaction(
+            self._session, board_id=board_id, spec_id=spec_id, can=can,
+        )
 
     async def commit(self) -> None:
         try:

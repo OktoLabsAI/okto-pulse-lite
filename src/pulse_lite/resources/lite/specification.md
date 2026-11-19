@@ -2,8 +2,9 @@
 
 Keep requirements, acceptance criteria, scenarios and decisions structured.
 Preserve IDs on edits. Add new work in its own entry and relate it to the
-existing context. Read the effective Board policies and current Spec
-revision before modifying an evaluated or active Spec.
+existing context. Use `pulse_spec_save` to create a Draft Spec or edit it
+using its current revision. Supply the native snapshot when replacing a
+scenario or mockup collection.
 
 For example, use `pulse_requirement_save` to record an observability
 requirement and `pulse_criterion_save` to add an observable outcome. Link a

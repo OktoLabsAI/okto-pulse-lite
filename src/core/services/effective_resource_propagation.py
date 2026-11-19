@@ -425,6 +425,26 @@ def _mockup_dicts(entity) -> list[dict[str, Any]]:
     return [m for m in (getattr(entity, "screen_mockups", None) or []) if isinstance(m, dict)]
 
 
+async def _snapshot_spec_knowledge(db, *, board_id, spec, refinement, user_id, knowledge):
+    from core.application.service_catalog import build_application_service_catalog
+    from core.domain.knowledge_selection import KnowledgePropagationMode, KnowledgeSelection
+    from core.ports.knowledge_propagation import KnowledgeParentKey, KnowledgeTargetKey
+    from core.services.knowledge_propagation import KnowledgeMutationCommand
+
+    await build_application_service_catalog(db).knowledge_propagation.mutate(
+        KnowledgeMutationCommand(
+            target=KnowledgeTargetKey(board_id, "spec", spec.id),
+            parent=KnowledgeParentKey(board_id, "refinement", refinement.id),
+            selection=KnowledgeSelection.explicit_ids(
+                [item["id"] for item in knowledge], mode=KnowledgePropagationMode.SNAPSHOT,
+            ),
+            actor_id=user_id, expected_revision=0,
+            idempotency_key=f"spec-create-inheritance:{spec.id}",
+            justification="Inherit the completed Refinement's effective Knowledge.",
+        )
+    )
+
+
 async def propagate_effective_resources_to_spec(
     db: Any,
     *,
@@ -437,6 +457,7 @@ async def propagate_effective_resources_to_spec(
     architecture_design_ids: list[str] | None = None,
     architecture_propagation_mode: str = "copy",
     resolved_lineage: Any | None = None,
+    native_knowledge: bool = False,
 ) -> dict[str, Any]:
     """R3-IMP1. Propagate the refinement's EFFECTIVE resources into ``spec``.
 
@@ -487,11 +508,15 @@ async def propagate_effective_resources_to_spec(
         elif kb_state is not None and kb_state.direct_count > 0:
             kbs = _kb_dicts(self_entity, source_type="refinement", source_id=refinement.id,
                             source_title=refinement.title, source_version=refinement.version)
+            if native_knowledge:
+                await _snapshot_spec_knowledge(
+                    db, board_id=board_id, spec=spec, refinement=refinement, user_id=user_id, knowledge=kbs,
+                )
             await propagate_artifacts(
                 db,
                 source_mockups=None,
                 source_qa_items=qa_snapshot,
-                source_knowledge_bases=kbs,
+                source_knowledge_bases=None if native_knowledge else kbs,
                 target_entity=spec,
                 target_kb_entity="spec_knowledge_base",
                 user_id=user_id,
@@ -513,11 +538,15 @@ async def propagate_effective_resources_to_spec(
             kbs = _kb_dicts(ancestor_entity, source_type="ideation", source_id=ancestor_entity.id,
                             source_title=getattr(ancestor_entity, "title", None),
                             source_version=getattr(ancestor_entity, "version", None))
+            if native_knowledge:
+                await _snapshot_spec_knowledge(
+                    db, board_id=board_id, spec=spec, refinement=refinement, user_id=user_id, knowledge=kbs,
+                )
             await propagate_artifacts(
                 db,
                 source_mockups=None,
                 source_qa_items=qa_snapshot,
-                source_knowledge_bases=kbs,
+                source_knowledge_bases=None if native_knowledge else kbs,
                 target_entity=spec,
                 target_kb_entity="spec_knowledge_base",
                 user_id=user_id,
@@ -533,7 +562,7 @@ async def propagate_effective_resources_to_spec(
             by_type["knowledge_base"] = {
                 "status": STATUS_EFFECTIVE_FALLBACK, "source": "effective_fallback",
                 "source_entity_type": "ideation", "source_entity_id": ancestor_entity.id,
-                "copied": len(kbs),
+                "copied": counts["knowledge_base"],
             }
         else:
             by_type["knowledge_base"] = {"status": STATUS_WITHOUT_REQUIRED, "source": None, "copied": 0}

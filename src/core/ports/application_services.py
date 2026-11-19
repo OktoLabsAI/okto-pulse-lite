@@ -305,6 +305,7 @@ class ApplicationServiceCatalog(Protocol):
         architecture_design_ids: list[str] | None = None,
         architecture_propagation_mode: str = "copy",
         resolved_lineage: object | None = None,
+        native_knowledge: bool = False,
     ) -> dict[str, object]: ...
 
     async def resolve_effective_spec_parent_lineage(

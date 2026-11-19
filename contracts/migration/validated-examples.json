@@ -119,14 +119,16 @@
       "board_id": "board-1",
       "request_id": "request-1",
       "patch": {
-        "title": "Example spec"
+        "title": "Example spec",
+        "delivery_context": "greenfield"
       }
     },
     "invalid_input": {
       "board_id": "board-1",
       "request_id": "request-1",
       "patch": {
-        "title": "Example spec"
+        "title": "Example spec",
+        "delivery_context": "greenfield"
       },
       "unexpected_field": true
     },

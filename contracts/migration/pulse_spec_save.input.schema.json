@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:okto:pulse-lite:r5:draft:pulse_spec_save:input",
   "$comment": "Migration draft. Verify against the final Lite transport before release.",
+  "type": "object",
   "oneOf": [
     {
       "type": "object",
@@ -9,12 +10,13 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
         },
         "request_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "patch": {
           "type": "object",
@@ -24,7 +26,10 @@
               "maxLength": 500,
               "minLength": 1,
               "title": "Title",
-              "description": "Titulo da spec (1-500 chars)."
+              "description": "Titulo da spec (1-500 chars).",
+              "not": {
+                "type": "null"
+              }
             },
             "description": {
               "anyOf": [
@@ -219,9 +224,7 @@
               "description": "Optional canonical project tree. null means not authored; [] means explicitly authored empty."
             },
             "status": {
-              "$ref": "#/$defs/SpecStatus",
-              "description": "Status inicial da spec.",
-              "default": "draft"
+              "const": "draft"
             },
             "assignee_id": {
               "anyOf": [
@@ -253,26 +256,26 @@
             "ideation_id": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
                 },
                 {
                   "type": "null"
                 }
-              ],
-              "title": "Ideation Id",
-              "description": "ID da ideacao de origem desta spec."
+              ]
             },
             "refinement_id": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
                 },
                 {
                   "type": "null"
                 }
-              ],
-              "title": "Refinement Id",
-              "description": "ID do refinement de origem desta spec."
+              ]
             },
             "delivery_context": {
               "anyOf": [
@@ -303,6 +306,29 @@
           "additionalProperties": false,
           "required": [
             "title"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "refinement_id": {
+                    "type": "null"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "delivery_context"
+                ],
+                "properties": {
+                  "delivery_context": {
+                    "not": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            }
           ]
         }
       },
@@ -319,7 +345,13 @@
         "board_id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 255
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
         },
         "spec_id": {
           "type": "string",
@@ -328,29 +360,11 @@
         },
         "expected_revision": {
           "type": "integer",
-          "minimum": 0
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
+          "minimum": 1
         },
         "patch": {
           "type": "object",
           "properties": {
-            "expected_spec_version": {
-              "anyOf": [
-                {
-                  "type": "integer",
-                  "minimum": 1.0
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Expected Spec Version",
-              "description": "Authored Spec version for a test_scenarios or screen_mockups replacement; not a general Spec update precondition."
-            },
             "expected_scenario_snapshot": {
               "anyOf": [
                 {
@@ -362,7 +376,10 @@
                 }
               ],
               "title": "Expected Scenario Snapshot",
-              "description": "scenario_snapshot from the same Spec read as the authored scenario collection; includes operational state."
+              "description": "scenario_snapshot from the same Spec read as the authored scenario collection; includes operational state.",
+              "not": {
+                "type": "null"
+              }
             },
             "expected_mockup_snapshot": {
               "anyOf": [
@@ -375,7 +392,10 @@
                 }
               ],
               "title": "Expected Mockup Snapshot",
-              "description": "mockup_snapshot from the same Spec read as the authored screen_mockups collection."
+              "description": "mockup_snapshot from the same Spec read as the authored screen_mockups collection.",
+              "not": {
+                "type": "null"
+              }
             },
             "title": {
               "anyOf": [
@@ -389,7 +409,10 @@
                 }
               ],
               "title": "Title",
-              "description": "Novo titulo da spec (opcional)."
+              "description": "Novo titulo da spec (opcional).",
+              "not": {
+                "type": "null"
+              }
             },
             "description": {
               "anyOf": [
@@ -476,7 +499,10 @@
                 }
               ],
               "title": "Test Scenarios",
-              "description": "Novos cenarios de teste vinculados a spec."
+              "description": "Novos cenarios de teste vinculados a spec.",
+              "not": {
+                "type": "null"
+              }
             },
             "screen_mockups": {
               "anyOf": [
@@ -491,7 +517,10 @@
                 }
               ],
               "title": "Screen Mockups",
-              "description": "Novos mockups de tela associados a spec."
+              "description": "Novos mockups de tela associados a spec.",
+              "not": {
+                "type": "null"
+              }
             },
             "business_rules": {
               "anyOf": [
@@ -567,16 +596,6 @@
               ],
               "title": "Decisions",
               "description": "Novas decisoes de design formalizadas (substitui a lista existente)."
-            },
-            "project_structure": {
-              "anyOf": [
-                {},
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Project Structure",
-              "description": "Read-only on bulk Spec updates. Use the governed Project structure structured-entity batch boundary."
             },
             "skip_test_coverage": {
               "anyOf": [
@@ -770,26 +789,26 @@
             "ideation_id": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
                 },
                 {
                   "type": "null"
                 }
-              ],
-              "title": "Ideation Id",
-              "description": "Novo ID da ideacao de origem desta spec."
+              ]
             },
             "refinement_id": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
                 },
                 {
                   "type": "null"
                 }
-              ],
-              "title": "Refinement Id",
-              "description": "Novo ID do refinement de origem desta spec."
+              ]
             },
             "delivery_context": {
               "anyOf": [
@@ -818,15 +837,55 @@
             }
           },
           "additionalProperties": false,
-          "minProperties": 1
+          "minProperties": 1,
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "test_scenarios"
+                ]
+              },
+              "then": {
+                "required": [
+                  "expected_scenario_snapshot"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "expected_scenario_snapshot"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "screen_mockups"
+                ]
+              },
+              "then": {
+                "required": [
+                  "expected_mockup_snapshot"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "expected_mockup_snapshot"
+                  ]
+                }
+              }
+            }
+          ]
         }
       },
       "additionalProperties": false,
       "required": [
         "board_id",
+        "request_id",
         "spec_id",
         "expected_revision",
-        "request_id",
         "patch"
       ]
     }
@@ -2273,20 +2332,6 @@
       ],
       "title": "ScreenMockup",
       "description": "A single screen/view in the mockup set. Contains HTML+Tailwind content."
-    },
-    "SpecStatus": {
-      "type": "string",
-      "enum": [
-        "draft",
-        "review",
-        "approved",
-        "validated",
-        "in_progress",
-        "done",
-        "cancelled"
-      ],
-      "title": "SpecStatus",
-      "description": "Spec lifecycle status."
     },
     "StaticAnalysisReport": {
       "properties": {

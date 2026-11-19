@@ -163,6 +163,25 @@ includes `revision` and a cursor tied to that snapshot. The mutation
 returns the saved native record and `thread_revision`. Retry an
 identical mutation with its original `request_id` for exact replay.
 
+## Spec authoring
+
+Use `pulse_spec_save` to create a Draft with an explicit delivery context
+or a completed Refinement whose snapshot supplies that context. The native
+writer preserves the parent relationship and propagates eligible resources.
+Effective Knowledge from the completed Refinement or its eligible ancestor
+is inherited as a versioned snapshot.
+Use `request_id` for exact replay and the current Spec version as
+`expected_revision` for partial edits. The response includes the saved
+Spec and the native validation summary from the same transaction.
+
+Replacing scenarios or mockups requires the corresponding
+`expected_scenario_snapshot` or `expected_mockup_snapshot` from the same
+read. Use `[]` for an explicit empty collection. The execution-stage
+scenario append still follows the native rule for preserving authored
+scenarios and their results. New Card links must point to active Cards
+of the same Spec. Use the native Project Structure editor for changes
+to an existing project tree.
+
 ## Spec child authoring
 
 The criterion, scenario, requirement and decision save operations take the

@@ -14,14 +14,7 @@
           "minimum": 0
         },
         "validation_summary": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/SpecValidationSummaryResponse"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "$ref": "#/$defs/SpecValidationSummaryResponse"
         }
       },
       "additionalProperties": false,

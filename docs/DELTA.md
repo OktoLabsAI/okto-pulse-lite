@@ -207,3 +207,16 @@ questions and Card discussions with a revision bound to their contents.
 Card comment edits and poll responses now write an explicit timestamp
 with subsecond precision. The thread revision can detect repeated
 responses with identical option IDs, including writes from REST.
+
+`pulse_spec_save` aggregates direct Spec creation and edits over the
+existing commands. The writer pins completed Refinement provenance,
+propagates eligible resources, verifies the current Spec version and
+uses the native scenario and mockup collection fences. The saved Spec,
+validation summary and replay receipt share the write transaction.
+`GET /specs/{id}/validation-cycle` and the Lite writer use the same
+validation summary calculation.
+
+The Lite create path inherits effective Knowledge from the Refinement or
+its eligible ancestor as native versioned snapshots. The Spec writer
+preserves the existing Resource Gate and native
+propagation of mockups and architecture.

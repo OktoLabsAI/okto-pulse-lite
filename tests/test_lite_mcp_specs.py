@@ -1,0 +1,255 @@
+import asyncio
+
+from fastapi import FastAPI
+from fastmcp import Client
+from httpx import ASGITransport, AsyncClient
+import pytest
+from sqlalchemy import select
+
+from core.application.use_cases.base import ActorContext
+from core.domain.realm import RealmScope
+from core.ports.relational_application import register_relational_application_adapter
+from pulse_lite.adapters.composition import configure_community_kg_registry
+from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from pulse_lite.adapters.relational_effects import register_community_relational_effects
+from pulse_lite.adapters.sqlalchemy_database import configure_community_database
+from pulse_lite.adapters.sqlalchemy_models import (
+    Board, Card, Ideation, KnowledgeSnapshotRecord, LiteMutationReceiptRow, Spec, SpecKnowledgeBase,
+)
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork, CommunityUnitOfWorkFactory
+from pulse_lite.api import ideations, refinements, specs, validation_cycles
+from pulse_lite.config import CommunitySettings
+
+
+@pytest.mark.asyncio
+async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path, monkeypatch):
+    runtime = configure_community_database(f"sqlite+aiosqlite:///{tmp_path / 'specs.db'}")
+    factory = runtime.session_factory
+    await initialize_current_schema(runtime.engine, current_schema_contract())
+    settings = CommunitySettings(
+        data_dir=str(tmp_path / "data"), kg_base_dir=str(tmp_path / "kg"),
+        kg_embedding_mode="stub", kg_embedding_dim=8,
+    )
+    register_community_relational_effects(settings=settings)
+    configure_community_kg_registry(factory, settings=settings)
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter(enable_lite_progress_completion=True))
+    uow_factory = CommunityUnitOfWorkFactory(factory)
+    owner = ActorContext("owner", "mcp", actor_name="Owner", actor_kind="agent", board_id="work", realm_id="local",
+                         permissions=["*"])
+    editor = ActorContext("editor", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                          permissions=["board.read", "spec.entity.read", "spec.entity.edit_fields"])
+    current_actor = owner
+
+    async def resolve_actor(board_id):
+        return current_actor if board_id == "work" else None
+
+    def open_uow(actor):
+        return uow_factory(actor=actor)
+
+    async def rest_uow():
+        async with open_uow(ActorContext("owner", "rest", actor_kind="user", realm_id="local")) as uow:
+            yield uow
+
+    app = FastAPI()
+    app.include_router(specs.router)
+    app.include_router(ideations.router)
+    app.include_router(refinements.router)
+    app.include_router(validation_cycles.router)
+    app.dependency_overrides[specs.require_user] = lambda: "owner"
+    app.dependency_overrides[specs.get_unit_of_work] = rest_uow
+
+    try:
+        async with factory.begin() as session:
+            session.info["realm_scope"] = RealmScope.local()
+            session.add_all([
+                Board(id="work", name="Delivery", owner_id="owner", realm_id="local", settings={
+                    "require_full_context_for_critical_actions": False, "skip_cognitive_consolidation": True,
+                }),
+                Board(id="foreign", name="Other board", owner_id="elsewhere", realm_id="local"),
+            ])
+            await session.flush()
+            session.add_all([
+                Ideation(id="hidden", board_id="foreign", title="Hidden", created_by="elsewhere"),
+                Card(id="foreign-card", board_id="foreign", title="Other work", created_by="elsewhere"),
+            ])
+
+        async with (Client(build_lite_mcp_host(resolve_actor, open_uow)) as mcp,
+                    AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as rest):
+            async def tool(name, **arguments):
+                return await mcp.call_tool_mcp(name, {"board_id": "work", **arguments})
+
+            async def success(name, **arguments):
+                result = await tool(name, **arguments)
+                assert not result.isError, result.content
+                return result.structuredContent
+
+            async def error(code, name, **arguments):
+                result = await tool(name, **arguments)
+                assert result.isError, result.content
+                assert result.structuredContent["error"]["code"] == code, result.structuredContent
+                return result.structuredContent["error"]["details"]
+
+            async def mark_resources(kind, identity, resource_types):
+                async with factory.begin() as session:
+                    resources = CommunitySqlAlchemyResourceGateAdapter(session)
+                    for resource in resource_types:
+                        await resources.save_not_applicable(
+                            "work", kind, identity, resource, "owner", justification="Text change", source_channel="test",
+                        )
+
+            async def transition(kind, identity, action, request):
+                scope = {"type": kind, "id": identity}
+                guide = await success("pulse_next", target_type=kind, target_id=identity)
+                return await success("pulse_transition", entity_ref=scope, action=action, request_id=request,
+                                     expected_revision=guide["transition_revision"])
+
+            scenario = {"id": "scenario", "title": "Show results", "given": "Recorded data",
+                        "when": "Open the results", "then": "Show current data"}
+            create_patch = {
+                "delivery_context": "greenfield", "title": "Show current results", "description": "Results overview",
+                "functional_requirements": [{"id": "fr-first", "text": "Show current data"}],
+                "acceptance_criteria": [{"id": "criterion", "text": "Current data appears"}],
+                "test_scenarios": [scenario],
+            }
+            await error("VALIDATION_ERROR", "pulse_spec_save", request_id="invalid", patch={"title": "Missing context"})
+            await error("VALIDATION_ERROR", "pulse_spec_save", request_id="invalid-status",
+                        patch={**create_patch, "status": "done"})
+            await error("NOT_FOUND", "pulse_spec_save", request_id="foreign-parent",
+                        patch={**create_patch, "ideation_id": "hidden"})
+            assert (await error(
+                "VALIDATION_ERROR", "pulse_spec_save", request_id="linked-on-create",
+                patch={**create_patch, "test_scenarios": [{**scenario, "linked_task_ids": ["foreign-card"]}]},
+            ))["reason"] == "spec_card_links_require_saved_spec"
+            created, duplicate = await asyncio.gather(*(
+                success("pulse_spec_save", request_id="spec", patch=create_patch) for _ in range(2)
+            ))
+            assert created == duplicate
+            spec_id = created["spec"]["id"]
+            assert created["spec"]["status"] == "draft"
+            assert created["spec"]["created_by"] == "owner"
+            assert created["spec"]["delivery_context_provenance"]["source_spec_id"] == spec_id
+            assert created["spec"]["functional_requirements"][0]["text"] == "Show current data"
+            url = f"/specs/{spec_id}"
+            validation = await rest.get(f"{url}/validation-cycle", params={"include_planning": "true"})
+            assert validation.status_code == 200, validation.text
+            assert created["validation_summary"] == validation.json()["validation_summary"]
+            rest_edit = await rest.patch(url, json={"labels": ["visible"]})
+            assert rest_edit.status_code == 200, rest_edit.text
+            args = dict(spec_id=spec_id, request_id="edit", expected_revision=created["revision"], patch={"description": None})
+            assert (await error("CONFLICT", "pulse_spec_save", **args))["reason"] == "spec_revision_changed"
+            args["expected_revision"] = rest_edit.json()["version"]
+            updated = await success("pulse_spec_save", **args)
+            assert updated["spec"]["description"] is None and updated["spec"]["labels"] == ["visible"]
+            assert updated["spec"]["acceptance_criteria"] == created["spec"]["acceptance_criteria"]
+            assert updated["revision"] > created["revision"]
+            assert (await error("CONFLICT", "pulse_spec_save", **{**args, "patch": {"title": "Different"}}))["reason"] == "request_id_reused"
+
+            current_actor = editor
+            await error("POLICY_BLOCKED", "pulse_spec_save", spec_id=spec_id, request_id="policy",
+                        expected_revision=updated["revision"], patch={"skip_delivery_evidence": True})
+            current_actor = owner
+            await error("VALIDATION_ERROR", "pulse_spec_save", spec_id=spec_id,
+                        request_id="outside-card", expected_revision=updated["revision"],
+                        patch={"acceptance_criteria": [{"id": "criterion", "text": "Current data appears",
+                                                        "linked_task_ids": ["foreign-card"]}]})
+            existing = updated["spec"]["test_scenarios"][0]
+            replacement = {**existing, "notes": "Keep the previous observations"}
+            await error("VALIDATION_ERROR", "pulse_spec_save", spec_id=spec_id,
+                        request_id="no-fence", expected_revision=updated["revision"], patch={"test_scenarios": [replacement]})
+            scenario_edit = dict(spec_id=spec_id, request_id="scenario-edit", expected_revision=updated["revision"])
+            assert (await error(
+                "CONFLICT", "pulse_spec_save", **scenario_edit,
+                patch={"test_scenarios": [replacement], "expected_scenario_snapshot": "0" * 64},
+            ))["reason"] == "scenario_snapshot_conflict"
+            revised = await success(
+                "pulse_spec_save", **scenario_edit,
+                patch={"test_scenarios": [replacement], "expected_scenario_snapshot": updated["spec"]["scenario_snapshot"]},
+            )
+            assert revised["spec"]["test_scenarios"][0]["notes"] == replacement["notes"]
+
+            idea = await success("pulse_discovery_save", kind="ideation", request_id="idea",
+                                 patch={"title": "Explore display"})
+            idea_id = idea["entity"]["id"]
+            premature = await error("POLICY_BLOCKED", "pulse_spec_save", request_id="from-draft",
+                                    patch={**create_patch, "ideation_id": idea_id})
+            assert premature["reason"] == "spec_ideation_not_done"
+            await mark_resources("ideation", idea_id, ("architecture", "mockup"))
+            await transition("ideation", idea_id, "evaluate", "idea-evaluate")
+            await transition("ideation", idea_id, "complete", "idea-finish")
+            refinement = await success("pulse_discovery_save", kind="refinement", request_id="refinement",
+                                       patch={"title": "Prepare display", "in_scope": ["Display results"],
+                                              "ideation_id": idea_id, "delivery_context": "greenfield"})
+            refinement_id = refinement["entity"]["id"]
+            knowledge = await rest.post(f"/refinements/{refinement_id}/knowledge", json={
+                "title": "Display rules", "content": "Show the current model result.",
+            })
+            assert knowledge.status_code == 201, knowledge.text
+            await mark_resources("refinement", refinement_id, ("architecture", "mockup"))
+            await transition("refinement", refinement_id, "evaluate", "refine-evaluate")
+            await transition("refinement", refinement_id, "complete", "refine-finish")
+            inherited = await success("pulse_spec_save", request_id="inherited",
+                                      patch={"title": "From refinement", "refinement_id": refinement_id})
+            assert inherited["spec"]["refinement_id"] == refinement_id
+            assert inherited["spec"]["delivery_context"] == "greenfield"
+            assert inherited["spec"]["source_refinement_snapshot_id"]
+            inherited_id = inherited["spec"]["id"]
+            native_view = await rest.get(f"/specs/{inherited_id}")
+            assert native_view.status_code == 200, native_view.text
+            projected = inherited["spec"]["knowledge_bases"]
+            assert len(projected) == 1 and projected[0]["title"] == "Display rules"
+            assert native_view.json()["knowledge_bases"] == projected
+            async with factory() as session:
+                snapshot = await session.scalar(select(KnowledgeSnapshotRecord).where(
+                    KnowledgeSnapshotRecord.root_id == knowledge.json()["id"],
+                ))
+                assert snapshot and b"Show the current model result." in snapshot.content_bytes
+                assert await session.scalar(select(SpecKnowledgeBase.id).where(SpecKnowledgeBase.spec_id == inherited_id)) is None
+            relink = await error(
+                "POLICY_BLOCKED", "pulse_spec_save", spec_id=inherited["spec"]["id"], request_id="relink",
+                expected_revision=inherited["revision"], patch={"refinement_id": None},
+            )
+            assert relink["reason"] == "spec_refinement_relink_requires_governed_rebase"
+
+            indirect = await success(
+                "pulse_discovery_save", kind="refinement", request_id="indirect-refinement",
+                patch={"title": "Prepare another display", "in_scope": ["Read model results"],
+                       "ideation_id": idea_id, "delivery_context": "greenfield"},
+            )
+            indirect_id = indirect["entity"]["id"]
+            await transition("ideation", idea_id, "reopen", "reopen-idea")
+            ancestor = await rest.post(f"/ideations/{idea_id}/knowledge", json={
+                "title": "Ancestor display rules", "content": "Show only recent results.",
+            })
+            assert ancestor.status_code == 201, ancestor.text
+            await transition("ideation", idea_id, "evaluate", "reevaluate-idea")
+            await transition("ideation", idea_id, "complete", "finish-new-idea")
+            await mark_resources("refinement", indirect_id, ("architecture", "mockup"))
+            await transition("refinement", indirect_id, "evaluate", "indirect-review")
+            await transition("refinement", indirect_id, "complete", "indirect-done")
+            fallback = await success("pulse_spec_save", request_id="fallback",
+                                     patch={"title": "From ancestor", "refinement_id": indirect_id})
+            assert "Ancestor display rules" in {item["title"] for item in fallback["spec"]["knowledge_bases"]}
+            async with factory() as session:
+                snapshot = await session.scalar(select(KnowledgeSnapshotRecord).where(
+                    KnowledgeSnapshotRecord.root_id == ancestor.json()["id"],
+                ))
+                assert snapshot and b"Show only recent results." in snapshot.content_bytes
+
+            async def invalid_summary(*args, **kwargs):
+                return None
+
+            rollback = dict(request_id="rollback", patch={"title": "Atomic write", "delivery_context": "greenfield"})
+            with monkeypatch.context() as patch:
+                patch.setattr(CommunityUnitOfWork, "spec_validation_summary", invalid_summary)
+                assert (await tool("pulse_spec_save", **rollback)).isError
+            async with factory() as session:
+                assert await session.scalar(select(Spec.id).where(Spec.title == "Atomic write")) is None
+                assert await session.get(LiteMutationReceiptRow, (
+                    "work", "agent", "owner", "pulse_spec_save", "rollback",
+                )) is None
+            assert (await success("pulse_spec_save", **rollback))["spec"]["title"] == "Atomic write"
+    finally:
+        await runtime.engine.dispose()
