@@ -5,6 +5,7 @@ import { AccessibleTabList, AccessibleTabPanel } from '@/components/shared/Acces
 import { PulseLoader } from '@/components/shared/PulseLoader';
 import { ContextualHelpLink } from '@/components/help/ContextualHelpLink';
 import { DeliveryEvidenceDetails } from '@/components/code-traceability/DeliveryEvidencePanel';
+import { ScopeProgressPanel } from '@/components/code-traceability/ScopeProgressPanel';
 import { taskDeliveryReasons } from '@/components/code-traceability/taskDeliveryDiagnosisCopy';
 import { isRetriableReadinessError, ReadinessContractError } from '@/components/code-traceability/readinessTransport';
 import type { ReadinessSpecLocation } from '@/components/code-traceability/readinessNavigation';
@@ -310,6 +311,7 @@ function CoverageContent({ boardId, specId, revision, edition, canCorrect = [], 
       <AccessibleTabList idBase={tabId} ariaLabel="Coverage details" variant="secondary"
         items={availableViews.map(([id, label]) => ({ id, label }))} value={activeView} onValueChange={setView} />
       {canReadImplementation && activeView === 'implementation' && <AccessibleTabPanel idBase={tabId} tabId="implementation" value={activeView}>
+        <ScopeProgressPanel boardId={boardId} specId={specId} revision={readRevision} />
         <DeliveryEvidenceDetails boardId={boardId} specId={specId} revision={readRevision} canManageTaskRequirements={canManageTaskRequirements}
           externalRead={{ projection: projection && freshness ? { ...projection, projection: { ...projection.projection, freshness } } : undefined,
             loading: readiness.loading, error: readiness.error || pageError?.message, onChanged: () => setLocalRevision(value => value + 1) }}

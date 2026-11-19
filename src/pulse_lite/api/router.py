@@ -65,6 +65,7 @@ from pulse_lite.api.validation_cycles import (
     router as validation_cycles_router,
 )
 from pulse_lite.api.resource_gate import router as resource_gate_router
+from pulse_lite.api.scope_progress import router as scope_progress_router
 from pulse_lite.api.entity_exports import router as entity_exports_router
 from pulse_lite.api.task_requirement_decisions import router as task_requirement_decisions_router
 
@@ -125,4 +126,5 @@ api_router.include_router(
 api_router.include_router(kg_cognitive_badges_router, tags=["kg-cognitive-badges"])
 api_router.include_router(traceability_router, tags=["traceability"])
 api_router.include_router(code_traceability_router)
+api_router.include_router(scope_progress_router)
 api_router.include_router(resource_gate_router, tags=["resource-gate"])

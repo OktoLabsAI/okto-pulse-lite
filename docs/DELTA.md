@@ -54,6 +54,24 @@ SQLite schema before publishing a new home. It resolves registered
 attachments from the captured board and upload layout and writes their new
 paths into the copied database. [Installed restore evidence](../inventory/lite-restore-wheel-smoke.json).
 
+## Recorded delivery progress
+
+The tagged Delivery views read the original proof and readiness projections.
+R5 adds a read-only `GET /api/v1/boards/{board_id}/specs/{spec_id}/scope-progress`
+with an optional `card_id`. The route uses the same active scope, result heads
+and blocking policy as `pulse_next`. Its response includes separate
+implementation and validation counts, a Spec revision, the Card progress
+revision when scoped to a Card, and paginated criterion and scenario states.
+A cursor is bound to the current snapshot. A changed result or authored
+scope invalidates it. The comparison uses the same code in MCP and REST.
+
+Spec Coverage → Implementation and the Card Delivery tab show the recorded
+progress alongside the original delivery proof. A zero denominator renders
+as `Unknown` with its zero count. The original readiness contracts,
+navigation, evidence and history remain available through their existing
+endpoints and panels.
+[Installed OpenAPI comparison](../inventory/r5-scope-progress-openapi-diff.json).
+
 ## Reviewer attribution and Q&A
 
 Board settings retain the historical fields. A saved reviewer mode of

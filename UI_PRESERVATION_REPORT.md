@@ -40,6 +40,14 @@ The structure view showed the linked Task and Code Evidence. The decision
 views showed the persisted predecessor, rationale and alternatives.
 [Paired captures](docs/CODE_INTELLIGENCE_PRESERVATION.md).
 
+The installed Chromium test verified separate recorded percentages and
+denominators alongside the existing Delivery views. It checked the reason
+on the unassigned Spec criterion and the scenario with no recorded result.
+The Test Card rendered the zero implementation denominator as Unknown.
+[Spec](output/playwright/r5-scope-progress/installed-spec-progress.png),
+[Task](output/playwright/r5-scope-progress/installed-task-progress.png),
+[Test](output/playwright/r5-scope-progress/installed-test-progress.png).
+
 The first R02 candidate passed the same 16 desktop and mobile cases.
 [Candidate captures](output/playwright/r5-candidate) and the
 [pixel measurements](inventory/visual-comparison.json) compare 28 viewport

@@ -79,6 +79,7 @@ import {
   CardDeliveryDoDPanel,
   useCodeTraceabilityAuthority,
 } from '@/components/code-traceability';
+import { ScopeProgressPanel } from '@/components/code-traceability/ScopeProgressPanel';
 import { CardResourcesPanel } from './CardResourcesPanel';
 import {
   type ResolvedTaskValidationThresholds,
@@ -1953,6 +1954,12 @@ export function CardModal({
                   value={activeTab}
                   mount="lazy-keep"
                 >
+                  {activeTab === 'delivery' && !syncAuthorizing && (
+                    <div className="mb-4">
+                      <ScopeProgressPanel boardId={card.board_id} specId={card.spec_id} cardId={card.id}
+                        revision={`${liveRevision}:${deliveryRefreshRequest}`} />
+                    </div>
+                  )}
                   <CardDeliveryDoDPanel
                     key={card.id}
                     active={activeTab === 'delivery' && !syncAuthorizing}

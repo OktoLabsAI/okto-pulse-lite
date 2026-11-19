@@ -25,6 +25,8 @@ ADDENDUM_GATE_AUTHORITIES = {
     "human_control_required": "A1-06/A1-07",
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/specs/SpecCoveragePanel.tsx": {"<module>", "SpecCoveragePanel"},
+    "frontend/src/services/api.ts": {"<module>", "createDashboardApi"},
     "frontend/src/components/board/DesignSystemPanel.tsx": {
         "<module>", "DesignSystemPanel",
     },
@@ -185,7 +187,15 @@ CODE_ATTESTATION_DELTA = (
     "Authenticate active local agent keys for Code Evidence REST operations on assigned boards.",
 )
 
+SCOPED_DELIVERY_PROGRESS_DELTA = (
+    "M05/A1-05",
+    "Show current criterion and scenario progress next to the native delivery proof.",
+)
+
 FILE_DELTAS = {
+    ("community", "src/okto_pulse/community/api/router.py"): SCOPED_DELIVERY_PROGRESS_DELTA,
+    ("community", "frontend/src/components/specs/SpecCoveragePanel.tsx"): SCOPED_DELIVERY_PROGRESS_DELTA,
+    ("community", "frontend/src/services/api.ts"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "src/okto_pulse/community/api/auth_deps.py"): CODE_ATTESTATION_DELTA,
     ("community", "src/okto_pulse/community/api/deps.py"): CODE_ATTESTATION_DELTA,
     ("community", "src/okto_pulse/community/api/code_traceability.py"): CODE_ATTESTATION_DELTA,
@@ -289,7 +299,7 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M08", "Freeze the Checklist binding on admission for direct Spec start."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M03/M10/M11", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction."),
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): ("M05/M08/R01/R02", "Describe progress validation and preserve author separation guidance."),
-    ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M05/M08/R05", "Allow a native transition using recorded progress in the existing Delivery panel."),
+    ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M05/M08/R05/A1-05", "Allow a native transition using recorded progress and show current criterion and scenario progress in the Delivery tab."),
     ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05", "Verify the native move using recorded progress in the existing Delivery panel."),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"): ("M06", "Verify Scenario authoring in the active Spec edition with optimistic snapshots."),
     ("community", "frontend/src/components/traceability/LineagePathsPanel.test.tsx"): ("M07", "Verify the corrective Bug edge and its declared source in the native lineage panel."),
@@ -634,6 +644,13 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
             "symbol": row["baseline_symbol"], "disposition": row["disposition"],
             "authority": row["id"], "justification": row["justification"],
         })
+    matrix.append({
+        "id": "api_routes:lite:GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress",
+        "repository": "lite", "path": "src/pulse_lite/api/scope_progress.py",
+        "symbol": "get_scope_progress", "disposition": "MODIFY",
+        "authority": SCOPED_DELIVERY_PROGRESS_DELTA[0],
+        "justification": SCOPED_DELIVERY_PROGRESS_DELTA[1],
+    })
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
         raise ValueError("Duplicate surface in change matrix")

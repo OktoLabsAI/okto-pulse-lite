@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import type { ScopeProgress } from '@/types/scope-progress';
 import type { DeliveryReadiness, DeliveryReadinessBoardSummary, PersistedReadinessProjection, ReadinessQuery, ReadinessResponse, ReadinessDetail } from '@/types/delivery-readiness';
 import type { DecisionReviewInput, DecisionReviewProjection } from '@/types/decision-reviews';
 import type { ArchitectureCandidatesResponse } from '@/types/architecture-candidates';
@@ -602,6 +603,16 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
       if (options?.cursor) query.set('cursor', options.cursor);
       const suffix = query.size ? `?${query}` : '';
       return apiClient.fetchJson(`/boards/${encodeURIComponent(boardId)}/specs/${encodeURIComponent(specId)}/delivery-readiness-projection${suffix}`, { signal });
+    },
+
+    async getScopeProgress(boardId: string, specId: string, options: { cardId?: string; cursor?: string }, signal?: AbortSignal): Promise<ScopeProgress> {
+      const query = new URLSearchParams();
+      if (options.cardId) query.set('card_id', options.cardId);
+      if (options.cursor) query.set('cursor', options.cursor);
+      return apiClient.fetchJson<ScopeProgress>(
+        `/boards/${encodeURIComponent(boardId)}/specs/${encodeURIComponent(specId)}/scope-progress?${query}`,
+        { signal },
+      );
     },
 
     async getDeliveryReadinessPage(boardId: string, specId: string, options: ReadinessQuery, signal?: AbortSignal): Promise<ReadinessResponse | ReadinessDetail> {

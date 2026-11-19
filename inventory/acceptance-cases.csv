@@ -73,12 +73,12 @@ A71,"Referências de código/arquivos e identificação de projeto mantidas, sem
 A72,Estrutura brownfield preservada e consultável no fluxo suportado pela origem.,PASS,inventory/r5-brownfield-decision-verification.json
 A73,Vínculos code intelligence → Refinement/Spec/decisão acessíveis onde existentes no upstream.,PASS,inventory/r5-brownfield-decision-verification.json
 A74,"Decisões arquiteturais com revisão, vínculos e supersedência testadas.",PASS,inventory/r5-brownfield-decision-verification.json
-A75,"Delivery apresenta implementação e validação separadamente, com denominador e revisão.",PENDING,
-A76,Denominador zero retorna `unknown` e não conclui automaticamente.,PENDING,
-A77,Critério órfão e scenario não validado impedem false-positive de conclusão quando gates aplicáveis.,PENDING,
-A78,Scenario compartilhado conta apenas uma vez na Spec.,PENDING,
-A79,Mudança relevante de escopo/revisão invalida resultados stale e recalcula indicadores corretamente.,PENDING,
-A80,"`pulse_next` e `pulse_report_progress` mantêm idempotência, atomicidade, revisão e razões de bloqueio.",PENDING,
+A75,"Delivery apresenta implementação e validação separadamente, com denominador e revisão.",PARTIAL,inventory/r5-scope-progress-verification.json
+A76,Denominador zero retorna `unknown` e não conclui automaticamente.,PASS,inventory/r5-scope-progress-verification.json
+A77,Critério órfão e scenario não validado impedem false-positive de conclusão quando gates aplicáveis.,PASS,inventory/r5-scope-progress-verification.json
+A78,Scenario compartilhado conta apenas uma vez na Spec.,PASS,inventory/r5-scope-progress-verification.json
+A79,Mudança relevante de escopo/revisão invalida resultados stale e recalcula indicadores corretamente.,PASS,inventory/r5-scope-progress-verification.json
+A80,"`pulse_next` e `pulse_report_progress` mantêm idempotência, atomicidade, revisão e razões de bloqueio.",PASS,inventory/r5-scope-progress-verification.json
 A81,"Gates de Ideation, Refinement e Spec permanecem em serviço e na UI.",PARTIAL,inventory/r5-a1-resource-gate-verification.json
 A82,Gates de Task/Test/Bug/Delivery são configuráveis por board e bloqueiam transições indevidas.,PENDING,
 A83,"Duas políticas diferentes produzem resultados determinísticos distintos, persistidos após restart.",PENDING,

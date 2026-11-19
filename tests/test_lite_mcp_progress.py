@@ -16,6 +16,7 @@ from core.domain.execution_contract import new_execution_contract
 from core.domain.realm import RealmScope
 from core.events import publish as event_publish
 from core.events.types import CardMoved, StructuredSpecEntityCreated
+from core.ports.authentication import Principal
 from core.ports.relational_application import register_relational_application_adapter
 from core.ports.structured_spec import register_structured_spec_store
 from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
@@ -24,6 +25,7 @@ from pulse_lite.adapters.sqlalchemy_models import Board, Card, DomainEventRow, L
 from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound import lite_mcp_progress
+from pulse_lite.api import scope_progress as scope_api
 from pulse_lite.api import specs as specs_api
 
 from test_skm_spec_dependency_persistence import _database, _register_effect_ports
@@ -53,8 +55,14 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
 
     rest = FastAPI()
     rest.include_router(specs_api.router, prefix="/api/v1")
+    rest.include_router(scope_api.router, prefix="/api/v1")
     rest.dependency_overrides[specs_api.require_user] = lambda: "operator"
     rest.dependency_overrides[specs_api.get_unit_of_work] = rest_uow
+    rest.dependency_overrides[scope_api.require_principal] = lambda: Principal(
+        subject="operator", realm_id="local", actor_kind="human",
+        claims={"permissions": ["board.read", "spec.entity.read", "card.entity.read"]},
+    )
+    rest.dependency_overrides[scope_api.get_read_unit_of_work] = rest_uow
 
     try:
         async with factory.begin() as session:
@@ -86,7 +94,10 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
                      status=CardStatus.NOT_STARTED, card_type=CardType.TEST),
             ])
 
-        async with Client(build_lite_mcp_host(resolve_actor, open_uow)) as client:
+        async with (
+            Client(build_lite_mcp_host(resolve_actor, open_uow)) as client,
+            AsyncClient(transport=ASGITransport(app=rest), base_url="http://testserver") as rest_client,
+        ):
             async def guide(kind, identity, **paging):
                 return await client.call_tool_mcp("pulse_next", {
                     "board_id": "board", "target_type": kind, "target_id": identity, **paging,
@@ -158,6 +169,29 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert not spec.isError, spec.content
             assert spec.structuredContent["metrics"]["implementation"] == {"completed": 1, "total": 2, "percent": 50}
             assert spec.structuredContent["metrics"]["validation"]["total"] == 1
+            scope_path = "/api/v1/boards/board/specs/spec/scope-progress"
+            scope_view = await rest_client.get(scope_path)
+            assert scope_view.status_code == 200, scope_view.text
+            view = scope_view.json()
+            assert view["implementation"] == spec.structuredContent["metrics"]["implementation"]
+            assert view["validation"] == spec.structuredContent["metrics"]["validation"]
+            assert view["spec_revision"] == spec.structuredContent["spec_revision"]
+            assert [(item["id"], item["status"]) for item in view["items"]] == [
+                ("criterion", "done"), ("unowned", "unassigned"), ("shared", "passed"),
+            ]
+            first = (await rest_client.get(scope_path, params={"limit": 1})).json()
+            second_page = (await rest_client.get(scope_path, params={
+                "cursor": first["next_cursor"], "limit": 1,
+            })).json()
+            assert second_page["items"] == view["items"][1:2]
+            assert second_page["snapshot_id"] == first["snapshot_id"] == view["snapshot_id"]
+            test_scope = (await rest_client.get(scope_path, params={"card_id": "test"})).json()
+            assert test_scope["implementation"] == {"completed": 0, "total": 0, "percent": "unknown"}
+            assert test_scope["validation"] == view["validation"]
+            assert test_scope["revision"] == shared.structuredContent["revision"]
+            assert (await rest_client.get(scope_path.replace("/specs/spec/", "/specs/other/"), params={
+                "card_id": "task",
+            })).status_code == 404
 
             # The same scenario is one result head. Both Cards cannot submit
             # independently at the version that preceded the shared result.
@@ -190,6 +224,13 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert changed["metrics"]["implementation"] == {"completed": 1, "total": 3, "percent": 33}
             assert changed["metrics"]["validation"] == {"completed": 0, "total": 1, "percent": 0}
             assert "scenario_stale" in {item["kind"] for item in changed["pending"]}
+            outdated = await rest_client.get(scope_path, params={"cursor": first["next_cursor"]})
+            assert outdated.status_code == 409
+            assert outdated.json()["detail"]["code"] == "progress_cursor_stale"
+            recomputed = (await rest_client.get(scope_path)).json()
+            assert recomputed["validation"] == changed["metrics"]["validation"]
+            scenario_state = next(item for item in recomputed["items"] if item["id"] == "shared")
+            assert scenario_state["status"] == "stale"
             obsolete = await report(**{**competing, "expected_revision": 3}, request_id="old-scope")
             assert obsolete.isError and obsolete.structuredContent["error"]["details"]["reason"] == "spec_revision_changed"
 

@@ -56,11 +56,25 @@ class ScopePending:
     next_action: str
 
 
+ProgressItemStatus = Literal[
+    "done", "pending", "blocked", "unassigned", "ambiguous",
+    "passed", "failed", "not_run", "stale",
+]
+
+
+@dataclass(frozen=True, slots=True)
+class ScopeProgressItem:
+    kind: Literal["criterion", "scenario"]
+    id: str
+    status: ProgressItemStatus
+
+
 @dataclass(frozen=True, slots=True)
 class ScopeProgress:
     implementation: ProgressMetric
     validation: ProgressMetric
     pending: tuple[ScopePending, ...]
+    items: tuple[ScopeProgressItem, ...] = ()
 
 
 def _unique_criteria(entries: Iterable[CriterionProgress]) -> tuple[CriterionProgress, ...]:
@@ -114,33 +128,29 @@ def project_scope_progress(
     )
 
     pending = []
+    items = []
     cards_with_criteria = set()
     completed = 0
     for criterion in selected_criteria:
         owners = active_cards & criterion.card_ids
         cards_with_criteria.update(owners)
         if not owners:
-            pending.append(ScopePending(
-                f"criterion:{criterion.id}:unassigned", "criterion_unassigned",
-                "criterion", criterion.id, "link_criterion",
-            ))
+            status, action = "unassigned", "link_criterion"
         elif len(owners) > 1:
-            pending.append(ScopePending(
-                f"criterion:{criterion.id}:ambiguous", "criterion_ownership_ambiguous",
-                "criterion", criterion.id, "resolve_criterion_ownership",
-            ))
+            status, action = "ambiguous", "resolve_criterion_ownership"
         elif criterion.blocked:
-            pending.append(ScopePending(
-                f"criterion:{criterion.id}:blocked", "criterion_blocked",
-                "criterion", criterion.id, "resolve_criterion_blocker",
-            ))
+            status, action = "blocked", "resolve_criterion_blocker"
         elif not criterion.completed:
-            pending.append(ScopePending(
-                f"criterion:{criterion.id}:pending", "criterion_pending",
-                "criterion", criterion.id, "report_criterion_result",
-            ))
+            status, action = "pending", "report_criterion_result"
         else:
             completed += 1
+            items.append(ScopeProgressItem("criterion", criterion.id, "done"))
+            continue
+        items.append(ScopeProgressItem("criterion", criterion.id, status))
+        kind = "criterion_ownership_ambiguous" if status == "ambiguous" else f"criterion_{status}"
+        pending.append(ScopePending(
+            f"criterion:{criterion.id}:{status}", kind, "criterion", criterion.id, action,
+        ))
     selected_cards = active_cards if card_id is None else frozenset({card_id})
     if implementation_card_ids is not None:
         selected_cards = selected_cards.intersection(implementation_card_ids)
@@ -152,6 +162,7 @@ def project_scope_progress(
     passed = 0
     for scenario in selected_scenarios:
         status = scenario.effective_status
+        items.append(ScopeProgressItem("scenario", scenario.id, status))
         if status == "passed":
             passed += 1
             continue
@@ -164,4 +175,5 @@ def project_scope_progress(
         implementation=ProgressMetric(completed, len(selected_criteria)),
         validation=ProgressMetric(passed, len(selected_scenarios)),
         pending=tuple(pending),
+        items=tuple(items),
     )

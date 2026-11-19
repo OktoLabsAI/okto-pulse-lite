@@ -39,6 +39,21 @@ and the decision screens. The architecture classification review suite
 passed 20 cases on each checkout.
 [Brownfield verification](inventory/r5-brownfield-decision-verification.json).
 
+A76–A80 passed. A rejected mixed report left the guide unchanged, an
+identical request replayed its committed result, and a changed payload
+under the same ID failed. The restarted wheel returned the same separate
+counts, item states and revisions. The scoped validation denominator
+counted the shared scenario once. Completion remained blocked on the
+empty blocking Spec, and the native transition tests checked orphan and
+unrun-scenario reasons. A material scenario change was projected as stale
+in the transaction-bound test and its REST read. The installed wheel
+also rejected an old cursor after the Spec scope grew.
+
+A75 is partial. Chromium confirmed the recorded progress panels in the
+installed Spec, Task and Test views. The aggregate Board view and an
+installed Bug view check remain open.
+[Runtime evidence](inventory/r5-scope-progress-verification.json).
+
 The A1-06 native Resource Gate checkpoint exercises blocked Ideation and
 Refinement completion over REST and Lite MCP, including unchanged lifecycle
 state and revision. The installed wheel returns a typed HTTP 409 for the
