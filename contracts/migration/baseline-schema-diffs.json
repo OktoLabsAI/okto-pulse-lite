@@ -848,14 +848,7 @@
       "board_id",
       "content"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "content_reference",
-      "description",
-      "governance_metadata",
-      "ideation_id",
-      "mime_type",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "content_ref",
       "expected_revision",
@@ -865,7 +858,19 @@
       "resource_type",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-resources-verification.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/ideations/{ideation_id}/knowledge",
+    "rest_field_mapping": {
+      "board_id": "the Board associated with the parent in its authenticated scope",
+      "ideation_id": "path.ideation_id within the accessible Board",
+      "title": "body.title",
+      "content": "body.content, the authored Knowledge text",
+      "description": "body.description, with empty native descriptions projected as null",
+      "mime_type": "body.mime_type, defaults to text/markdown",
+      "content_reference": "resolve the native ingestion reference and send its text as body.content",
+      "governance_metadata": "body.governance_metadata, validated by the native Knowledge governance policy"
+    }
   },
   "okto_pulse_add_integration_requirement": {
     "destination": "pulse_requirement_save",
@@ -1166,14 +1171,7 @@
       "board_id",
       "content"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "content_reference",
-      "description",
-      "governance_metadata",
-      "mime_type",
-      "refinement_id",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "content_ref",
       "expected_revision",
@@ -1183,7 +1181,19 @@
       "resource_type",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-resources-verification.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/refinements/{refinement_id}/knowledge",
+    "rest_field_mapping": {
+      "board_id": "the Board associated with the parent in its authenticated scope",
+      "refinement_id": "path.refinement_id within the accessible Board",
+      "title": "body.title",
+      "content": "body.content, the authored Knowledge text",
+      "description": "body.description, with empty native descriptions projected as null",
+      "mime_type": "body.mime_type, defaults to text/markdown",
+      "content_reference": "resolve the native ingestion reference and send its text as body.content",
+      "governance_metadata": "body.governance_metadata, validated by the native Knowledge governance policy"
+    }
   },
   "okto_pulse_add_screen_mockup": {
     "destination": "pulse_resource_save",
@@ -1407,14 +1417,7 @@
       "board_id",
       "content"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "content_reference",
-      "description",
-      "governance_metadata",
-      "mime_type",
-      "spec_id",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "content_ref",
       "expected_revision",
@@ -1424,7 +1427,19 @@
       "resource_type",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-resources-verification.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/specs/{spec_id}/knowledge",
+    "rest_field_mapping": {
+      "board_id": "the Board associated with the parent in its authenticated scope",
+      "spec_id": "path.spec_id within the accessible Board",
+      "title": "body.title",
+      "content": "body.content, the authored Knowledge text",
+      "description": "body.description, with empty native descriptions projected as null",
+      "mime_type": "body.mime_type, defaults to text/markdown",
+      "content_reference": "resolve the native ingestion reference and send its text as body.content",
+      "governance_metadata": "body.governance_metadata, validated by the native Knowledge governance policy"
+    }
   },
   "okto_pulse_add_test_scenario": {
     "destination": "pulse_scenario_save",

@@ -720,7 +720,7 @@ failing cases, including native delivery selection and its persisted manifest.
 [Card dependency read evidence](inventory/r5-card-dependency-read-rest.json).
 
 The latest installed registry check found all 290 retained native tool names,
-19 public Lite tools, and registered REST destinations for 89 verified mappings.
+19 public Lite tools, and registered REST destinations for 92 verified mappings.
 The individual preservation reports record the handler and persistence checks.
 [Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
 
@@ -942,6 +942,19 @@ wheel round-tripped a file above the Lite MCP limit and preserved the native
 Board and deletion boundaries. All 21 focused attachment and resource tests
 passed.
 [Paired Knowledge and Resources verification](inventory/r5-knowledge-resources-verification.json).
+
+The native Knowledge creation routes for Ideation, Refinement and Spec now
+have verified field mappings. REST, native MCP and Lite preserved the content,
+governance metadata and identity-bound digest. The installed Lite tool returned
+all 17 native field issues for the rejected fixture and left the parent records
+intact. The focused suite passed 58 tests and the import boundary passed four.
+All 38 public MCP schemas and the installed OpenAPI matched the prior version.
+
+A26 passed with paired desktop and mobile captures of the Ideation Knowledge
+preview and the Story Mockups tab, together with verified Refinement, Spec and
+Card resource details from the earlier paired runs. The marked Ideation
+lifecycle change adds Evaluating above the preserved Resources tabs.
+[Entity resource evidence](inventory/r5-knowledge-resources-verification.json).
 
 A18, A19 and A89 passed. The paired Chromium runs created global and
 inline Guidelines, set a default for new boards and published a revision.

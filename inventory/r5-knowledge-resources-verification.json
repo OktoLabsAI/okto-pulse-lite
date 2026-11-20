@@ -269,5 +269,118 @@
     },
     "verified_rest_mappings": 89,
     "original_stores_used": false
+  },
+  "knowledge_creation_requalification": {
+    "runtime_commit": "f8660215ec669928f36ac8da6c93dfd1994c0cc7",
+    "test_commit": "4b592c74ba29d51b702c9c892bf7324e666dc111",
+    "control_source_commit": "33225686",
+    "control": {
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 63.757,
+      "junit_sha256": "71caa3c13d1aa9cc10cc949b529d503bd669524a673c7bf1f2045e50b94b1a58",
+      "observed_generic_reason": "resource_save_rejected"
+    },
+    "qualified_backend": {
+      "passed": 58,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 93.639,
+      "junit_sha256": "41692f65fd19f406d7b7773f1ebff2948ac08e9ae13b0fdbf8304162ddcb34a8"
+    },
+    "boundary_docs": {
+      "passed": 4,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 19.319,
+      "junit_sha256": "5411b9fd96256b052e7cf2fd2ea72b37efc406318cb40d6c13447d0b36473082",
+      "public_imports": 1519,
+      "private_imports": 0
+    },
+    "rest_mappings": {
+      "okto_pulse_add_ideation_knowledge": [
+        "POST /api/v1/ideations/{ideation_id}/knowledge"
+      ],
+      "okto_pulse_add_refinement_knowledge": [
+        "POST /api/v1/refinements/{refinement_id}/knowledge"
+      ],
+      "okto_pulse_add_spec_knowledge": [
+        "POST /api/v1/specs/{spec_id}/knowledge"
+      ]
+    },
+    "verified_behavior": [
+      "Native references, REST body text and Lite body content persisted the same semantic fields in Ideation, Refinement and Spec.",
+      "Governance metadata, the canonical projection and each identity-bound content digest survived normal detail reads.",
+      "Lite repeated the successful create without an extra row. For invalid input, native MCP, REST and Lite agreed on the governed refusal and its field issues."
+    ],
+    "installed_invalid_metadata_probe": {
+      "disposable_home": true,
+      "typed_reason": "knowledge_governance_invalid_metadata",
+      "issue_count": 17,
+      "native_rest_http_status": 422,
+      "lite_mcp_matches_issues": true,
+      "unchanged_parent_records": true
+    },
+    "wheel_sha256": "4e277a705cf169b4059dd24f04aec5ca714c62ada5c92f02df909ecca646855f",
+    "wheel_source_members_compared": [
+      "src/pulse_lite/adapters/lite_mcp_host.py",
+      "src/pulse_lite/inbound/lite_mcp_errors.py",
+      "src/pulse_lite/inbound/lite_mcp_resources.py"
+    ],
+    "installed_rest_mappings": 92,
+    "public_contracts_unchanged": 38,
+    "openapi_paths": 376,
+    "openapi_schemas": 804,
+    "openapi_unchanged": true,
+    "original_stores_used": false
+  },
+  "entity_detail_acceptance": {
+    "A26": "PASS",
+    "current_wheel_sha256": "4e277a705cf169b4059dd24f04aec5ca714c62ada5c92f02df909ecca646855f",
+    "paired_browser_scopes": {
+      "ideation": "Resources > Knowledge > Entity runbook, Markdown preview and source label",
+      "story": "Mockups in Story details, saved HTML preview and authoring control"
+    },
+    "other_detail_scopes_with_captures": {
+      "refinement": "output/playwright/r5-mockup-ancestry-lite/refinement-mockups.png",
+      "spec": "output/playwright/r5-knowledge-resources/lite/spec-knowledge.png",
+      "card_attachments": "output/playwright/r5-knowledge-resources/lite/card-attachments.png",
+      "card_inherited_mockup": "output/playwright/r5-mockup-ancestry-lite/card-mockup-ancestry.png"
+    },
+    "complementary_evidence": [
+      "inventory/r5-a1-mockup-ancestry-verification.json",
+      "inventory/r5-a1-design-resources-verification.json",
+      "inventory/r5-a1-mermaid-verification.json"
+    ],
+    "observations": [
+      "Both viewports showed the native resource previews. The Ideation header has the additional authorized Evaluating transition in Lite.",
+      "The tagged server returned 503 for the initial Board graph activation request. Both resource previews still loaded from the native API.",
+      "The browser logs contained the same iframe sandbox annotation in both versions. Mockup sanitization is covered by the separate A88 case."
+    ],
+    "no_request_interception": true,
+    "captures": {
+      "output/playwright/r5-entity-detail-resources/baseline/story-mockup-desktop.png": "9213cca5be024a6fa7255e2cb4ecc963b3645d8d1325a8527246c77ac41c4cc5",
+      "output/playwright/r5-entity-detail-resources/baseline/story-mockup-desktop.yml": "2f03fd660bde6db6efe9dc7c7e0461f9939bf0d3aed0f8a938f43b4bf5fe6242",
+      "output/playwright/r5-entity-detail-resources/baseline/story-mockup-mobile.png": "2b996672e26e95075d54c75f1544e934fa3642d2524dfef8a8d528ef1b9d3c87",
+      "output/playwright/r5-entity-detail-resources/baseline/story-mockup-mobile.yml": "ca02f9387c0a85b6399eb607cb39a03b2e370cfaff9b04228926d15850360829",
+      "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-desktop.png": "17dba50d28e81a5e5b5cb5e54b8281c848e88e4ae3cf5e54a1c84b87763e7549",
+      "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-desktop.yml": "931267ef7b6b8ece92a862b6a6386cada17fade007108959dbbfb49a4f0355b9",
+      "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-mobile.png": "c8f34e5fc35a54f2568e1c6604bb6d4359809ef9124729072934ca592bf3e0f8",
+      "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-mobile.yml": "9699b008a8806f835734b81b3b5c7b131103ff794af0d018230a180c550dab49",
+      "output/playwright/r5-entity-detail-resources/lite/story-mockup-desktop.png": "08ec6493693cc8b81798518ac14e406862f8f3f82ebf10bc78c0bb6419a3e2c8",
+      "output/playwright/r5-entity-detail-resources/lite/story-mockup-desktop.yml": "493acfb8b314494abbe722c7406e1b4a16b47f6839b7128da48cb250f78954c5",
+      "output/playwright/r5-entity-detail-resources/lite/story-mockup-mobile.png": "a776e95ea0d6446af7da1c6bad9ad244ecfed0500409261fa130a11f36d2b4b6",
+      "output/playwright/r5-entity-detail-resources/lite/story-mockup-mobile.yml": "5568ed97c1b4c6497e3d239e57c14dcb84b10756770533d4bf7db7f5c622cacc",
+      "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-desktop.png": "894a898b4e17f3e014d1e85fc69749716e80a8188a9582bd9b5882279dda5f64",
+      "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-desktop.yml": "cdd1de9cb07c1d780b2971d0f884de79088731899ac591f4ff06d391c3d0a6ea",
+      "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-mobile.png": "edbe84cdc36bd379d67768b3776f3e526fe2725f62337d5b90364db1e61d9a19",
+      "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-mobile.yml": "2f8914ba09b747ff7a5bd1275635bd47ae0d2c146993a87c1f2f29b7f0979982"
+    },
+    "original_stores_used": false,
+    "yaml_line_endings_normalized_for_hash": true
   }
 }

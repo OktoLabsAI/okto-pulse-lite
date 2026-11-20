@@ -1,0 +1,182 @@
+- generic [ref=e31]:
+  - banner [ref=e32]:
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - button "Hide sidebar" [ref=e35] [cursor=pointer]
+        - img "Okto Pulse" [ref=e40]
+        - generic [ref=e59]: / My Board
+      - generic [ref=e60]:
+        - button "Refresh board" [ref=e61] [cursor=pointer]
+        - button [ref=e68] [cursor=pointer]
+  - generic [ref=e41]:
+    - complementary [ref=e42]:
+      - generic [ref=e43]:
+        - generic [ref=e45]:
+          - heading "Boards" [level=2] [ref=e46]
+          - button "New board" [ref=e47] [cursor=pointer]
+        - navigation [ref=e49]:
+          - generic [ref=e50]:
+            - heading "My Boards" [level=3] [ref=e51]
+            - list [ref=e72]:
+              - listitem [ref=e73]:
+                - button "My Board" [ref=e74] [cursor=pointer]
+    - main [ref=e54]:
+      - group "Board views" [ref=e81]:
+        - button "Stories" [ref=e82] [cursor=pointer]
+        - button "Ideations" [pressed] [ref=e86] [cursor=pointer]
+        - button "Refinements" [ref=e89] [cursor=pointer]
+        - button "Specs" [ref=e94] [cursor=pointer]
+        - button "Tasks" [ref=e99] [cursor=pointer]
+      - generic [ref=e442]:
+        - generic [ref=e443]:
+          - generic [ref=e444]:
+            - heading "Ideations" [level=2] [ref=e445]
+            - generic [ref=e446]: (1 of 1)
+          - generic [ref=e447]:
+            - textbox "Search ideations…" [ref=e449]
+            - group "View mode" [ref=e450]:
+              - button "List view" [pressed] [ref=e451] [cursor=pointer]
+              - button "Grid view" [ref=e453] [cursor=pointer]
+            - button "New Ideation" [ref=e459] [cursor=pointer]
+        - generic [ref=e461]:
+          - button "All" [ref=e462] [cursor=pointer]
+          - button "Draft" [ref=e463] [cursor=pointer]
+          - button "Review" [ref=e464] [cursor=pointer]
+          - button "Approved" [ref=e465] [cursor=pointer]
+          - button "Evaluating" [ref=e466] [cursor=pointer]
+          - button "Done" [ref=e467] [cursor=pointer]
+          - button "No derivation" [ref=e468] [cursor=pointer]
+          - button "Show archived" [ref=e473] [cursor=pointer]
+        - generic [ref=e476] [cursor=pointer]:
+          - generic:
+            - generic:
+              - generic [ref=e479]: Draft
+              - generic [ref=e482]: Edition 1
+            - heading "Resource detail idea" [level=3]
+            - 'generic "Ambiguity: no current result · Edition 1; 0 previous results" [ref=e485]':
+              - generic [ref=e486]: Ambiguity
+              - strong [ref=e487]: Not assessed
+          - generic [ref=e488]:
+            - button "Open lineage graph" [ref=e489]
+            - button "Archive tree" [ref=e494]
+        - generic [ref=e500]:
+          - status [ref=e501]: Showing 1–1 of 1 matching. 1 overall. Page 1 of 1.
+          - generic [ref=e502]:
+            - generic [ref=e503]:
+              - generic [ref=e504]: Items per page
+              - combobox "Items per page" [ref=e505]:
+                - option "25" [selected]
+                - option "50"
+                - option "100"
+            - navigation "Ideations pagination" [ref=e506]:
+              - generic [ref=e507]:
+                - button "Previous page" [disabled] [ref=e508]: Previous
+                - button "Page 1" [disabled] [ref=e509]: "1"
+                - button "Next page" [disabled] [ref=e510]: Next
+        - generic [ref=e512]:
+          - generic [ref=e513]:
+            - generic [ref=e514]:
+              - generic [ref=e515]: Draft
+              - heading "Resource detail idea" [level=2] [ref=e518]
+              - generic [ref=e519]: Edition 1
+            - generic [ref=e520]:
+              - button "Open lineage graph" [ref=e521] [cursor=pointer]
+              - button "Export report" [ref=e526] [cursor=pointer]
+              - button "Refresh" [ref=e530] [cursor=pointer]
+              - button "Expand" [ref=e536] [cursor=pointer]
+              - button [ref=e542] [cursor=pointer]
+          - generic [ref=e546]:
+            - generic [ref=e547]: "Move to:"
+            - button "Review" [ref=e548] [cursor=pointer]
+            - button "Cancelled" [ref=e551] [cursor=pointer]
+          - generic [ref=e555]:
+            - tablist "Ideation sections" [ref=e556]:
+              - tab "Details" [ref=e557] [cursor=pointer]
+              - tab "Resources 2" [selected] [ref=e562] [cursor=pointer]:
+                - generic [ref=e565]: Resources
+                - generic [ref=e566]: "2"
+              - tab "Q&A" [ref=e567] [cursor=pointer]
+              - tab "Evaluation" [ref=e572] [cursor=pointer]
+              - tab "References" [ref=e577] [cursor=pointer]
+              - tab "Versions" [ref=e582] [cursor=pointer]
+              - tab "Activity" [ref=e587] [cursor=pointer]
+            - button "Scroll Ideation sections right" [ref=e593] [cursor=pointer]
+          - tabpanel "Resources 2" [ref=e625]:
+            - generic [ref=e626]:
+              - button "Resource Gate Architecture and Mockups are blocking; Knowledge is advisory." [ref=e628] [cursor=pointer]:
+                - generic [ref=e629]:
+                  - generic [ref=e630]: Resource Gate
+                  - generic [ref=e633]: Architecture and Mockups are blocking; Knowledge is advisory.
+              - tablist "Ideation resources" [ref=e637]:
+                - tab "Mockups 1" [ref=e638] [cursor=pointer]:
+                  - generic [ref=e639]: Mockups
+                  - generic [ref=e640]: "1"
+                - tab "Knowledge 1" [selected] [ref=e641] [cursor=pointer]:
+                  - generic [ref=e642]: Knowledge
+                  - generic [ref=e643]: "1"
+                - tab "Architecture" [ref=e644] [cursor=pointer]
+              - tabpanel "Knowledge 1" [ref=e668]:
+                - generic [ref=e669]:
+                  - region "Knowledge Workspace" [ref=e670]:
+                    - generic [ref=e671]:
+                      - generic [ref=e672]:
+                        - generic [ref=e673]:
+                          - heading "Knowledge Workspace" [level=3] [ref=e674]
+                          - paragraph [ref=e677]: Version-aware, read-only projection from ResourceLineage.v2.
+                        - button "Refresh" [ref=e678] [cursor=pointer]
+                      - generic [ref=e684]:
+                        - generic [ref=e685]:
+                          - generic [ref=e686]: Logical roots
+                          - generic [ref=e687]: "1"
+                        - generic [ref=e688]:
+                          - generic [ref=e689]: Physical links
+                          - generic [ref=e690]: "1"
+                        - generic [ref=e691]:
+                          - generic [ref=e692]: Workspace rows
+                          - generic [ref=e693]: "1"
+                        - generic [ref=e694]:
+                          - generic [ref=e695]: Root versions
+                          - generic [ref=e696]: "1"
+                    - article [ref=e697]:
+                      - generic [ref=e698]:
+                        - 'button "Entity runbook knowledge_base:5cbc0a02-5a70-463d-b4c8-819cd856feee from ideation: Resource detail idea" [expanded] [active] [ref=e699] [cursor=pointer]':
+                          - generic [ref=e702]:
+                            - generic [ref=e703]: Entity runbook
+                            - generic [ref=e704]: knowledge_base:5cbc0a02-5a70-463d-b4c8-819cd856feee
+                          - generic [ref=e705]: "from ideation: Resource detail idea"
+                        - generic [ref=e706]:
+                          - generic [ref=e707]: "1"
+                          - button "Download Entity runbook" [ref=e708] [cursor=pointer]
+                          - button "Delete Entity runbook" [ref=e712] [cursor=pointer]
+                          - button "Collapse detail" [ref=e721] [cursor=pointer]
+                      - generic [ref=e724]:
+                        - generic [ref=e725]:
+                          - generic [ref=e726]: "Source: ideation: Resource detail idea"
+                          - generic [ref=e727]: 1 physical attachment(s)
+                          - generic [ref=e728]: 0 relevance link(s)
+                        - generic [ref=e730]:
+                          - heading "Recovery guide" [level=1] [ref=e731]
+                          - paragraph [ref=e732]: Resource detail fixture.
+                  - button "Add Knowledge" [ref=e719] [cursor=pointer]
+          - generic [ref=e621]:
+            - button "Delete ideation" [ref=e622] [cursor=pointer]
+            - button "Close" [ref=e624] [cursor=pointer]
+  - 'status "Cognitive pipeline working: 0 running, 1 pending" [ref=e183]':
+    - generic [ref=e194]: processing · 1 pending
+  - status [ref=e195]:
+    - generic [ref=e196]:
+      - generic [ref=e197]: Consolidation in progress
+      - generic [ref=e198]: 0%
+    - generic [ref=e200]:
+      - generic [ref=e201]:
+        - generic [ref=e202]: Pending
+        - generic [ref=e203]: "1"
+      - generic [ref=e204]:
+        - generic [ref=e205]: Running
+        - generic [ref=e206]: "0"
+      - generic [ref=e207]:
+        - generic [ref=e208]: Processed
+        - generic [ref=e209]: "0"
+      - generic [ref=e210]:
+        - generic [ref=e211]: Paused
+        - generic [ref=e212]: "0"

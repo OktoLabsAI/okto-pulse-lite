@@ -37,7 +37,7 @@ KG_HEALTH_PROFILE_EVIDENCE = "inventory/r5-kg-health-profiles.json"
 KG_COGNITIVE_PENDING_LIST_EVIDENCE = "inventory/r5-kg-cognitive-pending-list.json"
 SPEC_DEPENDENCY_REST_EVIDENCE = "inventory/r5-spec-dependency-rest.json"
 CARD_DEPENDENCY_READ_EVIDENCE = "inventory/r5-card-dependency-read-rest.json"
-ATTACHMENT_UPLOAD_EVIDENCE = "inventory/r5-knowledge-resources-verification.json"
+KNOWLEDGE_RESOURCES_EVIDENCE = "inventory/r5-knowledge-resources-verification.json"
 KG_COGNITIVE_READINESS_EVIDENCE = "inventory/r5-kg-cognitive-readiness-evaluation.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
@@ -73,7 +73,20 @@ SPEC_DEPENDENCY_MUTATION_FIELDS = {
 }
 
 REST_FIELD_VERIFICATION = {
-    "upload_attachment": (ATTACHMENT_UPLOAD_EVIDENCE, {
+    **{
+        f"add_{kind}_knowledge": (KNOWLEDGE_RESOURCES_EVIDENCE, {
+            "board_id": "the Board associated with the parent in its authenticated scope",
+            f"{kind}_id": f"path.{kind}_id within the accessible Board",
+            "title": "body.title",
+            "content": "body.content, the authored Knowledge text",
+            "description": "body.description, with empty native descriptions projected as null",
+            "mime_type": "body.mime_type, defaults to text/markdown",
+            "content_reference": "resolve the native ingestion reference and send its text as body.content",
+            "governance_metadata": "body.governance_metadata, validated by the native Knowledge governance policy",
+        })
+        for kind in ("ideation", "refinement", "spec")
+    },
+    "upload_attachment": (KNOWLEDGE_RESOURCES_EVIDENCE, {
         "board_id": "path.board_id, the Board that owns the Card",
         "card_id": "path.card_id, resolved under the Board",
         "filename": "multipart file part filename, validated by the attachment writer",

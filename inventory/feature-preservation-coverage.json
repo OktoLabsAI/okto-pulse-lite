@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30322,
+  "total_inventory": 30325,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26702,
-    "MODIFY": 3617,
+    "MODIFY": 3620,
     "REMOVE": 3
   },
   "surfaces": {
@@ -1583,7 +1583,9 @@
     },
     "api_routes:community:POST:/api/v1/ideations/{ideation_id}/knowledge": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/ideations/{ideation_id}/move": {
       "disposition": "MODIFY",
@@ -1683,7 +1685,9 @@
     },
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/knowledge": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/move": {
       "disposition": "MODIFY",
@@ -1725,7 +1729,9 @@
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/knowledge": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/link-card/{card_id}": {
       "disposition": "KEEP",
@@ -39117,6 +39123,24 @@
         "inventory/r5-kg-cognitive-pending-list.json"
       ]
     },
+    "files:lite:src/pulse_lite/adapters/lite_mcp_host.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_resources.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
+    },
     "frontend_test_files:community:frontend/explore.spec.ts": {
       "disposition": "KEEP",
       "evidence": []
@@ -46005,7 +46029,9 @@
     },
     "mcp_tools:core:okto_pulse_add_ideation_knowledge": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_add_integration_requirement": {
       "disposition": "MODIFY",
@@ -46017,7 +46043,9 @@
     },
     "mcp_tools:core:okto_pulse_add_refinement_knowledge": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_add_screen_mockup": {
       "disposition": "MODIFY",
@@ -46031,7 +46059,9 @@
     },
     "mcp_tools:core:okto_pulse_add_spec_knowledge": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_add_test_scenario": {
       "disposition": "MODIFY",

@@ -492,6 +492,18 @@ ATTACHMENT_UPLOAD_REST = "POST:/api/v1/attachments/{board_id}/{card_id}"
 ATTACHMENT_UPLOAD_TEST = (
     "tests/test_r02_imp1_attachment_storage_provider.py::test_attachment_upload_preserves_native_bytes_and_multipart_metadata"
 )
+KNOWLEDGE_CREATION_REST = {
+    f"add_{kind}_knowledge": f"POST:/api/v1/{kind}s/{{{kind}_id}}/knowledge"
+    for kind in ("ideation", "refinement", "spec")
+}
+KNOWLEDGE_CREATION_TEST = (
+    "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance"
+)
+LITE_KNOWLEDGE_ERROR_FILES = {
+    "src/pulse_lite/inbound/lite_mcp_resources.py": "_resource_error",
+    "src/pulse_lite/inbound/lite_mcp_errors.py": "LiteToolError",
+    "src/pulse_lite/adapters/lite_mcp_host.py": "_LiteTool",
+}
 LITE_REST_DESTINATIONS = {
     **{
         f"{method}:{CONSOLIDATION_BASE}{suffix}": (
@@ -614,6 +626,10 @@ RESOURCE_GATE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    **{
+        name: ((route,), "native Knowledge content, entity scope, governance metadata and typed validation", KNOWLEDGE_CREATION_TEST)
+        for name, route in KNOWLEDGE_CREATION_REST.items()
+    },
     "add_spec_dependency": (
         (SPEC_DEPENDENCY_REST_ROUTES["add_spec_dependency"],),
         "versioned prerequisite addition, actor-qualified replay and creation snapshots",
@@ -2148,6 +2164,12 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
         "authority": KG_COGNITIVE_PENDING_LIST_DELTA[0],
         "justification": KG_COGNITIVE_PENDING_LIST_DELTA[1],
     })
+    for path, symbol in LITE_KNOWLEDGE_ERROR_FILES.items():
+        matrix.append({
+            "id": f"files:lite:{path}", "repository": "lite", "path": path, "symbol": symbol,
+            "disposition": "MODIFY", "authority": "M02/K09/K17/A1-08",
+            "justification": "Preserve the native Knowledge governance rejection and field issues in Lite MCP.",
+        })
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
         raise ValueError("Duplicate surface in change matrix")

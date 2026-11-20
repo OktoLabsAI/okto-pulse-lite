@@ -74,6 +74,15 @@ original Resources tab after restart.
 [Baseline Knowledge and attachment panels](output/playwright/r5-knowledge-resources/baseline),
 [Lite Knowledge and attachment panels](output/playwright/r5-knowledge-resources/lite).
 
+The paired entity detail run opened an authored Knowledge item from Ideation
+Resources and a saved HTML preview from Story Mockups at 1365 × 900 and 390 × 844.
+The rendered content and controls stayed available in both layouts. The Lite
+Ideation header includes the Evaluating action authorized by M03. The first
+Board activation request on the tagged server returned 503. The resource panels
+and previews still loaded through their native endpoints.
+[Tagged entity detail captures](output/playwright/r5-entity-detail-resources/baseline)
+and [Lite entity detail captures](output/playwright/r5-entity-detail-resources/lite).
+
 The first R02 candidate passed the same 16 desktop and mobile cases.
 [Candidate captures](output/playwright/r5-candidate) and the
 [pixel measurements](inventory/visual-comparison.json) compare 28 viewport

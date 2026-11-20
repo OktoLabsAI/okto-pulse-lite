@@ -67,8 +67,17 @@
     "okto_pulse_activate_default_board_config_version": [
       "POST /api/v1/default-board-config/versions/{template_id}/activate"
     ],
+    "okto_pulse_add_ideation_knowledge": [
+      "POST /api/v1/ideations/{ideation_id}/knowledge"
+    ],
+    "okto_pulse_add_refinement_knowledge": [
+      "POST /api/v1/refinements/{refinement_id}/knowledge"
+    ],
     "okto_pulse_add_spec_dependency": [
       "POST /api/v1/boards/{board_id}/specs/{spec_id}/dependencies"
+    ],
+    "okto_pulse_add_spec_knowledge": [
+      "POST /api/v1/specs/{spec_id}/knowledge"
     ],
     "okto_pulse_annotate_mockup": [
       "POST /api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations"
@@ -351,7 +360,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "fc0edd790b5b3cf255ef884ab91a0f3e97143510",
-  "wheel_sha256": "10c8abd3dc9105207a6d13c309308f6234bb5731a725d7fdcf628d0f4b9a29d9",
+  "wheel_source_commit": "f8660215ec669928f36ac8da6c93dfd1994c0cc7",
+  "wheel_sha256": "4e277a705cf169b4059dd24f04aec5ca714c62ada5c92f02df909ecca646855f",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

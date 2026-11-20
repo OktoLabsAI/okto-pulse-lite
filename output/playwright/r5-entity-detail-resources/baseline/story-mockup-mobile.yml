@@ -1,0 +1,141 @@
+- generic [ref=e31]:
+  - banner [ref=e32]:
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - button "Hide sidebar" [ref=e35] [cursor=pointer]
+        - img "Okto Pulse" [ref=e40]
+        - generic [ref=e59]: / My Board
+      - generic [ref=e60]:
+        - button "Refresh board" [ref=e61] [cursor=pointer]
+        - button [ref=e68] [cursor=pointer]
+  - generic [ref=e41]:
+    - complementary [ref=e42]:
+      - generic [ref=e43]:
+        - generic [ref=e45]:
+          - heading "Boards" [level=2] [ref=e46]
+          - button "New board" [ref=e47] [cursor=pointer]
+        - navigation [ref=e49]:
+          - generic [ref=e50]:
+            - heading "My Boards" [level=3] [ref=e51]
+            - list [ref=e72]:
+              - listitem [ref=e73]:
+                - button "My Board" [ref=e74] [cursor=pointer]
+    - main [ref=e54]:
+      - group "Board views" [ref=e81]:
+        - button "Stories" [pressed] [ref=e82] [cursor=pointer]
+        - button "Ideations" [ref=e86] [cursor=pointer]
+        - button "Refinements" [ref=e89] [cursor=pointer]
+        - button "Specs" [ref=e94] [cursor=pointer]
+        - button "Tasks" [ref=e99] [cursor=pointer]
+      - generic [ref=e106]:
+        - generic [ref=e107]:
+          - generic:
+            - heading "Stories" [level=2] [ref=e109]
+            - generic [ref=e110]: (1 of 1)
+          - generic [ref=e111]:
+            - textbox "Search stories..." [ref=e113]
+            - group "View mode" [ref=e114]:
+              - button "List view" [pressed] [ref=e115] [cursor=pointer]
+              - button "Grid view" [ref=e117] [cursor=pointer]
+            - button "New Story" [ref=e123] [cursor=pointer]
+        - generic [ref=e125]:
+          - button "All" [ref=e126] [cursor=pointer]
+          - button "Draft" [ref=e127] [cursor=pointer]
+          - button "Triage" [ref=e128] [cursor=pointer]
+          - button "Ready" [ref=e129] [cursor=pointer]
+          - button "Converted" [ref=e130] [cursor=pointer]
+          - button "Show archived" [ref=e131] [cursor=pointer]
+        - generic [ref=e132]:
+          - complementary [ref=e133]:
+            - generic [ref=e134]:
+              - generic [ref=e135]: Topics
+              - button "New Topic" [ref=e140] [cursor=pointer]
+            - generic [ref=e142]:
+              - button "All topics 1" [ref=e143] [cursor=pointer]:
+                - generic [ref=e144]: All topics
+                - generic [ref=e145]: "1"
+              - generic [ref=e146]:
+                - button "Resource topic 1" [ref=e147] [cursor=pointer]:
+                  - generic [ref=e148]: Resource topic
+                  - generic [ref=e149]: "1"
+                - 'button "Topic actions: Resource topic" [ref=e150] [cursor=pointer]'
+          - generic [ref=e155]:
+            - generic [ref=e158] [cursor=pointer]:
+              - generic:
+                - generic:
+                  - generic [ref=e161]: Draft
+                  - generic: Resource topic
+                - heading "Resource detail story" [level=3]
+                - paragraph: Entity resource comparison.
+              - generic [ref=e165]: 1 mockups
+            - generic [ref=e172]:
+              - status [ref=e173]: Showing 1–1 of 1 matching. 1 overall. Page 1 of 1.
+              - generic [ref=e174]:
+                - generic [ref=e175]:
+                  - generic [ref=e176]: Items per page
+                  - combobox "Items per page" [ref=e177]:
+                    - option "25" [selected]
+                    - option "50"
+                    - option "100"
+                - navigation "Stories pagination" [ref=e178]:
+                  - generic [ref=e179]:
+                    - button "Previous page" [disabled] [ref=e180]: Previous
+                    - button "Page 1" [disabled] [ref=e181]: "1"
+                    - button "Next page" [disabled] [ref=e182]: Next
+        - generic [ref=e312]:
+          - generic [ref=e313]:
+            - generic [ref=e314]:
+              - generic [ref=e315]:
+                - heading "Resource detail story" [level=3] [ref=e318]
+                - generic "Saved story status" [ref=e319]: Draft
+              - generic [ref=e320]: Resource topic
+            - generic [ref=e321]:
+              - button "Open lineage graph" [ref=e322] [cursor=pointer]
+              - button "Export report" [ref=e327] [cursor=pointer]
+              - button "Refresh" [ref=e331] [cursor=pointer]
+              - button "Expand" [ref=e337] [cursor=pointer]
+              - button "Close" [ref=e343] [cursor=pointer]
+          - generic [ref=e348]:
+            - button "Details" [ref=e349] [cursor=pointer]
+            - button "Mockups1" [active] [ref=e350] [cursor=pointer]
+            - button "Links" [ref=e351] [cursor=pointer]
+            - button "Activity" [ref=e352] [cursor=pointer]
+          - generic [ref=e421]:
+            - generic [ref=e422]:
+              - generic [ref=e423]:
+                - button "Story resource preview page" [ref=e424] [cursor=pointer]:
+                  - text: Story resource preview
+                  - generic [ref=e425]: page
+                - button "Add" [ref=e426] [cursor=pointer]
+              - generic [ref=e428]:
+                - button "Delete mockup" [ref=e429] [cursor=pointer]
+                - generic [ref=e433]:
+                  - button "Desktop view" [ref=e434] [cursor=pointer]
+                  - button "Mobile view" [ref=e437] [cursor=pointer]
+            - iframe [ref=e441]:
+              - main [ref=f2e2]:
+                - heading "Story preview fixture" [level=1] [ref=f2e3]
+          - generic [ref=e408]:
+            - button "Archive story" [ref=e410] [cursor=pointer]
+            - generic [ref=e414]:
+              - button "Close" [ref=e415] [cursor=pointer]
+              - button "Save" [ref=e416] [cursor=pointer]
+  - 'status "Cognitive pipeline working: 0 running, 1 pending" [ref=e183]':
+    - generic [ref=e194]: processing · 1 pending
+  - status [ref=e195]:
+    - generic [ref=e196]:
+      - generic [ref=e197]: Consolidation in progress
+      - generic [ref=e198]: 0%
+    - generic [ref=e200]:
+      - generic [ref=e201]:
+        - generic [ref=e202]: Pending
+        - generic [ref=e203]: "1"
+      - generic [ref=e204]:
+        - generic [ref=e205]: Running
+        - generic [ref=e206]: "0"
+      - generic [ref=e207]:
+        - generic [ref=e208]: Processed
+        - generic [ref=e209]: "0"
+      - generic [ref=e210]:
+        - generic [ref=e211]: Paused
+        - generic [ref=e212]: "0"
