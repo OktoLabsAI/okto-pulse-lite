@@ -1068,6 +1068,8 @@ setup errors. The scoped history fixture selected the Community module with
 the same name as its Core source fixture. It now resolves the relocated Core
 test tree. All 16 scoped history cases passed. Three sampled graph cases that
 had reported pool-open failures passed on a shorter temporary path.
+The full rerun on the shorter path passed 36 of 52 cases and cleared all ten
+setup errors. The same 16 Grafx cases still failed when run with the group.
 [Learning history and Grafx evidence](inventory/r5-learning-scope-history-reconciliation.json).
 
 The earlier Core log recorded 25 Readiness scenario failures at checkout

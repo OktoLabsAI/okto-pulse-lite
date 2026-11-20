@@ -36,5 +36,22 @@
     ]
   },
   "original_stores_used": false,
-  "coverage_matrix_rows_linked": 16
+  "coverage_matrix_rows_linked": 16,
+  "five_module_rerun": {
+    "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+    "passed": 36,
+    "failed": 16,
+    "errors": 0,
+    "seconds": 1796.566,
+    "junit_sha256": "79038f3baa37b8c5b8e5f8dfdc04b363daa857335279b1db371487229e3d8abd",
+    "log_sha256": "afb94b6400385611984339fbdd7aec0536c9dff8c8d9ef89874b7a61ab8fef27",
+    "previous_failures_reproduced": true,
+    "grafx_diagnostic": "pool_open_failed",
+    "failed_cases_by_module": {
+      "tests.test_authored_learning_debt_recovery": 1,
+      "tests.test_learning_reuse_closeout": 9,
+      "tests.test_learning_scoped_materialization": 6
+    },
+    "scratch_run": true
+  }
 }
