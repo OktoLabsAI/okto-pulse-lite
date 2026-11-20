@@ -1009,6 +1009,16 @@ FILE_DELTAS = {
         "M01/K15",
         "Use the edition's write-transaction boundary and current native batch envelope in the authority fixture.",
     ),
+    ("community", "tests/test_delivery_incremental_tests.py"): (
+        "M01/K15/A1-07",
+        "Publish signed runs through native verification authority and verify superseded records in the ledger.",
+    ),
+    **{
+        ("community", f"tests/{name}"): (
+            "M01/K15/A1-07", "Compose native SQLite verification currentness for the retained Delivery assertions.",
+        )
+        for name in ("test_delivery_progress_currentness.py", "test_delivery_reused_impact.py")
+    },
     ("community", "tests/test_verification_storage_upgrade.py"): (
         "M01/K15",
         "Run the preserved replay and denial cases on a verified copy of the current SQLite format.",

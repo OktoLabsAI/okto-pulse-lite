@@ -96,5 +96,15 @@
     "junit_sha256": "cae4427b1304a68bdb886a6ba917e286de2ceea1d9c03c74a307114b85197843",
     "suite": "tests/test_pulse_outbox_scenario_runner.py",
     "core_checkout_kind": "same detached monorepo revision as Community"
+  },
+  "installed_sqlite_audit": {
+    "source_commit": "3d90846054bc51138d59a09655699fec2309ec2b",
+    "wheel_sha256": "0a5e695f65e2605aa7c5df826b665daa334663223747d1527c77ebd5815508b0",
+    "module_source_matches_commit": true,
+    "installed_outside_checkout": true,
+    "audit_matches_source": true,
+    "scanned_files": 379,
+    "audit_findings": 0,
+    "cli_help_passed": true
   }
 }

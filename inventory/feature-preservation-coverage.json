@@ -2,8 +2,8 @@
   "total_inventory": 30317,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26743,
-    "MODIFY": 3571,
+    "KEEP": 26740,
+    "MODIFY": 3574,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -25867,8 +25867,10 @@
       "evidence": []
     },
     "files:community:tests/test_delivery_incremental_tests.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "files:community:tests/test_delivery_inline_execution.py": {
       "disposition": "KEEP",
@@ -25876,7 +25878,9 @@
     },
     "files:community:tests/test_delivery_ledger_read.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "files:community:tests/test_delivery_local_references.py": {
       "disposition": "KEEP",
@@ -25899,8 +25903,10 @@
       "evidence": []
     },
     "files:community:tests/test_delivery_progress_currentness.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "files:community:tests/test_delivery_progress_read.py": {
       "disposition": "KEEP",
@@ -26007,8 +26013,10 @@
       "evidence": []
     },
     "files:community:tests/test_delivery_reused_impact.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "files:community:tests/test_delivery_selection.py": {
       "disposition": "KEEP",
@@ -27188,7 +27196,9 @@
     },
     "files:community:tests/test_native_delivery_impact_conflict.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "files:community:tests/test_native_delivery_scope_race.py": {
       "disposition": "KEEP",
@@ -52845,27 +52855,39 @@
     },
     "test_baseline:community:tests/test_delivery_incremental_tests.py#test_failed_result_uses_atomic_batch_and_same_replay_contract": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_incremental_tests.py#test_failed_signed_result_survives_successor_without_ever_receiving_credit": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_incremental_tests.py#test_incremental_admission_remains_fail_closed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_incremental_tests.py#test_later_failed_run_removes_passing_credit_before_new_binding": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_incremental_tests.py#test_signed_passing_result_is_admitted_before_done_and_promotes_by_read": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_incremental_tests.py#test_successor_execution_never_inherits_prior_bindings_or_test_credit": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_inline_execution.py#test_inline_cannot_lend_agent_attestation_to_human": {
       "disposition": "KEEP",
@@ -52909,15 +52931,21 @@
     },
     "test_baseline:community:tests/test_delivery_ledger_read.py#test_cursor_cannot_change_view_or_edition": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_ledger_read.py#test_mixed_ledger_pages_and_original_proof_detail_retain_author_and_revocation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_ledger_read.py#test_previous_edition_remains_readable_without_current_credit": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_local_references.py#test_alias_chain_resolves_one_execution_and_requires_execution_permission": {
       "disposition": "KEEP",
@@ -52989,23 +53017,33 @@
     },
     "test_baseline:community:tests/test_delivery_progress_currentness.py#test_dirty_checkpoint_hidden_by_summary_cap_still_blocks_and_revoke_is_authorized": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_progress_currentness.py#test_dirty_then_inline_old_observation_rolls_back_origin_and_checkpoint": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_progress_currentness.py#test_progress_recomputes_exact_sets_candidates_and_pre_done_gate": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_progress_currentness.py#test_progress_target_source_conflict_is_refused_before_persistence": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_progress_currentness.py#test_rebinding_old_observation_or_clean_note_cannot_restore_proof": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_progress_read.py#test_cursor_refuses_scope_or_generation_change": {
       "disposition": "KEEP",
@@ -53519,23 +53557,33 @@
     },
     "test_baseline:community:tests/test_delivery_reused_impact.py#test_completion_impact_policy_is_independent_of_advisory_delivery": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_reused_impact.py#test_current_impact_changes_without_rewriting_report_or_delivery_verdict": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_reused_impact.py#test_real_report_satisfies_require_from_selected_claims_without_manual_block": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_reused_impact.py#test_reuse_refuses_ambiguous_or_stale_input_without_staging_report": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_reused_impact.py#test_same_known_base_observed_again_does_not_invalidate_report": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_selection.py#test_frozen_selection_excludes_unselected_proof_and_rework_preserves_manifest": {
       "disposition": "KEEP",
@@ -60917,7 +60965,9 @@
     },
     "test_baseline:community:tests/test_native_delivery_impact_conflict.py#test_outside_plan_impact_is_not_approval_and_conflicting_receipt_cannot_be_reused": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-currentness-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_native_delivery_scope_race.py#test_competing_origin_change_wins_before_append_fence": {
       "disposition": "KEEP",

@@ -1015,7 +1015,17 @@ server database activation. All 21 SQLite boundary, policy projection and
 composition checks passed on both versions.
 Five Card status normalization and outbox scenarios also passed with Core
 and Community resolved from the same detached R5 checkout.
+An external wheel installation reproduced the SQLite source audit and opened
+CLI help. The packaged auditor matched the committed module.
 [Fixed Community reconciliation](inventory/r5-community-fixed-reconciliation.json).
+
+The pinned Community run failed 16 of 37 native Delivery cases. The detached
+R5 control failed 12 of the same cases. The retained fixtures now compose
+the native verification store and publish signed runs through its write
+authority. The revised tests verify that superseded runs lose current
+credit while the ledger retains their signed outcomes. All 37 paired cases
+and three additional native ledger cases passed on the fixed R5 checkout.
+[Native Delivery currentness evidence](inventory/r5-native-delivery-currentness-reconciliation.json).
 
 The earlier Core log recorded 25 Readiness scenario failures at checkout
 selection and nine Card status failures at the old source path assertion.

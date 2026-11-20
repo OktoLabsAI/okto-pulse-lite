@@ -6303,7 +6303,7 @@ files:community:tests/test_delivery_contributions.py,community,tests/test_delive
 files:community:tests/test_delivery_evidence_integration.py,community,tests/test_delivery_evidence_integration.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_execution_sets.py,community,tests/test_delivery_execution_sets.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_history_read_cost.py,community,tests/test_delivery_history_read_cost.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_delivery_incremental_tests.py,community,tests/test_delivery_incremental_tests.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_delivery_incremental_tests.py,community,tests/test_delivery_incremental_tests.py,,MODIFY,M01/K15/A1-07,Publish signed runs through native verification authority and verify superseded records in the ledger.
 files:community:tests/test_delivery_inline_execution.py,community,tests/test_delivery_inline_execution.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_ledger_read.py,community,tests/test_delivery_ledger_read.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_local_references.py,community,tests/test_delivery_local_references.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6311,7 +6311,7 @@ files:community:tests/test_delivery_net_impact.py,community,tests/test_delivery_
 files:community:tests/test_delivery_net_impact_acceptance.py,community,tests/test_delivery_net_impact_acceptance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_origin_acceptance.py,community,tests/test_delivery_origin_acceptance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_progress.py,community,tests/test_delivery_progress.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_delivery_progress_currentness.py,community,tests/test_delivery_progress_currentness.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_delivery_progress_currentness.py,community,tests/test_delivery_progress_currentness.py,,MODIFY,M01/K15/A1-07,Compose native SQLite verification currentness for the retained Delivery assertions.
 files:community:tests/test_delivery_progress_read.py,community,tests/test_delivery_progress_read.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_protocol_budget.py,community,tests/test_delivery_protocol_budget.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_readiness_acceptance.py,community,tests/test_delivery_readiness_acceptance.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6338,7 +6338,7 @@ files:community:tests/test_delivery_resume_limits.py,community,tests/test_delive
 files:community:tests/test_delivery_resume_proofs.py,community,tests/test_delivery_resume_proofs.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_resume_read.py,community,tests/test_delivery_resume_read.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_resume_related_tests.py,community,tests/test_delivery_resume_related_tests.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_delivery_reused_impact.py,community,tests/test_delivery_reused_impact.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_delivery_reused_impact.py,community,tests/test_delivery_reused_impact.py,,MODIFY,M01/K15/A1-07,Compose native SQLite verification currentness for the retained Delivery assertions.
 files:community:tests/test_delivery_selection.py,community,tests/test_delivery_selection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_summary_cursor.py,community,tests/test_delivery_summary_cursor.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_delivery_summary_route.py,community,tests/test_delivery_summary_route.py,,KEEP,DEFAULT KEEP,Baseline preservation
