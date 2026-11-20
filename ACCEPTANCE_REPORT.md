@@ -127,8 +127,18 @@ the paired browser evidence confirms the Analytics and Guideline catalog
 workflows in the original UI. The five crosswalk entries link to the probe.
 [Installed REST and MCP verification](inventory/r5-mcp-rest-boundary-verification.json).
 
-The A05 audit now records the justification, observed effect and test
-references for R01–R08 and the Guideline metrics removal. The live R07
+The A05 audit passed for all three entries classified `REMOVE`. An assigned
+agent received unknown-tool errors for the two receipt emitters on the
+installed public MCP. Optional Code Investigation submission remained
+reachable through REST. The retained execution receipt and revocation cases
+verified readiness invalidation. Guideline tests verified the removal of
+metric authoring and the preservation of legacy definitions and thresholds.
+Two backend groups passed 33 tests each and the frontend group passed 92.
+The contract generator changed the two receipt diffs and reproduced all 38
+public tool schemas. [Removal evidence](inventory/r5-removal-release-verification.json).
+
+The audit records the justification, observed effect and test references for
+R01–R08 and the Guideline metrics removal. The live R07
 pipeline uses the monorepo for CI and tagged releases. The production
 Compose configuration resolves the Lite distribution and its own volume.
 The isolated source archive built one wheel containing Core, Lite and
@@ -156,7 +166,7 @@ Both workflow files passed `actionlint`. A later checkpoint exercised the
 Docker image. The historical paired-runtime E2E still expects two
 distributions and retains its original storage and Grafx assertions.
 Those installed E2E scenarios still need verification in the single-wheel
-layout. A05 and the final CI run remain open.
+layout. The final CI run remains open.
 
 The F16 ownership audit scans the relocated Core and adapter packages. The
 pinned tags produced 9,328 ownership rows and zero findings. At `a63ec7d3`,

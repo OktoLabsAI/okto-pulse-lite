@@ -392,6 +392,11 @@ FORMAL_REMOVALS = {
     "submit_code_investigation_receipt": "R03",
     "submit_implementation_target_execution_receipt": "R03",
 }
+FORMAL_RECEIPT_REMOVAL_EVIDENCE = "inventory/r5-removal-release-verification.json"
+VERIFIED_FORMAL_REMOVALS = frozenset({
+    "submit_code_investigation_receipt",
+    "submit_implementation_target_execution_receipt",
+})
 
 VERIFIED_UI_ONLY_TOOLS = frozenset({
     "get_analytics",
@@ -1850,6 +1855,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
                 verification += "; tests/test_lite_mcp_knowledge.py"
             if name in VERIFIED_UI_ONLY_TOOLS:
                 verification = f"PASS native UI and absent from Lite MCP; {verification}"
+        elif name in VERIFIED_FORMAL_REMOVALS:
+            verification = f"PASS absent from public MCP with retained receipt contracts; {FORMAL_RECEIPT_REMOVAL_EVIDENCE}"
         elif name in VERIFIED_UI_ONLY_TOOLS:
             verification = "PASS native UI and absent from Lite MCP; inventory/r5-mcp-rest-boundary-verification.json"
         elif name in {

@@ -57,7 +57,9 @@
     },
     "A1-13": {
       "disposition": "REMOVE",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-removal-release-verification.json"
+      ]
     },
     "A1-14": {
       "disposition": "KEEP",
@@ -47057,11 +47059,15 @@
     },
     "mcp_tools:core:okto_pulse_submit_code_investigation_receipt": {
       "disposition": "REMOVE",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-removal-release-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_submit_implementation_target_execution_receipt": {
       "disposition": "REMOVE",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-removal-release-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_submit_implementation_target_resolution": {
       "disposition": "MODIFY",

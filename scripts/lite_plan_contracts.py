@@ -6,7 +6,14 @@ from copy import deepcopy
 import json
 
 from lite_baseline_inventory import ROOT, write_json
-from lite_baseline_matrix import MCP_GROUPS, VERIFIED_REST_DESTINATIONS, read_csv, read_json
+from lite_baseline_matrix import (
+    FORMAL_RECEIPT_REMOVAL_EVIDENCE,
+    MCP_GROUPS,
+    VERIFIED_FORMAL_REMOVALS,
+    VERIFIED_REST_DESTINATIONS,
+    read_csv,
+    read_json,
+)
 from core.domain.guideline_policy import GUIDELINE_ID_MAX_LENGTH, GUIDELINE_REVISION_ID_MAX_LENGTH, POLICY_IMPACT_RECEIPT_ID_MAX_LENGTH
 from core.domain.spec_dependency import SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH
 from pulse_lite.inbound.physical_identity import COMMUNITY_BOARD_ID_MAX_LENGTH
@@ -1566,6 +1573,14 @@ def main() -> None:
                 verification="inventory/r5-default-board-version-pages.json",
             )
         short_name = name.removeprefix("okto_pulse_")
+        if short_name in VERIFIED_FORMAL_REMOVALS:
+            if target != "FORMAL_REMOVAL":
+                raise ValueError(f"Invalid formal removal verification for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[],
+                removed_public_input_fields=sorted(before),
+                verification=FORMAL_RECEIPT_REMOVAL_EVIDENCE,
+            )
         if short_name in REST_FIELD_VERIFICATION:
             report, fields = REST_FIELD_VERIFICATION[short_name]
             (operation,), _, _ = VERIFIED_REST_DESTINATIONS[short_name]

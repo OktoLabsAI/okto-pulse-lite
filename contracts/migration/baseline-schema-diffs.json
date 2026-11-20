@@ -19305,7 +19305,10 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
+    "old_envelope_names_requiring_field_mapping": [],
+    "new_envelope_names": [],
+    "verification": "inventory/r5-removal-release-verification.json",
+    "removed_public_input_fields": [
       "board_id",
       "capabilities",
       "challenge_token",
@@ -19319,9 +19322,7 @@
       "source_identity_digest",
       "tooling",
       "workspace_state"
-    ],
-    "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    ]
   },
   "okto_pulse_submit_implementation_target_execution_receipt": {
     "destination": "FORMAL_REMOVAL",
@@ -19423,7 +19424,10 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
+    "old_envelope_names_requiring_field_mapping": [],
+    "new_envelope_names": [],
+    "verification": "inventory/r5-removal-release-verification.json",
+    "removed_public_input_fields": [
       "actual_qualified_symbol",
       "actual_relative_path",
       "board_id",
@@ -19434,9 +19438,7 @@
       "replacement_target_id",
       "result_investigation_receipt_id",
       "target_id"
-    ],
-    "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    ]
   },
   "okto_pulse_submit_implementation_target_resolution": {
     "destination": "REST/UI-only",
