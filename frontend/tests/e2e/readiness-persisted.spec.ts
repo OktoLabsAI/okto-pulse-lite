@@ -1,11 +1,17 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const fixture = '/tests/fixtures/readiness-persisted.html';
 
+async function openDetails(delivery: Locator) {
+  await expect(delivery.getByRole('button', { name: 'Refresh delivery status' })).toBeEnabled();
+  await delivery.getByRole('button', { name: 'Details', exact: true }).click();
+}
+
 test('SC19: a delayed report retains g1 and swaps totals with obligation rows at g2', async ({ page }) => {
   await page.goto(fixture);
+  await openDetails(page.getByRole('region', { name: 'Delivery status' }));
   const panel = page.getByRole('region', { name: 'Implementation and verification' });
   const coverage = panel.getByTestId('delivery-coverage-table');
   await expect(panel.getByRole('status').filter({ hasText: 'Generation g1' })).toContainText('Implementation 75% · Verification 50%');
@@ -48,27 +54,36 @@ test('SC19: a delayed report retains g1 and swaps totals with obligation rows at
 });
 
 test('SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation', async ({ page }) => {
+  const delivery = page.getByRole('region', { name: 'Delivery status' });
   const panel = page.getByRole('region', { name: 'Implementation and verification' });
   await page.goto(`${fixture}?mode=pending`);
+  await openDetails(delivery);
   await expect(panel.getByRole('status').filter({ hasText: 'Waiting for calculation' }).first()).toBeVisible();
   await expect(panel.getByRole('progressbar')).toHaveCount(0);
   await expect(panel.getByText('0%', { exact: true })).toHaveCount(0);
   await page.goto(`${fixture}?mode=unknown`);
+  await openDetails(delivery);
   await expect(panel.getByRole('status').filter({ hasText: 'Generation g1' })).toContainText('Implementation Unknown');
   await expect(panel.getByRole('progressbar', { name: 'Implementation' })).toHaveCount(0);
   await expect(panel.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '50');
   await page.goto(`${fixture}?mode=na`);
+  await openDetails(delivery);
   await expect(panel.getByRole('status').filter({ hasText: 'Generation g1' })).toContainText('Implementation N/A');
   await expect(panel.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '50');
   await page.getByRole('button', { name: 'Switch board' }).click();
-  await expect(panel.getByRole('alert')).toContainText('Denied');
-  await expect(panel.getByTestId('delivery-coverage-table')).toHaveCount(0);
-  await expect(panel.getByRole('progressbar')).toHaveCount(0);
+  await expect(delivery.getByRole('alert')).toContainText('unavailable with your current access');
+  await expect(delivery.getByRole('button', { name: 'Details', exact: true })).toBeDisabled();
+  await expect(panel).toHaveCount(0);
+  await expect(page.getByTestId('delivery-coverage-table')).toHaveCount(0);
+  await expect(page.getByRole('progressbar')).toHaveCount(0);
 });
 
 test('SC20: a failing Spec retains its prior generation while another Spec remains current', async ({ page }) => {
   await page.goto(fixture);
   await page.getByRole('button', { name: 'Show healthy Spec' }).click();
+  const delivery = page.getByRole('region', { name: 'Delivery status' });
+  await openDetails(delivery.first());
+  await openDetails(delivery.last());
   const panels = page.getByRole('region', { name: 'Implementation and verification' });
   const primary = panels.first();
   const healthy = panels.last();
@@ -84,6 +99,7 @@ test('SC20: a failing Spec retains its prior generation while another Spec remai
 
 test('SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology', async ({ page }) => {
   await page.goto(fixture);
+  await openDetails(page.getByRole('region', { name: 'Delivery status' }));
   const panel = page.getByRole('region', { name: 'Implementation and verification' });
   const implementation = panel.getByRole('progressbar', { name: 'Implementation' });
   const verification = panel.getByRole('progressbar', { name: 'Verification' });
@@ -104,6 +120,7 @@ test('SC21: accessible labels expose phase, freshness and proof state to keyboar
 });
 
 test('persisted panel renders percentages within one second in 100 warm openings', async ({ page }) => {
+  const delivery = page.getByRole('region', { name: 'Delivery status' });
   await page.addInitScript(() => {
     const measured = window as Window & { __readinessFirstReadyMs?: number };
     const check = () => {
@@ -128,10 +145,12 @@ test('persisted panel renders percentages within one second in 100 warm openings
   // Warm the browser and Vite before measuring. Each following navigation is a
   // fresh document; the init script records the first DOM commit with both metrics.
   await page.goto(fixture);
+  await openDetails(delivery);
   await expect(page.getByRole('progressbar', { name: 'Implementation' })).toHaveAttribute('aria-valuenow', '75');
   const samples: number[] = [];
   for (let index = 0; index < 100; index++) {
     await page.goto(`${fixture}?opening=${index}`, { waitUntil: 'domcontentloaded' });
+    await openDetails(delivery);
     await page.waitForFunction(() => Number.isFinite(
       (window as Window & { __readinessFirstReadyMs?: number }).__readinessFirstReadyMs));
     samples.push(await page.evaluate(() =>

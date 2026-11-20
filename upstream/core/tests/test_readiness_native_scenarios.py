@@ -1,8 +1,8 @@
 """Unittest entry points for Pulse's authenticated scenario runner.
 
 The local runner admits only unittest methods. These methods execute the
-existing pytest suites from the two immutable Git checkouts in a paired
-profile; they do not turn a self-reported test result into evidence.
+existing pytest suites from configured tracked source snapshots or the
+monorepo selected by the shared checkout resolver.
 """
 
 from __future__ import annotations
@@ -18,8 +18,16 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+from core.application.boundary.repository_checkout import resolve_repository_checkout
+
 
 _CORE = Path(__file__).resolve().parents[1]
+
+
+def _community_repo() -> Path:
+    checkout = resolve_repository_checkout("community", anchor_repo=_CORE)
+    assert checkout is not None
+    return checkout.repo_root
 
 
 def _run(*selectors: str) -> None:
@@ -40,10 +48,8 @@ def _run(*selectors: str) -> None:
 
 
 def _run_frontend_scenario(scenario: str, *component_suites: str) -> None:
-    community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-    if not community:
-        raise AssertionError("paired Community checkout is required")
-    frontend = Path(community) / "frontend"
+    community = _community_repo()
+    frontend = community / "frontend"
     if not (frontend / "package-lock.json").is_file():
         raise AssertionError("paired Community checkout lacks locked frontend dependencies")
     npx = shutil.which("npx")
@@ -85,10 +91,8 @@ def _run_frontend_scenario(scenario: str, *component_suites: str) -> None:
 
 
 def _run_frontend_components(*component_suites: str) -> None:
-    community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-    if not community:
-        raise AssertionError("paired Community checkout is required")
-    frontend = Path(community) / "frontend"
+    community = _community_repo()
+    frontend = community / "frontend"
     if not (frontend / "package-lock.json").is_file():
         raise AssertionError("paired Community checkout lacks locked frontend dependencies")
     npm = shutil.which("npm")
@@ -126,10 +130,8 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc02_persisted_generation_integrity(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(
             str(tests / "test_readiness_invalidation.py"),
             f"{tests / 'test_readiness_projection_worker.py'}::"
@@ -149,10 +151,8 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc04_atomic_source_and_intent(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(
             f"{tests / 'test_readiness_invalidation.py'}::"
             "test_authenticated_report_and_exact_replay_share_source_transaction",
@@ -165,10 +165,8 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc05_fanout_revision_and_tombstone(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        suite = Path(community) / "tests" / "test_readiness_invalidation.py"
+        community = _community_repo()
+        suite = community / "tests" / "test_readiness_invalidation.py"
         _run(
             f"{suite}::test_reparenting_invalidates_both_scopes",
             f"{suite}::test_new_edition_tombstones_old_generation_scope",
@@ -177,10 +175,8 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc06_report_replay_and_compound_rollback(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(
             f"{tests / 'test_readiness_invalidation.py'}::"
             "test_authenticated_report_and_exact_replay_share_source_transaction",
@@ -191,30 +187,24 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc07_closed_snapshot_and_coalescing(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        suite = Path(community) / "tests" / "test_readiness_projection_worker.py"
+        community = _community_repo()
+        suite = community / "tests" / "test_readiness_projection_worker.py"
         _run(
             f"{suite}::test_projection_cpu_runs_after_snapshot_checkout_is_released",
             f"{suite}::test_many_source_revisions_coalesce_into_one_generation",
         )
 
     def test_sc08_external_churn_and_population_limit(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        suite = Path(community) / "tests" / "test_readiness_projection_worker.py"
+        community = _community_repo()
+        suite = community / "tests" / "test_readiness_projection_worker.py"
         _run(
             f"{suite}::test_unrelated_board_commit_does_not_retry_projection_snapshot",
             f"{suite}::test_over_cap_scope_is_unknown_while_healthy_scope_progresses",
         )
 
     def test_sc09_deadline_and_lost_lease(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(f"{_CORE / 'tests' / 'test_persisted_delivery_readiness.py'}::"
             "test_generation_checks_deadline_before_and_during_evaluation")
         _run(
@@ -225,30 +215,24 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc10_cas_and_monotonic_publication(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        suite = Path(community) / "tests" / "test_readiness_projection_worker.py"
+        community = _community_repo()
+        suite = community / "tests" / "test_readiness_projection_worker.py"
         _run(
             f"{suite}::test_worker_publishes_one_complete_generation_after_source_commit",
             f"{suite}::test_older_snapshot_publishes_as_updating_without_losing_newer_debt",
         )
 
     def test_sc11_pinned_generation_cursor(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        suite = Path(community) / "tests" / "test_readiness_projection_access.py"
+        community = _community_repo()
+        suite = community / "tests" / "test_readiness_projection_access.py"
         _run(
             f"{suite}::test_projection_pages_are_actor_bound_and_reauthorized",
             f"{suite}::test_projection_cursor_keeps_original_generation_until_retention",
         )
 
     def test_sc12_staging_retention_and_evaluator_version(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(
             f"{tests / 'test_readiness_projection_worker.py'}::"
             "test_invalid_staging_manifest_never_becomes_active",
@@ -259,20 +243,16 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc13_crash_replay_and_staging_visibility(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        suite = Path(community) / "tests" / "test_readiness_projection_worker.py"
+        community = _community_repo()
+        suite = community / "tests" / "test_readiness_projection_worker.py"
         _run(
             f"{suite}::test_crash_replay_keeps_source_and_hides_unpublished_staging",
             f"{suite}::test_worker_publishes_one_complete_generation_after_source_commit",
         )
 
     def test_sc14_retry_fairness_and_governed_requeue(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(
             f"{tests / 'test_readiness_projection_worker.py'}::"
             "test_claim_round_robin_survives_restart_and_failing_scope",
@@ -286,10 +266,8 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc15_storage_failure_and_reconciliation(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(
             f"{tests / 'test_readiness_projection_worker.py'}::"
             "test_stage_storage_failure_keeps_previous_generation_until_repair",
@@ -300,10 +278,8 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc16_hot_read_and_transport_compatibility(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(
             f"{tests / 'test_delivery_readiness_surfaces.py'}::"
             "test_persisted_rest_and_mcp_never_enter_source_evaluator_or_diagnostics",
@@ -320,10 +296,8 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
             "test_P01_response_roundtrip_keeps_nulls_and_rejects_schema_drift")
 
     def test_sc17_current_access_and_cross_actor_cursor(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(
             f"{tests / 'test_readiness_projection_access.py'}::"
             "test_projection_pages_are_actor_bound_and_reauthorized",
@@ -339,10 +313,8 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc18_readiness_never_authorizes_done(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(
             str(tests / 'test_delivery_readiness_closeout.py'),
             f"{tests / 'test_delivery_report.py'}::"
@@ -371,16 +343,12 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc22_safe_upgrade_and_partial_ddl_failure(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        _run(str(Path(community) / "tests" / "test_readiness_schema_upgrade.py"))
+        community = _community_repo()
+        _run(str(community / "tests" / "test_readiness_schema_upgrade.py"))
 
     def test_sc23_resumable_backfill_and_compatible_read_modes(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(
             f"{tests / 'test_readiness_projection_worker.py'}::"
             "test_backfill_after_v401_upgrade_completes_all_scopes_and_three_restarts",
@@ -398,10 +366,8 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc24_read_rollback_and_previous_binary_refusal(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         _run(
             f"{tests / 'test_readiness_schema_upgrade.py'}::"
             "test_rollback_assessment_refuses_source_writes_and_revision_advance",
@@ -416,15 +382,13 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc25_instrumentation_samples_and_parity(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        script = Path(community) / "scripts" / "stress_readiness_fixture.py"
+        community = _community_repo()
+        script = community / "scripts" / "stress_readiness_fixture.py"
         with TemporaryDirectory(prefix="readiness-sc25-") as folder:
             output = Path(folder) / "observation.json"
             env = os.environ.copy()
             env["PYTHONPATH"] = os.pathsep.join((
-                str(_CORE / "src"), str(Path(community) / "src"),
+                str(_CORE / "src"), str(community / "src"),
                 env.get("PYTHONPATH", "")))
             result = subprocess.run([
                 sys.executable, str(script), "--mode", "persisted",
@@ -467,14 +431,12 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         publish_samples = observation["samples_ms"]["publish"]
         self.assertAlmostEqual(observation["publish_distribution_ms"]["p50"],
                                median(publish_samples), delta=.002)
-        _run(f"{Path(community) / 'tests' / 'test_readiness_projection_worker.py'}::"
+        _run(f"{community / 'tests' / 'test_readiness_projection_worker.py'}::"
              "test_worker_publishes_one_complete_generation_after_source_commit")
 
     def test_sc26_overload_and_resource_isolation(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        worker = Path(community) / "tests" / "test_readiness_projection_worker.py"
+        community = _community_repo()
+        worker = community / "tests" / "test_readiness_projection_worker.py"
         _run(
             f"{worker}::test_pipeline_keeps_one_calculation_after_process_pool_breaks",
             f"{worker}::test_failed_scope_does_not_block_another_scope",
@@ -484,10 +446,8 @@ class PersistedReadinessNativeScenarios(unittest.TestCase):
         )
 
     def test_sc27_safe_diagnostics(self) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        if not community:
-            raise AssertionError("paired Community checkout is required")
-        tests = Path(community) / "tests"
+        community = _community_repo()
+        tests = community / "tests"
         worker = tests / "test_readiness_projection_worker.py"
         _run(
             f"{worker}::test_terminal_projection_error_is_correlated_without_leaking_exception_payload",

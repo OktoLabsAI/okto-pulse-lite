@@ -6,46 +6,58 @@ The native runner extracts this tracked revision before calling the method.
 
 from __future__ import annotations
 
-import inspect
 import os
 import subprocess
 import sys
 import unittest
 from pathlib import Path
 
+from core.application.boundary.repository_checkout import (
+    activate_repository_checkout_paths,
+    repository_package_path,
+    resolve_repository_checkout,
+)
+
 
 ROOT = Path(__file__).resolve().parents[1]
+_PYTEST_OPTIONS = ("-q", "-p", "no:cacheprovider")
+_CHECK_CORE_SOURCE = """
+import inspect
+import sys
+from pathlib import Path
+
+import pytest
+
+status = pytest.main(sys.argv[2:])
+from core.models.schemas import CardCreate
+
+origin = Path(inspect.getfile(CardCreate)).resolve()
+if not origin.is_relative_to(Path(sys.argv[1]).resolve()):
+    raise AssertionError(f"CardCreate came from an unexpected path: {origin}")
+raise SystemExit(status)
+"""
 
 
 class PulseStatusScenarioTests(unittest.TestCase):
-    def _run_cases(self, *selectors: str) -> None:
-        import pytest
-
-        previous_core = os.environ.get("OKTO_PULSE_CORE_REPO")
-        os.environ["OKTO_PULSE_CORE_REPO"] = str(ROOT)
-        try:
-            result = pytest.main(["-q", "-p", "no:cacheprovider", *selectors])
-            from core.models.schemas import CardCreate
-
-            self.assertTrue(Path(inspect.getfile(CardCreate)).resolve().is_relative_to(ROOT))
-        finally:
-            if previous_core is None:
-                os.environ.pop("OKTO_PULSE_CORE_REPO", None)
-            else:
-                os.environ["OKTO_PULSE_CORE_REPO"] = previous_core
-        self.assertEqual(int(result), 0, "One or more committed scenario checks failed")
-
-    def _run_companion_cases(self, *selectors: str) -> None:
-        community = os.environ.get("OKTO_PULSE_COMMUNITY_REPO")
-        self.assertIsNotNone(community, "Scenario requires an immutable paired Community checkout")
-        companion_root = Path(community).resolve()
-        self.assertTrue(companion_root.is_dir())
+    def _run_child(self, cwd: Path, *arguments: str) -> None:
+        env = os.environ.copy()
+        activate_repository_checkout_paths(anchor_repo=ROOT, environ=env, search_path=[], required=False)
         result = subprocess.run(
-            [sys.executable, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", *selectors],
-            cwd=companion_root, env=os.environ.copy(), capture_output=True, text=True,
-            timeout=90, check=False,
+            [sys.executable, "-B", *arguments],
+            cwd=cwd, env=env, capture_output=True, text=True, timeout=180, check=False,
         )
         self.assertEqual(result.returncode, 0, result.stdout[-4000:] + result.stderr[-4000:])
+
+    def _run_cases(self, *selectors: str) -> None:
+        checkout = resolve_repository_checkout("core", anchor_repo=ROOT)
+        assert checkout is not None
+        core_package = repository_package_path(checkout.repo_root, "core")
+        self._run_child(ROOT, "-c", _CHECK_CORE_SOURCE, str(core_package), *_PYTEST_OPTIONS, *selectors)
+
+    def _run_companion_cases(self, *selectors: str) -> None:
+        checkout = resolve_repository_checkout("community", anchor_repo=ROOT)
+        assert checkout is not None
+        self._run_child(checkout.repo_root, "-m", "pytest", *_PYTEST_OPTIONS, *selectors)
 
     def test_sc01_create_only_not_started(self) -> None:
         self._run_cases(

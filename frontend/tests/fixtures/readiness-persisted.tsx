@@ -4,6 +4,7 @@ import '../../src/index.css';
 import { ApiProvider } from '../../src/contexts/ApiContext';
 import { DeliveryEvidencePanel } from '../../src/components/code-traceability/DeliveryEvidencePanel';
 import { persistedProjection, readiness } from '../../src/components/code-traceability/__tests__/readinessFixture';
+import { deliverySummary } from '../../src/components/code-traceability/__tests__/deliverySummaryFixture';
 
 function generation(id: string, satisfiedImplementation: number, satisfiedVerification: number) {
   const value = persistedProjection();
@@ -56,6 +57,22 @@ function initialProjection() {
 let serverProjection = initialProjection();
 const healthyProjection = generation('healthy-g1', 2, 2);
 healthyProjection.scope.spec_id = 'healthy';
+
+function summaryFor(value: ReturnType<typeof generation>) {
+  const summary = deliverySummary();
+  const { generation_id, freshness } = value.projection;
+  summary.scope.spec_id = value.scope.spec_id;
+  summary.projection = { generation_id, snapshot_id: generation_id ? summary.projection.snapshot_id : null, freshness };
+  if (freshness !== 'current') {
+    summary.complete = false;
+    summary.task_count = null;
+    summary.required_task_count = null;
+    summary.unique_obligation_count = null;
+    summary.groups = summary.groups.map(group => ({ ...group, count: null, loaded: false, items: [] }));
+  }
+  return summary;
+}
+
 let primaryFails = false;
 let holdNext = false;
 let releaseRead: (() => void) | null = null;
@@ -64,6 +81,10 @@ window.fetch = async (input, init) => {
   const url = String(input);
   if (!url.startsWith('/api/v1/')) return originalFetch(input, init);
   if (url.includes('/boards/other/')) return new Response(JSON.stringify({ detail: 'Denied' }), { status: 403 });
+  if (url.endsWith('/delivery-summary')) {
+    const value = url.includes('/specs/healthy/') ? healthyProjection : serverProjection;
+    return new Response(JSON.stringify(summaryFor(value)), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  }
   if (url.includes('/delivery-readiness-projection')) {
     if (url.includes('/specs/healthy/'))
       return new Response(JSON.stringify(healthyProjection), { status: 200,
