@@ -36,8 +36,6 @@ three failures. The full Lite frontend suite passed 3,109 tests across
 [Baseline evidence](BASELINE_LOCK.md).
 [UI evidence](UI_PRESERVATION_REPORT.md).
 
-Tool calls, token cost, model completion, guidance correctness, latency and
-error rate remain pending for the three local model scenarios in the plan.
 The local preflight loaded the pinned Qwen3.5 4B Q4_K_M model in llama.cpp
 on an RTX 3070 Laptop GPU with a 65,536-token context. The model returned
 one structured tool call with the expected arguments in 55.25 seconds.
@@ -70,8 +68,14 @@ The first full Pulse prompt rendered to 77,174 tokens with the model's
 tokenizer. This exceeded the preflight context of 65,536 tokens. The comparison
 uses 98,304 tokens for all three scenarios, with the complete catalogs.
 
-The direct run completed three of three tasks, chose `triage` as the next
-state and returned plain JSON. It made three tool calls with zero tool errors
-in 28.984 seconds. The model reported 4,029 prompt and 372 completion tokens,
-including 2,787 cached prompt tokens. The Pulse model comparison is in progress.
+| Scenario | Tasks scored | Correct next state | Tool calls | Tool error rate | Model tokens | Cached prompt tokens | Seconds |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Direct instruction | 3/3 | Yes | 3 | 0% | 4,401 | 2,787 | 28.984 |
+| Full Pulse 0.4.3 | 1/3 | No | 4 | 25% | 391,363 | 311,974 | 374.281 |
+| Pulse Lite | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+
+The full Pulse run saved the draft and read it back through MCP. Its final
+message mixed prose and JSON, so both answer-dependent rubric checks failed.
+It proposed `ready` as the next state. The fixture expects `triage`.
+The direct run returned plain JSON and selected `triage`.
 [Story benchmark measurements](inventory/r5-local-story-evaluation.json).

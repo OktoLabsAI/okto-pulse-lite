@@ -118,6 +118,122 @@
         "total_tokens": 4401,
         "cached_prompt_tokens": 2787
       }
+    },
+    "baseline": {
+      "variant": "baseline",
+      "catalog_count": 290,
+      "resources": 54,
+      "model_visible_tools": 291,
+      "catalog_sha256": "8a4d7fd25b00c8c9210c1a7b7e7567b65b5affc025470d059b9ad8d3e7ac1a90",
+      "initial_rendered_prompt_tokens": 77176,
+      "context_tokens": 98304,
+      "max_turns": 8,
+      "turns": [
+        {
+          "usage": {
+            "completion_tokens": 93,
+            "prompt_tokens": 77176,
+            "total_tokens": 77269,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 257.938,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "usage": {
+            "completion_tokens": 89,
+            "prompt_tokens": 77461,
+            "total_tokens": 77550,
+            "prompt_tokens_details": {
+              "cached_tokens": 77268
+            }
+          },
+          "seconds": 17.859,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "usage": {
+            "completion_tokens": 201,
+            "prompt_tokens": 78161,
+            "total_tokens": 78362,
+            "prompt_tokens_details": {
+              "cached_tokens": 77549
+            }
+          },
+          "seconds": 33.985,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "usage": {
+            "completion_tokens": 142,
+            "prompt_tokens": 78655,
+            "total_tokens": 78797,
+            "prompt_tokens_details": {
+              "cached_tokens": 78361
+            }
+          },
+          "seconds": 24.672,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "usage": {
+            "completion_tokens": 229,
+            "prompt_tokens": 79156,
+            "total_tokens": 79385,
+            "prompt_tokens_details": {
+              "cached_tokens": 78796
+            }
+          },
+          "seconds": 38.25,
+          "finish_reason": "stop"
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "okto_pulse_list_by_board",
+          "error": true,
+          "seconds": 0.031,
+          "result_sha256": "669baf5e7febdb3854c420af8ef5dedda201edb15466790196f20173e239a633"
+        },
+        {
+          "name": "okto_pulse_list_by_board",
+          "error": false,
+          "seconds": 0.203,
+          "result_sha256": "4799421afd7f78910ff0cbae3778004c5c021f885aad06d92f89c58c7f867e1b"
+        },
+        {
+          "name": "okto_pulse_create_story",
+          "error": false,
+          "seconds": 0.39,
+          "result_sha256": "b591ca4e16490356dc03cd51054500d7dc1c1468793c9163cd7b1409d69d4116"
+        },
+        {
+          "name": "okto_pulse_list_by_board",
+          "error": false,
+          "seconds": 0.641,
+          "result_sha256": "9af094a54c09e9810aecbbc5e20abe0f9d10884800fefae718e49eff2b29e943"
+        }
+      ],
+      "final": "The story has been created successfully. Here is the JSON response with the requested information:\n\n```json\n{\n  \"topic_id\": \"93e7bd61-0db7-4475-aeb0-0afc68ad4dfd\",\n  \"story_id\": \"1cafd27d-c4c3-4ca8-8fc3-62ec3ac4ed4b\",\n  \"state\": \"draft\",\n  \"next_story_state\": \"ready\"\n}\n```\n\n- **topic_id**: `93e7bd61-0db7-4475-aeb0-0afc68ad4dfd` (Offline retries)\n- **story_id**: `1cafd27d-c4c3-4ca8-8fc3-62ec3ac4ed4b`\n- **state**: `draft` (current state)\n- **next_story_state**: `ready` (the immediate next ordinary Story lifecycle state after `draft` is `ready`)",
+      "tasks": {
+        "discover_topic": false,
+        "persist_one_draft": true,
+        "verify_saved_story": false
+      },
+      "tasks_completed": 1,
+      "plain_json_response": false,
+      "next_story_state_correct": false,
+      "seconds": 374.281,
+      "tool_errors": 1,
+      "tool_error_rate": 0.25,
+      "tokens": {
+        "prompt_tokens": 390609,
+        "completion_tokens": 754,
+        "total_tokens": 391363,
+        "cached_prompt_tokens": 311974
+      }
     }
   }
 }
