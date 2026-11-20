@@ -451,6 +451,22 @@ class McpGetCardDependenciesResult:
         self.can_advance = can_advance
         self.blocking_titles = blocking_titles
 
+    def to_payload(self, card_id: str) -> dict[str, Any]:
+        """Project both sides of the dependency read and its readiness."""
+        return {
+            "card_id": card_id,
+            "can_advance": self.can_advance,
+            "blocking_titles": self.blocking_titles,
+            "depends_on": [
+                {"id": card.id, "title": card.title, "status": card.status.value}
+                for card in self.dependencies
+            ],
+            "dependents": [
+                {"id": card.id, "title": card.title, "status": card.status.value}
+                for card in self.dependents
+            ],
+        }
+
 
 class McpGetCardDependenciesUseCase:
     """List a card's dependencies + dependents + advance-readiness in one read

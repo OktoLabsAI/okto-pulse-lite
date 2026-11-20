@@ -4,6 +4,7 @@ import logging
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from pydantic import BaseModel, ConfigDict
 from sqlalchemy.exc import IntegrityError
 
 from pulse_lite.adapters.sqlalchemy_kg_governance import (
@@ -33,6 +34,7 @@ from pulse_lite.api.cards_pagination import (
     validate_card_list_query,
 )
 from pulse_lite.api.deps import (
+    get_agent_board_unit_of_work,
     get_read_unit_of_work,
     get_unit_of_work,
     get_unit_of_work_factory,
@@ -63,6 +65,8 @@ from core.application.use_cases import (
     CreateBoardCommand,
     CreateBoardUseCase,
     EntityNotFoundError,
+    McpGetCardDependenciesCommand,
+    McpGetCardDependenciesUseCase,
     PermissionDeniedError,
 )
 from core.application.use_cases.boards_crud import (
@@ -96,9 +100,10 @@ from core.application.use_cases.boards_crud import (
 from core.application.knowledge_propagation_projection import (
     project_card_create_response,
 )
+from core.domain.enums import CardStatus
 from core.domain.spec_dependency import SpecDependencyOperationError
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
-from pulse_lite.api.auth_deps import require_principal
+from pulse_lite.api.auth_deps import require_agent_principal, require_principal
 from core.models import (
     BoardCreate,
     BoardResponse,
@@ -123,6 +128,24 @@ from core.ports.application_persistence import PAGE_OFFSET_MAX
 from core.ports.authentication import Principal
 
 router = APIRouter()
+
+
+class CardDependencySummary(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    title: str
+    status: CardStatus
+
+
+class CardDependencyReadResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    card_id: str
+    can_advance: bool
+    blocking_titles: list[str]
+    depends_on: list[CardDependencySummary]
+    dependents: list[CardDependencySummary]
 
 
 def _project_card_validation_visibility(value, *, can_read_validation: bool):
@@ -216,6 +239,28 @@ async def get_board(
     except PermissionDeniedError as exc:
         raise permission_denied_http_error(exc) from exc
     return result.board
+
+
+@router.get(
+    "/{board_id}/cards/{card_id}/dependencies",
+    response_model=CardDependencyReadResponse,
+)
+async def get_card_dependency_read(
+    board_id: str,
+    card_id: str,
+    principal: Principal = Depends(require_agent_principal),
+    uow: PulseUnitOfWork = Depends(get_agent_board_unit_of_work),
+):
+    """Read a Card's prerequisites, dependents and readiness on an assigned Board."""
+    try:
+        result = await McpGetCardDependenciesUseCase().execute(
+            McpGetCardDependenciesCommand(card_id),
+            actor=RESTAdapterContract.actor_from_principal(principal, board_id=board_id),
+            uow=uow,
+        )
+    except EntityNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Card not found") from exc
+    return result.to_payload(card_id)
 
 
 @router.post("/{board_id}/runtime/activate", response_model=dict[str, str])

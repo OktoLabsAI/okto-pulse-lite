@@ -4939,22 +4939,7 @@ async def okto_pulse_get_card_dependencies(board_id: str, card_id: str) -> str:
             result = await McpGetCardDependenciesUseCase().execute(
                 McpGetCardDependenciesCommand(card_id), actor=actor, uow=uow
             )
-            return json.dumps(
-                {
-                    "card_id": card_id,
-                    "can_advance": result.can_advance,
-                    "blocking_titles": result.blocking_titles,
-                    "depends_on": [
-                        {"id": d.id, "title": d.title, "status": d.status.value}
-                        for d in result.dependencies
-                    ],
-                    "dependents": [
-                        {"id": d.id, "title": d.title, "status": d.status.value}
-                        for d in result.dependents
-                    ],
-                },
-                default=str,
-            )
+            return json.dumps(result.to_payload(card_id), default=str)
     except EntityNotFoundError:
         return json.dumps({"error": "Card not found"})
 
