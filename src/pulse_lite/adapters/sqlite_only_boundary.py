@@ -61,7 +61,7 @@ class SqliteOnlyFinding:
 
 def audit_sqlite_only_community(source_root: Path) -> dict[str, object]:
     root = source_root.resolve()
-    production_root = root / "src" / "okto_pulse" / "community"
+    production_root = root / "src" / "pulse_lite"
     targets = list(production_root.rglob("*.py")) if production_root.exists() else []
     targets.extend(path for path in (root / "pyproject.toml", root / "uv.lock") if path.exists())
     findings: list[SqliteOnlyFinding] = []

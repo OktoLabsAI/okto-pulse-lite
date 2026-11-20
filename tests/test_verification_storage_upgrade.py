@@ -15,10 +15,12 @@ from sqlalchemy import update
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from pulse_lite.adapters import verification_storage_upgrade as upgrade
+from pulse_lite.adapters.amendment_storage_upgrade import upgrade_amendment_copy
 from pulse_lite.adapters.current_relational_schema import (
-    APPLICATION_ID, StorageFormatError, current_schema_contract, inspect_current_schema, require_current_database_file,
+    APPLICATION_ID, SCHEMA_VERSION, StorageFormatError, current_schema_contract, require_current_database_file,
 )
 from pulse_lite.adapters.historical_relational_schema import historical_schema_contract, inspect_historical_schema
+from pulse_lite.adapters.lite_progress_storage_upgrade import upgrade_lite_progress_copy
 from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory, install_community_sqlite_pragmas
 from pulse_lite.adapters.sqlalchemy_models import Spec
 from pulse_lite.adapters.sqlalchemy_verification_currentness import (
@@ -136,6 +138,8 @@ def test_original_and_new_storage_are_admitted_only_by_matching_format(source, t
         assert not inspect_historical_schema(db.cursor())
     with pytest.raises(StorageFormatError, match="version"):
         require_current_database_file("sqlite:///" + source.path.as_posix(), current_schema_contract())
+    with pytest.raises(StorageFormatError, match="version"):
+        require_current_database_file("sqlite:///" + output.as_posix(), current_schema_contract())
     with closing(sqlite3.connect(output)) as db, pytest.raises(StorageFormatError, match="version"):
         inspect_historical_schema(db.cursor())
 
@@ -245,11 +249,17 @@ def test_source_change_after_seeding_is_detected_before_exclusive_publication(so
 @pytest_asyncio.fixture
 async def authority(source, tmp_path):
     output, receipt = convert(source, tmp_path)
-    from pulse_lite.adapters.amendment_storage_upgrade import upgrade_amendment_copy
-    current = tmp_path / 'current408.db'
-    upgrade_amendment_copy(output, current)
-    output = current
-    engine = create_async_engine("sqlite+aiosqlite:///" + str(output))
+    current = tmp_path / "schema-408.db"
+    amendment = upgrade_amendment_copy(output, current)
+    assert amendment["source_database_unchanged"] and amendment["target_schema_version"] == 408
+    for source_version in range(408, SCHEMA_VERSION):
+        target_version = source_version + 1
+        target = tmp_path / f"schema-{target_version}.db"
+        step = upgrade_lite_progress_copy(current, target, source_version=source_version)
+        assert step["source_database_unchanged"] and step["target_schema_version"] == target_version
+        current = target
+    require_current_database_file("sqlite:///" + current.as_posix(), current_schema_contract())
+    engine = create_async_engine("sqlite+aiosqlite:///" + current.as_posix())
     install_community_sqlite_pragmas(engine)
     factory = build_community_session_factory(engine)
     verifier = CommunityTestEvidenceWriteVerifier(ledger=source.ledger)

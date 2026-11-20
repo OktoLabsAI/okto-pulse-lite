@@ -14,9 +14,7 @@ from pulse_lite.adapters.runtime_composition import (
 )
 
 
-MAIN_PATH = (
-    Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "community" / "main.py"
-)
+MAIN_PATH = Path(__file__).resolve().parents[1] / "src" / "pulse_lite" / "main.py"
 
 
 def _providers(**overrides):

@@ -44,8 +44,7 @@ def test_f15_skm_portable_seams_do_not_make_server_runtime_selectable() -> None:
     database_factory = (
         REPOSITORY_ROOT
         / "src"
-        / "okto_pulse"
-        / "community"
+        / "pulse_lite"
         / "adapters"
         / "sqlalchemy_database.py"
     ).read_text(encoding="utf-8")
@@ -61,8 +60,7 @@ def test_f15_dialect_aware_runtime_seams_are_not_blind_spots(tmp_path: Path) -> 
     seam = (
         tmp_path
         / "src"
-        / "okto_pulse"
-        / "community"
+        / "pulse_lite"
         / "adapters"
         / "sqlalchemy_unit_of_work.py"
     )
@@ -92,7 +90,7 @@ def test_f15_dialect_aware_runtime_seams_are_not_blind_spots(tmp_path: Path) -> 
 def test_f15_audit_blocks_server_database_markers_in_source_and_metadata(
     tmp_path: Path,
 ) -> None:
-    source = tmp_path / "src" / "okto_pulse" / "community" / "adapters" / "database.py"
+    source = tmp_path / "src" / "pulse_lite" / "adapters" / "database.py"
     source.parent.mkdir(parents=True)
     source.write_text('ENGINE = "' + ("post" + "gresql") + '"\n', encoding="utf-8")
     (tmp_path / "pyproject.toml").write_text(

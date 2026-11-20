@@ -28,9 +28,7 @@ from core.inbound.policy_transition_error import (
 )
 
 
-API_ROOT = (
-    Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "community" / "api"
-)
+API_ROOT = Path(__file__).resolve().parents[1] / "src" / "pulse_lite" / "api"
 REST_MUTATION_HANDLERS = (
     ("ideations.py", "move_ideation"),
     ("refinements.py", "move_refinement"),
