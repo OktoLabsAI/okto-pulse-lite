@@ -539,3 +539,11 @@ applicable. The previous Ideation route let that exception reach HTTP 500.
 The Refinement route reduced it to a generic HTTP 400 string. The gate still
 uses native rules and inheritance. A blocked transition keeps the original
 state and revision.
+
+## Native decision identity in Knowledge Graph projection
+
+The deterministic worker applies the existing Spec-child identity validator
+while building the decision supersedence index. A titled decision without a
+valid native ID now fails with `spec_child_identity_required`, the same result
+as an invalid ID in the other Spec collections. Valid decisions retain their
+authored IDs, source references, requirement links and explicit supersedence.

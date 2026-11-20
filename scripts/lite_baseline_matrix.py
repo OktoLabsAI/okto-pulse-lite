@@ -1164,6 +1164,9 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/application/processors/deterministic_kg.py"): (
+        "M01/M11/K15/A1-04", "Validate native decision IDs before indexing explicit supersedence in KG projection.",
+    ),
     ("community", "frontend/src/components/traceability/LineageGraphModal.tsx"): (
         "K03/A1-11/A27/A62", "Keep graph links reachable from a nested detail and preserve keyboard and Back navigation.",
     ),

@@ -771,7 +771,7 @@ def _ref_token(value: Any) -> str:
     return token.replace(":", "_")
 
 
-def _spec_child_ref(spec_id: str, section: str, item: Any) -> str:
+def _spec_child_id(item: Any) -> str:
     """Persisted children have authored IDs; projection never invents identity."""
     if (
         not isinstance(item, dict)
@@ -779,7 +779,11 @@ def _spec_child_ref(spec_id: str, section: str, item: Any) -> str:
         or not item["id"].strip()
     ):
         raise ValueError("spec_child_identity_required")
-    return f"spec:{spec_id}:{section}:{_ref_token(item['id'])}"
+    return item["id"]
+
+
+def _spec_child_ref(spec_id: str, section: str, item: Any) -> str:
+    return f"spec:{spec_id}:{section}:{_ref_token(_spec_child_id(item))}"
 
 
 def _arch_value(value: Any) -> str:
@@ -1655,8 +1659,10 @@ class DeterministicWorker:
             if isinstance(d, dict)
             and d.get("title")
         ]
-        decision_candidates = {dec['id']: f'{prefix}_fdec_{i}'
-                               for i, dec in enumerate(formal_decisions)}
+        decision_candidates = {
+            _spec_child_id(dec): f"{prefix}_fdec_{i}"
+            for i, dec in enumerate(formal_decisions)
+        }
         tech_whitelist_version = _load_tech_whitelist()[1]
         for i, dec in enumerate(formal_decisions):
             dec_title = dec["title"]
