@@ -990,6 +990,14 @@ checkout layout. The Core and Community suites still require verification
 against the final candidate.
 [Broad Core result](inventory/r5-core-broad-regression.json).
 
+The broad Community run on the earlier R5 worktree reported 7,438 passes,
+266 failures, 117 errors, three skips and 14 deselections. It used the same
+marker filter. Sixty installed launcher cases ran without a console script,
+and several graph-backed Learning cases could not import a relocated test
+helper. The branch advanced during the run. The results identify failures for
+retesting on a fixed candidate.
+[Broad Community result](inventory/r5-community-broad-regression.json).
+
 The earlier Core log recorded 25 Readiness scenario failures at checkout
 selection and nine Card status failures at the old source path assertion.
 The retained scenarios now use the monorepo-aware checkout resolver. The
