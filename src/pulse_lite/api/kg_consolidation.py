@@ -98,8 +98,11 @@ async def require_consolidation_actor(
     # the graph writer and opens its relational acknowledgment transaction.
     async with _request_unit_of_work(request, principal, write_intent=False, board_id=board_id) as uow:
         await require_agent_board_access(uow, principal, board_id)
-    actor = RESTAdapterContract.actor_from_principal(principal, board_id=board_id)
-    return replace(actor, permissions=CODE_TRACEABILITY_KG_READ_PERMISSIONS)
+    scoped_principal = replace(principal, claims={
+        **principal.claims,
+        "permissions": CODE_TRACEABILITY_KG_READ_PERMISSIONS,
+    })
+    return RESTAdapterContract.actor_from_principal(scoped_principal, board_id=board_id)
 
 
 SessionActor = Annotated[ActorContext, Depends(require_consolidation_actor)]
