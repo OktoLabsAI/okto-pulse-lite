@@ -1029,11 +1029,14 @@ the gate edits and the transition checks succeeded.
 
 The pinned Core passed 53 of 65 cases across six retained gate, readiness and
 Q&A test modules. The prior R5 checkout passed 33, with 12 failures common
-to both controls. The three updated modules passed all 49 focused cases.
-These cases exercise rejection handlers on the relocated MCP server,
-same-actor Q&A attribution and audit, Board isolation, and Spec readiness
-with active linked Tasks, Tests and Bugs. The 12 shared failures remain
-under review.
+to both controls. The updated R5 passed all 66 cases, including all 12 shared
+failures and a new active Bug case. The tests exercise rejection handlers on
+the relocated MCP server, same-actor Q&A attribution and audit, Board
+isolation, and Spec readiness with active linked Tasks, Tests and Bugs.
+The shared failures came from fixtures with incomplete cognitive ledger rows.
+With the native serializer, the tests verified that MCP refuses agent skip
+actions without changing ledger status, humans can apply and remove skips
+with an audit, and active skips leave canonical debt and DLQ blockers visible.
 [Retained gate test verification](inventory/r5-gate-test-authority-verification.json).
 
 A23 and A84 passed on the pinned baseline and the installed Lite wheel.

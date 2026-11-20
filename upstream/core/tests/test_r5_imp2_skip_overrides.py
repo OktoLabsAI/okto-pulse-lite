@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_r5i2_"))
 
 from core.kg.rebuild_audit import (
+    CognitiveConsolidationItem,
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
@@ -54,21 +55,24 @@ def _seed_skipped(base_dir, board, gen, *, source_ref, reason_code="trivial_fix"
     store = CognitiveConsolidationItemStore(
         artifact_store=require_rebuild_audit_artifact_store()
     )
-    iid = compute_cognitive_item_id(board, gen, source_ref)
-    item = {
-        "item_id": iid, "board_id": board, "kg_generation_id": gen,
-        "source_ref": source_ref, "artifact_type": source_ref.split(":", 1)[0],
-        "status": CognitiveItemStatus.SKIPPED.value,
-        "recorded_at": "2026-06-17T00:00:00+00:00",
-        "updated_at": "2026-06-17T01:00:00+00:00",
-        "reason_code": reason_code, "justification": justification,
-        "evidence_refs": list(evidence_refs), "actor": actor,
-    }
-    if revisit_at is not None:
-        item["revisit_at"] = revisit_at
+    item = CognitiveConsolidationItem(
+        item_id=compute_cognitive_item_id(board, gen, source_ref),
+        board_id=board,
+        kg_generation_id=gen,
+        source_ref=source_ref,
+        artifact_type=source_ref.split(":", 1)[0],
+        status=CognitiveItemStatus.SKIPPED.value,
+        recorded_at="2026-06-17T00:00:00+00:00",
+        updated_at="2026-06-17T01:00:00+00:00",
+        reason_code=reason_code,
+        justification=justification,
+        evidence_refs=evidence_refs,
+        actor=actor,
+        revisit_at=revisit_at,
+    )
     record = {"board_id": board, "kg_generation_id": gen,
               "pending_count": 0, "pending_refs": [], "status": "complete",
-              "recorded_at": "2026-06-17T00:00:00+00:00", "items": [item]}
+              "recorded_at": "2026-06-17T00:00:00+00:00", "items": [item.to_dict()]}
     store.artifact_store.write_json_atomic(store._record_key(board, gen), record)
     return store
 
@@ -147,14 +151,20 @@ async def test_spec_skip_filters_to_spec_cards(db_factory, _tmp_rebuild_dir):
     # A second skipped item for a card NOT on this spec must be excluded.
     rec = store.artifact_store.read_json(store._record_key(board_id, "gen-1"))
     assert rec is not None
-    rec["items"].append({
-        "item_id": compute_cognitive_item_id(board_id, "gen-1", f"card:{other_card}"),
-        "board_id": board_id, "kg_generation_id": "gen-1",
-        "source_ref": f"card:{other_card}", "artifact_type": "card",
-        "status": CognitiveItemStatus.SKIPPED.value,
-        "recorded_at": "2026-06-17T00:00:00+00:00", "reason_code": "trivial_fix",
-    })
+    rec["items"].append(CognitiveConsolidationItem(
+        item_id=compute_cognitive_item_id(board_id, "gen-1", f"card:{other_card}"),
+        board_id=board_id,
+        kg_generation_id="gen-1",
+        source_ref=f"card:{other_card}",
+        artifact_type="card",
+        status=CognitiveItemStatus.SKIPPED.value,
+        recorded_at="2026-06-17T00:00:00+00:00",
+        reason_code="trivial_fix",
+    ).to_dict())
     store.artifact_store.write_json_atomic(store._record_key(board_id, "gen-1"), rec)
+    assert {item.source_ref for item in store.list_items(board_id, "gen-1")} == {
+        f"card:{own_card}", f"card:{other_card}",
+    }
 
     spec = SimpleNamespace(id=spec_id, cards=[SimpleNamespace(id=own_card)])
     async with db_factory() as db:

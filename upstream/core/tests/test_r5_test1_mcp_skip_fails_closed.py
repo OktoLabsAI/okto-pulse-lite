@@ -30,6 +30,7 @@ os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_r5t1_"))
 
 from core.kg.bug_cognitive_closure import bug_cognitive_source_ref
 from core.kg.rebuild_audit import (
+    CognitiveConsolidationItem,
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
@@ -81,18 +82,23 @@ def _assert_fail_closed(out: dict) -> None:
 
 def _seed_item(base_dir, board, source_ref, status):
     store = CognitiveConsolidationItemStore(base_dir=base_dir)
-    item = {
-        "item_id": compute_cognitive_item_id(board, GEN, source_ref),
-        "board_id": board, "kg_generation_id": GEN, "source_ref": source_ref,
-        "artifact_type": source_ref.split(":", 1)[0], "status": status,
-        "recorded_at": "2026-06-17T00:00:00+00:00",
-    }
-    if status == CognitiveItemStatus.SKIPPED.value:
-        item["reason_code"] = "trivial_fix"
-        item["outcome_type"] = "no_action_required"
+    skipped = status == CognitiveItemStatus.SKIPPED.value
+    item = CognitiveConsolidationItem(
+        item_id=compute_cognitive_item_id(board, GEN, source_ref),
+        board_id=board,
+        kg_generation_id=GEN,
+        source_ref=source_ref,
+        artifact_type=source_ref.split(":", 1)[0],
+        status=status,
+        recorded_at="2026-06-17T00:00:00+00:00",
+        reason_code="trivial_fix" if skipped else None,
+        outcome_type="no_action_required" if skipped else None,
+    )
+    pending = status == CognitiveItemStatus.PENDING.value
     record = {"board_id": board, "kg_generation_id": GEN,
-              "pending_count": 0, "pending_refs": [], "status": "complete",
-              "recorded_at": "2026-06-17T00:00:00+00:00", "items": [item]}
+              "pending_count": int(pending), "pending_refs": [source_ref] if pending else [],
+              "status": "pending" if pending else "complete",
+              "recorded_at": "2026-06-17T00:00:00+00:00", "items": [item.to_dict()]}
     store.artifact_store.write_json_atomic(
         RebuildAuditKey(
             namespace="cognitive_pending",

@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26661,
-    "MODIFY": 3666,
+    "KEEP": 26658,
+    "MODIFY": 3669,
     "REMOVE": 3
   },
   "surfaces": {
@@ -40339,8 +40339,10 @@
       "evidence": []
     },
     "files:core:tests/test_r5_imp2_skip_overrides.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-gate-test-authority-verification.json"
+      ]
     },
     "files:core:tests/test_r5_imp3_human_skip_controls_audit.py": {
       "disposition": "KEEP",
@@ -40369,16 +40371,20 @@
       ]
     },
     "files:core:tests/test_r5_test1_mcp_skip_fails_closed.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-gate-test-authority-verification.json"
+      ]
     },
     "files:core:tests/test_r5_test2_context_skip_overrides_readonly.py": {
       "disposition": "KEEP",
       "evidence": []
     },
     "files:core:tests/test_r5_test3_human_controls_and_blocker_visibility.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-gate-test-authority-verification.json"
+      ]
     },
     "files:core:tests/test_r6_imp1_idempotent_propagation_prefix.py": {
       "disposition": "KEEP",

@@ -1239,7 +1239,13 @@ FILE_DELTAS = {
         ("core", f"tests/{name}"): (
             "M01/K15/K17", "Seed cognitive records with the native persisted item serializer.",
         )
-        for name in ("test_cognitive_action_center_s3_1.py", "test_cognitive_mcp_tools_s3_2.py")
+        for name in (
+            "test_cognitive_action_center_s3_1.py",
+            "test_cognitive_mcp_tools_s3_2.py",
+            "test_r5_imp2_skip_overrides.py",
+            "test_r5_test1_mcp_skip_fails_closed.py",
+            "test_r5_test3_human_controls_and_blocker_visibility.py",
+        )
     },
     ("core", "tests/test_cognitive_closeout_service_wiring.py"): (
         "M01/K15/K17", "Link the Task fixture to its Spec requirement before testing cognitive completion.",

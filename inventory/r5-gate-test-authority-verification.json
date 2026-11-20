@@ -76,5 +76,24 @@
     }
   ],
   "isolation": "Test runs used independent temporary data and graph roots. The original stores were untouched.",
-  "open": "The 12 cases common to both controls still require diagnosis. This run qualifies the three changed modules. A68 and A92 remain open."
+  "open": "The six-module gate comparison is reconciled. Release-wide A68 and A92 remain open.",
+  "r5_all_six_after": {
+    "parent_commit": "839bf1b2",
+    "counts": {
+      "tests": 66,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 66
+    },
+    "sha256": {
+      "junit.xml": "cd0bf47a33f10391c7f924f8f21c24280fe516c0021150c287f10450f680a22b",
+      "pytest.log": "043c9c0fb8a0bc5c69adfbe673714cf394d7b454eca9c4517467e9bf89061d2c"
+    }
+  },
+  "shared_failure_resolution": {
+    "cause": "The inherited setups wrote partial cognitive ledger item dictionaries that the stored-row decoder rejects.",
+    "fix": "The three skip modules seed each item with CognitiveConsolidationItem.to_dict(), retaining native identity and status metadata.",
+    "verified": "All 12 shared failure cases passed with the typed records, including scope filtering, MCP refusal with unchanged ledger status, human audit, open canonical debt and the technical dead-letter queue."
+  }
 }

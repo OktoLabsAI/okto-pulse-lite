@@ -43,6 +43,7 @@ from pulse_lite.api.cognitive_action_center import (
 )
 from core.kg.cognitive_readiness import CognitiveReadinessService
 from core.kg.rebuild_audit import (
+    CognitiveConsolidationItem,
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
@@ -101,20 +102,23 @@ async def _skip_logs(db, ideation_id):
 
 
 def _seed_item(store, board, source_ref, status):
-    item = {
-        "item_id": compute_cognitive_item_id(board, GEN, source_ref),
-        "board_id": board, "kg_generation_id": GEN, "source_ref": source_ref,
-        "artifact_type": source_ref.split(":", 1)[0], "status": status,
-        "recorded_at": "2026-06-17T00:00:00+00:00",
-    }
-    if status == CognitiveItemStatus.SKIPPED.value:
-        item["reason_code"] = "duplicate_bug"
-        item["outcome_type"] = "no_action_required"
+    skipped = status == CognitiveItemStatus.SKIPPED.value
+    item = CognitiveConsolidationItem(
+        item_id=compute_cognitive_item_id(board, GEN, source_ref),
+        board_id=board,
+        kg_generation_id=GEN,
+        source_ref=source_ref,
+        artifact_type=source_ref.split(":", 1)[0],
+        status=status,
+        recorded_at="2026-06-17T00:00:00+00:00",
+        reason_code="duplicate_bug" if skipped else None,
+        outcome_type="no_action_required" if skipped else None,
+    )
     record = {"board_id": board, "kg_generation_id": GEN,
               "pending_count": 1 if status == CognitiveItemStatus.PENDING.value else 0,
               "pending_refs": [source_ref] if status == CognitiveItemStatus.PENDING.value else [],
               "status": "pending" if status == CognitiveItemStatus.PENDING.value else "complete",
-              "recorded_at": "2026-06-17T00:00:00+00:00", "items": [item]}
+              "recorded_at": "2026-06-17T00:00:00+00:00", "items": [item.to_dict()]}
     store.artifact_store.write_json_atomic(
         RebuildAuditKey(
             namespace="cognitive_pending",
