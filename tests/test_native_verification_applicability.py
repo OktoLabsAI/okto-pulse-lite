@@ -26,7 +26,10 @@ async def test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same
     session, store, _ = ledger
     spec = await session.get(Spec, delivery.SPEC_ID)
     criteria_a = deepcopy(spec.acceptance_criteria)
-    scenario_a = {**delivery.SCENARIO, "verification_method": "inspection"}
+    scenario_a = {**delivery.SCENARIO, "status": "ready", "verification_method": "inspection"}
+    await session.execute(update(Spec).where(Spec.id == delivery.SPEC_ID).values(
+        test_scenarios=[scenario_a]))
+    await session.commit()
     digest_a = compute_test_scenario_semantic_sha256(board_id=delivery.BOARD_ID,
         spec_id=delivery.SPEC_ID, scenario=scenario_a, acceptance_criteria=criteria_a)
     evidence_ledger = CommunityEvidenceLedger(evidence_root=tmp_path / "applicability")
@@ -34,6 +37,7 @@ async def test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same
     register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=evidence_ledger))
 
     async def issue(digest, revision):
+        context = await delivery.reserve_verification(session, scenario_a["id"], actor_id="agent-1")
         value = report()
         await bind_report_sources(session, value)
         value["observed_at"] = datetime.now(timezone.utc).isoformat()
@@ -41,12 +45,11 @@ async def test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same
         value["observations"][0]["criterion_id"] = "ac-about"
         issued = await issuer.admit(ReportRequest(board_id=delivery.BOARD_ID,
             spec_id=delivery.SPEC_ID, scenario_id=scenario_a["id"],
-            scenario_sha256=digest, actor_id="agent-1", report=value))
+            scenario_sha256=digest, actor_id="agent-1", report=value, verification_context=context))
         return dict(issued.evidence)
 
     evidence_a = await issue(digest_a, "a" * 40)
-    await session.execute(update(Spec).where(Spec.id == delivery.SPEC_ID).values(
-        test_scenarios=[{**scenario_a, "status": "passed", "evidence": evidence_a}]))
+    await delivery.publish_verification(session, evidence_a, "passed", actor_id="agent-1")
     implementation_a = await delivery.record(store, delivery.command())
     test_a = await delivery.record(store, delivery.command("test", implementation_ids=[implementation_a["id"]]))
     await session.commit()
@@ -62,6 +65,7 @@ async def test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same
     scenario_b = {**scenario_a, "then": "Version appears and incompatible build identity is rejected"}
     # Fresh signature/time for the original scope remains an A observation.
     recent_a = await issue(digest_a, "a" * 40)
+    # Model a stale summary still pointing at A after the scenario changes.
     await session.execute(update(Spec).where(Spec.id == delivery.SPEC_ID).values(
         acceptance_criteria=criteria_b, functional_requirements=requirements_b,
         test_scenarios=[{**scenario_b, "status": "passed", "evidence": recent_a}]))
@@ -86,8 +90,7 @@ async def test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same
         spec_id=delivery.SPEC_ID, scenario=scenario_b, acceptance_criteria=criteria_b)
     assert digest_b != digest_a
     evidence_b = await issue(digest_b, "b" * 40)
-    await session.execute(update(Spec).where(Spec.id == delivery.SPEC_ID).values(
-        test_scenarios=[{**scenario_b, "status": "passed", "evidence": evidence_b}]))
+    await delivery.publish_verification(session, evidence_b, "passed", actor_id="agent-1")
     test_b = await delivery.record(store, delivery.command("test", idempotency_key="test-b",
         implementation_ids=[implementation_b["id"]]))
     await session.commit()

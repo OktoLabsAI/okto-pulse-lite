@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26507,
-    "MODIFY": 3821,
+    "KEEP": 26505,
+    "MODIFY": 3823,
     "REMOVE": 3
   },
   "surfaces": {
@@ -29782,8 +29782,10 @@
       "evidence": []
     },
     "files:community:tests/test_native_verification_applicability.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_native_verification_context.py": {
       "disposition": "KEEP",
@@ -64653,8 +64655,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_native_verification_applicability.py#test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same_edition": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_native_verification_context.py#test_inherited_br_promoted_ir_and_partial_work_remain_distinct": {
       "disposition": "KEEP",

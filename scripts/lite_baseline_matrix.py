@@ -144,6 +144,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_native_verification_applicability.py": {
+        "test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same_edition",
+    },
     "tests/test_package_version_adapter.py": {
         "test_installed_identity_and_unknown_distribution",
     },
@@ -1411,6 +1414,10 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_native_verification_applicability.py"): (
+        "K15/K17/A1-05",
+        "Reserve and publish native current proof while verifying that a fresh signature for an older scenario cannot satisfy the revised scope.",
+    ),
     ("community", "tests/test_package_version_adapter.py"): (
         "M01/R07", "Verify unified installed metadata, unknown-distribution handling and the preserved Core composition override.",
     ),
