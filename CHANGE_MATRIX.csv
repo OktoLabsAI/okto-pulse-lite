@@ -8569,7 +8569,7 @@ files:core:tests/test_card_resequence.py,core,tests/test_card_resequence.py,,KEE
 files:core:tests/test_card_resequence_contract.py,core,tests/test_card_resequence_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_rest_scope_hardening.py,core,tests/test_card_rest_scope_hardening.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_scenario_divergence_gate.py,core,tests/test_card_scenario_divergence_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_card_scenario_invalidation.py,core,tests/test_card_scenario_invalidation.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_card_scenario_invalidation.py,core,tests/test_card_scenario_invalidation.py,,MODIFY,M02/R08/K17,Verify that both scoped deletion and the REST collection writer invalidate each Card traceability projection.
 files:core:tests/test_card_scenario_reference_analysis.py,core,tests/test_card_scenario_reference_analysis.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_sprint_core_authorization.py,core,tests/test_card_sprint_core_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_start_authority_routes.py,core,tests/test_card_start_authority_routes.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9112,7 +9112,7 @@ files:core:tests/test_mcp_dependency_warnings.py,core,tests/test_mcp_dependency_
 files:core:tests/test_mcp_gap_core_authorization.py,core,tests/test_mcp_gap_core_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_guideline_policy_conflict_envelope.py,core,tests/test_mcp_guideline_policy_conflict_envelope.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_list_by_board_scope.py,core,tests/test_mcp_list_by_board_scope.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_mcp_mockups_copy_lists_board_scope.py,core,tests/test_mcp_mockups_copy_lists_board_scope.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_mcp_mockups_copy_lists_board_scope.py,core,tests/test_mcp_mockups_copy_lists_board_scope.py,,MODIFY,M02/R08/K17,Compare retained REST snapshot entry fields with the original native MCP projection.
 files:core:tests/test_mcp_move_ideation_uow_04.py,core,tests/test_mcp_move_ideation_uow_04.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_mutation_granular_permissions.py,core,tests/test_mcp_mutation_granular_permissions.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_native_booleans.py,core,tests/test_mcp_native_booleans.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9194,7 +9194,7 @@ files:core:tests/test_quality_canonicalization.py,core,tests/test_quality_canoni
 files:core:tests/test_quality_resources_proposed_questions_doc.py,core,tests/test_quality_resources_proposed_questions_doc.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_quality_taxonomy.py,core,tests/test_quality_taxonomy.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_query_policy_authority.py,core,tests/test_query_policy_authority.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r01a_agents_crud_uow.py,core,tests/test_r01a_agents_crud_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r01a_agents_crud_uow.py,core,tests/test_r01a_agents_crud_uow.py,,MODIFY,M14/R04/R08/K17,"Verify profile edits and clear, Board ownership and assigned agents through the local REST routes."
 files:core:tests/test_r01a_analytics_board_detail_uow.py,core,tests/test_r01a_analytics_board_detail_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_analytics_entities_uow.py,core,tests/test_r01a_analytics_entities_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_analytics_entity_detail_uow.py,core,tests/test_r01a_analytics_entity_detail_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9232,7 +9232,7 @@ files:core:tests/test_r01a_refinements_uow.py,core,tests/test_r01a_refinements_u
 files:core:tests/test_r01a_relational_consumer_inventory.py,core,tests/test_r01a_relational_consumer_inventory.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_relational_ratchet_gate.py,core,tests/test_r01a_relational_ratchet_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_rest_batch_uow.py,core,tests/test_r01a_rest_batch_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r01a_spec_crud_uow.py,core,tests/test_r01a_spec_crud_uow.py,,MODIFY,M01/R07,Bind the REST fixture to the registered unit of work and retain the original CRUD assertions.
+files:core:tests/test_r01a_spec_crud_uow.py,core,tests/test_r01a_spec_crud_uow.py,,MODIFY,M01/M02/R07/R08/K17,Bind the REST fixture to the registered unit of work and verify scenario removal retains the Card cascade and Rejected handoff.
 files:core:tests/test_r01a_specs_card_scenario_linking_uow.py,core,tests/test_r01a_specs_card_scenario_linking_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_specs_ir_or_linking_uow.py,core,tests/test_r01a_specs_ir_or_linking_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py,core,tests/test_r01a_specs_knowledge_qa_eval_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation

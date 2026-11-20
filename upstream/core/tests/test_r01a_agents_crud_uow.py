@@ -21,6 +21,7 @@ from fastapi.testclient import TestClient
 
 from pulse_lite.api import agents as agents_api
 from pulse_lite.api.agents import router as agents_router
+from pulse_lite.api.boards import router as boards_router
 from pulse_lite.api.deps import get_unit_of_work
 from pulse_lite.api.auth_deps import require_principal
 from core.domain.realm import LOCAL_REALM_ID
@@ -46,6 +47,7 @@ _ENDPOINTS = (
 def _client(user: str = USER) -> TestClient:
     app = FastAPI()
     app.include_router(agents_router, prefix="/api/v1/agents")
+    app.include_router(boards_router, prefix="/api/v1/boards")
     session_factory = get_session_factory()
 
     async def _override_db():
@@ -79,7 +81,7 @@ async def _seed_board(owner: str = USER) -> str:
 
     bid = f"board-fu1-{uuid.uuid4().hex[:8]}"
     async with get_session_factory()() as db:
-        db.add(Board(id=bid, name="fu1", owner_id=owner))
+        db.add(Board(id=bid, name="fu1", owner_id=owner, realm_id=LOCAL_REALM_ID))
         await db.commit()
     return bid
 
@@ -148,6 +150,41 @@ async def test_list_agents_for_board_owned_200() -> None:
     resp = _client().get(f"/api/v1/agents/board/{board_id}")
     assert resp.status_code == 200, resp.text
     assert isinstance(resp.json(), list)
+
+
+@pytest.mark.asyncio
+async def test_native_rest_preserves_agent_profile_and_board_members() -> None:
+    agent_id = await _seed_agent()
+    board_id = await _seed_board()
+    client = _client()
+    path = f"/api/v1/agents/{agent_id}"
+    grant = client.post(f"{path}/boards/{board_id}")
+    assert grant.status_code == 201, grant.text
+
+    updated = client.patch(path, json={"description": "Local profile", "objective": "Delivery"})
+    assert updated.status_code == 200, updated.text
+    cleared = client.patch(path, json={"description": ""})
+    assert cleared.status_code == 200, cleared.text
+    profile = client.get(path)
+    assert profile.status_code == 200, profile.text
+    assert profile.json() == cleared.json()
+
+    board = client.get(f"/api/v1/boards/{board_id}")
+    agents = client.get(f"/api/v1/agents/board/{board_id}")
+    assert board.status_code == 200, board.text
+    assert agents.status_code == 200, agents.text
+    assert board.json()["owner_id"] == USER
+    fields = ("id", "name", "description", "objective", "is_active")
+    expected = {field: profile.json()[field] for field in fields}
+    assert expected["id"] == agent_id
+    assert expected["description"] == ""
+    assert expected["objective"] == "Delivery"
+    assert [
+        {field: entry[field] for field in fields} for entry in board.json()["agents"]
+    ] == [
+        {field: entry[field] for field in fields} for entry in agents.json()
+    ] == [expected]
+    assert all("api_key" not in payload for payload in [profile.json(), *agents.json()])
 
 
 @pytest.mark.asyncio

@@ -350,7 +350,32 @@ VERIFIED_UI_ONLY_TOOLS = frozenset({
     "update_default_guideline_refs",
 })
 
+AGENT_PROFILE_REST_TEST = (
+    "upstream/core/tests/test_r01a_agents_crud_uow.py::"
+    "test_native_rest_preserves_agent_profile_and_board_members"
+)
+
 VERIFIED_REST_DESTINATIONS = {
+    "get_my_profile": (
+        ("GET:/api/v1/agents/{agent_id}",),
+        "owned agent identity, description, objective and active state for the local operator",
+        AGENT_PROFILE_REST_TEST,
+    ),
+    "update_my_profile": (
+        ("PATCH:/api/v1/agents/{agent_id}",),
+        "local operator can edit or clear the owned agent's description and objective",
+        AGENT_PROFILE_REST_TEST,
+    ),
+    "list_agents": (
+        ("GET:/api/v1/agents/board/{board_id}",),
+        "assigned agent identity, description, objective and active state for the local operator",
+        AGENT_PROFILE_REST_TEST,
+    ),
+    "list_board_members": (
+        ("GET:/api/v1/boards/{board_id}",),
+        "full Board response with owner_id and assigned agents for the local operator",
+        AGENT_PROFILE_REST_TEST,
+    ),
     "list_snapshots": (
         ("GET:/api/v1/ideations/{ideation_id}/snapshots",
          "GET:/api/v1/refinements/{refinement_id}/snapshots"),
@@ -553,13 +578,25 @@ FILE_DELTAS = {
     ("core", "tests/test_r01a_stories_uow.py"): (
         "M02/R08/K17", "Verify that the retained Topic REST action archives and restores the same persisted Topic.",
     ),
+    ("core", "tests/test_r01a_agents_crud_uow.py"): (
+        "M14/R04/R08/K17", "Verify profile edits and clear, Board ownership and assigned agents through the local REST routes.",
+    ),
+    ("core", "tests/test_card_scenario_invalidation.py"): (
+        "M02/R08/K17", "Verify that both scoped deletion and the REST collection writer invalidate each Card traceability projection.",
+    ),
+    ("core", "tests/test_mcp_mockups_copy_lists_board_scope.py"): (
+        "M02/R08/K17", "Compare retained REST snapshot entry fields with the original native MCP projection.",
+    ),
     **{
         ("core", f"tests/{name}"): (
             "M01/R07", "Bind the REST fixture to the registered unit of work and retain the original CRUD assertions.",
         )
         for name in ("test_r01a_cards_crud_uow.py", "test_r01a_ideations_uow.py",
-                     "test_r01a_refinements_uow.py", "test_r01a_spec_crud_uow.py")
+                     "test_r01a_refinements_uow.py")
     },
+    ("core", "tests/test_r01a_spec_crud_uow.py"): (
+        "M01/M02/R07/R08/K17", "Bind the REST fixture to the registered unit of work and verify scenario removal retains the Card cascade and Rejected handoff.",
+    ),
     ("core", "tests/test_af23_allowed_transitions.py"): (
         "M03/M04/M08/R01/A1-06", "Verify the ordered Review transitions for an authorized board agent.",
     ),

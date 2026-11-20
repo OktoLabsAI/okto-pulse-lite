@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26824,
-    "MODIFY": 3464,
+    "KEEP": 26821,
+    "MODIFY": 3467,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -34289,7 +34289,7 @@
       "evidence": []
     },
     "files:core:tests/test_card_scenario_invalidation.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_card_scenario_reference_analysis.py": {
@@ -36461,7 +36461,7 @@
       "evidence": []
     },
     "files:core:tests/test_mcp_mockups_copy_lists_board_scope.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_mcp_move_ideation_uow_04.py": {
@@ -36789,7 +36789,7 @@
       "evidence": []
     },
     "files:core:tests/test_r01a_agents_crud_uow.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_r01a_analytics_board_detail_uow.py": {

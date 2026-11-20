@@ -42,7 +42,7 @@ A40,backup/recusa de stores incompatíveis.,PASS,inventory/lite-ancestry-wheel-v
 A41,19 tools exatamente,PASS,inventory/lite-ancestry-wheel-verification.json
 A42,8 resources exatamente,PASS,inventory/lite-ancestry-wheel-verification.json; tests/test_lite_operational_resources.py
 A43,todos os schemas JSON validam,PASS,inventory/lite-ancestry-wheel-verification.json; contracts/migration/validated-examples.json
-A44,tool crosswalk sem órfão,PARTIAL,MCP_TOOL_CROSSWALK.csv; inventory/r5-installed-mcp-crosswalk.json
+A44,tool crosswalk sem órfão,PARTIAL,MCP_TOOL_CROSSWALK.csv; inventory/r5-installed-mcp-crosswalk.json; inventory/r5-scenario-rest-preservation.json; upstream/core/tests/test_r01a_agents_crud_uow.py
 A45,UI tem acesso a serviços não expostos no MCP,PASS,inventory/r5-mcp-rest-boundary-verification.json
 A46,erros tipados e idempotência,PARTIAL,tests/test_lite_completion.py; tests/test_lite_mcp_progress.py; tests/test_lite_mcp_spec_children.py; tests/test_lite_mcp_discovery.py; tests/test_lite_mcp_messages.py
 A47,concorrência otimista.,PARTIAL,tests/test_lite_completion.py; tests/test_lite_mcp_spec_children.py; tests/test_lite_mcp_discovery.py; tests/test_lite_mcp_messages.py

@@ -92,8 +92,17 @@
       "GET /api/v1/refinements/{refinement_id}/quality-assessments/current",
       "GET /api/v1/specs/{spec_id}/quality-assessments/current"
     ],
+    "okto_pulse_get_my_profile": [
+      "GET /api/v1/agents/{agent_id}"
+    ],
     "okto_pulse_get_semantic_guideline_waiver": [
       "GET /api/v1/boards/{board_id}/policy-waivers/{waiver_id}"
+    ],
+    "okto_pulse_list_agents": [
+      "GET /api/v1/agents/board/{board_id}"
+    ],
+    "okto_pulse_list_board_members": [
+      "GET /api/v1/boards/{board_id}"
     ],
     "okto_pulse_list_quality_assessments": [
       "GET /api/v1/ideations/{ideation_id}/quality-assessments",
@@ -138,6 +147,9 @@
     "okto_pulse_revoke_semantic_guideline_waiver": [
       "POST /api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke"
     ],
+    "okto_pulse_update_my_profile": [
+      "PATCH /api/v1/agents/{agent_id}"
+    ],
     "okto_pulse_update_spec_entity": [
       "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}",
       "PATCH /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}",
@@ -151,7 +163,6 @@
     "okto_pulse_copy_qa_to_card",
     "okto_pulse_get_activity_log",
     "okto_pulse_get_architecture_design_schema",
-    "okto_pulse_get_my_profile",
     "okto_pulse_get_task_conclusions",
     "okto_pulse_get_unseen_summary",
     "okto_pulse_kg_abort_consolidation",
@@ -174,12 +185,9 @@
     "okto_pulse_kg_takedown_status",
     "okto_pulse_kg_update_cognitive_pending_item",
     "okto_pulse_kg_verify_grounding",
-    "okto_pulse_list_agents",
-    "okto_pulse_list_board_members",
     "okto_pulse_list_my_mentions",
     "okto_pulse_mark_as_seen",
-    "okto_pulse_remove_spec_entity",
-    "okto_pulse_update_my_profile"
+    "okto_pulse_remove_spec_entity"
   ],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",

@@ -48,5 +48,25 @@
       "selector": "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_native_rest_snapshots_preserve_legacy_list",
       "covered": "Native Ideation and Refinement snapshot list responses reproduce the legacy snapshot entry fields."
     }
-  ]
+  ],
+  "legacy_invalid_type_comparison": {
+    "files": [
+      "upstream/core/tests/test_scenario_type_rest_contract.py",
+      "upstream/core/tests/test_scenario_verification_method.py",
+      "upstream/core/tests/test_scenario_type_fail_closed.py"
+    ],
+    "lite": {"passed": 71, "failed": 5},
+    "reproduced_on": {
+      "lite_parent_commit": "80547999c21289624e01af68a41a0af4a61e3f54",
+      "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+    },
+    "failures": [
+      "test_update_spec_omitted_type_refuses_unknown_stored_value",
+      "test_update_spec_refuses_unchanged_invalid_type",
+      "test_update_spec_changing_legacy_to_invalid_rejected",
+      "test_update_spec_changing_legacy_to_valid_ok",
+      "test_real_fastmcp_transport_rejects_invalid_value_and_type_alias"
+    ],
+    "observed": "Four cases fail when the snapshot serializes a stored invalid scenario_type. The native FastMCP validation diagnostic reports <item> as the unexpected field in the fifth case."
+  }
 }
