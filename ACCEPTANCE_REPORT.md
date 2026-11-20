@@ -470,6 +470,22 @@ was verified against its external installation.
 [Field mapping](contracts/schema_diff.md#story-ideation-and-refinement-authoring) ·
 [Propagation evidence](inventory/r5-discovery-propagation-verification.json).
 
+The Spec authoring comparison traces 26 legacy inputs. Creating a Spec from a
+Refinement returns the native effective resource outcome. Six Lite tests and
+nine retained Core tests passed. The integration verified directly sourced and
+inherited Knowledge snapshots, resource not-applicable results and replay. A
+Spec edit returned the same link diagnostic as REST. The restricted editor
+received `not_authorized` without findings. The installed registry confirmed
+all 290 native names and all 19 public input and output pairs.
+[Field mapping](contracts/schema_diff.md#spec-authoring) ·
+[Spec evidence](inventory/r5-spec-propagation-verification.json).
+
+All three scenarios in the revised local Story benchmark completed the three
+workflow tasks. Lite rendered a smaller initial prompt and used more tokens
+across the workflow. It made 22 calls with 18 errors, including 17 attempts to
+transition the Story that the benchmark blocked before dispatch.
+[Local workflow comparison](EVALUATION.md#revised-story-rubric).
+
 The 18 composed graph tests passed, including ranked canonical decisions
 and Decision supersedence through REST on native Grafx. The 165 graph
 dispatch, authorization, statement policy, native query and cognitive
