@@ -261,7 +261,7 @@ async def test_rest_consolidation_session_persists_and_hides_foreign_sessions(
         assert {hint["candidate_id"] for hint in reconciliation["hints"]} == {"rest-decision"}
         committed = result(await client.post(session + "/commit", json={"summary_text": "REST commit"}))
         assert committed["status"] == "committed" and committed["connectivity"]["passed"]
-        assert committed["nodes_added"] == 1 and committed["edges_added"] == 1
+        assert committed["nodes_added"] == 1 and committed["edges_added"] >= 1
 
         unchanged = result(await client.post(base, json=initial), 201)
         assert unchanged["nothing_changed"] and unchanged["previous_session_id"] == begin["session_id"]
@@ -271,6 +271,17 @@ async def test_rest_consolidation_session_persists_and_hides_foreign_sessions(
 
     layer, maturity = _get_decision_layer_maturity(fu1_board, decision_ref)
     assert layer == "canonical" and maturity == MATURITY_CANONICAL_ELIGIBLE
+    from kg_schema_testing import open_board_connection
+    with open_board_connection(fu1_board) as (_, connection):
+        edge = connection.execute(
+            "MATCH (a:Decision)-[:depends_on]->(b:Decision) "
+            "WHERE a.source_artifact_ref = $source AND b.id = $target RETURN b.id",
+            {"source": decision_ref, "target": existing_node},
+        )
+        try:
+            assert [tuple(row) for row in edge.rows] == [(existing_node,)]
+        finally:
+            edge.close()
 
 
 class _MCPRegistryDouble:
