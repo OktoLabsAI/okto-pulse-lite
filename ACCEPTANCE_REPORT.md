@@ -107,6 +107,8 @@ the exact reveal-once callback moved by the CLI initialization split.
 The CLI tests use a disposable Lite SQLite path and verify the actual
 credential delivery callback. The terms tests pin the isolated Lite home
 and check that the legacy home stays untouched. All 20 focused cases passed.
+An independent install matched the wheel to its source and repeated the
+audit with all 11 governed findings and zero violations.
 [Credential audit and data-home verification](inventory/r5-lite-credential-surface-verification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
