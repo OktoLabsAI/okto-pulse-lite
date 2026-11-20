@@ -290,3 +290,12 @@ present. It found 685 identical files, 51 modifications and 5 classified
 additions. The per-path evidence includes the governing matrix row. Paired
 visual and behavioral checks remain the evidence for functionality under A61.
 [Frontend source audit](inventory/ui-preservation-source.json).
+
+Chromium exercised the rebuilt Header with the keyboard in the installed
+wheel. Desktop focus entered and stayed within Board until Escape restored
+the menu button. Mobile focus returned to the menu after closing About.
+The paired suite passed 20 cases on each runtime and captured 20 desktop
+and 20 mobile pairs. Eighteen pairs were pixel-identical. The mobile menu
+captures show the approved Presets removal and the retained navigation
+entries. The per-image differences and focus snapshots are available in the
+[Header verification](inventory/r5-header-keyboard-verification.json).

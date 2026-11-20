@@ -1159,6 +1159,18 @@ in the previews. The configured override allowed the matching Task to
 start. The focused runs passed 116 frontend and 62 backend cases.
 [Board settings readback and two-Board gate evidence](inventory/r5-board-policy-controls-verification.json).
 
+The original Header disclosure now exposes its name and expanded state.
+Board, About and Knowledge Graph receive dialog focus and return focus to
+the opener. Help returns focus to the menu or the contextual Checklist
+link that opened it. The 84 focused tests passed. On the installed wheel,
+Chromium opened the menu and Board by keyboard, wrapped Tab in both
+directions and returned focus with Escape at 1440 by 1000. At 390 by 844,
+the menu opened by keyboard and About announced its dialog, focused Close
+and returned focus on Escape. The existing visual suite passed all 20
+cases on each runtime and produced 40 screenshot pairs. This is a scoped
+A62 verification. The aggregate visual and accessibility checks remain open.
+[Header keyboard and paired visual evidence](inventory/r5-header-keyboard-verification.json).
+
 The pinned Core passed 53 of 65 cases across six retained gate, readiness and
 Q&A test modules. The prior R5 checkout passed 33, with 12 failures common
 to both controls. The updated R5 passed all 66 cases, including all 12 shared
