@@ -22622,13 +22622,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id",
-      "content_base64",
-      "content_reference",
-      "filename",
-      "mime_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "content",
       "content_ref",
@@ -22639,7 +22633,17 @@
       "resource_type",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-resources-verification.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/attachments/{board_id}/{card_id}",
+    "rest_field_mapping": {
+      "board_id": "path.board_id, the Board that owns the Card",
+      "card_id": "path.card_id, resolved under the Board",
+      "filename": "multipart file part filename, validated by the attachment writer",
+      "mime_type": "multipart file part Content-Type, defaulting to application/octet-stream",
+      "content_base64": "decode base64 and send the binary bytes as the multipart file part",
+      "content_reference": "resolve an external reference before sending its bytes as the multipart file part. The retained native ingestion resolver supports reference reads internally"
+    }
   },
   "okto_pulse_validate_architecture_design_payload": {
     "destination": "REST/UI-only",

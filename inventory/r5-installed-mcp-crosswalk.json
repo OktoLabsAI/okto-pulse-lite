@@ -343,6 +343,9 @@
       "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}",
       "PATCH /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}",
       "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"
+    ],
+    "okto_pulse_upload_attachment": [
+      "POST /api/v1/attachments/{board_id}/{card_id}"
     ]
   },
   "rest_ui_only_without_route_candidates": [],

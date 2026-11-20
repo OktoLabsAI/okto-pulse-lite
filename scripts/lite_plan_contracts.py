@@ -37,6 +37,7 @@ KG_HEALTH_PROFILE_EVIDENCE = "inventory/r5-kg-health-profiles.json"
 KG_COGNITIVE_PENDING_LIST_EVIDENCE = "inventory/r5-kg-cognitive-pending-list.json"
 SPEC_DEPENDENCY_REST_EVIDENCE = "inventory/r5-spec-dependency-rest.json"
 CARD_DEPENDENCY_READ_EVIDENCE = "inventory/r5-card-dependency-read-rest.json"
+ATTACHMENT_UPLOAD_EVIDENCE = "inventory/r5-knowledge-resources-verification.json"
 KG_COGNITIVE_READINESS_EVIDENCE = "inventory/r5-kg-cognitive-readiness-evaluation.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
@@ -72,6 +73,14 @@ SPEC_DEPENDENCY_MUTATION_FIELDS = {
 }
 
 REST_FIELD_VERIFICATION = {
+    "upload_attachment": (ATTACHMENT_UPLOAD_EVIDENCE, {
+        "board_id": "path.board_id, the Board that owns the Card",
+        "card_id": "path.card_id, resolved under the Board",
+        "filename": "multipart file part filename, validated by the attachment writer",
+        "mime_type": "multipart file part Content-Type, defaulting to application/octet-stream",
+        "content_base64": "decode base64 and send the binary bytes as the multipart file part",
+        "content_reference": "resolve an external reference before sending its bytes as the multipart file part. The retained native ingestion resolver supports reference reads internally",
+    }),
     "get_card_dependencies": (CARD_DEPENDENCY_READ_EVIDENCE, {
         "board_id": "path.board_id, bound to an assigned Board credential",
         "card_id": "path.card_id, resolved inside that Board",

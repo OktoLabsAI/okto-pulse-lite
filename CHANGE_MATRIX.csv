@@ -6700,7 +6700,7 @@ files:community:tests/test_r01b_composition_no_fallback.py,community,tests/test_
 files:community:tests/test_r01b_engine_session_parity.py,community,tests/test_r01b_engine_session_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_r01b_unit_of_work_parity.py,community,tests/test_r01b_unit_of_work_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_r01c_imp4_schema_lifecycle_orchestrator.py,community,tests/test_r01c_imp4_schema_lifecycle_orchestrator.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_r02_imp1_attachment_storage_provider.py,community,tests/test_r02_imp1_attachment_storage_provider.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_r02_imp1_attachment_storage_provider.py,community,tests/test_r02_imp1_attachment_storage_provider.py,,MODIFY,M02/R08/K09/K15/K17/A1-08,Compare native inline and reference attachments with the retained multipart writer and downloader.
 files:community:tests/test_r02_imp2_download_parity_and_streaming.py,community,tests/test_r02_imp2_download_parity_and_streaming.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_r03_imp1_evidence_isolation.py,community,tests/test_r03_imp1_evidence_isolation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_r05b_community_adapters.py,community,tests/test_r05b_community_adapters.py,,KEEP,DEFAULT KEEP,Baseline preservation

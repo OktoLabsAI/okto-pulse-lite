@@ -210,5 +210,64 @@
     "output/playwright/r5-knowledge-resources/lite/card-attachments.png": "968209f8971ff3c6e3b975fbd8cc9bcfcf3f802141514be95a89127f3452c043",
     "output/playwright/r5-knowledge-resources/lite/card-knowledge.png": "3495f9e349df763fb2851e717e31db56ada88370e39862a63f6604c1105c36f4",
     "output/playwright/r5-knowledge-resources/lite/spec-knowledge.png": "0ae8d042479159ce24881264fdcf7a620a8f7fa03180ec4f6535627b748ff713"
+  },
+  "attachment_transport_requalification": {
+    "source_commit": "54364de4e084674eb27ce142c6aec3cfbb8a2e22",
+    "wheel_runtime_commit": "fc0edd790b5b3cf255ef884ab91a0f3e97143510",
+    "wheel_sha256": "10c8abd3dc9105207a6d13c309308f6234bb5731a725d7fdcf628d0f4b9a29d9",
+    "runtime_sources_identical": true,
+    "native_tool": "okto_pulse_upload_attachment",
+    "lite_tool": "pulse_resource_save",
+    "rest_route": "POST /api/v1/attachments/{board_id}/{card_id}",
+    "transport_inputs": [
+      "Native MCP supports inline Base64 or a configured ingestion resolver reference as mutually exclusive inputs.",
+      "The retained REST path accepts the resolved bytes as a multipart file, with the original filename and media type.",
+      "Lite MCP accepts inline Base64 with a 1 MiB bound and Board-scoped saved resource references. The original multipart route preserves its configured upload limit."
+    ],
+    "verified_behavior": [
+      "Native inline, native reference and operator REST accepted the same binary contents and metadata. Each successful write logged one upload.",
+      "All three objects downloaded through the same retained REST route with identical content, content type, length and original filename.",
+      "The native handler rejected simultaneous inline and reference inputs. The separate Lite suite exercised typed scope, reuse and atomic file rollback."
+    ],
+    "backend_tests": {
+      "passed": 21,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 90.365,
+      "junit_sha256": "c4159fab53de062f8562461dfcb3ae3c60e09c5188323193a88aa8aa3677ffa9",
+      "case_ids": [
+        "tests.test_attachment_storage_compensation::test_delete_rejects_paths_outside_storage_scope",
+        "tests.test_attachment_storage_compensation::test_restore_after_purge_fails_closed_without_recreating_namespace",
+        "tests.test_attachment_storage_compensation::test_restore_is_idempotent_and_refuses_to_clobber",
+        "tests.test_attachment_storage_compensation::test_restore_rejects_paths_outside_base_dir",
+        "tests.test_attachment_storage_compensation::test_save_load_delete_restore_preserves_bytes_and_path",
+        "tests.test_attachment_storage_compensation::test_save_publishes_atomically_and_cleans_failed_temporary",
+        "tests.test_lite_mcp_resources::test_lite_resource_saves_use_native_storage_and_revisions",
+        "tests.test_r02_imp1_attachment_storage_provider::test_attachment_upload_preserves_native_bytes_and_multipart_metadata",
+        "tests.test_r02_imp1_attachment_storage_provider::test_card_not_in_board_returns_404",
+        "tests.test_r02_imp1_attachment_storage_provider::test_download_non_ascii_filename_uses_rfc5987",
+        "tests.test_r02_imp1_attachment_storage_provider::test_download_serves_through_storage_provider_preserving_contract",
+        "tests.test_r02_imp1_attachment_storage_provider::test_endpoint_module_holds_no_fileresponse_path_bypass",
+        "tests.test_r02_imp1_attachment_storage_provider::test_file_missing_on_disk_returns_controlled_404",
+        "tests.test_r02_imp1_attachment_storage_provider::test_invalid_filename_is_rejected_before_filesystem_with_typed_envelope[bad:name.txt]",
+        "tests.test_r02_imp1_attachment_storage_provider::test_invalid_filename_is_rejected_before_filesystem_with_typed_envelope[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+        "tests.test_r02_imp1_attachment_storage_provider::test_missing_storage_provider_fails_closed_no_path_fallback",
+        "tests.test_r02_imp1_attachment_storage_provider::test_unknown_attachment_returns_404",
+        "tests.test_r02_imp1_attachment_storage_provider::test_upload_accepts_content_exactly_at_configured_size_limit",
+        "tests.test_r02_imp1_attachment_storage_provider::test_upload_download_delete_roundtrip_real_adapter",
+        "tests.test_r02_imp1_attachment_storage_provider::test_upload_reader_consumes_at_most_limit_plus_one_byte",
+        "tests.test_r02_imp1_attachment_storage_provider::test_upload_rejects_content_above_configured_size_without_side_effects"
+      ]
+    },
+    "installed_http_probe": {
+      "disposable_home": true,
+      "binary_sha256": "5458c23abbce8d80a1b5b46d0555aa348c762d344e86b9f833d54ce982f3832f",
+      "binary_size": 1049600,
+      "multipart_round_trip": true,
+      "foreign_board_status": 404,
+      "after_delete_status": 404
+    },
+    "verified_rest_mappings": 89,
+    "original_stores_used": false
   }
 }

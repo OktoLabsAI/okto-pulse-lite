@@ -488,6 +488,10 @@ CARD_DEPENDENCY_READ_REST = "GET:/api/v1/boards/{board_id}/cards/{card_id}/depen
 CARD_DEPENDENCY_READ_TEST = (
     "tests/test_agent_card_dependencies_rest.py::test_agent_card_dependencies_match_native_and_stay_on_assigned_board"
 )
+ATTACHMENT_UPLOAD_REST = "POST:/api/v1/attachments/{board_id}/{card_id}"
+ATTACHMENT_UPLOAD_TEST = (
+    "tests/test_r02_imp1_attachment_storage_provider.py::test_attachment_upload_preserves_native_bytes_and_multipart_metadata"
+)
 LITE_REST_DESTINATIONS = {
     **{
         f"{method}:{CONSOLIDATION_BASE}{suffix}": (
@@ -629,6 +633,11 @@ VERIFIED_REST_DESTINATIONS = {
         (CARD_DEPENDENCY_READ_REST,),
         "Board-scoped prerequisite and dependent rows with native advance-readiness and scoped visibility",
         CARD_DEPENDENCY_READ_TEST,
+    ),
+    "upload_attachment": (
+        (ATTACHMENT_UPLOAD_REST,),
+        "native filename, MIME type and binary payload through multipart upload, plus native Lite resource writes",
+        f"{ATTACHMENT_UPLOAD_TEST}; tests/test_lite_mcp_resources.py",
     ),
     "list_architecture_candidates": (
         ("GET:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates",),
@@ -1295,6 +1304,9 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_r01a_mcp_card_uow.py"): (
         "M01/M02/M08/K15/K17", "Compose the full Knowledge read and a requirement-linked Card to verify subject version and persisted delivery selection.",
+    ),
+    ("community", "tests/test_r02_imp1_attachment_storage_provider.py"): (
+        "M02/R08/K09/K15/K17/A1-08", "Compare native inline and reference attachments with the retained multipart writer and downloader.",
     ),
     ("core", "tests/test_bug_evaluate_s2.py"): (
         "M02/M11/R08/K17", "Compare the retained REST and native MCP Bug evaluation verdict on the same persisted debt and pending item.",

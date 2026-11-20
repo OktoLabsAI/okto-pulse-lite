@@ -2,8 +2,8 @@
   "total_inventory": 30322,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26703,
-    "MODIFY": 3616,
+    "KEEP": 26702,
+    "MODIFY": 3617,
     "REMOVE": 3
   },
   "surfaces": {
@@ -83,7 +83,9 @@
     },
     "api_routes:community:DELETE:/api/v1/attachments/{board_id}/{card_id}/{attachment_id}": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "api_routes:community:DELETE:/api/v1/boards/{board_id}": {
       "disposition": "KEEP",
@@ -249,7 +251,9 @@
     },
     "api_routes:community:GET:/api/v1/attachments/{board_id}/{card_id}/{attachment_id}": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/boards": {
       "disposition": "KEEP",
@@ -1231,7 +1235,9 @@
     },
     "api_routes:community:POST:/api/v1/attachments/{board_id}/{card_id}": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/boards": {
       "disposition": "KEEP",
@@ -27629,8 +27635,10 @@
       "evidence": []
     },
     "files:community:tests/test_r02_imp1_attachment_storage_provider.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "files:community:tests/test_r02_imp2_download_parity_and_streaming.py": {
       "disposition": "KEEP",
@@ -47175,7 +47183,9 @@
     },
     "mcp_tools:core:okto_pulse_upload_attachment": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_validate_architecture_design_payload": {
       "disposition": "MODIFY",

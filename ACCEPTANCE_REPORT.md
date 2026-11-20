@@ -720,7 +720,7 @@ failing cases, including native delivery selection and its persisted manifest.
 [Card dependency read evidence](inventory/r5-card-dependency-read-rest.json).
 
 The latest installed registry check found all 290 retained native tool names,
-19 public Lite tools, and registered REST destinations for 88 verified mappings.
+19 public Lite tools, and registered REST destinations for 89 verified mappings.
 The individual preservation reports record the handler and persistence checks.
 [Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
 
@@ -934,6 +934,13 @@ Lite wheel, MCP listing matched REST and a Knowledge content edit remained
 searchable at the same source after restart. Fifteen routes and 27 referenced
 schemas matched the pinned OpenAPI. Focused runs passed 28 baseline backend,
 36 Lite backend and 53 frontend tests.
+
+The multipart upload now has a field-level mapping from the native MCP
+attachment operation. Inline Base64 and a native ingestion reference yielded
+the same file bytes, media type and filename as multipart REST. The installed
+wheel round-tripped a file above the Lite MCP limit and preserved the native
+Board and deletion boundaries. All 21 focused attachment and resource tests
+passed.
 [Paired Knowledge and Resources verification](inventory/r5-knowledge-resources-verification.json).
 
 A18, A19 and A89 passed. The paired Chromium runs created global and
