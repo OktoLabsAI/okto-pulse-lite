@@ -930,6 +930,7 @@ async def _seed_done_tree(db_factory, board_id: str):
     ideation_id = f"idea-ts7-{uuid.uuid4().hex[:10]}"
     refinement_id = f"ref-ts7-{uuid.uuid4().hex[:10]}"
     spec_id = f"spec-ts7-{uuid.uuid4().hex[:10]}"
+    spec_fields = spec_dict(spec_id, board_id, "done", frs=["FR TS7"], acs=["AC TS7"])
     async with db_factory() as session:
         session.add(
             Ideation(
@@ -961,8 +962,8 @@ async def _seed_done_tree(db_factory, board_id: str):
                 title="TS7 spec",
                 status=SpecStatus.DONE,
                 created_by=USER_ID,
-                functional_requirements=["FR TS7"],
-                acceptance_criteria=["AC TS7"],
+                functional_requirements=spec_fields["functional_requirements"],
+                acceptance_criteria=spec_fields["acceptance_criteria"],
             )
         )
         await session.commit()
@@ -989,13 +990,7 @@ async def _seed_done_tree(db_factory, board_id: str):
         ),
         worker.process_spec(
             {
-                **spec_dict(
-                    spec_id,
-                    board_id,
-                    "done",
-                    frs=["FR TS7"],
-                    acs=["AC TS7"],
-                ),
+                **spec_fields,
                 "ideation_id": ideation_id,
                 "refinement_id": refinement_id,
             }

@@ -38,6 +38,7 @@ from core.application.processors.consolidation import (
     _worker_node_to_candidate,
 )
 from core.application.processors.deterministic_kg import DeterministicWorker
+from core.services.spec_entity_canonicalization import canonicalize_spec_requirement_fields
 from sqlalchemy_test_models import Board, Card, Spec
 
 USER_ID = "user-r2-scenarios"
@@ -81,24 +82,34 @@ async def new_board(db_factory, prefix: str = "r2t") -> str:
 
 
 def spec_dict(spec_id, board_id, status, *, frs=None, acs=None) -> dict:
+    requirements = canonicalize_spec_requirement_fields({
+        "functional_requirements": [
+            {"text": item} if isinstance(item, str) else item
+            for item in frs or ["FR alpha scenario", "FR beta scenario"]
+        ],
+        "acceptance_criteria": [
+            {"text": item} if isinstance(item, str) else item
+            for item in acs or ["AC alpha scenario"]
+        ],
+    })
     return {
         "id": spec_id,
         "title": "scenario spec",
         "description": "spec producing deterministic canonical children",
         "status": status,
         "board_id": board_id,
-        "functional_requirements": frs or ["FR alpha scenario", "FR beta scenario"],
-        "acceptance_criteria": acs or ["AC alpha scenario"],
+        **requirements,
     }
 
 
 async def insert_spec(db_factory, board_id, spec_id, *, status, frs=None, acs=None):
+    source = spec_dict(spec_id, board_id, status, frs=frs, acs=acs)
     async with db_factory() as db:
         db.add(Spec(
             id=spec_id, board_id=board_id, title="scenario spec", status=status,
             created_by=USER_ID,
-            functional_requirements=frs or ["FR alpha scenario", "FR beta scenario"],
-            acceptance_criteria=acs or ["AC alpha scenario"],
+            functional_requirements=source["functional_requirements"],
+            acceptance_criteria=source["acceptance_criteria"],
         ))
         await db.commit()
 

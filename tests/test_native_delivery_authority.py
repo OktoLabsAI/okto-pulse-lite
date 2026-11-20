@@ -18,6 +18,7 @@ from pulse_lite.adapters.sqlalchemy_models import (
     Card, CardDeliveryEvidenceRecordRow, DomainEventRow, ImplementationTargetRow,
     ImplementationTargetExecutionRecordRow, Spec,
 )
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from core.mcp.catalog import CoreMcpCatalog
 from core.mcp.code_traceability_tools import register_code_traceability_tools
 from core.ports.authentication import Principal
@@ -37,8 +38,13 @@ async def snapshot(session):
 
 
 async def call(transport, session, store, command, permissions, *, identity="agent-1", forged=None):
-    uow = SimpleNamespace(services=SimpleNamespace(delivery_evidence=store),
-                          commit=session.commit, rollback=session.rollback)
+    transaction = CommunityUnitOfWork(session)
+    uow = SimpleNamespace(
+        services=SimpleNamespace(delivery_evidence=store),
+        begin_write=transaction.begin_write,
+        commit=transaction.commit,
+        rollback=transaction.rollback,
+    )
     evidence = command.model_dump(mode="json", exclude_none=True,
                                   exclude={"board_id", "card_id", "spec_id"})
     if forged is not None:
@@ -79,9 +85,6 @@ def wrapped(shape):
     single = delivery.command()
     if shape == "single":
         return single
-    common = single.model_dump(exclude={"kind", "execution_id", "bindings", "obligation_refs",
-        "justification", "progress", "scenario_id", "implementation_ids", "record_id",
-        "execution_submission", "progress_refs", "execution_client_ref", "composite_execution"})
     entry = single.model_dump(exclude={"board_id", "card_id", "spec_id", "expected_card_version",
                                       "expected_spec_edition", "idempotency_key"})
     entry["client_ref"] = "first"
@@ -93,8 +96,14 @@ def wrapped(shape):
     if shape == "alias":
         entries.append({**entry, "client_ref": "second", "execution_submission": None,
                         "execution_client_ref": "first"})
-    evidence = {key: value for key, value in common.items() if key not in {"board_id", "card_id", "spec_id"}}
-    evidence.update(contract_version="card-delivery-batch/v1", expected_delivery_revision=0, entries=entries)
+    evidence = {
+        "contract_version": "card-delivery-batch/v1",
+        "expected_card_version": single.expected_card_version,
+        "expected_spec_edition": single.expected_spec_edition,
+        "expected_delivery_revision": 0,
+        "idempotency_key": single.idempotency_key,
+        "entries": entries,
+    }
     if shape == "report":
         evidence = dict(contract_version="card-delivery-report/v1", expected_card_status="in_progress", batch=evidence,
                         report=dict(status="done", conclusion="Implementation recorded", completeness=100,
