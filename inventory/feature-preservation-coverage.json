@@ -855,7 +855,9 @@
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/graph": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cold-visual-verification.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/metrics": {
       "disposition": "KEEP",
@@ -879,7 +881,9 @@
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/stats": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cold-visual-verification.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}": {
       "disposition": "KEEP",
@@ -909,7 +913,9 @@
     },
     "api_routes:community:GET:/api/v1/kg/health": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cold-visual-verification.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/kg/health-readiness": {
       "disposition": "KEEP",
@@ -1385,7 +1391,9 @@
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/runtime/activate": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cold-visual-verification.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-assessments/v2": {
       "disposition": "KEEP",
@@ -20839,7 +20847,9 @@
     },
     "files:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cold-visual-verification.json"
+      ]
     },
     "files:community:frontend/src/components/knowledge/NodeDetailModal.tsx": {
       "disposition": "KEEP",
@@ -22475,7 +22485,9 @@
     },
     "files:community:frontend/src/hooks/useBoardRuntimeActivation.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cold-visual-verification.json"
+      ]
     },
     "files:community:frontend/src/hooks/useCandidateDecisions.ts": {
       "disposition": "KEEP",

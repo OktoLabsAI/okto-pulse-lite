@@ -1,0 +1,403 @@
+{
+  "scope": [
+    "A59",
+    "A60",
+    "A62",
+    "A68"
+  ],
+  "baseline": {
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+  },
+  "lite": {
+    "wheel_source_commit": "7a6c4ad83d243927afbad1c1601422cec2cfe488",
+    "wheel_sha256": "50c1b167dce46ee20dab5a9d0084021bec0cfcfddd5b2c57afedb1ec36c53c78"
+  },
+  "original_stores_used": false,
+  "prior_observation": {
+    "desktop_visual_assertion": "The canvas was still showing its loading state when the default 5 second expectation expired.",
+    "prior_browser_log_sha256": "2597f8e2864b1291597af6f5d7046de67ed545f7932550ab4a090842c0619aa1",
+    "activation_http_codes_seen": [
+      503,
+      503,
+      503,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  },
+  "fixture_correction": "Use the tagged native init before serve. Use the Lite first-boot serve path. Each runtime uses its own fresh store.",
+  "visual_assertion": "Both installations return HTTP 200 with the empty Graph payload and render the original empty state before capture.",
+  "browser_scenarios": {
+    "baseline": {
+      "graph_reads": {
+        "desktop": {
+          "status": 200,
+          "elapsed_ms": 10643,
+          "nodes": 0,
+          "edges": 0
+        },
+        "mobile": {
+          "status": 200,
+          "elapsed_ms": 42,
+          "nodes": 0,
+          "edges": 0
+        }
+      },
+      "activation_http_codes_seen": [],
+      "browser_cases_passed": 2,
+      "playwright_log_sha256": "12a62ca931aee42acbbd0478c6b914d78564c21b8b5192d0604fca3de7d9ec19"
+    },
+    "lite": {
+      "graph_reads": {
+        "desktop": {
+          "status": 200,
+          "elapsed_ms": 18057,
+          "nodes": 0,
+          "edges": 0
+        },
+        "mobile": {
+          "status": 200,
+          "elapsed_ms": 64,
+          "nodes": 0,
+          "edges": 0
+        }
+      },
+      "activation_http_codes_seen": [
+        503
+      ],
+      "browser_cases_passed": 2,
+      "playwright_log_sha256": "f9034dfb5e143a91bd4af61ed81d77a90c76a80d9a33a8a04be71bf5633e832f"
+    },
+    "lite-cold-mobile": {
+      "graph_reads": {
+        "mobile": {
+          "status": 200,
+          "elapsed_ms": 18988,
+          "nodes": 0,
+          "edges": 0
+        }
+      },
+      "activation_http_codes_seen": [],
+      "browser_cases_passed": 1,
+      "playwright_log_sha256": "3a7e73447aa065a64bd89460c35dfb6825835d154f1f2a2d0972e773b4dd8451"
+    }
+  },
+  "full_pair": {
+    "baseline": {
+      "passed": 20,
+      "playwright_log_sha256": "ff66dcad8f4c7968f4142905a643c7755693443567df2f4bf27949929624e81e",
+      "graph_reads": {
+        "desktop": {
+          "status": 200,
+          "elapsed_ms": 3800,
+          "nodes": 0,
+          "edges": 0
+        },
+        "mobile": {
+          "status": 200,
+          "elapsed_ms": 49,
+          "nodes": 0,
+          "edges": 0
+        }
+      }
+    },
+    "candidate": {
+      "passed": 20,
+      "playwright_log_sha256": "3fa4bc2285ab8a5a1ada39332ebdbd4f589aba575f7517a5298f8d3700df8681",
+      "graph_reads": {
+        "desktop": {
+          "status": 200,
+          "elapsed_ms": 9817,
+          "nodes": 0,
+          "edges": 0
+        },
+        "mobile": {
+          "status": 200,
+          "elapsed_ms": 32,
+          "nodes": 0,
+          "edges": 0
+        }
+      }
+    }
+  },
+  "raw_captures": {
+    "base": "output/playwright/r5-kg-cold-visual",
+    "sha256": {
+      "baseline": {
+        "desktop-knowledge-graph.png": "4da7db7ece3a99dcc2cbfbe742b47b1f7ac5c3d0831b0306a0e1c37f23636a8a",
+        "mobile-knowledge-graph.png": "b3187ebe709a2054791c7d12f5c7dcb0ece742070db006dd2dbb2da20163c2c8"
+      },
+      "lite": {
+        "desktop-knowledge-graph.png": "375c642bade239231964866d61120fb2fe7212ebb60e678a510f990e73fc9586",
+        "mobile-knowledge-graph.png": "1b40ea86d4da064ae2f87beee697560a44d4bf369591a826a71e2a2873894b56"
+      },
+      "lite-cold-mobile": {
+        "mobile-knowledge-graph.png": "b3187ebe709a2054791c7d12f5c7dcb0ece742070db006dd2dbb2da20163c2c8"
+      }
+    },
+    "pairs": [
+      {
+        "image": "desktop-knowledge-graph.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 10514,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0073013888888888885
+      },
+      {
+        "image": "mobile-knowledge-graph.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 18411,
+        "pixels_total": 329160,
+        "fraction_changed": 0.055933284724753916
+      }
+    ],
+    "unpaired_baseline": [],
+    "scope": "Raw screenshot differences, including data, transient notices and rendering variation."
+  },
+  "rest_opening_and_warm_reads": {
+    "baseline-1": {
+      "mode": "baseline",
+      "opening": {
+        "activation": {
+          "name": "activation",
+          "http": 503,
+          "elapsed_seconds": 0.094,
+          "code": "board_runtime_unavailable"
+        },
+        "board": {
+          "name": "board",
+          "http": 200,
+          "elapsed_seconds": 0.14
+        },
+        "graph": {
+          "name": "graph",
+          "http": 500,
+          "elapsed_seconds": 0.093
+        },
+        "stats": {
+          "name": "stats",
+          "http": 503,
+          "elapsed_seconds": 0.093
+        },
+        "health": {
+          "name": "health",
+          "http": 200,
+          "elapsed_seconds": 0.312,
+          "metric_status": "unavailable",
+          "storage_state": "at_risk"
+        }
+      },
+      "typed_retries": [],
+      "activation_after_opening": {
+        "name": "activation",
+        "http": 503,
+        "elapsed_seconds": 0.0,
+        "code": "board_runtime_unavailable"
+      },
+      "warm_reads": {
+        "board": {
+          "name": "board",
+          "http": 200,
+          "elapsed_seconds": 0.047
+        },
+        "graph": {
+          "name": "graph",
+          "http": 500,
+          "elapsed_seconds": 0.016
+        },
+        "stats": {
+          "name": "stats",
+          "http": 503,
+          "elapsed_seconds": 0.015
+        },
+        "health": {
+          "name": "health",
+          "http": 200,
+          "elapsed_seconds": 0.094,
+          "metric_status": "unavailable",
+          "storage_state": "at_risk"
+        }
+      },
+      "disposable_store": true
+    },
+    "baseline-init-1": {
+      "mode": "baseline-init",
+      "opening": {
+        "activation": {
+          "name": "activation",
+          "http": 200,
+          "elapsed_seconds": 11.234
+        },
+        "board": {
+          "name": "board",
+          "http": 200,
+          "elapsed_seconds": 0.109
+        },
+        "graph": {
+          "name": "graph",
+          "http": 200,
+          "elapsed_seconds": 5.281,
+          "nodes": 0,
+          "edges": 0
+        },
+        "stats": {
+          "name": "stats",
+          "http": 200,
+          "elapsed_seconds": 7.203
+        },
+        "health": {
+          "name": "health",
+          "http": 200,
+          "elapsed_seconds": 1.078,
+          "metric_status": "unavailable",
+          "storage_state": "at_risk"
+        }
+      },
+      "typed_retries": [],
+      "activation_after_opening": {
+        "name": "activation",
+        "http": 200,
+        "elapsed_seconds": 0.032
+      },
+      "warm_reads": {
+        "board": {
+          "name": "board",
+          "http": 200,
+          "elapsed_seconds": 0.046
+        },
+        "graph": {
+          "name": "graph",
+          "http": 200,
+          "elapsed_seconds": 0.016,
+          "nodes": 0,
+          "edges": 0
+        },
+        "stats": {
+          "name": "stats",
+          "http": 200,
+          "elapsed_seconds": 1.781
+        },
+        "health": {
+          "name": "health",
+          "http": 200,
+          "elapsed_seconds": 0.469,
+          "metric_status": "unavailable",
+          "storage_state": "at_risk"
+        }
+      },
+      "disposable_store": true
+    },
+    "lite-2": {
+      "mode": "lite",
+      "opening": {
+        "activation": {
+          "name": "activation",
+          "http": 200,
+          "elapsed_seconds": 15.328
+        },
+        "board": {
+          "name": "board",
+          "http": 200,
+          "elapsed_seconds": 0.141
+        },
+        "graph": {
+          "name": "graph",
+          "http": 200,
+          "elapsed_seconds": 9.516,
+          "nodes": 0,
+          "edges": 0
+        },
+        "stats": {
+          "name": "stats",
+          "http": 200,
+          "elapsed_seconds": 7.985
+        },
+        "health": {
+          "name": "health",
+          "http": 200,
+          "elapsed_seconds": 1.641,
+          "metric_status": "unavailable",
+          "storage_state": "at_risk"
+        }
+      },
+      "typed_retries": [],
+      "activation_after_opening": {
+        "name": "activation",
+        "http": 200,
+        "elapsed_seconds": 0.032
+      },
+      "warm_reads": {
+        "board": {
+          "name": "board",
+          "http": 200,
+          "elapsed_seconds": 0.031
+        },
+        "graph": {
+          "name": "graph",
+          "http": 200,
+          "elapsed_seconds": 0.016,
+          "nodes": 0,
+          "edges": 0
+        },
+        "stats": {
+          "name": "stats",
+          "http": 200,
+          "elapsed_seconds": 0.953
+        },
+        "health": {
+          "name": "health",
+          "http": 200,
+          "elapsed_seconds": 0.359,
+          "metric_status": "unavailable",
+          "storage_state": "at_risk"
+        }
+      },
+      "disposable_store": true
+    }
+  },
+  "shared_frontend_source": [
+    {
+      "path": "frontend/src/components/knowledge/KnowledgeGraphPage.tsx",
+      "shared_git_blob": "793d4078aeeb960d1efcbbabadb59657b5ab7590"
+    },
+    {
+      "path": "frontend/src/hooks/useBoardRuntimeActivation.ts",
+      "shared_git_blob": "5c2aa01aca4e1c230d13a1e390e4dab1e201fb59"
+    }
+  ],
+  "focused_tests": {
+    "http_and_routed_adapters": {
+      "passed": 64,
+      "junit_sha256": "3e009021bc367c03c96791f09ac5f7c7d9724b072188496f2a1746b632b95436"
+    },
+    "core_activation": {
+      "passed": 27,
+      "junit_sha256": "41478c25721ad9b2e78e8cbedc571eb8c5588a47f7fe595de8155cf2f0420239"
+    },
+    "frontend": {
+      "passed": 28,
+      "junit_sha256": "8667b28e45659d3da931372b627de6fbdb8a953f153e5e09d9cd6016a7fda438"
+    }
+  },
+  "limits": "Wall-clock figures characterize these disposable runs under concurrent regression work. Independent backend suites and broader visual and accessibility coverage remain in progress."
+}

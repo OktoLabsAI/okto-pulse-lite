@@ -170,10 +170,15 @@ for (const [variant, viewport] of Object.entries(viewports)) {
       ['About', 'about'],
     ]) {
       test(`header opens ${entry}`, async ({ page }) => {
+        if (entry === 'Knowledge Graph') test.setTimeout(45_000);
         await openBoard(page);
         await openMenu(page);
         if (entry === 'Board') await capture(page, `${variant}-header-menu`);
         const item = page.getByRole('button', { name: entry, exact: true });
+        const graphResponse = entry === 'Knowledge Graph'
+          ? page.waitForResponse(response => response.request().method() === 'GET'
+            && /^\/api\/v1\/kg\/boards\/[^/]+\/graph$/.test(new URL(response.url()).pathname), { timeout: 25_000 })
+          : null;
         if (variant === 'mobile') await item.press('Enter');
         else await item.click();
         if (entry === 'Board') {
@@ -208,9 +213,19 @@ for (const [variant, viewport] of Object.entries(viewports)) {
           return;
         } else if (entry === 'Analytics') {
           await expect(page.getByText('Conversion Funnel', { exact: true })).toBeVisible();
-        } else if (entry === 'Knowledge Graph' && expectLiteHelp) {
+        } else if (graphResponse) {
+          const response = await graphResponse;
+          expect(response.status()).toBe(200);
+          expect(await response.json()).toMatchObject({ nodes: [], edges: [], next_cursor: null });
           await expect(page.getByRole('heading', { name: /Knowledge Graph/i }).first()).toBeVisible();
           await expect(page.getByTestId('kg-empty-yet')).toBeVisible();
+          if (screenshots) {
+            await mkdir(screenshots, { recursive: true });
+            const timing = response.request().timing();
+            await writeFile(path.join(screenshots, `${variant}-knowledge-graph-read.json`), JSON.stringify({
+              status: response.status(), elapsed_ms: Math.round(timing.responseEnd), nodes: 0, edges: 0,
+            }) + '\n');
+          }
         } else {
           await expect(page.getByRole('heading', { name: new RegExp(entry, 'i') }).first()).toBeVisible();
         }

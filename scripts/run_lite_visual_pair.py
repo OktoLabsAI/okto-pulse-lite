@@ -26,7 +26,7 @@ def run_server(repo: Path, work: Path, screenshots: Path, python: Path, *, basel
     for key in (
         "DATA_DIR", "DATABASE_URL", "KG_BASE_DIR", "UPLOAD_DIR", "METRICS_DIR",
         "PYTHONPATH", "PORT", "MCP_PORT", "PUBLIC_API_PORT", "PUBLIC_MCP_PORT", "PUBLIC_HOST",
-        "MCP_TRACE_ENABLED", "MCP_TRACE_DIR", "OKTO_PULSE_DATA_HOME",
+        "MCP_TRACE_ENABLED", "MCP_TRACE_DIR", "OKTO_PULSE_DATA_HOME", "OKTO_PULSE_DATA_DIR",
     ):
         env.pop(key, None)
     env.update(HOST="127.0.0.1", MCP_HOST="127.0.0.1", KG_EMBEDDING_MODE="stub",
@@ -38,6 +38,10 @@ def run_server(repo: Path, work: Path, screenshots: Path, python: Path, *, basel
         env.update(DATA_DIR=str(data), DATABASE_URL=f"sqlite+aiosqlite:///{(data / 'pulse.db').as_posix()}",
                    KG_BASE_DIR=str(home / "kg"), UPLOAD_DIR=str(home / "uploads"), METRICS_DIR=str(home / "metrics"))
         command.extend(("-c", "from okto_pulse.community.cli import main; main()"))
+        # The tagged CLI prepares the Board graph in init. Lite does it in serve.
+        with (work / "baseline-init.log").open("wb") as log:
+            subprocess.run([*command, "init"], cwd=home, env=env, stdout=log,
+                           stderr=subprocess.STDOUT, timeout=180, check=True)
     else:
         command.extend(("-m", "pulse_lite.cli"))
     command.extend(("serve", "--api-port", str(api_port), "--mcp-port", str(mcp_port), "--accept-terms"))

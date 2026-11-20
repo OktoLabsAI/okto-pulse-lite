@@ -205,6 +205,16 @@ HTTP 503. Those observations remain part of the broader visual and
 accessibility audits.
 [Installed comparison and captures](inventory/r5-help-about-stage-parity.json).
 
+The Knowledge Graph comparison now prepares the tagged Board with its native
+`init` command and waits for the actual graph response in both installations.
+Both returned HTTP 200 with an empty graph and rendered the original empty
+state at both widths. The first browser read took 10.64 seconds on the initialized
+tag and 18.06 and 18.99 seconds in the two cold Lite runs. Those timings came from
+disposable runs while the backend suites were active. A separate Lite activation
+returned 503 while the graph read succeeded. The raw captures include the
+mobile retry notice and the difference in when desktop sidebar counts appeared.
+[Knowledge Graph startup and capture evidence](inventory/r5-kg-cold-visual-verification.json).
+
 The local access checkpoint passed 20 browser cases on each server. The
 added desktop and mobile cases open Agents from the header, reach the
 credential form and open Board Access. The baseline shows the role preset

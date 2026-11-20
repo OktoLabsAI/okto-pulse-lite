@@ -1158,6 +1158,14 @@ A22 passed. Both layouts expose the same 24 Help topics, and About retains the
 original name, attribution, source link and license notices.
 [Paired installed evidence](inventory/r5-help-about-stage-parity.json).
 
+The Knowledge Graph visual runs now require a successful graph response and
+the loaded empty state on both installations. The tagged `init` command
+prepared the disposable Board graph before `serve`. The Lite `serve` command
+performed first-boot preparation. The focused activation, REST adapter and
+frontend suites passed 119 cases. Cold Graph readiness and the observed 503
+are recorded with separate latency and status evidence.
+[Installed Graph verification](inventory/r5-kg-cold-visual-verification.json).
+
 The source change matrix and coverage file track DEFAULT KEEP. A row with
 empty evidence records a pending verification. The stock baseline Vitest run
 reported 3 failures and 3,102 passes. At the R5 collection checkpoint, Pytest

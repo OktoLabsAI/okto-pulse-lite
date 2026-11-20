@@ -42,9 +42,9 @@
       ],
       "candidate_failures": [
         "Same mobile tab clipping before scrolling.",
-        "The first KG activation hit HTTP 503 and the empty state did not render."
+        "The desktop KG empty-state assertion expired while the loading indicator remained visible. The server also recorded activation HTTP 503."
       ],
-      "resolution": "Repeat the stage captures after scrolling the existing tab strip into view. Overall KG and layout coverage remain open."
+      "resolution": "Repeat the stage captures after scrolling the existing tab strip into view. Qualify graph startup separately in inventory/r5-kg-cold-visual-verification.json. Broader layout coverage remains open."
     }
   },
   "stage_tabs": {
