@@ -939,6 +939,15 @@ The installed REST and MCP contract audits returned the same declarations
 as the previous wheel. A46 and A47 remain partial across all entry points.
 [Resource retry and concurrency evidence](inventory/r5-resource-replay-verification.json).
 
+The focused archive control reproduced five unexpected `NOT_FOUND`
+responses when retrying committed MCP requests. Progress, corrective
+relations, structured Spec children and resources now return those receipts
+under the current Board, target and operation permissions. The 22-case
+regression passed, including the native Spec archive cascade, a denied retry
+after permission revocation, and conflicts for reused IDs and stale
+revisions. Fresh writes still return `NOT_FOUND` for archived targets.
+[Archive receipt regression](inventory/r5-mcp-archive-receipt-verification.json).
+
 Path B coverage now uses the existing Amendment tab and the native
 confirmation service. The local operator selects the governing
 revision's declared Test Card and pending scenario. The service verifies

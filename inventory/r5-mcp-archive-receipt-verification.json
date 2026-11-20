@@ -1,0 +1,68 @@
+{
+  "status": "Focused coverage for A46 and A47",
+  "control_source": "caeba5f7",
+  "candidate_source": "7e354610637901092c0d31df175dc20da061e533",
+  "control": {
+    "tests": 6,
+    "failures": 5,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 1,
+    "junit": {
+      "path": "D:/tmp/r5q/archive-replay-control-confirmed/junit.xml",
+      "sha256": "d3c2a0af7be854a1a726e0245b82f689ccc14bf457e89939e68723c3b78f18ab"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/archive-replay-control-confirmed/pytest.log",
+      "sha256": "4791511ee57b438bc6a1464998f9ca925c605d757405c1f28cca7611217560a4"
+    },
+    "unexpected_retry_responses": {
+      "tests.test_lite_mcp_progress::test_report_commits_the_same_guide_as_next_and_preserves_scope": "NOT_FOUND",
+      "tests.test_lite_mcp_corrections::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin": "NOT_FOUND",
+      "tests.test_lite_mcp_spec_children::test_mcp_authors_spec_children_with_revision_and_atomic_replay": "NOT_FOUND",
+      "tests.test_lite_mcp_spec_children::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain": "NOT_FOUND",
+      "tests.test_lite_mcp_resources::test_lite_resource_saves_use_native_storage_and_revisions": "NOT_FOUND"
+    }
+  },
+  "candidate": {
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 22,
+    "junit": {
+      "path": "D:/tmp/r5q/archive-replay-extended/junit.xml",
+      "sha256": "e44c1d4b53347a1b7dd51da099ba5a03ddda2d0bc2d1877a31623187c309bd24"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/archive-replay-extended/pytest.log",
+      "sha256": "cf54eede91de725a7a4f7c3355e49040c2bb5d3e5a29cc8e9adbe450511e8ef1"
+    }
+  },
+  "operations": [
+    "pulse_report_progress",
+    "pulse_relation_save.corrects",
+    "pulse_criterion_save",
+    "pulse_scenario_save",
+    "pulse_requirement_save",
+    "pulse_decision_save",
+    "pulse_resource_save"
+  ],
+  "checks": [
+    "Exact committed response remains available after archiving its scoped target.",
+    "Native Spec retirement cascades to the Card with the attachment; its committed retry still succeeds.",
+    "Fresh writes against archived targets return NOT_FOUND.",
+    "A changed request returns request_id_reused for tested progress, corrective and resource operations.",
+    "Revoking scenario execution permission denies progress replay.",
+    "Existing competing mutations and revision conflicts retain their prior responses."
+  ],
+  "installed": {
+    "wheel": {
+      "path": "D:/tmp/r5q/archive-replay-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "9948bd6f4add933bc382ea1c4017d517e47a4bce82708397f522ac304adb9968"
+    },
+    "smoke_path": "D:/tmp/r5q/archive-replay-pkg/smoke.json",
+    "status": "CHECKPOINT"
+  },
+  "data_isolation": "All SQLite and graph writes occurred under disposable D:/tmp/r5q run directories."
+}
