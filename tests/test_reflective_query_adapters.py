@@ -369,7 +369,7 @@ async def test_community_registry_mcp_real_retrieval_reaches_rejected_terminal(
     # The graph composition fixture has no relational runtime. Supply its
     # Board reader explicitly; retain the actual policy use case and ACL.
     board = SimpleNamespace(id=board_id, owner_id='owner', realm_id=LOCAL_REALM_ID,
-                            settings={'kg_query_timeout_ms': 15000})
+                            settings={'kg_query_timeout_ms': 30000})
 
     @asynccontextmanager
     async def policy_uow(*, actor):
@@ -471,7 +471,7 @@ async def test_community_registry_mcp_real_retrieval_reaches_rejected_terminal(
                     "min_confidence": 0.5,
                     "graph_layer": "canonical",
                     "max_iterations": 3,
-                    "deadline_ms": 5000,
+                    "deadline_ms": 25000,
                     "budget_units": 10,
                 },
             )
@@ -479,6 +479,7 @@ async def test_community_registry_mcp_real_retrieval_reaches_rejected_terminal(
         assert result.is_error is False
         payload = result.structured_content["data"]
         assert payload["terminal_reason"] == "rejected"
+        assert payload["budget"]["deadline_ms"] == 25000
         assert payload["accepted"] is False
         assert payload["total_matches"] == 0
         assert [item["action"] for item in payload["iterations"]] == [

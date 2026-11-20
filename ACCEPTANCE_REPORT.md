@@ -420,8 +420,8 @@ installed from the pinned repositories.
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
-descriptions in the Delivery report input. Fifty-seven legacy tools now have
-explicit destinations across 68 installed REST operations. The 42
+descriptions in the Delivery report input. Fifty-nine legacy tools now have
+explicit destinations across 70 installed REST operations. The 42
 Story, Topic and derivation tests and 152 Quality Assessment and
 policy-waiver tests passed. The follow-up passed 116 Spec, scenario and
 regression tests and two comparisons of persisted Ideation and Refinement
@@ -447,9 +447,9 @@ through the existing ledger serializer. The 16 Bug evaluation tests
 passed, including the same persisted technical-debt verdict on REST and
 native MCP. The existing Knowledge mappings record their scope, including
 the REST list projection of tracked readiness items, the human skip and
-reopen operations and the read-only query. A44 remains partial. The legacy
-reflective query and cognitive pending-item update still need route candidates,
-and field-level mappings are in progress.
+reopen operations and the read-only query. Every REST/UI-only row now has a route
+candidate verified in the installed registry. A44 remains partial while
+field-level mappings and equivalence evidence for partly mapped tools are in progress.
 [Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
 [scenario removal evidence](inventory/r5-scenario-rest-preservation.json).
 
@@ -483,6 +483,24 @@ Learning materialization writer tests passed in a focused rerun. The full Core
 and Community suite runs and the A92 audit remain in progress.
 [Consolidation evidence](inventory/r5-consolidation-rest-verification.json) and
 [installed OpenAPI diff](inventory/r5-consolidation-openapi-diff.json).
+
+The reflective query and cognitive pending-item update share their native Core
+workflows with MCP. The reflective case used the disposable Grafx graph to
+compare REST and MCP across a rejected query, corrective retrieval and an
+accepted canonical Decision. The Board deadline clamped the request, and an
+oversized query stopped before embedding. The update case compared the native
+validation error, protected a human-only hold and verified the persisted outcome,
+evidence, actor and counts for the one changed item. The 125 native checks and
+19 targeted deadline, response-budget and query-policy checks passed in separate
+runs. The five-second Grafx adapter fixture timed out on the preceding wheel
+and on this candidate. The fixture now allows 25 seconds for the real graph
+loop and asserts the applied deadline. All 10 adapter and REST tests passed
+with that fixture. The installed wheel exercised both operations on isolated
+stores. A one-iteration query stopped at its iteration limit. A cognitive skip
+was read back from the ledger with the authenticated agent's attribution. The two
+added operations preserved all 367 paths and 778 schemas from the preceding wheel.
+[Agent graph workflow evidence](inventory/r5-agent-graph-workflows-verification.json) and
+[installed OpenAPI diff](inventory/r5-agent-graph-workflows-openapi-diff.json).
 
 The four Board-scoped Knowledge Graph reads preserve decision history,
 recorded alternatives, constraint context and Bug-derived Learnings.

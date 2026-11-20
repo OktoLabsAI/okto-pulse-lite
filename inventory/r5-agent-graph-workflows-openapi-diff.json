@@ -1,0 +1,685 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "M11",
+    "M14",
+    "K17",
+    "K15"
+  ],
+  "source_commit": "a82779ca6e1026f142cdea317828ddcd1576534a",
+  "wheel_sha256": "f7aa4248c4c5221dc747421132ab95756d2939f95082ff4397a29fa8964c6f2c",
+  "before_wheel_source_commit": "5129bf4125260e8e2a78c0922ced935fdd2ec39f",
+  "before_wheel_sha256": "cf14f4bafae4c95853d2c75aa8f534ee17312a2728bebad1b3e82aaa99f66e59",
+  "unchanged_path_count": 367,
+  "unchanged_component_schema_count": 778,
+  "changed_existing_paths": [],
+  "changed_existing_component_schemas": [],
+  "added_operations": {
+    "PATCH /api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}": {
+      "tags": [
+        "knowledge-graph"
+      ],
+      "summary": "Update Cognitive Pending Item",
+      "description": "Update one pending item and return the generation's counts.",
+      "operationId": "update_cognitive_pending_item_api_v1_kg_boards__board_id__cognitive_pending_generations__kg_generation_id__items__item_id__patch",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "kg_generation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Kg Generation Id"
+          }
+        },
+        {
+          "name": "item_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Item Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CognitivePendingUpdateBody"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CognitivePendingUpdateResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /api/v1/kg/boards/{board_id}/query/reflective": {
+      "tags": [
+        "knowledge-graph"
+      ],
+      "summary": "Query Reflective",
+      "description": "Run the native bounded retrieval and critic loop for an assigned Board.",
+      "operationId": "query_reflective_api_v1_kg_boards__board_id__query_reflective_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ReflectiveQueryBody"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReflectiveQueryResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_component_schemas": {
+    "Adequacy": {
+      "type": "string",
+      "enum": [
+        "sufficient",
+        "partial",
+        "irrelevant"
+      ],
+      "title": "Adequacy"
+    },
+    "CognitiveItemStatus": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "consolidated",
+        "skipped",
+        "failed"
+      ],
+      "title": "CognitiveItemStatus",
+      "description": "Bounded status enum per tr_a7b391e0.\n\nActive: pending, in_progress, failed (cognitive debt visible).\nTerminal: consolidated, skipped (closed by agent via MCP item tools).\nRebuild + Marker can ONLY write pending (br_84194faf + br_f79887a3 +\ntr_9521d8fd). Mutation to other statuses is owned by KG-03.3 MCP\nupdate tool."
+    },
+    "CognitivePendingUpdateBody": {
+      "properties": {
+        "status": {
+          "type": "string",
+          "title": "Status"
+        },
+        "consolidation_session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Consolidation Session Id"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "summary_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Summary Text"
+        },
+        "outcome_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Outcome Type"
+        },
+        "evidence_refs": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evidence Refs"
+        },
+        "generated_candidate_decision_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Generated Candidate Decision Ids"
+        },
+        "promoted_formal_decision_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Promoted Formal Decision Ids"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "title": "CognitivePendingUpdateBody"
+    },
+    "CognitivePendingUpdateResponse": {
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "kg_generation_id": {
+          "type": "string",
+          "title": "Kg Generation Id"
+        },
+        "updated": {
+          "type": "boolean",
+          "const": true,
+          "title": "Updated"
+        },
+        "item": {
+          "$ref": "#/components/schemas/UpdatedCognitivePendingItem"
+        },
+        "counts": {
+          "$ref": "#/components/schemas/CognitivePendingCounts"
+        }
+      },
+      "type": "object",
+      "required": [
+        "board_id",
+        "kg_generation_id",
+        "updated",
+        "item",
+        "counts"
+      ],
+      "title": "CognitivePendingUpdateResponse"
+    },
+    "CriticAction": {
+      "type": "string",
+      "enum": [
+        "accept",
+        "retry_with_rewrite",
+        "expand_hops",
+        "fallback_semantic",
+        "change_intent",
+        "reject"
+      ],
+      "title": "CriticAction"
+    },
+    "ReflectiveQueryBody": {
+      "properties": {
+        "nl_query": {
+          "type": "string",
+          "title": "Nl Query"
+        },
+        "limit": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 1.0,
+          "title": "Limit",
+          "default": 20
+        },
+        "min_confidence": {
+          "type": "number",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Min Confidence",
+          "default": 0.5
+        },
+        "graph_layer": {
+          "type": "string",
+          "title": "Graph Layer",
+          "default": "canonical"
+        },
+        "max_iterations": {
+          "type": "integer",
+          "maximum": 8.0,
+          "minimum": 1.0,
+          "title": "Max Iterations",
+          "default": 3
+        },
+        "deadline_ms": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 30000.0,
+              "minimum": 50.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Deadline Ms"
+        },
+        "budget_units": {
+          "type": "integer",
+          "maximum": 10000.0,
+          "minimum": 1.0,
+          "title": "Budget Units",
+          "default": 10
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "nl_query"
+      ],
+      "title": "ReflectiveQueryBody"
+    },
+    "ReflectiveQueryBudget": {
+      "properties": {
+        "used_units": {
+          "type": "integer",
+          "title": "Used Units"
+        },
+        "limit_units": {
+          "type": "integer",
+          "title": "Limit Units"
+        },
+        "elapsed_ms": {
+          "type": "number",
+          "title": "Elapsed Ms"
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "title": "Deadline Ms"
+        }
+      },
+      "type": "object",
+      "required": [
+        "used_units",
+        "limit_units",
+        "elapsed_ms",
+        "deadline_ms"
+      ],
+      "title": "ReflectiveQueryBudget"
+    },
+    "ReflectiveQueryIteration": {
+      "properties": {
+        "iteration": {
+          "type": "integer",
+          "title": "Iteration"
+        },
+        "query_hash": {
+          "type": "string",
+          "title": "Query Hash"
+        },
+        "adequacy": {
+          "$ref": "#/components/schemas/Adequacy"
+        },
+        "action": {
+          "$ref": "#/components/schemas/CriticAction"
+        },
+        "rationale": {
+          "type": "string",
+          "title": "Rationale"
+        },
+        "rows_count": {
+          "type": "integer",
+          "title": "Rows Count"
+        },
+        "result_digest": {
+          "type": "string",
+          "title": "Result Digest"
+        },
+        "retrieval_mode": {
+          "type": "string",
+          "title": "Retrieval Mode"
+        },
+        "graph_version": {
+          "type": "string",
+          "title": "Graph Version"
+        },
+        "fixed_hops": {
+          "type": "integer",
+          "title": "Fixed Hops"
+        },
+        "cost_units": {
+          "type": "integer",
+          "title": "Cost Units"
+        },
+        "elapsed_ms": {
+          "type": "number",
+          "title": "Elapsed Ms"
+        },
+        "critic_cache_hit": {
+          "type": "boolean",
+          "title": "Critic Cache Hit"
+        }
+      },
+      "type": "object",
+      "required": [
+        "iteration",
+        "query_hash",
+        "adequacy",
+        "action",
+        "rationale",
+        "rows_count",
+        "result_digest",
+        "retrieval_mode",
+        "graph_version",
+        "fixed_hops",
+        "cost_units",
+        "elapsed_ms",
+        "critic_cache_hit"
+      ],
+      "title": "ReflectiveQueryIteration"
+    },
+    "ReflectiveQueryProvider": {
+      "properties": {
+        "identity": {
+          "type": "string",
+          "title": "Identity"
+        },
+        "version": {
+          "type": "string",
+          "title": "Version"
+        }
+      },
+      "type": "object",
+      "required": [
+        "identity",
+        "version"
+      ],
+      "title": "ReflectiveQueryProvider"
+    },
+    "ReflectiveQueryResponse": {
+      "properties": {
+        "nodes": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Nodes"
+        },
+        "total_matches": {
+          "type": "integer",
+          "title": "Total Matches"
+        },
+        "accepted": {
+          "type": "boolean",
+          "title": "Accepted"
+        },
+        "final_adequacy": {
+          "$ref": "#/components/schemas/Adequacy"
+        },
+        "terminal_reason": {
+          "type": "string",
+          "title": "Terminal Reason"
+        },
+        "stopped_reason": {
+          "type": "string",
+          "title": "Stopped Reason"
+        },
+        "iterations": {
+          "items": {
+            "$ref": "#/components/schemas/ReflectiveQueryIteration"
+          },
+          "type": "array",
+          "title": "Iterations"
+        },
+        "budget": {
+          "$ref": "#/components/schemas/ReflectiveQueryBudget"
+        },
+        "critic": {
+          "$ref": "#/components/schemas/ReflectiveQueryProvider"
+        },
+        "retrieval": {
+          "$ref": "#/components/schemas/ReflectiveQueryRetrieval"
+        },
+        "applied_graph_layer": {
+          "type": "string",
+          "enum": [
+            "canonical",
+            "working",
+            "all"
+          ],
+          "title": "Applied Graph Layer"
+        }
+      },
+      "type": "object",
+      "required": [
+        "nodes",
+        "total_matches",
+        "accepted",
+        "final_adequacy",
+        "terminal_reason",
+        "stopped_reason",
+        "iterations",
+        "budget",
+        "critic",
+        "retrieval",
+        "applied_graph_layer"
+      ],
+      "title": "ReflectiveQueryResponse"
+    },
+    "ReflectiveQueryRetrieval": {
+      "properties": {
+        "identity": {
+          "type": "string",
+          "title": "Identity"
+        },
+        "version": {
+          "type": "string",
+          "title": "Version"
+        },
+        "graph_version": {
+          "type": "string",
+          "title": "Graph Version"
+        }
+      },
+      "type": "object",
+      "required": [
+        "identity",
+        "version",
+        "graph_version"
+      ],
+      "title": "ReflectiveQueryRetrieval"
+    },
+    "UpdatedCognitivePendingItem": {
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "title": "Item Id"
+        },
+        "source_ref": {
+          "type": "string",
+          "title": "Source Ref"
+        },
+        "artifact_type": {
+          "type": "string",
+          "title": "Artifact Type"
+        },
+        "status": {
+          "$ref": "#/components/schemas/CognitiveItemStatus"
+        },
+        "updated_at": {
+          "type": "string",
+          "title": "Updated At"
+        },
+        "updated_by_agent_id": {
+          "type": "string",
+          "title": "Updated By Agent Id"
+        },
+        "consolidation_session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Consolidation Session Id"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason Code"
+        },
+        "outcome_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Outcome Type"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Evidence Refs"
+        },
+        "generated_candidate_decision_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Generated Candidate Decision Ids"
+        },
+        "promoted_formal_decision_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Promoted Formal Decision Ids"
+        }
+      },
+      "type": "object",
+      "required": [
+        "item_id",
+        "source_ref",
+        "artifact_type",
+        "status",
+        "updated_at",
+        "updated_by_agent_id",
+        "consolidation_session_id",
+        "reason_code",
+        "outcome_type",
+        "evidence_refs",
+        "generated_candidate_decision_ids",
+        "promoted_formal_decision_ids"
+      ],
+      "title": "UpdatedCognitivePendingItem"
+    }
+  }
+}
