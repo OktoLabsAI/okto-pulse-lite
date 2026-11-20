@@ -183,11 +183,51 @@
     "retired_readiness_artifact_filter_status": 422
   },
   "wheel_sha256": "fb627a1f4dac61156176f786bc068c62f7c058072fff8c5deb22c114ea8ba408",
-  "coverage_matrix_rows_linked": 9,
+  "coverage_matrix_rows_linked": 13,
   "original_stores_used": false,
   "installed_registry": {
     "report": "inventory/r5-installed-mcp-crosswalk.json",
     "verified_rest_mappings": 83,
     "sha256": "d2a6482eaaa0aef5ee1bcf901f4924d103a0188d4488de292246710d8322f353"
+  },
+  "route_metadata_budget_repair": {
+    "source_commit": "0a642eb11baf3692e1cb15314bb096440752a581",
+    "original_budget_ms": 350,
+    "reproduced_assertion": "assert 0 < timeout_seconds <= 0.35",
+    "instrumented_worker_tests": {
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "junit_sha256": "20f484595a3742a430605e587ce7e6f4171608679938f4ee90ffa3005395b133",
+      "seconds": 31.478
+    },
+    "matching_normal_responses": 3,
+    "combined_health_and_boundary": {
+      "passed": 108,
+      "failed": 0,
+      "errors": 0,
+      "junit_sha256": "7ad3d6ab9aecf9482c3a6105effebddc4219d07def5fee6934ded109e42ba701",
+      "seconds": 89.73
+    },
+    "installed_openapi_identical": true,
+    "installed_smoke": {
+      "scratch_store": true,
+      "dashboard_graph_storage": true,
+      "health_profiles": [
+        "summary",
+        "detail",
+        "full"
+      ],
+      "readiness_profiles": [
+        "summary",
+        "full"
+      ],
+      "invalid_health_profile_status": 400,
+      "missing_board_status": 404,
+      "retired_readiness_artifact_filter_status": 422
+    },
+    "wheel_sha256": "388fcf585957fc4f1353c0d6a6efcba9dbc03f3d9bfab5f344796ed75d955027",
+    "registry_report_sha256": "8946cf4281476c4cda82ad14721ddc30b96b0560751c0130701e8f1cf1a5d95c",
+    "verified_rest_mappings": 83
   }
 }

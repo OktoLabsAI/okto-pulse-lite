@@ -333,7 +333,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "239ca3010372bf2e49f7a321411126dd8d0bdcba",
-  "wheel_sha256": "fb627a1f4dac61156176f786bc068c62f7c058072fff8c5deb22c114ea8ba408",
+  "wheel_source_commit": "0a642eb11baf3692e1cb15314bb096440752a581",
+  "wheel_sha256": "388fcf585957fc4f1353c0d6a6efcba9dbc03f3d9bfab5f344796ed75d955027",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

@@ -2380,7 +2380,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/health_route_observation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/historical_relational_schema.py": {
       "disposition": "MODIFY",
@@ -23844,7 +23846,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/health_route_observation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/historical_relational_schema.py": {
       "disposition": "MODIFY",
@@ -26728,7 +26732,9 @@
     },
     "files:community:tests/test_health_route_observation.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "files:community:tests/test_health_schema_1_1_contract.py": {
       "disposition": "KEEP",
@@ -58361,7 +58367,9 @@
     },
     "test_baseline:community:tests/test_health_route_observation.py#test_repeated_route_reads_share_scope_on_worker_and_preserve_identity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "test_baseline:community:tests/test_health_route_observation.py#test_rest_route_metadata_bounds_global_manifest": {
       "disposition": "KEEP",

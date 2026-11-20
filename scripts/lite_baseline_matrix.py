@@ -1214,6 +1214,9 @@ FILE_DELTAS = {
     ("core", "tests/test_bug_evaluate_s2.py"): (
         "M02/M11/R08/K17", "Compare the retained REST and native MCP Bug evaluation verdict on the same persisted debt and pending item.",
     ),
+    ("community", "src/okto_pulse/community/adapters/health_route_observation.py"): (
+        "M01/K15/K17", "Cap the remaining worker budget at the existing route observation deadline after clock rounding.",
+    ),
     ("community", "src/okto_pulse/community/api/kg_health.py"): (
         "M01/M02/M11/R08/K17", "Expose the native diagnostic profiles alongside the retained dashboard health routes.",
     ),

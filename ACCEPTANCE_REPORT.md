@@ -664,6 +664,13 @@ installed wheel preserved the dashboard response and added one OpenAPI path
 while preserving all 373 earlier paths and 800 schemas.
 [Health profiles evidence](inventory/r5-kg-health-profiles.json).
 
+The worker deadline now caps the remaining budget at the original 350 ms
+after floating-point rounding. The previous worker assertion reproduced on
+both source revisions. The patched diagnostic run returned three matching
+route observations. All 108 combined Health, import-boundary and documentation
+tests passed. The rebuilt wheel matched the preceding OpenAPI and retained
+all 83 registered REST mappings.
+
 The latest installed registry check found all 290 retained native tool names,
 19 public Lite tools, and registered REST destinations for 83 verified mappings.
 The individual preservation reports record the handler and persistence checks.
