@@ -98,6 +98,7 @@ async def record(store, cmd):
 @pytest.mark.asyncio
 async def test_dirty_progress_durable_replay_no_credit_or_version_change(db):
     _, session, store = db
+    initial_spec_version = (await session.get(Spec, "s")).version
     first = await record(store, command())
     await session.commit()
     assert (await record(store, command())) == {"id": first["id"], "replayed": True}
@@ -107,7 +108,7 @@ async def test_dirty_progress_durable_replay_no_credit_or_version_change(db):
     assert not snapshot.implementations and not snapshot.tests
     assert not evaluate_delivery_coverage(snapshot).allowed
     assert (await session.get(Card, "c")).policy_version == 1
-    assert (await session.get(Spec, "s")).version == 1
+    assert (await session.get(Spec, "s")).version == initial_spec_version
     await session.close()
     projection = await store.projection("b", "s")
     progress = projection["per_card"][0]["progress"]
@@ -222,6 +223,7 @@ async def test_rest_and_mcp_share_progress_writer_and_replay(db, monkeypatch):
     from unittest.mock import AsyncMock
     import httpx
     from test_code_traceability_rest import _projection_rest_app
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
     from pulse_lite.api import code_traceability as api
     from core.application.use_cases import delivery_evidence as app
     from core.ports.authentication import Principal
@@ -233,9 +235,12 @@ async def test_rest_and_mcp_share_progress_writer_and_replay(db, monkeypatch):
     _, session, store = db
     authorize = AsyncMock()
     monkeypatch.setattr(app, "require_authorization", authorize)
+    transaction = CommunityUnitOfWork(session)
     uow = SimpleNamespace(
         services=SimpleNamespace(delivery_evidence=store),
-        commit=AsyncMock(side_effect=session.commit),
+        begin_write=transaction.begin_write,
+        commit=transaction.commit,
+        rollback=transaction.rollback,
     )
     rest = _projection_rest_app(uow)
     rest.dependency_overrides[api.require_principal] = lambda: Principal(

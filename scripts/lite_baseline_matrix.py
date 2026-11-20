@@ -115,6 +115,13 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_delivery_batch.py": {
+        "test_native_rest_mcp_batch_replay_and_entry_errors",
+    },
+    "tests/test_delivery_progress.py": {
+        "test_dirty_progress_durable_replay_no_credit_or_version_change",
+        "test_rest_and_mcp_share_progress_writer_and_replay",
+    },
     "tests/test_native_projection_preparation.py": {
         "test_declared_requirement_links_reach_live_admission",
         "test_live_admission_preserves_source_dates_and_root_metadata",
@@ -1205,6 +1212,12 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_delivery_batch.py"): (
+        "M01/M02/K15/A1-05", "Use the native transaction boundary in the retained REST and MCP batch parity test.",
+    ),
+    ("community", "tests/test_delivery_progress.py"): (
+        "M01/M02/K15/A1-05", "Use native transaction admission and assert Spec version stability from the persisted fixture baseline.",
+    ),
     ("core", "tests/test_native_projection_preparation.py"): (
         "M01/K15/K17", "Supply complete empty architecture inputs to the focused native source projection tests.",
     ),

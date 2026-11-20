@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the eighth completed shard. Earlier failures have targeted retests. Shard 08 failures and later shards remain under review.",
+  "scope": "Community qualification through the eighth completed shard with selective R5 retests. Three shard 08 failures and later shards remain under review.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -242,6 +242,40 @@
       "failures": 10,
       "errors": 0,
       "skipped": 1
+    },
+    "eighth_shard_r5_control": {
+      "source_commit": "5dd2f695",
+      "tests": 83,
+      "failures": 6,
+      "passed": 77,
+      "sha256": {
+        "junit.xml": "99f686d70f7a3cb6f2c3e185818d3f9599ea984c07c98f86bba17b3c050f75b3",
+        "pytest.log": "bf89578fbdf3e008021add12eba3cbe93a1834b0de3cf99617d6f02820dae8ac"
+      }
+    },
+    "eighth_shard_transport_and_progress_retest": {
+      "fixture_parent_commit": "81606b25",
+      "tests": 27,
+      "failures": 0,
+      "passed": 27,
+      "sha256": {
+        "junit.xml": "b72a9810a8fdf673c1c043b9ed85a8a671dc4c236608753eb36d9f4fb8d38637",
+        "pytest.log": "53432d301d64b5b2c1ba9cf1bf050629f6aba7610193abac37eb8d27041a52fa"
+      },
+      "recovered_cases": [
+        "tests.test_delivery_batch::test_native_rest_mcp_batch_replay_and_entry_errors",
+        "tests.test_delivery_progress::test_dirty_progress_durable_replay_no_credit_or_version_change",
+        "tests.test_delivery_progress::test_rest_and_mcp_share_progress_writer_and_replay"
+      ],
+      "remaining_cases": [
+        "tests.test_delivery_contributions::test_mixed_declarations_persist_and_gate_matches_rollup",
+        "tests.test_delivery_readiness_authorization::test_authority_batch_query_count_is_independent_of_card_count[False-native_schema]",
+        "tests.test_delivery_readiness_authorization::test_authority_batch_query_count_is_independent_of_card_count[True-native_schema]"
+      ],
+      "fixture_changes": [
+        "Use the current Community transaction boundary for both REST and MCP write paths.",
+        "Compare the Spec version with the persisted fixture baseline."
+      ]
     }
   }
 }

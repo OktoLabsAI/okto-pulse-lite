@@ -68,7 +68,10 @@ reserved, signed and published after those writes, both cases passed in a
 proof admitted Test Card closeout. Substantive cognitive debt blocked closeout
 without a partial delivery record. The eighth group passed 230 cases and
 recorded six failures across Delivery batch, contributions, progress and
-readiness authorization. Those six cases are under review.
+readiness authorization. All six reproduced in an 83-case R5 control.
+The 27-case batch and progress retest passed with the native transaction
+boundary and the persisted Spec version as its baseline. Three cases
+remain open across the contributions rollup and bounded readiness reads.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,

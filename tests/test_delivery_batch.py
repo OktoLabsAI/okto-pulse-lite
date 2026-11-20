@@ -240,6 +240,7 @@ async def test_native_rest_mcp_batch_replay_and_entry_errors(db, monkeypatch):
     from unittest.mock import AsyncMock
     import httpx
     from test_code_traceability_rest import _projection_rest_app
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
     from pulse_lite.api import code_traceability as api
     from core.application.use_cases import delivery_evidence as app
     from core.ports.authentication import Principal
@@ -251,9 +252,12 @@ async def test_native_rest_mcp_batch_replay_and_entry_errors(db, monkeypatch):
     _, session, store = db
     auth = AsyncMock()
     monkeypatch.setattr(app, "require_authorization", auth)
+    transaction = CommunityUnitOfWork(session)
     uow = SimpleNamespace(
         services=SimpleNamespace(delivery_evidence=store),
-        commit=AsyncMock(side_effect=session.commit),
+        begin_write=transaction.begin_write,
+        commit=transaction.commit,
+        rollback=transaction.rollback,
     )
     rest = _projection_rest_app(uow)
     rest.dependency_overrides[api.require_principal] = lambda: Principal(

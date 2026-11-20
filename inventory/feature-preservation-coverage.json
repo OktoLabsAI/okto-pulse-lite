@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26641,
-    "MODIFY": 3686,
+    "KEEP": 26636,
+    "MODIFY": 3691,
     "REMOVE": 3
   },
   "surfaces": {
@@ -28078,8 +28078,10 @@
       "evidence": []
     },
     "files:community:tests/test_delivery_batch.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_delivery_contributions.py": {
       "disposition": "KEEP",
@@ -28132,8 +28134,10 @@
       "evidence": []
     },
     "files:community:tests/test_delivery_progress.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_delivery_progress_currentness.py": {
       "disposition": "MODIFY",
@@ -55839,8 +55843,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_delivery_batch.py#test_native_rest_mcp_batch_replay_and_entry_errors": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_batch.py#test_progress_and_real_accepted_implementation_share_transaction": {
       "disposition": "KEEP",
@@ -56109,8 +56115,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_delivery_progress.py#test_dirty_progress_durable_replay_no_credit_or_version_change": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_progress.py#test_frozen_progress_has_no_persisted_record": {
       "disposition": "KEEP",
@@ -56125,8 +56133,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_delivery_progress.py#test_rest_and_mcp_share_progress_writer_and_replay": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_progress.py#test_scope_version_targets_and_sources_are_not_trusted": {
       "disposition": "KEEP",
