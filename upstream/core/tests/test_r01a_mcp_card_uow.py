@@ -311,6 +311,10 @@ async def test_move_card_refreshes_inside_transaction_before_commit() -> None:
 
 @pytest.mark.asyncio
 async def test_card_reads_expose_same_subject_version(_seed) -> None:
+    from core.ports.relational_services import register_resource_gate_adapter_factory
+    from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+
+    register_resource_gate_adapter_factory(CommunitySqlAlchemyResourceGateAdapter)
     spec_id, _ = _seed
     card_id = (await _create_card(spec_id))["card"]["id"]
 
@@ -405,8 +409,12 @@ async def test_move_tool_forwards_typed_delivery_selection_to_report_writer(_see
     card_id = (await _create_card(spec_id))["card"]["id"]
     async with get_session_factory()() as session:
         card = await session.get(Card, card_id)
+        spec = await session.get(Spec, spec_id)
         card.status = CardStatus.IN_PROGRESS
-        (await session.get(Spec, spec_id)).status = SpecStatus.IN_PROGRESS
+        spec.status = SpecStatus.IN_PROGRESS
+        spec.functional_requirements = [
+            {"id": "fr-report-selection", "text": "Report selected evidence", "linked_task_ids": [card_id]},
+        ]
         await session.commit()
         version = card.policy_version
     manifest = seal_delivery_selection(scope=CardDeliveryScope(BOARD_A, card_id, spec_id, 1),
@@ -418,9 +426,13 @@ async def test_move_tool_forwards_typed_delivery_selection_to_report_writer(_see
             completeness_justification="Done", drift=0, drift_justification="No drift",
             delivery_selection=dict(expected_card_version=version, expected_spec_edition=1,
                 expected_delivery_revision=0, record_ids=[]))
-    assert payload["success"] is True
+    assert payload.get("success") is True, payload
     assert seal.await_args.args[1].record_ids == []
     assert seal.await_args.kwargs["expected_status"] == "in_progress"
+    async with get_session_factory()() as session:
+        persisted = await session.get(Card, card_id)
+        assert persisted.status == CardStatus.VALIDATION
+        assert persisted.conclusions[-1]["delivery_manifest"] == manifest
 
 
 def _assert_mcp_actor(row: ActivityLog) -> None:

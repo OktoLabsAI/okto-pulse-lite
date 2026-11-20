@@ -13,11 +13,12 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 from fastapi import FastAPI
-from fastapi.testclient import TestClient
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
 
 from mcp_runtime_testing import register_mcp_test_runtime
-from pulse_lite.api.auth_deps import require_user
+from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
+from pulse_lite.api.auth_deps import get_current_principal
 from pulse_lite.api.cards import router as cards_router
 from core.application.use_cases.base import (
     ActorContext,
@@ -63,11 +64,13 @@ from core.domain.enums import (
     BugSeverity,
     CardType,
 )
+from core.ports.authentication import Principal
 from core.ports.knowledge_propagation import (
     KnowledgePropagationScope,
     register_knowledge_propagation_port,
     reset_knowledge_propagation_port_for_tests,
 )
+from core.ports.relational_services import register_resource_gate_adapter_factory
 from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
@@ -102,6 +105,18 @@ def _register_knowledge_scope_port():
 
 
 USER_ID = "card-cross-board-agent"
+
+
+@pytest.fixture
+async def card_rest_client():
+    register_resource_gate_adapter_factory(CommunitySqlAlchemyResourceGateAdapter)
+    app = FastAPI()
+    app.include_router(cards_router, prefix="/api/v1/cards")
+    app.dependency_overrides[get_current_principal] = lambda: Principal(
+        subject=USER_ID, realm_id="local", actor_kind="human",
+    )
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        yield client
 
 
 @pytest.fixture
@@ -1055,7 +1070,7 @@ async def test_same_board_card_children_keep_native_success_envelopes(
 
 
 @pytest.mark.asyncio
-async def test_native_rest_preserves_bug_conclusion_details(db_factory, _graph):
+async def test_native_rest_preserves_bug_conclusion_details(db_factory, _graph, card_rest_client):
     bug_id = f"card-conclusion-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
         db.add(Card(
@@ -1092,10 +1107,7 @@ async def test_native_rest_preserves_bug_conclusion_details(db_factory, _graph):
         board_id=_graph["board_a"],
         card_id=bug_id,
     )
-    app = FastAPI()
-    app.include_router(cards_router, prefix="/api/v1/cards")
-    app.dependency_overrides[require_user] = lambda: USER_ID
-    response = TestClient(app).get(f"/api/v1/cards/{bug_id}")
+    response = await card_rest_client.get(f"/api/v1/cards/{bug_id}")
     assert response.status_code == 200, response.text
     record = response.json()
     assert {field: record[field] for field in legacy} == legacy
@@ -1104,7 +1116,7 @@ async def test_native_rest_preserves_bug_conclusion_details(db_factory, _graph):
 
 
 @pytest.mark.asyncio
-async def test_native_rest_preserves_card_scoped_activity(db_factory, _graph):
+async def test_native_rest_preserves_card_scoped_activity(db_factory, _graph, card_rest_client):
     card_id = _graph["source_a"]
     board_id = _graph["board_a"]
     async with db_factory() as db:
@@ -1125,10 +1137,7 @@ async def test_native_rest_preserves_card_scoped_activity(db_factory, _graph):
         db_factory, "okto_pulse_get_activity_log",
         board_id=board_id, card_id=card_id, include_details=True,
     )
-    app = FastAPI()
-    app.include_router(cards_router, prefix="/api/v1/cards")
-    app.dependency_overrides[require_user] = lambda: USER_ID
-    response = TestClient(app).get(f"/api/v1/cards/{card_id}/activity")
+    response = await card_rest_client.get(f"/api/v1/cards/{card_id}/activity")
     assert response.status_code == 200, response.text
     entry, = response.json()
     original, = legacy
@@ -1389,7 +1398,7 @@ async def test_card_activity_and_seen_scope_parent_before_aggregate_readers():
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("transport", ["mcp", "rest"])
-async def test_delete_bug_has_no_retired_lane_lookup(db_factory, _graph, transport):
+async def test_delete_bug_has_no_retired_lane_lookup(db_factory, _graph, transport, card_rest_client):
     from core.services import main as services
 
     ids = _graph
@@ -1413,11 +1422,7 @@ async def test_delete_bug_has_no_retired_lane_lookup(db_factory, _graph, transpo
                                  board_id=ids["board_a"], card_id=bug_id)
             assert result.get("success") is True, result
         else:
-            app = FastAPI()
-            app.include_router(cards_router, prefix="/api/v1/cards")
-            app.dependency_overrides[require_user] = lambda: USER_ID
-            register_mcp_test_runtime(db_factory)
-            response = TestClient(app).delete(f"/api/v1/cards/{bug_id}")
+            response = await card_rest_client.delete(f"/api/v1/cards/{bug_id}")
             assert response.status_code == 204, response.text
     async with db_factory() as db:
         assert await db.get(Card, bug_id) is None
