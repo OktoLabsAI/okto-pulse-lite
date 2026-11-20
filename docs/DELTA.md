@@ -454,8 +454,11 @@ and ordinary Board activation still use the existing route.
 The local Quickstart documents `pulse-lite serve`, fresh data homes and
 the reveal-once Agent connection flow. The Agents & MCP topic points to the
 eight guides and describes the public catalog of 19 operations using the active
-tool names. About displays the Lite edition and packaged application version
-alongside the inherited Grafx attribution, license and notices.
+tool names. The Spec and Bug topics describe optional review, the current Board
+gates and the remaining bound Test Card requirement for cross-Spec regression
+coverage. The Analytics topic points to recorded implementation and validation.
+About displays the Lite edition and packaged version below the original Okto
+Pulse name, alongside the inherited Grafx attribution, license and notices.
 
 ## Architecture diagrams and Mermaid
 

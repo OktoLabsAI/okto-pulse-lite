@@ -1793,7 +1793,9 @@ FILE_DELTAS = {
     ("community", "tests/test_af33_capstone_community_readiness.py"): ("M01/R07", "Compare the preserved Core contract and resolve historical inventory paths against the Lite adapters."),
     ("community", "docs/ARCHITECTURE.md"): ("M01/R07", "Record the current unified package import audit."),
     ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04/A1-13", "Document Lite operations, local agent credentials, board assignment and read-only guideline metric definitions."),
-    ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): ("M14/R04", "Verify normal board settings remain reachable after removing the preset menu."),
+    ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): (
+        "M13/M14/R04", "Verify About attribution and Lite edition, and retain normal Board settings access after removing the preset menu.",
+    ),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"): ("M14/R04", "Verify the checklist remains reachable through the local operator's board."),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M14/R04/A1-13", "Verify local board access guidance and read-only guideline metric definitions."),
 }

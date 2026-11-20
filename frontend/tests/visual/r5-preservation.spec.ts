@@ -1,10 +1,17 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const screenshots = process.env.PULSE_R5_SCREENSHOTS;
 const expectLiteHelp = process.env.PULSE_R5_EXPECT_LITE_HELP === '1';
 const stages = ['Stories', 'Ideations', 'Refinements', 'Specs', 'Tasks'];
+const helpTopics = [
+  'Guided Tours', 'Quickstart', 'Agents & MCP', 'Ideations', 'Refinements', 'Code Traceability',
+  'Specs', 'Spec validation', 'Spec coverage', 'Task progress', 'Delivery status', 'Task requirements',
+  'Questions and recommendations', 'Tasks (Kanban)', 'Bug tracking', 'Analytics', 'Guidelines',
+  'Policy Governance', 'Semantic guideline metrics', 'Governance & rules', 'Knowledge Graph',
+  'Board Settings', 'Requirement lint', 'Curated Spec Checklist',
+];
 const viewports = {
   desktop: { width: 1440, height: 1000 },
   mobile: { width: 390, height: 844 },
@@ -45,6 +52,46 @@ async function openMenu(page: Page) {
   const button = page.getByRole('banner').locator('button').filter({ has: page.locator('svg.lucide-menu') });
   await button.click();
   await expect(page.getByRole('button', { name: 'Help', exact: true })).toBeVisible();
+}
+
+async function verifyHelpTopics(page: Page, variant: string) {
+  const help = page.getByRole('dialog', { name: 'Help Guide', exact: true });
+  const selector = help.getByRole('combobox', { name: 'Help topic' });
+  const navigation = help.getByRole('navigation');
+  const visibleTopics = variant === 'mobile' ? selector.getByRole('option') : navigation.getByRole('button');
+  expect((await visibleTopics.allTextContents()).map(topic => topic.trim())).toEqual(helpTopics);
+
+  const renderedTopics: Record<string, string> = {};
+  for (const topic of helpTopics) {
+    if (variant === 'mobile') await selector.selectOption({ label: topic });
+    else await navigation.getByRole('button', { name: topic, exact: true }).click();
+    await expect(help.getByRole('heading', { level: 3, name: topic, exact: true }).first()).toBeVisible();
+    if (topic === 'Guided Tours') {
+      const tours = help.getByTestId('guided-tours-panel');
+      await expect(tours.getByRole('button', { name: 'Restart all', exact: true })).toBeVisible();
+      await expect(tours.getByRole('button', { name: 'Undo Skip all', exact: true })).toBeVisible();
+      await expect(tours.getByRole('article').first()).toBeVisible();
+      continue;
+    }
+    const content = help.locator('.prose');
+    await expect(content.getByRole('heading').first()).toBeVisible();
+    renderedTopics[topic] = (await content.innerText()).trim().replace(/\s+/g, ' ');
+    if (topic === 'Quickstart') {
+      if (expectLiteHelp) {
+        await expect(content.getByRole('heading', { name: 'Welcome to Pulse Lite' })).toBeVisible();
+        await expect(content).toContainText('based on Okto Pulse');
+      }
+      await capture(page, `${variant}-help`);
+    }
+    if (topic === 'Bug tracking' || topic === 'Governance & rules') {
+      await capture(page, `${variant}-help-${topic === 'Bug tracking' ? 'bug' : 'governance'}`);
+    }
+  }
+  if (screenshots) {
+    await writeFile(path.join(screenshots, `${variant}-help-topics.json`), JSON.stringify(renderedTopics, null, 2) + '\n');
+  }
+  await page.keyboard.press('Escape');
+  await expect(help).toBeHidden();
 }
 
 for (const [variant, viewport] of Object.entries(viewports)) {
@@ -132,19 +179,26 @@ for (const [variant, viewport] of Object.entries(viewports)) {
           await capture(page, `${variant}-reviewer-policy`);
           return;
         } else if (entry === 'About') {
-          await expect(page.getByText('Elastic License 2.0', { exact: false }).first()).toBeVisible();
+          const product = page.getByRole('heading', { name: 'Okto Pulse', exact: true });
+          await expect(product).toBeVisible();
           if (expectLiteHelp) {
-            await expect(page.getByRole('heading', { name: 'Pulse Lite', exact: true })).toBeVisible();
-            await expect(page.getByText(/Local edition · v\d+\.\d+\.\d+/)).toBeVisible();
-          }
-        } else if (entry === 'Help') {
-          await expect(page.getByRole('button', { name: 'Close help', exact: true })).toBeVisible();
-          if (variant === 'mobile') {
-            await page.getByRole('combobox', { name: 'Help topic' }).selectOption({ label: 'Quickstart' });
+            await expect(page.getByText('Pulse Lite · Local edition · v0.4.3')).toBeVisible();
           } else {
-            await page.getByRole('button', { name: 'Quickstart', exact: true }).click();
+            await expect(page.getByText('Community Edition — v0.4.3')).toBeVisible();
           }
-          if (expectLiteHelp) await expect(page.getByRole('heading', { name: 'Welcome to Pulse Lite' })).toBeVisible();
+          await expect(page.getByText('Powered by Okto Grafx')).toBeVisible();
+          await expect(page.getByRole('heading', { name: 'License — Elastic License 2.0', exact: true })).toBeVisible();
+          await expect(page.getByRole('heading', { name: 'Trademark Policy', exact: true })).toBeVisible();
+          await expect(page.getByRole('heading', { name: 'Contributions — CLA', exact: true })).toBeVisible();
+          await expect(page.getByRole('link', { name: 'github.com/OktoLabsAI/okto-pulse', exact: true }))
+            .toHaveAttribute('href', 'https://github.com/OktoLabsAI/okto-pulse');
+          await capture(page, `${variant}-${panel}`);
+          await page.keyboard.press('Escape');
+          await expect(product).toBeHidden();
+          return;
+        } else if (entry === 'Help') {
+          await verifyHelpTopics(page, variant);
+          return;
         } else if (entry === 'Analytics') {
           await expect(page.getByText('Conversion Funnel', { exact: true })).toBeVisible();
         } else if (entry === 'Knowledge Graph' && expectLiteHelp) {

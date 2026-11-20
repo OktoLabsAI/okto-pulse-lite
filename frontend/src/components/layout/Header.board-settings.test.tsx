@@ -256,8 +256,8 @@ describe('Header Board settings resource automation', () => {
       fireEvent.click(screen.getByRole('button', { name: entry }));
       expect(screen.getByText('Powered by Okto Grafx')).toBeInTheDocument();
       if (entry === 'About') {
-        expect(screen.getByRole('heading', { name: /^Pulse Lite$/ })).toBeInTheDocument();
-        expect(screen.getByText('Local edition · v' + __APP_VERSION__)).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Okto Pulse' })).toBeInTheDocument();
+        expect(screen.getByText('Pulse Lite · Local edition · v' + __APP_VERSION__)).toBeInTheDocument();
         expect(screen.getByText('License — Elastic License 2.0')).toBeInTheDocument();
       }
     },

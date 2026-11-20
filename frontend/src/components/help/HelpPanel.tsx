@@ -297,7 +297,7 @@ You can **share boards** with other team members:
 ` : `
 ## Welcome to Pulse Lite
 
-Pulse Lite is a **local project management tool** for AI-assisted development. Work moves through:
+Pulse Lite is a **local project management tool** based on Okto Pulse. Work moves through:
 
 **Stories** → **Ideations** → **Refinements** → **Specs** → **Tasks**
 
@@ -759,11 +759,11 @@ Specs are derived from "done" ideations (small) or "done" refinements (medium/la
 
 ### Spec lifecycle
 
-\`draft\` → \`review\` → \`approved\` → \`validated\` → \`in_progress\` → \`done\`
+\`draft\` → \`review\` → \`validated\` → \`in_progress\` → \`done\`
 
 - **Draft** — Write and iterate on the spec freely
 - **Review** — Submitted for review by the team or AI agent
-- **Approved** — Content accepted; eligible for validation
+- **Approved** — Optional review outcome that also allows planning validation
 - **Validated** — Passes the Spec Validation Gate (see Validation Gates section)
 - **In Progress** — Tasks are being worked on
 - **Done** — All tasks complete + coverage checks pass
@@ -804,7 +804,7 @@ These checks can be bypassed per-spec (\`skip_test_coverage\`, \`skip_rules_cove
 
 Open **Validation** for the overall result of the current edition. **Details** contains the independent assessments and their history. The **Spec validation** guide in this Help explains each result, exceptions and the next step.
 
-Before a spec can move from **approved** to **validated**, it is evaluated on five dimensions:
+When Spec Validation is enabled, evaluate the current edition from **Review** or **Approved** on five dimensions:
 
 | Metric | What it measures |
 |--------|-----------------|
@@ -998,16 +998,15 @@ Bug cards require:
 
 The \`spec_id\` is auto-resolved from the origin task.
 
-### Bug workflow (test-first)
+### Bug workflow
 
-The system enforces a **test-first** approach for bugs:
+1. **Create** the Bug card and define its acceptance criteria for the correction.
+2. Link the original work with \`corrects\` and use or add a scenario that covers the failure case. A Test Card can coordinate separate test work.
+3. Check the board's requirements and dependencies, then **move to \`in_progress\`**.
+4. Record the implementation and scenario results. Follow the board's validation and completion checks to **move to \`done\`**.
 
-1. **Create** the bug card (status: \`not_started\`)
-2. **Create a new test scenario** that covers the bug's failure case
-3. **Create a test task** and link it to the bug
-4. **Move to \`in_progress\`** — blocked until test task is linked
-5. **Fix** the bug
-6. **Move to \`done\`** with a conclusion
+For cross-Spec regression coverage, the **Amendment** tab still uses a bound
+Test Card and scenario with re-executable evidence.
 
 ### Severity levels
 
@@ -1049,7 +1048,7 @@ Click any board or entity in the overview to drill down. Breadcrumb navigation l
 - **Velocity** — Throughput and cycle time
 - **Validation gate metrics** — Spec and task validation pass/fail rates
 - **Agent performance** — Which agents are most active and effective
-- **Sprint analytics** — Sprint progress and delivery metrics
+- **Recorded scope progress** — Implementation and validation results in Delivery Intelligence
 
 ### Filtering
 
@@ -1301,7 +1300,7 @@ different configuration.
 
 Okto Pulse enforces a set of governance rules to maintain quality and traceability throughout the pipeline.
 
-### Spec Validation Gate (approved → validated)
+### Spec Validation Gate (review or approved → validated)
 
 When \`require_spec_validation\` is enabled in board settings, specs must pass an evaluation before implementation can begin:
 
@@ -1353,10 +1352,9 @@ Pass → task moves to \`done\`. An admitted failed validation or governed compl
 
 ### Bug → In Progress gates
 
-| Rule | What it checks |
-|------|---------------|
-| **Test task linked** | At least one new test task must be linked to the bug |
-| **New scenario required** | The test scenario must have been created *after* the bug card |
+Bug starts follow the applicable board settings and work dependencies. Record
+the Bug's own criteria and link the original work with \`corrects\`. Test Cards
+remain available for separate test work and cross-Spec regression coverage.
 
 ### Test Evidence Gate (NC-9)
 
@@ -1392,9 +1390,12 @@ Resource Gate tracks all three resource types, but their authority is different:
 
 When an architecture design review records **findings** against a spec, the spec cannot reach \`done\` until each finding is resolved or explicitly accepted. This keeps architecture review outcomes enforceable instead of advisory.
 
-### Spec validation — two moments
+### Spec review and planning validation
 
-In the dual-agent workflow the spec is validated **twice**: a content **preview** (review → approved, before any cards exist — the validator reviews FRs/BRs/ACs/decisions) and the formal **gate** (approved → validated, with tasks derived). The spec workflow intentionally pauses at \`review\` until the preview happens.
+Review can include a content preview and feedback on requirements, rules,
+criteria and decisions. When the board enables the Spec Validation Gate, submit
+the planning assessment from **Review** or **Approved**. The author can submit
+it, and the board's deterministic checks still apply.
 
 ### Open Q&A badge
 

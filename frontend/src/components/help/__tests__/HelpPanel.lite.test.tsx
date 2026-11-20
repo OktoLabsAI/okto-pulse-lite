@@ -9,6 +9,7 @@ describe('Pulse Lite Help', () => {
     const guide = screen.getByRole('dialog', { name: 'Help Guide' });
     fireEvent.click(screen.getByRole('button', { name: 'Quickstart' }));
     expect(screen.getByRole('heading', { name: 'Welcome to Pulse Lite' })).toBeVisible();
+    expect(guide).toHaveTextContent('based on Okto Pulse');
     expect(guide).toHaveTextContent('pulse-lite serve --home ./pulse-lite-data');
     expect(guide).toHaveTextContent('pulse_next');
     expect(guide).toHaveTextContent('pulse_report_progress');
@@ -18,5 +19,19 @@ describe('Pulse Lite Help', () => {
     expect(guide).toHaveTextContent('pulse-lite://guides/bootstrap');
     expect(guide).toHaveTextContent('pulse_read');
     expect(guide).toHaveTextContent('board access checked');
+  });
+
+  it('describes the optional review and Test Card paths alongside the remaining gates', () => {
+    render(<HelpPanel onClose={vi.fn()} />);
+    const guide = screen.getByRole('dialog', { name: 'Help Guide' });
+    fireEvent.click(screen.getByRole('button', { name: /^Specs$/ }));
+    expect(guide).toHaveTextContent(/Approved.*optional review outcome/i);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Governance & rules' }));
+    expect(guide).toHaveTextContent(/The author can submit\s+it/);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Bug tracking' }));
+    expect(guide).toHaveTextContent(/A Test Card can coordinate separate test work/);
+    expect(guide).toHaveTextContent(/Amendment.*still uses a bound Test Card and scenario/);
   });
 });
