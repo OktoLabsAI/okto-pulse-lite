@@ -420,8 +420,8 @@ installed from the pinned repositories.
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
-descriptions in the Delivery report input. Forty-one legacy tools now have
-explicit destinations across 52 installed REST operations. The 42
+descriptions in the Delivery report input. Forty-five legacy tools now have
+explicit destinations across 56 installed REST operations. The 42
 Story, Topic and derivation tests and 152 Quality Assessment and
 policy-waiver tests passed. The follow-up passed 116 Spec, scenario and
 regression tests and two comparisons of persisted Ideation and Refinement
@@ -445,13 +445,26 @@ dispatch, authorization, statement policy, native query and cognitive
 action tests passed. The cognitive fixture now writes complete rows
 through the existing ledger serializer. The 16 Bug evaluation tests
 passed, including the same persisted technical-debt verdict on REST and
-native MCP. The seven Knowledge mappings record their scope, including
+native MCP. The existing Knowledge mappings record their scope, including
 the REST list projection of tracked readiness items, the human skip and
-reopen operations and the read-only query. A44 remains partial with 16
+reopen operations and the read-only query. A44 remains partial with 12
 REST/UI-only rows that still need a route candidate and with field-level
 mappings in progress.
 [Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
 [scenario removal evidence](inventory/r5-scenario-rest-preservation.json).
+
+The four Board-scoped Knowledge Graph reads preserve decision history,
+recorded alternatives, constraint context and Bug-derived Learnings.
+REST and native MCP returned identical payloads on the same disposable
+Grafx graph, including the provenance of a recorded constraint association.
+The native cache now distinguishes row limits, confidence and similarity.
+The 98 adapter, authorization and dispatch tests and 35 Core query tests
+passed. The installed wheel exercised the four routes on an active
+disposable Board, including empty results and unknown Board and Constraint
+IDs. Four OpenAPI operations were added. All 351 existing paths and 743
+component schemas matched the prior wheel.
+[Knowledge Graph query evidence](inventory/r5-knowledge-query-verification.json) and
+[installed OpenAPI diff](inventory/r5-knowledge-query-openapi-diff.json).
 
 The Board-scoped architecture schema route returns the same authoring
 contract as native MCP, including Mermaid, Excalidraw and the semantic
@@ -512,6 +525,15 @@ operation retains the revoked record after impact acknowledgement.
 [Collection tests](upstream/core/tests/test_r01a_spec_crud_uow.py) and
 [Decision tests](upstream/core/tests/test_spec_structured_entities.py).
 The cross-surface A92 audit remains open.
+
+Two clusters from the broad run were retested against the current tree.
+The 21 native agent instruction checks passed. The retained evidence
+fixture in the pinned Community tag omitted the reservation that the
+tagged issuer already requires. The updated fixture supplies that typed
+context. All 35 recovery and verification-currentness tests passed,
+including byte continuity and rejection of tampered retained evidence.
+[Evidence recovery tests](tests/test_evidence_recovery.py) and
+[verification-currentness tests](tests/test_verification_currentness_integration.py).
 
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private

@@ -128,11 +128,23 @@
     "okto_pulse_kg_evaluate_cognitive_readiness": [
       "GET /api/v1/kg/{board_id}/cognitive-readiness/items"
     ],
+    "okto_pulse_kg_explain_constraint": [
+      "GET /api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context"
+    ],
     "okto_pulse_kg_find_similar_decisions": [
       "GET /api/v1/kg/boards/{board_id}/similar"
     ],
+    "okto_pulse_kg_get_decision_history": [
+      "GET /api/v1/kg/boards/{board_id}/decisions/history"
+    ],
+    "okto_pulse_kg_get_learning_from_bugs": [
+      "GET /api/v1/kg/boards/{board_id}/bug-learnings"
+    ],
     "okto_pulse_kg_get_supersedence_chain": [
       "GET /api/v1/kg/boards/{board_id}/supersedence/{decision_id}"
+    ],
+    "okto_pulse_kg_list_alternatives": [
+      "GET /api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives"
     ],
     "okto_pulse_kg_query_cypher": [
       "POST /api/v1/kg/boards/{board_id}/cypher"
@@ -210,10 +222,6 @@
     "okto_pulse_kg_add_node_candidate",
     "okto_pulse_kg_begin_consolidation",
     "okto_pulse_kg_commit_consolidation",
-    "okto_pulse_kg_explain_constraint",
-    "okto_pulse_kg_get_decision_history",
-    "okto_pulse_kg_get_learning_from_bugs",
-    "okto_pulse_kg_list_alternatives",
     "okto_pulse_kg_query_reflective",
     "okto_pulse_kg_takedown_status",
     "okto_pulse_kg_update_cognitive_pending_item",
@@ -223,7 +231,7 @@
   ],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "4c4d0b116a7928340a0ad3b4dc82d8df7c459756",
-  "wheel_sha256": "2663e3ed02ceafa8ccbdf62fc4df369246496b4397f4e1e45b88679a8d950ec2",
+  "wheel_source_commit": "f9ca38c5e7f882df450bc6e609385a3e6c1d7d31",
+  "wheel_sha256": "07059070f01fd552b54649f9bd85134d08113784caaa20f68f8f8a629f7c77d7",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

@@ -1,0 +1,32 @@
+{
+  "authority": ["M02", "M11", "R08", "K17", "A1-04"],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "f9ca38c5e7f882df450bc6e609385a3e6c1d7d31",
+  "wheel_sha256": "07059070f01fd552b54649f9bd85134d08113784caaa20f68f8f8a629f7c77d7",
+  "source_tests": {
+    "community_passed": 98,
+    "core_passed": 35,
+    "real_grafx_rest_mcp_json_parity": "tests/test_grafx_composed_store_reads.py::test_rest_preserves_native_knowledge_query_payloads",
+    "exact_operation_and_board_read_denials": "tests/test_kg_power_rest_authorization.py",
+    "cache_filter_regression": "tests/test_grafx_composed_store_reads.py::test_rest_knowledge_query_cache_keeps_requested_filters",
+    "cache_regression_before_fix": "three cases returned a cached count of two where the changed filter required one",
+    "semantic_cache_filter_regression": "upstream/core/tests/test_kg_decision_history_semantic.py::test_semantic_cache_distinguishes_similarity_and_confidence"
+  },
+  "pinned_grafx_scope": {
+    "decision_history": "The production Grafx adapter uses title matching through the native fallback when the optional semantic topic method is unavailable.",
+    "constraint_origins": "The closed pinned Grafx relationship contract returns an empty origin set. Recorded Bug associations retain the native provenance projection."
+  },
+  "installed_runtime": {
+    "active_disposable_board": true,
+    "empty_decisions": 200,
+    "empty_learning_results": 200,
+    "missing_decision_alternatives": 200,
+    "missing_constraint": 404,
+    "unknown_board": 404,
+    "missing_required_topic": 422,
+    "original_database_accessed": false
+  },
+  "installed_openapi_diff": "inventory/r5-knowledge-query-openapi-diff.json",
+  "installed_mcp_crosswalk": "inventory/r5-installed-mcp-crosswalk.json"
+}
