@@ -431,7 +431,9 @@ foreground path and could leave the generation without a prepared reader.
 Both paths now use the same fenced checkpoint recovery for that native
 condition. Coverage still uses existing readers only. The lifecycle case
 failed before the change and passed afterward with the 79 focused tests.
-The five-module Learning rerun is underway.
+The five-module Learning rerun passed 36 cases and reproduced all 16 prior
+failures. The fenced checkpoint change corrected the focused lifecycle test.
+The combined run still reports pool admission failures.
 [Grafx reader preparation evidence](inventory/r5-grafx-query-reader-preparation.json).
 
 The installed MCP audit reconciled all 290 pinned tool names with the
