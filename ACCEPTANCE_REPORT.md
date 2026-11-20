@@ -420,8 +420,8 @@ installed from the pinned repositories.
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
-descriptions in the Delivery report input. Forty-seven legacy tools now have
-explicit destinations across 58 installed REST operations. The 42
+descriptions in the Delivery report input. Fifty legacy tools now have
+explicit destinations across 61 installed REST operations. The 42
 Story, Topic and derivation tests and 152 Quality Assessment and
 policy-waiver tests passed. The follow-up passed 116 Spec, scenario and
 regression tests and two comparisons of persisted Ideation and Refinement
@@ -447,11 +447,23 @@ through the existing ledger serializer. The 16 Bug evaluation tests
 passed, including the same persisted technical-debt verdict on REST and
 native MCP. The existing Knowledge mappings record their scope, including
 the REST list projection of tracked readiness items, the human skip and
-reopen operations and the read-only query. A44 remains partial with 10
+reopen operations and the read-only query. A44 remains partial with seven
 REST/UI-only rows that still need a route candidate and with field-level
 mappings in progress.
 [Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
 [scenario removal evidence](inventory/r5-scenario-rest-preservation.json).
+
+The Board-scoped agent mention routes preserve personal comment and Q&A
+mentions, seen history and the unread summary. The SQLite test compared
+the native MCP responses and confirmed literal name matching, including
+`%` and `_`, Board isolation, and one seen record under concurrent replay.
+The 19 Community tests and 35 retained Core activity and agent tests
+passed. The installed listener refused a missing key and an unassigned
+Board, and persisted the seen state for the granted agent. The three
+added OpenAPI operations retained all 357 existing paths and 754
+component schemas.
+[Agent mention evidence](inventory/r5-agent-mentions-verification.json) and
+[installed OpenAPI diff](inventory/r5-agent-mentions-openapi-diff.json).
 
 The four Board-scoped Knowledge Graph reads preserve decision history,
 recorded alternatives, constraint context and Bug-derived Learnings.
@@ -548,6 +560,12 @@ including byte continuity and rejection of tampered retained evidence.
 [verification-currentness tests](tests/test_verification_currentness_integration.py).
 
 The nine authored Learning recovery tests passed on the current tree.
+All 18 data home identity tests passed in a targeted rerun.
+The 11 release contract tests also passed after updating their fixtures
+to exercise the single-wheel version guard, the embedded Core version,
+and the packaged Lite About and Help surfaces.
+[Release guard tests](tests/test_distribution_compatibility.py) and
+[packaged frontend tests](tests/test_frontend_release_version.py).
 The package manifest gate now resolves the root `pyproject.toml`, verifies
 individual files in force-included directories, and audits the two package
 roots in the single Lite wheel. All 51 boundary tests passed. The installed

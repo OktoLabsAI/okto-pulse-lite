@@ -1,0 +1,297 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "M14",
+    "K17",
+    "K15"
+  ],
+  "source_commit": "0a7ce52111f1389ff58c99572762c42bb919d54b",
+  "wheel_sha256": "5697ee568fec54085f6b754045d0030e25efce0b34fb0c11d8480dace30e4549",
+  "before_wheel_source_commit": "ad3c9e2dbbc3325fe99deb3327e2479592b9fa60",
+  "before_wheel_sha256": "02dd152544a779653eb06dc0881f21f98627fa7ab5ac72cff49e9af0196c4a0b",
+  "unchanged_path_count": 357,
+  "unchanged_component_schema_count": 754,
+  "changed_existing_paths": [],
+  "changed_existing_component_schemas": [],
+  "added_operations": {
+    "GET /api/v1/boards/{board_id}/me/mentions": {
+      "tags": [
+        "me"
+      ],
+      "summary": "List My Mentions",
+      "description": "Read the authenticated agent's mentions in comments and Q&A.",
+      "operationId": "list_my_mentions_api_v1_boards__board_id__me_mentions_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "include_seen",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false,
+            "title": "Include Seen"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentMentionsResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /api/v1/boards/{board_id}/me/mentions/seen": {
+      "tags": [
+        "me"
+      ],
+      "summary": "Mark My Mentions Seen",
+      "description": "Mark the authenticated agent's selected mentions as seen.",
+      "operationId": "mark_my_mentions_seen_api_v1_boards__board_id__me_mentions_seen_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/MarkMentionsSeenRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkMentionsSeenResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "GET /api/v1/boards/{board_id}/me/mentions/summary": {
+      "tags": [
+        "me"
+      ],
+      "summary": "Get My Unseen Mentions",
+      "description": "Read unseen mention counts and recent Board activity for the agent.",
+      "operationId": "get_my_unseen_mentions_api_v1_boards__board_id__me_mentions_summary_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnseenMentionsSummary"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_component_schemas": {
+    "AgentMentionsResponse": {
+      "properties": {
+        "agent_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Agent Name"
+        },
+        "unseen_count": {
+          "type": "integer",
+          "title": "Unseen Count"
+        },
+        "filter": {
+          "type": "string",
+          "enum": [
+            "unseen_only",
+            "all"
+          ],
+          "title": "Filter"
+        },
+        "mentions": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Mentions"
+        }
+      },
+      "type": "object",
+      "required": [
+        "agent_name",
+        "unseen_count",
+        "filter",
+        "mentions"
+      ],
+      "title": "AgentMentionsResponse"
+    },
+    "MarkMentionsSeenRequest": {
+      "properties": {
+        "item_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "minItems": 1,
+          "title": "Item Ids"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "item_ids"
+      ],
+      "title": "MarkMentionsSeenRequest"
+    },
+    "MarkMentionsSeenResponse": {
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "const": true,
+          "title": "Success",
+          "default": true
+        },
+        "marked_count": {
+          "type": "integer",
+          "title": "Marked Count"
+        },
+        "total_requested": {
+          "type": "integer",
+          "title": "Total Requested"
+        }
+      },
+      "type": "object",
+      "required": [
+        "marked_count",
+        "total_requested"
+      ],
+      "title": "MarkMentionsSeenResponse"
+    },
+    "UnseenMentionsSummary": {
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "unseen_mentions": {
+          "type": "integer",
+          "title": "Unseen Mentions"
+        },
+        "total_mentions": {
+          "type": "integer",
+          "title": "Total Mentions"
+        },
+        "seen_count": {
+          "type": "integer",
+          "title": "Seen Count"
+        },
+        "recent_activity_24h": {
+          "type": "integer",
+          "title": "Recent Activity 24H"
+        }
+      },
+      "type": "object",
+      "required": [
+        "board_id",
+        "unseen_mentions",
+        "total_mentions",
+        "seen_count",
+        "recent_activity_24h"
+      ],
+      "title": "UnseenMentionsSummary"
+    }
+  }
+}

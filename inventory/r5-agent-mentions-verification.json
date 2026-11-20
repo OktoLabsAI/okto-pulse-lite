@@ -1,0 +1,27 @@
+{
+  "authority": ["M02", "M14", "R08", "K15", "K17"],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "0a7ce52111f1389ff58c99572762c42bb919d54b",
+  "wheel_sha256": "5697ee568fec54085f6b754045d0030e25efce0b34fb0c11d8480dace30e4549",
+  "source_tests": {
+    "community_auth_and_transport_passed": 19,
+    "core_activity_and_agent_passed": 35,
+    "sqlite_rest_mcp_comparison": "tests/test_agent_mentions_rest.py::test_agent_mentions_rest_matches_native_and_serializes_seen_replay",
+    "name_wildcards_treated_literally": true,
+    "inaccessible_and_missing_board_status": 404,
+    "missing_invalid_and_inactive_key_status": 401,
+    "concurrent_marked_counts": [0, 1],
+    "persisted_seen_records": 1
+  },
+  "installed_runtime": {
+    "missing_key_status": 401,
+    "unassigned_board_status": 404,
+    "authorized_mentions": 1,
+    "persisted_seen_items": 1,
+    "unseen_after_existing_mention_marked": 0,
+    "scratch_store": true
+  },
+  "installed_openapi_diff": "inventory/r5-agent-mentions-openapi-diff.json",
+  "installed_mcp_crosswalk": "inventory/r5-installed-mcp-crosswalk.json"
+}

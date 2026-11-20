@@ -119,6 +119,9 @@
     "okto_pulse_get_task_conclusions": [
       "GET /api/v1/cards/{card_id}"
     ],
+    "okto_pulse_get_unseen_summary": [
+      "GET /api/v1/boards/{board_id}/me/mentions/summary"
+    ],
     "okto_pulse_kg_clear_cognitive_skip": [
       "POST /api/v1/kg/{board_id}/cognitive-readiness/clear"
     ],
@@ -164,6 +167,9 @@
     "okto_pulse_list_board_members": [
       "GET /api/v1/boards/{board_id}"
     ],
+    "okto_pulse_list_my_mentions": [
+      "GET /api/v1/boards/{board_id}/me/mentions"
+    ],
     "okto_pulse_list_quality_assessments": [
       "GET /api/v1/ideations/{ideation_id}/quality-assessments",
       "GET /api/v1/refinements/{refinement_id}/quality-assessments",
@@ -184,6 +190,9 @@
     "okto_pulse_list_snapshots": [
       "GET /api/v1/ideations/{ideation_id}/snapshots",
       "GET /api/v1/refinements/{refinement_id}/snapshots"
+    ],
+    "okto_pulse_mark_as_seen": [
+      "POST /api/v1/boards/{board_id}/me/mentions/seen"
     ],
     "okto_pulse_record_ambiguity_assessment": [
       "POST /api/v1/ideations/{ideation_id}/quality-assessments",
@@ -222,20 +231,17 @@
     ]
   },
   "rest_ui_only_without_route_candidates": [
-    "okto_pulse_get_unseen_summary",
     "okto_pulse_kg_abort_consolidation",
     "okto_pulse_kg_add_edge_candidate",
     "okto_pulse_kg_add_node_candidate",
     "okto_pulse_kg_begin_consolidation",
     "okto_pulse_kg_commit_consolidation",
     "okto_pulse_kg_query_reflective",
-    "okto_pulse_kg_update_cognitive_pending_item",
-    "okto_pulse_list_my_mentions",
-    "okto_pulse_mark_as_seen"
+    "okto_pulse_kg_update_cognitive_pending_item"
   ],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "ad3c9e2dbbc3325fe99deb3327e2479592b9fa60",
-  "wheel_sha256": "02dd152544a779653eb06dc0881f21f98627fa7ab5ac72cff49e9af0196c4a0b",
+  "wheel_source_commit": "0a7ce52111f1389ff58c99572762c42bb919d54b",
+  "wheel_sha256": "5697ee568fec54085f6b754045d0030e25efce0b34fb0c11d8480dace30e4549",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }
