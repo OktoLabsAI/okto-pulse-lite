@@ -49,7 +49,12 @@ SPEC_VALIDATION_TEST_EVIDENCE = (
 )
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 DECLARED_SCENARIO_EVIDENCE = "inventory/r5-lite-declared-scenario-authority.json"
+BOARD_POLICY_READBACK_EVIDENCE = "inventory/r5-board-policy-controls-verification.json"
 GATE_TEST_EVIDENCE = {
+    "board_setting:missing_link_gate": BOARD_POLICY_READBACK_EVIDENCE,
+    "board_setting:bug_learning_closeout": BOARD_POLICY_READBACK_EVIDENCE,
+    "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,
+    "board_setting:skip_task_requirement_link_gate_global": BOARD_POLICY_READBACK_EVIDENCE,
     "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
     "board_setting:delivery_evidence_gate": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}"
@@ -126,6 +131,15 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_kg_events_adapter.py": {
+        "test_local_reader_does_not_reach_into_core_database_infrastructure",
+    },
+    "tests/test_kg_events_hub_wiring.py": {
+        "test_combined_lifespan_registers_and_shutdowns_kg_events_hub",
+    },
+    "tests/test_kgd01_wal_only_recovery.py": {
+        "test_s6_static_no_new_destructive_main_call_sites",
+    },
     "tests/test_hnd2_credential_surface_gate.py": {
         "test_hnd2_credential_surface_gate_blocks_printing_agent_api_key",
         "test_hnd2_credential_surface_gate_real_tree_allows_only_governed_surfaces",
@@ -2059,7 +2073,10 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): ("M03/M08/R02", "Test current authorship defaults and versioned reviewer settings."),
     ("community", "frontend/src/components/layout/AgentsModal.tsx"): ("M14/R04", "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors."),
     ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),
-    ("community", "frontend/src/components/layout/Header.tsx"): ("M03/M08/M13/M14/R02/R04", "Use current authorship defaults, update About and remove the former agent preset menu item."),
+    ("community", "frontend/src/components/layout/Header.tsx"): (
+        "M03/M08/M13/M14/R02/R04/A1-06",
+        "Display stored Board policy controls, use current authorship defaults, update About and remove the former agent preset menu item.",
+    ),
     ("community", "tests/test_executor_reviewer_handoff.py"): ("M04/M08/R02", "Verify same-agent review and audit history while retaining capability and rework checks."),
     ("community", "tests/test_task_review_currentness.py"): ("M04/M08/R02", "Verify a concurrent policy update governs the persisted reviewer attribution."),
     ("community", "tests/test_decision_reviews.py"): ("M04/M08/R02", "Verify authors can record attributed Decision observations and keep the version and source fences."),
@@ -2073,12 +2090,22 @@ FILE_DELTAS = {
         "M01/R07/A1-02", "Use the retained REST dependencies, writer admission and the sealed Refinement snapshot for transport parity.",
     ),
     ("community", "tests/test_learning_materialization_writer.py"): ("M01/R07", "Resolve the Core graph test helpers from the unified and paired layouts."),
+    ("community", "tests/test_kg_events_adapter.py"): (
+        "M01", "Inspect the active Lite event reader and preserve the adapter boundary assertions.",
+    ),
+    ("community", "tests/test_kg_events_hub_wiring.py"): (
+        "M01", "Inspect the active Lite lifespan and preserve the reader registration and shutdown assertions.",
+    ),
+    ("community", "tests/test_kgd01_wal_only_recovery.py"): (
+        "M01", "Scan the imported Lite adapter package with the original graph WAL safety checks.",
+    ),
     ("community", "tests/test_af25_docs_truthfulness.py"): ("M01/R07", "Verify the relocated MCP host and keep the Core image patch guard."),
     ("community", "tests/test_af33_capstone_community_readiness.py"): ("M01/R07", "Compare the preserved Core contract and resolve historical inventory paths against the Lite adapters."),
     ("community", "docs/ARCHITECTURE.md"): ("M01/R07", "Record the current unified package import audit."),
     ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04/A1-13", "Document Lite operations, local agent credentials, board assignment and read-only guideline metric definitions."),
     ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): (
-        "M13/M14/R04", "Verify About attribution and Lite edition, and retain normal Board settings access after removing the preset menu.",
+        "M08/M13/M14/R04/A1-06",
+        "Verify persisted Board policies, narrow setting updates, About attribution and retained Board navigation.",
     ),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"): ("M14/R04", "Verify the checklist remains reachable through the local operator's board."),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M14/R04/A1-13", "Verify local board access guidance and read-only guideline metric definitions."),

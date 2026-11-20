@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26591,
-    "MODIFY": 3736,
+    "KEEP": 26585,
+    "MODIFY": 3742,
     "REMOVE": 3
   },
   "surfaces": {
@@ -7929,7 +7929,9 @@
     },
     "board_setting:bug_learning_closeout": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-policy-controls-verification.json"
+      ]
     },
     "board_setting:bug_test_gate_min_severity": {
       "disposition": "MODIFY",
@@ -7991,7 +7993,9 @@
     },
     "board_setting:kg_query_timeout_ms": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-policy-controls-verification.json"
+      ]
     },
     "board_setting:lint_languages": {
       "disposition": "KEEP",
@@ -8043,7 +8047,9 @@
     },
     "board_setting:missing_link_gate": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-policy-controls-verification.json"
+      ]
     },
     "board_setting:require_full_context_for_critical_actions": {
       "disposition": "KEEP",
@@ -8107,7 +8113,9 @@
     },
     "board_setting:skip_task_requirement_link_gate_global": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-policy-controls-verification.json"
+      ]
     },
     "board_setting:skip_test_coverage_global": {
       "disposition": "KEEP",
@@ -22517,14 +22525,16 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-board-policy-controls-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/Header.tsx": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-board-policy-controls-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -29020,12 +29030,16 @@
       "evidence": []
     },
     "files:community:tests/test_kg_events_adapter.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_kg_events_hub_wiring.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_kg_events_poll.py": {
       "disposition": "KEEP",
@@ -29094,8 +29108,10 @@
       "evidence": []
     },
     "files:community:tests/test_kgd01_wal_only_recovery.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_knowledge_propagation_adapter.py": {
       "disposition": "KEEP",
@@ -42126,7 +42142,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-help-about-stage-parity.json"
+        "inventory/r5-help-about-stage-parity.json",
+        "inventory/r5-board-policy-controls-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -61928,8 +61945,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_kg_events_adapter.py#test_local_reader_does_not_reach_into_core_database_infrastructure": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_kg_events_adapter.py#test_queue_snapshot_excludes_maintenance_coordinators": {
       "disposition": "KEEP",
@@ -61940,8 +61959,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_kg_events_hub_wiring.py#test_combined_lifespan_registers_and_shutdowns_kg_events_hub": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_kg_events_poll.py#test_community_poll_delegates_to_registered_provider": {
       "disposition": "KEEP",
@@ -62348,8 +62369,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_kgd01_wal_only_recovery.py#test_s6_static_no_new_destructive_main_call_sites": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_kgd01_wal_only_recovery.py#test_s6_static_scanner_detects_synthetic_regression": {
       "disposition": "KEEP",
@@ -118290,24 +118313,29 @@
     "ui_components:community:frontend/src/components/layout/Header.board-settings.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-help-about-stage-parity.json"
+        "inventory/r5-help-about-stage-parity.json",
+        "inventory/r5-board-policy-controls-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-help-about-stage-parity.json"
+        "inventory/r5-help-about-stage-parity.json",
+        "inventory/r5-board-policy-controls-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-help-about-stage-parity.json"
+        "inventory/r5-help-about-stage-parity.json",
+        "inventory/r5-board-policy-controls-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#HeaderProps::40": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-policy-controls-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#<module>::1": {
       "disposition": "KEEP",

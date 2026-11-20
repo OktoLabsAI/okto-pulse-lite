@@ -1,0 +1,242 @@
+{
+  "scope": "Board settings display, editing and persistence for two closeout policies and query timeout. Two-board execution parity for the direct requirement link gate. Aggregate A16 remains partial.",
+  "authority": [
+    "M08",
+    "A1-06",
+    "A15",
+    "A16",
+    "A17",
+    "A92"
+  ],
+  "frontend_control": {
+    "tests": 40,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 39,
+    "junit": {
+      "path": "D:/tmp/r5q/board-policy-header-control/junit.xml",
+      "sha256": "61d70eff19655a5bdb49ebbaab1bbebc308e9ac1b7f4896bbd9002bbe1be33ed"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/board-policy-header-control/vitest.log",
+      "sha256": "ce6cce23243e3c61a2ba78fbb29e6b69f53591257837473453c8134ab767805e"
+    }
+  },
+  "frontend_regression": {
+    "tests": 116,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 116,
+    "junit": {
+      "path": "D:/tmp/r5q/board-policy-header-candidate/junit.xml",
+      "sha256": "de73b7f7b511364cb0730eb41cf6a92a43f72dd3dbb60a81c2c1b61fa0ae94a4"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/board-policy-header-candidate/vitest.log",
+      "sha256": "d4ebef993540ece6e3ed7898f51bbc01d07345d06408be27aec4b25d7c9ccb6f"
+    }
+  },
+  "native_regression": {
+    "tests": 62,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 62,
+    "junit": {
+      "path": "D:/tmp/r5q/board-policy-native-retest/junit.xml",
+      "sha256": "336c11afd6dd6c73620a9deb98ba716877409ce2f939e98ade0443ee8c066276"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/board-policy-native-retest/pytest.log",
+      "sha256": "927e97c491b7cd8aca3c5b94ba0864af631c2fd638a7b699ceffb7a7fd5cfe03"
+    }
+  },
+  "frontend_build": {
+    "path": "D:/tmp/r5q/board-policy-header-candidate/build.log",
+    "sha256": "6eb184cb39c83fd621b0eee6c012f9d6109cd660c7596f393e0c23458c3b7215"
+  },
+  "packaged_frontend": {
+    "tree_sha256": "9db798c56542408180cc0113ca51e25906226c42f66e01e819791776768677c8",
+    "files": 80,
+    "wheel_probe": {
+      "status": "PASS",
+      "artifact": {
+        "path": "D:/tmp/r5q/board-policy-header-pkg/smoke.json",
+        "sha256": "6239dc90bc3ae8999fabfb2bd36da8582cb48218a577567bc3955b2142e35da6"
+      },
+      "results": {
+        "version": "pulse-lite 0.4.3",
+        "runtime": {
+          "boards": [
+            "756ac6c1-85fa-4190-8f58-54423255b637",
+            "ac85d630-5152-5b0f-af73-8ffa8b3d8ee5"
+          ],
+          "html_sha256": "32d1474fc3d5329447b9305cf3176bd40293224ff0710d3fca216d4d11590045",
+          "tools": 19,
+          "resources": 8,
+          "authenticated_project_read": true,
+          "board_graph_ready": true,
+          "created_project_id": "ac85d630-5152-5b0f-af73-8ffa8b3d8ee5",
+          "created_project_graph_ready": true,
+          "local_operator_topic_persisted": true
+        },
+        "restart": true,
+        "init": true,
+        "preserved_unmarked_store": true,
+        "sqlite_backup_verified": true,
+        "full_backup_verified": true,
+        "full_backup_restored": true,
+        "backup_source_files": 1681,
+        "provenance": {
+          "name": "okto-pulse-lite",
+          "version": "0.4.3",
+          "source_member_count": 1474,
+          "payload_sha256": "f098f2b5e6457b7a9474ada570f6ad7a68cbddfd15d534e14c24c7e161a2917c",
+          "wheel_sha256": "fc51cd4627cdf17c953edc45fe15147482f306ac02b16b600f6769b5b872a99d",
+          "installed_member_count": 1478
+        }
+      }
+    }
+  },
+  "installed_browser": {
+    "before": {
+      "source_commit": "7e354610637901092c0d31df175dc20da061e533",
+      "wheel": {
+        "path": "D:/tmp/r5q/archive-replay-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "9948bd6f4add933bc382ea1c4017d517e47a4bce82708397f522ac304adb9968"
+      },
+      "scope_id": "113c8db3-3293-4300-a39c-c757b350346b",
+      "rest_readback": {
+        "missing_link_gate": "blocking",
+        "bug_learning_closeout": "blocking",
+        "kg_query_timeout_ms": 24000
+      },
+      "shown_in_board_config": {
+        "missing_link_gate": "advisory",
+        "bug_learning_closeout": "advisory",
+        "kg_query_timeout_ms": 15000
+      },
+      "browser_snapshot": {
+        "path": "D:/tmp/r5q/board-policy-browser/before-ui.yml",
+        "sha256": "ec1bd84a2f405675aa0c24c55c96876e8bda515f0f6f8eb1bfd385b6e04bef9c"
+      },
+      "rest_artifact": {
+        "path": "D:/tmp/r5q/board-policy-browser/before.json",
+        "sha256": "5bafa976a822106ea4673357cb8c9305f9252e41a8c92ec6f61a11365a18844c"
+      },
+      "screenshots": [
+        {
+          "path": "output/playwright/r5-board-policy-controls/before-missing-reference.png",
+          "sha256": "3593d3b5dc83728201bb184eb77ad86c53b1db8eeff4fc90224c6f494d7ea757"
+        },
+        {
+          "path": "output/playwright/r5-board-policy-controls/before-bug-learning.png",
+          "sha256": "0f391338b5f5e15e0068519ef0763c151d17e9a9edd3be1e796da3c3f7e8d537"
+        }
+      ]
+    },
+    "after_restart": {
+      "source_commit": "bcd7f9a1c61d34a7e9fffa258fca9260f98d9861",
+      "wheel": {
+        "path": "D:/tmp/r5q/board-policy-header-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "fc51cd4627cdf17c953edc45fe15147482f306ac02b16b600f6769b5b872a99d"
+      },
+      "scope_id": "113c8db3-3293-4300-a39c-c757b350346b",
+      "rest_readback": {
+        "missing_link_gate": "blocking",
+        "bug_learning_closeout": "blocking",
+        "kg_query_timeout_ms": 24000
+      },
+      "shown_in_board_config": {
+        "missing_link_gate": "blocking",
+        "bug_learning_closeout": "blocking",
+        "kg_query_timeout_ms": 24000
+      },
+      "browser_snapshot": {
+        "path": "D:/tmp/r5q/board-policy-browser/after-ui.yml",
+        "sha256": "26d54b990a56baee31cace8ddc002a77c7774dede98c66d2dadbe7bb51e255ea"
+      },
+      "rest_artifact": {
+        "path": "D:/tmp/r5q/board-policy-browser/after.json",
+        "sha256": "69d506381ad1903886a5c09bdb0df25f75ff39815fde146378a1200671097c60"
+      },
+      "screenshots": [
+        {
+          "path": "output/playwright/r5-board-policy-controls/after-missing-reference.png",
+          "sha256": "1d9fd8b6bcd69d0a977d4cba1eec24d7ac616de5c19914119f7d9b0fd7c257bf"
+        },
+        {
+          "path": "output/playwright/r5-board-policy-controls/after-bug-learning.png",
+          "sha256": "42e32590d6b9ba0502aba20c693ab0f8f38c08ccd05c23b69fa17f4f9f009208"
+        }
+      ]
+    },
+    "board_patch_from_ui_readback": {
+      "path": "D:/tmp/r5q/board-policy-browser/browser-write-readback.json",
+      "sha256": "edf2f27d7c8afb7e6d1649cea4d510009a0213a3ae505d216a0dbd65446d0356"
+    },
+    "fixture_console": "Both phases returned HTTP 422 for the unconfigured Spec checklist binding. The three tested settings persisted."
+  },
+  "two_board_requirement_gate": {
+    "runtime_source_commit": "7e354610637901092c0d31df175dc20da061e533",
+    "wheel": {
+      "path": "D:/tmp/r5q/archive-replay-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "9948bd6f4add933bc382ea1c4017d517e47a4bce82708397f522ac304adb9968"
+    },
+    "artifact": {
+      "path": "D:/tmp/r5q/task-start-policy-recovered/evidence.json",
+      "sha256": "4586b0cbfef08a0c8426cb33fcd9616861d98c7cfcb3d131c047d9dd0365413e"
+    },
+    "results": {
+      "enforced": {
+        "board_policy_after_restart": false,
+        "policy_revision": "0efc98e3a2f2668b956fd7a69f3ada185b0d4cbd33ee6fe517293c168cc760f0",
+        "native_blocked_reason": "task_requirement_link_required: Cannot start task card: link it directly to at least one FR/TR/BR/IR/OR requirement, or use the human-only card/board skip.",
+        "mcp_gate": {
+          "id": "card.in_progress.execution_readiness",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "task",
+            "id": "0ac59cc6-c087-56e5-8eeb-4236368bbe12"
+          },
+          "revision": 1,
+          "evaluation_reason": "task_requirement_link_required: Cannot start task card: link it directly to at least one FR/TR/BR/IR/OR requirement, or use the human-only card/board skip.",
+          "result": "fail"
+        },
+        "mcp_start_error": {
+          "code": "POLICY_BLOCKED",
+          "message": "The native lifecycle gate blocked this action.",
+          "details": {
+            "reason": "task_requirement_link_required"
+          },
+          "retryable": false
+        },
+        "native_card_status_after_start": "not_started"
+      },
+      "override": {
+        "board_policy_after_restart": true,
+        "policy_revision": "1e4d0f96c01fe40efecba0c03020fc511b293ba829b94ee2a981d3a740d327a4",
+        "native_blocked_reason": null,
+        "mcp_gate": {
+          "id": "card.in_progress.execution_readiness",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "task",
+            "id": "0075d2e3-daa5-5f35-82cf-440da7c64d9a"
+          },
+          "revision": 1,
+          "evaluation_reason": "The transition preview allows this edge.",
+          "result": "pass"
+        },
+        "mcp_start_error": null,
+        "native_card_status_after_start": "in_progress"
+      }
+    },
+    "setup": "Local operator configured the two Boards through REST. Native MCP created the same Task and Spec shape. Only the disposable fixtures placed both Specs in progress before the second launch."
+  },
+  "data_isolation": "Two standalone disposable homes, with the before and after browser phases using the same fixture database."
+}

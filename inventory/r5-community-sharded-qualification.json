@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the eighteenth completed shard. Each observed failure through this checkpoint passed its targeted retest. The nineteenth shard has started.",
+  "scope": "Community qualification through the nineteenth completed shard. Each observed failure through this checkpoint passed its targeted retest. The twentieth shard has started.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -934,14 +934,8 @@
         }
       }
     },
-    "nineteenth_started_shard": {
-      "event": "shard_started",
-      "pid": 37232,
-      "shard": "19",
-      "expected": 258
-    },
     "nineteenth_shard_focused_retest": {
-      "scope": "The narrow R5 control reproduced the scanner finding zero adapters at its retired package path. Retesting the imported adapter package preserved the graph WAL scanner and close-guard checks. Frozen totals are pending.",
+      "scope": "The frozen failure matches the independent R5 control exactly. The unchanged scanner now verifies the imported Lite adapters. The pinned check and isolated wheel test passed.",
       "r5_control": {
         "tests": 1,
         "failures": 1,
@@ -971,7 +965,73 @@
           "path": "D:/tmp/r5q/community-shard19-wal-retest/pytest.log",
           "sha256": "3acc88c0afb6be181aab2e40e91d15da5b870fe61217b283e607871bb0243f1f"
         }
+      },
+      "candidate_commit": "6b344213",
+      "tagged_community": {
+        "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard19-wal-tag/junit.xml",
+          "sha256": "715c255b9a0ef947713d88620354fe3ddd5900991a74858a7ad36ff705af3e06"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard19-wal-tag/pytest.log",
+          "sha256": "95d9daa3d0a5446657b27a687a4493ada76c9b62d5cf001acf99e3d635fbd436"
+        }
+      },
+      "isolated_wheel_tests": {
+        "wheel_source_commit": "bcd7f9a1c61d34a7e9fffa258fca9260f98d9861",
+        "wheel": {
+          "path": "D:/tmp/r5q/board-policy-header-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "sha256": "fc51cd4627cdf17c953edc45fe15147482f306ac02b16b600f6769b5b872a99d"
+        },
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "passed": 7,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard19-wal-installed-reconciled/junit.xml",
+          "sha256": "adde265cc5e8e51de1d860c47b6c89095c589f355b723406ff12354b055f83a3"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard19-wal-installed-reconciled/pytest.log",
+          "sha256": "5dc2a63ef76be8b552e3314781ef3adb829e4ebf32c25363319fd24bd29fd7f8"
+        }
       }
+    },
+    "nineteenth_completed_shard": {
+      "event": "shard_finished",
+      "pid": 37232,
+      "exit": 1,
+      "seconds": 1144.938,
+      "output_sha256": "ac5974f49aca3370e25a25a348121790178e738ec12ac292358f9f3ecc16c875",
+      "shard": "19",
+      "expected": 258,
+      "junit_sha256": "d3959604e9fb0b8ad19db80a3c486eaf02388b9289b6e4e0d05c88d3fded0bde",
+      "results": {
+        "tests": 258,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 1
+      }
+    },
+    "first_nineteen_shard_results": {
+      "tests": 4770,
+      "failures": 33,
+      "errors": 0,
+      "skipped": 3,
+      "passed": 4734
+    },
+    "twentieth_started_shard": {
+      "event": "shard_started",
+      "pid": 39284,
+      "shard": "20",
+      "expected": 229
     }
   }
 }

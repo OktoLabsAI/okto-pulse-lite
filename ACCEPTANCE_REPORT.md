@@ -47,9 +47,9 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first eighteen
-groups recorded 4,478 passes, 32 failures and two skips in 4,512 cases.
-All 32 failed cases passed their targeted retests. The nineteenth group has started.
+7,860 cases across 33 groups under the broad test selection. The first nineteen
+groups recorded 4,734 passes, 33 failures and three skips in 4,770 cases.
+All 33 failed cases passed their targeted retests. The twentieth group has started.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -118,10 +118,11 @@ The eighteenth group passed 252 cases. Its two failures came from static
 checks opening the former Community package path. Those checks now inspect
 the imported Lite modules and retain the original boundary and lifespan
 assertions. The nineteen focused graph-event cases passed from source and
-from the installed wheel. A focused control for the still-running nineteenth
-group also found that the WAL safety scanner was opening the former
-adapter path. Its retest scanned the Lite package and recorded seven passes
-and one skip.
+from the installed wheel. The nineteenth group passed 256 cases and skipped
+one. Its failure came from the WAL safety scanner opening the former
+adapter path. The same assertion passed on the pinned Community tag. The
+Lite scanner and close-guard retest recorded seven passes and one skip
+from source and from the installed wheel.
 [Graph-event and WAL qualification](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
@@ -1145,6 +1146,18 @@ same policy digest and screenshot persisted after restart. Board graph
 activation returned HTTP 200 and `ready` before and after restart. The
 native checklist regression suite passed 57 cases.
 [Installed Checklist and Board graph evidence](inventory/r5-checklist-gate-board-settings-verification.json).
+
+Board Config now displays the persisted Missing reference closeout, Bug
+Learning closeout and Graph query timeout. Chromium opened the same
+disposable Board after restart and displayed both Blocking policies and
+24,000 ms. Editing the reference policy and timeout saved Advisory and
+27,000 ms while Bug Learning stayed Blocking. The wheel passed startup,
+restart and full backup restoration. A separate two-Board probe confirmed
+that direct requirement-link policy survived restart. The enforced Board
+blocked the unlinked Task on REST and MCP with the same diagnostic shown
+in the previews. The configured override allowed the matching Task to
+start. The focused runs passed 116 frontend and 62 backend cases.
+[Board settings readback and two-Board gate evidence](inventory/r5-board-policy-controls-verification.json).
 
 The pinned Core passed 53 of 65 cases across six retained gate, readiness and
 Q&A test modules. The prior R5 checkout passed 33, with 12 failures common
