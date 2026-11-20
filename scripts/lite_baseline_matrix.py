@@ -115,6 +115,12 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_delivery_contributions.py": {
+        "test_mixed_declarations_persist_and_gate_matches_rollup",
+    },
+    "tests/test_delivery_readiness_authorization.py": {
+        "test_authority_batch_query_count_is_independent_of_card_count",
+    },
     "tests/test_delivery_batch.py": {
         "test_native_rest_mcp_batch_replay_and_entry_errors",
     },
@@ -1212,6 +1218,12 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_delivery_contributions.py"): (
+        "M01/M05/K15/A1-05", "Compose verification subject state for the retained contribution and maturity assertions.",
+    ),
+    ("community", "tests/test_delivery_readiness_authorization.py"): (
+        "M01/M05/M08/K15/A1-07", "Pin bounded readiness reads including verification state and basis heads.",
+    ),
     ("community", "tests/test_delivery_batch.py"): (
         "M01/M02/K15/A1-05", "Use the native transaction boundary in the retained REST and MCP batch parity test.",
     ),

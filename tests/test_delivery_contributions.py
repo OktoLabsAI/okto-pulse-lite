@@ -16,6 +16,11 @@ from pulse_lite.adapters.sqlalchemy_models import (
     Spec,
     CardDeliveryEvidenceRecordRow as Record,
 )
+from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
+from pulse_lite.adapters.sqlite_verification_currentness import (
+    install_verification_currentness_functions,
+    install_verification_currentness_triggers,
+)
 from core.models.delivery_evidence import (
     CardDeliveryEvidenceBatchCommand,
     CardDeliveryEvidenceCommand,
@@ -29,11 +34,22 @@ from core.domain.delivery_evidence import (
 )
 from core.services.delivery_evidence import require_card_delivery
 from core.application.use_cases.base import PermissionDeniedError
+from core.ports.verification_currentness import (
+    register_verification_currentness_store_factory,
+    reset_verification_currentness_store_factory_for_tests,
+)
 
 db = _db
 composed = _composed
 native_verifier = _native_verifier
 pytestmark = pytest.mark.usefixtures("native_verifier")
+
+
+@pytest.fixture
+def native_verification_store():
+    register_verification_currentness_store_factory(CommunityVerificationCurrentnessStore)
+    yield
+    reset_verification_currentness_store_factory_for_tests()
 
 
 def declared(*, states=None, second=False):
@@ -48,9 +64,16 @@ def declared(*, states=None, second=False):
 
 @pytest.mark.asyncio
 async def test_mixed_declarations_persist_and_gate_matches_rollup(
-    composed, monkeypatch
+    composed, monkeypatch, native_verification_store
 ):
     session, uow, use_case, actor = composed
+    connection = await session.connection()
+
+    def install_verification(sync_connection):
+        install_verification_currentness_functions(sync_connection.connection.dbapi_connection)
+        install_verification_currentness_triggers(sync_connection)
+
+    await connection.run_sync(install_verification)
     await seed_scope(session)
     saved = await use_case.execute(
         declared(states={"fr:fr": "partial", "tr:tr": "complete"}), actor=actor, uow=uow

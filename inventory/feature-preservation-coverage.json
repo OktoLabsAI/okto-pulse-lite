@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26636,
-    "MODIFY": 3691,
+    "KEEP": 26632,
+    "MODIFY": 3695,
     "REMOVE": 3
   },
   "surfaces": {
@@ -28084,8 +28084,10 @@
       ]
     },
     "files:community:tests/test_delivery_contributions.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_delivery_evidence_integration.py": {
       "disposition": "MODIFY",
@@ -28158,8 +28160,10 @@
       "evidence": []
     },
     "files:community:tests/test_delivery_readiness_authorization.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_delivery_readiness_batch.py": {
       "disposition": "MODIFY",
@@ -55865,8 +55869,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_delivery_contributions.py#test_mixed_declarations_persist_and_gate_matches_rollup": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_contributions.py#test_partial_replay_does_not_upgrade_and_explicit_complete_is_new_history": {
       "disposition": "KEEP",
@@ -56233,8 +56239,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_delivery_readiness_authorization.py#test_authority_batch_query_count_is_independent_of_card_count": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_readiness_authorization.py#test_authority_capacity_cannot_be_returned_as_authorized_unknown": {
       "disposition": "KEEP",

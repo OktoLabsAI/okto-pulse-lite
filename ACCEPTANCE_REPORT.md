@@ -47,8 +47,8 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first eight
-groups recorded 1,985 passes, ten failures and one skip in 1,996 cases.
+7,860 cases across 33 groups under the broad test selection. The first nine
+groups recorded 2,237 passes, 15 failures and one skip in 2,253 cases.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -69,9 +69,12 @@ proof admitted Test Card closeout. Substantive cognitive debt blocked closeout
 without a partial delivery record. The eighth group passed 230 cases and
 recorded six failures across Delivery batch, contributions, progress and
 readiness authorization. All six reproduced in an 83-case R5 control.
-The 27-case batch and progress retest passed with the native transaction
-boundary and the persisted Spec version as its baseline. Three cases
-remain open across the contributions rollup and bounded readiness reads.
+All 83 passed across two subsequent retests. Batch and progress used the
+native transaction boundary and the persisted Spec version as the baseline.
+The contribution rollup fixture initialized native verification state.
+Readiness ran the same 22 or 24 SQL statements after adding 30 Cards.
+The ninth group passed 252 cases and recorded five failures in readiness
+rejections and delivery selection. Their R5 control is in progress.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,

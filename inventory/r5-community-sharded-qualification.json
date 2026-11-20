@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the eighth completed shard with selective R5 retests. Three shard 08 failures and later shards remain under review.",
+  "scope": "Community qualification through the ninth completed shard. Targeted runs recovered all failures from shards 04, 05, 07 and 08. Shard 09 failures and later shards remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -267,15 +267,80 @@
         "tests.test_delivery_progress::test_dirty_progress_durable_replay_no_credit_or_version_change",
         "tests.test_delivery_progress::test_rest_and_mcp_share_progress_writer_and_replay"
       ],
-      "remaining_cases": [
+      "remaining_cases": [],
+      "fixture_changes": [
+        "Use the current Community transaction boundary for both REST and MCP write paths.",
+        "Compare the Spec version with the persisted fixture baseline."
+      ]
+    },
+    "eighth_shard_contributions_and_readiness_retest": {
+      "fixture_parent_commit": "eb47b7b1",
+      "tests": 56,
+      "passed": 56,
+      "recovered_cases": [
         "tests.test_delivery_contributions::test_mixed_declarations_persist_and_gate_matches_rollup",
         "tests.test_delivery_readiness_authorization::test_authority_batch_query_count_is_independent_of_card_count[False-native_schema]",
         "tests.test_delivery_readiness_authorization::test_authority_batch_query_count_is_independent_of_card_count[True-native_schema]"
       ],
       "fixture_changes": [
-        "Use the current Community transaction boundary for both REST and MCP write paths.",
-        "Compare the Spec version with the persisted fixture baseline."
+        "Install the native verification currentness functions and triggers before seeding the Spec scenario.",
+        "Pin the exact SQL counts including the current verification state and basis-head reads."
+      ],
+      "queries_at_original_and_expanded_card_count": {
+        "native_gate_absent": 22,
+        "native_gate_present": 24,
+        "cards_added": 30,
+        "query_shapes_unchanged": true
+      },
+      "sha256": {
+        "junit.xml": "f648e50cf2d348119dd97a57e6ff04d1175598717e452d6896a2dc3581e4fa28",
+        "pytest.log": "6053037f5caf7fcecf15531ce9343755fecd0e7800dae10ddc1340b6331783a4"
+      }
+    },
+    "ninth_completed_shard": {
+      "event": "shard_finished",
+      "pid": 34548,
+      "exit": 1,
+      "seconds": 704.968,
+      "output_sha256": "dd9d1ad9a596805bc24a2e7c99c641383d1921c71021ecd70ef606b5c49c8e96",
+      "shard": "09",
+      "expected": 257,
+      "junit_sha256": "0e8cf7e06014ebf6dfbc4a35ad0d367e222efceb7f378803fcc896b98885b451",
+      "results": {
+        "tests": 257,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failure_cases": [
+        {
+          "node": "tests.test_delivery_readiness_rejections::test_selected_test_preserves_unresolved_or_ambiguous_scenario[False-native_schema]",
+          "reason": "AssertionError: assert ('delivery_cu...ing_invalid',) == ('delivery_sc..._unresolved',)"
+        },
+        {
+          "node": "tests.test_delivery_readiness_rejections::test_selected_test_preserves_unresolved_or_ambiguous_scenario[True-native_schema]",
+          "reason": "AssertionError: assert not (TestDeliveryFact(id='card_delivery_fc85e518a55e4b3582ef12158e31ada3', scope=DeliveryScope(board_id='board-evidence', ..._id='agent-1', verified_implementation_ids=('card_delivery_313530468c5a4cc19b29c6577d78ea64',), rejection_reasons=()),)"
+        },
+        {
+          "node": "tests.test_delivery_selection::test_known_scope_change_preserves_history_and_keeps_rollup_readable[new_bug-composed0]",
+          "reason": "AssertionError: assert (False)"
+        },
+        {
+          "node": "tests.test_delivery_selection::test_known_scope_change_preserves_history_and_keeps_rollup_readable[changed_requirement-composed0]",
+          "reason": "AssertionError: assert (False)"
+        },
+        {
+          "node": "tests.test_delivery_selection::test_real_card_report_and_delivery_store_share_manifest_and_gate[composed0]",
+          "reason": "AssertionError: assert False"
+        }
       ]
+    },
+    "first_nine_shard_results": {
+      "tests": 2253,
+      "passed": 2237,
+      "failures": 15,
+      "errors": 0,
+      "skipped": 1
     }
   }
 }
