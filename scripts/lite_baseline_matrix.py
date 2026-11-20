@@ -114,6 +114,21 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_r5_impl3_qa_role_separation.py": {
+        "test_ac8_qa_service_flag_off_same_principal_accepted",
+        "test_ac8_spec_qa_service_flag_off_same_principal_accepted",
+        "test_ac9_qa_service_flag_on_same_principal_rejected",
+        "test_ac9_spec_qa_service_flag_on_same_principal_rejected",
+        "test_ac9_ideation_qa_service_flag_on_same_principal_rejected",
+        "test_ac9_refinement_qa_service_flag_on_same_principal_rejected",
+        "test_ac11_all_active_handlers_reject_same_principal",
+        "test_fr8_error_message_contains_remediation",
+        "test_rest_card_qa_answer_returns_typed_self_answering_denial",
+        "test_mcp_card_qa_answer_returns_typed_self_answering_denial",
+    },
+    "tests/test_spec_coverage_cancelled_filter.py": {
+        "test_execution_readiness_uses_only_effective_test_cards",
+    },
     "tests/test_evidence_v2_mcp_boundary.py": {
         "test_execution_use_case_binds_receipt_to_full_scope",
         "test_status_use_case_delegates_to_central_service_write_gate",
@@ -1169,6 +1184,15 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "tests/test_r5_impl3_qa_role_separation.py"): (
+        "M03/R02/K15", "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
+    ),
+    ("core", "tests/test_skb_b10_policy_transition_transport.py"): (
+        "M01/R07", "Resolve the relocated native server for the existing policy rejection handler checks.",
+    ),
+    ("core", "tests/test_spec_coverage_cancelled_filter.py"): (
+        "M07/R06/K05/A1-06", "Verify Spec linkage through active Tasks, Tests and Bugs and exclusion of archived or cancelled Cards.",
+    ),
     ("core", "src/okto_pulse/core/application/processors/deterministic_kg.py"): (
         "M01/M11/K15/A1-04", "Validate native decision IDs before indexing explicit supersedence in KG projection.",
     ),

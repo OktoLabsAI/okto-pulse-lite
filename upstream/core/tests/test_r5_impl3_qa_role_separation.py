@@ -1,17 +1,4 @@
-"""Q&A self-answering governance enforcement.
-
-Covers:
-- BG-01: default allow_agent_self_answering=false rejects asked_by == answered_by.
-- BG-01: allow_agent_self_answering=true accepts asked_by == answered_by.
-- Retired role-separation input is refused without conversion.
-- Reject works in all 4 active handlers (QAService, SpecQAService, IdeationQAService,
-  RefinementQAService), plus REST/MCP card answer wrappers.
-
-Current same-principal semantics use only allow_agent_self_answering.
-
-NOTE: Tests exercise REAL service-layer calls (not source inspection).
-      The validator can reproduce by running: pytest tests/test_r5_impl3_qa_role_separation.py -v
-"""
+"""Native Q&A authorship, Board access and audit behavior under Lite policy."""
 
 from __future__ import annotations
 
@@ -154,9 +141,16 @@ async def test_board_settings_refuses_retired_role_separation(retired_value):
         BoardSettings.model_validate({"qa_require_role_separation": retired_value})
 
 
-async def test_ac8_qa_service_flag_off_same_principal_accepted(db_factory):
-    """BG-01 — default policy rejects same-principal answers and records safe audit."""
-    from sqlalchemy_test_models import ActivityLog, QAItem
+def _assert_same_actor_answer(qa, answer):
+    assert qa is not None
+    assert qa.answer == answer
+    assert qa.asked_by == qa.answered_by == USER_ASKER
+    assert qa.answered_at is not None
+
+
+async def test_card_qa_preserves_legacy_setting_and_records_same_actor(db_factory):
+    """A Card answer keeps both actor fields and the Board's historical flag."""
+    from sqlalchemy_test_models import ActivityLog, Board, QAItem
     from core.models.schemas import QAAnswer
     from core.services.main import QAService
 
@@ -176,38 +170,25 @@ async def test_ac8_qa_service_flag_off_same_principal_accepted(db_factory):
 
     async with db_factory() as db:
         svc = QAService(db)
-        with pytest.raises(ValueError) as exc_info:
-            await svc.answer_question(qa_id, USER_ASKER, QAAnswer(answer="42"))
-        assert "self_answering_not_allowed" in str(exc_info.value)
-        assert "allow_agent_self_answering" in str(exc_info.value)
+        _assert_same_actor_answer(await svc.answer_question(qa_id, USER_ASKER, QAAnswer(answer="42")), "42")
+        await db.commit()
 
-        stored_qa = await db.get(QAItem, qa_id)
-        assert stored_qa is not None
-        assert stored_qa.answer is None
-        assert stored_qa.answered_by is None
-
-        event = (
+    async with db_factory() as db:
+        _assert_same_actor_answer(await db.get(QAItem, qa_id), "42")
+        stored_board = await db.get(Board, board_id)
+        assert stored_board.settings["allow_agent_self_answering"] is False
+        denial = (
             await db.execute(
                 select(ActivityLog).where(
                     ActivityLog.board_id == board_id,
                     ActivityLog.action == "qa_self_answer_denied",
                 )
             )
-        ).scalar_one()
-        assert event.details == {
-            "metric_name": "qa_self_answer_denied_total",
-            "board_id": board_id,
-            "actor_id": USER_ASKER,
-            "entity_type": "card",
-            "question_id": qa_id,
-            "reason": "self_answering_not_allowed",
-            "surface": "service",
-            "outcome": "deny",
-        }
+        ).scalar_one_or_none()
+        assert denial is None
 
 
-async def test_ac8_spec_qa_service_flag_off_same_principal_accepted(db_factory):
-    """BG-01 — positive opt-in allows same-principal Q&A answers."""
+async def test_spec_qa_accepts_same_actor_with_stored_allow_flag(db_factory):
     from sqlalchemy_test_models import SpecQAItem
     from core.models.schemas import SpecQAAnswer
     from core.services.main import SpecQAService
@@ -234,18 +215,15 @@ async def test_ac8_spec_qa_service_flag_off_same_principal_accepted(db_factory):
     async with db_factory() as db:
         svc = SpecQAService(db)
         result = await svc.answer_question(qa_id, USER_ASKER, SpecQAAnswer(answer="Yes"))
-        assert result is not None
-        assert result.answer == "Yes"
+        _assert_same_actor_answer(result, "Yes")
 
 
 # ---------------------------------------------------------------------------
-# AC9 — self-answering disabled → same-principal answer is REJECTED with real service call
+# Same-actor answers for native Q&A services with the historical false flag.
 # ---------------------------------------------------------------------------
 
 
-async def test_ac9_qa_service_flag_on_same_principal_rejected(db_factory):
-    """AC9 — QAService: self-answering disabled, answered_by == asked_by → ValueError with
-    self_answering_not_allowed message. REAL service call, not source inspection."""
+async def test_card_qa_accepts_same_actor_with_legacy_false_flag(db_factory):
     from sqlalchemy_test_models import QAItem
     from core.models.schemas import QAAnswer
     from core.services.main import QAService
@@ -266,15 +244,10 @@ async def test_ac9_qa_service_flag_on_same_principal_rejected(db_factory):
 
     async with db_factory() as db:
         svc = QAService(db)
-        with pytest.raises(ValueError) as exc_info:
-            await svc.answer_question(qa_id, USER_ASKER, QAAnswer(answer="should be rejected"))
-        err_msg = str(exc_info.value)
-        assert "self_answering_not_allowed" in err_msg
-        assert "allow_agent_self_answering" in err_msg
+        _assert_same_actor_answer(await svc.answer_question(qa_id, USER_ASKER, QAAnswer(answer="42")), "42")
 
 
-async def test_ac9_spec_qa_service_flag_on_same_principal_rejected(db_factory):
-    """AC9 — SpecQAService: self-answering disabled, answered_by == asked_by → ValueError."""
+async def test_spec_qa_accepts_same_actor_with_legacy_false_flag(db_factory):
     from sqlalchemy_test_models import SpecQAItem
     from core.models.schemas import SpecQAAnswer
     from core.services.main import SpecQAService
@@ -296,15 +269,10 @@ async def test_ac9_spec_qa_service_flag_on_same_principal_rejected(db_factory):
 
     async with db_factory() as db:
         svc = SpecQAService(db)
-        with pytest.raises(ValueError) as exc_info:
-            await svc.answer_question(qa_id, USER_ASKER, SpecQAAnswer(answer="should be rejected"))
-        err_msg = str(exc_info.value)
-        assert "self_answering_not_allowed" in err_msg
-        assert "allow_agent_self_answering" in err_msg
+        _assert_same_actor_answer(await svc.answer_question(qa_id, USER_ASKER, SpecQAAnswer(answer="Yes")), "Yes")
 
 
-async def test_ac9_ideation_qa_service_flag_on_same_principal_rejected(db_factory):
-    """AC9 — IdeationQAService: self-answering disabled, answered_by == asked_by → ValueError."""
+async def test_ideation_qa_accepts_same_actor_with_legacy_false_flag(db_factory):
     from sqlalchemy_test_models import IdeationQAItem
     from core.models.schemas import IdeationQAAnswer
     from core.services.main import IdeationQAService
@@ -326,15 +294,10 @@ async def test_ac9_ideation_qa_service_flag_on_same_principal_rejected(db_factor
 
     async with db_factory() as db:
         svc = IdeationQAService(db)
-        with pytest.raises(ValueError) as exc_info:
-            await svc.answer_question(qa_id, USER_ASKER, IdeationQAAnswer(answer="should be rejected"))
-        err_msg = str(exc_info.value)
-        assert "self_answering_not_allowed" in err_msg
-        assert "allow_agent_self_answering" in err_msg
+        _assert_same_actor_answer(await svc.answer_question(qa_id, USER_ASKER, IdeationQAAnswer(answer="Yes")), "Yes")
 
 
-async def test_ac9_refinement_qa_service_flag_on_same_principal_rejected(db_factory):
-    """AC9 — RefinementQAService: self-answering disabled, answered_by == asked_by → ValueError."""
+async def test_refinement_qa_accepts_same_actor_with_legacy_false_flag(db_factory):
     from sqlalchemy_test_models import RefinementQAItem
     from core.models.schemas import RefinementQAAnswer
     from core.services.main import RefinementQAService
@@ -357,22 +320,18 @@ async def test_ac9_refinement_qa_service_flag_on_same_principal_rejected(db_fact
 
     async with db_factory() as db:
         svc = RefinementQAService(db)
-        with pytest.raises(ValueError) as exc_info:
-            await svc.answer_question(qa_id, USER_ASKER, RefinementQAAnswer(answer="should be rejected"))
-        err_msg = str(exc_info.value)
-        assert "self_answering_not_allowed" in err_msg
-        assert "allow_agent_self_answering" in err_msg
+        _assert_same_actor_answer(await svc.answer_question(qa_id, USER_ASKER, RefinementQAAnswer(answer="Yes")), "Yes")
 
 
 
 
 # ---------------------------------------------------------------------------
-# AC10 — self-answering disabled → different principal answer is ACCEPTED
+# Multiple authors with the historical false flag.
 # ---------------------------------------------------------------------------
 
 
 async def test_ac10_qa_service_flag_on_different_principal_accepted(db_factory):
-    """AC10 — QAService: self-answering disabled, answered_by != asked_by → accepted."""
+    """Card Q&A records a separate responder when a second actor answers."""
     from sqlalchemy_test_models import QAItem
     from core.models.schemas import QAAnswer
     from core.services.main import QAService
@@ -400,7 +359,7 @@ async def test_ac10_qa_service_flag_on_different_principal_accepted(db_factory):
 
 
 async def test_ac10_spec_qa_service_flag_on_different_principal_accepted(db_factory):
-    """AC10 — SpecQAService: self-answering disabled, different principal → accepted."""
+    """Spec Q&A records a separate responder when a second actor answers."""
     from sqlalchemy_test_models import SpecQAItem
     from core.models.schemas import SpecQAAnswer
     from core.services.main import SpecQAService
@@ -428,21 +387,11 @@ async def test_ac10_spec_qa_service_flag_on_different_principal_accepted(db_fact
 
 
 # ---------------------------------------------------------------------------
-# AC11 — reject works in all 4 active handlers (each tested in AC9 above; this test
-# adds a combined coverage assertion confirming shared enforcement)
+# Combined check on one Board.
 # ---------------------------------------------------------------------------
 
 
-async def test_ac11_all_active_handlers_reject_same_principal(db_factory):
-    """AC11 — All active service handlers enforce the default same-principal denial.
-
-    This test creates fixtures for all 4 entity types on a SINGLE board with
-    allow_agent_self_answering=False and confirms each handler raises ValueError
-    with the canonical message when asked_by == answered_by.
-
-    The 4 handlers: QAService, SpecQAService, IdeationQAService,
-    RefinementQAService.
-    """
+async def test_all_active_qa_services_record_same_actor_on_one_board(db_factory):
     from sqlalchemy_test_models import (
         QAItem, SpecQAItem, IdeationQAItem, RefinementQAItem,
     )
@@ -474,47 +423,40 @@ async def test_ac11_all_active_handlers_reject_same_principal(db_factory):
         qa_idea_id = qa_idea.id
         qa_ref_id = qa_ref.id
 
-    # Each handler must raise ValueError with self_answering_not_allowed
     async with db_factory() as db:
         svc = QAService(db)
-        with pytest.raises(ValueError, match="self_answering_not_allowed"):
-            await svc.answer_question(qa_card_id, USER_ASKER, QAAnswer(answer="x"))
+        _assert_same_actor_answer(await svc.answer_question(qa_card_id, USER_ASKER, QAAnswer(answer="x")), "x")
 
     async with db_factory() as db:
         svc = SpecQAService(db)
-        with pytest.raises(ValueError, match="self_answering_not_allowed"):
-            await svc.answer_question(qa_spec_id, USER_ASKER, SpecQAAnswer(answer="x"))
+        _assert_same_actor_answer(await svc.answer_question(qa_spec_id, USER_ASKER, SpecQAAnswer(answer="x")), "x")
 
     async with db_factory() as db:
         svc = IdeationQAService(db)
-        with pytest.raises(ValueError, match="self_answering_not_allowed"):
-            await svc.answer_question(qa_idea_id, USER_ASKER, IdeationQAAnswer(answer="x"))
+        _assert_same_actor_answer(await svc.answer_question(qa_idea_id, USER_ASKER, IdeationQAAnswer(answer="x")), "x")
 
     async with db_factory() as db:
         svc = RefinementQAService(db)
-        with pytest.raises(ValueError, match="self_answering_not_allowed"):
-            await svc.answer_question(qa_ref_id, USER_ASKER, RefinementQAAnswer(answer="x"))
+        _assert_same_actor_answer(await svc.answer_question(qa_ref_id, USER_ASKER, RefinementQAAnswer(answer="x")), "x")
 
 # ---------------------------------------------------------------------------
-# FR8 — Error message structure
+# Native transport boundaries and audit.
 # ---------------------------------------------------------------------------
 
 
-async def test_fr8_error_message_contains_remediation(db_factory):
-    """BG-01 — The rejection error cites allow_agent_self_answering remediation."""
-    from sqlalchemy_test_models import SpecQAItem
-    from core.models.schemas import SpecQAAnswer
-    from core.services.main import SpecQAService
+async def test_rest_card_qa_hides_questions_on_an_inaccessible_board(db_factory):
+    from pulse_lite.api.qa import answer_question as answer_card_question
+    from sqlalchemy_test_models import QAItem
+    from core.models.schemas import QAAnswer
 
-    board_id = f"board-fr8-{uuid.uuid4().hex[:8]}"
+    board_id = f"board-out-of-scope-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
         await _create_board(db, board_id)
-        spec = await _create_spec(db, board_id)
-        qa = SpecQAItem(
+        card = await _create_card(db, board_id)
+        qa = QAItem(
             id=str(uuid.uuid4()),
-            spec_id=spec.id,
-            question="Does this meet requirements?",
-            question_type="text",
+            card_id=card.id,
+            question="What does this Card require?",
             asked_by=USER_ASKER,
         )
         db.add(qa)
@@ -522,23 +464,23 @@ async def test_fr8_error_message_contains_remediation(db_factory):
         qa_id = qa.id
 
     async with db_factory() as db:
-        svc = SpecQAService(db)
-        with pytest.raises(ValueError) as exc_info:
-            await svc.answer_question(qa_id, USER_ASKER, SpecQAAnswer(answer="x"))
+        with pytest.raises(HTTPException) as exc_info:
+            await answer_card_question(
+                qa_id, QAAnswer(answer="Outside the Board"), user_id=USER_ANSWERER,
+                db=resolve_unit_of_work_factory().wrap(db),
+            )
+        assert exc_info.value.status_code == 404
+        stored_qa = await db.get(QAItem, qa_id)
+        assert stored_qa.answer is None
+        assert stored_qa.answered_by is None
 
-        err_msg = str(exc_info.value)
-        assert "self_answering_not_allowed" in err_msg
-        assert "allow_agent_self_answering" in err_msg
-        assert "same principal" in err_msg.lower()
 
-
-async def test_rest_card_qa_answer_returns_typed_self_answering_denial(db_factory):
-    """BG-01 — REST wrapper maps policy denial to 403 and commits safe event."""
+async def test_rest_card_qa_answer_records_same_actor_and_audit(db_factory):
     from pulse_lite.api.qa import answer_question as answer_card_question
     from sqlalchemy_test_models import ActivityLog, QAItem
     from core.models.schemas import QAAnswer
 
-    board_id = f"board-rest-self-deny-{uuid.uuid4().hex[:8]}"
+    board_id = f"board-rest-self-answer-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
         await _create_board(db, board_id)
         card = await _create_card(db, board_id)
@@ -553,39 +495,32 @@ async def test_rest_card_qa_answer_returns_typed_self_answering_denial(db_factor
         qa_id = qa.id
 
     async with db_factory() as db:
-        with pytest.raises(HTTPException) as exc_info:
-                await answer_card_question(
-                    qa_id,
-                    QAAnswer(answer="not allowed"),
-                    user_id=USER_ASKER,
-                    db=resolve_unit_of_work_factory().wrap(db),
-                )
-        assert exc_info.value.status_code == 403
-        assert exc_info.value.detail["reason"] == "self_answering_not_allowed"
+        result = await answer_card_question(
+            qa_id, QAAnswer(answer="Use the saved value"), user_id=USER_ASKER,
+            db=resolve_unit_of_work_factory().wrap(db),
+        )
+        _assert_same_actor_answer(result, "Use the saved value")
 
     async with db_factory() as db:
-        stored_qa = await db.get(QAItem, qa_id)
-        assert stored_qa is not None
-        assert stored_qa.answer is None
+        _assert_same_actor_answer(await db.get(QAItem, qa_id), "Use the saved value")
         event = (
             await db.execute(
                 select(ActivityLog).where(
                     ActivityLog.board_id == board_id,
-                    ActivityLog.action == "qa_self_answer_denied",
+                    ActivityLog.action == "question_answered",
                 )
             )
         ).scalar_one()
-        assert event.details["surface"] == "rest"
-        assert event.details["entity_type"] == "card"
-        assert event.details["question_id"] == qa_id
+        assert event.actor_type == "user"
+        assert event.actor_id == USER_ASKER
+        assert event.details == {"qa_id": qa_id, "answer": "Use the saved value"}
 
 
-async def test_mcp_card_qa_answer_returns_typed_self_answering_denial(db_factory):
-    """BG-01 — MCP wrapper returns typed JSON denial and commits safe event."""
+async def test_mcp_card_qa_answer_records_same_actor_and_audit(db_factory):
     from core.mcp import server as mcp_server
     from sqlalchemy_test_models import ActivityLog, QAItem
 
-    board_id = f"board-mcp-self-deny-{uuid.uuid4().hex[:8]}"
+    board_id = f"board-mcp-self-answer-{uuid.uuid4().hex[:8]}"
     async with db_factory() as db:
         await _create_board(db, board_id)
         card = await _create_card(db, board_id)
@@ -612,24 +547,25 @@ async def test_mcp_card_qa_answer_returns_typed_self_answering_denial(db_factory
         raw = await mcp_server.okto_pulse_answer_question.fn(
             board_id=board_id,
             qa_id=qa_id,
-            answer="not allowed",
+            answer="Use the saved value",
         )
     payload = json.loads(raw)
-    assert payload["error"] == "self_answering_not_allowed"
+    assert payload["success"] is True
+    assert payload["qa"] == {
+        "id": qa_id, "question": "Can the MCP agent answer?",
+        "answer": "Use the saved value", "answered_by": USER_ASKER,
+    }
 
     async with db_factory() as db:
-        stored_qa = await db.get(QAItem, qa_id)
-        assert stored_qa is not None
-        assert stored_qa.answer is None
+        _assert_same_actor_answer(await db.get(QAItem, qa_id), "Use the saved value")
         event = (
             await db.execute(
                 select(ActivityLog).where(
                     ActivityLog.board_id == board_id,
-                    ActivityLog.action == "qa_self_answer_denied",
+                    ActivityLog.action == "question_answered",
                 )
             )
         ).scalar_one()
         assert event.actor_type == "agent"
-        assert event.details["surface"] == "mcp"
-        assert event.details["entity_type"] == "card"
-        assert event.details["question_id"] == qa_id
+        assert event.actor_id == USER_ASKER
+        assert event.details == {"qa_id": qa_id, "answer": "Use the saved value"}

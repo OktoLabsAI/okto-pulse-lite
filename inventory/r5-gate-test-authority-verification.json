@@ -1,0 +1,80 @@
+{
+  "scope": "Paired Core comparison for six retained gate, readiness and Q&A test modules, followed by a focused run of the three updated modules.",
+  "pinned_core": {
+    "commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "counts": {
+      "tests": 65,
+      "failures": 12,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 53
+    },
+    "sha256": {
+      "junit.xml": "a91d82af9b796ff85885625a05d034f4f33db0fb0f6f3485e522fc033e54488e",
+      "pytest.log": "19a3dae3101fb050f77e9cffa9047652aa554f27f08554abc03cd770cd84ff9c"
+    }
+  },
+  "r5_before": {
+    "commit": "0c26f3d7fce043cfc467618febd6605d15cf2fb7",
+    "counts": {
+      "tests": 65,
+      "failures": 32,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 33
+    },
+    "sha256": {
+      "junit.xml": "29e152a46fda1cff606043c0064c4def63a2ba5286da59cdb6f5c650dc4751f2",
+      "pytest.log": "e73b636c1fdbc95d1f6d1f175a798877434ab0dba3db4e9339ebfe9bc38be6be"
+    }
+  },
+  "r5_focused_after": {
+    "parent_commit": "0c26f3d7fce043cfc467618febd6605d15cf2fb7",
+    "counts": {
+      "tests": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 49
+    },
+    "sha256": {
+      "junit.xml": "704828cf18691f47a535c7255e5c052b05dbfd7b247ab57f6e09c94ddffd273e",
+      "pytest.log": "e609212223c4f5f9a65ac5c25e3fb415263bd22e87d124f42ec0a39160c89ecf"
+    }
+  },
+  "r5_only_failures_before": {
+    "test_r5_impl3_qa_role_separation": 9,
+    "test_skb_b10_policy_transition_transport": 7,
+    "test_spec_coverage_cancelled_filter": 4
+  },
+  "cases_failed_on_both_controls": [
+    "test_r5_imp2_skip_overrides::test_cognitive_skip_does_not_mask_open_canonical_debt",
+    "test_r5_imp2_skip_overrides::test_spec_cognitive_skip_expired_when_revisit_past",
+    "test_r5_imp2_skip_overrides::test_spec_cognitive_skip_override_full_fields",
+    "test_r5_imp2_skip_overrides::test_spec_skip_filters_to_spec_cards",
+    "test_r5_test1_mcp_skip_fails_closed::test_ts_4eee7e88_clear_cognitive_skip_mcp_fails_closed_ledger_unchanged",
+    "test_r5_test1_mcp_skip_fails_closed::test_ts_4eee7e88_evaluate_bug_skip_actions_fail_closed_ledger_unchanged[no_action]",
+    "test_r5_test1_mcp_skip_fails_closed::test_ts_4eee7e88_evaluate_bug_skip_actions_fail_closed_ledger_unchanged[skip]",
+    "test_r5_test1_mcp_skip_fails_closed::test_ts_4eee7e88_record_cognitive_skip_mcp_fails_closed_ledger_unchanged",
+    "test_r5_test3_human_controls_and_blocker_visibility::test_ts_85e18262_dlq_visible_and_blocking_with_active_skip",
+    "test_r5_test3_human_controls_and_blocker_visibility::test_ts_85e18262_human_skip_cannot_mark_debt_resolved",
+    "test_r5_test3_human_controls_and_blocker_visibility::test_ts_85e18262_open_debt_visible_and_blocking_with_active_skip",
+    "test_r5_test3_human_controls_and_blocker_visibility::test_ts_9455d0bf_human_cognitive_apply_and_remove_audited"
+  ],
+  "changes": [
+    {
+      "authority": "M01/R07",
+      "verification": "Existing policy rejection transport checks resolve the relocated native Core MCP server."
+    },
+    {
+      "authority": "M03/R02/K15",
+      "verification": "Native Q&A services retain both actor fields for same-actor answers, preserve the historical Board flag, and enforce cross-Board access. REST and MCP persist the corresponding answer audit."
+    },
+    {
+      "authority": "M07/R06/K05/A1-06",
+      "verification": "Spec readiness accepts active linked Task, Test and Bug Cards and excludes cancelled and archived Cards."
+    }
+  ],
+  "isolation": "Test runs used independent temporary data and graph roots. The original stores were untouched.",
+  "open": "The 12 cases common to both controls still require diagnosis. This run qualifies the three changed modules. A68 and A92 remain open."
+}

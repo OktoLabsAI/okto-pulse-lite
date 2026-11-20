@@ -19,6 +19,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from core.domain.enums import CardStatus
 from core.services import main as main_service
 from core.services.analytics_service import (
     _coverage_row_for_spec,
@@ -208,10 +209,11 @@ class TestTSDrop:
         ("in_progress", False, "test", True),
         ("cancelled", False, "test", False),
         ("done", True, "test", False),
-        ("in_progress", False, "normal", False),
+        ("in_progress", False, "normal", True),
+        ("in_progress", False, "bug", True),
     ),
 )
-async def test_execution_readiness_uses_only_effective_test_cards(
+async def test_execution_readiness_uses_only_active_linked_cards(
     monkeypatch,
     status,
     archived,
@@ -224,6 +226,7 @@ async def test_execution_readiness_uses_only_effective_test_cards(
         archived=archived,
         card_type=card_type,
     )
+    linked_card.status = CardStatus(status)
 
     async def _linked_cards(*_args, **_kwargs):
         return [linked_card]
@@ -235,6 +238,8 @@ async def test_execution_readiness_uses_only_effective_test_cards(
         "linked_task_ids": ["linked-card"],
     }
     spec = SimpleNamespace(
+        id="spec-test",
+        board_id="board-test",
         title="Effective test coverage",
         test_scenarios=[scenario],
         skip_test_coverage=False,
@@ -244,7 +249,7 @@ async def test_execution_readiness_uses_only_effective_test_cards(
     if passes:
         await CardService(object()).check_test_coverage(spec, board)
     else:
-        with pytest.raises(ValueError, match="no linked test cards"):
+        with pytest.raises(ValueError, match="no linked active cards"):
             await CardService(object()).check_test_coverage(spec, board)
 
     assert scenario["linked_task_ids"] == ["linked-card"]

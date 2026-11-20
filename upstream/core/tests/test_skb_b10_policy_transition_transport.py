@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import pytest
+from repository_checkout_testing import core_source_for
 
 from core.domain.guideline_policy import (
     GuidelineEnforcement,
@@ -29,14 +30,7 @@ from core.inbound.policy_transition_error import (
 )
 
 
-SERVER_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "src"
-    / "okto_pulse"
-    / "core"
-    / "mcp"
-    / "server.py"
-)
+SERVER_PATH = core_source_for(Path(__file__).resolve().parents[1]) / "mcp" / "server.py"
 MCP_MUTATION_HANDLERS = (
     "okto_pulse_move_ideation",
     "okto_pulse_move_refinement",
