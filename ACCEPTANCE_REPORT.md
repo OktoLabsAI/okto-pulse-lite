@@ -528,6 +528,21 @@ share write denial. The installed OpenAPI matched all three pinned operations
 and their referenced schemas.
 [Resource Gate evidence](inventory/r5-resource-gate-rest-verification.json).
 
+The Spec-to-Card Architecture copy supports the legacy array response and
+explicit summary or full projections. Both the pinned and R5 suites passed
+41 tests. The paired test compared native copy metadata, full bodies and
+validation before mutation. The installed wheel copied a Mermaid design by
+its canonical root token and reopened its saved source and provenance after
+restart. OpenAPI retained all 370 paths and 792 existing component schemas.
+The copy operation was the sole changed path and added four schemas.
+[Architecture copy evidence](inventory/r5-architecture-copy-rest-verification.json).
+
+The same installed wheel registered all 290 retained native tool names and
+19 public Lite tools. It resolved the REST destinations of 69 verified tool
+mappings. The registry check verifies routes and schemas. The handler results
+are recorded in the individual preservation reports.
+[Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
+
 The Board-scoped agent mention routes preserve personal comment and Q&A
 mentions, seen history and the unread summary. The SQLite test compared
 the native MCP responses and confirmed literal name matching, including
@@ -941,6 +956,13 @@ empty evidence records a pending verification. The stock baseline Vitest run
 reported 3 failures and 3,102 passes. At the R5 collection checkpoint, Pytest
 discovered 15,674 Core and 7,752 Community tests. Collection does not establish
 passing behavior across those suites.
+
+The complete R5 Vitest run passed 3,101 cases and failed the frontend credential
+gate on a vendored Lodash literal in the generated Mermaid preview. The
+focused rerun passed three cases after matching the exact vendor literal only
+in that bundle. The gate still flags standalone matching values in the same
+file. A new complete run is in progress.
+[Frontend reconciliation evidence](inventory/r5-frontend-vitest-reconciliation.json).
 
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
 failures, 76 errors, 19 skips and two deselections. It used `not e2e and not

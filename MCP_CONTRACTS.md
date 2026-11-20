@@ -15,6 +15,13 @@ Resource Gate summary and N/A lifecycle. Those Resource Gate routes retain
 the full evidence used by the compact next-action projection.
 [Field-level schema differences](contracts/migration/baseline-schema-diffs.json).
 
+For Architecture copy, use the existing Spec-to-Card REST route with
+`profile=summary` for copy metadata or `profile=full` for the full copy
+envelope. The summary links to the read operation that loads the stored
+design and diagram source. Omitting the query parameter returns the design
+array used by the frontend.
+[Architecture copy contract](inventory/r5-architecture-copy-rest-verification.json).
+
 ## Verified read operations
 
 - `pulse_read` resolves a board-scoped entity or context and reads versioned

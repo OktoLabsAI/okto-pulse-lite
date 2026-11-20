@@ -1,0 +1,33 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "authority": [
+    "M01",
+    "A1-10",
+    "A03",
+    "A68"
+  ],
+  "initial_frontend_commit": "1718bbb0",
+  "credential_gate_commit": "0de1f7aa579ba8c7bad742bec177a68611882c0a",
+  "complete_initial_run": {
+    "files": 307,
+    "files_passed": 306,
+    "passed": 3101,
+    "failed": 1,
+    "test_file": "tests/unit/frontendCredentialSurfaceGate.test.ts",
+    "junit_sha256": "8513fd0083db8fcf8ca8f58adbd8c2ecc4e8fdd2b8228a938605510500c7d45d"
+  },
+  "credential_gate_retest": {
+    "passed": 3,
+    "junit_sha256": "f4ac79246166a9296a26d5c4bbece68d0acb9884021d048717de8e61b96e1fe7",
+    "generated_file": "frontend/src/components/architecture/mermaid-preview.generated.js",
+    "generated_file_sha256": "85c1d7c88cce4a8368b6291143bc3cc35dd69a2dfba31b62f96a1c2563fab4bf",
+    "vendor_literal": "__lodash_hash_undefined__",
+    "vendor_package_version": "11.15.0",
+    "literal_occurrences": 11,
+    "standalone_matches_in_same_bundle_still_detected": true
+  },
+  "retained_baseline_test_files_linked": 305,
+  "single_run_pass_on_repaired_commit": false,
+  "coverage_matrix_rows_linked": 610
+}

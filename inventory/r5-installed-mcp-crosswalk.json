@@ -64,11 +64,17 @@
     "okto_pulse_submit_implementation_target_execution_receipt"
   ],
   "installed_rest_routes_for_verified_destinations": {
+    "okto_pulse_activate_default_board_config_version": [
+      "POST /api/v1/default-board-config/versions/{template_id}/activate"
+    ],
     "okto_pulse_annotate_mockup": [
       "POST /api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations"
     ],
     "okto_pulse_archive_topic": [
       "PATCH /api/v1/topics/{topic_id}"
+    ],
+    "okto_pulse_clear_resource_not_applicable": [
+      "DELETE /api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable/{resource_type}"
     ],
     "okto_pulse_confirm_amendment_coverage": [
       "POST /api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation"
@@ -76,11 +82,20 @@
     "okto_pulse_convert_stories_to_ideation": [
       "POST /api/v1/boards/{board_id}/stories/convert-to-ideation"
     ],
+    "okto_pulse_copy_architecture_to_card": [
+      "POST /api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}"
+    ],
     "okto_pulse_copy_mockups_to_card": [
       "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups"
     ],
     "okto_pulse_copy_qa_to_card": [
       "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa"
+    ],
+    "okto_pulse_create_default_board_config_version": [
+      "POST /api/v1/default-board-config/versions"
+    ],
+    "okto_pulse_deactivate_default_board_config_version": [
+      "POST /api/v1/default-board-config/versions/{template_id}/deactivate"
     ],
     "okto_pulse_delete_screen_mockup": [
       "PATCH /api/v1/specs/{spec_id}"
@@ -94,6 +109,9 @@
     "okto_pulse_derive_spec_from_refinement": [
       "POST /api/v1/refinements/{refinement_id}/derive-spec"
     ],
+    "okto_pulse_get_active_default_board_config": [
+      "GET /api/v1/default-board-config/active"
+    ],
     "okto_pulse_get_activity_log": [
       "GET /api/v1/boards/{board_id}/activity",
       "GET /api/v1/cards/{card_id}/activity"
@@ -106,6 +124,9 @@
     "okto_pulse_get_architecture_design_schema": [
       "GET /api/v1/boards/{board_id}/architecture/schema"
     ],
+    "okto_pulse_get_board_default_config_diff": [
+      "GET /api/v1/boards/{board_id}/default-config-diff"
+    ],
     "okto_pulse_get_current_quality_assessment": [
       "GET /api/v1/ideations/{ideation_id}/quality-assessments/current",
       "GET /api/v1/refinements/{refinement_id}/quality-assessments/current",
@@ -113,6 +134,9 @@
     ],
     "okto_pulse_get_my_profile": [
       "GET /api/v1/agents/{agent_id}"
+    ],
+    "okto_pulse_get_resource_gate_summary": [
+      "GET /api/v1/resource-gate/{entity_type}/{entity_id}"
     ],
     "okto_pulse_get_semantic_guideline_waiver": [
       "GET /api/v1/boards/{board_id}/policy-waivers/{waiver_id}"
@@ -195,6 +219,9 @@
     "okto_pulse_list_board_members": [
       "GET /api/v1/boards/{board_id}"
     ],
+    "okto_pulse_list_default_board_config_versions": [
+      "GET /api/v1/default-board-config/versions"
+    ],
     "okto_pulse_list_my_mentions": [
       "GET /api/v1/boards/{board_id}/me/mentions"
     ],
@@ -221,6 +248,9 @@
     ],
     "okto_pulse_mark_as_seen": [
       "POST /api/v1/boards/{board_id}/me/mentions/seen"
+    ],
+    "okto_pulse_mark_resource_not_applicable": [
+      "POST /api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable"
     ],
     "okto_pulse_record_ambiguity_assessment": [
       "POST /api/v1/ideations/{ideation_id}/quality-assessments",
@@ -261,7 +291,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "9482ecba701f34736c9c0b7c0ab114f16650b79b",
-  "wheel_sha256": "77fb50ff331176bb5f07ef7f0452b4187d83d254f9d663128acd247daba0d589",
+  "wheel_source_commit": "b74bdc60ed4819d19790c221a3b2e250d456ec75",
+  "wheel_sha256": "89ea6ed7d9b3eed089e86cbbacb5c4e81d4ef681f706a4d8244548d03deca98e",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

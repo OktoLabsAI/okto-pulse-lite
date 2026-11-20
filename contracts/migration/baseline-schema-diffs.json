@@ -3291,16 +3291,19 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "architecture_warning_acknowledgement",
-      "board_id",
-      "card_id",
-      "design_ids",
-      "profile",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-copy-rest-verification.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}",
+    "rest_field_mapping": {
+      "board_id": "query.board_id verifies source and destination board when supplied. REST also resolves board access from the Card",
+      "spec_id": "path.spec_id",
+      "card_id": "path.card_id within the source Spec",
+      "design_ids": "body.design_ids selects current IDs, root IDs or provenance tokens",
+      "architecture_warning_acknowledgement": "body.architecture_warning_acknowledgement with the existing warning acknowledgement schema",
+      "profile": "query.profile accepts summary or full. The existing unprofiled REST response is the design array"
+    }
   },
   "okto_pulse_copy_mockups_to_card": {
     "destination": "REST/UI-only",
