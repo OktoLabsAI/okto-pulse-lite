@@ -2,8 +2,8 @@
   "total_inventory": 30317,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26748,
-    "MODIFY": 3566,
+    "KEEP": 26743,
+    "MODIFY": 3571,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -2886,7 +2886,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlite_only_boundary.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlite_outbox_event_bus.py": {
       "disposition": "MODIFY",
@@ -24328,7 +24330,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlite_only_boundary.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlite_outbox_event_bus.py": {
       "disposition": "MODIFY",
@@ -26072,7 +26076,9 @@
     },
     "files:community:tests/test_evidence_recovery.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "files:community:tests/test_evidence_v2_adapter.py": {
       "disposition": "KEEP",
@@ -26139,8 +26145,10 @@
       "evidence": []
     },
     "files:community:tests/test_f15_sqlite_only_boundary.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "files:community:tests/test_f16_saas_closure.py": {
       "disposition": "KEEP",
@@ -27155,12 +27163,16 @@
       "evidence": []
     },
     "files:community:tests/test_native_delivery_authority.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "files:community:tests/test_native_delivery_board_isolation.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "files:community:tests/test_native_delivery_currentness.py": {
       "disposition": "KEEP",
@@ -27392,7 +27404,9 @@
     },
     "files:community:tests/test_pulse_outbox_scenario_runner.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "files:community:tests/test_pulse_status_community_scenario_runner.py": {
       "disposition": "KEEP",
@@ -27711,8 +27725,10 @@
       "evidence": []
     },
     "files:community:tests/test_runtime_composition_builder.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "files:community:tests/test_runtime_settings_rest_retirement.py": {
       "disposition": "KEEP",
@@ -27831,8 +27847,10 @@
       "evidence": []
     },
     "files:community:tests/test_skb_b10_policy_transition_rest.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "files:community:tests/test_skb_b11_default_guideline_community.py": {
       "disposition": "MODIFY",
@@ -28163,8 +28181,10 @@
       "evidence": []
     },
     "files:community:tests/test_verification_storage_upgrade.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "files:community:tests/test_worker_runners.py": {
       "disposition": "KEEP",
@@ -53859,47 +53879,69 @@
     },
     "test_baseline:community:tests/test_evidence_recovery.py#test_absent_ledger_remains_absent_without_generating_key": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_evidence_recovery.py#test_current_report_transport_preserves_signed_evidence": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_evidence_recovery.py#test_hardlinked_key_is_refused": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_evidence_recovery.py#test_live_change_after_copy_refuses_publication": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_evidence_recovery.py#test_live_receipt_append_refuses_restore_and_capture_publication": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_evidence_recovery.py#test_missing_key_never_reissues_it": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_evidence_recovery.py#test_nonempty_staging_refuses_capture_without_removing_owned_files": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_evidence_recovery.py#test_retained_tampering_is_rejected": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_evidence_recovery.py#test_roundtrip_preserves_acceptance_and_denial_without_issuing": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_evidence_recovery.py#test_staging_cannot_be_replaced_by_a_regular_file": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_evidence_recovery.py#test_staging_write_invalidates_an_existing_capture_guard": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_evidence_v2_adapter.py#test_absolute_traversal_and_outside_root_are_rejected": {
       "disposition": "KEEP",
@@ -54343,27 +54385,39 @@
     },
     "test_baseline:community:tests/test_f15_sqlite_only_boundary.py#test_f15_audit_blocks_server_database_markers_in_source_and_metadata": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_f15_sqlite_only_boundary.py#test_f15_community_engine_rejects_a_server_database_url": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_f15_sqlite_only_boundary.py#test_f15_community_production_and_metadata_are_sqlite_only": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_f15_sqlite_only_boundary.py#test_f15_dialect_aware_runtime_seams_are_not_blind_spots": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_f15_sqlite_only_boundary.py#test_f15_runtime_suites_stay_local_first": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_f15_sqlite_only_boundary.py#test_f15_skm_portable_seams_do_not_make_server_runtime_selectable": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_f16_saas_closure.py#test_f16_real_core_community_closure_is_terminal": {
       "disposition": "KEEP",
@@ -60795,27 +60849,39 @@
     },
     "test_baseline:community:tests/test_native_delivery_authority.py#test_client_cannot_mint_identity_or_trusted_facts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_native_delivery_authority.py#test_executor_without_target_create_only_binds_existing_target": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_native_delivery_authority.py#test_planner_cannot_gain_execution_authority_through_envelopes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_native_delivery_authority.py#test_tester_can_bind_signed_test_without_implementation_write": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_native_delivery_board_isolation.py#test_existing_foreign_reference_refused_without_partial_write": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_native_delivery_board_isolation.py#test_foreign_detail_cursor_and_cached_read_cannot_cross_board": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_native_delivery_currentness.py#test_actual_branch_and_revert_commits_do_not_imply_integrated_delivery": {
       "disposition": "KEEP",
@@ -61267,23 +61333,33 @@
     },
     "test_baseline:community:tests/test_pulse_outbox_scenario_runner.py#PulseOutboxScenarioTests.test_sc10_full_migration_ordering": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_pulse_outbox_scenario_runner.py#PulseOutboxScenarioTests.test_sc12_admission_scale_diagnostics": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_pulse_outbox_scenario_runner.py#PulseOutboxScenarioTests.test_sc13_event_and_targets": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_pulse_outbox_scenario_runner.py#PulseOutboxScenarioTests.test_sc14_commit_without_kg": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_pulse_outbox_scenario_runner.py#PulseOutboxScenarioTests.test_sc15_redelivery_and_late_event": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_pulse_status_community_scenario_runner.py#PulseCommunityStatusScenarioTests.test_sc08_permission_presets": {
       "disposition": "KEEP",
@@ -63543,31 +63619,45 @@
     },
     "test_baseline:community:tests/test_runtime_composition_builder.py#test_builder_fails_before_app_and_names_missing_required_provider": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_runtime_composition_builder.py#test_builder_returns_complete_immutable_provider_identity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_runtime_composition_builder.py#test_lifespan_applies_persisted_settings_before_background_runtime": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_runtime_composition_builder.py#test_lifespan_uses_the_worker_registry_owned_by_the_app_composition": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_runtime_composition_builder.py#test_main_builds_and_registers_providers_before_create_app": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_runtime_composition_builder.py#test_main_provisions_local_secrets_before_settings_snapshot": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_runtime_composition_builder.py#test_productive_lifespan_initializes_current_schema_before_workers_and_decay_tick": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_runtime_settings_rest_retirement.py#test_edition_keeps_startup_without_hidden_tuning_or_scheduler_effects": {
       "disposition": "KEEP",
@@ -64283,11 +64373,15 @@
     },
     "test_baseline:community:tests/test_skb_b10_policy_transition_rest.py#test_rest_adapter_maps_policy_rejection_to_shared_409_envelope": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b10_policy_transition_rest.py#test_rest_mutations_route_policy_rejection_through_shared_projection": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b11_default_guideline_community.py#test_b11_board_config_import_preserves_exact_pin": {
       "disposition": "KEEP",
@@ -66703,75 +66797,111 @@
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_cli_routes_exact406_with_explicit_ledger_and_prints_only_json": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_converted_seed_public_transport_replay_and_denials": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_current_only_passed_and_failed_seeds_preserve_every_old_row_and_receipt": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_existing_and_racing_output_are_never_replaced": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_interrupted_conversion_never_publishes_partial_target": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_legacy_replay_rejects_changed_or_stale_identity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_migrated_acceptance_cannot_omit_its_snapshot_provenance": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_migrated_failed_fact_has_exact_replay_without_falling_back_to_old_pass": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_migrated_history_authenticates_only_seeded_facts_without_reviving_old_pass": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_migrated_read_reauthenticates_original_receipt_and_fails_closed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_missing_ledger_keeps_proof_unqualified_without_creating_key_or_receipts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_native_owner_exact_migrated_replay_is_noop_and_retains_identity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_new_publication_supersedes_only_matching_seed_basis": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_original_and_new_storage_are_admitted_only_by_matching_format": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_pending_wal_is_preserved_without_modifying_source_sidecars": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_source_change_after_seeding_is_detected_before_exclusive_publication": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_unknown_or_corrupt_source_is_refused_without_publication": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_storage_upgrade.py#test_valid_legacy_signature_issued_after_conversion_cannot_mint_authority": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-fixed-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_worker_runners.py#test_consolidation_runner_notify_is_thread_safe": {
       "disposition": "KEEP",

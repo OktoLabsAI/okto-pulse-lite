@@ -1001,6 +1001,22 @@ of the launcher installed from the current wheel. Two graph-backed Learning
 tests also passed with the relocated Core helper in the current layout.
 [Broad Community result](inventory/r5-community-broad-regression.json).
 
+A detached R5 checkout reproduced 29 verification storage setup errors.
+The fixture only copied its source to schema 408. It now follows the verified
+copy chain through schema 411 and checks admission before opening sessions.
+All 42 migration tests passed, including retained receipt checks and 16
+REST and native MCP replay or denial cases. The fixed checkout also passed
+67 native Delivery and evidence recovery tests.
+
+The SQLite-only audit now scans the relocated Community package. It covered
+all 377 R5 runtime Python files, compared with 347 in the pinned Community
+package. Both runs examined the two project metadata files and found no
+server database activation. All 21 SQLite boundary, policy projection and
+composition checks passed on both versions.
+Five Card status normalization and outbox scenarios also passed with Core
+and Community resolved from the same detached R5 checkout.
+[Fixed Community reconciliation](inventory/r5-community-fixed-reconciliation.json).
+
 The earlier Core log recorded 25 Readiness scenario failures at checkout
 selection and nine Card status failures at the old source path assertion.
 The retained scenarios now use the monorepo-aware checkout resolver. The

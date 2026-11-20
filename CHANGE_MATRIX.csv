@@ -6372,7 +6372,7 @@ files:community:tests/test_f11_community_telemetry_vertical.py,community,tests/t
 files:community:tests/test_f12_community_inbound_adapters.py,community,tests/test_f12_community_inbound_adapters.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_f13_adapter_provenance.py,community,tests/test_f13_adapter_provenance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_f14_distribution_packaging.py,community,tests/test_f14_distribution_packaging.py,,MODIFY,M01/R07,"Verify the merged manifest, lock, wheel, installed app and Core import restrictions."
-files:community:tests/test_f15_sqlite_only_boundary.py,community,tests/test_f15_sqlite_only_boundary.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_f15_sqlite_only_boundary.py,community,tests/test_f15_sqlite_only_boundary.py,,MODIFY,M01,Inspect the relocated Community package with the existing qualification assertions.
 files:community:tests/test_f16_saas_closure.py,community,tests/test_f16_saas_closure.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_f3_application_persistence_retirement.py,community,tests/test_f3_application_persistence_retirement.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_f3_critical_context_retirement.py,community,tests/test_f3_critical_context_retirement.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6626,7 +6626,7 @@ files:community:tests/test_native_continuous_cost.py,community,tests/test_native
 files:community:tests/test_native_crash_diagnostics.py,community,tests/test_native_crash_diagnostics.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_native_criterion_applicability.py,community,tests/test_native_criterion_applicability.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_native_decision_chain.py,community,tests/test_native_decision_chain.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_native_delivery_authority.py,community,tests/test_native_delivery_authority.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_native_delivery_authority.py,community,tests/test_native_delivery_authority.py,,MODIFY,M01/K15,Use the edition's write-transaction boundary and current native batch envelope in the authority fixture.
 files:community:tests/test_native_delivery_board_isolation.py,community,tests/test_native_delivery_board_isolation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_native_delivery_currentness.py,community,tests/test_native_delivery_currentness.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_native_delivery_envelope_parity.py,community,tests/test_native_delivery_envelope_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6765,7 +6765,7 @@ files:community:tests/test_routed_graph_shutdown.py,community,tests/test_routed_
 files:community:tests/test_routed_graph_transaction.py,community,tests/test_routed_graph_transaction.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_routed_quarantine_restore.py,community,tests/test_routed_quarantine_restore.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_runtime.py,community,tests/test_runtime.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_runtime_composition_builder.py,community,tests/test_runtime_composition_builder.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_runtime_composition_builder.py,community,tests/test_runtime_composition_builder.py,,MODIFY,M01,Inspect the relocated Community package with the existing qualification assertions.
 files:community:tests/test_runtime_settings_rest_retirement.py,community,tests/test_runtime_settings_rest_retirement.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_runtime_settings_snapshot_persistence.py,community,tests/test_runtime_settings_snapshot_persistence.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_s03_auth_adapter.py,community,tests/test_s03_auth_adapter.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6795,7 +6795,7 @@ files:community:tests/test_skb_b08_policy_snapshot_mutex.py,community,tests/test
 files:community:tests/test_skb_b08_policy_subject_relations.py,community,tests/test_skb_b08_policy_subject_relations.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_skb_b09_policy_waiver_persistence.py,community,tests/test_skb_b09_policy_waiver_persistence.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_skb_b10_policy_subject_snapshot.py,community,tests/test_skb_b10_policy_subject_snapshot.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_skb_b10_policy_transition_rest.py,community,tests/test_skb_b10_policy_transition_rest.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_skb_b10_policy_transition_rest.py,community,tests/test_skb_b10_policy_transition_rest.py,,MODIFY,M01,Inspect the relocated Community package with the existing qualification assertions.
 files:community:tests/test_skb_b11_default_guideline_community.py,community,tests/test_skb_b11_default_guideline_community.py,,MODIFY,A1-12,Verify the default pin and its provenance remain in history after unlink.
 files:community:tests/test_skb_b12_guideline_import_export_persistence.py,community,tests/test_skb_b12_guideline_import_export_persistence.py,,MODIFY,A1-13,Check atomic text import and historical metric readback after SQLite reconnection.
 files:community:tests/test_skb_b13_policy_governance_rest.py,community,tests/test_skb_b13_policy_governance_rest.py,,MODIFY,A1-13,Verify metric authoring restrictions and preservation of metric fields in impact and export responses.
@@ -6878,7 +6878,7 @@ files:community:tests/test_verification_history_erasure.py,community,tests/test_
 files:community:tests/test_verification_issuance_rest_transactions.py,community,tests/test_verification_issuance_rest_transactions.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_verification_report_admission.py,community,tests/test_verification_report_admission.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_verification_start_transition.py,community,tests/test_verification_start_transition.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_verification_storage_upgrade.py,community,tests/test_verification_storage_upgrade.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_verification_storage_upgrade.py,community,tests/test_verification_storage_upgrade.py,,MODIFY,M01/K15,Run the preserved replay and denial cases on a verified copy of the current SQLite format.
 files:community:tests/test_worker_runners.py,community,tests/test_worker_runners.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_worker_shutdown_fail_closed.py,community,tests/test_worker_shutdown_fail_closed.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/verification_report_fixtures.py,community,tests/verification_report_fixtures.py,,KEEP,DEFAULT KEEP,Baseline preservation

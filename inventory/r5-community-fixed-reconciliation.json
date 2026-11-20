@@ -1,0 +1,100 @@
+{
+  "authority": [
+    "M01",
+    "K15",
+    "A03",
+    "A04",
+    "A39",
+    "A40",
+    "A46",
+    "A50",
+    "A68",
+    "A92"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "fixed_source_commit": "3d90846054bc51138d59a09655699fec2309ec2b",
+  "unchanged_control_source_commit": "1ed4bb3bf9b7bd2f8266ec24325d4f64f3aabe58",
+  "verification_storage_before": {
+    "passed": 13,
+    "errors": 29,
+    "seconds": 83.532,
+    "junit_sha256": "b33dac1f90957599194de9a0e383e8a84d2b92edbbbe43c45127f0dbeb41249d"
+  },
+  "verification_storage_after": {
+    "passed": 42,
+    "errors": 0,
+    "seconds": 176.233,
+    "junit_sha256": "dc173ec149c2280d16109b1cd14d5c162cbdd179e498f31164e39ded4ac1b4c4",
+    "source_schema": 406,
+    "copy_formats": [
+      407,
+      408,
+      409,
+      410,
+      411
+    ],
+    "historical_source_and_receipt_integrity_checked": true,
+    "current_schema_admission_checked": true,
+    "rest_and_native_mcp_replay_and_denial_cases": 16,
+    "cases_recovered": 29
+  },
+  "native_delivery_and_evidence_recovery": {
+    "source_commit": "1ed4bb3bf9b7bd2f8266ec24325d4f64f3aabe58",
+    "passed": 67,
+    "errors": 0,
+    "seconds": 184.428,
+    "junit_sha256": "6ffda5d703ea9ceddc5a54aecfa9ba9ba8dcc7d85208030940165e94ef91a049"
+  },
+  "relocated_policy_and_composition": {
+    "passed": 15,
+    "errors": 0,
+    "seconds": 8.671,
+    "junit_sha256": "b4a55dbe6ed4d07d505931d1b8e207e1e00bdcedf5f10ccbcdabe1969ac7bc83"
+  },
+  "sqlite_only_boundary": {
+    "r5_tests": {
+      "passed": 6,
+      "errors": 0,
+      "seconds": 11.394,
+      "junit_sha256": "386ee605ec9dd8979901934d1c35badccba50c824ef627ba4c6a4e788fe5474f"
+    },
+    "audit": {
+      "pinned": {
+        "runtime_python_files": 347,
+        "project_metadata_files": [
+          "pyproject.toml",
+          "uv.lock"
+        ],
+        "findings": 0,
+        "inventory_sha256": "ee36c509f8a809fd670f9f37e2fb0f71d00caf65718c065de0ceca01f1095da4"
+      },
+      "current": {
+        "runtime_python_files": 377,
+        "project_metadata_files": [
+          "pyproject.toml",
+          "uv.lock"
+        ],
+        "findings": 0,
+        "inventory_sha256": "01774be9ac3b32007e3150f1da039602dd6c5ebb17cddc1a7a450a0836cd4eab"
+      }
+    },
+    "portable_and_runtime_seams_preserved": true
+  },
+  "pinned_tests_for_the_three_boundary_suites": {
+    "passed": 21,
+    "errors": 0,
+    "seconds": 17.387,
+    "junit_sha256": "67b82856dc30c5b604afedd4145b65b85364738b4916a2c31acd2adc41bb61d0"
+  },
+  "coverage_matrix_rows_linked": 65,
+  "original_stores_used": false,
+  "normalization_outbox_scenarios": {
+    "source_commit": "1ed4bb3bf9b7bd2f8266ec24325d4f64f3aabe58",
+    "passed": 5,
+    "seconds": 157.019,
+    "junit_sha256": "cae4427b1304a68bdb886a6ba917e286de2ceea1d9c03c74a307114b85197843",
+    "suite": "tests/test_pulse_outbox_scenario_runner.py",
+    "core_checkout_kind": "same detached monorepo revision as Community"
+  }
+}

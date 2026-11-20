@@ -995,6 +995,24 @@ FILE_DELTAS = {
         "M01/K15",
         "Supply the existing verification reservation contract in the retained evidence recovery fixture.",
     ),
+    **{
+        ("community", f"tests/{name}"): (
+            "M01", "Inspect the relocated Community package with the existing qualification assertions.",
+        )
+        for name in (
+            "test_f15_sqlite_only_boundary.py",
+            "test_runtime_composition_builder.py",
+            "test_skb_b10_policy_transition_rest.py",
+        )
+    },
+    ("community", "tests/test_native_delivery_authority.py"): (
+        "M01/K15",
+        "Use the edition's write-transaction boundary and current native batch envelope in the authority fixture.",
+    ),
+    ("community", "tests/test_verification_storage_upgrade.py"): (
+        "M01/K15",
+        "Run the preserved replay and denial cases on a verified copy of the current SQLite format.",
+    ),
     ("core", "src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py"): RESOURCE_ACTIONS_DELTA,
     ("community", "src/okto_pulse/community/api/amendment_revisions.py"): AMENDMENT_COVERAGE_DELTA,
     ("community", "frontend/src/components/kanban/PathBRemediationPanel.tsx"): AMENDMENT_COVERAGE_DELTA,
