@@ -87,6 +87,13 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_card_cross_board_hardening.py": {
+        "test_delete_bug_has_no_retired_lane_lookup",
+    },
+    "tests/test_r01a_mcp_card_uow.py": {
+        "test_card_reads_expose_same_subject_version",
+        "test_move_tool_forwards_typed_delivery_selection_to_report_writer",
+    },
     "tests/test_spec_dependencies_core.py": {
         "test_only_validated_to_in_progress_starts_spec_execution",
     },
@@ -1279,7 +1286,10 @@ FILE_DELTAS = {
         "M02/R08/K17", "Verify that both scoped deletion and the REST collection writer invalidate each Card traceability projection.",
     ),
     ("core", "tests/test_card_cross_board_hardening.py"): (
-        "M01/M02/R08/K17", "Use the current Knowledge read contract and compare Card conclusions and activity with the retained native MCP readers.",
+        "M01/M02/R08/K17", "Compose the current principal and Knowledge providers for Card conclusion, activity and deletion checks.",
+    ),
+    ("core", "tests/test_r01a_mcp_card_uow.py"): (
+        "M01/M02/M08/K15/K17", "Compose the full Knowledge read and a requirement-linked Card to verify subject version and persisted delivery selection.",
     ),
     ("core", "tests/test_bug_evaluate_s2.py"): (
         "M02/M11/R08/K17", "Compare the retained REST and native MCP Bug evaluation verdict on the same persisted debt and pending item.",

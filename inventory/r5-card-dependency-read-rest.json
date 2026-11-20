@@ -222,5 +222,40 @@
   ],
   "installed_verified_rest_mappings": 88,
   "previous_verified_rest_mappings_identical": true,
-  "original_stores_used": false
+  "original_stores_used": false,
+  "fixture_requalification": {
+    "source_commit": "9f08c43fecd246f71329370354b742410ce3bf3d",
+    "same_41_case_identities": true,
+    "case_set_sha256": "a3dee3ec55260f139b7ab33d4ea103a74f4488635f50eb97783c9c6658b94fe0",
+    "control": {
+      "passed": 36,
+      "failed": 5,
+      "errors": 0,
+      "seconds": 78.407,
+      "junit_sha256": "6a4fe96d28afc2045c9e3c9ee94c654350eeeb2a4e2eee0fc0f11a619766c0b7"
+    },
+    "qualified": {
+      "passed": 41,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 67.816,
+      "junit_sha256": "b555023a62a1396b1f23e3ff2c52f47927d04efdbb312048dd13aef70781f53e",
+      "log_sha256": "290577671990aa81cf769851e78c46e81334bccb3edb6478259c03542189bd45"
+    },
+    "recovered_cases": [
+      "upstream.core.tests.test_card_cross_board_hardening::test_delete_bug_has_no_retired_lane_lookup[rest]",
+      "upstream.core.tests.test_card_cross_board_hardening::test_native_rest_preserves_bug_conclusion_details",
+      "upstream.core.tests.test_card_cross_board_hardening::test_native_rest_preserves_card_scoped_activity",
+      "upstream.core.tests.test_r01a_mcp_card_uow::test_card_reads_expose_same_subject_version",
+      "upstream.core.tests.test_r01a_mcp_card_uow::test_move_tool_forwards_typed_delivery_selection_to_report_writer"
+    ],
+    "new_failures": [],
+    "changes": [
+      "Use the test harness transaction and the shared REST principal dependency for existing Card reads and deletion.",
+      "Compose the Resource Gate provider for native full context and the REST Card reader. The tests compare preserved history and the committed subject version.",
+      "Seed an active requirement link for the report submission so the runtime applies its deterministic gate. Assert the sealed selection and the persisted manifest."
+    ],
+    "runtime_sources_changed": false,
+    "original_stores_used": false
+  }
 }

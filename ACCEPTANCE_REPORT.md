@@ -703,9 +703,10 @@ Board-assigned agents can read Card prerequisites, dependents and advance
 readiness together through the native projection. The installed wheel
 verified Board assignment, blocker titles, inaccessible subjects and the two
 existing operator reads. OpenAPI added that route and its three referenced
-schemas, bringing the totals to 376 paths and 804 schemas. The expanded
-Card group passed 36 cases. Its five failures also occurred with the same
-messages in the detached control. Those cases remain open.
+schemas, bringing the totals to 376 paths and 804 schemas. The same 41 Card
+cases passed after composing the REST principal and Resource Gate fixtures and
+linking the report fixture to a requirement. This recovered the five previously
+failing cases, including native delivery selection and its persisted manifest.
 [Card dependency read evidence](inventory/r5-card-dependency-read-rest.json).
 
 The latest installed registry check found all 290 retained native tool names,
