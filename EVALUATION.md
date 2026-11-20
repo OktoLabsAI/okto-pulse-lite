@@ -46,3 +46,32 @@ request. The preflight covered local inference and tool-call parsing.
 [Preflight measurements](inventory/r5-local-model-preflight.json) ·
 [Pinned model](https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/tree/8d43d974efc48399cb58957ad49c8b26bf5a109c) ·
 [Runtime release](https://github.com/ggml-org/llama.cpp/releases/tag/b12556).
+
+## Local Story comparison
+
+Each scenario receives the same synthetic request to locate a Topic, save one
+draft Story, and read it back. The final answer identifies the saved IDs and
+the ordinary next lifecycle state. The direct run receives the lifecycle
+instruction and uses two local tools backed by a JSON ledger. The Pulse runs
+receive their authenticated MCP tool catalog, initialize instructions and
+available resource URIs. They share a helper for reading a published resource.
+Only the selected Story operations can write to the disposable fixture Boards.
+Both installed editions verified the authenticated Topic lookup, draft creation
+and Story readback before the model run. [Benchmark runner](scripts/benchmark_local_model.py).
+
+The runner scores three tasks against stored data and observed tool results.
+It measures lifecycle guidance and plain JSON format separately. Token totals
+come from the model server and include repeated input and cached input. Latency
+starts with the first model request and includes tool dispatch and readback.
+Server startup, seeding and the initial template token count are outside this
+timer. Tool errors use all attempted calls as the denominator.
+
+The first full Pulse prompt rendered to 77,174 tokens with the model's
+tokenizer. This exceeded the preflight context of 65,536 tokens. The comparison
+uses 98,304 tokens for all three scenarios, with the complete catalogs.
+
+The direct run completed three of three tasks, chose `triage` as the next
+state and returned plain JSON. It made three tool calls with zero tool errors
+in 28.984 seconds. The model reported 4,029 prompt and 372 completion tokens,
+including 2,787 cached prompt tokens. The Pulse model comparison is in progress.
+[Story benchmark measurements](inventory/r5-local-story-evaluation.json).

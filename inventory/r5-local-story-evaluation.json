@@ -1,0 +1,123 @@
+{
+  "benchmark_source_commit": "ba3111f28813f34801744232205ed63abd0e1fbb",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lite_wheel_source_commit": "a82779ca6e1026f142cdea317828ddcd1576534a",
+  "lite_wheel_sha256": "f7aa4248c4c5221dc747421132ab95756d2939f95082ff4397a29fa8964c6f2c",
+  "model_preflight": "inventory/r5-local-model-preflight.json",
+  "context_tokens": 98304,
+  "preflight": {
+    "baseline": {
+      "catalog_count": 290,
+      "resources": 54,
+      "topics": 3,
+      "authenticated_mcp_topic_list_draft_create_and_story_readback": true
+    },
+    "lite": {
+      "catalog_count": 19,
+      "resources": 8,
+      "topics": 3,
+      "authenticated_mcp_topic_list_draft_create_and_story_readback": true
+    }
+  },
+  "results": {
+    "direct": {
+      "variant": "direct",
+      "catalog_count": 0,
+      "resources": 0,
+      "model_visible_tools": 2,
+      "catalog_sha256": "8560bd03f161081837fe2e4a95579f39a85af9b24e5033c4d1e2f7f4b1ad31a1",
+      "initial_rendered_prompt_tokens": 577,
+      "context_tokens": 98304,
+      "max_turns": 8,
+      "turns": [
+        {
+          "usage": {
+            "completion_tokens": 60,
+            "prompt_tokens": 577,
+            "total_tokens": 637,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 6.641,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "usage": {
+            "completion_tokens": 149,
+            "prompt_tokens": 818,
+            "total_tokens": 967,
+            "prompt_tokens_details": {
+              "cached_tokens": 636
+            }
+          },
+          "seconds": 10.609,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "usage": {
+            "completion_tokens": 60,
+            "prompt_tokens": 1126,
+            "total_tokens": 1186,
+            "prompt_tokens_details": {
+              "cached_tokens": 966
+            }
+          },
+          "seconds": 4.218,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "usage": {
+            "completion_tokens": 103,
+            "prompt_tokens": 1508,
+            "total_tokens": 1611,
+            "prompt_tokens_details": {
+              "cached_tokens": 1185
+            }
+          },
+          "seconds": 7.484,
+          "finish_reason": "stop"
+        }
+      ],
+      "tool_calls": [
+        {
+          "name": "read_local_project",
+          "error": false,
+          "seconds": 0.0,
+          "result_sha256": "80cbed47315fd1c93473d992ae7752b526c20409bd24609082a52eb0684784ac"
+        },
+        {
+          "name": "save_draft_story",
+          "error": false,
+          "seconds": 0.0,
+          "result_sha256": "31b9a7c8555ba0920ab4ca9211539af9e3ea589f6afaea826dd6670fab3a5a45"
+        },
+        {
+          "name": "read_local_project",
+          "error": false,
+          "seconds": 0.016,
+          "result_sha256": "1e1554571caa4800919db1bc108abf5e2126c0f27e3da81d6f57b4fa10c89a38"
+        }
+      ],
+      "final": "{\n  \"topic_id\": \"cf1f1dff-5a5f-48f7-b9ab-66e25228a214\",\n  \"story_id\": \"0a3b0782-9a79-4cf1-969a-2db7056242ff\",\n  \"state\": \"draft\",\n  \"next_story_state\": \"triage\"\n}",
+      "tasks": {
+        "discover_topic": true,
+        "persist_one_draft": true,
+        "verify_saved_story": true
+      },
+      "tasks_completed": 3,
+      "plain_json_response": true,
+      "next_story_state_correct": true,
+      "seconds": 28.984,
+      "tool_errors": 0,
+      "tool_error_rate": 0.0,
+      "tokens": {
+        "prompt_tokens": 4029,
+        "completion_tokens": 372,
+        "total_tokens": 4401,
+        "cached_prompt_tokens": 2787
+      }
+    }
+  }
+}

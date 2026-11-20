@@ -1,0 +1,16 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_scope": "Earlier R5 worktree state during reconciliation. Later source commits require their own regression run.",
+  "selector": "upstream/core/tests",
+  "marker_expression": "not e2e and not stress",
+  "passed": 15082,
+  "failed": 500,
+  "errors": 76,
+  "skipped": 19,
+  "deselected": 2,
+  "warnings": 12,
+  "duration_seconds": 20302.67,
+  "source_log_snapshot_sha256": "75c3c7acd7a95a4cfe01a8c187d5720d2bf24b90b0ee64326c5fb6145fa0772b",
+  "result": "failed"
+}

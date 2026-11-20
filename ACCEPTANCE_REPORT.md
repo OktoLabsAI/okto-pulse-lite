@@ -857,6 +857,13 @@ reported 3 failures and 3,102 passes. At the R5 collection checkpoint, Pytest
 discovered 15,674 Core and 7,752 Community tests. Collection does not establish
 passing behavior across those suites.
 
+The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
+failures, 76 errors, 19 skips and two deselections. It used `not e2e and not
+stress`. The summary includes retained tests that still targeted the old
+checkout layout. The Core and Community suites still require verification
+against the final candidate.
+[Broad Core result](inventory/r5-core-broad-regression.json).
+
 The full pinned Core suite completed with 11,175 passes, 138 failures,
 10 skips and 4,459 errors. The session fixture attributed 4,458 setup errors
 to a test changing the process-level `DATABASE_URL` away from the isolated
