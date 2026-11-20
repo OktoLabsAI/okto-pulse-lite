@@ -407,6 +407,11 @@ projections and verifies writer admission on both mutation transports.
 The three Community Code Traceability E2E tests passed, covering graph
 rebuild and transport parity. The two Core graph pipeline and destructive
 release stress tests passed with temporary stores.
+The SK-M PostgreSQL test passed against a disposable PostgreSQL 17
+container. It confirmed that `CommunityUnitOfWork.begin_consistent_read`
+sets `REPEATABLE READ` before the first query. The test used a loopback
+binding and a temporary in-memory volume.
+[PostgreSQL isolation test](tests/test_skm_spec_dependency_postgresql.py).
 The authored-Learning recovery case passed on its own after an earlier
 concurrent run reported `pool_open_failed`. Both signed delivery closeout
 cases still fail with `delivery_current_verified_test_and_implementation_required`.
