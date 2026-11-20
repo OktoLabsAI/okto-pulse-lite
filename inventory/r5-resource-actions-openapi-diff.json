@@ -1,0 +1,408 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "K09",
+    "K17",
+    "A1-09"
+  ],
+  "source_commit": "e75ee82bc2a9635e74f11b376f4ad02a27daf0fb",
+  "wheel_sha256": "036a74fdf5f0cb653b917c4458af4a0f020885506b80c48382ea226234f15ffa",
+  "before_wheel_source_commit": "a6569c01e4e52f4f6dd71ad305a67eaf51d091f8",
+  "before_wheel_sha256": "8549cbdcb2037e50ff298b33fb3be4dfcbaf0614a01fc9e3c00ec00ab50221cc",
+  "unchanged_path_count": 347,
+  "unchanged_component_schema_count": 737,
+  "changed_existing_paths": [],
+  "changed_existing_component_schemas": [],
+  "added_operations": {
+    "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa": {
+      "tags": [
+        "resource-actions"
+      ],
+      "summary": "Copy Answered Spec Qa To Card",
+      "description": "Copy answered Spec Q&A into one traceable Card comment.",
+      "operationId": "copy_answered_spec_qa_to_card_api_v1_boards__board_id__specs__spec_id__cards__card_id__copy_answered_qa_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "spec_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Spec Id"
+          }
+        },
+        {
+          "name": "card_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Card Id"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyAnsweredSpecQaResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups": {
+      "tags": [
+        "resource-actions"
+      ],
+      "summary": "Copy Spec Mockups To Card",
+      "description": "Copy direct and inherited mockups as governed Card snapshots.",
+      "operationId": "copy_spec_mockups_to_card_api_v1_boards__board_id__specs__spec_id__cards__card_id__copy_mockups_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "spec_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Spec Id"
+          }
+        },
+        {
+          "name": "card_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Card Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/CopySpecMockupsRequest"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Payload"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopySpecMockupsResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations": {
+      "tags": [
+        "resource-actions"
+      ],
+      "summary": "Append Screen Mockup Annotation",
+      "description": "Append an authored note to a source screen in the selected Board.",
+      "operationId": "append_screen_mockup_annotation_api_v1_boards__board_id___entity_type___entity_id__screen_mockups__screen_id__annotations_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "entity_type",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "enum": [
+              "spec",
+              "ideation",
+              "refinement",
+              "card",
+              "story"
+            ],
+            "type": "string",
+            "title": "Entity Type"
+          }
+        },
+        {
+          "name": "entity_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Entity Id"
+          }
+        },
+        {
+          "name": "screen_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Screen Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AnnotationRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnotationResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_component_schemas": {
+    "AnnotationRequest": {
+      "properties": {
+        "text": {
+          "type": "string",
+          "title": "Text"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "title": "AnnotationRequest"
+    },
+    "AnnotationResponse": {
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "const": true,
+          "title": "Success"
+        },
+        "annotation": {
+          "$ref": "#/components/schemas/MockupAnnotation"
+        }
+      },
+      "type": "object",
+      "required": [
+        "success",
+        "annotation"
+      ],
+      "title": "AnnotationResponse"
+    },
+    "CopyAnsweredSpecQaResponse": {
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "const": true,
+          "title": "Success"
+        },
+        "copied": {
+          "type": "integer",
+          "title": "Copied"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "const": "no_answered_qa"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "type": "object",
+      "required": [
+        "success",
+        "copied"
+      ],
+      "title": "CopyAnsweredSpecQaResponse"
+    },
+    "CopySpecMockupsRequest": {
+      "properties": {
+        "screen_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Screen Ids"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "CopySpecMockupsRequest"
+    },
+    "CopySpecMockupsResponse": {
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "const": true,
+          "title": "Success"
+        },
+        "copied": {
+          "type": "integer",
+          "title": "Copied"
+        },
+        "total_on_card": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total On Card"
+        },
+        "fallback": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fallback"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "not_applicable",
+                "no_resource_required"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "resource_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "const": "mockup"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resource Type"
+        }
+      },
+      "type": "object",
+      "required": [
+        "success",
+        "copied"
+      ],
+      "title": "CopySpecMockupsResponse"
+    }
+  }
+}

@@ -412,8 +412,8 @@ installed from the pinned repositories.
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
-descriptions in the Delivery report input. Thirty-six legacy tools now
-have explicit destinations across 47 installed REST operations. The 42
+descriptions in the Delivery report input. Forty legacy tools now have
+explicit destinations across 51 installed REST operations. The 42
 Story, Topic and derivation tests and 152 Quality Assessment and
 policy-waiver tests passed. The follow-up passed 116 Spec, scenario and
 regression tests and two comparisons of persisted Ideation and Refinement
@@ -439,7 +439,7 @@ through the existing ledger serializer. The 16 Bug evaluation tests
 passed, including the same persisted technical-debt verdict on REST and
 native MCP. The seven Knowledge mappings record their scope, including
 the REST list projection of tracked readiness items, the human skip and
-reopen operations and the read-only query. A44 remains partial with 21
+reopen operations and the read-only query. A44 remains partial with 17
 REST/UI-only rows that still need a route candidate and with field-level
 mappings in progress.
 [Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
@@ -469,6 +469,23 @@ confirmation, and the preview advanced from `coverage_pending` to
 `path_b_ready`.
 [Installed amendment coverage OpenAPI diff](inventory/r5-amendment-coverage-openapi-diff.json) and
 [installed Path B verification](inventory/r5-amendment-coverage-verification.json).
+
+The installed resource actions persist source annotations and copy
+Spec mockups and answered Q&A to a Card in the same Board. The 48
+resource and gate tests passed, including inherited mockups and all
+four source entity types. A disposable SQLite run verified attribution,
+rejection of invalid selections, duplicate snapshot prevention, the
+read-only Card snapshot and one comment from answered Q&A. The OpenAPI
+comparison found three added operations and retained all 347 existing
+paths and 737 component schemas.
+[Resource action evidence](inventory/r5-resource-actions-verification.json) and
+[installed OpenAPI diff](inventory/r5-resource-actions-openapi-diff.json).
+
+The 94 Spec CRUD and structured entity tests passed. Collection updates
+hard-remove Business Rules and API Contracts. The versioned Decision
+operation retains the revoked record after impact acknowledgement.
+[Collection tests](upstream/core/tests/test_r01a_spec_crud_uow.py) and
+[Decision tests](upstream/core/tests/test_spec_structured_entities.py).
 The cross-surface A92 audit remains open.
 
 The Knowledge search and proposal handlers now use the Core application's

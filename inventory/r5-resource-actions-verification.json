@@ -1,0 +1,37 @@
+{
+  "acceptance": ["A26", "A44", "A45", "A88", "A92"],
+  "authority": ["M02", "R08", "K09", "K17", "A1-09"],
+  "source_commit": "e75ee82bc2a9635e74f11b376f4ad02a27daf0fb",
+  "wheel_sha256": "036a74fdf5f0cb653b917c4458af4a0f020885506b80c48382ea226234f15ffa",
+  "installed_archive_members_verified": 1471,
+  "destinations": {
+    "okto_pulse_annotate_mockup": "POST /api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations",
+    "okto_pulse_copy_mockups_to_card": "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups",
+    "okto_pulse_copy_qa_to_card": "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa"
+  },
+  "source_tests": {
+    "passed": 48,
+    "files": [
+      "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py",
+      "upstream/core/tests/test_r3_imp2_copy_effective_fallback.py",
+      "upstream/core/tests/test_mockup_design_system_gate.py",
+      "upstream/core/tests/test_admin_catalog_scope_hardening.py"
+    ],
+    "scopes": ["Spec", "Story", "Ideation", "Refinement"],
+    "coverage": "Board containment, source annotation, direct plus inherited mockups, empty outcomes, and Design System gates."
+  },
+  "installed_sqlite": {
+    "store": "Fresh disposable Windows CLI data home.",
+    "fixture": "Created the Spec, its source screen and Q&A through REST. Seeded a same-Board Card in the disposable SQLite store.",
+    "annotation_attributed_to_local_operator": true,
+    "caller_supplied_author_status": 422,
+    "invalid_selection_status": 422,
+    "repeat_copy_prevented_duplicate_snapshot": true,
+    "card_snapshot_annotation_status": 409,
+    "answered_qa_comments": 1,
+    "unanswered_question_excluded": true,
+    "source_annotation_snapshot_and_comment_verified_in_sqlite": true,
+    "exit_code": 0
+  },
+  "openapi_diff": "inventory/r5-resource-actions-openapi-diff.json"
+}

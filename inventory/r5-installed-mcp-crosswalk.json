@@ -64,6 +64,9 @@
     "okto_pulse_submit_implementation_target_execution_receipt"
   ],
   "installed_rest_routes_for_verified_destinations": {
+    "okto_pulse_annotate_mockup": [
+      "POST /api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations"
+    ],
     "okto_pulse_archive_topic": [
       "PATCH /api/v1/topics/{topic_id}"
     ],
@@ -72,6 +75,12 @@
     ],
     "okto_pulse_convert_stories_to_ideation": [
       "POST /api/v1/boards/{board_id}/stories/convert-to-ideation"
+    ],
+    "okto_pulse_copy_mockups_to_card": [
+      "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups"
+    ],
+    "okto_pulse_copy_qa_to_card": [
+      "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa"
     ],
     "okto_pulse_delete_screen_mockup": [
       "PATCH /api/v1/specs/{spec_id}"
@@ -159,6 +168,11 @@
       "POST /api/v1/ideations/{ideation_id}/quality-assessments",
       "POST /api/v1/refinements/{refinement_id}/quality-assessments"
     ],
+    "okto_pulse_remove_spec_entity": [
+      "PATCH /api/v1/specs/{spec_id}",
+      "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview",
+      "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"
+    ],
     "okto_pulse_request_semantic_guideline_waiver": [
       "POST /api/v1/boards/{board_id}/policy-waivers"
     ],
@@ -187,9 +201,6 @@
     ]
   },
   "rest_ui_only_without_route_candidates": [
-    "okto_pulse_annotate_mockup",
-    "okto_pulse_copy_mockups_to_card",
-    "okto_pulse_copy_qa_to_card",
     "okto_pulse_get_architecture_design_schema",
     "okto_pulse_get_unseen_summary",
     "okto_pulse_kg_abort_consolidation",
@@ -206,12 +217,11 @@
     "okto_pulse_kg_update_cognitive_pending_item",
     "okto_pulse_kg_verify_grounding",
     "okto_pulse_list_my_mentions",
-    "okto_pulse_mark_as_seen",
-    "okto_pulse_remove_spec_entity"
+    "okto_pulse_mark_as_seen"
   ],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "a6569c01e4e52f4f6dd71ad305a67eaf51d091f8",
-  "wheel_sha256": "8549cbdcb2037e50ff298b33fb3be4dfcbaf0614a01fc9e3c00ec00ab50221cc",
+  "wheel_source_commit": "e75ee82bc2a9635e74f11b376f4ad02a27daf0fb",
+  "wheel_sha256": "036a74fdf5f0cb653b917c4458af4a0f020885506b80c48382ea226234f15ffa",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }
