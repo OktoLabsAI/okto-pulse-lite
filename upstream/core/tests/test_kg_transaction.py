@@ -12,6 +12,7 @@ from core.ports.mcp_resources import (
     FORBIDDEN_COMMON_TERMS,
     scan_forbidden_text_surfaces,
 )
+from repository_checkout_testing import core_source_for
 
 
 def _agent_doc_surface() -> str:
@@ -24,7 +25,7 @@ def _agent_doc_surface() -> str:
     detail content (KG storage, edge ownership, tool catalog, ...) now lives in
     the resources.
     """
-    base = Path(__file__).parents[1] / "src" / "okto_pulse" / "core" / "mcp"
+    base = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
     parts = [(base / "agent_instructions.md").read_text(encoding="utf-8")]
     res = base / "resources"
     if res.is_dir():
@@ -35,7 +36,7 @@ def _agent_doc_surface() -> str:
 def _agent_facing_common_surfaces() -> dict[str, str]:
     from core.mcp import server as mcp_server
 
-    base = Path(__file__).parents[1] / "src" / "okto_pulse" / "core" / "mcp"
+    base = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
     surfaces = {
         "agent_instructions.md": (base / "agent_instructions.md").read_text(encoding="utf-8")
     }
@@ -391,13 +392,11 @@ def test_agent_facing_scan_ignores_internal_unregistered_text():
 
 
 def test_agent_instructions_do_not_use_bare_mcp_tool_aliases():
-    repo_root = Path(__file__).parents[1]
-    instructions = (
-        repo_root / "src" / "okto_pulse" / "core" / "mcp" / "agent_instructions.md"
-    ).read_text(encoding="utf-8")
+    mcp_dir = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
+    instructions = (mcp_dir / "agent_instructions.md").read_text(encoding="utf-8")
     tool_names: set[str] = set()
 
-    for path in (repo_root / "src" / "okto_pulse" / "core" / "mcp").glob("*.py"):
+    for path in mcp_dir.glob("*.py"):
         source = path.read_text(encoding="utf-8")
         tool_names.update(re.findall(r"^\s*async def (okto_pulse_[a-zA-Z0-9_]+)\(", source, re.MULTILINE))
 

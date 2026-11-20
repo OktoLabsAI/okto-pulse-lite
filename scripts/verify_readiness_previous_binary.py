@@ -18,16 +18,16 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
-WORKSPACE = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(WORKSPACE / "okto-pulse" / "src"),
-                str(WORKSPACE / "okto-pulse-core" / "src")]
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 
-from okto_pulse.community.adapters.readiness_schema_upgrade import (  # noqa: E402
+from pulse_lite.adapters.readiness_schema_upgrade import (  # noqa: E402
     upgrade_readiness_schema,
 )
 
 
 _OLD_ADMISSION = """
+from importlib.metadata import version
 import json
 from pathlib import Path
 import sys
@@ -38,7 +38,7 @@ from okto_pulse.community.adapters.current_relational_schema import (
     SCHEMA_VERSION, StorageFormatError, current_schema_contract,
     require_current_database_file,
 )
-if not str(old_community.__file__).startswith(wheel_root) or SCHEMA_VERSION >= 405:
+if not Path(old_community.__file__).resolve().is_relative_to(Path(wheel_root).resolve()) or SCHEMA_VERSION >= 405:
     raise AssertionError('previous_wheel_not_loaded')
 try:
     require_current_database_file(
@@ -49,6 +49,7 @@ except StorageFormatError as error:
 else:
     raise AssertionError('previous_binary_admitted_v405')
 print(json.dumps({'old_refused': True, 'old_schema_version': SCHEMA_VERSION,
+                  'old_core_version': version('okto-pulse-core'),
                   'old_origin': str(old_community.__file__)}))
 """
 
@@ -90,6 +91,7 @@ def verify(predecessor: Path, previous_wheel: Path, expected_sha256: str) -> dic
             raise RuntimeError("old_binary_modified_upgraded_database")
         return {"old_refused": old["old_refused"],
                 "old_schema_version": old["old_schema_version"],
+                "old_core_version": old["old_core_version"],
                 "old_wheel_sha256": wheel_hash,
                 "upgraded_copy_unchanged": True,
                 "predecessor_backup_verified": backup.is_file()}

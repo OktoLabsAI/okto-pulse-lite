@@ -27,6 +27,7 @@ from core.kg.cognitive_closeout_gate import (
     CognitiveCloseoutReason,
 )
 from core.kg.rebuild_audit import CognitiveConsolidationItem
+from repository_checkout_testing import core_source_for
 
 
 # ── Minimal store helpers ─────────────────────────────────────────────────────
@@ -259,7 +260,9 @@ def _install_waived_delivery_evidence(monkeypatch) -> None:
     from core.domain.delivery_evidence import (
         DeliveryEvidenceSnapshot,
         DeliveryPhase,
+        DeliveryScope,
         DeliveryWaiverFact,
+        evaluate_delivery_coverage,
     )
     from core.services import delivery_evidence as delivery_module
     from core.ports.delivery_inventory import default_delivery_inventory_policy
@@ -317,6 +320,7 @@ def _install_waived_delivery_evidence(monkeypatch) -> None:
                         ),
                         implementations=(), tests=(),
                         admitted_methods=frozenset({"automated_test"}),
+                        required_scenarios=(),
                     ),
                 )
 
@@ -330,9 +334,9 @@ def _install_waived_delivery_evidence(monkeypatch) -> None:
         if for_update:
             await store.lock_scope(None)
         snapshot = await store.load_snapshot(
-            delivery_module.DeliveryScope(spec.board_id, spec.id, int(spec.edition))
+            DeliveryScope(spec.board_id, spec.id, int(spec.edition))
         )
-        result = delivery_module.evaluate_delivery_coverage(snapshot)
+        result = evaluate_delivery_coverage(snapshot)
         assert result.allowed, result.blockers
 
     monkeypatch.setattr(delivery_module, "require_spec_delivery", _require)
@@ -462,8 +466,7 @@ async def test_ts_dd9452a5_spec_done_uses_authoritative_absence_without_health(m
 # the prior NC-9 evidence wrongly pointed ts_a377ed81 at the F16-suite test.
 
 _RESOURCES_DIR = (
-    Path(__file__).parent.parent
-    / "src" / "okto_pulse" / "core" / "mcp" / "resources"
+    core_source_for(Path(__file__).resolve().parents[1]) / "mcp" / "resources"
 )
 _ERRORS_MD = _RESOURCES_DIR / "reference" / "errors.md"
 

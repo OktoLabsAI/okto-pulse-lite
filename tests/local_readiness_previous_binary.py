@@ -23,5 +23,6 @@ def test_previous_community_binary_refuses_upgraded_copy(tmp_path):
     result = verify(predecessor, PREVIOUS_WHEEL, PREVIOUS_SHA256)
     assert result["old_refused"] is True
     assert result["old_schema_version"] == 401
+    assert result["old_core_version"] == "0.4.2"
     assert result["upgraded_copy_unchanged"] is True
     assert result["predecessor_backup_verified"] is True

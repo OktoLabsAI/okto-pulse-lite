@@ -540,6 +540,7 @@ def _seed_migrated_v401_many_specs(database):
     # Retain every predecessor through the current runtime's exact format.
     from pulse_lite.adapters.verification_storage_upgrade import upgrade_verification_copy
     from pulse_lite.adapters.amendment_storage_upgrade import upgrade_amendment_copy
+    from pulse_lite.adapters.lite_progress_storage_upgrade import upgrade_lite_progress_copy
     intermediate = database.with_name(database.stem + '-legacy406.sqlite3')
     conversion = upgrade_copy_v043(predecessor_path, intermediate)
     assert conversion['source_database_unchanged'] and conversion['target_schema_version'] == 406
@@ -547,8 +548,17 @@ def _seed_migrated_v401_many_specs(database):
     conversion = upgrade_verification_copy(intermediate, published407,
         evidence_root=database.parent / 'migration-evidence')
     assert conversion['source_database_unchanged'] and conversion['target_schema_version'] == 407
-    conversion = upgrade_amendment_copy(published407, database)
-    assert conversion['source_database_unchanged'] and conversion['target_schema_version'] == SCHEMA_VERSION
+    published = database if SCHEMA_VERSION == 408 else database.with_name(database.stem + '-legacy408.sqlite3')
+    conversion = upgrade_amendment_copy(published407, published)
+    assert conversion['source_database_unchanged'] and conversion['target_schema_version'] == 408
+    for source_version in range(408, SCHEMA_VERSION):
+        target_version = source_version + 1
+        target = database if target_version == SCHEMA_VERSION else database.with_name(
+            f'{database.stem}-legacy{target_version}.sqlite3',
+        )
+        conversion = upgrade_lite_progress_copy(published, target, source_version=source_version)
+        assert conversion['source_database_unchanged'] and conversion['target_schema_version'] == target_version
+        published = target
     return backup
 
 
@@ -1662,6 +1672,8 @@ def test_real_community_lifespan_serves_pending_then_current_on_upgraded_copy(
     database.parent.mkdir(parents=True)
     _seed_migrated_v401_many_specs(database)
     monkeypatch.setenv('DATA_DIR', str(data_home))
+    monkeypatch.setenv('DATABASE_URL', '')
+    monkeypatch.setenv('KG_BASE_DIR', str(data_home))
     monkeypatch.setenv('KG_EMBEDDING_MODE', 'stub')
     monkeypatch.setenv('KG_DAILY_TICK_DISABLED', '1')
 

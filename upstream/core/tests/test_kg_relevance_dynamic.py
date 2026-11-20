@@ -59,6 +59,7 @@ from core.services.kg_health_service import (
     HEALTH_SCHEMA_VERSION,
     get_kg_health,
 )
+from repository_checkout_testing import core_source_for
 
 
 
@@ -441,7 +442,7 @@ def test_ts35_response_model_defaults_when_fields_missing():
         "default_score_count": 0,
         "default_score_ratio": 0.0,
         "avg_relevance": 0.0,
-        "schema_version": "1.0",
+        "health_schema_version": "1.3",
         "contradict_warn_count": 0,
         # KG-01 contract fields (api_3ed9037f) — required since 0.2.x. This
         # TS35 case predates the KG-01 health contract and only omitted them by
@@ -479,7 +480,7 @@ def test_ts35_response_model_accepts_populated_new_fields():
         "default_score_count": 10,
         "default_score_ratio": 0.2,
         "avg_relevance": 0.62,
-        "schema_version": "1.0",
+        "health_schema_version": "1.3",
         "contradict_warn_count": 1,
         # KG-01 contract fields (api_3ed9037f) — required since 0.2.x.
         "board_id": "board-ts35",
@@ -699,7 +700,7 @@ def test_kg_hit_flushed_event_class_registered():
     # quality.clarification_changed.v1 for parent-consolidation invalidation;
     # Code Traceability subsequently added its governed classification events.
     # F3 retired sprint.created, sprint.moved and sprint.closed.
-    assert len(EVENT_TYPES) == 63
+    assert len(EVENT_TYPES) == 64
     assert not {"sprint.created", "sprint.moved", "sprint.closed"} & set(EVENT_TYPES)
     assert resolve_event_class("kg.hit_flushed") is KGHitFlushed
 
@@ -1359,7 +1360,7 @@ def test_impl_d_kg_daily_tick_event_class_registered():
     # Registry ratchet also includes the two research-decision events,
     # quality clarification, and the governed Code Traceability events.
     # F3 retired sprint.created, sprint.moved and sprint.closed.
-    assert len(EVENT_TYPES) == 63
+    assert len(EVENT_TYPES) == 64
     assert not {"sprint.created", "sprint.moved", "sprint.closed"} & set(EVENT_TYPES)
     assert resolve_event_class("kg.tick.daily") is KGDailyTick
 
@@ -1618,7 +1619,7 @@ def _agent_doc_surface() -> str:
     """
     from pathlib import Path
 
-    base = Path(__file__).parents[1] / "src" / "okto_pulse" / "core" / "mcp"
+    base = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
     parts = [(base / "agent_instructions.md").read_text(encoding="utf-8")]
     res = base / "resources"
     if res.is_dir():

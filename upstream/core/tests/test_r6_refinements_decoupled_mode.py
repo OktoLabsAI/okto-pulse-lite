@@ -19,10 +19,10 @@ from pathlib import Path
 
 import pytest
 
-from repository_checkout_testing import community_source_for
+from repository_checkout_testing import community_source_for, core_source_for
 
 _REPO = Path(__file__).resolve().parent.parent
-_CORE = _REPO / "src" / "okto_pulse" / "core"
+_CORE = core_source_for(_REPO)
 _COMMUNITY = community_source_for(_REPO)
 REFINEMENTS_MD = _CORE / "mcp" / "resources" / "workflows" / "refinements.md"
 SCHEMAS_PY = _CORE / "models" / "schemas.py"

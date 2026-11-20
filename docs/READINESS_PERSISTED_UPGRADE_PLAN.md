@@ -33,7 +33,7 @@ Revisão do plano e autorização de instalação continuam necessárias para a 
 2. Executar `python scripts/validate_readiness_upgrade.py <caminho-absoluto-do-pulse.db>` a partir do checkout Community que será instalado. O script usa `sqlite3.Connection.backup()` para copiar a fonte em modo leitura, migra apenas a cópia temporária e compara hash e contagem de cada tabela de fonte antes/depois e no backup retido.
 3. Exigir `source_unchanged=true`, `backup_verified=true`, `upgraded_schema_version=405`, `readiness_source_delta_present=true`, `readiness_source_delta_event_present=true`, `quick_check=ok` e `foreign_key_check` vazio. Se falhar, não iniciar a janela.
 4. Em banco descartável v405, iniciar somente o worker de readiness e observar reconciliação paginada, criação de `readiness_scope`/`readiness_job`, publicação de pelo menos uma geração e GET com `freshness=current`. Testar restart durante backfill e avanço da página seguinte; GET não deve criar job.
-5. Com o wheel anterior retido e seu SHA256 conhecido, executar `python scripts/verify_readiness_previous_binary.py <pulse.db-predecessor> <wheel-anterior.whl> <sha256>`. O script migra apenas uma cópia descartável e exige que o binário anterior recuse v405 sem alterar o banco ou seus sidecars.
+5. Com o wheel anterior retido e seu SHA256 conhecido, preparar um ambiente isolado com a versão de Core declarada pelo wheel. Executar `python scripts/verify_readiness_previous_binary.py <pulse.db-predecessor> <wheel-anterior.whl> <sha256>`. O script migra uma cópia descartável, registra a versão de Core carregada e verifica a recusa de v405 sem alterações na cópia ou nos arquivos auxiliares.
 
 ## Janela de instalação
 

@@ -26,12 +26,13 @@ from sqlalchemy_test_models import (
     Refinement,
 )
 from core.services.resource_gate import ResourceGateService
+from repository_checkout_testing import core_source_for
 
 # ---------------------------------------------------------------------------
 # Paths (AC4/AC5/AC6)
 # ---------------------------------------------------------------------------
 
-CORE_DIR = Path(__file__).parent.parent / "src" / "okto_pulse" / "core"
+CORE_DIR = core_source_for(Path(__file__).resolve().parents[1])
 ERRORS_MD = CORE_DIR / "mcp" / "resources" / "reference" / "errors.md"
 RESOURCE_GATE_PY = CORE_DIR / "services" / "resource_gate.py"
 SPEC_PROP_PY = CORE_DIR / "services" / "spec_resource_propagation.py"

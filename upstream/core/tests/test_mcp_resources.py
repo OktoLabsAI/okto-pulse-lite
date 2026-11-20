@@ -14,14 +14,14 @@ from pathlib import Path
 
 import pytest
 
+from repository_checkout_testing import core_source_for
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
 
-RESOURCES_DIR = (
-    Path(__file__).parent.parent / "src" / "okto_pulse" / "core" / "mcp" / "resources"
-)
-MCP_DIR = Path(__file__).parent.parent / "src" / "okto_pulse" / "core" / "mcp"
+MCP_DIR = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
+RESOURCES_DIR = MCP_DIR / "resources"
 SERVER_PY = MCP_DIR / "server.py"
 
 # Core set that must ALWAYS exist (deleting one of these is a breaking change

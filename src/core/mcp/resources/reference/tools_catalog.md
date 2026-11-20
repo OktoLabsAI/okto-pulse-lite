@@ -1,11 +1,11 @@
 ---
 version: "1.0"
-generated_by: okto_pulse.core.mcp.tools_catalog_generator
+generated_by: core.mcp.tools_catalog_generator
 ---
 # Okto Pulse — MCP Tools Catalog
 
 GENERATED FILE — do not edit by hand. Regenerate with
-`python -m okto_pulse.core.mcp.tools_catalog_generator`
+`python -m core.mcp.tools_catalog_generator`
 (guarded by tests/test_mcp_tools_catalog_drift.py).
 
 Tool schemas arrive lazily via MCP `tools/list`. Every entry links the

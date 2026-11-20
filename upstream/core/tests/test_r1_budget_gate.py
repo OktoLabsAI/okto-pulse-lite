@@ -28,8 +28,9 @@ from core.mcp.payload_budget import (
     snapshot_instructions,
     snapshot_tool_descriptions,
 )
+from repository_checkout_testing import core_source_for
 
-MCP_DIR = Path(__file__).parent.parent / "src" / "okto_pulse" / "core" / "mcp"
+MCP_DIR = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
 
 
 def _tools() -> dict:
@@ -136,9 +137,9 @@ BASELINE_SCHEMA = {
 
 def test_callable_names_and_schema_keys_stable():
     tools = _tools()
-    # v0.4.0 retires Sprint, maintenance and compatibility writers. Preserve the
-    # reviewed surface pin; catalog drift also checks exact tool identities.
-    assert len(tools) == 282
+    inventory = Path(__file__).resolve().parents[3] / "inventory" / "baseline-mcp-schemas.json"
+    pinned = json.loads(inventory.read_bytes())
+    assert tools.keys() == pinned.keys()
     for name, expected_keys in BASELINE_SCHEMA.items():
         assert name in tools
         props = set(tools[name].parameters.get("properties", {}))

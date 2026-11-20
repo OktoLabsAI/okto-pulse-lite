@@ -19,12 +19,13 @@ Covers the spec's six acceptance criteria:
 
 import re
 from pathlib import Path
+from repository_checkout_testing import core_source_for
 
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
 
-MCP_DIR = Path(__file__).parent.parent / "src" / "okto_pulse" / "core" / "mcp"
+MCP_DIR = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
 RESOURCES_DIR = MCP_DIR / "resources"
 PREFLIGHT_MD = RESOURCES_DIR / "workflows" / "preflight.md"
 AGENT_INSTRUCTIONS = MCP_DIR / "agent_instructions.md"

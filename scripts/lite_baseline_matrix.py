@@ -1026,6 +1026,42 @@ FILE_DELTAS = {
     ("core", "tests/test_readiness_native_scenarios.py"): (
         "M01", "Resolve the Community test and frontend sources from the Lite monorepo or an explicit paired checkout.",
     ),
+    **{
+        ("core", f"tests/{name}.py"): (
+            "M01", "Resolve the relocated Core package before running the original source and documentation checks.",
+        )
+        for name in (
+            "test_kg_transaction",
+            "test_mcp_copy_architecture_projection",
+            "test_mcp_resources",
+            "test_mcp_tools_catalog_drift",
+            "test_preflight_design_system_doc",
+            "test_preflight_resource_drift_guard",
+            "test_r6_refinements_decoupled_mode",
+            "test_resource_gate_na_inheritance",
+        )
+    },
+    ("core", "tests/test_kg_relevance_dynamic.py"): (
+        "M01", "Resolve the relocated Core docs and exercise the pinned KG Health wire field and event registry.",
+    ),
+    ("core", "tests/test_r1_budget_gate.py"): (
+        "M01", "Inspect the relocated Core and pin native tool names to the measured 0.4.3 registry.",
+    ),
+    ("core", "tests/test_r1_degraded_kg_fallback_gate.py"): (
+        "M01", "Resolve relocated native docs and use the current domain evaluator with a known-empty scenario population.",
+    ),
+    ("community", "scripts/verify_readiness_previous_binary.py"): (
+        "M01/M12", "Upgrade a disposable copy with Lite and verify the previous Community and Core binary versions.",
+    ),
+    ("community", "tests/local_readiness_previous_binary.py"): (
+        "M01/M12", "Check the retained Community binary with its declared Core dependency in the previous storage generation.",
+    ),
+    ("community", "docs/READINESS_PERSISTED_UPGRADE_PLAN.md"): (
+        "M01/M12", "Document how to pair the previous Community wheel with its isolated Core dependency.",
+    ),
+    ("community", "tests/test_readiness_projection_worker.py"): (
+        "M12", "Publish disposable copies through each supported Lite schema version before exercising Readiness backfill.",
+    ),
     ("community", "frontend/tests/fixtures/readiness-persisted.tsx"): (
         "M05", "Model the preserved Delivery Summary API alongside the persisted readiness projection in the browser fixture.",
     ),

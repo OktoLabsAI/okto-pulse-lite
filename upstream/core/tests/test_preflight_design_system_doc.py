@@ -13,10 +13,10 @@ Reproduce:
 from __future__ import annotations
 
 from pathlib import Path
+from repository_checkout_testing import core_source_for
 
 _PREFLIGHT = (
-    Path(__file__).resolve().parents[1]
-    / "src" / "okto_pulse" / "core" / "mcp" / "resources" / "workflows" / "preflight.md"
+    core_source_for(Path(__file__).resolve().parents[1]) / "mcp" / "resources" / "workflows" / "preflight.md"
 )
 _MARKER = "### Design System pre-flight"
 

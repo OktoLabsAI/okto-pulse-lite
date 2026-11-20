@@ -43,6 +43,7 @@ from sqlalchemy_test_models import (
     Spec,
     SpecStatus,
 )
+from repository_checkout_testing import core_source_for
 
 USER_ID = "copy-arch-agent"
 
@@ -296,8 +297,7 @@ async def test_copy_architecture_handler_summary_full_and_unsupported():
 
 
 _ARCH_TOOL_DOC = (
-    Path(__file__).parent.parent
-    / "src" / "okto_pulse" / "core" / "mcp" / "resources"
+    core_source_for(Path(__file__).resolve().parents[1]) / "mcp" / "resources"
     / "reference" / "tool-docs" / "architecture.md"
 )
 

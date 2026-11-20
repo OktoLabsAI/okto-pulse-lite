@@ -23,10 +23,10 @@ from core.mcp.tools_catalog_generator import (
     tool_doc_index,
     unclassified,
 )
+from repository_checkout_testing import core_source_for
 
 _CATALOG = (
-    Path(__file__).parent.parent
-    / "src" / "okto_pulse" / "core" / "mcp"
+    core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
     / "resources" / "reference" / "tools_catalog.md"
 )
 
