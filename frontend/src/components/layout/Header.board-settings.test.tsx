@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Header } from './Header';
@@ -195,7 +195,7 @@ function grant(...permissions: string[]) {
 }
 
 function openHeaderMenu() {
-  fireEvent.click(screen.getAllByRole('button')[1]);
+  fireEvent.click(screen.getByRole('button', { name: 'Board and application menu' }));
 }
 
 describe('Header Board settings resource automation', () => {
@@ -262,6 +262,64 @@ describe('Header Board settings resource automation', () => {
       }
     },
   );
+
+  it('announces the menu state and returns keyboard focus after dismissal', () => {
+    render(<><Header /><button type="button">After the Header</button></>);
+    const menu = screen.getByRole('button', { name: 'Board and application menu' });
+    menu.focus();
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(menu);
+    expect(menu).toHaveAttribute('aria-expanded', 'true');
+    const board = screen.getByRole('button', { name: 'Board', exact: true });
+    expect(document.getElementById(menu.getAttribute('aria-controls')!)).toContainElement(board);
+    board.focus();
+    fireEvent.keyDown(board, { key: 'Escape' });
+    expect(board).not.toBeInTheDocument();
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    expect(menu).toHaveFocus();
+    fireEvent.click(menu);
+    const outside = screen.getByRole('button', { name: 'After the Header' });
+    act(() => outside.focus());
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    expect(outside).toHaveFocus();
+  });
+
+  it.each([
+    ['Board', 'Board', 'Close board settings'],
+    ['About', 'About Okto Pulse', 'Close About'],
+    ['Knowledge Graph', 'Knowledge Graph', 'Close Knowledge Graph'],
+  ])('keeps keyboard focus inside %s and returns it to the Header menu', async (entry, name, closeLabel) => {
+    render(<Header />);
+    const menu = screen.getByRole('button', { name: 'Board and application menu' });
+    fireEvent.click(menu);
+    const action = screen.getByRole('button', { name: entry, exact: true });
+    action.focus();
+    fireEvent.click(action);
+    const dialog = screen.getByRole('dialog', { name });
+    const close = within(dialog).getByRole('button', { name: closeLabel });
+    await waitFor(() => expect(close).toHaveFocus());
+    fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab' });
+    expect(close).toHaveFocus();
+    fireEvent.keyDown(close, { key: 'Escape' });
+    expect(dialog).not.toBeInTheDocument();
+    expect(menu).toHaveFocus();
+  });
+
+  it('returns focus from Help to the Header menu that opened it', () => {
+    render(<Header />);
+    const menu = screen.getByRole('button', { name: 'Board and application menu' });
+    fireEvent.click(menu);
+    const helpAction = screen.getByRole('button', { name: 'Help', exact: true });
+    helpAction.focus();
+    fireEvent.click(helpAction);
+    const help = screen.getByRole('dialog', { name: 'Help Guide' });
+    expect(help).toHaveFocus();
+    fireEvent.keyDown(help, { key: 'Escape' });
+    expect(help).not.toBeInTheDocument();
+    expect(menu).toHaveFocus();
+  });
 
   it.each([
     ['revision reader', ['guidelines.revisions.read']],
@@ -448,7 +506,10 @@ describe('Header Board settings resource automation', () => {
       ),
     );
     fireEvent.click(screen.getByTestId('checklist-mode-blocking'));
-    fireEvent.click(screen.getByTestId('checklist-help-link'));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Close board settings' })).toHaveFocus());
+    const checklistHelp = screen.getByTestId('checklist-help-link');
+    checklistHelp.focus();
+    fireEvent.click(checklistHelp);
 
     expect(screen.getByTestId('board-settings-modal')).toBeInTheDocument();
     expect(
@@ -457,9 +518,12 @@ describe('Header Board settings resource automation', () => {
       }),
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Close help' }));
+    const help = screen.getByRole('dialog', { name: 'Help Guide' });
+    expect(help).toHaveFocus();
+    fireEvent.keyDown(help, { key: 'Escape' });
 
     expect(screen.getByTestId('board-settings-modal')).toBeInTheDocument();
+    expect(checklistHelp).toHaveFocus();
     expect(screen.getByTestId('checklist-mode-blocking')).toHaveAttribute(
       'aria-checked',
       'true',
@@ -749,7 +813,7 @@ describe('Header Board settings resource automation', () => {
 
   it('keeps Board and Metrics in the menu without runtime tuning', () => {
     render(<Header />);
-    fireEvent.click(screen.getAllByRole('button')[1]);
+    openHeaderMenu();
     expect(screen.queryByTestId('menu-settings')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Board' })).toBeInTheDocument();
     expect(screen.getByTestId('menu-metrics')).toBeInTheDocument();

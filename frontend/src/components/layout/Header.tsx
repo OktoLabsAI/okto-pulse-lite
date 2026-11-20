@@ -2,7 +2,7 @@
  * Header component
  */
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useId } from 'react';
 import { createPortal } from 'react-dom';
 import { authAdapter, portalAdapter } from '@/adapters';
 import { Plus, Users, Share2, RefreshCw, PanelLeftClose, PanelLeftOpen, Moon, Sun, Settings, BookOpen, BarChart3, Menu, ChevronDown, HelpCircle, Info, X, Network, Activity, Trash2, AlertTriangle, Palette } from 'lucide-react';
@@ -30,6 +30,7 @@ import pulseWordmarkLight from '@/assets/pulse-wordmark-light.svg';
 import pulseIcon from '@/assets/pulse-icon.svg';
 import oktolabsIcon from '@/assets/oktolabs-icon.svg';
 import { useTheme } from '@/hooks/useTheme';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useDashboardApi } from '@/services/api';
@@ -125,8 +126,9 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
   const [localShowKnowledgeGraph, setLocalShowKnowledgeGraph] = useState(false);
   const [boardGuidelineCount, setBoardGuidelineCount] = useState<number | null>(null);
   const [boardGuidelinesLoadFailed, setBoardGuidelinesLoadFailed] = useState(false);
-  const settingsRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
   const showHelp = helpOpen ?? localShowHelp;
   const setShowHelp = (open: boolean) => {
     if (helpOpen === undefined) {
@@ -159,6 +161,16 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
     onKnowledgeGraphOpenChange?.(open);
   };
 
+  const closeMenuAndRestoreFocus = () => {
+    setShowMenu(false);
+    menuButtonRef.current?.focus();
+  };
+
+  const boardFocus = useDialogFocusTrap(showSettings);
+  const aboutFocus = useDialogFocusTrap(showAbout);
+  const graphFocus = useDialogFocusTrap(showKnowledgeGraph && Boolean(currentBoard));
+
+  useEscapeToClose(closeMenuAndRestoreFocus, { enabled: showMenu });
   useEscapeToClose(() => setShowSettings(false), { enabled: showSettings });
   useEscapeToClose(() => setShowKnowledgeGraph(false), { enabled: showKnowledgeGraph });
   useEscapeToClose(() => setShowAbout(false), { enabled: showAbout });
@@ -167,12 +179,12 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
   useEffect(() => {
     if (!showSettings && !showMenu) return;
     const handler = (e: MouseEvent) => {
-      if (settingsRef.current && !settingsRef.current.contains(e.target as Node)) setShowSettings(false);
+      if (boardFocus.dialogRef.current && !boardFocus.dialogRef.current.contains(e.target as Node)) setShowSettings(false);
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) setShowMenu(false);
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
-  }, [showSettings, showMenu]);
+  }, [boardFocus.dialogRef, showSettings, showMenu]);
 
   // Open the Board panel
   // when the EvidenceGateSkipBanner link is clicked. The banner lives in
@@ -391,8 +403,19 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
               </button>
 
               {/* Menu dropdown */}
-              <div className="relative" ref={menuRef}>
+              <div
+                className="relative"
+                ref={menuRef}
+                onBlur={(event) => {
+                  if (showMenu && !event.currentTarget.contains(event.relatedTarget)) setShowMenu(false);
+                }}
+              >
                 <button
+                  ref={menuButtonRef}
+                  type="button"
+                  aria-label="Board and application menu"
+                  aria-expanded={showMenu}
+                  aria-controls={showMenu ? menuId : undefined}
                   onClick={() => setShowMenu(!showMenu)}
                   className={`btn btn-secondary flex items-center gap-1 text-sm ${showMenu ? 'ring-2 ring-blue-300' : ''}`}
                 >
@@ -401,7 +424,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                 </button>
 
                 {showMenu && (
-                  <div className="absolute right-0 top-full mt-2 w-56 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl z-50 py-1">
+                  <div id={menuId} className="absolute right-0 top-full mt-2 w-56 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl z-50 py-1">
                     {/* + New Dashboard */}
                     <button
                       onClick={() => {
@@ -443,7 +466,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
 
                     {/* Knowledge Graph */}
                     <button
-                      onClick={() => { setShowMenu(false); setShowKnowledgeGraph(true); }}
+                      onClick={() => { closeMenuAndRestoreFocus(); setShowKnowledgeGraph(true); }}
                       className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2"
                     >
                       <Network size={14} />
@@ -506,7 +529,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
 
                     {/* Product settings for the current Board. */}
                     <button
-                      onClick={() => { setShowMenu(false); setBoardSettingsTab('board'); setShowSettings(true); }}
+                      onClick={() => { closeMenuAndRestoreFocus(); setBoardSettingsTab('board'); setShowSettings(true); }}
                       className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2"
                     >
                       <Settings size={14} />
@@ -542,7 +565,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                     {/* Help */}
                     <button
                       onClick={() => {
-                        setShowMenu(false);
+                        closeMenuAndRestoreFocus();
                         setHelpInitialSection(undefined);
                         setShowHelp(true);
                       }}
@@ -556,7 +579,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                     {/* About — standalone/community only */}
                     {!portalAdapter.ShareBoardModal && (
                       <button
-                        onClick={() => { setShowMenu(false); setShowAbout(true); }}
+                        onClick={() => { closeMenuAndRestoreFocus(); setShowAbout(true); }}
                         className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2"
                       >
                         <Info size={14} />
@@ -577,12 +600,14 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                   onClick={() => setShowSettings(false)}
                 >
                   <div
-                    ref={settingsRef}
+                    ref={boardFocus.dialogRef}
                     className="modal-content max-w-4xl !h-auto max-h-[90vh]"
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby="board-settings-title"
                     data-testid="board-settings-modal"
+                    tabIndex={-1}
+                    onKeyDown={boardFocus.onKeyDown}
                     onClick={(e) => e.stopPropagation()}
                   >
                     <div className="modal-header">
@@ -740,7 +765,15 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
       )}
 
       {showKnowledgeGraph && currentBoard && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-white dark:bg-surface-950">
+        <div
+          ref={graphFocus.dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Knowledge Graph"
+          tabIndex={-1}
+          onKeyDown={graphFocus.onKeyDown}
+          className="fixed inset-0 z-50 flex flex-col bg-white dark:bg-surface-950"
+        >
           <div className="flex items-center justify-between px-4 py-3 border-b border-surface-200 dark:border-gray-800">
             <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
               <Network size={18} className="shrink-0 text-blue-500" />
@@ -749,6 +782,8 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
               <GrafxBranding />
             </div>
             <button
+              type="button"
+              aria-label="Close Knowledge Graph"
               onClick={() => setShowKnowledgeGraph(false)}
               className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg"
             >
@@ -764,10 +799,18 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
       {showAbout && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm" onClick={() => setShowAbout(false)}>
           <div
+            ref={aboutFocus.dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="About Okto Pulse"
+            tabIndex={-1}
+            onKeyDown={aboutFocus.onKeyDown}
             className="relative w-[480px] max-w-[90vw] bg-white dark:bg-[#0b1929] rounded-2xl shadow-2xl border border-surface-200/50 dark:border-[#142840] overflow-hidden"
             onClick={e => e.stopPropagation()}
           >
             <button
+              type="button"
+              aria-label="Close About"
               onClick={() => setShowAbout(false)}
               className="absolute top-3 right-3 p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg transition-colors z-10"
             >
