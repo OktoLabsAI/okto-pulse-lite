@@ -1187,6 +1187,79 @@
       "pid": 30508,
       "shard": "22",
       "expected": 237
+    },
+    "twenty_second_shard_early_focused_retest": {
+      "scope": "Early focused evidence while the frozen twenty-second shard continues. The original cases call the issuer without a typed reservation and fail on the tags and on the Lite control. Both allocation paths now reserve the persisted Spec scenario, issue the signed native report, publish it through the currentness store and retain the original proof and rollup assertions.",
+      "r5_source_control": {
+        "tests": 2,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard22-br-control/junit.xml",
+          "sha256": "34b991461efccaa29740f9e2cb2c3cffe0f7fe17d0a01e49da7c69a1eae66d93"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard22-br-control/pytest.log",
+          "sha256": "3da0e7138f485e9d492aa1b79a4c13028c67ee26821b282821d0e5256662afee"
+        }
+      },
+      "tagged_community": {
+        "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "tests": 2,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard22-br-tag/junit.xml",
+          "sha256": "35f02c9668cbcba61f0c25dc9383ab4b7eb83a78e35e30d61d0855f1bf57d3ca"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard22-br-tag/pytest.log",
+          "sha256": "b2055579cf5331caa762e2b4aa6ce8840b45aa10483fe01d71a5a94753265597"
+        }
+      },
+      "r5_source_retest": {
+        "test_file": {
+          "path": "tests/test_native_br_verification_reuse.py",
+          "sha256": "4aaec975c42aa34b23a3143479308c3df09d2ff5b2ddd1e1d14b794988b4652f"
+        },
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard22-br-reconciled/junit.xml",
+          "sha256": "91f916dc9b9f6e372538f694087957339760ae42159f4bb30f04196d265e3aa1"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard22-br-reconciled/pytest.log",
+          "sha256": "744eb0a534c19c89158c5571c2fea7ad04c5933b10450650a535106d0cd64a37"
+        }
+      },
+      "isolated_wheel_retest": {
+        "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+        "wheel": {
+          "path": "D:/tmp/r5q/shard21-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08"
+        },
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard22-br-installed/junit.xml",
+          "sha256": "46ce9aa6602ae436058ba2335584d5b1076c33913e2d271f97cfa199d6825ac2"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard22-br-installed/pytest.log",
+          "sha256": "933cd604aa493775fa2cbf1d5774c1a70e91dc5df0bc306a80192f5a687158f9"
+        }
+      }
     }
   }
 }

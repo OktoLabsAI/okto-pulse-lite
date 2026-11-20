@@ -47,12 +47,17 @@ async def test_blocking_condition_reuses_one_test_card_and_authenticated_run(led
     if allocation == 'derived':
         rule['linked_task_ids'] = []
         rule.pop('implementation_plan')
-    scenario = {**delivery.SCENARIO, "verification_method": "demonstration",
+    scenario = {**delivery.SCENARIO, "status": "ready", "verification_method": "demonstration",
                 "given": "An active account", "when": "Five incorrect passwords are submitted",
                 "then": "Login is blocked"}
     digest = compute_test_scenario_semantic_sha256(
         board_id=delivery.BOARD_ID, spec_id=delivery.SPEC_ID,
         scenario=scenario, acceptance_criteria=criteria)
+    await session.execute(update(Spec).where(Spec.id == delivery.SPEC_ID).values(
+        functional_requirements=requirements, business_rules=[rule], acceptance_criteria=criteria,
+        test_scenarios=[scenario]))
+    await session.commit()
+    context = await delivery.reserve_verification(session, scenario["id"], actor_id="agent-1")
     value = report("demonstration")
     await bind_report_sources(session, value)
     value["observed_at"] = datetime.now(timezone.utc).isoformat()
@@ -66,12 +71,9 @@ async def test_blocking_condition_reuses_one_test_card_and_authenticated_run(led
     native = CommunityEvidenceLedger(evidence_root=tmp_path / "br-proof")
     issued = await CommunityTestVerificationReportIssuer(ledger=native).admit(ReportRequest(
         board_id=delivery.BOARD_ID, spec_id=delivery.SPEC_ID, scenario_id=scenario["id"],
-        scenario_sha256=digest, actor_id="agent-1", report=value))
+        scenario_sha256=digest, actor_id="agent-1", report=value, verification_context=context))
     register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=native))
-    await session.execute(update(Spec).where(Spec.id == delivery.SPEC_ID).values(
-        functional_requirements=requirements, business_rules=[rule], acceptance_criteria=criteria,
-        test_scenarios=[{**scenario, "status": "passed", "evidence": dict(issued.evidence)}]))
-    await session.commit()
+    await delivery.publish_verification(session, dict(issued.evidence), "passed", actor_id="agent-1")
     refs = ["fr:fr-about", "br:br-attempts", "ac:ac-about"]
     implementation = await delivery.record(store, delivery.command(obligation_refs=refs))
     proof = await delivery.record(store, delivery.command(

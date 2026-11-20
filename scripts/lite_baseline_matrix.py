@@ -134,6 +134,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_native_br_verification_reuse.py": {
+        "test_blocking_condition_reuses_one_test_card_and_authenticated_run",
+    },
     "tests/test_m4_non_public_vector_measurement_driver.py": {
         "test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
     },
@@ -1335,6 +1338,9 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_native_br_verification_reuse.py"): (
+        "K15/K17/A1-05", "Exercise native reservation, authenticated publication and shared verification across the delivery obligations.",
+    ),
     ("community", "scripts/measure_m4_non_public_vector_indexes.py"): (
         "M01/K09/K17",
         "Resolve the consolidated Core and Lite source trees when recording the native Grafx measurements.",

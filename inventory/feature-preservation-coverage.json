@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26579,
-    "MODIFY": 3749,
+    "KEEP": 26577,
+    "MODIFY": 3751,
     "REMOVE": 3
   },
   "surfaces": {
@@ -29447,8 +29447,10 @@
       "evidence": []
     },
     "files:community:tests/test_native_br_verification_reuse.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_native_bug_proxy_parity.py": {
       "disposition": "KEEP",
@@ -64167,8 +64169,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_native_br_verification_reuse.py#test_blocking_condition_reuses_one_test_card_and_authenticated_run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_native_bug_proxy_parity.py#test_bug_proxy_retraction_matches_identical_native_snapshot": {
       "disposition": "KEEP",
