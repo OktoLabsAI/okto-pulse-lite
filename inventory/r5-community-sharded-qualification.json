@@ -1457,7 +1457,7 @@
           }
         },
         "lite": {
-          "source_commit": "f066ad68",
+          "source_commit": "9d918fc91e55984272d8da6a182076e564e5bd63",
           "runtime_source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
           "tests": 2,
           "failures": 0,
