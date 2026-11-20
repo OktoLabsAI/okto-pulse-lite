@@ -586,7 +586,7 @@ async def test_rest_and_native_mcp_list_same_cognitive_signals(tmp_path, db_fact
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
         for params, total, page_size in cases:
             response = await client.get(target, params=params)
-            assert response.status_code == 200, response.text
+            assert response.status_code == 200, (params, response.text)
             rest = response.json()
             native = json.loads(await tool.fn(board_id=board, **params))
             assert {**rest, "board_id": board} == native

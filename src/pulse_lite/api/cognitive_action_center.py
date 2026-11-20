@@ -123,7 +123,7 @@ async def list_cognitive_readiness_items(
                 search=search,
                 limit=limit,
                 offset=offset,
-                kg_generation_id=kg_generation_id,
+                kg_generation_id=kg_generation_id or None,
             ),
             actor=actor_context,
             uow=db,
