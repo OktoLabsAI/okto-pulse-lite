@@ -926,10 +926,22 @@ selection and nine Card status failures at the old source path assertion.
 The retained scenarios now use the monorepo-aware checkout resolver. The
 Card status runner verifies the loaded model's origin in its isolated child
 process. All nine Card status scenarios and ten checkout resolution cases
-passed. The full 27-scenario Readiness rerun is still in progress. The
-five independent Readiness browser cases passed after the fixture added the
+passed. The complete Readiness run passed 25 of 27 scenarios. Both remaining
+scenarios passed targeted retests after their migration fixtures were repaired.
+SC23 exercised 101 scopes and three restarts on disposable databases through
+schema 411. SC24 paired the previous Community and Core 0.4.2 wheels and verified
+that the previous binary refused the upgraded copy and left its bytes intact.
+The five independent Readiness browser cases passed after the fixture added the
 existing Delivery Summary response and the tests opened Details.
 [Scenario evidence](inventory/r5-readiness-scenario-verification.json).
+
+The retained native MCP source checks ran against the relocated Core and
+reported 280 passes and one failure. The pinned 0.4.3 wheels and R5 both report
+12,276 characters for the always-loaded `agent_instructions.md` against the
+11,250-character limit. The fixture checks preserve the 290 pinned tool names,
+64 native event names and KG Health schema version 1.3. The generated tool
+catalogue has two updated generator-path references and identical tool entries.
+[Native MCP source evidence](inventory/r5-native-mcp-source-verification.json).
 
 The full pinned Core suite completed with 11,175 passes, 138 failures,
 10 skips and 4,459 errors. The session fixture attributed 4,458 setup errors

@@ -1,0 +1,169 @@
+{
+  "authority": [
+    "M01",
+    "A03",
+    "A44",
+    "A68",
+    "A92"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_verification_commit": "2c4e0779de60725457e5e4c252e2bb8a92929215",
+  "live_contract_control": {
+    "tool_names_match_pinned_inventory": true,
+    "tool_count": 290,
+    "event_names_match_pinned_registry": true,
+    "event_count": 64,
+    "event_names": [
+      "artifact.archive_changed",
+      "board.semantic_guideline_adoption_changed.v2",
+      "board.semantic_guideline_retirement_changed.v2",
+      "board.semantic_policy_binding_materialized.v2",
+      "bug_regression_scenario_reuse_decision",
+      "card.cancelled",
+      "card.completion_rejected",
+      "card.conclusion_added",
+      "card.created",
+      "card.dependency_changed.v1",
+      "card.linked_to_spec",
+      "card.moved",
+      "card.priority_changed",
+      "card.restored",
+      "card.scenario_projection_changed.v1",
+      "card.severity_changed",
+      "card.status_normalized.v1",
+      "card.unlinked_from_spec",
+      "checklist.binding_changed.v1",
+      "code_evidence.created",
+      "code_evidence.disposition_changed",
+      "code_evidence.linked",
+      "code_evidence.revoked",
+      "code_evidence.superseded",
+      "code_evidence.unlinked",
+      "code_investigation.receipt_revoked",
+      "code_investigation.receipt_submitted",
+      "code_investigation.requested",
+      "code_traceability.waiver_cleared",
+      "code_traceability.waiver_created",
+      "guideline.semantic_kg_projection_changed.v1",
+      "ideation.derived_to_spec",
+      "ideation.moved",
+      "implementation_overlap.acknowledged",
+      "implementation_target.created",
+      "implementation_target.execution_receipt_submitted",
+      "implementation_target.resolution_submitted",
+      "implementation_target.revoked",
+      "implementation_target.updated",
+      "kg.hit_flushed",
+      "kg.tick.daily",
+      "kg.tick.delivery_redrive",
+      "kg.tick.full_rebuild",
+      "learning.capture_admitted.v1",
+      "quality.assessment_recorded.v1",
+      "quality.clarification_changed.v1",
+      "refinement.derived_to_spec",
+      "refinement.moved",
+      "refinement.semantic_changed",
+      "research_decision.appended",
+      "research_decision.superseded",
+      "spec.created",
+      "spec.dependency_added",
+      "spec.dependency_removed",
+      "spec.moved",
+      "spec.semantic_changed",
+      "spec.version_bumped",
+      "story.created",
+      "story.linked_to_ideation",
+      "story.moved",
+      "story.updated",
+      "structured_entity.created",
+      "structured_entity.revoked",
+      "structured_entity.updated"
+    ],
+    "native_kg_health_field": "health_schema_version",
+    "native_kg_health_constant": "1.3",
+    "native_kg_health_has_schema_version_field": false
+  },
+  "resource_catalog": {
+    "tool_count": 290,
+    "tool_entries_and_document_locations_unchanged": true,
+    "changed_lines": 2,
+    "generator_module": "core.mcp.tools_catalog_generator"
+  },
+  "r5_test_run": {
+    "total": 281,
+    "passed": 280,
+    "failed": 1,
+    "seconds": 66.514,
+    "junit_sha256": "cdfdcabb1ec48c36553526c2fe97627fdf270ae1302eb0a60f077242587c0951",
+    "per_test_module": {
+      "tests/test_kg_relevance_dynamic.py": {
+        "passed": 63
+      },
+      "tests/test_kg_transaction.py": {
+        "passed": 13
+      },
+      "tests/test_mcp_copy_architecture_projection.py": {
+        "passed": 9
+      },
+      "tests/test_mcp_resources.py": {
+        "passed": 153
+      },
+      "tests/test_mcp_tools_catalog_drift.py": {
+        "passed": 5
+      },
+      "tests/test_preflight_design_system_doc.py": {
+        "passed": 5
+      },
+      "tests/test_preflight_resource_drift_guard.py": {
+        "passed": 6
+      },
+      "tests/test_r1_budget_gate.py": {
+        "failed": 1,
+        "passed": 6
+      },
+      "tests/test_r1_degraded_kg_fallback_gate.py": {
+        "passed": 8
+      },
+      "tests/test_r6_refinements_decoupled_mode.py": {
+        "passed": 7
+      },
+      "tests/test_resource_gate_na_inheritance.py": {
+        "passed": 5
+      }
+    }
+  },
+  "inherited_budget_failure": {
+    "test_id": "tests/test_r1_budget_gate.py::test_r1_uses_shared_scanner_tool_descriptions_profile_and_live_passes",
+    "profile": "tool_descriptions",
+    "path": "instruction:agent_instructions.md",
+    "reason": "always_loaded_instruction_over_budget",
+    "unit": "chars",
+    "configured_limit": 11250,
+    "pinned_actual": 12276,
+    "r5_actual": 12276,
+    "pinned_control_result_sha256": "ca111dc60caf5ac3af26c6ef14df6c9f1532ea1137ecc3213ae9e44f791de63a",
+    "threshold_and_assertion_preserved": true
+  },
+  "original_stores_used": false,
+  "matrix_rows_reclassified": [
+    "files:core:tests/test_kg_relevance_dynamic.py",
+    "files:core:tests/test_kg_transaction.py",
+    "files:core:tests/test_mcp_copy_architecture_projection.py",
+    "files:core:tests/test_mcp_resources.py",
+    "files:core:tests/test_mcp_tools_catalog_drift.py",
+    "files:core:tests/test_preflight_design_system_doc.py",
+    "files:core:tests/test_preflight_resource_drift_guard.py",
+    "files:core:tests/test_r1_budget_gate.py",
+    "files:core:tests/test_r1_degraded_kg_fallback_gate.py",
+    "files:core:tests/test_r6_refinements_decoupled_mode.py",
+    "files:core:tests/test_resource_gate_na_inheritance.py",
+    "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_kg_daily_tick_event_class_registered",
+    "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_kg_hit_flushed_event_class_registered",
+    "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts35_response_model_accepts_populated_new_fields",
+    "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts35_response_model_defaults_when_fields_missing",
+    "test_baseline:core:tests/test_r1_budget_gate.py#test_callable_names_and_schema_keys_stable",
+    "test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_dd9452a5_spec_done_uses_authoritative_absence_without_health"
+  ],
+  "coverage_matrix_rows_linked": 166
+}

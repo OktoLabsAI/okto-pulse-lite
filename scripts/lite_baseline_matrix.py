@@ -146,6 +146,23 @@ TEST_DELTA_SYMBOLS = {
         "test_live_catalog_initialize_tools_list_and_manifest_agree",
         "test_initial_public_footprint_under_unchanged_budget",
     },
+    "tests/test_r1_budget_gate.py": {"test_callable_names_and_schema_keys_stable"},
+    "tests/test_kg_relevance_dynamic.py": {
+        "test_ts35_response_model_defaults_when_fields_missing",
+        "test_ts35_response_model_accepts_populated_new_fields",
+        "test_kg_hit_flushed_event_class_registered",
+        "test_impl_d_kg_daily_tick_event_class_registered",
+    },
+    "tests/test_r1_degraded_kg_fallback_gate.py": {
+        "test_ts_dd9452a5_spec_done_uses_authoritative_absence_without_health",
+    },
+    "tests/local_readiness_previous_binary.py": {
+        "test_previous_community_binary_refuses_upgraded_copy",
+    },
+    "tests/test_readiness_projection_worker.py": {
+        "test_backfill_after_v401_upgrade_completes_all_scopes_and_three_restarts",
+        "test_real_community_lifespan_serves_pending_then_current_on_upgraded_copy",
+    },
     "tests/test_r01a_stories_uow.py": {"test_topic_create_list_update_delete"},
     "tests/test_learning_materialization_writer.py": {
         "test_authored_materialization_keeps_birth_and_replays_literal_revision",

@@ -133,7 +133,14 @@ Community test sources from the monorepo or an explicitly configured
 checkout. The Card runner isolates nested Pytest runs and checks the Core
 model's source path in the child process. The Readiness browser fixture
 supplies the native Delivery Summary route and exercises the existing
-Details control. [Tests and source comparison](../inventory/r5-readiness-scenario-verification.json).
+Details control. The Readiness storage fixture upgrades disposable copies
+through schema 411. The previous-binary scenario checks the Community 0.4.2
+wheel alongside the Core 0.4.2 wheel it declares as a dependency.
+[Tests and source comparison](../inventory/r5-readiness-scenario-verification.json).
+
+Native MCP source checks resolve the relocated Core package. The generated
+tool catalogue points to `core.mcp.tools_catalog_generator` and retains its
+290 entries. [Native MCP source verification](../inventory/r5-native-mcp-source-verification.json).
 
 ## Reviewer attribution and Q&A
 

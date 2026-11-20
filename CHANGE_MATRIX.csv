@@ -4775,7 +4775,7 @@ files:community:docs/LOCAL_REMOTE_INTEGRATION_2026_09_14.md,community,docs/LOCAL
 files:community:docs/PR_REVIEW_2026_09_14.md,community,docs/PR_REVIEW_2026_09_14.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:docs/READINESS_INVALIDATION_WRITERS.md,community,docs/READINESS_INVALIDATION_WRITERS.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:docs/READINESS_PERSISTED_RECOVERY.md,community,docs/READINESS_PERSISTED_RECOVERY.md,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:docs/READINESS_PERSISTED_UPGRADE_PLAN.md,community,docs/READINESS_PERSISTED_UPGRADE_PLAN.md,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:docs/READINESS_PERSISTED_UPGRADE_PLAN.md,community,docs/READINESS_PERSISTED_UPGRADE_PLAN.md,,MODIFY,M01/M12,Document how to pair the previous Community wheel with its isolated Core dependency.
 files:community:docs/REFINEMENT_CITATIONS_SQLITE_DIAGNOSIS_2026_09_14.md,community,docs/REFINEMENT_CITATIONS_SQLITE_DIAGNOSIS_2026_09_14.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:docs/RELEASE-NOTES.md,community,docs/RELEASE-NOTES.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:docs/RELEASE_V040_LEDGER.md,community,docs/RELEASE_V040_LEDGER.md,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -5676,7 +5676,7 @@ files:community:scripts/release_runtime_matrix_probe.py,community,scripts/releas
 files:community:scripts/stress_readiness_fixture.py,community,scripts/stress_readiness_fixture.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/upgrade_readiness_schema.py,community,scripts/upgrade_readiness_schema.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/validate_readiness_upgrade.py,community,scripts/validate_readiness_upgrade.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:scripts/verify_readiness_previous_binary.py,community,scripts/verify_readiness_previous_binary.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:scripts/verify_readiness_previous_binary.py,community,scripts/verify_readiness_previous_binary.py,,MODIFY,M01/M12,Upgrade a disposable copy with Lite and verify the previous Community and Core binary versions.
 files:community:src/okto_pulse/community/__init__.py,community,src/okto_pulse/community/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/acceptance.py,community,src/okto_pulse/community/acceptance.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/adapters/__init__.py,community,src/okto_pulse/community/adapters/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -6129,7 +6129,7 @@ files:community:tests/graph_observation_fixtures.py,community,tests/graph_observ
 files:community:tests/installed_acceptance_v043.py,community,tests/installed_acceptance_v043.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/installed_completion_runner.py,community,tests/installed_completion_runner.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/installed_recovery_control_channel.py,community,tests/installed_recovery_control_channel.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/local_readiness_previous_binary.py,community,tests/local_readiness_previous_binary.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/local_readiness_previous_binary.py,community,tests/local_readiness_previous_binary.py,,MODIFY,M01/M12,Check the retained Community binary with its declared Core dependency in the previous storage generation.
 files:community:tests/logical_transfer_matrix_support.py,community,tests/logical_transfer_matrix_support.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/mpulse7_gate_support.py,community,tests/mpulse7_gate_support.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/native_contract_distribution_probe.py,community,tests/native_contract_distribution_probe.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6728,7 +6728,7 @@ files:community:tests/test_readiness_diagnostic_scenarios.py,community,tests/tes
 files:community:tests/test_readiness_gc.py,community,tests/test_readiness_gc.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_readiness_invalidation.py,community,tests/test_readiness_invalidation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_readiness_projection_access.py,community,tests/test_readiness_projection_access.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_readiness_projection_worker.py,community,tests/test_readiness_projection_worker.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_readiness_projection_worker.py,community,tests/test_readiness_projection_worker.py,,MODIFY,M12,Publish disposable copies through each supported Lite schema version before exercising Readiness backfill.
 files:community:tests/test_readiness_requeue_route.py,community,tests/test_readiness_requeue_route.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_readiness_schema_upgrade.py,community,tests/test_readiness_schema_upgrade.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_readiness_stress_fixture_cache.py,community,tests/test_readiness_stress_fixture_cache.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9040,7 +9040,7 @@ files:core:tests/test_kg_recovery_root_cause.py,core,tests/test_kg_recovery_root
 files:core:tests/test_kg_refinement_cognitive_guard.py,core,tests/test_kg_refinement_cognitive_guard.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_reflective_runtime_v2.py,core,tests/test_kg_reflective_runtime_v2.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_related_context_filters.py,core,tests/test_kg_related_context_filters.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_kg_relevance_dynamic.py,core,tests/test_kg_relevance_dynamic.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_relevance_dynamic.py,core,tests/test_kg_relevance_dynamic.py,,MODIFY,M01,Resolve the relocated Core docs and exercise the pinned KG Health wire field and event registry.
 files:core:tests/test_kg_requirement_reference_identity.py,core,tests/test_kg_requirement_reference_identity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_rerank.py,core,tests/test_kg_rerank.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_rest_api.py,core,tests/test_kg_rest_api.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9074,7 +9074,7 @@ files:core:tests/test_kg_tick_global_recovery_gate.py,core,tests/test_kg_tick_gl
 files:core:tests/test_kg_tick_settings.py,core,tests/test_kg_tick_settings.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_tier_power.py,core,tests/test_kg_tier_power.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_tier_primary.py,core,tests/test_kg_tier_primary.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_kg_transaction.py,core,tests/test_kg_transaction.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_transaction.py,core,tests/test_kg_transaction.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
 files:core:tests/test_kg_write_barrier_wiring.py,core,tests/test_kg_write_barrier_wiring.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kgh1_originates_from_audit.py,core,tests/test_kgh1_originates_from_audit.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_knowledge_fingerprint.py,core,tests/test_knowledge_fingerprint.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9128,7 +9128,7 @@ files:core:tests/test_mcp_choice_question_parser.py,core,tests/test_mcp_choice_q
 files:core:tests/test_mcp_concurrent_board_isolation.py,core,tests/test_mcp_concurrent_board_isolation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_consolidated_list_handlers.py,core,tests/test_mcp_consolidated_list_handlers.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_context_projection.py,core,tests/test_mcp_context_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_mcp_copy_architecture_projection.py,core,tests/test_mcp_copy_architecture_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_mcp_copy_architecture_projection.py,core,tests/test_mcp_copy_architecture_projection.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
 files:core:tests/test_mcp_copy_knowledge_to_card_fix.py,core,tests/test_mcp_copy_knowledge_to_card_fix.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_copy_qa_choice_to_card.py,core,tests/test_mcp_copy_qa_choice_to_card.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_current_validation_context.py,core,tests/test_mcp_current_validation_context.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9146,12 +9146,12 @@ files:core:tests/test_mcp_payload_budget.py,core,tests/test_mcp_payload_budget.p
 files:core:tests/test_mcp_permission_registry.py,core,tests/test_mcp_permission_registry.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_projection_envelope.py,core,tests/test_mcp_projection_envelope.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_resource_effective_overlay_sprint_a.py,core,tests/test_mcp_resource_effective_overlay_sprint_a.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_mcp_resources.py,core,tests/test_mcp_resources.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_mcp_resources.py,core,tests/test_mcp_resources.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
 files:core:tests/test_mcp_rest_parity.py,core,tests/test_mcp_rest_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_server_manifest.py,core,tests/test_mcp_server_manifest.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_spec_locked_error_contract.py,core,tests/test_mcp_spec_locked_error_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_tool_registration_contract.py,core,tests/test_mcp_tool_registration_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_mcp_tools_catalog_drift.py,core,tests/test_mcp_tools_catalog_drift.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_mcp_tools_catalog_drift.py,core,tests/test_mcp_tools_catalog_drift.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
 files:core:tests/test_mcp_traceability_report.py,core,tests/test_mcp_traceability_report.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_xml_detection.py,core,tests/test_mcp_xml_detection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_metrics_health_min_states_ts155de001.py,core,tests/test_metrics_health_min_states_ts155de001.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9187,8 +9187,8 @@ files:core:tests/test_permission_preset_reconciliation.py,core,tests/test_permis
 files:core:tests/test_persisted_delivery_readiness.py,core,tests/test_persisted_delivery_readiness.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_planner_review_authority.py,core,tests/test_planner_review_authority.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_policy_resource_readiness.py,core,tests/test_policy_resource_readiness.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_preflight_design_system_doc.py,core,tests/test_preflight_design_system_doc.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_preflight_resource_drift_guard.py,core,tests/test_preflight_resource_drift_guard.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_preflight_design_system_doc.py,core,tests/test_preflight_design_system_doc.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
+files:core:tests/test_preflight_resource_drift_guard.py,core,tests/test_preflight_resource_drift_guard.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
 files:core:tests/test_presets.py,core,tests/test_presets.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_project_metadata.py,core,tests/test_project_metadata.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_project_structure.py,core,tests/test_project_structure.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9308,8 +9308,8 @@ files:core:tests/test_r15b_community_smoke_evidence.py,core,tests/test_r15b_comm
 files:core:tests/test_r16_provider_backstop_matrix.py,core,tests/test_r16_provider_backstop_matrix.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r16d_kg_lifecycle_ports.py,core,tests/test_r16d_kg_lifecycle_ports.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r17_core_settings_defaults_gate.py,core,tests/test_r17_core_settings_defaults_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r1_budget_gate.py,core,tests/test_r1_budget_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r1_degraded_kg_fallback_gate.py,core,tests/test_r1_degraded_kg_fallback_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r1_budget_gate.py,core,tests/test_r1_budget_gate.py,,MODIFY,M01,Inspect the relocated Core and pin native tool names to the measured 0.4.3 registry.
+files:core:tests/test_r1_degraded_kg_fallback_gate.py,core,tests/test_r1_degraded_kg_fallback_gate.py,,MODIFY,M01,Resolve relocated native docs and use the current domain evaluator with a known-empty scenario population.
 files:core:tests/test_r1_tool_compaction.py,core,tests/test_r1_tool_compaction.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r3_bug_architecture_warning_ack.py,core,tests/test_r3_bug_architecture_warning_ack.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r3_imp1_create_spec_effective.py,core,tests/test_r3_imp1_create_spec_effective.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9339,7 +9339,7 @@ files:core:tests/test_r6_imp2_active_queue_drilldown.py,core,tests/test_r6_imp2_
 files:core:tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py,core,tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r6_imp4_lineage_root_immediate_and_counts.py,core,tests/test_r6_imp4_lineage_root_immediate_and_counts.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r6_imp5_operational_domain_separation.py,core,tests/test_r6_imp5_operational_domain_separation.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r6_refinements_decoupled_mode.py,core,tests/test_r6_refinements_decoupled_mode.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r6_refinements_decoupled_mode.py,core,tests/test_r6_refinements_decoupled_mode.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
 files:core:tests/test_r6_test1_kb_propagation_context_counts.py,core,tests/test_r6_test1_kb_propagation_context_counts.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r6_test2_kg_health_active_queue_vs_dlq.py,core,tests/test_r6_test2_kg_health_active_queue_vs_dlq.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r_p2_01_sqlite_raw_ledger.py,core,tests/test_r_p2_01_sqlite_raw_ledger.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9372,7 +9372,7 @@ files:core:tests/test_research_decision_ledger_rest_usecase.py,core,tests/test_r
 files:core:tests/test_residual_rest_authorization_hardening.py,core,tests/test_residual_rest_authorization_hardening.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_resource_gate_api.py,core,tests/test_resource_gate_api.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_resource_gate_mcp.py,core,tests/test_resource_gate_mcp.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_resource_gate_na_inheritance.py,core,tests/test_resource_gate_na_inheritance.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_resource_gate_na_inheritance.py,core,tests/test_resource_gate_na_inheritance.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
 files:core:tests/test_resource_gate_service.py,core,tests/test_resource_gate_service.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_resource_lineage_service.py,core,tests/test_resource_lineage_service.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_rest_board_scope_hardening.py,core,tests/test_rest_board_scope_hardening.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -11830,7 +11830,7 @@ test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance
 test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance.test_reserved_context_and_native_issuance,community,tests/acceptance_v043.py,VerificationAuthorityAcceptance.test_reserved_context_and_native_issuance,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance.test_reset_semantics_tombstones_and_no_resurrection,community,tests/acceptance_v043.py,VerificationAuthorityAcceptance.test_reset_semantics_tombstones_and_no_resurrection,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance.test_verified_copy_preservation_and_format_admission,community,tests/acceptance_v043.py,VerificationAuthorityAcceptance.test_verified_copy_preservation_and_format_admission,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:community:tests/local_readiness_previous_binary.py#test_previous_community_binary_refuses_upgraded_copy,community,tests/local_readiness_previous_binary.py,test_previous_community_binary_refuses_upgraded_copy,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:community:tests/local_readiness_previous_binary.py#test_previous_community_binary_refuses_upgraded_copy,community,tests/local_readiness_previous_binary.py,test_previous_community_binary_refuses_upgraded_copy,MODIFY,M01/M12,Check the retained Community binary with its declared Core dependency in the previous storage generation.
 test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s01_human_identity,community,tests/task_delivery_scenario_runner.py,TaskDeliveryScenarios.test_s01_human_identity,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s02_authority_separation,community,tests/task_delivery_scenario_runner.py,TaskDeliveryScenarios.test_s02_authority_separation,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s03_atomic_rollback,community,tests/task_delivery_scenario_runner.py,TaskDeliveryScenarios.test_s03_atomic_rollback,KEEP,DEFAULT KEEP,Baseline preservation
@@ -15229,7 +15229,7 @@ test_baseline:community:tests/test_readiness_projection_access.py#test_summary_c
 test_baseline:community:tests/test_readiness_projection_access.py#test_summary_dependency_reason_matches_native_closed_states_and_hides_foreign_status,community,tests/test_readiness_projection_access.py,test_summary_dependency_reason_matches_native_closed_states_and_hides_foreign_status,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_readiness_projection_access.py#test_summary_signed_pages_reauthorize_and_refuse_live_metadata_changes_within_one_generation,community,tests/test_readiness_projection_access.py,test_summary_signed_pages_reauthorize_and_refuse_live_metadata_changes_within_one_generation,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_readiness_projection_access.py#test_task_read_re_presents_legacy_summary_without_rewriting_generation,community,tests/test_readiness_projection_access.py,test_task_read_re_presents_legacy_summary_without_rewriting_generation,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:community:tests/test_readiness_projection_worker.py#test_backfill_after_v401_upgrade_completes_all_scopes_and_three_restarts,community,tests/test_readiness_projection_worker.py,test_backfill_after_v401_upgrade_completes_all_scopes_and_three_restarts,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:community:tests/test_readiness_projection_worker.py#test_backfill_after_v401_upgrade_completes_all_scopes_and_three_restarts,community,tests/test_readiness_projection_worker.py,test_backfill_after_v401_upgrade_completes_all_scopes_and_three_restarts,MODIFY,M12,Publish disposable copies through each supported Lite schema version before exercising Readiness backfill.
 test_baseline:community:tests/test_readiness_projection_worker.py#test_broken_projection_process_falls_back_and_publishes,community,tests/test_readiness_projection_worker.py,test_broken_projection_process_falls_back_and_publishes,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_readiness_projection_worker.py#test_claim_round_robin_survives_restart_and_failing_scope,community,tests/test_readiness_projection_worker.py,test_claim_round_robin_survives_restart_and_failing_scope,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_readiness_projection_worker.py#test_crash_replay_keeps_source_and_hides_unpublished_staging,community,tests/test_readiness_projection_worker.py,test_crash_replay_keeps_source_and_hides_unpublished_staging,KEEP,DEFAULT KEEP,Baseline preservation
@@ -15257,7 +15257,7 @@ test_baseline:community:tests/test_readiness_projection_worker.py#test_projectio
 test_baseline:community:tests/test_readiness_projection_worker.py#test_projection_child_sets_bounded_gen2_threshold,community,tests/test_readiness_projection_worker.py,test_projection_child_sets_bounded_gen2_threshold,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_readiness_projection_worker.py#test_projection_cpu_runs_after_snapshot_checkout_is_released,community,tests/test_readiness_projection_worker.py,test_projection_cpu_runs_after_snapshot_checkout_is_released,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_readiness_projection_worker.py#test_queue_status_exposes_revision_debt_and_retry_count,community,tests/test_readiness_projection_worker.py,test_queue_status_exposes_revision_debt_and_retry_count,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:community:tests/test_readiness_projection_worker.py#test_real_community_lifespan_serves_pending_then_current_on_upgraded_copy,community,tests/test_readiness_projection_worker.py,test_real_community_lifespan_serves_pending_then_current_on_upgraded_copy,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:community:tests/test_readiness_projection_worker.py#test_real_community_lifespan_serves_pending_then_current_on_upgraded_copy,community,tests/test_readiness_projection_worker.py,test_real_community_lifespan_serves_pending_then_current_on_upgraded_copy,MODIFY,M12,Publish disposable copies through each supported Lite schema version before exercising Readiness backfill.
 test_baseline:community:tests/test_readiness_projection_worker.py#test_reconcile_audits_each_active_generation_in_a_page,community,tests/test_readiness_projection_worker.py,test_reconcile_audits_each_active_generation_in_a_page,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_readiness_projection_worker.py#test_reconcile_cursor_resumes_bounded_pages_after_restart,community,tests/test_readiness_projection_worker.py,test_reconcile_cursor_resumes_bounded_pages_after_restart,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_readiness_projection_worker.py#test_requeue_log_correlates_generation_without_leaking_reason,community,tests/test_readiness_projection_worker.py,test_requeue_log_correlates_generation_without_leaking_reason,KEEP,DEFAULT KEEP,Baseline preservation
@@ -22053,7 +22053,7 @@ test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_update_card_em
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_update_card_no_priority_change_no_event,core,tests/test_kg_relevance_dynamic.py,test_impl_c_update_card_no_priority_change_no_event,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_apscheduler_dependency_installed,core,tests/test_kg_relevance_dynamic.py,test_impl_d_apscheduler_dependency_installed,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_emit_daily_tick_callable_exists,core,tests/test_kg_relevance_dynamic.py,test_impl_d_emit_daily_tick_callable_exists,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_kg_daily_tick_event_class_registered,core,tests/test_kg_relevance_dynamic.py,test_impl_d_kg_daily_tick_event_class_registered,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_kg_daily_tick_event_class_registered,core,tests/test_kg_relevance_dynamic.py,test_impl_d_kg_daily_tick_event_class_registered,MODIFY,M01,Resolve the relocated Core docs and exercise the pinned KG Health wire field and event registry.
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_kg_daily_tick_handler_registered,core,tests/test_kg_relevance_dynamic.py,test_impl_d_kg_daily_tick_handler_registered,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_kg_health_reflects_tick_run_after_handler,core,tests/test_kg_relevance_dynamic.py,test_impl_d_kg_health_reflects_tick_run_after_handler,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_persist_tick_run_inserts_row,core,tests/test_kg_relevance_dynamic.py,test_impl_d_persist_tick_run_inserts_row,KEEP,DEFAULT KEEP,Baseline preservation
@@ -22065,7 +22065,7 @@ test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_e_extract_node_i
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_e_extract_node_ids_uuid_scan_fallback,core,tests/test_kg_relevance_dynamic.py,test_impl_e_extract_node_ids_uuid_scan_fallback,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_e_extract_node_ids_with_node_type_column,core,tests/test_kg_relevance_dynamic.py,test_impl_e_extract_node_ids_with_node_type_column,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_e_uuid_like_predicate_strict,core,tests/test_kg_relevance_dynamic.py,test_impl_e_uuid_like_predicate_strict,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_kg_relevance_dynamic.py#test_kg_hit_flushed_event_class_registered,core,tests/test_kg_relevance_dynamic.py,test_kg_hit_flushed_event_class_registered,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_kg_relevance_dynamic.py#test_kg_hit_flushed_event_class_registered,core,tests/test_kg_relevance_dynamic.py,test_kg_hit_flushed_event_class_registered,MODIFY,M01,Resolve the relocated Core docs and exercise the pinned KG Health wire field and event registry.
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_kg_hit_flushed_payload_for_storage_excludes_envelope,core,tests/test_kg_relevance_dynamic.py,test_kg_hit_flushed_payload_for_storage_excludes_envelope,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_kg_hit_recompute_handler_registered_for_event_type,core,tests/test_kg_relevance_dynamic.py,test_kg_hit_recompute_handler_registered_for_event_type,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_resolve_severity_boost_handles_enum_str_and_none,core,tests/test_kg_relevance_dynamic.py,test_resolve_severity_boost_handles_enum_str_and_none,KEEP,DEFAULT KEEP,Baseline preservation
@@ -22085,8 +22085,8 @@ test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts32_kg_tick_run_pers
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts33_kg_health_returns_zero_state_when_no_tick,core,tests/test_kg_relevance_dynamic.py,test_ts33_kg_health_returns_zero_state_when_no_tick,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts33_kg_health_surfaces_latest_completed_tick,core,tests/test_kg_relevance_dynamic.py,test_ts33_kg_health_surfaces_latest_completed_tick,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts34_health_schema_version_is_1_1,core,tests/test_kg_relevance_dynamic.py,test_ts34_health_schema_version_is_1_1,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts35_response_model_accepts_populated_new_fields,core,tests/test_kg_relevance_dynamic.py,test_ts35_response_model_accepts_populated_new_fields,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts35_response_model_defaults_when_fields_missing,core,tests/test_kg_relevance_dynamic.py,test_ts35_response_model_defaults_when_fields_missing,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts35_response_model_accepts_populated_new_fields,core,tests/test_kg_relevance_dynamic.py,test_ts35_response_model_accepts_populated_new_fields,MODIFY,M01,Resolve the relocated Core docs and exercise the pinned KG Health wire field and event registry.
+test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts35_response_model_defaults_when_fields_missing,core,tests/test_kg_relevance_dynamic.py,test_ts35_response_model_defaults_when_fields_missing,MODIFY,M01,Resolve the relocated Core docs and exercise the pinned KG Health wire field and event registry.
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts36_mcp_tool_kg_health_does_not_redeclare_response_shape,core,tests/test_kg_relevance_dynamic.py,test_ts36_mcp_tool_kg_health_does_not_redeclare_response_shape,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts3_bug_severity_major_priority_high_both_resolve_to_0_15,core,tests/test_kg_relevance_dynamic.py,test_ts3_bug_severity_major_priority_high_both_resolve_to_0_15,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts42_nodes_with_stale_score_pre_tick_in_summary,core,tests/test_kg_relevance_dynamic.py,test_ts42_nodes_with_stale_score_pre_tick_in_summary,KEEP,DEFAULT KEEP,Baseline preservation
@@ -24682,7 +24682,7 @@ test_baseline:core:tests/test_r17_core_settings_defaults_gate.py#test_new_concre
 test_baseline:core:tests/test_r17_core_settings_defaults_gate.py#test_new_local_default_with_core_owner_still_fails_gate,core,tests/test_r17_core_settings_defaults_gate.py,test_new_local_default_with_core_owner_still_fails_gate,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_r17_core_settings_defaults_gate.py#test_public_setting_rename_without_alias_fails_and_alias_passes,core,tests/test_r17_core_settings_defaults_gate.py,test_public_setting_rename_without_alias_fails_and_alias_passes,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_r1_budget_gate.py#test_budget_violation_emits_canonical_metric_no_tokens,core,tests/test_r1_budget_gate.py,test_budget_violation_emits_canonical_metric_no_tokens,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_r1_budget_gate.py#test_callable_names_and_schema_keys_stable,core,tests/test_r1_budget_gate.py,test_callable_names_and_schema_keys_stable,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_r1_budget_gate.py#test_callable_names_and_schema_keys_stable,core,tests/test_r1_budget_gate.py,test_callable_names_and_schema_keys_stable,MODIFY,M01,Inspect the relocated Core and pin native tool names to the measured 0.4.3 registry.
 test_baseline:core:tests/test_r1_budget_gate.py#test_instruction_over_renegotiated_budget_fails,core,tests/test_r1_budget_gate.py,test_instruction_over_renegotiated_budget_fails,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_r1_budget_gate.py#test_no_parallel_tool_description_scanner_exists,core,tests/test_r1_budget_gate.py,test_no_parallel_tool_description_scanner_exists,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_r1_budget_gate.py#test_over_budget_fixture_fails_with_actionable_char_based_shape,core,tests/test_r1_budget_gate.py,test_over_budget_fixture_fails_with_actionable_char_based_shape,KEEP,DEFAULT KEEP,Baseline preservation
@@ -24694,7 +24694,7 @@ test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_6d088067_u
 test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_97797ff7_only_current_closeout_reasons_are_accepted,core,tests/test_r1_degraded_kg_fallback_gate.py,test_ts_97797ff7_only_current_closeout_reasons_are_accepted,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_a377ed81_errors_md_documents_graph_availability_keys,core,tests/test_r1_degraded_kg_fallback_gate.py,test_ts_a377ed81_errors_md_documents_graph_availability_keys,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_a377ed81_errors_md_keys_are_load_bearing,core,tests/test_r1_degraded_kg_fallback_gate.py,test_ts_a377ed81_errors_md_keys_are_load_bearing,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_dd9452a5_spec_done_uses_authoritative_absence_without_health,core,tests/test_r1_degraded_kg_fallback_gate.py,test_ts_dd9452a5_spec_done_uses_authoritative_absence_without_health,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_dd9452a5_spec_done_uses_authoritative_absence_without_health,core,tests/test_r1_degraded_kg_fallback_gate.py,test_ts_dd9452a5_spec_done_uses_authoritative_absence_without_health,MODIFY,M01,Resolve relocated native docs and use the current domain evaluator with a known-empty scenario population.
 test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_e4dd279a_consolidation_pending_message_unchanged,core,tests/test_r1_degraded_kg_fallback_gate.py,test_ts_e4dd279a_consolidation_pending_message_unchanged,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_r1_tool_compaction.py#test_all_tool_doc_uris_are_registered_and_resolvable,core,tests/test_r1_tool_compaction.py,test_all_tool_doc_uris_are_registered_and_resolvable,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_r1_tool_compaction.py#test_compacted_tool_exposes_one_stable_lazy_doc_uri,core,tests/test_r1_tool_compaction.py,test_compacted_tool_exposes_one_stable_lazy_doc_uri,KEEP,DEFAULT KEEP,Baseline preservation

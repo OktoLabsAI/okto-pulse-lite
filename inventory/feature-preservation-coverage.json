@@ -2,8 +2,8 @@
   "total_inventory": 30315,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26788,
-    "MODIFY": 3524,
+    "KEEP": 26764,
+    "MODIFY": 3548,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -19113,7 +19113,7 @@
       "evidence": []
     },
     "files:community:docs/READINESS_PERSISTED_UPGRADE_PLAN.md": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:docs/REFINEMENT_CITATIONS_SQLITE_DIAGNOSIS_2026_09_14.md": {
@@ -22721,7 +22721,7 @@
       "evidence": []
     },
     "files:community:scripts/verify_readiness_previous_binary.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:src/okto_pulse/community/__init__.py": {
@@ -24533,7 +24533,7 @@
       "evidence": []
     },
     "files:community:tests/local_readiness_previous_binary.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/logical_transfer_matrix_support.py": {
@@ -26929,7 +26929,7 @@
       "evidence": []
     },
     "files:community:tests/test_readiness_projection_worker.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_readiness_requeue_route.py": {
@@ -32106,7 +32106,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tools_catalog.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/transitions.md": {
       "disposition": "MODIFY",
@@ -36177,8 +36179,10 @@
       "evidence": []
     },
     "files:core:tests/test_kg_relevance_dynamic.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "files:core:tests/test_kg_requirement_reference_identity.py": {
       "disposition": "KEEP",
@@ -36313,8 +36317,10 @@
       "evidence": []
     },
     "files:core:tests/test_kg_transaction.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "files:core:tests/test_kg_write_barrier_wiring.py": {
       "disposition": "KEEP",
@@ -36529,8 +36535,10 @@
       "evidence": []
     },
     "files:core:tests/test_mcp_copy_architecture_projection.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "files:core:tests/test_mcp_copy_knowledge_to_card_fix.py": {
       "disposition": "KEEP",
@@ -36601,8 +36609,10 @@
       "evidence": []
     },
     "files:core:tests/test_mcp_resources.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "files:core:tests/test_mcp_rest_parity.py": {
       "disposition": "KEEP",
@@ -36621,8 +36631,10 @@
       "evidence": []
     },
     "files:core:tests/test_mcp_tools_catalog_drift.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "files:core:tests/test_mcp_traceability_report.py": {
       "disposition": "KEEP",
@@ -36765,12 +36777,16 @@
       "evidence": []
     },
     "files:core:tests/test_preflight_design_system_doc.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "files:core:tests/test_preflight_resource_drift_guard.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "files:core:tests/test_presets.py": {
       "disposition": "KEEP",
@@ -37251,12 +37267,14 @@
       "evidence": []
     },
     "files:core:tests/test_r1_budget_gate.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_r1_degraded_kg_fallback_gate.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "files:core:tests/test_r1_tool_compaction.py": {
       "disposition": "KEEP",
@@ -37375,8 +37393,10 @@
       "evidence": []
     },
     "files:core:tests/test_r6_refinements_decoupled_mode.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "files:core:tests/test_r6_test1_kb_propagation_context_counts.py": {
       "disposition": "KEEP",
@@ -37507,8 +37527,10 @@
       "evidence": []
     },
     "files:core:tests/test_resource_gate_na_inheritance.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "files:core:tests/test_resource_gate_service.py": {
       "disposition": "KEEP",
@@ -47341,8 +47363,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/local_readiness_previous_binary.py#test_previous_community_binary_refuses_upgraded_copy": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s01_human_identity": {
       "disposition": "KEEP",
@@ -52002,7 +52026,9 @@
     },
     "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_P08_board_summary_reports_pending_initial_without_false_zero": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_P08_board_summary_rest_mcp_parity": {
       "disposition": "KEEP",
@@ -60937,8 +60963,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_readiness_projection_worker.py#test_backfill_after_v401_upgrade_completes_all_scopes_and_three_restarts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_readiness_projection_worker.py#test_broken_projection_process_falls_back_and_publishes": {
       "disposition": "KEEP",
@@ -61049,8 +61077,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_readiness_projection_worker.py#test_real_community_lifespan_serves_pending_then_current_on_upgraded_copy": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_readiness_projection_worker.py#test_reconcile_audits_each_active_generation_in_a_page": {
       "disposition": "KEEP",
@@ -61058,7 +61088,9 @@
     },
     "test_baseline:community:tests/test_readiness_projection_worker.py#test_reconcile_cursor_resumes_bounded_pages_after_restart": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_readiness_projection_worker.py#test_requeue_log_correlates_generation_without_leaking_reason": {
       "disposition": "KEEP",
@@ -61142,15 +61174,21 @@
     },
     "test_baseline:community:tests/test_readiness_schema_upgrade.py#test_rollback_assessment_preserves_new_operation_audit": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_readiness_schema_upgrade.py#test_rollback_assessment_refuses_revision_advance_with_identical_source": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_readiness_schema_upgrade.py#test_rollback_assessment_refuses_source_writes_and_revision_advance": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_readiness_schema_upgrade.py#test_unknown_predecessor_is_refused_without_backup_or_mutation": {
       "disposition": "KEEP",
@@ -88156,255 +88194,381 @@
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_cancelled_batch_recompute_preserves_penalty_and_refreshes_base_score": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_cancelled_single_recompute_preserves_penalty_and_refreshes_base_score": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_doc_g_agent_instructions_describes_tick_health_fields": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_doc_g_drift_review_invariants_preserved": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_doc_g_scoring_module_docstring_v033_paragraph": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_doc_g_three_event_driven_entry_points_documented": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_emit_hit_flushed_event_persists_domain_event_row": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_emit_hit_flushed_event_swallows_missing_session_factory": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_a_bug_no_priority_no_severity_falls_to_zero": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_boost_audit_identity_is_unique_and_replay_idempotent": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_card_boost_handlers_registered": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_card_priority_changed_event_class_registered": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_card_severity_changed_event_class_registered": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_decision_audit_delta_matches_priority_step": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_decision_audit_inherits_layer_and_never_strands_on_edge_failure": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_frozen_on_insert_doc_updated_to_mutable_semantics": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_node_type_resolution": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_resolves_active_root_by_source_ref_and_layer": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_root_entity_id_matches_persisted_identity_policy": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_severity_event_only_for_bug_cards": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_update_card_emits_priority_change_event": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_c_update_card_no_priority_change_no_event": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_apscheduler_dependency_installed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_emit_daily_tick_callable_exists": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_kg_daily_tick_event_class_registered": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_kg_daily_tick_handler_registered": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_kg_health_reflects_tick_run_after_handler": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_persist_tick_run_inserts_row": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_d_run_daily_tick_emits_log_and_persists": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_e_agent_instructions_documents_return_id_contract": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_e_extract_node_ids_aggregations_yield_nothing": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_e_extract_node_ids_dedupes_repeated_pairs": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_e_extract_node_ids_explicit_id_column": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_e_extract_node_ids_uuid_scan_fallback": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_e_extract_node_ids_with_node_type_column": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_impl_e_uuid_like_predicate_strict": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_kg_hit_flushed_event_class_registered": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_kg_hit_flushed_payload_for_storage_excludes_envelope": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_kg_hit_recompute_handler_registered_for_event_type": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_resolve_severity_boost_handles_enum_str_and_none": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_severity_boost_table_matches_decision_dec_27de54df": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts1_bug_severity_critical_no_priority_yields_severity_boost": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts29_common_node_columns_include_last_recomputed_at": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts29_eleven_current_node_manifests_declare_recomputed_at": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts29_last_recomputed_columns_constant_exposes_string_type": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts29_schema_version_is_current": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts2_bug_priority_critical_severity_minor_yields_priority_boost": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts30_persist_score_honours_caller_supplied_now_iso": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts30_persist_score_sets_both_columns_with_default_now": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts31_recompute_batch_unwind_persists_last_recomputed_at": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts32_kg_tick_run_index_on_completed_at": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts32_kg_tick_run_model_columns": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts32_kg_tick_run_persists_and_queries": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts33_kg_health_returns_zero_state_when_no_tick": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts33_kg_health_surfaces_latest_completed_tick": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts34_health_schema_version_is_1_1": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts35_response_model_accepts_populated_new_fields": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts35_response_model_defaults_when_fields_missing": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts36_mcp_tool_kg_health_does_not_redeclare_response_shape": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts3_bug_severity_major_priority_high_both_resolve_to_0_15": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts42_nodes_with_stale_score_pre_tick_in_summary": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts4_feature_with_severity_field_ignores_severity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_ts5_card_to_dict_carries_severity_field_none_and_populated": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_requirement_reference_identity.py#test_requirement_projection_does_not_resolve_text_or_position": {
       "disposition": "KEEP",
@@ -89976,55 +90140,81 @@
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_agent_facing_scan_ignores_internal_unregistered_text": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_agent_instructions_contract_matches_current_mcp_surface": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_agent_instructions_define_kg_consolidation_boundaries": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_agent_instructions_do_not_use_bare_mcp_tool_aliases": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_agent_instructions_require_qna_for_ambiguity_and_artifacts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_create_edge_ambiguous_relationship_requires_endpoint_hints": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_create_edge_counts_only_confirmed_relationship": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_create_edge_implements_constraint_honors_endpoint_hints": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_create_edge_requires_materialized_relationship": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_create_edge_skips_existing_relationship": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_invalid_local_edge_pair_gets_contextual_error": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_registered_mcp_tool_description_forbidden_terms_fail_closed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_structured_bug_edges_are_valid_deterministic_pairs": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_write_barrier_wiring.py#test_board_delete_cascade_calls_require_write_token": {
       "disposition": "KEEP",
@@ -92328,39 +92518,57 @@
     },
     "test_baseline:core:tests/test_mcp_copy_architecture_projection.py#test_copy_architecture_emits_safe_metrics": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_copy_architecture_projection.py#test_copy_architecture_handler_summary_full_and_unsupported": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_copy_architecture_projection.py#test_copy_architecture_tool_doc_documents_profile_contract": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_copy_architecture_projection.py#test_full_preserve_prior_shape": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_copy_architecture_projection.py#test_summary_is_the_default_profile": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_copy_architecture_projection.py#test_summary_payload_bytes_measures_final_projected_response": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_copy_architecture_projection.py#test_summary_payload_far_smaller_than_full": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_copy_architecture_projection.py#test_summary_returns_metadata_and_ids_without_bodies": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_copy_architecture_projection.py#test_unsupported_profile_returns_structured_error": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_copy_knowledge_to_card_fix.py#test_spec_knowledge_service_list_returns_seeded_kb": {
       "disposition": "KEEP",
@@ -92804,115 +93012,171 @@
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_cards_workflow_defers_to_typed_transition_read_model": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_choice_tool_docs_explain_native_options": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_design_system_board_docs_match_live_single_link_schema": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_destructive_ops_documents_auditable_fallback_without_fake_comments": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_guideline_resources_match_governed_lifecycle_and_priority_semantics": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_ideation_and_refinement_quality_guidance_uses_lifecycle_results": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_initial_footprint_under_budget": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_load_resource_file_cache_idempotent": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_load_resource_file_missing_returns_empty": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_related_context_resources_require_typed_artifact_references": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_required_core_resources_present": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_resource_file_exists": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_resource_file_has_frontmatter": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_resource_registry_contains_all_uris": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_resource_registry_paths_exist": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_root_agent_instructions_line_count": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_scenario_evidence_guidance_uses_current_taxonomy_without_legacy_readers": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_served_guidance_has_no_sprint_or_automatic_migration_instructions": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_served_resources_reference_only_live_tools_and_resource_uris": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_smoke_detects_synthetic_broken_link": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_smoke_no_broken_resource_links_in_docstrings": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_spec_quality_guidance_routes_lifecycle_without_contract_duplication": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_spec_validation_mcp_schema_is_canonical_and_pinpoints_are_closed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_spec_validation_resources_publish_the_calibrated_evaluator_method": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_stage3_resources_document_canonical_constraint_id_discovery": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_test_scenario_resource_documents_write_omission_and_raw_legacy_filter": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_tool_family_docs_publish_only_canonical_names": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_resources.py#test_uri_in_effective_catalog": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_rest_parity.py#TestBlockersParity.test_blockers_payload_shape": {
       "disposition": "KEEP",
@@ -93068,23 +93332,33 @@
     },
     "test_baseline:core:tests/test_mcp_tools_catalog_drift.py#test_catalog_covers_exact_tool_set": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_tools_catalog_drift.py#test_catalog_file_matches_live_registry": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_tools_catalog_drift.py#test_every_live_tool_has_one_exact_tool_doc_heading": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_tools_catalog_drift.py#test_every_live_tool_is_classified": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_tools_catalog_drift.py#test_public_schema_tool_does_not_offer_internal_storage_view": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_mcp_traceability_report.py#test_lineage_graph_allows_standalone_spec_root": {
       "disposition": "KEEP",
@@ -93884,47 +94158,69 @@
     },
     "test_baseline:core:tests/test_preflight_design_system_doc.py#test_preflight_has_design_system_subsection": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_preflight_design_system_doc.py#test_subsection_cites_the_four_reason_codes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_preflight_design_system_doc.py#test_subsection_documents_dangling_caveat": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_preflight_design_system_doc.py#test_subsection_documents_expected_self_correction": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_preflight_design_system_doc.py#test_subsection_points_to_discovery_tools": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_preflight_resource_drift_guard.py#test_ac1_preflight_md_verbatim": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_preflight_resource_drift_guard.py#test_ac2_preflight_registered_and_resolves": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_preflight_resource_drift_guard.py#test_ac3_agent_instructions_pointer_no_bodies": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_preflight_resource_drift_guard.py#test_ac4_quicknav_cites_uri": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_preflight_resource_drift_guard.py#test_ac5_guard_is_load_bearing": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_preflight_resource_drift_guard.py#test_ac6_registration_machinery_intact": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_presets.py#test_all_builtin_presets_include_story_topic_sections": {
       "disposition": "KEEP",
@@ -98782,23 +99078,33 @@
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_budget_violation_emits_canonical_metric_no_tokens": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_callable_names_and_schema_keys_stable": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_instruction_over_renegotiated_budget_fails": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_no_parallel_tool_description_scanner_exists": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_over_budget_fixture_fails_with_actionable_char_based_shape": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_r1_uses_shared_scanner_tool_descriptions_profile_and_live_passes": {
       "disposition": "KEEP",
@@ -98806,39 +99112,57 @@
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_safety_topics_remain_discoverable": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_47577f43_no_nonexistent_mcp_tools_named": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_69b4ee2b_f16_f17_suite_is_green": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_6d088067_unconfirmed_block_message_carries_remediation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_97797ff7_only_current_closeout_reasons_are_accepted": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_a377ed81_errors_md_documents_graph_availability_keys": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_a377ed81_errors_md_keys_are_load_bearing": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_dd9452a5_spec_done_uses_authoritative_absence_without_health": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_e4dd279a_consolidation_pending_message_unchanged": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_all_tool_doc_uris_are_registered_and_resolvable": {
       "disposition": "KEEP",
@@ -99686,31 +100010,45 @@
     },
     "test_baseline:core:tests/test_r6_refinements_decoupled_mode.py#test_ac1_when_it_applies_is_conditional_not_bare_always": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r6_refinements_decoupled_mode.py#test_ac2_source_table_declares_na_eligible_for_decoupled": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r6_refinements_decoupled_mode.py#test_ac3_analysis_valve_names_code_sources": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r6_refinements_decoupled_mode.py#test_ac4_stop_condition_recognises_decoupled_mode": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r6_refinements_decoupled_mode.py#test_ac5_antipattern_never_fabricate_pathline": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r6_refinements_decoupled_mode.py#test_ac6_na_requires_justification_no_silent": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r6_refinements_decoupled_mode.py#test_ac7_rigor_preserved_and_no_board_mode_signal": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r6_test1_kb_propagation_context_counts.py#test_ts_0143209c_refinement_context_kb_single_prefix_and_metadata": {
       "disposition": "KEEP",
@@ -99932,43 +100270,63 @@
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc18_readiness_never_authorizes_done": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc19_atomic_generation_switch_in_ui": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc20_pending_unknown_na_and_scope_isolation_in_ui": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc21_accessible_phase_and_freshness_in_ui": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc22_safe_upgrade_and_partial_ddl_failure": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc23_resumable_backfill_and_compatible_read_modes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc24_read_rollback_and_previous_binary_refusal": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc25_instrumentation_samples_and_parity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc26_overload_and_resource_isolation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc27_safe_diagnostics": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_read_models.py#test_legacy_completeness_never_invents_canonical_readiness": {
       "disposition": "KEEP",
@@ -100696,23 +101054,33 @@
     },
     "test_baseline:core:tests/test_resource_gate_na_inheritance.py#test_ac1_parent_na_inherits_to_child": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_resource_gate_na_inheritance.py#test_ac2_provided_beats_inherited_na": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_resource_gate_na_inheritance.py#test_ac4_f6_doc_states_spec_card_only": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_resource_gate_na_inheritance.py#test_ac5_doc_guard_is_load_bearing": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_resource_gate_na_inheritance.py#test_ac6_machinery_unchanged_and_setting_not_renamed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-mcp-source-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_resource_gate_service.py#test_architecture_finding_gate_blocks_all_level1_owner_types_with_same_remediation": {
       "disposition": "KEEP",
