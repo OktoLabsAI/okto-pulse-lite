@@ -53,6 +53,13 @@ omits 14 Community e2e or stress cases, six of which passed separately.
 Core was still running at this checkpoint.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
+The fourth Community group passed 253 cases and exposed one setup failure.
+The Board-erasure fixture now registers the native relational projection
+fence used by the runtime. Its isolated retest passed the original check
+that guarded assessment, checklist and decision rows are purged before
+the Board cascade flushes.
+[Community test run and logs](inventory/r5-community-sharded-qualification.json).
+
 Separate marked runs passed the three Code Traceability cases, PostgreSQL
 repeatable-read isolation on a local disposable server, the complete native
 Knowledge Graph pipeline and the Grafx release stress test. The stress run

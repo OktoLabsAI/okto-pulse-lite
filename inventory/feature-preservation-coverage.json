@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26676,
-    "MODIFY": 3651,
+    "KEEP": 26675,
+    "MODIFY": 3652,
     "REMOVE": 3
   },
   "surfaces": {
@@ -27782,8 +27782,10 @@
       "evidence": []
     },
     "files:community:tests/test_c7_rdl_erasure_contract.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_c8_consolidation_projection_fail_closed.py": {
       "disposition": "KEEP",

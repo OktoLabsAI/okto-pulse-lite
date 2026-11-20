@@ -6230,7 +6230,7 @@ files:community:tests/test_c6_group_count_adapter.py,community,tests/test_c6_gro
 files:community:tests/test_c7_card_projection.py,community,tests/test_c7_card_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_c7_cards_query.py,community,tests/test_c7_cards_query.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_c7_cards_route.py,community,tests/test_c7_cards_route.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_c7_rdl_erasure_contract.py,community,tests/test_c7_rdl_erasure_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_c7_rdl_erasure_contract.py,community,tests/test_c7_rdl_erasure_contract.py,,MODIFY,M01/R07/K15,Compose the native projection fence before testing relational Board erasure ordering.
 files:community:tests/test_c8_consolidation_projection_fail_closed.py,community,tests/test_c8_consolidation_projection_fail_closed.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_c8_gdsr_qa_manifest.py,community,tests/test_c8_gdsr_qa_manifest.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_c8_refinements_board_query.py,community,tests/test_c8_refinements_board_query.py,,KEEP,DEFAULT KEEP,Baseline preservation

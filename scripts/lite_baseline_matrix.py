@@ -1175,6 +1175,9 @@ FILE_DELTAS = {
     ("community", "tests/test_sqlalchemy_research_decision_ledger.py"): (
         "M02/R08/K17/A1-04", "Compare native MCP and REST pagination over the same persisted decision entries.",
     ),
+    ("community", "tests/test_c7_rdl_erasure_contract.py"): (
+        "M01/R07/K15", "Compose the native projection fence before testing relational Board erasure ordering.",
+    ),
     ("community", "frontend/src/components/traceability/LineageGraphModal.tsx"): (
         "K03/A1-11/A27/A62", "Keep graph links reachable from a nested detail and preserve keyboard and Back navigation.",
     ),

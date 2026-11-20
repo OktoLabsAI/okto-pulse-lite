@@ -35,6 +35,7 @@ from pulse_lite.adapters.relational_application import (
     CommunityRelationalApplicationAdapter,
 )
 from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
+from pulse_lite.adapters.sqlalchemy_consolidation import CommunitySqlAlchemyConsolidationPersistence
 from pulse_lite.adapters.sqlalchemy_kg_governance import (
     CommunitySqlAlchemyKGGovernanceStore,
 )
@@ -116,6 +117,7 @@ from core.domain.realm import RealmScope
 from core.ports.application_persistence import (
     register_application_persistence_port,
 )
+from core.ports.consolidation import register_consolidation_persistence_port
 from core.ports.domain_event_delivery import (
     register_domain_event_publisher,
 )
@@ -920,6 +922,7 @@ async def test_delete_board_use_case_purges_quality_before_source_flush(
     register_kg_governance_store(
         CommunitySqlAlchemyKGGovernanceStore()
     )
+    register_consolidation_persistence_port(CommunitySqlAlchemyConsolidationPersistence())
 
     class _Lease:
         def ensure_owned(self) -> None:

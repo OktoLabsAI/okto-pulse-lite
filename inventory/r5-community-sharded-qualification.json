@@ -1,5 +1,5 @@
 {
-  "scope": "Community selection and qualification evidence through the third completed shard.",
+  "scope": "Community qualification through the fourth completed shard, with a targeted retest of its setup failure.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -74,6 +74,29 @@
         "errors": 0,
         "skipped": 0
       }
+    },
+    "fourth_completed_shard": {
+      "event": "shard_finished",
+      "pid": 36272,
+      "exit": 1,
+      "seconds": 678.234,
+      "output_sha256": "da4acac53721450f8c2331fa23cd7ecbfdf25e10be2e06c2b37670180a4b0526",
+      "shard": "04",
+      "expected": 254,
+      "junit_sha256": "68870ab97c225a508af9366eda56bb6eaf9b6f58d39f39dd07f8c14d77a29967",
+      "results": {
+        "tests": 254,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "fourth_shard_failure_retest": {
+      "node": "tests/test_c7_rdl_erasure_contract.py::test_delete_board_use_case_purges_quality_before_source_flush",
+      "failure": "consolidation_persistence_port_not_configured",
+      "resolution": "Register the same SQLite consolidation adapter used by Community runtime composition in the isolated fixture.",
+      "passed": 1,
+      "junit_sha256": "82962773f9218c84ef5c1cbcf47025d4a8ca38160b68072e72c97003f1a7220f"
     }
   }
 }
