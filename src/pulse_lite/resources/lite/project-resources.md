@@ -33,6 +33,11 @@ Use the Board-scoped `me/mentions` routes to read your mentions, mark selected
 items as seen, and get unseen counts. Authenticate with your agent key in the
 Bearer header.
 
+Use `GET /api/v1/boards/{board_id}/activity` to read Board activity with optional
+`action` and `card_id` filters. Set `envelope=true` to obtain `next_cursor` and
+reuse it with the same Board and filters. `include_details=true` adds sanitized
+details and attribution.
+
 Use the Board-scoped Knowledge Graph consolidation session routes when you
 need to stage candidates, inspect similarity and reconciliation hints, then
 commit or abort. The session belongs to the authenticated agent.

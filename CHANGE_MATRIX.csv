@@ -447,6 +447,7 @@ api_routes:dependency:HEAD:/docs,dependency,fastapi.applications,swagger_ui_html
 api_routes:dependency:HEAD:/docs/oauth2-redirect,dependency,fastapi.applications,swagger_ui_redirect,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:dependency:HEAD:/openapi.json,dependency,fastapi.applications,openapi,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:dependency:HEAD:/redoc,dependency,fastapi.applications,redoc_html,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
+api_routes:lite:GET:/api/v1/boards/{board_id}/activity,lite,src/pulse_lite/api/board_activity.py,get_board_activity,MODIFY,M02/M14/R08/K15/K17,Expose the native filtered activity feed to assigned Board agents.
 api_routes:lite:GET:/api/v1/boards/{board_id}/architecture/schema,lite,src/pulse_lite/api/architecture.py,get_architecture_authoring_schema,MODIFY,M02/R08/K09/K17/A1-10,Expose the native architecture authoring schema for an accessible Board.
 api_routes:lite:GET:/api/v1/boards/{board_id}/me/mentions,lite,src/pulse_lite/api/me.py,list_my_mentions,MODIFY,M02/M14/R08/K15/K17,Read comments and Q&A mentioning the authenticated agent on an assigned Board.
 api_routes:lite:GET:/api/v1/boards/{board_id}/me/mentions/summary,lite,src/pulse_lite/api/me.py,get_my_unseen_mentions,MODIFY,M02/M14/R08/K15/K17,Read the agent's native mention counts and recent Board activity.

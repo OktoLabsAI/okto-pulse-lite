@@ -377,6 +377,7 @@ KG_AGENT_WORKFLOW_AUTHORITY = "M02/M11/M14/R08/K15/K17"
 AGENT_MENTIONS_REST = "GET:/api/v1/boards/{board_id}/me/mentions"
 AGENT_MENTIONS_SEEN_REST = "POST:/api/v1/boards/{board_id}/me/mentions/seen"
 AGENT_MENTIONS_SUMMARY_REST = "GET:/api/v1/boards/{board_id}/me/mentions/summary"
+BOARD_ACTIVITY_REST = "GET:/api/v1/boards/{board_id}/activity"
 AGENT_MENTIONS_AUTHORITY = "M02/M14/R08/K15/K17"
 CONSOLIDATION_AUTHORITY = "M02/M11/M14/R08/K15/K17"
 CONSOLIDATION_BASE = "/api/v1/kg/boards/{board_id}/consolidation/sessions"
@@ -412,6 +413,10 @@ LITE_REST_DESTINATIONS = {
         )
         for method, suffix, handler, explanation in CONSOLIDATION_REST.values()
     },
+    BOARD_ACTIVITY_REST: (
+        "src/pulse_lite/api/board_activity.py", "get_board_activity",
+        ("M02/M14/R08/K15/K17", "Expose the native filtered activity feed to assigned Board agents."),
+    ),
     KG_REFLECTIVE_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "query_reflective",
         (KG_AGENT_WORKFLOW_AUTHORITY, "Expose the native critic loop with Board policy and bounded retrieval."),
@@ -631,9 +636,9 @@ VERIFIED_REST_DESTINATIONS = {
         "upstream/core/tests/test_card_cross_board_hardening.py::test_native_rest_preserves_bug_conclusion_details",
     ),
     "get_activity_log": (
-        ("GET:/api/v1/cards/{card_id}/activity",),
-        "Card-scoped activity details; board-wide filters and cursor mapping pending",
-        "upstream/core/tests/test_card_cross_board_hardening.py::test_native_rest_preserves_card_scoped_activity",
+        (BOARD_ACTIVITY_REST, "GET:/api/v1/cards/{card_id}/activity"),
+        "Board-wide and Card-scoped views, action and Card filters, compact or sanitized detail, and native signed cursor and offset pagination",
+        "upstream/core/tests/test_activity_log_cursor_pagination.py::test_board_activity_rest_matches_native_filters_and_cursor; upstream/core/tests/test_card_cross_board_hardening.py::test_native_rest_preserves_card_scoped_activity",
     ),
     "get_my_profile": (
         ("GET:/api/v1/agents/{agent_id}",),

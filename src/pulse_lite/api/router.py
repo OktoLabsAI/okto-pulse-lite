@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter
 
+from pulse_lite.api.board_activity import router as board_activity_router
 from pulse_lite.api.boards import router as boards_router
 from pulse_lite.api.cards import router as cards_router
 from pulse_lite.api.checklists import router as checklists_router
@@ -105,6 +106,7 @@ api_router.include_router(
 api_router.include_router(qa_router, prefix="/qa", tags=["qa"])
 api_router.include_router(comments_router, prefix="/comments", tags=["comments"])
 api_router.include_router(analytics_router, tags=["analytics"])
+api_router.include_router(board_activity_router)
 api_router.include_router(architecture_router, tags=["architecture"])
 api_router.include_router(presets_router, prefix="/presets", tags=["presets"])
 api_router.include_router(kg_router, tags=["knowledge-graph"])

@@ -17,16 +17,105 @@ from mcp_runtime_testing import register_mcp_test_runtime
 import json
 import uuid
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from fastapi import FastAPI
+from httpx import ASGITransport, AsyncClient
 
 from core.mcp import server as mcp_server
 from core.mcp.server import (
     _decode_activity_cursor,
     _encode_activity_cursor,
 )
-from sqlalchemy_test_models import ActivityLog, Board
+from sqlalchemy_test_models import ActivityLog, Agent, AgentBoard, Board
+
+
+@pytest.mark.asyncio
+async def test_board_activity_rest_matches_native_filters_and_cursor(db_factory, monkeypatch):
+    from pulse_lite.adapters.mcp_auth import CommunityMcpAuthenticator
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+    from pulse_lite.api.board_activity import router
+
+    board_id, other_board, private_board = (_id("board") for _ in range(3))
+    agent_id = _id("agent")
+    card_id, other_card = (_id("card") for _ in range(2))
+    secret = f"test-activity-{uuid.uuid4()}"
+    stamp = datetime(2026, 5, 1, 12, tzinfo=timezone.utc)
+    log_ids = {label: _id(label) for label in ("older", "newer-a", "newer-b", "different-card", "different-action", "foreign")}
+    async with db_factory() as db:
+        db.add_all([Board(id=item, name=item, owner_id="test-agent", realm_id="local")
+                    for item in (board_id, other_board, private_board)])
+        db.add(Agent(id=agent_id, name="Board Agent", created_by="test-agent", is_active=True,
+                     api_key=f"marker-{agent_id}", api_key_hash=sha256(secret.encode()).hexdigest()))
+        await db.flush()
+        db.add_all([AgentBoard(agent_id=agent_id, board_id=item, granted_by="test-agent")
+                    for item in (board_id, other_board)])
+        for label, item, card, action, created in (
+            ("older", board_id, card_id, "card_moved", stamp),
+            ("newer-a", board_id, card_id, "card_moved", stamp + timedelta(seconds=1)),
+            ("newer-b", board_id, card_id, "card_moved", stamp + timedelta(seconds=1)),
+            ("different-card", board_id, other_card, "card_moved", stamp),
+            ("different-action", board_id, card_id, "task_validated", stamp),
+            ("foreign", other_board, card_id, "card_moved", stamp),
+        ):
+            db.add(ActivityLog(
+                id=log_ids[label], board_id=item, card_id=card, action=action,
+                actor_type="agent", actor_id=agent_id, actor_name="Board Agent", created_at=created,
+                details={"from_status": "draft", "to_status": "ready", "api_key": "test-only-sensitive-value"},
+            ))
+        await db.commit()
+
+    factory = CommunityUnitOfWorkFactory(db_factory)
+    app = FastAPI()
+    app.state.runtime_composition = SimpleNamespace(uow_factory=factory)
+    app.state.code_traceability_authenticator = CommunityMcpAuthenticator(session_factory=db_factory, include_permissions=False)
+    app.include_router(router)
+    ctx = SimpleNamespace(agent_id=agent_id, agent_name="Board Agent", board_id=board_id,
+                          realm_id="local", permissions=["board.read", "board.activity_read", "card.validation.read"])
+    monkeypatch.setattr(mcp_server, "_get_agent_ctx", AsyncMock(return_value=ctx))
+    monkeypatch.setattr(mcp_server, "get_unit_of_work_factory_for_mcp", lambda: factory)
+    native = mcp_server.okto_pulse_get_activity_log.fn
+    path = f"/boards/{board_id}/activity"
+    headers = {"Authorization": f"Bearer {secret}"}
+    filters = {"action": "card_moved", "card_id": card_id, "limit": 1, "envelope": True, "include_details": True}
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        async def read(path, **params):
+            response = await client.get(path, headers=headers, params=params)
+            assert response.status_code == 200, response.text
+            return response.json()
+
+        compact = await read(path)
+        assert compact == json.loads(await native(board_id=board_id))
+        assert {row["id"] for row in compact} == set(log_ids.values()) - {log_ids["foreign"]}
+        assert all(set(row) == {"id", "action", "card_id", "created_at", "trigger", "summary"} for row in compact)
+        first = await read(path, **filters)
+        assert first == json.loads(await native(board_id=board_id, **filters))
+        assert first["items"][0]["id"] == log_ids["newer-b"]
+        assert first["items"][0]["details"]["api_key"] == "[redacted]"
+        cursor = first["next_cursor"]
+        second = await read(path, **filters, cursor=cursor, offset=17)
+        assert second == await read(path, **filters, offset=1)
+        assert second == json.loads(await native(board_id=board_id, **filters, cursor=cursor, offset=17))
+        assert second["items"][0]["id"] == log_ids["newer-a"]
+        last = await read(path, **filters, cursor=second["next_cursor"])
+        assert last["items"][0]["id"] == log_ids["older"] and last["next_cursor"] is None
+
+        for foreign_path, params in (
+            (path.replace(board_id, other_board), filters),
+            (path, {**filters, "action": "task_validated"}),
+            (path, {**filters, "card_id": other_card}),
+        ):
+            mismatch = await client.get(foreign_path, headers=headers, params={**params, "cursor": cursor})
+            assert mismatch.status_code == 400
+            assert mismatch.json()["detail"]["error_code"] == "cursor_scope_mismatch"
+        for inaccessible in (private_board, "missing-board"):
+            denied = await client.get(path.replace(board_id, inaccessible), headers=headers)
+            assert denied.status_code == 404 and denied.json() == {"detail": "Board not found"}
+        assert (await client.get(path)).status_code == 401
+        assert (await client.get(path, headers=headers, params={"offset": 2**63})).status_code == 422
 
 
 # ---------------------------------------------------------------------------
