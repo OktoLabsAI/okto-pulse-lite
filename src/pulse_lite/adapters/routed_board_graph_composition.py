@@ -520,7 +520,7 @@ class _GrafxBoardAccess:
         for pool in self.query_pools:
             self.write_fence(board_id, 'prepare_query_reader')
             try:
-                database = pool.get(snapshot.active_path, page_size=snapshot.page_size)
+                database = self._open_read_participant(board_id, snapshot, pool)
             except GrafxDatabasePoolError as failure:
                 logging.getLogger(__name__).warning(
                     'coverage.reader_preparation_unavailable board=%s reason=%s',
@@ -556,7 +556,19 @@ class _GrafxBoardAccess:
         with self._read_pool_lock:
             selected = self._next_read_pool if _lane is None else _lane
             self._next_read_pool = (selected + 1) % len(pools)
-        pool = pools[selected]
+        database = self._open_read_participant(board_id, snapshot, pools[selected])
+        self.resolver.admit_grafx_route(
+            snapshot,
+            database,
+            operation="resolve_routed_board_grafx_read_database",
+        )
+        return database
+
+    def _open_read_participant(
+        self, board_id: str, snapshot: CommunityGraphRouteSnapshot, pool: CommunityGrafxDatabasePool,
+    ) -> Any:
+        """Join the chosen reader lane and recover a cold join under the write fence."""
+        assert snapshot.page_size is not None
         try:
             database = pool.get(
                 snapshot.active_path,
@@ -572,7 +584,7 @@ class _GrafxBoardAccess:
                 raise
             # A new read-only participant can join only a checkpoint-complete
             # durable image.  First recheck under a single-flight lock: another
-            # foreground reader may already have completed the checkpoint.
+            # caller may already have completed the checkpoint.
             # If it did not, use the existing writable participant to run the
             # native Grafx checkpoint, with the normal Pulse write fence, then
             # retry the exact read lane.  This is recovery/maintenance only;
@@ -598,11 +610,6 @@ class _GrafxBoardAccess:
                         snapshot.active_path,
                         page_size=snapshot.page_size,
                     )
-        self.resolver.admit_grafx_route(
-            snapshot,
-            database,
-            operation="resolve_routed_board_grafx_read_database",
-        )
         return database
 
     def path(self, board_id: str) -> Path:

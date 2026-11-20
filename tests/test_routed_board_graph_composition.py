@@ -464,9 +464,11 @@ def test_grafx_common_write_fence_rejects_stale_route(
         access.write_fence("board-1", "schema_write")
 
 
+@pytest.mark.parametrize("prepare", [False, True], ids=["foreground", "lifecycle"])
 def test_first_reader_join_checkpoints_transparently_when_wal_is_ahead(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
+    prepare: bool,
 ) -> None:
     path = tmp_path / "grafx" / "generation-1"
     snapshot = SimpleNamespace(
@@ -510,7 +512,7 @@ def test_first_reader_join_checkpoints_transparently_when_wal_is_ahead(
                     "read-only open refused",
                     reason="pool_open_failed",
                 ) from cause
-            return SimpleNamespace(path=str(path))
+            return SimpleNamespace(path=str(path), closed=False)
 
         def pooled_paths(self) -> tuple[str, ...]:
             return ()
@@ -537,14 +539,19 @@ def test_first_reader_join_checkpoints_transparently_when_wal_is_ahead(
         configured_page_size=PAGE_SIZE,
         connect=None,
         read_pools=(read_pool,),
+        query_pools=(read_pool,),
     )
 
-    opened = access.read_database(snapshot.scope_id)
+    if prepare:
+        assert access.prepare_query_readers(snapshot.scope_id)
+        assert admissions[-1][1] == "prepare_coverage_reader"
+    else:
+        opened = access.read_database(snapshot.scope_id)
+        assert opened.path == str(path)
+        assert admissions[-1][1] == "resolve_routed_board_grafx_read_database"
 
-    assert opened.path == str(path)
     assert read_pool.calls == 3
     assert checkpoints == ["checkpoint"]
-    assert admissions[-1][1] == "resolve_routed_board_grafx_read_database"
     assert "grafx_read_join_checkpoint" in revalidations
 
 
