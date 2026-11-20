@@ -1317,8 +1317,9 @@ async def find_contradictions(
     limit: int = Query(50, ge=1, le=200),
     actor: ActorContext = Depends(require_kg_board_actor),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    max_rows: int | None = None,
 ):
-    """Find contradictions, optionally filtered by node_id."""
+    """Find contradictions by node. The native max_rows parameter overrides the UI limit."""
     await _require_kg_operation(
         actor,
         operation="kg.query.contradictions",
@@ -1332,7 +1333,7 @@ async def find_contradictions(
             lambda: svc.find_contradictions(
                 board_id,
                 node_id=node_id or None,
-                max_rows=limit,
+                max_rows=limit if max_rows is None else max_rows,
             ),
             task_name=f"community.kg.contradictions.read:{board_id}",
         )

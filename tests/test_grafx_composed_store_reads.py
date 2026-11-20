@@ -260,6 +260,9 @@ def graph_rest_client(composed_graph, monkeypatch):
     app.dependency_overrides[kg_routes.require_kg_board_actor] = lambda: ActorContext(
         "test-user", "rest"
     )
+    app.dependency_overrides[kg_routes.require_kg_actor] = app.dependency_overrides[
+        kg_routes.require_kg_board_actor
+    ]
     app.dependency_overrides[kg_routes.get_unit_of_work] = lambda: object()
     with TestClient(app) as client:
         yield client, store, events, admitted
@@ -465,3 +468,101 @@ def test_rest_knowledge_query_cache_keeps_requested_filters(
     assert client.get(url, params=params).json() == all_results.json()
     assert client.get(url, params={**params, **filter_params}).json() == limited.json()
     assert len(events) == graph_call_count
+
+def test_rest_contradictions_matches_native_with_warm_limits(knowledge_query_client, monkeypatch):
+    from fastmcp import Client, FastMCP
+    from core.kg import kg_service
+    from core.mcp import kg_query_tools
+
+    client, store, _events, admitted = knowledge_query_client
+    agent = SimpleNamespace(id="test-user", permissions=["*"])
+    monkeypatch.setattr(kg_query_tools, "_get_user_boards", AsyncMock(return_value=(agent, [BOARD_ID])))
+    monkeypatch.setattr(kg_query_tools, "get_kg_service", kg_service.KGService)
+    host = FastMCP("Native contradictions")
+    kg_query_tools.register_kg_query_tools(
+        host, get_agent=None, get_uow=None, get_board_agent=AsyncMock(return_value=agent),
+    )
+    for a, b in (("decision", "draft-decision"), ("draft-decision", "decision")):
+        store.create_edge(
+            BOARD_ID, "contradicts", f"retained:{a}", f"retained:{b}",
+            _edge_attrs("retained-knowledge", f"retention/contradicts/{a}"),
+            from_type="Decision", to_type="Decision",
+        )
+
+    cases = (
+        ({}, {}, 2),
+        ({"limit": 1}, {"max_rows": 1}, 1),
+        ({"max_rows": 1}, {"max_rows": 1}, 1),
+        ({"max_rows": 201}, {"max_rows": 201}, 2),
+        ({"max_rows": 0}, {"max_rows": 0}, 2),
+        ({"node_id": "missing"}, {"node_id": "missing"}, 0),
+        ({"node_id": "retained:decision"}, {"node_id": "retained:decision"}, 2),
+        ({}, {}, 2),
+    )
+
+    async def native_payloads():
+        async with Client(host) as mcp:
+            return [
+                json.loads((await mcp.call_tool(
+                    "okto_pulse_kg_find_contradictions", {"board_id": BOARD_ID, **params},
+                )).content[0].text)
+                for _, params, _ in cases
+            ]
+
+    url = f"/api/v1/kg/boards/{BOARD_ID}/contradictions"
+    for (params, _, count), native in zip(cases, asyncio.run(native_payloads()), strict=True):
+        response = client.get(url, params=params)
+        assert response.status_code == 200, response.text
+        assert response.json() == {"contradictions": native["pairs"], "total": native["count"]}
+        assert native["count"] == count
+    assert client.get(url, params={"limit": 201}).status_code == 422
+    assert admitted.await_count == len(cases)
+    assert all(call.kwargs["operation"] == "kg.query.contradictions" for call in admitted.await_args_list)
+
+
+def test_rest_kg_schema_matches_public_native_global_and_board(graph_rest_client, monkeypatch):
+    from fastmcp import Client, FastMCP
+    from pulse_lite.api import kg_routes
+    from core.kg.interfaces import registry
+    from core.mcp import kg_power_tools
+
+    client, store, _events, admitted = graph_rest_client
+    board_access = AsyncMock()
+    monkeypatch.setattr(kg_routes, "_ensure_board_access", board_access)
+    calls = []
+
+    def get_registry():
+        calls.append("board")
+        return SimpleNamespace(graph_store=store)
+
+    monkeypatch.setattr(registry, "get_kg_registry", get_registry)
+    agent = SimpleNamespace(id="test-user", permissions=["*"])
+    host = FastMCP("Native schema")
+    kg_power_tools.register_kg_power_tools(
+        host, get_agent=AsyncMock(return_value=agent),
+        get_global_agent=AsyncMock(return_value=agent), get_board_agent=AsyncMock(return_value=agent),
+    )
+
+    async def native_payloads():
+        async with Client(host) as mcp:
+            return [
+                json.loads((await mcp.call_tool("okto_pulse_kg_schema_info", params)).content[0].text)
+                for params in ({}, {"board_id": BOARD_ID})
+            ]
+
+    expected = asyncio.run(native_payloads())
+    assert calls == ["board"]
+    url = "/api/v1/kg/schema"
+    for params, native in zip(({}, {"board_id": BOARD_ID}), expected, strict=True):
+        result = client.get(url, params=params)
+        assert result.status_code == 200, result.text
+        assert result.json() == native
+        assert set(native) == {
+            "schema_version", "stable_node_types", "stable_rel_types", "vector_indexes",
+            "label_properties", "query_contract",
+        }
+    assert calls == ["board", "board"]
+    board_access.assert_awaited_once()
+    assert admitted.await_count == 2
+    assert client.get(url, params={"include_internal": "true"}).status_code == 400
+    assert calls == ["board", "board"]

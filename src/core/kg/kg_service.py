@@ -1270,7 +1270,7 @@ class KGService:
         rows = self._cached_call(
             "find_contradictions",
             board_id,
-            {"node_id": node_id},
+            {"node_id": node_id, "max_rows": limit},
             lambda: store.find_contradictions(board_id, node_id, limit),
         )
         pairs = [
