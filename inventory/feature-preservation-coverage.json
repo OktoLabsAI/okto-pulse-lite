@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30315,
+  "total_inventory": 30316,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26750,
-    "MODIFY": 3562,
+    "KEEP": 26748,
+    "MODIFY": 3565,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1867,6 +1867,12 @@
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives": {
       "disposition": "MODIFY",
       "evidence": []
+    },
+    "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/export/jsonld": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-jsonld-export-verification.json"
+      ]
     },
     "api_routes:lite:PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}": {
       "disposition": "MODIFY",
@@ -36427,8 +36433,10 @@
       "evidence": []
     },
     "files:core:tests/test_kg_graph_export.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-jsonld-export-verification.json"
+      ]
     },
     "files:core:tests/test_kg_graph_io_cancellation.py": {
       "disposition": "KEEP",
@@ -46275,7 +46283,9 @@
     },
     "mcp_tools:core:okto_pulse_kg_export_jsonld": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-jsonld-export-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_find_contradictions": {
       "disposition": "MODIFY",
@@ -85702,27 +85712,39 @@
     },
     "test_baseline:core:tests/test_kg_graph_export.py#test_s4_jsonld_structure_and_vocabulary": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-jsonld-export-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_graph_export.py#test_s5_export_is_byte_deterministic": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-jsonld-export-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_graph_export.py#test_s6_export_is_read_only": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-jsonld-export-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_graph_export.py#test_s6_unreadable_graph_fails_structured_no_partial": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-jsonld-export-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_graph_export.py#test_s7_pagination_is_stable_and_reconstructs_full_export": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-jsonld-export-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_graph_export.py#test_s7_surfaces_contract": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-jsonld-export-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_graph_io_cancellation.py#test_audit_staging_failure_requests_graph_compensation_and_keeps_session_open": {
       "disposition": "KEEP",

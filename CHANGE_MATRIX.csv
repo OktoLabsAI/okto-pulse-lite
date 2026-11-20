@@ -459,6 +459,7 @@ api_routes:lite:GET:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session
 api_routes:lite:GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context,lite,src/pulse_lite/api/kg_routes.py,explain_constraint,MODIFY,M02/M11/R08/K17/A1-04,Read graph constraints and recorded Bug associations with provenance.
 api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/history,lite,src/pulse_lite/api/kg_routes.py,get_decision_history,MODIFY,M02/M11/R08/K17/A1-04,Read decisions by topic with native history filters and ordering.
 api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives,lite,src/pulse_lite/api/kg_routes.py,list_alternatives,MODIFY,M02/M11/R08/K17/A1-04,Read recorded alternatives and rationale for a decision.
+api_routes:lite:GET:/api/v1/kg/boards/{board_id}/export/jsonld,lite,src/pulse_lite/api/kg_agent_workflows.py,export_jsonld,MODIFY,M02/M11/M14/R08/K15/K17,Export the assigned Board graph with native cursor pagination and PROV-O provenance.
 api_routes:lite:PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id},lite,src/pulse_lite/api/kg_agent_workflows.py,update_cognitive_pending_item,MODIFY,M02/M11/M14/R08/K15/K17,Expose the native single-item agent update and its protected hold rules.
 api_routes:lite:POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation,lite,src/pulse_lite/api/amendment_revisions.py,confirm_amendment_coverage,MODIFY,M02/M07/R08/K17,Expose the existing bound-evidence coverage confirmation in the native Amendment workflow.
 api_routes:lite:POST:/api/v1/boards/{board_id}/me/mentions/seen,lite,src/pulse_lite/api/me.py,mark_my_mentions_seen,MODIFY,M02/M14/R08/K15/K17,Record the authenticated agent's seen items through the native transaction.
@@ -8944,7 +8945,7 @@ files:core:tests/test_kg_global_discovery_recovery.py,core,tests/test_kg_global_
 files:core:tests/test_kg_global_discovery_reindex.py,core,tests/test_kg_global_discovery_reindex.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_global_discovery_vector_types.py,core,tests/test_kg_global_discovery_vector_types.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_governance.py,core,tests/test_kg_governance.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_kg_graph_export.py,core,tests/test_kg_graph_export.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_graph_export.py,core,tests/test_kg_graph_export.py,,MODIFY,M02/M11/R08/K17,Verify the native export contract and the assigned-agent REST destination.
 files:core:tests/test_kg_graph_io_cancellation.py,core,tests/test_kg_graph_io_cancellation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_graph_pagination.py,core,tests/test_kg_graph_pagination.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_graph_store.py,core,tests/test_kg_graph_store.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -21039,7 +21040,7 @@ test_baseline:core:tests/test_kg_graph_export.py#test_s5_export_is_byte_determin
 test_baseline:core:tests/test_kg_graph_export.py#test_s6_export_is_read_only,core,tests/test_kg_graph_export.py,test_s6_export_is_read_only,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_graph_export.py#test_s6_unreadable_graph_fails_structured_no_partial,core,tests/test_kg_graph_export.py,test_s6_unreadable_graph_fails_structured_no_partial,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_graph_export.py#test_s7_pagination_is_stable_and_reconstructs_full_export,core,tests/test_kg_graph_export.py,test_s7_pagination_is_stable_and_reconstructs_full_export,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_kg_graph_export.py#test_s7_surfaces_contract,core,tests/test_kg_graph_export.py,test_s7_surfaces_contract,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_kg_graph_export.py#test_s7_surfaces_contract,core,tests/test_kg_graph_export.py,test_s7_surfaces_contract,MODIFY,M02/M11/R08/K17,Verify the native export contract and the assigned-agent REST destination.
 test_baseline:core:tests/test_kg_graph_io_cancellation.py#test_audit_staging_failure_requests_graph_compensation_and_keeps_session_open,core,tests/test_kg_graph_io_cancellation.py,test_audit_staging_failure_requests_graph_compensation_and_keeps_session_open,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_graph_io_cancellation.py#test_commit_consolidation_drains_graph_audit_and_session_finalization,core,tests/test_kg_graph_io_cancellation.py,test_commit_consolidation_drains_graph_audit_and_session_finalization,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_graph_io_cancellation.py#test_commit_consolidation_remains_cancellable_while_waiting_for_session_lock,core,tests/test_kg_graph_io_cancellation.py,test_commit_consolidation_remains_cancellable_while_waiting_for_session_lock,KEEP,DEFAULT KEEP,Baseline preservation

@@ -537,12 +537,6 @@ restart. OpenAPI retained all 370 paths and 792 existing component schemas.
 The copy operation was the sole changed path and added four schemas.
 [Architecture copy evidence](inventory/r5-architecture-copy-rest-verification.json).
 
-The same installed wheel registered all 290 retained native tool names and
-19 public Lite tools. It resolved the REST destinations of 69 verified tool
-mappings. The registry check verifies routes and schemas. The handler results
-are recorded in the individual preservation reports.
-[Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
-
 The Board-scoped agent mention routes preserve personal comment and Q&A
 mentions, seen history and the unread summary. The SQLite test compared
 the native MCP responses and confirmed literal name matching, including
@@ -591,6 +585,21 @@ was read back from the ledger with the authenticated agent's attribution. The tw
 added operations preserved all 367 paths and 778 schemas from the preceding wheel.
 [Agent graph workflow evidence](inventory/r5-agent-graph-workflows-verification.json) and
 [installed OpenAPI diff](inventory/r5-agent-graph-workflows-openapi-diff.json).
+
+JSON-LD export is available to an active agent on an assigned Board. REST and
+native MCP produced byte-identical pages on the same disposable Grafx graph.
+The tests verified cursor boundaries, edge placement, provenance, and a typed
+error for an unreadable graph. The six Core export tests passed on both versions,
+and the four R5 REST workflow tests passed. The installed wheel refused missing
+credentials and an unassigned agent, then returned the same export bytes
+after an application restart. Its OpenAPI added one path and one component
+schema while preserving the 370 paths and 796 schemas from the preceding wheel.
+[JSON-LD export evidence](inventory/r5-kg-jsonld-export-verification.json).
+
+The latest installed registry check found all 290 retained native tool names,
+19 public Lite tools, and registered REST destinations for 70 verified mappings.
+The individual preservation reports record the handler and persistence checks.
+[Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
 
 The four Board-scoped Knowledge Graph reads preserve decision history,
 recorded alternatives, constraint context and Bug-derived Learnings.

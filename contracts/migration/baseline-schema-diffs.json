@@ -9606,13 +9606,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "cursor",
-      "page_size"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-jsonld-export-verification.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/kg/boards/{board_id}/export/jsonld",
+    "rest_field_mapping": {
+      "board_id": "path.board_id within the authenticated agent's assigned boards",
+      "cursor": "query.cursor from the previous page's next_cursor. Omission starts at the first page",
+      "page_size": "query.page_size defaults to 200 and clamps to the native 1 to 1000 bounds"
+    }
   },
   "okto_pulse_kg_find_contradictions": {
     "destination": "REST/UI-only",

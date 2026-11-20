@@ -22,6 +22,13 @@ design and diagram source. Omitting the query parameter returns the design
 array used by the frontend.
 [Architecture copy contract](inventory/r5-architecture-copy-rest-verification.json).
 
+The former JSON-LD tool uses `GET /api/v1/kg/boards/{board_id}/export/jsonld`
+with an active bearer credential assigned to that Board. The response uses
+`application/ld+json` with the native PROV-O vocabulary. Pass `next_cursor`
+as `cursor` to continue until `last_page` is true. Each edge travels with
+the page of its source node.
+[JSON-LD export contract](inventory/r5-kg-jsonld-export-verification.json).
+
 ## Verified read operations
 
 - `pulse_read` resolves a board-scoped entity or context and reads versioned
