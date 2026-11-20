@@ -14,7 +14,9 @@ from __future__ import annotations
 from typing import Any
 
 
+from core.application.history_pagination import HistoryWindow, history_page_metadata
 from core.application.scope import QueryScope
+from core.ports.application_persistence import PAGE_LIMIT_MAX
 from core.ports.authentication import PrincipalKind
 from core.domain.configuration_presence import (
     project_configuration_presence,
@@ -34,6 +36,28 @@ def _iso(value: Any) -> str | None:
         return None
     iso = getattr(value, "isoformat", None)
     return iso() if callable(iso) else str(value)
+
+
+def paginate_default_board_config_versions(
+    data: dict[str, Any], *, offset: int = 0, limit: int = 20,
+) -> dict[str, Any]:
+    versions = data["versions"]
+    limit = min(limit, PAGE_LIMIT_MAX)
+    page = versions[offset : offset + limit]
+    metadata = history_page_metadata(
+        total=len(versions), returned=len(page), window=HistoryWindow(limit, offset),
+    )
+    return {
+        **data,
+        "versions": page,
+        "total_count": metadata.total,
+        "returned_count": len(page),
+        "offset": offset,
+        "limit": limit,
+        "has_more": metadata.has_more,
+        "next_offset": metadata.next_offset,
+        "truncated": metadata.truncated,
+    }
 
 
 class DefaultBoardConfigApiService:

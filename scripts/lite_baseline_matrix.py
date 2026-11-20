@@ -147,6 +147,11 @@ TEST_DELTA_SYMBOLS = {
         "test_initial_public_footprint_under_unchanged_budget",
     },
     "tests/test_r1_budget_gate.py": {"test_callable_names_and_schema_keys_stable"},
+    "tests/test_default_board_config_api.py": {"test_mcp_version_history_uses_bounded_adjacent_pages"},
+    "tests/test_skb_b12_guideline_import_export_use_case.py": {
+        "test_metric_import_requires_author_capability_before_adapter_access",
+        "test_same_id_changed_import_appends_a_new_revision_without_overwrite",
+    },
     "tests/test_kg_relevance_dynamic.py": {
         "test_ts35_response_model_defaults_when_fields_missing",
         "test_ts35_response_model_accepts_populated_new_fields",
@@ -517,6 +522,11 @@ AGENT_MENTIONS_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "list_default_board_config_versions": (
+        ("GET:/api/v1/default-board-config/versions",),
+        "scope maps to the REST query. Send offset or limit for the native page envelope, order, counts and clamp. REST uses local authentication for the global catalogue",
+        "upstream/core/tests/test_default_board_config_api.py::test_mcp_version_history_uses_bounded_adjacent_pages",
+    ),
     **{
         tool: (
             (f"{method}:{CONSOLIDATION_BASE}{suffix}",),
@@ -1064,6 +1074,18 @@ FILE_DELTAS = {
     ("core", "tests/test_r1_budget_gate.py"): (
         "M01", "Inspect the relocated Core and pin native tool names to the measured 0.4.3 registry.",
     ),
+    ("core", "tests/test_default_board_config_api.py"): (
+        "M02/R08/K17", "Verify native history pagination through the REST destination while keeping the existing unpaged response.",
+    ),
+    ("core", "tests/test_skb_b12_guideline_import_export_use_case.py"): (
+        "M01/A1-12/A1-13", "Verify context-only imports, transaction rollback, and read-only historical metric definitions.",
+    ),
+    ("core", "src/okto_pulse/core/services/default_board_config_api.py"): (
+        "M01/M02/R08/K17", "Share the native default-board version history page projection with the REST destination.",
+    ),
+    ("community", "src/okto_pulse/community/api/default_board_config.py"): (
+        "M01/M02/R08/K17", "Offer the native version history page when requested and retain the unpaged REST response.",
+    ),
     ("core", "tests/test_r1_degraded_kg_fallback_gate.py"): (
         "M01", "Resolve relocated native docs and use the current domain evaluator with a known-empty scenario population.",
     ),
@@ -1210,7 +1232,7 @@ FILE_DELTAS = {
     ("core", "tests/test_task_reviewer_separation.py"): ("M04/M08/R02", "Verify advisory attribution, legacy settings, and refusal of invalid executor history."),
     ("core", "tests/test_add_business_rule_structured_fr.py"): ("M14/R04", "Exercise structured requirement links with the current local operator permissions."),
     ("core", "src/okto_pulse/core/services/default_board_configuration.py"): ("M01/M08/R02", "Document the advisory default for board creation and versioned templates."),
-    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/R02/R08/K09", "Document advisory attribution and reuse the native copy outcome projection across transports."),
+    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/R02/R08/K09", "Document advisory attribution and share native copy outcomes and default-board version pages across transports."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/errors.md"): ("M08/R02", "Document current attribution integrity errors."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/projection_profiles.md"): ("M08/R02", "Describe how to handle the remaining domain blockers."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/spec_gates.md"): ("M08/R02", "Document task validation gates and advisory attribution."),
@@ -1643,6 +1665,7 @@ def apply_source_delta(entry: dict) -> None:
         or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
         or entry["id"] in {
             "api_routes:community:GET:/api/v1/me/permissions",
+            "api_routes:community:GET:/api/v1/default-board-config/versions",
             "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
             "api_routes:community:POST:/api/v1/specs/{spec_id}/validation",
             "api_routes:community:POST:/api/v1/ideations/{ideation_id}/move",

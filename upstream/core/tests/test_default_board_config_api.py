@@ -312,7 +312,13 @@ async def test_mcp_twin_active_versions_and_diff():
 
 
 async def test_mcp_version_history_uses_bounded_adjacent_pages():
+    from fastapi import FastAPI
+    from httpx import ASGITransport, AsyncClient
+
     from core.infra.database import get_session_factory
+    from core.ports.authentication import Principal
+    from pulse_lite.api.auth_deps import require_principal
+    from pulse_lite.api.default_board_config import router
 
     async with get_session_factory()() as db:
         board = await BoardService(db).create_board(
@@ -379,6 +385,36 @@ async def test_mcp_version_history_uses_bounded_adjacent_pages():
     assert clamped["limit"] == 200
     assert clamped["returned_count"] == 27
     assert clamped["truncated"] is False
+
+    app = FastAPI()
+    app.include_router(router, prefix="/api/v1")
+    app.dependency_overrides[require_principal] = lambda: Principal(
+        subject=USER_ID, realm_id="local", actor_kind="human",
+        claims={"permissions": list(ALL_FLAGS)},
+    )
+    path = "/api/v1/default-board-config/versions"
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        for params, expected in (
+            ({"offset": 0}, default_page),
+            ({"limit": 7}, first),
+            ({"offset": 7, "limit": 7}, second),
+            ({"offset": 21, "limit": 7}, last),
+            ({"offset": 0, "limit": 500}, clamped),
+        ):
+            response = await client.get(path, params=params)
+            assert response.status_code == 200, response.text
+            assert response.json() == expected
+
+        legacy = await client.get(path)
+        assert legacy.status_code == 200
+        assert legacy.json() == {
+            "scope": clamped["scope"],
+            "active_id": clamped["active_id"],
+            "versions": clamped["versions"],
+        }
+        for params in ({"offset": -1}, {"limit": 0}, {"limit": "1.5"}):
+            invalid = await client.get(path, params=params)
+            assert invalid.status_code == 422
 
 
 async def test_mcp_twin_create_and_activate_version():

@@ -17816,12 +17816,12 @@ async def okto_pulse_list_default_board_config_versions(
     window_err = _invalid_window_error(offset, limit)
     if window_err is not None:
         return window_err
-    limit = min(limit, 200)
     from core.application.use_cases import (
         McpListDefaultBoardConfigVersionsCommand,
         McpListDefaultBoardConfigVersionsUseCase,
     )
     from core.inbound.mcp_adapter import MCPAdapterContract
+    from core.services.default_board_config_api import paginate_default_board_config_versions
     from core.services.default_board_configuration import (
         DefaultBoardConfigurationError,
     )
@@ -17833,24 +17833,10 @@ async def okto_pulse_list_default_board_config_versions(
             result = await McpListDefaultBoardConfigVersionsUseCase().execute(
                 McpListDefaultBoardConfigVersionsCommand(scope), actor=actor, uow=uow
             )
-        data = dict(result.data)
-        versions = list(data.get("versions") or [])
-        total_count = len(versions)
-        page = versions[offset : offset + limit]
-        has_more = offset + len(page) < total_count
-        data.update(
-            {
-                "versions": page,
-                "total_count": total_count,
-                "returned_count": len(page),
-                "offset": offset,
-                "limit": limit,
-                "has_more": has_more,
-                "next_offset": offset + len(page) if has_more else None,
-                "truncated": has_more,
-            }
+        return json.dumps(
+            paginate_default_board_config_versions(result.data, offset=offset, limit=limit),
+            default=str,
         )
-        return json.dumps(data, default=str)
     except DefaultBoardConfigurationError as e:
         return json.dumps(e.to_dict())
     except PermissionDeniedError as exc:

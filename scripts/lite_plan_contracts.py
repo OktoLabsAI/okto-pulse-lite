@@ -1336,6 +1336,23 @@ def main() -> None:
             "new_envelope_names": sorted(after - before),
             "verification": "pending field-level mapping and binding",
         }
+        if name == "okto_pulse_list_default_board_config_versions":
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[],
+                rest_method="GET",
+                rest_path="/api/v1/default-board-config/versions",
+                rest_field_mapping={
+                    "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+                    "scope": "query.scope, defaults to global",
+                    "offset": "query.offset, defaults to 0 when paging",
+                    "limit": "query.limit, defaults to 20 when paging and clamps at 200",
+                },
+                rest_page_envelope=[
+                    "scope", "active_id", "versions", "total_count", "returned_count",
+                    "offset", "limit", "has_more", "next_offset", "truncated",
+                ],
+                verification="inventory/r5-default-board-version-pages.json",
+            )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))
 

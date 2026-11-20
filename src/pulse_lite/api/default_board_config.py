@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from pulse_lite.api.deps import get_unit_of_work
@@ -41,10 +41,12 @@ from core.application.use_cases.import_export import (
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from pulse_lite.api.auth_deps import require_principal
 from core.application.use_cases import PermissionDeniedError
+from core.ports.application_persistence import PAGE_LIMIT_MIN, PAGE_OFFSET_MAX
 from core.ports.authentication import Principal
 from core.repositories import PulseUnitOfWork
 from core.services.amendment_revision_api import AmendmentRevisionApiError
 from core.services.default_board_config_api import (
+    paginate_default_board_config_versions,
     reject_bypass_fields,
 )
 from core.services.default_board_configuration import (
@@ -218,14 +220,21 @@ async def list_default_board_config_versions(
     scope: str = "global",
     db: PulseUnitOfWork = Depends(get_unit_of_work),
     principal: Principal = Depends(require_principal),
+    offset: Annotated[int | None, Query(ge=0, le=PAGE_OFFSET_MAX)] = None,
+    limit: Annotated[int | None, Query(ge=PAGE_LIMIT_MIN, description="Values above 200 are clamped.")] = None,
 ) -> dict[str, Any]:
+    """List template versions. Supply a window to return a bounded page."""
     try:
         result = await ListDefaultBoardConfigVersionsUseCase().execute(
             DefaultBoardConfigCommand(scope=scope),
             actor=RESTAdapterContract.actor_from_principal(principal),
             uow=db,
         )
-        return result.data
+        if offset is None and limit is None:
+            return result.data
+        return paginate_default_board_config_versions(
+            result.data, offset=offset or 0, limit=limit or 20,
+        )
     except DefaultBoardConfigurationError as exc:
         raise _err(exc)
     except PermissionDeniedError as exc:
