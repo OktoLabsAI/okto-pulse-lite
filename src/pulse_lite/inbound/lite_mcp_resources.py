@@ -244,8 +244,11 @@ async def _save_attachment(target: _Target, fields: dict, actor: ActorContext, u
 
 async def _resource_target(
     board_id: str, scope_ref: dict, kind: str, actor: ActorContext, uow: CommunityUnitOfWork, *, board=None,
+    include_archived: bool = False,
 ) -> _Target:
-    target = await _target(board_id, scope_ref["type"], scope_ref["id"], actor, uow, board=board)
+    target = await _target(
+        board_id, scope_ref["type"], scope_ref["id"], actor, uow, board=board, include_archived=include_archived,
+    )
     if target.native_kind not in _RESOURCE_SCOPES[kind]:
         raise LiteToolError("UNSUPPORTED_ACTION", "resource_scope_unsupported", "Use a supported parent for this resource.")
     return target
@@ -264,7 +267,7 @@ async def save_resource(arguments: dict, actor: ActorContext, uow: CommunityUnit
     await uow.begin_write()
     board_id, scope_ref, kind = arguments["board_id"], arguments["scope_ref"], arguments["resource_type"]
     board = await _accessible_board(board_id, actor, uow)
-    target = await _resource_target(board_id, scope_ref, kind, actor, uow, board=board)
+    target = await _resource_target(board_id, scope_ref, kind, actor, uow, board=board, include_archived=True)
     resource_id = arguments.get("resource_id")
     section = f"{target.native_kind}.{_PERMISSION_SECTIONS[kind]}"
     operation = "edit" if resource_id and kind in {"diagram", "mockup"} else "create"
@@ -280,6 +283,10 @@ async def save_resource(arguments: dict, actor: ActorContext, uow: CommunityUnit
     replay = await uow.lite_progress.recall(**receipt)
     if replay is not None:
         return replay
+    if target.entity.archived:
+        raise EntityNotFoundError(scope_ref["type"], scope_ref["id"])
+    if target.spec is not None and target.spec.archived:
+        raise EntityNotFoundError("spec", target.spec.id)
     current = await _load_resource(target, kind, resource_id, actor, uow) if resource_id else None
     if current is not None and current.revision != arguments["expected_revision"]:
         raise LiteMutationConflict("resource_revision_changed")

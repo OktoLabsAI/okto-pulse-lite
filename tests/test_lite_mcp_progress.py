@@ -388,5 +388,21 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert not new_scenario.isError, new_scenario.content
             assert new_scenario.structuredContent["next"]["lifecycle"] == "done"
             assert new_scenario.structuredContent["next"]["metrics"]["validation"]["percent"] == 50
+
+            async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+                await uow.begin_write()
+                (await session.get(Spec, "spec")).archived = True
+                (await session.get(Card, "task")).archived = True
+                await uow.commit()
+            archived_replay = await report(**arguments)
+            assert not archived_replay.isError, archived_replay.content
+            assert archived_replay.structuredContent == payload
+            fresh = await report(**{**arguments, "request_id": "after-archive"})
+            assert fresh.isError and fresh.structuredContent["error"]["code"] == "NOT_FOUND"
+            reused = await report(**{**arguments, "summary": "Different request after archive"})
+            assert reused.isError and reused.structuredContent["error"]["details"]["reason"] == "request_id_reused"
+            actor.permissions = [permission for permission in permissions if permission != "spec.tests.execute"]
+            denied = await report(**arguments)
+            assert denied.isError and denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
     finally:
         await engine.dispose()

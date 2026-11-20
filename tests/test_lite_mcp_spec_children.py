@@ -176,6 +176,23 @@ async def test_mcp_authors_spec_children_with_revision_and_atomic_replay(tmp_pat
             assert committed.structuredContent["revision"] == extension.structuredContent["revision"] + 1
             assert conflict.structuredContent["error"]["details"]["reason"] == "spec_revision_changed"
 
+            async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+                await uow.begin_write()
+                (await session.get(Spec, "spec")).archived = True
+                await uow.commit()
+            for kind, original, arguments in (
+                ("criterion", created, criterion_input),
+                ("scenario", extension, {
+                    **scenario_input, "expected_revision": appended.structuredContent["revision"],
+                    "request_id": "scenario-append",
+                }),
+            ):
+                archived_replay = await save(kind, **arguments)
+                assert not archived_replay.isError, archived_replay.content
+                assert archived_replay.structuredContent == original.structuredContent
+                fresh = await save(kind, **{**arguments, "request_id": "after-archive"})
+                assert fresh.isError and fresh.structuredContent["error"]["code"] == "NOT_FOUND"
+
         async with factory() as session:
             spec = await session.get(Spec, "spec")
             assert spec.status == SpecStatus.IN_PROGRESS and spec.edition == 1
@@ -287,6 +304,8 @@ async def test_mcp_saves_typed_requirements_and_preserves_the_decision_chain(tmp
                 assert not changed.isError, (kind, changed.content)
                 assert changed.structuredContent["requirement"] == {**item, "notes": "Reviewed"}
                 assert (await require(kind, **edit)).structuredContent == changed.structuredContent
+                if kind == "functional":
+                    functional_edit, functional_reply = edit, changed.structuredContent
                 authored[kind] = changed.structuredContent["requirement"]
                 revision += 1
 
@@ -353,9 +372,24 @@ async def test_mcp_saves_typed_requirements_and_preserves_the_decision_chain(tmp
                                    patch={"supersedes_decision_id": superseded.structuredContent["decision"]["id"]})
             assert rewrite.isError
 
+            async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+                await uow.begin_write()
+                (await session.get(Spec, "spec")).archived = True
+                await uow.commit()
+                archived_revision = (await session.get(Spec, "spec")).version
+
+            requirement_replay = await require("functional", **functional_edit)
+            assert not requirement_replay.isError, requirement_replay.content
+            assert requirement_replay.structuredContent == functional_reply
+            decision_replay = await decide(**successor)
+            assert not decision_replay.isError, decision_replay.content
+            assert decision_replay.structuredContent == superseded.structuredContent
+            fresh = await decide(**{**successor, "request_id": "after-archive", "expected_revision": archived_revision})
+            assert fresh.isError and fresh.structuredContent["error"]["code"] == "NOT_FOUND"
+
         async with factory() as session:
             spec = await session.get(Spec, "spec")
-            assert spec.version == new_revision and spec.edition == 1
+            assert spec.version == archived_revision and spec.edition == 1
             assert spec.decisions == [{**first, "status": "superseded"}, superseded.structuredContent["decision"]]
             assert spec.functional_requirements[0]["verification"]["mode"] == "explicit"
             assert spec.observability_requirements[0]["linked_integration_requirements"] == [authored["integration"]["id"]]

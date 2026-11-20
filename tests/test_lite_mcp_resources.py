@@ -247,6 +247,16 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
             assert not list(storage.base_dir.glob("work/*_rollback.txt"))
             await call(**rollback)
 
+            lifecycle = await call("pulse_read", target_type="spec", target_id="spec", profile="lifecycle")
+            archived = await call("pulse_retire", entity_ref=spec, action="archive", request_id="archive-spec",
+                                  expected_revision=lifecycle["revision"])
+            assert archived["archived"]
+            assert {ref["id"] for ref in archived["impacts"]} == {"spec", "task"}
+            assert file == await call(**attachment)
+            await call(**{**attachment, "request_id": "after-archive"}, error="NOT_FOUND")
+            reused = await call(**{**attachment, "content": b64encode(b"changed").decode()}, error="CONFLICT")
+            assert reused.structuredContent["error"]["details"]["reason"] == "request_id_reused"
+
         async with runtime.session_factory.begin() as session:
             attachments = await session.scalars(select(Attachment).where(Attachment.card_id == "task"))
             records = {item.original_filename: item for item in attachments}

@@ -457,7 +457,7 @@ async def transition_revision(target: _Target, uow: CommunityUnitOfWork, *, revi
 async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     await uow.begin_write()
     board_id, card_id = arguments["board_id"], arguments["card_id"]
-    target = await _target(board_id, "card", card_id, actor, uow)
+    target = await _target(board_id, "card", card_id, actor, uow, include_archived=True)
     if target.spec is None:
         raise LiteToolError("POLICY_BLOCKED", "progress_spec_required", "Link the Card to a Spec before reporting progress.")
     criteria = arguments.get("criterion_results", [])
@@ -484,6 +484,10 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
     replay = await store.recall(**key)
     if replay is not None:
         return replay
+    if target.entity.archived:
+        raise EntityNotFoundError("card", card_id)
+    if target.spec.archived:
+        raise EntityNotFoundError("spec", spec_id)
     if target.revision != expected_revision:
         raise LiteMutationConflict("card_revision_changed")
     if target.spec.version != expected_spec_revision:

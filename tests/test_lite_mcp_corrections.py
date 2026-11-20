@@ -200,6 +200,18 @@ async def test_corrective_bug_handles_explicit_pending_work_without_reopening_or
             assert not stale.isError, stale.content
             assert (await guide("bug", "alternate"))["metrics"]["validation"]["completed"] == 0
 
+            async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+                await uow.begin_write()
+                (await session.get(Card, "task")).archived = True
+                await uow.commit()
+            archived_replay = await link("assign-stale-regression", 1, **alternate)
+            assert not archived_replay.isError, archived_replay.content
+            assert archived_replay.structuredContent == stale.structuredContent
+            fresh = await link("after-archive", 1, **alternate)
+            assert fresh.isError and fresh.structuredContent["error"]["code"] == "NOT_FOUND"
+            reused = await link("assign-stale-regression", 2, **alternate)
+            assert reused.isError and reused.structuredContent["error"]["details"]["reason"] == "request_id_reused"
+
         async with factory() as session:
             assert (await session.get(Card, "task")).status == CardStatus.DONE
             assert (await session.get(Card, "fix")).origin_task_id == "task"

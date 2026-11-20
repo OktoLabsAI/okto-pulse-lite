@@ -377,6 +377,11 @@ Retry with the same body and `request_id` to recover the exact response.
 The change, its history and the receipt commit together after successful
 response validation.
 
+An exact retry of progress, a corrective relation, a structured Spec child
+or a resource save can recover its committed response after the target is
+archived. The requester still needs current Board, target and operation
+permissions. A fresh write against archived work returns `NOT_FOUND`.
+
 The wheel ships all 38 schema files. The active listener serves the baseline
 catalog during the migration. The
 [acceptance report](ACCEPTANCE_REPORT.md) tracks the remaining integration

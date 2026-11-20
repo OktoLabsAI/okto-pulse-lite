@@ -212,7 +212,7 @@ async def _save(
         raise EntityNotFoundError("board", board_id)
     await require_all(actor, PermissionRequirement("board.read"), uow=uow, board_id=board_id)
     spec = await uow.services.specs.get_spec(spec_id)
-    if spec is None or spec.board_id != board_id or spec.archived:
+    if spec is None or spec.board_id != board_id:
         raise EntityNotFoundError("spec", spec_id)
 
     updating = f"{child_type}_id" in arguments
@@ -242,6 +242,8 @@ async def _save(
     replay = await uow.lite_progress.recall(**key)
     if replay is not None:
         return replay
+    if spec.archived:
+        raise EntityNotFoundError("spec", spec_id)
     if spec.version != expected:
         raise LiteMutationConflict("spec_revision_changed")
     try:

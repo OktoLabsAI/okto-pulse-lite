@@ -13,7 +13,7 @@ from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
 
 async def _load_card(ref: dict, board_id: str, uow: CommunityUnitOfWork):
     card = await uow.services.cards.get_card(ref["id"])
-    if card is None or card.board_id != board_id or card.archived:
+    if card is None or card.board_id != board_id:
         raise EntityNotFoundError("card", ref["id"])
     if ref["type"] != "card" and CARD_TYPE_BY_TARGET[ref["type"]] != card.card_type.value:
         raise EntityNotFoundError("card", ref["id"])
@@ -64,15 +64,13 @@ async def save_correction(arguments: dict, actor: ActorContext, uow: CommunityUn
     if bug.id == origin.id or bug.origin_task_id != origin.id or bug.spec_id is None or bug.spec_id != origin.spec_id:
         raise LiteToolError("VALIDATION_ERROR", "corrective_origin_mismatch", "Use the Bug's original Card in its Spec.")
     spec = await uow.services.specs.get_spec(bug.spec_id)
-    if spec is None or spec.board_id != board_id or spec.archived:
+    if spec is None or spec.board_id != board_id:
         raise EntityNotFoundError("spec", bug.spec_id)
     await require_all(actor, PermissionRequirement("spec.entity.read", entity="spec", state=entity_state(spec)),
                       uow=uow, board_id=board_id)
 
     expected = int(arguments["expected_revision"])
     store = uow.lite_progress
-    links = await store.corrective_links(board_id=board_id, spec_id=spec.id)
-    link = next((row for row in links if row.bug_id == bug.id and row.origin_id == origin.id), None)
     criterion_ids = arguments.get("criterion_ids", [])
     scenario_ids = arguments.get("scenario_ids", [])
     if operation == "remove" or criterion_ids or scenario_ids:
@@ -86,8 +84,15 @@ async def save_correction(arguments: dict, actor: ActorContext, uow: CommunityUn
     replay = await store.recall(**key)
     if replay is not None:
         return replay
+    for card in (bug, origin):
+        if card.archived:
+            raise EntityNotFoundError("card", card.id)
+    if spec.archived:
+        raise EntityNotFoundError("spec", spec.id)
     if await store.card_revision(board_id=board_id, card_id=bug.id) != expected:
         raise LiteMutationConflict("card_revision_changed")
+    links = await store.corrective_links(board_id=board_id, spec_id=spec.id)
+    link = next((row for row in links if row.bug_id == bug.id and row.origin_id == origin.id), None)
     if operation == "add":
         if link is not None:
             raise LiteMutationConflict("corrective_link_exists")
