@@ -6,7 +6,7 @@ from copy import deepcopy
 import json
 
 from lite_baseline_inventory import ROOT, write_json
-from lite_baseline_matrix import MCP_GROUPS, read_csv, read_json
+from lite_baseline_matrix import MCP_GROUPS, VERIFIED_REST_DESTINATIONS, read_csv, read_json
 from core.domain.guideline_policy import GUIDELINE_ID_MAX_LENGTH, GUIDELINE_REVISION_ID_MAX_LENGTH, POLICY_IMPACT_RECEIPT_ID_MAX_LENGTH
 from core.domain.spec_dependency import SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH
 from pulse_lite.inbound.physical_identity import COMMUNITY_BOARD_ID_MAX_LENGTH
@@ -17,6 +17,53 @@ CONTRACTS = ROOT / "contracts"
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
 COMPONENT_REF = "#/components/schemas/"
 DEFINITION_REF = "#/$defs/"
+
+DEFAULT_BOARD_CONFIG_EVIDENCE = "inventory/r5-default-board-administration-verification.json"
+RESOURCE_GATE_EVIDENCE = "inventory/r5-resource-gate-rest-verification.json"
+DEFAULT_BOARD_AUTH_CONTEXT = (
+    "Native MCP authentication context. The global REST catalogue uses the local operator principal."
+)
+RESOURCE_GATE_SCOPE_FIELDS = {
+    "board_id": "required query.board_id",
+    "entity_type": "path.entity_type, limited to ideation, refinement, spec or card",
+    "entity_id": "path.entity_id within the named board",
+}
+REST_FIELD_VERIFICATION = {
+    "get_active_default_board_config": (DEFAULT_BOARD_CONFIG_EVIDENCE, {
+        "board_id": DEFAULT_BOARD_AUTH_CONTEXT,
+        "scope": "query.scope, defaults to global",
+    }),
+    "get_board_default_config_diff": (DEFAULT_BOARD_CONFIG_EVIDENCE, {
+        "board_id": "path.board_id, scoped to the accessible Board",
+    }),
+    "create_default_board_config_version": (DEFAULT_BOARD_CONFIG_EVIDENCE, {
+        "board_id": DEFAULT_BOARD_AUTH_CONTEXT,
+        "scope": "body.scope, defaults to global",
+        "settings_payload": "body.settings_payload, validated as BoardSettings. Set operator-owned gate defaults explicitly when carrying them forward",
+        "guideline_default_refs": "body.guideline_default_refs with exact immutable global revision pins and optional priority",
+        "design_system_default_ref": "body.design_system_default_ref with Design System identity, version, snapshot and gate mode",
+        "activate": "body.activate, defaults to false",
+    }),
+    "activate_default_board_config_version": (DEFAULT_BOARD_CONFIG_EVIDENCE, {
+        "board_id": DEFAULT_BOARD_AUTH_CONTEXT,
+        "template_id": "path.template_id. Activation updates the single active version for its scope",
+    }),
+    "deactivate_default_board_config_version": (DEFAULT_BOARD_CONFIG_EVIDENCE, {
+        "board_id": DEFAULT_BOARD_AUTH_CONTEXT,
+        "template_id": "path.template_id. Deactivation retains the version record",
+    }),
+    "get_resource_gate_summary": (RESOURCE_GATE_EVIDENCE, RESOURCE_GATE_SCOPE_FIELDS),
+    "mark_resource_not_applicable": (RESOURCE_GATE_EVIDENCE, {
+        **RESOURCE_GATE_SCOPE_FIELDS,
+        "resource_type": "body.resource_type",
+        "justification": "body.justification. Use body.source_channel=mcp to record native provenance and apply its mandatory-justification rule",
+    }),
+    "clear_resource_not_applicable": (RESOURCE_GATE_EVIDENCE, {
+        **RESOURCE_GATE_SCOPE_FIELDS,
+        "resource_type": "path.resource_type",
+        "reason": "optional body.reason. The internal clear reason defaults to cleared",
+    }),
+}
 
 IDENTIFIER = {"type": "string", "minLength": 1, "maxLength": 255}
 TEXT = {"type": "string", "minLength": 1}
@@ -1352,6 +1399,20 @@ def main() -> None:
                     "offset", "limit", "has_more", "next_offset", "truncated",
                 ],
                 verification="inventory/r5-default-board-version-pages.json",
+            )
+        short_name = name.removeprefix("okto_pulse_")
+        if short_name in REST_FIELD_VERIFICATION:
+            report, fields = REST_FIELD_VERIFICATION[short_name]
+            (operation,), _, _ = VERIFIED_REST_DESTINATIONS[short_name]
+            method, path = operation.split(":", 1)
+            if before != fields.keys():
+                raise ValueError(f"Incomplete REST field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[],
+                rest_method=method,
+                rest_path=path,
+                rest_field_mapping=fields,
+                verification=report,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

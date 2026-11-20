@@ -147,7 +147,12 @@ TEST_DELTA_SYMBOLS = {
         "test_initial_public_footprint_under_unchanged_budget",
     },
     "tests/test_r1_budget_gate.py": {"test_callable_names_and_schema_keys_stable"},
-    "tests/test_default_board_config_api.py": {"test_mcp_version_history_uses_bounded_adjacent_pages"},
+    "tests/test_default_board_config_api.py": {
+        "test_mcp_twin_active_versions_and_diff",
+        "test_mcp_twin_create_and_activate_version",
+        "test_mcp_version_history_uses_bounded_adjacent_pages",
+    },
+    "tests/test_resource_gate_mcp.py": {"test_resource_gate_mcp_summary_mark_and_clear_na"},
     "tests/test_skb_b12_guideline_import_export_use_case.py": {
         "test_metric_import_requires_author_capability_before_adapter_access",
         "test_same_id_changed_import_appends_a_new_revision_without_overwrite",
@@ -520,12 +525,56 @@ KG_QUERY_REST_TEST = (
 AGENT_MENTIONS_REST_TEST = (
     "tests/test_agent_mentions_rest.py::test_agent_mentions_rest_matches_native_and_serializes_seen_replay"
 )
+DEFAULT_BOARD_CONFIG_API_TEST = "upstream/core/tests/test_default_board_config_api.py"
+RESOURCE_GATE_REST_TEST = (
+    "upstream/core/tests/test_resource_gate_mcp.py::test_resource_gate_mcp_summary_mark_and_clear_na"
+)
 
 VERIFIED_REST_DESTINATIONS = {
     "list_default_board_config_versions": (
         ("GET:/api/v1/default-board-config/versions",),
         "scope maps to the REST query. Send offset or limit for the native page envelope, order, counts and clamp. REST uses local authentication for the global catalogue",
         "upstream/core/tests/test_default_board_config_api.py::test_mcp_version_history_uses_bounded_adjacent_pages",
+    ),
+    "get_active_default_board_config": (
+        ("GET:/api/v1/default-board-config/active",),
+        "global active version, configuration presence and the absent state",
+        f"{DEFAULT_BOARD_CONFIG_API_TEST}::test_mcp_twin_active_versions_and_diff",
+    ),
+    "get_board_default_config_diff": (
+        ("GET:/api/v1/boards/{board_id}/default-config-diff",),
+        "native applied snapshot and field-level Board overrides with the missing-Board error",
+        f"{DEFAULT_BOARD_CONFIG_API_TEST}::test_mcp_twin_active_versions_and_diff",
+    ),
+    "create_default_board_config_version": (
+        ("POST:/api/v1/default-board-config/versions",),
+        "operator template creation with BoardSettings, immutable global Guideline pins, Design System defaults and optional activation",
+        f"{DEFAULT_BOARD_CONFIG_API_TEST}::test_mcp_twin_create_and_activate_version",
+    ),
+    "activate_default_board_config_version": (
+        ("POST:/api/v1/default-board-config/versions/{template_id}/activate",),
+        "operator activation with one active template per scope and typed template-not-found errors",
+        f"{DEFAULT_BOARD_CONFIG_API_TEST}::test_mcp_twin_create_and_activate_version",
+    ),
+    "deactivate_default_board_config_version": (
+        ("POST:/api/v1/default-board-config/versions/{template_id}/deactivate",),
+        "operator deactivation, retained version history and typed template-not-found errors",
+        f"{DEFAULT_BOARD_CONFIG_API_TEST}::test_mcp_twin_create_and_activate_version",
+    ),
+    "get_resource_gate_summary": (
+        ("GET:/api/v1/resource-gate/{entity_type}/{entity_id}",),
+        "full native resource states and evidence beyond the Lite next-action projection",
+        RESOURCE_GATE_REST_TEST,
+    ),
+    "mark_resource_not_applicable": (
+        ("POST:/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable",),
+        "native reason validation, warnings and attributed effective markers. Set source_channel to mcp to preserve its recorded provenance",
+        RESOURCE_GATE_REST_TEST,
+    ),
+    "clear_resource_not_applicable": (
+        ("DELETE:/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable/{resource_type}",),
+        "native marker clearing, reason history and updated gate summary",
+        RESOURCE_GATE_REST_TEST,
     ),
     **{
         tool: (
@@ -1075,7 +1124,10 @@ FILE_DELTAS = {
         "M01", "Inspect the relocated Core and pin native tool names to the measured 0.4.3 registry.",
     ),
     ("core", "tests/test_default_board_config_api.py"): (
-        "M02/R08/K17", "Verify native history pagination through the REST destination while keeping the existing unpaged response.",
+        "M02/R08/K17", "Compare native default-board template administration and history to the existing REST destinations.",
+    ),
+    ("core", "tests/test_resource_gate_mcp.py"): (
+        "M02/R08/K17", "Check native Resource Gate summary, marker and reason history through both transports.",
     ),
     ("core", "tests/test_skb_b12_guideline_import_export_use_case.py"): (
         "M01/A1-12/A1-13", "Verify context-only imports, transaction rollback, and read-only historical metric definitions.",

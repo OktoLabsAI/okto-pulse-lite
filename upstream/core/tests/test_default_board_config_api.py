@@ -81,6 +81,25 @@ async def _call(name: str, **kwargs) -> dict:
         return json.loads(await tool.fn(**kwargs))
 
 
+@pytest_asyncio.fixture
+async def default_board_client():
+    from fastapi import FastAPI
+    from httpx import ASGITransport, AsyncClient
+
+    from core.ports.authentication import Principal
+    from pulse_lite.api.auth_deps import require_principal
+    from pulse_lite.api.default_board_config import router
+
+    app = FastAPI()
+    app.include_router(router, prefix="/api/v1")
+    app.dependency_overrides[require_principal] = lambda: Principal(
+        subject=USER_ID, realm_id="local", actor_kind="human",
+        claims={"permissions": list(ALL_FLAGS)},
+    )
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        yield client
+
+
 async def _seed_versions_and_board(db):
     """v1 active -> board created under v1 with an override -> v2 active."""
     svc = DefaultBoardConfigurationService(db)
@@ -288,7 +307,7 @@ async def test_ts_a0d901b3_snapshot_presence_and_empty_template_exact_oracles(
     assert configured["fields"] == []
 
 
-async def test_mcp_twin_active_versions_and_diff():
+async def test_mcp_twin_active_versions_and_diff(default_board_client):
     from core.infra.database import get_session_factory
 
     async with get_session_factory()() as db:
@@ -298,6 +317,11 @@ async def test_mcp_twin_active_versions_and_diff():
 
     active = await _call("okto_pulse_get_active_default_board_config", board_id=ids["board"])
     assert active["active"]["version"] == ids["v2"]
+    rest_active = await default_board_client.get(
+        "/api/v1/default-board-config/active", params={"scope": "global"},
+    )
+    assert rest_active.status_code == 200, rest_active.text
+    assert rest_active.json() == active
 
     versions = await _call("okto_pulse_list_default_board_config_versions", board_id=ids["board"])
     assert {v["version"] for v in versions["versions"]} == {ids["v1"], ids["v2"]}
@@ -305,20 +329,20 @@ async def test_mcp_twin_active_versions_and_diff():
     diff = await _call("okto_pulse_get_board_default_config_diff", board_id=ids["board"])
     assert diff["snapshot_state"] == "applied"
     assert diff["applied_template_version"] == ids["v1"]
+    rest_diff = await default_board_client.get(f"/api/v1/boards/{ids['board']}/default-config-diff")
+    assert rest_diff.status_code == 200, rest_diff.text
+    assert rest_diff.json() == diff
 
     # structured error twin (board not found), never a raw exception.
     err = await _call("okto_pulse_get_board_default_config_diff", board_id="does-not-exist")
     assert err["code"] == "board_not_found"
+    rest_missing = await default_board_client.get("/api/v1/boards/does-not-exist/default-config-diff")
+    assert rest_missing.status_code == err["status_code"] == 404
+    assert rest_missing.json() == {"detail": err}
 
 
-async def test_mcp_version_history_uses_bounded_adjacent_pages():
-    from fastapi import FastAPI
-    from httpx import ASGITransport, AsyncClient
-
+async def test_mcp_version_history_uses_bounded_adjacent_pages(default_board_client):
     from core.infra.database import get_session_factory
-    from core.ports.authentication import Principal
-    from pulse_lite.api.auth_deps import require_principal
-    from pulse_lite.api.default_board_config import router
 
     async with get_session_factory()() as db:
         board = await BoardService(db).create_board(
@@ -386,58 +410,127 @@ async def test_mcp_version_history_uses_bounded_adjacent_pages():
     assert clamped["returned_count"] == 27
     assert clamped["truncated"] is False
 
-    app = FastAPI()
-    app.include_router(router, prefix="/api/v1")
-    app.dependency_overrides[require_principal] = lambda: Principal(
-        subject=USER_ID, realm_id="local", actor_kind="human",
-        claims={"permissions": list(ALL_FLAGS)},
-    )
     path = "/api/v1/default-board-config/versions"
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-        for params, expected in (
-            ({"offset": 0}, default_page),
-            ({"limit": 7}, first),
-            ({"offset": 7, "limit": 7}, second),
-            ({"offset": 21, "limit": 7}, last),
-            ({"offset": 0, "limit": 500}, clamped),
-        ):
-            response = await client.get(path, params=params)
-            assert response.status_code == 200, response.text
-            assert response.json() == expected
+    for params, expected in (
+        ({"offset": 0}, default_page),
+        ({"limit": 7}, first),
+        ({"offset": 7, "limit": 7}, second),
+        ({"offset": 21, "limit": 7}, last),
+        ({"offset": 0, "limit": 500}, clamped),
+    ):
+        response = await default_board_client.get(path, params=params)
+        assert response.status_code == 200, response.text
+        assert response.json() == expected
 
-        legacy = await client.get(path)
-        assert legacy.status_code == 200
-        assert legacy.json() == {
-            "scope": clamped["scope"],
-            "active_id": clamped["active_id"],
-            "versions": clamped["versions"],
-        }
-        for params in ({"offset": -1}, {"limit": 0}, {"limit": "1.5"}):
-            invalid = await client.get(path, params=params)
-            assert invalid.status_code == 422
+    legacy = await default_board_client.get(path)
+    assert legacy.status_code == 200
+    assert legacy.json() == {
+        "scope": clamped["scope"],
+        "active_id": clamped["active_id"],
+        "versions": clamped["versions"],
+    }
+    for params in ({"offset": -1}, {"limit": 0}, {"limit": "1.5"}):
+        invalid = await default_board_client.get(path, params=params)
+        assert invalid.status_code == 422
 
 
-async def test_mcp_twin_create_and_activate_version():
+async def test_mcp_twin_create_and_activate_version(default_board_client):
     from core.infra.database import get_session_factory
+    from core.models.schemas import GuidelineCreate
+    from core.services.design_system import DesignSystemService
+    from core.services.main import GuidelineService
 
     async with get_session_factory()() as db:
         board = await BoardService(db).create_board(
             USER_ID, BoardCreate(name=f"b-{uuid.uuid4().hex[:8]}")
         )
+        guideline = await GuidelineService(db).create_guideline(
+            USER_ID, GuidelineCreate(title="Default guideline", content="Review changes.", scope="global"),
+        )
+        design_system = await DesignSystemService(db).create_design_system(
+            USER_ID, title="Default Design System", scope="global", payload={"tokens": {}},
+        )
         await db.commit()
         board_id = board.id
 
+    pin = {
+        "guideline_id": guideline.id,
+        "revision_id": guideline.revision_id,
+        "revision_number": guideline.version,
+        "semantic_version": guideline.semantic_version,
+        "revision_digest": guideline.revision_digest,
+        "priority": 3,
+    }
+    design_system_default = {
+        "design_system_id": design_system.id,
+        "version": design_system.version,
+        "gate_mode": "advisory",
+        "snapshot": {"tokens": {}},
+    }
+    payload = {
+        "scope": "global",
+        "settings_payload": {"max_scenarios_per_card": 7},
+        "guideline_default_refs": [pin],
+        "design_system_default_ref": design_system_default,
+        "activate": True,
+    }
     created = await _call(
-        "okto_pulse_create_default_board_config_version",
-        board_id=board_id,
-        settings_payload={"max_scenarios_per_card": 7},
-        activate=True,
+        "okto_pulse_create_default_board_config_version", board_id=board_id, **payload,
     )
     assert created["status"] == "active" and created["is_active"] is True
     assert created["settings_payload"]["max_scenarios_per_card"] == 7
+    assert created["guideline_default_refs"] == [pin]
+    assert created["design_system_default_ref"] == design_system_default
+
+    history_path = "/api/v1/default-board-config/versions"
+    active_path = "/api/v1/default-board-config/active"
+    rest_created = await default_board_client.post(history_path, json=payload)
+    assert rest_created.status_code == 200, rest_created.text
+    rest_template = rest_created.json()
+    assert rest_template["id"] != created["id"]
+    assert rest_template["version"] == created["version"] + 1
+    generated_fields = {"id", "version", "created_at", "updated_at"}
+    assert {k: v for k, v in rest_template.items() if k not in generated_fields} == {
+        k: v for k, v in created.items() if k not in generated_fields
+    }
+
+    rest_active = await default_board_client.post(f"{history_path}/{created['id']}/activate")
+    assert rest_active.status_code == 200, rest_active.text
+    active = await _call("okto_pulse_get_active_default_board_config", board_id=board_id)
+    assert active["active"] == rest_active.json()
+
+    native_active = await _call(
+        "okto_pulse_activate_default_board_config_version", board_id=board_id,
+        template_id=rest_template["id"],
+    )
+    active_response = await default_board_client.get(active_path)
+    assert active_response.status_code == 200, active_response.text
+    assert active_response.json()["active"] == native_active
 
     deactivated = await _call(
         "okto_pulse_deactivate_default_board_config_version",
-        board_id=board_id, template_id=created["id"],
+        board_id=board_id, template_id=rest_template["id"],
     )
     assert deactivated["is_active"] is False and deactivated["status"] == "inactive"
+    active_response = await default_board_client.get(active_path)
+    assert active_response.status_code == 200 and active_response.json()["active"] is None
+
+    await _call(
+        "okto_pulse_activate_default_board_config_version",
+        board_id=board_id, template_id=created["id"],
+    )
+    rest_deactivated = await default_board_client.post(f"{history_path}/{created['id']}/deactivate")
+    assert rest_deactivated.status_code == 200, rest_deactivated.text
+    history = await _call("okto_pulse_list_default_board_config_versions", board_id=board_id)
+    assert history["active_id"] is None
+    by_id = {template["id"]: template for template in history["versions"]}
+    assert by_id == {created["id"]: rest_deactivated.json(), rest_template["id"]: deactivated}
+
+    for operation in ("activate", "deactivate"):
+        missing = await _call(
+            f"okto_pulse_{operation}_default_board_config_version",
+            board_id=board_id, template_id="does-not-exist",
+        )
+        rest_missing = await default_board_client.post(f"{history_path}/does-not-exist/{operation}")
+        assert rest_missing.status_code == missing["status_code"] == 404
+        assert rest_missing.json() == {"detail": missing}
