@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the twentieth completed shard. Each observed failure through this checkpoint passed its targeted retest. The twenty-first shard has started.",
+  "scope": "Community qualification through the twenty-first completed shard. Each observed failure through this checkpoint passed its targeted R5 retest. The twenty-second shard has started.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -1050,11 +1050,143 @@
       "skipped": 3,
       "passed": 4963
     },
-    "twenty_first_started_shard": {
-      "event": "shard_started",
+    "twenty_first_completed_shard": {
+      "event": "shard_finished",
       "pid": 17728,
+      "exit": 1,
+      "seconds": 480.984,
+      "output_sha256": "1ff545cf3ea23f8ac710b6a7e0f47c202885e6498b7a0dcf5eedf3d5e80af122",
       "shard": "21",
-      "expected": 260
+      "expected": 260,
+      "junit_sha256": "6405e91ebcc2392257041ec9285617e6e8ae1d2f640c5f3786df6255ff9cf08a",
+      "results": {
+        "tests": 260,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "first_twenty_one_shard_results": {
+      "tests": 5259,
+      "failures": 37,
+      "errors": 0,
+      "skipped": 3,
+      "passed": 5219
+    },
+    "twenty_first_shard_focused_retest": {
+      "scope": "The frozen failures match the independent R5 control. The Grafx measurement driver resolves the consolidated R5 source trees. The entry point checks the Lite-owned public MCP listener. The filesystem guard clamps the float-subtracted time to the original 350 ms bound. The two corresponding health cases also fail on the untouched tags on this Windows host.",
+      "candidate_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+      "frozen_failure_cases": [
+        "test_m4_non_public_vector_measurement_driver::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+        "test_materialization_health_observability::test_probe_metadata_change_cannot_be_attributed_without_writer_evidence",
+        "test_materialization_health_observability::test_probe_records_clean_filesystem_guard_without_creating_paths",
+        "test_mcp_host_adapter::test_community_main_builds_mcp_listener_from_community_adapter"
+      ],
+      "r5_control_commit": "27ef7426",
+      "r5_control": {
+        "tests": 4,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard21-control/junit.xml",
+          "sha256": "8d3debfc5b184970bb3923caf9e6304cfcd6573db9bd64cc44307fd8119cc153"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard21-control/pytest.log",
+          "sha256": "ac7411be27a8dfc786e4b704e887f0a13287a3bc1636524031325e24a2fa030e"
+        }
+      },
+      "r5_clock_diagnostic": {
+        "path": "D:/tmp/r5q/community-shard21-diagnose/pytest2.log",
+        "sha256": "368adc1bc3f209d45b29c9364dbd49d4cc0e47d6392beb35187defd9b411f1ce"
+      },
+      "tagged_community": {
+        "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "tests": 4,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard21-tag/junit.xml",
+          "sha256": "8e9aea27678e129bd0dde7b1d90bb19a02dd71d7d64f7aa8f62a363d15165480"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard21-tag/pytest.log",
+          "sha256": "3e859def0a6fe6ddd3de859ae1dd6492eb44df918d9852a4b36aaf1281f94f45"
+        }
+      },
+      "r5_retest": {
+        "tests": 45,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 45,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard21-reconciled/junit.xml",
+          "sha256": "8433e871c5d301e557731f9af66f7f4dec1f755a609ea86398ced5fa320d3388"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard21-reconciled/pytest.log",
+          "sha256": "6eae1977999187bb9fec66fe3238a83a3857e916596ba83eab4cfdf442ab00fb"
+        }
+      },
+      "grafx_source_commit": "96bb4c42eb856a872981da9b75a8f98e6360b565",
+      "isolated_wheel_tests": {
+        "selection": "Entire materialization observability module and the Lite entry-point MCP host case.",
+        "wheel_source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+        "wheel": {
+          "path": "D:/tmp/r5q/shard21-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08"
+        },
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 13,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard21-installed-focused/junit.xml",
+          "sha256": "44f1d27d663302af413a4e32c4adf05ee867fa5a60e55f8f3f1429b8200aa1a1"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard21-installed-focused/pytest.log",
+          "sha256": "d81a3ebc55dea502f9df8fbc3fece6098a1d9c1ace3b9527bf7ca8dd8d752f38"
+        }
+      },
+      "installed_registration": {
+        "native_tools": 290,
+        "public_lite_tools": 19,
+        "rest_routes": 457,
+        "mcp_audit": {
+          "path": "D:/tmp/r5q/shard21-pkg/mcp-crosswalk.json",
+          "sha256": "77ee3805350b33f5c08a4ad34aaf9209f6544d2efc632d078b2c1699cc32fc21"
+        },
+        "rest_audit": {
+          "path": "D:/tmp/r5q/shard21-pkg/rest-registration.json",
+          "sha256": "b95efb50bd96df1935d5ccb337ed6658d4b5e1dbe40a63c0f0b86b7b30ebac41"
+        }
+      },
+      "grafx_measurement": {
+        "evidence": {
+          "path": "D:/tmp/r5q/community-shard21-m4/evidence.json",
+          "sha256": "1e1656c7766212595d1802ac12ed1d4251053936c43443fd05873a84f1835a06"
+        },
+        "source_scope": "Both indexes were measured from the consolidated R5 source with no PYTHONPATH in a fresh directory. The Grafx checkout had an unrelated untracked screenshot and no tracked differences. The R5 tracked changes at measurement completion were evidence only.",
+        "rows_per_index": 128,
+        "hits_per_query_before_and_after_reopen": 10,
+        "indexes": [
+          "alternative_embedding_idx",
+          "assumption_embedding_idx"
+        ]
+      }
+    },
+    "twenty_second_started_shard": {
+      "event": "shard_started",
+      "pid": 30508,
+      "shard": "22",
+      "expected": 237
     }
   }
 }

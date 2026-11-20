@@ -47,9 +47,9 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first twenty
-groups recorded 4,963 passes, 33 failures and three skips in 4,999 cases.
-All 33 failed cases passed their targeted retests. The twenty-first group has started.
+7,860 cases across 33 groups under the broad test selection. The first twenty-one
+groups recorded 5,219 passes, 37 failures and three skips in 5,259 cases.
+All 37 failed cases passed their targeted retests. The twenty-second group has started.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -123,7 +123,20 @@ one. Its failure came from the WAL safety scanner opening the former
 adapter path. The same assertion passed on the pinned Community tag. The
 Lite scanner and close-guard retest recorded seven passes and one skip
 from source and from the installed wheel.
-[Graph-event and WAL qualification](inventory/r5-community-sharded-qualification.json).
+The twentieth group passed all 229 cases. The twenty-first group passed
+256 cases. Its four failures reproduced in the independent Lite control.
+The Grafx measurement driver now resolves the consolidated Lite and Core
+source trees. A disposable run wrote and reopened 128 rows in each vector
+index and returned ten hits per query. The host check verifies the
+Lite-owned public listener.
+Two health probe failures also reproduced on the pinned tags. When Windows
+returned the same monotonic timestamp twice, subtraction yielded a value
+above the 350 ms limit by floating-point rounding. The probe now passes at
+most 350 ms to the observation scope. The source selection passed 45 tests,
+including the four failures and the fixed-clock regression. The 13 installed
+health and host tests passed. The installed audit confirmed 457 REST
+registrations and 19 public MCP tools.
+[Community qualification](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
 five errors, 17 skips and two deselections. Its JUnit classifies the
