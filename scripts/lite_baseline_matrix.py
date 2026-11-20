@@ -389,6 +389,13 @@ AGENT_PROFILE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "remove_spec_entity": (
+        ("PATCH:/api/v1/specs/{spec_id}",
+         "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview",
+         "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"),
+        "hard removal of Business Rules and API Contracts by collection; Decision revocation preserves its record and uses impact acknowledgement",
+        "upstream/core/tests/test_r01a_spec_crud_uow.py::test_spec_collection_patch_preserves_legacy_hard_removal; upstream/core/tests/test_spec_structured_entities.py::test_rest_decision_revocation_preserves_legacy_record",
+    ),
     "annotate_mockup": (
         (ANNOTATE_MOCKUP_REST,),
         "append a note on a draft Spec, Story, Ideation or Refinement screen in its Board",
@@ -713,7 +720,10 @@ FILE_DELTAS = {
                      "test_r01a_refinements_uow.py")
     },
     ("core", "tests/test_r01a_spec_crud_uow.py"): (
-        "M01/M02/R07/R08/K17", "Bind the REST fixture to the registered unit of work and verify scenario removal retains the Card cascade and Rejected handoff.",
+        "M01/M02/R07/R08/K17", "Verify Spec-child hard removal, the scenario Card cascade and Rejected handoff through the registered REST unit of work.",
+    ),
+    ("core", "tests/test_spec_structured_entities.py"): (
+        "M02/R08/K17", "Verify the REST impact acknowledgement and Decision revocation retain the original record.",
     ),
     ("core", "tests/test_af23_allowed_transitions.py"): (
         "M03/M04/M08/R01/A1-06", "Verify the ordered Review transitions for an authorized board agent.",

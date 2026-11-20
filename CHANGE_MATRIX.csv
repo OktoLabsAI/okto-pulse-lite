@@ -9236,7 +9236,7 @@ files:core:tests/test_r01a_refinements_uow.py,core,tests/test_r01a_refinements_u
 files:core:tests/test_r01a_relational_consumer_inventory.py,core,tests/test_r01a_relational_consumer_inventory.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_relational_ratchet_gate.py,core,tests/test_r01a_relational_ratchet_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_rest_batch_uow.py,core,tests/test_r01a_rest_batch_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r01a_spec_crud_uow.py,core,tests/test_r01a_spec_crud_uow.py,,MODIFY,M01/M02/R07/R08/K17,Bind the REST fixture to the registered unit of work and verify scenario removal retains the Card cascade and Rejected handoff.
+files:core:tests/test_r01a_spec_crud_uow.py,core,tests/test_r01a_spec_crud_uow.py,,MODIFY,M01/M02/R07/R08/K17,"Verify Spec-child hard removal, the scenario Card cascade and Rejected handoff through the registered REST unit of work."
 files:core:tests/test_r01a_specs_card_scenario_linking_uow.py,core,tests/test_r01a_specs_card_scenario_linking_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_specs_ir_or_linking_uow.py,core,tests/test_r01a_specs_ir_or_linking_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py,core,tests/test_r01a_specs_knowledge_qa_eval_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9448,7 +9448,7 @@ files:core:tests/test_spec_readiness.py,core,tests/test_spec_readiness.py,,KEEP,
 files:core:tests/test_spec_requirement_canonicalization_ska.py,core,tests/test_spec_requirement_canonicalization_ska.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_spec_resource_auto_propagation.py,core,tests/test_spec_resource_auto_propagation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_spec_rest_scope_hardening.py,core,tests/test_spec_rest_scope_hardening.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_spec_structured_entities.py,core,tests/test_spec_structured_entities.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_spec_structured_entities.py,core,tests/test_spec_structured_entities.py,,MODIFY,M02/R08/K17,Verify the REST impact acknowledgement and Decision revocation retain the original record.
 files:core:tests/test_spec_takedown_ts17_ts27.py,core,tests/test_spec_takedown_ts17_ts27.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_spec_takedown_ts1_ts8.py,core,tests/test_spec_takedown_ts1_ts8.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_spec_takedown_ts9_ts16.py,core,tests/test_spec_takedown_ts9_ts16.py,,KEEP,DEFAULT KEEP,Baseline preservation

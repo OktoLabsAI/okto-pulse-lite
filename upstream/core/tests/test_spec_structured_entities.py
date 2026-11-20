@@ -1930,6 +1930,31 @@ def test_rest_impact_preview_does_not_mutate(structured_rest_client):
     assert decision["status"] == "active"
 
 
+def test_rest_decision_revocation_preserves_legacy_record(structured_rest_client):
+    client, _board_id, spec_id, card_id = structured_rest_client
+    root = f"/api/v1/specs/{spec_id}"
+    created = client.post(
+        f"{root}/structured-entities/decision",
+        json={
+            "payload": {"id": "dec_remove", "title": "Retained decision",
+                        "rationale": "Keep the decision history", "linked_task_ids": [card_id]},
+            "expected_spec_version": 1,
+        },
+    )
+    assert created.status_code == 200, created.text
+    path = f"{root}/structured-entities/decision/dec_remove"
+    operation = {"operation": "revoke", "expected_spec_version": 2}
+    preview = client.post(f"{path}/impact-preview", json=operation)
+    assert preview.status_code == 200, preview.text
+    revoked = client.post(path, json={**operation, "ack_token": preview.json()["ack_token"]})
+    assert revoked.status_code == 200, revoked.text
+    loaded = client.get(root)
+    assert loaded.status_code == 200, loaded.text
+    decision = next(item for item in loaded.json()["decisions"] if item["id"] == "dec_remove")
+    assert decision["status"] == "revoked"
+    assert decision["rationale"] == "Keep the decision history"
+
+
 def _assert_structured_http_error(response, status_code: int, error_code: str):
     assert response.status_code == status_code, response.text
     body = response.json()

@@ -180,6 +180,31 @@ _IR_CHANGE = {"integration_requirements": [{"id": "ir-fu3a-1", "title": "svc", "
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("field", ["business_rules", "api_contracts"])
+async def test_spec_collection_patch_preserves_legacy_hard_removal(field: str) -> None:
+    from sqlalchemy_test_models import Spec
+
+    board_id = await _seed_board()
+    spec_id = await _seed_spec(board_id)
+    path = f"{PREFIX}/specs/{spec_id}"
+    if field == "business_rules":
+        retained = {"id": "br_keep", "title": "Keep rule", "rule": "Rule", "when": "W", "then": "T"}
+        removed = {**retained, "id": "br_remove", "title": "Remove rule"}
+    else:
+        retained = {"id": "api_keep", "method": "GET", "path": "/keep"}
+        removed = {**retained, "id": "api_remove", "path": "/remove"}
+    client = _client()
+    initial = client.patch(path, json={field: [retained, removed]})
+    assert initial.status_code == 200, initial.text
+    saved = client.patch(path, json={field: [retained]})
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["version"] == initial.json()["version"] + 1
+    async with get_session_factory()() as db:
+        spec = await db.get(Spec, spec_id)
+        assert [item["id"] for item in getattr(spec, field)] == [retained["id"]]
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("frozen", [False, True])
 async def test_scenario_collection_remove_preserves_native_card_cascade(frozen: bool) -> None:
     from sqlalchemy_test_models import Card, CardStatus, Spec
