@@ -57,18 +57,13 @@ from core.infra.config import (
     configure_settings,
     get_settings,
 )
+import pulse_lite.adapters as adapter_package
 
 # Corrupção de CORPO (classe 05-26): bloco zerado logo APÓS o header do WAL.
 _BODY_CORRUPTION_OFFSET = 100
 _BODY_CORRUPTION_BYTES = 4096
 
-_ADAPTERS_DIR = (
-    Path(__file__).resolve().parents[1]
-    / "src"
-    / "okto_pulse"
-    / "community"
-    / "adapters"
-)
+_ADAPTERS_DIR = Path(adapter_package.__file__).resolve().parent
 
 
 @pytest.fixture(autouse=True)

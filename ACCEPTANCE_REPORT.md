@@ -47,9 +47,9 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first seventeen
-groups recorded 4,226 passes, 30 failures and two skips in 4,258 cases.
-All 30 failed cases passed their targeted retests. The eighteenth group has started.
+7,860 cases across 33 groups under the broad test selection. The first eighteen
+groups recorded 4,478 passes, 32 failures and two skips in 4,512 cases.
+All 32 failed cases passed their targeted retests. The nineteenth group has started.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -113,6 +113,16 @@ audit with all 11 governed findings and zero violations. The same package
 passed initialization, restart, authenticated reads and full backup recovery
 in the disposable Lite home, with 19 tools and eight resources.
 [Credential audit and data-home verification](inventory/r5-lite-credential-surface-verification.json).
+
+The eighteenth group passed 252 cases. Its two failures came from static
+checks opening the former Community package path. Those checks now inspect
+the imported Lite modules and retain the original boundary and lifespan
+assertions. The nineteen focused graph-event cases passed from source and
+from the installed wheel. A focused control for the still-running nineteenth
+group also found that the WAL safety scanner was opening the former
+adapter path. Its retest scanned the Lite package and recorded seven passes
+and one skip.
+[Graph-event and WAL qualification](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
 five errors, 17 skips and two deselections. Its JUnit classifies the
