@@ -91,6 +91,60 @@ def mcp_factory(monkeypatch, factory, *, denied=None):
 
 
 @pytest.mark.asyncio
+async def test_architecture_candidate_pages_and_detail_match_native(classified_context, monkeypatch):
+    db = classified_context
+    before, counts = await coordinator_fixtures.snapshot(db)
+    await db.rollback()
+    app, factory = application(db)
+    mcp_factory(monkeypatch, factory)
+    tool = server.okto_pulse_list_architecture_candidates
+    catalog = CoreMcpCatalog(name="architecture-candidates", version="test")
+    catalog.tool()(tool.fn)
+    frozen = freeze_mcp_resource_catalog(
+        StaticMcpResourceCatalog("architecture-candidates", (), precedence=1)
+    )
+    host = CommunityMcpHostProvider().materialize_catalog(
+        catalog, resource_catalog=frozen, projection_identity=frozen.identity,
+    )
+    scope = {"board_id": "board", "spec_id": "spec"}
+    path = "/api/v1/boards/board/specs/spec/architecture-candidates"
+
+    async with (
+        Client(host) as mcp,
+        httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as rest,
+    ):
+        async def read(**params):
+            response = await rest.get(path, params=params)
+            assert response.status_code == 200, response.text
+            native = await mcp.call_tool(tool.name, {**scope, **params})
+            assert native.structured_content["data"] == {"success": True, **response.json()}
+            return response.json()
+
+        group = await read()
+        page = await read(offset=1, limit=1)
+        assert group["total"] == page["total"] == 3 and page["has_more"]
+        assert page["candidates"] == group["candidates"][1:2]
+        item = page["candidates"][0]
+        assert "contract" not in item
+        detail = await read(candidate_id=item["id"], source_digest=item["source_digest"])
+        assert detail["profile"] == "detail"
+        assert detail["candidates"][0]["adopted_sources"] == item["adopted_sources"]
+        assert detail["candidates"][0]["contract"]
+
+        for params, status, error in (
+            ({"candidate_id": item["id"]}, 422, "architecture_candidate_identity_and_digest_required"),
+            ({"candidate_id": item["id"], "source_digest": "0" * 64}, 409, "architecture_candidate_source_changed"),
+        ):
+            response = await rest.get(path, params=params)
+            native = await mcp.call_tool(tool.name, {**scope, **params}, raise_on_error=False)
+            assert response.status_code == status and response.json() == {"detail": error}
+            assert native.is_error and native.structured_content["data"]["error"] == error
+
+    after, current_counts = await coordinator_fixtures.snapshot(db)
+    assert current_counts == counts and after.version == before.version
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("surface", ["rest", "mcp"])
 async def test_public_write_and_exact_replay_share_one_transaction(
     classified_context, monkeypatch, surface

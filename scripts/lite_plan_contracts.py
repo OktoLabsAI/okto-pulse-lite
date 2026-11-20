@@ -21,6 +21,7 @@ DEFINITION_REF = "#/$defs/"
 DEFAULT_BOARD_CONFIG_EVIDENCE = "inventory/r5-default-board-administration-verification.json"
 RESOURCE_GATE_EVIDENCE = "inventory/r5-resource-gate-rest-verification.json"
 ARCHITECTURE_COPY_EVIDENCE = "inventory/r5-architecture-copy-rest-verification.json"
+ARCHITECTURE_CONTRACT_EVIDENCE = "inventory/r5-architecture-contract-preservation.json"
 KG_JSONLD_EXPORT_EVIDENCE = "inventory/r5-kg-jsonld-export-verification.json"
 KG_RELATED_CONTEXT_EVIDENCE = "inventory/r5-kg-related-context-verification.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
@@ -31,7 +32,35 @@ RESOURCE_GATE_SCOPE_FIELDS = {
     "entity_type": "path.entity_type, limited to ideation, refinement, spec or card",
     "entity_id": "path.entity_id within the named board",
 }
+SPEC_READ_SCOPE = {
+    "board_id": "path.board_id within the accessible Board",
+    "spec_id": "path.spec_id within the named Board",
+    "offset": "query.offset defaults to 0",
+    "limit": "query.limit defaults to 25 and accepts 1 to 100",
+}
+ARCHITECTURE_CANDIDATE_DETAIL_FIELDS = {
+    "candidate_id": "query.candidate_id paired with source_digest for detail. Omit both to list",
+    "source_digest": "query.source_digest paired with candidate_id. A stale digest returns HTTP 409",
+}
 REST_FIELD_VERIFICATION = {
+    "list_architecture_candidates": (ARCHITECTURE_CONTRACT_EVIDENCE, {
+        **SPEC_READ_SCOPE, **ARCHITECTURE_CANDIDATE_DETAIL_FIELDS,
+    }),
+    "list_architecture_classifications": (ARCHITECTURE_CONTRACT_EVIDENCE, {
+        **SPEC_READ_SCOPE, **ARCHITECTURE_CANDIDATE_DETAIL_FIELDS,
+        "state": "query.state filters the page by the native classification state and retains global counts",
+    }),
+    "classify_architecture_candidates": (ARCHITECTURE_CONTRACT_EVIDENCE, {
+        "board_id": SPEC_READ_SCOPE["board_id"],
+        "spec_id": SPEC_READ_SCOPE["spec_id"],
+        "batch": "request body is ArchitectureClassificationBatch with native decisions, guards and replay key",
+    }),
+    "get_requirement_verification": (ARCHITECTURE_CONTRACT_EVIDENCE, {
+        **SPEC_READ_SCOPE,
+        "requirement_type": "query.requirement_type, one of the native requirement types",
+        "requirement_id": "query.requirement_id selects one requirement with requirement_type",
+        "paths_offset": "query.paths_offset defaults to 0 for the selected requirement's paths",
+    }),
     "kg_get_related_context": (KG_RELATED_CONTEXT_EVIDENCE, {
         "board_id": "path.board_id within the active agent's assigned boards",
         "artifact_id": "required query.artifact_id. Raw historical references and typed Spec or Card references follow the native contract",

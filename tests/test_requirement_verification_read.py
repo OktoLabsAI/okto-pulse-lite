@@ -298,6 +298,17 @@ async def test_native_transport_parity_global_pending_and_no_read_writes(
             assert focused.json()["items"][0]["default_proposal"]["verification"][
                 "required_profiles"
             ] == ["technical"]
+            params = {
+                "requirement_type": "functional_requirement", "requirement_id": "fr",
+                "paths_offset": 1,
+            }
+            path_page = await rest.get(path, params=params)
+            native_path_page = await mcp.call_tool(
+                "okto_pulse_get_requirement_verification", {"board_id": "board", "spec_id": "spec", **params},
+            )
+            assert path_page.status_code == 200 and not native_path_page.is_error
+            assert native_path_page.structured_content["data"] == {"success": True, **path_page.json()}
+            assert path_page.json()["items"][0]["criteria_paths"] == []
             invalid = await mcp.call_tool(
                 "okto_pulse_get_requirement_verification",
                 {"board_id": "board", "spec_id": "spec", "limit": True},

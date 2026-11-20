@@ -289,6 +289,15 @@ async def test_native_rest_and_mcp_review_detail_and_safe_conflict_parity(
         assert first.status_code == 200 and not native.is_error
         mcp_data = native.structured_content["data"]
         assert mcp_data == {"success": True, **first.json()}
+        pending = await rest.get(path, params={"state": "pending"})
+        native_pending = await mcp.call_tool(
+            "okto_pulse_list_architecture_classifications",
+            {"board_id": "board", "spec_id": "spec", "state": "pending"},
+        )
+        assert pending.status_code == 200 and not native_pending.is_error
+        assert native_pending.structured_content["data"] == {"success": True, **pending.json()}
+        assert pending.json()["items"] == []
+        assert pending.json()["state_counts"] == first.json()["state_counts"]
         item = first.json()["items"][0]
         params = {
             "candidate_id": item["candidate_id"],

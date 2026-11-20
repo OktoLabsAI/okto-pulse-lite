@@ -543,6 +543,26 @@ RESOURCE_GATE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "list_architecture_candidates": (
+        ("GET:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates",),
+        "adopted contract pages, digest-bound detail, provenance and stale-source rejection",
+        "tests/test_architecture_classification_transports.py::test_architecture_candidate_pages_and_detail_match_native",
+    ),
+    "list_architecture_classifications": (
+        ("GET:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-classifications",),
+        "classification currentness, state-filtered pages, complete counts and digest-bound history",
+        "tests/test_architecture_classification_review.py::test_native_rest_and_mcp_review_detail_and_safe_conflict_parity",
+    ),
+    "classify_architecture_candidates": (
+        ("POST:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-classifications",),
+        "native decision batches, exact replay and typed conflicts without partial writes",
+        "tests/test_architecture_classification_transports.py",
+    ),
+    "get_requirement_verification": (
+        ("GET:/api/v1/boards/{board_id}/specs/{spec_id}/requirement-verification",),
+        "requirement qualification, bound path pagination, global pending counts and read permissions",
+        "tests/test_requirement_verification_read.py::test_native_transport_parity_global_pending_and_no_read_writes",
+    ),
     "kg_get_related_context": (
         (KG_RELATED_CONTEXT_REST,),
         "native artifact anchors, filtered neighborhoods, applied graph layer and validation within an assigned Board",
@@ -930,6 +950,17 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    **{
+        ("community", f"tests/{name}"): (
+            "M02/R08/K17/A1-04",
+            "Compare the retained REST and native MCP contract under the same scoped fixture.",
+        )
+        for name in (
+            "test_architecture_classification_review.py",
+            "test_architecture_classification_transports.py",
+            "test_requirement_verification_read.py",
+        )
+    },
     ("core", "src/okto_pulse/core/kg/primitives.py"): (
         "M01/M02/M11/R08/K15/K17",
         "Verify any explicit Board binding before checking the session owner or lifecycle.",
