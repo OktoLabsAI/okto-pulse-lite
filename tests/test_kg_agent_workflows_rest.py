@@ -353,6 +353,11 @@ async def test_cognitive_readiness_rest_matches_native_for_tracked_and_untracked
     latest = await client.get(path, headers=headers, params={"source_ref": "spec:tracked"})
     assert latest.status_code == 200, latest.text
     assert latest.json() == json.loads(await native.fn(board_id=board, source_ref="spec:tracked"))
+    unavailable_params = {"source_ref": "spec:tracked", "kg_generation_id": "absent-generation"}
+    unavailable = await client.get(path, headers=headers, params=unavailable_params)
+    assert unavailable.status_code == 503
+    assert unavailable.json()["detail"] == json.loads(await native.fn(board_id=board, **unavailable_params))
+    assert unavailable.json()["detail"]["error"] == "readiness_source_unavailable"
     assert ledger.list_items(board, generation) == before
 
 

@@ -516,9 +516,16 @@ class CognitiveReadinessService:
         """Compose the 6-tier readiness verdict for one artifact (api_159e9cd0)."""
 
         artifact_id = _canonical_artifact_id(source_ref)
-        technical_dlq = await self._technical_dlq(context, board_id, artifact_id)
-        debt_open = await self._open_canonical_debt(context, board_id, artifact_id)
-        items = self._items_for_artifact(board_id, artifact_id, kg_generation_id)
+        try:
+            technical_dlq = await self._technical_dlq(context, board_id, artifact_id)
+            debt_open = await self._open_canonical_debt(context, board_id, artifact_id)
+            items = self._items_for_artifact(board_id, artifact_id, kg_generation_id)
+        except Exception as exc:
+            raise CognitiveReadinessError(
+                "readiness_source_unavailable",
+                f"a readiness source could not be read ({type(exc).__name__})",
+                http_status=503,
+            ) from exc
         return compose_readiness(
             artifact_id=artifact_id,
             technical_dlq=technical_dlq,

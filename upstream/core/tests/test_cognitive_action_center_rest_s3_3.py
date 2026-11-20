@@ -516,3 +516,89 @@ async def test_rest_routes_via_client(tmp_path, db_factory):
         params={"signal": "nope"},
     )
     assert r.status_code == 400 and r.json()["detail"]["error"] == "invalid_filter"
+
+@pytest.mark.asyncio
+async def test_rest_and_native_mcp_list_same_cognitive_signals(tmp_path, db_factory, monkeypatch):
+    from contextlib import asynccontextmanager
+
+    import httpx
+
+    from core.application.use_cases import cognitive_readiness as use_cases
+    from core.mcp import server
+    from pulse_lite.api.auth_deps import require_user
+    from pulse_lite.api.deps import get_unit_of_work
+
+    board, gen = "ac3-list-parity", "gen-1"
+    await _board(db_factory, board, settings={"cognitive_readiness_policy": "blocking"})
+    _enable_global_flag(monkeypatch)
+    store = CognitiveConsolidationItemStore(base_dir=tmp_path)
+    spec, task, bug = f"spec:{UUID_A}", f"task:{UUID_T}", f"bug:{UUID_B}"
+    _seed_items(store, board, gen, [
+        {"source_ref": spec, "status": CognitiveItemStatus.PENDING.value},
+        {"source_ref": task, "status": CognitiveItemStatus.PENDING.value},
+        {"source_ref": bug, "status": CognitiveItemStatus.SKIPPED.value, "reason_code": "trivial_fix"},
+    ])
+    before = store.list_items(board, gen)
+    async with db_factory() as session:
+        session.add(ConsolidationDeadLetter(
+            id="s33-dlq-parity", board_id=board, artifact_type="card", artifact_id=UUID_B,
+            original_queue_id="q1", attempts=2,
+            errors=[{"attempt": 1, "error_type": "test", "message": "synthetic failure"}],
+        ))
+        await session.commit()
+
+    _use_store(monkeypatch, store)
+    monkeypatch.setattr(use_cases, "_readiness_service", ac_api.build_default_readiness_service)
+    principal = SimpleNamespace(agent_id="u", permissions=None, realm_id="local")
+
+    async def assigned_agent(board_id):
+        return principal if board_id == board else None
+
+    async def rest_uow():
+        async with db_factory() as session:
+            yield _uow(session)
+
+    @asynccontextmanager
+    async def native_uow(*, actor):
+        assert actor.actor_id == principal.agent_id and actor.board_id == board
+        async with db_factory() as session:
+            yield _uow(session)
+
+    monkeypatch.setattr(server, "_get_agent_ctx", assigned_agent)
+    monkeypatch.setattr(server, "get_unit_of_work_factory_for_mcp", lambda: native_uow)
+    tool = await server.mcp.get_tool("okto_pulse_kg_list_cognitive_readiness_items")
+    target = f"/api/v1/kg/{board}/cognitive-readiness/items"
+    app = FastAPI()
+    app.include_router(ac_api.router, prefix="/api/v1")
+    app.dependency_overrides[require_user] = lambda: "u"
+    app.dependency_overrides[get_unit_of_work] = rest_uow
+    empty_filters = {name: "" for name in ("artifact_id", "source_ref", "reason_code", "status", "search", "kg_generation_id")}
+    cases = (
+        ({}, 4, 4),
+        ({"signal": "cognitive_pending"}, 2, 2),
+        ({"artifact_id": bug}, 2, 2),
+        ({"source_ref": task}, 1, 1),
+        ({"reason_code": "trivial_fix"}, 1, 1),
+        ({"status": "pending", "search": UUID_T.upper()}, 1, 1),
+        ({"limit": 1, "offset": 1, "kg_generation_id": gen}, 4, 1),
+        (empty_filters, 4, 4),
+    )
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        for params, total, page_size in cases:
+            response = await client.get(target, params=params)
+            assert response.status_code == 200, response.text
+            rest = response.json()
+            native = json.loads(await tool.fn(board_id=board, **params))
+            assert {**rest, "board_id": board} == native
+            assert rest["summary"]["total"] == total and len(rest["items"]) == page_size
+            assert rest["summary"]["enforcement_active"] is True
+            assert rest["summary"]["technical_blocking_signals"] == 1
+        invalid = await client.get(target, params={"signal": "invalid"})
+        assert invalid.status_code == 400
+        assert invalid.json()["detail"] == json.loads(await tool.fn(board_id=board, signal="invalid"))
+        params = {"kg_generation_id": "absent-generation"}
+        unavailable = await client.get(target, params=params)
+        assert unavailable.status_code == 503
+        assert unavailable.json()["detail"] == json.loads(await tool.fn(board_id=board, **params))
+        assert unavailable.json()["detail"]["error"] == "readiness_source_unavailable"
+    assert store.list_items(board, gen) == before
