@@ -1,8 +1,12 @@
 from base64 import b64encode
 from hashlib import sha256
 import json
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
+from fastapi import FastAPI
 from fastmcp import Client
+from httpx import ASGITransport, AsyncClient
 import pytest
 from sqlalchemy import select
 
@@ -11,20 +15,27 @@ from core.application.use_cases.architecture_crud import (
     GetArchitectureDiagramPayloadCommand,
     GetArchitectureDiagramPayloadUseCase,
 )
+from core.domain.knowledge_fingerprint import knowledge_content_sha256
 from core.infra.storage import configure_storage
+from core.mcp import server as native_mcp
 from core.models.schemas import SpecKnowledgeUpdate
+from core.ports.authentication import Principal
 from core.ports.relational_application import register_relational_application_adapter
 from pulse_lite.adapters.composition import configure_community_kg_registry
+from pulse_lite.adapters.content_ingestion import register_community_content_ingestion_resolver
 from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
 from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
-from pulse_lite.adapters.sqlalchemy_models import Attachment, Board, Card
+from pulse_lite.adapters.sqlalchemy_models import Attachment, Board, Card, Ideation, Refinement
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.adapters.storage import CommunityFileSystemStorage
+from pulse_lite.api import ideations, refinements, specs
+from pulse_lite.api.auth_deps import get_current_principal
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_resources
+from test_kb_governance_metadata_projections import _valid_metadata
 from test_lite_mcp_spec_children import _draft_spec
 
 
@@ -217,5 +228,97 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
             records = {item.original_filename: item for item in attachments}
             assert set(records) == {"artifact.txt", "rollback.txt"}
             assert await storage.load(records["artifact.txt"].path) == b"artifact"
+    finally:
+        await runtime.engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_native_lite_and_rest_preserve_entity_knowledge_and_governance(tmp_path, monkeypatch):
+    runtime = configure_community_database(f"sqlite+aiosqlite:///{tmp_path / 'knowledge-transports.db'}")
+    settings = CommunitySettings(data_dir=str(tmp_path / "data"), kg_base_dir=str(tmp_path / "kg"),
+                                 kg_embedding_mode="stub", kg_embedding_dim=8)
+    register_community_relational_effects(settings=settings)
+    configure_community_kg_registry(runtime.session_factory, settings=settings)
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    register_community_content_ingestion_resolver(root=tmp_path)
+    factory = CommunityUnitOfWorkFactory(runtime.session_factory)
+    actor = ActorContext("author", "mcp", actor_kind="agent", board_id="work", realm_id="local", permissions=["*"])
+    native_context = SimpleNamespace(agent_id="author", agent_name="Author", realm_id="local", permissions=["*"])
+    monkeypatch.setattr(native_mcp, "_get_agent_ctx", AsyncMock(return_value=native_context))
+    monkeypatch.setattr(native_mcp, "get_unit_of_work_factory_for_mcp", lambda: factory)
+
+    async def assigned(board_id):
+        return actor if board_id == "work" else None
+
+    app = FastAPI()
+    app.state.runtime_composition = SimpleNamespace(uow_factory=factory)
+    app.dependency_overrides[get_current_principal] = lambda: Principal(
+        subject="author", realm_id="local", actor_kind="human",
+    )
+    for module in (ideations, refinements, specs):
+        app.include_router(module.router, prefix="/api/v1")
+
+    content = "# Recovery notes\n\nRetry from the recorded checkpoint."
+    (tmp_path / "reference.md").write_bytes(content.encode("utf-8"))
+    payload = {"title": "Recovery", "description": "Read before retrying", "mime_type": "text/markdown",
+               "governance_metadata": _valid_metadata()}
+    try:
+        await initialize_current_schema(runtime.engine, current_schema_contract())
+        async with runtime.session_factory.begin() as session:
+            session.add(Board(id="work", name="Work", owner_id="author", realm_id="local"))
+            await session.flush()
+            session.add(Ideation(id="idea", board_id="work", title="Idea", created_by="author"))
+            await session.flush()
+            session.add(Refinement(id="refinement", ideation_id="idea", board_id="work", title="Refinement",
+                                   created_by="author"))
+            session.add(_draft_spec(actor, "spec"))
+
+        async with (
+            Client(build_lite_mcp_host(assigned, lambda resolved: factory(actor=resolved))) as lite,
+            AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as rest,
+        ):
+            for kind, parent_id in (("ideation", "idea"), ("refinement", "refinement"), ("spec", "spec")):
+                path = f"/api/v1/{kind}s/{parent_id}/knowledge"
+                native = await native_mcp.mcp.get_tool(f"okto_pulse_add_{kind}_knowledge")
+                native_scope = {"board_id": "work", f"{kind}_id": parent_id}
+                native_reply = json.loads(await native.fn(**native_scope, **payload, content_reference="reference.md"))
+                assert native_reply.get("success") is True, native_reply
+                plain = native_reply["knowledge"]
+                assert plain["content_hash"] == knowledge_content_sha256(plain)
+                posted = await rest.post(path, json={**payload, "content": content})
+                assert posted.status_code == 201, posted.text
+                arguments = {"board_id": "work", "scope_ref": {"type": kind, "id": parent_id},
+                             "resource_type": "knowledge", "request_id": f"create-{kind}",
+                             "content": content, "patch": payload}
+                saved = await lite.call_tool_mcp("pulse_resource_save", arguments)
+                assert not saved.isError, saved.content
+                resource = saved.structuredContent["resource"]
+                assert saved.structuredContent["preview"]["hash"] == sha256(content.encode()).hexdigest()
+                assert (await lite.call_tool_mcp("pulse_resource_save", arguments)).structuredContent == saved.structuredContent
+
+                identifiers = {plain["id"], posted.json()["id"], resource["id"]}
+                assert len(identifiers) == 3
+                fields = ("title", "description", "content", "mime_type", "governance")
+                for identity in identifiers:
+                    detail = await rest.get(f"{path}/{identity}")
+                    assert detail.status_code == 200, detail.text
+                    record = detail.json()
+                    assert record[f"{kind}_id"] == parent_id
+                    assert record["governance_metadata"] == plain["governance"]["metadata"]
+                    assert record["content_hash"] == knowledge_content_sha256(record)
+                    assert {field: record[field] for field in fields} == {field: plain[field] for field in fields}
+
+                invalid = {**payload, "governance_metadata": {**payload["governance_metadata"], "classification": "invalid"}}
+                native_error = json.loads(await native.fn(**native_scope, **invalid, content=content))
+                rejected = await rest.post(path, json={**invalid, "content": content})
+                assert rejected.status_code == 422 and rejected.json() == native_error
+                lite_error = await lite.call_tool_mcp("pulse_resource_save", {
+                    **arguments, "request_id": f"invalid-{kind}", "patch": invalid,
+                })
+                assert lite_error.isError
+                assert lite_error.structuredContent["error"]["details"] == {
+                    "reason": native_error["code"], "issues": native_error["issues"],
+                }
+                assert {item["id"] for item in (await rest.get(path)).json()} == identifiers
     finally:
         await runtime.engine.dispose()
