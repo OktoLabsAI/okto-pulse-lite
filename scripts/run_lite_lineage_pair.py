@@ -79,7 +79,10 @@ def verify(python: Path, work: Path, node: str, sources: list[str]) -> None:
             snapshot_args = {"cwd": work, "env": environment, "timeout": 30}
             before = subprocess.check_output([*seed, "--snapshot"], **snapshot_args)
             frontend = ROOT / "frontend"
-            browser_env = {**os.environ, "E2E_BASE_URL": root, "PULSE_INSTALLED_LINEAGE_TEST": "1"}
+            browser_env = {
+                **os.environ, "E2E_BASE_URL": root, "PULSE_INSTALLED_LINEAGE_TEST": "1",
+                "PULSE_INSTALLED_LINEAGE_NESTED_TEST": "0" if sources else "1",
+            }
             browser_env.pop("CI", None)
             subprocess.run([
                 node, str(frontend / "node_modules/@playwright/test/cli.js"), "test", "installed-lineage.spec.ts",

@@ -34,7 +34,7 @@ import toast from 'react-hot-toast';
 import { lineageStatusColor } from './lineageStatusStyle';
 import { useMeasuredLineageNodes } from './useMeasuredLineageNodes';
 import { LineagePathsPanel } from './LineagePathsPanel';
-import { useModalStack } from '@/contexts/ModalStackContext';
+import { useModalStack, type ModalStackEntry } from '@/contexts/ModalStackContext';
 import { useDashboardApi } from '@/services/api';
 import { useDashboardStore } from '@/store/dashboard';
 import type { LineageGraphNode, LineageGraphResponse } from '@/types';
@@ -901,11 +901,12 @@ function canOpenDetails(node: LineageGraphNode | null) {
 
 export function LineageGraphModal({ boardId }: Props) {
   const api = useDashboardApi();
-  const { push } = useModalStack();
+  const { push, stack } = useModalStack();
+  const currentModal = stack[stack.length - 1];
   const openCardModal = useDashboardStore((s) => s.openCardModal);
   const lineageLoadGeneration = useRef(0);
   const dependencyLoadGeneration = useRef(0);
-  const [request, setRequest] = useState<OpenLineageGraphDetail | null>(null);
+  const [request, setRequest] = useState<(OpenLineageGraphDetail & { sourceModal?: ModalStackEntry }) | null>(null);
   const [graph, setGraph] = useState<LineageGraphResponse | null>(null);
   const [dependencyGraph, setDependencyGraph] = useState<LineageDependencyOverlayResponse | null>(null);
   const [lineageRevision, setLineageRevision] = useState(0);
@@ -918,8 +919,10 @@ export function LineageGraphModal({ boardId }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [dependencyError, setDependencyError] = useState<string | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
+  // Keep the graph mounted during drill-down and resume it when the source detail returns.
+  const graphOnTop = request !== null && (!currentModal || currentModal === request.sourceModal);
   const { dialogRef, onKeyDown } = useDialogFocusTrap(
-    Boolean(request),
+    graphOnTop,
     '[data-lineage-initial-focus]',
   );
 
@@ -929,7 +932,7 @@ export function LineageGraphModal({ boardId }: Props) {
     setRequest(null);
   }, []);
 
-  useEscapeToClose(closeModal, { enabled: Boolean(request) });
+  useEscapeToClose(closeModal, { enabled: graphOnTop, priority: 20 });
 
   useEffect(() => {
     const handler = (event: Event) => {
@@ -937,7 +940,7 @@ export function LineageGraphModal({ boardId }: Props) {
       if (!detail?.entityId || !detail.entityType) return;
       lineageLoadGeneration.current += 1;
       dependencyLoadGeneration.current += 1;
-      setRequest(detail);
+      setRequest({ ...detail, sourceModal: currentModal });
       setGraph(null);
       setDependencyGraph(null);
       setLineageRevision(0);
@@ -951,7 +954,7 @@ export function LineageGraphModal({ boardId }: Props) {
     };
     window.addEventListener(LINEAGE_GRAPH_EVENT, handler);
     return () => window.removeEventListener(LINEAGE_GRAPH_EVENT, handler);
-  }, []);
+  }, [currentModal]);
 
   const loadGraph = useCallback(async () => {
     if (!request) return;
@@ -1050,7 +1053,12 @@ export function LineageGraphModal({ boardId }: Props) {
   const openNodeDetails = useCallback((source: LineageGraphNode | null) => {
     if (!canOpenDetails(source)) return;
     if (!source) return;
-    if (['task', 'test', 'bug', 'card'].includes(source.entity_type)) {
+    const isCard = ['task', 'test', 'bug', 'card'].includes(source.entity_type);
+    if (currentModal?.type === (isCard ? 'card' : source.entity_type) && currentModal.id === source.entity_id) {
+      closeModal();
+      return;
+    }
+    if (isCard) {
       openCardModal(source.entity_id);
       push({ type: 'card', id: source.entity_id });
       return;
@@ -1064,7 +1072,7 @@ export function LineageGraphModal({ boardId }: Props) {
       type: source.entity_type as 'ideation' | 'refinement' | 'spec',
       id: source.entity_id,
     });
-  }, [openCardModal, push]);
+  }, [closeModal, currentModal, openCardModal, push]);
 
   const dependencyProjection = useMemo(
     () => (graph && dependencyGraph
@@ -1176,7 +1184,7 @@ export function LineageGraphModal({ boardId }: Props) {
   if (!request) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div className={graphOnTop ? 'fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4' : 'hidden'}>
       <div
         ref={dialogRef}
         role="dialog"

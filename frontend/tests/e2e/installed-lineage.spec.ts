@@ -188,3 +188,38 @@ test('native lineage reports legacy cycles and can return to the origin graph', 
   await expect(dialog).toHaveCount(0);
   await expect(open).toBeFocused();
 });
+
+test('lineage from an entity detail stays interactive across drill-down and Back', async ({ page }, info) => {
+  test.skip(process.env.PULSE_INSTALLED_LINEAGE_NESTED_TEST !== '1', 'Requires the Lite dialog layering fix');
+  const open = await openSpec(page, 'Lineage Spec A');
+  await open.click();
+  const graph = page.getByRole('dialog', { name: 'SDLC Lineage' });
+  await node(graph, 'spec:lineage-spec-a').click();
+  await graph.getByRole('button', { name: 'Show details', ...exact }).click();
+
+  const spec = page.getByRole('dialog', { name: 'Lineage Spec A' });
+  const specGraph = spec.getByRole('button', { name: 'Open lineage graph', ...exact });
+  await expect(specGraph).toBeVisible();
+  await specGraph.click();
+  await expect(graph.getByTitle('Close', exact)).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(graph).toHaveCount(0);
+  await expect(specGraph).toBeFocused();
+
+  await specGraph.click();
+  const task = node(graph, 'task:lineage-task');
+  await task.click();
+  await page.screenshot({ path: info.outputPath('nested-lineage.png'), animations: 'disabled' });
+  const taskRead = page.waitForResponse(response => new URL(response.url()).pathname === '/api/v1/cards/lineage-task');
+  await graph.getByRole('button', { name: 'Show details', ...exact }).click();
+  expect((await taskRead).ok()).toBe(true);
+  await expect(page.getByRole('heading', { name: 'Lineage Task', ...exact })).toBeVisible();
+  await expect(graph).toHaveCount(0);
+
+  await page.getByTestId('modal-stack-back').click();
+  await expect(graph).toBeVisible();
+  await expect(graph.getByRole('button', { name: 'Show details', ...exact })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(graph).toHaveCount(0);
+  await expect(specGraph).toBeVisible();
+});

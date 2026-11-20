@@ -33,7 +33,7 @@ vi.mock('@/services/api', () => ({
 }));
 
 vi.mock('@/contexts/ModalStackContext', () => ({
-  useModalStack: () => ({ push: pushMock }),
+  useModalStack: () => ({ push: pushMock, stack: [] }),
 }));
 
 vi.mock('@/store/dashboard', () => ({
