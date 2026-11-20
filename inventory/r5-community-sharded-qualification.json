@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the fourth completed shard, with a targeted retest of its setup failure.",
+  "scope": "Community qualification through the sixth completed shard, with targeted retests of the fourth and fifth shard failures. Later shards remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -106,6 +106,54 @@
         "tests.test_board_relational_erasure",
         "tests.test_c7_rdl_erasure_contract"
       ]
+    },
+    "fifth_completed_shard": {
+      "event": "shard_finished",
+      "pid": 46596,
+      "exit": 1,
+      "seconds": 676.343,
+      "output_sha256": "aba94094909c30b74b4a1baba08e1fac57d6a6e13fe5a9c350537c5e55599dd0",
+      "shard": "05",
+      "expected": 256,
+      "junit_sha256": "61f18aec7317773c1529b830bed7f0fffee0024f8c4b09dc420258cd75c2d496",
+      "results": {
+        "tests": 256,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "sixth_completed_shard": {
+      "event": "shard_finished",
+      "pid": 43576,
+      "exit": 0,
+      "seconds": 396.578,
+      "output_sha256": "c84cd3d9e59cb3bf08607324e30249e61ae721aba7141357dd5000676270e756",
+      "shard": "06",
+      "expected": 260,
+      "junit_sha256": "180ce3a104aa6fd856a96393f6218efa1ac9f97a70f4b023946d43aaedcc711f",
+      "results": {
+        "tests": 260,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "first_six_shard_results": {
+      "tests": 1511,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1509
+    },
+    "fifth_shard_failure_retest": {
+      "node": "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc17_rejected_transition_and_refresh",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "failure": "The nested Vitest header-refresh case reached the 5000ms test timeout.",
+      "retest": "The exact Python scenario passed on a fresh detached checkout with the original nested Vitest command and timeout.",
+      "passed": 1,
+      "junit_sha256": "87b2e80d17d3dc6c7315ad3b9eb490c4156a9bf9cf2df3f277e8f114f94a1ae5",
+      "log_sha256": "2c2d5ecc97ac967a69057886ae43f3a9079e515c049f8a0990c0665d14ee70c8"
     }
   }
 }

@@ -47,19 +47,26 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first three
-groups passed all 741 cases and wrote their JUnit reports. The selection
+7,860 cases across 33 groups under the broad test selection. The first six
+groups recorded 1,509 passes and two failures in 1,511 cases. The selection
 omits 14 Community e2e or stress cases, six of which passed separately.
-Core was still running at this checkpoint.
-[Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The fourth Community group passed 253 cases and exposed one setup failure.
 The Board-erasure fixture now registers the native relational projection
 fence used by the runtime. Its isolated retest passed the original check
 that guarded assessment, checklist and decision rows are purged before
 the Board cascade flushes. The combined relational and physical erasure
-regression selection passed all 26 tests.
+regression selection passed all 26 tests. The fifth group hit the nested
+five-second Vitest timeout in the SC17 Card header refresh case. An isolated
+retest on the same frozen commit passed SC17 with the original command
+and timeout. The sixth group passed all 260 cases.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
+
+The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
+five errors, 17 skips and two deselections. Its JUnit classifies the
+failure and error cases across 141 modules. The later 66-case gate run
+passed all six modules responsible for 32 of those failures.
+[Core qualification evidence](inventory/r5-core-and-opt-in-qualification.json).
 
 Separate marked runs passed the three Code Traceability cases, PostgreSQL
 repeatable-read isolation on a local disposable server, the complete native
@@ -98,7 +105,8 @@ The complete frontend run collected 3,105 tests across 307 files. It passed
 3,100 and five reached the five-second test timeout at four workers. The
 serial run passed all 210 tests in the four affected files with the same
 five-second timeout, including the five previous timeouts. A second complete
-run uses two workers and a 15-second command-line timeout.
+run passed all 3,105 tests across 307 files with two workers and a
+15-second command-line test timeout.
 [Current frontend suite evidence](inventory/r5-current-frontend-suite.json).
 
 A69 passed on the installed wheel. A board-assigned agent used the native REST

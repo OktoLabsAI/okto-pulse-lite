@@ -60,5 +60,19 @@
     "junit_sha256": "fc4d9cdea667ee848857b1f854753869b70cd4cb9fd33ab6bfbb077ca76a03fc",
     "log_sha256": "1ddeabd301fcb77dc70354609ded8203de04263164c9cf3eb3a2ee7f6cbc467e"
   },
-  "scope": "Complete Vitest selection followed by a serial rerun of all four affected files. A green complete run is still pending."
+  "scope": "Complete Vitest selection. The serial retest passed the four initially affected files at the original timeout, and the complete rerun passed with two workers and a 15-second command-line test timeout.",
+  "complete_rerun": {
+    "workers": 2,
+    "test_timeout_ms": 15000,
+    "files": 307,
+    "tests": 3105,
+    "results": {
+      "passed": 3105,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "6db170231c59e9bab952bc0e1f3e07376282f9adcf8649c386f4d5026c844c5a",
+    "log_sha256": "49aea16502af38100389415dae77fbb43ad696427dc23d1f3c89f4c32767b7d9"
+  }
 }
