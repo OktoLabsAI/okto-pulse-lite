@@ -251,6 +251,10 @@ async def test_retired_board_read_is_denied(
         find_similar_decisions=lambda *_args, **_kwargs: [],
         get_supersedence_chain=lambda *_args, **_kwargs: {"chain": []},
         find_contradictions=lambda *_args, **_kwargs: [],
+        get_decision_history=lambda *_args, **_kwargs: [],
+        explain_constraint=lambda *_args, **_kwargs: {"id": "constraint-1", "title": "Constraint"},
+        list_alternatives=lambda *_args, **_kwargs: [],
+        get_learning_from_bugs=lambda *_args, **_kwargs: [],
     )
     monkeypatch.setattr(kg_routes, "get_kg_service", lambda: service)
     monkeypatch.setattr(
