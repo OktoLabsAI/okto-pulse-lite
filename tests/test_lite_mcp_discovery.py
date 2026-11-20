@@ -1,4 +1,7 @@
 import asyncio
+import json
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 from fastapi import FastAPI
 from fastmcp import Client
@@ -8,6 +11,7 @@ import pytest
 
 from core.application.use_cases.base import ActorContext
 from core.domain.realm import RealmScope
+from core.mcp import server as native_mcp
 from core.ports.authentication import Principal
 from core.ports.relational_application import register_relational_application_adapter
 from pulse_lite.adapters.composition import configure_community_kg_registry
@@ -19,7 +23,7 @@ from pulse_lite.adapters.sqlalchemy_database import configure_community_database
 from pulse_lite.adapters.sqlalchemy_models import Agent, AgentBoard, Board, Ideation, LiteMutationReceiptRow, Topic
 from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from pulse_lite.api import stories as story_api
+from pulse_lite.api import ideations as ideation_api, refinements as refinement_api, stories as story_api
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_discovery
 from pulse_lite.inbound.lite_mcp_access import local_mcp_actor, resolve_granted_board
@@ -55,7 +59,8 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             yield uow
 
     app = FastAPI()
-    app.include_router(story_api.router)
+    for api in (story_api, ideation_api, refinement_api):
+        app.include_router(api.router)
     app.dependency_overrides[story_api.require_user] = lambda: "owner"
     app.dependency_overrides[story_api.get_unit_of_work] = rest_uow
 
@@ -261,5 +266,43 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             assert updated["revision"] != refinement["revision"]
             read = await success("pulse_read", target_type="refinement", target_id=refinement_id, profile="full")
             assert read["result"] == updated["entity"]
+
+            agent = SimpleNamespace(
+                agent_id=executor.actor_id, agent_name="Executor", realm_id="local",
+                permissions=["board.read", "ideation.entity.read", "refinement.entity.read"],
+            )
+            with monkeypatch.context() as native_context:
+                native_context.setattr(native_mcp, "_get_agent_ctx", AsyncMock(return_value=agent))
+                native_context.setattr(native_mcp, "get_unit_of_work_factory_for_mcp", lambda: uow_factory)
+                for kind, identity, extra_fields in (
+                    ("ideation", idea_id, ("problem_statement", "proposed_approach", "scope_assessment", "complexity")),
+                    ("refinement", refinement_id, ("ideation_id", "in_scope", "out_of_scope", "analysis", "decisions")),
+                ):
+                    native_tool = await native_mcp.mcp.get_tool(f"okto_pulse_get_{kind}")
+                    native = json.loads(await native_tool.fn(**{"board_id": "work", f"{kind}_id": identity}))
+                    assert native.get("id") == identity, native
+                    response = await rest.get(f"/{kind}s/{identity}")
+                    assert response.status_code == 200, response.text
+                    lite = await success("pulse_read", target_type=kind, target_id=identity, profile="full")
+                    assert lite["provenance"] == [{"type": kind, "id": identity}]
+                    fields = ("id", "board_id", "title", "description", "status", "edition", "version",
+                              "assignee_id", "created_by", "labels", *extra_fields)
+                    # The native MCP DTO is a subset of the full entity shown by the newer clients.
+                    for detail in (response.json(), lite["result"]):
+                        assert {key: detail[key] for key in fields} == {key: native[key] for key in fields}
+                        assert detail["qa_items"] == native["qa_items"]
+                        assert detail["specs"] == native["specs"]
+                        if kind == "ideation":
+                            assert [item["id"] for item in native["refinements"]] == [refinement_id]
+                            assert [item["id"] for item in detail["refinements"]] == [refinement_id]
+                        else:
+                            assert detail["ideation_id"] == idea_id
+                denied = await rest.get("/ideations/other-idea")
+                assert denied.status_code == 404
+                native_ideation = await native_mcp.mcp.get_tool("okto_pulse_get_ideation")
+                assert json.loads(await native_ideation.fn(board_id="work", ideation_id="other-idea")) == {
+                    "error": "Ideation not found",
+                }
+                await expect_error("NOT_FOUND", "pulse_read", target_type="ideation", target_id="other-idea", profile="full")
     finally:
         await runtime.engine.dispose()
