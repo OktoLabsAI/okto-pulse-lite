@@ -420,8 +420,8 @@ installed from the pinned repositories.
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
-descriptions in the Delivery report input. Forty-five legacy tools now have
-explicit destinations across 56 installed REST operations. The 42
+descriptions in the Delivery report input. Forty-seven legacy tools now have
+explicit destinations across 58 installed REST operations. The 42
 Story, Topic and derivation tests and 152 Quality Assessment and
 policy-waiver tests passed. The follow-up passed 116 Spec, scenario and
 regression tests and two comparisons of persisted Ideation and Refinement
@@ -447,7 +447,7 @@ through the existing ledger serializer. The 16 Bug evaluation tests
 passed, including the same persisted technical-debt verdict on REST and
 native MCP. The existing Knowledge mappings record their scope, including
 the REST list projection of tracked readiness items, the human skip and
-reopen operations and the read-only query. A44 remains partial with 12
+reopen operations and the read-only query. A44 remains partial with 10
 REST/UI-only rows that still need a route candidate and with field-level
 mappings in progress.
 [Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
@@ -465,6 +465,18 @@ IDs. Four OpenAPI operations were added. All 351 existing paths and 743
 component schemas matched the prior wheel.
 [Knowledge Graph query evidence](inventory/r5-knowledge-query-verification.json) and
 [installed OpenAPI diff](inventory/r5-knowledge-query-openapi-diff.json).
+
+The Board audit exposes the native takedown timeline by deletion event ID
+or delivery key. Both selectors resolve against the requested Board and
+return the original states and fail-closed parity assessment. The grounding
+route accepts JSON arrays and returns the same deterministic entity verdict
+as native MCP, including normalization and implicit entity extraction.
+The 20 adapter and 111 Core tests passed. The installed wheel verified
+the grounding response, HTTP 404 for an unknown timeline and HTTP 422
+for a missing selector. Its OpenAPI added two operations and retained
+all 355 existing paths and 751 component schemas.
+[Knowledge Graph audit and grounding evidence](inventory/r5-knowledge-audit-grounding-verification.json) and
+[installed OpenAPI diff](inventory/r5-knowledge-audit-grounding-openapi-diff.json).
 
 The Board-scoped architecture schema route returns the same authoring
 contract as native MCP, including Mermaid, Excalidraw and the semantic
@@ -534,6 +546,16 @@ context. All 35 recovery and verification-currentness tests passed,
 including byte continuity and rejection of tampered retained evidence.
 [Evidence recovery tests](tests/test_evidence_recovery.py) and
 [verification-currentness tests](tests/test_verification_currentness_integration.py).
+
+The nine authored Learning recovery tests passed on the current tree.
+The package manifest gate now resolves the root `pyproject.toml`, verifies
+individual files in force-included directories, and audits the two package
+roots in the single Lite wheel. All 51 boundary tests passed. The installed
+`RECORD` contained 1,479 files and all 46 required resources. A copied
+`RECORD` with the entry for the migration schema comparison removed was
+blocked by the gate.
+[Boundary tests](upstream/core/tests/test_boundary_audit_12.py) and
+[installed manifest evidence](inventory/r5-knowledge-audit-grounding-verification.json).
 
 The Knowledge search and proposal handlers now use the Core application's
 typed graph accessors. The adapter import audit found two fewer private

@@ -1,0 +1,35 @@
+{
+  "authority": ["M01", "M02", "M11", "R07", "R08", "K15", "K17"],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "ad3c9e2dbbc3325fe99deb3327e2479592b9fa60",
+  "wheel_sha256": "02dd152544a779653eb06dc0881f21f98627fa7ab5ac72cff49e9af0196c4a0b",
+  "source_tests": {
+    "community_adapter_passed": 20,
+    "core_knowledge_and_audit_passed": 111,
+    "core_boundary_passed": 51,
+    "native_timeline_comparison": "tests/test_card9_takedown_telemetry.py::test_rest_takedown_matches_native_mcp_and_scopes_both_selectors",
+    "native_grounding_comparison": "tests/test_card9_takedown_telemetry.py::test_rest_grounding_matches_native_explicit_and_inferred_entities",
+    "timeline_comparison_ignores_query_observation_time": true,
+    "timeline_permission_denial": 403,
+    "timeline_cross_board_identity_not_found": 404,
+    "timeline_read_changed_no_entries": true,
+    "grounding_accepts_explicit_and_inferred_entities": true
+  },
+  "installed_runtime": {
+    "grounding_normalized_match": 200,
+    "missing_timeline": 404,
+    "missing_selector": 422,
+    "original_database_accessed": false
+  },
+  "installed_manifest_gate": {
+    "wheel_files": 1479,
+    "required_resource_files": 46,
+    "missing_required_resources": [],
+    "status": "passed",
+    "simulated_missing_record_file_rejected": "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json",
+    "synthetic_removal_status": "blocking"
+  },
+  "installed_openapi_diff": "inventory/r5-knowledge-audit-grounding-openapi-diff.json",
+  "installed_mcp_crosswalk": "inventory/r5-installed-mcp-crosswalk.json"
+}
