@@ -1,0 +1,43 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "M14",
+    "K17",
+    "K15"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "e5b090b522e0a47731c44bad2f6c6b163cf619ba",
+  "wheel_sha256": "6bfda0a1178f7f6900cdcfd010b5f95d40f285bd55b7c8bb4be53f9cc30cdaba",
+  "source_tests": {
+    "retained_native_cursor_and_summary_passed": 52,
+    "rest_native_parity_passed": 1,
+    "rest_parity": "upstream/core/tests/test_activity_log_cursor_pagination.py::test_board_activity_rest_matches_native_filters_and_cursor",
+    "scratch_sqlite": true,
+    "tied_timestamp_stable_order": true,
+    "card_and_action_filters": true,
+    "offset_and_native_cursor_compatible": true,
+    "board_and_filter_cursor_scope": true,
+    "sanitized_activity_details": true
+  },
+  "installed_runtime": {
+    "missing_key_status": 401,
+    "unassigned_board_status": 404,
+    "persisted_story_activity_rows": 2,
+    "cursor_ignored_offset": true,
+    "filter_scope_mismatch_status": 400,
+    "compact_and_detail_projections_verified": true,
+    "scratch_store": true
+  },
+  "installed_package_manifest": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1473,
+    "payload_sha256": "47bb7be17635b7a3b1a36f293dc2680c1c61a05d7b3d443480109e3744c05dcb",
+    "wheel_sha256": "6bfda0a1178f7f6900cdcfd010b5f95d40f285bd55b7c8bb4be53f9cc30cdaba",
+    "installed_member_count": 1477
+  },
+  "installed_openapi_diff": "inventory/r5-board-activity-openapi-diff.json",
+  "installed_mcp_crosswalk": "inventory/r5-installed-mcp-crosswalk.json"
+}

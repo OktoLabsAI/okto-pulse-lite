@@ -421,7 +421,7 @@ The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
 descriptions in the Delivery report input. Fifty-nine legacy tools now have
-explicit destinations across 70 installed REST operations. The 42
+explicit destinations across 71 installed REST operations. The 42
 Story, Topic and derivation tests and 152 Quality Assessment and
 policy-waiver tests passed. The follow-up passed 116 Spec, scenario and
 regression tests and two comparisons of persisted Ideation and Refinement
@@ -436,8 +436,18 @@ kept the other scenario's links. All 22 Agent REST and native profile
 tests passed. The REST profile and Board member routes cover the local
 operator. The legacy self-profile calls derive the agent from the MCP
 credential. The 20 Card tests passed, including comparative readback
-of stored Bug conclusions and Card-scoped activity details. Board-wide
-activity filters and cursor mapping remain open.
+of stored Bug conclusions and Card-scoped activity details.
+
+Assigned agents can now read the native Board activity feed through REST.
+The SQLite comparison matched the MCP compact and sanitized detail
+projections, action and Card filters, first-page offsets and signed cursors.
+It covered tied timestamps, cursor reuse across transports and rejection when
+the Board or filters change. All 52 retained pagination and summary cases and
+the REST parity case passed in separate runs. The installed wheel read two
+new Story activity rows and rejected requests with a missing key or Board
+assignment. The added OpenAPI operation preserved 369 paths and 790 schemas.
+[Board activity evidence](inventory/r5-board-activity-verification.json) and
+[installed OpenAPI diff](inventory/r5-board-activity-openapi-diff.json).
 
 The 18 composed graph tests passed, including ranked canonical decisions
 and Decision supersedence through REST on native Grafx. The 165 graph
@@ -604,6 +614,10 @@ The focused suites compare authorization across REST and MCP and verify that
 refused requests leave the ledger unchanged.
 [Delivery authority](tests/test_native_delivery_authority.py) and
 [Board isolation](tests/test_native_delivery_board_isolation.py).
+All 10 governed Spec takedown cases passed with requirement identities
+produced by the same canonicalizer as the production authoring path. The
+fixture now uses the same stored IDs for SQL and graph materialization.
+[Spec takedown scenarios](upstream/core/tests/test_spec_takedown_ts1_ts8.py).
 The 11 release contract tests also passed after updating their fixtures
 to exercise the single-wheel version guard, the embedded Core version,
 and the packaged Lite About and Help surfaces.
