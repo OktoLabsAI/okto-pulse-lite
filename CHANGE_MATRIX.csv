@@ -9221,7 +9221,7 @@ files:core:tests/test_quality_assessment_currentness.py,core,tests/test_quality_
 files:core:tests/test_quality_assessment_lifecycle.py,core,tests/test_quality_assessment_lifecycle.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_quality_assessment_service.py,core,tests/test_quality_assessment_service.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_quality_canonicalization.py,core,tests/test_quality_canonicalization.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_quality_resources_proposed_questions_doc.py,core,tests/test_quality_resources_proposed_questions_doc.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_quality_resources_proposed_questions_doc.py,core,tests/test_quality_resources_proposed_questions_doc.py,,MODIFY,M01/R07,Resolve the relocated Core quality documentation before checking the original assertions.
 files:core:tests/test_quality_taxonomy.py,core,tests/test_quality_taxonomy.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_query_policy_authority.py,core,tests/test_query_policy_authority.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_agents_crud_uow.py,core,tests/test_r01a_agents_crud_uow.py,,MODIFY,M14/R04/R08/K17,"Verify profile edits and clear, Board ownership and assigned agents through the local REST routes."
@@ -9547,7 +9547,7 @@ files:lite:frontend/src/types/scope-progress.ts,lite,frontend/src/types/scope-pr
 files:lite:src/core/kg/cognitive_pending_list.py,lite,src/core/kg/cognitive_pending_list.py,list_cognitive_pending_page,MODIFY,M01/M02/M11/R08/K15/K17,"Share the native pending-ledger page, validation, safe projection and telemetry with REST."
 files:lite:src/pulse_lite/adapters/lite_mcp_host.py,lite,src/pulse_lite/adapters/lite_mcp_host.py,_LiteTool,MODIFY,M02/K09/K17/A1-08,Preserve the native Knowledge governance rejection and field issues in Lite MCP.
 files:lite:src/pulse_lite/inbound/lite_mcp_errors.py,lite,src/pulse_lite/inbound/lite_mcp_errors.py,LiteToolError,MODIFY,M02/K09/K17/A1-08,Preserve the native Knowledge governance rejection and field issues in Lite MCP.
-files:lite:src/pulse_lite/inbound/lite_mcp_resources.py,lite,src/pulse_lite/inbound/lite_mcp_resources.py,_resource_error,MODIFY,M02/K09/K17/A1-08,Preserve the native Knowledge governance rejection and field issues in Lite MCP.
+files:lite:src/pulse_lite/inbound/lite_mcp_resources.py,lite,src/pulse_lite/inbound/lite_mcp_resources.py,"_resource_error, save_resource",MODIFY,M02/K09/K15/K17/A1-08,Preserve native Knowledge governance errors and replay committed resource writes after checking scope access.
 frontend_test_files:community:frontend/explore.spec.ts,community,frontend/explore.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/explore2.spec.ts,community,frontend/explore2.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx,community,frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx,,KEEP,DEFAULT KEEP,Baseline preservation

@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26682,
-    "MODIFY": 3645,
+    "KEEP": 26681,
+    "MODIFY": 3646,
     "REMOVE": 3
   },
   "surfaces": {
@@ -39884,7 +39884,7 @@
       "evidence": []
     },
     "files:core:tests/test_quality_resources_proposed_questions_doc.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_quality_taxonomy.py": {

@@ -10,16 +10,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from repository_checkout_testing import core_source_for
 
-_RESOURCES = (
-    Path(__file__).resolve().parents[1]
-    / "src"
-    / "okto_pulse"
-    / "core"
-    / "mcp"
-    / "resources"
-    / "reference"
-)
+_RESOURCES = core_source_for(Path(__file__).resolve().parents[1]) / "mcp" / "resources" / "reference"
 
 QUALITY_ASSESSMENTS = _RESOURCES / "quality-assessments.md"
 QUALITY_TOOL_DOCS = _RESOURCES / "tool-docs" / "quality.md"

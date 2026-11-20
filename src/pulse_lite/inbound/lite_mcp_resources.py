@@ -273,7 +273,6 @@ async def save_resource(arguments: dict, actor: ActorContext, uow: CommunityUnit
         if kind == "attachment" else PermissionRequirement(f"{section}.{operation}")
     )
     await require_all(actor, PermissionRequirement(f"{section}.read"), writer, uow=uow, board_id=board_id)
-    current = await _load_resource(target, kind, resource_id, actor, uow) if resource_id else None
     receipt = {
         "actor": actor, "board_id": board_id, "operation": "pulse_resource_save",
         "request_id": arguments["request_id"], "request_digest": delivery_digest(arguments),
@@ -281,6 +280,7 @@ async def save_resource(arguments: dict, actor: ActorContext, uow: CommunityUnit
     replay = await uow.lite_progress.recall(**receipt)
     if replay is not None:
         return replay
+    current = await _load_resource(target, kind, resource_id, actor, uow) if resource_id else None
     if current is not None and current.revision != arguments["expected_revision"]:
         raise LiteMutationConflict("resource_revision_changed")
 

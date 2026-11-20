@@ -411,6 +411,12 @@ transaction rolls back. The native resource read profile gives clients the
 current revision and a board-scoped copy reference. The UI provides rich
 previews and the REST API serves attachment downloads.
 
+The resource writer checks the caller's scope and write permissions before
+looking up a recorded request. An identical retry returns the committed result
+even after the native editor deletes the resource. Reusing that request ID with
+different contents returns `request_id_reused`. New edit requests resolve the
+current resource and compare its revision before writing.
+
 ## Public MCP listener
 
 `pulse_lite/main.py` serves the Lite FastMCP projection on the CLI MCP port.

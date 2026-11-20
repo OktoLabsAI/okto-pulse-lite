@@ -532,10 +532,13 @@ DISCOVERY_DETAIL_REST = {
 }
 DISCOVERY_DETAIL_TEST = "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions"
 LITE_KNOWLEDGE_ERROR_FILES = {
-    "src/pulse_lite/inbound/lite_mcp_resources.py": "_resource_error",
     "src/pulse_lite/inbound/lite_mcp_errors.py": "LiteToolError",
     "src/pulse_lite/adapters/lite_mcp_host.py": "_LiteTool",
 }
+LITE_RESOURCE_SAVE_FILE = "src/pulse_lite/inbound/lite_mcp_resources.py"
+LITE_RESOURCE_SAVE_DESCRIPTION = (
+    "Preserve native Knowledge governance errors and replay committed resource writes after checking scope access."
+)
 LITE_REST_DESTINATIONS = {
     **{
         f"{method}:{CONSOLIDATION_BASE}{suffix}": (
@@ -1681,6 +1684,9 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/boundary/saas_closure_report.py"): ("M01/R07", "Audit the source and the selected Lite wheel in both distribution ownership and Core conformance."),
     ("core", "src/okto_pulse/core/application/boundary/singleton_gate.py"): ("M01/R07", "Audit the relocated Core tree with stable finding keys and refuse incomplete scans."),
     ("core", "tests/test_af03_llm_provider_bridge_cache.py"): ("M01/R07", "Verify all registered bridge modules are scanned in the relocated Core package."),
+    ("core", "tests/test_quality_resources_proposed_questions_doc.py"): (
+        "M01/R07", "Resolve the relocated Core quality documentation before checking the original assertions.",
+    ),
     ("core", "tests/test_conformance_suite_15.py"): ("M01/R07", "Verify the singleton gate scans both Core layouts and refuses incomplete coverage."),
     ("core", "src/okto_pulse/core/application/boundary/distribution_dependency_ownership.py"): ("M01/R07/A1-10/R08", "Audit the merged distribution and verify the owning package for each dependency, including the Mermaid parser and Lite host validator."),
     ("core", "src/okto_pulse/core/application/boundary/dependency_conformance.py"): ("M01/R07", "Recognize the Lite manifest, lock and wheel while enforcing the same restrictions on Core imports."),
@@ -2238,6 +2244,11 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
             "disposition": "MODIFY", "authority": "M02/K09/K17/A1-08",
             "justification": "Preserve the native Knowledge governance rejection and field issues in Lite MCP.",
         })
+    matrix.append({
+        "id": f"files:lite:{LITE_RESOURCE_SAVE_FILE}", "repository": "lite", "path": LITE_RESOURCE_SAVE_FILE,
+        "symbol": "_resource_error, save_resource", "disposition": "MODIFY", "authority": "M02/K09/K15/K17/A1-08",
+        "justification": LITE_RESOURCE_SAVE_DESCRIPTION,
+    })
     for path, (authority, justification) in LITE_FRONTEND_ADDITIONS.items():
         matrix.append({
             "id": f"files:lite:{path}", "repository": "lite", "path": path, "symbol": "",

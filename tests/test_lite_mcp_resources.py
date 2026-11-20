@@ -1,3 +1,4 @@
+from asyncio import gather
 from base64 import b64encode
 from hashlib import sha256
 import json
@@ -108,7 +109,30 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
                     key["resource_id"], SpecKnowledgeUpdate(content="Updated in the native editor"),
                 )
                 await uow.commit()
-            assert (await read(changed))["revision"] != changed["revision"]
+            current = await read(changed)
+            assert current["revision"] != changed["revision"]
+            attempts = await gather(*(
+                client.call_tool_mcp("pulse_resource_save", {
+                    "board_id": "work", **key, "request_id": request_id,
+                    "expected_revision": current["revision"], "patch": {"title": title},
+                })
+                for request_id, title in (("edit-left", "Left title"), ("edit-right", "Right title"))
+            ))
+            (winner,) = [result.structuredContent for result in attempts if not result.isError]
+            (loser,) = [result.structuredContent["error"] for result in attempts if result.isError]
+            assert loser["code"] == "CONFLICT"
+            assert loser["details"]["reason"] == "resource_revision_changed"
+            assert (await read(winner))["result"] == winner
+
+            async with uows(actor=actor) as uow:
+                assert await uow.services.spec_knowledge.delete_knowledge(key["resource_id"])
+                await uow.commit()
+            await call("pulse_read", target_type="resource", profile="native", target_id=key["resource_id"],
+                       scope_ref=spec, resource_type="knowledge", error="NOT_FOUND")
+            assert await call(**key, **edit) == changed
+            reused = await call(**key, **{**edit, "patch": {"title": "Different edit"}}, error="CONFLICT")
+            assert reused.structuredContent["error"]["details"]["reason"] == "request_id_reused"
+            await call(**key, **{**edit, "request_id": "new-edit"}, error="NOT_FOUND")
 
             diagram = {"id": "flow", "title": "Flow", "format": "excalidraw_json",
                        "adapter_payload": {"elements": [], "appState": {"viewBackgroundColor": "#fff"}}}
