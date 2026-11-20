@@ -31,7 +31,7 @@ describe('HelpPanel ambiguity assessment lifecycle guidance', () => {
       name: 'Ambiguity assessment lifecycle',
     });
     expect(heading.parentElement).toHaveTextContent(
-      /available only while the Refinement is Approved/i,
+      /while the Refinement is in Review or Approved/i,
     );
     expect(heading.parentElement).toHaveTextContent(
       /previously recorded results remain available as history/i,

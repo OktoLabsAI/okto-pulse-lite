@@ -39,6 +39,9 @@ GATE_TEST_EVIDENCE = {
     "gate_contract:resource_gate": f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}",
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/quality/QualityPanel.tsx": {"<module>", "QualityPanel"},
+    "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {"<module>"},
+    "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": {"<module>"},
     "frontend/src/components/traceability/LineageGraphModal.tsx": {"<module>", "LineageGraphModal"},
     "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": {"<module>"},
     "frontend/src/components/board/DefaultBoardConfigPanel.tsx": {
@@ -1061,7 +1064,7 @@ POLICY_DELTAS = {
         "M04/M08/R02", "Remove mandatory reviewer separation. Preserve previous policy and audit events.",
     ),
     "require_refinement_ambiguity_gate": (
-        "M08/R03", "Preserve a configured ambiguity threshold and its result. Remove formal receipt dependency.",
+        "M03/M04/M08/R01/R03/A1-06", "Apply the configured threshold to the current result when completing from Review or Approved.",
     ),
     "delivery_evidence_gate": (
         "M05/M08/R03/R05", "Enforce current scope results in blocking mode. Keep advisory results visible and formal evidence optional.",
@@ -1116,6 +1119,19 @@ SPEC_VALIDATION_DELTA = (
     "M03/M04/M08/R01/A1-06",
     "Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.",
 )
+REFINEMENT_AMBIGUITY_DELTA = (
+    "M03/M04/M08/R01/A1-06",
+    "Accept a Refinement's ambiguity assessment in Review or Approved and retain the configured completion gate.",
+)
+QUALITY_REVIEW_DELTA = (
+    "M03/M04/M08/R01/A1-06",
+    "Accept native Spec validation and Refinement ambiguity assessment from Review. Retain Approved as an optional path.",
+)
+REFINEMENT_AMBIGUITY_DOCS = {
+    "src/okto_pulse/core/mcp/resources/reference/quality-assessments.md": REFINEMENT_AMBIGUITY_DELTA,
+    "src/okto_pulse/core/mcp/resources/reference/tool-docs/quality.md": QUALITY_REVIEW_DELTA,
+    "src/okto_pulse/core/mcp/resources/workflows/refinements.md": REFINEMENT_AMBIGUITY_DELTA,
+}
 
 FILE_DELTAS = {
     ("community", "frontend/src/components/traceability/LineageGraphModal.tsx"): (
@@ -1516,10 +1532,15 @@ FILE_DELTAS = {
             "domain/spec_planning_readiness.py",
             "domain/spec_validation.py",
             "domain/validation_cycle.py",
-            "mcp/resources/reference/tool-docs/quality.md",
-            "services/quality_assessment.py",
         )
     },
+    ("core", "src/okto_pulse/core/services/quality_assessment.py"): QUALITY_REVIEW_DELTA,
+    **{("core", path): delta for path, delta in REFINEMENT_AMBIGUITY_DOCS.items()},
+    ("community", "frontend/src/components/quality/QualityPanel.tsx"): REFINEMENT_AMBIGUITY_DELTA,
+    ("community", "frontend/src/components/quality/__tests__/QualityPanel.test.tsx"): REFINEMENT_AMBIGUITY_DELTA,
+    ("community", "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx"): (
+        "M03/M08/M13/A1-06", "Verify Help describes manual Refinement assessment in Review and Approved.",
+    ),
     **{
         ("community", path): SPEC_VALIDATION_DELTA
         for path in (
@@ -1760,7 +1781,9 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_checklist.py"): ("M03/M08", "Allow Checklist execution during the admitted review phase."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M04/M08/R01/A1-06", "Freeze Checklist configuration, lint and Guidelines scope at first admission into Spec Review."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M03/M10/M11", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction."),
-    ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): ("M05/M08/R01/R02", "Describe progress validation and preserve author separation guidance."),
+    ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): (
+        "M03/M05/M08/R01/R02/A1-06", "Describe progress validation and the Refinement ambiguity gate for Review and Approved.",
+    ),
     ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M02/M05/M07/M08/R02/R05/R08/K17/A1-05", "Use recorded progress for the native transition, show Delivery progress and validation access, and submit bound coverage evidence in the Amendment tab."),
     ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05", "Verify the native move using recorded progress in the existing Delivery panel."),
     ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/A1-06", "Open native validation directly in Review. Show the actual start blocker and keep the dependency link."),
@@ -2086,7 +2109,11 @@ def apply_source_delta(entry: dict) -> None:
     if semantic and (
         entry["id"].startswith(("files:", "architecture:", "ui_components:", "frontend_test_files:"))
         or (entry["id"].startswith("test_baseline:") and entry["symbol"] in TEST_DELTA_SYMBOLS.get(path, ()))
-        or entry["id"] == "domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141"
+        or (path in REFINEMENT_AMBIGUITY_DOCS and entry["id"].startswith("resource_candidates:"))
+        or entry["id"] in {
+            "domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141",
+            "domain:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentService._validate_authority_and_status",
+        }
         or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
         or entry["id"] in SPEC_DEPENDENCY_REST_ROUTE_IDS
         or entry["id"] in {

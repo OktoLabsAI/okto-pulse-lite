@@ -2,8 +2,8 @@
   "total_inventory": 30325,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26696,
-    "MODIFY": 3626,
+    "KEEP": 26682,
+    "MODIFY": 3640,
     "REMOVE": 3
   },
   "surfaces": {
@@ -16776,7 +16776,7 @@
       "evidence": []
     },
     "domain:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentService._validate_authority_and_status": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "domain:core:src/okto_pulse/core/services/quality_assessment_lifecycle.py#AssessmentLifecycleExecutionError": {
@@ -20458,7 +20458,7 @@
       ]
     },
     "files:community:frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json"
       ]
@@ -21391,7 +21391,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/quality/QualityPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/quality/QualitySummaryBadges.tsx": {
@@ -21399,7 +21399,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json"
       ]
@@ -39632,7 +39632,7 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json"
       ]
@@ -40125,7 +40125,7 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json"
       ]
@@ -48310,7 +48310,7 @@
       "evidence": []
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/quality-assessments.md": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/spec_gates.md": {
@@ -48402,7 +48402,7 @@
       "evidence": []
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/quality.md": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/refinement.md": {
@@ -48478,7 +48478,7 @@
       "evidence": []
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/workflows/refinements.md": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/workflows/specs.md": {
@@ -113297,7 +113297,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.codeTraceability.test.tsx#<module>::1": {
@@ -116875,7 +116875,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#ANCHOR_TYPES::67": {
@@ -116911,11 +116911,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:QualityPanel:962": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:default:1731": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanelProps:QualityPanelProps:905": {
@@ -116975,7 +116975,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/quality/__tests__/QualityPanel.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/quality/__tests__/QualitySummaryBadges.test.tsx#<module>::1": {

@@ -1337,7 +1337,7 @@ export function QualityPanel({
     !subjectArchived
     && (
       (subjectType === 'ideation' && subjectStatus === 'evaluating')
-      || (subjectType === 'refinement' && subjectStatus === 'approved')
+      || (subjectType === 'refinement' && (subjectStatus === 'review' || subjectStatus === 'approved'))
     )
   );
   const canWriteAssessment = canAssess && acceptedAssessmentState;

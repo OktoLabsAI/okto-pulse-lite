@@ -42,8 +42,8 @@ edition, preserving the old snapshot. Bounded diagnostics and propagation rules:
 ## Lifecycle Ambiguity Results and Pinpointing
 
 Refinement ambiguity is an edition-bound Quality result, separate from a
-general prose judgment. It is written only in `approved` and gates
-`approved → done` when the board enables
+general prose judgment. Record it in `review` or `approved`. It gates
+completion from either state when the board enables
 `require_refinement_ambiguity_gate`. Human-facing state is always **Current**
 for the active edition or **Previous** for an earlier edition; technical result
 identifiers and digests belong only to audit detail.
@@ -51,7 +51,7 @@ identifiers and digests belong only to audit detail.
 Use this sequence:
 
 1. Complete the deep investigation, RDL entries, semantic edits, and ordinary
-   Q&A in `draft`; resolve review feedback before returning to `approved`.
+   Q&A in `draft`. Resolve review feedback before completing the assessment.
 2. Re-read the full Refinement context. Read the current Quality head with
    `okto_pulse_get_current_quality_assessment(subject_type="refinement",
    assessment_kind="ambiguity")`; use head revision 0 if none exists.

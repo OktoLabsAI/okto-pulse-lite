@@ -53,8 +53,8 @@ Scores `1` through `5` require supporting findings. This assessment is separate
 from the Ideation scope evaluation, whose domains, ambiguity and dependencies
 dimensions use `1` through `5`; its minimum score is not the assessment minimum.
 
-An Ideation accepts this write only in `evaluating`; a Refinement accepts it
-only in `approved`. Perform clarification and semantic edits earlier, then use
+An Ideation accepts this write in `evaluating`. A Refinement accepts it in
+`review` or `approved`. Perform clarification and semantic edits earlier, then use
 the assessment to verify the stable candidate immediately before its `done`
 gate.
 

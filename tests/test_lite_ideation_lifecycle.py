@@ -113,7 +113,23 @@ def test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation(tmp_pat
         }), 201)
         refinement_path = f"/api/v1/refinements/{refinement['id']}"
         mark_not_applicable("refinement", refinement["id"], ("architecture", "mockup", "knowledge_base"))
-        checked(client.post(refinement_path + "/move", json={"status": "review"}))
+        checked(client.patch(f"/api/v1/boards/{board['id']}", json={
+            "settings": {"require_refinement_ambiguity_gate": True},
+        }))
+        reviewed = checked(client.post(refinement_path + "/move", json={"status": "review"}))
+        blocked = checked(client.post(refinement_path + "/move", json={"status": "done"}), 400)
+        assert "no current ambiguity assessment exists" in blocked["detail"]
+        assert checked(client.get(refinement_path))["status"] == "review"
+
+        assessment = checked(client.post(refinement_path + "/quality-assessments", json={
+            "assessment_kind": "ambiguity",
+            "idempotency_key": "assess-refinement-in-review",
+            "expected_subject_version": reviewed["version"],
+            "expected_subject_edition": reviewed["edition"],
+            "expected_head_revision": 0,
+            "assessment": {"score": 0, "summary": "The result label is specified."},
+        }), 201)
+        assert assessment["subject_edition"] == reviewed["edition"]
         finished = checked(client.post(refinement_path + "/move", json={"status": "done"}))
         assert finished["status"] == "done"
         assert finished["edition"] == refinement["edition"]

@@ -733,14 +733,14 @@ describe('QualityPanel', () => {
     });
   });
 
-  it('records a governed assessment with score, pinpoint finding and optional question', async () => {
+  it.each(['review', 'approved'] as const)('records a governed assessment in %s with score, finding and question', async (status) => {
     const onAssessmentRecorded = vi.fn();
     render(
       <QualityPanel subjectEdition={1}
         subjectType="refinement"
         subjectId="refinement-1"
         subjectVersion={7}
-        subjectStatus="approved"
+        subjectStatus={status}
         subjectArchived={false}
         canRead
         canAssess

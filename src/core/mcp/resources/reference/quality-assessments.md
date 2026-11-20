@@ -21,7 +21,7 @@ Executable guideline findings are a separate evidence family governed by
 | Subject | Kind | Writer | Allowed lifecycle |
 |---|---|---|---|
 | Ideation | `ambiguity` | REST/MCP ambiguity command | `evaluating` |
-| Refinement | `ambiguity` | REST/MCP ambiguity command | `approved` |
+| Refinement | `ambiguity` | REST/MCP ambiguity command | `review`, `approved` |
 | Spec | `requirement_lint` | REST/MCP external agent command | `approved` |
 
 The live Spec Validation transaction remains authoritative and writes the

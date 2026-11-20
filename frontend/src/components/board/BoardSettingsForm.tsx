@@ -1276,7 +1276,7 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
 
       <SettingsSection
         title="Refinement Ambiguity Gate"
-        description="Block approved→done unless the current refinement assessment meets the ambiguity threshold; this runs before Resource and Cognitive gates."
+        description="Block completion from Review or Approved unless the current refinement assessment meets the ambiguity threshold. This runs before Resource and Cognitive gates."
         icon={<Shield size={12} />}
       >
         <SettingRow

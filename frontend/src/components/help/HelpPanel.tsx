@@ -636,23 +636,22 @@ From a "done" ideation, click **"Derive Spec/Refinement"**. Choose Refinement fo
 
 ### Refinement lifecycle
 
-\`draft\` → \`review\` → \`approved\` → \`done\`
+\`draft\` → \`review\` → \`done\`
 
 - **Draft** — Initial state; analyze and document freely
 - **Review** — Submitted for review
-- **Approved** — Analysis validated; ready to derive specs
+- **Approved** — Optional review outcome before completion
 - **Done** — Fully processed; specs derived
 
 Additional status: \`cancelled\`
 
 ### Ambiguity assessment lifecycle
 
-Manual ambiguity assessment is available only while the Refinement is
-**Approved**. In every other lifecycle state, the assessment is read-only:
-you can review the current and previous results, but cannot record a new
-manual result. Return the Refinement to the appropriate lifecycle and reach
-**Approved** when a new assessment is required; previously recorded results
-remain available as history.
+Record a manual ambiguity assessment while the Refinement is in **Review** or
+**Approved**. When the Board enables the gate, the current assessment must meet
+the configured threshold before completion. Other stages display current and
+previous results as read-only. Previously recorded results remain available as
+history.
 
 ### Key features
 

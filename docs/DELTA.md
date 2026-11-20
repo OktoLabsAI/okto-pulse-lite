@@ -179,7 +179,9 @@ historical permission fingerprint.
 Refinements can move from Review to Done under the same completion policy as
 Approved to Done. Both paths retain validation of pending questions, ambiguity,
 resources, cognitive readiness, and code traceability. The existing approval
-path remains available for optional review.
+path remains available for optional review. Both Review and Approved accept
+Refinement ambiguity assessments. The configured threshold and the current
+assessment apply to either completion path.
 
 A completed Spec can resume execution in its current edition. The transition
 checks planning coverage, evaluation, execution readiness and dependencies
