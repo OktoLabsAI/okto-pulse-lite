@@ -97,6 +97,15 @@
       "resolution": "Register the same SQLite consolidation adapter used by Community runtime composition in the isolated fixture.",
       "passed": 1,
       "junit_sha256": "82962773f9218c84ef5c1cbcf47025d4a8ca38160b68072e72c97003f1a7220f"
+    },
+    "related_board_erasure_tests": {
+      "passed": 26,
+      "junit_sha256": "03df258fc4bc40d9025aa4edf31037d22f54e998efba331ae4d6de0297dc9a73",
+      "files": [
+        "tests.test_board_physical_erasure",
+        "tests.test_board_relational_erasure",
+        "tests.test_c7_rdl_erasure_contract"
+      ]
     }
   }
 }

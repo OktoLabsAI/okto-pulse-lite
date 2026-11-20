@@ -57,7 +57,8 @@ The fourth Community group passed 253 cases and exposed one setup failure.
 The Board-erasure fixture now registers the native relational projection
 fence used by the runtime. Its isolated retest passed the original check
 that guarded assessment, checklist and decision rows are purged before
-the Board cascade flushes.
+the Board cascade flushes. The combined relational and physical erasure
+regression selection passed all 26 tests.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 Separate marked runs passed the three Code Traceability cases, PostgreSQL
