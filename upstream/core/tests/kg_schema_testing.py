@@ -145,6 +145,7 @@ def _pools() -> tuple[Any, ...]:
     board = _COMPOSITION.board
     pools: list[Any] = [board.grafx_pool]
     pools.extend(board.grafx_read_pools)
+    pools.extend(board.grafx_query_pools)
     global_graph = getattr(_COMPOSITION, "global_graph", None)
     for name in ("grafx_pool", "grafx_read_pools"):
         value = getattr(global_graph, name, None)
