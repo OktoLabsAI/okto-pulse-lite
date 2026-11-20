@@ -1009,6 +1009,10 @@ FILE_DELTAS = {
         "M01/K15",
         "Use the edition's write-transaction boundary and current native batch envelope in the authority fixture.",
     ),
+    ("community", "tests/test_learning_scope_history.py"): (
+        "M01/K15",
+        "Load scoped Learning history data from the preserved Core test tree in either checkout layout.",
+    ),
     ("community", "tests/test_delivery_incremental_tests.py"): (
         "M01/K15/A1-07",
         "Publish signed runs through native verification authority and verify superseded records in the ledger.",

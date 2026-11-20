@@ -1,0 +1,40 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "control_commit": "1ed4bb3bf9b7bd2f8266ec24325d4f64f3aabe58",
+  "fixed_source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+  "five_module_learning_control": {
+    "passed": 26,
+    "failed": 16,
+    "errors": 10,
+    "seconds": 1442.906,
+    "junit_sha256": "b3dd5aea24aad0ffb199acfdb2c380831d2061098a000bcd60e6ab44b7763bc1",
+    "log_sha256": "28d90634665b42b828f0dfbca28dd6f12f26a35fef6b62e5821cac77bf6e313c",
+    "grafx_diagnostic": "pool_open_failed"
+  },
+  "history_only_before": {
+    "passed": 6,
+    "setup_errors": 10
+  },
+  "history_rerun": {
+    "passed": 16,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 50.477,
+    "junit_sha256": "5f280df16f1416688bf87f7520088db97ad3cf86a4d73ab8b3ccd068409b6ce0"
+  },
+  "shorter_temporary_root_grafx_rerun": {
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 154.886,
+    "junit_sha256": "8961fa4d18013032fdd3d27df5dc3760b42f02cbeea28a18ea356b086be1b468",
+    "sampled_prior_failures": [
+      "tests.test_authored_learning_debt_recovery::test_debt_reconciliation_rolls_back_with_failed_relational_ack",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[reuse-None]",
+      "tests.test_learning_scoped_materialization::test_scoped_commit_preserves_other_origin_and_replays_joint_history"
+    ]
+  },
+  "original_stores_used": false,
+  "coverage_matrix_rows_linked": 16
+}

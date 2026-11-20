@@ -6567,7 +6567,7 @@ files:community:tests/test_learning_public_intent_moves.py,community,tests/test_
 files:community:tests/test_learning_public_intents.py,community,tests/test_learning_public_intents.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_learning_reuse_closeout.py,community,tests/test_learning_reuse_closeout.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_learning_reuse_materialization.py,community,tests/test_learning_reuse_materialization.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_learning_scope_history.py,community,tests/test_learning_scope_history.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_learning_scope_history.py,community,tests/test_learning_scope_history.py,,MODIFY,M01/K15,Load scoped Learning history data from the preserved Core test tree in either checkout layout.
 files:community:tests/test_learning_scope_lineage_storage.py,community,tests/test_learning_scope_lineage_storage.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_learning_scoped_materialization.py,community,tests/test_learning_scoped_materialization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_learning_scoped_recovery.py,community,tests/test_learning_scoped_recovery.py,,KEEP,DEFAULT KEEP,Baseline preservation

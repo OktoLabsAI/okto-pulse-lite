@@ -1027,6 +1027,13 @@ credit while the ledger retains their signed outcomes. All 37 paired cases
 and three additional native ledger cases passed on the fixed R5 checkout.
 [Native Delivery currentness evidence](inventory/r5-native-delivery-currentness-reconciliation.json).
 
+The five-module Learning control passed 26 cases, failed 16 and recorded ten
+setup errors. The scoped history fixture selected the Community module with
+the same name as its Core source fixture. It now resolves the relocated Core
+test tree. All 16 scoped history cases passed. Three sampled graph cases that
+had reported pool-open failures passed on a shorter temporary path.
+[Learning history and Grafx evidence](inventory/r5-learning-scope-history-reconciliation.json).
+
 The earlier Core log recorded 25 Readiness scenario failures at checkout
 selection and nine Card status failures at the old source path assertion.
 The retained scenarios now use the monorepo-aware checkout resolver. The

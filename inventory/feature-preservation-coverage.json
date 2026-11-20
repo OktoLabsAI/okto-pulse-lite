@@ -2,8 +2,8 @@
   "total_inventory": 30317,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26740,
-    "MODIFY": 3574,
+    "KEEP": 26739,
+    "MODIFY": 3575,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -25472,7 +25472,9 @@
     },
     "files:community:tests/test_authored_learning_debt_recovery.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "files:community:tests/test_board_code_evidence_erasure.py": {
       "disposition": "KEEP",
@@ -26928,15 +26930,19 @@
     },
     "files:community:tests/test_learning_reuse_closeout.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "files:community:tests/test_learning_reuse_materialization.py": {
       "disposition": "KEEP",
       "evidence": []
     },
     "files:community:tests/test_learning_scope_history.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "files:community:tests/test_learning_scope_lineage_storage.py": {
       "disposition": "KEEP",
@@ -26944,7 +26950,9 @@
     },
     "files:community:tests/test_learning_scoped_materialization.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "files:community:tests/test_learning_scoped_recovery.py": {
       "disposition": "KEEP",
@@ -50379,7 +50387,9 @@
     },
     "test_baseline:community:tests/test_authored_learning_debt_recovery.py#test_debt_reconciliation_rolls_back_with_failed_relational_ack": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_authored_learning_debt_recovery.py#test_recovered_authored_projection_closes_its_technical_debt": {
       "disposition": "KEEP",
@@ -59725,7 +59735,9 @@
     },
     "test_baseline:community:tests/test_learning_reuse_closeout.py#test_intent_waits_for_done_then_materializes_the_bound_revision": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_reuse_closeout.py#test_reuse_closeout_failure_keeps_capture_history_and_existing_projection": {
       "disposition": "KEEP",
@@ -59753,39 +59765,57 @@
     },
     "test_baseline:community:tests/test_learning_scope_history.py#test_concurrent_scoped_replacements_have_one_cas_winner_without_arbitrary_chain": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_scope_history.py#test_corrupt_unselected_history_is_not_hidden_by_birth_selection": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_scope_history.py#test_history_is_complete_ordered_scoped_and_includes_staged_writes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_scope_history.py#test_history_selector_rejects_malformed_identity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_scope_history.py#test_joint_scope_writer_rejects_either_changed_head_without_partial_successor": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_scope_history.py#test_later_literal_cannot_hide_a_historical_replacement_claim": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_scope_history.py#test_new_intent_respects_exact_replaced_bug_and_keeps_other_origins_eligible": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_scope_history.py#test_old_scope_claim_does_not_block_explicit_reassessment_of_current_bug": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_scope_history.py#test_successor_and_target_claim_share_one_conditional_transaction": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_scope_lineage_storage.py#test_capture_list_reports_only_committed_historical_linkage": {
       "disposition": "KEEP",
@@ -59809,7 +59839,9 @@
     },
     "test_baseline:community:tests/test_learning_scoped_materialization.py#test_scoped_commit_preserves_other_origin_and_replays_joint_history": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-learning-scope-history-reconciliation.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_scoped_materialization.py#test_target_change_after_capture_cannot_be_overwritten": {
       "disposition": "KEEP",
