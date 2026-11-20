@@ -12,6 +12,23 @@ from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressSt
 from pulse_lite.adapters.sqlalchemy_models import Base, Board, Card, LiteMutationReceiptRow, Spec
 from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.adapters.sqlite_verification_currentness import (
+    install_verification_currentness_functions, install_verification_currentness_triggers,
+)
+
+
+async def install_scenario_authority(engine):
+    """Add the native verification guards to metadata-only test databases."""
+    @event.listens_for(engine.sync_engine, "connect")
+    def register_functions(connection, _record):
+        install_verification_currentness_functions(connection)
+
+    def install(connection):
+        install_verification_currentness_functions(connection.connection)
+        install_verification_currentness_triggers(connection)
+
+    async with engine.begin() as connection:
+        await connection.run_sync(install)
 
 
 @pytest.mark.asyncio

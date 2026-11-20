@@ -1,7 +1,7 @@
 """Native SQL/ORM mutation fences with real signed observations in isolated DBs."""
 
 from copy import deepcopy
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import json
 
 import pytest
@@ -16,7 +16,7 @@ from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory, install_community_sqlite_pragmas,
 )
 from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore
-from pulse_lite.adapters.sqlalchemy_models import Card
+from pulse_lite.adapters.sqlalchemy_models import Card, LiteProgressResultRow
 from pulse_lite.adapters import sqlalchemy_verification_currentness
 from pulse_lite.adapters.sqlite_verification_currentness import (
     install_verification_currentness_functions, install_verification_currentness_triggers, scenario_facts,
@@ -180,6 +180,50 @@ async def test_edit_restore_identical_semantics_never_revives_proof(authority, n
         assert next(item for item in progress.items if item.id == "ts").status == "stale"
     with pytest.raises(VerificationCurrentnessError, match="verification_context_stale|verification_currentness_conflict"):
         await authority.publish(issued)
+
+
+@pytest.mark.asyncio
+async def test_existing_lite_declaration_remains_current_only_in_unbroken_scope(authority):
+    address = {"board_id": "board", "spec_id": "spec"}
+    stored_key = ("spec", "scenario", "ts")
+    prior = {"scenario_id": "ts", "status": "passed", "validated_revision": 7}
+    digest = "sha256:" + authority.digest
+    async with authority.factory.begin() as session:
+        await session.execute(insert(Card).values(
+            **address, id="task", title="Original work", created_by="actor", test_scenario_ids=["ts"],
+        ))
+        await session.execute(insert(LiteProgressResultRow).values(
+            **address, card_id="task", kind="scenario", item_id="ts", result=prior,
+            subject_digest=digest, reported_by="actor", reported_at=datetime.now(timezone.utc),
+        ))
+
+    async def status():
+        async with authority.factory() as session:
+            store = CommunityLiteProgressStore(session)
+            scope = await store.authored_scope(**address)
+            card = await store.project(scope, **address, card_id="task")
+            source, = [source async for source in store.board_spec_progress("board")]
+            assert card.validation == source.progress.validation
+            stored = (await session.get(LiteProgressResultRow, stored_key)).result
+            return next(item.status for item in card.items if item.kind == "scenario"), stored
+
+    assert await status() == ("passed", prior)
+    await scenario_edit(authority, lambda s, c: s[0].update(title="Cosmetic update"))
+    assert await status() == ("passed", prior)
+    async with authority.factory.begin() as session:
+        await session.execute(update(Spec).values(edition=3))
+    assert await status() == ("stale", prior)
+
+    fresh = {**prior, "validated_revision": 8}
+    async with authority.factory.begin() as session:
+        await CommunityLiteProgressStore(session).record_result(
+            **address, actor=ActorContext("actor", "mcp"), card_id="task", kind="scenario", item_id="ts",
+            subject_digest=digest, result=fresh,
+        )
+    current, updated = await status()
+    assert current == "passed"
+    assert updated == {**fresh, "_scenario_authority": {"edition": 3, "generation": 1}}
+    assert fresh == {**prior, "validated_revision": 8}
 
 
 @pytest.mark.asyncio

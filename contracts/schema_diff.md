@@ -23,6 +23,16 @@ in the Delivery report input. The audit lists the precise schema paths and
 the legacy rows still missing a REST or UI route candidate.
 [Installed crosswalk audit](../inventory/r5-installed-mcp-crosswalk.json).
 
+## Code Traceability
+
+Seventeen legacy operations use their existing Board-scoped REST endpoints.
+The two formal receipt operations retain their native REST contracts. The
+comparison records all 19 closed input field lists, path identifiers,
+server-owned fields and shared Core use cases. REST nests the implementation
+target selector, uses `lifecycle_status` for the evidence filter and takes
+the superseded evidence ID from the path.
+[Code Traceability input and dispatch comparison](../inventory/r5-code-traceability-transport-crosswalk.json).
+
 ## Story, Ideation and Refinement authoring
 
 The six authoring operations use [pulse_discovery_save input](migration/pulse_discovery_save.input.schema.json)

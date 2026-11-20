@@ -20,7 +20,7 @@ async def _load_card(ref: dict, board_id: str, uow: CommunityUnitOfWork):
     return card
 
 
-def _validate_adoption(scope, heads, links, *, bug_id, origin_id, criterion_ids, scenario_ids):
+def _validate_adoption(scope, progress, links, *, bug_id, origin_id, criterion_ids, scenario_ids):
     if not {bug_id, origin_id} <= scope.card_ids:
         raise LiteToolError("POLICY_BLOCKED", "corrective_scope_inactive", "Use active Cards to assign corrective work.")
     if not any(item.card_ids == {bug_id} for item in scope.criteria.values()):
@@ -29,21 +29,20 @@ def _validate_adoption(scope, heads, links, *, bug_id, origin_id, criterion_ids,
         identity for link in links for identity in link.criterion_ids
         if (item := scope.criteria.get(identity)) and item.card_ids == {link.origin_id}
     }
+    statuses = {(item.kind, item.id): item.status for item in progress.items}
     for identity in criterion_ids:
         item = scope.criteria.get(identity)
         if item is None or item.card_ids != {origin_id}:
             raise EntityNotFoundError("criterion", identity)
         if identity in taken:
             raise LiteMutationConflict("criterion_already_adopted")
-        row = heads.get(("criterion", identity))
-        if row and row.card_id == origin_id and row.subject_digest == item.digest and row.result["status"] == "done":
+        if statuses.get(("criterion", identity)) == "done":
             raise LiteToolError("POLICY_BLOCKED", "corrective_item_completed", "Assign only pending work to a corrective Bug.")
     for identity in scenario_ids:
         item = scope.scenarios.get(identity)
         if item is None or origin_id not in item.card_ids:
             raise EntityNotFoundError("scenario", identity)
-        row = heads.get(("scenario", identity))
-        if row and row.subject_digest == item.digest and row.result["status"] == "passed":
+        if statuses.get(("scenario", identity)) == "passed":
             raise LiteToolError("POLICY_BLOCKED", "corrective_item_completed", "Assign only pending work to a corrective Bug.")
 
 
@@ -100,8 +99,8 @@ async def save_correction(arguments: dict, actor: ActorContext, uow: CommunityUn
             scope = await store.authored_scope(board_id=board_id, spec_id=spec.id, include_corrections=False)
             if scope is None:
                 raise EntityNotFoundError("spec", spec.id)
-            heads = await store.results(board_id=board_id, spec_id=spec.id)
-            _validate_adoption(scope, heads, links, bug_id=bug.id, origin_id=origin.id,
+            progress = await store.project(scope, board_id=board_id, spec_id=spec.id)
+            _validate_adoption(scope, progress, links, bug_id=bug.id, origin_id=origin.id,
                                criterion_ids=criterion_ids, scenario_ids=scenario_ids)
         link = store.add_corrective_link(
             actor=actor, board_id=board_id, spec_id=spec.id, bug_id=bug.id, origin_id=origin.id,

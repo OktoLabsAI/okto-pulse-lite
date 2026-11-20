@@ -497,7 +497,7 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
     done = target.status == "done"
     if done and (criteria or not scenarios):
         raise LiteToolError("POLICY_BLOCKED", "progress_reopen_required", "Reopen the Card or report its implementation through a corrective Bug.")
-    heads = await store.results(board_id=board_id, spec_id=spec_id) if done else {}
+    observations = await store.observations(scope, board_id=board_id, spec_id=spec_id) if done else {}
     new_scenarios = await store.scenarios_created_after_completion(
         board_id=board_id, spec_id=spec_id, card_id=card_id,
         scenario_ids=tuple(patch["scenario_id"] for patch in scenarios),
@@ -517,7 +517,7 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
             if kind == "scenario":
                 if patch["validated_revision"] != expected_spec_revision:
                     raise LiteMutationConflict("scenario_revision_changed")
-                if done and (item_id not in new_scenarios or (kind, item_id) in heads):
+                if done and (item_id not in new_scenarios or (kind, item_id) in observations):
                     raise LiteToolError("POLICY_BLOCKED", "progress_reopen_required", "Only a newly authored scenario can receive its first result on a completed Card.")
                 related_ids.update(subject.card_ids)
             updates.append((kind, item_id, subject.digest, patch))

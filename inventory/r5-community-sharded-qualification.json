@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the fifteenth completed shard. Every observed failure through this checkpoint passed in its targeted retest. Later shards remain open.",
+  "scope": "Community qualification through the sixteenth completed shard. Each observed failure through this checkpoint passed in its targeted retest. Later shards remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -745,6 +745,29 @@
       "errors": 0,
       "skipped": 2,
       "passed": 3734
+    },
+    "sixteenth_completed_shard": {
+      "event": "shard_finished",
+      "pid": 46156,
+      "exit": 0,
+      "seconds": 1192.047,
+      "output_sha256": "2d2381a7bccc45808882b4ba65202425e57620c6c73f783a84376493044daf5d",
+      "shard": "16",
+      "expected": 257,
+      "junit_sha256": "5af60648fb2110faf12d13f365e79671d1e8c1eb145c1e86e66e46914c1c6e64",
+      "results": {
+        "tests": 257,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "first_sixteen_shard_results": {
+      "tests": 4017,
+      "failures": 24,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 3991
     }
   }
 }

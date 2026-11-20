@@ -1,0 +1,1209 @@
+{
+  "authority": [
+    "K17",
+    "M02",
+    "R08",
+    "A1-01",
+    "A1-02",
+    "A1-04",
+    "A44",
+    "A68",
+    "A92"
+  ],
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "tests": 30,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "junit": {
+      "path": "D:/tmp/r5q/code-traceability-crosswalk-tag/junit.xml",
+      "sha256": "2a0b4a1243df52dfe440f4bd423c9694054d8a1d6d02711860698638bbb30cc3"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/code-traceability-crosswalk-tag/pytest.log",
+      "sha256": "11480d77db8109dbab74a096f03dd0143e248d9f4218af49dbbfd58c8707d555"
+    }
+  },
+  "baseline_failures_retested_on_r5": {
+    "test_ts_comm_10_greenfield_absence_has_real_rest_mcp_parity": "The baseline REST probe returned HTTP 503.",
+    "test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity": "The baseline fake Unit of Work lacked begin_write."
+  },
+  "r5": {
+    "tests": 68,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": {
+      "path": "D:/tmp/r5q/code-traceability-crosswalk-r5/junit.xml",
+      "sha256": "263fbaab8e205cc9b505d5fa8767d6ba55cc57ac912ff1127e2053866418f2b1"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/code-traceability-crosswalk-r5/pytest.log",
+      "sha256": "2d131d5ee5e17ee69768f62c6084be49c74f49d73b6c039e928897652722940b"
+    }
+  },
+  "installed_rest_comparison": "inventory/r5-a92-installed-rest-contract.json",
+  "generated_crosswalk_check": {
+    "baseline_registry_rows": 290,
+    "code_traceability_rows_matched": 19,
+    "retained_rest_destinations_verified": 17
+  },
+  "operations": {
+    "okto_pulse_start_code_investigation": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-investigations",
+        "handler": "start_code_investigation",
+        "inventory_id": "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigations"
+      },
+      "use_case": "StartCodeInvestigationUseCase",
+      "native_inputs": [
+        "board_id",
+        "expected_subject_version",
+        "idempotency_key",
+        "source_ref",
+        "subject_id",
+        "subject_type"
+      ],
+      "path_owned": [
+        "board_id"
+      ],
+      "body_fields": [
+        "expected_subject_version",
+        "idempotency_key",
+        "source_ref",
+        "subject_id",
+        "subject_type"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "subject_type",
+        "subject_id",
+        "expected_subject_version",
+        "idempotency_key"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[start-investigation]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_submit_code_investigation_receipt": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts",
+        "handler": "submit_code_investigation_receipt",
+        "inventory_id": "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts"
+      },
+      "use_case": "SubmitCodeInvestigationReceiptUseCase",
+      "native_inputs": [
+        "board_id",
+        "capabilities",
+        "challenge_token",
+        "contract_version",
+        "declared_revision",
+        "idempotency_key",
+        "observed_at",
+        "omission_manifest",
+        "outcome",
+        "request_id",
+        "source_identity_digest",
+        "tooling",
+        "workspace_state"
+      ],
+      "path_owned": [
+        "board_id",
+        "request_id"
+      ],
+      "body_fields": [
+        "capabilities",
+        "challenge_token",
+        "contract_version",
+        "declared_revision",
+        "idempotency_key",
+        "observed_at",
+        "omission_manifest",
+        "outcome",
+        "source_identity_digest",
+        "tooling",
+        "workspace_state"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "source_ref",
+        "subject_id",
+        "subject_version",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "request_id",
+        "challenge_token",
+        "outcome",
+        "capabilities",
+        "tooling",
+        "observed_at",
+        "idempotency_key",
+        "contract_version"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-investigation-receipt]",
+      "formal_receipt_operation": true,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_get_code_investigation_receipt": {
+      "rest": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}",
+        "handler": "get_code_investigation_receipt",
+        "inventory_id": "api_routes:community:GET:/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}"
+      },
+      "use_case": "GetCodeInvestigationReceiptUseCase",
+      "native_inputs": [
+        "board_id",
+        "receipt_id"
+      ],
+      "path_owned": [
+        "board_id",
+        "receipt_id"
+      ],
+      "body_fields": [],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "receipt_id"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[get-investigation-receipt]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_submit_code_evidence": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-evidence",
+        "handler": "submit_code_evidence",
+        "inventory_id": "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence"
+      },
+      "use_case": "SubmitCodeEvidenceUseCase",
+      "native_inputs": [
+        "baseline_provenance",
+        "board_id",
+        "claim",
+        "contract_version",
+        "declared_file_blob_sha256",
+        "declared_source_content_sha256",
+        "evidence_type",
+        "excerpt",
+        "excerpt_sha256",
+        "idempotency_key",
+        "interpretation_limit",
+        "investigation_receipt_id",
+        "language",
+        "line_end",
+        "line_start",
+        "parent_id",
+        "parent_type",
+        "qualified_symbol",
+        "relative_path",
+        "relevance_summary",
+        "scope_relation",
+        "selector_kind",
+        "source_origin",
+        "source_role",
+        "symbol_kind",
+        "symbol_signature"
+      ],
+      "path_owned": [
+        "board_id"
+      ],
+      "body_fields": [
+        "baseline_provenance",
+        "claim",
+        "contract_version",
+        "declared_file_blob_sha256",
+        "declared_source_content_sha256",
+        "evidence_type",
+        "excerpt",
+        "excerpt_sha256",
+        "idempotency_key",
+        "interpretation_limit",
+        "investigation_receipt_id",
+        "parent_id",
+        "parent_type",
+        "relevance_summary",
+        "scope_relation",
+        "selector",
+        "source_origin",
+        "source_role"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestation_basis",
+        "attestation_state",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "excerpt_omitted_reason",
+        "generation",
+        "lifecycle_status",
+        "parent_version",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "revocation_reason",
+        "source_ref",
+        "submitted_by",
+        "supersedes_evidence_id",
+        "trust_level",
+        "workspace_state"
+      ],
+      "schema_required": [
+        "board_id",
+        "investigation_receipt_id",
+        "parent_type",
+        "parent_id",
+        "evidence_type",
+        "claim",
+        "selector_kind",
+        "declared_source_content_sha256",
+        "idempotency_key",
+        "contract_version",
+        "source_role",
+        "relevance_summary",
+        "scope_relation",
+        "source_origin",
+        "baseline_provenance"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-evidence]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_get_code_evidence": {
+      "rest": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/code-evidence/{evidence_id}",
+        "handler": "get_code_evidence",
+        "inventory_id": "api_routes:community:GET:/api/v1/boards/{board_id}/code-evidence/{evidence_id}"
+      },
+      "use_case": "GetCodeEvidenceUseCase",
+      "native_inputs": [
+        "board_id",
+        "evidence_id",
+        "profile"
+      ],
+      "path_owned": [
+        "board_id",
+        "evidence_id"
+      ],
+      "body_fields": [],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "evidence_id"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[get-evidence]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_list_code_evidence": {
+      "rest": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/code-evidence",
+        "handler": "list_code_evidence",
+        "inventory_id": "api_routes:community:GET:/api/v1/boards/{board_id}/code-evidence"
+      },
+      "use_case": "ListCodeEvidenceUseCase",
+      "native_inputs": [
+        "attestation_state",
+        "board_id",
+        "cursor",
+        "limit",
+        "parent_id",
+        "parent_type",
+        "profile",
+        "status"
+      ],
+      "path_owned": [
+        "board_id"
+      ],
+      "body_fields": [],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[list-evidence]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {
+        "status": "REST query lifecycle_status"
+      }
+    },
+    "okto_pulse_supersede_code_evidence": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede",
+        "handler": "supersede_code_evidence",
+        "inventory_id": "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede"
+      },
+      "use_case": "SupersedeCodeEvidenceUseCase",
+      "native_inputs": [
+        "baseline_provenance",
+        "board_id",
+        "claim",
+        "contract_version",
+        "declared_file_blob_sha256",
+        "declared_source_content_sha256",
+        "evidence_type",
+        "excerpt",
+        "excerpt_sha256",
+        "idempotency_key",
+        "interpretation_limit",
+        "investigation_receipt_id",
+        "language",
+        "line_end",
+        "line_start",
+        "parent_id",
+        "parent_type",
+        "qualified_symbol",
+        "relative_path",
+        "relevance_summary",
+        "scope_relation",
+        "selector_kind",
+        "source_origin",
+        "source_role",
+        "supersedes_evidence_id",
+        "supersession_reason",
+        "symbol_kind",
+        "symbol_signature"
+      ],
+      "path_owned": [
+        "board_id",
+        "evidence_id"
+      ],
+      "body_fields": [
+        "baseline_provenance",
+        "claim",
+        "contract_version",
+        "declared_file_blob_sha256",
+        "declared_source_content_sha256",
+        "evidence_type",
+        "excerpt",
+        "excerpt_sha256",
+        "idempotency_key",
+        "interpretation_limit",
+        "investigation_receipt_id",
+        "parent_id",
+        "parent_type",
+        "relevance_summary",
+        "scope_relation",
+        "selector",
+        "source_origin",
+        "source_role",
+        "supersession_reason"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestation_basis",
+        "attestation_state",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "excerpt_omitted_reason",
+        "generation",
+        "lifecycle_status",
+        "parent_version",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "revocation_reason",
+        "source_ref",
+        "submitted_by",
+        "trust_level",
+        "workspace_state"
+      ],
+      "schema_required": [
+        "board_id",
+        "investigation_receipt_id",
+        "parent_type",
+        "parent_id",
+        "supersedes_evidence_id",
+        "supersession_reason",
+        "evidence_type",
+        "claim",
+        "selector_kind",
+        "declared_source_content_sha256",
+        "idempotency_key",
+        "contract_version",
+        "source_role",
+        "relevance_summary",
+        "scope_relation",
+        "source_origin",
+        "baseline_provenance"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[supersede-evidence]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {
+        "supersedes_evidence_id": "REST path evidence_id"
+      }
+    },
+    "okto_pulse_link_code_evidence": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links",
+        "handler": "link_code_evidence",
+        "inventory_id": "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+      },
+      "use_case": "LinkCodeEvidenceToSpecUseCase",
+      "native_inputs": [
+        "board_id",
+        "entity_id",
+        "entity_type",
+        "evidence_id",
+        "expected_spec_version",
+        "rationale",
+        "relation_type",
+        "spec_id"
+      ],
+      "path_owned": [
+        "board_id",
+        "spec_id"
+      ],
+      "body_fields": [
+        "entity_id",
+        "entity_type",
+        "evidence_id",
+        "expected_spec_version",
+        "rationale",
+        "relation_type"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "spec_id",
+        "evidence_id",
+        "entity_type",
+        "entity_id",
+        "relation_type",
+        "rationale",
+        "expected_spec_version"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[link-evidence]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_unlink_code_evidence": {
+      "rest": {
+        "method": "DELETE",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links/{link_id}",
+        "handler": "unlink_code_evidence",
+        "inventory_id": "api_routes:community:DELETE:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links/{link_id}"
+      },
+      "use_case": "UnlinkCodeEvidenceFromSpecUseCase",
+      "native_inputs": [
+        "board_id",
+        "expected_spec_version",
+        "link_id",
+        "spec_id"
+      ],
+      "path_owned": [
+        "board_id",
+        "link_id",
+        "spec_id"
+      ],
+      "body_fields": [],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "spec_id",
+        "link_id",
+        "expected_spec_version"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[unlink-evidence]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_set_code_evidence_disposition": {
+      "rest": {
+        "method": "PUT",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition",
+        "handler": "set_code_evidence_disposition",
+        "inventory_id": "api_routes:community:PUT:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"
+      },
+      "use_case": "SetCodeEvidenceDispositionUseCase",
+      "native_inputs": [
+        "board_id",
+        "disposition",
+        "evidence_id",
+        "expected_spec_version",
+        "justification",
+        "spec_id"
+      ],
+      "path_owned": [
+        "board_id",
+        "evidence_id",
+        "spec_id"
+      ],
+      "body_fields": [
+        "disposition",
+        "expected_spec_version",
+        "justification"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "spec_id",
+        "evidence_id",
+        "disposition",
+        "justification",
+        "expected_spec_version"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[set-evidence-disposition]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_create_implementation_target": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets",
+        "handler": "create_implementation_target",
+        "inventory_id": "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets"
+      },
+      "use_case": "CreateImplementationTargetUseCase",
+      "native_inputs": [
+        "baseline_evidence_id",
+        "board_id",
+        "card_id",
+        "evidence_links",
+        "expected_spec_version",
+        "intent",
+        "language",
+        "qualified_symbol",
+        "relative_path_hint",
+        "required",
+        "role",
+        "selector_kind",
+        "source_ref",
+        "spec_links",
+        "symbol_kind",
+        "symbol_signature"
+      ],
+      "path_owned": [
+        "board_id",
+        "card_id"
+      ],
+      "body_fields": [
+        "baseline_evidence_id",
+        "evidence_links",
+        "expected_spec_version",
+        "intent",
+        "language",
+        "qualified_symbol",
+        "relative_path_hint",
+        "required",
+        "role",
+        "selector_kind",
+        "source_ref",
+        "spec_links",
+        "symbol_kind",
+        "symbol_signature"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "created_at",
+        "created_by",
+        "current_resolution_id",
+        "generation",
+        "last_change_reason_sha256",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "revision",
+        "trust_level",
+        "updated_at"
+      ],
+      "schema_required": [
+        "board_id",
+        "card_id",
+        "source_ref",
+        "selector_kind",
+        "role",
+        "intent",
+        "expected_spec_version"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[create-target]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {
+        "selector": "JSON object. Fields of the legacy flattened selector live here."
+      }
+    },
+    "okto_pulse_update_implementation_target": {
+      "rest": {
+        "method": "PATCH",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}",
+        "handler": "update_implementation_target",
+        "inventory_id": "api_routes:community:PATCH:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}"
+      },
+      "use_case": "UpdateImplementationTargetUseCase",
+      "native_inputs": [
+        "baseline_evidence_id",
+        "board_id",
+        "card_id",
+        "change_reason",
+        "evidence_links",
+        "expected_revision",
+        "intent",
+        "language",
+        "lifecycle_status",
+        "qualified_symbol",
+        "relative_path_hint",
+        "required",
+        "role",
+        "selector_kind",
+        "spec_links",
+        "symbol_kind",
+        "symbol_signature",
+        "target_id"
+      ],
+      "path_owned": [
+        "board_id",
+        "card_id",
+        "target_id"
+      ],
+      "body_fields": [
+        "baseline_evidence_id",
+        "change_reason",
+        "evidence_links",
+        "expected_revision",
+        "intent",
+        "language",
+        "lifecycle_status",
+        "qualified_symbol",
+        "relative_path_hint",
+        "required",
+        "role",
+        "selector_kind",
+        "spec_links",
+        "symbol_kind",
+        "symbol_signature"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "created_at",
+        "created_by",
+        "current_resolution_id",
+        "generation",
+        "last_change_reason_sha256",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level",
+        "updated_at"
+      ],
+      "schema_required": [
+        "board_id",
+        "card_id",
+        "target_id",
+        "expected_revision",
+        "change_reason"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[update-target]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {
+        "selector": "Optional JSON object. Fields of the legacy flattened selector live here."
+      }
+    },
+    "okto_pulse_list_implementation_targets": {
+      "rest": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/implementation-targets",
+        "handler": "list_implementation_targets",
+        "inventory_id": "api_routes:community:GET:/api/v1/boards/{board_id}/implementation-targets"
+      },
+      "use_case": "ListImplementationTargetsUseCase",
+      "native_inputs": [
+        "board_id",
+        "card_id",
+        "cursor",
+        "lifecycle_status",
+        "limit",
+        "role",
+        "source_ref"
+      ],
+      "path_owned": [
+        "board_id"
+      ],
+      "body_fields": [],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[list-targets]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_submit_implementation_target_resolution": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts",
+        "handler": "submit_implementation_target_resolution",
+        "inventory_id": "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts"
+      },
+      "use_case": "SubmitImplementationTargetResolutionUseCase",
+      "native_inputs": [
+        "agent_observed_at",
+        "board_id",
+        "candidates",
+        "card_id",
+        "confidence",
+        "declared_file_blob_sha256",
+        "idempotency_key",
+        "investigation_receipt_id",
+        "reason_code",
+        "resolved_language",
+        "resolved_line_end",
+        "resolved_line_start",
+        "resolved_qualified_symbol",
+        "resolved_relative_path",
+        "resolved_symbol_kind",
+        "resolved_symbol_signature",
+        "state",
+        "symbol_fingerprint",
+        "target_id",
+        "tooling"
+      ],
+      "path_owned": [
+        "board_id",
+        "card_id",
+        "target_id"
+      ],
+      "body_fields": [
+        "agent_observed_at",
+        "candidates",
+        "confidence",
+        "declared_file_blob_sha256",
+        "idempotency_key",
+        "investigation_receipt_id",
+        "reason_code",
+        "resolved_language",
+        "resolved_line_end",
+        "resolved_line_start",
+        "resolved_qualified_symbol",
+        "resolved_relative_path",
+        "resolved_symbol_kind",
+        "resolved_symbol_signature",
+        "state",
+        "symbol_fingerprint",
+        "tooling"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "candidate_count",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "selector_fingerprint",
+        "source_ref",
+        "subject_version",
+        "submitted_by",
+        "target_revision",
+        "trust_level",
+        "workspace_state"
+      ],
+      "schema_required": [
+        "board_id",
+        "card_id",
+        "target_id",
+        "investigation_receipt_id",
+        "state",
+        "tooling",
+        "agent_observed_at",
+        "idempotency_key"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-target-resolution]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_get_implementation_overlaps": {
+      "rest": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps",
+        "handler": "get_implementation_overlaps",
+        "inventory_id": "api_routes:community:GET:/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps"
+      },
+      "use_case": "GetImplementationOverlapsUseCase",
+      "native_inputs": [
+        "board_id",
+        "card_id",
+        "include_informational"
+      ],
+      "path_owned": [
+        "board_id",
+        "card_id"
+      ],
+      "body_fields": [],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "card_id"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[get-overlaps]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_acknowledge_implementation_overlap": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps/acknowledgements",
+        "handler": "acknowledge_implementation_overlap",
+        "inventory_id": "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps/acknowledgements"
+      },
+      "use_case": "AcknowledgeImplementationOverlapUseCase",
+      "native_inputs": [
+        "board_id",
+        "card_id",
+        "disposition",
+        "justification",
+        "resolution_a_id",
+        "resolution_b_id",
+        "target_a_id",
+        "target_b_id"
+      ],
+      "path_owned": [
+        "board_id",
+        "card_id"
+      ],
+      "body_fields": [
+        "disposition",
+        "justification",
+        "resolution_a_id",
+        "resolution_b_id",
+        "target_a_id",
+        "target_b_id"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "created_at",
+        "created_by",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "card_id",
+        "target_a_id",
+        "target_b_id",
+        "resolution_a_id",
+        "resolution_b_id",
+        "disposition",
+        "justification"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[acknowledge-overlap]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_submit_implementation_target_execution_receipt": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
+        "handler": "submit_implementation_target_execution",
+        "inventory_id": "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts"
+      },
+      "use_case": "SubmitImplementationTargetExecutionUseCase",
+      "native_inputs": [
+        "actual_qualified_symbol",
+        "actual_relative_path",
+        "board_id",
+        "card_id",
+        "disposition",
+        "idempotency_key",
+        "justification",
+        "replacement_target_id",
+        "result_investigation_receipt_id",
+        "target_id"
+      ],
+      "path_owned": [
+        "board_id",
+        "card_id",
+        "target_id"
+      ],
+      "body_fields": [
+        "actual_qualified_symbol",
+        "actual_relative_path",
+        "disposition",
+        "idempotency_key",
+        "justification",
+        "replacement_target_id",
+        "result_investigation_receipt_id"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "result_declared_revision",
+        "result_workspace_state_id",
+        "source_ref",
+        "submitted_by",
+        "target_revision",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "card_id",
+        "target_id",
+        "result_investigation_receipt_id",
+        "disposition",
+        "justification",
+        "idempotency_key"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-target-execution]",
+      "formal_receipt_operation": true,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_mark_code_traceability_not_applicable": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-traceability-waivers",
+        "handler": "mark_code_traceability_not_applicable",
+        "inventory_id": "api_routes:community:POST:/api/v1/boards/{board_id}/code-traceability-waivers"
+      },
+      "use_case": "MarkCodeTraceabilityNotApplicableUseCase",
+      "native_inputs": [
+        "board_id",
+        "entity_id",
+        "entity_type",
+        "justification",
+        "reason_code",
+        "scope"
+      ],
+      "path_owned": [
+        "board_id"
+      ],
+      "body_fields": [
+        "entity_id",
+        "entity_type",
+        "justification",
+        "reason_code",
+        "scope"
+      ],
+      "server_owned": [
+        "acceptance_status",
+        "active",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "cleared_at",
+        "cleared_by",
+        "created_at",
+        "created_by",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "entity_type",
+        "entity_id",
+        "scope",
+        "reason_code",
+        "justification"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[mark-waiver]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    },
+    "okto_pulse_clear_code_traceability_not_applicable": {
+      "rest": {
+        "method": "DELETE",
+        "path": "/api/v1/boards/{board_id}/code-traceability-waivers/{waiver_id}",
+        "handler": "clear_code_traceability_not_applicable",
+        "inventory_id": "api_routes:community:DELETE:/api/v1/boards/{board_id}/code-traceability-waivers/{waiver_id}"
+      },
+      "use_case": "ClearCodeTraceabilityNotApplicableUseCase",
+      "native_inputs": [
+        "board_id",
+        "waiver_id"
+      ],
+      "path_owned": [
+        "board_id",
+        "waiver_id"
+      ],
+      "body_fields": [],
+      "server_owned": [
+        "acceptance_status",
+        "actor_id",
+        "actor_kind",
+        "attestor_actor_id",
+        "cleared_at",
+        "cleared_by",
+        "current_resolution_id",
+        "generation",
+        "payload_sha256",
+        "predecessor_receipt_id",
+        "receipt_generation",
+        "received_at",
+        "trust_level"
+      ],
+      "schema_required": [
+        "board_id",
+        "waiver_id"
+      ],
+      "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[clear-waiver]",
+      "formal_receipt_operation": false,
+      "native_input_mapping": {}
+    }
+  },
+  "scope": "Closed native MCP and REST inputs, scoped path fields, server ownership, shared Core use-case dispatch and preservation of the exact registered REST operation for each listed route. The retained suite also exercises selected requests, response projections, error envelopes, authorization and persistence. Field-level output and error equivalence for the whole catalog remains open."
+}

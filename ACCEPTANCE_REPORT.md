@@ -47,8 +47,8 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first fifteen
-groups recorded 3,734 passes, 24 failures and two skips in 3,760 cases.
+7,860 cases across 33 groups under the broad test selection. The first sixteen
+groups recorded 3,991 passes, 24 failures and two skips in 4,017 cases.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -96,7 +96,8 @@ retained v10 manifest. The tag and Lite had identical SQL for all
 258 cases and the fourteenth passed all 251. The fifteenth passed 244 cases.
 Its source guard still expected the old package path. The monorepo-aware
 guard checks the imported Grafx provider against this checkout. All 42 tests
-in the provider's real Grafx active-set module passed in the retest.
+in the provider's real Grafx active-set module passed in the retest. The
+sixteenth group passed all 257 cases.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
@@ -661,6 +662,18 @@ field-level mappings and equivalence evidence for partly mapped tools are in pro
 [Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
 [scenario removal evidence](inventory/r5-scenario-rest-preservation.json).
 
+All 19 Code Traceability transport input comparisons passed on the pinned
+tags and in Lite. The check compared closed fields, path identifiers and
+server ownership and verified delegation to the same Core use cases.
+Seventeen retained REST destinations now carry that evidence in the
+crosswalk. Both formal receipt operations still have their optional native
+REST paths. The broader Lite selection passed 68 cases. The tagged
+comparison passed 28 of 30. Its greenfield REST probe returned HTTP 503
+and the investigation start fixture lacked the writer transaction method.
+Both passed on Lite. Complete output equivalence for the wider catalog
+remains open under A44.
+[Code Traceability transport evidence](inventory/r5-code-traceability-transport-crosswalk.json).
+
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies
 `offset` or `limit`. Five page requests returned identical native MCP and REST
@@ -1142,6 +1155,16 @@ passed all 33 cases after adding the inconclusive report assertion.
 The rebuilt wheel matched the source and verified initialization, restart
 and full backup restoration from an isolated installation.
 [Bug regression and invalidation evidence](inventory/r5-native-scenario-scope-progress-verification.json).
+
+An older Lite declaration had resumed counting when a scenario's original
+text was restored. The stored report now binds to the Spec edition and
+native verification generation. MCP and both REST scope projections
+kept the earlier result stale after restoration. A cosmetic edit kept
+the result current. The corrective gate accepted the stale scenario as
+pending work and refused the same scenario while its result was current.
+The original MCP receipt still replayed its stored response. Focused
+selections passed 46 Community cases and 116 Core cases.
+[Declared scenario verification](inventory/r5-lite-declared-scenario-authority.json).
 
 A23 and A84 passed on the pinned baseline and the installed Lite wheel.
 The native Ideation, Refinement and Spec routes confirmed Knowledge creation,

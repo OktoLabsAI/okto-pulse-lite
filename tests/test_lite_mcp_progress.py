@@ -28,6 +28,7 @@ from pulse_lite.inbound import lite_mcp_progress
 from pulse_lite.api import scope_progress as scope_api
 from pulse_lite.api import specs as specs_api
 
+from test_lite_progress_storage import install_scenario_authority
 from test_skm_spec_dependency_persistence import _database, _register_effect_ports
 
 
@@ -35,6 +36,7 @@ from test_skm_spec_dependency_persistence import _database, _register_effect_por
 async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_path: Path, monkeypatch):
     monkeypatch.setattr("pulse_lite.adapters.sqlalchemy_lite_progress._PROGRESS_BATCH_SIZE", 1)
     engine, factory = await _database(tmp_path / "lite-mcp-progress.db")
+    await install_scenario_authority(engine)
     _register_effect_ports()
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     register_structured_spec_store(CommunitySqlAlchemyStructuredSpecStore())
@@ -255,6 +257,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
                 await uow.begin_write()
                 spec_row = await session.get(Spec, "spec")
+                original_scenario = dict(spec_row.test_scenarios[0])
                 spec_row.acceptance_criteria = [
                     *spec_row.acceptance_criteria, {"id": "additional", "text": "Show the saved item"},
                 ]
@@ -283,6 +286,20 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             assert current_board["validation"] == {"completed": 0, "total": 2, "percent": 0}
             obsolete = await report(**{**competing, "expected_revision": 3}, request_id="old-scope")
             assert obsolete.isError and obsolete.structuredContent["error"]["details"]["reason"] == "spec_revision_changed"
+
+            async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+                await uow.begin_write()
+                spec_row = await session.get(Spec, "spec")
+                spec_row.test_scenarios = [original_scenario]
+                await uow.commit()
+            restored = (await guide("spec", "spec")).structuredContent
+            assert restored["metrics"]["validation"] == changed["metrics"]["validation"]
+            assert "scenario_stale" in {item["kind"] for item in restored["pending"]}
+            restored_scope = (await rest_client.get(scope_path)).json()
+            restored_board = (await rest_client.get(board_path)).json()
+            assert restored_scope["validation"] == restored["metrics"]["validation"]
+            assert restored_board["validation"] == current_board["validation"]
+            assert (await report(**arguments)).structuredContent == payload
 
             async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
                 await uow.begin_write()

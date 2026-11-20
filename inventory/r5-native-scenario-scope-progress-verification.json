@@ -173,7 +173,22 @@
       "core_import_rows": 8185,
       "community_to_core_import_rows": 1519,
       "direct_dependency_rows": 30,
-      "zero_limit_budgets": 8
+      "zero_limit_budgets": 8,
+      "regression": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1,
+        "junit": {
+          "path": "D:/tmp/r5q/native-bug-progress-f16-closure/junit.xml",
+          "sha256": "cd6322d5364ad03440d0617ae8cba7e02994ad0b08da0d08499246b34474e1c2"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/native-bug-progress-f16-closure/pytest.log",
+          "sha256": "a3986bbce3e108ad97211ebdfff257e398e0674e79bdbc1a01a1d75a7ac548b2"
+        }
+      }
     },
     "installed_wheel": {
       "runtime_commit": "e26b132bb00ef441f6f9e8734e23e292e311cee0",

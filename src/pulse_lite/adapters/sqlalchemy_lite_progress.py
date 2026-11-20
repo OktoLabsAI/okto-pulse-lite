@@ -6,9 +6,10 @@ from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import delete, func, literal, literal_column, or_, select
+from sqlalchemy import and_, case, delete, exists, func, literal, literal_column, or_, select
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 
 from core.application.lite_scope_progress import AuthoredProgressScope, ProgressObservation, resolve_authored_progress_scope
 from core.application.use_cases.base import ActorContext
@@ -21,6 +22,7 @@ from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, AppSetting, Board, Card, Comment, DomainEventRow, Ideation, IdeationQAItem,
     LiteCardProgressRevisionRow, LiteCorrectiveLinkRow, LiteMutationReceiptRow,
     LiteProgressResultRow, QAItem, Refinement, RefinementQAItem, Spec, SpecQAItem,
+    VerificationScenarioStateRow,
 )
 from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
 
@@ -37,6 +39,15 @@ _THREAD_PARENTS = {"card": Card, "ideation": Ideation, "refinement": Refinement,
 _QUESTION_MODELS = {"card": QAItem, "ideation": IdeationQAItem, "refinement": RefinementQAItem, "spec": SpecQAItem}
 _PROJECT_GRAPH_PREFIX = "lite.project.pending_graph."
 _PROGRESS_BATCH_SIZE = 32
+_SCENARIO_AUTHORITY_KEY = "_scenario_authority"
+
+
+def _current_scenario_authority():
+    state = VerificationScenarioStateRow
+    return and_(
+        state.board_id == Spec.board_id, state.spec_id == Spec.id,
+        state.spec_edition == Spec.edition, state.deleted.is_(False),
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -178,6 +189,25 @@ class CommunityLiteProgressStore:
         )
         return {(row.kind, row.item_id): row for row in rows}
 
+    @staticmethod
+    def _declared_results(board_id: str, spec_ids: list[str]):
+        result, state = LiteProgressResultRow, VerificationScenarioStateRow
+        earlier = aliased(state)
+        previous_edition = exists(select(earlier.scenario_id).where(
+            earlier.board_id == result.board_id, earlier.spec_id == result.spec_id,
+            earlier.scenario_id == result.item_id, earlier.spec_edition < Spec.edition,
+        ).correlate(result, Spec))
+        return select(
+            result.spec_id, result.kind, result.item_id, result.card_id, result.subject_digest,
+            result.result, result.reported_at, state.scenario_sha256,
+            state.spec_edition, state.generation,
+            case((state.generation == 1, previous_edition), else_=False).label("previous_edition"),
+        ).select_from(result).join(
+            Spec, and_(Spec.board_id == result.board_id, Spec.id == result.spec_id),
+        ).outerjoin(
+            state, and_(_current_scenario_authority(), result.kind == "scenario", state.scenario_id == result.item_id),
+        ).where(result.board_id == board_id, result.spec_id.in_(spec_ids))
+
     async def authored_scope(
         self, *, board_id: str, spec_id: str, include_corrections: bool = True,
     ) -> AuthoredProgressScope | None:
@@ -256,13 +286,7 @@ class CommunityLiteProgressStore:
             for link in links:
                 corrections[link.spec_id].append(link)
             observations = defaultdict(list)
-            for row in await self.session.execute(
-                select(LiteProgressResultRow.spec_id, LiteProgressResultRow.kind, LiteProgressResultRow.item_id,
-                       LiteProgressResultRow.card_id, LiteProgressResultRow.subject_digest,
-                       LiteProgressResultRow.result, LiteProgressResultRow.reported_at).where(
-                    LiteProgressResultRow.board_id == board_id, LiteProgressResultRow.spec_id.in_(spec_ids),
-                )
-            ):
+            for row in await self.session.execute(self._declared_results(board_id, spec_ids)):
                 observations[row.spec_id].append(row)
             native = await CommunityVerificationCurrentnessStore(self.session).read_operational_results(
                 board_id=board_id, spec_ids=spec_ids,
@@ -385,18 +409,33 @@ class CommunityLiteProgressStore:
     async def observations(
         self, scope: AuthoredProgressScope, *, board_id: str, spec_id: str,
     ) -> dict[tuple[str, str], ProgressObservation]:
-        heads = await self.results(board_id=board_id, spec_id=spec_id)
+        declared = await self.session.execute(self._declared_results(board_id, [spec_id]))
         native = await CommunityVerificationCurrentnessStore(self.session).read_operational_results(
             board_id=board_id, spec_ids=[spec_id],
         )
-        return self._observations(scope, heads.values(), native.get(spec_id, {}))
+        return self._observations(scope, declared, native.get(spec_id, {}))
+
+    @staticmethod
+    def _declared_status(row) -> str:
+        if row.kind == "scenario":
+            if row.scenario_sha256 is None or row.subject_digest != "sha256:" + row.scenario_sha256:
+                return "stale"
+            current = {"edition": row.spec_edition, "generation": row.generation}
+            if _SCENARIO_AUTHORITY_KEY in row.result:
+                if row.result[_SCENARIO_AUTHORITY_KEY] != current:
+                    return "stale"
+            elif row.generation != 1 or row.previous_edition:
+                # Old Lite rows are unambiguous only before a scope reset.
+                return "stale"
+        return row.result["status"]
 
     @staticmethod
     def _observations(scope, declared, native):
-        heads = {(row.kind, row.item_id): row for row in declared}
         observations = {
-            key: ProgressObservation(row.card_id, row.subject_digest, row.result["status"], row.reported_at)
-            for key, row in heads.items()
+            (row.kind, row.item_id): ProgressObservation(
+                row.card_id, row.subject_digest, CommunityLiteProgressStore._declared_status(row), row.reported_at,
+            )
+            for row in declared
         }
         for scenario_id, outcome in native.items():
             subject = scope.scenarios.get(scenario_id)
@@ -404,9 +443,9 @@ class CommunityLiteProgressStore:
             if subject is None or subject.digest != digest:
                 continue
             key = ("scenario", scenario_id)
-            declared_result = heads.get(key)
-            if (declared_result is None or declared_result.subject_digest != digest
-                    or (outcome.recorded_at is not None and outcome.recorded_at > declared_result.reported_at)):
+            observation = observations.get(key)
+            if (observation is None or observation.digest != digest or observation.status == "stale"
+                    or (outcome.recorded_at is not None and outcome.recorded_at > observation.observed_at)):
                 observations[key] = ProgressObservation(None, digest, outcome.status, outcome.observed_at)
         return observations
 
@@ -414,6 +453,18 @@ class CommunityLiteProgressStore:
         self, *, actor: ActorContext, board_id: str, spec_id: str, card_id: str,
         kind: str, item_id: str, subject_digest: str, result: dict,
     ) -> None:
+        if kind == "scenario":
+            state = VerificationScenarioStateRow
+            authority = (await self.session.execute(select(state.spec_edition, state.generation)
+                .join(Spec, _current_scenario_authority()).where(
+                    state.board_id == board_id, state.spec_id == spec_id, state.scenario_id == item_id,
+                    state.scenario_sha256 == subject_digest.removeprefix("sha256:"),
+                ))).one_or_none()
+            if authority is None:
+                raise LiteMutationConflict("scenario_revision_changed")
+            result = {**result, _SCENARIO_AUTHORITY_KEY: {
+                "edition": authority.spec_edition, "generation": authority.generation,
+            }}
         fields = {
             "card_id": card_id,
             "subject_digest": subject_digest,

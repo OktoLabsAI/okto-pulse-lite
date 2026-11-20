@@ -25,7 +25,9 @@
     },
     "A1-05": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-lite-declared-scenario-authority.json"
+      ]
     },
     "A1-06": {
       "disposition": "MODIFY",
@@ -33,7 +35,9 @@
     },
     "A1-07": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-lite-declared-scenario-authority.json"
+      ]
     },
     "A1-08": {
       "disposition": "KEEP",
@@ -48169,7 +48173,8 @@
     "mcp_tools:core:okto_pulse_acknowledge_implementation_overlap": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_activate_default_board_config_version": {
@@ -48385,7 +48390,8 @@
     "mcp_tools:core:okto_pulse_clear_code_traceability_not_applicable": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_clear_resource_not_applicable": {
@@ -48472,7 +48478,8 @@
     "mcp_tools:core:okto_pulse_create_implementation_target": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_refinement": {
@@ -48770,13 +48777,15 @@
     "mcp_tools:core:okto_pulse_get_code_evidence": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_code_investigation_receipt": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_current_quality_assessment": {
@@ -48861,7 +48870,8 @@
     "mcp_tools:core:okto_pulse_get_implementation_overlaps": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_my_profile": {
@@ -49254,7 +49264,8 @@
     "mcp_tools:core:okto_pulse_link_code_evidence": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_link_story_to_ideation": {
@@ -49352,7 +49363,8 @@
     "mcp_tools:core:okto_pulse_list_code_evidence": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_comments": {
@@ -49401,7 +49413,8 @@
     "mcp_tools:core:okto_pulse_list_implementation_targets": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_integration_requirements": {
@@ -49535,7 +49548,8 @@
     "mcp_tools:core:okto_pulse_mark_code_traceability_not_applicable": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_mark_resource_not_applicable": {
@@ -49723,7 +49737,8 @@
     "mcp_tools:core:okto_pulse_set_code_evidence_disposition": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_set_default_design_system": {
@@ -49747,7 +49762,8 @@
     "mcp_tools:core:okto_pulse_start_code_investigation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_submit_checklist_execution": {
@@ -49759,7 +49775,8 @@
     "mcp_tools:core:okto_pulse_submit_code_evidence": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_submit_code_investigation_receipt": {
@@ -49779,7 +49796,8 @@
     "mcp_tools:core:okto_pulse_submit_implementation_target_resolution": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_submit_spec_evaluation": {
@@ -49803,7 +49821,8 @@
     "mcp_tools:core:okto_pulse_supersede_code_evidence": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_transition_amendment_revision": {
@@ -49821,7 +49840,8 @@
     "mcp_tools:core:okto_pulse_unlink_code_evidence": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_unlink_guideline_from_board": {
@@ -49869,7 +49889,8 @@
     "mcp_tools:core:okto_pulse_update_implementation_target": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-code-traceability-transport-crosswalk.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_my_profile": {

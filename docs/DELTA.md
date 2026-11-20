@@ -144,6 +144,18 @@ inconclusive current observation as blocked. Prior generations and
 editions remain available through native history.
 [Native scenario progress verification](../inventory/r5-native-scenario-scope-progress-verification.json).
 
+A Lite scenario report now records the current Spec edition and native
+verification generation in its stored result. The public request, response
+and immutable replay receipt retain their existing shapes. A material
+edit, reset or edition change invalidates the previous generation, even if
+the edited text is later restored. A cosmetic change retains credit.
+Earlier result rows without this metadata retain credit when the scenario
+is still in its first generation and has no earlier edition. Ambiguous
+prior results remain stored and read as stale until a new report.
+The Card, Spec and Board views and the corrective assignment gate use
+the same current observation.
+[Declared scenario verification](../inventory/r5-lite-declared-scenario-authority.json).
+
 The retained Card status and Readiness scenario runners resolve the
 Community test sources from the monorepo or an explicitly configured
 checkout. The Card runner isolates nested Pytest runs and checks the Core

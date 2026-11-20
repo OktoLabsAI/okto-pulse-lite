@@ -1,0 +1,71 @@
+{
+  "candidate_parent": "272a77f0",
+  "authority": [
+    "M05",
+    "M06",
+    "M07",
+    "K15",
+    "A1-05",
+    "A1-07",
+    "A54",
+    "A55",
+    "A79",
+    "A80"
+  ],
+  "red_control": {
+    "observed": "The restored scenario digest gave an older declaration 100 percent validation.",
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 0,
+    "junit": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-red/junit.xml",
+      "sha256": "9dcc13aa9f8d98228c3895bc4a08821b2e2f6773b249ade5613ef0a0dc83af1a"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-red/pytest.log",
+      "sha256": "be143f0e862ce69e04f7be886b473548a1a184f17415f84b1715be633001c344"
+    }
+  },
+  "community_regression": {
+    "tests": 46,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 46,
+    "junit": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-final/junit.xml",
+      "sha256": "e739be28087c05f85ad96c12d3e0a7b3082f2974d7f507b6e0ac1d2f76ad9d72"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-final/pytest.log",
+      "sha256": "5909f09bd0669c64788d7633f6a7f5898e30affe9cb326a2adb120072f4b7ff5"
+    }
+  },
+  "retained_core_regression": {
+    "tests": 116,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 116,
+    "junit": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-core/junit.xml",
+      "sha256": "e45e2324c731c70e607caf7b5f2fb7842659c6e98556b0988253bf3c76f05fc6"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-core/pytest.log",
+      "sha256": "fc6726db41b5d9194b2656e59a4472edafcb8077cc1d3e4536c615f1af606891"
+    }
+  },
+  "verification": [
+    "The original declaration stays stale when its scenario text changes and is restored. MCP, Spec REST and Board REST agree.",
+    "The original request ID replays its immutable response without changing current progress.",
+    "A valid prior-format result stays current in unbroken scope, including cosmetic edits. It stays stored after an edition change and is reported as stale.",
+    "A new declaration stores its current native verification generation and restores current credit.",
+    "Corrective work can take an invalidated regression scenario after a semantic edit and exact restoration. A current passing scenario remains ineligible for assignment.",
+    "The fixture registers native SQLite verification triggers. The runtime uses the existing tables, triggers and JSON result column."
+  ],
+  "public_contract": "The stored authority is private metadata. Public schemas and durable replay envelopes keep their existing fields.",
+  "installed_check": "The new wheel is being qualified outside the source checkout."
+}

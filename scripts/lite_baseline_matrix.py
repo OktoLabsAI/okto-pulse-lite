@@ -48,15 +48,19 @@ SPEC_VALIDATION_TEST_EVIDENCE = (
     "tests/test_spec_planning_policy_parity.py"
 )
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
+DECLARED_SCENARIO_EVIDENCE = "inventory/r5-lite-declared-scenario-authority.json"
 GATE_TEST_EVIDENCE = {
     "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
-    "board_setting:delivery_evidence_gate": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
+    "board_setting:delivery_evidence_gate": (
+        f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}"
+    ),
     "board_setting:require_task_validation": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
     "board_setting:require_spec_validation": (
         f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}"
     ),
     "board_setting:require_test_task_for_bug": (
-        f"{GATE_POLICY_VERIFICATION}; inventory/r5-native-scenario-scope-progress-verification.json"
+        f"{GATE_POLICY_VERIFICATION}; inventory/r5-native-scenario-scope-progress-verification.json; "
+        f"{DECLARED_SCENARIO_EVIDENCE}"
     ),
     "board_setting:require_ideation_ambiguity_gate": AMBIGUITY_GATE_VERIFICATION,
     "board_setting:max_ideation_ambiguity": AMBIGUITY_GATE_VERIFICATION,
@@ -2114,8 +2118,20 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
     for route_id, symbols in used_by_route.items():
         for symbol in symbols:
             routes_by_use_case[symbol].append(route_id)
+    verified_rest = dict(VERIFIED_REST_DESTINATIONS)
+    traceability_evidence = INVENTORY / "r5-code-traceability-transport-crosswalk.json"
+    if traceability_evidence.is_file():
+        for tool, item in read_json(traceability_evidence)["operations"].items():
+            if item["formal_receipt_operation"]:
+                continue
+            route = item["rest"]
+            verified_rest[tool.removeprefix("okto_pulse_")] = (
+                (f"{route['method']}:{route['path']}",),
+                "closed input, field ownership and shared Core dispatch",
+                f"{item['test']}; inventory/{traceability_evidence.name}",
+            )
     known = {row["name"].removeprefix("okto_pulse_") for row in tools}
-    if unknown := (mcp_mapping.keys() | FORMAL_REMOVALS.keys() | VERIFIED_REST_DESTINATIONS.keys()) - known:
+    if unknown := (mcp_mapping.keys() | FORMAL_REMOVALS.keys() | verified_rest.keys()) - known:
         raise ValueError(f"Unknown baseline tools: {sorted(unknown)}")
     route_ids = {route["id"] for route in routes} | {
         rest_destination_id(route) for route in LITE_REST_DESTINATIONS
@@ -2151,8 +2167,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
         shared_routes = sorted({route for symbol in use_cases for route in routes_by_use_case[symbol]})
         verified_routes = []
         verification = "PENDING implementation and equivalence tests"
-        if name in VERIFIED_REST_DESTINATIONS:
-            method_routes, mapping, test = VERIFIED_REST_DESTINATIONS[name]
+        if name in verified_rest:
+            method_routes, mapping, test = verified_rest[name]
             verified_routes = [rest_destination_id(route) for route in method_routes]
             if destination == "FORMAL_REMOVAL" or not route_ids.issuperset(verified_routes):
                 raise ValueError(f"Invalid verified REST destinations for {old_tool}: {verified_routes}")

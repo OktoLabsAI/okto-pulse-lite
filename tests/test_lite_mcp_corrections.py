@@ -19,12 +19,14 @@ from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound import lite_mcp_relation
 
 from test_lite_mcp_spec_children import _draft_spec
+from test_lite_progress_storage import install_scenario_authority
 from test_skm_spec_dependency_persistence import _database, _register_effect_ports
 
 
 @pytest.mark.asyncio
 async def test_corrective_bug_handles_explicit_pending_work_without_reopening_origin(tmp_path, monkeypatch):
     engine, factory = await _database(tmp_path / "lite-corrects.db")
+    await install_scenario_authority(engine)
     _register_effect_ports()
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     register_amendment_revision_store(CommunitySqlAlchemyAmendmentRevisionStore())
@@ -185,13 +187,26 @@ async def test_corrective_bug_handles_explicit_pending_work_without_reopening_or
                                  operation="remove", reason="Retain the completed work")
             assert refused.structuredContent["error"]["details"]["reason"] == "corrective_item_completed"
 
+            alternate = {"source": {"type": "bug", "id": "alternate"}, "scenario_ids": ["regression"]}
+            current = await link("refuse-current-regression", 1, **alternate)
+            assert current.structuredContent["error"]["details"]["reason"] == "corrective_item_completed"
+            for then in ("Another behavior is required", "It handles the case"):
+                async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+                    await uow.begin_write()
+                    spec_row = await session.get(Spec, "spec")
+                    spec_row.test_scenarios = [{**spec_row.test_scenarios[0], "then": then}]
+                    await uow.commit()
+            stale = await link("assign-stale-regression", 1, **alternate)
+            assert not stale.isError, stale.content
+            assert (await guide("bug", "alternate"))["metrics"]["validation"]["completed"] == 0
+
         async with factory() as session:
             assert (await session.get(Card, "task")).status == CardStatus.DONE
             assert (await session.get(Card, "fix")).origin_task_id == "task"
             assert (await session.get(Card, "fix")).status == CardStatus.NOT_STARTED
             assert (await session.get(Spec, "spec")).acceptance_criteria == authored_criteria
             links = (await session.scalars(select(LiteCorrectiveLinkRow))).all()
-            assert len(links) == 2
+            assert len(links) == 3
             old = next(row for row in links if row.removed_at)
             assert old.removal_reason == "Define the corrective scope" and old.removed_by == "operator"
     finally:
