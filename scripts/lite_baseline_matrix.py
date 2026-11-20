@@ -712,6 +712,10 @@ FILE_DELTAS = {
         "M02/M11/R08/K17",
         "Verify that the native semantic cache distinguishes similarity and confidence filters.",
     ),
+    ("community", "tests/test_evidence_recovery.py"): (
+        "M01/K15",
+        "Supply the existing verification reservation contract in the retained evidence recovery fixture.",
+    ),
     ("core", "src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py"): RESOURCE_ACTIONS_DELTA,
     ("community", "src/okto_pulse/community/api/amendment_revisions.py"): AMENDMENT_COVERAGE_DELTA,
     ("community", "frontend/src/components/kanban/PathBRemediationPanel.tsx"): AMENDMENT_COVERAGE_DELTA,

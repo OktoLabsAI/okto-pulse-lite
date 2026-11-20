@@ -12,6 +12,7 @@ from pulse_lite.adapters.test_evidence import (
     CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier,
     CommunityTestVerificationReportIssuer,
 )
+from core.domain.verification_currentness import VerificationContext
 from core.ports.test_evidence import TestVerificationReportRequest as Request
 from verification_report_fixtures import report
 from core.models.schemas import TestScenarioEvidence as Evidence
@@ -19,9 +20,17 @@ from core.models.schemas import TestScenarioEvidence as Evidence
 
 async def issue(root):
     ledger = CommunityEvidenceLedger(evidence_root=root)
-    issued = await CommunityTestVerificationReportIssuer(ledger=ledger).admit(Request(
-        board_id='board-a', spec_id='spec-a', scenario_id='scenario-a',
-        scenario_sha256='sha256:' + 'a' * 64, actor_id='reviewer', report=report()))
+    context = VerificationContext(
+        board_id="board-a", spec_id="spec-a", spec_edition=1, scenario_id="scenario-a",
+        scenario_sha256="a" * 64, verification_method="inspection",
+        reservation_id="receipt-recovery-test", generation=1, ordinal=1,
+    )
+    request = Request(
+        board_id=context.board_id, spec_id=context.spec_id, scenario_id=context.scenario_id,
+        scenario_sha256=f"sha256:{context.scenario_sha256}", actor_id="reviewer",
+        report=report(), verification_context=context,
+    )
+    issued = await CommunityTestVerificationReportIssuer(ledger=ledger).admit(request)
     return ledger, dict(issued.evidence)
 
 

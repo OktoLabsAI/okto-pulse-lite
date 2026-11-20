@@ -6338,7 +6338,7 @@ files:community:tests/test_e2e043_shutdown_budgets.py,community,tests/test_e2e04
 files:community:tests/test_e2e043_spec_version_fences.py,community,tests/test_e2e043_spec_version_fences.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_entity_export_rich_media.py,community,tests/test_entity_export_rich_media.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_entity_exports.py,community,tests/test_entity_exports.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_evidence_recovery.py,community,tests/test_evidence_recovery.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_evidence_recovery.py,community,tests/test_evidence_recovery.py,,MODIFY,M01/K15,Supply the existing verification reservation contract in the retained evidence recovery fixture.
 files:community:tests/test_evidence_v2_adapter.py,community,tests/test_evidence_v2_adapter.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_exact_rebuild_relational_ack_adapter.py,community,tests/test_exact_rebuild_relational_ack_adapter.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_execution_contract_adoption.py,community,tests/test_execution_contract_adoption.py,,KEEP,DEFAULT KEEP,Baseline preservation

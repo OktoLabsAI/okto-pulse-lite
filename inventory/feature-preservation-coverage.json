@@ -2,8 +2,8 @@
   "total_inventory": 30300,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26802,
-    "MODIFY": 3495,
+    "KEEP": 26801,
+    "MODIFY": 3496,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -25365,7 +25365,7 @@
       "evidence": []
     },
     "files:community:tests/test_evidence_recovery.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_evidence_v2_adapter.py": {
