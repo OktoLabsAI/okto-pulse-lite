@@ -358,6 +358,33 @@ describe('Header Board settings resource automation', () => {
     expect(Object.prototype.hasOwnProperty.call(payload, 'skip_task_requirement_link_gate_global')).toBe(false);
   });
 
+  it('loads saved closeout and graph query policies and patches only the changed control', async () => {
+    boardState.currentBoard = boardWith({
+      missing_link_gate: 'blocking',
+      bug_learning_closeout: 'blocking',
+      kg_query_timeout_ms: 24000,
+    });
+    renderOpenHeader();
+    const missingReferences = screen.getByRole('combobox', { name: 'Missing reference closeout' });
+    const bugLearning = screen.getByRole('combobox', { name: 'Bug Learning closeout' });
+    const queryTimeout = screen.getByRole('spinbutton', { name: 'Graph query timeout (ms)' });
+
+    expect(missingReferences).toHaveValue('blocking');
+    expect(bugLearning).toHaveValue('blocking');
+    expect(queryTimeout).toHaveValue(24000);
+
+    fireEvent.change(missingReferences, { target: { value: 'advisory' } });
+    fireEvent.change(bugLearning, { target: { value: 'advisory' } });
+    fireEvent.change(queryTimeout, { target: { value: '25000' } });
+    fireEvent.blur(queryTimeout);
+
+    await waitFor(() => expect(apiMock.updateBoard.mock.calls).toEqual([
+      ['board-1', { settings: { missing_link_gate: 'advisory' } }],
+      ['board-1', { settings: { bug_learning_closeout: 'advisory' } }],
+      ['board-1', { settings: { kg_query_timeout_ms: 25000 } }],
+    ]));
+  });
+
   it('opens board settings in the standard modal shell', () => {
     renderOpenHeader();
 
