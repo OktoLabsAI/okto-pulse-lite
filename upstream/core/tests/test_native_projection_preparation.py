@@ -1,11 +1,34 @@
 """Native preparation, metadata and terminal cleanup survive retirement removal."""
 from datetime import datetime
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 
+from core.application.processors import architecture_association_projection
 from core.application.processors import consolidation as live
+from core.domain.architecture_candidates import project_architecture_candidates
 from native_projection_test_support import spec, persistence, prepare_projection
+
+
+@pytest.fixture
+def spec_without_architecture(monkeypatch):
+    def create(**fields):
+        artifact = spec(edition=1, version=1, **fields)
+        store = SimpleNamespace(
+            get=AsyncMock(return_value=artifact),
+            list_architecture_decisions=AsyncMock(return_value=()),
+        )
+        population = project_architecture_candidates(
+            board_id=artifact.board_id, spec_id=artifact.id,
+            spec_edition=artifact.edition, designs=(), source_complete=True,
+        )
+        monkeypatch.setattr(architecture_association_projection, 'get_structured_spec_store', lambda: store)
+        monkeypatch.setattr(architecture_association_projection, 'load_spec_architecture_candidates',
+                            AsyncMock(return_value=population))
+        return artifact
+
+    return create
 
 
 @pytest.mark.asyncio
@@ -13,8 +36,8 @@ from native_projection_test_support import spec, persistence, prepare_projection
     ('integration_requirements', 'integration_requirement', 'ir_requirement'),
     ('observability_requirements', 'observability_requirement', 'or_requirement'),
 ])
-async def test_declared_requirement_links_reach_live_admission(monkeypatch, collection, section, rule):
-    artifact = spec(technical_requirements=[{'id': 'tr-one', 'text': 'Technical condition'}],
+async def test_declared_requirement_links_reach_live_admission(monkeypatch, spec_without_architecture, collection, section, rule):
+    artifact = spec_without_architecture(technical_requirements=[{'id': 'tr-one', 'text': 'Technical condition'}],
         **{collection: [{'id': 'source-one', 'title': 'Declared source', 'status': 'active',
                         'linked_requirements': ['fr-one', 'tr-one']}]})
     port = persistence(artifact)
@@ -48,8 +71,9 @@ async def test_declared_requirement_links_reach_live_admission(monkeypatch, coll
 
 
 @pytest.mark.asyncio
-async def test_live_admission_preserves_source_dates_and_root_metadata(monkeypatch):
-    port = persistence(spec(created_at=datetime(2001, 1, 2), updated_at=datetime(2002, 1, 3)))
+async def test_live_admission_preserves_source_dates_and_root_metadata(monkeypatch, spec_without_architecture):
+    artifact = spec_without_architecture(created_at=datetime(2001, 1, 2), updated_at=datetime(2002, 1, 3))
+    port = persistence(artifact)
 
     class Captured(Exception):
         pass

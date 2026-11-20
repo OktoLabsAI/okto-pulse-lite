@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26644,
-    "MODIFY": 3683,
+    "KEEP": 26641,
+    "MODIFY": 3686,
     "REMOVE": 3
   },
   "surfaces": {
@@ -39695,8 +39695,10 @@
       "evidence": []
     },
     "files:core:tests/test_native_projection_preparation.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "files:core:tests/test_native_runtime_budget.py": {
       "disposition": "KEEP",
@@ -99097,12 +99099,16 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_native_projection_preparation.py#test_declared_requirement_links_reach_live_admission": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "test_baseline:core:tests/test_native_projection_preparation.py#test_live_admission_preserves_source_dates_and_root_metadata": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "test_baseline:core:tests/test_native_projection_preparation.py#test_terminal_refinement_cleans_only_its_owned_set_without_reviving_root": {
       "disposition": "KEEP",

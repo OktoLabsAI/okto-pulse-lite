@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the seventh completed shard, with targeted retests of the fourth, fifth and seventh shard failures. Later shards remain open.",
+  "scope": "Community qualification through the eighth completed shard. Earlier failures have targeted retests. Shard 08 failures and later shards remain under review.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -193,6 +193,55 @@
       "passed": 50,
       "junit_sha256": "1425074b2d7212a104e4d53489d50cb85d4a289f5f6fc09ad38dc23c1008259d",
       "log_sha256": "184e32022c1598ca37ae2aba806a4215083d216d2982e227db49af1d1ec16c7d"
+    },
+    "eighth_completed_shard": {
+      "event": "shard_finished",
+      "pid": 37360,
+      "exit": 1,
+      "seconds": 915.75,
+      "output_sha256": "688be03808896579ff1b16d3d6e2ea32de6bb77512f0b5e8a0190e6a83cc3a6c",
+      "shard": "08",
+      "expected": 236,
+      "junit_sha256": "3141b8978eed5e97e7f8d529eafc67ba94ca83b90909aff2f195dca65f4fe2fd",
+      "results": {
+        "tests": 236,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failure_cases": [
+        {
+          "node": "tests.test_delivery_batch::test_native_rest_mcp_batch_replay_and_entry_errors",
+          "reason": "AttributeError: 'types.SimpleNamespace' object has no attribute 'begin_write'"
+        },
+        {
+          "node": "tests.test_delivery_contributions::test_mixed_declarations_persist_and_gate_matches_rollup",
+          "reason": "AssertionError: assert {'percent': N...nted': 0, ...} == {'percent': 2...fied': 0, ...}"
+        },
+        {
+          "node": "tests.test_delivery_progress::test_dirty_progress_durable_replay_no_credit_or_version_change",
+          "reason": "assert 2 == 1"
+        },
+        {
+          "node": "tests.test_delivery_progress::test_rest_and_mcp_share_progress_writer_and_replay",
+          "reason": "AttributeError: 'types.SimpleNamespace' object has no attribute 'begin_write'"
+        },
+        {
+          "node": "tests.test_delivery_readiness_authorization::test_authority_batch_query_count_is_independent_of_card_count[False-native_schema]",
+          "reason": "AssertionError: assert 22 == 18"
+        },
+        {
+          "node": "tests.test_delivery_readiness_authorization::test_authority_batch_query_count_is_independent_of_card_count[True-native_schema]",
+          "reason": "AssertionError: assert 24 == 20"
+        }
+      ]
+    },
+    "first_eight_shard_results": {
+      "tests": 1996,
+      "passed": 1985,
+      "failures": 10,
+      "errors": 0,
+      "skipped": 1
     }
   }
 }

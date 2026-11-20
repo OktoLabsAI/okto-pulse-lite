@@ -93,9 +93,6 @@
     "test_r6_imp3_schema_safe_and_graph_layer_echo": 6
   },
   "shared_failures_pending": [
-    "test_native_projection_preparation::test_declared_requirement_links_reach_live_admission[integration_requirements-integration_requirement-ir_requirement]",
-    "test_native_projection_preparation::test_declared_requirement_links_reach_live_admission[observability_requirements-observability_requirement-or_requirement]",
-    "test_native_projection_preparation::test_live_admission_preserves_source_dates_and_root_metadata",
     "test_test_scenario_lifecycle::test_done_spec_test_card_can_record_evidence_then_move_done",
     "test_test_scenario_lifecycle::test_rest_status_endpoint_gate_and_scoped",
     "test_test_scenario_lifecycle::test_status_allowed_in_progress_blocked_validated_done",
@@ -104,5 +101,20 @@
     "test_test_scenario_lifecycle::test_status_path_does_not_call_update_spec",
     "test_test_scenario_lifecycle::test_status_path_preserves_non_target_scenarios"
   ],
-  "scope": "Paired frozen controls and the focused R5 test recovery. Broad qualification remains open."
+  "scope": "Paired frozen controls and the focused R5 test recovery. Broad qualification remains open.",
+  "native_projection_retest": {
+    "fixture_parent_commit": "5dd2f695",
+    "test_count": 56,
+    "passed": 56,
+    "recovered_cases": [
+      "test_native_projection_preparation::test_declared_requirement_links_reach_live_admission[integration_requirements-integration_requirement-ir_requirement]",
+      "test_native_projection_preparation::test_declared_requirement_links_reach_live_admission[observability_requirements-observability_requirement-or_requirement]",
+      "test_native_projection_preparation::test_live_admission_preserves_source_dates_and_root_metadata"
+    ],
+    "fixture": "Supply an observed empty architecture candidate population for the same Spec, through the two read interfaces used by the native projection. Preserve the worker and admission path.",
+    "hashes": {
+      "junit.xml": "6c150b65350eebd73a99d9cd756214c074586db390b2d195296fa5b8abc1c630",
+      "pytest.log": "0b4ec292c92b11b3076df182bc54e5a6231042033172926498d7f3a891eb74bf"
+    }
+  }
 }

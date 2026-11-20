@@ -47,8 +47,8 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first seven
-groups recorded 1,755 passes, four failures and one skip in 1,760 cases.
+7,860 cases across 33 groups under the broad test selection. The first eight
+groups recorded 1,985 passes, ten failures and one skip in 1,996 cases.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -66,7 +66,9 @@ health probe before finalizing the verification basis. With a real probe
 reserved, signed and published after those writes, both cases passed in a
 50-case regression selection. Projection debt remained visible while current
 proof admitted Test Card closeout. Substantive cognitive debt blocked closeout
-without a partial delivery record.
+without a partial delivery record. The eighth group passed 230 cases and
+recorded six failures across Delivery batch, contributions, progress and
+readiness authorization. Those six cases are under review.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
@@ -1070,9 +1072,11 @@ In a second paired run, the pinned Core passed 50 of 77 cases and R5 passed
 earlier frozen Core run passed in the R5 comparison. The Card start tests
 now use the native `in_progress` transition. The Spec validation test pins
 the reviewed gate with Review and Approved as its source states and the
-same native promotion to Validated. The focused regression selection
-passed all 76 cases. Ten shared projection and scenario failures remain
-under review.
+same native promotion to Validated. The focused regression selection passed
+all 76 cases. The projection fixture now supplies a complete empty
+architecture population for the same Spec. The 56-case retest passed,
+including all three shared projection failures. Seven shared scenario
+status cases remain under review.
 [Card start and Spec validation evidence](inventory/r5-core-start-validation-reconciliation.json).
 
 A23 and A84 passed on the pinned baseline and the installed Lite wheel.

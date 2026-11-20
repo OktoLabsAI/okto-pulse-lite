@@ -115,6 +115,10 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_native_projection_preparation.py": {
+        "test_declared_requirement_links_reach_live_admission",
+        "test_live_admission_preserves_source_dates_and_root_metadata",
+    },
     "tests/test_task_requirement_link_gate.py": {
         "test_card_start_requires_direct_requirement_link",
         "test_card_start_allows_structured_fr_link",
@@ -1201,6 +1205,9 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "tests/test_native_projection_preparation.py"): (
+        "M01/K15/K17", "Supply complete empty architecture inputs to the focused native source projection tests.",
+    ),
     ("core", "tests/test_task_requirement_link_gate.py"): (
         "M08/K05/R07", "Exercise the existing requirement-link and Board scope rules on the canonical Card start transition.",
     ),
