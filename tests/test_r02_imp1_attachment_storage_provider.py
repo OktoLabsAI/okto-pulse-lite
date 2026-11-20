@@ -20,8 +20,11 @@ from __future__ import annotations
 from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 import asyncio
+from base64 import b64encode
+import json
 import os
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 from fastapi import FastAPI, HTTPException
@@ -31,6 +34,8 @@ from sqlalchemy import select
 # Registers every ORM model on Base.metadata so init_db builds the full schema.
 import pulse_lite.app as _core_app  # noqa: F401
 import core.infra.database as _db_mod
+from core.mcp import server as native_mcp
+from pulse_lite.adapters.content_ingestion import register_community_content_ingestion_resolver
 from pulse_lite.api import attachments as attachments_api
 from pulse_lite.api.attachments import router as attachments_router
 from pulse_lite.api.auth_deps import require_principal, require_user
@@ -257,6 +262,54 @@ def test_upload_download_delete_roundtrip_real_adapter(env):
     assert sorted(actions) == ["attachment_deleted", "attachment_uploaded"]
     assert actions.count("attachment_uploaded") == 1
     assert actions.count("attachment_deleted") == 1
+
+
+def test_attachment_upload_preserves_native_bytes_and_multipart_metadata(env, tmp_path, monkeypatch):
+    board_id, card_id = _seed_board_card()
+    filename = "manifest.bin"
+    mime_type = "application/octet-stream"
+    content = bytes(range(256)) * 4100
+    reference = tmp_path / "external-manifest.bin"
+    reference.write_bytes(content)
+    register_community_content_ingestion_resolver(root=tmp_path)
+    agent = SimpleNamespace(agent_id=USER, agent_name=USER, realm_id=LOCAL_REALM_ID, permissions=["*"])
+    monkeypatch.setattr(native_mcp, "_get_agent_ctx", AsyncMock(return_value=agent))
+
+    async def upload_native():
+        tool = await native_mcp.mcp.get_tool("okto_pulse_upload_attachment")
+        args = {"board_id": board_id, "card_id": card_id, "filename": filename, "mime_type": mime_type}
+        inline = b64encode(content).decode("ascii")
+        refused = json.loads(await tool.fn(**args, content_base64=inline, content_reference=reference.name))
+        assert refused["error"] == "Only one of 'content_base64' or 'content_reference' may be provided"
+        return [
+            json.loads(await tool.fn(**args, content_base64=inline)),
+            json.loads(await tool.fn(**args, content_reference=reference.name)),
+        ]
+
+    native = asyncio.run(upload_native())
+    client = env["client"]
+    path = f"{PREFIX}/{board_id}/{card_id}"
+    uploaded = client.post(path, files={"file": (filename, content, mime_type)})
+    assert uploaded.status_code == 201, uploaded.text
+    record = uploaded.json()
+    comparable = {"filename": filename, "size": len(content), "mime_type": mime_type}
+    identifiers = {record["id"]}
+    assert record["card_id"] == card_id and record["uploaded_by"] == USER
+    assert {"filename": record["original_filename"], "size": record["size"], "mime_type": record["mime_type"]} == comparable
+    for outcome in native:
+        assert outcome["success"] is True, outcome
+        attachment = outcome["attachment"]
+        assert attachment == {**comparable, "id": attachment["id"]}
+        identifiers.add(attachment["id"])
+    assert len(identifiers) == 3
+    for attachment_id in identifiers:
+        download = client.get(f"{path}/{attachment_id}")
+        assert download.status_code == 200
+        assert download.content == content
+        assert download.headers["content-type"] == mime_type
+        assert download.headers["content-length"] == str(len(content))
+        assert download.headers["content-disposition"] == f'attachment; filename="{filename}"'
+    assert _attachment_activity_actions(board_id, card_id) == ["attachment_uploaded"] * 3
 
 
 def test_upload_accepts_content_exactly_at_configured_size_limit(env, monkeypatch):
