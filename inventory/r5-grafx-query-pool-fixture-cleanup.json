@@ -58,7 +58,49 @@
       "trace_sha256": "7c57cd1eac9ba7f014d990b99907dedc6d12ec756d3a4422c4b9784755155613"
     }
   },
-  "full_learning_rerun": "in progress",
+  "full_learning_rerun": {
+    "passed": 52,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1873.995,
+    "junit_sha256": "edcc151884447ae1f1b0fdaa2ca0052746505de2813f6bec5eccbf9903b1a042",
+    "log_sha256": "d76d560e47d929d192b12a082a2a4cafe97fb6128810ef7d6b8be8856aca869f",
+    "source_commit": "202f81c6bd29642444e2d438f6a509e9c9c60e3a",
+    "compared_to_fenced_source_commit": "60a55f8d4a63f534a59c96b889681e4fc132bbea",
+    "same_52_case_identities": true,
+    "case_identities_sha256": "2437e132e38a27579eeeea2c87fb112f7567f40139576060b34bc6f019055f20",
+    "recovered_previous_failures": [
+      "tests.test_authored_learning_debt_recovery::test_debt_reconciliation_rolls_back_with_failed_relational_ack",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[reuse-None]",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[reuse-advisory]",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[reuse-blocking]",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[supersede-None]",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[supersede-advisory]",
+      "tests.test_learning_reuse_closeout::test_intent_waits_for_done_then_materializes_the_bound_revision[supersede-blocking]",
+      "tests.test_learning_reuse_closeout::test_reuse_closeout_failure_keeps_capture_history_and_existing_projection[basis]",
+      "tests.test_learning_reuse_closeout::test_reuse_closeout_failure_keeps_capture_history_and_existing_projection[head]",
+      "tests.test_learning_reuse_closeout::test_reuse_closeout_failure_keeps_capture_history_and_existing_projection[late_binding]",
+      "tests.test_learning_scoped_materialization::test_joint_append_failure_compensates_successor_and_restores_old_association",
+      "tests.test_learning_scoped_materialization::test_late_relational_commit_failure_rolls_back_both_heads_and_graph",
+      "tests.test_learning_scoped_materialization::test_scoped_commit_preserves_other_origin_and_replays_joint_history",
+      "tests.test_learning_scoped_materialization::test_target_change_after_capture_cannot_be_overwritten[graph_curation]",
+      "tests.test_learning_scoped_materialization::test_target_change_after_capture_cannot_be_overwritten[source_revision]",
+      "tests.test_learning_scoped_materialization::test_worker_restores_missing_nodes_without_recreating_replaced_origin"
+    ],
+    "newly_failed_cases": [],
+    "observed_teardowns": 32,
+    "participants_before": [
+      1,
+      1
+    ],
+    "participants_after": [
+      0,
+      0
+    ],
+    "trace_sha256": "970f8179b453099682314dae5858a3972804bd7fabe568400a12f7e0559fb83d",
+    "original_stores_used": false
+  },
   "coverage_matrix_rows_linked": 3,
   "original_stores_used": false
 }

@@ -440,7 +440,9 @@ The instrumented prefix passed 36 cases and stopped at the first previously
 failing case. Grafx reported errno 24 while opening read-only index files.
 The paired teardown check observed one open participant in each dedicated
 query pool after the previous cleanup, and zero in both pools after the fix.
-The five Learning modules are running again with the corrected test fixture.
+The corrected fixture passed all 52 cases in the five Learning modules,
+including the same 16 that failed in both prior runs. All 32 observed
+teardowns released both query pool participants.
 [Grafx query pool cleanup evidence](inventory/r5-grafx-query-pool-fixture-cleanup.json).
 
 The installed MCP audit reconciled all 290 pinned tool names with the
@@ -1150,7 +1152,8 @@ the same name as its Core source fixture. It now resolves the relocated Core
 test tree. All 16 scoped history cases passed. Three sampled graph cases that
 had reported pool-open failures passed on a shorter temporary path.
 The full rerun on the shorter path passed 36 of 52 cases and cleared all ten
-setup errors. The same 16 Grafx cases still failed when run with the group.
+setup errors. After correcting the shared query-pool fixture, the same set
+of 52 cases passed, including every previously failing Grafx case.
 [Learning history and Grafx evidence](inventory/r5-learning-scope-history-reconciliation.json).
 
 The earlier Core log recorded 25 Readiness scenario failures at checkout
