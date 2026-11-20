@@ -27,6 +27,9 @@ ADDENDUM_GATE_AUTHORITIES = {
 GATE_POLICY_VERIFICATION = "inventory/r5-gate-policy-verification.json"
 AMBIGUITY_GATE_VERIFICATION = "inventory/r5-ambiguity-gate-settings-verification.json"
 LITE_FRONTEND_ADDITIONS = {
+    "frontend/tests/visual/r5-preservation.spec.ts": (
+        "K01/A59/A60/A62", "Compare the native desktop and mobile flows and verify About keyboard scrolling in a short viewport.",
+    ),
     "frontend/src/components/architecture/ArchitectureMermaidPreview.tsx": (
         "A1-10", "Preview authored Mermaid source in the original architecture editor.",
     ),
@@ -2075,7 +2078,7 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),
     ("community", "frontend/src/components/layout/Header.tsx"): (
         "M03/M08/M13/M14/R02/R04/A1-06/A62",
-        "Display stored Board policies, retain keyboard access to the Header surfaces, update About and remove the former agent preset menu item.",
+        "Display stored Board policies, retain Header keyboard access, fit About to short viewports and remove the former agent preset menu item.",
     ),
     ("community", "tests/test_executor_reviewer_handoff.py"): ("M04/M08/R02", "Verify same-agent review and audit history while retaining capability and rework checks."),
     ("community", "tests/test_task_review_currentness.py"): ("M04/M08/R02", "Verify a concurrent policy update governs the persisted reviewer attribution."),

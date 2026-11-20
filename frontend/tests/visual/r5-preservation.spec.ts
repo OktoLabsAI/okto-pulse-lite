@@ -205,8 +205,32 @@ for (const [variant, viewport] of Object.entries(viewports)) {
           await expect(page.getByRole('link', { name: 'github.com/OktoLabsAI/okto-pulse', exact: true }))
             .toHaveAttribute('href', 'https://github.com/OktoLabsAI/okto-pulse');
           await capture(page, `${variant}-${panel}`);
+          if (expectLiteHelp && variant === 'mobile') {
+            await page.setViewportSize({ width: 390, height: 320 });
+            const about = page.getByRole('dialog', { name: 'About Okto Pulse' });
+            const bounds = await about.boundingBox();
+            expect(bounds).not.toBeNull();
+            expect(bounds!.y).toBeGreaterThanOrEqual(0);
+            expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(320);
+            const close = about.getByRole('button', { name: 'Close About' });
+            const content = about.getByRole('region', { name: 'About and licensing information' });
+            await expect(close).toBeInViewport();
+            await expect(close).toBeFocused();
+            await page.keyboard.press('Tab');
+            await expect(content).toBeFocused();
+            await page.keyboard.press('End');
+            await expect(about.getByRole('link', { name: 'github.com/OktoLabsAI/okto-pulse' })).toBeInViewport();
+            await expect(close).toBeInViewport();
+            await capture(page, 'short-mobile-about-license-end');
+            await page.keyboard.press('Home');
+            await expect(product).toBeInViewport();
+            await capture(page, 'short-mobile-about-license-start');
+          }
           await page.keyboard.press('Escape');
           await expect(product).toBeHidden();
+          if (expectLiteHelp) {
+            await expect(page.getByRole('button', { name: 'Board and application menu' })).toBeFocused();
+          }
           return;
         } else if (entry === 'Help') {
           await verifyHelpTopics(page, variant);
