@@ -9652,13 +9652,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "max_rows",
-      "node_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-contradictions-schema-preservation.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/kg/boards/{board_id}/contradictions",
+    "rest_field_mapping": {
+      "board_id": "path.board_id within the accessible Board",
+      "node_id": "query.node_id. Omission or an empty value returns pairs across the Board",
+      "max_rows": "query.max_rows overrides the legacy REST limit. With neither parameter the limit is 50. Explicit zero uses the native service default"
+    }
   },
   "okto_pulse_kg_find_similar_decisions": {
     "destination": "REST/UI-only",
@@ -10663,11 +10666,14 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-contradictions-schema-preservation.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/kg/schema",
+    "rest_field_mapping": {
+      "board_id": "query.board_id within the accessible Board. Omission or empty selects static public contract metadata"
+    }
   },
   "okto_pulse_kg_takedown_status": {
     "destination": "REST/UI-only",

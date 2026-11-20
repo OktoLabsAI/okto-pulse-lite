@@ -632,8 +632,19 @@ Task verdict. Its OpenAPI added one path and one schema while preserving the
 372 paths and 799 schemas from the preceding wheel.
 [Cognitive readiness evidence](inventory/r5-kg-cognitive-readiness-evaluation.json).
 
+The retained contradiction route now accepts the native row-limit parameter.
+The cache uses the effective limit, and the existing REST envelope continues
+to serve the UI. Public schema introspection matched native MCP in global and
+Board scopes. The combined test group passed 121 cases and found one stale path
+in the documentation test fixture. The corrected Core contract suite passed
+all seven cases. The installed wheel verified both routes and the response for
+the retired internal schema option. Its OpenAPI kept all 373 paths and
+800 component schemas and added one optional parameter to the contradiction
+operation.
+[Contradictions and schema evidence](inventory/r5-kg-contradictions-schema-preservation.json).
+
 The latest installed registry check found all 290 retained native tool names,
-19 public Lite tools, and registered REST destinations for 75 verified mappings.
+19 public Lite tools, and registered REST destinations for 77 verified mappings.
 The individual preservation reports record the handler and persistence checks.
 [Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
 

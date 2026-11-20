@@ -53,6 +53,17 @@ unregistered references. Task and Test references retain the native advisory
 semantics. The route reads the ledger without changing it.
 [Cognitive readiness contract](inventory/r5-kg-cognitive-readiness-evaluation.json).
 
+The former contradiction query uses
+`GET /api/v1/kg/boards/{board_id}/contradictions`. Pass `node_id` to filter
+pairs or leave it empty for the Board. Native `max_rows` takes precedence
+over the existing REST `limit`. REST returns the native `pairs` and `count`
+in the existing `contradictions` and `total` fields.
+
+`GET /api/v1/kg/schema` returns the public native introspection document.
+Passing `board_id` uses the accessible Board. Omitting it returns the static
+graph contract without looking up a Board.
+[Contradictions and schema contracts](inventory/r5-kg-contradictions-schema-preservation.json).
+
 ## Verified read operations
 
 - `pulse_read` resolves a board-scoped entity or context and reads versioned

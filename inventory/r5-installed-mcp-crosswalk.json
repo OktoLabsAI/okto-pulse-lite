@@ -183,6 +183,9 @@
     "okto_pulse_kg_export_jsonld": [
       "GET /api/v1/kg/boards/{board_id}/export/jsonld"
     ],
+    "okto_pulse_kg_find_contradictions": [
+      "GET /api/v1/kg/boards/{board_id}/contradictions"
+    ],
     "okto_pulse_kg_find_similar_decisions": [
       "GET /api/v1/kg/boards/{board_id}/similar"
     ],
@@ -215,6 +218,9 @@
     ],
     "okto_pulse_kg_record_cognitive_skip": [
       "POST /api/v1/kg/{board_id}/cognitive-readiness/skip"
+    ],
+    "okto_pulse_kg_schema_info": [
+      "GET /api/v1/kg/schema"
     ],
     "okto_pulse_kg_takedown_status": [
       "GET /api/v1/kg/boards/{board_id}/audit/takedown"
@@ -309,7 +315,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "57d382d6cdcb803fb39cd03e3cc6bd5468ff5ec3",
-  "wheel_sha256": "224701a707d68177d559be8fde35346b494d3c0aec8fbd78f7415405364ff283",
+  "wheel_source_commit": "5692aa5aebebc3b21643f98e051998bb1071ea52",
+  "wheel_sha256": "7cb9f970335bf7bfacb34d105eb8e77bddf5726af8499e74bbe6d9e00d1c5fc5",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

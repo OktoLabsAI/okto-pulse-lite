@@ -24,6 +24,7 @@ ARCHITECTURE_COPY_EVIDENCE = "inventory/r5-architecture-copy-rest-verification.j
 ARCHITECTURE_CONTRACT_EVIDENCE = "inventory/r5-architecture-contract-preservation.json"
 KG_JSONLD_EXPORT_EVIDENCE = "inventory/r5-kg-jsonld-export-verification.json"
 KG_RELATED_CONTEXT_EVIDENCE = "inventory/r5-kg-related-context-verification.json"
+KG_CONTRADICTIONS_AND_SCHEMA_EVIDENCE = "inventory/r5-kg-contradictions-schema-preservation.json"
 KG_COGNITIVE_READINESS_EVIDENCE = "inventory/r5-kg-cognitive-readiness-evaluation.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
@@ -44,6 +45,14 @@ ARCHITECTURE_CANDIDATE_DETAIL_FIELDS = {
     "source_digest": "query.source_digest paired with candidate_id. A stale digest returns HTTP 409",
 }
 REST_FIELD_VERIFICATION = {
+    "kg_find_contradictions": (KG_CONTRADICTIONS_AND_SCHEMA_EVIDENCE, {
+        "board_id": "path.board_id within the accessible Board",
+        "node_id": "query.node_id. Omission or an empty value returns pairs across the Board",
+        "max_rows": "query.max_rows overrides the legacy REST limit. With neither parameter the limit is 50. Explicit zero uses the native service default",
+    }),
+    "kg_schema_info": (KG_CONTRADICTIONS_AND_SCHEMA_EVIDENCE, {
+        "board_id": "query.board_id within the accessible Board. Omission or empty selects static public contract metadata",
+    }),
     "kg_evaluate_cognitive_readiness": (KG_COGNITIVE_READINESS_EVIDENCE, {
         "board_id": "path.board_id within the authenticated agent's assigned boards",
         "source_ref": "required query.source_ref. The native verdict handles artifact aliases and Task or Test advisory behavior",

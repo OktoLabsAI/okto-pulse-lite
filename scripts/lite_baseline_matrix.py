@@ -87,6 +87,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_kg_query_contract_v1.py": {
+        "test_resource_documents_the_same_contract_and_real_reflective_loop",
+    },
     "tests/test_routed_board_graph_composition.py": {
         "test_first_reader_join_checkpoints_transparently_when_wal_is_ahead",
     },
@@ -686,6 +689,16 @@ VERIFIED_REST_DESTINATIONS = {
         "authorized confirmation of the bound Test Card and scenario with native gate-consumability checks",
         "upstream/core/tests/test_bug_regression_locked_spec.py::test_rest_confirms_bound_amendment_coverage_and_preserves_gate",
     ),
+    "kg_find_contradictions": (
+        ("GET:/api/v1/kg/boards/{board_id}/contradictions",),
+        "native contradiction pairs, node filtering and max_rows; REST retains the contradictions and total envelope",
+        "tests/test_grafx_composed_store_reads.py::test_rest_contradictions_matches_native_with_warm_limits",
+    ),
+    "kg_schema_info": (
+        ("GET:/api/v1/kg/schema",),
+        "public graph metadata for the global contract or an authorized Board, with storage internals excluded",
+        "tests/test_grafx_composed_store_reads.py::test_rest_kg_schema_matches_public_native_global_and_board",
+    ),
     "kg_find_similar_decisions": (
         ("GET:/api/v1/kg/boards/{board_id}/similar",),
         "canonical Decision ranking with topic, top_k and minimum similarity in the REST list envelope",
@@ -958,6 +971,9 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("core", "tests/test_kg_query_contract_v1.py"): (
+        "M01/K17", "Resolve the relocated native Knowledge Graph tool documentation for the machine-readable contract checks.",
+    ),
     ("community", "src/okto_pulse/community/adapters/routed_board_graph_composition.py"): (
         "M01/K15/K17", "Prepare cold Grafx reader lanes through the existing fenced checkpoint recovery.",
     ),
@@ -1055,9 +1071,15 @@ FILE_DELTAS = {
         "M02/M11/R08/K15/K17",
         "Compare native and REST audit timelines and entity verdicts on a disposable Board.",
     ),
+    ("community", "src/okto_pulse/community/api/kg_routes.py"): (
+        "M01/M02/M11/R08/K17", "Accept native max_rows on the retained contradictions route and preserve the existing UI input and response.",
+    ),
+    ("community", "tests/test_grafx_composed_store_reads.py"): (
+        "M02/M11/R08/K17", "Compare native and REST contradiction pairs, warm row limits and public schema introspection.",
+    ),
     ("core", "src/okto_pulse/core/kg/kg_service.py"): (
         "M01/M02/M11/R08/K17",
-        "Use the effective filters in native cache keys for Decision history, alternatives, Bug Learnings and related context.",
+        "Use the effective filters in native cache keys for Decision history, alternatives, Bug Learnings, related context and contradictions.",
     ),
     ("core", "tests/test_kg_decision_history_semantic.py"): (
         "M02/M11/R08/K17",
@@ -1876,6 +1898,7 @@ def apply_source_delta(entry: dict) -> None:
         or (entry["id"].startswith("test_baseline:") and entry["symbol"] in TEST_DELTA_SYMBOLS.get(path, ()))
         or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
         or entry["id"] in {
+            "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions",
             "api_routes:community:GET:/api/v1/me/permissions",
             "api_routes:community:GET:/api/v1/default-board-config/versions",
             "api_routes:community:POST:/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}",

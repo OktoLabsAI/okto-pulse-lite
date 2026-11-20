@@ -2,8 +2,8 @@
   "total_inventory": 30318,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26725,
-    "MODIFY": 3590,
+    "KEEP": 26721,
+    "MODIFY": 3594,
     "REMOVE": 3
   },
   "surfaces": {
@@ -806,8 +806,10 @@
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/events": {
       "disposition": "KEEP",
@@ -891,7 +893,9 @@
     },
     "api_routes:community:GET:/api/v1/kg/schema": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/kg/{board_id}/cognitive-readiness/items": {
       "disposition": "KEEP",
@@ -3155,7 +3159,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/kg_routes.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/knowledge_governance.py": {
       "disposition": "MODIFY",
@@ -5243,7 +5249,9 @@
     },
     "architecture:core:src/okto_pulse/core/kg/kg_service.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/learning_invalidation.py": {
       "disposition": "MODIFY",
@@ -24609,7 +24617,9 @@
     },
     "files:community:src/okto_pulse/community/api/kg_routes.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/knowledge_governance.py": {
       "disposition": "MODIFY",
@@ -26432,8 +26442,10 @@
       "evidence": []
     },
     "files:community:tests/test_grafx_composed_store_reads.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "files:community:tests/test_grafx_cypher_executor.py": {
       "disposition": "KEEP",
@@ -32217,7 +32229,9 @@
     },
     "files:core:src/okto_pulse/core/kg/kg_service.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/learning_invalidation.py": {
       "disposition": "MODIFY",
@@ -36785,8 +36799,10 @@
       "evidence": []
     },
     "files:core:tests/test_kg_query_contract_v1.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "files:core:tests/test_kg_query_count_policy.py": {
       "disposition": "KEEP",
@@ -46449,7 +46465,9 @@
     },
     "mcp_tools:core:okto_pulse_kg_find_contradictions": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_find_similar_decisions": {
       "disposition": "MODIFY",
@@ -46531,7 +46549,9 @@
     },
     "mcp_tools:core:okto_pulse_kg_schema_info": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_takedown_status": {
       "disposition": "MODIFY",
@@ -86877,7 +86897,9 @@
     },
     "test_baseline:core:tests/test_kg_graph_store.py#TestSemanticGraphStore.test_find_contradictions": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_graph_store.py#TestSemanticGraphStore.test_get_schema_info": {
       "disposition": "KEEP",
@@ -88640,8 +88662,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_kg_query_contract_v1.py#test_resource_documents_the_same_contract_and_real_reflective_loop": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_query_contract_v1.py#test_runtime_models_share_the_canonical_node_edge_and_outcome_enums": {
       "disposition": "KEEP",
@@ -88649,7 +88673,9 @@
     },
     "test_baseline:core:tests/test_kg_query_contract_v1.py#test_schema_info_exposes_the_same_machine_readable_contract": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-contradictions-schema-preservation.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_query_contract_v1.py#test_wire_contract_bounds_edge_types_and_similarity": {
       "disposition": "KEEP",
