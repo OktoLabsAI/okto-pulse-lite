@@ -72,10 +72,23 @@ uses 98,304 tokens for all three scenarios, with the complete catalogs.
 |---|---:|---|---:|---:|---:|---:|---:|
 | Direct instruction | 3/3 | Yes | 3 | 0% | 4,401 | 2,787 | 28.984 |
 | Full Pulse 0.4.3 | 1/3 | No | 4 | 25% | 391,363 | 311,974 | 374.281 |
-| Pulse Lite | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+| Pulse Lite | 0/3 | No final answer | 78 | 98.7% | 544,269 | 474,018 | 437.188 |
 
 The full Pulse run saved the draft and read it back through MCP. Its final
 message mixed prose and JSON, so both answer-dependent rubric checks failed.
 It proposed `ready` as the next state. The fixture expects `triage`.
 The direct run returned plain JSON and selected `triage`.
+
+Pulse Lite listed the Topic. All 76 Story creation attempts were refused by
+the benchmark's Board-scope check, so the installed MCP write handler received
+none of those attempts. The benchmark reached its eight-turn limit without a
+saved Story or a final answer. The authenticated fixture preflight verified
+that the same installed handler accepts a valid Story request and supports
+readback. The guard refusal was identified by matching the recorded response
+hash to the benchmark's deterministic Board-scope error.
+
+The first prompt rendered to 77,176 tokens for the full Pulse and 66,540 for
+Lite in the measured run. The initial prompt was 13.8% smaller for Lite, and
+the failed repeated calls increased its accumulated token use. These results
+cover one synthetic Story workflow with one Qwen3.5 model and seed.
 [Story benchmark measurements](inventory/r5-local-story-evaluation.json).

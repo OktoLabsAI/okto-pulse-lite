@@ -598,6 +598,12 @@ including byte continuity and rejection of tampered retained evidence.
 
 The nine authored Learning recovery tests passed on the current tree.
 All 18 data home identity tests passed in a targeted rerun.
+The 52 native Delivery authority and Board isolation cases passed after their
+fixtures adopted the edition's write transaction and current batch envelope.
+The focused suites compare authorization across REST and MCP and verify that
+refused requests leave the ledger unchanged.
+[Delivery authority](tests/test_native_delivery_authority.py) and
+[Board isolation](tests/test_native_delivery_board_isolation.py).
 The 11 release contract tests also passed after updating their fixtures
 to exercise the single-wheel version guard, the embedded Core version,
 and the packaged Lite About and Help surfaces.
