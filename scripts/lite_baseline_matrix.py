@@ -356,6 +356,16 @@ AGENT_PROFILE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "get_task_conclusions": (
+        ("GET:/api/v1/cards/{card_id}",),
+        "full Card conclusions with Bug context and tolerant stored impact evidence",
+        "upstream/core/tests/test_card_cross_board_hardening.py::test_native_rest_preserves_bug_conclusion_details",
+    ),
+    "get_activity_log": (
+        ("GET:/api/v1/cards/{card_id}/activity",),
+        "Card-scoped activity details; board-wide filters and cursor mapping pending",
+        "upstream/core/tests/test_card_cross_board_hardening.py::test_native_rest_preserves_card_scoped_activity",
+    ),
     "get_my_profile": (
         ("GET:/api/v1/agents/{agent_id}",),
         "owned agent identity, description, objective and active state for the local operator",
@@ -583,6 +593,9 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_card_scenario_invalidation.py"): (
         "M02/R08/K17", "Verify that both scoped deletion and the REST collection writer invalidate each Card traceability projection.",
+    ),
+    ("core", "tests/test_card_cross_board_hardening.py"): (
+        "M01/M02/R08/K17", "Use the current Knowledge read contract and compare Card conclusions and activity with the retained native MCP readers.",
     ),
     ("core", "tests/test_mcp_mockups_copy_lists_board_scope.py"): (
         "M02/R08/K17", "Compare retained REST snapshot entry fields with the original native MCP projection.",

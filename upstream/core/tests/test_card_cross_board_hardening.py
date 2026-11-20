@@ -83,22 +83,18 @@ from sqlalchemy_test_models import (
 )
 
 
-class _LegacyKnowledgeScopePort:
-    def __init__(self, *, v2_active: bool = False):
-        self.v2_active = v2_active
-
+class _EmptyKnowledgeScopePort:
     async def load_scope(self, _context, request):
         return KnowledgePropagationScope(
             target=request.target,
-            scope_revision=1 if self.v2_active else 0,
-            v2_active=self.v2_active,
-            selection_state=("omitted" if self.v2_active else None),
+            scope_revision=0,
+            selection_state="omitted",
         )
 
 
 @pytest.fixture(autouse=True)
-def _register_legacy_knowledge_scope_port():
-    register_knowledge_propagation_port(_LegacyKnowledgeScopePort())
+def _register_knowledge_scope_port():
+    register_knowledge_propagation_port(_EmptyKnowledgeScopePort())
     try:
         yield
     finally:
@@ -1056,6 +1052,88 @@ async def test_same_board_card_children_keep_native_success_envelopes(
     for projected in (*validations["validations"], validation):
         assert {"response", "request_digest", "idempotency_key"}.isdisjoint(projected)
     assert conclusions["id"] == ids["source_a"]
+
+
+@pytest.mark.asyncio
+async def test_native_rest_preserves_bug_conclusion_details(db_factory, _graph):
+    bug_id = f"card-conclusion-{uuid.uuid4().hex[:8]}"
+    async with db_factory() as db:
+        db.add(Card(
+            id=bug_id,
+            board_id=_graph["board_a"],
+            spec_id=_graph["spec_a"],
+            origin_task_id=_graph["target_a"],
+            title="Resolved Bug",
+            created_by=USER_ID,
+            status="done",
+            card_type=CardType.BUG,
+            severity=BugSeverity.MAJOR,
+            expected_behavior="Expected",
+            observed_behavior="Observed",
+            steps_to_reproduce="Open the record",
+            action_plan="Correct the record",
+            conclusions=[{
+                "text": "Corrected the record",
+                "author_id": USER_ID,
+                "created_at": "2025-01-01T00:00:00Z",
+                "completeness": 100,
+                "completeness_justification": "Record corrected",
+                "drift": 0,
+                "drift_justification": "Scope preserved",
+                "source": "move_to_done",
+                "impact_evidence": {"invalid_legacy_block": True},
+            }],
+        ))
+        await db.commit()
+
+    legacy = await _call(
+        db_factory,
+        "okto_pulse_get_task_conclusions",
+        board_id=_graph["board_a"],
+        card_id=bug_id,
+    )
+    app = FastAPI()
+    app.include_router(cards_router, prefix="/api/v1/cards")
+    app.dependency_overrides[require_user] = lambda: USER_ID
+    response = TestClient(app).get(f"/api/v1/cards/{bug_id}")
+    assert response.status_code == 200, response.text
+    record = response.json()
+    assert {field: record[field] for field in legacy} == legacy
+    assert len(record["conclusions"]) == 1
+    assert record["conclusions"][0]["impact_evidence"] is None
+
+
+@pytest.mark.asyncio
+async def test_native_rest_preserves_card_scoped_activity(db_factory, _graph):
+    card_id = _graph["source_a"]
+    board_id = _graph["board_a"]
+    async with db_factory() as db:
+        for selected in (card_id, _graph["target_a"]):
+            db.add(ActivityLog(
+                id=str(uuid.uuid4()),
+                board_id=board_id,
+                card_id=selected,
+                action="card_updated",
+                actor_type="user",
+                actor_id=USER_ID,
+                actor_name=USER_ID,
+                details={"title": "Detail for " + selected},
+            ))
+        await db.commit()
+
+    legacy = await _call(
+        db_factory, "okto_pulse_get_activity_log",
+        board_id=board_id, card_id=card_id, include_details=True,
+    )
+    app = FastAPI()
+    app.include_router(cards_router, prefix="/api/v1/cards")
+    app.dependency_overrides[require_user] = lambda: USER_ID
+    response = TestClient(app).get(f"/api/v1/cards/{card_id}/activity")
+    assert response.status_code == 200, response.text
+    entry, = response.json()
+    original, = legacy
+    for field in ("id", "action", "card_id", "actor_id", "details"):
+        assert entry[field] == original[field]
 
 
 @pytest.mark.asyncio

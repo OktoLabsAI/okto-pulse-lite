@@ -8553,7 +8553,7 @@ files:core:tests/test_card9_tick_clock.py,core,tests/test_card9_tick_clock.py,,K
 files:core:tests/test_card_activity_rest.py,core,tests/test_card_activity_rest.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_child_projection.py,core,tests/test_card_child_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_collaboration_scope_hardening.py,core,tests/test_card_collaboration_scope_hardening.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_card_cross_board_hardening.py,core,tests/test_card_cross_board_hardening.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_card_cross_board_hardening.py,core,tests/test_card_cross_board_hardening.py,,MODIFY,M01/M02/R08/K17,Use the current Knowledge read contract and compare Card conclusions and activity with the retained native MCP readers.
 files:core:tests/test_card_delivery_inventory.py,core,tests/test_card_delivery_inventory.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_dependency_projection.py,core,tests/test_card_dependency_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_initial_status_contract.py,core,tests/test_card_initial_status_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation

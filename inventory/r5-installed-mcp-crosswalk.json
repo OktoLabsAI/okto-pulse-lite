@@ -82,6 +82,9 @@
     "okto_pulse_derive_spec_from_refinement": [
       "POST /api/v1/refinements/{refinement_id}/derive-spec"
     ],
+    "okto_pulse_get_activity_log": [
+      "GET /api/v1/cards/{card_id}/activity"
+    ],
     "okto_pulse_get_analytics": [
       "GET /api/v1/analytics/overview",
       "GET /api/v1/boards/{board_id}/analytics/coverage/canonical",
@@ -97,6 +100,9 @@
     ],
     "okto_pulse_get_semantic_guideline_waiver": [
       "GET /api/v1/boards/{board_id}/policy-waivers/{waiver_id}"
+    ],
+    "okto_pulse_get_task_conclusions": [
+      "GET /api/v1/cards/{card_id}"
     ],
     "okto_pulse_list_agents": [
       "GET /api/v1/agents/board/{board_id}"
@@ -161,9 +167,7 @@
     "okto_pulse_confirm_amendment_coverage",
     "okto_pulse_copy_mockups_to_card",
     "okto_pulse_copy_qa_to_card",
-    "okto_pulse_get_activity_log",
     "okto_pulse_get_architecture_design_schema",
-    "okto_pulse_get_task_conclusions",
     "okto_pulse_get_unseen_summary",
     "okto_pulse_kg_abort_consolidation",
     "okto_pulse_kg_add_edge_candidate",

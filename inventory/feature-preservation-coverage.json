@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26821,
-    "MODIFY": 3467,
+    "KEEP": 26820,
+    "MODIFY": 3468,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -34225,7 +34225,7 @@
       "evidence": []
     },
     "files:core:tests/test_card_cross_board_hardening.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_card_delivery_inventory.py": {
