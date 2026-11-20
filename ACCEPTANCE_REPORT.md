@@ -152,8 +152,8 @@ The combined gate then passed from the same isolated installation.
 It verified three starts, including one from the restored full backup,
 and compared the legacy SQLite fixture bytes after refusal.
 
-Both workflow files passed `actionlint`. The Docker engine was unavailable
-for a container run. The historical paired-runtime E2E still expects two
+Both workflow files passed `actionlint`. A later checkpoint exercised the
+Docker image. The historical paired-runtime E2E still expects two
 distributions and retains its original storage and Grafx assertions.
 Those installed E2E scenarios still need verification in the single-wheel
 layout. A05 and the final CI run remain open.
@@ -404,6 +404,9 @@ limit during concurrent suite runs and passed when rerun on its own.
 All 30 focused Code Traceability transport parity tests passed. The suite
 compares the real sealed Refinement snapshot in the REST and native MCP
 projections and verifies writer admission on both mutation transports.
+The three Community Code Traceability E2E tests passed, covering graph
+rebuild and transport parity. The two Core graph pipeline and destructive
+release stress tests passed with temporary stores.
 The authored-Learning recovery case passed on its own after an earlier
 concurrent run reported `pool_open_failed`. Both signed delivery closeout
 cases still fail with `delivery_current_verified_test_and_implementation_required`.
@@ -412,8 +415,8 @@ installed from the pinned repositories.
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
-descriptions in the Delivery report input. Forty legacy tools now have
-explicit destinations across 51 installed REST operations. The 42
+descriptions in the Delivery report input. Forty-one legacy tools now have
+explicit destinations across 52 installed REST operations. The 42
 Story, Topic and derivation tests and 152 Quality Assessment and
 policy-waiver tests passed. The follow-up passed 116 Spec, scenario and
 regression tests and two comparisons of persisted Ideation and Refinement
@@ -439,11 +442,22 @@ through the existing ledger serializer. The 16 Bug evaluation tests
 passed, including the same persisted technical-debt verdict on REST and
 native MCP. The seven Knowledge mappings record their scope, including
 the REST list projection of tracked readiness items, the human skip and
-reopen operations and the read-only query. A44 remains partial with 17
+reopen operations and the read-only query. A44 remains partial with 16
 REST/UI-only rows that still need a route candidate and with field-level
 mappings in progress.
 [Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
 [scenario removal evidence](inventory/r5-scenario-rest-preservation.json).
+
+The Board-scoped architecture schema route returns the same authoring
+contract as native MCP, including Mermaid, Excalidraw and the semantic
+registry. All 55 architecture tests passed, including equal JSON and 404
+for missing and inaccessible Boards. The installed wheel returned the
+exact schema through live REST and returned 404 for an unknown Board.
+The installed OpenAPI comparison found one added operation. All 350
+previous paths and 742 existing component schemas matched.
+[Architecture schema evidence](inventory/r5-architecture-schema-verification.json) and
+[installed OpenAPI diff](inventory/r5-architecture-schema-openapi-diff.json).
+
 The separate legacy scenario-type run passed 71 tests and failed five.
 Four failures came from snapshot serialization of a stored invalid
 scenario type. One came from the native FastMCP invalid-field diagnostic.
@@ -480,6 +494,12 @@ comparison found three added operations and retained all 347 existing
 paths and 737 component schemas.
 [Resource action evidence](inventory/r5-resource-actions-verification.json) and
 [installed OpenAPI diff](inventory/r5-resource-actions-openapi-diff.json).
+The Linux image at `4e83bcdf` reached Docker `healthy` in 155.0 seconds on
+disposable tmpfs with the image's default startup grace. The live smoke
+verified UI, REST, reveal-once handoff, authenticated MCP with 19 tools and
+eight resources, and registration of the three resource operations plus
+Path B coverage confirmation in the installed OpenAPI.
+[Linux runtime evidence](inventory/r5-docker-runtime-verification.json).
 
 The 94 Spec CRUD and structured entity tests passed. Collection updates
 hard-remove Business Rules and API Contracts. The versioned Decision

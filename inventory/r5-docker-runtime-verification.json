@@ -26,5 +26,34 @@
     "node_on_runtime_path": false,
     "crash_or_resource_leak_pattern_found": false,
     "smoke_exit_code": 0
+  },
+  "resource_action_follow_up": {
+    "source_commit": "4e83bcdf246f2812b861d4cd8988617833e2bb4e",
+    "image_tag": "okto-pulse-lite:r5-validation-4e83bcdf",
+    "image_id": "sha256:bfa14481a6ddc7e4834eb187c412c446cc40c797e03805a0f8022eb42dddca8b",
+    "build_target": "local-runtime",
+    "image_start_period_seconds": 240,
+    "healthy_observed_seconds": 155.0,
+    "used_image_health_defaults": true,
+    "loopback_host_bindings": true,
+    "disposable_tmpfs_data_and_credential_handoff": true,
+    "health_spa_and_rest": true,
+    "reveal_once_bootstrap_key": true,
+    "authenticated_mcp_project_read": true,
+    "mcp_tools": 19,
+    "mcp_resources": 8,
+    "node_on_runtime_path": false,
+    "crash_or_resource_leak_pattern_found": false,
+    "smoke_exit_code": 0,
+    "openapi_registration_verified": [
+      "POST /api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations",
+      "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups",
+      "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa",
+      "POST /api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation"
+    ],
+    "mutation_evidence": [
+      "inventory/r5-resource-actions-verification.json",
+      "inventory/r5-amendment-coverage-verification.json"
+    ]
   }
 }
