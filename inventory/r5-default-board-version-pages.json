@@ -1,0 +1,271 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "K17",
+    "A44",
+    "A92"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "ea7f024e3a74400850ba70a70a8cddaf45a11075",
+  "tool": "okto_pulse_list_default_board_config_versions",
+  "route": "GET /api/v1/default-board-config/versions",
+  "input_field_mapping": {
+    "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+    "scope": "query.scope, defaults to global",
+    "offset": "query.offset, defaults to 0 when paging",
+    "limit": "query.limit, defaults to 20 when paging and clamps at 200"
+  },
+  "page_envelope": [
+    "scope",
+    "active_id",
+    "versions",
+    "total_count",
+    "returned_count",
+    "offset",
+    "limit",
+    "has_more",
+    "next_offset",
+    "truncated"
+  ],
+  "baseline_core_tests": {
+    "passed": 9,
+    "seconds": 135.451,
+    "junit_sha256": "997105d4c38627ba6fe1f2615841b9bdc7a0219b86be195fb1ddc3bfb5170521"
+  },
+  "native_mcp_rest_parity": {
+    "passed": 1,
+    "seconds": 39.981,
+    "junit_sha256": "5969ff28f7983c1bdb83523df994bd5a16a8d6836f460d9d39422e8ca24feb6a",
+    "test": "upstream/core/tests/test_default_board_config_api.py::test_mcp_version_history_uses_bounded_adjacent_pages",
+    "compared_exact_payloads_across_five_windows": true,
+    "invalid_query_rejected": true,
+    "same_store": true
+  },
+  "installed_rest": {
+    "wheel_filename": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "wheel_sha256": "e697de70b0e064d62f475bc5d17c6ba7e3fb67255ac7e7dd6e940bc37f108784",
+    "versions_created_through_rest": 27,
+    "versions_read": 27,
+    "windows_checked": [
+      {
+        "offset": 0,
+        "requested_limit": 7,
+        "effective_limit": 7,
+        "returned": 7
+      },
+      {
+        "offset": 7,
+        "requested_limit": 7,
+        "effective_limit": 7,
+        "returned": 7
+      },
+      {
+        "offset": 21,
+        "requested_limit": 7,
+        "effective_limit": 7,
+        "returned": 6
+      },
+      {
+        "offset": 27,
+        "requested_limit": 7,
+        "effective_limit": 7,
+        "returned": 0
+      },
+      {
+        "offset": 0,
+        "requested_limit": 500,
+        "effective_limit": 200,
+        "returned": 27
+      }
+    ],
+    "default_page_limit": 20,
+    "legacy_unpaged_response_preserved": true,
+    "all_versions_and_active_id_preserved_after_restart": true,
+    "installed_parameters_equal_source_openapi": true,
+    "original_stores_used": false
+  },
+  "openapi_operation_diff": {
+    "route": "GET /api/v1/default-board-config/versions",
+    "before": {
+      "tags": [
+        "default-board-config"
+      ],
+      "summary": "List Default Board Config Versions",
+      "operationId": "list_default_board_config_versions_api_v1_default_board_config_versions_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "global",
+            "title": "Scope"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "Response List Default Board Config Versions Api V1 Default Board Config Versions Get"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "after": {
+      "tags": [
+        "default-board-config"
+      ],
+      "summary": "List Default Board Config Versions",
+      "description": "List template versions. Supply a window to return a bounded page.",
+      "operationId": "list_default_board_config_versions_api_v1_default_board_config_versions_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "scope",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "default": "global",
+            "title": "Scope"
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9223372036854775807,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Offset"
+          }
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Values above 200 are clamped.",
+            "title": "Limit"
+          },
+          "description": "Values above 200 are clamped."
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "Response List Default Board Config Versions Api V1 Default Board Config Versions Get"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "added_optional_query_parameters": [
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Offset"
+        }
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Values above 200 are clamped.",
+          "title": "Limit"
+        },
+        "description": "Values above 200 are clamped."
+      }
+    ],
+    "changed_operation_keys": [
+      "description",
+      "parameters"
+    ]
+  },
+  "coverage_matrix_rows_linked": 3,
+  "original_stores_used": false
+}

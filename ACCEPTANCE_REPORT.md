@@ -500,6 +500,15 @@ field-level mappings and equivalence evidence for partly mapped tools are in pro
 [Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
 [scenario removal evidence](inventory/r5-scenario-rest-preservation.json).
 
+The default board configuration history carries the native MCP page contract
+through `GET /api/v1/default-board-config/versions` when a caller supplies
+`offset` or `limit`. Five page requests returned identical native MCP and REST
+payloads over 27 versions. The installed wheel kept the original response for
+the frontend's unpaged request and returned the same versions and active ID
+after an application restart. The OpenAPI comparison covers the added query
+parameters and the existing response contract.
+[Version history evidence](inventory/r5-default-board-version-pages.json).
+
 The Board-scoped agent mention routes preserve personal comment and Q&A
 mentions, seen history and the unread summary. The SQLite test compared
 the native MCP responses and confirmed literal name matching, including
@@ -942,6 +951,21 @@ reported 280 passes and one failure. The pinned 0.4.3 wheels and R5 both report
 64 native event names and KG Health schema version 1.3. The generated tool
 catalogue has two updated generator-path references and identical tool entries.
 [Native MCP source evidence](inventory/r5-native-mcp-source-verification.json).
+
+The retained Guideline import application suite passed 33 cases after its
+fixtures separated context-only imports from historical metric exports. It
+tested metric refusal before board or storage access for dry-run and commit,
+preserved the local metric definitions and original revision on same-ID import,
+and exercised rollback on adapter and commit failures. The Community
+persistence and REST suites passed another 61 cases on a disposable database.
+[Guideline import evidence](inventory/r5-a1-guideline-import-verification.json).
+
+The scenario-type validation suite passed 15 cases and showed the same five
+failures on the pinned wheels and the earlier R5 checkout. Four failures came
+from projecting a persisted unsupported `scenario_type` during Spec update.
+The fifth compared the redacted location of an unexpected transport field
+with its unredacted spelling. The corresponding tests and product behavior
+were preserved. [Paired scenario-type result](inventory/r5-scenario-type-baseline-control.json).
 
 The full pinned Core suite completed with 11,175 passes, 138 failures,
 10 skips and 4,459 errors. The session fixture attributed 4,458 setup errors

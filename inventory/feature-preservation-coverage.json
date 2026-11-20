@@ -2,8 +2,8 @@
   "total_inventory": 30315,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26764,
-    "MODIFY": 3548,
+    "KEEP": 26758,
+    "MODIFY": 3554,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -681,8 +681,10 @@
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/default-board-config/versions": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-default-board-version-pages.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/design-systems": {
       "disposition": "KEEP",
@@ -34715,7 +34717,7 @@
       "evidence": []
     },
     "files:core:tests/test_default_board_config_api.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_default_board_config_forward_only.py": {
@@ -37749,8 +37751,10 @@
       "evidence": []
     },
     "files:core:tests/test_skb_b12_guideline_import_export_use_case.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "files:core:tests/test_skb_b13_guideline_policy_error_projector.py": {
       "disposition": "KEEP",
@@ -45188,7 +45192,9 @@
     },
     "mcp_tools:core:okto_pulse_list_default_board_config_versions": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-version-pages.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_list_default_guideline_candidates": {
       "disposition": "MODIFY",
@@ -63032,115 +63038,171 @@
     },
     "test_baseline:community:tests/test_skb_b12_guideline_import_export_persistence.py#test_apply_is_atomic_replay_safe_and_keeps_bindings_inert": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b12_guideline_import_export_persistence.py#test_candidate_ledger_is_db_immutable_except_board_erasure_permit": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b12_guideline_import_export_persistence.py#test_export_rows_are_complete_board_scoped_and_deterministic": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b12_guideline_import_export_persistence.py#test_flush_failure_requires_caller_rollback_and_leaves_zero_rows": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b12_guideline_import_export_persistence.py#test_import_digest_and_actor_are_validated_before_any_write": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b12_guideline_import_export_persistence.py#test_late_second_aggregate_conflict_stages_zero_import_rows": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b12_guideline_import_export_persistence.py#test_missing_sqlite_candidate_trigger_is_refused_without_repair": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b12_guideline_import_export_persistence.py#test_partial_append_rewrites_parent_to_local_revision_alias": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b12_guideline_import_export_persistence.py#test_stale_plan_conflict_reloads_under_lock_and_writes_nothing": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_canonical_endpoint_http_exception_is_not_double_wrapped": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_community_env_secret_is_stable_and_interoperable_across_restart": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_empty_cursor_is_rejected_instead_of_restarting_pagination": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_every_governance_route_declares_a_closed_response_model": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_every_governance_success_schema_is_recursively_closed_and_exact": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_export_preserves_required_nullable_fields_for_import_roundtrip": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_export_rejects_removed_and_unknown_query_parameters": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_governance_errors_use_bounded_shared_projection": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_governance_request_validation_is_structured_and_never_calls_facade": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_impact_preview_encodes_frozen_metric_mapping_without_http_500": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_import_accepts_36_character_board_ids_through_rest": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_import_and_export_require_capabilities_before_uow_access": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_import_board_ids_enforce_community_physical_boundary": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_import_rejects_unsupported_nested_enum_before_application_work": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_import_v3_schema_is_recursively_closed_before_core_or_uow": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_initial_revision_keeps_required_nullable_parent_for_validation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_literal_governance_routes_are_registered_before_legacy_param_routes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_local_auth_claims_are_fresh_for_every_authentication": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_local_auth_materializes_canonical_full_control_permissions": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_metric_and_priority_storage_boundaries_are_closed_at_rest": {
       "disposition": "KEEP",
@@ -63148,83 +63210,123 @@
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_missing_cursor_secret_fails_closed_as_503": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_non_paginated_facade_does_not_require_cursor_secret": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_paginated_routes_preserve_required_nulls_and_omit_unset_projection_fields": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_path_and_import_ids_reject_storage_boundary_plus_one": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_projection_enum_remains_exactly_summary_and_detail": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_real_auth_dependency_failures_use_closed_policy_envelope": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_real_local_auth_reaches_board_authorization_instead_of_403": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_real_uow_dependency_failure_is_bounded_and_canonical": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_revision_cursor_is_bound_to_projection_profile": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_revision_editor_shared_wire_contract": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_revision_http_statuses_preserve_noop_and_replay_semantics": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_revision_minimum_bump_uses_the_normative_string_wire_enum": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_revision_projection_and_closed_body_plumb_to_one_facade": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_revision_projection_is_slim_or_detailed_without_none_leaks": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_revision_storage_boundaries_reject_boundary_plus_one_before_facade": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_revision_under_bump_and_idempotency_conflict_are_structured": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_stale_adoption_is_http_409_with_closed_currentness_reasons": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_under_bump_error_is_closed_and_preserves_remediation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_untrusted_dependency_error_code_cannot_escape_or_break_projection": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_waiver_mutations_require_non_empty_evidence_before_facade": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b14_binding_materialization.py#test_b14_inline_default_materialization_is_atomic_closed_and_erasable": {
       "disposition": "KEEP",
@@ -74493,8 +74595,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_default_board_config_api.py#test_mcp_version_history_uses_bounded_adjacent_pages": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-default-board-version-pages.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_api.py#test_ts_a0d901b3_snapshot_presence_and_empty_template_exact_oracles": {
       "disposition": "KEEP",
@@ -101784,35 +101888,51 @@
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_invalid_scenario_type_fails_closed_no_mutation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_omitted_scenario_type_defaults_integration": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_refuses_invalid_existing_type_without_mutation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_valid_scenario_type_persists_exactly": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_create_spec_invalid_scenario_type_rejected": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_create_spec_valid_scenario_type_ok": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_mcp_authoring_and_list_filter_publish_closed_enum": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_read_and_write_schemas_publish_the_same_closed_taxonomy": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_real_fastmcp_transport_rejects_invalid_value_and_type_alias": {
       "disposition": "KEEP",
@@ -101820,11 +101940,15 @@
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_body_refuses_invalid_existing_type": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_invalid_scenario_type_fails_closed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_changing_legacy_to_invalid_rejected": {
       "disposition": "KEEP",
@@ -101836,11 +101960,15 @@
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_new_invalid_scenario_rejected": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_omitted_type_preserves_existing_and_defaults_new": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_omitted_type_refuses_unknown_stored_value": {
       "disposition": "KEEP",
@@ -101852,11 +101980,15 @@
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_valid_scenario_type_persists": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_write_schema_rejects_legacy_type_alias_field": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-type-baseline-control.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_reporting.py#test_list_exact_filter_enumerates_current_type": {
       "disposition": "KEEP",
@@ -102848,71 +102980,105 @@
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_adapter_failure_rolls_back_and_never_returns_committed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_application_module_is_transport_and_persistence_implementation_free": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_board_context_imports_global_and_keeps_source_binding_inert": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_commit_failure_rolls_back_and_cannot_report_committed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_default_export_selects_actor_catalog_instead_of_empty_selection": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_dry_run_remaps_owner_and_has_no_write_or_transaction_finalize": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_exact_round_trip_creates_patch_version_with_zero_overwrite": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_export_authorizes_board_before_obtaining_policy_adapter": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_export_scopes_snapshot_by_actor_and_board_without_commit": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_global_import_does_not_require_source_board_access": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_import_rejects_durable_boundary_plus_one_before_any_adapter": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_import_rejects_sql_integer_overflow_before_any_adapter": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_import_validates_complete_envelope_before_board_or_adapter_access": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_incompatible_envelope_is_refused_before_persistence": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_metric_import_requires_author_capability_before_adapter_access": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_same_id_changed_import_appends_a_new_revision_without_overwrite": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_valid_import_applies_once_and_reports_commit_only_after_commit": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-guideline-import-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb_b13_guideline_policy_error_projector.py#test_all_policy_conflict_families_map_to_http_409": {
       "disposition": "KEEP",

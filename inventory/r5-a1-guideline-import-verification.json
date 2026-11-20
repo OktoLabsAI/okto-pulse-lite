@@ -32,5 +32,44 @@
     "rejected_metric_package_and_appended_text_revision_after_read_only_dry_run": true,
     "log_sha256": "41692ebd751f501896f8d6f234e1f7093bc3a276662bcf14adef3ebaddfd7b42"
   },
-  "remaining": "Board-level override authoring, legacy adoption compatibility and browser comparison"
+  "remaining": "Board-level override authoring, legacy adoption compatibility and browser comparison",
+  "application_regression_reconciliation": {
+    "pinned_run": {
+      "collected": 30,
+      "passed": 30,
+      "failed": 0,
+      "junit_sha256": "6742c64bb5b48b353331424d4ecb074f39491dd7168335aa469929eade55fbaf"
+    },
+    "earlier_r5_run": {
+      "collected": 30,
+      "passed": 20,
+      "failed": 10,
+      "junit_sha256": "7daf391a95414b646c710016fdd4906923925f3b5d2e32b812db245291784486"
+    },
+    "r5_retest": {
+      "collected": 33,
+      "passed": 33,
+      "failed": 0,
+      "junit_sha256": "d0ed0fc1d953c807c5128b7300f21f77f6b42ab586cb1743081548586b5ec31b"
+    },
+    "r5_community_retest": {
+      "collected": 61,
+      "passed": 61,
+      "failed": 0,
+      "junit_sha256": "fe58ee26c1dde12258763967e31f975d67cec6035299bc08922daa2a41367ad2"
+    },
+    "fixture_commit": "844701219c86ff1b100f4fd7f1b6fb99b62116bc",
+    "old_test_symbol": "test_metric_import_requires_author_capability_before_adapter_access",
+    "r5_test_symbol": "test_metric_import_is_refused_before_adapter_access",
+    "semantics": {
+      "restored_context_only_import_paths": true,
+      "legacy_metric_rejected_in_dry_run_and_commit_for_both_author_profiles": true,
+      "legacy_metric_rejected_before_board_read_or_persistence": true,
+      "same_id_import_reuses_local_revision_metrics": true,
+      "prior_revision_unchanged": true,
+      "adapter_and_commit_failure_rollback_verified": true
+    },
+    "original_stores_used": false
+  },
+  "coverage_matrix_rows_linked": 66
 }

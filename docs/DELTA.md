@@ -142,6 +142,11 @@ Native MCP source checks resolve the relocated Core package. The generated
 tool catalogue points to `core.mcp.tools_catalog_generator` and retains its
 290 entries. [Native MCP source verification](../inventory/r5-native-mcp-source-verification.json).
 
+The REST version history for default board configuration accepts optional
+`offset` and `limit` query parameters and returns the native page envelope
+when requested. The frontend can continue to read the existing unpaged list.
+[Version history contract](../inventory/r5-default-board-version-pages.json).
+
 ## Reviewer attribution and Q&A
 
 Board settings retain the historical fields. A saved reviewer mode of

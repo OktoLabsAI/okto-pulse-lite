@@ -11847,14 +11847,29 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "limit",
-      "offset",
-      "scope"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-default-board-version-pages.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/default-board-config/versions",
+    "rest_field_mapping": {
+      "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+      "scope": "query.scope, defaults to global",
+      "offset": "query.offset, defaults to 0 when paging",
+      "limit": "query.limit, defaults to 20 when paging and clamps at 200"
+    },
+    "rest_page_envelope": [
+      "scope",
+      "active_id",
+      "versions",
+      "total_count",
+      "returned_count",
+      "offset",
+      "limit",
+      "has_more",
+      "next_offset",
+      "truncated"
+    ]
   },
   "okto_pulse_list_default_guideline_candidates": {
     "destination": "REST/UI-only",
