@@ -1,4 +1,4 @@
-"""Exercise the two retained agent workflows through REST and native MCP."""
+"""Exercise retained agent workflows through REST and native MCP."""
 
 import hashlib
 import json
@@ -10,10 +10,12 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from core.kg.cognitive_readiness import R7_HOLD_REASON_CODES
+from core.kg.graph_export import export_board_jsonld
 from core.kg.interfaces import get_kg_registry
 from core.kg.rebuild_audit import CognitiveConsolidationItemStore, CognitivePendingMarker
 from core.kg.rebuild_generation import generate_kg_generation_id
 from core.mcp.catalog import CoreMcpCatalog
+from core.mcp.kg_export_tools import register_kg_export_tools
 from core.mcp.kg_power_tools import register_kg_power_tools
 from core.mcp.kg_tools import register_kg_tools
 from core.ports.relational_application import register_relational_application_adapter
@@ -82,6 +84,7 @@ async def workflows(tmp_path):
             catalog = CoreMcpCatalog(name="kg-agent-workflows", version="0.1.0")
             register_kg_power_tools(catalog, get_agent=get_agent, get_board_agent=get_board_agent)
             register_kg_tools(catalog, get_agent=get_agent, get_board_agent=get_board_agent, get_uow=factory)
+            register_kg_export_tools(catalog, get_agent=get_agent, get_board_agent=get_board_agent)
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
                     yield client, catalog, registry, {"Authorization": f"Bearer {secret}"}
@@ -89,6 +92,78 @@ async def workflows(tmp_path):
                 await registry.graph_lifecycle.close(None)
     finally:
         await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_jsonld_export_rest_matches_native_pages_and_provenance(workflows):
+    client, catalog, registry, headers = workflows
+    board_id = "assigned"
+    require_community_routed_graph_composition(registry).initialize_board_route(board_id)
+    await registry.graph_schema_manager.ensure_bootstrapped(board_id)
+    store = registry.graph_store
+    store.create_node(board_id, "Entity", "a-prior", {
+        "title": "Versão anterior", "graph_layer": "canonical",
+        "source_artifact_ref": "spec:architecture", "superseded_by": "b-current",
+    })
+    store.create_node(board_id, "Entity", "b-current", {
+        "title": "Versão atual", "graph_layer": "canonical", "kind_of": "code_evidence",
+        "source_artifact_ref": "spec:architecture", "source_session_id": "review-session",
+        "created_by_agent": "kg-agent",
+    })
+    store.create_edge(
+        board_id, "belongs_to", "a-prior", "b-current",
+        {"confidence": 0.9, "layer": "cognitive"}, from_type="Entity", to_type="Entity",
+    )
+    existing = export_board_jsonld(board_id)
+    path = f"/api/v1/kg/boards/{board_id}/export/jsonld"
+    assert (await client.get(path)).status_code == 401
+    assert (await client.get(path.replace("assigned", "foreign"), headers=headers)).status_code == 404
+    assert (await client.get(path, headers=headers, params={"page_size": "invalid"})).status_code == 422
+
+    tool = await catalog.get_tool("okto_pulse_kg_export_jsonld")
+    first = await client.get(path, headers=headers, params={"page_size": 0})
+    assert first.status_code == 200, first.text
+    assert first.headers["content-type"] == "application/ld+json"
+    assert first.content == (await tool.fn(board_id=board_id, page_size=0)).encode()
+    page = first.json()
+    assert [page["nodes_exported"], page["edges_exported"], page["last_page"]] == [1, 1, False]
+    assert page["next_cursor"] == "a-prior"
+    assert {node["@type"] for node in page["@graph"]} == {"prov:Entity", "pulse:Edge"}
+
+    window = {"cursor": page["next_cursor"], "page_size": 1}
+    last = await client.get(path, headers=headers, params=window)
+    assert last.status_code == 200, last.text
+    assert last.content == (await tool.fn(board_id=board_id, **window)).encode()
+    end = last.json()
+    assert end["last_page"] is True and end["next_cursor"] is None
+    [successor] = end["@graph"]
+    assert successor["pulse:kindOf"] == "code_evidence"
+    assert successor["prov:wasRevisionOf"] == "pulse:a-prior"
+    assert successor["prov:wasGeneratedBy"] == "pulse:session/review-session"
+    assert successor["prov:wasAttributedTo"] == "pulse:agent/kg-agent"
+    assert successor["prov:wasDerivedFrom"] == "spec:architecture"
+    assert export_board_jsonld(board_id) == existing
+    repeated = await client.get(path, headers=headers, params={"page_size": 1})
+    assert repeated.content == first.content
+
+
+@pytest.mark.asyncio
+async def test_jsonld_export_rest_returns_no_partial_document_for_unreadable_graph(workflows, monkeypatch):
+    from core.kg import graph_export
+
+    def unreadable(*_args, **_kwargs):
+        raise RuntimeError("synthetic provider failure")
+
+    client, catalog, _registry, headers = workflows
+    monkeypatch.setattr(graph_export, "_fetch_nodes", unreadable)
+    native = await catalog.get_tool("okto_pulse_kg_export_jsonld")
+    expected = json.loads(await native.fn(board_id="assigned"))
+    response = await client.get("/api/v1/kg/boards/assigned/export/jsonld", headers=headers)
+    assert response.status_code == 503
+    assert response.json() == {"detail": {
+        "code": expected["error"], "message": "Board graph could not be exported",
+    }}
+    assert expected["error"] == "kg_export_failed"
 
 
 @pytest.mark.asyncio

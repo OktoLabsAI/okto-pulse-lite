@@ -154,6 +154,7 @@ TEST_DELTA_SYMBOLS = {
     },
     "tests/test_resource_gate_mcp.py": {"test_resource_gate_mcp_summary_mark_and_clear_na"},
     "tests/test_mcp_copy_architecture_projection.py": {"test_copy_architecture_handler_summary_full_and_unsupported"},
+    "tests/test_kg_graph_export.py": {"test_s7_surfaces_contract"},
     "tests/test_skb_b12_guideline_import_export_use_case.py": {
         "test_metric_import_requires_author_capability_before_adapter_access",
         "test_same_id_changed_import_appends_a_new_revision_without_overwrite",
@@ -397,6 +398,7 @@ KG_ALTERNATIVES_REST = "GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}
 KG_BUG_LEARNINGS_REST = "GET:/api/v1/kg/boards/{board_id}/bug-learnings"
 KG_TAKEDOWN_REST = "GET:/api/v1/kg/boards/{board_id}/audit/takedown"
 KG_GROUNDING_REST = "POST:/api/v1/kg/boards/{board_id}/grounding"
+KG_JSONLD_EXPORT_REST = "GET:/api/v1/kg/boards/{board_id}/export/jsonld"
 KG_REFLECTIVE_REST = "POST:/api/v1/kg/boards/{board_id}/query/reflective"
 KG_COGNITIVE_UPDATE_REST = (
     "PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}"
@@ -448,6 +450,10 @@ LITE_REST_DESTINATIONS = {
     KG_REFLECTIVE_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "query_reflective",
         (KG_AGENT_WORKFLOW_AUTHORITY, "Expose the native critic loop with Board policy and bounded retrieval."),
+    ),
+    KG_JSONLD_EXPORT_REST: (
+        "src/pulse_lite/api/kg_agent_workflows.py", "export_jsonld",
+        (KG_AGENT_WORKFLOW_AUTHORITY, "Export the assigned Board graph with native cursor pagination and PROV-O provenance."),
     ),
     KG_COGNITIVE_UPDATE_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "update_cognitive_pending_item",
@@ -532,6 +538,11 @@ RESOURCE_GATE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "kg_export_jsonld": (
+        (KG_JSONLD_EXPORT_REST,),
+        "deterministic JSON-LD export with native page boundaries and protected provenance within an assigned Board",
+        "tests/test_kg_agent_workflows_rest.py::test_jsonld_export_rest_matches_native_pages_and_provenance",
+    ),
     "copy_architecture_to_card": (
         ("POST:/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}",),
         "native effective Architecture snapshots with selection, warning acknowledgement and explicit summary or full response profiles",
@@ -1130,6 +1141,9 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_mcp_copy_architecture_projection.py"): (
         "M01/M02/R08/K17", "Verify the native document path and compare copy profiles, errors and persisted designs through REST.",
+    ),
+    ("core", "tests/test_kg_graph_export.py"): (
+        "M02/M11/R08/K17", "Verify the native export contract and the assigned-agent REST destination.",
     ),
     ("core", "tests/test_default_board_config_api.py"): (
         "M02/R08/K17", "Compare native default-board template administration and history to the existing REST destinations.",

@@ -189,7 +189,6 @@ def test_s7_pagination_is_stable_and_reconstructs_full_export(export_board):
 def test_s7_surfaces_contract():
     import asyncio as _asyncio
     import importlib
-    import inspect
 
     # MCP tool registered, within the R1.1 budget.
     mod = importlib.import_module("core.mcp.server")
@@ -203,8 +202,9 @@ def test_s7_surfaces_contract():
 
     assert not hasattr(community_cli, "cmd_kg_export")
 
-    # D7: REST deliberately absent — no export route in the REST module.
-    from pulse_lite.api import kg_routes
+    # R5 moves public export access to the assigned-agent REST surface.
+    from pulse_lite.api.kg_agent_workflows import router
 
-    routes_src = inspect.getsource(kg_routes)
-    assert "export_jsonld" not in routes_src
+    [export] = [route for route in router.routes if route.path.endswith("/export/jsonld")]
+    assert export.methods == {"GET"}
+    assert export.response_class.media_type == "application/ld+json"

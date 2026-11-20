@@ -21,6 +21,7 @@ DEFINITION_REF = "#/$defs/"
 DEFAULT_BOARD_CONFIG_EVIDENCE = "inventory/r5-default-board-administration-verification.json"
 RESOURCE_GATE_EVIDENCE = "inventory/r5-resource-gate-rest-verification.json"
 ARCHITECTURE_COPY_EVIDENCE = "inventory/r5-architecture-copy-rest-verification.json"
+KG_JSONLD_EXPORT_EVIDENCE = "inventory/r5-kg-jsonld-export-verification.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
 )
@@ -30,6 +31,11 @@ RESOURCE_GATE_SCOPE_FIELDS = {
     "entity_id": "path.entity_id within the named board",
 }
 REST_FIELD_VERIFICATION = {
+    "kg_export_jsonld": (KG_JSONLD_EXPORT_EVIDENCE, {
+        "board_id": "path.board_id within the authenticated agent's assigned boards",
+        "cursor": "query.cursor from the previous page's next_cursor. Omission starts at the first page",
+        "page_size": "query.page_size defaults to 200 and clamps to the native 1 to 1000 bounds",
+    }),
     "copy_architecture_to_card": (ARCHITECTURE_COPY_EVIDENCE, {
         "board_id": "query.board_id verifies source and destination board when supplied. REST also resolves board access from the Card",
         "spec_id": "path.spec_id",

@@ -1,11 +1,15 @@
-"""REST destinations for the native reflective query and agent item update."""
+"""Assigned-agent REST destinations for native Knowledge Graph workflows."""
 
 from __future__ import annotations
 
+import asyncio
 from dataclasses import replace
+from functools import partial
+import json
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from core.application.use_cases.base import PermissionDeniedError
@@ -13,7 +17,9 @@ from core.application.use_cases.code_traceability_kg_access import (
     require_code_traceability_safe_arbitrary_query,
 )
 from core.domain.code_traceability_kg import CODE_TRACEABILITY_KG_READ_PERMISSIONS
+from core.kg.blocking_io import run_blocking_graph_io
 from core.kg.cognitive_pending_update import CognitivePendingUpdateError, update_agent_cognitive_pending_item
+from core.kg.graph_export import GraphExportError, export_board_jsonld
 from core.kg.interfaces.graph_errors import GraphError, GraphQueryTimeout
 from core.kg.interfaces.reflective_query import Adequacy, CriticAction
 from core.kg.kg_service import KGToolError
@@ -92,6 +98,23 @@ class ReflectiveQueryResponse(BaseModel):
     applied_graph_layer: GraphLayer
 
 
+class GraphExportPage(BaseModel):
+    context: dict[str, str] = Field(alias="@context")
+    board: str = Field(alias="pulse:board")
+    graph: list[dict[str, Any]] = Field(alias="@graph")
+    nodes_exported: int
+    edges_exported: int
+    next_cursor: str | None
+    last_page: bool
+
+
+class GraphExportResponse(JSONResponse):
+    media_type = "application/ld+json"
+
+    def render(self, content: Any) -> bytes:
+        return json.dumps(content, sort_keys=True, default=str).encode("utf-8")
+
+
 class CognitivePendingUpdateBody(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -126,6 +149,43 @@ class CognitivePendingUpdateResponse(BaseModel):
     updated: Literal[True]
     item: UpdatedCognitivePendingItem
     counts: CognitivePendingCounts
+
+
+@router.get("/export/jsonld", response_model=GraphExportPage, response_class=GraphExportResponse)
+async def export_jsonld(
+    board_id: str, request: Request, principal: AgentPrincipal,
+    cursor: str = "", page_size: int = 200,
+):
+    """Export one read-only JSON-LD page of the assigned Board with native provenance."""
+    scoped_principal = replace(principal, claims={
+        **principal.claims,
+        "permissions": ("board.read", "kg.query.global", *CODE_TRACEABILITY_KG_READ_PERMISSIONS),
+    })
+    actor = RESTAdapterContract.actor_from_principal(scoped_principal, board_id=board_id)
+    async with _request_unit_of_work(request, scoped_principal, write_intent=False, board_id=board_id) as uow:
+        await require_agent_board_access(uow, principal, board_id)
+        await kg._require_kg_operation(
+            actor, operation="kg.query.global", uow=uow, board_id=board_id, require_board_read=True,
+        )
+        access = await kg._code_traceability_kg_read_access(actor=actor, board_id=board_id, uow=uow)
+
+    read = partial(
+        export_board_jsonld, board_id, cursor=cursor or None,
+        page_size=max(1, min(page_size, 1000)), include_code_traceability=access.allowed,
+    )
+    try:
+        return await asyncio.wait_for(
+            run_blocking_graph_io(read, task_name=f"community.kg.export:{board_id}"),
+            timeout=60,
+        )
+    except GraphExportError as error:
+        raise HTTPException(503, detail={
+            "code": error.code, "message": "Board graph could not be exported",
+        }) from error
+    except TimeoutError as error:
+        raise HTTPException(504, detail={
+            "code": "kg_export_timeout", "message": "Board graph export exceeded its deadline",
+        }) from error
 
 
 @router.post("/query/reflective", response_model=ReflectiveQueryResponse)
