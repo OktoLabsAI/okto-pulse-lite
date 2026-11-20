@@ -1,0 +1,150 @@
+{
+  "authority": [
+    "M01",
+    "R07",
+    "K15",
+    "A68",
+    "A92"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "comparison_source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+  "reconciled_test_source_commit": "5af882cd674a7bb48b6aa16ea6e82188e56f0379",
+  "core_tag": {
+    "passed": 113,
+    "failed": 14,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "c3a7dc67f5d0c39ec7d0d14674ff04f99d35d07e333ec42fcb858f9c4541d92f",
+    "failure_nodes": [
+      "test_evidence_v2_mcp_boundary::test_execution_use_case_binds_receipt_to_full_scope",
+      "test_evidence_v2_mcp_boundary::test_execution_use_case_passes_inline_replay_as_opaque_transport",
+      "test_evidence_v2_mcp_boundary::test_issuer_output_is_reverified_before_return",
+      "test_evidence_v2_mcp_boundary::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[mixed_failure]",
+      "test_evidence_v2_mcp_boundary::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[publication]",
+      "test_evidence_v2_mcp_boundary::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[verification]",
+      "test_evidence_v2_mcp_boundary::test_mcp_evidence_adapter_routes_inline_replay_without_filesystem_input",
+      "test_evidence_v2_mcp_boundary::test_mcp_status_adapter_projects_service_verification_status",
+      "test_evidence_v2_mcp_boundary::test_status_use_case_delegates_to_central_service_write_gate",
+      "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity0-decisions-decision]",
+      "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity6-decisions-decision]",
+      "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity7-decisions-decision]",
+      "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity8-decisions-decision]",
+      "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity9-decisions-decision]"
+    ]
+  },
+  "core_comparison": {
+    "passed": 116,
+    "failed": 18,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "7b8e6c3d6eec4db06b826fe97c7f25a6f90f76081598789c879a63067078b108",
+    "failure_nodes": [
+      "test_evidence_v2_mcp_boundary::test_execution_use_case_binds_receipt_to_full_scope",
+      "test_evidence_v2_mcp_boundary::test_execution_use_case_passes_inline_replay_as_opaque_transport",
+      "test_evidence_v2_mcp_boundary::test_issuer_output_is_reverified_before_return",
+      "test_evidence_v2_mcp_boundary::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[mixed_failure]",
+      "test_evidence_v2_mcp_boundary::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[publication]",
+      "test_evidence_v2_mcp_boundary::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[verification]",
+      "test_evidence_v2_mcp_boundary::test_mcp_evidence_adapter_routes_inline_replay_without_filesystem_input",
+      "test_evidence_v2_mcp_boundary::test_mcp_status_adapter_projects_service_verification_status",
+      "test_evidence_v2_mcp_boundary::test_status_use_case_delegates_to_central_service_write_gate",
+      "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity0-decisions-decision]",
+      "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity6-decisions-decision]",
+      "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity7-decisions-decision]",
+      "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity8-decisions-decision]",
+      "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity9-decisions-decision]",
+      "test_quality_resources_proposed_questions_doc::test_quality_assessments_drops_never_materialize_claim",
+      "test_quality_resources_proposed_questions_doc::test_quality_tool_docs_drops_never_create_or_mutate_claim",
+      "test_quality_resources_proposed_questions_doc::test_resources_state_questions_are_materialized[path0]",
+      "test_quality_resources_proposed_questions_doc::test_resources_state_questions_are_materialized[path1]"
+    ]
+  },
+  "relocated_documentation_assertions_recovered": [
+    "test_quality_resources_proposed_questions_doc::test_quality_assessments_drops_never_materialize_claim",
+    "test_quality_resources_proposed_questions_doc::test_quality_tool_docs_drops_never_create_or_mutate_claim",
+    "test_quality_resources_proposed_questions_doc::test_resources_state_questions_are_materialized[path0]",
+    "test_quality_resources_proposed_questions_doc::test_resources_state_questions_are_materialized[path1]"
+  ],
+  "inherited_evidence_fixture_failures_recovered": [
+    "test_evidence_v2_mcp_boundary::test_execution_use_case_binds_receipt_to_full_scope",
+    "test_evidence_v2_mcp_boundary::test_execution_use_case_passes_inline_replay_as_opaque_transport",
+    "test_evidence_v2_mcp_boundary::test_issuer_output_is_reverified_before_return",
+    "test_evidence_v2_mcp_boundary::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[mixed_failure]",
+    "test_evidence_v2_mcp_boundary::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[publication]",
+    "test_evidence_v2_mcp_boundary::test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario[verification]",
+    "test_evidence_v2_mcp_boundary::test_mcp_evidence_adapter_routes_inline_replay_without_filesystem_input",
+    "test_evidence_v2_mcp_boundary::test_mcp_status_adapter_projects_service_verification_status",
+    "test_evidence_v2_mcp_boundary::test_status_use_case_delegates_to_central_service_write_gate"
+  ],
+  "inherited_graph_identity_failures_pending": [
+    "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity0-decisions-decision]",
+    "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity6-decisions-decision]",
+    "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity7-decisions-decision]",
+    "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity8-decisions-decision]",
+    "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity9-decisions-decision]"
+  ],
+  "combined_core_retest": {
+    "passed": 19,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "d23718926af65f31eb9bc4a305fe6af8306855939c85f7ba1983791c4c6a44d3",
+    "failure_nodes": []
+  },
+  "additional_marked_tests": {
+    "e2e-ct": {
+      "passed": 3,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "e378708a78509b7d417970aa18be8a2da22b5d96a38f5a73357a64efe90da78d",
+      "failure_nodes": []
+    },
+    "e2e-core": {
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "3465b0ad49e37db550c35bc851a069b7bfd0c60b350f08c895adc8c7ac4ea387",
+      "failure_nodes": []
+    },
+    "e2e-pg": {
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "54de2ae84107306880209a6174a1e826f639040678eeb31a7ac02bd787d0aa26",
+      "failure_nodes": []
+    },
+    "stress-core": {
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "a56ca5503fa4b063bcab1e12b12f1fb7d9ef9ed48bf5f77062a55faa0654d5d5",
+      "failure_nodes": []
+    }
+  },
+  "postgresql": {
+    "version": "postgres (PostgreSQL) 16.16",
+    "asyncpg": "0.32.0",
+    "disposable_local_server": true
+  },
+  "grafx_stress": {
+    "iterations_completed": 1000,
+    "iterations_per_mode": {
+      "memory_pressure": 200,
+      "oom_during_write": 200,
+      "restart_during_consolidation": 200,
+      "sigkill_during_write": 200,
+      "tick_consolidation_rebuild_concurrency": 200
+    },
+    "counters": {
+      "corruption_detected": 0,
+      "orphaned_lock": 0,
+      "purge_without_quarantine": 0,
+      "wal_truncated": 0
+    }
+  },
+  "limits": "The Core retest covers the repaired files. Other marked tests and broad backend qualification remain open."
+}

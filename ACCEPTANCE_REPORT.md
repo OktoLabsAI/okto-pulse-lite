@@ -47,10 +47,23 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first
-group passed all 255 cases and wrote its JUnit. Fourteen e2e or stress cases
-remain outside that selection. Core was still running at this checkpoint.
+7,860 cases across 33 groups under the broad test selection. The first two
+groups passed all 492 cases and wrote both JUnit reports. The selection
+omits 14 Community e2e or stress cases, four of which passed separately.
+Core was still running at this checkpoint.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
+
+Separate marked runs passed the three Code Traceability cases, PostgreSQL
+repeatable-read isolation on a local disposable server, the complete native
+Knowledge Graph pipeline and the Grafx release stress test. The stress run
+completed 1,000 iterations across the five required failure modes and kept
+all four release counters at zero. The paired Core comparison reproduced
+14 failures on the tag and in Lite. Four additional Lite failures came from
+the relocated quality resource paths. The Core retest passed all 19 cases
+after resolving those paths and composing the required reservation port and
+actor attribution in the Evidence V2 fixtures. Five inherited decision
+identity cases still fail with `KeyError` when a record has no native `id`.
+[Core and marked-test evidence](inventory/r5-core-and-opt-in-qualification.json).
 
 A69 passed on the installed wheel. A board-assigned agent used the native REST
 operations to register a workspace fingerprint and code evidence. The stored
@@ -806,8 +819,18 @@ scenario type. One came from the native FastMCP invalid-field diagnostic.
 All five reproduced in the prior Lite commit and the tagged Core test tree.
 The 19 current Lite MCP and completion tests passed, including typed
 rejections, versioned writes and idempotent replay on the tested entry
-points. A46 and A47 remain partial pending verification across all
-affected routes.
+points.
+
+In both installed wheels, two resource writes using one expected revision
+produced one committed edit and one `resource_revision_changed` conflict.
+The current wheel also returns the exact committed result when the original
+request is replayed after native REST removal. Reusing that request ID with
+different contents returns `request_id_reused`. A new edit returns `NOT_FOUND`,
+and native REST continues to report the resource as absent. The previous
+wheel returned `NOT_FOUND` for the exact replay. Nine focused tests passed.
+The installed REST and MCP contract audits returned the same declarations
+as the previous wheel. A46 and A47 remain partial across all entry points.
+[Resource retry and concurrency evidence](inventory/r5-resource-replay-verification.json).
 
 Path B coverage now uses the existing Amendment tab and the native
 confirmation service. The local operator selects the governing
