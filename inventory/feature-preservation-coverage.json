@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30318,
+  "total_inventory": 30319,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26719,
-    "MODIFY": 3596,
+    "KEEP": 26718,
+    "MODIFY": 3598,
     "REMOVE": 3
   },
   "surfaces": {
@@ -889,7 +889,9 @@
     },
     "api_routes:community:GET:/api/v1/kg/health-readiness": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/kg/openapi.json": {
       "disposition": "KEEP",
@@ -1906,6 +1908,12 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-kg-related-context-verification.json"
+      ]
+    },
+    "api_routes:lite:GET:/api/v1/kg/health/profile": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
       ]
     },
     "api_routes:lite:PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}": {
@@ -3162,7 +3170,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/kg_health.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/kg_health_probe.py": {
       "disposition": "MODIFY",
@@ -24624,7 +24634,9 @@
     },
     "files:community:src/okto_pulse/community/api/kg_health.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/kg_health_probe.py": {
       "disposition": "MODIFY",
@@ -38402,8 +38414,10 @@
       "evidence": []
     },
     "files:core:tests/test_rkg05_health_readiness.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "files:core:tests/test_rkg06_two_key_policy.py": {
       "disposition": "KEEP",
@@ -46525,11 +46539,15 @@
     },
     "mcp_tools:core:okto_pulse_kg_health": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_health_readiness": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_list_alternatives": {
       "disposition": "MODIFY",
@@ -104065,11 +104083,15 @@
     },
     "test_baseline:core:tests/test_rkg05_health_readiness.py#test_mcp_health_readiness_tool_exposes_signals": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "test_baseline:core:tests/test_rkg05_health_readiness.py#test_ts1_health_summary_preserves_dlq_and_drilldown": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-profiles.json"
+      ]
     },
     "test_baseline:core:tests/test_rkg05_health_readiness.py#test_ts2_advisory_blocking_distinct_from_would_block_done": {
       "disposition": "KEEP",

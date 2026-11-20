@@ -444,6 +444,7 @@ CONSOLIDATION_REST = {
 }
 KG_QUERY_AUTHORITY = "M02/M11/R08/K17/A1-04"
 KG_COGNITIVE_READINESS_REST = "GET:/api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate"
+KG_HEALTH_PROFILE_REST = "GET:/api/v1/kg/health/profile"
 LITE_REST_DESTINATIONS = {
     **{
         f"{method}:{CONSOLIDATION_BASE}{suffix}": (
@@ -470,6 +471,10 @@ LITE_REST_DESTINATIONS = {
     KG_COGNITIVE_UPDATE_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "update_cognitive_pending_item",
         (KG_AGENT_WORKFLOW_AUTHORITY, "Expose the native single-item agent update and its protected hold rules."),
+    ),
+    KG_HEALTH_PROFILE_REST: (
+        "src/pulse_lite/api/kg_health.py", "get_kg_health_profile",
+        ("M02/M11/R08/K17", "Expose native health profiles and Code Traceability visibility through a Board-scoped read."),
     ),
     KG_COGNITIVE_READINESS_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "evaluate_cognitive_readiness",
@@ -708,6 +713,16 @@ VERIFIED_REST_DESTINATIONS = {
         ("GET:/api/v1/kg/{board_id}/cognitive-readiness/items",),
         "the selected generation, bounded filters, central verdict and enforcement; REST Board ID is in the path",
         "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py::test_rest_and_native_mcp_list_same_cognitive_signals",
+    ),
+    "kg_health": (
+        (KG_HEALTH_PROFILE_REST,),
+        "summary, detail and full native operational projections with Code Traceability masking",
+        "upstream/core/tests/test_rkg05_health_readiness.py::test_rest_health_profiles_and_readiness_match_native_mcp",
+    ),
+    "kg_health_readiness": (
+        ("GET:/api/v1/kg/health-readiness",),
+        "summary and full Board diagnostics, separate technical counts and the existing completion semantics",
+        "upstream/core/tests/test_rkg05_health_readiness.py::test_rest_health_profiles_and_readiness_match_native_mcp",
     ),
     "kg_find_contradictions": (
         ("GET:/api/v1/kg/boards/{board_id}/contradictions",),
@@ -1198,6 +1213,12 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_bug_evaluate_s2.py"): (
         "M02/M11/R08/K17", "Compare the retained REST and native MCP Bug evaluation verdict on the same persisted debt and pending item.",
+    ),
+    ("community", "src/okto_pulse/community/api/kg_health.py"): (
+        "M01/M02/M11/R08/K17", "Expose the native diagnostic profiles alongside the retained dashboard health routes.",
+    ),
+    ("core", "tests/test_rkg05_health_readiness.py"): (
+        "M02/M11/R08/K17", "Compare REST and MCP health and readiness profiles over the same Board observation.",
     ),
     ("community", "src/okto_pulse/community/api/cognitive_action_center.py"): (
         "M01/M02/M11/R08/K17", "Treat an empty generation query as the latest generation on the retained cognitive readiness list.",

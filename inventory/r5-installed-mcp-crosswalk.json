@@ -210,6 +210,12 @@
     "okto_pulse_kg_get_supersedence_chain": [
       "GET /api/v1/kg/boards/{board_id}/supersedence/{decision_id}"
     ],
+    "okto_pulse_kg_health": [
+      "GET /api/v1/kg/health/profile"
+    ],
+    "okto_pulse_kg_health_readiness": [
+      "GET /api/v1/kg/health-readiness"
+    ],
     "okto_pulse_kg_list_alternatives": [
       "GET /api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives"
     ],
@@ -327,7 +333,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "5c3bfc5ad70d5c209584c3bde8bfd186cc151020",
-  "wheel_sha256": "f533cd11746a0741b8e8bec3fa75258952998a13735f83ac320b30371bd58585",
+  "wheel_source_commit": "239ca3010372bf2e49f7a321411126dd8d0bdcba",
+  "wheel_sha256": "fb627a1f4dac61156176f786bc068c62f7c058072fff8c5deb22c114ea8ba408",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

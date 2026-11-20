@@ -10000,12 +10000,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "profile"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-health-profiles.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/kg/health/profile",
+    "rest_field_mapping": {
+      "board_id": "required query.board_id within the accessible Board",
+      "profile": "query.profile accepts summary, detail or full. Omission or empty selects summary"
+    }
   },
   "okto_pulse_kg_health_readiness": {
     "destination": "REST/UI-only",
@@ -10029,12 +10032,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "profile"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-health-profiles.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/kg/health-readiness",
+    "rest_field_mapping": {
+      "board_id": "required query.board_id within the accessible Board",
+      "profile": "query.profile accepts summary or full. The existing legacy selector produces the summary view"
+    }
   },
   "okto_pulse_kg_list_alternatives": {
     "destination": "REST/UI-only",

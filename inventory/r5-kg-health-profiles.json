@@ -1,0 +1,193 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "239ca3010372bf2e49f7a321411126dd8d0bdcba",
+  "destinations": {
+    "okto_pulse_kg_health": "GET /api/v1/kg/health/profile",
+    "okto_pulse_kg_health_readiness": "GET /api/v1/kg/health-readiness"
+  },
+  "input_mapping": {
+    "okto_pulse_kg_health": {
+      "board_id": "required query.board_id within the accessible Board",
+      "profile": "query.profile accepts summary, detail or full. Omission or empty selects summary"
+    },
+    "okto_pulse_kg_health_readiness": {
+      "board_id": "required query.board_id within the accessible Board",
+      "profile": "query.profile accepts summary or full. The existing legacy selector produces the summary view"
+    }
+  },
+  "tests": {
+    "before": {
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 20.859,
+      "junit_sha256": "5093a2f4e8bd6cbf8468c27f8e9ce5c82a94a79c4dd11525f75b7a1abde45f27"
+    },
+    "health_group": {
+      "passed": 80,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 43.446,
+      "junit_sha256": "c1fca083bb742348011c75e504e6d8cebec2c2f3b1a15273b1892c8e485c9cc5"
+    },
+    "boundary_and_route_metadata": {
+      "passed": 31,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 59.426,
+      "junit_sha256": "7bc380335bebf79bd221fcfb2a3fa8dc0287d58f99f531f3540321c6c924a8d5"
+    }
+  },
+  "route_metadata_observation_control": {
+    "prior_source": "60a55f8d4a63f534a59c96b889681e4fc132bbea",
+    "prior": {
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 21.739,
+      "junit_sha256": "1f9d2dc3a9638cfe7b6d56482091c1ee0086a1dccec6c5286e5018cbe655fb7f",
+      "decisions": [
+        {
+          "name": "community_graph_route_metadata",
+          "board_id": "route-normal",
+          "status": "unavailable",
+          "reason": "AssertionError",
+          "age_seconds": 0.0,
+          "refresh_in_progress": false,
+          "matched_request": true,
+          "was_fallback": true
+        }
+      ]
+    },
+    "current": {
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 20.681,
+      "junit_sha256": "8006816e9570273738be0e58414549e3db13a635b687b4a3c69623c0e02d7403",
+      "decisions": [
+        {
+          "name": "community_graph_route_metadata",
+          "board_id": "route-normal",
+          "status": "unavailable",
+          "reason": "AssertionError",
+          "age_seconds": 0.0,
+          "refresh_in_progress": false,
+          "matched_request": true,
+          "was_fallback": true
+        }
+      ]
+    }
+  },
+  "verified_cases": [
+    "Native health profiles including default, empty, summary, detail and full",
+    "Native health readiness summary, full and legacy selectors with separate technical counts",
+    "Mask Code Traceability graph metrics while retaining operational stop rules",
+    "Do not derive artifact completion from Board technical health",
+    "Typed invalid profile, missing Board and retired artifact selector"
+  ],
+  "import_audit": {
+    "ok": true,
+    "inventory_count": 1516,
+    "occurrence_count": 0,
+    "inventory_by_classification": {
+      "public_contract": 1516
+    },
+    "violations": []
+  },
+  "openapi_only_added_route": true,
+  "openapi_paths": 374,
+  "openapi_schemas": 800,
+  "added_operation": {
+    "tags": [
+      "kg-health"
+    ],
+    "summary": "Get Kg Health Profile",
+    "description": "Read the native KG health profile and its operational stop rules for a Board.",
+    "operationId": "get_kg_health_profile_api_v1_kg_health_profile_get",
+    "security": [
+      {
+        "HTTPBearer": []
+      }
+    ],
+    "parameters": [
+      {
+        "name": "board_id",
+        "in": "query",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "description": "Board ID (uuid)",
+          "title": "Board Id"
+        },
+        "description": "Board ID (uuid)"
+      },
+      {
+        "name": "profile",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "description": "summary | detail | full",
+          "default": "summary",
+          "title": "Profile"
+        },
+        "description": "summary | detail | full"
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Successful Response",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": true,
+              "title": "Response Get Kg Health Profile Api V1 Kg Health Profile Get"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Validation Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    }
+  },
+  "installed": {
+    "scratch_store": true,
+    "dashboard_graph_storage": true,
+    "health_profiles": [
+      "summary",
+      "detail",
+      "full"
+    ],
+    "readiness_profiles": [
+      "summary",
+      "full"
+    ],
+    "invalid_health_profile_status": 400,
+    "missing_board_status": 404,
+    "retired_readiness_artifact_filter_status": 422
+  },
+  "wheel_sha256": "fb627a1f4dac61156176f786bc068c62f7c058072fff8c5deb22c114ea8ba408",
+  "coverage_matrix_rows_linked": 9,
+  "original_stores_used": false,
+  "installed_registry": {
+    "report": "inventory/r5-installed-mcp-crosswalk.json",
+    "verified_rest_mappings": 83,
+    "sha256": "d2a6482eaaa0aef5ee1bcf901f4924d103a0188d4488de292246710d8322f353"
+  }
+}

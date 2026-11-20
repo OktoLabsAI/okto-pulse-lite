@@ -655,8 +655,17 @@ returns the existing typed HTTP 503 response. The installed package checked
 route handling on a fresh local home and had identical OpenAPI.
 [Learning capture and readiness list evidence](inventory/r5-kg-learning-capture-readiness-list.json).
 
+The native Knowledge Graph health profiles have a REST destination. The
+parity test used the same Board observation for both transports and exercised
+diagnostic fields, a persisted dead letter, Code Traceability masking, and
+the existing readiness response. The 81-case health group passed 80 cases.
+Its remaining metadata test also failed on the earlier R5 checkout. The
+installed wheel preserved the dashboard response and added one OpenAPI path
+while preserving all 373 earlier paths and 800 schemas.
+[Health profiles evidence](inventory/r5-kg-health-profiles.json).
+
 The latest installed registry check found all 290 retained native tool names,
-19 public Lite tools, and registered REST destinations for 81 verified mappings.
+19 public Lite tools, and registered REST destinations for 83 verified mappings.
 The individual preservation reports record the handler and persistence checks.
 [Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
 

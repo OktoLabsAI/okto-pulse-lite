@@ -26,6 +26,7 @@ KG_JSONLD_EXPORT_EVIDENCE = "inventory/r5-kg-jsonld-export-verification.json"
 KG_RELATED_CONTEXT_EVIDENCE = "inventory/r5-kg-related-context-verification.json"
 KG_CONTRADICTIONS_AND_SCHEMA_EVIDENCE = "inventory/r5-kg-contradictions-schema-preservation.json"
 KG_LEARNING_AND_READINESS_LIST_EVIDENCE = "inventory/r5-kg-learning-capture-readiness-list.json"
+KG_HEALTH_PROFILE_EVIDENCE = "inventory/r5-kg-health-profiles.json"
 KG_COGNITIVE_READINESS_EVIDENCE = "inventory/r5-kg-cognitive-readiness-evaluation.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
@@ -83,6 +84,14 @@ REST_FIELD_VERIFICATION = {
         "limit": "query.limit, 1 to 200, defaults to 50",
         "offset": "query.offset, bounded nonnegative REST offset after filtering",
         "kg_generation_id": "query.kg_generation_id. Omission or an empty value selects the latest generation",
+    }),
+    "kg_health": (KG_HEALTH_PROFILE_EVIDENCE, {
+        "board_id": "required query.board_id within the accessible Board",
+        "profile": "query.profile accepts summary, detail or full. Omission or empty selects summary",
+    }),
+    "kg_health_readiness": (KG_HEALTH_PROFILE_EVIDENCE, {
+        "board_id": "required query.board_id within the accessible Board",
+        "profile": "query.profile accepts summary or full. The existing legacy selector produces the summary view",
     }),
     "kg_find_contradictions": (KG_CONTRADICTIONS_AND_SCHEMA_EVIDENCE, {
         "board_id": "path.board_id within the accessible Board",

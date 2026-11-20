@@ -80,6 +80,17 @@ Unreadable diagnostic sources return the bounded
 `readiness_source_unavailable` error.
 [Learning capture and readiness list contracts](inventory/r5-kg-learning-capture-readiness-list.json).
 
+`GET /api/v1/kg/health/profile` selects a Board with `board_id` and the native
+`summary`, `detail` or `full` profile. The summary is the default. The response
+preserves operational counts and applies Code Traceability visibility before
+projection. The dashboard continues to use `GET /api/v1/kg/health`.
+
+`GET /api/v1/kg/health-readiness` uses `board_id` and the `summary` or `full`
+profile. The legacy selector produces the summary. Both profiles show
+separate technical signals. The Board snapshot leaves artifact completion to
+its own gates.
+[Health profile contracts](inventory/r5-kg-health-profiles.json).
+
 ## Verified read operations
 
 - `pulse_read` resolves a board-scoped entity or context and reads versioned
