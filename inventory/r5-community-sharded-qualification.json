@@ -1437,6 +1437,42 @@
           "path": "D:/tmp/r5q/community-shard23-verification-installed/pytest.log",
           "sha256": "f6022977d2ec41f755d1ace11283677a91ea95c7fba1693d6db4215c3b67c280"
         }
+      },
+      "graph_endpoint_generation": {
+        "scope": "Both variants passed in independent disposable runs of the pinned Community tag and Lite. The frozen group has an apparent failure in this area based on collection order. Classification of its cause awaits the completed JUnit and traceback.",
+        "tagged": {
+          "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 2,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard23-endpoint-tag/junit.xml",
+            "sha256": "086ccc8494c8fe3629bfd20b6ad9a38803ae13d3734558f1834cb114a2e700cd"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard23-endpoint-tag/pytest.log",
+            "sha256": "a53d445a541c8e0dfd81d0cf0948435e9963aebdf4891c515d6efd0d7f3b9b46"
+          }
+        },
+        "lite": {
+          "source_commit": "f066ad68",
+          "runtime_source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 2,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard23-endpoint-control/junit.xml",
+            "sha256": "1ac522d7899cc4deeb72fb8c3849cb556f859a1978670cd11ee50ea87975623c"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard23-endpoint-control/pytest.log",
+            "sha256": "037f1313572c52caa813c61ba418879df92fbbaf768e3636909f14a17ce76b94"
+          }
+        }
       }
     }
   }
