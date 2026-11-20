@@ -11,6 +11,6 @@ when starting, blocking, resuming or completing a Card.
 
 For cross-Spec regression coverage, open the Bug's Amendment tab. Select the
 bound Test Card and regression scenario after recording re-executable evidence.
-The coverage confirmation uses the existing eligibility checks.
+The coverage confirmation uses eligibility checks.
 
 Post via `pulse_message_post` and read with `profile: "discussion"`.

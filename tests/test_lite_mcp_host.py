@@ -105,13 +105,15 @@ async def test_lite_protocol_validates_scope_schema_and_guide_fallback():
         assert denied.structuredContent["error"]["code"] == "NOT_FOUND"
         assert not openings
 
-        result = await client.call_tool_mcp("pulse_read", arguments)
-        assert not result.isError
-        assert openings == [actor]
-        Draft202012Validator(listed["pulse_read"].outputSchema).validate(result.structuredContent)
-        native, = await client.read_resource(uri)
-        assert result.structuredContent["result"]["content"] == native.text
-        assert json.loads(result.content[0].text) == result.structuredContent
+        fallback_schema = Draft202012Validator(listed["pulse_read"].outputSchema)
+        for guide in resources:
+            native, = await client.read_resource(guide.uri)
+            result = await client.call_tool_mcp("pulse_read", {**arguments, "target_id": str(guide.uri)})
+            assert not result.isError, result.content
+            fallback_schema.validate(result.structuredContent)
+            assert result.structuredContent["result"]["content"] == native.text
+            assert json.loads(result.content[0].text) == result.structuredContent
+        assert openings == [actor] * len(resources)
 
         actor.permissions = []
         forbidden = await client.call_tool_mcp("pulse_read", arguments)
