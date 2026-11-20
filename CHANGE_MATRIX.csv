@@ -9539,6 +9539,11 @@ files:core:tests/test_workspace_revisions_contract.py,core,tests/test_workspace_
 files:core:tests/testing_kg_registry.py,core,tests/testing_kg_registry.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:uv.lock,core,uv.lock,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:verification/e2e043_acceptance.py,core,verification/e2e043_acceptance.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:lite:frontend/src/components/architecture/ArchitectureMermaidPreview.tsx,lite,frontend/src/components/architecture/ArchitectureMermaidPreview.tsx,,MODIFY,A1-10,Preview authored Mermaid source in the original architecture editor.
+files:lite:frontend/src/components/code-traceability/ScopeProgressPanel.tsx,lite,frontend/src/components/code-traceability/ScopeProgressPanel.tsx,,MODIFY,M05/M07/A1-05,Show separate recorded implementation and validation in native detail views.
+files:lite:frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx,lite,frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx,,MODIFY,M13,Exercise the Lite Quickstart while keeping the native Help entry points.
+files:lite:frontend/src/services/__tests__/api.guidelineUnlink.test.ts,lite,frontend/src/services/__tests__/api.guidelineUnlink.test.ts,,MODIFY,K07,Verify the original guideline unlink route and HTTP 204 response.
+files:lite:frontend/src/types/scope-progress.ts,lite,frontend/src/types/scope-progress.ts,,MODIFY,M05/M07/A1-05,Type the scoped progress projection displayed in the existing views.
 files:lite:src/core/kg/cognitive_pending_list.py,lite,src/core/kg/cognitive_pending_list.py,list_cognitive_pending_page,MODIFY,M01/M02/M11/R08/K15/K17,"Share the native pending-ledger page, validation, safe projection and telemetry with REST."
 files:lite:src/pulse_lite/adapters/lite_mcp_host.py,lite,src/pulse_lite/adapters/lite_mcp_host.py,_LiteTool,MODIFY,M02/K09/K17/A1-08,Preserve the native Knowledge governance rejection and field issues in Lite MCP.
 files:lite:src/pulse_lite/inbound/lite_mcp_errors.py,lite,src/pulse_lite/inbound/lite_mcp_errors.py,LiteToolError,MODIFY,M02/K09/K17/A1-08,Preserve the native Knowledge governance rejection and field issues in Lite MCP.

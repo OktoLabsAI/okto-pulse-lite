@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30325,
+  "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26682,
-    "MODIFY": 3640,
+    "MODIFY": 3645,
     "REMOVE": 3
   },
   "surfaces": {
@@ -39154,6 +39154,36 @@
     "files:core:verification/e2e043_acceptance.py": {
       "disposition": "KEEP",
       "evidence": []
+    },
+    "files:lite:frontend/src/components/architecture/ArchitectureMermaidPreview.tsx": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-a1-mermaid-verification.json"
+      ]
+    },
+    "files:lite:frontend/src/components/code-traceability/ScopeProgressPanel.tsx": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-board-scope-progress-verification.json"
+      ]
+    },
+    "files:lite:frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/lite-help-wheel-verification.json"
+      ]
+    },
+    "files:lite:frontend/src/services/__tests__/api.guidelineUnlink.test.ts": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-guidelines-parity-verification.json"
+      ]
+    },
+    "files:lite:frontend/src/types/scope-progress.ts": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-board-scope-progress-verification.json"
+      ]
     },
     "files:lite:src/core/kg/cognitive_pending_list.py": {
       "disposition": "MODIFY",

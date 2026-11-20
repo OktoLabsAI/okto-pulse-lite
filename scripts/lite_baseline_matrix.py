@@ -26,6 +26,23 @@ ADDENDUM_GATE_AUTHORITIES = {
 }
 GATE_POLICY_VERIFICATION = "inventory/r5-gate-policy-verification.json"
 AMBIGUITY_GATE_VERIFICATION = "inventory/r5-ambiguity-gate-settings-verification.json"
+LITE_FRONTEND_ADDITIONS = {
+    "frontend/src/components/architecture/ArchitectureMermaidPreview.tsx": (
+        "A1-10", "Preview authored Mermaid source in the original architecture editor.",
+    ),
+    "frontend/src/components/code-traceability/ScopeProgressPanel.tsx": (
+        "M05/M07/A1-05", "Show separate recorded implementation and validation in native detail views.",
+    ),
+    "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": (
+        "M13", "Exercise the Lite Quickstart while keeping the native Help entry points.",
+    ),
+    "frontend/src/services/__tests__/api.guidelineUnlink.test.ts": (
+        "K07", "Verify the original guideline unlink route and HTTP 204 response.",
+    ),
+    "frontend/src/types/scope-progress.ts": (
+        "M05/M07/A1-05", "Type the scoped progress projection displayed in the existing views.",
+    ),
+}
 SPEC_VALIDATION_TEST_EVIDENCE = (
     "tests/test_lite_completion.py; tests/test_spec_planning_lint_parity.py; "
     "tests/test_spec_planning_policy_parity.py"
@@ -2220,6 +2237,11 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
             "id": f"files:lite:{path}", "repository": "lite", "path": path, "symbol": symbol,
             "disposition": "MODIFY", "authority": "M02/K09/K17/A1-08",
             "justification": "Preserve the native Knowledge governance rejection and field issues in Lite MCP.",
+        })
+    for path, (authority, justification) in LITE_FRONTEND_ADDITIONS.items():
+        matrix.append({
+            "id": f"files:lite:{path}", "repository": "lite", "path": path, "symbol": "",
+            "disposition": "MODIFY", "authority": authority, "justification": justification,
         })
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
