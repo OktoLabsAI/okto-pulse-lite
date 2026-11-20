@@ -1,0 +1,73 @@
+{
+  "rubric_version": 2,
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lite_wheel_source_commit": "48d3b2a7aa69c66049161d011cddd44d86e5533c",
+  "lite_wheel_sha256": "4696a16b41b7159a6794ceb055041701391b9702ca38223a994560d02e5c872a",
+  "model_preflight": "inventory/r5-local-model-preflight.json",
+  "completed_variants": {
+    "direct": {
+      "catalog_count": 0,
+      "resources": 0,
+      "model_visible_tools": 2,
+      "catalog_sha256": "8560bd03f161081837fe2e4a95579f39a85af9b24e5033c4d1e2f7f4b1ad31a1",
+      "initial_rendered_prompt_tokens": 564,
+      "context_tokens": 98304,
+      "max_turns": 8,
+      "tasks": {
+        "discover_topic": true,
+        "persist_one_draft": true,
+        "verify_saved_story": true
+      },
+      "tasks_completed": 3,
+      "plain_json_response": true,
+      "next_story_state_correct": true,
+      "seconds": 28.39,
+      "tool_errors": 0,
+      "tool_error_rate": 0.0,
+      "tokens": {
+        "prompt_tokens": 3926,
+        "completion_tokens": 362,
+        "total_tokens": 4288,
+        "cached_prompt_tokens": 2711
+      },
+      "tool_calls": 3
+    },
+    "baseline": {
+      "catalog_count": 290,
+      "resources": 54,
+      "model_visible_tools": 291,
+      "catalog_sha256": "8a4d7fd25b00c8c9210c1a7b7e7567b65b5affc025470d059b9ad8d3e7ac1a90",
+      "initial_rendered_prompt_tokens": 77173,
+      "context_tokens": 98304,
+      "max_turns": 8,
+      "tasks": {
+        "discover_topic": true,
+        "persist_one_draft": true,
+        "verify_saved_story": true
+      },
+      "tasks_completed": 3,
+      "plain_json_response": false,
+      "next_story_state_correct": true,
+      "seconds": 384.297,
+      "tool_errors": 1,
+      "tool_error_rate": 0.25,
+      "tokens": {
+        "prompt_tokens": 390567,
+        "completion_tokens": 673,
+        "total_tokens": 391240,
+        "cached_prompt_tokens": 311923
+      },
+      "tool_calls": 4
+    }
+  },
+  "first_lite_attempt": {
+    "status": "startup_timeout",
+    "limit_seconds": 360,
+    "model_requests": 0
+  },
+  "lite_retry": {
+    "status": "started",
+    "app_startup_timeout_seconds": 900
+  }
+}

@@ -461,6 +461,15 @@ and the Board-scoped `pulse_read` fallback, and verified authenticated Topic
 lookup, draft Story creation and readback on a disposable store.
 [Verification evidence](inventory/r5-discovery-envelope-verification.json).
 
+The Discovery field comparison traces 59 legacy inputs across the six
+Story, Ideation and Refinement authoring tools. Refinement creation now
+returns the native resource propagation result. Seven focused tests passed.
+They verified that a selected KB item was copied with identical content and
+that repeating the same request returned the stored result. The built wheel
+was verified against its external installation.
+[Field mapping](contracts/schema_diff.md#story-ideation-and-refinement-authoring) ·
+[Propagation evidence](inventory/r5-discovery-propagation-verification.json).
+
 The 18 composed graph tests passed, including ranked canonical decisions
 and Decision supersedence through REST on native Grafx. The 165 graph
 dispatch, authorization, statement policy, native query and cognitive

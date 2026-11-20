@@ -104,3 +104,11 @@ prose, and reports the plain JSON check independently. The trace records
 whether each Board-scoped call supplies the fixture Board ID without
 retaining the argument value. The same Board-scope guard applies.
 [Benchmark runner](scripts/benchmark_local_model.py).
+
+The direct and full Pulse scenarios each completed all three tasks with the
+revised rubric. The direct response was plain JSON. The full Pulse response
+included a fenced JSON object. The first Lite attempt exceeded the
+360-second application startup limit before sending any model request. A
+Lite-only retry uses the same wheel, model, seed, context and tool catalog
+with a 900-second startup limit. Application startup is outside the measured
+model workflow latency. [Rubric 2 measurements](inventory/r5-local-story-evaluation-v2.json).

@@ -173,7 +173,7 @@ def app_process(args, variant, root):
     command = cli + ["serve", *home_options, "--api-port", str(api_port), "--mcp-port", str(mcp_port), "--accept-terms"]
     log = run / "server.log"
     with managed_process(command, log, cwd=run, env=env, application=True) as process:
-        wait_for_api(process, OPENER, api, log, 360)
+        wait_for_api(process, OPENER, api, log, args.app_startup_timeout)
         yield api + "/api/v1", f"http://127.0.0.1:{mcp_port}/mcp"
 
 
@@ -263,11 +263,12 @@ def model_process(args, root):
         end = monotonic() + 180
         while monotonic() < end and process.poll() is None:
             try:
-                if request(url + "/health", timeout=2) == {"status": "ok"}:
-                    yield url
-                    return
+                healthy = request(url + "/health", timeout=2) == {"status": "ok"}
             except (URLError, TimeoutError):
-                pass
+                healthy = False
+            if healthy:
+                yield url
+                return
             sleep(1)
         raise RuntimeError(f"Model server did not become healthy. Read {root / 'model-server.log'}")
 
@@ -404,6 +405,7 @@ def main():
         parser.add_argument(f"--{name}", type=lambda path: Path(path).resolve(), required=True)
     parser.add_argument("--device", default="Vulkan1")
     parser.add_argument("--context", type=int, default=98304)
+    parser.add_argument("--app-startup-timeout", type=int, default=360)
     parser.add_argument("--model-timeout", type=int, default=2400)
     parser.add_argument("--max-turns", type=int, default=8)
     parser.add_argument("--variants", nargs="+", choices=("direct", "baseline", "lite"),
