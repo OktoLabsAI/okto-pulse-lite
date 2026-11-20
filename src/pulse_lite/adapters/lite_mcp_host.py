@@ -233,7 +233,8 @@ class _LiteTool(Tool):
         except UnsupportedRelation as exc:
             return _error("UNSUPPORTED_ACTION", "This relation is unavailable.", reason=str(exc))
         except LiteToolError as exc:
-            return _error(exc.code, str(exc), retryable=exc.retryable, reason=exc.reason)
+            details = {**exc.details, "reason": exc.reason}
+            return _error(exc.code, str(exc), retryable=exc.retryable, **details)
         except LiteMutationConflict as exc:
             reason = str(exc)
             if reason == "request_id_reused":

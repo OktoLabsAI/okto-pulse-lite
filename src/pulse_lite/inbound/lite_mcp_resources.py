@@ -27,6 +27,7 @@ from core.application.use_cases.mcp_mockups_copy_lists import (
 from core.application.use_cases.mutation_permissions import card_requirement, entity_state
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
+from core.domain.knowledge_governance import KnowledgeGovernanceInvalidMetadata
 from core import get_storage_provider
 from core.models.schemas import (
     ArchitectureDesignCreate,
@@ -203,6 +204,13 @@ async def _save_mockup(target: _Target, resource_id: str | None, fields: dict, a
 
 
 def _resource_error(error: ValueError) -> LiteToolError:
+    if isinstance(error, KnowledgeGovernanceInvalidMetadata):
+        return LiteToolError(
+            "VALIDATION_ERROR",
+            error.code,
+            "Knowledge governance metadata failed validation.",
+            details={"issues": error.to_error_dict()["issues"]},
+        )
     if isinstance(error, SubjectEditRequiresDraftError):
         return LiteToolError("POLICY_BLOCKED", "subject_edit_requires_draft", "Edit this resource while its parent is in Draft.")
     if isinstance(error, ArchitectureWarningAcknowledgementRequired):
