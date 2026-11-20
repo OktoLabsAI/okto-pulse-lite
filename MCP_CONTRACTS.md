@@ -198,8 +198,10 @@ and any visible gates. Repeat an identical request with the same
 Refinement through the native authoring commands. List a board's active
 topics with `pulse_list` and `entity_type: "topic"` to select the Story's
 required `topic_id`. A new Refinement requires a completed Ideation and
-the native delivery context. Use the existing lifecycle actions to
-advance or revise the work.
+the native delivery context. When it is created, `resource_propagation`
+reports the native copy and reference outcomes, including counts, source and
+target IDs, and selected and resulting architecture IDs. Use the existing
+lifecycle actions to advance or revise the work.
 
 Link a Ready Story to an editable Ideation with `pulse_relation_save`
 and `relation_type: "feeds_ideation"`. Supply the Story's current

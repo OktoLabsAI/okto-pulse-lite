@@ -57,6 +57,199 @@
               "relation"
             ]
           }
+        },
+        "resource_propagation": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "created_with_resources",
+                "created_without_required_resources",
+                "created_with_inherited_references"
+              ]
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "entity_type": {
+                  "const": "ideation"
+                },
+                "entity_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "entity_type",
+                "entity_id"
+              ]
+            },
+            "target": {
+              "type": "object",
+              "properties": {
+                "entity_type": {
+                  "const": "refinement"
+                },
+                "entity_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "entity_type",
+                "entity_id"
+              ]
+            },
+            "counts": {
+              "type": "object",
+              "properties": {
+                "mockup": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "knowledge_base": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "architecture": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "mockup",
+                "knowledge_base",
+                "architecture"
+              ]
+            },
+            "by_type": {
+              "type": "object",
+              "properties": {
+                "mockup": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "created_with_resources",
+                        "created_without_required_resources"
+                      ]
+                    },
+                    "copied": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "copied"
+                  ]
+                },
+                "knowledge_base": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "created_with_resources",
+                        "created_without_required_resources"
+                      ]
+                    },
+                    "copied": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "copied"
+                  ]
+                },
+                "architecture": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "created_with_resources",
+                        "created_without_required_resources",
+                        "inherited_reference"
+                      ]
+                    },
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "copy",
+                        "derive",
+                        "reference_only",
+                        "none"
+                      ]
+                    },
+                    "requested_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      }
+                    },
+                    "copied": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "snapshot_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      }
+                    },
+                    "source_design_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "mode",
+                    "requested_ids",
+                    "copied",
+                    "snapshot_ids",
+                    "source_design_ids"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "mockup",
+                "knowledge_base",
+                "architecture"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "source",
+            "target",
+            "counts",
+            "by_type"
+          ],
+          "description": "Native propagation result returned when creating a Refinement."
         }
       },
       "additionalProperties": false,
@@ -64,6 +257,22 @@
         "entity",
         "revision",
         "relations"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "resource_propagation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "entity": {
+                "$ref": "#/$defs/RefinementResponse"
+              }
+            }
+          }
+        }
       ]
     },
     {

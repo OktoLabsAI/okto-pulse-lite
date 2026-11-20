@@ -139,5 +139,7 @@ async def save_discovery(arguments: dict, actor: ActorContext, uow: CommunityUni
         "revision": await transition_revision(target, uow),
         "relations": _relations(kind, projected),
     }
+    if identity is None and kind == "refinement" and result.resource_propagation is not None:
+        response["resource_propagation"] = result.resource_propagation
     uow.lite_progress.remember(**key, response=response)
     return response

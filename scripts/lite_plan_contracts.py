@@ -1087,9 +1087,45 @@ def output_for() -> dict:
     success["pulse_transition"] = closed(
         {**transition, "spec_validation": ref("SpecValidationConclusionResponse")}, *transition,
     )
+    discovery_fields = fields["pulse_discovery_save"]
+    success["pulse_discovery_save"] = closed({
+        **discovery_fields, "resource_propagation": refinement_resource_propagation(),
+    }, *discovery_fields, allOf=[{
+        "if": {"required": ["resource_propagation"]},
+        "then": {"properties": {"entity": ref("RefinementResponse")}},
+    }])
     success["pulse_next"] = next_guide
     error = closed({"error": ref("LiteError")}, "error")
     return {name: {"oneOf": [payload, error]} for name, payload in success.items()}
+
+
+def refinement_resource_propagation() -> dict:
+    copied = {"type": "integer", "minimum": 0}
+    copy_statuses = ("created_with_resources", "created_without_required_resources")
+    artifact = closed({"status": choices(*copy_statuses), "copied": copied}, "status", "copied")
+    architecture = {
+        "status": choices(*copy_statuses, "inherited_reference"),
+        "mode": choices("copy", "derive", "reference_only", "none"),
+        "requested_ids": array(IDENTIFIER),
+        "copied": copied,
+        "snapshot_ids": array(IDENTIFIER),
+        "source_design_ids": array(IDENTIFIER),
+    }
+    return closed({
+        "status": choices(*copy_statuses, "created_with_inherited_references"),
+        "source": closed({
+            "entity_type": constant("ideation"), "entity_id": IDENTIFIER,
+        }, "entity_type", "entity_id"),
+        "target": closed({
+            "entity_type": constant("refinement"), "entity_id": IDENTIFIER,
+        }, "entity_type", "entity_id"),
+        "counts": closed({"mockup": copied, "knowledge_base": copied, "architecture": copied},
+                         "mockup", "knowledge_base", "architecture"),
+        "by_type": closed({
+            "mockup": artifact, "knowledge_base": artifact, "architecture": closed(architecture, *architecture),
+        }, "mockup", "knowledge_base", "architecture"),
+    }, "status", "source", "target", "counts", "by_type",
+        description="Native propagation result returned when creating a Refinement.")
 
 
 def hoist_defs(schema: object) -> tuple[object, dict]:

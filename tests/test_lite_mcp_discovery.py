@@ -190,10 +190,16 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             assert [(edge["source_ref"], edge["relation"], edge["target_ref"]) for edge in idea["relations"]] == [
                 (f"story:{story_id}", "feeds_ideation", f"ideation:{idea_id}"),
             ]
+            target = {"type": "ideation", "id": idea_id}
+            source_note = await success(
+                "pulse_resource_save", scope_ref=target, resource_type="knowledge", request_id="idea-notes",
+                content="# Order status notes", patch={"title": "Order status notes"},
+            )
 
             refinement_patch = {
                 "title": "Refine order status", "description": "Use the current state", "in_scope": ["Show status"],
                 "delivery_context": "greenfield", "ideation_id": idea_id,
+                "kb_ids": [source_note["resource"]["id"]],
             }
             await expect_error("NOT_FOUND", "pulse_discovery_save", request_id="foreign-parent", kind="refinement",
                                patch={**refinement_patch, "ideation_id": "other-idea"})
@@ -204,9 +210,9 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                 for resource in ("architecture", "mockup"):
                     await resources.save_not_applicable("work", "ideation", idea_id, resource, "owner",
                                                         justification="Text change", source_channel="test")
-            target = {"type": "ideation", "id": idea_id}
+            current_idea = await success("pulse_next", target_type="ideation", target_id=idea_id)
             evaluated = await success("pulse_transition", entity_ref=target, action="evaluate",
-                                      request_id="evaluate", expected_revision=idea["revision"])
+                                      request_id="evaluate", expected_revision=current_idea["transition_revision"])
             locked = await expect_error(
                 "POLICY_BLOCKED", "pulse_discovery_save", kind="ideation", request_id="locked", entity_id=idea_id,
                 expected_revision=evaluated["revision"], patch={"description": "Rework"},
@@ -216,7 +222,21 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                           request_id="complete", expected_revision=evaluated["revision"])
 
             refinement = await save("refinement", "refinement", refinement_patch)
+            assert refinement == await save("refinement", "refinement", refinement_patch)
             refinement_id = refinement["entity"]["id"]
+            propagation = refinement["resource_propagation"]
+            assert propagation["status"] == "created_with_resources"
+            assert propagation["source"] == {"entity_type": "ideation", "entity_id": idea_id}
+            assert propagation["target"] == {"entity_type": "refinement", "entity_id": refinement_id}
+            assert propagation["counts"] == {"mockup": 0, "knowledge_base": 1, "architecture": 0}
+            assert propagation["by_type"]["knowledge_base"] == {"status": "created_with_resources", "copied": 1}
+            copied_note, = refinement["entity"]["knowledge_bases"]
+            assert copied_note["id"] != source_note["resource"]["id"]
+            read_note = await success(
+                "pulse_read", target_type="resource", profile="native", target_id=copied_note["id"],
+                scope_ref={"type": "refinement", "id": refinement_id}, resource_type="knowledge",
+            )
+            assert read_note["result"]["preview"]["hash"] == source_note["preview"]["hash"]
             original_description = refinement["entity"]["description"]
             assert "Parent Ideation Context" in original_description
             assert refinement["relations"] == [{
@@ -235,6 +255,7 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             before_retry = await success("pulse_read", target_type="refinement", target_id=refinement_id, profile="full")
             assert before_retry["result"]["description"] == original_description
             updated = await success("pulse_discovery_save", **edit)
+            assert "resource_propagation" not in updated
             assert updated["entity"]["description"] is None
             assert updated["entity"]["in_scope"] == ["Show status"]
             assert updated["revision"] != refinement["revision"]
