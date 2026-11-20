@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30330,
+  "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26585,
-    "MODIFY": 3742,
+    "MODIFY": 3743,
     "REMOVE": 3
   },
   "surfaces": {
@@ -22536,7 +22536,8 @@
         "inventory/r5-help-about-stage-parity.json",
         "inventory/ui-preservation-source.json",
         "inventory/r5-board-policy-controls-verification.json",
-        "inventory/r5-header-keyboard-verification.json"
+        "inventory/r5-header-keyboard-verification.json",
+        "inventory/r5-about-scroll-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -41319,6 +41320,12 @@
       "evidence": [
         "inventory/r5-board-scope-progress-verification.json",
         "inventory/ui-preservation-source.json"
+      ]
+    },
+    "files:lite:frontend/tests/visual/r5-preservation.spec.ts": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-about-scroll-verification.json"
       ]
     },
     "files:lite:src/core/kg/cognitive_pending_list.py": {
@@ -118326,7 +118333,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-board-policy-controls-verification.json",
-        "inventory/r5-header-keyboard-verification.json"
+        "inventory/r5-header-keyboard-verification.json",
+        "inventory/r5-about-scroll-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": {
@@ -118334,14 +118342,16 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-board-policy-controls-verification.json",
-        "inventory/r5-header-keyboard-verification.json"
+        "inventory/r5-header-keyboard-verification.json",
+        "inventory/r5-about-scroll-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#HeaderProps::40": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-policy-controls-verification.json",
-        "inventory/r5-header-keyboard-verification.json"
+        "inventory/r5-header-keyboard-verification.json",
+        "inventory/r5-about-scroll-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#<module>::1": {

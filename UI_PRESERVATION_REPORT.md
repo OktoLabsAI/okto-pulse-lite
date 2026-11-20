@@ -299,3 +299,14 @@ and 20 mobile pairs. Eighteen pairs were pixel-identical. The mobile menu
 captures show the approved Presets removal and the retained navigation
 entries. The per-image differences and focus snapshots are available in the
 [Header verification](inventory/r5-header-keyboard-verification.json).
+
+The short-viewport About probe opens the original branding and terms in one
+keyboard-scrollable region with a visible Close control. At 390 by 320,
+the installed candidate reached the license footer with End and the product
+heading with Home. The existing desktop and mobile suite passed its 20
+cases on this wheel. The comparison reuses the tagged captures because
+the additional About assertions apply only to Lite.
+[Previous layout](output/playwright/r5-about-scroll/390x320-previous.png) ·
+[Start of About](output/playwright/r5-about-scroll/390x320-licensing-start.png) ·
+[End of the license](output/playwright/r5-about-scroll/390x320-licensing-end.png) ·
+[Verification details](inventory/r5-about-scroll-verification.json).

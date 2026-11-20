@@ -1171,6 +1171,16 @@ cases on each runtime and produced 40 screenshot pairs. This is a scoped
 A62 verification. The aggregate visual and accessibility checks remain open.
 [Header keyboard and paired visual evidence](inventory/r5-header-keyboard-verification.json).
 
+At 390 by 320, the previous installed About dialog started 116.5 pixels
+above the viewport. The rebuilt dialog fits inside that viewport. Its
+Close control stays visible while the licensing content scrolls. In
+Chromium, Tab focused the reading region, End reached the source and
+contact links, Home returned to the product heading and Escape restored
+the Header menu focus. The licensing source matched after normalizing
+indentation. The installed visual suite passed all 20 cases, and 52
+focused frontend tests passed.
+[Short-viewport About verification](inventory/r5-about-scroll-verification.json).
+
 The pinned Core passed 53 of 65 cases across six retained gate, readiness and
 Q&A test modules. The prior R5 checkout passed 33, with 12 failures common
 to both controls. The updated R5 passed all 66 cases, including all 12 shared
