@@ -2,7 +2,8 @@ from datetime import datetime, timezone
 from dataclasses import replace
 
 import pytest
-from sqlalchemy import insert, select, update
+import pytest_asyncio
+from sqlalchemy import event, insert, select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from test_delivery_inline_execution import composed as _composed, db as _db
@@ -15,17 +16,42 @@ from pulse_lite.adapters.sqlalchemy_models import (
 )
 from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
 from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
+from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
+from pulse_lite.adapters.sqlite_verification_currentness import (
+    install_verification_currentness_functions, install_verification_currentness_triggers,
+)
 from core.domain.delivery_evidence import CardDeliveryScope
 from core.domain.realm import RealmScope
 from core.models.schemas import CardMove
+from core.ports.verification_currentness import (
+    register_verification_currentness_store_factory, reset_verification_currentness_store_factory_for_tests,
+)
 from core.services.main import CardService
 from core.services.impact_evidence import require_current_report_impact
 
 db = _db
 composed = _composed
 native_verifier = _native_verifier
-pytestmark = pytest.mark.usefixtures("native_verifier")
+pytestmark = pytest.mark.usefixtures("native_verifier", "native_delivery_currentness")
 SCOPE = CardDeliveryScope("b", "c", "s", 1)
+
+
+@pytest_asyncio.fixture
+async def native_delivery_currentness(db):
+    engine, _, _ = db
+
+    def configure_connection(connection, _record, _proxy):
+        install_verification_currentness_functions(connection)
+
+    event.listen(engine.sync_engine, "checkout", configure_connection)
+    try:
+        async with engine.begin() as connection:
+            await connection.run_sync(install_verification_currentness_triggers)
+        register_verification_currentness_store_factory(CommunityVerificationCurrentnessStore)
+        yield
+    finally:
+        reset_verification_currentness_store_factory_for_tests()
+        event.remove(engine.sync_engine, "checkout", configure_connection)
 
 
 async def observation(session, identity, *, revision=None, source_identity=None):

@@ -4,47 +4,34 @@ from copy import deepcopy
 from sqlalchemy import select, update
 
 from pulse_lite.adapters.sqlalchemy_models import Card, CardDeliveryEvidenceRecordRow, Spec
-from test_delivery_evidence_integration import ledger as _delivery_ledger, record, command, BOARD_ID, SPEC_ID
-from test_evidence_v2_adapter import SCENARIO, SCENARIO_SHA256, ACTOR_ID
-from pulse_lite.adapters import test_evidence as evidence_adapter
-from pulse_lite.adapters.external_test_runner import SCHEMA, validate_external_manifest
-from pulse_lite.adapters.sqlalchemy_models import ImplementationTargetExecutionRecordRow
-from pulse_lite.adapters.test_evidence import (
-    ProductExecutionObservation, CommunityTestEvidenceWriteVerifier, CommunityEvidenceLedger,
+from test_delivery_evidence_integration import (
+    BOARD_ID, SPEC_ID, command, issue_runner_verification, ledger as _delivery_ledger, record,
 )
-from core.ports.test_evidence import register_test_evidence_write_verifier
-from core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand
+from test_evidence_v2_adapter import SCENARIO
+from pulse_lite.adapters.sqlalchemy_models import ImplementationTargetExecutionRecordRow
+from core.models.delivery_evidence import CardDeliveryEvidenceBatchCommand, DeliveryEvidenceReadQuery
 
 ledger = _delivery_ledger
 
 
 async def signed_run(tmp_path, session, result="failed", *, execution_id="execution"):
-    # Reopen the existing installation ledger; preserve its key and old receipts.
-    evidence_ledger = CommunityEvidenceLedger(evidence_root=tmp_path / "evidence")
     execution = await session.get(ImplementationTargetExecutionRecordRow, execution_id)
     assert execution is not None
-    basis = dict(source_ref=execution.source_ref, revision=execution.result_declared_revision,
-                 runner_ref='pytest-delivery-incremental', test_ids=['tests.test_about.About.test_version'])
-    scope = dict(board_id=BOARD_ID, spec_id=SPEC_ID, scenario_id=SCENARIO['id'], scenario_sha256=SCENARIO_SHA256)
-    normalized = dict(schema_version=SCHEMA, purpose='test_scenario_evidence', **scope, execution_basis=basis)
-    validate_external_manifest(normalized, **scope)
-    manifest, canonical_ref = evidence_adapter._persist_inline_manifest(normalized, ledger=evidence_ledger)
-
-    async def execute(*_):
-        return ProductExecutionObservation(run_id=f"{result}-run", outcome=result,
-            executed_at="2026-07-14T16:00:00Z" if result == "failed" else "2026-07-14T17:00:00Z",
-            assertions=({"name": "about-version", "expected": "0.3.0",
-                         "observed": "wrong" if result == "failed" else "0.3.0", "status": result},))
-
-    # Sign the observed source/revision through the native issuer. A signature
-    # without an execution basis no longer qualifies a delivery association.
-    evidence = await evidence_adapter._execute_validated_manifest_and_build_evidence_v2(
-        manifest=manifest, canonical_ref=canonical_ref, normalized_manifest=normalized,
-        **scope, status=result, actor_id=ACTOR_ID,
-        executor=execute, ledger=evidence_ledger, environment="pytest", execution_basis=basis,
+    # Publish through native currentness so the new run owns its basis head.
+    await issue_runner_verification(
+        session, tmp_path, source_ref=execution.source_ref,
+        revision=execution.result_declared_revision, outcome=result,
+        executed_at="2026-07-14T16:00:00Z" if result == "failed" else "2026-07-14T17:00:00Z",
     )
-    register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=evidence_ledger))
-    return evidence_ledger, evidence
+
+
+async def historical_test(store, record_id):
+    history = await store.progress_history(DeliveryEvidenceReadQuery(
+        board_id=BOARD_ID, spec_id=SPEC_ID, card_id="test", view="ledger", record_id=record_id,
+    ), actor_id="agent-1")
+    (item,) = history["items"]
+    assert item["id"] == record_id and item["currentness"] == "not_evaluated"
+    return item["payload"]
 
 
 @pytest.mark.asyncio
@@ -73,9 +60,8 @@ async def test_signed_passing_result_is_admitted_before_done_and_promotes_by_rea
 async def test_failed_signed_result_survives_successor_without_ever_receiving_credit(ledger, tmp_path):
     session, store, _ = ledger
     impl = await record(store, command())
-    _, evidence = await signed_run(tmp_path, session)
     await session.execute(update(Card).where(Card.id == "test").values(status="in_progress"))
-    await session.execute(update(Spec).values(test_scenarios=[{**SCENARIO, "status": "failed", "evidence": evidence}]))
+    await signed_run(tmp_path, session)
     request = command("test", implementation_ids=[impl["id"]])
     failed = await record(store, request)
     await session.commit()
@@ -86,15 +72,15 @@ async def test_failed_signed_result_survives_successor_without_ever_receiving_cr
     assert "failed" in next(row["label"] for row in view["candidates"] if row["kind"] == "test")
     await session.execute(update(Card).where(Card.id == "test").values(status="done"))
     assert not (await store.projection(BOARD_ID, SPEC_ID))["allowed"]
-    _, success = await signed_run(tmp_path, session, "passed")
-    await session.execute(update(Spec).values(test_scenarios=[{**SCENARIO, "status": "passed", "evidence": success}]))
+    await signed_run(tmp_path, session, "passed")
     saved = await record(store, command("test", implementation_ids=[impl["id"]], idempotency_key="successor"))
     assert await record(store, request) == {"id": failed["id"], "replayed": True}
     await session.commit()
     view = await store.projection(BOARD_ID, SPEC_ID)
     assert view["allowed"] and view["rows"][0]["test_ids"] == (saved["id"],)
-    historical = next(row for row in view["tests"] if row["id"] == failed["id"])
-    assert historical["result"] == "failed" and not historical["current_verified_run"]
+    assert failed["id"] not in {row["id"] for row in view["tests"]}
+    historical = await historical_test(store, failed["id"])
+    assert historical["test_result"] == "failed" and historical["test_receipt"] == payload["test_receipt"]
     assert (await session.get(CardDeliveryEvidenceRecordRow, failed["id"])).payload == payload
 
 
@@ -104,12 +90,11 @@ async def test_later_failed_run_removes_passing_credit_before_new_binding(ledger
     impl = await record(store, command())
     passed = await record(store, command("test", implementation_ids=[impl["id"]]))
     assert (await store.projection(BOARD_ID, SPEC_ID))["allowed"]
-    _, evidence = await signed_run(tmp_path, session)
-    await session.execute(update(Spec).values(test_scenarios=[{**SCENARIO, "status": "failed", "evidence": evidence}]))
+    await signed_run(tmp_path, session)
     view = await store.projection(BOARD_ID, SPEC_ID)
     assert not view["allowed"]
-    assert view["tests"][0]["id"] == passed["id"] and view["tests"][0]["result"] == "passed"
-    assert not view["tests"][0]["current_verified_run"]
+    assert passed["id"] not in {row["id"] for row in view["tests"]}
+    assert (await historical_test(store, passed["id"]))["test_result"] == "passed"
     await record(store, command("test", implementation_ids=[impl["id"]], idempotency_key="failed-successor"))
     assert not (await store.projection(BOARD_ID, SPEC_ID))["allowed"]
 
@@ -136,10 +121,8 @@ async def test_incremental_admission_remains_fail_closed(ledger, mutation):
 async def test_failed_result_uses_atomic_batch_and_same_replay_contract(ledger, tmp_path):
     session, store, _ = ledger
     impl = await record(store, command())
-    _, evidence = await signed_run(tmp_path, session)
     await session.execute(update(Card).where(Card.id == "test").values(status="in_progress"))
-    await session.execute(update(Spec).values(test_scenarios=[{**SCENARIO, "status": "failed", "evidence": evidence}]))
-    await session.commit()
+    await signed_run(tmp_path, session)
     entry = dict(client_ref="run", kind="test", scenario_id=SCENARIO["id"],
         implementation_ids=[impl["id"]], obligation_refs=["ac:ac-about"], justification="The assertion failed.")
     envelope = dict(contract_version="card-delivery-batch/v1", board_id=BOARD_ID, card_id="test", spec_id=SPEC_ID, expected_card_version=1,
@@ -216,9 +199,7 @@ async def test_successor_execution_never_inherits_prior_bindings_or_test_credit(
         await record(store, command("test", implementation_ids=[second["id"]],
                                     obligation_refs=refs, idempotency_key="old-test-new-code"))
     if complete_scope:
-        _, evidence = await signed_run(tmp_path, session, "passed", execution_id="execution-successor")
-        await session.execute(update(Spec).values(test_scenarios=[
-            {**SCENARIO, "status": "passed", "evidence": evidence}]))
+        await signed_run(tmp_path, session, "passed", execution_id="execution-successor")
         current_test = await record(store, command("test", implementation_ids=[second["id"]],
                                                    idempotency_key="successor-test"))
         await session.commit()

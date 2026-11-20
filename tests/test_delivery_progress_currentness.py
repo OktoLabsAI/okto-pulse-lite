@@ -6,7 +6,7 @@ from sqlalchemy import insert, select
 from test_delivery_inline_execution import composed as _composed, db as _db, counts
 from test_delivery_execution_sets import native_verifier as _native_verifier, composite_batch, seed_scope, clone_request
 from test_delivery_progress import command as progress_command
-from test_delivery_reused_impact import register_report_adapters
+from test_delivery_reused_impact import native_delivery_currentness as _native_delivery_currentness, register_report_adapters
 from pulse_lite.adapters.sqlalchemy_models import (
     CardDeliveryEvidenceRecordRow as Record, ImplementationTargetRow as Target,
     ImplementationTargetExecutionRecordRow as Execution, CodeInvestigationReceiptRow as Receipt,
@@ -19,7 +19,8 @@ from core.application.delivery_errors import DeliveryGateBlocked
 db = _db
 composed = _composed
 native_verifier = _native_verifier
-pytestmark = pytest.mark.usefixtures("native_verifier")
+native_delivery_currentness = _native_delivery_currentness
+pytestmark = pytest.mark.usefixtures("native_verifier", "native_delivery_currentness")
 
 
 def checkpoint(**changes):
