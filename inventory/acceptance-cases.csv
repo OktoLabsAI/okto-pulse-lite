@@ -4,7 +4,7 @@ A02,"inventário integral de ferramentas, REST, UI, domínio e gates",PARTIAL,in
 A03,cobertura 100% das entradas inventariadas,PARTIAL,inventory/transplant-blob-coverage.json; inventory/feature-preservation-coverage.json; inventory/r5-frontend-vitest-reconciliation.json; inventory/r5-community-fixed-reconciliation.json; inventory/r5-native-delivery-currentness-reconciliation.json; inventory/r5-learning-scope-history-reconciliation.json; inventory/r5-architecture-contract-preservation.json; inventory/r5-retained-rest-boundary-verification.json; inventory/r5-retained-core-qualification-reconciliation.json; inventory/r5-kg-cognitive-readiness-evaluation.json; inventory/r5-kg-contradictions-schema-preservation.json; inventory/r5-kg-learning-capture-readiness-list.json; inventory/r5-kg-health-profiles.json; inventory/r5-kg-cognitive-pending-list.json; inventory/r5-spec-dependency-rest.json; inventory/r5-card-dependency-read-rest.json
 A04,mudanças só em entradas MODIFY/REMOVE,PARTIAL,CHANGE_MATRIX.csv; inventory/module-relocation.csv; inventory/r5-community-fixed-reconciliation.json; inventory/r5-native-delivery-currentness-reconciliation.json; inventory/r5-learning-scope-history-reconciliation.json; inventory/r5-architecture-contract-preservation.json; inventory/r5-retained-rest-boundary-verification.json; inventory/r5-retained-core-qualification-reconciliation.json; inventory/r5-kg-contradictions-schema-preservation.json; inventory/r5-kg-learning-capture-readiness-list.json; inventory/r5-kg-health-profiles.json; inventory/r5-kg-cognitive-pending-list.json; inventory/r5-spec-dependency-rest.json; inventory/r5-card-dependency-read-rest.json
 A05,cada remoção tem justificativa/efeito e testes de ausência.,PASS,inventory/r5-removal-release-verification.json
-A06,cinco abas idênticas,CHECKPOINT,UI_PRESERVATION_REPORT.md; frontend/tests/visual/r5-preservation.spec.ts
+A06,cinco abas idênticas,PASS,UI_PRESERVATION_REPORT.md; frontend/tests/visual/r5-preservation.spec.ts; inventory/r5-help-about-stage-parity.json
 A07,stories CRUD,PASS,inventory/r5-kanban-preservation-verification.json; tests/test_lite_mcp_discovery.py
 A08,ideation/refinement/spec/task CRUD,PASS,inventory/r5-a08-crud-verification.json
 A09,modal de lineage acessível,PASS,inventory/r5-a1-lineage-verification.json
@@ -20,7 +20,7 @@ A18,guidelines CRUD/revisões/escopos,PASS,inventory/r5-guidelines-parity-verifi
 A19,guidelines entram no contexto,PASS,inventory/r5-guidelines-parity-verification.json
 A20,design system CRUD e vinculação,PASS,inventory/r5-a1-design-resources-verification.json
 A21,mockup aplica versão correta do design system,PASS,inventory/r5-a1-design-resources-verification.json
-A22,Help e About intactos.,CHECKPOINT,UI_PRESERVATION_REPORT.md
+A22,Help e About intactos.,PASS,UI_PRESERVATION_REPORT.md; inventory/r5-help-about-stage-parity.json
 A23,KB CRUD/preview,PASS,inventory/r5-knowledge-resources-verification.json
 A24,Mermaid/diagrama CRUD/preview,PASS,inventory/r5-a1-mermaid-verification.json
 A25,HTML mockup CRUD/sanitização/preview,PASS,inventory/r5-a1-design-resources-verification.json
@@ -57,10 +57,10 @@ A55,Bug corrects não reabre automaticamente original,PASS,inventory/r5-kanban-p
 A56,report + next atômico,PASS,inventory/r5-scope-amendment-verification.json
 A57,Card sem critérios aparece como pendência,PASS,inventory/r5-analytics-preservation-verification.json; tests/test_lite_completion.py
 A58,Spec com critérios órfãos não obtém conclusão falsa.,PASS,inventory/r5-analytics-preservation-verification.json; tests/test_lite_completion.py
-A59,interface desktop comparada baseline por screenshots,CHECKPOINT,inventory/visual-comparison.json
-A60,mobile comparado,CHECKPOINT,inventory/visual-comparison.json
+A59,interface desktop comparada baseline por screenshots,CHECKPOINT,inventory/visual-comparison.json; inventory/r5-help-about-stage-parity.json
+A60,mobile comparado,CHECKPOINT,inventory/visual-comparison.json; inventory/r5-help-about-stage-parity.json
 A61,no unauthorized UI removal,PARTIAL,CHANGE_MATRIX.csv; inventory/visual-comparison.json
-A62,acessibilidade/navegação,PARTIAL,frontend/tests/visual/r5-preservation.spec.ts
+A62,acessibilidade/navegação,PARTIAL,frontend/tests/visual/r5-preservation.spec.ts; inventory/r5-help-about-stage-parity.json
 A63,cards/bugs/tests continuam na UI,PASS,inventory/r5-kanban-preservation-verification.json
 A64,estado/links persistem após restart,PASS,inventory/r5-kanban-preservation-verification.json; inventory/r5-guidelines-parity-verification.json; inventory/r5-knowledge-resources-verification.json; inventory/r5-scope-amendment-verification.json; inventory/r5-gate-policy-verification.json
 A65,packaging sem Node em runtime,PASS,inventory/lite-ancestry-wheel-verification.json; inventory/r5-docker-runtime-verification.json

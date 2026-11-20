@@ -102,13 +102,20 @@ for (const [variant, viewport] of Object.entries(viewports)) {
       const navigation = await openBoard(page);
       const labels = await navigation.getByRole('button').allTextContents();
       expect(labels.map((label) => label.trim())).toEqual(stages);
+      if (variant === 'mobile') {
+        await page.getByTitle('Hide sidebar', { exact: true }).click();
+        await expect(page.getByTitle('Show sidebar', { exact: true })).toBeVisible();
+      }
       for (const stage of stages) {
         const button = navigation.getByRole('button', { name: stage, exact: true });
-        if (variant === 'mobile') await button.press('Enter');
-        else await button.click();
+        if (variant === 'mobile') {
+          await button.scrollIntoViewIfNeeded();
+          await button.press('Enter');
+        } else await button.click();
         await expect(button).toHaveAttribute('aria-pressed', 'true');
-        const loading = stage === 'Tasks' ? 'cards' : stage.toLowerCase();
-        await expect(page.getByText(`Loading ${loading}...`, { exact: true })).toHaveCount(0);
+        const loading = stage === 'Tasks' ? 'Loading cards…' : `Loading ${stage.toLowerCase()}...`;
+        await expect(page.getByText(loading, { exact: true })).toHaveCount(0);
+        await expect(button).toBeInViewport({ ratio: 0.9 });
         await capture(page, `${variant}-${stage.toLowerCase()}`);
       }
     });

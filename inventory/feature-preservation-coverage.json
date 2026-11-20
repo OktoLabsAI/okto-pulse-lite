@@ -19469,7 +19469,9 @@
     },
     "files:community:frontend/src/App.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "files:community:frontend/src/adapters/auth/index.ts": {
       "disposition": "KEEP",
@@ -19829,7 +19831,9 @@
     },
     "files:community:frontend/src/components/board/BoardStageContent.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "files:community:frontend/src/components/board/ChecklistBindingSettings.tsx": {
       "disposition": "KEEP",
@@ -20435,7 +20439,9 @@
     },
     "files:community:frontend/src/components/help/HelpPanel.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "files:community:frontend/src/components/help/__tests__/ContextualHelpLink.test.tsx": {
       "disposition": "KEEP",
@@ -20549,7 +20555,9 @@
     },
     "files:community:frontend/src/components/ideations/IdeationsPanel.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "files:community:frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": {
       "disposition": "KEEP",
@@ -20601,7 +20609,9 @@
     },
     "files:community:frontend/src/components/kanban/KanbanBoard.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "files:community:frontend/src/components/kanban/KanbanCard.tsx": {
       "disposition": "KEEP",
@@ -21080,12 +21090,15 @@
     "files:community:frontend/src/components/layout/Header.board-settings.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-help-about-stage-parity.json"
       ]
     },
     "files:community:frontend/src/components/layout/Header.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
       "disposition": "KEEP",
@@ -21409,7 +21422,9 @@
     },
     "files:community:frontend/src/components/refinements/RefinementsPanel.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "files:community:frontend/src/components/refinements/ResearchDecisionPanel.tsx": {
       "disposition": "KEEP",
@@ -21935,7 +21950,9 @@
     },
     "files:community:frontend/src/components/specs/SpecsPanel.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "files:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx": {
       "disposition": "KEEP",
@@ -22267,7 +22284,9 @@
     },
     "files:community:frontend/src/components/stories/StoriesPanel.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "files:community:frontend/src/components/stories/StoryModal.tsx": {
       "disposition": "KEEP",
@@ -39945,7 +39964,8 @@
     "frontend_test_files:community:frontend/src/components/layout/Header.board-settings.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-help-about-stage-parity.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -109544,15 +109564,21 @@
     },
     "ui_components:community:frontend/src/App.tsx#<module>::1": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/App.tsx#App::154": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/App.tsx#App:default:697": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/App.tsx#GuidedHelpRoot::50": {
       "disposition": "KEEP",
@@ -111032,11 +111058,15 @@
     },
     "ui_components:community:frontend/src/components/board/BoardStageContent.tsx#<module>::1": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardStageContent.tsx#BoardStageContent:BoardStageContent:24": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardStageContent.tsx#BoardStageContentProps::14": {
       "disposition": "KEEP",
@@ -113208,7 +113238,9 @@
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#GuidedToursContent::81": {
       "disposition": "MODIFY",
@@ -113216,7 +113248,9 @@
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanelProps::43": {
       "disposition": "MODIFY",
@@ -113520,7 +113554,9 @@
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#<module>::1": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#COMPLEXITY_COLORS::62": {
       "disposition": "KEEP",
@@ -113528,7 +113564,9 @@
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanelProps::40": {
       "disposition": "KEEP",
@@ -113744,7 +113782,9 @@
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#<module>::1": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#CARD_TYPE_FILTERS::73": {
       "disposition": "KEEP",
@@ -113760,7 +113800,9 @@
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoardProps::67": {
       "disposition": "KEEP",
@@ -115384,15 +115426,21 @@
     },
     "ui_components:community:frontend/src/components/layout/Header.board-settings.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#HeaderProps::40": {
       "disposition": "MODIFY",
@@ -117084,7 +117132,9 @@
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#<module>::1": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#GroupedRefinement::60": {
       "disposition": "KEEP",
@@ -117092,7 +117142,9 @@
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanelProps::40": {
       "disposition": "KEEP",
@@ -118960,7 +119012,9 @@
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#<module>::1": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#DEFAULT_SPEC_GROUP_MODE::56": {
       "disposition": "KEEP",
@@ -118992,7 +119046,9 @@
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanelProps::43": {
       "disposition": "KEEP",
@@ -119584,7 +119640,9 @@
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#<module>::1": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#STATUS_COLORS::43": {
       "disposition": "KEEP",
@@ -119596,7 +119654,9 @@
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-help-about-stage-parity.json"
+      ]
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanelProps::30": {
       "disposition": "KEEP",

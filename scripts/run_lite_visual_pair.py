@@ -65,8 +65,7 @@ def run_server(repo: Path, work: Path, screenshots: Path, python: Path, *, basel
             with test_log.open("wb") as output:
                 result = subprocess.run(tests, cwd=frontend, env=browser_env,
                                         stdout=output, stderr=subprocess.STDOUT, timeout=270)
-            print(f"{label} Playwright report {test_log}", flush=True)
-            print("\n".join(test_log.read_text(encoding="utf-8", errors="replace").splitlines()[-12:]), flush=True)
+            print(f"{label} Playwright exit code {result.returncode}. Report at {test_log}", flush=True)
             result.check_returncode()
         finally:
             if process.poll() is None:

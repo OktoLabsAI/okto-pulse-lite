@@ -183,6 +183,28 @@ and mobile views of reviewer policy, Help and About.
 The complete Lite Vitest run passed 3,109 tests across 306 files.
 [Wheel and frontend verification](inventory/lite-help-wheel-verification.json).
 
+The current tagged and installed comparison covers all five primary tabs and
+all 24 Help topics at 1440 × 1000 and 390 × 844. The mobile stage test uses the
+original sidebar toggle, scrolls each tab into view and activates it by
+keyboard before capturing the loaded panel. The App, stage router and five
+panel files have the same Git blobs as the tag. On four mobile captures,
+the changed pixels all fall inside the transient graph-update notice and its
+shadow. Desktop Tasks differs by one pixel. Populated workflows are covered
+by the separate CRUD, Kanban and cross-reference tests.
+
+The desktop Help sidebar and mobile topic selector show the same ordered
+topics. Fourteen Markdown topics render the same text. The nine content changes
+cover the Lite startup, MCP catalog, optional review, Bug and validation gates,
+recorded progress and historical guideline metrics. About retains the original
+Okto Pulse name, Grafx attribution and license notices, and adds the Lite edition
+and version. Both modals close with Escape. The focused suite also checks that
+contextual Help preserves unsaved Board settings. In a separate repeat, the
+mobile Specs tab remained partly clipped before scrolling, and the Lite
+Knowledge Graph empty state did not load after a Board activation returned
+HTTP 503. Those observations remain part of the broader visual and
+accessibility audits.
+[Installed comparison and captures](inventory/r5-help-about-stage-parity.json).
+
 The local access checkpoint passed 20 browser cases on each server. The
 added desktop and mobile cases open Agents from the header, reach the
 credential form and open Board Access. The baseline shows the role preset
