@@ -11,8 +11,8 @@ import pytest
 
 from core.application.use_cases.base import (
     ActorContext,
+    CommandValidationError,
     EntityNotFoundError,
-    PermissionDeniedError,
 )
 from core.application.use_cases.guideline_import_export import (
     ExportGuidelinePolicyCommand,
@@ -43,6 +43,7 @@ from core.domain.guideline_policy import (
     GuidelineScope,
     PolicyEntityType,
 )
+from repository_checkout_testing import core_source_for
 
 
 NOW = datetime(2026, 7, 29, 20, tzinfo=timezone.utc)
@@ -68,13 +69,20 @@ REVISION_ONLY_ACTOR = ActorContext(
     ),
 )
 MODULE_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "src"
-    / "okto_pulse"
-    / "core"
+    core_source_for(Path(__file__).resolve().parents[1])
     / "application"
     / "use_cases"
     / "guideline_import_export.py"
+)
+LEGACY_METRIC = GuidelineMetric(
+    metric_id="metric-1",
+    code="policy.clarity",
+    title="Policy clarity",
+    description="Assess clarity of the policy.",
+    evaluation_rubric="Score clarity from 0 to 100.",
+    target_entity_types=(PolicyEntityType.SPEC,),
+    direction=GuidelineMetricDirection.MINIMUM,
+    default_threshold=80,
 )
 
 
@@ -85,19 +93,10 @@ def _aggregate(
     board_id: str | None = None,
     content: str = "The policy body.",
     with_binding: bool = False,
+    metrics: tuple[GuidelineMetric, ...] = (),
 ) -> GuidelineExportAggregate:
     scope = GuidelineScope.INLINE if board_id is not None else GuidelineScope.GLOBAL
     revision_id = f"{guideline_id}-revision-1"
-    metric = GuidelineMetric(
-        metric_id="metric-1",
-        code="policy.clarity",
-        title="Policy clarity",
-        description="Assess clarity of the policy.",
-        evaluation_rubric="Score clarity from 0 to 100.",
-        target_entity_types=(PolicyEntityType.SPEC,),
-        direction=GuidelineMetricDirection.MINIMUM,
-        default_threshold=80,
-    )
     revision = GuidelineRevision(
         revision_id=revision_id,
         guideline_id=guideline_id,
@@ -105,7 +104,7 @@ def _aggregate(
         semantic_version="1.0.0",
         title="Policy",
         content=content,
-        metrics=(metric,),
+        metrics=metrics,
         created_by="source-actor",
         created_at=NOW,
     )
@@ -125,7 +124,7 @@ def _aggregate(
                     adopted_at=NOW,
                     enforcement=GuidelineEnforcement.ADVISORY,
                     minimum_confidence=70,
-                    metric_threshold_overrides={"policy.clarity": 85},
+                    metric_threshold_overrides={metric.code: 85 for metric in metrics},
                 ),
                 physical_source_kind="native",
                 binding_origin="native",
@@ -283,7 +282,7 @@ async def test_export_authorizes_board_before_obtaining_policy_adapter() -> None
 
 @pytest.mark.asyncio
 async def test_export_scopes_snapshot_by_actor_and_board_without_commit() -> None:
-    aggregate = _aggregate(board_id="board-1")
+    aggregate = _aggregate(board_id="board-1", metrics=(LEGACY_METRIC,))
     port = _Port(
         snapshot=GuidelineExportSnapshot(
             aggregates=(aggregate,),
@@ -318,14 +317,24 @@ async def test_export_scopes_snapshot_by_actor_and_board_without_commit() -> Non
 
 
 @pytest.mark.asyncio
-async def test_metric_import_requires_author_capability_before_adapter_access() -> None:
+@pytest.mark.parametrize(
+    "actor", [ACTOR, REVISION_ONLY_ACTOR], ids=["historical-author", "revision-author"],
+)
+@pytest.mark.parametrize("dry_run", [True, False], ids=["dry-run", "commit"])
+async def test_metric_import_is_refused_before_adapter_access(actor, dry_run) -> None:
     port = _Port(snapshot=GuidelineExportSnapshot(aggregates=()))
     uow = _Uow(port)
 
-    with pytest.raises(PermissionDeniedError, match="guidelines.metrics.author"):
+    with pytest.raises(
+        CommandValidationError, match="guideline_import_custom_metrics_read_only",
+    ):
         await ImportGuidelinePolicyUseCase(clock=lambda: NOW).execute(
-            ImportGuidelinePolicyCommand(envelope=_payload(_aggregate())),
-            actor=REVISION_ONLY_ACTOR,
+            ImportGuidelinePolicyCommand(
+                envelope=_payload(_aggregate(metrics=(LEGACY_METRIC,))),
+                target_board_id="board-1",
+                dry_run=dry_run,
+            ),
+            actor=actor,
             uow=uow,
         )
 
@@ -333,6 +342,7 @@ async def test_metric_import_requires_author_capability_before_adapter_access() 
     assert uow.guidelines.policy_persistence_calls == 0
     assert port.import_snapshot_calls == []
     assert port.apply_calls == []
+    assert uow.commit_count == uow.rollback_count == 0
 
 
 @pytest.mark.asyncio
@@ -565,6 +575,7 @@ async def test_same_id_changed_import_appends_a_new_revision_without_overwrite()
     existing = _aggregate(
         owner_id=ACTOR.actor_id,
         content="different existing body",
+        metrics=(LEGACY_METRIC,),
     )
     port = _Port(snapshot=GuidelineExportSnapshot(aggregates=(existing,)))
     uow = _Uow(port)
@@ -580,10 +591,11 @@ async def test_same_id_changed_import_appends_a_new_revision_without_overwrite()
     assert output.result.conflict_count == 0
     assert output.result.overwritten_row_count == 0
     entry = output.plan.entries[0]
+    assert entry.aggregate.revisions[0] == existing.revisions[0]
     assert entry.aggregate.revisions[-1].revision.content == "new body"
     assert (
         entry.aggregate.revisions[-1].revision.metrics
-        == imported.revisions[-1].revision.metrics
+        == existing.revisions[-1].revision.metrics
     )
     assert entry.aggregate.revisions[-1].semantic_version == "1.0.1"
     assert "same_id_import_version_bump" in entry.aggregate.import_notes
