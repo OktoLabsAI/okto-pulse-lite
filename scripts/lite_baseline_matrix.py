@@ -1164,6 +1164,9 @@ FILE_DELTAS = {
     ("community", "frontend/tests/fixtures/readiness-persisted.tsx"): (
         "M05", "Model the preserved Delivery Summary API alongside the persisted readiness projection in the browser fixture.",
     ),
+    ("community", "frontend/tests/unit/frontendCredentialSurfaceGate.test.ts"): (
+        "M01/A1-10", "Scan the generated Mermaid preview and recognize the exact vendored Lodash hash literal.",
+    ),
     ("community", "frontend/tests/e2e/readiness-persisted.spec.ts"): (
         "M05", "Open persisted readiness through the existing Details control and verify scope denial at the Delivery summary.",
     ),

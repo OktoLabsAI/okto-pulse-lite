@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 
 const SECRET_RE = /dash_[A-Za-z0-9_.-]+/g;
 const SCAN_DIRS = ['src', 'tests'];
+const MERMAID_PREVIEW = 'src/components/architecture/mermaid-preview.generated.js';
 const EXCLUDED_FILES = new Set(['tests/unit/frontendCredentialSurfaceGate.test.ts']);
 
 const ALLOWED_BY_FILE: Record<string, Set<string>> = {
@@ -65,7 +66,11 @@ async function runFrontendCredentialSurfaceGate(root = process.cwd()): Promise<F
 
     const text = await readFile(filePath, 'utf8');
     const allowed = ALLOWED_BY_FILE[rel] ?? new Set<string>();
-    const matches = text.matchAll(SECRET_RE);
+    // The generated Mermaid bundle carries Lodash's exact undefined hash literal.
+    const scanned = rel === MERMAID_PREVIEW
+      ? text.replaceAll(/(["'`])__lodash_hash_undefined__\1/g, ' ')
+      : text;
+    const matches = scanned.matchAll(SECRET_RE);
 
     for (const match of matches) {
       const value = match[0];
@@ -79,7 +84,7 @@ async function runFrontendCredentialSurfaceGate(root = process.cwd()): Promise<F
 }
 
 describe('frontend credential surface gate', () => {
-  it('allows only reveal-once test sentinels and exact documentation placeholders', { timeout: 30_000 }, async () => {
+  it('allows exact reveal-once, documentation and Mermaid literals', { timeout: 30_000 }, async () => {
     await expect(runFrontendCredentialSurfaceGate()).resolves.toEqual([]);
   });
 
@@ -96,6 +101,24 @@ describe('frontend credential surface gate', () => {
 
       await expect(runFrontendCredentialSurfaceGate(root)).resolves.toEqual([
         { file: 'src/components/Rogue.tsx', value: 'dash_rogue_secret' },
+      ]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('scans the generated Mermaid bundle for standalone credentials', async () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'pulse-frontend-credential-gate-'));
+    try {
+      const bundle = path.join(root, MERMAID_PREVIEW);
+      mkdirSync(path.dirname(bundle), { recursive: true });
+      writeFileSync(
+        bundle,
+        'const hash = `__lodash_hash_undefined__`; const secret = "dash_hash_undefined__";',
+        'utf8',
+      );
+      await expect(runFrontendCredentialSurfaceGate(root)).resolves.toEqual([
+        { file: MERMAID_PREVIEW, value: 'dash_hash_undefined__' },
       ]);
     } finally {
       rmSync(root, { recursive: true, force: true });
