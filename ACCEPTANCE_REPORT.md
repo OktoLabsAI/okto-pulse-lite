@@ -607,9 +607,18 @@ OpenAPI preserved all 371 existing paths and 797 existing schemas.
 [Related context evidence](inventory/r5-kg-related-context-verification.json).
 
 The latest installed registry check found all 290 retained native tool names,
-19 public Lite tools, and registered REST destinations for 71 verified mappings.
+19 public Lite tools, and registered REST destinations for 75 verified mappings.
 The individual preservation reports record the handler and persistence checks.
 [Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
+
+Four retained Spec operations have field-level REST mappings for architecture
+candidates, classification reads and writes, and requirement verification.
+The tests verified digest-bound detail, state filters with global counts,
+typed conflicts, replay without an extra write, and pagination of the paths
+for a selected requirement. The focused suites passed 52 cases on the pinned
+tags and 53 on R5. The four final paired read cases also passed. The installed
+wheel registered all four routes.
+[Architecture and requirement contract evidence](inventory/r5-architecture-contract-preservation.json).
 
 The four Board-scoped Knowledge Graph reads preserve decision history,
 recorded alternatives, constraint context and Bug-derived Learnings.

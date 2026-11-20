@@ -6198,8 +6198,8 @@ files:community:tests/test_architecture_association_projection.py,community,test
 files:community:tests/test_architecture_candidates_integration.py,community,tests/test_architecture_candidates_integration.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_architecture_candidates_rest.py,community,tests/test_architecture_candidates_rest.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_architecture_classification_persistence.py,community,tests/test_architecture_classification_persistence.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_architecture_classification_review.py,community,tests/test_architecture_classification_review.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_architecture_classification_transports.py,community,tests/test_architecture_classification_transports.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_architecture_classification_review.py,community,tests/test_architecture_classification_review.py,,MODIFY,M02/R08/K17/A1-04,Compare the retained REST and native MCP contract under the same scoped fixture.
+files:community:tests/test_architecture_classification_transports.py,community,tests/test_architecture_classification_transports.py,,MODIFY,M02/R08/K17/A1-04,Compare the retained REST and native MCP contract under the same scoped fixture.
 files:community:tests/test_architecture_classification_use_case.py,community,tests/test_architecture_classification_use_case.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_architecture_start_transition.py,community,tests/test_architecture_start_transition.py,,MODIFY,M08/A1-06/A1-07,Check the native blocker for a scenario with no linked active delivery cards.
 files:community:tests/test_attachment_storage_compensation.py,community,tests/test_attachment_storage_compensation.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6748,7 +6748,7 @@ files:community:tests/test_release_artifact_gate.py,community,tests/test_release
 files:community:tests/test_release_credential_handoff.py,community,tests/test_release_credential_handoff.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_release_mcp_smoke.py,community,tests/test_release_mcp_smoke.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_release_projection_oracle.py,community,tests/test_release_projection_oracle.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_requirement_verification_read.py,community,tests/test_requirement_verification_read.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_requirement_verification_read.py,community,tests/test_requirement_verification_read.py,,MODIFY,M02/R08/K17/A1-04,Compare the retained REST and native MCP contract under the same scoped fixture.
 files:community:tests/test_research_decision_ledger_route.py,community,tests/test_research_decision_ledger_route.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_resource_gate_metadata_only_adapter.py,community,tests/test_resource_gate_metadata_only_adapter.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_rest_board_scope_hardening.py,community,tests/test_rest_board_scope_hardening.py,,KEEP,DEFAULT KEEP,Baseline preservation

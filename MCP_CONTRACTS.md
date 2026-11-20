@@ -22,6 +22,14 @@ design and diagram source. Omitting the query parameter returns the design
 array used by the frontend.
 [Architecture copy contract](inventory/r5-architecture-copy-rest-verification.json).
 
+The retained Spec architecture endpoints list adopted candidates and
+classification decisions by Board and Spec. Pass both `candidate_id` and
+`source_digest` to read detail. The classification write accepts the native
+batch as its request body and returns the original receipt on exact replay.
+The requirement verification read accepts a requirement type and ID together,
+with `paths_offset` for its criterion paths.
+[Architecture and requirement contracts](inventory/r5-architecture-contract-preservation.json).
+
 The former JSON-LD tool uses `GET /api/v1/kg/boards/{board_id}/export/jsonld`
 with an active bearer credential assigned to that Board. The response uses
 `application/ld+json` with the native PROV-O vocabulary. Pass `next_cursor`

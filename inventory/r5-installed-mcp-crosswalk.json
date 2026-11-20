@@ -73,6 +73,9 @@
     "okto_pulse_archive_topic": [
       "PATCH /api/v1/topics/{topic_id}"
     ],
+    "okto_pulse_classify_architecture_candidates": [
+      "POST /api/v1/boards/{board_id}/specs/{spec_id}/architecture-classifications"
+    ],
     "okto_pulse_clear_resource_not_applicable": [
       "DELETE /api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable/{resource_type}"
     ],
@@ -134,6 +137,9 @@
     ],
     "okto_pulse_get_my_profile": [
       "GET /api/v1/agents/{agent_id}"
+    ],
+    "okto_pulse_get_requirement_verification": [
+      "GET /api/v1/boards/{board_id}/specs/{spec_id}/requirement-verification"
     ],
     "okto_pulse_get_resource_gate_summary": [
       "GET /api/v1/resource-gate/{entity_type}/{entity_id}"
@@ -222,6 +228,12 @@
     "okto_pulse_list_agents": [
       "GET /api/v1/agents/board/{board_id}"
     ],
+    "okto_pulse_list_architecture_candidates": [
+      "GET /api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates"
+    ],
+    "okto_pulse_list_architecture_classifications": [
+      "GET /api/v1/boards/{board_id}/specs/{spec_id}/architecture-classifications"
+    ],
     "okto_pulse_list_board_members": [
       "GET /api/v1/boards/{board_id}"
     ],
@@ -297,7 +309,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "9e950700d813d90c25f3c34e1ae21d23f14e57ec",
-  "wheel_sha256": "a7342d73886c87bafc7994d3c49cbae351328018f4d24365d9e926e7bb23a710",
+  "wheel_source_commit": "3d90846054bc51138d59a09655699fec2309ec2b",
+  "wheel_sha256": "0a5e695f65e2605aa7c5df826b665daa334663223747d1527c77ebd5815508b0",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

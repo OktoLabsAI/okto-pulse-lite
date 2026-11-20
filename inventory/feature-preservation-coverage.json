@@ -2,8 +2,8 @@
   "total_inventory": 30317,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26739,
-    "MODIFY": 3575,
+    "KEEP": 26736,
+    "MODIFY": 3578,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -534,11 +534,15 @@
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-classifications": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair": {
       "disposition": "KEEP",
@@ -590,7 +594,9 @@
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/requirement-verification": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/history": {
       "disposition": "KEEP",
@@ -1364,7 +1370,9 @@
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-classifications": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair": {
       "disposition": "KEEP",
@@ -25440,19 +25448,25 @@
     },
     "files:community:tests/test_architecture_candidates_rest.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "files:community:tests/test_architecture_classification_persistence.py": {
       "disposition": "KEEP",
       "evidence": []
     },
     "files:community:tests/test_architecture_classification_review.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "files:community:tests/test_architecture_classification_transports.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "files:community:tests/test_architecture_classification_use_case.py": {
       "disposition": "KEEP",
@@ -27675,8 +27689,10 @@
       "evidence": []
     },
     "files:community:tests/test_requirement_verification_read.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "files:community:tests/test_research_decision_ledger_route.py": {
       "disposition": "KEEP",
@@ -45851,7 +45867,9 @@
     },
     "mcp_tools:core:okto_pulse_classify_architecture_candidates": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_clear_code_traceability_not_applicable": {
       "disposition": "MODIFY",
@@ -46223,7 +46241,9 @@
     },
     "mcp_tools:core:okto_pulse_get_requirement_verification": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_get_resource_gate_summary": {
       "disposition": "MODIFY",
@@ -46461,11 +46481,15 @@
     },
     "mcp_tools:core:okto_pulse_list_architecture_candidates": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_list_architecture_classifications": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_list_architecture_designs": {
       "disposition": "MODIFY",
@@ -50195,7 +50219,9 @@
     },
     "test_baseline:community:tests/test_architecture_candidates_rest.py#test_http_reads_only_authorized_spec_and_never_writes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_persistence.py#test_classification_is_atomic_and_exact_replay_is_read_only": {
       "disposition": "KEEP",
@@ -50231,59 +50257,87 @@
     },
     "test_baseline:community:tests/test_architecture_classification_review.py#test_denied_read_precedes_architecture_history_and_ir_bodies": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_review.py#test_equivalent_copy_and_layout_keep_persisted_classification_identity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_review.py#test_native_rest_and_mcp_review_detail_and_safe_conflict_parity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_review.py#test_new_edition_does_not_reuse_previous_decisions_or_reopen_done": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_review.py#test_other_board_spec_is_filtered_before_reading_any_requirement_body": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_review.py#test_public_review_cannot_expose_ir_bindings_to_architecture_only_reader": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_review.py#test_real_read_currentness_tracks_contracts_not_revision_and_never_writes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_review.py#test_restricted_actor_cannot_reuse_read_selectors_or_cached_scope": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_review.py#test_storage_decode_failure_is_safe_and_never_zero_history": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_transports.py#test_context_batch_then_only_exception_preserves_exact_pending_summary": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_transports.py#test_native_mcp_validation_uses_safe_classification_contract_before_auth": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_transports.py#test_public_write_and_exact_replay_share_one_transaction": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_transports.py#test_raw_rest_validation_precedes_authentication_and_uow": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_transports.py#test_rest_mcp_safe_failure_parity_without_partial_writes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_architecture_classification_use_case.py#test_any_denied_permission_prevents_design_body_reads_and_all_writes": {
       "disposition": "KEEP",
@@ -62977,31 +63031,45 @@
     },
     "test_baseline:community:tests/test_requirement_verification_read.py#test_all_body_read_permissions_are_required_before_query": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_requirement_verification_read.py#test_cross_board_scope_cannot_return_another_specs_body": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_requirement_verification_read.py#test_current_done_without_qualification_is_read_without_changes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_requirement_verification_read.py#test_full_inventory_includes_supplemental_obligations_and_unlinked_cards": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_requirement_verification_read.py#test_native_transport_parity_global_pending_and_no_read_writes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_requirement_verification_read.py#test_planning_permissions_are_checked_before_loading_scenarios_or_cards": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_requirement_verification_read.py#test_public_denial_does_not_expose_profiles_or_default_proposals": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-architecture-contract-preservation.json"
+      ]
     },
     "test_baseline:community:tests/test_research_decision_ledger_route.py#test_all_domain_conflicts_are_409": {
       "disposition": "KEEP",

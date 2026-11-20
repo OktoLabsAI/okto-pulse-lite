@@ -1,0 +1,98 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "verification_source_commit": "4871b5a48b8bd12723ecbb2740cf5e590370f01c",
+  "installed_runtime_source_commit": "3d90846054bc51138d59a09655699fec2309ec2b",
+  "runtime_source_unchanged_since_wheel_build": true,
+  "native_to_rest_contracts": {
+    "okto_pulse_classify_architecture_candidates": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/architecture-classifications",
+      "fields": {
+        "board_id": "path.board_id within the accessible Board",
+        "spec_id": "path.spec_id within the named Board",
+        "batch": "request body is ArchitectureClassificationBatch with native decisions, guards and replay key"
+      }
+    },
+    "okto_pulse_get_requirement_verification": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/requirement-verification",
+      "fields": {
+        "board_id": "path.board_id within the accessible Board",
+        "spec_id": "path.spec_id within the named Board",
+        "offset": "query.offset defaults to 0",
+        "limit": "query.limit defaults to 25 and accepts 1 to 100",
+        "requirement_type": "query.requirement_type, one of the native requirement types",
+        "requirement_id": "query.requirement_id selects one requirement with requirement_type",
+        "paths_offset": "query.paths_offset defaults to 0 for the selected requirement's paths"
+      }
+    },
+    "okto_pulse_list_architecture_candidates": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates",
+      "fields": {
+        "board_id": "path.board_id within the accessible Board",
+        "spec_id": "path.spec_id within the named Board",
+        "offset": "query.offset defaults to 0",
+        "limit": "query.limit defaults to 25 and accepts 1 to 100",
+        "candidate_id": "query.candidate_id paired with source_digest for detail. Omit both to list",
+        "source_digest": "query.source_digest paired with candidate_id. A stale digest returns HTTP 409"
+      }
+    },
+    "okto_pulse_list_architecture_classifications": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/architecture-classifications",
+      "fields": {
+        "board_id": "path.board_id within the accessible Board",
+        "spec_id": "path.spec_id within the named Board",
+        "offset": "query.offset defaults to 0",
+        "limit": "query.limit defaults to 25 and accepts 1 to 100",
+        "candidate_id": "query.candidate_id paired with source_digest for detail. Omit both to list",
+        "source_digest": "query.source_digest paired with candidate_id. A stale digest returns HTTP 409",
+        "state": "query.state filters the page by the native classification state and retains global counts"
+      }
+    }
+  },
+  "pinned": {
+    "passed": 52,
+    "seconds": 165.675,
+    "junit_sha256": "5ccf30101e6e5a3ace7314d80ef7688a3b471323fd4b1f7d621da60564ecf14c"
+  },
+  "r5": {
+    "passed": 53,
+    "seconds": 173.04,
+    "junit_sha256": "5f0405a746476ef3a5c108cce681bbf287d724444c98dd926d0f453c097f6fea"
+  },
+  "final_paired_reads": {
+    "passed": 4,
+    "seconds": 39.225,
+    "junit_sha256": "f5816b4a9c137bd5c9d334aa28c778b8107d6f6e98b99e043d775e6fca49f3fa"
+  },
+  "paired_controls": [
+    "Candidate pages and details retained provenance and rejected missing or stale digests.",
+    "Classification state filtering retained the global counts and typed stale conflicts.",
+    "Classification writes and exact replay shared one transaction with typed write-free conflicts.",
+    "Requirement verification retained scoped paths, offsets, global counts and authorization."
+  ],
+  "coverage_matrix_rows_linked": 34,
+  "original_stores_used": false,
+  "installed_registry": {
+    "wheel_source_commit": "3d90846054bc51138d59a09655699fec2309ec2b",
+    "wheel_sha256": "0a5e695f65e2605aa7c5df826b665daa334663223747d1527c77ebd5815508b0",
+    "verified_registered_destinations": {
+      "okto_pulse_classify_architecture_candidates": [
+        "POST /api/v1/boards/{board_id}/specs/{spec_id}/architecture-classifications"
+      ],
+      "okto_pulse_get_requirement_verification": [
+        "GET /api/v1/boards/{board_id}/specs/{spec_id}/requirement-verification"
+      ],
+      "okto_pulse_list_architecture_candidates": [
+        "GET /api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates"
+      ],
+      "okto_pulse_list_architecture_classifications": [
+        "GET /api/v1/boards/{board_id}/specs/{spec_id}/architecture-classifications"
+      ]
+    },
+    "snapshot_sha256": "4e0c2afa549fb707a53d7597f5f5a2451dd7379dc85be1e4351bdf4b49f45e0c"
+  }
+}
