@@ -1,0 +1,1380 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "M11",
+    "M14",
+    "K17",
+    "K15"
+  ],
+  "source_commit": "5129bf4125260e8e2a78c0922ced935fdd2ec39f",
+  "wheel_sha256": "cf14f4bafae4c95853d2c75aa8f534ee17312a2728bebad1b3e82aaa99f66e59",
+  "before_wheel_source_commit": "0a7ce52111f1389ff58c99572762c42bb919d54b",
+  "before_wheel_sha256": "5697ee568fec54085f6b754045d0030e25efce0b34fb0c11d8480dace30e4549",
+  "unchanged_path_count": 360,
+  "unchanged_component_schema_count": 758,
+  "changed_existing_paths": [],
+  "changed_existing_component_schemas": [],
+  "added_operations": {
+    "POST /api/v1/kg/boards/{board_id}/consolidation/sessions": {
+      "tags": [
+        "knowledge-graph"
+      ],
+      "summary": "Begin Session",
+      "description": "Open a consolidation session owned by the authenticated agent.",
+      "operationId": "begin_session_api_v1_kg_boards__board_id__consolidation_sessions_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BeginSessionBody"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeginConsolidationResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/abort": {
+      "tags": [
+        "knowledge-graph"
+      ],
+      "summary": "Abort Session",
+      "description": "Abort an open session without applying its candidates.",
+      "operationId": "abort_session_api_v1_kg_boards__board_id__consolidation_sessions__session_id__abort_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/AbortSessionBody"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Payload"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbortConsolidationResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/commit": {
+      "tags": [
+        "knowledge-graph"
+      ],
+      "summary": "Commit Session",
+      "description": "Commit the session through the native graph and relational writer fence.",
+      "operationId": "commit_session_api_v1_kg_boards__board_id__consolidation_sessions__session_id__commit_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/CommitSessionBody"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Payload"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommitConsolidationResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/edges": {
+      "tags": [
+        "knowledge-graph"
+      ],
+      "summary": "Add Session Edge",
+      "description": "Add a public cognitive edge candidate to the owned session.",
+      "operationId": "add_session_edge_api_v1_kg_boards__board_id__consolidation_sessions__session_id__edges_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AddEdgeBody"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddEdgeCandidateResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes": {
+      "tags": [
+        "knowledge-graph"
+      ],
+      "summary": "Add Session Node",
+      "description": "Add a node candidate to the owned session.",
+      "operationId": "add_session_node_api_v1_kg_boards__board_id__consolidation_sessions__session_id__nodes_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AddNodeBody"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddNodeCandidateResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "GET /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar": {
+      "tags": [
+        "knowledge-graph"
+      ],
+      "summary": "Get Session Similar Nodes",
+      "description": "Find persisted graph nodes similar to a candidate in the owned session.",
+      "operationId": "get_session_similar_nodes_api_v1_kg_boards__board_id__consolidation_sessions__session_id__nodes__candidate_id__similar_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        },
+        {
+          "name": "candidate_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Candidate Id"
+          }
+        },
+        {
+          "name": "top_k",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "maximum": 50,
+            "minimum": 1,
+            "default": 5,
+            "title": "Top K"
+          }
+        },
+        {
+          "name": "min_similarity",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "number",
+            "maximum": 1,
+            "minimum": 0,
+            "default": 0.3,
+            "title": "Min Similarity"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetSimilarNodesResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation": {
+      "tags": [
+        "knowledge-graph"
+      ],
+      "summary": "Reconcile Session",
+      "description": "Compute and record deterministic reconciliation hints for the session.",
+      "operationId": "reconcile_session_api_v1_kg_boards__board_id__consolidation_sessions__session_id__reconciliation_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProposeReconciliationResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_component_schemas": {
+    "AbortConsolidationResponse": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id"
+        },
+        "status": {
+          "$ref": "#/components/schemas/SessionStatus"
+        },
+        "compensating_delete_applied": {
+          "type": "boolean",
+          "title": "Compensating Delete Applied",
+          "default": false
+        }
+      },
+      "type": "object",
+      "required": [
+        "session_id",
+        "status"
+      ],
+      "title": "AbortConsolidationResponse"
+    },
+    "AbortSessionBody": {
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "AbortSessionBody"
+    },
+    "AddEdgeBody": {
+      "properties": {
+        "candidate": {
+          "$ref": "#/components/schemas/PublicEdgeCandidate"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "candidate"
+      ],
+      "title": "AddEdgeBody"
+    },
+    "AddEdgeCandidateResponse": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id"
+        },
+        "candidate_id": {
+          "type": "string",
+          "title": "Candidate Id"
+        },
+        "accepted": {
+          "type": "boolean",
+          "title": "Accepted"
+        },
+        "edge_count_in_session": {
+          "type": "integer",
+          "title": "Edge Count In Session"
+        }
+      },
+      "type": "object",
+      "required": [
+        "session_id",
+        "candidate_id",
+        "accepted",
+        "edge_count_in_session"
+      ],
+      "title": "AddEdgeCandidateResponse"
+    },
+    "AddNodeBody": {
+      "properties": {
+        "candidate": {
+          "$ref": "#/components/schemas/NodeCandidate"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "candidate"
+      ],
+      "title": "AddNodeBody"
+    },
+    "AddNodeCandidateResponse": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id"
+        },
+        "candidate_id": {
+          "type": "string",
+          "title": "Candidate Id"
+        },
+        "accepted": {
+          "type": "boolean",
+          "title": "Accepted"
+        },
+        "node_count_in_session": {
+          "type": "integer",
+          "title": "Node Count In Session"
+        }
+      },
+      "type": "object",
+      "required": [
+        "session_id",
+        "candidate_id",
+        "accepted",
+        "node_count_in_session"
+      ],
+      "title": "AddNodeCandidateResponse"
+    },
+    "BeginConsolidationResponse": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "artifact_id": {
+          "type": "string",
+          "title": "Artifact Id"
+        },
+        "artifact_type": {
+          "type": "string",
+          "title": "Artifact Type"
+        },
+        "status": {
+          "$ref": "#/components/schemas/SessionStatus"
+        },
+        "content_hash": {
+          "type": "string",
+          "title": "Content Hash"
+        },
+        "nothing_changed": {
+          "type": "boolean",
+          "title": "Nothing Changed",
+          "description": "True if SHA256 matches the last committed session \u2014 agent can skip",
+          "default": false
+        },
+        "previous_session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previous Session Id"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Expires At"
+        },
+        "deterministic_candidates_count": {
+          "type": "integer",
+          "title": "Deterministic Candidates Count",
+          "default": 0
+        }
+      },
+      "type": "object",
+      "required": [
+        "session_id",
+        "board_id",
+        "artifact_id",
+        "artifact_type",
+        "status",
+        "content_hash",
+        "expires_at"
+      ],
+      "title": "BeginConsolidationResponse"
+    },
+    "BeginSessionBody": {
+      "properties": {
+        "artifact_type": {
+          "type": "string",
+          "title": "Artifact Type"
+        },
+        "artifact_id": {
+          "type": "string",
+          "title": "Artifact Id"
+        },
+        "raw_content": {
+          "type": "string",
+          "title": "Raw Content"
+        },
+        "deterministic_candidates": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/components/schemas/NodeCandidate"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Deterministic Candidates"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "artifact_type",
+        "artifact_id",
+        "raw_content"
+      ],
+      "title": "BeginSessionBody"
+    },
+    "CommitConsolidationResponse": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id"
+        },
+        "status": {
+          "$ref": "#/components/schemas/SessionStatus"
+        },
+        "nodes_added": {
+          "type": "integer",
+          "title": "Nodes Added"
+        },
+        "nodes_updated": {
+          "type": "integer",
+          "title": "Nodes Updated"
+        },
+        "nodes_superseded": {
+          "type": "integer",
+          "title": "Nodes Superseded"
+        },
+        "edges_added": {
+          "type": "integer",
+          "title": "Edges Added"
+        },
+        "nodes_merged": {
+          "type": "integer",
+          "title": "Nodes Merged",
+          "default": 0
+        },
+        "nodes_noop": {
+          "type": "integer",
+          "title": "Nodes Noop",
+          "default": 0
+        },
+        "processed_candidates": {
+          "type": "integer",
+          "title": "Processed Candidates",
+          "default": 0
+        },
+        "merge_audit_items": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Merge Audit Items"
+        },
+        "connectivity": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Connectivity"
+        },
+        "committed_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Committed At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "session_id",
+        "status",
+        "nodes_added",
+        "nodes_updated",
+        "nodes_superseded",
+        "edges_added",
+        "committed_at"
+      ],
+      "title": "CommitConsolidationResponse"
+    },
+    "CommitSessionBody": {
+      "properties": {
+        "summary_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Summary Text"
+        },
+        "agent_overrides": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/ReconciliationHint"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Agent Overrides"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "CommitSessionBody"
+    },
+    "GetSimilarNodesResponse": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id"
+        },
+        "candidate_id": {
+          "type": "string",
+          "title": "Candidate Id"
+        },
+        "similar": {
+          "items": {
+            "$ref": "#/components/schemas/SimilarNode"
+          },
+          "type": "array",
+          "title": "Similar"
+        }
+      },
+      "type": "object",
+      "required": [
+        "session_id",
+        "candidate_id",
+        "similar"
+      ],
+      "title": "GetSimilarNodesResponse"
+    },
+    "KGEdgeType": {
+      "type": "string",
+      "enum": [
+        "supersedes",
+        "contradicts",
+        "derives_from",
+        "relates_to",
+        "mentions",
+        "depends_on",
+        "violates",
+        "implements",
+        "tests",
+        "validates",
+        "precedes",
+        "supports",
+        "overlaps",
+        "belongs_to",
+        "originates_from",
+        "covered_by"
+      ],
+      "title": "KGEdgeType"
+    },
+    "KGNodeType": {
+      "type": "string",
+      "enum": [
+        "Decision",
+        "Criterion",
+        "Constraint",
+        "Assumption",
+        "Requirement",
+        "Entity",
+        "APIContract",
+        "TestScenario",
+        "Bug",
+        "Learning",
+        "Alternative"
+      ],
+      "title": "KGNodeType"
+    },
+    "NodeCandidate": {
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "title": "Candidate Id",
+          "description": "Agent-supplied id, unique within session"
+        },
+        "node_type": {
+          "$ref": "#/components/schemas/KGNodeType"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Content"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Context"
+        },
+        "justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Justification"
+        },
+        "source_artifact_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Artifact Ref"
+        },
+        "graph_layer": {
+          "type": "string",
+          "enum": [
+            "canonical",
+            "working"
+          ],
+          "title": "Graph Layer",
+          "default": "canonical"
+        },
+        "maturity_status": {
+          "type": "string",
+          "title": "Maturity Status",
+          "default": "canonical_eligible"
+        },
+        "source_confidence": {
+          "type": "number",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Source Confidence",
+          "default": 0.7
+        },
+        "relevance_score": {
+          "type": "number",
+          "maximum": 1.5,
+          "minimum": 0.0,
+          "title": "Relevance Score",
+          "default": 0.5
+        },
+        "priority_boost": {
+          "type": "number",
+          "maximum": 0.2,
+          "minimum": 0.0,
+          "title": "Priority Boost",
+          "description": "Additive boost derived from source card priority, frozen at insert time",
+          "default": 0.0
+        },
+        "source_span_start": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Span Start"
+        },
+        "source_span_end": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Span End"
+        },
+        "source_span_quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Span Quote"
+        },
+        "extraction_model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Extraction Model Id"
+        },
+        "extraction_prompt_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Extraction Prompt Hash"
+        },
+        "source_content_hash": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-fA-F]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Content Hash"
+        },
+        "kind_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kind Of"
+        },
+        "investigation_receipt_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Investigation Receipt Id"
+        },
+        "source_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 512,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Ref"
+        },
+        "attestor_actor_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attestor Actor Id"
+        },
+        "declared_revision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Declared Revision"
+        },
+        "workspace_state_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Workspace State Id"
+        },
+        "code_path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1024,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Code Path"
+        },
+        "symbol_qualified_name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 2048,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Symbol Qualified Name"
+        },
+        "symbol_kind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Symbol Kind"
+        },
+        "selector_kind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 32,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selector Kind"
+        },
+        "selector_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Selector Fingerprint"
+        },
+        "resolution_state": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 32,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resolution State"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "node_type",
+        "title"
+      ],
+      "title": "NodeCandidate",
+      "description": "A node proposed by the agent during a session (not yet committed)."
+    },
+    "ProposeReconciliationResponse": {
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "title": "Session Id"
+        },
+        "hints": {
+          "items": {
+            "$ref": "#/components/schemas/ReconciliationHint"
+          },
+          "type": "array",
+          "title": "Hints"
+        }
+      },
+      "type": "object",
+      "required": [
+        "session_id",
+        "hints"
+      ],
+      "title": "ProposeReconciliationResponse"
+    },
+    "PublicEdgeCandidate": {
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "title": "Candidate Id"
+        },
+        "edge_type": {
+          "$ref": "#/components/schemas/KGEdgeType"
+        },
+        "from_candidate_id": {
+          "type": "string",
+          "title": "From Candidate Id",
+          "description": "candidate_id of source node (either this session OR existing graph_node_id prefix 'kg:')"
+        },
+        "to_candidate_id": {
+          "type": "string",
+          "title": "To Candidate Id"
+        },
+        "confidence": {
+          "type": "number",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "default": 0.7
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "edge_type",
+        "from_candidate_id",
+        "to_candidate_id"
+      ],
+      "title": "PublicEdgeCandidate",
+      "description": "A cognitive proposal; writer provenance is never client authority."
+    },
+    "ReconciliationHint": {
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "title": "Candidate Id"
+        },
+        "operation": {
+          "$ref": "#/components/schemas/ReconciliationOperation"
+        },
+        "target_node_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Node Id",
+          "description": "Existing graph node id when operation=UPDATE/SUPERSEDE"
+        },
+        "confidence": {
+          "type": "number",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence"
+        },
+        "reason": {
+          "type": "string",
+          "title": "Reason"
+        }
+      },
+      "type": "object",
+      "required": [
+        "candidate_id",
+        "operation",
+        "confidence",
+        "reason"
+      ],
+      "title": "ReconciliationHint",
+      "description": "Deterministic diff hint produced by the server for a node candidate."
+    },
+    "ReconciliationOperation": {
+      "type": "string",
+      "enum": [
+        "ADD",
+        "UPDATE",
+        "SUPERSEDE",
+        "NOOP"
+      ],
+      "title": "ReconciliationOperation"
+    },
+    "SessionStatus": {
+      "type": "string",
+      "enum": [
+        "open",
+        "committed",
+        "aborted",
+        "expired"
+      ],
+      "title": "SessionStatus"
+    },
+    "SimilarNode": {
+      "properties": {
+        "graph_node_id": {
+          "type": "string",
+          "title": "Graph Node Id"
+        },
+        "node_type": {
+          "type": "string",
+          "title": "Node Type"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "source_artifact_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Artifact Ref"
+        },
+        "similarity": {
+          "type": "number",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Similarity"
+        }
+      },
+      "type": "object",
+      "required": [
+        "graph_node_id",
+        "node_type",
+        "title",
+        "similarity"
+      ],
+      "title": "SimilarNode",
+      "description": "A node found via similarity search."
+    }
+  }
+}

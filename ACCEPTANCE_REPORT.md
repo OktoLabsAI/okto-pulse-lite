@@ -420,8 +420,8 @@ installed from the pinned repositories.
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
-descriptions in the Delivery report input. Fifty legacy tools now have
-explicit destinations across 61 installed REST operations. The 42
+descriptions in the Delivery report input. Fifty-seven legacy tools now have
+explicit destinations across 68 installed REST operations. The 42
 Story, Topic and derivation tests and 152 Quality Assessment and
 policy-waiver tests passed. The follow-up passed 116 Spec, scenario and
 regression tests and two comparisons of persisted Ideation and Refinement
@@ -447,9 +447,9 @@ through the existing ledger serializer. The 16 Bug evaluation tests
 passed, including the same persisted technical-debt verdict on REST and
 native MCP. The existing Knowledge mappings record their scope, including
 the REST list projection of tracked readiness items, the human skip and
-reopen operations and the read-only query. A44 remains partial with seven
-REST/UI-only rows that still need a route candidate and with field-level
-mappings in progress.
+reopen operations and the read-only query. A44 remains partial. The legacy
+reflective query and cognitive pending-item update still need route candidates,
+and field-level mappings are in progress.
 [Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
 [scenario removal evidence](inventory/r5-scenario-rest-preservation.json).
 
@@ -464,6 +464,25 @@ added OpenAPI operations retained all 357 existing paths and 754
 component schemas.
 [Agent mention evidence](inventory/r5-agent-mentions-verification.json) and
 [installed OpenAPI diff](inventory/r5-agent-mentions-openapi-diff.json).
+
+The seven Board-scoped consolidation operations expose the native workflow for
+opening a session, staging nodes and edges, finding similar nodes, proposing
+reconciliation, committing and aborting. They fill five gaps in the legacy MCP
+crosswalk and add explicit native REST destinations for two tools with existing
+Lite mappings. REST and MCP share the graph writer lock through relational
+commit or compensation. Board assignment and ownership scope the session, and
+the native Code Traceability policy applies to similarity, reconciliation and
+commit. The REST test verified a canonical decision and the requested
+`depends_on` edge directly in disposable Grafx, detected an unchanged replay and
+aborted a separate session. All 11 consolidation tests and 137 writer admission,
+durability and rollback checks passed. The installed listener verified
+authorization, session opening, candidate staging and abort on a separate
+SQLite store. The seven added OpenAPI
+operations preserved all 360 existing paths and 758 component schemas. All 12
+Learning materialization writer tests passed in a focused rerun. The full Core
+and Community suite runs and the A92 audit remain in progress.
+[Consolidation evidence](inventory/r5-consolidation-rest-verification.json) and
+[installed OpenAPI diff](inventory/r5-consolidation-openapi-diff.json).
 
 The four Board-scoped Knowledge Graph reads preserve decision history,
 recorded alternatives, constraint context and Bug-derived Learnings.

@@ -122,8 +122,23 @@
     "okto_pulse_get_unseen_summary": [
       "GET /api/v1/boards/{board_id}/me/mentions/summary"
     ],
+    "okto_pulse_kg_abort_consolidation": [
+      "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/abort"
+    ],
+    "okto_pulse_kg_add_edge_candidate": [
+      "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/edges"
+    ],
+    "okto_pulse_kg_add_node_candidate": [
+      "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes"
+    ],
+    "okto_pulse_kg_begin_consolidation": [
+      "POST /api/v1/kg/boards/{board_id}/consolidation/sessions"
+    ],
     "okto_pulse_kg_clear_cognitive_skip": [
       "POST /api/v1/kg/{board_id}/cognitive-readiness/clear"
+    ],
+    "okto_pulse_kg_commit_consolidation": [
+      "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/commit"
     ],
     "okto_pulse_kg_evaluate_bug_cognitive_closure": [
       "POST /api/v1/bugs/{bug_id}/cognitive-closure/evaluate"
@@ -143,11 +158,17 @@
     "okto_pulse_kg_get_learning_from_bugs": [
       "GET /api/v1/kg/boards/{board_id}/bug-learnings"
     ],
+    "okto_pulse_kg_get_similar_nodes": [
+      "GET /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar"
+    ],
     "okto_pulse_kg_get_supersedence_chain": [
       "GET /api/v1/kg/boards/{board_id}/supersedence/{decision_id}"
     ],
     "okto_pulse_kg_list_alternatives": [
       "GET /api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives"
+    ],
+    "okto_pulse_kg_propose_reconciliation": [
+      "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation"
     ],
     "okto_pulse_kg_query_cypher": [
       "POST /api/v1/kg/boards/{board_id}/cypher"
@@ -231,17 +252,12 @@
     ]
   },
   "rest_ui_only_without_route_candidates": [
-    "okto_pulse_kg_abort_consolidation",
-    "okto_pulse_kg_add_edge_candidate",
-    "okto_pulse_kg_add_node_candidate",
-    "okto_pulse_kg_begin_consolidation",
-    "okto_pulse_kg_commit_consolidation",
     "okto_pulse_kg_query_reflective",
     "okto_pulse_kg_update_cognitive_pending_item"
   ],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "0a7ce52111f1389ff58c99572762c42bb919d54b",
-  "wheel_sha256": "5697ee568fec54085f6b754045d0030e25efce0b34fb0c11d8480dace30e4549",
+  "wheel_source_commit": "5129bf4125260e8e2a78c0922ced935fdd2ec39f",
+  "wheel_sha256": "cf14f4bafae4c95853d2c75aa8f534ee17312a2728bebad1b3e82aaa99f66e59",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }
