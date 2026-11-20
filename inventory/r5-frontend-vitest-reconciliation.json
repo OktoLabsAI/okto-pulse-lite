@@ -28,6 +28,16 @@
     "standalone_matches_in_same_bundle_still_detected": true
   },
   "retained_baseline_test_files_linked": 305,
-  "single_run_pass_on_repaired_commit": false,
-  "coverage_matrix_rows_linked": 610
+  "single_run_pass_on_repaired_commit": true,
+  "coverage_matrix_rows_linked": 610,
+  "complete_repaired_run": {
+    "frontend_source_commit": "0de1f7aa579ba8c7bad742bec177a68611882c0a",
+    "files": 307,
+    "passed": 3103,
+    "failed": 0,
+    "skipped": 0,
+    "wall_seconds": 582.63,
+    "junit_sha256": "c1d5d10df849160351b977e8f3d4582107fc7ddddbc68e2110b39f0bfaf90336",
+    "same_suite_files_as_initial_run": true
+  }
 }

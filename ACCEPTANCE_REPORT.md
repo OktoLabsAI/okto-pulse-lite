@@ -961,7 +961,7 @@ The complete R5 Vitest run passed 3,101 cases and failed the frontend credential
 gate on a vendored Lodash literal in the generated Mermaid preview. The
 focused rerun passed three cases after matching the exact vendor literal only
 in that bundle. The gate still flags standalone matching values in the same
-file. A new complete run is in progress.
+file. The complete rerun passed 3,103 tests across the same 307 files.
 [Frontend reconciliation evidence](inventory/r5-frontend-vitest-reconciliation.json).
 
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
