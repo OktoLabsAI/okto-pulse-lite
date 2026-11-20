@@ -4972,45 +4972,9 @@ def _spec_dependency_record_payload(
     *,
     satisfied: bool | None = None,
 ) -> dict[str, Any]:
-    payload = {
-        "id": record.id,
-        "dependent_spec_id": record.source_spec_id,
-        "prerequisite_spec_id": record.target_spec_id,
-        "active": record.active,
-        "created_at": record.created_at,
-        "created_by": record.created_by,
-        "created_by_type": record.created_by_type,
-        "created_by_name": record.created_by_name,
-        "satisfied": (
-            record.target_status_on_create.value == "done"
-            if satisfied is None
-            else satisfied
-        ),
-        "resolved_on_create": record.resolved_on_create,
-        "retrospective": record.retrospective,
-        "introduced_at_spec_version": record.source_version_on_create,
-        "source_status_on_create": record.source_status_on_create.value,
-        "target_status_on_create": record.target_status_on_create.value,
-        "target_version_on_create": record.target_version_on_create,
-        "removed_at": record.removed_at,
-        "removed_by": record.removed_by,
-        "removed_by_type": record.removed_by_type,
-        "removed_by_name": record.removed_by_name,
-        "removal_reason": record.removal_reason,
-        "removed_at_spec_version": record.source_version_on_remove,
-    }
-    for field_name in (
-        "source_title_on_create",
-        "source_edition_on_create",
-        "source_title_on_remove",
-        "source_edition_on_remove",
-        "target_title_on_remove",
-        "target_edition_on_remove",
-    ):
-        value = getattr(record, field_name, None)
-        if value is not None:
-            payload[field_name] = value
-    return payload
+    from core.domain.spec_dependency import spec_dependency_record_projection
+
+    return spec_dependency_record_projection(record, satisfied=satisfied)
 
 
 def _spec_dependency_page_payload(page: Any, *, direction: str) -> dict[str, Any]:

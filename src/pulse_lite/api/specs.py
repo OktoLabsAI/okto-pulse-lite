@@ -192,6 +192,7 @@ from core.domain.spec_dependency import (
     SpecDependencyOperationError,
     SpecDependencySatisfactionFilter,
     spec_dependency_readiness_projection,
+    spec_dependency_record_projection,
 )
 from core.domain.enums import SpecStatus
 from core.models.schemas import (
@@ -400,6 +401,12 @@ class SpecDependencyRecordResponse(_SpecDependencyResponseModel):
     removed_by_type: str | None
     removed_by_name: str | None
     removal_reason: str | None
+    source_title_on_create: str | None = None
+    source_edition_on_create: int | None = None
+    source_title_on_remove: str | None = None
+    source_edition_on_remove: int | None = None
+    target_title_on_remove: str | None = None
+    target_edition_on_remove: int | None = None
 
 
 class SpecDependencyMutationResponse(_SpecDependencyResponseModel):
@@ -496,40 +503,6 @@ def _spec_dependency_not_found_error(
     )
 
 
-def _dependency_record_projection(
-    record: Any,
-    *,
-    satisfied: bool | None = None,
-) -> dict[str, Any]:
-    return {
-        "id": record.id,
-        "dependent_spec_id": record.source_spec_id,
-        "prerequisite_spec_id": record.target_spec_id,
-        "active": record.active,
-        "created_at": record.created_at,
-        "created_by": record.created_by,
-        "created_by_type": record.created_by_type,
-        "created_by_name": record.created_by_name,
-        "satisfied": (
-            record.target_status_on_create == SpecStatus.DONE
-            if satisfied is None
-            else satisfied
-        ),
-        "resolved_on_create": record.resolved_on_create,
-        "retrospective": record.retrospective,
-        "introduced_at_spec_version": record.source_version_on_create,
-        "source_status_on_create": record.source_status_on_create.value,
-        "target_status_on_create": record.target_status_on_create.value,
-        "target_version_on_create": record.target_version_on_create,
-        "removed_at_spec_version": record.source_version_on_remove,
-        "removed_at": record.removed_at,
-        "removed_by": record.removed_by,
-        "removed_by_type": record.removed_by_type,
-        "removed_by_name": record.removed_by_name,
-        "removal_reason": record.removal_reason,
-    }
-
-
 def _readiness_projection(readiness: Any) -> dict[str, Any]:
     return spec_dependency_readiness_projection(readiness)
 
@@ -537,11 +510,11 @@ def _readiness_projection(readiness: Any) -> dict[str, Any]:
 def _dependency_page_projection(page: Any, *, public_direction: str) -> dict[str, Any]:
     items: list[dict[str, Any]] = []
     for item in page.items:
-        dependency = _dependency_record_projection(item.dependency)
-        dependency["satisfied"] = item.satisfied
         items.append(
             {
-                **dependency,
+                **spec_dependency_record_projection(
+                    item.dependency, satisfied=item.satisfied,
+                ),
                 "direction": public_direction,
                 "related_spec": {
                     "id": item.related_spec.id,
@@ -551,7 +524,6 @@ def _dependency_page_projection(page: Any, *, public_direction: str) -> dict[str
                     "version": item.related_spec.version,
                     "archived": item.related_spec.archived,
                 },
-                "satisfied": item.satisfied,
                 "retrospective": item.retrospective,
                 "lineage": (
                     "same_ideation" if item.same_ideation else "cross_ideation"
@@ -1895,6 +1867,7 @@ async def delete_spec(
     "/boards/{board_id}/specs/{spec_id}/dependencies",
     status_code=status.HTTP_201_CREATED,
     response_model=SpecDependencyMutationResponse,
+    response_model_exclude_unset=True,
     responses=_SPEC_DEPENDENCY_MUTATION_RESPONSES,
 )
 @_validate_spec_write_before_dependencies(SpecDependencyAddRequest)
@@ -1933,7 +1906,7 @@ async def add_spec_dependency(
     except SpecDependencyOperationError as exc:
         raise _spec_dependency_error(exc) from exc
     receipt = result.receipt
-    dependency = _dependency_record_projection(
+    dependency = spec_dependency_record_projection(
         receipt.dependency,
         satisfied=receipt.satisfied,
     )
@@ -1947,6 +1920,7 @@ async def add_spec_dependency(
 @router.delete(
     "/boards/{board_id}/specs/{spec_id}/dependencies/{dependency_id}",
     response_model=SpecDependencyMutationResponse,
+    response_model_exclude_unset=True,
     responses=_SPEC_DEPENDENCY_MUTATION_RESPONSES,
 )
 @_validate_spec_write_before_dependencies(SpecDependencyRemoveRequest)
@@ -1982,7 +1956,7 @@ async def remove_spec_dependency(
     except SpecDependencyOperationError as exc:
         raise _spec_dependency_error(exc) from exc
     return {
-        "dependency": _dependency_record_projection(
+        "dependency": spec_dependency_record_projection(
             result.receipt.dependency,
             satisfied=result.receipt.satisfied,
         ),
@@ -1994,6 +1968,7 @@ async def remove_spec_dependency(
 @router.get(
     "/boards/{board_id}/specs/{spec_id}/dependencies",
     response_model=SpecDependencyPageResponse,
+    response_model_exclude_unset=True,
     responses={
         status.HTTP_400_BAD_REQUEST: {
             "model": SpecDependencyInvalidRequestResponse,
