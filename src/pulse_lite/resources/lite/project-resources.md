@@ -12,3 +12,8 @@ Mermaid text as `adapter_payload`. Record decisions in the description. The
 Architecture tab previews Mermaid and retains the Excalidraw editor/import
 (`format: "excalidraw_json"`). The scoped `native` profile returns the revision
 and reusable content reference.
+
+The local REST API accepts annotations on source mockups and copies Spec
+context into Cards. Use the Board-scoped `annotations`, `copy-mockups`, and
+`copy-answered-qa` operations in OpenAPI. Copied mockups are governed Card
+snapshots. The Q&A copy creates one comment from answered questions.

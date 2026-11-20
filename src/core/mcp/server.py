@@ -13481,52 +13481,13 @@ async def okto_pulse_copy_mockups_to_card(
 
     if result.empty_plan is not None:
         return _effective_empty_copy_response("mockup", result.empty_plan)
-    return json.dumps(
-        {
-            "success": True,
-            "copied": result.copied,
-            "total_on_card": result.total_on_card,
-            "fallback": result.fallback,
-        }
-    )
+    return json.dumps(result.to_payload())
 
 
 def _effective_empty_copy_response(resource_type: str, plan: dict) -> str:
-    """R3-IMP2 shared resolution of a copy with no DIRECT and no effective
-    fallback resource: an N/A or genuinely-absent resource is an honest empty
-    (NOT an error); a resource the gate reports provided but that cannot be
-    resolved is an actionable error — never a generic "no resources to copy"."""
-    if plan.get("not_applicable"):
-        return json.dumps(
-            {
-                "success": True,
-                "copied": 0,
-                "reason": "not_applicable",
-                "resource_type": resource_type,
-            }
-        )
-    if not plan.get("has_obligation"):
-        return json.dumps(
-            {
-                "success": True,
-                "copied": 0,
-                "reason": "no_resource_required",
-                "resource_type": resource_type,
-            }
-        )
-    return json.dumps(
-        {
-            "error": "resource_propagation_failed",
-            "resource_type": resource_type,
-            "coverage_obligation_id": plan.get("coverage_obligation_id"),
-            "accepted_identity_fields": plan.get("accepted_identity_fields", []),
-            "retryable": True,
-            "detail": (
-                f"Spec {resource_type} is reported provided by the Resource Gate but no "
-                "copyable resource (direct or effective/inherited) could be resolved."
-            ),
-        }
-    )
+    from core.application.use_cases.mcp_mockups_copy_lists import effective_empty_copy_payload
+
+    return json.dumps(effective_empty_copy_payload(resource_type, plan))
 
 
 

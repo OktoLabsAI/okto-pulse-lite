@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30292,
+  "total_inventory": 30295,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26804,
-    "MODIFY": 3485,
+    "MODIFY": 3488,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1809,6 +1809,18 @@
       "evidence": []
     },
     "api_routes:lite:POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations": {
       "disposition": "MODIFY",
       "evidence": []
     },

@@ -45,6 +45,7 @@ from pulse_lite.api.default_board_config import (
 )
 from pulse_lite.api.design_systems import router as design_systems_router
 from pulse_lite.api.screen_mockups import router as screen_mockups_router
+from pulse_lite.api.resource_actions import router as resource_actions_router
 from pulse_lite.api.cognitive_action_center import (
     router as cognitive_action_center_router,
 )
@@ -116,6 +117,7 @@ api_router.include_router(amendment_revisions_router, tags=["amendment-revisions
 # so its literal /guidelines/default-candidates route is not shadowed. See above.
 api_router.include_router(design_systems_router, tags=["design-systems"])
 api_router.include_router(screen_mockups_router, tags=["screen-mockups"])
+api_router.include_router(resource_actions_router, tags=["resource-actions"])
 api_router.include_router(
     cognitive_action_center_router, tags=["kg-cognitive-action-center"]
 )

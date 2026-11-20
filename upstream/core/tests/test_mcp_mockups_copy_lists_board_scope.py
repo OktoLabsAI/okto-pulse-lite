@@ -593,6 +593,100 @@ async def test_native_rest_snapshots_preserve_legacy_list(
     assert SECRET not in response.text
 
 
+@pytest.fixture
+def resource_rest_client(db_factory):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from pulse_lite.api.auth_deps import require_user
+    from pulse_lite.api.deps import get_unit_of_work
+    from pulse_lite.api import resource_actions
+
+    app = FastAPI()
+    app.include_router(resource_actions.router, prefix="/api/v1")
+    factory = SQLAlchemyUnitOfWorkFactory(db_factory)
+
+    async def override_uow():
+        async with db_factory() as session:
+            yield factory.wrap(session)
+
+    app.dependency_overrides[get_unit_of_work] = override_uow
+    app.dependency_overrides[require_user] = lambda: USER_ID
+    with TestClient(app) as client:
+        yield client
+
+
+@pytest.mark.parametrize(
+    ("kind", "model", "screen_prefix"),
+    [("spec", Spec, "spec"), ("story", Story, "story"),
+     ("ideation", Ideation, "idea"), ("refinement", Refinement, "refine")],
+)
+async def test_native_rest_appends_annotation_on_its_source(
+    db_factory, scope_graph, resource_rest_client, kind, model, screen_prefix,
+):
+    ids = scope_graph
+    before = await _graph_state(db_factory, ids)
+    prefix = f"/api/v1/boards/{ids['board_a']}/{kind}"
+    foreign = resource_rest_client.post(
+        f"{prefix}/{ids[f'{kind}_b']}/screen-mockups/{ids[f'screen_{screen_prefix}_b']}/annotations",
+        json={"text": "Foreign annotation"},
+    )
+    assert foreign.status_code == 404, foreign.text
+    assert SECRET not in foreign.text
+    assert await _graph_state(db_factory, ids) == before
+
+    path = f"{prefix}/{ids[f'{kind}_a']}/screen-mockups/{ids[f'screen_{screen_prefix}_a']}/annotations"
+    response = resource_rest_client.post(path, json={"text": "Review the empty state"})
+    assert response.status_code == 201, response.text
+    annotation = response.json()["annotation"]
+    assert annotation["author_id"] == USER_ID
+    assert annotation["text"] == "Review the empty state"
+    async with db_factory() as db:
+        parent = await db.get(model, ids[f"{kind}_a"])
+        screen, = parent.screen_mockups
+        assert screen["annotations"] == [annotation]
+        assert screen["html_content"].startswith("<main>Local ")
+
+
+async def test_native_rest_copies_effective_mockups_and_answered_qa(
+    db_factory, scope_graph, resource_rest_client,
+):
+    ids = scope_graph
+    before = await _graph_state(db_factory, ids)
+    prefix = f"/api/v1/boards/{ids['board_a']}/specs"
+    for operation in ("copy-mockups", "copy-answered-qa"):
+        foreign_spec = resource_rest_client.post(
+            f"{prefix}/{ids['spec_b']}/cards/{ids['card_a']}/{operation}",
+        )
+        foreign_card = resource_rest_client.post(
+            f"{prefix}/{ids['spec_a']}/cards/{ids['card_b']}/{operation}",
+        )
+        assert foreign_spec.status_code == foreign_card.status_code == 404
+    assert await _graph_state(db_factory, ids) == before
+
+    target = f"{prefix}/{ids['spec_a']}/cards/{ids['card_a']}"
+    invalid = resource_rest_client.post(
+        f"{target}/copy-mockups", json={"screen_ids": ["unknown"]},
+    )
+    assert invalid.status_code == 422, invalid.text
+    assert invalid.json()["detail"]["code"] == "resource_selection_invalid"
+    assert await _graph_state(db_factory, ids) == before
+    copied = resource_rest_client.post(f"{target}/copy-mockups")
+    assert copied.status_code == 200, copied.text
+    assert copied.json() == {"success": True, "copied": 3, "total_on_card": 3, "fallback": False}
+    assert resource_rest_client.post(f"{target}/copy-mockups").json()["copied"] == 0
+    qa = resource_rest_client.post(f"{target}/copy-answered-qa")
+    assert qa.status_code == 200, qa.text
+    assert qa.json() == {"success": True, "copied": 1}
+    async with db_factory() as db:
+        card = await db.get(Card, ids["card_a"])
+        assert {screen["id"] for screen in card.screen_mockups} == {
+            ids["screen_spec_a"], ids["screen_refine_a"], ids["screen_idea_a"],
+        }
+        comment, = (await db.scalars(select(Comment).where(Comment.card_id == card.id))).all()
+        assert "## Spec Q&A Context" in comment.content
+        assert SECRET not in comment.content
+
+
 async def _graph_state(db_factory, ids: dict[str, str]) -> dict:
     async with db_factory() as db:
         entities = {}

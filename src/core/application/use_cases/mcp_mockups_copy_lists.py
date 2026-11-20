@@ -226,6 +226,34 @@ class McpCopyMockupsToCardResult:
         self.total_on_card = total_on_card
         self.fallback = fallback
 
+    def to_payload(self) -> dict[str, Any]:
+        if self.empty_plan is None:
+            return {
+                "success": True,
+                "copied": self.copied,
+                "total_on_card": self.total_on_card,
+                "fallback": self.fallback,
+            }
+        return effective_empty_copy_payload("mockup", self.empty_plan)
+
+
+def effective_empty_copy_payload(resource_type: str, plan: dict) -> dict[str, Any]:
+    if plan.get("not_applicable"):
+        return {"success": True, "copied": 0, "reason": "not_applicable", "resource_type": resource_type}
+    if not plan.get("has_obligation"):
+        return {"success": True, "copied": 0, "reason": "no_resource_required", "resource_type": resource_type}
+    return {
+        "error": "resource_propagation_failed",
+        "resource_type": resource_type,
+        "coverage_obligation_id": plan.get("coverage_obligation_id"),
+        "accepted_identity_fields": plan.get("accepted_identity_fields", []),
+        "retryable": True,
+        "detail": (
+            f"Spec {resource_type} is reported provided by the Resource Gate but no "
+            "copyable resource (direct or effective/inherited) could be resolved."
+        ),
+    }
+
 
 class McpCopyMockupsToCardUseCase:
     async def execute(

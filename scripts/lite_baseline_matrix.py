@@ -351,11 +351,37 @@ VERIFIED_UI_ONLY_TOOLS = frozenset({
 })
 
 AMENDMENT_COVERAGE_REST = "POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation"
-AMENDMENT_COVERAGE_REST_ID = f"api_routes:lite:{AMENDMENT_COVERAGE_REST}"
 AMENDMENT_COVERAGE_DELTA = (
     "M02/M07/R08/K17",
     "Expose the existing bound-evidence coverage confirmation in the native Amendment workflow.",
 )
+RESOURCE_ACTIONS_DELTA = (
+    "M02/R08/K09/K17/A1-09",
+    "Expose the native source annotation and governed Spec-to-Card resource copy.",
+)
+ANNOTATE_MOCKUP_REST = "POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations"
+COPY_MOCKUPS_REST = "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups"
+COPY_ANSWERED_QA_REST = "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa"
+LITE_REST_DESTINATIONS = {
+    AMENDMENT_COVERAGE_REST: (
+        "src/pulse_lite/api/amendment_revisions.py", "confirm_amendment_coverage", AMENDMENT_COVERAGE_DELTA,
+    ),
+    ANNOTATE_MOCKUP_REST: (
+        "src/pulse_lite/api/resource_actions.py", "append_screen_mockup_annotation", RESOURCE_ACTIONS_DELTA,
+    ),
+    COPY_MOCKUPS_REST: (
+        "src/pulse_lite/api/resource_actions.py", "copy_spec_mockups_to_card", RESOURCE_ACTIONS_DELTA,
+    ),
+    COPY_ANSWERED_QA_REST: (
+        "src/pulse_lite/api/resource_actions.py", "copy_answered_spec_qa_to_card", RESOURCE_ACTIONS_DELTA,
+    ),
+}
+
+
+def rest_destination_id(method_route: str) -> str:
+    edition = "lite" if method_route in LITE_REST_DESTINATIONS else "community"
+    return f"api_routes:{edition}:{method_route}"
+
 
 AGENT_PROFILE_REST_TEST = (
     "upstream/core/tests/test_r01a_agents_crud_uow.py::"
@@ -363,6 +389,21 @@ AGENT_PROFILE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "annotate_mockup": (
+        (ANNOTATE_MOCKUP_REST,),
+        "append a note on a draft Spec, Story, Ideation or Refinement screen in its Board",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_native_rest_appends_annotation_on_its_source",
+    ),
+    "copy_mockups_to_card": (
+        (COPY_MOCKUPS_REST,),
+        "copy direct and effective inherited snapshots with explicit selection and identity deduplication",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_native_rest_copies_effective_mockups_and_answered_qa",
+    ),
+    "copy_qa_to_card": (
+        (COPY_ANSWERED_QA_REST,),
+        "copy answered Spec Q&A into one Card comment within the same Board",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_native_rest_copies_effective_mockups_and_answered_qa",
+    ),
     "confirm_amendment_coverage": (
         (AMENDMENT_COVERAGE_REST,),
         "authorized confirmation of the bound Test Card and scenario with native gate-consumability checks",
@@ -600,6 +641,7 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py"): RESOURCE_ACTIONS_DELTA,
     ("community", "src/okto_pulse/community/api/amendment_revisions.py"): AMENDMENT_COVERAGE_DELTA,
     ("community", "frontend/src/components/kanban/PathBRemediationPanel.tsx"): AMENDMENT_COVERAGE_DELTA,
     ("community", "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx"): AMENDMENT_COVERAGE_DELTA,
@@ -661,7 +703,7 @@ FILE_DELTAS = {
         "M02/M11/R08/K17", "Seed valid cognitive ledger rows and verify skip, reopen, debt protection and a filtered verdict.",
     ),
     ("core", "tests/test_mcp_mockups_copy_lists_board_scope.py"): (
-        "M02/R08/K17", "Compare retained REST snapshot entry fields with the original native MCP projection.",
+        "M02/R08/K09/K17/A1-09", "Compare retained snapshot fields and verify source annotations and governed copies across Board boundaries.",
     ),
     **{
         ("core", f"tests/{name}"): (
@@ -783,7 +825,10 @@ FILE_DELTAS = {
     ("community", "tests/test_delivery_readiness_batch.py"): (
         "A1-05", "Correct the copied query budget for the tagged, bounded amendment attribution lookup.",
     ),
-    ("community", "src/okto_pulse/community/api/router.py"): SCOPED_DELIVERY_PROGRESS_DELTA,
+    ("community", "src/okto_pulse/community/api/router.py"): (
+        f"{SCOPED_DELIVERY_PROGRESS_DELTA[0]}/M02/R08/K09/K17/A1-09",
+        f"{SCOPED_DELIVERY_PROGRESS_DELTA[1]} Mount the native resource actions.",
+    ),
     ("community", "frontend/src/components/specs/SpecCoveragePanel.tsx"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "frontend/src/services/api.ts"): (
         "M02/M05/M07/R08/K17/A1-05/A1-12",
@@ -840,7 +885,7 @@ FILE_DELTAS = {
     ("core", "tests/test_task_reviewer_separation.py"): ("M04/M08/R02", "Verify advisory attribution, legacy settings, and refusal of invalid executor history."),
     ("core", "tests/test_add_business_rule_structured_fr.py"): ("M14/R04", "Exercise structured requirement links with the current local operator permissions."),
     ("core", "src/okto_pulse/core/services/default_board_configuration.py"): ("M01/M08/R02", "Document the advisory default for board creation and versioned templates."),
-    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M08/R02", "Document advisory attribution on the retained native task validation operation."),
+    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/R02/R08/K09", "Document advisory attribution and reuse the native copy outcome projection across transports."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/errors.md"): ("M08/R02", "Document current attribution integrity errors."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/projection_profiles.md"): ("M08/R02", "Describe how to handle the remaining domain blockers."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/spec_gates.md"): ("M08/R02", "Document task validation gates and advisory attribution."),
@@ -1043,7 +1088,9 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
     known = {row["name"].removeprefix("okto_pulse_") for row in tools}
     if unknown := (mcp_mapping.keys() | FORMAL_REMOVALS.keys() | VERIFIED_REST_DESTINATIONS.keys()) - known:
         raise ValueError(f"Unknown baseline tools: {sorted(unknown)}")
-    route_ids = {route["id"] for route in routes} | {AMENDMENT_COVERAGE_REST_ID}
+    route_ids = {route["id"] for route in routes} | {
+        rest_destination_id(route) for route in LITE_REST_DESTINATIONS
+    }
 
     rows = []
     for row in tools:
@@ -1077,11 +1124,7 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
         verification = "PENDING implementation and equivalence tests"
         if name in VERIFIED_REST_DESTINATIONS:
             method_routes, mapping, test = VERIFIED_REST_DESTINATIONS[name]
-            verified_routes = [
-                AMENDMENT_COVERAGE_REST_ID if method_route == AMENDMENT_COVERAGE_REST
-                else f"api_routes:community:{method_route}"
-                for method_route in method_routes
-            ]
+            verified_routes = [rest_destination_id(route) for route in method_routes]
             if destination != "REST/UI-only" or not route_ids.issuperset(verified_routes):
                 raise ValueError(f"Invalid verified REST destinations for {old_tool}: {verified_routes}")
             verification = f"CHECKPOINT native REST {mapping}; {test}"
@@ -1347,15 +1390,16 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
             "authority": SCOPED_DELIVERY_PROGRESS_DELTA[0],
             "justification": SCOPED_DELIVERY_PROGRESS_DELTA[1],
         })
-    matrix.append({
-        "id": AMENDMENT_COVERAGE_REST_ID,
-        "repository": "lite",
-        "path": "src/pulse_lite/api/amendment_revisions.py",
-        "symbol": "confirm_amendment_coverage",
-        "disposition": "MODIFY",
-        "authority": AMENDMENT_COVERAGE_DELTA[0],
-        "justification": AMENDMENT_COVERAGE_DELTA[1],
-    })
+    for operation, (path, symbol, delta) in LITE_REST_DESTINATIONS.items():
+        matrix.append({
+            "id": rest_destination_id(operation),
+            "repository": "lite",
+            "path": path,
+            "symbol": symbol,
+            "disposition": "MODIFY",
+            "authority": delta[0],
+            "justification": delta[1],
+        })
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
         raise ValueError("Duplicate surface in change matrix")
