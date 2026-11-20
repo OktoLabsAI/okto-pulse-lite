@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import json
+from contextlib import asynccontextmanager
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 import pytest_asyncio
@@ -166,6 +170,127 @@ def _delivered(*, occurred_at: datetime) -> TakedownTransition:
         occurred_at=occurred_at,
         attempt=0,
     )
+
+
+@asynccontextmanager
+async def _kg_http_client(telemetry_store, *, permissions=None):
+    from fastapi import FastAPI
+    from httpx import ASGITransport, AsyncClient
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+    from pulse_lite.api import kg_routes
+
+    async def unit_of_work():
+        async with telemetry_store.sessions() as session:
+            yield CommunityUnitOfWork(session)
+
+    app = FastAPI()
+    app.include_router(kg_routes.router, prefix="/api/v1")
+    app.dependency_overrides[kg_routes.get_unit_of_work] = unit_of_work
+    app.dependency_overrides[kg_routes.require_user] = lambda: "tester"
+    app.dependency_overrides[kg_routes.get_realm_id] = lambda: "local"
+    app.dependency_overrides[kg_routes.get_current_user] = lambda: {"permissions": permissions}
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        yield client
+
+
+@pytest.mark.asyncio
+async def test_rest_takedown_matches_native_mcp_and_scopes_both_selectors(telemetry_store, monkeypatch):
+    from core.kg import stale_canonical_parity
+    from core.mcp import server as mcp_server
+    from core.ports.takedown_telemetry import register_takedown_telemetry_read_port
+    from core.runtime_context import RuntimeValueRegistry, runtime_value_scope
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+
+    transition = _intent(occurred_at=datetime(2026, 7, 21, 12, tzinfo=timezone.utc))
+    delivery_key = _request().delivery_key
+    other_board = "94444444-4444-4444-8444-444444444444"
+    foreign_board = "95555555-5555-4555-8555-555555555555"
+    async with telemetry_store.sessions() as session:
+        session.add_all([
+            Board(id=other_board, name="Other", owner_id="tester", realm_id="local"),
+            Board(id=foreign_board, name="Foreign", owner_id="someone-else", realm_id="local"),
+        ])
+        await stage_takedown_transition(session, replace(transition, delivery_key=delivery_key))
+        await session.commit()
+
+    @asynccontextmanager
+    async def native_uow(**_kwargs):
+        async with telemetry_store.sessions() as session:
+            yield CommunityUnitOfWork(session)
+
+    agent = SimpleNamespace(agent_id="tester", agent_name="Tester", permissions=["*"], realm_id="local")
+    monkeypatch.setattr(mcp_server, "_get_agent_ctx", AsyncMock(return_value=agent))
+    monkeypatch.setattr(mcp_server, "_authorize_kg_operation", AsyncMock(return_value=None))
+    monkeypatch.setattr(mcp_server, "get_unit_of_work_factory_for_mcp", lambda: native_uow)
+    monkeypatch.setattr(stale_canonical_parity, "list_stale_canonical_parity",
+                        AsyncMock(side_effect=RuntimeError("parity provider unavailable")))
+    tool = await mcp_server.mcp.get_tool("okto_pulse_kg_takedown_status")
+    route = f"/api/v1/kg/boards/{BOARD_ID}/audit/takedown"
+    with runtime_value_scope(RuntimeValueRegistry()):
+        register_takedown_telemetry_read_port(telemetry_store.telemetry)
+        async with _kg_http_client(telemetry_store) as client:
+            for selector in ({"delete_event_id": DELETE_EVENT_ID}, {"delivery_key": delivery_key}):
+                response = await client.get(route, params=selector)
+                assert response.status_code == 200, response.text
+                expected = json.loads(await tool.fn(board_id=BOARD_ID, **selector))
+                result = response.json()
+                assert result.pop("observed_at")
+                assert expected.pop("observed_at")
+                assert result == expected
+                assert result["states"][0]["state"] == "intent_created"
+                assert result["e2e_health"]["healthy"] is False
+                other = await client.get(route.replace(BOARD_ID, other_board), params=selector)
+                assert other.status_code == 404
+                missing = other.json()
+                assert missing["found"] is False
+                assert missing["error"] == "takedown_telemetry_not_found"
+                assert "states" not in missing
+
+            invalid = await client.get(route, params={"delete_event_id": DELETE_EVENT_ID, "delivery_key": delivery_key})
+            assert invalid.status_code == 422
+            assert invalid.json()["error"] == "takedown_selector_invalid"
+            foreign = await client.get(route.replace(BOARD_ID, foreign_board), params={"delete_event_id": DELETE_EVENT_ID})
+            unknown = await client.get(route.replace(BOARD_ID, "missing"), params={"delete_event_id": DELETE_EVENT_ID})
+            assert foreign.status_code == unknown.status_code == 404
+            assert foreign.json() == unknown.json() == {"detail": "Board not found"}
+
+        async with _kg_http_client(telemetry_store, permissions=["board.read"]) as insufficient:
+            denied = await insufficient.get(route, params={"delete_event_id": DELETE_EVENT_ID})
+            assert denied.status_code == 403
+            assert "kg.operations.audit.read" in denied.json()["detail"]
+
+    async with telemetry_store.sessions() as session:
+        records = (await session.scalars(select(KGTakedownStateEvent))).all()
+        assert [row.state for row in records] == ["intent_created"]
+
+
+@pytest.mark.asyncio
+async def test_rest_grounding_matches_native_explicit_and_inferred_entities(telemetry_store):
+    from fastmcp import FastMCP
+    from core.mcp.kg_power_tools import register_kg_power_tools
+
+    agent = SimpleNamespace(id="tester", permissions=["*"])
+    host = FastMCP("Native grounding reference")
+    register_kg_power_tools(host, get_agent=AsyncMock(return_value=agent),
+                            get_board_agent=AsyncMock(return_value=agent))
+    tool = await host.get_tool("okto_pulse_kg_verify_grounding")
+    route = f"/api/v1/kg/boards/{BOARD_ID}/grounding"
+    rows = [{"title": "Retenção"}, {"title": "Review"}]
+    async with _kg_http_client(telemetry_store) as client:
+        for entities, missing in ((None, ["Absent Entity"]), (["Retencao"], [])):
+            answer = '"Retencao" and "Absent Entity"'
+            document = {"answer_text": answer, "retrieved_rows": rows}
+            if entities is not None:
+                document["pre_extracted_entities"] = entities
+            response = await client.post(route, json=document)
+            assert response.status_code == 200, response.text
+            native = await tool.fn(BOARD_ID, answer, json.dumps(rows), json.dumps(entities))
+            assert response.json() == json.loads(native)
+            assert response.json()["hallucinated_entities"] == missing
+            assert response.json()["overall_grounded"] is (not missing)
+
+        assert (await client.post(route, json={"answer_text": "test", "retrieved_rows": ["invalid"]})).status_code == 422
+        assert (await client.post(route.replace(BOARD_ID, "missing"), json=document)).status_code == 404
 
 
 @pytest.mark.asyncio

@@ -450,6 +450,7 @@ api_routes:dependency:HEAD:/redoc,dependency,fastapi.applications,redoc_html,KEE
 api_routes:lite:GET:/api/v1/boards/{board_id}/architecture/schema,lite,src/pulse_lite/api/architecture.py,get_architecture_authoring_schema,MODIFY,M02/R08/K09/K17/A1-10,Expose the native architecture authoring schema for an accessible Board.
 api_routes:lite:GET:/api/v1/boards/{board_id}/scope-progress,lite,src/pulse_lite/api/scope_progress.py,get_board_scope_progress,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
 api_routes:lite:GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress,lite,src/pulse_lite/api/scope_progress.py,get_scope_progress,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
+api_routes:lite:GET:/api/v1/kg/boards/{board_id}/audit/takedown,lite,src/pulse_lite/api/kg_routes.py,get_takedown_status,MODIFY,M02/M11/R08/K15/K17,Read the governed deletion timeline and independent parity outcome for one Board.
 api_routes:lite:GET:/api/v1/kg/boards/{board_id}/bug-learnings,lite,src/pulse_lite/api/kg_routes.py,get_learning_from_bugs,MODIFY,M02/M11/R08/K17,Read graph Learnings associated with Bugs in a requested area.
 api_routes:lite:GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context,lite,src/pulse_lite/api/kg_routes.py,explain_constraint,MODIFY,M02/M11/R08/K17/A1-04,Read graph constraints and recorded Bug associations with provenance.
 api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/history,lite,src/pulse_lite/api/kg_routes.py,get_decision_history,MODIFY,M02/M11/R08/K17/A1-04,Read decisions by topic with native history filters and ordering.
@@ -458,6 +459,7 @@ api_routes:lite:POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id
 api_routes:lite:POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa,lite,src/pulse_lite/api/resource_actions.py,copy_answered_spec_qa_to_card,MODIFY,M02/R08/K09/K17/A1-09,Expose the native source annotation and governed Spec-to-Card resource copy.
 api_routes:lite:POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups,lite,src/pulse_lite/api/resource_actions.py,copy_spec_mockups_to_card,MODIFY,M02/R08/K09/K17/A1-09,Expose the native source annotation and governed Spec-to-Card resource copy.
 api_routes:lite:POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations,lite,src/pulse_lite/api/resource_actions.py,append_screen_mockup_annotation,MODIFY,M02/R08/K09/K17/A1-09,Expose the native source annotation and governed Spec-to-Card resource copy.
+api_routes:lite:POST:/api/v1/kg/boards/{board_id}/grounding,lite,src/pulse_lite/api/kg_routes.py,verify_answer_grounding,MODIFY,M02/M11/R08/K17,Check answer entities against caller-supplied Knowledge Graph rows.
 architecture:community:src/okto_pulse/community/__init__.py,community,src/okto_pulse/community/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/acceptance.py,community,src/okto_pulse/community/acceptance.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/adapters/__init__.py,community,src/okto_pulse/community/adapters/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -1229,8 +1231,8 @@ architecture:core:src/okto_pulse/core/kg/global_discovery_writer.py,core,src/okt
 architecture:core:src/okto_pulse/core/kg/governance.py,core,src/okto_pulse/core/kg/governance.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/graph_availability.py,core,src/okto_pulse/core/kg/graph_availability.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/graph_export.py,core,src/okto_pulse/core/kg/graph_export.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-architecture:core:src/okto_pulse/core/kg/grounding/__init__.py,core,src/okto_pulse/core/kg/grounding/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-architecture:core:src/okto_pulse/core/kg/grounding/grounding.py,core,src/okto_pulse/core/kg/grounding/grounding.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+architecture:core:src/okto_pulse/core/kg/grounding/__init__.py,core,src/okto_pulse/core/kg/grounding/__init__.py,,MODIFY,M01/M02/M11/R08/K17,Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.
+architecture:core:src/okto_pulse/core/kg/grounding/grounding.py,core,src/okto_pulse/core/kg/grounding/grounding.py,,MODIFY,M01/M02/M11/R08/K17,Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.
 architecture:core:src/okto_pulse/core/kg/grounding/llm_provider_bridges.py,core,src/okto_pulse/core/kg/grounding/llm_provider_bridges.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/guarded_write.py,core,src/okto_pulse/core/kg/guarded_write.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/health.py,core,src/okto_pulse/core/kg/health.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -1359,7 +1361,7 @@ architecture:core:src/okto_pulse/core/kg/source_projection_metadata.py,core,src/
 architecture:core:src/okto_pulse/core/kg/stale_canonical_parity.py,core,src/okto_pulse/core/kg/stale_canonical_parity.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/stress_runner.py,core,src/okto_pulse/core/kg/stress_runner.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/tier_power.py,core,src/okto_pulse/core/kg/tier_power.py,,MODIFY,M02/M11,Read active source details for ranked hits and exact proposal citations.
-architecture:core:src/okto_pulse/core/kg/tool_schemas.py,core,src/okto_pulse/core/kg/tool_schemas.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+architecture:core:src/okto_pulse/core/kg/tool_schemas.py,core,src/okto_pulse/core/kg/tool_schemas.py,,MODIFY,M01/M02/M11/R08/K17,Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.
 architecture:core:src/okto_pulse/core/kg/transaction.py,core,src/okto_pulse/core/kg/transaction.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/workers/__init__.py,core,src/okto_pulse/core/kg/workers/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/workers/cognitive_closeout.py,core,src/okto_pulse/core/kg/workers/cognitive_closeout.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -1377,7 +1379,7 @@ architecture:core:src/okto_pulse/core/mcp/filters.py,core,src/okto_pulse/core/mc
 architecture:core:src/okto_pulse/core/mcp/helpers.py,core,src/okto_pulse/core/mcp/helpers.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/mcp/kg_authorization.py,core,src/okto_pulse/core/mcp/kg_authorization.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/mcp/kg_export_tools.py,core,src/okto_pulse/core/mcp/kg_export_tools.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-architecture:core:src/okto_pulse/core/mcp/kg_power_tools.py,core,src/okto_pulse/core/mcp/kg_power_tools.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+architecture:core:src/okto_pulse/core/mcp/kg_power_tools.py,core,src/okto_pulse/core/mcp/kg_power_tools.py,,MODIFY,M01/M02/M11/R08/K17,Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.
 architecture:core:src/okto_pulse/core/mcp/kg_query_safety.py,core,src/okto_pulse/core/mcp/kg_query_safety.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/mcp/kg_query_tools.py,core,src/okto_pulse/core/mcp/kg_query_tools.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/mcp/kg_tools.py,core,src/okto_pulse/core/mcp/kg_tools.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -6225,7 +6227,7 @@ files:community:tests/test_card6_native_delivery_storage.py,community,tests/test
 files:community:tests/test_card7_delivery_ledger.py,community,tests/test_card7_delivery_ledger.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_card7_delivery_outbox_integration.py,community,tests/test_card7_delivery_outbox_integration.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_card8_stale_sweep_persistence.py,community,tests/test_card8_stale_sweep_persistence.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_card9_takedown_telemetry.py,community,tests/test_card9_takedown_telemetry.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_card9_takedown_telemetry.py,community,tests/test_card9_takedown_telemetry.py,,MODIFY,M02/M11/R08/K15/K17,Compare native and REST audit timelines and entity verdicts on a disposable Board.
 files:community:tests/test_card9_takedown_telemetry_edges.py,community,tests/test_card9_takedown_telemetry_edges.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_card_knowledge_download_headers.py,community,tests/test_card_knowledge_download_headers.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_card_move_route_contract.py,community,tests/test_card_move_route_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -7801,8 +7803,8 @@ files:core:src/okto_pulse/core/kg/global_discovery_writer.py,core,src/okto_pulse
 files:core:src/okto_pulse/core/kg/governance.py,core,src/okto_pulse/core/kg/governance.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/graph_availability.py,core,src/okto_pulse/core/kg/graph_availability.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/graph_export.py,core,src/okto_pulse/core/kg/graph_export.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:core:src/okto_pulse/core/kg/grounding/__init__.py,core,src/okto_pulse/core/kg/grounding/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:core:src/okto_pulse/core/kg/grounding/grounding.py,core,src/okto_pulse/core/kg/grounding/grounding.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+files:core:src/okto_pulse/core/kg/grounding/__init__.py,core,src/okto_pulse/core/kg/grounding/__init__.py,,MODIFY,M01/M02/M11/R08/K17,Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.
+files:core:src/okto_pulse/core/kg/grounding/grounding.py,core,src/okto_pulse/core/kg/grounding/grounding.py,,MODIFY,M01/M02/M11/R08/K17,Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.
 files:core:src/okto_pulse/core/kg/grounding/llm_provider_bridges.py,core,src/okto_pulse/core/kg/grounding/llm_provider_bridges.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/guarded_write.py,core,src/okto_pulse/core/kg/guarded_write.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/health.py,core,src/okto_pulse/core/kg/health.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -7931,7 +7933,7 @@ files:core:src/okto_pulse/core/kg/source_projection_metadata.py,core,src/okto_pu
 files:core:src/okto_pulse/core/kg/stale_canonical_parity.py,core,src/okto_pulse/core/kg/stale_canonical_parity.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/stress_runner.py,core,src/okto_pulse/core/kg/stress_runner.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/tier_power.py,core,src/okto_pulse/core/kg/tier_power.py,,MODIFY,M02/M11,Read active source details for ranked hits and exact proposal citations.
-files:core:src/okto_pulse/core/kg/tool_schemas.py,core,src/okto_pulse/core/kg/tool_schemas.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+files:core:src/okto_pulse/core/kg/tool_schemas.py,core,src/okto_pulse/core/kg/tool_schemas.py,,MODIFY,M01/M02/M11/R08/K17,Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.
 files:core:src/okto_pulse/core/kg/transaction.py,core,src/okto_pulse/core/kg/transaction.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/workers/__init__.py,core,src/okto_pulse/core/kg/workers/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/workers/cognitive_closeout.py,core,src/okto_pulse/core/kg/workers/cognitive_closeout.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -7950,7 +7952,7 @@ files:core:src/okto_pulse/core/mcp/filters.py,core,src/okto_pulse/core/mcp/filte
 files:core:src/okto_pulse/core/mcp/helpers.py,core,src/okto_pulse/core/mcp/helpers.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/mcp/kg_authorization.py,core,src/okto_pulse/core/mcp/kg_authorization.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/mcp/kg_export_tools.py,core,src/okto_pulse/core/mcp/kg_export_tools.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:core:src/okto_pulse/core/mcp/kg_power_tools.py,core,src/okto_pulse/core/mcp/kg_power_tools.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+files:core:src/okto_pulse/core/mcp/kg_power_tools.py,core,src/okto_pulse/core/mcp/kg_power_tools.py,,MODIFY,M01/M02/M11/R08/K17,Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.
 files:core:src/okto_pulse/core/mcp/kg_query_safety.py,core,src/okto_pulse/core/mcp/kg_query_safety.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/mcp/kg_query_tools.py,core,src/okto_pulse/core/mcp/kg_query_tools.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/mcp/kg_tools.py,core,src/okto_pulse/core/mcp/kg_tools.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."

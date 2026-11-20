@@ -367,6 +367,8 @@ KG_DECISION_HISTORY_REST = "GET:/api/v1/kg/boards/{board_id}/decisions/history"
 KG_CONSTRAINT_CONTEXT_REST = "GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context"
 KG_ALTERNATIVES_REST = "GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives"
 KG_BUG_LEARNINGS_REST = "GET:/api/v1/kg/boards/{board_id}/bug-learnings"
+KG_TAKEDOWN_REST = "GET:/api/v1/kg/boards/{board_id}/audit/takedown"
+KG_GROUNDING_REST = "POST:/api/v1/kg/boards/{board_id}/grounding"
 KG_QUERY_AUTHORITY = "M02/M11/R08/K17/A1-04"
 LITE_REST_DESTINATIONS = {
     AMENDMENT_COVERAGE_REST: (
@@ -400,6 +402,14 @@ LITE_REST_DESTINATIONS = {
     KG_BUG_LEARNINGS_REST: (
         "src/pulse_lite/api/kg_routes.py", "get_learning_from_bugs",
         ("M02/M11/R08/K17", "Read graph Learnings associated with Bugs in a requested area."),
+    ),
+    KG_TAKEDOWN_REST: (
+        "src/pulse_lite/api/kg_routes.py", "get_takedown_status",
+        ("M02/M11/R08/K15/K17", "Read the governed deletion timeline and independent parity outcome for one Board."),
+    ),
+    KG_GROUNDING_REST: (
+        "src/pulse_lite/api/kg_routes.py", "verify_answer_grounding",
+        ("M02/M11/R08/K17", "Check answer entities against caller-supplied Knowledge Graph rows."),
     ),
 }
 
@@ -476,6 +486,16 @@ VERIFIED_REST_DESTINATIONS = {
         (KG_BUG_LEARNINGS_REST,),
         "native Bug area filter, Learning confidence, limit and origin Bug",
         KG_QUERY_REST_TEST,
+    ),
+    "kg_takedown_status": (
+        (KG_TAKEDOWN_REST,),
+        "native audit timeline by deletion event ID or delivery key. HTTP 404 for a missing timeline and 422 for invalid selectors",
+        "tests/test_card9_takedown_telemetry.py::test_rest_takedown_matches_native_mcp_and_scopes_both_selectors",
+    ),
+    "kg_verify_grounding": (
+        (KG_GROUNDING_REST,),
+        "native deterministic entity verdict. REST accepts JSON arrays in place of JSON-encoded strings",
+        "tests/test_card9_takedown_telemetry.py::test_rest_grounding_matches_native_explicit_and_inferred_entities",
     ),
     "kg_get_supersedence_chain": (
         ("GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}",),
@@ -704,6 +724,25 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/application/boundary/gates.py"): (
+        "M01/R07",
+        "Audit the root manifest, resource directory mappings and the single Lite wheel package boundary.",
+    ),
+    ("core", "tests/test_boundary_audit_12.py"): (
+        "M01/R07",
+        "Exercise the root Lite manifest and retain a separate Core-wheel boundary fixture.",
+    ),
+    **{
+        ("core", f"src/okto_pulse/core/{path}"): (
+            "M01/M02/M11/R08/K17",
+            "Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.",
+        )
+        for path in ("kg/grounding/__init__.py", "kg/grounding/grounding.py", "kg/tool_schemas.py", "mcp/kg_power_tools.py")
+    },
+    ("community", "tests/test_card9_takedown_telemetry.py"): (
+        "M02/M11/R08/K15/K17",
+        "Compare native and REST audit timelines and entity verdicts on a disposable Board.",
+    ),
     ("core", "src/okto_pulse/core/kg/kg_service.py"): (
         "M01/M02/M11/R08/K17",
         "Use the effective filters in the native cache keys for Decision history, alternatives and Bug Learnings.",

@@ -23,6 +23,7 @@ Usage::
 from .grounding import (
     Claim,
     GroundingResult,
+    check_answer_entities,
     check_entities_present,
     score_semantic_grounding,
     verify_grounding,
@@ -31,6 +32,7 @@ from .grounding import (
 __all__ = [
     "Claim",
     "GroundingResult",
+    "check_answer_entities",
     "check_entities_present",
     "score_semantic_grounding",
     "verify_grounding",

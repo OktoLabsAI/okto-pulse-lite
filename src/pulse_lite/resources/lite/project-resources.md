@@ -25,3 +25,6 @@ snapshots. The Q&A copy creates one comment from answered questions.
 The Board-scoped Knowledge Graph reads in OpenAPI include decision history,
 recorded alternatives, constraint context and lessons learned from Bugs.
 Use the graph's Decision or Constraint IDs for the individual reads.
+Use the Board audit `takedown` operation to read a deletion timeline by its
+event ID or delivery key. The Board `grounding` operation checks named
+entities against the graph rows supplied in the request.

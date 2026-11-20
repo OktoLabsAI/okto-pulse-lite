@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30300,
+  "total_inventory": 30302,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26801,
-    "MODIFY": 3496,
+    "KEEP": 26800,
+    "MODIFY": 3499,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1812,6 +1812,10 @@
       "disposition": "MODIFY",
       "evidence": []
     },
+    "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/audit/takedown": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/bug-learnings": {
       "disposition": "MODIFY",
       "evidence": []
@@ -1841,6 +1845,10 @@
       "evidence": []
     },
     "api_routes:lite:POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/grounding": {
       "disposition": "MODIFY",
       "evidence": []
     },
@@ -24913,7 +24921,7 @@
       "evidence": []
     },
     "files:community:tests/test_card9_takedown_telemetry.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_card9_takedown_telemetry_edges.py": {

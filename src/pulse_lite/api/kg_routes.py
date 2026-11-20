@@ -16,13 +16,14 @@ import logging
 from time import perf_counter
 from collections.abc import Callable, Sequence
 from datetime import datetime, timezone
-from typing import Annotated, Any, TypeVar
+from typing import Annotated, Any, Literal, TypeVar
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.responses import JSONResponse, StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from core.kg import cypher_templates as tpl
+from core.kg.grounding import check_answer_entities
 from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphCorruption,
@@ -43,6 +44,7 @@ from core.kg.tool_schemas import (
     ConstraintExplanation,
     ConstraintExplanationResponse,
     DecisionHistoryResponse,
+    EntityGroundingResponse,
     KGNodeResult,
     LearningResult,
     LearningsResponse,
@@ -1202,6 +1204,32 @@ async def _read_knowledge_query(
         return _graph_problem(exc)
 
 
+class EntityGroundingRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    answer_text: str
+    retrieved_rows: list[dict[str, Any]]
+    pre_extracted_entities: list[str] | None = None
+
+
+@router.post("/boards/{board_id}/grounding", response_model=EntityGroundingResponse)
+async def verify_answer_grounding(
+    board_id: str,
+    payload: EntityGroundingRequest,
+    actor: ActorContext = Depends(require_kg_board_actor),
+    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+) -> EntityGroundingResponse:
+    """Check entities in an answer against the caller's retrieved graph rows."""
+    await _require_kg_operation(actor, operation="board.read", board_id=board_id, uow=uow)
+    result = await run_blocking_graph_io(
+        lambda: check_answer_entities(
+            payload.answer_text, payload.retrieved_rows, payload.pre_extracted_entities,
+        ),
+        task_name=f"community.kg.grounding:{board_id}",
+    )
+    return EntityGroundingResponse.model_validate(result)
+
+
 @router.get("/boards/{board_id}/decisions/history", response_model=DecisionHistoryResponse)
 async def get_decision_history(
     board_id: str,
@@ -1583,6 +1611,53 @@ async def list_audit(
     return {"entries": result.entries, "next_cursor": None}
 
 
+class TakedownTimelineResponse(BaseModel):
+    found: Literal[True]
+    selector: dict[str, str]
+    observed_at: str
+    board_id: str
+    delete_event_id: str
+    delivery_key: str | None
+    artifact_type: str
+    artifact_id: str
+    generation: int
+    states: list[dict[str, Any]]
+    aggregates: dict[str, Any]
+    slo: dict[str, Any]
+    e2e_health: dict[str, Any]
+
+
+@router.get(
+    "/boards/{board_id}/audit/takedown",
+    response_model=TakedownTimelineResponse,
+    responses={404: {"description": "The Board or takedown timeline could not be found."}},
+)
+async def get_takedown_status(
+    board_id: str,
+    delete_event_id: str | None = None,
+    delivery_key: str | None = None,
+    actor: ActorContext = Depends(require_kg_board_actor),
+    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+) -> TakedownTimelineResponse | JSONResponse:
+    """Read one takedown timeline by its deletion event ID or delivery key."""
+    await _require_kg_operation(
+        actor, operation="kg.operations.audit.read", board_id=board_id,
+        uow=uow, require_board_read=True,
+    )
+    event_selector = (delete_event_id or "").strip() or None
+    delivery_selector = (delivery_key or "").strip() or None
+    if (event_selector is None) == (delivery_selector is None):
+        return JSONResponse(status_code=422, content={
+            "found": False,
+            "error": "takedown_selector_invalid",
+            "detail": "Provide exactly one of delete_event_id or delivery_key",
+        })
+    result = await uow.services.kg.query_takedown_telemetry(
+        board_id=board_id, delete_event_id=event_selector, delivery_key=delivery_selector,
+    )
+    if not result["found"]:
+        return JSONResponse(status_code=404, content=result)
+    return TakedownTimelineResponse.model_validate(result)
 
 
 @router.get("/boards/{board_id}/audit/export")

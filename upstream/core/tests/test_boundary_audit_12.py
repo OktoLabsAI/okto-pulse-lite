@@ -11,6 +11,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from repository_checkout_testing import core_source_for
 
 from core.application.boundary import (
     DependencyAuditGate,
@@ -280,12 +281,12 @@ def test_package_manifest_loc_drift_blocks() -> None:
 
 def test_package_manifest_reintroduced_edition_tools_block(tmp_path) -> None:
     # Edition-owned tools reintroduced in Core block without a temporary exception.
-    tools = tmp_path / "okto_pulse" / "tools"
+    tools = tmp_path / "core" / "tools"
     tools.mkdir(parents=True)
     (tools / "drifted.py").write_text(
         "\n".join(f"x{i} = {i}" for i in range(50)), encoding="utf-8"
-    )  # 50 lines, != 108
-    repo_root = Path(__file__).resolve().parents[1]
+    )
+    repo_root = core_source_for(Path(__file__).resolve().parent).parents[1]
     report = PackageManifestGate().run(
         PackageManifestGateInput(
             source_root=tmp_path,
@@ -419,15 +420,16 @@ def test_package_manifest_unreadable_record_blocks_when_wheel_verification_is_di
 def test_package_manifest_reads_record_and_reports_wheel_files(tmp_path) -> None:
     record = tmp_path / "RECORD"
     record.write_text(
-        "okto_pulse/__init__.py,sha256=abc,12\n"
-        "okto_pulse/core/app.py,sha256=def,3400\n"
-        "okto_pulse_core-0.3.0.dist-info/METADATA,sha256=ghi,900\n",
+        "core/app.py,sha256=def,3400\n"
+        "pulse_lite/main.py,sha256=abc,12\n"
+        "okto_pulse_lite-0.4.3.dist-info/METADATA,sha256=ghi,900\n",
         encoding="utf-8",
     )
     report = PackageManifestGate().run(PackageManifestGateInput(wheel_record_path=record))
     assert report.status == "passed", report.evidence
     assert report.evidence["wheel_record_audited"] is True
-    assert "okto_pulse/core/app.py" in report.evidence["wheel_files"]
+    assert "core/app.py" in report.evidence["wheel_files"]
+    assert "pulse_lite/main.py" in report.evidence["wheel_files"]
 
 
 def test_package_manifest_unexpected_runtime_file_in_record_blocks(tmp_path) -> None:
@@ -454,9 +456,11 @@ def test_package_manifest_blocks_community_package_path_in_core_wheel(
         encoding="utf-8",
     )
 
-    report = PackageManifestGate().run(
-        PackageManifestGateInput(wheel_record_path=record)
-    )
+    manifest = tmp_path / "pyproject.toml"
+    manifest.write_text('[project]\nname = "okto-pulse-core"\n', encoding="utf-8")
+    report = PackageManifestGate().run(PackageManifestGateInput(
+        pyproject_path=manifest, required_resource_paths=(), wheel_record_path=record,
+    ))
 
     assert report.status == "blocking"
     assert report.evidence["error"] == "unexpected_runtime_file"
@@ -618,9 +622,13 @@ def test_package_manifest_force_includes_and_edition_tools_absent() -> None:
     assert report.status == "passed"
     assert report.evidence["tools_loc_expected"] == 0
     assert report.evidence["tools_loc_observed"] == 0
-    # force-includes from pyproject [tool.hatch.build.targets.wheel.force-include]
-    fi = report.evidence["force_includes"]
-    assert fi and any("agent_instructions.md" in entry for entry in fi)
+    assert "contracts/migration" in report.evidence["force_includes"]
+    assert report.evidence["required_resources"]["src/core/mcp/agent_instructions.md"] == (
+        "core/mcp/agent_instructions.md"
+    )
+    assert report.evidence["required_resources"]["contracts/migration/baseline-schema-diffs.json"] == (
+        "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+    )
     assert report.evidence["tools_classification"] == "ops/edition"
 
 

@@ -513,9 +513,8 @@ with Jaccard fallback (0.7); no LLM over MCP (semantic grounding is Python-API o
 Returns the verdict (overall_grounded, confidence, hallucinated_entities,
 unsupported_claims, attribution_map); enforcement is the caller's decision. Full
 args: okto-pulse://reference/tool-docs/kg."""
-        import re
-
-        from core.kg.grounding import check_entities_present
+        from core.kg.grounding import check_answer_entities
+        from core.kg.tool_schemas import EntityGroundingResponse
 
         _agent, _board_agent, auth_error = await _authorized_board_agent(
             board_id,
@@ -543,35 +542,8 @@ args: okto-pulse://reference/tool-docs/kg."""
             except json.JSONDecodeError:
                 # Invalid entities JSON is non-fatal — fall back to heuristic.
                 pass
-        if not entities:
-            # Heuristic: quoted terms + capitalised 2+ word phrases.
-            entities = re.findall(r'"([^"]{2,80})"', answer_text)
-            entities += re.findall(
-                r"\b(?:[A-Z][\w-]+(?:\s+[A-Z][\w-]+){1,4})\b",
-                answer_text,
-            )
-            # Dedupe preserving order.
-            seen: set[str] = set()
-            entities = [e for e in entities if not (e in seen or seen.add(e))]
-
-        present, hallucinated = check_entities_present(entities, rows)
-
-        overall_grounded = not hallucinated
-        confidence = 1.0 if overall_grounded else 0.0
-
-        result = {
-            "overall_grounded": overall_grounded,
-            "confidence": confidence,
-            "hallucinated_entities": sorted(hallucinated),
-            "unsupported_claims": [],
-            "attribution_map": [],
-            "note": (
-                "MCP V1 does deterministic entity-check only. "
-                "For full semantic grounding use the Python API with "
-                "an LLM callable (see core.kg.grounding)."
-            ),
-        }
-        return json.dumps(result, default=str)
+        result = check_answer_entities(answer_text, rows, entities)
+        return EntityGroundingResponse.model_validate(result).model_dump_json()
 
 
     @mcp.tool()

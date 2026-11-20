@@ -6,7 +6,7 @@ TypeScript types for the dashboard and MCP clients get validated JSON.
 
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from core.kg.query_contract import KGEdgeType
 
@@ -152,6 +152,21 @@ class AlternativesResponse(BaseModel):
 class LearningsResponse(BaseModel):
     learnings: list[LearningResult]
     count: int = 0
+
+
+class EntityGroundingResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    overall_grounded: bool
+    confidence: float
+    hallucinated_entities: list[str]
+    unsupported_claims: list[dict]
+    attribution_map: list[dict]
+    note: str = (
+        "MCP V1 does deterministic entity-check only. "
+        "For full semantic grounding use the Python API with "
+        "an LLM callable (see core.kg.grounding)."
+    )
 
 
 class GlobalQueryResponse(BaseModel):

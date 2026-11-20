@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Callable
@@ -47,6 +48,25 @@ class GroundingResult:
     hallucinated_entities: tuple[str, ...] = field(default_factory=tuple)
     unsupported_claims: tuple[dict, ...] = field(default_factory=tuple)
     attribution_map: tuple[dict, ...] = field(default_factory=tuple)
+
+
+def check_answer_entities(
+    answer_text: str,
+    retrieved_rows: list[dict],
+    pre_extracted_entities: list[str] | None = None,
+) -> GroundingResult:
+    """Apply the deterministic entity check without invoking an LLM."""
+    entities = pre_extracted_entities
+    if not entities:
+        matches = re.findall(r'"([^"]{2,80})"', answer_text)
+        matches += re.findall(r"\b(?:[A-Z][\w-]+(?:\s+[A-Z][\w-]+){1,4})\b", answer_text)
+        entities = list(dict.fromkeys(matches))
+    _, hallucinated = check_entities_present(entities, retrieved_rows)
+    return GroundingResult(
+        overall_grounded=not hallucinated,
+        confidence=0.0 if hallucinated else 1.0,
+        hallucinated_entities=tuple(sorted(hallucinated)),
+    )
 
 
 # Callable contracts — caller injects the LLM provider.

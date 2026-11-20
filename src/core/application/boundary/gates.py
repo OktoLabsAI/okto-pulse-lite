@@ -120,7 +120,7 @@ IMPORT_BOUNDARY_BASELINE_LEDGER: dict[str, ImportBaselineLedgerEntry] = {
 
 def _default_source_root() -> Path:
     # ``.../src/core/application/boundary/gates.py`` -> ``.../src``
-    return Path(__file__).resolve().parents[4]
+    return Path(__file__).resolve().parents[3]
 
 
 # --------------------------------------------------------------------------- #
@@ -520,6 +520,7 @@ class PackageManifestGate:
                 remediation_hint="pyproject.toml could not be read.",
             )
         data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
+        lite_layout = data.get("project", {}).get("name") == "okto-pulse-lite"
         wheel = (
             data.get("tool", {}).get("hatch", {}).get("build", {}).get("targets", {}).get("wheel", {})
         )
@@ -535,7 +536,12 @@ class PackageManifestGate:
             if gate_input.required_resource_paths is None
             else gate_input.required_resource_paths
         )
-        required_resource_map = dict(force_include_map)
+        manifest_root = pyproject.parent.resolve()
+        required_resource_map = self._expand_force_includes(manifest_root, force_include_map)
+        if lite_layout:
+            for artifact in wheel.get("artifacts") or ():
+                if not any(char in artifact for char in "*?["):
+                    required_resource_map.setdefault(artifact, artifact.removeprefix("src/"))
         for source in configured_required_resources:
             normalized_source = str(source).replace("\\", "/")
             required_resource_map.setdefault(
@@ -543,7 +549,6 @@ class PackageManifestGate:
                 normalized_source.removeprefix("src/"),
             )
         required_resource_map = dict(sorted(required_resource_map.items()))
-        manifest_root = pyproject.parent.resolve()
         missing_required_sources = [
             source
             for source in required_resource_map
@@ -602,7 +607,7 @@ class PackageManifestGate:
                     observed_value=str(record),
                     remediation_hint="dist-info/RECORD of the installed wheel could not be read.",
                 )
-            unexpected = self._unexpected_runtime_files(wheel_files)
+            unexpected = self._unexpected_runtime_files(wheel_files, lite_layout=lite_layout)
             if gate_input.verify_required_resources_in_wheel:
                 installed_files = {
                     entry.replace("\\", "/")
@@ -636,8 +641,10 @@ class PackageManifestGate:
                             "is present in dist-info/RECORD."
                         ),
                     )
-        tools_dir = root / "okto_pulse" / "tools"
-        observed_loc, tools_files = self._count_loc(tools_dir)
+        legacy_loc, legacy_tools = self._count_loc(root / "okto_pulse" / "tools")
+        core_loc, core_tools = self._count_loc(root / "core" / "tools") if lite_layout else (0, {})
+        observed_loc = legacy_loc + core_loc
+        tools_files = legacy_tools | core_tools
         expected = gate_input.tools_loc_baseline
         evidence = {
             "force_includes": force_includes,
@@ -699,6 +706,20 @@ class PackageManifestGate:
         )
 
     @staticmethod
+    def _expand_force_includes(root: Path, force_includes: dict[str, str]) -> dict[str, str]:
+        resources: dict[str, str] = {}
+        for source, destination in force_includes.items():
+            path = root / source
+            files = sorted(item for item in path.rglob("*") if item.is_file()) if path.is_dir() else []
+            if files:
+                for item in files:
+                    relative = item.relative_to(path).as_posix()
+                    resources[f"{source.rstrip('/')}/{relative}"] = f"{destination.rstrip('/')}/{relative}"
+            else:
+                resources[source] = destination
+        return resources
+
+    @staticmethod
     def _count_loc(tools_dir: Path) -> tuple[int, dict[str, int]]:
         per_file: dict[str, int] = {}
         if not tools_dir.exists():
@@ -726,8 +747,8 @@ class PackageManifestGate:
         return sorted(files)
 
     @staticmethod
-    def _unexpected_runtime_files(wheel_files: list[str]) -> list[str]:
-        """Community paths or runtime ``.py`` outside Core package metadata."""
+    def _unexpected_runtime_files(wheel_files: list[str], *, lite_layout: bool) -> list[str]:
+        """Reject runtime Python files outside the build's package boundary."""
         out: list[str] = []
         for entry in wheel_files:
             normalized = entry.replace("\\", "/")
@@ -737,7 +758,11 @@ class PackageManifestGate:
                 out.append(entry)
                 continue
             top = normalized.split("/", 1)[0]
-            if top.startswith("okto_pulse") or top.endswith((".dist-info", ".data")):
+            if top.endswith((".dist-info", ".data")):
+                continue
+            if lite_layout and top in {"core", "pulse_lite"}:
+                continue
+            if not lite_layout and top.startswith("okto_pulse"):
                 continue
             if entry.endswith(".py"):
                 out.append(entry)
