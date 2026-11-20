@@ -1,0 +1,110 @@
+{
+  "authority": [
+    "M01",
+    "M02",
+    "M14",
+    "R07",
+    "R08",
+    "K17"
+  ],
+  "control_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+  "source_commit": "e35ad849cbb252b904ea6e558107ba476e18d3d6",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "control_qualification": {
+    "passed": 0,
+    "failed": 5,
+    "seconds": 52.457,
+    "junit_sha256": "106cb1665351e1e2d892a7ce796095326f2f0a6595c8e112b72b4816ed2efec8"
+  },
+  "fixed_qualification": {
+    "community": {
+      "passed": 83,
+      "failed": 0,
+      "seconds": 279.805,
+      "junit_sha256": "5a6d9c81ecaf47ea199940843539ecea9da870a5cd21c1e37327732a348b9456"
+    },
+    "core": {
+      "passed": 93,
+      "failed": 0,
+      "seconds": 199.809,
+      "junit_sha256": "2c53ac2e4a52280e320f7386e5d6b366d511e54da1b6c706d65b738d6870db1e"
+    },
+    "consolidation": {
+      "passed": 11,
+      "failed": 0,
+      "seconds": 180.475,
+      "junit_sha256": "f860a1a2df4dc8d854d468e490c735eed97fc7e59915ead0eff246941fc89a5c"
+    }
+  },
+  "import_audit": {
+    "before": {
+      "total": 1514,
+      "violations": 14,
+      "private_reach_ins": 1
+    },
+    "after": {
+      "total": 1513,
+      "violations": 0,
+      "private_reach_ins": 0,
+      "private_reach_in_budget": 0
+    },
+    "named_contracts_added": [
+      "core.kg.cognitive_pending_update.CognitivePendingUpdateError",
+      "core.kg.cognitive_pending_update.update_agent_cognitive_pending_item",
+      "core.kg.consolidation_transaction.commit_consolidation_transaction",
+      "core.kg.consolidation_transaction.record_consolidation_hold",
+      "core.kg.graph_export.GraphExportError",
+      "core.kg.graph_export.export_board_jsonld",
+      "core.kg.grounding.check_answer_entities",
+      "core.kg.query_contract.GraphLayer",
+      "core.kg.query_contract.parse_related_context_rel_types",
+      "core.kg.query_contract.validate_related_context_artifact_ref",
+      "core.kg.reflective_query.ReflectiveQueryInputError",
+      "core.kg.reflective_query.execute_reflective_query",
+      "core.kg.reflective_query.validate_reflective_query",
+      "core.kg.tool_schemas.AlternativeResult",
+      "core.kg.tool_schemas.AlternativesResponse",
+      "core.kg.tool_schemas.ConstraintExplanation",
+      "core.kg.tool_schemas.ConstraintExplanationResponse",
+      "core.kg.tool_schemas.ContextHop",
+      "core.kg.tool_schemas.DecisionHistoryResponse",
+      "core.kg.tool_schemas.EntityGroundingResponse",
+      "core.kg.tool_schemas.KGNodeResult",
+      "core.kg.tool_schemas.LearningResult",
+      "core.kg.tool_schemas.LearningsResponse",
+      "core.kg.tool_schemas.RelatedContextResponse",
+      "core.services.bug_regression_scenarios.CoverageBasis"
+    ],
+    "snapshot_sha256": "529f88a4a3bf8ee7686bd3af09046c0945ac4ea03016a0cfdcd5bd425b5b4183"
+  },
+  "installed": {
+    "wheel_sha256": "68a1bacf81e136bc44d734f6e9c2fe5d904d0a6bc36a196f39d36d1c1e28ba48",
+    "verified_routes": 75,
+    "native_tools": 290,
+    "public_tools": 19,
+    "openapi_path_count": 372,
+    "openapi_schema_count": 799,
+    "openapi_identical": true,
+    "checked_wheel_members": [
+      "core/application/boundary/public_contract_manifest.py",
+      "core/application/errors.py",
+      "core/services/application_kg.py",
+      "pulse_lite/adapters/adapter_provenance.py",
+      "pulse_lite/api/amendment_revisions.py",
+      "pulse_lite/api/kg_consolidation.py",
+      "pulse_lite/api/resource_actions.py"
+    ],
+    "session_probe": {
+      "missing_key_status": 401,
+      "unassigned_board_status": 404,
+      "began_owned_session": true,
+      "staged_candidate": true,
+      "aborted_without_graph_delete": true,
+      "aborted_session_commit_status": 404,
+      "scratch_store": true
+    }
+  },
+  "coverage_matrix_rows_linked": 154,
+  "original_stores_used": false
+}

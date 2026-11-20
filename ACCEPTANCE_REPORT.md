@@ -748,9 +748,18 @@ the Lite tree. Both focused Knowledge tests passed, covering the typed
 unavailable error and live SQLite and Grafx search and citations. The
 Core checkout and boundary suite went from 47 to 49 passes compared with
 `832dc0ed`. The two fixed cases classify relocated Core paths. The same
-12 packaging and import gate cases failed on both revisions. The full-tree
-adapter boundary still has open findings.
+12 packaging and import gate cases failed on both revisions. The full-tree adapter audit still found violations in that checkout.
 [Removal and release verification](inventory/r5-removal-release-verification.json).
+
+Five retained import audit tests failed on the detached regression checkout.
+Its audit found 14 violations, including one private import of the session
+guard. The Core facade now exposes the existing scoped check, and the
+manifest declares the individual graph contracts used by REST. The audit
+classified all 1,513 imports as public with a private reach-in budget of zero.
+The focused runs passed 83 Community, 93 Core and
+11 consolidation tests. OpenAPI was identical across installed wheels.
+The installed session flow preserved access denials, node staging and abort.
+[Retained REST boundary evidence](inventory/r5-retained-rest-boundary-verification.json).
 
 A15 passed. The installed OpenAPI retains all 58 fields across Board Settings,
 Code Traceability, Analytics and Flow Health. Both TypeScript settings
