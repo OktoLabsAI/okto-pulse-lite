@@ -134,6 +134,57 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_kg_03a_3_outcome_validator.py": {
+        "test_only_one_update_tool_definition_exists",
+    },
+    "tests/test_af09_mcp_trace_sink_adapter.py": {
+        "test_community_main_injects_env_built_trace_sink",
+    },
+    "tests/test_af41_serving_boundary.py": {
+        "test_af41_cmd_serve_sets_api_and_mcp_ports_before_runtime_import",
+        "test_af41_serve_dual_builds_two_uvicorn_servers_with_community_trace",
+    },
+    "tests/test_amendment_storage_upgrade.py": {
+        "test_existing406_conversion_keeps_frozen407_destination",
+        "test_failed_verification_never_publishes_partial_copy",
+        "test_verified_copy_preserves_all_authoritative_rows_and_invalidates_readiness",
+    },
+    "tests/test_cli_storage_guidance.py": {
+        "test_incompatible_storage_guidance",
+    },
+    "tests/test_code_traceability_persistence.py": {
+        "test_adapter_source_has_no_local_code_acquisition_capability",
+    },
+    "tests/test_community_cold_start_atomic_publication.py": {
+        "test_failed_community_cold_start_publishes_nothing_atomically",
+    },
+    "tests/test_f16_saas_closure.py": {
+        "test_f16_real_core_community_closure_is_terminal",
+    },
+    "tests/test_kg_power_rest_authorization.py": {
+        "test_retired_board_read_is_denied",
+    },
+    "tests/test_lineage_dependency_graph.py": {
+        "test_lineage_scope_batches_every_lineage_seed_and_external_closure",
+    },
+    "tests/test_r08a_mcp_auth_adapter.py": {
+        "test_ts_75846b3a_valid_key_authenticates_without_touching_last_used",
+    },
+    "tests/test_readiness_schema_upgrade.py": {
+        "test_legacy_upgrade_retains405_and_runtime043_requires_explicit_copy",
+    },
+    "tests/test_reflective_query_adapters.py": {
+        "test_community_registry_mcp_real_retrieval_reaches_rejected_terminal",
+    },
+    "tests/test_skm_spec_dependency_schema.py": {
+        "test_global_revision_census_includes_dependency_authority_once",
+    },
+    "tests/test_storage_upgrade_v043.py": {
+        "test_verified_copy_preserves_all_business_rows_and_never_opens_old_database_at_startup",
+    },
+    "tests/test_test_card_creation_surfaces.py": {
+        "test_public_create_enters_planning_once",
+    },
     "tests/test_single_agent_spec_execution.py": {
         "test_one_agent_preserves_assessments_and_evidence_through_spec_done",
     },
@@ -1341,6 +1392,142 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "tests/conftest.py"): (
+        "M01/K17",
+        "Resolve the Core suite source directory from its retained upstream/core harness.",
+    ),
+    ("core", "tests/r2_scenario_helpers.py"): (
+        "M01/K15/K17",
+        "Materialize stable native requirement and criterion IDs in the retained scenario fixtures.",
+    ),
+    ("core", "tests/test_activity_log_cursor_pagination.py"): (
+        "M02/M14/R08/K15/K17",
+        "Compare Board activity REST filtering, cursor order and scope with native activity reads.",
+    ),
+    ("core", "tests/test_e2e043_contracts.py"): (
+        "M01/K17",
+        "Resolve the retained native MCP tool documentation from the monorepo source root.",
+    ),
+    ("core", "tests/test_kg_03a_3_outcome_validator.py"): (
+        "M01/K17",
+        "Scan the relocated Core service tree for the unique outcome update command.",
+    ),
+    ("core", "tests/test_project_structure_agent_protocol.py"): (
+        "M01/K17",
+        "Resolve the native project-structure tool and protocol files in the relocated Core.",
+    ),
+    ("core", "tests/test_r17_core_settings_defaults_gate.py"): (
+        "M01/K17",
+        "Read effective Core settings declarations from the consolidated source tree.",
+    ),
+    ("core", "tests/test_spec_takedown_ts1_ts8.py"): (
+        "M01/K15/K17",
+        "Use canonical structured criteria for the original Spec take-down fixtures.",
+    ),
+    ("community", "tests/conftest.py"): (
+        "M01/K17",
+        "Default the Community suite to the merged source root and retain explicit Core checkout configuration.",
+    ),
+    ("community", "tests/test_af09_mcp_trace_sink_adapter.py"): (
+        "M02/R08/K17",
+        "Check that the Lite serving entry point still forwards its MCP trace sink.",
+    ),
+    ("community", "tests/test_af41_serving_boundary.py"): (
+        "M01/M02/R08/K17",
+        "Exercise dual listeners, claimed data home and trace admission through the Lite host.",
+    ),
+    ("community", "tests/test_amendment_storage_upgrade.py"): (
+        "M01/M08/R07/K15/K17",
+        "Keep the frozen SQLite conversion contracts and test the explicit Lite progress copy.",
+    ),
+    ("community", "tests/test_c5_list_routes_pagination.py"): (
+        "M02/R08/K17",
+        "Compare the Lite Story page to the native REST order, search and Board scope.",
+    ),
+    ("community", "tests/test_cli_storage_guidance.py"): (
+        "M01/R07/K15/K17",
+        "Check the Lite data-home guard and incompatibility guidance on disposable installations.",
+    ),
+    ("community", "tests/test_code_traceability_persistence.py"): (
+        "M01/K09/K17/A1-01",
+        "Scan the installed Code Traceability adapter for the unchanged local-acquisition boundary.",
+    ),
+    ("community", "tests/test_code_traceability_rest.py"): (
+        "M14/R08/K15/K17/A1-01",
+        "Verify native Code Evidence writes with agent credentials and Board membership.",
+    ),
+    ("community", "tests/test_community_cold_start_atomic_publication.py"): (
+        "M01/M02/R08/K17",
+        "Inject the Lite host startup failure at the retained atomic publication boundary.",
+    ),
+    ("community", "tests/test_f16_saas_closure.py"): (
+        "M01/R07/K17",
+        "Assert the distribution audit scans every source file in the relocated Core package.",
+    ),
+    ("community", "tests/test_joint_recovery_snapshot.py"): (
+        "M01/R07/K15/K17",
+        "Verify the complete backup carries Grafx generations, SQLite and attachment bytes.",
+    ),
+    ("community", "tests/test_kg_power_rest_authorization.py"): (
+        "M02/M11/M14/R08/K15/K17",
+        "Extend retired-Board denial coverage to the retained Knowledge power reads.",
+    ),
+    ("community", "tests/test_kg_query_policy_transports.py"): (
+        "M11/K15/K17",
+        "Verify rounded query budgets remain within the board-scoped deadline.",
+    ),
+    ("community", "tests/test_lineage_dependency_graph.py"): (
+        "M02/R08/K03/K04/K17",
+        "Verify Lite lineage batching through the same native relationship graph.",
+    ),
+    ("community", "tests/test_lineage_query_transport.py"): (
+        "M02/R08/K03/K04/K09/K17",
+        "Compare paged lineage, scoped reads and operational guides through native projections.",
+    ),
+    ("community", "tests/test_r08a_mcp_auth_adapter.py"): (
+        "M14/R04/K15/K17",
+        "Verify the local credential projection authenticates without changing key usage or returning role permissions.",
+    ),
+    ("community", "tests/test_readiness_schema_upgrade.py"): (
+        "M01/M08/R07/K15",
+        "Verify the explicit copy chain preserves the original database and only admits the current schema.",
+    ),
+    ("community", "tests/test_recovery_storage_references.py"): (
+        "M01/R07/K09/K15",
+        "Restore and rebase attachment references without changing the source home or verified backup.",
+    ),
+    ("community", "tests/test_reflective_query_adapters.py"): (
+        "M11/K15/K17",
+        "Exercise the declared reflective query deadline while retaining the rejected terminal result.",
+    ),
+    ("community", "tests/test_skm_spec_dependency_persistence.py"): (
+        "M02/R08/K04/K15/K17",
+        "Compare native and REST Spec dependency ledgers and verify Lite precedence uses native revisions.",
+    ),
+    ("community", "tests/test_skm_spec_dependency_schema.py"): (
+        "M05/M08/K15",
+        "Check the dependency census remains unique in the revised trigger manifest.",
+    ),
+    ("community", "tests/test_spec_evaluation_reopen_characterization.py"): (
+        "M03/M05/M08/K15",
+        "Exercise resuming a completed Spec while retaining its own review evidence.",
+    ),
+    ("community", "tests/test_spec_planning_policy_parity.py"): (
+        "M03/M08/K07/K15",
+        "Verify the optional Review transition freezes and enforces the native guideline scope.",
+    ),
+    ("community", "tests/test_sqlalchemy_checklist.py"): (
+        "M02/R08/K15/K17",
+        "Compare native checklist bindings, writes and receipts through the retained REST surface.",
+    ),
+    ("community", "tests/test_storage_upgrade_v043.py"): (
+        "M01/M08/R07/K15",
+        "Keep the frozen SQLite 405-to-406 conversion and require the explicit later upgrades.",
+    ),
+    ("community", "tests/test_test_card_creation_surfaces.py"): (
+        "M03/M05/K11/K15",
+        "Verify Test creation works under both Approved and execution states with one planning entry.",
+    ),
     ("core", "pyproject.toml"): (
         "M01/R07", "Consolidate Core package metadata and dependencies into the sole root distribution.",
     ),
