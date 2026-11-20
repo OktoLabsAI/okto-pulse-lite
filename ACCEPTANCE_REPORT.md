@@ -47,9 +47,9 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first nineteen
-groups recorded 4,734 passes, 33 failures and three skips in 4,770 cases.
-All 33 failed cases passed their targeted retests. The twentieth group has started.
+7,860 cases across 33 groups under the broad test selection. The first twenty
+groups recorded 4,963 passes, 33 failures and three skips in 4,999 cases.
+All 33 failed cases passed their targeted retests. The twenty-first group has started.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -169,7 +169,8 @@ The complete frontend run collected 3,105 tests across 307 files. It passed
 serial run passed all 210 tests in the four affected files with the same
 five-second timeout, including the five previous timeouts. A second complete
 run passed all 3,105 tests across 307 files with two workers and a
-15-second command-line test timeout.
+15-second command-line test timeout. The current wheel source passed all
+3,111 tests across 307 files with the same two-worker configuration.
 [Current frontend suite evidence](inventory/r5-current-frontend-suite.json).
 
 A69 passed on the installed wheel. A board-assigned agent used the native REST
@@ -698,6 +699,15 @@ and the investigation start fixture lacked the writer transaction method.
 Both passed on Lite. Complete output equivalence for the wider catalog
 remains open under A44.
 [Code Traceability transport evidence](inventory/r5-code-traceability-transport-crosswalk.json).
+
+The tagged and installed Lite checklist checks matched the live Board
+binding, frozen Spec binding, execution and submission results, and the
+full immutable receipt. Replays in both transport orders returned the same
+IDs. The stale binding returned a typed conflict, and an accessible foreign
+Board could not read the receipt. The installed OpenAPI confirms all five
+routes. The complete focused Lite REST and persistence selection passed 54
+cases. The crosswalk now has 126 rows marked pending under A44.
+[Checklist transport evidence](inventory/r5-checklist-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

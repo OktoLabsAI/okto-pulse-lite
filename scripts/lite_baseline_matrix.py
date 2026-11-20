@@ -795,7 +795,37 @@ RESOURCE_GATE_REST_TEST = (
     "upstream/core/tests/test_resource_gate_mcp.py::test_resource_gate_mcp_summary_mark_and_clear_na"
 )
 
+CHECKLIST_TRANSPORT_EVIDENCE = "inventory/r5-checklist-transport-parity.json"
+CHECKLIST_TRANSPORT_TEST = (
+    "tests/test_sqlalchemy_checklist.py::test_checklist_retained_rest_matches_native_mcp_over_sqlite"
+    f"; {CHECKLIST_TRANSPORT_EVIDENCE}"
+)
+
+
 VERIFIED_REST_DESTINATIONS = {
+    "get_checklist_binding": (
+        (
+            "GET:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+            "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state",
+        ),
+        "active Board binding and frozen Spec binding with the revision alias",
+        CHECKLIST_TRANSPORT_TEST,
+    ),
+    "start_checklist_execution": (
+        ("POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",),
+        "native execution identity, cross-transport replay and stale binding conflict",
+        CHECKLIST_TRANSPORT_TEST,
+    ),
+    "submit_checklist_execution": (
+        ("POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions/{execution_id}/submit",),
+        "native ten-item submission and cross-transport replay",
+        CHECKLIST_TRANSPORT_TEST,
+    ),
+    "get_checklist_receipt": (
+        ("GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}",),
+        "immutable receipt contents and foreign Board denial",
+        CHECKLIST_TRANSPORT_TEST,
+    ),
     **{
         name: ((route,), "native entity details, ancestry and Board-scoped foreign lookup", DISCOVERY_DETAIL_TEST)
         for name, route in DISCOVERY_DETAIL_REST.items()

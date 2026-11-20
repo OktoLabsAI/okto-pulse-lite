@@ -336,6 +336,162 @@ async def test_native_application_commands_preserve_start_submit_and_replay(sess
     assert await session.scalar(select(func.count(ChecklistExecutionRow.id))) == 1
 
 
+@pytest.mark.parametrize("first_transport", ["rest", "mcp"])
+async def test_checklist_retained_rest_matches_native_mcp_over_sqlite(
+    session, monkeypatch, first_transport,
+):
+    import json
+    from types import SimpleNamespace
+
+    from fastapi import FastAPI
+    from fastmcp import Client
+    from httpx import ASGITransport, AsyncClient
+
+    from core.mcp import server
+    from core.ports.mcp_resources import StaticMcpResourceCatalog, freeze_mcp_resource_catalog
+    from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+    from pulse_lite.api import checklists
+
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    owner = "owner-checklist"
+    foreign_board = "other-checklist-board"
+    session.add(Board(id=foreign_board, name="Other", owner_id=owner, realm_id=LOCAL_REALM_ID, settings={}))
+    adapter = CommunitySqlAlchemyChecklist(session)
+    service = ChecklistService()
+    original = service.prepare_binding(board_id=BOARD_ID, mode=ChecklistMode.BLOCKING, current_binding=None)
+    await service.apply_binding(original, previous_binding=None, persistence=adapter)
+    preflight = await _preflight(adapter)
+    replacement = service.prepare_binding(board_id=BOARD_ID, mode=ChecklistMode.OFF, current_binding=original)
+    await service.apply_binding(replacement, previous_binding=original, persistence=adapter)
+    await session.commit()
+
+    sessions = async_sessionmaker(session.bind, sync_session_class=CommunitySemanticSession, expire_on_commit=False)
+    uows = build_community_unit_of_work_factory(sessions)
+
+    async def agent_context(board_id):
+        if board_id not in {BOARD_ID, foreign_board}:
+            return None
+        return SimpleNamespace(
+            agent_id=owner,
+            agent_name="Checklist fixture",
+            permissions=["board.read", "spec.checklist.read", "spec.checklist.execute"],
+        )
+
+    async def rest_uow():
+        async with uows(actor=_full_control_actor(owner)) as uow:
+            yield uow
+
+    monkeypatch.setattr(server, "_get_agent_ctx", agent_context)
+    monkeypatch.setattr(server, "get_unit_of_work_factory_for_mcp", lambda: uows)
+    app = FastAPI()
+    app.include_router(checklists.router, prefix="/api/v1")
+    app.dependency_overrides[checklists.require_user] = lambda: owner
+    app.dependency_overrides[checklists.get_realm_id] = lambda: LOCAL_REALM_ID
+    app.dependency_overrides[checklists.get_unit_of_work] = rest_uow
+    board_path = f"/api/v1/boards/{BOARD_ID}"
+    spec_path = f"{board_path}/specs/{SPEC_ID}"
+    start_body = {
+        "spec_edition": preflight.subject.spec_edition,
+        "expected_spec_version": preflight.subject.spec_version,
+        "binding_version": original.version,
+    }
+    spec_args = {"board_id": BOARD_ID, "spec_id": SPEC_ID}
+
+    resources = freeze_mcp_resource_catalog(
+        StaticMcpResourceCatalog("checklist-parity", (), precedence=1)
+    )
+    host = CommunityMcpHostProvider().materialize_catalog(
+        server.mcp.resolve(), resource_catalog=resources, projection_identity=resources.identity,
+    )
+    async with (
+        Client(host) as client,
+        AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as rest,
+    ):
+        async def mcp(name, **arguments):
+            reply = await client.call_tool_mcp(f"okto_pulse_{name}", arguments)
+            result = reply.structuredContent
+            assert result == json.loads(reply.content[0].text)
+            assert reply.isError == (result["outcome"] == "error"), result
+            return result
+
+        async def success(name, **arguments):
+            result = await mcp(name, **arguments)
+            assert result["outcome"] == "success", result
+            return result["data"]
+
+        async def write(operation, transport, path, body, status):
+            if transport == "mcp":
+                return await success(operation, **spec_args, **body)
+            response = await rest.post(path, json=body)
+            assert response.status_code == status, response.text
+            return response.json()
+
+        live_binding = await rest.get(f"{board_path}/checklist-bindings/spec/spec_validation")
+        state = await rest.get(f"{spec_path}/checklist-state")
+        assert live_binding.status_code == state.status_code == 200
+        for binding, scope, mode in (
+            (live_binding.json(), {"board_id": BOARD_ID}, "off"),
+            (state.json()["binding"], spec_args, "blocking"),
+        ):
+            original_mcp = await success("get_checklist_binding", **scope)
+            original_mcp["expected_revision"] = original_mcp.pop("revision")
+            assert binding == original_mcp
+            assert binding["mode"] == mode
+
+        start_path = f"{spec_path}/checklist-executions"
+        conflicted_body = {**start_body, "binding_version": replacement.version}
+        rest_conflict = await rest.post(start_path, json=conflicted_body)
+        mcp_conflict = await mcp("start_checklist_execution", **spec_args, **conflicted_body)
+        assert rest_conflict.status_code == 409
+        assert {key: rest_conflict.json()[key] for key in ("code", "retryable", "details")} == {
+            "code": mcp_conflict["error_code"],
+            "retryable": mcp_conflict["retryable"],
+            "details": mcp_conflict["details"],
+        }
+        assert mcp_conflict["error_code"] == "checklist_binding_conflict"
+
+        second_transport = "mcp" if first_transport == "rest" else "rest"
+        started = await write("start_checklist_execution", first_transport, start_path, start_body, 201)
+        assert await write("start_checklist_execution", second_transport, start_path, start_body, 201) == started
+        assert started["status"] == "started"
+        execution = started["execution_id"]
+        submit_path = f"{start_path}/{execution}/submit"
+        submit_body = {
+            "spec_edition": start_body["spec_edition"],
+            "expected_spec_version": start_body["expected_spec_version"],
+            "execution_id": execution,
+            "item_results": [
+                {
+                    "item_id": item.item_id,
+                    "outcome": item.outcome.value,
+                    "anchor": item.anchor,
+                    "rationale": item.rationale,
+                }
+                for item in _passing_items()
+            ],
+        }
+        submitted = await write("submit_checklist_execution", first_transport, submit_path, submit_body, 200)
+        assert await write("submit_checklist_execution", second_transport, submit_path, submit_body, 200) == submitted
+        assert submitted["status"] == "passed"
+        receipt_id = submitted["result_id"]
+        receipt_path = f"/checklist-receipts/{receipt_id}"
+        receipt = await rest.get(f"{board_path}{receipt_path}")
+        assert receipt.status_code == 200, receipt.text
+        assert receipt.json() == await success("get_checklist_receipt", board_id=BOARD_ID, receipt_id=receipt_id)
+        assert receipt.json()["results"] == submit_body["item_results"]
+        assert receipt.json()["binding_id"] == original.digest
+        assert receipt.json()["head_revision"] == 1
+
+        denied = await rest.get(f"/api/v1/boards/{foreign_board}{receipt_path}")
+        mcp_denied = await mcp("get_checklist_receipt", board_id=foreign_board, receipt_id=receipt_id)
+        assert denied.status_code == 404
+        assert denied.json()["code"] == mcp_denied["details"]["reason_code"] == "checklist_receipt_not_found"
+        assert mcp_denied["error_code"] == "not_found"
+
+    assert await session.scalar(select(func.count(ChecklistExecutionRow.id))) == 1
+    assert await session.scalar(select(func.count(ChecklistItemResultRow.item_id))) == 10
+
+
 async def test_validation_snapshot_read_never_materializes_missing_policy(session):
     adapter = CommunitySqlAlchemyChecklist(session)
     identity = dict(board_id=BOARD_ID, spec_id=SPEC_ID, spec_edition=1,

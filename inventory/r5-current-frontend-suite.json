@@ -60,7 +60,7 @@
     "junit_sha256": "fc4d9cdea667ee848857b1f854753869b70cd4cb9fd33ab6bfbb077ca76a03fc",
     "log_sha256": "1ddeabd301fcb77dc70354609ded8203de04263164c9cf3eb3a2ee7f6cbc467e"
   },
-  "scope": "Complete Vitest selection. The serial retest passed the four initially affected files at the original timeout, and the complete rerun passed with two workers and a 15-second command-line test timeout.",
+  "scope": "Complete Vitest selection. The serial retest passed the four initially affected files at the original timeout, and the complete rerun passed with two workers and a 15-second command-line test timeout. The complete run on the source bundled by the current wheel passed all 3,111 tests in 307 files.",
   "complete_rerun": {
     "workers": 2,
     "test_timeout_ms": 15000,
@@ -74,5 +74,34 @@
     },
     "junit_sha256": "6db170231c59e9bab952bc0e1f3e07376282f9adcf8649c386f4d5026c844c5a",
     "log_sha256": "49aea16502af38100389415dae77fbb43ad696427dc23d1f3c89f4c32767b7d9"
+  },
+  "current_run": {
+    "frontend_source_commit": "647bb1f6a38ce92a7d892ff504fa1961a2981f13",
+    "wheel_source_commit": "647bb1f6a38ce92a7d892ff504fa1961a2981f13",
+    "wheel": {
+      "path": "D:/tmp/r5q/about-scroll-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "f8d57b5c760320c4f63b4ebb156bd09c8503437821619b88ad21406985a59d10"
+    },
+    "node_version": "24.15.0",
+    "vitest_version": "4.1.4",
+    "workers": 2,
+    "test_timeout_ms": 15000,
+    "files": 307,
+    "tests": 3111,
+    "results": {
+      "passed": 3111,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exit_code": 0,
+    "junit": {
+      "path": "D:/tmp/r5q/about-scroll-frontend-full/junit.xml",
+      "sha256": "fd35ddcea7509540a5395e77c7db891c1bbb9e38568ee2f1e0f64b2f907b794f"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/about-scroll-frontend-full/vitest.log",
+      "sha256": "723e3c7d242715b438a36e4b274dc5f185a4251b3b5265fe3fdcd2650de1b50a"
+    }
   }
 }

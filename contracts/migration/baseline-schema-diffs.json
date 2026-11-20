@@ -6697,12 +6697,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-checklist-transport-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id. The Board binding route uses target_type=spec and phase=spec_validation",
+      "spec_id": "when supplied, path.spec_id on checklist-state. Read binding from its response"
+    }
   },
   "okto_pulse_get_checklist_receipt": {
     "destination": "REST/UI-only",
@@ -6726,12 +6737,19 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "receipt_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-checklist-transport-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id within the accessible Board",
+      "receipt_id": "path.receipt_id under that Board"
+    }
   },
   "okto_pulse_get_choice_responses": {
     "destination": "pulse_read",
@@ -18617,15 +18635,22 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "binding_version",
-      "board_id",
-      "expected_spec_version",
-      "spec_edition",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-checklist-transport-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id within the accessible Board",
+      "spec_id": "path.spec_id within that Board",
+      "spec_edition": "body.spec_edition for the frozen Spec edition",
+      "expected_spec_version": "body.expected_spec_version for the native version fence",
+      "binding_version": "body.binding_version for the effective Spec binding"
+    }
   },
   "okto_pulse_start_code_investigation": {
     "destination": "REST/UI-only",
@@ -18772,16 +18797,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "execution_id",
-      "expected_spec_version",
-      "item_results",
-      "spec_edition",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-checklist-transport-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions/{execution_id}/submit"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id within the accessible Board",
+      "spec_id": "path.spec_id within that Board",
+      "spec_edition": "body.spec_edition for the frozen Spec edition",
+      "expected_spec_version": "body.expected_spec_version for the native version fence",
+      "execution_id": "path.execution_id and matching body.execution_id",
+      "item_results": "body.item_results with all ten native item IDs, outcomes, anchors and rationales"
+    }
   },
   "okto_pulse_submit_code_evidence": {
     "destination": "REST/UI-only",

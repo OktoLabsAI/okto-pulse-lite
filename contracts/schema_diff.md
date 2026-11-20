@@ -33,6 +33,17 @@ target selector, uses `lifecycle_status` for the evidence filter and takes
 the superseded evidence ID from the path.
 [Code Traceability input and dispatch comparison](../inventory/r5-code-traceability-transport-crosswalk.json).
 
+## Checklist execution and receipts
+
+The live Board binding uses `GET /api/v1/boards/{board_id}/checklist-bindings/spec/spec_validation`.
+When the original call supplies a Spec ID, read `binding` from the
+Spec's `checklist-state` response. REST names the binding revision
+`expected_revision`. Starting and submitting an execution use the same
+version fields and item results in the body, with the Board and Spec IDs
+in the path. The submit path and body carry the same execution ID. Receipt
+lookup keeps the full immutable payload inside its Board scope.
+[Checklist transport comparison](../inventory/r5-checklist-transport-parity.json).
+
 ## Story, Ideation and Refinement authoring
 
 The six authoring operations use [pulse_discovery_save input](migration/pulse_discovery_save.input.schema.json)

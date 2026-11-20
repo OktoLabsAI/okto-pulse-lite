@@ -7,6 +7,7 @@ import json
 
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
+    CHECKLIST_TRANSPORT_EVIDENCE,
     FORMAL_RECEIPT_REMOVAL_EVIDENCE,
     MCP_GROUPS,
     VERIFIED_FORMAL_REMOVALS,
@@ -72,6 +73,33 @@ SPEC_DEPENDENCY_MUTATION_FIELDS = {
     "expected_spec_edition": "body.expected_spec_edition under the native concurrency fence",
     "idempotency_key": "body.idempotency_key, partitioned by Board and authenticated actor ID and type",
 }
+
+CHECKLIST_EXECUTION_SCOPE = {
+    "board_id": "path.board_id within the accessible Board",
+    "spec_id": "path.spec_id within that Board",
+    "spec_edition": "body.spec_edition for the frozen Spec edition",
+    "expected_spec_version": "body.expected_spec_version for the native version fence",
+}
+CHECKLIST_REST_FIELDS = {
+    "get_checklist_binding": {
+        "board_id": "path.board_id. The Board binding route uses target_type=spec and phase=spec_validation",
+        "spec_id": "when supplied, path.spec_id on checklist-state. Read binding from its response",
+    },
+    "start_checklist_execution": {
+        **CHECKLIST_EXECUTION_SCOPE,
+        "binding_version": "body.binding_version for the effective Spec binding",
+    },
+    "submit_checklist_execution": {
+        **CHECKLIST_EXECUTION_SCOPE,
+        "execution_id": "path.execution_id and matching body.execution_id",
+        "item_results": "body.item_results with all ten native item IDs, outcomes, anchors and rationales",
+    },
+    "get_checklist_receipt": {
+        "board_id": "path.board_id within the accessible Board",
+        "receipt_id": "path.receipt_id under that Board",
+    },
+}
+
 
 REST_FIELD_VERIFICATION = {
     **{
@@ -1610,6 +1638,20 @@ def main() -> None:
                 old_envelope_names_requiring_field_mapping=[],
                 removed_public_input_fields=sorted(before),
                 verification=FORMAL_RECEIPT_REMOVAL_EVIDENCE,
+            )
+        if short_name in CHECKLIST_REST_FIELDS:
+            fields = CHECKLIST_REST_FIELDS[short_name]
+            routes, _, _ = VERIFIED_REST_DESTINATIONS[short_name]
+            if before != fields.keys():
+                raise ValueError(f"Incomplete REST field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[],
+                rest_operations=[
+                    {"method": method, "path": path}
+                    for method, path in (route.split(":", 1) for route in routes)
+                ],
+                rest_field_mapping=fields,
+                verification=CHECKLIST_TRANSPORT_EVIDENCE,
             )
         if short_name in REST_FIELD_VERIFICATION:
             report, fields = REST_FIELD_VERIFICATION[short_name]

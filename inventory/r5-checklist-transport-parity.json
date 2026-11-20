@@ -1,0 +1,102 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "K17",
+    "A44",
+    "A46",
+    "A47",
+    "A92"
+  ],
+  "scope": "Four legacy checklist tools at five existing REST routes. Both execution and submission orders run against the same disposable SQLite fixture. Each transport receives a local actor with the same identity through fixture authentication. The native commands, transactions and transport serialization run without substitution. The Spec is Approved before starting, which is valid on the tagged baseline and Lite. A44 remains partial.",
+  "pinned_comparison": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "fixture": "Tag's own SQLAlchemy test fixture, with the same two-case probe adapted to its module names.",
+    "passed": 2,
+    "junit": {
+      "path": "D:/tmp/r5q/checklist-transport-tag/junit.xml",
+      "sha256": "da3dade4e4b08a336a44db81f507fed240e3c857904ba1e331fc449047579929"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/checklist-transport-tag/pytest.log",
+      "sha256": "b3eaefe356eecfdbc21e1a313ddcdd5e17045d7e9346d3db16730b36b52c73ef"
+    }
+  },
+  "lite_source": {
+    "runtime_source_commit": "647bb1f6a38ce92a7d892ff504fa1961a2981f13",
+    "test": "tests/test_sqlalchemy_checklist.py::test_checklist_retained_rest_matches_native_mcp_over_sqlite",
+    "test_file": {
+      "path": "tests/test_sqlalchemy_checklist.py",
+      "sha256": "e8f17ea353e45eb155ae35ef6d7c01659ef583b69378388fb4601bd5a180ec53"
+    },
+    "passed": 54,
+    "junit": {
+      "path": "D:/tmp/r5q/checklist-transport-final/junit.xml",
+      "sha256": "61a5c474878ea243765143436c5f7d59bacf3f0c0cf175a9249e81ef58b75c1b"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/checklist-transport-final/pytest.log",
+      "sha256": "4046d23c099d87a08a99b947dddba3cce68357b15de29cbbb33881a709629106"
+    }
+  },
+  "isolated_wheel": {
+    "source_commit": "647bb1f6a38ce92a7d892ff504fa1961a2981f13",
+    "wheel": {
+      "path": "D:/tmp/r5q/about-scroll-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "f8d57b5c760320c4f63b4ebb156bd09c8503437821619b88ad21406985a59d10"
+    },
+    "passed": 2,
+    "junit": {
+      "path": "D:/tmp/r5q/checklist-transport-installed/junit.xml",
+      "sha256": "b9b59043da8d0b29bb4ee3acf3fc02b8adcee67cec71f1cea8414409cc8c12f9"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/checklist-transport-installed/pytest.log",
+      "sha256": "6a7a211892fe3adff3f71122524f6cc74ff7a246532506c9573e08498759db2f"
+    }
+  },
+  "installed_registration": {
+    "legacy_tools": 290,
+    "public_lite_tools": 19,
+    "rest_routes": 457,
+    "legacy_rest_operations_removed": 0,
+    "mcp_audit": {
+      "path": "D:/tmp/r5q/checklist-transport-registry/crosswalk.json",
+      "sha256": "596cbfb16aa3b7e8ec15a49780210de1e3e1798b8a590bafe058d2e9eba6f1ee"
+    },
+    "rest_audit": {
+      "path": "D:/tmp/r5q/checklist-transport-registry/rest.json",
+      "sha256": "cba54c627ffa302fa3b6d4599b5533d72dc088677cbe9a6a0bc35f0c0f14ca6c"
+    }
+  },
+  "operations": {
+    "okto_pulse_get_checklist_binding": {
+      "installed_rest_routes": [
+        "GET /api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+        "GET /api/v1/boards/{board_id}/specs/{spec_id}/checklist-state"
+      ],
+      "observed_behavior": "Returns the active Board binding or the Spec binding frozen before a later Board update. After unwrapping MCP data and renaming revision to expected_revision, all binding fields match."
+    },
+    "okto_pulse_start_checklist_execution": {
+      "installed_rest_routes": [
+        "POST /api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions"
+      ],
+      "observed_behavior": "REST returns HTTP 201 and the complete native execution payload. Replaying through the other transport preserves the execution ID. A stale binding gives HTTP 409 with the same stable code, retryability and details as the native MCP error."
+    },
+    "okto_pulse_submit_checklist_execution": {
+      "installed_rest_routes": [
+        "POST /api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions/{execution_id}/submit"
+      ],
+      "observed_behavior": "REST returns HTTP 200 and the complete native submit payload. Submitting the ten items and replaying through the other transport preserves the result ID. The database has one execution and ten item rows."
+    },
+    "okto_pulse_get_checklist_receipt": {
+      "installed_rest_routes": [
+        "GET /api/v1/boards/{board_id}/checklist-receipts/{receipt_id}"
+      ],
+      "observed_behavior": "The complete persisted receipt matches, including all ten results, binding digest and head revision. A different accessible Board returns HTTP 404 with checklist_receipt_not_found, which is the reason code in the native MCP not_found envelope."
+    }
+  },
+  "crosswalk_rows_marked_pending": 126,
+  "original_databases": "The test setup used only in-memory SQLite and scratch directories."
+}

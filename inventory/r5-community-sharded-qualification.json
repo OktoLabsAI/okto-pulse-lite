@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the nineteenth completed shard. Each observed failure through this checkpoint passed its targeted retest. The twentieth shard has started.",
+  "scope": "Community qualification through the twentieth completed shard. Each observed failure through this checkpoint passed its targeted retest. The twenty-first shard has started.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -1027,11 +1027,34 @@
       "skipped": 3,
       "passed": 4734
     },
-    "twentieth_started_shard": {
-      "event": "shard_started",
+    "twentieth_completed_shard": {
+      "event": "shard_finished",
       "pid": 39284,
+      "exit": 0,
+      "seconds": 3361.828,
+      "output_sha256": "7a9e72e5a5a36f6ae05b073432b1aa6176451c5380bf9e9346c011c4b47fc91c",
       "shard": "20",
-      "expected": 229
+      "expected": 229,
+      "junit_sha256": "430610dcb2bfba31e58f0bf980f02a3578107e158f6d17d2c2e14de97e92f640",
+      "results": {
+        "tests": 229,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "first_twenty_shard_results": {
+      "tests": 4999,
+      "failures": 33,
+      "errors": 0,
+      "skipped": 3,
+      "passed": 4963
+    },
+    "twenty_first_started_shard": {
+      "event": "shard_started",
+      "pid": 17728,
+      "shard": "21",
+      "expected": 260
     }
   }
 }
