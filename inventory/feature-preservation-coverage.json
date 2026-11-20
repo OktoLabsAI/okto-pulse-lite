@@ -2,8 +2,8 @@
   "total_inventory": 30319,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26718,
-    "MODIFY": 3598,
+    "KEEP": 26717,
+    "MODIFY": 3599,
     "REMOVE": 3
   },
   "surfaces": {
@@ -34235,8 +34235,10 @@
       "evidence": []
     },
     "files:core:tests/kg_schema_testing.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-grafx-query-pool-fixture-cleanup.json"
+      ]
     },
     "files:core:tests/knowledge_governance_test_data.py": {
       "disposition": "KEEP",
@@ -50680,7 +50682,8 @@
     "test_baseline:community:tests/test_authored_learning_debt_recovery.py#test_debt_reconciliation_rolls_back_with_failed_relational_ack": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-learning-scope-history-reconciliation.json"
+        "inventory/r5-learning-scope-history-reconciliation.json",
+        "inventory/r5-grafx-query-pool-fixture-cleanup.json"
       ]
     },
     "test_baseline:community:tests/test_authored_learning_debt_recovery.py#test_recovered_authored_projection_closes_its_technical_debt": {
@@ -59981,7 +59984,9 @@
     },
     "test_baseline:community:tests/test_learning_materialization_writer.py#test_authored_materialization_keeps_birth_and_replays_literal_revision": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-grafx-query-pool-fixture-cleanup.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_materialization_writer.py#test_conditional_append_failure_compensates_new_graph_node": {
       "disposition": "MODIFY",

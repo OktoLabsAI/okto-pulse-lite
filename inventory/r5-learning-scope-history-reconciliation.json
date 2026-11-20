@@ -106,5 +106,6 @@
     "newly_failed_cases": [],
     "earlier_series_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "scratch_run": true
-  }
+  },
+  "later_query_pool_qualification": "inventory/r5-grafx-query-pool-fixture-cleanup.json"
 }

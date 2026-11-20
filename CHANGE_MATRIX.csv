@@ -8357,7 +8357,7 @@ files:core:tests/fixtures/sprint_permission_retirement_baseline.json,core,tests/
 files:core:tests/global_graph_testing.py,core,tests/global_graph_testing.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/guideline_native_fixtures.py,core,tests/guideline_native_fixtures.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/kg_registry_testing.py,core,tests/kg_registry_testing.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/kg_schema_testing.py,core,tests/kg_schema_testing.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/kg_schema_testing.py,core,tests/kg_schema_testing.py,,MODIFY,M01/K15/K17,Release dedicated Grafx query participants when disposing a test graph composition.
 files:core:tests/knowledge_governance_test_data.py,core,tests/knowledge_governance_test_data.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/logical_transfer_testing.py,core,tests/logical_transfer_testing.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/mcp_runtime_testing.py,core,tests/mcp_runtime_testing.py,,KEEP,DEFAULT KEEP,Baseline preservation

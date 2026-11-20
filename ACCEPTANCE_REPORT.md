@@ -436,6 +436,13 @@ failures. The fenced checkpoint change corrected the focused lifecycle test.
 The combined run still reports pool admission failures.
 [Grafx reader preparation evidence](inventory/r5-grafx-query-reader-preparation.json).
 
+The instrumented prefix passed 36 cases and stopped at the first previously
+failing case. Grafx reported errno 24 while opening read-only index files.
+The paired teardown check observed one open participant in each dedicated
+query pool after the previous cleanup, and zero in both pools after the fix.
+The five Learning modules are running again with the corrected test fixture.
+[Grafx query pool cleanup evidence](inventory/r5-grafx-query-pool-fixture-cleanup.json).
+
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field

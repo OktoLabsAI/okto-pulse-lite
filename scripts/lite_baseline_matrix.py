@@ -1006,6 +1006,9 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("core", "tests/kg_schema_testing.py"): (
+        "M01/K15/K17", "Release dedicated Grafx query participants when disposing a test graph composition.",
+    ),
     ("core", "tests/test_kg_query_contract_v1.py"): (
         "M01/K17", "Resolve the relocated native Knowledge Graph tool documentation for the machine-readable contract checks.",
     ),
