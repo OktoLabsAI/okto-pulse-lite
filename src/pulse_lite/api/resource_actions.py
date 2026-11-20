@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, ConfigDict
 
 from core.application.artifact_propagation import ArtifactResourceSelectionError
+from core.application.errors import CARD_RESOURCE_READ_ONLY_MESSAGE, CardOperationError
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.mcp_mockups_copy_lists import (
@@ -19,8 +20,6 @@ from core.application.use_cases.mcp_mockups_copy_lists import (
 from core.domain.spec_content_lock import SpecLockedError
 from core.models.schemas import MockupAnnotation
 from core.repositories import PulseUnitOfWork
-from core.services import CARD_RESOURCE_READ_ONLY_MESSAGE
-from core.services.card_errors import CardOperationError
 from core.services.effective_resource_propagation import ResourceLineageResolutionError
 from pulse_lite.api.auth_deps import require_user
 from pulse_lite.api.deps import get_unit_of_work

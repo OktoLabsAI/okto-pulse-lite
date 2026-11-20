@@ -22,10 +22,8 @@ from core.application.use_cases.code_traceability_kg_access import (
 )
 from core.domain.code_traceability_kg import CODE_TRACEABILITY_KG_READ_PERMISSIONS
 from core.kg.consolidation_transaction import commit_consolidation_transaction, record_consolidation_hold
-from core.kg.guarded_write import GuardedWriteError
 from core.kg.primitives import (
     KGPrimitiveError,
-    _require_open_session,
     abort_consolidation,
     add_edge_candidate,
     add_node_candidate,
@@ -53,6 +51,7 @@ from core.kg.schemas import (
 )
 from core.ports.authentication import Principal
 from core.repositories import UnitOfWorkFactory
+from core.services.application_kg import GuardedWriteError, require_open_consolidation_session
 from pulse_lite.api.auth_deps import require_agent_principal
 from pulse_lite.api.deps import _request_unit_of_work, get_unit_of_work_factory, require_agent_board_access
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
@@ -132,7 +131,7 @@ def _session_errors(*, session_id: str | None = None):
 async def _require_board_session(
     board_id: str, session_id: str, actor: ActorContext, *, committing: bool = False,
 ) -> None:
-    await _require_open_session(
+    await require_open_consolidation_session(
         session_id, actor.actor_id, board_id=board_id, allow_pending_commit=committing,
     )
 

@@ -15,6 +15,7 @@ from fastapi import APIRouter, Body, Depends, HTTPException, status
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from pulse_lite.api.deps import get_unit_of_work
+from core.application.errors import AmendmentCoverageNotFoundError, CardOperationError
 from core.application.use_cases.admin_catalog import (
     AssociateAmendmentRevisionCommand,
     AssociateAmendmentRevisionUseCase,
@@ -40,7 +41,6 @@ from core.services.amendment_revision_api import (
     AmendmentRevisionApiError,
     reject_bypass_fields,
 )
-from core.services.card_errors import AmendmentCoverageNotFoundError, CardOperationError
 from core.services.bug_regression_scenarios import CoverageBasis
 from core.services.gate_contracts import GateContractError
 

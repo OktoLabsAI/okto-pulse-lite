@@ -130,6 +130,17 @@ async def begin_consolidation(*args: Any, **kwargs: Any) -> Any:
     return await _begin(*args, **kwargs)
 
 
+async def require_open_consolidation_session(
+    session_id: str, agent_id: str, *, board_id: str, allow_pending_commit: bool = False,
+) -> None:
+    """Check the Board, owner and state of the session at the inbound boundary."""
+    from core.kg.primitives import _require_open_session
+
+    await _require_open_session(
+        session_id, agent_id, board_id=board_id, allow_pending_commit=allow_pending_commit,
+    )
+
+
 async def propose_reconciliation(*args: Any, **kwargs: Any) -> Any:
     from core.kg.primitives import propose_reconciliation as _propose
 

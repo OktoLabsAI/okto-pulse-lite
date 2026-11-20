@@ -1364,7 +1364,10 @@ FILE_DELTAS = {
     ("community", "tests/test_global_discovery_recovery_installed_e2e.py"): ("M01/R07", "Pin the native registry to the measured Core v0.4.3 inventory for installed recovery verification."),
     ("community", "tests/test_a1_cold_start_registry_injection.py"): ("M01/R07", "Check runtime registry injection in the relocated startup module and preserve the paired probe guard."),
     ("community", "tests/test_af21_core_import_boundary.py"): ("M01/R07", "Exercise both source layouts and retain deterministic private import diagnostics."),
-    ("community", "src/okto_pulse/community/adapters/adapter_provenance.py"): ("M01/R07", "Find the monorepo from the relocated adapter when auditing its provenance."),
+    ("community", "src/okto_pulse/community/adapters/adapter_provenance.py"): (
+        "M01/M02/R07/R08/K17",
+        "Audit the relocated adapter and verify the named Core contracts used by retained REST workflows.",
+    ),
     ("community", "src/okto_pulse/community/adapters/core_import_boundary.py"): ("M01/R07", "Scan the actual adapter package, including in the monorepo."),
     ("community", "src/okto_pulse/community/saas_closure.py"): ("M01/R07", "Resolve the relocated audit checkout and accept its single wheel."),
     ("community", "tests/test_f14_distribution_packaging.py"): ("M01/R07", "Verify the merged manifest, lock, wheel, installed app and Core import restrictions."),
@@ -1373,6 +1376,17 @@ FILE_DELTAS = {
     ("core", "tests/test_boundary_audit_12.py"): ("M01/R07", "Check that the import gate reports the actual module name for both forbidden edition namespaces."),
     ("core", "tests/test_r05e_dependency_conformance.py"): ("M01/R07", "Verify the real Lite Core path and distribution metadata alongside legacy fixtures."),
     ("core", "src/okto_pulse/core/application/boundary/adapter_provenance.py"): ("M01/R07", "Audit the relocated adapter sources without scanning unrelated files."),
+    ("core", "src/okto_pulse/core/application/boundary/public_contract_manifest.py"): (
+        "M01/M02/R07/R08/K17",
+        "Declare the individual native graph contracts used by the retained REST handlers.",
+    ),
+    ("core", "src/okto_pulse/core/application/errors.py"): (
+        "M01/M02/K17", "Expose the existing amendment coverage error through the application error facade.",
+    ),
+    ("core", "src/okto_pulse/core/services/application_kg.py"): (
+        "M01/M02/M14/R08/K17",
+        "Expose the existing Board, agent and state check for an open consolidation session.",
+    ),
     ("core", "src/okto_pulse/core/application/boundary/layer_resolver.py"): ("M01/R07", "Classify relocated Core files and modules by the original layer rules."),
     ("core", "src/okto_pulse/core/application/boundary/repository_checkout.py"): ("M01/R07", "Resolve package paths in monorepo and paired source trees."),
     ("core", "src/okto_pulse/core/application/boundary/saas_closure_report.py"): ("M01/R07", "Audit the source and the selected Lite wheel in both distribution ownership and Core conformance."),
