@@ -15,7 +15,6 @@ from core.kg.query_response_budget import (
     enforce_query_response_budget,
     round_kg_numbers,
 )
-from core.kg.retrieve_critic import run_reflective_query
 from core.kg.tier_power import TierPowerError
 from core.ports.kg_query_policy import KGQueryPolicy
 
@@ -121,6 +120,7 @@ async def execute_reflective_query(
 ) -> dict[str, Any]:
     """Run a validated query after the transport authorizes the agent and board."""
     from core.kg.interfaces import get_kg_registry
+    from core.kg.retrieve_critic import run_reflective_query
 
     registry = get_kg_registry()
     deadline_ms = policy.effective_timeout(arguments.deadline_ms)
