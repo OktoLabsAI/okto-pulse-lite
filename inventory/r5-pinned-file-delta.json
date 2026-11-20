@@ -1,695 +1,109 @@
 {
-  "candidate_commit": "4633c9a1ab1d93afcc7a0a7eb788f8bdae02986b",
-  "change_matrix_git_blob": "5fbdd82f3be5dab2dbe8d275de89d436fef7d43a",
+  "candidate_commit": "9d918fc91e55984272d8da6a182076e564e5bd63",
+  "change_matrix_git_blob": "565f0c8b8b0265dd809afefae31872ce0082909d",
   "pinned_git_files": 5338,
   "pinned_file_outcomes": {
     "KEEP": {
       "identical": 1956,
-      "recorded_namespace_rewrite": 1680
+      "recorded_namespace_rewrite": 1677
     },
     "MODIFY": {
       "changed": 125,
       "recorded_namespace_rewrite": 866,
       "identical": 317,
-      "further_changes_after_namespace_rewrite": 364,
+      "further_changes_after_namespace_rewrite": 367,
       "destination_missing": 30
     }
   },
   "keep_files_requiring_review": [],
-  "m01_files_requiring_review_beyond_namespace_rewrite": [
-    {
-      "id": "files:core:src/okto_pulse/core/application/use_cases/admin_catalog.py",
-      "candidate_path": "src/core/application/use_cases/admin_catalog.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "7f878d29c1c5c9411b128030b05cdf2c188b68da",
-      "candidate_blob": "6685412d95af867a5b95712e20508714f23cba8d"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/application/use_cases/create_board.py",
-      "candidate_path": "src/core/application/use_cases/create_board.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "ea75e453b06057bbbfbc9d14cd2a25399311d7ca",
-      "candidate_blob": "537ae28f9e546dc404e4a7c0c3fd8376e3282688"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py",
-      "candidate_path": "src/core/application/use_cases/guidelines_crud.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "338225d813de0bbd962179cf24d8cde94afaaccb",
-      "candidate_blob": "7ebcac1cabaa303008184fedbadd5565adc95839"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/application/use_cases/lineage_query.py",
-      "candidate_path": "src/core/application/use_cases/lineage_query.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "c3afe79842de8bc441427820c5161ec0152871e1",
-      "candidate_blob": "8b53d0fdbc6c1dc520f829d740561e99e204f62b"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/application/use_cases/mcp_collaboration.py",
-      "candidate_path": "src/core/application/use_cases/mcp_collaboration.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "f1d6d278fe238325f442d5283621e99a44f306b8",
-      "candidate_blob": "04488d9349172c8998aba0c46b63c1047c458f43"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/application/use_cases/spec_dependencies.py",
-      "candidate_path": "src/core/application/use_cases/spec_dependencies.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "76b5362d918ef5655a9ddbcff17c7d9ea4dea140",
-      "candidate_blob": "5e3825b89d4ceccfe8858b300e5ee12171902962"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/domain/delivery_inventory.py",
-      "candidate_path": "src/core/domain/delivery_inventory.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "74b287670d685aafd9037c55a8731b75b39f6dae",
-      "candidate_blob": "2769c93cbe3986ec0934f7219b7f482b97ac3944"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/domain/refinement_source_compatibility.py",
-      "candidate_path": "src/core/domain/refinement_source_compatibility.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "508bd92fa08264fbdf441bf03778c6b679a67bc3",
-      "candidate_blob": "aa548ceebb2dd77565e15d0856512d97663db685"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/kg/query_response_budget.py",
-      "candidate_path": "src/core/kg/query_response_budget.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "44e57a22500aca87afac0d9580ab1e92836faca3",
-      "candidate_blob": "4fa32c63b5aac40490a276e9ee74947fa3907f8f"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/kg/rebuild_audit.py",
-      "candidate_path": "src/core/kg/rebuild_audit.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "594995ae05bb720b526c695bb8fe92e06623918e",
-      "candidate_blob": "cfb5110ba8e3ed2a66c37bcc75a64e7b9d839e29"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/kg/stress_runner.py",
-      "candidate_path": "src/core/kg/stress_runner.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "09213bbbbbc7f76af00e6407d8fdb5263fb8b1c1",
-      "candidate_blob": "bb1484a91cc64fe535cc3458e09ff6e96357489e"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/mcp/kg_query_safety.py",
-      "candidate_path": "src/core/mcp/kg_query_safety.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "3cf988a394529a180162eaf2b2c5d73d8b5bae22",
-      "candidate_blob": "4932a8904d561199ceb0d1d83480d34500a91d6f"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/mcp/resources/reference/tools_catalog.md",
-      "candidate_path": "src/core/mcp/resources/reference/tools_catalog.md",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "aafcc5ce31dbeb9de35001e7702878b80831d630",
-      "candidate_blob": "33ea907d8427fda9d02f531e199b472d6516b168"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/models/lineage_query.py",
-      "candidate_path": "src/core/models/lineage_query.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "e17b46112aa457d2c6f94c017a94f3c878f63728",
-      "candidate_blob": "d35fc87c563cd1ad8bf5dfac63fdccde93ff4c73"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/ports/lineage_query.py",
-      "candidate_path": "src/core/ports/lineage_query.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "3ab28508eea5c37f8faba9481433c6e2e0a509f6",
-      "candidate_blob": "43c372d055783dbfcaab464532f220c240dae55c"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/services/lineage_query.py",
-      "candidate_path": "src/core/services/lineage_query.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "ac6561de8c97746e398c478b824e12b09fcf6bed",
-      "candidate_blob": "a965dbf56a08474752768d99c452c1c62ff7d4be"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/services/spec_dependency.py",
-      "candidate_path": "src/core/services/spec_dependency.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "6a748bcc035ab8477a443c13ead82d98e978d664",
-      "candidate_blob": "595f3351b1b3914b9c8f9662a64adac1d0d3c097"
-    },
-    {
-      "id": "files:core:src/okto_pulse/core/services/spec_structured_entities.py",
-      "candidate_path": "src/core/services/spec_structured_entities.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "2e132a076863ee1509a54e7e624f1b03804d04eb",
-      "candidate_blob": "6a8a9d08ddd9b53ba8640bb6776f6c79b9f1c2b5"
-    },
-    {
-      "id": "files:core:tests/test_kg_relevance_dynamic.py",
-      "candidate_path": "upstream/core/tests/test_kg_relevance_dynamic.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "95084cab127e78d41d5f7b4d8d4e02d2c2daf062",
-      "candidate_blob": "5c35f354bf40fb96327e6438a85fc88be7dd9ba5"
-    },
-    {
-      "id": "files:core:tests/test_kg_transaction.py",
-      "candidate_path": "upstream/core/tests/test_kg_transaction.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "869e4446bb7d2ef3a0f56e35f37dc8bb0afa2b1f",
-      "candidate_blob": "cc0646e1035d8afe7e39660ee212590d1b16945e"
-    },
-    {
-      "id": "files:core:tests/test_mcp_resources.py",
-      "candidate_path": "upstream/core/tests/test_mcp_resources.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "1a2ffa231d4e042ef60443e0820cfbfa9b058f16",
-      "candidate_blob": "815918ae56b4c86ebbd89989bf98e02cdce20c37"
-    },
-    {
-      "id": "files:core:tests/test_mcp_tools_catalog_drift.py",
-      "candidate_path": "upstream/core/tests/test_mcp_tools_catalog_drift.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "78a3156112a0bc96af2b255ac62ce1853f8fb9d1",
-      "candidate_blob": "a39795b0abcc1003faf867727dba37b59e404844"
-    },
-    {
-      "id": "files:core:tests/test_preflight_design_system_doc.py",
-      "candidate_path": "upstream/core/tests/test_preflight_design_system_doc.py",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "2bd8f98ad174dd46d507adf1356589114725b382",
-      "candidate_blob": "7be74d2e68664eb1014dc2b9e49001f34c11a35a"
-    },
-    {
-      "id": "files:core:tests/test_preflight_resource_drift_guard.py",
-      "candidate_path": "upstream/core/tests/test_preflight_resource_drift_guard.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "705b4dfb2e491dda5a597b4797ac054d43a0a4c3",
-      "candidate_blob": "365517acce5be8b32cc1c4005d74dc2e96f168d6"
-    },
-    {
-      "id": "files:core:tests/test_pulse_status_scenario_runner.py",
-      "candidate_path": "upstream/core/tests/test_pulse_status_scenario_runner.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "3bd84d704f44994a4636d537b5111baff78af334",
-      "candidate_blob": "f9be73ae76bf530393c3cab63ff8fdd26f4cc3f3"
-    },
-    {
-      "id": "files:core:tests/test_r1_budget_gate.py",
-      "candidate_path": "upstream/core/tests/test_r1_budget_gate.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "1393fc06b45912e335191c5959abc1a8ae390d4f",
-      "candidate_blob": "bc0838e09f3fa1a4e7fde29340b1f0c53332fb33"
-    },
-    {
-      "id": "files:core:tests/test_r1_degraded_kg_fallback_gate.py",
-      "candidate_path": "upstream/core/tests/test_r1_degraded_kg_fallback_gate.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "28ca571a0f2af636a5e0f2c6a8c93fdd02c0247a",
-      "candidate_blob": "9ca7610c47decf1e7e39bb4717654b08fc762b42"
-    },
-    {
-      "id": "files:core:tests/test_r6_refinements_decoupled_mode.py",
-      "candidate_path": "upstream/core/tests/test_r6_refinements_decoupled_mode.py",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "9ac1d7fc578cbb9ad3a62f554c7d8ec078e5342c",
-      "candidate_blob": "00a37a8b80f17dea4586929f4c5b105ca5b61e0d"
-    },
-    {
-      "id": "files:core:tests/test_readiness_native_scenarios.py",
-      "candidate_path": "upstream/core/tests/test_readiness_native_scenarios.py",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "5035eefa9f33c80bb88c4cf6556799bbbd079bd8",
-      "candidate_blob": "4caffa149bcd9d39395fc31605925de1890d0919"
-    },
-    {
-      "id": "files:core:tests/test_resource_gate_na_inheritance.py",
-      "candidate_path": "upstream/core/tests/test_resource_gate_na_inheritance.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "49254d2e0c3f6c4b0c8ed2167852e16b1fc3c691",
-      "candidate_blob": "55b5d73085fb66bced510a8dc057720f70747853"
-    },
-    {
-      "id": "files:community:.gitattributes",
-      "candidate_path": ".gitattributes",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "b09c216343061892acec0248aa19e8b3b238eaed",
-      "candidate_blob": "adc706687789257a0978e1b905130fcfccc87255"
-    },
-    {
-      "id": "files:community:.gitignore",
-      "candidate_path": ".gitignore",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "02e51f093eebfa7348e5ddbf8d5d43909e5f0358",
-      "candidate_blob": "f529ace96ce1e76992ec156ef46a447b63f9334c"
-    },
-    {
-      "id": "files:community:README.md",
-      "candidate_path": "README.md",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "117910274c627265d6ae461d046db4800695fd10",
-      "candidate_blob": "444d0e6632ef5e41a5500d6bb25e6a5c3b07cb90"
-    },
-    {
-      "id": "files:community:frontend/scripts/sync-frontend-dist.mjs",
-      "candidate_path": "frontend/scripts/sync-frontend-dist.mjs",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "7a4524036d13a3d9a3e7c091620c42bf1aa4ea11",
-      "candidate_blob": "96f19f749025f8cfccc04cabeb4b76ab565c4214"
-    },
-    {
-      "id": "files:community:frontend/scripts/write-frontend-contract.mjs",
-      "candidate_path": "frontend/scripts/write-frontend-contract.mjs",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "762629ff6f94b429ca44de667ccbf8707cd581e0",
-      "candidate_blob": "4d3bb10650a0d14824f7bf79e3368a0dee070f6a"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/adapters/amendment_storage_upgrade.py",
-      "candidate_path": "src/pulse_lite/adapters/amendment_storage_upgrade.py",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "457268e128e08efec96709dfee5ee7ab1e368752",
-      "candidate_blob": "5ba365255fb08b7802cc360268c80c6f2044d287"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/adapters/current_relational_schema.py",
-      "candidate_path": "src/pulse_lite/adapters/current_relational_schema.py",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "cef1da6ec99361fb72f4aebcb856ba8434358a45",
-      "candidate_blob": "150fbc582934709d4a26dbb9da24d6b1fcb96fe5"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/adapters/distribution_compatibility.py",
-      "candidate_path": "src/pulse_lite/adapters/distribution_compatibility.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "0d313323eae96ece1b2c10ab4200403b9aba41e6",
-      "candidate_blob": "e6972180d9c58e6d81e5711fc447f0482a33f0ca"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/adapters/grafx_board_storage.py",
-      "candidate_path": "src/pulse_lite/adapters/grafx_board_storage.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "12d873157d2a68a46ffc7aa1fd6a4cb97b22908a",
-      "candidate_blob": "f1b251cfeea114a3f28262656932737f5d0b5f05"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/adapters/historical_relational_schema.py",
-      "candidate_path": "src/pulse_lite/adapters/historical_relational_schema.py",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "bd03f5d55b4a2a3f5839248090a2b6808319913c",
-      "candidate_blob": "4ebfaed1c9f27d02209cbbda16ece2d02c5282b5"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/adapters/package_version.py",
-      "candidate_path": "src/pulse_lite/adapters/package_version.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "45a3f928dd13b1ccb60b840b98d1eed52638c7ba",
-      "candidate_blob": "f904975d64ea299294862b3933641fa49e13b4b4"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/adapters/rebuild_audit_storage.py",
-      "candidate_path": "src/pulse_lite/adapters/rebuild_audit_storage.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "99aa8b517e1a33a2aacb95164cd36c0bacf45463",
-      "candidate_blob": "a91bab4cb2734e087fd2fba0dabd8088ec8b1dfa"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_lineage_query.py",
-      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_lineage_query.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "89a40a087923bd30c0f61d9c32270154fc48aac2",
-      "candidate_blob": "e3d3f45e93aeb063f3b1daaf06b922f029c756fe"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/adapters/sqlalchemy_models.py",
-      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_models.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "6385ccc54b233bda827b27ff6ada3c9429513576",
-      "candidate_blob": "d83b2b150ebd9be85d0cad076ba893c26e0d3a0c"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/adapters/sqlite_only_boundary.py",
-      "candidate_path": "src/pulse_lite/adapters/sqlite_only_boundary.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "4978bbc33b5f505a3f44258e8cfd848368c0df8d",
-      "candidate_blob": "35a5792296afe23d3099c07eb350b5ca08294c1f"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/app.py",
-      "candidate_path": "src/pulse_lite/app.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "fceb3cf873a3529309825f8d4de88e240e0f742c",
-      "candidate_blob": "a17afdd2237382b6342fca3aeef84bcc9c8b6c2d"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "a4032b6a98bb5be57a4025e0d99479bf5ace433c",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-727SXJPM-rwA_xPQy.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/chunk-727SXJPM-rwA_xPQy.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "f4f8209396c8b5c48c9f698cfbcf11d8bc200c8a",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "e63f229d997706898a7c822f2e21d0e10178e0cb",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "af5e33357140016e9c89750afa9a25dd7069229b",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "af5e33357140016e9c89750afa9a25dd7069229b",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-BM42HDAG-zfBc0CPQ.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/dagre-BM42HDAG-zfBc0CPQ.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "26e202f50c817e0190c48a3fede4d7b67302c19a",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "73de4804f370a9a9abb71ef21f6be701e4153ed7",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "3fccb883de969f907fd7561bbeeecc7ef19af46e",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "14b622d53ae74cddc7b10efd3df1e0314dbc4a13",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "9bb1632a8175da959331fe10e77e2d236f36faaa",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "36e1b2962232bb140bed1fe608b36893e02cb094",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "815e6dc96eede0bd905d3281341056532ae83624",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "252d24fec6fad6ed6c945a6465e19fbc044f8a5b",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/index-ChlOiHX9.css",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/index-ChlOiHX9.css",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "d307b758c561a9d6b9619e3e358e12b2d9ac532e",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/index-gtAlzE4A.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "3be5867ecb8e3a54852c00fc26827c4e501fb8d8",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "3a79f2ecfb6e6b7e2356689ade77490be5871750",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "8140a4edaf9c6cfb57f702c7dbbf7c86c7585529",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "1ba2df3de2c18daef228d08c5493b8766d6014e7",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "863ada4d147d6840b0e8297a6917cb894daccfd0",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "fed63b818d85aea2a70f60e6420d43fcc62dba1d",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "c9d4c5a6f69e9492b47103ce40f52450233cfc6f",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "2e4cf30f45c64999b7606e771dd4a81d939026d8",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "28ad82ee5b1cac536f6613d5fe8ddf6f8a4e6057",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "61e7b82dc399d7db44842387a15c720b96d1118c",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "e5263bbbdf49525f22dadd0d5fb57d59e1081d31",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "1190c222ba1cc58a8462767478c1016d0cc21c82",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "e8c705f46ffc7705692b87ebcfc5166884e63dee",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "bfa6cc218747618c0282158e7d5c1a8ada9de15a",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "0acee699a679fd71129ae2e2a0ae61205bed50b4",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js",
-      "candidate_path": "src/pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js",
-      "authority": "M01",
-      "observed": "destination_missing",
-      "baseline_blob": "c37ab7f901f343ba650672a8bee26c2bcc939942",
-      "candidate_blob": null
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/index.html",
-      "candidate_path": "src/pulse_lite/frontend_dist/index.html",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "54bf6ee851207296cf26754a26e6b3b84db5bb52",
-      "candidate_blob": "62759741d07e46ab800c865397709a8ef28d54da"
-    },
-    {
-      "id": "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json",
-      "candidate_path": "src/pulse_lite/frontend_dist/pulse-frontend-contract.json",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "c0b09b6b68d6ed0acf75a6c2e6c892c65e7c04a7",
-      "candidate_blob": "93b1f9db9ad0b6d58fe463e87a2daa1175e3997c"
-    },
-    {
-      "id": "files:community:tests/test_f15_sqlite_only_boundary.py",
-      "candidate_path": "tests/test_f15_sqlite_only_boundary.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "dba836baf33fa9dcb041d0cd0ef40c3dacceb5be",
-      "candidate_blob": "cbbb786adf0ea1966f73ef9c20956676ab44c02c"
-    },
-    {
-      "id": "files:community:tests/test_kg_events_adapter.py",
-      "candidate_path": "tests/test_kg_events_adapter.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "9fe9ace45406483621538da19195425feea44927",
-      "candidate_blob": "a47b403186b8a6dd056650406d046edec5dc4c22"
-    },
-    {
-      "id": "files:community:tests/test_kg_events_hub_wiring.py",
-      "candidate_path": "tests/test_kg_events_hub_wiring.py",
-      "authority": "M01",
-      "observed": "changed",
-      "baseline_blob": "d7e96776dc21aafbfb611545cfef22494c0d38c8",
-      "candidate_blob": "7995664f2aad9d2d2e206e1153b9f72ec8abccba"
-    },
-    {
-      "id": "files:community:tests/test_kgd01_wal_only_recovery.py",
-      "candidate_path": "tests/test_kgd01_wal_only_recovery.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "856fb3d9fb197b1b9808145fa224d33fbb528f92",
-      "candidate_blob": "7eb28d1a3124802aed4cdc9944c34cfd49bf765e"
-    },
-    {
-      "id": "files:community:tests/test_runtime_composition_builder.py",
-      "candidate_path": "tests/test_runtime_composition_builder.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "9c34a69f0b87fa4465239332d69bd163879d1cd0",
-      "candidate_blob": "b2cda6f59b36aeb0ef1e58aec9df055223808293"
-    },
-    {
-      "id": "files:community:tests/test_skb_b10_policy_transition_rest.py",
-      "candidate_path": "tests/test_skb_b10_policy_transition_rest.py",
-      "authority": "M01",
-      "observed": "further_changes_after_namespace_rewrite",
-      "baseline_blob": "6015baa77dd2dac4eabefed75678c60d43ad4f92",
-      "candidate_blob": "0f14d66d885636db58c180294403496ab95d9773"
-    }
+  "m01_files_requiring_review_beyond_namespace_rewrite": [],
+  "verified_file_review_ids": [
+    "files:core:src/okto_pulse/core/application/use_cases/admin_catalog.py",
+    "files:core:src/okto_pulse/core/application/use_cases/create_board.py",
+    "files:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py",
+    "files:core:src/okto_pulse/core/application/use_cases/lineage_query.py",
+    "files:core:src/okto_pulse/core/application/use_cases/mcp_collaboration.py",
+    "files:core:src/okto_pulse/core/application/use_cases/spec_dependencies.py",
+    "files:core:src/okto_pulse/core/domain/delivery_inventory.py",
+    "files:core:src/okto_pulse/core/domain/refinement_source_compatibility.py",
+    "files:core:src/okto_pulse/core/kg/query_response_budget.py",
+    "files:core:src/okto_pulse/core/kg/rebuild_audit.py",
+    "files:core:src/okto_pulse/core/kg/stress_runner.py",
+    "files:core:src/okto_pulse/core/mcp/kg_query_safety.py",
+    "files:core:src/okto_pulse/core/mcp/resources/reference/tools_catalog.md",
+    "files:core:src/okto_pulse/core/models/lineage_query.py",
+    "files:core:src/okto_pulse/core/ports/lineage_query.py",
+    "files:core:src/okto_pulse/core/services/lineage_query.py",
+    "files:core:src/okto_pulse/core/services/spec_dependency.py",
+    "files:core:src/okto_pulse/core/services/spec_structured_entities.py",
+    "files:core:tests/test_kg_relevance_dynamic.py",
+    "files:core:tests/test_kg_transaction.py",
+    "files:core:tests/test_mcp_resources.py",
+    "files:core:tests/test_mcp_tools_catalog_drift.py",
+    "files:core:tests/test_preflight_design_system_doc.py",
+    "files:core:tests/test_preflight_resource_drift_guard.py",
+    "files:core:tests/test_pulse_status_scenario_runner.py",
+    "files:core:tests/test_r1_budget_gate.py",
+    "files:core:tests/test_r1_degraded_kg_fallback_gate.py",
+    "files:core:tests/test_r6_refinements_decoupled_mode.py",
+    "files:core:tests/test_readiness_native_scenarios.py",
+    "files:core:tests/test_resource_gate_na_inheritance.py",
+    "files:community:.gitattributes",
+    "files:community:.gitignore",
+    "files:community:README.md",
+    "files:community:frontend/scripts/sync-frontend-dist.mjs",
+    "files:community:frontend/scripts/write-frontend-contract.mjs",
+    "files:community:src/okto_pulse/community/adapters/amendment_storage_upgrade.py",
+    "files:community:src/okto_pulse/community/adapters/current_relational_schema.py",
+    "files:community:src/okto_pulse/community/adapters/distribution_compatibility.py",
+    "files:community:src/okto_pulse/community/adapters/grafx_board_storage.py",
+    "files:community:src/okto_pulse/community/adapters/historical_relational_schema.py",
+    "files:community:src/okto_pulse/community/adapters/package_version.py",
+    "files:community:src/okto_pulse/community/adapters/rebuild_audit_storage.py",
+    "files:community:src/okto_pulse/community/adapters/sqlalchemy_lineage_query.py",
+    "files:community:src/okto_pulse/community/adapters/sqlalchemy_models.py",
+    "files:community:src/okto_pulse/community/adapters/sqlite_only_boundary.py",
+    "files:community:src/okto_pulse/community/app.py",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-727SXJPM-rwA_xPQy.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-BM42HDAG-zfBc0CPQ.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/index-ChlOiHX9.css",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js",
+    "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js",
+    "files:community:src/okto_pulse/community/frontend_dist/index.html",
+    "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json",
+    "files:community:tests/test_f15_sqlite_only_boundary.py",
+    "files:community:tests/test_kg_events_adapter.py",
+    "files:community:tests/test_kg_events_hub_wiring.py",
+    "files:community:tests/test_kgd01_wal_only_recovery.py",
+    "files:community:tests/test_runtime_composition_builder.py",
+    "files:community:tests/test_skb_b10_policy_transition_rest.py"
   ],
+  "stale_file_review_ids": [],
   "scope": "Git modes and blobs at the pinned source paths and established destinations. Namespace rewrites are checked against the existing relocation manifest. Semantic equivalence and authorized changes beyond those rewrites require separate evidence.",
   "retained_test_delta_review": {
     "prior_candidate_commit": "8c95b340b703599a81f458862d1d8c62cff354a1",
@@ -1189,5 +603,11 @@
       }
     ],
     "scope": "Compare test sources after the recorded namespace rewrite. This review classified edits and found no removed test declarations in these 34 files."
+  },
+  "completed_m01_review": {
+    "prior_candidate_commit": "4633c9a1ab1d93afcc7a0a7eb788f8bdae02986b",
+    "verified_files": 84,
+    "specific_authority_assignments": 58,
+    "evidence": "inventory/r5-m01-file-review.json"
   }
 }

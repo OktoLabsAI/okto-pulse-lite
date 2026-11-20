@@ -17859,7 +17859,9 @@
     },
     "files:community:.gitattributes": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:.github/CODEOWNERS": {
       "disposition": "KEEP",
@@ -17891,7 +17893,9 @@
     },
     "files:community:.gitignore": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:.playwright-cli/card-E2E-0-4-3-Implement-isolated-delivery-classifier-complete.md": {
       "disposition": "KEEP",
@@ -19967,7 +19971,9 @@
     },
     "files:community:README.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:SECURITY.md": {
       "disposition": "KEEP",
@@ -20355,11 +20361,15 @@
     },
     "files:community:frontend/scripts/sync-frontend-dist.mjs": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:frontend/scripts/write-frontend-contract.mjs": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:frontend/src/App.tsx": {
       "disposition": "KEEP",
@@ -25614,7 +25624,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/amendment_storage_upgrade.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/board_rebuild_ingestion.py": {
       "disposition": "MODIFY",
@@ -25680,7 +25692,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/current_relational_schema.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/current_schema_guards.py": {
       "disposition": "MODIFY",
@@ -25716,7 +25730,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/distribution_compatibility.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/embedding.py": {
       "disposition": "MODIFY",
@@ -25796,7 +25812,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/grafx_board_storage.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/grafx_board_vector_search.py": {
       "disposition": "MODIFY",
@@ -26002,7 +26020,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/historical_relational_schema.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/human_task_submissions.py": {
       "disposition": "MODIFY",
@@ -26110,7 +26130,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/package_version.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/permission_policy.py": {
       "disposition": "MODIFY",
@@ -26150,7 +26172,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/rebuild_audit_storage.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/rebuild_effects.py": {
       "disposition": "MODIFY",
@@ -26424,11 +26448,15 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_lineage_query.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_models.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_parent_artifact.py": {
       "disposition": "MODIFY",
@@ -26561,7 +26589,8 @@
     "files:community:src/okto_pulse/community/adapters/sqlite_only_boundary.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-fixed-reconciliation.json"
+        "inventory/r5-community-fixed-reconciliation.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlite_outbox_event_bus.py": {
@@ -26924,7 +26953,9 @@
     },
     "files:community:src/okto_pulse/community/app.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/auth.py": {
       "disposition": "MODIFY",
@@ -26968,7 +26999,9 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/array-BifhSqXX.js": {
       "disposition": "MODIFY",
@@ -27008,11 +27041,15 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-727SXJPM-rwA_xPQy.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-BSJP7CBP-ixL7P0PJ.js": {
       "disposition": "MODIFY",
@@ -27052,11 +27089,15 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/cose-bilkent-S5V4N54A-DburZpQV.js": {
       "disposition": "MODIFY",
@@ -27068,7 +27109,9 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-BM42HDAG-zfBc0CPQ.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-Bx709z4p.js": {
       "disposition": "MODIFY",
@@ -27076,11 +27119,15 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-KO2AKTUF-BEdSJKRk.js": {
       "disposition": "MODIFY",
@@ -27088,11 +27135,15 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/dist-Beqw4fXJ.js": {
       "disposition": "MODIFY",
@@ -27100,7 +27151,9 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/eventmodeling-FCH6USID-2F5gwpjH.js": {
       "disposition": "MODIFY",
@@ -27108,11 +27161,15 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/gitGraph-WXDBUCRP-qkCa_mTh.js": {
       "disposition": "MODIFY",
@@ -27128,11 +27185,15 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/index-ChlOiHX9.css": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/info-J43DQDTF---7BOnfc.js": {
       "disposition": "MODIFY",
@@ -27140,11 +27201,15 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/journeyDiagram-JHISSGLW-DTHWzh7u.js": {
       "disposition": "MODIFY",
@@ -27152,7 +27217,9 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/katex-B11obVnJ.js": {
       "disposition": "MODIFY",
@@ -27176,7 +27243,9 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/oktolabs-icon-CTo2UV0H.svg": {
       "disposition": "MODIFY",
@@ -27196,7 +27265,9 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/pulse-icon-DpkC5foU.svg": {
       "disposition": "MODIFY",
@@ -27204,7 +27275,9 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/radar-GUYGQ44K-DU9f2ZHP.js": {
       "disposition": "MODIFY",
@@ -27212,7 +27285,9 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/rough.esm-CSKSodPl.js": {
       "disposition": "MODIFY",
@@ -27220,11 +27295,15 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/src-BKR-Ap-5.js": {
       "disposition": "MODIFY",
@@ -27232,15 +27311,21 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/treeView-BLDUP644-CdQGG7Jz.js": {
       "disposition": "MODIFY",
@@ -27252,7 +27337,9 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/wardley-L42UT6IY-g8ecCPEa.js": {
       "disposition": "MODIFY",
@@ -27260,19 +27347,27 @@
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/index.html": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:community:src/okto_pulse/community/inbound/__init__.py": {
       "disposition": "MODIFY",
@@ -28441,7 +28536,8 @@
     "files:community:tests/test_f15_sqlite_only_boundary.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-fixed-reconciliation.json"
+        "inventory/r5-community-fixed-reconciliation.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:community:tests/test_f16_saas_closure.py": {
@@ -29035,13 +29131,15 @@
     "files:community:tests/test_kg_events_adapter.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:community:tests/test_kg_events_hub_wiring.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:community:tests/test_kg_events_poll.py": {
@@ -29113,7 +29211,8 @@
     "files:community:tests/test_kgd01_wal_only_recovery.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:community:tests/test_knowledge_propagation_adapter.py": {
@@ -30065,7 +30164,8 @@
     "files:community:tests/test_runtime_composition_builder.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-fixed-reconciliation.json"
+        "inventory/r5-community-fixed-reconciliation.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:community:tests/test_runtime_settings_rest_retirement.py": {
@@ -30187,7 +30287,8 @@
     "files:community:tests/test_skb_b10_policy_transition_rest.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-fixed-reconciliation.json"
+        "inventory/r5-community-fixed-reconciliation.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:community:tests/test_skb_b11_default_guideline_community.py": {
@@ -33109,7 +33210,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/admin_catalog.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/agent_crud.py": {
       "disposition": "MODIFY",
@@ -33217,7 +33320,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/create_board.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/decision_impact.py": {
       "disposition": "MODIFY",
@@ -33261,7 +33366,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/human_task_submission.py": {
       "disposition": "MODIFY",
@@ -33301,7 +33408,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/lineage_query.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/list_boards_for_agent.py": {
       "disposition": "MODIFY",
@@ -33323,7 +33432,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_collaboration.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_ideation_crud.py": {
       "disposition": "MODIFY",
@@ -33419,7 +33530,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/spec_dependencies.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/stories_crud.py": {
       "disposition": "MODIFY",
@@ -33563,7 +33676,9 @@
     },
     "files:core:src/okto_pulse/core/domain/delivery_inventory.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/delivery_progress.py": {
       "disposition": "MODIFY",
@@ -33763,7 +33878,9 @@
     },
     "files:core:src/okto_pulse/core/domain/refinement_source_compatibility.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/requirement_lint.py": {
       "disposition": "MODIFY",
@@ -34641,7 +34758,9 @@
     },
     "files:core:src/okto_pulse/core/kg/query_response_budget.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/query_rewrite/__init__.py": {
       "disposition": "MODIFY",
@@ -34681,7 +34800,9 @@
     },
     "files:core:src/okto_pulse/core/kg/rebuild_audit.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/rebuild_confirmation.py": {
       "disposition": "MODIFY",
@@ -34817,7 +34938,9 @@
     },
     "files:core:src/okto_pulse/core/kg/stress_runner.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/tier_power.py": {
       "disposition": "MODIFY",
@@ -34905,7 +35028,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/kg_query_safety.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/kg_query_tools.py": {
       "disposition": "MODIFY",
@@ -35132,7 +35257,8 @@
     "files:core:src/okto_pulse/core/mcp/resources/reference/tools_catalog.md": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-mcp-source-verification.json"
+        "inventory/r5-native-mcp-source-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/transitions.md": {
@@ -35264,7 +35390,9 @@
     },
     "files:core:src/okto_pulse/core/models/lineage_query.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/models/quality_assessment.py": {
       "disposition": "MODIFY",
@@ -35584,7 +35712,9 @@
     },
     "files:core:src/okto_pulse/core/ports/lineage_query.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/ports/materialization_health.py": {
       "disposition": "MODIFY",
@@ -36150,7 +36280,9 @@
     },
     "files:core:src/okto_pulse/core/services/lineage_query.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/main.py": {
       "disposition": "MODIFY",
@@ -36252,7 +36384,9 @@
     },
     "files:core:src/okto_pulse/core/services/spec_dependency.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/spec_dependency_observability.py": {
       "disposition": "MODIFY",
@@ -36280,7 +36414,9 @@
     },
     "files:core:src/okto_pulse/core/services/spec_structured_entities.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/story_permissions.py": {
       "disposition": "MODIFY",
@@ -39259,7 +39395,8 @@
     "files:core:tests/test_kg_relevance_dynamic.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-mcp-source-verification.json"
+        "inventory/r5-native-mcp-source-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_kg_requirement_reference_identity.py": {
@@ -39397,7 +39534,8 @@
     "files:core:tests/test_kg_transaction.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-mcp-source-verification.json"
+        "inventory/r5-native-mcp-source-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_kg_write_barrier_wiring.py": {
@@ -39692,7 +39830,8 @@
     "files:core:tests/test_mcp_resources.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-mcp-source-verification.json"
+        "inventory/r5-native-mcp-source-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_mcp_rest_parity.py": {
@@ -39714,7 +39853,8 @@
     "files:core:tests/test_mcp_tools_catalog_drift.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-mcp-source-verification.json"
+        "inventory/r5-native-mcp-source-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_mcp_traceability_report.py": {
@@ -39862,13 +40002,15 @@
     "files:core:tests/test_preflight_design_system_doc.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-mcp-source-verification.json"
+        "inventory/r5-native-mcp-source-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_preflight_resource_drift_guard.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-mcp-source-verification.json"
+        "inventory/r5-native-mcp-source-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_presets.py": {
@@ -39960,7 +40102,8 @@
     "files:core:tests/test_pulse_status_scenario_runner.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-readiness-scenario-verification.json"
+        "inventory/r5-readiness-scenario-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_quality_assessment_currentness.py": {
@@ -40359,12 +40502,15 @@
     },
     "files:core:tests/test_r1_budget_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:tests/test_r1_degraded_kg_fallback_gate.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-mcp-source-verification.json"
+        "inventory/r5-native-mcp-source-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_r1_tool_compaction.py": {
@@ -40494,7 +40640,8 @@
     "files:core:tests/test_r6_refinements_decoupled_mode.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-mcp-source-verification.json"
+        "inventory/r5-native-mcp-source-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_r6_test1_kb_propagation_context_counts.py": {
@@ -40527,7 +40674,9 @@
     },
     "files:core:tests/test_readiness_native_scenarios.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-m01-file-review.json"
+      ]
     },
     "files:core:tests/test_readiness_read_models.py": {
       "disposition": "KEEP",
@@ -40630,7 +40779,8 @@
     "files:core:tests/test_resource_gate_na_inheritance.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-mcp-source-verification.json"
+        "inventory/r5-native-mcp-source-verification.json",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_resource_gate_service.py": {

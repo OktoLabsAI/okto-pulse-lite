@@ -1352,6 +1352,92 @@
       "pid": 47288,
       "shard": "23",
       "expected": 90
+    },
+    "twenty_third_shard_early_focused_retest": {
+      "scope": "The original mixed and partial native-report fixtures fail on both tags and the Lite control when signing without a reservation. The fixtures now persist the scenarios before reserving and publish the signed result through the native currentness store. Original criterion-specific proof and partial-coverage assertions continue to run. The full frozen group remains active.",
+      "candidate_commit": "9d918fc91e55984272d8da6a182076e564e5bd63",
+      "r5_source_control": {
+        "tests": 5,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0,
+        "failed_cases": [
+          "test_mixed_authenticated_report_current_credit[demonstration-native_schema]",
+          "test_mixed_authenticated_report_current_credit[inspection-native_schema]",
+          "test_mixed_authenticated_report_current_credit[static_analysis-native_schema]",
+          "test_operational_partial_failure_never_becomes_coverage[False-native_schema]",
+          "test_operational_partial_failure_never_becomes_coverage[True-native_schema]"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard23-verification-control/junit.xml",
+          "sha256": "f954bc214ec1f31c217c4de816bb9495f8f631183b70dae211dd5bc1b86d46fe"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard23-verification-control/pytest.log",
+          "sha256": "8133f494f2607fbf67ab496af7fd228d5e248f3e6259501bba9b5fa2d0ce37a7"
+        }
+      },
+      "tagged_community": {
+        "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "tests": 5,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0,
+        "failed_cases": [
+          "test_mixed_authenticated_report_current_credit[demonstration-native_schema]",
+          "test_mixed_authenticated_report_current_credit[inspection-native_schema]",
+          "test_mixed_authenticated_report_current_credit[static_analysis-native_schema]",
+          "test_operational_partial_failure_never_becomes_coverage[False-native_schema]",
+          "test_operational_partial_failure_never_becomes_coverage[True-native_schema]"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard23-verification-tag/junit.xml",
+          "sha256": "55ccdb0ed38cac3e2db4c11037ebed47651e224c5b03ba235301616052deb9f7"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard23-verification-tag/pytest.log",
+          "sha256": "adc5759966fe7e8dd715c8bbcdd3e44229b2229f2b46407c7f9b8ecfe13288c3"
+        }
+      },
+      "r5_source_retest": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 5,
+        "failed_cases": [],
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard23-verification-reconciled/junit.xml",
+          "sha256": "6832b221e1c8b2a509e36e3409d3092b3de32e9b280f139e6369260a134753ba"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard23-verification-reconciled/pytest.log",
+          "sha256": "8bb94e4cfebbf427bcf99252f21d2933f15f84305e5e8a550ff05eed4f8fe849"
+        }
+      },
+      "isolated_wheel_retest": {
+        "wheel_source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+        "wheel": {
+          "path": "D:/tmp/r5q/shard21-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08"
+        },
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 7,
+        "failed_cases": [],
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard23-verification-installed/junit.xml",
+          "sha256": "96a33bfe81103e3553f6c9977a1238ef66acc54bb3330f58d355cfe974f788ec"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard23-verification-installed/pytest.log",
+          "sha256": "f6022977d2ec41f755d1ace11283677a91ea95c7fba1693d6db4215c3b67c280"
+        }
+      }
     }
   }
 }

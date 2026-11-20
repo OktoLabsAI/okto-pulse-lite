@@ -57,11 +57,15 @@ It verified byte-identical KEEP files and exact M01 namespace rewrites by
 their recorded hashes. The matrix now explicitly covers the consolidated
 Core manifest and lock, the Mermaid build commands and the reviewed fixture
 changes. Reviewing the 34 test files with additional edits classified 53
-file and test rows. The updated file audit found no remaining KEEP paths
-with changes beyond the recorded namespace rewrite. It lists 84 files
-whose M01 classification still needs a review of additional changes. A03,
-A04, A68 and A92 remain open pending broader behavioral and authority evidence.
+file and test rows. The updated file audit verifies all 84 remaining M01
+follow-ups against exact Git modes and blobs, assigning more specific plan
+authority to 58 of them. The tagged and Lite frontend manifests matched
+all tracked asset digests. The packaging check verified all 80 Lite files
+and both Mermaid bundles. The source audit has no remaining KEEP or M01
+file follow-ups in its scope. A03, A04, A68 and A92 remain open for the
+behavioral and cross-surface evidence.
 [Pinned file delta audit](inventory/r5-pinned-file-delta.json).
+[File review and targeted verification](inventory/r5-m01-file-review.json).
 
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
@@ -161,6 +165,12 @@ four continuous Draft-to-Done cases used the unconfigured default database
 for that reservation. The six reproduced on the pinned tags and passed in
 Lite from source and the installed wheel after composing the fixture's
 reservation port and publishing proof through the native currentness store.
+An early retest of five cases in group 23 passed in Lite from source and
+from the isolated wheel. The original fixtures called the native report
+issuer without a reservation on the tags and the Lite control. The updated
+fixtures publish through the native currentness store and confirm that
+mixed reports earn only criterion-specific proof and partial telemetry does
+not establish coverage. The frozen group is still running.
 [Community qualification](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
