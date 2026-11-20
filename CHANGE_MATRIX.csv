@@ -5579,7 +5579,7 @@ files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts,community,front
 files:community:frontend/tests/e2e/kg-health.spec.ts,community,frontend/tests/e2e/kg-health.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts,community,frontend/tests/e2e/lineage-without-sprints.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/e2e/onboarding.spec.ts,community,frontend/tests/e2e/onboarding.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:frontend/tests/e2e/readiness-persisted.spec.ts,community,frontend/tests/e2e/readiness-persisted.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:frontend/tests/e2e/readiness-persisted.spec.ts,community,frontend/tests/e2e/readiness-persisted.spec.ts,,MODIFY,M05,Open persisted readiness through the existing Details control and verify scope denial at the Delivery summary.
 files:community:frontend/tests/fixtures/architecture-canvas.html,community,frontend/tests/fixtures/architecture-canvas.html,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/fixtures/architecture-canvas.tsx,community,frontend/tests/fixtures/architecture-canvas.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/fixtures/cognitive-center.html,community,frontend/tests/fixtures/cognitive-center.html,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -5591,7 +5591,7 @@ files:community:frontend/tests/fixtures/evidence-matrix.tsx,community,frontend/t
 files:community:frontend/tests/fixtures/lineage-canvas.html,community,frontend/tests/fixtures/lineage-canvas.html,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/fixtures/lineage-canvas.tsx,community,frontend/tests/fixtures/lineage-canvas.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/fixtures/readiness-persisted.html,community,frontend/tests/fixtures/readiness-persisted.html,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:frontend/tests/fixtures/readiness-persisted.tsx,community,frontend/tests/fixtures/readiness-persisted.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:frontend/tests/fixtures/readiness-persisted.tsx,community,frontend/tests/fixtures/readiness-persisted.tsx,,MODIFY,M05,Model the preserved Delivery Summary API alongside the persisted readiness projection in the browser fixture.
 files:community:frontend/tests/unit/forceLayout.bench.test.ts,community,frontend/tests/unit/forceLayout.bench.test.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/unit/forceLayout.test.ts,community,frontend/tests/unit/forceLayout.test.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/unit/frontendContract.test.mjs,community,frontend/tests/unit/frontendContract.test.mjs,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9210,7 +9210,7 @@ files:core:tests/test_projection_precommit_sqlite_release.py,core,tests/test_pro
 files:core:tests/test_projection_reference_findings.py,core,tests/test_projection_reference_findings.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_projection_supersedence.py,core,tests/test_projection_supersedence.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_public_contract_manifest.py,core,tests/test_public_contract_manifest.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_pulse_status_scenario_runner.py,core,tests/test_pulse_status_scenario_runner.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_pulse_status_scenario_runner.py,core,tests/test_pulse_status_scenario_runner.py,,MODIFY,M01,Run the retained Card status checks in isolated interpreters using the resolved Lite source tree.
 files:core:tests/test_quality_assessment_currentness.py,core,tests/test_quality_assessment_currentness.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_quality_assessment_lifecycle.py,core,tests/test_quality_assessment_lifecycle.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_quality_assessment_service.py,core,tests/test_quality_assessment_service.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9347,7 +9347,7 @@ files:core:tests/test_r_p2_03_registry_failclosed.py,core,tests/test_r_p2_03_reg
 files:core:tests/test_r_p2_06a_storage_extraction.py,core,tests/test_r_p2_06a_storage_extraction.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r_p2_06b_scheduler_extraction.py,core,tests/test_r_p2_06b_scheduler_extraction.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r_p2_06c_settings_effects_contract.py,core,tests/test_r_p2_06c_settings_effects_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_readiness_native_scenarios.py,core,tests/test_readiness_native_scenarios.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_readiness_native_scenarios.py,core,tests/test_readiness_native_scenarios.py,,MODIFY,M01,Resolve the Community test and frontend sources from the Lite monorepo or an explicit paired checkout.
 files:core:tests/test_readiness_read_models.py,core,tests/test_readiness_read_models.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_readme_live_counters_guard.py,core,tests/test_readme_live_counters_guard.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_refinement_ambiguity_gate_skip.py,core,tests/test_refinement_ambiguity_gate_skip.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9856,7 +9856,7 @@ frontend_test_files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts,c
 frontend_test_files:community:frontend/tests/e2e/kg-health.spec.ts,community,frontend/tests/e2e/kg-health.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts,community,frontend/tests/e2e/lineage-without-sprints.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/e2e/onboarding.spec.ts,community,frontend/tests/e2e/onboarding.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
-frontend_test_files:community:frontend/tests/e2e/readiness-persisted.spec.ts,community,frontend/tests/e2e/readiness-persisted.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
+frontend_test_files:community:frontend/tests/e2e/readiness-persisted.spec.ts,community,frontend/tests/e2e/readiness-persisted.spec.ts,,MODIFY,M05,Open persisted readiness through the existing Details control and verify scope denial at the Delivery summary.
 frontend_test_files:community:frontend/tests/unit/forceLayout.bench.test.ts,community,frontend/tests/unit/forceLayout.bench.test.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/unit/forceLayout.test.ts,community,frontend/tests/unit/forceLayout.test.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/unit/frontendContract.test.mjs,community,frontend/tests/unit/frontendContract.test.mjs,,KEEP,DEFAULT KEEP,Baseline preservation

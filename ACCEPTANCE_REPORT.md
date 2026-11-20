@@ -921,6 +921,16 @@ checkout layout. The Core and Community suites still require verification
 against the final candidate.
 [Broad Core result](inventory/r5-core-broad-regression.json).
 
+The earlier Core log recorded 25 Readiness scenario failures at checkout
+selection and nine Card status failures at the old source path assertion.
+The retained scenarios now use the monorepo-aware checkout resolver. The
+Card status runner verifies the loaded model's origin in its isolated child
+process. All nine Card status scenarios and ten checkout resolution cases
+passed. The full 27-scenario Readiness rerun is still in progress. The
+five independent Readiness browser cases passed after the fixture added the
+existing Delivery Summary response and the tests opened Details.
+[Scenario evidence](inventory/r5-readiness-scenario-verification.json).
+
 The full pinned Core suite completed with 11,175 passes, 138 failures,
 10 skips and 4,459 errors. The session fixture attributed 4,458 setup errors
 to a test changing the process-level `DATABASE_URL` away from the isolated

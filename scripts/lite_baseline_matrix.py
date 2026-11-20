@@ -1020,6 +1020,18 @@ FILE_DELTAS = {
     ("community", "tests/test_data_home_identity.py"): (
         "M12", "Isolate default database identity checks from the surrounding test runner configuration.",
     ),
+    ("core", "tests/test_pulse_status_scenario_runner.py"): (
+        "M01", "Run the retained Card status checks in isolated interpreters using the resolved Lite source tree.",
+    ),
+    ("core", "tests/test_readiness_native_scenarios.py"): (
+        "M01", "Resolve the Community test and frontend sources from the Lite monorepo or an explicit paired checkout.",
+    ),
+    ("community", "frontend/tests/fixtures/readiness-persisted.tsx"): (
+        "M05", "Model the preserved Delivery Summary API alongside the persisted readiness projection in the browser fixture.",
+    ),
+    ("community", "frontend/tests/e2e/readiness-persisted.spec.ts"): (
+        "M05", "Open persisted readiness through the existing Details control and verify scope denial at the Delivery summary.",
+    ),
     **{
         ("core", f"src/okto_pulse/core/{path}"): SPEC_VALIDATION_DELTA
         for path in (
@@ -1662,14 +1674,22 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
         raise ValueError("Duplicate surface in change matrix")
     order = sorted(matrix, key=lambda row: row["id"])
     write_csv(ROOT / "CHANGE_MATRIX.csv", " ".join(fields), order)
-    write_json(INVENTORY / "feature-preservation-coverage.json", {
+    coverage_path = INVENTORY / "feature-preservation-coverage.json"
+    recorded = read_json(coverage_path)["surfaces"] if coverage_path.is_file() else {}
+    coverage = {}
+    for row in order:
+        identity, disposition = row["id"], row["disposition"]
+        previous = recorded.get(identity, {})
+        evidence = previous.get("evidence", []) if previous.get("disposition") == disposition else []
+        coverage[identity] = {"disposition": disposition, "evidence": evidence}
+    write_json(coverage_path, {
         "total_inventory": len(ids),
         "status": "PENDING acceptance evidence",
         "dispositions": {
             disposition: sum(row["disposition"] == disposition for row in order)
             for disposition in ("KEEP", "MODIFY", "REMOVE", "UNDECIDED_BLOCKING")
         },
-        "surfaces": {row["id"]: {"disposition": row["disposition"], "evidence": []} for row in order},
+        "surfaces": coverage,
     })
 
 

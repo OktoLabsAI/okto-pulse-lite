@@ -128,6 +128,13 @@ Spec revision and blocking count and opens the criterion and scenario details.
 The dashboard loads this projection when the section is opened.
 [Installed Board contract comparison](../inventory/r5-board-scope-progress-openapi-diff.json).
 
+The retained Card status and Readiness scenario runners resolve the
+Community test sources from the monorepo or an explicitly configured
+checkout. The Card runner isolates nested Pytest runs and checks the Core
+model's source path in the child process. The Readiness browser fixture
+supplies the native Delivery Summary route and exercises the existing
+Details control. [Tests and source comparison](../inventory/r5-readiness-scenario-verification.json).
+
 ## Reviewer attribution and Q&A
 
 Board settings retain the historical fields. A saved reviewer mode of

@@ -206,3 +206,11 @@ restored Story with its edited description and verified it after restart.
 [Tagged captures](output/playwright/r5-kanban-preservation/baseline).
 [Lite captures](output/playwright/r5-kanban-preservation/lite).
 [Paired Kanban and Stories verification](inventory/r5-kanban-preservation-verification.json).
+
+The persisted Readiness browser suite passed five cases using the original
+Delivery components. The fixture supplies the Delivery Summary response,
+and the browser opens Details through the existing button. The cases
+verify the atomic change from generation g1 to g2, scope isolation,
+independent Spec failures and accessible phase and freshness labels.
+The 100 warm fixture openings had a maximum of 397.6 ms against the
+one-second bound. [Browser measurements](inventory/r5-readiness-scenario-verification.json).

@@ -2,8 +2,8 @@
   "total_inventory": 30315,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26793,
-    "MODIFY": 3519,
+    "KEEP": 26788,
+    "MODIFY": 3524,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -22329,8 +22329,10 @@
       "evidence": []
     },
     "files:community:frontend/tests/e2e/readiness-persisted.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "files:community:frontend/tests/fixtures/architecture-canvas.html": {
       "disposition": "KEEP",
@@ -22377,8 +22379,10 @@
       "evidence": []
     },
     "files:community:frontend/tests/fixtures/readiness-persisted.tsx": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "files:community:frontend/tests/unit/forceLayout.bench.test.ts": {
       "disposition": "KEEP",
@@ -36853,8 +36857,10 @@
       "evidence": []
     },
     "files:core:tests/test_pulse_status_scenario_runner.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "files:core:tests/test_quality_assessment_currentness.py": {
       "disposition": "KEEP",
@@ -37401,7 +37407,7 @@
       "evidence": []
     },
     "files:core:tests/test_readiness_native_scenarios.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_readiness_read_models.py": {
@@ -39437,8 +39443,10 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/tests/e2e/readiness-persisted.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/unit/forceLayout.bench.test.ts": {
       "disposition": "KEEP",
@@ -70194,39 +70202,57 @@
     },
     "test_baseline:core:tests/test_c11_repository_checkout_resolution.py#test_c11_activation_removes_legacy_roots_from_parent_and_child_paths": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_c11_repository_checkout_resolution.py#test_c11_anchor_family_falls_back_to_other_supported_layout": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_c11_repository_checkout_resolution.py#test_c11_explicit_repository_override_wins_and_is_provenanced": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_c11_repository_checkout_resolution.py#test_c11_hyphenated_anchor_family_wins_before_alternate_name": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_c11_repository_checkout_resolution.py#test_c11_invalid_explicit_override_fails_closed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_c11_repository_checkout_resolution.py#test_c11_labs_activation_removes_stale_hyphenated_roots": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_c11_repository_checkout_resolution.py#test_c11_okto_labs_anchor_selects_its_paired_family_before_stale_sibling": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_c11_repository_checkout_resolution.py#test_c11_optional_resolution_returns_none_only_without_override": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_c11_repository_checkout_resolution.py#test_c11_workspace_override_preserves_anchor_family_precedence": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_c7_card_page_item_schema.py#test_card_page_item_accepts_orm_nulls_and_reuses_domain_enums": {
       "disposition": "KEEP",
@@ -94486,39 +94512,57 @@
     },
     "test_baseline:core:tests/test_pulse_status_scenario_runner.py#PulseStatusScenarioTests.test_sc01_create_only_not_started": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_pulse_status_scenario_runner.py#PulseStatusScenarioTests.test_sc02_reject_non_planning_status": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_pulse_status_scenario_runner.py#PulseStatusScenarioTests.test_sc03_progress_and_historical_report": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_pulse_status_scenario_runner.py#PulseStatusScenarioTests.test_sc04_transition_gates_by_type": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_pulse_status_scenario_runner.py#PulseStatusScenarioTests.test_sc05_migrated_cards_do_not_gain_qualification": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_pulse_status_scenario_runner.py#PulseStatusScenarioTests.test_sc06_qualification_fences": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_pulse_status_scenario_runner.py#PulseStatusScenarioTests.test_sc07_permission_truth_table": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_pulse_status_scenario_runner.py#PulseStatusScenarioTests.test_sc08_presets_and_reconciliation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_pulse_status_scenario_runner.py#PulseStatusScenarioTests.test_sc09_return_and_migration_provenance": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_quality_assessment_currentness.py#test_combined_technical_changes_preserve_current_edition": {
       "disposition": "KEEP",
@@ -99786,71 +99830,105 @@
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc01_canonical_parity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc02_persisted_generation_integrity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc03_phase_and_history_semantics": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc04_atomic_source_and_intent": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc05_fanout_revision_and_tombstone": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc06_report_replay_and_compound_rollback": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc07_closed_snapshot_and_coalescing": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc08_external_churn_and_population_limit": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc09_deadline_and_lost_lease": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc10_cas_and_monotonic_publication": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc11_pinned_generation_cursor": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc12_staging_retention_and_evaluator_version": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc13_crash_replay_and_staging_visibility": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc14_retry_fairness_and_governed_requeue": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc15_storage_failure_and_reconciliation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc16_hot_read_and_transport_compatibility": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc17_current_access_and_cross_actor_cursor": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc18_readiness_never_authorizes_done": {
       "disposition": "KEEP",
