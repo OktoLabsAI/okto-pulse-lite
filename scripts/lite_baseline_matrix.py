@@ -356,6 +356,41 @@ AGENT_PROFILE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "kg_find_similar_decisions": (
+        ("GET:/api/v1/kg/boards/{board_id}/similar",),
+        "canonical Decision ranking with topic, top_k and minimum similarity in the REST list envelope",
+        "tests/test_grafx_composed_store_reads.py::test_rest_similar_decisions_keep_canonical_ranking",
+    ),
+    "kg_get_supersedence_chain": (
+        ("GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}",),
+        "Decision-node chain, depth and current active identifier; other legacy node types remain pending",
+        "tests/test_grafx_composed_store_reads.py::test_rest_supersedence_uses_real_core_routed_store_and_native_engine",
+    ),
+    "kg_query_cypher": (
+        ("POST:/api/v1/kg/boards/{board_id}/cypher",),
+        "board-scoped read-only execution with bound parameters, row cap and native deadline; transport projections differ",
+        "tests/test_kg_read_dispatch.py; tests/test_kg_power_rest_authorization.py; tests/test_grafx_cypher_executor.py",
+    ),
+    "kg_evaluate_bug_cognitive_closure": (
+        ("POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate",),
+        "Bug evaluation through the shared verdict service and Board scope resolved from the Bug",
+        "upstream/core/tests/test_bug_evaluate_s2.py::test_rest_bug_evaluation_matches_native_mcp_verdict",
+    ),
+    "kg_evaluate_cognitive_readiness": (
+        ("GET:/api/v1/kg/{board_id}/cognitive-readiness/items",),
+        "tracked item verdict filtered by source_ref; direct evaluation of untracked artifacts remains pending",
+        "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py::test_rest_list_keeps_projection_visible_without_completion_block",
+    ),
+    "kg_record_cognitive_skip": (
+        ("POST:/api/v1/kg/{board_id}/cognitive-readiness/skip",),
+        "human skip workflow and technical debt veto; the legacy MCP entry refuses mutation",
+        "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py::test_rest_skip_happy_terminal, test_rest_skip_409_by_dlq_no_write, test_rest_mcp_skip_parity",
+    ),
+    "kg_clear_cognitive_skip": (
+        ("POST:/api/v1/kg/{board_id}/cognitive-readiness/clear",),
+        "human reopening of a skipped item with native ledger transition; the legacy MCP entry refuses mutation",
+        "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py::test_rest_clear_reopen, test_rest_clear_409_not_skipped",
+    ),
     "get_task_conclusions": (
         ("GET:/api/v1/cards/{card_id}",),
         "full Card conclusions with Bug context and tolerant stored impact evidence",
@@ -596,6 +631,12 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_card_cross_board_hardening.py"): (
         "M01/M02/R08/K17", "Use the current Knowledge read contract and compare Card conclusions and activity with the retained native MCP readers.",
+    ),
+    ("core", "tests/test_bug_evaluate_s2.py"): (
+        "M02/M11/R08/K17", "Compare the retained REST and native MCP Bug evaluation verdict on the same persisted debt and pending item.",
+    ),
+    ("core", "tests/test_cognitive_action_center_rest_s3_3.py"): (
+        "M02/M11/R08/K17", "Seed valid cognitive ledger rows and verify skip, reopen, debt protection and a filtered verdict.",
     ),
     ("core", "tests/test_mcp_mockups_copy_lists_board_scope.py"): (
         "M02/R08/K17", "Compare retained REST snapshot entry fields with the original native MCP projection.",

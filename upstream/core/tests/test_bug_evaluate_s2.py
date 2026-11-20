@@ -219,6 +219,67 @@ async def test_ts_dbea2946_mirrors_service_readiness(tmp_path, db_factory):
 
 
 @pytest.mark.asyncio
+async def test_rest_bug_evaluation_matches_native_mcp_verdict(tmp_path, db_factory, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from core.application.use_cases import cognitive_readiness
+    from core.domain.realm import LOCAL_REALM_ID
+    from core.mcp import server as mcp_server
+    from core.runtime_registry import resolve_unit_of_work_factory
+    from mcp_runtime_testing import register_mcp_test_runtime
+    from pulse_lite.api.auth_deps import require_user
+    from pulse_lite.api.bug_cognitive_closure import router
+    from pulse_lite.api.deps import get_unit_of_work
+    from sqlalchemy_test_models import Card
+
+    board = "bug-verdict-transport"
+    actor = "owner-e"
+    store = _store(tmp_path)
+    generation = generate_kg_generation_id()
+    _seed_bug_pending(store, board, generation)
+    monkeypatch.setattr(cognitive_readiness, "_readiness_service", lambda: CognitiveReadinessService(store))
+
+    async with db_factory() as db:
+        db.add(Board(id=board, name="Bug verdict", owner_id=actor, realm_id=LOCAL_REALM_ID))
+        db.add(Card(id=UUID_A, board_id=board, title="Closed Bug", created_by=actor,
+                    status="done", card_type="bug"))
+        await db.flush()
+        await upsert_canonical_debt(
+            db, board_id=board, artifact_type="card", artifact_id=UUID_A,
+            source_ref=f"card:{UUID_A}", content_hash="h",
+            target_status="done", canonical_state="failed",
+        )
+        await db.commit()
+
+    register_mcp_test_runtime(db_factory)
+
+    async def _context(_board):
+        return SimpleNamespace(agent_id=actor, agent_name=actor, board_id=board, permissions=["*"])
+
+    async def _rest_uow():
+        async with db_factory() as db:
+            yield resolve_unit_of_work_factory().wrap(db)
+
+    monkeypatch.setattr(mcp_server, "_get_agent_ctx", _context)
+    command = await mcp_server.mcp.get_tool("okto_pulse_kg_evaluate_bug_cognitive_closure")
+    legacy = json.loads(await command.fn(board_id=board, bug_id=UUID_A, evidence=GOOD_EVIDENCE))
+    app = FastAPI()
+    app.include_router(router, prefix="/api/v1")
+    app.dependency_overrides[require_user] = lambda: actor
+    app.dependency_overrides[get_unit_of_work] = _rest_uow
+    response = TestClient(app).post(
+        f"/api/v1/bugs/{UUID_A}/cognitive-closure/evaluate", json={"evidence": GOOD_EVIDENCE},
+    )
+    assert response.status_code == 200, response.text
+    assert response.json() == legacy
+    assert legacy["blocking"] is True
+    assert legacy["readiness_effect"] == "blocking_technical"
+    assert legacy["precedence_explanation"]["tier"] == "canonical_debt_open"
+    item, = store.list_items(board, generation)
+    assert item.status == "pending"
+
+
+@pytest.mark.asyncio
 async def test_ts_6cc3403d_missing_bug_node_no_fabrication(tmp_path, db_factory):
     board, gen = "be-nonode", generate_kg_generation_id()
     await _board(db_factory, board)

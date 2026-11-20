@@ -412,8 +412,8 @@ installed from the pinned repositories.
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
-descriptions in the Delivery report input. Twenty-eight legacy tools now
-have explicit destinations across 39 installed REST operations. The 42
+descriptions in the Delivery report input. Thirty-five legacy tools now
+have explicit destinations across 46 installed REST operations. The 42
 Story, Topic and derivation tests and 152 Quality Assessment and
 policy-waiver tests passed. The follow-up passed 116 Spec, scenario and
 regression tests and two comparisons of persisted Ideation and Refinement
@@ -429,9 +429,19 @@ tests passed. The REST profile and Board member routes cover the local
 operator. The legacy self-profile calls derive the agent from the MCP
 credential. The 20 Card tests passed, including comparative readback
 of stored Bug conclusions and Card-scoped activity details. Board-wide
-activity filters and cursor mapping remain open. A44 remains partial
-with 29 REST/UI-only rows that still need a route candidate and with
-field-level mappings in progress.
+activity filters and cursor mapping remain open.
+
+The 18 composed graph tests passed, including ranked canonical decisions
+and Decision supersedence through REST on native Grafx. The 165 graph
+dispatch, authorization, statement policy, native query and cognitive
+action tests passed. The cognitive fixture now writes complete rows
+through the existing ledger serializer. The 16 Bug evaluation tests
+passed, including the same persisted technical-debt verdict on REST and
+native MCP. The seven Knowledge mappings record their scope, including
+the REST list projection of tracked readiness items, the human skip and
+reopen operations and the read-only query. A44 remains partial with 22
+REST/UI-only rows that still need a route candidate and with field-level
+mappings in progress.
 [Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
 [scenario removal evidence](inventory/r5-scenario-rest-preservation.json).
 The separate legacy scenario-type run passed 71 tests and failed five.

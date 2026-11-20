@@ -34,6 +34,7 @@ from pulse_lite.api.cognitive_action_center import (
 from pulse_lite.api.router import api_router
 from core.kg.cognitive_readiness import CognitiveReadinessService
 from core.kg.rebuild_audit import (
+    CognitiveConsolidationItem,
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
@@ -56,17 +57,19 @@ def _seed_items(store, board, gen, specs):
     for spec in specs:
         src = spec["source_ref"]
         iid = compute_cognitive_item_id(board, gen, src)
-        d = {
-            "item_id": iid, "board_id": board, "kg_generation_id": gen,
-            "source_ref": src,
-            "artifact_type": spec.get("artifact_type", src.split(":", 1)[0]),
-            "status": spec["status"],
-            "recorded_at": spec.get("recorded_at", "2026-06-17T00:00:00+00:00"),
-        }
-        for k in ("reason_code", "revisit_at", "outcome_type"):
-            if spec.get(k) is not None:
-                d[k] = spec[k]
-        items.append(d)
+        item = CognitiveConsolidationItem(
+            item_id=iid,
+            board_id=board,
+            kg_generation_id=gen,
+            source_ref=src,
+            artifact_type=spec.get("artifact_type", src.split(":", 1)[0]),
+            status=spec["status"],
+            recorded_at=spec.get("recorded_at", "2026-06-17T00:00:00+00:00"),
+            reason_code=spec.get("reason_code"),
+            revisit_at=spec.get("revisit_at"),
+            outcome_type=spec.get("outcome_type"),
+        )
+        items.append(item.to_dict())
         if spec["status"] == CognitiveItemStatus.PENDING.value:
             pending_refs.append(src)
     record = {
@@ -430,11 +433,13 @@ async def test_rest_list_keeps_projection_visible_without_completion_block(tmp_p
     _use_store(monkeypatch, store)
     async with db_factory() as db:
         out = await _list(board, db, limit=200)
+        selected = await _list(board, db, source_ref=f"task:{UUID_T}")
     assert out["summary"]["enforcement_active"] is True
     by_art = {it["artifact_id"]: it for it in out["items"]}
     assert by_art[f"card:{UUID_A}"]["blocking"] is True
     assert by_art[f"card:{UUID_A}"]["would_block_done"] is False
     assert by_art[f"task:{UUID_T}"]["would_block_done"] is False      # task advisory
+    assert selected["items"] == [by_art[f"task:{UUID_T}"]]
 
 
 # ---------------------------------------------------------------------------

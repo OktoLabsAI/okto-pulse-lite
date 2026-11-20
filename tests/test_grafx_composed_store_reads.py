@@ -4,6 +4,7 @@ from collections import Counter
 from contextlib import contextmanager
 from statistics import median
 from time import perf_counter
+from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import pytest
@@ -13,7 +14,7 @@ from pulse_lite.adapters.grafx_relationship_layout import (
     resolve_relationship_table,
 )
 from test_grafx_composed_reads import ObservedReader
-from test_grafx_graph_store import BOARD_ID, _attrs, real_store  # noqa: F401
+from test_grafx_graph_store import BOARD_ID, DIMENSION, _attrs, real_store  # noqa: F401
 
 
 @pytest.fixture(scope="module")
@@ -221,10 +222,8 @@ def test_warm_adjacency_cost_observation(composed_graph, record_property):
     record_property("composed_warm_median_ms", round(median(composed_ms), 3))
 
 
-def test_rest_supersedence_uses_real_core_routed_store_and_native_engine(
-    composed_graph, monkeypatch
-):
-    """Transport + service + adapter; ACL denial is covered by its separate suite."""
+@pytest.fixture
+def graph_rest_client(composed_graph, monkeypatch):
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
     from pulse_lite.adapters.routed_board_graph_facades import (
@@ -261,9 +260,15 @@ def test_rest_supersedence_uses_real_core_routed_store_and_native_engine(
     )
     app.dependency_overrides[kg_routes.get_unit_of_work] = lambda: object()
     with TestClient(app) as client:
-        response = client.get(
-            f"/api/v1/kg/boards/{BOARD_ID}/supersedence/composed:right"
-        )
+        yield client, store, events, admitted
+
+
+def test_rest_supersedence_uses_real_core_routed_store_and_native_engine(
+    graph_rest_client,
+):
+    """Transport + service + adapter; ACL denial is covered by its separate suite."""
+    client, _store, events, admitted = graph_rest_client
+    response = client.get(f"/api/v1/kg/boards/{BOARD_ID}/supersedence/composed:right")
     assert response.status_code == 200, response.text
     payload = response.json()
     assert [row["id"] for row in payload["chain"]] == [
@@ -278,3 +283,37 @@ def test_rest_supersedence_uses_real_core_routed_store_and_native_engine(
     assert events and events == ["enter", "exit"] * (len(events) // 2)
     admitted.assert_awaited_once()
     assert admitted.call_args.kwargs["operation"] == "kg.query.supersedence_chain"
+
+
+def test_rest_similar_decisions_keep_canonical_ranking(graph_rest_client, monkeypatch):
+    from core.kg.interfaces import registry
+
+    client, store, events, admitted = graph_rest_client
+    embedding = [1.0, *([0.0] * (DIMENSION - 1))]
+    provider = SimpleNamespace(encode=lambda _topic: embedding)
+    monkeypatch.setattr(
+        registry, "get_kg_registry",
+        lambda: SimpleNamespace(require_embedding_provider=lambda: provider),
+    )
+    for layer in ("canonical", "working"):
+        ref = f"spec:similar-{layer}"
+        attrs = _attrs(f"{layer} decision", ref, "similar-rest", embedding=embedding)
+        attrs["graph_layer"] = layer
+        store.create_node(BOARD_ID, "Decision", f"similar:{layer}", attrs)
+
+    response = client.get(
+        f"/api/v1/kg/boards/{BOARD_ID}/similar",
+        params={"topic": "API design", "top_k": 2, "min_similarity": 0.9},
+    )
+    assert response.status_code == 200, response.text
+    payload = response.json()
+    assert payload["total"] == 1
+    decision, = payload["results"]
+    assert decision["id"] == "similar:canonical"
+    assert decision["title"] == "canonical decision"
+    assert decision["source_artifact_ref"] == "spec:similar-canonical"
+    assert decision["similarity"] == pytest.approx(1.0)
+    assert decision["combined_score"] == pytest.approx(0.75)
+    assert events and events == ["enter", "exit"] * (len(events) // 2)
+    admitted.assert_awaited_once()
+    assert admitted.call_args.kwargs["operation"] == "kg.query.similar_decisions"

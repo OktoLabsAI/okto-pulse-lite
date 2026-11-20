@@ -8510,7 +8510,7 @@ files:core:tests/test_bug_clusters_authorization.py,core,tests/test_bug_clusters
 files:core:tests/test_bug_clusters_mcp.py,core,tests/test_bug_clusters_mcp.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_bug_cognitive_closure_s2_1.py,core,tests/test_bug_cognitive_closure_s2_1.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_bug_cognitive_context_v1.py,core,tests/test_bug_cognitive_context_v1.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_bug_evaluate_s2.py,core,tests/test_bug_evaluate_s2.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_bug_evaluate_s2.py,core,tests/test_bug_evaluate_s2.py,,MODIFY,M02/M11/R08/K17,Compare the retained REST and native MCP Bug evaluation verdict on the same persisted debt and pending item.
 files:core:tests/test_bug_flow_doc_reconciliation.py,core,tests/test_bug_flow_doc_reconciliation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_bug_learning_policy.py,core,tests/test_bug_learning_policy.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_bug_origin_proxy_projection.py,core,tests/test_bug_origin_proxy_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -8595,7 +8595,7 @@ files:core:tests/test_code_traceability_kg_authorization.py,core,tests/test_code
 files:core:tests/test_code_traceability_mcp_surface.py,core,tests/test_code_traceability_mcp_surface.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_code_traceability_overlap_rebuild.py,core,tests/test_code_traceability_overlap_rebuild.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_code_traceability_settings_permissions.py,core,tests/test_code_traceability_settings_permissions.py,,MODIFY,M03/M04/M08/R01/A1-06,Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.
-files:core:tests/test_cognitive_action_center_rest_s3_3.py,core,tests/test_cognitive_action_center_rest_s3_3.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_cognitive_action_center_rest_s3_3.py,core,tests/test_cognitive_action_center_rest_s3_3.py,,MODIFY,M02/M11/R08/K17,"Seed valid cognitive ledger rows and verify skip, reopen, debt protection and a filtered verdict."
 files:core:tests/test_cognitive_action_center_s3_1.py,core,tests/test_cognitive_action_center_s3_1.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_cognitive_action_center_sections.py,core,tests/test_cognitive_action_center_sections.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_cognitive_closeout_compatibility_guardrails.py,core,tests/test_cognitive_closeout_compatibility_guardrails.py,,KEEP,DEFAULT KEEP,Baseline preservation

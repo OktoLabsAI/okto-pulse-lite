@@ -2,8 +2,8 @@
   "total_inventory": 30291,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26820,
-    "MODIFY": 3468,
+    "KEEP": 26818,
+    "MODIFY": 3470,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -34053,7 +34053,7 @@
       "evidence": []
     },
     "files:core:tests/test_bug_evaluate_s2.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_bug_flow_doc_reconciliation.py": {
@@ -34393,7 +34393,7 @@
       "evidence": []
     },
     "files:core:tests/test_cognitive_action_center_rest_s3_3.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_cognitive_action_center_s3_1.py": {
