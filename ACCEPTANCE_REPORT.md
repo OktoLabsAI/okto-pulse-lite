@@ -172,6 +172,10 @@ The updated wheel passed the external startup, restart and full-restore
 probe. Each launch served the packaged UI, kept both Board graphs ready,
 and exposed 19 MCP tools and eight resources. The local operator's topic
 persisted, and the scratch unmarked store kept its database and file list.
+The wheel with the bounded graph observation fix passed the same probe
+from a fresh install, through restart and after full restore. An archive
+comparison found all 80 bundled frontend files byte-identical to those
+from the wheel built for the 3,111-test frontend run.
 The two additional marked fixture tests passed path isolation and validation
 of the selected Grafx wheel hash before installation.
 [Current wheel smoke](inventory/r5-current-installed-wheel-smoke.json) ·

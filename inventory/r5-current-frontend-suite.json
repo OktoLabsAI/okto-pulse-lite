@@ -102,6 +102,18 @@
     "log": {
       "path": "D:/tmp/r5q/about-scroll-frontend-full/vitest.log",
       "sha256": "723e3c7d242715b438a36e4b274dc5f185a4251b3b5265fe3fdcd2650de1b50a"
+    },
+    "wheel_revalidated_with_same_frontend": {
+      "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+      "wheel": {
+        "path": "D:/tmp/r5q/shard21-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08"
+      },
+      "identical_bundled_frontend_files": 80,
+      "comparison": {
+        "path": "D:/tmp/r5q/shard21-pkg/bundled-frontend-comparison.json",
+        "sha256": "ad20c87384d3ee9e01e7f82f2c115893719db54ad28f45bf1ac6d29d9441d5c3"
+      }
     }
   }
 }
