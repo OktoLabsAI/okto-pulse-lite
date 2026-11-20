@@ -114,6 +114,11 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_evidence_v2_mcp_boundary.py": {
+        "test_execution_use_case_binds_receipt_to_full_scope",
+        "test_status_use_case_delegates_to_central_service_write_gate",
+        "test_mcp_evidence_adapter_routes_inline_replay_without_filesystem_input",
+    },
     "tests/test_card_cross_board_hardening.py": {
         "test_delete_bug_has_no_retired_lane_lookup",
     },
@@ -1686,6 +1691,9 @@ FILE_DELTAS = {
     ("core", "tests/test_af03_llm_provider_bridge_cache.py"): ("M01/R07", "Verify all registered bridge modules are scanned in the relocated Core package."),
     ("core", "tests/test_quality_resources_proposed_questions_doc.py"): (
         "M01/R07", "Resolve the relocated Core quality documentation before checking the original assertions.",
+    ),
+    ("core", "tests/test_evidence_v2_mcp_boundary.py"): (
+        "M01/R07/K15", "Compose the native verification reservation and actor attribution in retained transport tests.",
     ),
     ("core", "tests/test_conformance_suite_15.py"): ("M01/R07", "Verify the singleton gate scans both Core layouts and refuses incomplete coverage."),
     ("core", "src/okto_pulse/core/application/boundary/distribution_dependency_ownership.py"): ("M01/R07/A1-10/R08", "Audit the merged distribution and verify the owning package for each dependency, including the Mermaid parser and Lite host validator."),

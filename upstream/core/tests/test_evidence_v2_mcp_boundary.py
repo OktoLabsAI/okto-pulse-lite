@@ -17,6 +17,11 @@ from core.application.use_cases.spec_crud import (
 )
 from core.domain.enums import SpecStatus
 from core.domain.permissions import PermissionSet
+from core.domain.verification_currentness import (
+    VerificationContext,
+    VerificationReservation,
+    canonical_scenario_sha256,
+)
 from core.ports.test_evidence import (
     TestEvidenceLedgerBusyError as LedgerBusyError,
     TestEvidenceExecutionResult as EvidenceExecutionResult,
@@ -25,6 +30,11 @@ from core.ports.test_evidence import (
     register_test_evidence_write_verifier,
     reset_test_evidence_execution_issuer_for_tests,
     reset_test_evidence_write_verifier_for_tests,
+)
+from core.ports.verification_currentness import (
+    VerificationReservationRequest,
+    register_verification_reservation_port,
+    reset_verification_reservation_port_for_tests,
 )
 from core.services.test_scenario_lifecycle import (
     compute_test_scenario_semantic_sha256,
@@ -52,7 +62,19 @@ class _Issuer:
 
     async def execute(self, request):
         self.calls.append(request)
-        return EvidenceExecutionResult(self.evidence)
+        evidence = {**self.evidence, "verification_context": request.verification_context.model_dump(mode="json")}
+        return EvidenceExecutionResult(evidence)
+
+
+class _ReservationPort:
+    async def reserve(self, request: VerificationReservationRequest) -> VerificationReservation:
+        return VerificationReservation(
+            context=VerificationContext(
+                **request.scope.model_dump(), reservation_id="reservation-1", generation=1, ordinal=1,
+                scenario_sha256=request.scenario_sha256, verification_method=request.verification_method,
+            ),
+            actor_id=request.actor_id, actor_kind=request.actor_kind,
+        )
 
 
 @pytest.mark.asyncio
@@ -124,18 +146,22 @@ class _Verifier:
 class _SpecService:
     def __init__(self) -> None:
         self.calls = []
+        self.actor_kinds = []
         self.spec = SimpleNamespace(
             id="spec-1",
             board_id="board-1",
             status=SpecStatus.DRAFT,
+            edition=1,
+            version=1,
             test_scenarios=[{"id": "scenario-1", "status": "ready"}],
         )
 
     async def get_spec(self, spec_id):  # noqa: ANN001, ANN201
         return self.spec if spec_id == self.spec.id else None
 
-    async def set_test_scenario_status(self, *args):  # noqa: ANN002, ANN201
+    async def set_test_scenario_status(self, *args, actor_kind):  # noqa: ANN001, ANN002, ANN201
         self.calls.append(args)
+        self.actor_kinds.append(actor_kind)
         return {
             "scenario_id": args[2],
             "old_status": "ready",
@@ -160,9 +186,12 @@ class _BoardsService:
 def _reset_ports():
     reset_test_evidence_execution_issuer_for_tests()
     reset_test_evidence_write_verifier_for_tests()
+    reset_verification_reservation_port_for_tests()
+    register_verification_reservation_port(_ReservationPort())
     yield
     reset_test_evidence_execution_issuer_for_tests()
     reset_test_evidence_write_verifier_for_tests()
+    reset_verification_reservation_port_for_tests()
 
 
 @pytest.mark.asyncio
@@ -183,7 +212,6 @@ async def test_execution_use_case_binds_receipt_to_full_scope() -> None:
         uow=uow,
     )
 
-    assert result.evidence == evidence
     assert issuer.calls[0].board_id == "board-1"
     assert issuer.calls[0].spec_id == "spec-1"
     semantic_digest = compute_test_scenario_semantic_sha256(
@@ -195,6 +223,11 @@ async def test_execution_use_case_binds_receipt_to_full_scope() -> None:
     assert issuer.calls[0].scenario_sha256 == semantic_digest
     assert issuer.calls[0].manifest_ref == "about.json"
     assert issuer.calls[0].inline_replay is None
+    context = issuer.calls[0].verification_context
+    assert context.spec_edition == specs.spec.edition
+    assert context.scenario_sha256 == canonical_scenario_sha256(semantic_digest)
+    evidence = {**evidence, "verification_context": context.model_dump(mode="json")}
+    assert result.evidence == evidence
     assert verifier.calls == [
         {
             "board_id": "board-1",
@@ -327,11 +360,12 @@ async def test_status_use_case_delegates_to_central_service_write_gate() -> None
     evidence = {"manifest_ref": "about.json", "execution_receipt": "opaque"}
     result = await SetTestScenarioStatusUseCase().execute(
         SetTestScenarioStatusCommand("spec-1", "scenario-1", "passed", evidence),
-        actor=ActorContext("agent", "mcp", board_id="board-1"),
+        actor=ActorContext("agent", "mcp", board_id="board-1", actor_kind="agent"),
         uow=SimpleNamespace(services=SimpleNamespace(specs=specs)),
     )
     assert result.result["new_status"] == "passed"
     assert specs.calls[0][-1] == evidence
+    assert specs.actor_kinds == ["agent"]
 
 
 @pytest.mark.asyncio
@@ -420,12 +454,13 @@ async def test_mcp_evidence_adapter_routes_inline_replay_without_filesystem_inpu
         )
     )
 
+    context = issuer.calls[0].verification_context
     assert payload == {
         "success": True,
         "persisted": False,
         "scenario_persisted": False,
         "manifest_persisted": True,
-        "evidence": evidence,
+        "evidence": {**evidence, "verification_context": context.model_dump(mode="json")},
         "next_tool": "okto_pulse_update_test_scenario_status",
     }
     assert issuer.calls[0].manifest_ref is None
