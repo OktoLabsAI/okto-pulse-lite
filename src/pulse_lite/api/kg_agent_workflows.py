@@ -1,0 +1,205 @@
+"""REST destinations for the native reflective query and agent item update."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from typing import Annotated, Any, Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import BaseModel, ConfigDict, Field
+
+from core.application.use_cases.base import PermissionDeniedError
+from core.application.use_cases.code_traceability_kg_access import (
+    require_code_traceability_safe_arbitrary_query,
+)
+from core.domain.code_traceability_kg import CODE_TRACEABILITY_KG_READ_PERMISSIONS
+from core.kg.cognitive_pending_update import CognitivePendingUpdateError, update_agent_cognitive_pending_item
+from core.kg.interfaces.graph_errors import GraphError, GraphQueryTimeout
+from core.kg.interfaces.reflective_query import Adequacy, CriticAction
+from core.kg.kg_service import KGToolError
+from core.kg.query_contract import GraphLayer
+from core.kg.rebuild_audit import CognitiveItemStatus, CognitiveUnsafePayloadSurface
+from core.kg.reflective_query import ReflectiveQueryInputError, execute_reflective_query, validate_reflective_query
+from core.kg.tier_power import TierPowerError
+from core.ports.authentication import Principal
+from core.ports.kg_query_policy import KGQueryPolicy
+from pulse_lite.api import kg_routes as kg
+from pulse_lite.api.auth_deps import require_agent_principal
+from pulse_lite.api.deps import _request_unit_of_work, require_agent_board_access
+from pulse_lite.api.kg_cognitive_pending import CognitivePendingCounts
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+
+
+router = APIRouter(prefix="/kg/boards/{board_id}", tags=["knowledge-graph"])
+AgentPrincipal = Annotated[Principal, Depends(require_agent_principal)]
+
+
+class ReflectiveQueryBody(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+
+    nl_query: str
+    limit: int = Field(20, ge=1, le=100, strict=True)
+    min_confidence: float = Field(0.5, ge=0, le=1)
+    graph_layer: str = "canonical"
+    max_iterations: int = Field(3, ge=1, le=8, strict=True)
+    deadline_ms: int | None = Field(None, ge=50, le=30_000, strict=True)
+    budget_units: int = Field(10, ge=1, le=10_000, strict=True)
+
+
+class ReflectiveQueryIteration(BaseModel):
+    iteration: int
+    query_hash: str
+    adequacy: Adequacy
+    action: CriticAction
+    rationale: str
+    rows_count: int
+    result_digest: str
+    retrieval_mode: str
+    graph_version: str
+    fixed_hops: int
+    cost_units: int
+    elapsed_ms: float
+    critic_cache_hit: bool
+
+
+class ReflectiveQueryBudget(BaseModel):
+    used_units: int
+    limit_units: int
+    elapsed_ms: float
+    deadline_ms: int
+
+
+class ReflectiveQueryProvider(BaseModel):
+    identity: str
+    version: str
+
+
+class ReflectiveQueryRetrieval(ReflectiveQueryProvider):
+    graph_version: str
+
+
+class ReflectiveQueryResponse(BaseModel):
+    nodes: list[dict[str, Any]]
+    total_matches: int
+    accepted: bool
+    final_adequacy: Adequacy
+    terminal_reason: str
+    stopped_reason: str
+    iterations: list[ReflectiveQueryIteration]
+    budget: ReflectiveQueryBudget
+    critic: ReflectiveQueryProvider
+    retrieval: ReflectiveQueryRetrieval
+    applied_graph_layer: GraphLayer
+
+
+class CognitivePendingUpdateBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: str
+    consolidation_session_id: str | None = None
+    reason: str | None = None
+    summary_text: str | None = None
+    outcome_type: str | None = None
+    evidence_refs: list[str] | None = None
+    generated_candidate_decision_ids: list[str] | None = None
+    promoted_formal_decision_ids: list[str] | None = None
+
+
+class UpdatedCognitivePendingItem(BaseModel):
+    item_id: str
+    source_ref: str
+    artifact_type: str
+    status: CognitiveItemStatus
+    updated_at: str
+    updated_by_agent_id: str
+    consolidation_session_id: str | None
+    reason_code: str | None
+    outcome_type: str | None
+    evidence_refs: list[str]
+    generated_candidate_decision_ids: list[str]
+    promoted_formal_decision_ids: list[str]
+
+
+class CognitivePendingUpdateResponse(BaseModel):
+    board_id: str
+    kg_generation_id: str
+    updated: Literal[True]
+    item: UpdatedCognitivePendingItem
+    counts: CognitivePendingCounts
+
+
+@router.post("/query/reflective", response_model=ReflectiveQueryResponse)
+async def query_reflective(
+    board_id: str, body: ReflectiveQueryBody, request: Request, principal: AgentPrincipal,
+):
+    """Run the native bounded retrieval and critic loop for an assigned Board."""
+    scoped_principal = replace(principal, claims={
+        **principal.claims,
+        "permissions": ("board.read", "kg.power.natural", *CODE_TRACEABILITY_KG_READ_PERMISSIONS),
+    })
+    actor = RESTAdapterContract.actor_from_principal(scoped_principal, board_id=board_id)
+    try:
+        async with _request_unit_of_work(request, scoped_principal, write_intent=False, board_id=board_id) as uow:
+            board = await require_agent_board_access(uow, principal, board_id)
+            await kg._require_kg_operation(
+                actor, operation="kg.power.natural", uow=uow, board_id=board_id, require_board_read=True,
+            )
+            access = await kg._code_traceability_kg_read_access(actor=actor, board_id=board_id, uow=uow)
+            require_code_traceability_safe_arbitrary_query(access)
+            arguments = validate_reflective_query(board_id, **body.model_dump())
+            policy = KGQueryPolicy.from_settings(board.settings)
+            accessible_boards = await uow.services.agent_authentication.list_accessible_board_ids_for_agent(
+                principal.subject,
+            )
+        return await execute_reflective_query(
+            board_id, arguments, policy, agent_id=principal.subject, accessible_boards=accessible_boards,
+        )
+    except PermissionDeniedError as exc:
+        raise RESTAdapterContract.http_error(exc) from exc
+    except ReflectiveQueryInputError as exc:
+        raise HTTPException(422, detail={"code": exc.code, "message": str(exc), **exc.details}) from exc
+    except KGToolError as exc:
+        raise HTTPException(422, detail={"code": exc.code, "message": exc.message, "details": exc.details}) from exc
+    except GraphQueryTimeout as exc:
+        raise HTTPException(504, detail={"code": "timeout", "message": "Reflective query exceeded its deadline"}) from exc
+    except GraphError as exc:
+        return kg._graph_problem(exc)
+    except TierPowerError as exc:
+        raise HTTPException(503, detail={"code": exc.code, "message": exc.message, "details": exc.details}) from exc
+    except (RuntimeError, TypeError, ValueError) as exc:
+        raise HTTPException(503, detail={
+            "code": "reflective_provider_unavailable",
+            "message": "Reflective KG providers are unavailable or invalid",
+        }) from exc
+
+
+_UPDATE_ERROR_STATUS = {"item_not_found": 404, "human_only_reason_code": 403, "store_error": 503}
+
+
+@router.patch(
+    "/cognitive-pending/generations/{kg_generation_id}/items/{item_id}",
+    response_model=CognitivePendingUpdateResponse,
+)
+async def update_cognitive_pending_item(
+    board_id: str, kg_generation_id: str, item_id: str,
+    body: CognitivePendingUpdateBody, request: Request, principal: AgentPrincipal,
+):
+    """Update one pending item and return the generation's counts."""
+    async with _request_unit_of_work(request, principal, write_intent=False, board_id=board_id) as uow:
+        await require_agent_board_access(uow, principal, board_id)
+        scoped_principal = replace(principal, claims={**principal.claims, "permissions": ("kg.session.commit",)})
+        actor = RESTAdapterContract.actor_from_principal(scoped_principal, board_id=board_id)
+        await kg._require_kg_operation(actor, operation="kg.session.commit", uow=uow, board_id=board_id)
+    try:
+        return update_agent_cognitive_pending_item(
+            board_id=board_id, kg_generation_id=kg_generation_id, item_id=item_id,
+            agent_id=principal.subject, surface=CognitiveUnsafePayloadSurface.REST_UPDATE, **body.model_dump(),
+        )
+    except CognitivePendingUpdateError as exc:
+        raise HTTPException(_UPDATE_ERROR_STATUS.get(exc.code, 422), detail={
+            "code": exc.code, "message": str(exc), **exc.details,
+        }) from exc
+    except RuntimeError as exc:
+        raise HTTPException(503, detail={
+            "code": "cognitive_pending_unavailable", "message": "Cognitive pending ledger unavailable",
+        }) from exc

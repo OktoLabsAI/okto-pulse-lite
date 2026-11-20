@@ -387,7 +387,7 @@ def test_only_one_update_tool_definition_exists() -> None:
     from pathlib import Path
     import re
 
-    src_root = Path(__file__).parents[1] / "src"
+    src_root = Path(__file__).resolve().parents[3] / "src" / "core"
     pattern = re.compile(r"def\s+okto_pulse_kg_update_cognitive_pending_item\b")
     matches: list[Path] = []
     for path in src_root.rglob("*.py"):

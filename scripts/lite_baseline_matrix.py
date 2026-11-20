@@ -369,6 +369,11 @@ KG_ALTERNATIVES_REST = "GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}
 KG_BUG_LEARNINGS_REST = "GET:/api/v1/kg/boards/{board_id}/bug-learnings"
 KG_TAKEDOWN_REST = "GET:/api/v1/kg/boards/{board_id}/audit/takedown"
 KG_GROUNDING_REST = "POST:/api/v1/kg/boards/{board_id}/grounding"
+KG_REFLECTIVE_REST = "POST:/api/v1/kg/boards/{board_id}/query/reflective"
+KG_COGNITIVE_UPDATE_REST = (
+    "PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}"
+)
+KG_AGENT_WORKFLOW_AUTHORITY = "M02/M11/M14/R08/K15/K17"
 AGENT_MENTIONS_REST = "GET:/api/v1/boards/{board_id}/me/mentions"
 AGENT_MENTIONS_SEEN_REST = "POST:/api/v1/boards/{board_id}/me/mentions/seen"
 AGENT_MENTIONS_SUMMARY_REST = "GET:/api/v1/boards/{board_id}/me/mentions/summary"
@@ -407,6 +412,14 @@ LITE_REST_DESTINATIONS = {
         )
         for method, suffix, handler, explanation in CONSOLIDATION_REST.values()
     },
+    KG_REFLECTIVE_REST: (
+        "src/pulse_lite/api/kg_agent_workflows.py", "query_reflective",
+        (KG_AGENT_WORKFLOW_AUTHORITY, "Expose the native critic loop with Board policy and bounded retrieval."),
+    ),
+    KG_COGNITIVE_UPDATE_REST: (
+        "src/pulse_lite/api/kg_agent_workflows.py", "update_cognitive_pending_item",
+        (KG_AGENT_WORKFLOW_AUTHORITY, "Expose the native single-item agent update and its protected hold rules."),
+    ),
     AMENDMENT_COVERAGE_REST: (
         "src/pulse_lite/api/amendment_revisions.py", "confirm_amendment_coverage", AMENDMENT_COVERAGE_DELTA,
     ),
@@ -581,6 +594,16 @@ VERIFIED_REST_DESTINATIONS = {
         ("POST:/api/v1/kg/boards/{board_id}/cypher",),
         "board-scoped read-only execution with bound parameters, row cap and native deadline; transport projections differ",
         "tests/test_kg_read_dispatch.py; tests/test_kg_power_rest_authorization.py; tests/test_grafx_cypher_executor.py",
+    ),
+    "kg_query_reflective": (
+        (KG_REFLECTIVE_REST,),
+        "native retrieval and critic terminal decisions, Board deadline, iteration and query budget, and Code Traceability access",
+        "tests/test_kg_agent_workflows_rest.py::test_reflective_rest_matches_native_graph_loop",
+    ),
+    "kg_update_cognitive_pending_item": (
+        (KG_COGNITIVE_UPDATE_REST,),
+        "native generation and item IDs, outcome and evidence metadata, sensitive payload validation, and human-only hold protection",
+        "tests/test_kg_agent_workflows_rest.py::test_cognitive_pending_rest_matches_native_validation_and_persists_one_item",
     ),
     "kg_evaluate_bug_cognitive_closure": (
         ("POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate",),

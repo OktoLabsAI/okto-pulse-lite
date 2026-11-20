@@ -8,15 +8,18 @@ hatches never open a relational session (spec R01A MCP-FU4 dropped the unused
 from __future__ import annotations
 
 import asyncio
-import hashlib
 import json
 import logging
 import re
 from typing import Any
 
 from core.kg.interfaces.graph_errors import GraphQueryTimeout, GraphQueryResourceLimit
-from core.kg.query_response_budget import enforce_query_response_budget
-from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.reflective_query import (
+    ReflectiveQueryInputError,
+    execute_reflective_query,
+    run_budgeted_query as _run_query_with_deadline,
+    validate_reflective_query,
+)
 
 from core.mcp.kg_authorization import (
     kg_permission_error,
@@ -175,20 +178,6 @@ async def _read_query_policy(board_id: str, board_agent):
             return await ReadKGQueryPolicyUseCase().execute(board_id, actor=actor, uow=uow)
     except Exception as exc:
         raise TierPowerError("query_policy_unavailable", "Board query policy could not be resolved.") from exc
-
-
-async def _run_query_with_deadline(board_id: str, timeout_ms: int, operation):
-    from core.kg.interfaces.registry import get_kg_registry
-
-    execution = get_kg_registry().graph_query_execution
-    if execution is None:
-        raise TierPowerError("query_execution_unavailable", "Graph query execution budget is not configured.")
-
-    def run():
-        with execution.scope(board_id, timeout_ms=timeout_ms):
-            return enforce_query_response_budget(operation())
-
-    return await run_blocking_graph_io(run, task_name=f"mcp.kg.query:{board_id}")
 
 
 def register_kg_power_tools(
@@ -586,46 +575,12 @@ args: okto-pulse://reference/tool-docs/kg."""
             from core.kg.kg_service import (
                 KGToolError,
                 get_kg_service,
-                normalize_graph_layer,
             )
-            from core.kg.retrieve_critic import run_reflective_query
 
-            if not board_id.strip():
-                return _err("invalid_board_id", "board_id is required")
-            if not nl_query.strip():
-                return _err("invalid_query", "nl_query is required")
-            rejection = KGNaturalQueryBoundaryGuard().check(nl_query)
-            if rejection is not None:
-                return _err(
-                    "query_too_large",
-                    rejection["detail"],
-                    embedding_invoked=False,
-                    query_chars=rejection["rejection"]["query_chars"],
-                    max_chars=rejection["rejection"]["max_chars"],
-                )
-            if not 1 <= int(limit) <= 100:
-                return _err("invalid_limit", "limit must be between 1 and 100")
-            if not 0.0 <= float(min_confidence) <= 1.0:
-                return _err(
-                    "invalid_min_confidence",
-                    "min_confidence must be between 0 and 1",
-                )
-            if not 1 <= int(max_iterations) <= 8:
-                return _err(
-                    "invalid_max_iterations",
-                    "max_iterations must be between 1 and 8",
-                )
-            if deadline_ms is not None and (type(deadline_ms) is not int or not 50 <= deadline_ms <= 30_000):
-                return _err(
-                    "invalid_deadline_ms",
-                    "deadline_ms must be between 50 and 30000",
-                )
-            if not 1 <= int(budget_units) <= 10_000:
-                return _err(
-                    "invalid_budget_units",
-                    "budget_units must be between 1 and 10000",
-                )
-            applied_layer = normalize_graph_layer(graph_layer)
+            arguments = validate_reflective_query(
+                board_id, nl_query, limit, min_confidence, graph_layer,
+                max_iterations, deadline_ms, budget_units,
+            )
 
             registry = get_kg_registry()
             factory = registry.auth_context_factory
@@ -641,37 +596,12 @@ args: okto-pulse://reference/tool-docs/kg."""
             boards = sorted(set(await auth.get_accessible_boards() or []))
             get_kg_service().check_board_access(boards, board_id)
             policy = await _read_query_policy(board_id, board_agent)
-            deadline_ms = policy.effective_timeout(deadline_ms)
-
-            retrieval = registry.require_reflective_retrieval()
-            critic = registry.require_reflective_critic()
-            telemetry = registry.reflective_telemetry
-            acl_raw = json.dumps(
-                {"agent_id": str(agent_id), "boards": boards},
-                sort_keys=True,
-                separators=(",", ":"),
+            result = await execute_reflective_query(
+                board_id, arguments, policy, agent_id=agent_id, accessible_boards=boards,
             )
-            acl_scope_hash = hashlib.sha256(acl_raw.encode("utf-8")).hexdigest()
-
-            result = await _run_query_with_deadline(
-                board_id, deadline_ms,
-                lambda: run_reflective_query(
-                    board_id=board_id,
-                    query=nl_query,
-                    limit=int(limit),
-                    min_confidence=float(min_confidence),
-                    graph_layer=applied_layer,
-                    max_iterations=int(max_iterations),
-                    deadline_ms=int(deadline_ms),
-                    budget_units=int(budget_units),
-                    acl_scope_hash=acl_scope_hash,
-                    retrieval=retrieval,
-                    critic=critic,
-                    telemetry=telemetry,
-                ),
-            )
-            result["applied_graph_layer"] = applied_layer
-            return json.dumps(round_kg_numbers(result), default=str)
+            return json.dumps(result, default=str)
+        except ReflectiveQueryInputError as exc:
+            return _err(exc.code, str(exc), **exc.details)
         except GraphQueryResourceLimit as exc:
             return _err(exc.code, str(exc), details=exc.details)
         except GraphQueryTimeout:

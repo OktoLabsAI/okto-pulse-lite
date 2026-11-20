@@ -1476,6 +1476,7 @@ class CognitiveUnsafePayloadSurface(str, Enum):
     """Bounded surfaces where unsafe payload was caught."""
 
     MCP_UPDATE = "mcp_update"
+    REST_UPDATE = "rest_update"
     REST_LIST = "rest_list"
     STORE_WRITE = "store_write"
 

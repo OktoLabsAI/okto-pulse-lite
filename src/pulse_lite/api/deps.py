@@ -15,6 +15,7 @@ from fastapi import Depends, HTTPException, Request
 
 from pulse_lite.api.auth_deps import require_agent_principal, require_code_traceability_principal, require_principal
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.domain.entities import Board
 from core.domain.realm import LOCAL_REALM_ID
 from core.ports.authentication import Principal
 from core.ports.scheduler import SchedulerControl
@@ -102,12 +103,13 @@ async def get_agent_board_unit_of_work(
         yield uow
 
 
-async def require_agent_board_access(uow: PulseUnitOfWork, principal: Principal, board_id: str) -> None:
+async def require_agent_board_access(uow: PulseUnitOfWork, principal: Principal, board_id: str) -> Board:
     if not await uow.services.agent_authentication.agent_has_board_access(principal.subject, board_id):
         raise HTTPException(status_code=404, detail="Board not found")
     board = await uow.boards.get(board_id)
     if board is None or (board.realm_id or LOCAL_REALM_ID) != principal.realm_id:
         raise HTTPException(status_code=404, detail="Board not found")
+    return board
 
 
 @asynccontextmanager

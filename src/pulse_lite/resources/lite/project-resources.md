@@ -36,3 +36,9 @@ Bearer header.
 Use the Board-scoped Knowledge Graph consolidation session routes when you
 need to stage candidates, inspect similarity and reconciliation hints, then
 commit or abort. The session belongs to the authenticated agent.
+
+Use `POST /api/v1/kg/boards/{board_id}/query/reflective` for iterative retrieval
+with a critic, a Board deadline and a shared query budget. Use
+`PATCH /api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}`
+to record an agent outcome on one ledger item. Both routes require the agent's
+Bearer key and Board assignment. Protected Learning holds remain human actions.

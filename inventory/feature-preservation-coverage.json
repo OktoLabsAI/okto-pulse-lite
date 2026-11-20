@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30312,
+  "total_inventory": 30314,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26793,
-    "MODIFY": 3516,
+    "MODIFY": 3518,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1844,6 +1844,10 @@
       "disposition": "MODIFY",
       "evidence": []
     },
+    "api_routes:lite:PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
     "api_routes:lite:POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation": {
       "disposition": "MODIFY",
       "evidence": []
@@ -1889,6 +1893,10 @@
       "evidence": []
     },
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/grounding": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/query/reflective": {
       "disposition": "MODIFY",
       "evidence": []
     },
