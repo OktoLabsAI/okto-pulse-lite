@@ -48,7 +48,9 @@ The MCP and REST inventories were extracted with Python 3.11.14, Pydantic
 2.13.3, FastAPI 0.136.1, FastMCP 2.14.7 and MCP 1.27.0. The probe constructs the
 Community application without running its lifespan and records whether each
 transport tool publishes an output schema. The counts reflect the registries
-before request-time authorization filters.
+before request-time authorization filters. The HTTP total contains 425
+application registrations and eight GET or HEAD bindings for the four
+FastAPI documentation paths.
 
 ## Reproduction
 
@@ -63,6 +65,8 @@ python -B scripts/lite_baseline_inventory.py --snapshots <snapshots>
 python -B scripts/lite_baseline_contracts.py --snapshots <snapshots>
 node scripts/lite_baseline_ui.mjs <snapshots>/okto-pulse
 python -B scripts/lite_baseline_matrix.py --snapshots <snapshots>
+python -B scripts/verify_lite_inventory.py
+python -B scripts/verify_lite_file_delta.py --candidate HEAD
 ```
 
 The inventory records declarations and registrations. Runtime test outcomes,

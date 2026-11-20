@@ -1,0 +1,85 @@
+{
+  "matrix_sha256": "5716d527d963d6e726289d9eb9bd510d6ffae8f493ff75795274e379743b884f",
+  "baseline_git_files": {
+    "core": 2649,
+    "community": 2689
+  },
+  "source_inventory_counts": {
+    "architecture": 1234,
+    "domain": 2430,
+    "files": 5338,
+    "frontend_test_files": 330,
+    "gate_candidates": 1166,
+    "resource_candidates": 407,
+    "test_baseline": 14763
+  },
+  "derived_inventories": {
+    "rest_application_registrations": 425,
+    "rest_framework_registrations": [
+      "GET:/docs",
+      "GET:/docs/oauth2-redirect",
+      "GET:/openapi.json",
+      "GET:/redoc",
+      "HEAD:/docs",
+      "HEAD:/docs/oauth2-redirect",
+      "HEAD:/openapi.json",
+      "HEAD:/redoc"
+    ],
+    "mcp_tools": 290,
+    "mcp_resources": 54,
+    "ui_declarations": 3762,
+    "gate_contract_and_setting_rows": 67,
+    "addendum_rows": 15,
+    "lite_additions": 42
+  },
+  "matrix_rows": 30331,
+  "matrix_dispositions": {
+    "KEEP": 26513,
+    "MODIFY": 3815,
+    "REMOVE": 3
+  },
+  "rows_with_evidence_links": {
+    "MODIFY": 689,
+    "KEEP": 2190,
+    "REMOVE": 3
+  },
+  "distinct_evidence_paths": 53,
+  "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
+  "installed_rest": {
+    "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+    "wheel_sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08",
+    "application_registrations": 457,
+    "framework_registrations": {
+      "GET:/docs": "swagger_ui_html",
+      "GET:/docs/oauth2-redirect": "swagger_ui_redirect",
+      "GET:/openapi.json": "openapi",
+      "GET:/redoc": "redoc_html",
+      "HEAD:/docs": "swagger_ui_html",
+      "HEAD:/docs/oauth2-redirect": "swagger_ui_redirect",
+      "HEAD:/openapi.json": "openapi",
+      "HEAD:/redoc": "redoc_html"
+    },
+    "total_registrations": 465,
+    "rest_audit": {
+      "path": "D:/tmp/r5q/inventory-audit-installed/rest.json",
+      "sha256": "53878ebe18c37fb4f3848f98a1efdeb7c72e74591fcc6ac22276e4c08c2ae637"
+    },
+    "mcp_audit": {
+      "path": "D:/tmp/r5q/inventory-audit-installed/mcp.json",
+      "sha256": "77ee3805350b33f5c08a4ad34aaf9209f6544d2efc632d078b2c1699cc32fc21"
+    }
+  },
+  "rejects_injected_inconsistencies": {
+    "cases": 5,
+    "log": {
+      "path": "D:/tmp/r5q/inventory-consistency-negative.log",
+      "sha256": "37fcc4e54400436dd7c35dc177d8c1e86d9945dae92f8d6bebebff80b7aca5ff"
+    }
+  },
+  "transplant_recheck": {
+    "path": "D:/tmp/r5q/transplant-blob-verification-rechecked.json",
+    "sha256": "8efc2ac98c753883e79b22331cc714235804fdb24025f2235d3f5fef1ce7258e"
+  },
+  "candidate_commit": "4633c9a1ab1d93afcc7a0a7eb788f8bdae02986b",
+  "rows_without_evidence_links": 27449
+}

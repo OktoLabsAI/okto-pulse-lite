@@ -44,12 +44,31 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
+The inventory and coverage index contain the same 30,331 unique
+classified IDs. CI now checks those identities, dispositions, authority
+references and evidence links. The 433 tagged REST registrations comprise
+425 application registrations and eight FastAPI documentation registrations.
+The installed audit matched all eight framework handlers and reported 465
+registrations in total, including 457 from the application.
+[Inventory consistency evidence](inventory/r5-inventory-consistency.json).
+
+The file audit compares all 5,338 pinned blobs to their candidate locations.
+It verified byte-identical KEEP files and exact M01 namespace rewrites by
+their recorded hashes. The matrix now explicitly covers the consolidated
+Core manifest and lock, the Mermaid build commands and the reviewed fixture
+changes. Reviewing the 34 test files with additional edits classified 53
+file and test rows. The updated file audit found no remaining KEEP paths
+with changes beyond the recorded namespace rewrite. It lists 84 files
+whose M01 classification still needs a review of additional changes. A03,
+A04, A68 and A92 remain open pending broader behavioral and authority evidence.
+[Pinned file delta audit](inventory/r5-pinned-file-delta.json).
+
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first twenty-one
-groups recorded 5,219 passes, 37 failures and three skips in 5,259 cases.
-All 37 failed cases passed their targeted retests. The twenty-second group has started.
+7,860 cases across 33 groups under the broad test selection. The first twenty-two
+groups recorded 5,450 passes, 43 failures and three skips in 5,496 cases.
+All 43 failed cases passed their targeted retests. The twenty-third group has started.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -136,6 +155,12 @@ most 350 ms to the observation scope. The source selection passed 45 tests,
 including the four failures and the fixed-clock regression. The 13 installed
 health and host tests passed. The installed audit confirmed 457 REST
 registrations and 19 public MCP tools.
+The twenty-second group passed 231 cases. Two inherited business-rule
+cases lacked a native reservation before issuing the signed report, and
+four continuous Draft-to-Done cases used the unconfigured default database
+for that reservation. The six reproduced on the pinned tags and passed in
+Lite from source and the installed wheel after composing the fixture's
+reservation port and publishing proof through the native currentness store.
 [Community qualification](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,

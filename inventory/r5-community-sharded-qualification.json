@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the twenty-first completed shard. Each observed failure through this checkpoint passed its targeted R5 retest. The twenty-second shard has started.",
+  "scope": "Community qualification through the twenty-second completed shard. Each observed failure through this checkpoint passed its targeted R5 retest. The twenty-third shard has started.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -1182,84 +1182,176 @@
         ]
       }
     },
-    "twenty_second_started_shard": {
-      "event": "shard_started",
+    "twenty_second_completed_shard": {
+      "event": "shard_finished",
       "pid": 30508,
+      "exit": 1,
+      "seconds": 1824.047,
+      "output_sha256": "2ffb8604f4fddae3b60e254a43b635399467b1cd972e2abccc66203aecc1b258",
       "shard": "22",
-      "expected": 237
+      "expected": 237,
+      "junit_sha256": "31b5518cbcf240e0abb0019b1058235858087dffaa8692f64f40937386b88040",
+      "results": {
+        "tests": 237,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      }
     },
-    "twenty_second_shard_early_focused_retest": {
-      "scope": "Early focused evidence while the frozen twenty-second shard continues. The original cases call the issuer without a typed reservation and fail on the tags and on the Lite control. Both allocation paths now reserve the persisted Spec scenario, issue the signed native report, publish it through the currentness store and retain the original proof and rollup assertions.",
-      "r5_source_control": {
-        "tests": 2,
-        "failures": 2,
-        "errors": 0,
-        "skipped": 0,
-        "passed": 0,
-        "junit": {
-          "path": "D:/tmp/r5q/community-shard22-br-control/junit.xml",
-          "sha256": "34b991461efccaa29740f9e2cb2c3cffe0f7fe17d0a01e49da7c69a1eae66d93"
+    "first_twenty_two_shard_results": {
+      "tests": 5496,
+      "failures": 43,
+      "errors": 0,
+      "skipped": 3,
+      "passed": 5450
+    },
+    "twenty_second_shard_focused_retest": {
+      "business_rule_evidence": {
+        "scope": "The two frozen inheritance failures reproduce when the original cases call the issuer without a typed reservation. Both allocation paths now reserve the persisted Spec scenario, issue the signed native report, publish through the currentness store and retain the proof and rollup assertions.",
+        "r5_source_control": {
+          "tests": 2,
+          "failures": 2,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard22-br-control/junit.xml",
+            "sha256": "34b991461efccaa29740f9e2cb2c3cffe0f7fe17d0a01e49da7c69a1eae66d93"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard22-br-control/pytest.log",
+            "sha256": "3da0e7138f485e9d492aa1b79a4c13028c67ee26821b282821d0e5256662afee"
+          }
         },
-        "log": {
-          "path": "D:/tmp/r5q/community-shard22-br-control/pytest.log",
-          "sha256": "3da0e7138f485e9d492aa1b79a4c13028c67ee26821b282821d0e5256662afee"
+        "tagged_community": {
+          "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+          "tests": 2,
+          "failures": 2,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard22-br-tag/junit.xml",
+            "sha256": "35f02c9668cbcba61f0c25dc9383ab4b7eb83a78e35e30d61d0855f1bf57d3ca"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard22-br-tag/pytest.log",
+            "sha256": "b2055579cf5331caa762e2b4aa6ce8840b45aa10483fe01d71a5a94753265597"
+          }
+        },
+        "r5_source_retest": {
+          "test_file": {
+            "path": "tests/test_native_br_verification_reuse.py",
+            "sha256": "4aaec975c42aa34b23a3143479308c3df09d2ff5b2ddd1e1d14b794988b4652f"
+          },
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 2,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard22-br-reconciled/junit.xml",
+            "sha256": "91f916dc9b9f6e372538f694087957339760ae42159f4bb30f04196d265e3aa1"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard22-br-reconciled/pytest.log",
+            "sha256": "744eb0a534c19c89158c5571c2fea7ad04c5933b10450650a535106d0cd64a37"
+          }
+        },
+        "isolated_wheel_retest": {
+          "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+          "wheel": {
+            "path": "D:/tmp/r5q/shard21-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+            "sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08"
+          },
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 2,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard22-br-installed/junit.xml",
+            "sha256": "46ce9aa6602ae436058ba2335584d5b1076c33913e2d271f97cfa199d6825ac2"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard22-br-installed/pytest.log",
+            "sha256": "933cd604aa493775fa2cbf1d5774c1a70e91dc5df0bc306a80192f5a687158f9"
+          }
         }
       },
-      "tagged_community": {
-        "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-        "tests": 2,
-        "failures": 2,
-        "errors": 0,
-        "skipped": 0,
-        "passed": 0,
-        "junit": {
-          "path": "D:/tmp/r5q/community-shard22-br-tag/junit.xml",
-          "sha256": "35f02c9668cbcba61f0c25dc9383ab4b7eb83a78e35e30d61d0855f1bf57d3ca"
+      "continuous_workflow": {
+        "scope": "The original fixture left the verification reservation port pointing to the default database runtime, which was absent. The port now uses the same fixture sessions as the rest of the native workflow. Both individual and batch classification and both review configurations run from Draft to Done using the original assertions.",
+        "candidate_commit": "8c95b340b703599a81f458862d1d8c62cff354a1",
+        "r5_source_control": {
+          "tests": 4,
+          "failures": 4,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard22-continuous-control/junit.xml",
+            "sha256": "a2ab4d628ffa44477e2a7fa98bdc930cfee0a9b61fcb3ca47164399c21d1b678"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard22-continuous-control/pytest.log",
+            "sha256": "b1c4fbd1e0cbafb8897aea3765499527a3f8f7ea11cc7292e44ee0ea4fbff3b4"
+          }
         },
-        "log": {
-          "path": "D:/tmp/r5q/community-shard22-br-tag/pytest.log",
-          "sha256": "b2055579cf5331caa762e2b4aa6ce8840b45aa10483fe01d71a5a94753265597"
-        }
-      },
-      "r5_source_retest": {
-        "test_file": {
-          "path": "tests/test_native_br_verification_reuse.py",
-          "sha256": "4aaec975c42aa34b23a3143479308c3df09d2ff5b2ddd1e1d14b794988b4652f"
+        "tagged_community": {
+          "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+          "tests": 4,
+          "failures": 4,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard22-continuous-tag/junit.xml",
+            "sha256": "47a9e52e0864805269c0c2a534a9db301f228e67ce5ee5c1e7dd48bbd0ac853a"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard22-continuous-tag/pytest.log",
+            "sha256": "b92e7726dc99d0fbbc451b70be90c320d02275e9f3566de19d712667ddc4a15a"
+          }
         },
-        "tests": 2,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "passed": 2,
-        "junit": {
-          "path": "D:/tmp/r5q/community-shard22-br-reconciled/junit.xml",
-          "sha256": "91f916dc9b9f6e372538f694087957339760ae42159f4bb30f04196d265e3aa1"
+        "r5_source_retest": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 8,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard22-continuous-reconciled/junit.xml",
+            "sha256": "ee73631d1568c8786b5494fe5409e6c7cb843c37a9912cf2b8374c43c52b7b8c"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard22-continuous-reconciled/pytest.log",
+            "sha256": "5ea5e678daed19b5f0a90a1f6ab2f3cacd828b1ae94d4f48507dd04ac021471c"
+          }
         },
-        "log": {
-          "path": "D:/tmp/r5q/community-shard22-br-reconciled/pytest.log",
-          "sha256": "744eb0a534c19c89158c5571c2fea7ad04c5933b10450650a535106d0cd64a37"
-        }
-      },
-      "isolated_wheel_retest": {
-        "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
-        "wheel": {
-          "path": "D:/tmp/r5q/shard21-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
-          "sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08"
-        },
-        "tests": 2,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "passed": 2,
-        "junit": {
-          "path": "D:/tmp/r5q/community-shard22-br-installed/junit.xml",
-          "sha256": "46ce9aa6602ae436058ba2335584d5b1076c33913e2d271f97cfa199d6825ac2"
-        },
-        "log": {
-          "path": "D:/tmp/r5q/community-shard22-br-installed/pytest.log",
-          "sha256": "933cd604aa493775fa2cbf1d5774c1a70e91dc5df0bc306a80192f5a687158f9"
+        "isolated_wheel_retest": {
+          "wheel_source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+          "wheel_sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 8,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard22-continuous-installed/junit.xml",
+            "sha256": "ff5b4204a24d8b2c8f08f14284e59ed2d7ea0e11e865da1a76b49f42d3067a89"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard22-continuous-installed/pytest.log",
+            "sha256": "01f14bc0a34e41d995102aab0288cb505855e91de4bcf6c06e4fb596a6276ecc"
+          }
         }
       }
+    },
+    "twenty_third_started_shard": {
+      "event": "shard_started",
+      "pid": 47288,
+      "shard": "23",
+      "expected": 90
     }
   }
 }
