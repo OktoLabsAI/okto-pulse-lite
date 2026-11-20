@@ -17,6 +17,8 @@ from lite_relocate_sources import transform
 
 PACKAGE_PATHS = {"core": "src/core/", "community": "src/pulse_lite/"}
 CONSOLIDATED_CORE_FILES = {"pyproject.toml", "uv.lock"}
+FILE_REVIEW = "inventory/r5-m01-file-review.json"
+FRONTEND_DIST = "src/pulse_lite/frontend_dist"
 
 
 def destination(edition: str, path: str) -> str:
@@ -70,6 +72,11 @@ def verify(candidate: str) -> dict:
     current = tree_files(commit)
     matrix = {row["id"]: row for row in committed_csv(commit, "CHANGE_MATRIX.csv")}
     relocations = {row["path"]: row for row in committed_csv(commit, "inventory/module-relocation.csv")}
+    review = json.loads(git("show", f"{commit}:{FILE_REVIEW}")) if FILE_REVIEW in current else {}
+    reviewed = {entry["id"]: entry for entry in review.get("files", [])}
+    if len(reviewed) != len(review.get("files", [])):
+        raise ValueError("Duplicate file ID in the namespace delta review")
+    dist_tree = git("rev-parse", f"{commit}:{FRONTEND_DIST}").decode().strip() if review else None
     blob_ids = set()
     comparisons = []
     for edition, files in original.items():
@@ -88,6 +95,8 @@ def verify(candidate: str) -> dict:
     outcomes: dict[str, Counter] = {}
     remaining = []
     m01_followup = []
+    verified_reviews = []
+    stale_reviews = set(reviewed)
     for row, target, old, new in comparisons:
         disposition = row["disposition"]
         relocation = relocations.get(target)
@@ -115,10 +124,20 @@ def verify(candidate: str) -> dict:
             "id": row["id"], "candidate_path": target, "authority": row["authority"],
             "observed": change, "baseline_blob": old[1], "candidate_blob": new[1] if new else None,
         }
+        file_review = reviewed.get(row["id"])
+        if file_review:
+            modes = {"baseline_mode": old[0], "candidate_mode": new[0] if new else None}
+            expected = {**record, **modes}
+            if target.startswith(f"{FRONTEND_DIST}/"):
+                expected["generated_dist_git_tree"] = dist_tree
+            if (file_review["review"].strip() and disposition == "MODIFY"
+                    and all(file_review.get(key) == value for key, value in expected.items())):
+                verified_reviews.append(row["id"])
+                stale_reviews.remove(row["id"])
         if change not in {"identical", "recorded_namespace_rewrite"}:
             if disposition == "KEEP":
                 remaining.append(record)
-            elif row["authority"] == "M01":
+            elif row["authority"] == "M01" and (file_review is None or row["id"] in stale_reviews):
                 m01_followup.append(record)
 
     return {
@@ -128,6 +147,8 @@ def verify(candidate: str) -> dict:
         "pinned_file_outcomes": {key: dict(value) for key, value in outcomes.items()},
         "keep_files_requiring_review": remaining,
         "m01_files_requiring_review_beyond_namespace_rewrite": m01_followup,
+        "verified_file_review_ids": verified_reviews,
+        "stale_file_review_ids": sorted(stale_reviews),
         "scope": (
             "Git modes and blobs at the pinned source paths and established destinations. "
             "Namespace rewrites are checked against the existing relocation manifest. "
@@ -148,6 +169,8 @@ def main() -> None:
         "pinned_files": result["pinned_git_files"],
         "keep_files_requiring_review": len(result["keep_files_requiring_review"]),
         "m01_files_requiring_review": len(result["m01_files_requiring_review_beyond_namespace_rewrite"]),
+        "verified_file_reviews": len(result["verified_file_review_ids"]),
+        "stale_file_reviews": len(result["stale_file_review_ids"]),
     }))
 
 

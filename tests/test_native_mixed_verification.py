@@ -23,10 +23,18 @@ async def test_mixed_authenticated_report_current_credit(ledger, tmp_path, metho
     criteria[0].update(text="Valid login succeeds", verification_profile="functional")
     criteria.append({**criteria[0], "id": "ac-latency", "text": "Login completes within 100ms", "verification_profile": "technical"})
     criteria.append({**criteria[0], "id": "ac-unobserved", "text": "Password expiry is enforced"})
-    scenario = {**delivery.SCENARIO, "verification_method": method,
+    scenario = {**delivery.SCENARIO, "status": "ready", "verification_method": method,
                 "linked_criteria": ["ac-about", "ac-latency"]}
     digest = compute_test_scenario_semantic_sha256(board_id=delivery.BOARD_ID,
         spec_id=delivery.SPEC_ID, scenario=scenario, acceptance_criteria=criteria)
+    pending = {**scenario, "id": "pending-expiry", "title": "Password expiry",
+               "linked_criteria": ["ac-unobserved"], "status": "ready", "evidence": None}
+    await session.execute(update(Spec).where(Spec.id == delivery.SPEC_ID).values(
+        acceptance_criteria=criteria, test_scenarios=[scenario, pending]))
+    await session.execute(update(Card).where(Card.id == "test").values(
+        test_scenario_ids=[scenario["id"], pending["id"]]))
+    await session.commit()
+    context = await delivery.reserve_verification(session, scenario["id"], actor_id="agent-1")
     value = report(method)
     await bind_report_sources(session, value)
     value["observed_at"] = datetime.now(timezone.utc).isoformat()
@@ -42,15 +50,9 @@ async def test_mixed_authenticated_report_current_credit(ledger, tmp_path, metho
     native = CommunityEvidenceLedger(evidence_root=tmp_path / "mixed")
     issued = await CommunityTestVerificationReportIssuer(ledger=native).admit(Request(
         board_id=delivery.BOARD_ID, spec_id=delivery.SPEC_ID, scenario_id=scenario["id"],
-        scenario_sha256=digest, actor_id="agent-1", report=value))
+        scenario_sha256=digest, actor_id="agent-1", report=value, verification_context=context))
     register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=native))
-    await session.execute(update(Spec).where(Spec.id==delivery.SPEC_ID).values(
-        acceptance_criteria=criteria, test_scenarios=[{**scenario,"status":"failed","evidence":dict(issued.evidence)},
-            {**scenario, "id": "pending-expiry", "title": "Password expiry",
-             "linked_criteria": ["ac-unobserved"], "status": "ready", "evidence": None}]))
-    await session.execute(update(Card).where(Card.id == "test").values(
-        test_scenario_ids=[scenario["id"], "pending-expiry"]))
-    await session.commit()
+    await delivery.publish_verification(session, dict(issued.evidence), "failed", actor_id="agent-1")
     refs=["fr:fr-about","ac:ac-about","ac:ac-latency"]
     implementation = await delivery.record(store, delivery.command(obligation_refs=[*refs, "ac:ac-unobserved"]))
     result = await delivery.record(store, delivery.command("test", obligation_refs=refs,

@@ -16,10 +16,11 @@ from pulse_lite.config import CommunitySettings
 
 def test_installed_identity_and_unknown_distribution():
     provider = ImportlibMetadataVersionProvider()
-    assert provider.version("okto-pulse-core") == version("okto-pulse-core")
+    installed = version("okto-pulse-lite")
+    assert provider.version("okto-pulse-lite") == installed
     assert provider.version("pulse-nonexistent-fixture-distribution") is None
     settings = CommunitySettings(_env_file=None)
-    assert settings.app_version == settings.mcp_server_version == version("okto-pulse-core")
+    assert settings.app_version == settings.mcp_server_version == installed
 
 
 def test_composition_version_override_is_preserved():

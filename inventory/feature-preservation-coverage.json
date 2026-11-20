@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26513,
-    "MODIFY": 3815,
+    "KEEP": 26507,
+    "MODIFY": 3821,
     "REMOVE": 3
   },
   "surfaces": {
@@ -29571,11 +29571,11 @@
       "evidence": []
     },
     "files:community:tests/test_native_mixed_verification.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_native_operational_partial_failure.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_native_operational_remediation.py": {
@@ -29695,7 +29695,7 @@
       "evidence": []
     },
     "files:community:tests/test_package_version_adapter.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_pagination_search_escaping.py": {
@@ -64373,11 +64373,11 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_native_mixed_verification.py#test_mixed_authenticated_report_current_credit": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_native_operational_partial_failure.py#test_operational_partial_failure_never_becomes_coverage": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_native_operational_remediation.py#test_pending_operational_remediation_is_authorized_domain_work": {
@@ -64553,7 +64553,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_package_version_adapter.py#test_installed_identity_and_unknown_distribution": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_pagination_search_escaping.py#test_all_paginated_rest_constructors_share_the_literal_pattern": {

@@ -134,6 +134,15 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_package_version_adapter.py": {
+        "test_installed_identity_and_unknown_distribution",
+    },
+    "tests/test_native_mixed_verification.py": {
+        "test_mixed_authenticated_report_current_credit",
+    },
+    "tests/test_native_operational_partial_failure.py": {
+        "test_operational_partial_failure_never_becomes_coverage",
+    },
     "tests/test_kg_03a_3_outcome_validator.py": {
         "test_only_one_update_tool_definition_exists",
     },
@@ -1392,6 +1401,15 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_package_version_adapter.py"): (
+        "M01/R07", "Verify unified installed metadata, unknown-distribution handling and the preserved Core composition override.",
+    ),
+    ("community", "tests/test_native_mixed_verification.py"): (
+        "K15/K17/A1-05", "Reserve and publish the mixed native report before checking criterion-specific current proof.",
+    ),
+    ("community", "tests/test_native_operational_partial_failure.py"): (
+        "K15/K17/A1-05", "Reserve and publish the operational report before checking that partial telemetry gives no proof.",
+    ),
     ("core", "tests/conftest.py"): (
         "M01/K17",
         "Resolve the Core suite source directory from its retained upstream/core harness.",
@@ -2767,8 +2785,20 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
                 "symbol": row.get("symbol") or row.get("handler") or row.get("old_tool") or row["setting"],
                 "disposition": disposition(row), "authority": authority(row), "justification": justification,
             })
+    review_path = INVENTORY / "r5-m01-file-review.json"
+    reviewed = {
+        row["id"]: row for row in read_json(review_path)["files"]
+        if row["authority"] != "M01"
+    } if review_path.is_file() else {}
     for row in matrix:
         apply_source_delta(row)
+        review = reviewed.pop(row["id"], None)
+        if review is not None:
+            if row["disposition"] != "MODIFY" or not row["id"].startswith("files:"):
+                raise ValueError(f"Reviewed file no longer has a matching MODIFY entry: {row['id']}")
+            row.update(authority=review["authority"], justification=review["review"])
+    if reviewed:
+        raise ValueError(f"Unknown IDs in file authority review: {sorted(reviewed)}")
     for row in read_csv(INVENTORY / "r5-addendum-crosswalk.csv"):
         matrix.append({
             "id": row["id"], "repository": row["repository"], "path": row["path"],

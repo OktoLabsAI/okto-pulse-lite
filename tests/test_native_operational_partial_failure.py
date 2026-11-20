@@ -38,9 +38,16 @@ async def test_operational_partial_failure_never_becomes_coverage(ledger, tmp_pa
         "verification": {"mode": "explicit", "required_profiles": ["operational"]},
         "implementation_plan": {"contributions": [{"card_id": "task", "scope": "whole_requirement"}]},
     }
-    scenario = {**delivery.SCENARIO, "verification_method": "demonstration"}
+    scenario = {**delivery.SCENARIO, "status": "ready", "verification_method": "demonstration"}
     digest = compute_test_scenario_semantic_sha256(board_id=delivery.BOARD_ID,
         spec_id=delivery.SPEC_ID, scenario=scenario, acceptance_criteria=criteria)
+    # Preconfigured posture only. Existing native skip-authority matrix tests
+    # who may set it and the required Draft state; this test isolates verdict.
+    await session.execute(update(Spec).where(Spec.id == delivery.SPEC_ID).values(
+        functional_requirements=[], observability_requirements=[requirement],
+        acceptance_criteria=criteria, skip_delivery_evidence=skip, test_scenarios=[scenario]))
+    await session.commit()
+    context = await delivery.reserve_verification(session, scenario["id"], actor_id="agent-1")
     value = report("demonstration")
     await bind_report_sources(session, value)
     value["observed_at"] = datetime.now(timezone.utc).isoformat()
@@ -57,16 +64,10 @@ async def test_operational_partial_failure_never_becomes_coverage(ledger, tmp_pa
     native = CommunityEvidenceLedger(evidence_root=tmp_path / "operational")
     issued = await CommunityTestVerificationReportIssuer(ledger=native).admit(ReportRequest(
         board_id=delivery.BOARD_ID, spec_id=delivery.SPEC_ID, scenario_id=scenario["id"],
-        scenario_sha256=digest, actor_id="agent-1", report=value))
+        scenario_sha256=digest, actor_id="agent-1", report=value, verification_context=context))
     evidence = dict(issued.evidence)
     register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=native))
-    # Preconfigured posture only. Existing native skip-authority matrix tests
-    # who may set it and the required Draft state; this test isolates verdict.
-    await session.execute(update(Spec).where(Spec.id == delivery.SPEC_ID).values(
-        functional_requirements=[], observability_requirements=[requirement],
-        acceptance_criteria=criteria, skip_delivery_evidence=skip,
-        test_scenarios=[{**scenario, "status": "failed", "evidence": evidence}]))
-    await session.commit()
+    await delivery.publish_verification(session, evidence, "failed", actor_id="agent-1")
     refs = ["or:or-alert", "ac:ac-about"]
     implementation = await delivery.record(store, delivery.command(obligation_refs=refs))
     result = await delivery.record(store, delivery.command("test",
