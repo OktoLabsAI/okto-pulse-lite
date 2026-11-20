@@ -996,6 +996,9 @@ marker filter. Sixty installed launcher cases ran without a console script,
 and several graph-backed Learning cases could not import a relocated test
 helper. The branch advanced during the run. The results identify failures for
 retesting on a fixed candidate.
+The focused rerun passed all 93 retired CLI tests, including 60 invocations
+of the launcher installed from the current wheel. Two graph-backed Learning
+tests also passed with the relocated Core helper in the current layout.
 [Broad Community result](inventory/r5-community-broad-regression.json).
 
 The earlier Core log recorded 25 Readiness scenario failures at checkout
