@@ -87,6 +87,12 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_spec_dependencies_core.py": {
+        "test_only_validated_to_in_progress_starts_spec_execution",
+    },
+    "tests/test_skm_spec_dependency_rest.py": {
+        "test_add_remove_and_list_project_closed_dependency_contract",
+    },
     "tests/test_kg_mcp_list_cognitive_pending_items.py": {
         "test_exact_permission_denial_short_circuits_before_storage_read",
     },
@@ -454,6 +460,18 @@ KG_COGNITIVE_PENDING_LIST_DELTA = (
     "M01/M02/M11/R08/K15/K17",
     "Share the native pending-ledger page, validation, safe projection and telemetry with REST.",
 )
+SPEC_DEPENDENCY_PATH = "/api/v1/boards/{board_id}/specs/{spec_id}/dependencies"
+SPEC_DEPENDENCY_REST_TEST = (
+    "tests/test_skm_spec_dependency_persistence.py::test_rest_spec_dependency_ledger_matches_native"
+)
+SPEC_DEPENDENCY_REST_ROUTES = {
+    "add_spec_dependency": f"POST:{SPEC_DEPENDENCY_PATH}",
+    "list_spec_dependencies": f"GET:{SPEC_DEPENDENCY_PATH}",
+    "remove_spec_dependency": f"DELETE:{SPEC_DEPENDENCY_PATH}/{{dependency_id}}",
+}
+SPEC_DEPENDENCY_REST_ROUTE_IDS = {
+    f"api_routes:community:{route}" for route in SPEC_DEPENDENCY_REST_ROUTES.values()
+}
 LITE_REST_DESTINATIONS = {
     **{
         f"{method}:{CONSOLIDATION_BASE}{suffix}": (
@@ -572,6 +590,21 @@ RESOURCE_GATE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "add_spec_dependency": (
+        (SPEC_DEPENDENCY_REST_ROUTES["add_spec_dependency"],),
+        "versioned prerequisite addition, actor-qualified replay and creation snapshots",
+        SPEC_DEPENDENCY_REST_TEST,
+    ),
+    "list_spec_dependencies": (
+        (SPEC_DEPENDENCY_REST_ROUTES["list_spec_dependencies"],),
+        "filtered dependency pages in both directions, native readiness and audit snapshots",
+        SPEC_DEPENDENCY_REST_TEST,
+    ),
+    "remove_spec_dependency": (
+        (SPEC_DEPENDENCY_REST_ROUTES["remove_spec_dependency"],),
+        "versioned prerequisite removal, actor-qualified replay and retained audit snapshots",
+        SPEC_DEPENDENCY_REST_TEST,
+    ),
     "list_architecture_candidates": (
         ("GET:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates",),
         "adopted contract pages, digest-bound detail, provenance and stale-source rejection",
@@ -1543,7 +1576,7 @@ FILE_DELTAS = {
     ("core", "tests/test_task_reviewer_separation.py"): ("M04/M08/R02", "Verify advisory attribution, legacy settings, and refusal of invalid executor history."),
     ("core", "tests/test_add_business_rule_structured_fr.py"): ("M14/R04", "Exercise structured requirement links with the current local operator permissions."),
     ("core", "src/okto_pulse/core/services/default_board_configuration.py"): ("M01/M08/R02", "Document the advisory default for board creation and versioned templates."),
-    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/R02/R08/K09", "Document advisory attribution and share native copy outcomes and default-board version pages across transports."),
+    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/R02/R08/K09/K17", "Document advisory attribution and share native copy outcomes, default-board version pages and Spec dependency audit records across transports."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/errors.md"): ("M08/R02", "Document current attribution integrity errors."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/projection_profiles.md"): ("M08/R02", "Describe how to handle the remaining domain blockers."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/spec_gates.md"): ("M08/R02", "Document task validation gates and advisory attribution."),
@@ -1607,11 +1640,13 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/domain/sdlc_registry.py"): ("M03/M04/R01/A1-06", "Allow direct Ideation evaluation and governed Spec validation and start from Review."),
     ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01/A1-06", "Introduce separately versioned Ideation and Spec lifecycle permissions while translating existing validator grants."),
     ("core", "src/okto_pulse/core/domain/quality_assessment_lifecycle.py"): SPEC_VALIDATION_DELTA,
-    ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M03/M08", "Apply the native dependency fence to Spec starts from review."),
+    ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M02/M03/M08/R08/K15/K17", "Apply the native dependency fence to Spec starts from review and share the dependency audit projection across transports."),
+    ("core", "tests/test_spec_dependencies_core.py"): ("M03/M08", "Verify that the native dependency fence applies when execution starts from Review."),
+    ("community", "tests/test_skm_spec_dependency_rest.py"): ("M02/K15/K17", "Verify legacy records without audit snapshots preserve their response shape."),
     ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches."),
     ("community", "src/okto_pulse/community/api/specs.py"): (
         f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
-        f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal through the Spec collection writer.",
+        f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal and preserve native Spec dependency audit snapshots.",
     ),
     ("core", "src/okto_pulse/core/application/use_cases/boards_crud.py"): ("M02/M03", "Stage native archive and restore cascades with their Lite activity and replay receipt."),
     ("core", "src/okto_pulse/core/services/delivery_evidence.py"): ("M05/M08/R03/R05", "Use current scope results for Lite completion and keep evidence recording and projections."),
@@ -1975,6 +2010,7 @@ def apply_source_delta(entry: dict) -> None:
         or (entry["id"].startswith("test_baseline:") and entry["symbol"] in TEST_DELTA_SYMBOLS.get(path, ()))
         or entry["id"] == "domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141"
         or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
+        or entry["id"] in SPEC_DEPENDENCY_REST_ROUTE_IDS
         or entry["id"] in {
             "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions",
             "api_routes:community:GET:/api/v1/kg/{board_id}/cognitive-readiness/items",

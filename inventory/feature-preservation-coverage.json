@@ -2,8 +2,8 @@
   "total_inventory": 30321,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26714,
-    "MODIFY": 3604,
+    "KEEP": 26707,
+    "MODIFY": 3611,
     "REMOVE": 3
   },
   "surfaces": {
@@ -112,8 +112,10 @@
       "evidence": []
     },
     "api_routes:community:DELETE:/api/v1/boards/{board_id}/specs/{spec_id}/dependencies/{dependency_id}": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "api_routes:community:DELETE:/api/v1/cards/{card_id}": {
       "disposition": "KEEP",
@@ -584,8 +586,10 @@
       "evidence": []
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/dependencies": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure": {
       "disposition": "KEEP",
@@ -1424,8 +1428,10 @@
       "evidence": []
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/dependencies": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/readiness/requeue": {
       "disposition": "KEEP",
@@ -3284,7 +3290,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/specs.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/stories.py": {
       "disposition": "MODIFY",
@@ -4596,7 +4604,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/spec_dependency.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/spec_evaluation.py": {
       "disposition": "MODIFY",
@@ -5742,7 +5752,9 @@
     },
     "architecture:core:src/okto_pulse/core/mcp/server.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/mcp/ska_resource_manifest.py": {
       "disposition": "MODIFY",
@@ -24755,7 +24767,9 @@
     },
     "files:community:src/okto_pulse/community/api/specs.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/stories.py": {
       "disposition": "MODIFY",
@@ -28031,15 +28045,19 @@
     },
     "files:community:tests/test_skm_spec_dependency_persistence.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "files:community:tests/test_skm_spec_dependency_postgresql.py": {
       "disposition": "KEEP",
       "evidence": []
     },
     "files:community:tests/test_skm_spec_dependency_rest.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "files:community:tests/test_skm_spec_dependency_schema.py": {
       "disposition": "KEEP",
@@ -31590,7 +31608,9 @@
     },
     "files:core:src/okto_pulse/core/domain/spec_dependency.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/spec_evaluation.py": {
       "disposition": "MODIFY",
@@ -32978,7 +32998,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/server.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/ska_resource_manifest.py": {
       "disposition": "MODIFY",
@@ -38732,8 +38754,10 @@
       "evidence": []
     },
     "files:core:tests/test_spec_dependencies_core.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "files:core:tests/test_spec_endpoint_consumer_invalidation.py": {
       "disposition": "KEEP",
@@ -45961,7 +45985,9 @@
     },
     "mcp_tools:core:okto_pulse_add_spec_dependency": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_add_spec_knowledge": {
       "disposition": "MODIFY",
@@ -46817,7 +46843,9 @@
     },
     "mcp_tools:core:okto_pulse_list_spec_dependencies": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_list_spec_evaluations": {
       "disposition": "MODIFY",
@@ -46911,7 +46939,9 @@
     },
     "mcp_tools:core:okto_pulse_remove_spec_dependency": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_remove_spec_entity": {
       "disposition": "MODIFY",
@@ -65240,7 +65270,9 @@
     },
     "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_mutation_ledger_replays_exact_actor_type_and_preserves_audit": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_page_and_batch_are_bounded_and_archived_done_is_a_blocker": {
       "disposition": "KEEP",
@@ -65271,8 +65303,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_skm_spec_dependency_rest.py#test_add_remove_and_list_project_closed_dependency_contract": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "test_baseline:community:tests/test_skm_spec_dependency_rest.py#test_add_target_unavailable_is_non_disclosing_and_not_source_not_found": {
       "disposition": "KEEP",
@@ -65304,7 +65338,9 @@
     },
     "test_baseline:community:tests/test_skm_spec_dependency_rest.py#test_dependency_routes_publish_closed_openapi_response_contracts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "test_baseline:community:tests/test_skm_spec_dependency_rest.py#test_dependency_writes_preserve_client_edition_fence_after_draft_reentry": {
       "disposition": "KEEP",
@@ -106771,8 +106807,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_spec_dependencies_core.py#test_only_validated_to_in_progress_starts_spec_execution": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "test_baseline:core:tests/test_spec_dependencies_core.py#test_readiness_detail_limit_preserves_zero_and_bounds_other_values": {
       "disposition": "KEEP",

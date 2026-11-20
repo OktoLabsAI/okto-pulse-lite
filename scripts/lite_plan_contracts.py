@@ -28,6 +28,7 @@ KG_CONTRADICTIONS_AND_SCHEMA_EVIDENCE = "inventory/r5-kg-contradictions-schema-p
 KG_LEARNING_AND_READINESS_LIST_EVIDENCE = "inventory/r5-kg-learning-capture-readiness-list.json"
 KG_HEALTH_PROFILE_EVIDENCE = "inventory/r5-kg-health-profiles.json"
 KG_COGNITIVE_PENDING_LIST_EVIDENCE = "inventory/r5-kg-cognitive-pending-list.json"
+SPEC_DEPENDENCY_REST_EVIDENCE = "inventory/r5-spec-dependency-rest.json"
 KG_COGNITIVE_READINESS_EVIDENCE = "inventory/r5-kg-cognitive-readiness-evaluation.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
@@ -52,7 +53,39 @@ LEARNING_CAPTURE_READ_SCOPE = {
     "bug_id": "path.bug_id with the native Bug and Board binding",
 }
 
+SPEC_DEPENDENCY_SCOPE = {
+    "board_id": "path.board_id within the accessible Board",
+    "spec_id": "path.spec_id, the subject Spec on that Board",
+}
+SPEC_DEPENDENCY_MUTATION_FIELDS = {
+    "expected_spec_version": "body.expected_spec_version under the native concurrency fence",
+    "expected_spec_edition": "body.expected_spec_edition under the native concurrency fence",
+    "idempotency_key": "body.idempotency_key, partitioned by Board and authenticated actor ID and type",
+}
+
 REST_FIELD_VERIFICATION = {
+    "add_spec_dependency": (SPEC_DEPENDENCY_REST_EVIDENCE, {
+        **SPEC_DEPENDENCY_SCOPE,
+        **SPEC_DEPENDENCY_MUTATION_FIELDS,
+        "prerequisite_spec_id": "body.prerequisite_spec_id on the same Board",
+    }),
+    "list_spec_dependencies": (SPEC_DEPENDENCY_REST_EVIDENCE, {
+        **SPEC_DEPENDENCY_SCOPE,
+        "direction": "query.direction, defaults to depends_on and accepts required_by",
+        "cursor": "query.cursor, the preceding response's opaque next_cursor",
+        "limit": "query.limit, defaults to 25 and accepts 1 to 100",
+        "active_state": "query.active_state, defaults to active and accepts removed or all",
+        "satisfaction": "query.satisfaction, defaults to all and accepts satisfied or unmet",
+        "retrospective": "query.retrospective, optional boolean",
+        "related_statuses": "repeat query.related_status for native related Spec statuses",
+        "lineage": "query.lineage, defaults to all and accepts same_ideation or cross_ideation",
+    }),
+    "remove_spec_dependency": (SPEC_DEPENDENCY_REST_EVIDENCE, {
+        **SPEC_DEPENDENCY_SCOPE,
+        **SPEC_DEPENDENCY_MUTATION_FIELDS,
+        "dependency_id": "path.dependency_id under the dependent Spec",
+        "reason": "body.reason, the reason retained in dependency history",
+    }),
     "kg_get_learning_capture_context": (KG_LEARNING_AND_READINESS_LIST_EVIDENCE, {
         **LEARNING_CAPTURE_READ_SCOPE,
         "candidate_query": "optional query.candidate_query for the native source-qualified suggestions",

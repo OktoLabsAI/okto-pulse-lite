@@ -3,11 +3,16 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
+import httpx
 import pytest
+from fastapi import FastAPI
 from fastmcp import Client
 from sqlalchemy import event, func, select, text
 from sqlalchemy.ext.asyncio import (
@@ -75,6 +80,11 @@ from core.ports.domain_event_delivery import (
 from core.ports.relational_application import register_relational_application_adapter
 from core.ports.relational_services import register_traceability_adapter
 from core.services.spec_dependency import SpecDependencyService
+from core.mcp import server
+from pulse_lite.api import specs
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 
 
 BOARD_ID = "board-skm"
@@ -585,6 +595,138 @@ async def test_lite_spec_precedence_uses_the_native_graph_revision_and_receipts(
             assert (await session.get(Spec, SOURCE_ID)).version == 4
             assert (await session.get(Spec, DONE_ID)).version == 1
             assert await session.scalar(select(func.count()).select_from(SpecDependencyOperation)) == 3
+    finally:
+        await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_rest_spec_dependency_ledger_matches_native(tmp_path: Path, monkeypatch) -> None:
+    engine, factory = await _database(tmp_path / "spec-dependency-transports.db")
+    await _seed(factory)
+    _register_effect_ports()
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    agent = SimpleNamespace(
+        agent_id="agent-1", agent_name="Agent", realm_id="local",
+        permissions=["board.read", "spec.entity.read", "spec.entity.manage_dependencies"],
+    )
+    monkeypatch.setattr(server, "_get_agent_ctx", AsyncMock(return_value=agent))
+
+    @asynccontextmanager
+    async def native_uow(*, actor):
+        async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+            yield uow
+
+    async def rest_uow():
+        async with native_uow(actor=RESTAdapterContract.actor("owner")) as uow:
+            yield uow
+
+    monkeypatch.setattr(server, "get_unit_of_work_factory_for_mcp", lambda: native_uow)
+    app = FastAPI()
+    app.include_router(specs.router, prefix="/api/v1")
+    app.dependency_overrides[require_user] = lambda: "owner"
+    app.dependency_overrides[get_unit_of_work] = rest_uow
+    path = f"/api/v1/boards/{BOARD_ID}/specs/{SOURCE_ID}/dependencies"
+    scope = {"board_id": BOARD_ID, "spec_id": SOURCE_ID}
+
+    async def call(tool, **arguments):
+        return json.loads(await tool.fn(**(scope | arguments)))
+
+    def normalize_times(record):
+        return {
+            key: datetime.fromisoformat(value) if key in {"created_at", "removed_at"} and value else value
+            for key, value in record.items()
+        }
+
+    def normalize_page(page):
+        return {**page, "items": [normalize_times(item) for item in page["items"]]}
+
+    add = {
+        "prerequisite_spec_id": DONE_ID, "expected_spec_version": 1,
+        "expected_spec_edition": 1, "idempotency_key": "rest-add",
+    }
+    try:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+            response = await client.post(path, json=add)
+            assert response.status_code == 201, response.text
+            added = response.json()
+            dependency_id = added["dependency"]["id"]
+            assert added["dependency"]["source_title_on_create"] == "Source"
+            assert added["dependency"]["source_edition_on_create"] == 1
+            assert added["dependency"]["removed_at"] is None
+            assert "source_title_on_remove" not in added["dependency"]
+            assert (await client.post(path, json=add)).json() == {**added, "replayed": True}
+
+            native_add = {**add, "prerequisite_spec_id": BLOCKED_ID, "expected_spec_version": 2,
+                          "idempotency_key": "native-add"}
+            native_added = await call(server.okto_pulse_add_spec_dependency, **native_add)
+            assert native_added["success"] and native_added["spec_version"] == 3
+            assert await call(server.okto_pulse_add_spec_dependency, **native_add) == {
+                **native_added, "replayed": True,
+            }
+
+            stale = {**add, "prerequisite_spec_id": ARCHIVED_DONE_ID, "idempotency_key": "stale"}
+            conflict = await client.post(path, json=stale)
+            native_conflict = await call(server.okto_pulse_add_spec_dependency, **stale)
+            assert conflict.status_code == 409
+            assert native_conflict.pop("error") == "spec_dependency_version_conflict"
+            assert conflict.json()["detail"] == native_conflict
+
+            async def matching_page(query, arguments, *, subject_id=SOURCE_ID):
+                route = f"/api/v1/boards/{BOARD_ID}/specs/{subject_id}/dependencies"
+                rest = await client.get(route, params=query)
+                native = await call(server.okto_pulse_list_spec_dependencies, spec_id=subject_id, **arguments)
+                assert rest.status_code == 200, rest.text
+                assert normalize_page(rest.json()) == normalize_page(native)
+                return rest.json()
+
+            query = [("limit", 1), ("related_status", "done"), ("related_status", "validated")]
+            arguments = {"limit": 1, "related_statuses": ["done", "validated"]}
+            first = await matching_page(query, arguments)
+            assert first["total"] == 2 and first["has_more"] and first["next_cursor"]
+            assert first["readiness"]["blocking_count"] == 1
+            last = await matching_page([*query, ("cursor", first["next_cursor"])],
+                                       {**arguments, "cursor": first["next_cursor"]})
+            assert not last["has_more"] and last["next_cursor"] is None
+            assert {first["items"][0]["id"], last["items"][0]["id"]} == {
+                dependency_id, native_added["dependency"]["id"],
+            }
+            reverse = {"direction": "required_by"}
+            incoming = await matching_page(reverse, reverse, subject_id=DONE_ID)
+            assert incoming["items"][0]["capabilities"]["remove_reason_code"] == "incoming_dependency_read_only"
+
+            remove = {"reason": "No longer required", "expected_spec_version": 3,
+                      "expected_spec_edition": 1, "idempotency_key": "rest-remove"}
+            response = await client.request("DELETE", f"{path}/{dependency_id}", json=remove)
+            assert response.status_code == 200, response.text
+            removed = response.json()
+            assert (await client.request("DELETE", f"{path}/{dependency_id}", json=remove)).json() == {
+                **removed, "replayed": True,
+            }
+            assert removed["dependency"]["source_title_on_remove"] == "Source"
+            assert removed["dependency"]["source_edition_on_remove"] == 1
+            assert removed["dependency"]["target_title_on_remove"] == "Done"
+            assert removed["dependency"]["target_edition_on_remove"] == 1
+            assert removed["dependency"]["removal_reason"] == remove["reason"]
+
+            native_remove = {**remove, "dependency_id": native_added["dependency"]["id"],
+                             "expected_spec_version": 4, "idempotency_key": "native-remove"}
+            native_removed = await call(server.okto_pulse_remove_spec_dependency, **native_remove)
+            assert native_removed["success"] and native_removed["spec_version"] == 5
+            assert await call(server.okto_pulse_remove_spec_dependency, **native_remove) == {
+                **native_removed, "replayed": True,
+            }
+            tombstones = await matching_page({"active_state": "removed"}, {"active_state": "removed"})
+            assert tombstones["total"] == 2 and tombstones["readiness"]["active_dependency_count"] == 0
+            for receipt in (removed, native_removed):
+                record = normalize_times(receipt["dependency"])
+                item = next(item for item in tombstones["items"] if item["id"] == record["id"])
+                assert not item["active"] and item["removal_reason"] == record["removal_reason"]
+                assert {key: normalize_times(item)[key] for key in record if key != "satisfied"} == {
+                    key: value for key, value in record.items() if key != "satisfied"
+                }
+        async with factory() as session:
+            assert (await session.get(Spec, SOURCE_ID)).version == 5
+            assert await session.scalar(select(func.count()).select_from(SpecDependencyOperation)) == 4
     finally:
         await engine.dispose()
 

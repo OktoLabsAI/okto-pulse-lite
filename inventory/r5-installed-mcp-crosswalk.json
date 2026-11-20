@@ -67,6 +67,9 @@
     "okto_pulse_activate_default_board_config_version": [
       "POST /api/v1/default-board-config/versions/{template_id}/activate"
     ],
+    "okto_pulse_add_spec_dependency": [
+      "POST /api/v1/boards/{board_id}/specs/{spec_id}/dependencies"
+    ],
     "okto_pulse_annotate_mockup": [
       "POST /api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations"
     ],
@@ -291,6 +294,9 @@
       "GET /api/v1/ideations/{ideation_id}/snapshots",
       "GET /api/v1/refinements/{refinement_id}/snapshots"
     ],
+    "okto_pulse_list_spec_dependencies": [
+      "GET /api/v1/boards/{board_id}/specs/{spec_id}/dependencies"
+    ],
     "okto_pulse_mark_as_seen": [
       "POST /api/v1/boards/{board_id}/me/mentions/seen"
     ],
@@ -300,6 +306,9 @@
     "okto_pulse_record_ambiguity_assessment": [
       "POST /api/v1/ideations/{ideation_id}/quality-assessments",
       "POST /api/v1/refinements/{refinement_id}/quality-assessments"
+    ],
+    "okto_pulse_remove_spec_dependency": [
+      "DELETE /api/v1/boards/{board_id}/specs/{spec_id}/dependencies/{dependency_id}"
     ],
     "okto_pulse_remove_spec_entity": [
       "PATCH /api/v1/specs/{spec_id}",
@@ -336,7 +345,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "477a28c4cc69db95b8a855dbd94a1176055245ef",
-  "wheel_sha256": "14d2c381257bfd5b738959870fb4124c2bef0f87a1fb1e177cdbf5e61962e911",
+  "wheel_source_commit": "3166d831feeea0db7b946bf862ebcf76ea8602e9",
+  "wheel_sha256": "2ac6dbf9f0010bf699be4a6e722c6646466cdecb42843234158cd330ae096574",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

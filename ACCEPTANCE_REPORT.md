@@ -689,8 +689,18 @@ empty pages and typed validation. Its OpenAPI added one route and one schema
 while preserving the 374 earlier paths and 800 schemas.
 [Cognitive pending page evidence](inventory/r5-kg-cognitive-pending-list.json).
 
+The existing Spec dependency routes now return the same ledger snapshots as
+native MCP for additions, removals and paginated history. The six optional
+fields appear when the ledger contains them. The tests verified exact
+replays, stale-version conflicts, incoming read-only capabilities and
+readiness counts. The focused group passed 120 tests, and five additional
+legacy-shape and import-boundary checks passed. The installed wheel created,
+listed and removed dependencies on a disposable Board. Its OpenAPI changed
+only the optional fields in two schemas across 375 paths and 801 schemas.
+[Spec dependency evidence](inventory/r5-spec-dependency-rest.json).
+
 The latest installed registry check found all 290 retained native tool names,
-19 public Lite tools, and registered REST destinations for 84 verified mappings.
+19 public Lite tools, and registered REST destinations for 87 verified mappings.
 The individual preservation reports record the handler and persistence checks.
 [Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
 

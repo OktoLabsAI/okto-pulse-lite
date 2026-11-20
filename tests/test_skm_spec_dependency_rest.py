@@ -386,6 +386,8 @@ def test_add_remove_and_list_project_closed_dependency_contract(
     assert add_response.status_code == 201
     add_payload = add_response.json()
     assert add_payload["dependency"]["source_status_on_create"] == "review"
+    assert "source_title_on_create" not in add_payload["dependency"]
+    assert add_payload["dependency"]["removed_at"] is None
     assert add_payload["spec_version"] == 4
     assert add_payload["replayed"] is False
 
@@ -393,6 +395,8 @@ def test_add_remove_and_list_project_closed_dependency_contract(
     remove_payload = remove_response.json()
     assert remove_payload["dependency"]["removed_at_spec_version"] == 5
     assert remove_payload["dependency"]["removal_reason"] == "No longer required"
+    assert "source_title_on_remove" not in remove_payload["dependency"]
+    assert "target_title_on_remove" not in remove_payload["dependency"]
     # The target was Done when the edge was created, but not when removed.
     assert remove_payload["dependency"]["target_status_on_create"] == "done"
     assert remove_payload["dependency"]["satisfied"] is False
@@ -404,6 +408,7 @@ def test_add_remove_and_list_project_closed_dependency_contract(
     assert list_response.status_code == 200
     list_payload = list_response.json()
     assert list_payload["items"][0]["satisfied"] is False
+    assert "source_edition_on_create" not in list_payload["items"][0]
     assert list_payload["items"][0]["related_spec"]["archived"] is True
     assert list_payload["items"][0]["lineage"] == "cross_ideation"
     assert list_payload["items"][0]["capabilities"] == {

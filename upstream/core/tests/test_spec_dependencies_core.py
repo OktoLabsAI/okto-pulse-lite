@@ -1613,9 +1613,9 @@ def test_validated_and_done_specs_can_enter_execution() -> None:
         SpecStatus.IN_PROGRESS,
     )
     assert transition_starts_spec_execution(SpecStatus.DONE, SpecStatus.IN_PROGRESS)
+    assert transition_starts_spec_execution(SpecStatus.REVIEW, SpecStatus.IN_PROGRESS)
     for source_status in (
         SpecStatus.DRAFT,
-        SpecStatus.REVIEW,
         SpecStatus.APPROVED,
         SpecStatus.CANCELLED,
         SpecStatus.IN_PROGRESS,
