@@ -242,10 +242,13 @@ Use `pulse_spec_save` to create a Draft with an explicit delivery context
 or a completed Refinement whose snapshot supplies that context. The native
 writer preserves the parent relationship and propagates eligible resources.
 Effective Knowledge from the completed Refinement or its eligible ancestor
-is inherited as a versioned snapshot.
+is inherited as a versioned snapshot. The `resource_propagation` result
+reports the effective source and counts for Knowledge, mockups and architecture
+when the Spec is created from a Refinement.
 Use `request_id` for exact replay and the current Spec version as
 `expected_revision` for partial edits. The response includes the saved
-Spec and the native validation summary from the same transaction.
+Spec and the native validation summary from the same transaction. The
+permission-scoped link diagnostic is available in `spec.missing_link_context`.
 
 Replacing scenarios or mockups requires the corresponding
 `expected_scenario_snapshot` or `expected_mockup_snapshot` from the same

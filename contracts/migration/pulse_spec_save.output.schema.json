@@ -15,6 +15,330 @@
         },
         "validation_summary": {
           "$ref": "#/$defs/SpecValidationSummaryResponse"
+        },
+        "resource_propagation": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "created_with_resources",
+                "created_with_effective_fallback",
+                "created_without_required_resources"
+              ]
+            },
+            "by_type": {
+              "type": "object",
+              "properties": {
+                "mockup": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "created_with_resources"
+                        },
+                        "source": {
+                          "const": "direct"
+                        },
+                        "copied": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "source_entity_type": {
+                          "const": "refinement"
+                        },
+                        "source_entity_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "status",
+                        "source",
+                        "copied",
+                        "source_entity_type",
+                        "source_entity_id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "created_with_effective_fallback"
+                        },
+                        "source": {
+                          "const": "effective_fallback"
+                        },
+                        "copied": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "source_entity_type": {
+                          "const": "ideation"
+                        },
+                        "source_entity_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "status",
+                        "source",
+                        "copied",
+                        "source_entity_type",
+                        "source_entity_id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "created_without_required_resources",
+                            "not_applicable"
+                          ]
+                        },
+                        "source": {
+                          "type": "null"
+                        },
+                        "copied": {
+                          "const": 0
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "status",
+                        "source",
+                        "copied"
+                      ]
+                    }
+                  ]
+                },
+                "knowledge_base": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "created_with_resources"
+                        },
+                        "source": {
+                          "const": "direct"
+                        },
+                        "copied": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "source_entity_type": {
+                          "const": "refinement"
+                        },
+                        "source_entity_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "status",
+                        "source",
+                        "copied",
+                        "source_entity_type",
+                        "source_entity_id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "created_with_effective_fallback"
+                        },
+                        "source": {
+                          "const": "effective_fallback"
+                        },
+                        "copied": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "source_entity_type": {
+                          "const": "ideation"
+                        },
+                        "source_entity_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "status",
+                        "source",
+                        "copied",
+                        "source_entity_type",
+                        "source_entity_id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "created_without_required_resources",
+                            "not_applicable"
+                          ]
+                        },
+                        "source": {
+                          "type": "null"
+                        },
+                        "copied": {
+                          "const": 0
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "status",
+                        "source",
+                        "copied"
+                      ]
+                    }
+                  ]
+                },
+                "architecture": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "created_with_resources"
+                        },
+                        "source": {
+                          "const": "direct"
+                        },
+                        "copied": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "source_entity_type": {
+                          "const": "refinement"
+                        },
+                        "source_entity_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "status",
+                        "source",
+                        "copied",
+                        "source_entity_type",
+                        "source_entity_id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "const": "created_with_effective_fallback"
+                        },
+                        "source": {
+                          "const": "effective_fallback"
+                        },
+                        "copied": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "source_entity_type": {
+                          "const": "ideation"
+                        },
+                        "source_entity_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "status",
+                        "source",
+                        "copied",
+                        "source_entity_type",
+                        "source_entity_id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "created_without_required_resources",
+                            "not_applicable"
+                          ]
+                        },
+                        "source": {
+                          "type": "null"
+                        },
+                        "copied": {
+                          "const": 0
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "status",
+                        "source",
+                        "copied"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "mockup",
+                "knowledge_base",
+                "architecture"
+              ]
+            },
+            "counts": {
+              "type": "object",
+              "properties": {
+                "mockup": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "knowledge_base": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "architecture": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "mockup",
+                "knowledge_base",
+                "architecture"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "by_type",
+            "counts"
+          ],
+          "description": "Effective resource propagation result returned for a Spec created from a Refinement."
         }
       },
       "additionalProperties": false,

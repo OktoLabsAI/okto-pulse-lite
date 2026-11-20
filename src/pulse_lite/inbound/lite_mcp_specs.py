@@ -114,6 +114,7 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
         if parent_id is not None:
             await _target(board_id, kind, parent_id, actor, uow, board=board)
 
+    resource_propagation = None
     try:
         await _validate_new_card_links(uow, existing, data)
         if identity is None:
@@ -127,6 +128,7 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
             if created.spec is None:
                 raise EntityNotFoundError("board", board_id)
             identity = created.spec.id
+            resource_propagation = created.resource_propagation
         else:
             await McpUpdateSpecUseCase().execute(
                 McpUpdateSpecCommand(identity, data), actor=actor, uow=uow, commit_changes=False,
@@ -164,5 +166,7 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
         "revision": projection["revision"],
         "validation_summary": await uow.spec_validation_summary(board_id=board_id, spec_id=identity, can=can),
     }
+    if resource_propagation is not None:
+        response["resource_propagation"] = resource_propagation
     uow.lite_progress.remember(**key, response=response)
     return response

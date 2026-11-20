@@ -127,6 +127,7 @@ async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path
                 success("pulse_spec_save", request_id="spec", patch=create_patch) for _ in range(2)
             ))
             assert created == duplicate
+            assert "resource_propagation" not in created
             spec_id = created["spec"]["id"]
             assert created["spec"]["status"] == "draft"
             assert created["spec"]["created_by"] == "owner"
@@ -142,9 +143,13 @@ async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path
             assert (await error("CONFLICT", "pulse_spec_save", **args))["reason"] == "spec_revision_changed"
             args["expected_revision"] = rest_edit.json()["version"]
             updated = await success("pulse_spec_save", **args)
+            assert "resource_propagation" not in updated
             assert updated["spec"]["description"] is None and updated["spec"]["labels"] == ["visible"]
             assert updated["spec"]["acceptance_criteria"] == created["spec"]["acceptance_criteria"]
             assert updated["revision"] > created["revision"]
+            semantic = updated["spec"]["missing_link_context"]
+            assert semantic == rest_edit.json()["missing_link_context"]
+            assert semantic["status"] == "available"
             assert (await error("CONFLICT", "pulse_spec_save", **{**args, "patch": {"title": "Different"}}))["reason"] == "request_id_reused"
 
             current_actor = editor
@@ -169,6 +174,15 @@ async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path
                 patch={"test_scenarios": [replacement], "expected_scenario_snapshot": updated["spec"]["scenario_snapshot"]},
             )
             assert revised["spec"]["test_scenarios"][0]["notes"] == replacement["notes"]
+            current_actor = editor
+            restricted = await success(
+                "pulse_spec_save", spec_id=spec_id, request_id="editor-write", expected_revision=revised["revision"],
+                patch={"description": "Display the current result"},
+            )
+            diagnostic = restricted["spec"]["missing_link_context"]
+            assert diagnostic["status"] == "not_authorized"
+            assert diagnostic["finding_count"] is None and diagnostic["findings"] == []
+            current_actor = owner
 
             idea = await success("pulse_discovery_save", kind="ideation", request_id="idea",
                                  patch={"title": "Explore display"})
@@ -192,6 +206,18 @@ async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path
             await transition("refinement", refinement_id, "complete", "refine-finish")
             inherited = await success("pulse_spec_save", request_id="inherited",
                                       patch={"title": "From refinement", "refinement_id": refinement_id})
+            assert inherited == await success("pulse_spec_save", request_id="inherited",
+                                              patch={"title": "From refinement", "refinement_id": refinement_id})
+            propagation = inherited["resource_propagation"]
+            assert propagation["status"] == "created_with_resources"
+            assert propagation["counts"] == {"mockup": 0, "knowledge_base": 1, "architecture": 0}
+            assert propagation["by_type"]["knowledge_base"] == {
+                "status": "created_with_resources", "source": "direct", "copied": 1,
+                "source_entity_type": "refinement", "source_entity_id": refinement_id,
+            }
+            assert propagation["by_type"]["mockup"] == {
+                "status": "not_applicable", "source": None, "copied": 0,
+            }
             assert inherited["spec"]["refinement_id"] == refinement_id
             assert inherited["spec"]["delivery_context"] == "greenfield"
             assert inherited["spec"]["source_refinement_snapshot_id"]
@@ -231,6 +257,11 @@ async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path
             await transition("refinement", indirect_id, "complete", "indirect-done")
             fallback = await success("pulse_spec_save", request_id="fallback",
                                      patch={"title": "From ancestor", "refinement_id": indirect_id})
+            assert fallback["resource_propagation"]["status"] == "created_with_effective_fallback"
+            assert fallback["resource_propagation"]["by_type"]["knowledge_base"] == {
+                "status": "created_with_effective_fallback", "source": "effective_fallback", "copied": 1,
+                "source_entity_type": "ideation", "source_entity_id": idea_id,
+            }
             assert "Ancestor display rules" in {item["title"] for item in fallback["spec"]["knowledge_bases"]}
             async with factory() as session:
                 snapshot = await session.scalar(select(KnowledgeSnapshotRecord).where(

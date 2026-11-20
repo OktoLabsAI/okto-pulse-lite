@@ -57,3 +57,33 @@ The propagation result records the copy counts for mockups, KB items and
 architecture designs, plus the architecture mode and selected and resulting
 IDs. The field is optional so receipts saved before this projection was
 added can still be replayed. [Discovery integration test](../tests/test_lite_mcp_discovery.py).
+
+## Spec authoring
+
+Both [Spec mutations](migration/pulse_spec_save.input.schema.json) preserve
+`board_id` at the root. The edit still uses `spec_id` and now requires an
+`expected_revision`. Both writes take a `request_id` for replay. The
+existing text, relationship and structured collection fields move into a
+typed `patch`. The legacy MCP wrappers returned JSON text and registered no
+output schema. The [Lite output](migration/pulse_spec_save.output.schema.json)
+includes the native Spec DTO, a revision and the current validation summary.
+
+| Legacy tool | Input in `patch` | Legacy payload in Lite | Retained REST authoring path |
+|---|---|---|---|
+| `okto_pulse_create_spec` | `title`, `description`, `context`, `functional_requirements`, `technical_requirements`, `acceptance_criteria`, `status`, `assignee_id`, `labels`, `ideation_id`, `refinement_id`, `delivery_context`, `delivery_context_override_reason` | The native `spec` projection includes ID, title, lifecycle, edition, version and the original requirement and criterion collections, including integration and observability requirements. The optional root `resource_propagation` describes creation from a Refinement | `POST /api/v1/boards/{board_id}/specs` |
+| `okto_pulse_update_spec` | `title`, `description`, `context`, `functional_requirements`, `technical_requirements`, `acceptance_criteria`, `delivery_context`, `delivery_context_override_reason`, `assignee_id`, `labels` | The native `spec` projection includes project structure, its revision and digest, and delivery context and provenance. The former root `missing_link_context` is now `spec.missing_link_context` | `PATCH /api/v1/specs/{spec_id}` |
+
+The public Lite write creates Draft Specs. The existing REST DTO keeps its
+native status field. Creation without a Refinement requires explicit
+`delivery_context`. A completed Refinement can supply it. For partial edits,
+omit a field to preserve it and use null to clear fields that permit it.
+Use an empty array to clear a collection allowed by the current lifecycle.
+Scenario and mockup replacement carries the native snapshot fences. The
+legacy JSON error strings become typed policy, conflict and validation
+responses in the aggregated transport.
+
+The effective resource result carries the original per-type source and
+copy counts. The field is optional for direct creates, updates and saved
+responses from before its introduction. The link diagnostic uses the same
+permission-scoped projection as the retained REST read and edit.
+[Spec integration test](../tests/test_lite_mcp_specs.py).

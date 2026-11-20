@@ -1094,6 +1094,10 @@ def output_for() -> dict:
         "if": {"required": ["resource_propagation"]},
         "then": {"properties": {"entity": ref("RefinementResponse")}},
     }])
+    spec_fields = fields["pulse_spec_save"]
+    success["pulse_spec_save"] = closed({
+        **spec_fields, "resource_propagation": spec_resource_propagation(),
+    }, *spec_fields)
     success["pulse_next"] = next_guide
     error = closed({"error": ref("LiteError")}, "error")
     return {name: {"oneOf": [payload, error]} for name, payload in success.items()}
@@ -1126,6 +1130,32 @@ def refinement_resource_propagation() -> dict:
         }, "mockup", "knowledge_base", "architecture"),
     }, "status", "source", "target", "counts", "by_type",
         description="Native propagation result returned when creating a Refinement.")
+
+
+def spec_resource_propagation() -> dict:
+    resource_types = ("mockup", "knowledge_base", "architecture")
+    direct = "created_with_resources"
+    inherited = "created_with_effective_fallback"
+    missing = "created_without_required_resources"
+    copied = {"type": "integer", "minimum": 0}
+    by_source = []
+    for status, source, entity_type in (
+        (direct, "direct", "refinement"), (inherited, "effective_fallback", "ideation"),
+    ):
+        fields = {
+            "status": constant(status), "source": constant(source), "copied": copied,
+            "source_entity_type": constant(entity_type), "source_entity_id": IDENTIFIER,
+        }
+        by_source.append(closed(fields, *fields))
+    absent = closed({
+        "status": choices(missing, "not_applicable"), "source": {"type": "null"}, "copied": {"const": 0},
+    }, "status", "source", "copied")
+    return closed({
+        "status": choices(direct, inherited, missing),
+        "by_type": closed({name: {"oneOf": [*by_source, absent]} for name in resource_types}, *resource_types),
+        "counts": closed(dict.fromkeys(resource_types, copied), *resource_types),
+    }, "status", "by_type", "counts",
+        description="Effective resource propagation result returned for a Spec created from a Refinement.")
 
 
 def hoist_defs(schema: object) -> tuple[object, dict]:
