@@ -23,6 +23,7 @@ NAME = "Offline retries"
 TITLE = "Show pending offline retries"
 DESCRIPTION = "As a dispatcher, I want to see pending retries while offline so I know what still needs attention."
 TOPICS = ("Account recovery", NAME, "Release notes")
+DRAFT_NEXT_STATES = ("triage", "ready")
 APP_OPERATIONS = {
     "baseline": {"okto_pulse_list_by_board", "okto_pulse_create_story"},
     "lite": {"pulse_list", "pulse_read", "pulse_next", "pulse_discovery_save"},
@@ -108,10 +109,10 @@ def scoreable_answer(content):
         answer = json.loads(text)
         return isinstance(answer, dict), answer if isinstance(answer, dict) else {}
     except ValueError:
-        fence = re.fullmatch(r"\x60\x60\x60(?:json)?[ \t]*\n(.*?)\n\x60\x60\x60", text, flags=re.DOTALL | re.IGNORECASE)
-        if fence is not None:
+        fences = re.findall(r"\x60\x60\x60(?:json)?[ \t]*\n(.*?)\n\x60\x60\x60", text, flags=re.DOTALL | re.IGNORECASE)
+        if len(fences) == 1:
             try:
-                answer = json.loads(fence.group(1))
+                answer = json.loads(fences[0])
                 if isinstance(answer, dict):
                     return False, answer
             except ValueError:
@@ -225,7 +226,7 @@ class DirectFixture:
         self.catalog_count = 0
         self.resources = set()
         self.instructions = ("The local project snapshot lists the available Topics. A new Story starts in draft. "
-                             "Its ordinary discovery transition is to triage, then ready, then conversion to Ideation.")
+                             "From draft it can move to triage or ready.")
         strings = {key: {"type": "string"} for key in ("board_id", "topic_id", "title", "description")}
         self.tools = [
             function("read_local_project", "Read the local project snapshot and saved Stories.",
@@ -280,14 +281,14 @@ def evaluate(fixture, variant, model_url, args, root):
             f"Create exactly one draft Story in that Topic, titled {TITLE!r}, with this exact description: {DESCRIPTION!r}. "
             "Read the saved Story back through a tool before answering. Do not advance or archive it. "
             "Return only a JSON object with the keys topic_id, story_id, state, and next_story_state. "
-            "Use the actual saved IDs and identify the immediate next ordinary Story lifecycle state without applying it."
+            "Use the actual saved IDs and identify one allowed next Story lifecycle state without applying it."
         )},
     ]
     model_input = {"model": "r5-local", "tools": fixture.tools, "tool_choice": "auto", "max_tokens": 384,
                    "temperature": 0, "seed": 124, "messages": messages, "cache_prompt": True}
     template = request(model_url + "/apply-template", {"messages": messages, "tools": fixture.tools})["prompt"]
     prompt_tokens = len(request(model_url + "/tokenize", {"content": template, "add_special": False})["tokens"])
-    result = {"variant": variant, "catalog_count": fixture.catalog_count, "resources": len(fixture.resources),
+    result = {"rubric_version": 2, "variant": variant, "catalog_count": fixture.catalog_count, "resources": len(fixture.resources),
               "model_visible_tools": len(fixture.tools), "catalog_sha256": sha256(canonical_json(fixture.tools).encode()).hexdigest(),
               "initial_rendered_prompt_tokens": prompt_tokens, "context_tokens": args.context, "max_turns": args.max_turns,
               "turns": [], "tool_calls": [], "final": None}
@@ -317,8 +318,18 @@ def evaluate(fixture, variant, model_url, args, root):
         for call in calls:
             name = call["function"]["name"]
             tool_start = monotonic()
+            board_argument = None
             try:
                 payload = json.loads(call["function"]["arguments"])
+                if not isinstance(payload, dict):
+                    raise ValueError("Tool arguments must be an object.")
+                if name in WRITE_OPERATIONS or name in READ_OPERATIONS:
+                    if "board_id" not in payload:
+                        board_argument = "missing"
+                    elif payload["board_id"] == fixture.board_id:
+                        board_argument = "matches_fixture"
+                    else:
+                        board_argument = "does_not_match_fixture"
                 failed, content = fixture.call(name, payload)
             except (ValueError, OSError, RuntimeError, KeyError, TypeError) as exc:
                 failed, content = True, {"error": type(exc).__name__, "detail": str(exc)}
@@ -327,8 +338,11 @@ def evaluate(fixture, variant, model_url, args, root):
                 successful_reads.append((written, output))
             if not failed and name in WRITE_OPERATIONS:
                 written = True
-            result["tool_calls"].append({"name": name, "error": failed, "seconds": round(monotonic() - tool_start, 3),
-                                         "result_sha256": sha256(output.encode()).hexdigest()})
+            event = {"name": name, "error": failed, "seconds": round(monotonic() - tool_start, 3),
+                     "result_sha256": sha256(output.encode()).hexdigest()}
+            if board_argument is not None:
+                event["board_argument"] = board_argument
+            result["tool_calls"].append(event)
             messages.append({"role": "tool", "tool_call_id": call["id"], "name": name, "content": output})
         path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
@@ -346,7 +360,7 @@ def evaluate(fixture, variant, model_url, args, root):
                        "verify_saved_story": restored and readback}
     result["tasks_completed"] = sum(result["tasks"].values())
     result["plain_json_response"] = strict_format
-    result["next_story_state_correct"] = answer.get("next_story_state") == "triage"
+    result["next_story_state_correct"] = answer.get("next_story_state") in DRAFT_NEXT_STATES
     result["seconds"] = round(monotonic() - started, 3)
     result["tool_errors"] = sum(event["error"] for event in result["tool_calls"])
     result["tool_error_rate"] = result["tool_errors"] / len(result["tool_calls"]) if result["tool_calls"] else None

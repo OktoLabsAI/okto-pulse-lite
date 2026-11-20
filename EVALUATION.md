@@ -45,7 +45,7 @@ request. The preflight covered local inference and tool-call parsing.
 [Pinned model](https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/tree/8d43d974efc48399cb58957ad49c8b26bf5a109c) ·
 [Runtime release](https://github.com/ggml-org/llama.cpp/releases/tag/b12556).
 
-## Local Story comparison
+## Original local Story comparison
 
 Each scenario receives the same synthetic request to locate a Topic, save one
 draft Story, and read it back. The final answer identifies the saved IDs and
@@ -68,16 +68,18 @@ The first full Pulse prompt rendered to 77,174 tokens with the model's
 tokenizer. This exceeded the preflight context of 65,536 tokens. The comparison
 uses 98,304 tokens for all three scenarios, with the complete catalogs.
 
-| Scenario | Tasks scored | Correct next state | Tool calls | Tool error rate | Model tokens | Cached prompt tokens | Seconds |
+| Scenario | Tasks scored by original rubric | Next state reported | Tool calls | Tool error rate | Model tokens | Cached prompt tokens | Seconds |
 |---|---:|---|---:|---:|---:|---:|---:|
-| Direct instruction | 3/3 | Yes | 3 | 0% | 4,401 | 2,787 | 28.984 |
-| Full Pulse 0.4.3 | 1/3 | No | 4 | 25% | 391,363 | 311,974 | 374.281 |
+| Direct instruction | 3/3 | `triage` | 3 | 0% | 4,401 | 2,787 | 28.984 |
+| Full Pulse 0.4.3 | 1/3 | `ready` | 4 | 25% | 391,363 | 311,974 | 374.281 |
 | Pulse Lite | 0/3 | No final answer | 78 | 98.7% | 544,269 | 474,018 | 437.188 |
 
 The full Pulse run saved the draft and read it back through MCP. Its final
-message mixed prose and JSON, so both answer-dependent rubric checks failed.
-It proposed `ready` as the next state. The fixture expects `triage`.
-The direct run returned plain JSON and selected `triage`.
+message mixed prose and a single fenced JSON object, which the original
+parser did not extract. Both `triage` and `ready` are permitted from a Story
+in `draft` in the 0.4.3 lifecycle. The historical scores above retain the
+original rubric, which only accepted `triage`. The direct run returned
+plain JSON and selected `triage`.
 
 Pulse Lite listed the Topic. All 76 Story creation attempts were refused by
 the benchmark's Board-scope check, so the installed MCP write handler received
@@ -85,10 +87,20 @@ none of those attempts. The benchmark reached its eight-turn limit without a
 saved Story or a final answer. The authenticated fixture preflight verified
 that the same installed handler accepts a valid Story request and supports
 readback. The guard refusal was identified by matching the recorded response
-hash to the benchmark's deterministic Board-scope error.
+hash to the benchmark's deterministic Board-scope error. The original trace
+does not distinguish an omitted Board ID from a mismatching one.
 
 The first prompt rendered to 77,176 tokens for the full Pulse and 66,540 for
 Lite in the measured run. The initial prompt was 13.8% smaller for Lite, and
 the failed repeated calls increased its accumulated token use. These results
 cover one synthetic Story workflow with one Qwen3.5 model and seed.
 [Story benchmark measurements](inventory/r5-local-story-evaluation.json).
+
+## Revised Story rubric
+
+Rubric 2 accepts either lifecycle transition permitted from `draft`. It
+scores one fenced JSON object even when the answer includes surrounding
+prose, and reports the plain JSON check independently. The trace records
+whether each Board-scoped call supplies the fixture Board ID without
+retaining the argument value. The same Board-scope guard applies.
+[Benchmark runner](scripts/benchmark_local_model.py).

@@ -311,32 +311,53 @@ def input_for(models: dict, tools: dict) -> dict:
         return closed(properties, *required, **metadata)
 
     board = {"board_id": IDENTIFIER}
-    scope = {**board, "spec_id": IDENTIFIER}
     request = {"request_id": IDENTIFIER}
     concurrent = {**request, "expected_revision": REVISION}
     paging = {"cursor": CURSOR, "limit": LIMIT}
     targets = choices("board", "story", "ideation", "refinement", "spec", "task", "test", "bug")
-    discovery_variants = []
+    discovery_scope = {
+        "board_id": IDENTIFIER | {
+            "maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH,
+            "description": "Copy the selected Board ID from the request or project context to this top-level field.",
+        },
+        "kind": choices("story", "ideation", "refinement"),
+        "request_id": IDENTIFIER | {"pattern": r"\S", "description": "Use the same request ID when retrying an unchanged write."},
+        "patch": {
+            "type": "object",
+            "description": (
+                "A new Story requires title, description and topic_id. A new Ideation requires title. "
+                "A new Refinement requires ideation_id, title and delivery_context. "
+                "For edits, include only the entity fields being changed."
+            ),
+        },
+    }
+    discovery_edits = {
+        "entity_id": IDENTIFIER | {"description": "ID of an existing entity. Supply only when editing."},
+        "expected_revision": {
+            "type": "integer", "minimum": 1, "maximum": 2**52,
+            "description": "Current transition_revision from pulse_next. Required with entity_id.",
+        },
+    }
+    discovery_conditions = [{
+        "if": {"required": ["entity_id"]},
+        "then": {"required": ["expected_revision"]},
+        "else": {"not": {"required": ["expected_revision"]}},
+    }]
     for model in ("Story", "Ideation", "Refinement"):
-        shared = {
-            "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
-            "kind": constant(model.lower()),
-            "request_id": IDENTIFIER | {"pattern": r"\S"},
-        }
         create = dto(f"{model}Create")
         patch = dto(f"{model}Update", patch=True)
         for field in ("title", "description", "topic_id") if model == "Story" else ("title",):
             patch["properties"][field] = create["properties"][field]
         if model == "Story":
             create["properties"]["status"] = constant("draft")
-        discovery_variants.extend((
-            closed({**shared, "patch": create}, *shared, "patch"),
-            closed({
-                **shared, "entity_id": IDENTIFIER,
-                "expected_revision": {"type": "integer", "minimum": 1, "maximum": 2**52},
-                "patch": patch,
-            }, *shared, "entity_id", "expected_revision", "patch"),
-        ))
+        discovery_conditions.append({
+            "if": {"properties": {"kind": constant(model.lower())}},
+            "then": {
+                "if": {"required": ["entity_id"]},
+                "then": {"properties": {"patch": patch}},
+                "else": {"properties": {"patch": create}},
+            },
+        })
 
     spec_create = dto("SpecCreate")
     spec_patch = dto("SpecUpdate", patch=True)
@@ -708,7 +729,9 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_type": targets, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
         }, "board_id", "target_type", "target_id"),
-        "pulse_discovery_save": {"type": "object", "oneOf": discovery_variants},
+        "pulse_discovery_save": closed(
+            {**discovery_scope, **discovery_edits}, *discovery_scope, allOf=discovery_conditions,
+        ),
         "pulse_spec_save": {"type": "object", "oneOf": [
             closed({**spec_authoring, "patch": spec_create}, *spec_authoring, "patch"),
             closed({

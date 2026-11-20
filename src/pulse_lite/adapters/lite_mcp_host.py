@@ -325,7 +325,11 @@ def build_lite_mcp_host(
         ("pulse_requirement_save", "Create or edit a typed requirement in a Draft Spec.", save_requirement, False, True),
         ("pulse_decision_save", "Create, edit or supersede a decision in a Draft Spec.", save_decision, False, True),
         ("pulse_transition", "Apply a governed lifecycle action to work on a board.", save_transition, False, True),
-        ("pulse_discovery_save", "Create or edit a Story, Ideation or Refinement.", save_discovery, False, True),
+        ("pulse_discovery_save", (
+            "Create or edit a Story, Ideation or Refinement. Pass the selected board_id, kind, request_id and patch "
+            "at the top level. For a new Story, first list Topics and put title, description and topic_id in patch. "
+            "For an edit, add entity_id and the current expected_revision."
+        ), save_discovery, False, True),
         ("pulse_message_post", "Post a native question, answer, Card comment or choice.", post_message, False, True),
         ("pulse_spec_save", "Create or edit a Spec with native lineage and validation.", save_spec, False, True),
         ("pulse_card_save", "Create or edit a Task, Test or Bug and its prerequisites.", save_card, False, True),

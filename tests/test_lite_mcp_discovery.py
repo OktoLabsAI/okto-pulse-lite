@@ -3,6 +3,7 @@ import asyncio
 from fastapi import FastAPI
 from fastmcp import Client
 from httpx import ASGITransport, AsyncClient
+from jsonschema import Draft202012Validator
 import pytest
 
 from core.application.use_cases.base import ActorContext
@@ -80,6 +81,21 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
 
         async with (Client(build_lite_mcp_host(resolve_actor, open_uow)) as mcp,
                     AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as rest):
+            schema = next(tool.inputSchema for tool in await mcp.list_tools() if tool.name == "pulse_discovery_save")
+            assert set(schema["required"]) == {"board_id", "kind", "request_id", "patch"}
+            assert schema["properties"]["board_id"]["type"] == "string"
+            assert set(schema["properties"]["kind"]["enum"]) == {"story", "ideation", "refinement"}
+            validator = Draft202012Validator(schema)
+            draft = {"board_id": "work", "kind": "story", "request_id": "story-schema",
+                     "patch": {"title": "Example", "description": "Describe the need", "topic_id": "topic"}}
+            assert validator.is_valid(draft)
+            assert validator.is_valid({**draft, "entity_id": "story", "expected_revision": 1})
+            assert not validator.is_valid({**draft, "entity_id": "story"})
+            assert not validator.is_valid({**draft, "expected_revision": 1})
+            assert not validator.is_valid({**draft, "kind": "refinement"})
+            assert not validator.is_valid({**draft, "patch": {"title": "Missing the Topic"}})
+            assert not validator.is_valid({key: value for key, value in draft.items() if key != "board_id"})
+
             async def call(name, **payload):
                 return await mcp.call_tool_mcp(name, {"board_id": "work", **payload})
 

@@ -3,954 +3,899 @@
   "$id": "urn:okto:pulse-lite:r5:draft:pulse_discovery_save:input",
   "$comment": "Migration draft. Verify against the final Lite transport before release.",
   "type": "object",
-  "oneOf": [
-    {
+  "properties": {
+    "board_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36,
+      "description": "Copy the selected Board ID from the request or project context to this top-level field."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "story",
+        "ideation",
+        "refinement"
+      ]
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "\\S",
+      "description": "Use the same request ID when retrying an unchanged write."
+    },
+    "patch": {
       "type": "object",
-      "properties": {
-        "board_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 36
-        },
-        "kind": {
-          "const": "story"
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255,
-          "pattern": "\\S"
-        },
-        "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title"
-            },
-            "description": {
-              "type": "string",
-              "minLength": 1,
-              "title": "Description"
-            },
-            "topic_id": {
-              "type": "string",
-              "title": "Topic Id"
-            },
-            "actor": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Actor"
-            },
-            "goal": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Goal"
-            },
-            "benefit": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Benefit"
-            },
-            "labels": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Labels"
-            },
-            "status": {
-              "const": "draft"
-            },
-            "assignee_id": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Assignee Id"
-            },
-            "screen_mockups": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ScreenMockup"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Screen Mockups"
-            }
-          },
-          "additionalProperties": false,
+      "description": "A new Story requires title, description and topic_id. A new Ideation requires title. A new Refinement requires ideation_id, title and delivery_context. For edits, include only the entity fields being changed."
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "description": "ID of an existing entity. Supply only when editing."
+    },
+    "expected_revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4503599627370496,
+      "description": "Current transition_revision from pulse_next. Required with entity_id."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "board_id",
+    "kind",
+    "request_id",
+    "patch"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "entity_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "expected_revision"
+        ]
+      },
+      "else": {
+        "not": {
           "required": [
-            "title",
-            "description",
-            "topic_id"
+            "expected_revision"
           ]
         }
-      },
-      "additionalProperties": false,
-      "required": [
-        "board_id",
-        "kind",
-        "request_id",
-        "patch"
-      ]
+      }
     },
     {
-      "type": "object",
-      "properties": {
-        "board_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 36
-        },
-        "kind": {
-          "const": "story"
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255,
-          "pattern": "\\S"
-        },
-        "entity_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
-        "expected_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 4503599627370496
-        },
-        "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title"
-            },
-            "description": {
-              "type": "string",
-              "minLength": 1,
-              "title": "Description"
-            },
-            "topic_id": {
-              "type": "string",
-              "title": "Topic Id"
-            },
-            "actor": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Actor"
-            },
-            "goal": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Goal"
-            },
-            "benefit": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Benefit"
-            },
-            "labels": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Labels"
-            },
-            "assignee_id": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Assignee Id"
-            },
-            "screen_mockups": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ScreenMockup"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Screen Mockups"
-            }
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "story"
+          }
         }
       },
-      "additionalProperties": false,
-      "required": [
-        "board_id",
-        "kind",
-        "request_id",
-        "entity_id",
-        "expected_revision",
-        "patch"
-      ]
-    },
-    {
-      "type": "object",
-      "properties": {
-        "board_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 36
-        },
-        "kind": {
-          "const": "ideation"
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255,
-          "pattern": "\\S"
-        },
-        "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title",
-              "description": "Titulo da ideacao (1-500 chars)."
-            },
-            "description": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Description",
-              "description": "Descricao geral da ideia ou oportunidade."
-            },
-            "problem_statement": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Problem Statement",
-              "description": "Enunciado do problema que a ideacao pretende resolver."
-            },
-            "proposed_approach": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Proposed Approach",
-              "description": "Abordagem proposta para solucionar o problema."
-            },
-            "scope_assessment": {
-              "anyOf": [
-                {
-                  "additionalProperties": true,
-                  "type": "object"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Scope Assessment",
-              "description": "Avaliacao do escopo em formato livre (impacto, esforco, etc)."
-            },
-            "complexity": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Complexity",
-              "description": "Complexidade estimada: small, medium, large (enum IdeationComplexity)."
-            },
-            "assignee_id": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Assignee Id",
-              "description": "ID do responsavel pela ideacao."
-            },
-            "labels": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Labels",
-              "description": "Labels de categorizacao da ideacao."
-            },
-            "screen_mockups": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ScreenMockup"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Screen Mockups",
-              "description": "Mockups de tela associados a ideacao."
-            }
-          },
-          "additionalProperties": false,
+      "then": {
+        "if": {
           "required": [
-            "title"
+            "entity_id"
           ]
+        },
+        "then": {
+          "properties": {
+            "patch": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "title": "Title"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "title": "Description"
+                },
+                "topic_id": {
+                  "type": "string",
+                  "title": "Topic Id"
+                },
+                "actor": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Actor"
+                },
+                "goal": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Goal"
+                },
+                "benefit": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Benefit"
+                },
+                "labels": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Labels"
+                },
+                "assignee_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Assignee Id"
+                },
+                "screen_mockups": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "$ref": "#/$defs/ScreenMockup"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Screen Mockups"
+                }
+              },
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "patch": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "title": "Title"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "title": "Description"
+                },
+                "topic_id": {
+                  "type": "string",
+                  "title": "Topic Id"
+                },
+                "actor": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Actor"
+                },
+                "goal": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Goal"
+                },
+                "benefit": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Benefit"
+                },
+                "labels": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Labels"
+                },
+                "status": {
+                  "const": "draft"
+                },
+                "assignee_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Assignee Id"
+                },
+                "screen_mockups": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "$ref": "#/$defs/ScreenMockup"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Screen Mockups"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "description",
+                "topic_id"
+              ]
+            }
+          }
         }
-      },
-      "additionalProperties": false,
-      "required": [
-        "board_id",
-        "kind",
-        "request_id",
-        "patch"
-      ]
+      }
     },
     {
-      "type": "object",
-      "properties": {
-        "board_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 36
-        },
-        "kind": {
-          "const": "ideation"
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255,
-          "pattern": "\\S"
-        },
-        "entity_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
-        "expected_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 4503599627370496
-        },
-        "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title",
-              "description": "Titulo da ideacao (1-500 chars)."
-            },
-            "description": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Description",
-              "description": "Nova descricao geral da ideia (opcional)."
-            },
-            "problem_statement": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Problem Statement",
-              "description": "Novo enunciado do problema (opcional)."
-            },
-            "proposed_approach": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Proposed Approach",
-              "description": "Nova abordagem proposta (opcional)."
-            },
-            "scope_assessment": {
-              "anyOf": [
-                {
-                  "additionalProperties": true,
-                  "type": "object"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Scope Assessment",
-              "description": "Nova avaliacao de escopo em formato livre (opcional)."
-            },
-            "complexity": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Complexity",
-              "description": "Nova complexidade estimada: small, medium, large (enum IdeationComplexity, opcional)."
-            },
-            "assignee_id": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Assignee Id",
-              "description": "Novo ID do responsavel pela ideacao (opcional)."
-            },
-            "labels": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Labels",
-              "description": "Novas labels de categorizacao (opcional)."
-            },
-            "screen_mockups": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ScreenMockup"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Screen Mockups",
-              "description": "Novos mockups de tela (opcional)."
-            }
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "ideation"
+          }
         }
       },
-      "additionalProperties": false,
-      "required": [
-        "board_id",
-        "kind",
-        "request_id",
-        "entity_id",
-        "expected_revision",
-        "patch"
-      ]
-    },
-    {
-      "type": "object",
-      "properties": {
-        "board_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 36
-        },
-        "kind": {
-          "const": "refinement"
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255,
-          "pattern": "\\S"
-        },
-        "patch": {
-          "type": "object",
-          "properties": {
-            "ideation_id": {
-              "type": "string",
-              "title": "Ideation Id",
-              "description": "ID da ideacao pai a qual este refinement pertence."
-            },
-            "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title",
-              "description": "Titulo do refinement (1-500 chars)."
-            },
-            "description": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Description",
-              "description": "Descricao geral do refinement."
-            },
-            "in_scope": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "In Scope",
-              "description": "Itens dentro do escopo deste refinement (pelo menos 1 se fornecido)."
-            },
-            "out_of_scope": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Out Of Scope",
-              "description": "Itens explicitamente fora do escopo deste refinement."
-            },
-            "analysis": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Analysis",
-              "description": "Analise tecnica e de negocio do refinement."
-            },
-            "decisions": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Decisions",
-              "description": "Decisoes registradas durante o refinamento."
-            },
-            "delivery_context": {
-              "$ref": "#/$defs/DeliveryContext",
-              "description": "Contexto de entrega explicitamente classificado: brownfield, greenfield ou hybrid. A leitura de registros legados permanece nullable, mas toda nova autoria deve classificar o contexto."
-            },
-            "assignee_id": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Assignee Id",
-              "description": "ID do responsavel pelo refinement."
-            },
-            "labels": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Labels",
-              "description": "Labels de categorizacao do refinement."
-            },
-            "screen_mockups": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ScreenMockup"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Screen Mockups",
-              "description": "Mockups de tela associados ao refinement."
-            },
-            "mockup_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Mockup Ids",
-              "description": "IDs dos mockups a propagar da ideacao (None = propagar todos)."
-            },
-            "kb_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Kb Ids",
-              "description": "IDs dos KB items a propagar da ideacao (None = propagar todos)."
-            },
-            "architecture_design_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Architecture Design Ids",
-              "description": "IDs dos architecture designs a propagar (None = propagar todos)."
-            },
-            "architecture_propagation_mode": {
-              "type": "string",
-              "title": "Architecture Propagation Mode",
-              "description": "Modo de propagacao de arquitetura. Valores aceitos: 'copy', 'derive', 'reference_only' ou 'none'. 'snapshot' nao e um modo; 'copy'/'derive' copiam snapshots, enquanto 'reference_only'/'none' mantem apenas a ligacao com o pai.",
-              "default": "copy"
-            }
-          },
-          "additionalProperties": false,
+      "then": {
+        "if": {
           "required": [
-            "ideation_id",
-            "title",
-            "delivery_context"
+            "entity_id"
           ]
+        },
+        "then": {
+          "properties": {
+            "patch": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "title": "Title",
+                  "description": "Titulo da ideacao (1-500 chars)."
+                },
+                "description": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Description",
+                  "description": "Nova descricao geral da ideia (opcional)."
+                },
+                "problem_statement": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Problem Statement",
+                  "description": "Novo enunciado do problema (opcional)."
+                },
+                "proposed_approach": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Proposed Approach",
+                  "description": "Nova abordagem proposta (opcional)."
+                },
+                "scope_assessment": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Scope Assessment",
+                  "description": "Nova avaliacao de escopo em formato livre (opcional)."
+                },
+                "complexity": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Complexity",
+                  "description": "Nova complexidade estimada: small, medium, large (enum IdeationComplexity, opcional)."
+                },
+                "assignee_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Assignee Id",
+                  "description": "Novo ID do responsavel pela ideacao (opcional)."
+                },
+                "labels": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Labels",
+                  "description": "Novas labels de categorizacao (opcional)."
+                },
+                "screen_mockups": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "$ref": "#/$defs/ScreenMockup"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Screen Mockups",
+                  "description": "Novos mockups de tela (opcional)."
+                }
+              },
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "patch": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "title": "Title",
+                  "description": "Titulo da ideacao (1-500 chars)."
+                },
+                "description": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Description",
+                  "description": "Descricao geral da ideia ou oportunidade."
+                },
+                "problem_statement": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Problem Statement",
+                  "description": "Enunciado do problema que a ideacao pretende resolver."
+                },
+                "proposed_approach": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Proposed Approach",
+                  "description": "Abordagem proposta para solucionar o problema."
+                },
+                "scope_assessment": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Scope Assessment",
+                  "description": "Avaliacao do escopo em formato livre (impacto, esforco, etc)."
+                },
+                "complexity": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Complexity",
+                  "description": "Complexidade estimada: small, medium, large (enum IdeationComplexity)."
+                },
+                "assignee_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Assignee Id",
+                  "description": "ID do responsavel pela ideacao."
+                },
+                "labels": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Labels",
+                  "description": "Labels de categorizacao da ideacao."
+                },
+                "screen_mockups": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "$ref": "#/$defs/ScreenMockup"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Screen Mockups",
+                  "description": "Mockups de tela associados a ideacao."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ]
+            }
+          }
         }
-      },
-      "additionalProperties": false,
-      "required": [
-        "board_id",
-        "kind",
-        "request_id",
-        "patch"
-      ]
+      }
     },
     {
-      "type": "object",
-      "properties": {
-        "board_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 36
-        },
-        "kind": {
-          "const": "refinement"
-        },
-        "request_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255,
-          "pattern": "\\S"
-        },
-        "entity_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 255
-        },
-        "expected_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 4503599627370496
-        },
-        "patch": {
-          "type": "object",
-          "properties": {
-            "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title",
-              "description": "Titulo do refinement (1-500 chars)."
-            },
-            "description": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Description",
-              "description": "Nova descricao geral do refinement (opcional)."
-            },
-            "in_scope": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "In Scope",
-              "description": "Nova lista de itens em escopo (None = sem mudanca; lista vazia = erro)."
-            },
-            "out_of_scope": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Out Of Scope",
-              "description": "Nova lista de itens fora de escopo (opcional)."
-            },
-            "analysis": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Analysis",
-              "description": "Nova analise tecnica e de negocio (opcional)."
-            },
-            "decisions": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Decisions",
-              "description": "Novas decisoes do refinamento (opcional)."
-            },
-            "delivery_context": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/DeliveryContext"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Novo contexto de entrega. Omitido preserva o valor atual; null explicito nao remove um contexto ja classificado."
-            },
-            "assignee_id": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Assignee Id",
-              "description": "Novo ID do responsavel pelo refinement (opcional)."
-            },
-            "labels": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Labels",
-              "description": "Novas labels de categorizacao (opcional)."
-            },
-            "screen_mockups": {
-              "anyOf": [
-                {
-                  "items": {
-                    "$ref": "#/$defs/ScreenMockup"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Screen Mockups",
-              "description": "Novos mockups de tela (opcional)."
-            }
-          },
-          "additionalProperties": false,
-          "minProperties": 1
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "refinement"
+          }
         }
       },
-      "additionalProperties": false,
-      "required": [
-        "board_id",
-        "kind",
-        "request_id",
-        "entity_id",
-        "expected_revision",
-        "patch"
-      ]
+      "then": {
+        "if": {
+          "required": [
+            "entity_id"
+          ]
+        },
+        "then": {
+          "properties": {
+            "patch": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "title": "Title",
+                  "description": "Titulo do refinement (1-500 chars)."
+                },
+                "description": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Description",
+                  "description": "Nova descricao geral do refinement (opcional)."
+                },
+                "in_scope": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "In Scope",
+                  "description": "Nova lista de itens em escopo (None = sem mudanca; lista vazia = erro)."
+                },
+                "out_of_scope": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Out Of Scope",
+                  "description": "Nova lista de itens fora de escopo (opcional)."
+                },
+                "analysis": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Analysis",
+                  "description": "Nova analise tecnica e de negocio (opcional)."
+                },
+                "decisions": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Decisions",
+                  "description": "Novas decisoes do refinamento (opcional)."
+                },
+                "delivery_context": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/DeliveryContext"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Novo contexto de entrega. Omitido preserva o valor atual; null explicito nao remove um contexto ja classificado."
+                },
+                "assignee_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Assignee Id",
+                  "description": "Novo ID do responsavel pelo refinement (opcional)."
+                },
+                "labels": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Labels",
+                  "description": "Novas labels de categorizacao (opcional)."
+                },
+                "screen_mockups": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "$ref": "#/$defs/ScreenMockup"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Screen Mockups",
+                  "description": "Novos mockups de tela (opcional)."
+                }
+              },
+              "additionalProperties": false,
+              "minProperties": 1
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "patch": {
+              "type": "object",
+              "properties": {
+                "ideation_id": {
+                  "type": "string",
+                  "title": "Ideation Id",
+                  "description": "ID da ideacao pai a qual este refinement pertence."
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "title": "Title",
+                  "description": "Titulo do refinement (1-500 chars)."
+                },
+                "description": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Description",
+                  "description": "Descricao geral do refinement."
+                },
+                "in_scope": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "In Scope",
+                  "description": "Itens dentro do escopo deste refinement (pelo menos 1 se fornecido)."
+                },
+                "out_of_scope": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Out Of Scope",
+                  "description": "Itens explicitamente fora do escopo deste refinement."
+                },
+                "analysis": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Analysis",
+                  "description": "Analise tecnica e de negocio do refinement."
+                },
+                "decisions": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Decisions",
+                  "description": "Decisoes registradas durante o refinamento."
+                },
+                "delivery_context": {
+                  "$ref": "#/$defs/DeliveryContext",
+                  "description": "Contexto de entrega explicitamente classificado: brownfield, greenfield ou hybrid. A leitura de registros legados permanece nullable, mas toda nova autoria deve classificar o contexto."
+                },
+                "assignee_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Assignee Id",
+                  "description": "ID do responsavel pelo refinement."
+                },
+                "labels": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Labels",
+                  "description": "Labels de categorizacao do refinement."
+                },
+                "screen_mockups": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "$ref": "#/$defs/ScreenMockup"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Screen Mockups",
+                  "description": "Mockups de tela associados ao refinement."
+                },
+                "mockup_ids": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Mockup Ids",
+                  "description": "IDs dos mockups a propagar da ideacao (None = propagar todos)."
+                },
+                "kb_ids": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Kb Ids",
+                  "description": "IDs dos KB items a propagar da ideacao (None = propagar todos)."
+                },
+                "architecture_design_ids": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Architecture Design Ids",
+                  "description": "IDs dos architecture designs a propagar (None = propagar todos)."
+                },
+                "architecture_propagation_mode": {
+                  "type": "string",
+                  "title": "Architecture Propagation Mode",
+                  "description": "Modo de propagacao de arquitetura. Valores aceitos: 'copy', 'derive', 'reference_only' ou 'none'. 'snapshot' nao e um modo; 'copy'/'derive' copiam snapshots, enquanto 'reference_only'/'none' mantem apenas a ligacao com o pai.",
+                  "default": "copy"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "ideation_id",
+                "title",
+                "delivery_context"
+              ]
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
