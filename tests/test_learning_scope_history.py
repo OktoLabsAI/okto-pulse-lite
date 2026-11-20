@@ -49,12 +49,17 @@ async def capture_runtime(base_capture_runtime):
 
 @pytest.fixture
 def source_records(monkeypatch):
-    from core.application.boundary.repository_checkout import resolve_repository_checkout
-    core = resolve_repository_checkout('core', anchor_repo=Path(__file__).resolve().parents[1])
     import importlib.util
+    from core.application.boundary.repository_checkout import resolve_repository_checkout
+
+    core = resolve_repository_checkout('core', anchor_repo=Path(__file__).resolve().parents[1])
+    tests = core.repo_root / 'upstream/core/tests'
+    if not tests.is_dir():
+        tests = core.repo_root / 'tests'
     # Explicit filename loading avoids the same-named Community test module.
-    monkeypatch.syspath_prepend(str(core.repo_root / 'tests'))
-    spec = importlib.util.spec_from_file_location('core_scope_fixture', core.repo_root / 'tests/test_learning_scope_history.py')
+    monkeypatch.syspath_prepend(str(tests))
+    spec = importlib.util.spec_from_file_location('core_scope_fixture', tests / 'test_learning_scope_history.py')
+    assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.records
