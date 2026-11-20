@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the twenty-second completed shard. Each observed failure through this checkpoint passed its targeted R5 retest. The twenty-third shard has started.",
+  "scope": "Community qualification through the twenty-third completed shard. Each observed failure through this checkpoint passed its targeted R5 retest. The twenty-fourth shard has started.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -1347,14 +1347,31 @@
         }
       }
     },
-    "twenty_third_started_shard": {
-      "event": "shard_started",
+    "twenty_third_completed_shard": {
+      "event": "shard_finished",
       "pid": 47288,
+      "exit": 1,
+      "seconds": 2533.984,
+      "output_sha256": "1436d90e083261f2b456ffa2556c9c4f9603200b0bcda2321830b317b0ee22a1",
       "shard": "23",
-      "expected": 90
+      "expected": 90,
+      "junit_sha256": "f421f8c6d44e5e912b35123d21b20ac514f2401101b2d15942212f283ffda74f",
+      "results": {
+        "tests": 90,
+        "failures": 7,
+        "errors": 0,
+        "skipped": 0
+      }
     },
-    "twenty_third_shard_early_focused_retest": {
-      "scope": "The original mixed and partial native-report fixtures fail on both tags and the Lite control when signing without a reservation. The fixtures now persist the scenarios before reserving and publish the signed result through the native currentness store. Original criterion-specific proof and partial-coverage assertions continue to run. The full frozen group remains active.",
+    "first_twenty_three_shard_results": {
+      "tests": 5586,
+      "failures": 50,
+      "errors": 0,
+      "skipped": 3,
+      "passed": 5533
+    },
+    "twenty_third_shard_focused_retest": {
+      "scope": "The frozen group completed. Signed-verification cases used the native reservation and publication sequence in the corrected fixtures. Graph endpoint comparisons use the original fixtures.",
       "candidate_commit": "9d918fc91e55984272d8da6a182076e564e5bd63",
       "r5_source_control": {
         "tests": 5,
@@ -1439,7 +1456,7 @@
         }
       },
       "graph_endpoint_generation": {
-        "scope": "Both variants passed in independent disposable runs of the pinned Community tag and Lite. The frozen group has an apparent failure in this area based on collection order. Classification of its cause awaits the completed JUnit and traceback.",
+        "scope": "The frozen group reported the recorded failure. The independent tagged and Lite runs both passed both variants with the same assertions.",
         "tagged": {
           "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
           "tests": 2,
@@ -1472,8 +1489,85 @@
             "path": "D:/tmp/r5q/community-shard23-endpoint-control/pytest.log",
             "sha256": "037f1313572c52caa813c61ba418879df92fbbaf768e3636909f14a17ce76b94"
           }
+        },
+        "frozen_observation": "The materialization deadline elapsed with the Spec and Card still pending. The native graph rejected mutation with kg_graph_degraded.",
+        "frozen_failures": [
+          "test_native_projection_endpoint_generation::test_card_consumer_follows_decision_generation_without_orphan_or_placeholder[False]"
+        ]
+      },
+      "verification_applicability": {
+        "scope": "Reserve native authority and publish a signed report for each current revision. The unchanged assertions reject a recently signed result for the previous semantic scope even when the stored summary refers to it, then accept applicable current evidence and preserve history.",
+        "r5_source_control": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard23-applicability-control/junit.xml",
+            "sha256": "58157091974bf61890eb4aeba2c3a9ff6b1465bf6b366d808669780e2846197a"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard23-applicability-control/pytest.log",
+            "sha256": "01d1d5e6d0f00384d14727ddfc04544d86b82cf1955e02eef2752f3a58f6c549"
+          }
+        },
+        "tagged": {
+          "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard23-applicability-tag/junit.xml",
+            "sha256": "95e07f9d2929a99731b3e801871e0c94f98dd7cbbc46c6db22ccd490010aa722"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard23-applicability-tag/pytest.log",
+            "sha256": "364de262e9a1f18a296d62d0dad07a2a5345eb2eb6c573ba499a53676bb9b32d"
+          }
+        },
+        "r5_source_retest": {
+          "source_commit": "8e38cd44b880170d359d4b254350c6335af5f8f8",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 1,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard23-applicability-reconciled/junit.xml",
+            "sha256": "d32618cc3f75da80247974b2b9c75f3e06d79d3d408c019b0cd96d24ea06cf82"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard23-applicability-reconciled/pytest.log",
+            "sha256": "f6747817e088ac4e03308973b196216ebd3ed47e62b383a892cb1242063ee413"
+          }
+        },
+        "isolated_wheel_retest": {
+          "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+          "wheel_sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "passed": 1,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard23-applicability-installed/junit.xml",
+            "sha256": "10458e147584c2ac23007c27c09c99feaaf1f96d08d4c8ee8ce23674e13ddbcd"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard23-applicability-installed/pytest.log",
+            "sha256": "f810d45a3fa3a357bb150ed66cb058e88411eef6663377f3327e95191456a157"
+          }
         }
       }
+    },
+    "twenty_fourth_started_shard": {
+      "event": "shard_started",
+      "pid": 47684,
+      "shard": "24",
+      "expected": 253
     }
   }
 }

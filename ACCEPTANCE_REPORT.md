@@ -70,9 +70,9 @@ behavioral and cross-surface evidence.
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first twenty-two
-groups recorded 5,450 passes, 43 failures and three skips in 5,496 cases.
-All 43 failed cases passed their targeted retests. The twenty-third group has started.
+7,860 cases across 33 groups under the broad test selection. The first twenty-three
+groups recorded 5,533 passes, 50 failures and three skips in 5,586 cases.
+All 50 failed cases passed their targeted retests. The twenty-fourth group has started.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -165,12 +165,13 @@ four continuous Draft-to-Done cases used the unconfigured default database
 for that reservation. The six reproduced on the pinned tags and passed in
 Lite from source and the installed wheel after composing the fixture's
 reservation port and publishing proof through the native currentness store.
-An early retest of five cases in group 23 passed in Lite from source and
-from the isolated wheel. The original fixtures called the native report
-issuer without a reservation on the tags and the Lite control. The updated
-fixtures publish through the native currentness store and confirm that
-mixed reports earn only criterion-specific proof and partial telemetry does
-not establish coverage. The frozen group is still running.
+In group 23, six verification fixtures on the tags and the Lite control
+called the native report issuer without a reservation. The corrected
+fixtures use the currentness store and passed from source and the wheel.
+Mixed reports retained criterion-specific proof, partial telemetry earned
+no coverage, and a freshly signed report for the older scenario could
+not satisfy the revised scope. Both variants of the graph endpoint
+case passed in independent runs of the tags and Lite.
 [Community qualification](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
