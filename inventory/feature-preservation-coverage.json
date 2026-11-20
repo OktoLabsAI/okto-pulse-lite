@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30305,
+  "total_inventory": 30312,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26797,
-    "MODIFY": 3505,
+    "KEEP": 26793,
+    "MODIFY": 3516,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1828,6 +1828,10 @@
       "disposition": "MODIFY",
       "evidence": []
     },
+    "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context": {
       "disposition": "MODIFY",
       "evidence": []
@@ -1857,6 +1861,30 @@
       "evidence": []
     },
     "api_routes:lite:POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/abort": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/commit": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/edges": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation": {
       "disposition": "MODIFY",
       "evidence": []
     },
@@ -34945,7 +34973,7 @@
       "evidence": []
     },
     "files:core:tests/test_e2e043_cognitive_transactions.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_e2e043_contracts.py": {
@@ -34953,7 +34981,7 @@
       "evidence": []
     },
     "files:core:tests/test_e2e043_kg_boundaries.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_e2e043_outbox_observability.py": {
@@ -35817,7 +35845,7 @@
       "evidence": []
     },
     "files:core:tests/test_kg_mcp_acl_safe_write.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_kg_mcp_list_cognitive_pending_items.py": {
@@ -36953,7 +36981,7 @@
       "evidence": []
     },
     "files:core:tests/test_r01a_mcp_consolidation_uow.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_r01a_mcp_ideation_uow.py": {

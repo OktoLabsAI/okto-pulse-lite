@@ -448,10 +448,11 @@ async def _require_open_session(
     agent_id: str,
     *,
     allow_pending_commit: bool = False,
+    board_id: str | None = None,
 ) -> ConsolidationSession:
     store = get_kg_registry().require_session_store()
     session = await store.get(session_id)
-    if session is None:
+    if session is None or (board_id is not None and session.board_id != board_id):
         raise _not_found(session_id)
     if not session.check_ownership(agent_id):
         raise _ownership(session_id, agent_id)

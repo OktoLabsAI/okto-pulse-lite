@@ -93,7 +93,7 @@ def test_retryability_requires_typed_authority(nested, top, canonical):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("failures", [0, 1, 3, 4])
 async def test_writer_retries_acquisition_only(monkeypatch, failures):
-    from core.mcp import kg_tools
+    from core.kg import consolidation_transaction
 
     events, sleeps = [], []
 
@@ -101,7 +101,7 @@ async def test_writer_retries_acquisition_only(monkeypatch, failures):
     def writer(*args, **kwargs):
         events.append("acquire")
         if events.count("acquire") <= failures:
-            raise kg_tools.GuardedWriteError("lock_contention", "busy", retryable=True)
+            raise consolidation_transaction.GuardedWriteError("lock_contention", "busy", retryable=True)
         try:
             yield "lease"
         finally:
@@ -110,14 +110,14 @@ async def test_writer_retries_acquisition_only(monkeypatch, failures):
     async def sleep(delay):
         sleeps.append(delay)
 
-    monkeypatch.setattr(kg_tools, "guarded_board_write", writer)
-    monkeypatch.setattr(kg_tools.asyncio, "sleep", sleep)
-    monkeypatch.setattr(kg_tools.random, "uniform", lambda *_: 0.025)
+    monkeypatch.setattr(consolidation_transaction, "guarded_board_write", writer)
+    monkeypatch.setattr(consolidation_transaction.asyncio, "sleep", sleep)
+    monkeypatch.setattr(consolidation_transaction.random, "uniform", lambda *_: 0.025)
     try:
-        async with kg_tools._acquire_consolidation_writer("board", owner_id="agent", mutation_ref="commit:1") as lease:
+        async with consolidation_transaction._acquire_consolidation_writer("board", owner_id="agent", mutation_ref="commit:1") as lease:
             assert lease == "lease"
             events.append("mutation")
-    except kg_tools.GuardedWriteError as exc:
+    except consolidation_transaction.GuardedWriteError as exc:
         assert failures == 4
         assert exc.code == "lock_contention" and exc.retryable is True
         assert exc.details["attempts"] == 4
@@ -129,7 +129,7 @@ async def test_writer_retries_acquisition_only(monkeypatch, failures):
 @pytest.mark.asyncio
 @pytest.mark.parametrize("phase", ["acquire", "mutation", "release"])
 async def test_writer_never_retries_non_acquisition_failures(monkeypatch, phase):
-    from core.mcp import kg_tools
+    from core.kg import consolidation_transaction
 
     events = []
     code = "writer_lock_unavailable" if phase == "acquire" else "lock_contention"
@@ -138,19 +138,19 @@ async def test_writer_never_retries_non_acquisition_failures(monkeypatch, phase)
     def writer(*args, **kwargs):
         events.append("acquire")
         if phase == "acquire":
-            raise kg_tools.GuardedWriteError(code, "failed", retryable=True)
+            raise consolidation_transaction.GuardedWriteError(code, "failed", retryable=True)
         try:
             yield "lease"
         finally:
             events.append("release")
             if phase == "release":
-                raise kg_tools.GuardedWriteError(code, "failed", retryable=True)
+                raise consolidation_transaction.GuardedWriteError(code, "failed", retryable=True)
 
-    monkeypatch.setattr(kg_tools, "guarded_board_write", writer)
-    with pytest.raises(kg_tools.GuardedWriteError) as caught:
-        async with kg_tools._acquire_consolidation_writer("board", owner_id="agent", mutation_ref="commit:1"):
+    monkeypatch.setattr(consolidation_transaction, "guarded_board_write", writer)
+    with pytest.raises(consolidation_transaction.GuardedWriteError) as caught:
+        async with consolidation_transaction._acquire_consolidation_writer("board", owner_id="agent", mutation_ref="commit:1"):
             if phase == "mutation":
-                raise kg_tools.GuardedWriteError(code, "failed", retryable=True)
+                raise consolidation_transaction.GuardedWriteError(code, "failed", retryable=True)
     assert caught.value.code == code
     assert events.count("acquire") == 1
     assert events.count("release") == (phase != "acquire")
@@ -158,19 +158,19 @@ async def test_writer_never_retries_non_acquisition_failures(monkeypatch, phase)
 
 @pytest.mark.asyncio
 async def test_writer_wait_obeys_cancellation_and_original_deadline(monkeypatch):
-    from core.mcp import kg_tools
+    from core.kg import consolidation_transaction
 
     attempts = []
 
     @contextmanager
     def writer(*args, **kwargs):
         attempts.append("acquire")
-        raise kg_tools.GuardedWriteError("lock_contention", "busy", retryable=True)
+        raise consolidation_transaction.GuardedWriteError("lock_contention", "busy", retryable=True)
         yield  # pragma: no cover
 
-    monkeypatch.setattr(kg_tools, "guarded_board_write", writer)
-    with pytest.raises(kg_tools.GuardedWriteError):
-        async with kg_tools._acquire_consolidation_writer(
+    monkeypatch.setattr(consolidation_transaction, "guarded_board_write", writer)
+    with pytest.raises(consolidation_transaction.GuardedWriteError):
+        async with consolidation_transaction._acquire_consolidation_writer(
             "board", owner_id="agent", mutation_ref="commit:1", deadline=asyncio.get_running_loop().time() + 0.01,
         ):
             pytest.fail("expired acquisition must not mutate")
@@ -181,10 +181,10 @@ async def test_writer_wait_obeys_cancellation_and_original_deadline(monkeypatch)
         waiting.set()
         await asyncio.Future()
 
-    monkeypatch.setattr(kg_tools.asyncio, "sleep", sleep)
+    monkeypatch.setattr(consolidation_transaction.asyncio, "sleep", sleep)
 
     async def run():
-        async with kg_tools._acquire_consolidation_writer("board", owner_id="agent", mutation_ref="commit:2"):
+        async with consolidation_transaction._acquire_consolidation_writer("board", owner_id="agent", mutation_ref="commit:2"):
             pytest.fail("cancelled acquisition must not mutate")
 
     task = asyncio.create_task(run())
@@ -197,7 +197,7 @@ async def test_writer_wait_obeys_cancellation_and_original_deadline(monkeypatch)
 
 @pytest.mark.asyncio
 async def test_writer_does_not_acquire_after_backoff_overruns_deadline(monkeypatch):
-    from core.mcp import kg_tools
+    from core.kg import consolidation_transaction
 
     attempts = []
     original_sleep = asyncio.sleep
@@ -205,16 +205,16 @@ async def test_writer_does_not_acquire_after_backoff_overruns_deadline(monkeypat
     @contextmanager
     def writer(*args, **kwargs):
         attempts.append("acquire")
-        raise kg_tools.GuardedWriteError("lock_contention", "busy", retryable=True)
+        raise consolidation_transaction.GuardedWriteError("lock_contention", "busy", retryable=True)
         yield  # pragma: no cover
 
     async def oversleep(delay):
         await original_sleep(0.21)
 
-    monkeypatch.setattr(kg_tools, "guarded_board_write", writer)
-    monkeypatch.setattr(kg_tools.asyncio, "sleep", oversleep)
-    with pytest.raises(kg_tools.GuardedWriteError) as caught:
-        async with kg_tools._acquire_consolidation_writer(
+    monkeypatch.setattr(consolidation_transaction, "guarded_board_write", writer)
+    monkeypatch.setattr(consolidation_transaction.asyncio, "sleep", oversleep)
+    with pytest.raises(consolidation_transaction.GuardedWriteError) as caught:
+        async with consolidation_transaction._acquire_consolidation_writer(
             "board", owner_id="agent", mutation_ref="commit:1", deadline=asyncio.get_running_loop().time() + 0.2,
         ):
             pytest.fail("expired request must not acquire a writer")

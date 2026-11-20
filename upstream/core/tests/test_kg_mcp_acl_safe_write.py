@@ -9,6 +9,7 @@ from threading import Event
 from types import SimpleNamespace
 
 import pytest
+from core.kg import consolidation_transaction
 
 from core.application.processors import consolidation
 from core.domain.permissions import PermissionSet
@@ -525,7 +526,7 @@ async def test_kg_begin_and_commit_deny_board_before_any_write(
         raise AssertionError("unauthorized request acquired a writer lock")
 
     monkeypatch.setattr(kg_tools, "_require_open_session", _session)
-    monkeypatch.setattr(kg_tools, "guarded_board_write", _guarded)
+    monkeypatch.setattr(consolidation_transaction, "guarded_board_write", _guarded)
     kg_tools.register_kg_tools(
         catalog,
         get_agent=_agent,
@@ -638,19 +639,19 @@ async def _registered_guarded_commit(
         )
 
     monkeypatch.setattr(kg_tools, "_require_open_session", _session)
-    monkeypatch.setattr(kg_tools, "guarded_board_write", _guarded)
+    monkeypatch.setattr(consolidation_transaction, "guarded_board_write", _guarded)
     monkeypatch.setattr(
         use_cases,
         "CommitConsolidationUseCase",
         _CommitUseCase,
     )
     monkeypatch.setattr(
-        kg_tools,
+        consolidation_transaction,
         "finalize_deferred_consolidation",
         _finalize,
     )
     monkeypatch.setattr(
-        kg_tools,
+        consolidation_transaction,
         "abort_deferred_consolidation",
         _abort,
     )
@@ -937,7 +938,7 @@ async def test_session_begin_honors_effective_board_permission_override(
     def _guarded(*_args, **_kwargs):
         raise AssertionError("permission-denied request acquired a writer lock")
 
-    monkeypatch.setattr(kg_tools, "guarded_board_write", _guarded)
+    monkeypatch.setattr(consolidation_transaction, "guarded_board_write", _guarded)
     catalog = _Catalog()
     kg_tools.register_kg_tools(
         catalog,

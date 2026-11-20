@@ -23,6 +23,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
+from fastapi import Request
 
 from kg_registry_testing import configure_real_graph_test_kg_registry
 from test_kg_cognitive_canonical_invariant import (
@@ -184,6 +185,94 @@ async def test_consolidation_via_use_cases_persists_canonical(
     assert maturity == MATURITY_CANONICAL_ELIGIBLE
 
 
+@pytest.mark.asyncio
+async def test_rest_consolidation_session_persists_and_hides_foreign_sessions(
+    fu1_board, db_factory, monkeypatch: pytest.MonkeyPatch,
+):
+    from fastapi import FastAPI
+    from httpx import ASGITransport, AsyncClient
+    from core.ports.authentication import Principal
+    from pulse_lite.api import kg_consolidation
+    from sqlalchemy_test_models import Agent, AgentBoard, Board
+
+    configure_real_graph_test_kg_registry()
+
+    async def healthy(*_args, **_kwargs):
+        return "healthy"
+
+    monkeypatch.setattr("core.kg.primitives._resolve_commit_kg_health_state", healthy)
+    other_board = f"{fu1_board}-other"
+    owners = ("consolidator", "other-agent")
+    async with db_factory() as db:
+        for board_id in (fu1_board, other_board):
+            db.add(Board(id=board_id, owner_id="owner", name=board_id, realm_id="local"))
+        for agent_id in owners:
+            db.add(Agent(id=agent_id, name=agent_id, api_key=f"marker-{agent_id}",
+                         api_key_hash=f"test-hash-{agent_id}", created_by="owner"))
+        await db.flush()
+        for agent_id in owners:
+            for board_id in (fu1_board, other_board):
+                db.add(AgentBoard(agent_id=agent_id, board_id=board_id, granted_by="owner"))
+        await db.commit()
+
+    spec_id = f"spec-{uuid.uuid4().hex[:8]}"
+    spec_ref = f"spec:{spec_id}"
+    _, existing_node = _seed_spec_root_and_decision(fu1_board, spec_ref)
+    decision_ref = f"{spec_ref}:decision:rest"
+    app = FastAPI()
+    app.include_router(kg_consolidation.router, prefix="/api/v1")
+    app.state.runtime_composition = SimpleNamespace(uow_factory=SQLAlchemyUnitOfWorkFactory(db_factory))
+
+    def authentic_agent(request: Request) -> Principal:
+        return Principal(request.headers["x-test-agent"], realm_id="local", actor_kind="agent")
+
+    app.dependency_overrides[kg_consolidation.require_agent_principal] = authentic_agent
+    base = f"/api/v1/kg/boards/{fu1_board}/consolidation/sessions"
+    initial = {"artifact_type": "spec", "artifact_id": spec_id, "raw_content": "Consolidation candidate"}
+
+    def result(response, expected=200):
+        assert response.status_code == expected, response.text
+        return response.json()
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test",
+                           headers={"x-test-agent": owners[0]}) as client:
+        begin = result(await client.post(base, json=initial), 201)
+        assert begin["status"] == "open" and begin["board_id"] == fu1_board
+        session = f"{base}/{begin['session_id']}"
+        node = {"candidate_id": "rest-decision", "node_type": "Decision", "title": "Canonical REST decision",
+                "source_artifact_ref": decision_ref, "maturity_status": "working_immature"}
+        assert result(await client.post(session + "/nodes", json={"candidate": node}))["accepted"]
+        similar = result(await client.get(session + "/nodes/rest-decision/similar"))
+        assert similar["candidate_id"] == "rest-decision" and isinstance(similar["similar"], list)
+
+        edge = {"candidate_id": "rest-dependent", "edge_type": "depends_on",
+                "from_candidate_id": "rest-decision", "to_candidate_id": f"kg:{existing_node}"}
+        rejected = await client.post(session + "/edges", json={"candidate": {**edge, "rule_id": "client-supplied"}})
+        assert rejected.status_code == 422
+        edge_result = result(await client.post(session + "/edges", json={"candidate": edge}))
+        assert edge_result["edge_count_in_session"] == 1
+
+        for foreign_url, headers in ((session, {"x-test-agent": owners[1]}),
+                                     (session.replace(fu1_board, other_board), {"x-test-agent": owners[0]})):
+            inaccessible = await client.post(foreign_url + "/commit", headers=headers)
+            assert inaccessible.status_code == 404
+            assert inaccessible.json() == {"detail": "Consolidation session not found"}
+        reconciliation = result(await client.post(session + "/reconciliation"))
+        assert {hint["candidate_id"] for hint in reconciliation["hints"]} == {"rest-decision"}
+        committed = result(await client.post(session + "/commit", json={"summary_text": "REST commit"}))
+        assert committed["status"] == "committed" and committed["connectivity"]["passed"]
+        assert committed["nodes_added"] == 1 and committed["edges_added"] == 1
+
+        unchanged = result(await client.post(base, json=initial), 201)
+        assert unchanged["nothing_changed"] and unchanged["previous_session_id"] == begin["session_id"]
+        pending = result(await client.post(base, json={**initial, "raw_content": "Discarded draft"}), 201)
+        aborted = result(await client.post(f"{base}/{pending['session_id']}/abort", json={"reason": "Discard"}))
+        assert aborted["status"] == "aborted" and not aborted["compensating_delete_applied"]
+
+    layer, maturity = _get_decision_layer_maturity(fu1_board, decision_ref)
+    assert layer == "canonical" and maturity == MATURITY_CANONICAL_ELIGIBLE
+
+
 class _MCPRegistryDouble:
     """Minimal FastMCP double that captures registered tool callables."""
 
@@ -253,6 +342,7 @@ class _ToolResponse:
 
 async def _registered_commit_tool(monkeypatch, execute):
     from core.application import use_cases
+    from core.kg import consolidation_transaction
     from core.mcp import kg_tools
 
     events: list[str] = []
@@ -289,8 +379,8 @@ async def _registered_commit_tool(monkeypatch, execute):
         assert agent_id == "agent-mcp-commit"
         events.append("abort")
 
-    monkeypatch.setattr(kg_tools, "finalize_deferred_consolidation", _finalize)
-    monkeypatch.setattr(kg_tools, "abort_deferred_consolidation", _abort)
+    monkeypatch.setattr(consolidation_transaction, "finalize_deferred_consolidation", _finalize)
+    monkeypatch.setattr(consolidation_transaction, "abort_deferred_consolidation", _abort)
     monkeypatch.setattr(
         use_cases, "CommitConsolidationUseCase", _CommitUseCaseDouble
     )
@@ -306,7 +396,7 @@ async def _registered_commit_tool(monkeypatch, execute):
     def _guarded_write(*_args, **_kwargs):
         yield _WriteLease()
 
-    monkeypatch.setattr(kg_tools, "guarded_board_write", _guarded_write)
+    monkeypatch.setattr(consolidation_transaction, "guarded_board_write", _guarded_write)
     kg_tools.register_kg_tools(
         registry,
         get_agent=_get_agent,

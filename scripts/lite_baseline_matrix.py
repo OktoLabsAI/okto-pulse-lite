@@ -373,8 +373,40 @@ AGENT_MENTIONS_REST = "GET:/api/v1/boards/{board_id}/me/mentions"
 AGENT_MENTIONS_SEEN_REST = "POST:/api/v1/boards/{board_id}/me/mentions/seen"
 AGENT_MENTIONS_SUMMARY_REST = "GET:/api/v1/boards/{board_id}/me/mentions/summary"
 AGENT_MENTIONS_AUTHORITY = "M02/M14/R08/K15/K17"
+CONSOLIDATION_AUTHORITY = "M02/M11/M14/R08/K15/K17"
+CONSOLIDATION_BASE = "/api/v1/kg/boards/{board_id}/consolidation/sessions"
+CONSOLIDATION_REST = {
+    "kg_begin_consolidation": (
+        "POST", "", "begin_session", "Open an agent-owned session with the native artifact and content hash.",
+    ),
+    "kg_add_node_candidate": (
+        "POST", "/{session_id}/nodes", "add_session_node", "Stage a node with the original candidate rules.",
+    ),
+    "kg_add_edge_candidate": (
+        "POST", "/{session_id}/edges", "add_session_edge", "Stage a public cognitive edge under the native provenance and endpoint rules.",
+    ),
+    "kg_get_similar_nodes": (
+        "GET", "/{session_id}/nodes/{candidate_id}/similar", "get_session_similar_nodes",
+        "Preserve candidate-ID-based similarity within a native session.",
+    ),
+    "kg_propose_reconciliation": (
+        "POST", "/{session_id}/reconciliation", "reconcile_session", "Compute and retain the native per-candidate reconciliation hints.",
+    ),
+    "kg_commit_consolidation": (
+        "POST", "/{session_id}/commit", "commit_session", "Commit the graph and relational audit under the native writer fence and compensation.",
+    ),
+    "kg_abort_consolidation": (
+        "POST", "/{session_id}/abort", "abort_session", "Abort an open session before applying its candidates.",
+    ),
+}
 KG_QUERY_AUTHORITY = "M02/M11/R08/K17/A1-04"
 LITE_REST_DESTINATIONS = {
+    **{
+        f"{method}:{CONSOLIDATION_BASE}{suffix}": (
+            "src/pulse_lite/api/kg_consolidation.py", handler, (CONSOLIDATION_AUTHORITY, explanation),
+        )
+        for method, suffix, handler, explanation in CONSOLIDATION_REST.values()
+    },
     AMENDMENT_COVERAGE_REST: (
         "src/pulse_lite/api/amendment_revisions.py", "confirm_amendment_coverage", AMENDMENT_COVERAGE_DELTA,
     ),
@@ -450,6 +482,14 @@ AGENT_MENTIONS_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    **{
+        tool: (
+            (f"{method}:{CONSOLIDATION_BASE}{suffix}",),
+            explanation,
+            "upstream/core/tests/test_r01a_mcp_consolidation_uow.py::test_rest_consolidation_session_persists_and_hides_foreign_sessions",
+        )
+        for tool, (method, suffix, _handler, explanation) in CONSOLIDATION_REST.items()
+    },
     "list_my_mentions": (
         (AGENT_MENTIONS_REST,),
         "native per-agent comment and Q&A projection with the unseen-only default and optional seen history",
@@ -759,6 +799,24 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/kg/primitives.py"): (
+        "M01/M02/M11/R08/K15/K17",
+        "Verify any explicit Board binding before checking the session owner or lifecycle.",
+    ),
+    ("core", "src/okto_pulse/core/mcp/kg_tools.py"): (
+        "M01/M02/M11/R08/K15/K17",
+        "Reuse the native guarded commit coordinator across MCP and REST.",
+    ),
+    **{
+        ("core", f"tests/{file}"): (
+            "M01/M02/M11/R08/K15/K17",
+            "Verify the original guarded commit contract through the shared module and transport adapters.",
+        )
+        for file in (
+            "test_e2e043_cognitive_transactions.py", "test_e2e043_kg_boundaries.py",
+            "test_kg_mcp_acl_safe_write.py", "test_r01a_mcp_consolidation_uow.py",
+        )
+    },
     ("community", "tests/test_distribution_compatibility.py"): (
         "M01/R07",
         "Verify the single installed wheel and its embedded Core mismatch before runtime initialization.",
@@ -1299,9 +1357,12 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
         if name in VERIFIED_REST_DESTINATIONS:
             method_routes, mapping, test = VERIFIED_REST_DESTINATIONS[name]
             verified_routes = [rest_destination_id(route) for route in method_routes]
-            if destination != "REST/UI-only" or not route_ids.issuperset(verified_routes):
+            if destination == "FORMAL_REMOVAL" or not route_ids.issuperset(verified_routes):
                 raise ValueError(f"Invalid verified REST destinations for {old_tool}: {verified_routes}")
             verification = f"CHECKPOINT native REST {mapping}; {test}"
+            if name in {"kg_get_similar_nodes", "kg_propose_reconciliation"}:
+                justification = "Keep the native session operation through REST and the documented Lite Knowledge operation."
+                verification += "; tests/test_lite_mcp_knowledge.py"
             if name in VERIFIED_UI_ONLY_TOOLS:
                 verification = f"PASS native UI and absent from Lite MCP; {verification}"
         elif name in VERIFIED_UI_ONLY_TOOLS:
@@ -1319,12 +1380,6 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = "CHECKPOINT native Card authoring, dependencies and REST reads; tests/test_lite_mcp_cards.py"
         elif name in {"kg_query_natural", "kg_query_global"}:
             verification = "CHECKPOINT native Knowledge retrieval dispatch and permissions; tests/test_lite_mcp_knowledge.py"
-        elif name == "kg_get_similar_nodes":
-            justification = "Expose query-based similarity in Lite; preserve candidate-ID lookup in native sessions."
-            verification = "PARTIAL text and semantic retrieval covered; native session input remains internal"
-        elif name == "kg_propose_reconciliation":
-            justification = "Expose durable Knowledge update proposals with source citations; preserve native reconciliation hints."
-            verification = "CHECKPOINT proposal storage, citations and replay; tests/test_lite_mcp_knowledge.py"
         elif destination == "pulse_retire":
             verification = "CHECKPOINT native archive and restore impacts and replay; tests/test_lite_mcp_retire.py"
         elif name == "submit_spec_validation":

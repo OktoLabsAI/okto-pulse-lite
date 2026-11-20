@@ -98,12 +98,16 @@ async def get_agent_board_unit_of_work(
         request, principal, write_intent=request.method in WRITE_HTTP_METHODS,
         board_id=board_id,
     ) as uow:
-        if not await uow.services.agent_authentication.agent_has_board_access(principal.subject, board_id):
-            raise HTTPException(status_code=404, detail="Board not found")
-        board = await uow.boards.get(board_id)
-        if board is None or (board.realm_id or LOCAL_REALM_ID) != principal.realm_id:
-            raise HTTPException(status_code=404, detail="Board not found")
+        await require_agent_board_access(uow, principal, board_id)
         yield uow
+
+
+async def require_agent_board_access(uow: PulseUnitOfWork, principal: Principal, board_id: str) -> None:
+    if not await uow.services.agent_authentication.agent_has_board_access(principal.subject, board_id):
+        raise HTTPException(status_code=404, detail="Board not found")
+    board = await uow.boards.get(board_id)
+    if board is None or (board.realm_id or LOCAL_REALM_ID) != principal.realm_id:
+        raise HTTPException(status_code=404, detail="Board not found")
 
 
 @asynccontextmanager

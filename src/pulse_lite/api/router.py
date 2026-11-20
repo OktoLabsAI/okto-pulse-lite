@@ -27,6 +27,7 @@ from pulse_lite.api.allowed_transitions import (
 from pulse_lite.api.architecture import router as architecture_router
 from pulse_lite.api.presets import router as presets_router
 from pulse_lite.api.kg_routes import router as kg_router
+from pulse_lite.api.kg_consolidation import router as kg_consolidation_router
 from pulse_lite.api.kg_exploration import router as kg_exploration_router
 from pulse_lite.api.me import router as me_router
 from pulse_lite.api.discovery import router as discovery_router
@@ -106,6 +107,7 @@ api_router.include_router(analytics_router, tags=["analytics"])
 api_router.include_router(architecture_router, tags=["architecture"])
 api_router.include_router(presets_router, prefix="/presets", tags=["presets"])
 api_router.include_router(kg_router, tags=["knowledge-graph"])
+api_router.include_router(kg_consolidation_router)
 api_router.include_router(kg_exploration_router)
 api_router.include_router(me_router, tags=["me"])
 api_router.include_router(discovery_router, tags=["discovery"])

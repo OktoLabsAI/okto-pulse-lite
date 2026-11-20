@@ -121,19 +121,19 @@ def check_crosswalk(root: Path, native: dict, public: dict, routes: dict) -> dic
         if destination == "REST/UI-only":
             if not any(json.loads(row[field]) for field in REST_ROUTE_FIELDS):
                 rest_without_route_candidate.append(name)
-            for route in json.loads(row["rest_verified_routes"]):
-                if not route.startswith(ROUTE_PREFIXES):
-                    raise ValueError(f"Invalid REST route identifier for {name}: {route}")
-                _, _, method, path = route.split(":", 3)
-                if method.lower() not in routes.get(path, {}):
-                    raise ValueError(f"The installed OpenAPI omits {method} {path} for {name}")
-                stated_rest_destinations.setdefault(name, []).append(f"{method} {path}")
         elif destination == "FORMAL_REMOVAL":
             if "R03" not in row["authority"].split("/"):
                 raise ValueError(f"Missing formal removal authority for {name}")
             formal_removals.append(name)
         elif destination not in public:
             raise ValueError(f"Unknown installed MCP destination for {name}: {destination}")
+        for route in json.loads(row["rest_verified_routes"]):
+            if destination == "FORMAL_REMOVAL" or not route.startswith(ROUTE_PREFIXES):
+                raise ValueError(f"Invalid REST route identifier for {name}: {route}")
+            _, _, method, path = route.split(":", 3)
+            if method.lower() not in routes.get(path, {}):
+                raise ValueError(f"The installed OpenAPI omits {method} {path} for {name}")
+            stated_rest_destinations.setdefault(name, []).append(f"{method} {path}")
         tool_changes = {
             section: pointers
             for section, current in native[name].items()

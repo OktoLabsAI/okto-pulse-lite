@@ -18,6 +18,7 @@ from kg_schema_testing import bootstrap_board_graph
 from pulse_lite.adapters.sqlalchemy_models import Board, ConsolidationAudit, KGCognitiveSource
 from pulse_lite.adapters.sqlalchemy_audit_repo import CommunityAuditRepository
 from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import CommunitySqlAlchemyCognitiveSourceStore
+from core.kg import consolidation_transaction
 from core.mcp import kg_tools
 from core.kg import primitives
 from core.ports.kg_cognitive_source import register_cognitive_source_store
@@ -80,7 +81,7 @@ async def test_native_mcp_commit_releases_sql_writer_before_durability(
         assert board_id == fu1_board
         return SimpleNamespace(agent_id=agent_id, permissions=None)
 
-    monkeypatch.setattr(kg_tools, "guarded_board_write", guarded)
+    monkeypatch.setattr(consolidation_transaction, "guarded_board_write", guarded)
     registry = _MCPRegistryDouble()
     kg_tools.register_kg_tools(registry, get_agent=get_agent,
         get_uow=lambda: SQLAlchemyUnitOfWorkFactory(db_factory), get_board_agent=get_board_agent)
