@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30319,
+  "total_inventory": 30321,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26717,
-    "MODIFY": 3599,
+    "KEEP": 26714,
+    "MODIFY": 3604,
     "REMOVE": 3
   },
   "surfaces": {
@@ -869,7 +869,9 @@
     },
     "api_routes:community:GET:/api/v1/kg/cognitive-pending": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cognitive-pending-list.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/kg/cognitive-pending/badges": {
       "disposition": "KEEP",
@@ -1872,6 +1874,12 @@
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/bug-learnings": {
       "disposition": "MODIFY",
       "evidence": []
+    },
+    "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/cognitive-pending/items": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-cognitive-pending-list.json"
+      ]
     },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate": {
       "disposition": "MODIFY",
@@ -5696,7 +5704,9 @@
     },
     "architecture:core:src/okto_pulse/core/mcp/kg_tools.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cognitive-pending-list.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/mcp/lineage_query.py": {
       "disposition": "MODIFY",
@@ -14569,8 +14579,10 @@
       "evidence": []
     },
     "domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-cognitive-pending-list.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/mcp/policy_governance_tools.py#GuidelineLifecycleValue@144": {
       "disposition": "KEEP",
@@ -23457,7 +23469,8 @@
     "files:community:src/okto_pulse/community/adapters/adapter_provenance.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-rest-boundary-verification.json"
+        "inventory/r5-retained-rest-boundary-verification.json",
+        "inventory/r5-kg-cognitive-pending-list.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/amendment_delivery_attribution.py": {
@@ -30545,7 +30558,8 @@
     "files:core:src/okto_pulse/core/application/boundary/public_contract_manifest.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-rest-boundary-verification.json"
+        "inventory/r5-retained-rest-boundary-verification.json",
+        "inventory/r5-kg-cognitive-pending-list.json"
       ]
     },
     "files:core:src/okto_pulse/core/application/boundary/query_scope_gate.py": {
@@ -32692,7 +32706,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/kg_tools.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cognitive-pending-list.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/lineage_query.py": {
       "disposition": "MODIFY",
@@ -36707,8 +36723,10 @@
       "evidence": []
     },
     "files:core:tests/test_kg_mcp_list_cognitive_pending_items.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-cognitive-pending-list.json"
+      ]
     },
     "files:core:tests/test_kg_mcp_update_cognitive_pending_item.py": {
       "disposition": "KEEP",
@@ -39028,6 +39046,12 @@
     "files:core:verification/e2e043_acceptance.py": {
       "disposition": "KEEP",
       "evidence": []
+    },
+    "files:lite:src/core/kg/cognitive_pending_list.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-cognitive-pending-list.json"
+      ]
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {
       "disposition": "KEEP",
@@ -46563,7 +46587,9 @@
     },
     "mcp_tools:core:okto_pulse_kg_list_cognitive_pending_items": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cognitive-pending-list.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_list_cognitive_readiness_items": {
       "disposition": "MODIFY",
@@ -87846,8 +87872,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_kg_mcp_list_cognitive_pending_items.py#test_exact_permission_denial_short_circuits_before_storage_read": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-cognitive-pending-list.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_mcp_list_cognitive_pending_items.py#test_explicit_unknown_generation_returns_generation_not_found": {
       "disposition": "KEEP",
@@ -91333,7 +91361,9 @@
     },
     "test_baseline:core:tests/test_kg_rest_cognitive_pending.py#test_offset_paginates_items_without_changing_generation_counts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cognitive-pending-list.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_rest_cognitive_pending.py#test_offset_validates_as_non_negative": {
       "disposition": "KEEP",

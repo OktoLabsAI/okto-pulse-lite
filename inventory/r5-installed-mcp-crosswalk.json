@@ -219,6 +219,9 @@
     "okto_pulse_kg_list_alternatives": [
       "GET /api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives"
     ],
+    "okto_pulse_kg_list_cognitive_pending_items": [
+      "GET /api/v1/kg/boards/{board_id}/cognitive-pending/items"
+    ],
     "okto_pulse_kg_list_cognitive_readiness_items": [
       "GET /api/v1/kg/{board_id}/cognitive-readiness/items"
     ],
@@ -333,7 +336,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "0a642eb11baf3692e1cb15314bb096440752a581",
-  "wheel_sha256": "388fcf585957fc4f1353c0d6a6efcba9dbc03f3d9bfab5f344796ed75d955027",
+  "wheel_source_commit": "477a28c4cc69db95b8a855dbd94a1176055245ef",
+  "wheel_sha256": "14d2c381257bfd5b738959870fb4124c2bef0f87a1fb1e177cdbf5e61962e911",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

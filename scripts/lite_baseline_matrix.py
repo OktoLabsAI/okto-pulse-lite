@@ -87,6 +87,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_kg_mcp_list_cognitive_pending_items.py": {
+        "test_exact_permission_denial_short_circuits_before_storage_read",
+    },
     "tests/test_kg_query_contract_v1.py": {
         "test_resource_documents_the_same_contract_and_real_reflective_loop",
     },
@@ -445,6 +448,12 @@ CONSOLIDATION_REST = {
 KG_QUERY_AUTHORITY = "M02/M11/R08/K17/A1-04"
 KG_COGNITIVE_READINESS_REST = "GET:/api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate"
 KG_HEALTH_PROFILE_REST = "GET:/api/v1/kg/health/profile"
+KG_COGNITIVE_PENDING_LIST_REST = "GET:/api/v1/kg/boards/{board_id}/cognitive-pending/items"
+KG_COGNITIVE_PENDING_LIST_SOURCE = "src/core/kg/cognitive_pending_list.py"
+KG_COGNITIVE_PENDING_LIST_DELTA = (
+    "M01/M02/M11/R08/K15/K17",
+    "Share the native pending-ledger page, validation, safe projection and telemetry with REST.",
+)
 LITE_REST_DESTINATIONS = {
     **{
         f"{method}:{CONSOLIDATION_BASE}{suffix}": (
@@ -467,6 +476,10 @@ LITE_REST_DESTINATIONS = {
     KG_RELATED_CONTEXT_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "get_related_context",
         (KG_AGENT_WORKFLOW_AUTHORITY, "Read the assigned Board graph around an artifact with native direction, depth, layer and relationship filters."),
+    ),
+    KG_COGNITIVE_PENDING_LIST_REST: (
+        "src/pulse_lite/api/kg_agent_workflows.py", "get_cognitive_pending_page",
+        (KG_AGENT_WORKFLOW_AUTHORITY, "Read the native pending-ledger page through an assigned Board credential."),
     ),
     KG_COGNITIVE_UPDATE_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "update_cognitive_pending_item",
@@ -708,6 +721,11 @@ VERIFIED_REST_DESTINATIONS = {
         ("GET:/api/v1/bugs/{bug_id}/learning-captures",),
         "paginated authored history, native cursor, durable fingerprints and source provenance",
         "tests/test_learning_capture_rest.py::test_learning_capture_rest_and_native_mcp_share_source_write_and_history",
+    ),
+    "kg_list_cognitive_pending_items": (
+        (KG_COGNITIVE_PENDING_LIST_REST,),
+        "native generation selection, filtered page counts, 200-item limit and strict safe item projection",
+        "tests/test_kg_agent_workflows_rest.py::test_cognitive_pending_page_rest_matches_native_and_keeps_ledger_read_only",
     ),
     "kg_list_cognitive_readiness_items": (
         ("GET:/api/v1/kg/{board_id}/cognitive-readiness/items",),
@@ -1006,6 +1024,9 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("core", "tests/test_kg_mcp_list_cognitive_pending_items.py"): (
+        "M01/M02/R08/K17", "Gate access before opening storage through the shared cognitive pending page reader.",
+    ),
     ("core", "tests/kg_schema_testing.py"): (
         "M01/K15/K17", "Release dedicated Grafx query participants when disposing a test graph composition.",
     ),
@@ -1062,7 +1083,7 @@ FILE_DELTAS = {
     ),
     ("core", "src/okto_pulse/core/mcp/kg_tools.py"): (
         "M01/M02/M11/R08/K15/K17",
-        "Reuse the native guarded commit coordinator across MCP and REST.",
+        "Reuse the native guarded commit coordinator and cognitive pending page reader across MCP and REST.",
     ),
     **{
         ("core", f"tests/{file}"): (
@@ -1952,6 +1973,7 @@ def apply_source_delta(entry: dict) -> None:
     if semantic and (
         entry["id"].startswith(("files:", "architecture:", "ui_components:", "frontend_test_files:"))
         or (entry["id"].startswith("test_baseline:") and entry["symbol"] in TEST_DELTA_SYMBOLS.get(path, ()))
+        or entry["id"] == "domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141"
         or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
         or entry["id"] in {
             "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions",
@@ -2038,6 +2060,15 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
             "authority": delta[0],
             "justification": delta[1],
         })
+    matrix.append({
+        "id": f"files:lite:{KG_COGNITIVE_PENDING_LIST_SOURCE}",
+        "repository": "lite",
+        "path": KG_COGNITIVE_PENDING_LIST_SOURCE,
+        "symbol": "list_cognitive_pending_page",
+        "disposition": "MODIFY",
+        "authority": KG_COGNITIVE_PENDING_LIST_DELTA[0],
+        "justification": KG_COGNITIVE_PENDING_LIST_DELTA[1],
+    })
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
         raise ValueError("Duplicate surface in change matrix")

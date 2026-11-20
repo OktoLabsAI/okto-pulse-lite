@@ -678,8 +678,17 @@ route observations. All 108 combined Health, import-boundary and documentation
 tests passed. The rebuilt wheel matched the preceding OpenAPI and retained
 all 83 registered REST mappings.
 
+An assigned agent can read the native cognitive pending page through REST.
+The native and REST handlers share generation selection, typed errors and safe
+item projection. The dashboard retains generation-wide counts. The qualified
+list, update and workflow group passed 106 tests, and the import and contract
+boundary group passed 32 tests. The installed wheel verified authorization,
+empty pages and typed validation. Its OpenAPI added one route and one schema
+while preserving the 374 earlier paths and 800 schemas.
+[Cognitive pending page evidence](inventory/r5-kg-cognitive-pending-list.json).
+
 The latest installed registry check found all 290 retained native tool names,
-19 public Lite tools, and registered REST destinations for 83 verified mappings.
+19 public Lite tools, and registered REST destinations for 84 verified mappings.
 The individual preservation reports record the handler and persistence checks.
 [Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
 

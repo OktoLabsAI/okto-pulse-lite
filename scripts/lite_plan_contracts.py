@@ -27,6 +27,7 @@ KG_RELATED_CONTEXT_EVIDENCE = "inventory/r5-kg-related-context-verification.json
 KG_CONTRADICTIONS_AND_SCHEMA_EVIDENCE = "inventory/r5-kg-contradictions-schema-preservation.json"
 KG_LEARNING_AND_READINESS_LIST_EVIDENCE = "inventory/r5-kg-learning-capture-readiness-list.json"
 KG_HEALTH_PROFILE_EVIDENCE = "inventory/r5-kg-health-profiles.json"
+KG_COGNITIVE_PENDING_LIST_EVIDENCE = "inventory/r5-kg-cognitive-pending-list.json"
 KG_COGNITIVE_READINESS_EVIDENCE = "inventory/r5-kg-cognitive-readiness-evaluation.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
@@ -72,6 +73,14 @@ REST_FIELD_VERIFICATION = {
         **LEARNING_CAPTURE_READ_SCOPE,
         "cursor": "query.cursor from the preceding response's next_cursor",
         "limit": "query.limit defaults to 20 and accepts 1 to 50",
+    }),
+    "kg_list_cognitive_pending_items": (KG_COGNITIVE_PENDING_LIST_EVIDENCE, {
+        "board_id": "path.board_id within the authenticated agent's assigned Boards",
+        "kg_generation_id": "query.kg_generation_id. Omission or empty selects the latest generation",
+        "status": "query.status, filtered by the native ledger status. Takes precedence over status_filter",
+        "limit": "query.limit accepts 1 to 200 and defaults to 100. Counts describe the returned page",
+        "offset": "query.offset is nonnegative and applies after filtering",
+        "status_filter": "query.status_filter is the compatibility alias when status is omitted",
     }),
     "kg_list_cognitive_readiness_items": (KG_LEARNING_AND_READINESS_LIST_EVIDENCE, {
         "board_id": "path.board_id within the accessible Board",

@@ -91,6 +91,15 @@ separate technical signals. The Board snapshot leaves artifact completion to
 its own gates.
 [Health profile contracts](inventory/r5-kg-health-profiles.json).
 
+An assigned agent reads the native cognitive pending page at
+`GET /api/v1/kg/boards/{board_id}/cognitive-pending/items`.
+Omit the generation to select the latest. The reader applies the status filter
+before pagination. The default limit is 100, the maximum is 200, and counts
+describe the returned page. `status` takes precedence over `status_filter`.
+The dashboard uses its existing generation-wide count at
+`GET /api/v1/kg/cognitive-pending`.
+[Cognitive pending page contract](inventory/r5-kg-cognitive-pending-list.json).
+
 ## Verified read operations
 
 - `pulse_read` resolves a board-scoped entity or context and reads versioned

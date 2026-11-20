@@ -455,6 +455,7 @@ api_routes:lite:GET:/api/v1/boards/{board_id}/scope-progress,lite,src/pulse_lite
 api_routes:lite:GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress,lite,src/pulse_lite/api/scope_progress.py,get_scope_progress,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
 api_routes:lite:GET:/api/v1/kg/boards/{board_id}/audit/takedown,lite,src/pulse_lite/api/kg_routes.py,get_takedown_status,MODIFY,M02/M11/R08/K15/K17,Read the governed deletion timeline and independent parity outcome for one Board.
 api_routes:lite:GET:/api/v1/kg/boards/{board_id}/bug-learnings,lite,src/pulse_lite/api/kg_routes.py,get_learning_from_bugs,MODIFY,M02/M11/R08/K17,Read graph Learnings associated with Bugs in a requested area.
+api_routes:lite:GET:/api/v1/kg/boards/{board_id}/cognitive-pending/items,lite,src/pulse_lite/api/kg_agent_workflows.py,get_cognitive_pending_page,MODIFY,M02/M11/M14/R08/K15/K17,Read the native pending-ledger page through an assigned Board credential.
 api_routes:lite:GET:/api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate,lite,src/pulse_lite/api/kg_agent_workflows.py,evaluate_cognitive_readiness,MODIFY,M02/M11/M14/R08/K15/K17,Evaluate one tracked or untracked artifact through the native Board-scoped readiness service.
 api_routes:lite:GET:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar,lite,src/pulse_lite/api/kg_consolidation.py,get_session_similar_nodes,MODIFY,M02/M11/M14/R08/K15/K17,Preserve candidate-ID-based similarity within a native session.
 api_routes:lite:GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context,lite,src/pulse_lite/api/kg_routes.py,explain_constraint,MODIFY,M02/M11/R08/K17/A1-04,Read graph constraints and recorded Bug associations with provenance.
@@ -1399,7 +1400,7 @@ architecture:core:src/okto_pulse/core/mcp/kg_export_tools.py,core,src/okto_pulse
 architecture:core:src/okto_pulse/core/mcp/kg_power_tools.py,core,src/okto_pulse/core/mcp/kg_power_tools.py,,MODIFY,M01/M02/M11/R08/K17,Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.
 architecture:core:src/okto_pulse/core/mcp/kg_query_safety.py,core,src/okto_pulse/core/mcp/kg_query_safety.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/mcp/kg_query_tools.py,core,src/okto_pulse/core/mcp/kg_query_tools.py,,MODIFY,M01/M02/R08/K17,Use the shared related-context filter parser in the native MCP handler.
-architecture:core:src/okto_pulse/core/mcp/kg_tools.py,core,src/okto_pulse/core/mcp/kg_tools.py,,MODIFY,M01/M02/M11/R08/K15/K17,Reuse the native guarded commit coordinator across MCP and REST.
+architecture:core:src/okto_pulse/core/mcp/kg_tools.py,core,src/okto_pulse/core/mcp/kg_tools.py,,MODIFY,M01/M02/M11/R08/K15/K17,Reuse the native guarded commit coordinator and cognitive pending page reader across MCP and REST.
 architecture:core:src/okto_pulse/core/mcp/lineage_query.py,core,src/okto_pulse/core/mcp/lineage_query.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/mcp/manifest.py,core,src/okto_pulse/core/mcp/manifest.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/mcp/outcome.py,core,src/okto_pulse/core/mcp/outcome.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -3617,7 +3618,7 @@ domain:core:src/okto_pulse/core/kg/write_barrier.py#WriteBarrierRuntime,core,src
 domain:core:src/okto_pulse/core/kg/write_barrier.py#WriteGuard,core,src/okto_pulse/core/kg/write_barrier.py,WriteGuard,KEEP,DEFAULT KEEP,Baseline preservation
 domain:core:src/okto_pulse/core/kg/write_barrier.py#WriteLifecycleViolation,core,src/okto_pulse/core/kg/write_barrier.py,WriteLifecycleViolation,KEEP,DEFAULT KEEP,Baseline preservation
 domain:core:src/okto_pulse/core/kg/write_barrier.py#WriteLifecycleViolation.__init__,core,src/okto_pulse/core/kg/write_barrier.py,WriteLifecycleViolation.__init__,KEEP,DEFAULT KEEP,Baseline preservation
-domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141,core,src/okto_pulse/core/mcp/kg_tools.py,_VALID_LIST_STATUS_FILTERS@141,KEEP,DEFAULT KEEP,Baseline preservation
+domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141,core,src/okto_pulse/core/mcp/kg_tools.py,_VALID_LIST_STATUS_FILTERS@141,MODIFY,M01/M02/M11/R08/K15/K17,Reuse the native guarded commit coordinator and cognitive pending page reader across MCP and REST.
 domain:core:src/okto_pulse/core/mcp/policy_governance_tools.py#GuidelineLifecycleValue@144,core,src/okto_pulse/core/mcp/policy_governance_tools.py,GuidelineLifecycleValue@144,KEEP,DEFAULT KEEP,Baseline preservation
 domain:core:src/okto_pulse/core/mcp/policy_governance_tools.py#PolicyWaiverStatusValue@157,core,src/okto_pulse/core/mcp/policy_governance_tools.py,PolicyWaiverStatusValue@157,KEEP,DEFAULT KEEP,Baseline preservation
 domain:core:src/okto_pulse/core/mcp/server.py#okto_pulse_get_allowed_transitions,core,src/okto_pulse/core/mcp/server.py,okto_pulse_get_allowed_transitions,KEEP,DEFAULT KEEP,Baseline preservation
@@ -7972,7 +7973,7 @@ files:core:src/okto_pulse/core/mcp/kg_export_tools.py,core,src/okto_pulse/core/m
 files:core:src/okto_pulse/core/mcp/kg_power_tools.py,core,src/okto_pulse/core/mcp/kg_power_tools.py,,MODIFY,M01/M02/M11/R08/K17,Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.
 files:core:src/okto_pulse/core/mcp/kg_query_safety.py,core,src/okto_pulse/core/mcp/kg_query_safety.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/mcp/kg_query_tools.py,core,src/okto_pulse/core/mcp/kg_query_tools.py,,MODIFY,M01/M02/R08/K17,Use the shared related-context filter parser in the native MCP handler.
-files:core:src/okto_pulse/core/mcp/kg_tools.py,core,src/okto_pulse/core/mcp/kg_tools.py,,MODIFY,M01/M02/M11/R08/K15/K17,Reuse the native guarded commit coordinator across MCP and REST.
+files:core:src/okto_pulse/core/mcp/kg_tools.py,core,src/okto_pulse/core/mcp/kg_tools.py,,MODIFY,M01/M02/M11/R08/K15/K17,Reuse the native guarded commit coordinator and cognitive pending page reader across MCP and REST.
 files:core:src/okto_pulse/core/mcp/lineage_query.py,core,src/okto_pulse/core/mcp/lineage_query.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/mcp/manifest.py,core,src/okto_pulse/core/mcp/manifest.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/mcp/outcome.py,core,src/okto_pulse/core/mcp/outcome.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -8966,7 +8967,7 @@ files:core:tests/test_kg_interfaces.py,core,tests/test_kg_interfaces.py,,KEEP,DE
 files:core:tests/test_kg_layer_propagation.py,core,tests/test_kg_layer_propagation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_materialization_health_policy.py,core,tests/test_kg_materialization_health_policy.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_mcp_acl_safe_write.py,core,tests/test_kg_mcp_acl_safe_write.py,,MODIFY,M01/M02/M11/R08/K15/K17,Verify the original guarded commit contract through the shared module and transport adapters.
-files:core:tests/test_kg_mcp_list_cognitive_pending_items.py,core,tests/test_kg_mcp_list_cognitive_pending_items.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_mcp_list_cognitive_pending_items.py,core,tests/test_kg_mcp_list_cognitive_pending_items.py,,MODIFY,M01/M02/R08/K17,Gate access before opening storage through the shared cognitive pending page reader.
 files:core:tests/test_kg_mcp_update_cognitive_pending_item.py,core,tests/test_kg_mcp_update_cognitive_pending_item.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_memory_pressure_collector.py,core,tests/test_kg_memory_pressure_collector.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_memory_pressure_proxy.py,core,tests/test_kg_memory_pressure_proxy.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9537,6 +9538,7 @@ files:core:tests/test_workspace_revisions_contract.py,core,tests/test_workspace_
 files:core:tests/testing_kg_registry.py,core,tests/testing_kg_registry.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:uv.lock,core,uv.lock,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:verification/e2e043_acceptance.py,core,verification/e2e043_acceptance.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:lite:src/core/kg/cognitive_pending_list.py,lite,src/core/kg/cognitive_pending_list.py,list_cognitive_pending_page,MODIFY,M01/M02/M11/R08/K15/K17,"Share the native pending-ledger page, validation, safe projection and telemetry with REST."
 frontend_test_files:community:frontend/explore.spec.ts,community,frontend/explore.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/explore2.spec.ts,community,frontend/explore2.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx,community,frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -21316,7 +21318,7 @@ test_baseline:core:tests/test_kg_mcp_list_cognitive_pending_items.py#test_counte
 test_baseline:core:tests/test_kg_mcp_list_cognitive_pending_items.py#test_counts_have_all_status_buckets_plus_total,core,tests/test_kg_mcp_list_cognitive_pending_items.py,test_counts_have_all_status_buckets_plus_total,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_mcp_list_cognitive_pending_items.py#test_counts_total_equals_len_items_after_pagination,core,tests/test_kg_mcp_list_cognitive_pending_items.py,test_counts_total_equals_len_items_after_pagination,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_mcp_list_cognitive_pending_items.py#test_empty_board_id_returns_missing_board_id_error,core,tests/test_kg_mcp_list_cognitive_pending_items.py,test_empty_board_id_returns_missing_board_id_error,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_kg_mcp_list_cognitive_pending_items.py#test_exact_permission_denial_short_circuits_before_storage_read,core,tests/test_kg_mcp_list_cognitive_pending_items.py,test_exact_permission_denial_short_circuits_before_storage_read,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_kg_mcp_list_cognitive_pending_items.py#test_exact_permission_denial_short_circuits_before_storage_read,core,tests/test_kg_mcp_list_cognitive_pending_items.py,test_exact_permission_denial_short_circuits_before_storage_read,MODIFY,M01/M02/R08/K17,Gate access before opening storage through the shared cognitive pending page reader.
 test_baseline:core:tests/test_kg_mcp_list_cognitive_pending_items.py#test_explicit_unknown_generation_returns_generation_not_found,core,tests/test_kg_mcp_list_cognitive_pending_items.py,test_explicit_unknown_generation_returns_generation_not_found,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_mcp_list_cognitive_pending_items.py#test_invalid_limit_returns_typed_error,core,tests/test_kg_mcp_list_cognitive_pending_items.py,test_invalid_limit_returns_typed_error,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_mcp_list_cognitive_pending_items.py#test_invalid_offset_returns_typed_error,core,tests/test_kg_mcp_list_cognitive_pending_items.py,test_invalid_offset_returns_typed_error,KEEP,DEFAULT KEEP,Baseline preservation

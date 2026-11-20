@@ -1,0 +1,251 @@
+{
+  "source_commit": "477a28c4cc69db95b8a855dbd94a1176055245ef",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "authority": [
+    "M01",
+    "M02",
+    "M11",
+    "R08",
+    "K15",
+    "K17"
+  ],
+  "native_tool": "okto_pulse_kg_list_cognitive_pending_items",
+  "destination": "GET /api/v1/kg/boards/{board_id}/cognitive-pending/items",
+  "input_mapping": {
+    "board_id": "path.board_id within the authenticated agent's assigned Boards",
+    "kg_generation_id": "query.kg_generation_id. Omission or empty selects the latest generation",
+    "status": "query.status, filtered by the native ledger status. Takes precedence over status_filter",
+    "limit": "query.limit accepts 1 to 200 and defaults to 100. Counts describe the returned page",
+    "offset": "query.offset is nonnegative and applies after filtering",
+    "status_filter": "query.status_filter is the compatibility alias when status is omitted"
+  },
+  "verified_cases": [
+    "No generation, latest generation and explicit generation",
+    "Offset after status filtering, native 100 default and 200 limit, counts based on returned items",
+    "Status alias and precedence, empty page, invalid filters and typed missing generation",
+    "Strict item projection, malformed ledger refusal without repair, assignment and missing credentials",
+    "Current UI list retains generation-wide counts and readonly field"
+  ],
+  "tests": {
+    "before": {
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "seconds": 25.528,
+      "junit_sha256": "6127ccbe51df35f927f25c4f20a92c7e7c698d943f7d580e0184a2c76a7ca22c"
+    },
+    "initial_group": {
+      "passed": 104,
+      "failed": 2,
+      "errors": 0,
+      "seconds": 215.987,
+      "junit_sha256": "228b6c6e4fd71de5251bea5127d80d6898535a8d0a30e71003cc32409fed8863"
+    },
+    "qualified_group": {
+      "passed": 106,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 288.852,
+      "junit_sha256": "e9fc793a422309f52712f345d1b70fc607ab12755f911416a0545b188f450122"
+    },
+    "boundary": {
+      "passed": 32,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 39.107,
+      "junit_sha256": "630d862c9f0d523b3b439d0baa4b850c5aa1058b66b29b3be1a5e883a78867a8"
+    },
+    "list_contract_control": {
+      "source_commit": "60a55f8d4a63f534a59c96b889681e4fc132bbea",
+      "passed": 65,
+      "same_cases_passed_on_candidate": true,
+      "junit_sha256": "4a6b360c30feb6ed87dd4eae6dbcf6917c7c76b0ed4dff18bafbc12018b69210"
+    }
+  },
+  "fixture_adjustments": [
+    "Give each workflow case its own KG root.",
+    "Inject the denied storage dependency at the shared reader."
+  ],
+  "openapi_paths": 375,
+  "openapi_schemas": 801,
+  "openapi_only_added_route_and_schema": true,
+  "added_operation": {
+    "tags": [
+      "knowledge-graph"
+    ],
+    "summary": "Get Cognitive Pending Page",
+    "description": "Read the assigned Board's pending ledger with counts for the returned page.",
+    "operationId": "get_cognitive_pending_page_api_v1_kg_boards__board_id__cognitive_pending_items_get",
+    "security": [
+      {
+        "HTTPBearer": []
+      }
+    ],
+    "parameters": [
+      {
+        "name": "board_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "title": "Board Id"
+        }
+      },
+      {
+        "name": "kg_generation_id",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kg Generation Id"
+        }
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Status"
+        }
+      },
+      {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "default": 100,
+          "title": "Limit"
+        }
+      },
+      {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "default": 0,
+          "title": "Offset"
+        }
+      },
+      {
+        "name": "status_filter",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Status Filter"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Successful Response",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CognitivePendingPageResponse"
+            }
+          }
+        }
+      },
+      "422": {
+        "description": "Validation Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/HTTPValidationError"
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_schema": {
+    "properties": {
+      "board_id": {
+        "type": "string",
+        "title": "Board Id"
+      },
+      "selected_kg_generation_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Selected Kg Generation Id"
+      },
+      "counts": {
+        "$ref": "#/components/schemas/CognitivePendingCounts"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/components/schemas/CognitivePendingItem"
+        },
+        "type": "array",
+        "title": "Items"
+      }
+    },
+    "type": "object",
+    "required": [
+      "board_id",
+      "selected_kg_generation_id",
+      "counts",
+      "items"
+    ],
+    "title": "CognitivePendingPageResponse"
+  },
+  "import_audit": {
+    "ok": true,
+    "inventory_count": 1517,
+    "occurrence_count": 0,
+    "inventory_by_classification": {
+      "public_contract": 1517
+    },
+    "violations": []
+  },
+  "installed": {
+    "scratch_store": true,
+    "unassigned_status": 404,
+    "unauthenticated_status": 401,
+    "assigned_empty": true,
+    "native_limit_200": 200,
+    "beyond_limit_status": 422,
+    "missing_generation_status": 404,
+    "existing_ui_readonly": true
+  },
+  "wheel_sha256": "14d2c381257bfd5b738959870fb4124c2bef0f87a1fb1e177cdbf5e61962e911",
+  "coverage_matrix_rows_linked": 12,
+  "original_stores_used": false,
+  "installed_registry": {
+    "report": "inventory/r5-installed-mcp-crosswalk.json",
+    "verified_rest_mappings": 84,
+    "sha256": "107e0ee969bc2bbf5292fb91439b2a70ee7d25145a585203e97d981a811d34e4"
+  }
+}
