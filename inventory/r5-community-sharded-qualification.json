@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the tenth completed shard. Targeted retests recovered earlier failures. Shard 10 failures and later shards remain open.",
+  "scope": "Community qualification through the tenth completed shard. Targeted retests recovered its two failures and the earlier failures. Later shards remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -431,6 +431,63 @@
       "failures": 17,
       "errors": 0,
       "skipped": 1
+    },
+    "tenth_shard_controls": {
+      "pinned": {
+        "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+        "tests": 2,
+        "passed": 1,
+        "failures": 1,
+        "sha256": {
+          "junit.xml": "3df41f7187a44694afeeb577377b292e6008a4aa81c31bc381f095927e87d539",
+          "pytest.log": "d2ca60e858ff09723f84b90839d12c918ec08c04760648b5e9496f704009df08"
+        },
+        "failed_cases": [
+          "tests.test_execution_contract_integration::test_scopes_persist_and_signed_test_completes_shared_rollup"
+        ]
+      },
+      "r5": {
+        "fixture_parent_commit": "291c42e1",
+        "tests": 2,
+        "passed": 0,
+        "failures": 2,
+        "sha256": {
+          "junit.xml": "d11e28f0c0e949cf0706aae602de0089938ee486db81b703ed9933071535fc7b",
+          "pytest.log": "4d599337be64fa483d4a5900e662104e59af469753dbbed1102ac4b1350f9441"
+        },
+        "failed_cases": [
+          "tests.test_execution_contract_integration::test_scopes_persist_and_signed_test_completes_shared_rollup",
+          "tests.test_f01_community_orm_ownership::test_community_metadata_matches_complete_current_schema_contract"
+        ]
+      }
+    },
+    "tenth_shard_retest": {
+      "fixture_parent_commit": "65e5e8df",
+      "tests": 12,
+      "passed": 12,
+      "failures": 0,
+      "sha256": {
+        "junit.xml": "4f95e72c08aa5c797d7d05579f5278ebe4d3128a881b94ffd3fd807402e5805f",
+        "pytest.log": "6a9382ca18f1ae16986b74ef434096599b8265d3953fc85660b0346c4d159f99"
+      },
+      "recovered_cases": [
+        "tests.test_execution_contract_integration::test_scopes_persist_and_signed_test_completes_shared_rollup",
+        "tests.test_f01_community_orm_ownership::test_community_metadata_matches_complete_current_schema_contract"
+      ],
+      "orm_metadata": {
+        "inherited_tables": 168,
+        "current_tables": 172,
+        "added_tables": [
+          "lite_card_progress_revisions",
+          "lite_corrective_links",
+          "lite_mutation_receipts",
+          "lite_progress_results"
+        ],
+        "inherited_sha256": "e85788908e5372dcf78cbfafae1f2f5dcb2884a7ad04010aae3c7f021184505c",
+        "current_sha256": "2f5c061ba8e53f72b608aa7931151db08df90afd032f347f399589d3bf3ba00d"
+      },
+      "signed_rollup": "Issue and publish the signed result for the adopted scope before selecting proof. Verify unchanged implementation history and idempotent replay."
     }
   }
 }

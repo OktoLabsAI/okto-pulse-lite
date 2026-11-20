@@ -100,14 +100,18 @@ def schema_contract_sha256(
     return hashlib.sha256(payload).hexdigest()
 
 
-# One complete Community-owned schema for fresh v0.4.0 installations.
-# Pin every table, column, constraint and index; no inherited/extension split.
-CURRENT_COMMUNITY_SCHEMA_SHA256 = (
+BASELINE_COMMUNITY_SCHEMA_SHA256 = (
     "e85788908e5372dcf78cbfafae1f2f5dcb2884a7ad04010aae3c7f021184505c"
+)
+
+# Current 411 metadata includes the four audited Lite tables.
+CURRENT_COMMUNITY_SCHEMA_SHA256 = (
+    "2f5c061ba8e53f72b608aa7931151db08df90afd032f347f399589d3bf3ba00d"
 )
 
 
 __all__ = [
+    "BASELINE_COMMUNITY_SCHEMA_SHA256",
     "CURRENT_COMMUNITY_SCHEMA_SHA256",
     "schema_contract_sha256",
     "schema_manifest",

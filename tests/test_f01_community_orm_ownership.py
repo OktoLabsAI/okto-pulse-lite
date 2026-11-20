@@ -11,6 +11,7 @@ from sqlalchemy import Column, Index, Integer, MetaData, Table, inspect
 from pulse_lite.adapters.core_import_boundary import (
     audit_community_core_import_boundary,
 )
+from pulse_lite.adapters.historical_relational_schema import historical_schema_contract
 from pulse_lite.adapters.sqlalchemy_database import (
     build_community_engine,
     build_community_session_factory,
@@ -25,6 +26,7 @@ from pulse_lite.adapters.sqlalchemy_repositories import (
     spec_to_row,
 )
 from pulse_lite.adapters.sqlalchemy_schema_contract import (
+    BASELINE_COMMUNITY_SCHEMA_SHA256,
     CURRENT_COMMUNITY_SCHEMA_SHA256,
     schema_contract_sha256,
 )
@@ -43,7 +45,13 @@ def test_community_source_has_zero_private_core_reach_ins() -> None:
 
 def test_community_metadata_matches_complete_current_schema_contract() -> None:
     table_names = set(Base.metadata.tables)
-    assert len(table_names) == 168
+    baseline_tables = {name for kind, name, *_ in historical_schema_contract(408).objects if kind == "table"}
+    lite_tables = {
+        "lite_card_progress_revisions", "lite_corrective_links", "lite_mutation_receipts", "lite_progress_results",
+    }
+    assert len(baseline_tables) == 168
+    assert table_names == baseline_tables | lite_tables
+    assert schema_contract_sha256(Base.metadata, table_names=baseline_tables) == BASELINE_COMMUNITY_SCHEMA_SHA256
     assert {"validation_source_revisions", "spec_validation_operation_receipts"} <= table_names
     assert not table_names & {
         "sprints", "sprint_history", "sprint_qa_items", "sprint_activation_baselines",

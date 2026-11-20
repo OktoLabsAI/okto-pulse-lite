@@ -1,6 +1,7 @@
 """Joint contract through disposable SQLite and authentic signed test receipts."""
 
 import copy
+from datetime import datetime, timezone
 
 import pytest
 from sqlalchemy import select, update
@@ -64,6 +65,11 @@ async def test_scopes_persist_and_signed_test_completes_shared_rollup(ledger, tm
     assert {row["obligation_ref"] for row in before["contribution_scopes"]} == {"fr:fr", "ac:ac-about"}
     assert all(len(row["scope_sha256"]) == 64 for row in before["contribution_scopes"])
     assert await delivery.record(store, implementation()) == {"id": impl["id"], "replayed": True}
+    basis = ledger[2]["execution_attestation"]["execution_basis"]
+    await delivery.issue_runner_verification(
+        db, tmp_path / "current-execution-verification", source_ref=basis["source_ref"],
+        revision=basis["revision"], executed_at=datetime.now(timezone.utc).isoformat(),
+    )
     await delivery.record(store, delivery.command("test", obligation_refs=["fr:fr", "ac:ac-about"], implementation_ids=[impl["id"]]))
     await db.commit()
     projection = await store.projection(signed.BOARD_ID, signed.SPEC_ID)

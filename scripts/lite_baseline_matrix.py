@@ -115,6 +115,12 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_execution_contract_integration.py": {
+        "test_scopes_persist_and_signed_test_completes_shared_rollup",
+    },
+    "tests/test_f01_community_orm_ownership.py": {
+        "test_community_metadata_matches_complete_current_schema_contract",
+    },
     "tests/test_test_scenario_lifecycle.py": {
         "test_done_spec_test_card_can_record_evidence_then_move_done",
         "test_rest_status_endpoint_gate_and_scoped",
@@ -1234,6 +1240,15 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_execution_contract_integration.py"): (
+        "M01/K15/A1-05", "Publish verification for the adopted scope before selecting signed proof in the integration test.",
+    ),
+    ("community", "tests/test_f01_community_orm_ownership.py"): (
+        "M01/M05/M07/K15", "Verify the exact inherited metadata and the four additions to the current Lite schema.",
+    ),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_schema_contract.py"): (
+        "M01/M05/M07/K15", "Record the exact current ORM metadata digest alongside the inherited Community digest.",
+    ),
     ("core", "tests/test_test_scenario_lifecycle.py"): (
         "M01/M05/M08/K15/A1-05/A1-07", "Exercise native scenario publication and scoped Lite progress with authenticated evidence.",
     ),

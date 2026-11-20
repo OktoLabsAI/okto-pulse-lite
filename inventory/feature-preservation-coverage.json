@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26618,
-    "MODIFY": 3709,
+    "KEEP": 26614,
+    "MODIFY": 3713,
     "REMOVE": 3
   },
   "surfaces": {
@@ -3782,7 +3782,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_schema_contract.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_semantic_guideline_assessment.py": {
       "disposition": "MODIFY",
@@ -26455,7 +26457,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_schema_contract.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_semantic_guideline_assessment.py": {
       "disposition": "MODIFY",
@@ -28352,8 +28356,10 @@
       "evidence": []
     },
     "files:community:tests/test_execution_contract_integration.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_executor_reviewer_handoff.py": {
       "disposition": "MODIFY",
@@ -28368,8 +28374,10 @@
       "evidence": []
     },
     "files:community:tests/test_f01_community_orm_ownership.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_f03_realm_isolation.py": {
       "disposition": "KEEP",
@@ -57333,8 +57341,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_execution_contract_integration.py#test_scopes_persist_and_signed_test_completes_shared_rollup": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_executor_reviewer_handoff.py#test_executor_and_reviewer_handoff_preserves_report_and_grant_boundaries": {
       "disposition": "MODIFY",
@@ -57413,8 +57423,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_f01_community_orm_ownership.py#test_community_metadata_matches_complete_current_schema_contract": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_f01_community_orm_ownership.py#test_community_source_has_zero_private_core_reach_ins": {
       "disposition": "KEEP",

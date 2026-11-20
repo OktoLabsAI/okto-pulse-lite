@@ -81,8 +81,11 @@ only current credit. The other two cases verified the existing typed
 rejection for removed or conflicting scenario bindings. Repeated copies of
 one identical result contributed a single fact. All 41 cases in the
 combined Community retest passed.
-The tenth group passed 252 cases. Its two failures concern signed execution
-rollup and the ORM metadata table census.
+The tenth group passed 252 cases. Both failures passed in a 12-case retest.
+The signed rollup fixture published a result for the adopted scope before
+selecting its evidence. The ORM census matched the exact metadata digest
+of the 168 inherited tables and the complete 172-table Lite metadata
+with the four approved additions.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
