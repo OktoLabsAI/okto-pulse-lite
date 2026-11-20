@@ -47,8 +47,9 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first sixteen
-groups recorded 3,991 passes, 24 failures and two skips in 4,017 cases.
+7,860 cases across 33 groups under the broad test selection. The first seventeen
+groups recorded 4,226 passes, 30 failures and two skips in 4,258 cases.
+All 30 failed cases passed their targeted retests. The eighteenth group has started.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -100,8 +101,8 @@ in the provider's real Grafx active-set module passed in the retest. The
 sixteenth group passed all 257 cases.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
-The running seventeenth group exposed six failures that also reproduced
-in a focused R5 control. The credential audit had reported no findings
+The seventeenth group finished with 235 passes and the same six failures
+reproduced in a focused R5 control. The credential audit had reported no findings
 from an empty legacy path. It now scans the Lite package and matches
 the exact reveal-once callback moved by the CLI initialization split.
 The CLI tests use a disposable Lite SQLite path and verify the actual
@@ -946,6 +947,14 @@ under the current Board, target and operation permissions. The 22-case
 regression passed, including the native Spec archive cascade, a denied retry
 after permission revocation, and conflicts for reused IDs and stale
 revisions. Fresh writes still return `NOT_FOUND` for archived targets.
+The installed wheel matched its source and passed initialization, restart
+and full backup restoration, with the packaged UI, 19 tools and eight
+resources. The installed registry check covered 290 baseline MCP names and
+457 REST registrations. It uses FastAPI's effective route contexts for
+included routers. The same 35 selected structured authoring cases passed on the
+tagged and retained Core. The crosswalk records this and the Lite regression
+for eight legacy requirement, scenario and decision operations. Full
+field-level equivalence remains open under A44.
 [Archive receipt regression](inventory/r5-mcp-archive-receipt-verification.json).
 
 Path B coverage now uses the existing Amendment tab and the native

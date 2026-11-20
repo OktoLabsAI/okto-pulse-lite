@@ -2202,15 +2202,26 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = f"PASS absent from public MCP with retained receipt contracts; {FORMAL_RECEIPT_REMOVAL_EVIDENCE}"
         elif name in VERIFIED_UI_ONLY_TOOLS:
             verification = "PASS native UI and absent from Lite MCP; inventory/r5-mcp-rest-boundary-verification.json"
-        elif name in {
-            "create_story", "update_story", "create_ideation", "update_ideation",
-            "create_refinement", "update_refinement", "link_story_to_ideation",
-        }:
+        elif destination == "pulse_discovery_save":
+            verification = (
+                "CHECKPOINT native writer and field mapping. "
+                "contracts/schema_diff.md#story-ideation-and-refinement-authoring. tests/test_lite_mcp_discovery.py"
+            )
+        elif name == "link_story_to_ideation":
             verification = "CHECKPOINT native writer via Lite MCP; tests/test_lite_mcp_discovery.py"
         elif destination == "pulse_message_post" or name in {"list_comments", "list_qa", "get_choice_responses"}:
             verification = "CHECKPOINT native Card and planning conversations; tests/test_lite_mcp_messages.py"
         elif destination == "pulse_spec_save":
-            verification = "CHECKPOINT native Spec authoring and validation summary; tests/test_lite_mcp_specs.py"
+            verification = (
+                "CHECKPOINT native Spec writer and field mapping. "
+                "contracts/schema_diff.md#spec-authoring. tests/test_lite_mcp_specs.py"
+            )
+        elif destination in {"pulse_requirement_save", "pulse_scenario_save", "pulse_decision_save"}:
+            verification = (
+                "CHECKPOINT selected tagged and retained native writer tests passed; "
+                "Lite exercises structured persistence and committed retries; "
+                "inventory/r5-mcp-archive-receipt-verification.json"
+            )
         elif destination == "pulse_card_save" or name in {"add_card_dependency", "remove_card_dependency"}:
             verification = "CHECKPOINT native Card authoring, dependencies and REST reads; tests/test_lite_mcp_cards.py"
         elif name in {"kg_query_natural", "kg_query_global"}:

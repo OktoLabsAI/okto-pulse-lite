@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the sixteenth completed shard. Each observed failure through this checkpoint passed in its targeted retest. Later shards remain open.",
+  "scope": "Community qualification through the seventeenth completed shard. Each observed failure through this checkpoint passed its targeted retest. The eighteenth shard has started.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -770,7 +770,7 @@
       "passed": 3991
     },
     "seventeenth_shard_focused_retest": {
-      "scope": "Six observed failures independently reproduced on R5. Frozen group totals are pending.",
+      "scope": "The six frozen JUnit failures match the independent R5 control exactly and passed the targeted retest.",
       "evidence": "inventory/r5-lite-credential-surface-verification.json",
       "r5_control": {
         "tests": 19,
@@ -817,6 +817,35 @@
           "sha256": "6444420493bb9e402b85b09ae25da748cbe67c2a0b33493bbc93f7b5fccbd9c4"
         }
       }
+    },
+    "seventeenth_completed_shard": {
+      "event": "shard_finished",
+      "pid": 37276,
+      "exit": 1,
+      "seconds": 3002.032,
+      "output_sha256": "f9eacfa13db3dce2fbfbe018ba25098b5ea125dec88f4ff9e14dec0768dd2313",
+      "shard": "17",
+      "expected": 241,
+      "junit_sha256": "df6ae6e916626d4fa7e84dc4166618e3933f00c5ef2438f39578f50cab702e07",
+      "results": {
+        "tests": 241,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "first_seventeen_shard_results": {
+      "tests": 4258,
+      "failures": 30,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 4226
+    },
+    "eighteenth_started_shard": {
+      "event": "shard_started",
+      "pid": 34432,
+      "shard": "18",
+      "expected": 254
     }
   }
 }

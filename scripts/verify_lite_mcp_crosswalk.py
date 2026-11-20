@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from fastapi.routing import APIRoute
+from fastapi import routing
 from fastmcp import Client
 
 from core import configure_settings
@@ -102,9 +102,17 @@ async def measure_registries() -> tuple[dict, dict, dict, set[str]]:
         if len(tools) != len(public):
             raise ValueError("The Lite listener advertises duplicate tools")
         app = create_community_app()
+        route_contexts = getattr(routing, "iter_route_contexts", None)
+        if route_contexts is None:
+            api_routes = [route for route in app.routes if isinstance(route, routing.APIRoute)]
+        else:
+            api_routes = [
+                context for context in route_contexts(app.routes)
+                if isinstance(context.original_route, routing.APIRoute)
+            ]
         registered_routes = {
             f"{method}:{route.path}"
-            for route in app.routes if isinstance(route, APIRoute)
+            for route in api_routes
             for method in route.methods
         }
         return native_schemas, public, app.openapi(), registered_routes
