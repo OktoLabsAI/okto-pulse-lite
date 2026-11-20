@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from pathlib import Path
+from repository_checkout_testing import core_source_for
 
 import pytest
 from pydantic import ValidationError
@@ -149,8 +149,8 @@ def test_cypher_subset_distinguishes_unsupported_from_unsafe_operations():
 
 def test_resource_documents_the_same_contract_and_real_reflective_loop():
     text = (
-        Path(__file__).parents[1]
-        / "src/core/mcp/resources/reference/tool-docs/kg.md"
+        core_source_for(__file__)
+        / "mcp/resources/reference/tool-docs/kg.md"
     ).read_text(encoding="utf-8")
 
     assert 'query_contract.version == "1.0"' in text
