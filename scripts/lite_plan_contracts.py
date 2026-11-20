@@ -24,6 +24,7 @@ ARCHITECTURE_COPY_EVIDENCE = "inventory/r5-architecture-copy-rest-verification.j
 ARCHITECTURE_CONTRACT_EVIDENCE = "inventory/r5-architecture-contract-preservation.json"
 KG_JSONLD_EXPORT_EVIDENCE = "inventory/r5-kg-jsonld-export-verification.json"
 KG_RELATED_CONTEXT_EVIDENCE = "inventory/r5-kg-related-context-verification.json"
+KG_COGNITIVE_READINESS_EVIDENCE = "inventory/r5-kg-cognitive-readiness-evaluation.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
 )
@@ -43,6 +44,11 @@ ARCHITECTURE_CANDIDATE_DETAIL_FIELDS = {
     "source_digest": "query.source_digest paired with candidate_id. A stale digest returns HTTP 409",
 }
 REST_FIELD_VERIFICATION = {
+    "kg_evaluate_cognitive_readiness": (KG_COGNITIVE_READINESS_EVIDENCE, {
+        "board_id": "path.board_id within the authenticated agent's assigned boards",
+        "source_ref": "required query.source_ref. The native verdict handles artifact aliases and Task or Test advisory behavior",
+        "kg_generation_id": "query.kg_generation_id. Omission or an empty value selects the latest generation",
+    }),
     "list_architecture_candidates": (ARCHITECTURE_CONTRACT_EVIDENCE, {
         **SPEC_READ_SCOPE, **ARCHITECTURE_CANDIDATE_DETAIL_FIELDS,
     }),

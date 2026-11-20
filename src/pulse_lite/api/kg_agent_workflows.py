@@ -16,9 +16,14 @@ from core.application.use_cases.base import PermissionDeniedError
 from core.application.use_cases.code_traceability_kg_access import (
     require_code_traceability_safe_arbitrary_query,
 )
+from core.application.use_cases.cognitive_readiness import (
+    EvaluateCognitiveReadinessCommand,
+    EvaluateCognitiveReadinessUseCase,
+)
 from core.domain.code_traceability_kg import CODE_TRACEABILITY_KG_READ_PERMISSIONS
 from core.kg.blocking_io import run_blocking_graph_io
 from core.kg.cognitive_pending_update import CognitivePendingUpdateError, update_agent_cognitive_pending_item
+from core.kg.cognitive_readiness import CognitiveReadinessError, completion_would_block_done
 from core.kg.graph_export import GraphExportError, export_board_jsonld
 from core.kg.interfaces.graph_errors import GraphError, GraphQueryTimeout
 from core.kg.interfaces.reflective_query import Adequacy, CriticAction
@@ -156,6 +161,21 @@ class CognitivePendingUpdateResponse(BaseModel):
     counts: CognitivePendingCounts
 
 
+class CognitiveReadinessResponse(BaseModel):
+    artifact_id: str
+    ready: bool
+    blocking: bool
+    tier: str
+    readiness_signal: str | None
+    reason_code: str | None
+    revisit_at: str | None
+    detail: str
+    readiness_effect: str
+    precedence_explanation: dict[str, Any]
+    would_block_done: bool
+    enforcement_active: bool
+
+
 async def _authorize_graph_read(
     request: Request, principal: Principal, board_id: str, operation: str,
 ) -> bool:
@@ -277,6 +297,42 @@ async def query_reflective(
             "code": "reflective_provider_unavailable",
             "message": "Reflective KG providers are unavailable or invalid",
         }) from exc
+
+
+@router.get("/cognitive-readiness/evaluate", response_model=CognitiveReadinessResponse)
+async def evaluate_cognitive_readiness(
+    board_id: str, request: Request, principal: AgentPrincipal,
+    source_ref: str, kg_generation_id: str | None = None,
+) -> CognitiveReadinessResponse:
+    """Evaluate one artifact against the assigned Board's native readiness state."""
+    scoped_principal = replace(principal, claims={
+        **principal.claims, "permissions": ("board.read", "kg.operations.cognitive.read"),
+    })
+    actor = RESTAdapterContract.actor_from_principal(scoped_principal, board_id=board_id)
+    try:
+        async with _request_unit_of_work(request, scoped_principal, write_intent=False, board_id=board_id) as uow:
+            await require_agent_board_access(uow, principal, board_id)
+            result = await EvaluateCognitiveReadinessUseCase().execute(
+                EvaluateCognitiveReadinessCommand(
+                    board_id,
+                    source_ref=source_ref,
+                    kg_generation_id=kg_generation_id or None,
+                    has_reusable_cognition=source_ref.split(":", 1)[0].lower() not in ("task", "test"),
+                ),
+                actor=actor,
+                uow=uow,
+            )
+    except PermissionDeniedError as exc:
+        raise RESTAdapterContract.http_error(exc) from exc
+    except CognitiveReadinessError as exc:
+        raise HTTPException(status_code=exc.http_status, detail=exc.to_dict()) from exc
+
+    verdict = result.verdict
+    return CognitiveReadinessResponse(
+        **verdict.to_api(),
+        would_block_done=completion_would_block_done(verdict, result.enforcement_active),
+        enforcement_active=result.enforcement_active,
+    )
 
 
 _UPDATE_ERROR_STATUS = {"item_not_found": 404, "human_only_reason_code": 403, "store_error": 503}

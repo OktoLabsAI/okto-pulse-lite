@@ -317,6 +317,46 @@ async def test_reflective_rest_matches_native_graph_loop(workflows):
 
 
 @pytest.mark.asyncio
+async def test_cognitive_readiness_rest_matches_native_for_tracked_and_untracked_refs(workflows, monkeypatch):
+    from core.mcp import server
+
+    client, _catalog, registry, headers = workflows
+    board = "assigned"
+    generation = generate_kg_generation_id()
+    artifacts = registry.require_rebuild_audit_artifact_store()
+    ledger = CognitiveConsolidationItemStore(artifact_store=artifacts)
+    CognitivePendingMarker(artifact_store=artifacts).mark_for_generation(
+        board_id=board, kg_generation_id=generation, event_ref="test-event",
+        source_set=[{"artifact_type": "spec", "id": "tracked", "source_ref": "spec:tracked"}],
+    )
+    before = ledger.list_items(board, generation)
+
+    async def get_agent_ctx(board_id):
+        return SimpleNamespace(agent_id="kg-agent", permissions=None, realm_id="local") if board_id == board else None
+
+    monkeypatch.setattr(server, "_get_agent_ctx", get_agent_ctx)
+    native = server.okto_pulse_kg_evaluate_cognitive_readiness
+    path = f"/api/v1/kg/boards/{board}/cognitive-readiness/evaluate"
+    params = {"source_ref": "spec:tracked", "kg_generation_id": generation}
+    assert (await client.get(path, params=params)).status_code == 401
+    assert (await client.get(path.replace(board, "foreign"), headers=headers, params=params)).status_code == 404
+    assert (await client.get(path, headers=headers)).status_code == 422
+
+    for source_ref in ("spec:tracked", "spec:untracked", "task:untracked", "test:untracked"):
+        params = {"source_ref": source_ref, "kg_generation_id": generation}
+        response = await client.get(path, headers=headers, params=params)
+        assert response.status_code == 200, response.text
+        assert response.json() == json.loads(await native.fn(board_id=board, **params))
+        verdict = response.json()
+        assert verdict["blocking"] is (source_ref == "spec:tracked")
+        assert verdict["precedence_explanation"]["tier"] == verdict["tier"]
+    latest = await client.get(path, headers=headers, params={"source_ref": "spec:tracked"})
+    assert latest.status_code == 200, latest.text
+    assert latest.json() == json.loads(await native.fn(board_id=board, source_ref="spec:tracked"))
+    assert ledger.list_items(board, generation) == before
+
+
+@pytest.mark.asyncio
 async def test_cognitive_pending_rest_matches_native_validation_and_persists_one_item(workflows):
     client, catalog, registry, headers = workflows
     generation = generate_kg_generation_id()

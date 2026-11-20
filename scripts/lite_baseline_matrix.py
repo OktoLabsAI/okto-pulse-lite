@@ -437,6 +437,7 @@ CONSOLIDATION_REST = {
     ),
 }
 KG_QUERY_AUTHORITY = "M02/M11/R08/K17/A1-04"
+KG_COGNITIVE_READINESS_REST = "GET:/api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate"
 LITE_REST_DESTINATIONS = {
     **{
         f"{method}:{CONSOLIDATION_BASE}{suffix}": (
@@ -463,6 +464,10 @@ LITE_REST_DESTINATIONS = {
     KG_COGNITIVE_UPDATE_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "update_cognitive_pending_item",
         (KG_AGENT_WORKFLOW_AUTHORITY, "Expose the native single-item agent update and its protected hold rules."),
+    ),
+    KG_COGNITIVE_READINESS_REST: (
+        "src/pulse_lite/api/kg_agent_workflows.py", "evaluate_cognitive_readiness",
+        (KG_AGENT_WORKFLOW_AUTHORITY, "Evaluate one tracked or untracked artifact through the native Board-scoped readiness service."),
     ),
     AMENDMENT_COVERAGE_REST: (
         "src/pulse_lite/api/amendment_revisions.py", "confirm_amendment_coverage", AMENDMENT_COVERAGE_DELTA,
@@ -739,9 +744,9 @@ VERIFIED_REST_DESTINATIONS = {
         "upstream/core/tests/test_bug_evaluate_s2.py::test_rest_bug_evaluation_matches_native_mcp_verdict",
     ),
     "kg_evaluate_cognitive_readiness": (
-        ("GET:/api/v1/kg/{board_id}/cognitive-readiness/items",),
-        "tracked item verdict filtered by source_ref; direct evaluation of untracked artifacts remains pending",
-        "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py::test_rest_list_keeps_projection_visible_without_completion_block",
+        (KG_COGNITIVE_READINESS_REST,),
+        "direct native readiness for tracked and untracked artifact references, with generation and enforcement flags",
+        "tests/test_kg_agent_workflows_rest.py::test_cognitive_readiness_rest_matches_native_for_tracked_and_untracked_refs",
     ),
     "kg_record_cognitive_skip": (
         ("POST:/api/v1/kg/{board_id}/cognitive-readiness/skip",),
