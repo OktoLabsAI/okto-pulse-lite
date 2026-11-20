@@ -1,4 +1,4 @@
-"""A mismatched installed pair must fail before runtime state is created."""
+"""An inconsistent Lite installation must fail before runtime state is created."""
 
 from importlib import metadata
 import json
@@ -8,17 +8,17 @@ import sys
 import pytest
 
 
-def test_mismatched_core_refuses_before_creating_runtime_state(monkeypatch):
+def test_mismatched_wheel_refuses_before_creating_runtime_state(monkeypatch):
     from pulse_lite import main
 
     original = metadata.version
-    monkeypatch.setattr(metadata, "version", lambda name: "0.0.0" if name == "okto-pulse-core" else original(name))
-    monkeypatch.setattr(main, "_ensure_data_dir", lambda _: pytest.fail("incompatible pair reached runtime mutation"))
-    with pytest.raises(RuntimeError, match="incompatible_pulse_distribution"):
+    monkeypatch.setattr(metadata, "version", lambda name: "0.0.0" if name == "okto-pulse-lite" else original(name))
+    monkeypatch.setattr(main, "_ensure_data_dir", lambda _: pytest.fail("incompatible wheel reached runtime mutation"))
+    with pytest.raises(RuntimeError, match="lite_version_mismatch"):
         main.create_community_app()
 
 
-def test_matching_installed_pair_is_admitted():
+def test_matching_installed_wheel_is_admitted():
     from pulse_lite.adapters.distribution_compatibility import require_compatible_core
 
     require_compatible_core()
@@ -35,12 +35,12 @@ def test_matching_versions_do_not_hide_an_incompatible_core_contract(monkeypatch
         main.create_community_app()
 
 
-def test_direct_application_factory_cannot_bypass_pair_check(monkeypatch):
+def test_direct_application_factory_rejects_mismatched_embedded_core(monkeypatch):
+    import core
     from pulse_lite.app import create_app
 
-    original = metadata.version
-    monkeypatch.setattr(metadata, "version", lambda name: "0.0.0" if name == "okto-pulse-core" else original(name))
-    with pytest.raises(RuntimeError, match="paired_version_mismatch"):
+    monkeypatch.setattr(core, "__version__", "0.0.0")
+    with pytest.raises(RuntimeError, match="core_code_version_mismatch"):
         create_app(None, None, None)
 
 
@@ -49,11 +49,11 @@ def test_cold_mismatched_import_refuses_before_loading_composition():
 import sys
 from importlib import metadata
 original = metadata.version
-metadata.version = lambda name: "0.0.0" if name == "okto-pulse-core" else original(name)
+metadata.version = lambda name: "0.0.0" if name == "okto-pulse-lite" else original(name)
 try:
     import pulse_lite.main
 except RuntimeError as error:
-    assert "paired_version_mismatch" in str(error), str(error)
+    assert "lite_version_mismatch" in str(error), str(error)
 else:
     raise AssertionError("mismatched runtime imported")
 assert "pulse_lite.adapters.composition" not in sys.modules

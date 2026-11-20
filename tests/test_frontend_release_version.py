@@ -1,4 +1,4 @@
-"""Release-version contract for the compiled Community About surface."""
+"""Release-version contract for the compiled About surface."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "frontend"
+BUNDLE = ROOT / "src" / "pulse_lite" / "frontend_dist"
 
 
 def _release_version() -> str:
@@ -34,16 +35,15 @@ def test_about_version_is_injected_from_authoritative_pyproject() -> None:
 
     assert "../pyproject.toml" in vite_config
     assert "__APP_VERSION__: JSON.stringify(communityVersion)" in vite_config
-    assert "Community Edition — v{__APP_VERSION__}" in header
+    assert "'Local edition · v' : 'Community Edition — v'}{__APP_VERSION__}" in header
     assert "Community Edition — v0." not in header
 
 
 def test_packaged_frontend_contains_current_about_version_only() -> None:
-    label = "Community Edition — v"
+    label = "Local edition · v"
     expected_version = _release_version()
-    stale = "Community Edition — v0.2.5"
-    bundle_root = ROOT / "src" / "okto_pulse" / "community" / "frontend_dist"
-    javascript = [path.read_text(encoding="utf-8") for path in bundle_root.rglob("*.js")]
+    stale = "Local edition · v0.2.5"
+    javascript = [path.read_text(encoding="utf-8") for path in BUNDLE.rglob("*.js")]
     about_bundles = [source for source in javascript if label in source]
 
     # Vite may emit adjacent React text children (label + build constant), so
@@ -56,8 +56,7 @@ def test_packaged_frontend_contains_current_about_version_only() -> None:
 
 
 def test_packaged_frontend_attests_negative_scenario_type_and_help() -> None:
-    bundle_root = ROOT / "src" / "okto_pulse" / "community" / "frontend_dist"
-    javascript = [path.read_text(encoding="utf-8") for path in bundle_root.rglob("*.js")]
+    javascript = [path.read_text(encoding="utf-8") for path in BUNDLE.rglob("*.js")]
     type_contract = "types (unit, integration, e2e, manual, negative)"
     help_contract = (
         "use **negative** for invalid, forbidden, or denial paths "

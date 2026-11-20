@@ -759,6 +759,14 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("community", "tests/test_distribution_compatibility.py"): (
+        "M01/R07",
+        "Verify the single installed wheel and its embedded Core mismatch before runtime initialization.",
+    ),
+    ("community", "tests/test_frontend_release_version.py"): (
+        "M01/M13/R07",
+        "Verify the About version, scenario labels and Help text in the packaged Lite frontend.",
+    ),
     ("core", "src/okto_pulse/core/ports/application_persistence.py"): (
         "M01/M02/M14/R08/K17",
         "Support case-insensitive literal matching for agent mentions.",

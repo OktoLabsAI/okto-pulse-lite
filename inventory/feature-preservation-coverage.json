@@ -2,8 +2,8 @@
   "total_inventory": 30305,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26799,
-    "MODIFY": 3503,
+    "KEEP": 26797,
+    "MODIFY": 3505,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -25349,7 +25349,7 @@
       "evidence": []
     },
     "files:community:tests/test_distribution_compatibility.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_draft_only_rest_contract.py": {
@@ -25497,7 +25497,7 @@
       "evidence": []
     },
     "files:community:tests/test_frontend_release_version.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_global_discovery_bootstrap_marker.py": {

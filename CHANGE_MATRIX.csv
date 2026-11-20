@@ -6334,7 +6334,7 @@ files:community:tests/test_deterministic_projection_repair.py,community,tests/te
 files:community:tests/test_digest_reconciliation_acceptance.py,community,tests/test_digest_reconciliation_acceptance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_discovery_archived_card_reader.py,community,tests/test_discovery_archived_card_reader.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_discovery_sprint_retirement.py,community,tests/test_discovery_sprint_retirement.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_distribution_compatibility.py,community,tests/test_distribution_compatibility.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_distribution_compatibility.py,community,tests/test_distribution_compatibility.py,,MODIFY,M01/R07,Verify the single installed wheel and its embedded Core mismatch before runtime initialization.
 files:community:tests/test_draft_only_rest_contract.py,community,tests/test_draft_only_rest_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_e2e043_evidence.py,community,tests/test_e2e043_evidence.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_e2e043_evidence_ledger.py,community,tests/test_e2e043_evidence_ledger.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6371,7 +6371,7 @@ files:community:tests/test_f3_parent_artifact_retirement.py,community,tests/test
 files:community:tests/test_f3_policy_inventory_retirement.py,community,tests/test_f3_policy_inventory_retirement.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_f3_semantic_sprint_retirement.py,community,tests/test_f3_semantic_sprint_retirement.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_frontend_distribution.py,community,tests/test_frontend_distribution.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_frontend_release_version.py,community,tests/test_frontend_release_version.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_frontend_release_version.py,community,tests/test_frontend_release_version.py,,MODIFY,M01/M13/R07,"Verify the About version, scenario labels and Help text in the packaged Lite frontend."
 files:community:tests/test_global_discovery_bootstrap_marker.py,community,tests/test_global_discovery_bootstrap_marker.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_global_discovery_recovery_adapter.py,community,tests/test_global_discovery_recovery_adapter.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_global_discovery_recovery_context_propagation.py,community,tests/test_global_discovery_recovery_context_propagation.py,,KEEP,DEFAULT KEEP,Baseline preservation
