@@ -74,7 +74,8 @@ native transaction boundary and the persisted Spec version as the baseline.
 The contribution rollup fixture initialized native verification state.
 Readiness ran the same 22 or 24 SQL statements after adding 30 Cards.
 The ninth group passed 252 cases and recorded five failures in readiness
-rejections and delivery selection. Their R5 control is in progress.
+rejections and delivery selection. All five reproduced in the 30-case R5
+control. The tenth group is running.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,

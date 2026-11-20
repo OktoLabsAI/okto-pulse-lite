@@ -341,6 +341,23 @@
       "failures": 15,
       "errors": 0,
       "skipped": 1
+    },
+    "ninth_shard_r5_control": {
+      "source_commit": "eb47b7b1",
+      "tests": 30,
+      "passed": 25,
+      "failures": 5,
+      "failed_cases": [
+        "tests.test_delivery_readiness_rejections::test_selected_test_preserves_unresolved_or_ambiguous_scenario[False-native_schema]",
+        "tests.test_delivery_readiness_rejections::test_selected_test_preserves_unresolved_or_ambiguous_scenario[True-native_schema]",
+        "tests.test_delivery_selection::test_known_scope_change_preserves_history_and_keeps_rollup_readable[changed_requirement-composed0]",
+        "tests.test_delivery_selection::test_known_scope_change_preserves_history_and_keeps_rollup_readable[new_bug-composed0]",
+        "tests.test_delivery_selection::test_real_card_report_and_delivery_store_share_manifest_and_gate[composed0]"
+      ],
+      "sha256": {
+        "junit.xml": "de16f3db4d4f69d8760b5134b8d5c18a532934dba0611d75ad8d09add94f3c6e",
+        "pytest.log": "ec44ae4b9330909a22e39214ce0dea268a7f2d23703b6f21ebbf2f96dffa54ac"
+      }
     }
   }
 }
