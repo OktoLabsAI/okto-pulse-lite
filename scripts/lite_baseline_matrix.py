@@ -153,6 +153,7 @@ TEST_DELTA_SYMBOLS = {
         "test_mcp_version_history_uses_bounded_adjacent_pages",
     },
     "tests/test_resource_gate_mcp.py": {"test_resource_gate_mcp_summary_mark_and_clear_na"},
+    "tests/test_mcp_copy_architecture_projection.py": {"test_copy_architecture_handler_summary_full_and_unsupported"},
     "tests/test_skb_b12_guideline_import_export_use_case.py": {
         "test_metric_import_requires_author_capability_before_adapter_access",
         "test_same_id_changed_import_appends_a_new_revision_without_overwrite",
@@ -531,6 +532,11 @@ RESOURCE_GATE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "copy_architecture_to_card": (
+        ("POST:/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}",),
+        "native effective Architecture snapshots with selection, warning acknowledgement and explicit summary or full response profiles",
+        "upstream/core/tests/test_mcp_copy_architecture_projection.py::test_copy_architecture_handler_summary_full_and_unsupported",
+    ),
     "list_default_board_config_versions": (
         ("GET:/api/v1/default-board-config/versions",),
         "scope maps to the REST query. Send offset or limit for the native page envelope, order, counts and clamp. REST uses local authentication for the global catalogue",
@@ -1108,7 +1114,6 @@ FILE_DELTAS = {
         )
         for name in (
             "test_kg_transaction",
-            "test_mcp_copy_architecture_projection",
             "test_mcp_resources",
             "test_mcp_tools_catalog_drift",
             "test_preflight_design_system_doc",
@@ -1122,6 +1127,9 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_r1_budget_gate.py"): (
         "M01", "Inspect the relocated Core and pin native tool names to the measured 0.4.3 registry.",
+    ),
+    ("core", "tests/test_mcp_copy_architecture_projection.py"): (
+        "M01/M02/R08/K17", "Verify the native document path and compare copy profiles, errors and persisted designs through REST.",
     ),
     ("core", "tests/test_default_board_config_api.py"): (
         "M02/R08/K17", "Compare native default-board template administration and history to the existing REST destinations.",
@@ -1245,8 +1253,9 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/board/DesignSystemPanel.tsx"): ("A1-14", "Preserve structured tokens and rules when the editor loads a payload containing prose."),
     ("community", "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx"): ("A1-14", "Verify that editing prose preserves the structured fields from the native payload."),
     ("core", "src/okto_pulse/core/services/architecture.py"): ("A1-10", "Validate native Mermaid source and preserve it in design revision snapshots. Keep Excalidraw scene authoring and validation."),
-    ("core", "src/okto_pulse/core/application/use_cases/architecture_crud.py"): ("A1-10", "Use native syntax validation and expose exact versioned Mermaid source behind existing design access."),
-    ("community", "src/okto_pulse/community/api/architecture.py"): ("A1-10", "Accept authored Mermaid and optionally read its source from a design version."),
+    ("core", "src/okto_pulse/core/application/use_cases/architecture_crud.py"): ("M02/R08/A1-10", "Preserve Mermaid source access and count the Card copy summary inside the copy transaction."),
+    ("community", "src/okto_pulse/community/api/architecture.py"): ("M02/R08/A1-10", "Preserve Mermaid source access and offer the native copy profiles alongside the existing design array."),
+    ("core", "src/okto_pulse/core/mcp/copy_projection.py"): ("M01/M02/R08", "Share exact copy result shaping between the REST and native MCP adapters while retaining native metrics."),
     ("community", "frontend/src/components/architecture/ArchitectureTab.tsx"): ("A1-10", "Offer new Mermaid source and preserve Excalidraw canvas, creation and imports."),
     ("community", "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx"): ("A1-10", "Add a sandboxed Mermaid preview and keep exact source editing alongside the original visual editor."),
     ("community", "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx"): ("A1-10", "Verify isolated preview, syntax error display and exact Mermaid source editing alongside Excalidraw."),
@@ -1718,6 +1727,7 @@ def apply_source_delta(entry: dict) -> None:
         or entry["id"] in {
             "api_routes:community:GET:/api/v1/me/permissions",
             "api_routes:community:GET:/api/v1/default-board-config/versions",
+            "api_routes:community:POST:/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}",
             "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
             "api_routes:community:POST:/api/v1/specs/{spec_id}/validation",
             "api_routes:community:POST:/api/v1/ideations/{ideation_id}/move",

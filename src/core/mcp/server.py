@@ -13366,7 +13366,8 @@ async def okto_pulse_copy_architecture_to_card(
     )
 
     # Validate the profile BEFORE the copy — a bad profile must not mutate state.
-    if resolve_copy_profile(profile) is None:
+    resolved_profile = resolve_copy_profile(profile)
+    if resolved_profile is None:
         return json.dumps(unsupported_copy_profile_error(profile))
 
     try:
@@ -13382,8 +13383,6 @@ async def okto_pulse_copy_architecture_to_card(
     from core.application.use_cases.architecture_crud import (
         CopyArchitectureFromSpecToCardCommand,
         CopyArchitectureFromSpecToCardUseCase,
-        ListArchitectureCommand,
-        ListArchitectureUseCase,
     )
     from core.application.use_cases.base import EntityNotFoundError
     from core.inbound.mcp_adapter import MCPAdapterContract
@@ -13402,12 +13401,8 @@ async def okto_pulse_copy_architecture_to_card(
                     ids,
                     acknowledgement,
                     board_id=board_id,
+                    include_total=resolved_profile == "summary",
                 ),
-                actor=actor,
-                uow=uow,
-            )
-            list_result = await ListArchitectureUseCase().execute(
-                ListArchitectureCommand("card", card_id, board_id=board_id),
                 actor=actor,
                 uow=uow,
             )
@@ -13426,7 +13421,7 @@ async def okto_pulse_copy_architecture_to_card(
     payload = [_dump_model(item) for item in result.responses]
     return json.dumps(
         project_copy_architecture_response(
-            payload, total_on_card=len(list_result.summaries), profile=profile
+            payload, total_on_card=result.total_on_card, profile=resolved_profile,
         ),
         default=str,
     )

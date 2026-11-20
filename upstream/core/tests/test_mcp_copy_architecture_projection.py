@@ -202,11 +202,20 @@ async def _call(name: str, **kwargs) -> dict:
 
 @pytest.mark.asyncio
 async def test_copy_architecture_handler_summary_full_and_unsupported():
+    from fastapi import FastAPI
+    from httpx import ASGITransport, AsyncClient
+
+    from core.ports.authentication import Principal
+    from pulse_lite.api.auth_deps import get_current_principal
+    from pulse_lite.api.architecture import router
+
     db_factory = get_session_factory()
     board_id = _id("ca-board")
     spec_id = _id("ca-spec")
     card_a = _id("ca-card-a")
     card_b = _id("ca-card-b")
+    rest_summary_card = _id("ca-rest-summary")
+    rest_full_card = _id("ca-rest-full")
 
     async with db_factory() as db:
         db.add(Board(id=board_id, name="Copy Arch", owner_id=USER_ID))
@@ -219,7 +228,7 @@ async def test_copy_architecture_handler_summary_full_and_unsupported():
                 created_by=USER_ID,
             )
         )
-        for cid in (card_a, card_b):
+        for cid in (card_a, card_b, rest_summary_card, rest_full_card):
             db.add(
                 Card(
                     id=cid,
@@ -289,6 +298,64 @@ async def test_copy_architecture_handler_summary_full_and_unsupported():
     # unsupported profile: structured error, no mutation, no silent fallback.
     assert bad["error_code"] == "unsupported_projection"
     assert bad["supported_profiles"] == ["summary", "full"]
+
+    app = FastAPI()
+    app.include_router(router, prefix="/api/v1")
+    app.dependency_overrides[get_current_principal] = lambda: Principal(
+        subject=USER_ID, realm_id="local", actor_kind="human",
+    )
+    summary_path = f"/api/v1/cards/{rest_summary_card}/copy-architecture-from-spec/{spec_id}"
+    full_path = f"/api/v1/cards/{rest_full_card}/copy-architecture-from-spec/{spec_id}"
+    source_id = full["architecture_designs"][0]["source_design_id"]
+    missing_id = _id("foreign-design")
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        unsupported = await client.post(summary_path, params={"board_id": board_id, "profile": "detail"})
+        assert unsupported.status_code == 422
+        assert unsupported.json() == {"detail": bad}
+        foreign_board = await client.post(summary_path, params={"board_id": "other-board", "profile": "summary"})
+        assert foreign_board.status_code == 404
+        invalid_ids = await client.post(
+            summary_path, params={"board_id": board_id, "profile": "summary"},
+            json={"design_ids": [f"architecture:{source_id}", missing_id]},
+        )
+        assert invalid_ids.status_code == 422
+        assert invalid_ids.json()["detail"]["code"] == "architecture_design_selection_invalid"
+        assert invalid_ids.json()["detail"]["missing"] == [missing_id]
+        before = await client.get(f"/api/v1/cards/{rest_summary_card}/architecture")
+        assert before.status_code == 200 and before.json() == []
+
+        compact = await client.post(
+            summary_path, params={"board_id": board_id, "profile": "summary"},
+        )
+        assert compact.status_code == 200, compact.text
+        rest_summary = compact.json()
+        assert rest_summary["projection"]["payload_bytes"] == _stable_payload_bytes(rest_summary)
+        lookup = rest_summary["projection"]["follow_up"][0]["target_ref"]
+        assert lookup == "/api/v1/architecture/{design_id}?include_payloads=true"
+        persisted = await client.get(lookup.replace("{design_id}", rest_summary["design_ids"][0]))
+        assert persisted.status_code == 200, persisted.text
+        assert persisted.json()["global_description"]
+
+        summary_projection = {"payload_bytes", "follow_up"}
+        assert {key: value for key, value in rest_summary["projection"].items() if key not in summary_projection} == {
+            key: value for key, value in default["projection"].items() if key not in summary_projection
+        }
+        fields_to_compare = ("success", "copied", "total_on_card")
+        assert [rest_summary[key] for key in fields_to_compare] == [default[key] for key in fields_to_compare]
+        assert len(rest_summary["design_ids"]) == 2 and "architecture_designs" not in rest_summary
+
+        expanded = await client.post(full_path, params={"board_id": board_id, "profile": "full"})
+        assert expanded.status_code == 200, expanded.text
+        rest_full = expanded.json()
+        assert rest_full.keys() == full.keys()
+        assert rest_full["success"] == full["success"] and rest_full["copied"] == full["copied"]
+        copy_identity = {"id", "parent_id", "created_at", "updated_at"}
+        native_by_source = {item["source_design_id"]: item for item in full["architecture_designs"]}
+        assert all(
+            {key: value for key, value in item.items() if key not in copy_identity}
+            == {key: value for key, value in native_by_source[item["source_design_id"]].items() if key not in copy_identity}
+            for item in rest_full["architecture_designs"]
+        )
 
 
 # ---------------------------------------------------------------------------

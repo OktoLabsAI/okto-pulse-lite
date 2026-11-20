@@ -20,6 +20,7 @@ DEFINITION_REF = "#/$defs/"
 
 DEFAULT_BOARD_CONFIG_EVIDENCE = "inventory/r5-default-board-administration-verification.json"
 RESOURCE_GATE_EVIDENCE = "inventory/r5-resource-gate-rest-verification.json"
+ARCHITECTURE_COPY_EVIDENCE = "inventory/r5-architecture-copy-rest-verification.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
 )
@@ -29,6 +30,14 @@ RESOURCE_GATE_SCOPE_FIELDS = {
     "entity_id": "path.entity_id within the named board",
 }
 REST_FIELD_VERIFICATION = {
+    "copy_architecture_to_card": (ARCHITECTURE_COPY_EVIDENCE, {
+        "board_id": "query.board_id verifies source and destination board when supplied. REST also resolves board access from the Card",
+        "spec_id": "path.spec_id",
+        "card_id": "path.card_id within the source Spec",
+        "design_ids": "body.design_ids selects current IDs, root IDs or provenance tokens",
+        "architecture_warning_acknowledgement": "body.architecture_warning_acknowledgement with the existing warning acknowledgement schema",
+        "profile": "query.profile accepts summary or full. The existing unprofiled REST response is the design array",
+    }),
     "get_active_default_board_config": (DEFAULT_BOARD_CONFIG_EVIDENCE, {
         "board_id": DEFAULT_BOARD_AUTH_CONTEXT,
         "scope": "query.scope, defaults to global",

@@ -108,64 +108,61 @@ def _set_final_payload_bytes(response: dict[str, Any], projection: dict[str, Any
     return size
 
 
-def project_copy_architecture_response(
+def build_copy_architecture_response(
     designs: Sequence[Mapping[str, Any]],
     *,
-    total_on_card: int,
-    profile: str | None,
+    total_on_card: int | None,
+    profile: str,
+    full_lookup_ref: str,
 ) -> dict[str, Any]:
-    """Shape the ``copy_architecture_to_card`` response for ``profile``.
-
-    ``designs`` are the FULL serialized designs copied in this call (used for the
-    full body and to derive ``copied``/``design_ids``). ``total_on_card`` is
-    the count of Architecture Designs on the card AFTER the copy.
-    """
-    resolved = resolve_copy_profile(profile)
-    if resolved is None:
-        return unsupported_copy_profile_error(profile)
-
+    """Shape copied designs for a validated profile and a transport-specific read target."""
     copied = len(designs)
-    design_ids = [d.get("id") for d in designs if isinstance(d, Mapping)]
-
-    if resolved in _COPY_PASSTHROUGH:
-        # FR-2 back-compat: the prior payload shape exactly (full bodies, no
-        # envelope injected) — byte-identical to the pre-R2.3 response.
-        out: dict[str, Any] = {
+    if profile in _COPY_PASSTHROUGH:
+        return {
             "success": True,
             "copied": copied,
             "architecture_designs": list(designs),
         }
-        _emit_copy_architecture_metric(
-            profile=resolved, payload_bytes=_stable_payload_bytes(out), copied=copied
-        )
-        return out
 
-    # summary/default: copy metadata + ids only — the full bodies are persisted on
-    # the card now, so echoing them duplicates persisted data. They stay reachable
-    # via ``profile=full`` (the read_full_architecture follow_up).
+    if total_on_card is None:
+        raise ValueError("summary projection requires total_on_card")
     projection: dict[str, Any] = {
-        "profile": resolved,
+        "profile": profile,
         "outcome": OUTCOME_OK,
-        "payload_bytes": 0,  # set below to the FINAL projected size
+        "payload_bytes": 0,
         "truncated": False,
         "omitted_count": 0,
-        # the N copied bodies are duplicated persisted data dropped from the echo.
         "deduped_count": copied,
-        "follow_up": [{"rel": "read_full_architecture", "target_ref": TOOL_NAME}],
+        "follow_up": [{"rel": "read_full_architecture", "target_ref": full_lookup_ref}],
     }
-    response: dict[str, Any] = {
-        # Keep the sibling resource-copy contract uniform. ``projection.outcome``
-        # remains the canonical projection envelope, while this positive flag is
-        # the stable workflow-level acknowledgement used by all three copy tools.
+    response = {
         "success": True,
         "copied": copied,
-        "design_ids": design_ids,
+        "design_ids": [design.get("id") for design in designs if isinstance(design, Mapping)],
         "total_on_card": int(total_on_card),
         "projection": projection,
     }
-    # payload_bytes measures the serialized payload AFTER projection (incl. envelope).
-    payload_bytes = _set_final_payload_bytes(response, projection)
+    _set_final_payload_bytes(response, projection)
+    return response
+
+
+def project_copy_architecture_response(
+    designs: Sequence[Mapping[str, Any]],
+    *,
+    total_on_card: int | None,
+    profile: str | None,
+) -> dict[str, Any]:
+    """Build the native MCP response and emit the existing copy payload metrics."""
+    resolved = resolve_copy_profile(profile)
+    if resolved is None:
+        return unsupported_copy_profile_error(profile)
+    response = build_copy_architecture_response(
+        designs, total_on_card=total_on_card, profile=resolved, full_lookup_ref=TOOL_NAME,
+    )
+    projection = response.get("projection")
     _emit_copy_architecture_metric(
-        profile=resolved, payload_bytes=payload_bytes, copied=copied
+        profile=resolved,
+        payload_bytes=projection["payload_bytes"] if projection else _stable_payload_bytes(response),
+        copied=response["copied"],
     )
     return response

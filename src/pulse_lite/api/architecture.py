@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
@@ -55,7 +55,13 @@ from core.models.schemas import (
     ArchitectureDiffResponse,
     ArchitectureWarningAcknowledgementRequest,
 )
+from core.mcp.copy_projection import (
+    build_copy_architecture_response,
+    resolve_copy_profile,
+    unsupported_copy_profile_error,
+)
 from core.services.architecture import (
+    ArchitectureDesignSelectionError,
     ArchitecturePayloadValidationError,
     ArchitectureVersionConflict,
     ArchitecturePropagationBlocked,
@@ -107,6 +113,35 @@ class CopyArchitectureRequest(BaseModel):
     architecture_warning_acknowledgement: (
         ArchitectureWarningAcknowledgementRequest | None
     ) = None
+
+
+class ArchitectureCopyFollowUp(BaseModel):
+    rel: Literal["read_full_architecture"]
+    target_ref: str
+
+
+class ArchitectureCopyProjection(BaseModel):
+    profile: Literal["summary"]
+    outcome: Literal["ok"]
+    payload_bytes: int
+    truncated: bool
+    omitted_count: int
+    deduped_count: int
+    follow_up: list[ArchitectureCopyFollowUp]
+
+
+class ArchitectureCopySummary(BaseModel):
+    success: Literal[True]
+    copied: int
+    design_ids: list[str]
+    total_on_card: int
+    projection: ArchitectureCopyProjection
+
+
+class ArchitectureCopyFull(BaseModel):
+    success: Literal[True]
+    copied: int
+    architecture_designs: list[ArchitectureDesignResponse]
 
 
 class ArchitecturePayloadValidationRequest(BaseModel):
@@ -633,7 +668,7 @@ async def get_architecture_diff(
 
 @router.post(
     "/cards/{card_id}/copy-architecture-from-spec/{spec_id}",
-    response_model=list[ArchitectureDesignResponse],
+    response_model=list[ArchitectureDesignResponse] | ArchitectureCopySummary | ArchitectureCopyFull,
 )
 async def copy_architecture_from_spec_to_card(
     card_id: str,
@@ -641,13 +676,18 @@ async def copy_architecture_from_spec_to_card(
     data: CopyArchitectureRequest | None = None,
     user_id: str = Depends(require_user),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    profile: Annotated[str | None, Query(description="Optional copy response profile: summary or full.")] = None,
+    board_id: Annotated[str | None, Query(description="Require the Spec and Card to belong to this board.")] = None,
 ):
-    """R01A FU5-S1C: thin REST adapter over ``CopyArchitectureFromSpecToCardUseCase``.
-    A missing card → 404 "card not found" (legacy ``_ensure_parent``); the
-    propagation service's structured errors keep their EXACT legacy mapping and
-    ordering — ``ResourceLineageResolutionError`` → 422, ``ResourcePropagationError``
-    → 422 (with ``spec_id``), ``ArchitecturePropagationBlocked`` → 422 structured,
-    then the generic ``ValueError`` → ``_http_error_from_value``."""
+    """Copy effective Spec designs to its Card. Omit profile for the design array."""
+    resolved_profile = None
+    if profile is not None:
+        resolved_profile = resolve_copy_profile(profile)
+        if resolved_profile is None:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail=unsupported_copy_profile_error(profile),
+            )
     try:
         result = await CopyArchitectureFromSpecToCardUseCase().execute(
             CopyArchitectureFromSpecToCardCommand(
@@ -655,8 +695,10 @@ async def copy_architecture_from_spec_to_card(
                 spec_id,
                 (data.design_ids if data else None),
                 (data.architecture_warning_acknowledgement if data else None),
+                board_id=board_id,
+                include_total=resolved_profile == "summary",
             ),
-            actor=RESTAdapterContract.actor(user_id),
+            actor=RESTAdapterContract.actor(user_id, board_id=board_id),
             uow=uow,
         )
     except EntityNotFoundError as exc:
@@ -686,6 +728,20 @@ async def copy_architecture_from_spec_to_card(
             status_code=status.HTTP_409_CONFLICT,
             detail=error.to_dict(),
         ) from error
+    except ArchitectureDesignSelectionError as error:
+        if resolved_profile is None:
+            raise _http_error_from_value(error) from error
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=error.to_error_dict(),
+        ) from error
     except ValueError as error:
         raise _http_error_from_value(error)
-    return result.responses
+    if resolved_profile is None:
+        return result.responses
+    return build_copy_architecture_response(
+        [design.model_dump(mode="json") for design in result.responses],
+        total_on_card=result.total_on_card,
+        profile=resolved_profile,
+        full_lookup_ref="/api/v1/architecture/{design_id}?include_payloads=true",
+    )

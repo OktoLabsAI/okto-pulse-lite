@@ -1209,6 +1209,7 @@ class CopyArchitectureFromSpecToCardCommand:
         "design_ids",
         "architecture_warning_acknowledgement",
         "board_id",
+        "include_total",
     )
 
     def __init__(
@@ -1218,19 +1219,23 @@ class CopyArchitectureFromSpecToCardCommand:
         design_ids: list[str] | None,
         architecture_warning_acknowledgement: Any,
         board_id: str | None = None,
+        *,
+        include_total: bool = False,
     ) -> None:
         self.card_id = card_id
         self.spec_id = spec_id
         self.design_ids = design_ids
         self.architecture_warning_acknowledgement = architecture_warning_acknowledgement
         self.board_id = board_id
+        self.include_total = include_total
 
 
 class CopyArchitectureFromSpecToCardResult:
-    __slots__ = ("responses",)
+    __slots__ = ("responses", "total_on_card")
 
-    def __init__(self, responses: list[Any]) -> None:
+    def __init__(self, responses: list[Any], total_on_card: int | None = None) -> None:
         self.responses = responses
+        self.total_on_card = total_on_card
 
 
 class CopyArchitectureFromSpecToCardUseCase:
@@ -1284,5 +1289,13 @@ class CopyArchitectureFromSpecToCardUseCase:
         )
         repo = uow.services.architecture_designs
         responses = [repo.to_response(design) for design in designs]
+        total_on_card = None
+        if command.include_total:
+            listed = await ListArchitectureUseCase().execute(
+                ListArchitectureCommand("card", command.card_id, board_id=card.board_id),
+                actor=actor,
+                uow=uow,
+            )
+            total_on_card = len(listed.summaries)
         await commit(uow)
-        return CopyArchitectureFromSpecToCardResult(responses)
+        return CopyArchitectureFromSpecToCardResult(responses, total_on_card)
