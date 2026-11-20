@@ -67,6 +67,9 @@
     "okto_pulse_archive_topic": [
       "PATCH /api/v1/topics/{topic_id}"
     ],
+    "okto_pulse_confirm_amendment_coverage": [
+      "POST /api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation"
+    ],
     "okto_pulse_convert_stories_to_ideation": [
       "POST /api/v1/boards/{board_id}/stories/convert-to-ideation"
     ],
@@ -185,7 +188,6 @@
   },
   "rest_ui_only_without_route_candidates": [
     "okto_pulse_annotate_mockup",
-    "okto_pulse_confirm_amendment_coverage",
     "okto_pulse_copy_mockups_to_card",
     "okto_pulse_copy_qa_to_card",
     "okto_pulse_get_architecture_design_schema",
@@ -209,7 +211,7 @@
   ],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "6ee4824ec1d744b2b82ee3e675136b3d3981de50",
-  "wheel_sha256": "965771861dc31766dcc0d96a1d266f6dd4099c0dbff6bb3224ad653af033d6f4",
+  "wheel_source_commit": "a6569c01e4e52f4f6dd71ad305a67eaf51d091f8",
+  "wheel_sha256": "8549cbdcb2037e50ff298b33fb3be4dfcbaf0614a01fc9e3c00ec00ab50221cc",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

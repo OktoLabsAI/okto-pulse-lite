@@ -1,0 +1,231 @@
+{
+  "authority": [
+    "M02",
+    "M07",
+    "R08",
+    "K17"
+  ],
+  "source_commit": "a6569c01e4e52f4f6dd71ad305a67eaf51d091f8",
+  "installed_wheel_sha256": "8549cbdcb2037e50ff298b33fb3be4dfcbaf0614a01fc9e3c00ec00ab50221cc",
+  "before_wheel_source_commit": "6ee4824ec1d744b2b82ee3e675136b3d3981de50",
+  "before_wheel_sha256": "965771861dc31766dcc0d96a1d266f6dd4099c0dbff6bb3224ad653af033d6f4",
+  "unchanged_path_count": 346,
+  "unchanged_component_schema_count": 733,
+  "changed_existing_paths": [],
+  "changed_existing_component_schemas": [],
+  "added_operation": {
+    "method": "POST",
+    "path": "/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation",
+    "operation_schema": {
+      "tags": [
+        "amendment-revisions"
+      ],
+      "summary": "Confirm Amendment Coverage",
+      "description": "Confirm coverage using the current evidence bound to the amendment.",
+      "operationId": "confirm_amendment_coverage_api_v1_boards__board_id__amendment_revisions__amendment_id__coverage_confirmation_post",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "amendment_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Amendment Id"
+          }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AmendmentCoverageConfirmationRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AmendmentCoverageConfirmationResponse"
+              }
+            }
+          }
+        },
+        "403": {
+          "description": "The current actor lacks amendment coverage permission."
+        },
+        "404": {
+          "description": "The amendment or Test Card is absent from this Board."
+        },
+        "409": {
+          "description": "The submitted evidence did not satisfy the coverage gate."
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "added_component_schemas": {
+    "AmendmentCoverageConfirmation": {
+      "properties": {
+        "basis": {
+          "$ref": "#/components/schemas/CoverageBasis"
+        },
+        "validator_id": {
+          "type": "string",
+          "title": "Validator Id"
+        },
+        "amendment_revision_id": {
+          "type": "string",
+          "title": "Amendment Revision Id"
+        },
+        "regression_test_task_id": {
+          "type": "string",
+          "title": "Regression Test Task Id"
+        },
+        "regression_scenario_id": {
+          "type": "string",
+          "title": "Regression Scenario Id"
+        },
+        "evidence_ref": {
+          "type": "string",
+          "title": "Evidence Ref"
+        },
+        "confirmed_at": {
+          "type": "string",
+          "title": "Confirmed At"
+        },
+        "delivery_attribution": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Delivery Attribution"
+        }
+      },
+      "type": "object",
+      "required": [
+        "basis",
+        "validator_id",
+        "amendment_revision_id",
+        "regression_test_task_id",
+        "regression_scenario_id",
+        "evidence_ref",
+        "confirmed_at"
+      ],
+      "title": "AmendmentCoverageConfirmation"
+    },
+    "AmendmentCoverageConfirmationRequest": {
+      "properties": {
+        "regression_test_task_id": {
+          "type": "string",
+          "title": "Regression Test Task Id"
+        },
+        "regression_scenario_id": {
+          "type": "string",
+          "title": "Regression Scenario Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "regression_test_task_id",
+        "regression_scenario_id"
+      ],
+      "title": "AmendmentCoverageConfirmationRequest"
+    },
+    "AmendmentCoverageConfirmationResponse": {
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "const": true,
+          "title": "Success"
+        },
+        "coverage_confirmation": {
+          "$ref": "#/components/schemas/AmendmentCoverageConfirmation"
+        }
+      },
+      "type": "object",
+      "required": [
+        "success",
+        "coverage_confirmation"
+      ],
+      "title": "AmendmentCoverageConfirmationResponse"
+    },
+    "CoverageBasis": {
+      "properties": {
+        "scenario_spec_id": {
+          "type": "string",
+          "title": "Scenario Spec Id"
+        },
+        "spec_edition": {
+          "type": "integer",
+          "title": "Spec Edition"
+        },
+        "scenario_epoch": {
+          "type": "integer",
+          "title": "Scenario Epoch"
+        },
+        "semantic_sha256": {
+          "type": "string",
+          "title": "Semantic Sha256"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "title": "Evidence Sha256"
+        },
+        "amendment_sha256": {
+          "type": "string",
+          "title": "Amendment Sha256"
+        },
+        "evidence_ref": {
+          "type": "string",
+          "title": "Evidence Ref"
+        }
+      },
+      "type": "object",
+      "required": [
+        "scenario_spec_id",
+        "spec_edition",
+        "scenario_epoch",
+        "semantic_sha256",
+        "evidence_sha256",
+        "amendment_sha256",
+        "evidence_ref"
+      ],
+      "title": "CoverageBasis",
+      "description": "Native confirmation's exact semantic and operational evidence revision."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "acceptance": ["A44", "A45", "A50", "A92"],
+  "authority": ["M02", "M07", "R08", "K17"],
+  "source_commit": "a6569c01e4e52f4f6dd71ad305a67eaf51d091f8",
+  "wheel_sha256": "8549cbdcb2037e50ff298b33fb3be4dfcbaf0614a01fc9e3c00ec00ab50221cc",
+  "installed_archive_members_verified": 1470,
+  "legacy_operation": "okto_pulse_confirm_amendment_coverage",
+  "route": "POST /api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation",
+  "ui": "Card Modal, Tests tab, Amendment panel",
+  "frontend": {
+    "passed": 107,
+    "packaged_files_verified": 80,
+    "tree_sha256": "ab8becfb0c687024cff9e1bc52fec9fcb1c22e40e88d2b9f992a3d02dee6f943"
+  },
+  "backend": {
+    "passed": 77,
+    "previous_lite_behavior": "The Lite dispatcher returned 404 before the REST destination was added.",
+    "cross_board_returns_404": true
+  },
+  "installed_sqlite": {
+    "store": "Fresh disposable Windows CLI data home.",
+    "fixture": "Created both Specs through REST, then seeded the Bug, Test Card, scenario evidence and governing amendment with the installed SQLite verification functions enabled.",
+    "unbound_scenario_status": 409,
+    "caller_supplied_validator_status": 422,
+    "rejected_requests_preserve_pending_state": true,
+    "bound_confirmation_status": 200,
+    "preview_before": "coverage_pending",
+    "preview_after": "path_b_ready",
+    "confirmed_actor_resolves_from_local_principal": true,
+    "resolver_fields_populate_amendment_ui": true,
+    "confirmation_verified_in_sqlite": true,
+    "packaged_client_serves_confirmation_route": true,
+    "exit_code": 0
+  },
+  "openapi_diff": "inventory/r5-amendment-coverage-openapi-diff.json"
+}

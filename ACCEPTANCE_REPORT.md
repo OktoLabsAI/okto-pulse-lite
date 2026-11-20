@@ -412,8 +412,8 @@ installed from the pinned repositories.
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
-descriptions in the Delivery report input. Thirty-five legacy tools now
-have explicit destinations across 46 installed REST operations. The 42
+descriptions in the Delivery report input. Thirty-six legacy tools now
+have explicit destinations across 47 installed REST operations. The 42
 Story, Topic and derivation tests and 152 Quality Assessment and
 policy-waiver tests passed. The follow-up passed 116 Spec, scenario and
 regression tests and two comparisons of persisted Ideation and Refinement
@@ -439,7 +439,7 @@ through the existing ledger serializer. The 16 Bug evaluation tests
 passed, including the same persisted technical-debt verdict on REST and
 native MCP. The seven Knowledge mappings record their scope, including
 the REST list projection of tracked readiness items, the human skip and
-reopen operations and the read-only query. A44 remains partial with 22
+reopen operations and the read-only query. A44 remains partial with 21
 REST/UI-only rows that still need a route candidate and with field-level
 mappings in progress.
 [Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
@@ -452,6 +452,23 @@ The 19 current Lite MCP and completion tests passed, including typed
 rejections, versioned writes and idempotent replay on the tested entry
 points. A46 and A47 remain partial pending verification across all
 affected routes.
+
+Path B coverage now uses the existing Amendment tab and the native
+confirmation service. The local operator selects the governing
+revision's declared Test Card and pending scenario. The service verifies
+binding, current evidence and gate consumability, and the preview derives
+`path_b_ready` from the persisted confirmation. The 77 Bug regression,
+amendment, namespace and resource contract tests passed, along with 107
+Card Modal and Path B frontend tests. The frontend build and its 80
+packaged files were verified. The installed OpenAPI
+comparison shows one added operation. All 346 previous paths and 733
+previous component schemas matched the prior wheel. On disposable
+SQLite, the installed listener returned 409 for an unbound scenario and
+422 for a caller-supplied validator. The bound request persisted the
+confirmation, and the preview advanced from `coverage_pending` to
+`path_b_ready`.
+[Installed amendment coverage OpenAPI diff](inventory/r5-amendment-coverage-openapi-diff.json) and
+[installed Path B verification](inventory/r5-amendment-coverage-verification.json).
 The cross-surface A92 audit remains open.
 
 The Knowledge search and proposal handlers now use the Core application's

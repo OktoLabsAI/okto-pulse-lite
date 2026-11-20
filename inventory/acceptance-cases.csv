@@ -42,7 +42,7 @@ A40,backup/recusa de stores incompatíveis.,PASS,inventory/lite-ancestry-wheel-v
 A41,19 tools exatamente,PASS,inventory/lite-ancestry-wheel-verification.json
 A42,8 resources exatamente,PASS,inventory/lite-ancestry-wheel-verification.json; tests/test_lite_operational_resources.py
 A43,todos os schemas JSON validam,PASS,inventory/lite-ancestry-wheel-verification.json; contracts/migration/validated-examples.json
-A44,tool crosswalk sem órfão,PARTIAL,MCP_TOOL_CROSSWALK.csv; inventory/r5-installed-mcp-crosswalk.json; inventory/r5-scenario-rest-preservation.json; upstream/core/tests/test_r01a_agents_crud_uow.py; upstream/core/tests/test_card_cross_board_hardening.py
+A44,tool crosswalk sem órfão,PARTIAL,MCP_TOOL_CROSSWALK.csv; inventory/r5-installed-mcp-crosswalk.json; inventory/r5-scenario-rest-preservation.json; inventory/r5-amendment-coverage-verification.json
 A45,UI tem acesso a serviços não expostos no MCP,PASS,inventory/r5-mcp-rest-boundary-verification.json
 A46,erros tipados e idempotência,PARTIAL,tests/test_lite_completion.py; tests/test_lite_mcp_progress.py; tests/test_lite_mcp_spec_children.py; tests/test_lite_mcp_discovery.py; tests/test_lite_mcp_messages.py
 A47,concorrência otimista.,PARTIAL,tests/test_lite_completion.py; tests/test_lite_mcp_spec_children.py; tests/test_lite_mcp_discovery.py; tests/test_lite_mcp_messages.py
@@ -90,4 +90,4 @@ A88,"Mockup HTML/artefatos suportados mantêm editor, preview seguro e vínculo 
 A89,"Guidelines mantêm CRUD, versões, escopos, associação e resolução de precedência.",PASS,inventory/r5-guidelines-parity-verification.json
 A90,"Definição de **métricas customizáveis associadas a guidelines** deixa de existir na UI e em contratos novos, sem remover métricas nativas ou dados legados sem política.",PASS,inventory/r5-a1-guideline-revision-verification.json; inventory/r5-a1-guideline-import-verification.json; inventory/r5-a1-guideline-overrides-verification.json
 A91,"Design System mantém CRUD, conteúdo estruturado, versões, associação e aplicação nos mockups.",PASS,inventory/r5-a1-design-resources-verification.json
-A92,Diff de UI/REST/MCP/storage e testes demonstram nenhuma remoção colateral fora da matriz.,PENDING,inventory/r5-installed-openapi-inventory.json; inventory/r5-installed-sqlite-preservation.json; inventory/r5-installed-grafx-preservation.json; inventory/r5-installed-mcp-crosswalk.json
+A92,Diff de UI/REST/MCP/storage e testes demonstram nenhuma remoção colateral fora da matriz.,PENDING,inventory/r5-installed-openapi-inventory.json; inventory/r5-installed-sqlite-preservation.json; inventory/r5-installed-grafx-preservation.json; inventory/r5-installed-mcp-crosswalk.json; inventory/r5-amendment-coverage-openapi-diff.json
