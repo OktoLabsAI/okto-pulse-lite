@@ -1183,6 +1183,26 @@ function createDashboardApi(apiClient: ReturnType<typeof useApiClient>) {
       );
     },
 
+    async confirmAmendmentCoverage(
+      boardId: string,
+      amendmentId: string,
+      testTaskId: string,
+      scenarioId: string,
+    ): Promise<{ success: true }> {
+      const board = encodeURIComponent(boardId);
+      const amendment = encodeURIComponent(amendmentId);
+      return apiClient.fetchJson(
+        `/boards/${board}/amendment-revisions/${amendment}/coverage-confirmation`,
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            regression_test_task_id: testTaskId,
+            regression_scenario_id: scenarioId,
+          }),
+        },
+      );
+    },
+
     // ==================== DEFAULT BOARD CONFIGURATION ====================
 
     async getActiveDefaultBoardConfig(scope = 'global'): Promise<DefaultBoardConfigActiveResponse> {

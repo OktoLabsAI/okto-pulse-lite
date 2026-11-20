@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30291,
+  "total_inventory": 30292,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26818,
-    "MODIFY": 3470,
+    "KEEP": 26804,
+    "MODIFY": 3485,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1805,6 +1805,10 @@
       "evidence": []
     },
     "api_routes:lite:GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation": {
       "disposition": "MODIFY",
       "evidence": []
     },
@@ -20185,7 +20189,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/kanban/PathBRemediationPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/kanban/__tests__/CardKnowledgeTab.test.tsx": {
@@ -20241,7 +20245,7 @@
       "evidence": []
     },
     "files:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/src/components/kanban/__tests__/cardSemanticAnchors.test.ts": {
@@ -34057,7 +34061,7 @@
       "evidence": []
     },
     "files:core:tests/test_bug_flow_doc_reconciliation.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_bug_learning_policy.py": {
@@ -34081,7 +34085,7 @@
       "evidence": []
     },
     "files:core:tests/test_bug_regression_locked_spec.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_bug_regression_path_b.py": {
@@ -38477,7 +38481,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/cardSemanticAnchors.test.ts": {
@@ -110481,27 +110485,27 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#Badge::44": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#PathBRemediationPanel:PathBRemediationPanel:78": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#PathConcept::55": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#TONE_CLASS::19": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#Tone::17": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/CardKnowledgeTab.test.tsx#<module>::1": {
@@ -110561,15 +110565,15 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx#PATH_A_PREVIEW::46": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx#PATH_B_PREVIEW::39": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/cardSemanticAnchors.test.ts#<module>::1": {

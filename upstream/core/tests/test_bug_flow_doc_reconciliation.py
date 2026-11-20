@@ -21,20 +21,20 @@ import ast
 import re
 from pathlib import Path
 
+import core
+
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
 
-RESOURCES_DIR = (
-    Path(__file__).parent.parent / "src" / "okto_pulse" / "core" / "mcp" / "resources"
-)
-CORE_DIR = Path(__file__).parent.parent / "src" / "okto_pulse" / "core"
+CORE_DIR = Path(core.__file__).resolve().parent
+RESOURCES_DIR = CORE_DIR / "mcp" / "resources"
 
 CARDS_MD = RESOURCES_DIR / "workflows" / "cards.md"
 CARD_TYPES_MD = RESOURCES_DIR / "reference" / "card_types.md"
 ERRORS_MD = RESOURCES_DIR / "reference" / "errors.md"
 CANONICAL_CARD_DOC = RESOURCES_DIR / "reference" / "tool-docs" / "card.md"
-GATE_MAIN = CORE_DIR / "services" / "main.py"
+BUG_REMEDIATION = CORE_DIR / "services" / "bug_workflow_remediation.py"
 
 # Stale wording that the reconciliation must remove (lower-cased comparison).
 STALE_NEW_SCENARIO = "create new test scenario"
@@ -170,13 +170,12 @@ def test_ac4_canonical_sources_intact() -> None:
     assert "next_action=escalate_semantic_gap" in card_doc
     assert "Do not move a spec directly from in_progress to approved" in card_doc
 
-    # The relaxed move-card bug gate text in services/main.py is intact.
-    gate = _read(GATE_MAIN)
+    # Validate the operator guidance where the native gate projects its next action.
     assert "class SpecLockedError(Exception):" in _read(CORE_DIR / "domain" / "spec_content_lock.py")
-    strings = " ".join(node.value for node in ast.walk(ast.parse(gate))
+    strings = " ".join(node.value for node in ast.walk(ast.parse(_read(BUG_REMEDIATION)))
                        if isinstance(node, ast.Constant) and isinstance(node.value, str))
-    assert "leave spec content unchanged for Path A regression evidence" in strings
-    assert "The referenced scenario may be an existing scenario on a" in strings
+    assert "This is Path A: reuse an existing scenario linked to the bug" in strings
+    assert "Leave validated spec content unchanged when adding regression evidence" in strings
 
 
 # ---------------------------------------------------------------------------
@@ -222,7 +221,7 @@ def test_ac6_edited_files_valid_registered_resources() -> None:
         "okto-pulse://workflows/cards": (
             CARDS_MD,
             "workflows/cards.md",
-            "1.2",
+            "1.4",
         ),
         "okto-pulse://reference/card_types": (
             CARD_TYPES_MD,
@@ -237,7 +236,7 @@ def test_ac6_edited_files_valid_registered_resources() -> None:
         "okto-pulse://reference/tool-docs/card": (
             CANONICAL_CARD_DOC,
             "reference/tool-docs/card.md",
-            "1.0",
+            "1.1",
         ),
     }
 
@@ -426,8 +425,7 @@ def test_ac9_historical_closure_checklist_enforces_path_b_without_bypass() -> No
 # validator authorization + reexecutable evidence are necessary but NOT
 # sufficient, the tool takes `amendment_id` (NOT `bug_id`), an inert tuple fails
 # `coverage_not_gate_consumable` (distinct from `coverage_pending`), and there is
-# no bypass. There is NO REST twin of confirm to reconcile — MCP/tool-docs are the
-# canonical surface (TS-BUG03-4).
+# no bypass. Lite's REST route uses the same input pair and coverage writer.
 # ---------------------------------------------------------------------------
 
 MISC_CARD_DOC = RESOURCES_DIR / "reference" / "tool-docs" / "misc.md"
@@ -497,20 +495,14 @@ def test_bug03_confirm_contract_served_carries_consumability_preflight() -> None
     assert not _confirm_contract_reconciled(synthetic_stale)
 
 
-def test_bug03_no_rest_twin_of_confirm_coverage() -> None:
-    # TS-BUG03-4: api/amendment_revisions.py exposes create/list/get/associate/
-    # lifecycle ONLY — there is NO REST endpoint for coverage confirmation, so
-    # MCP/tool-docs are the canonical (and only) surface. A future REST twin would
-    # add a route whose path contains "coverage" or "confirm"; assert none exists.
+def test_bug03_lite_rest_twin_preserves_bound_confirmation_contract() -> None:
     import pulse_lite.api.amendment_revisions as amendment_api
 
-    api = _read(Path(amendment_api.__file__))
-    route_lines = [ln for ln in api.splitlines() if "@router." in ln]
-    assert route_lines, "expected FastAPI routes in api/amendment_revisions.py"
-    for ln in route_lines:
-        low = ln.lower()
-        assert "coverage" not in low and "confirm" not in low, (
-            f"unexpected REST coverage/confirm twin route: {ln.strip()!r}"
-        )
-    # And the module documents that coverage stays validator-only (MCP).
-    assert "confirm_amendment_coverage" in api
+    routes = [route for route in amendment_api.router.routes if "coverage" in route.path]
+    route, = routes
+    assert route.path == "/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation"
+    assert route.methods == {"POST"}
+    fields = amendment_api.AmendmentCoverageConfirmationRequest.model_fields
+    assert set(fields) == {"regression_test_task_id", "regression_scenario_id"}
+    assert all(field.is_required() for field in fields.values())
+    assert amendment_api.AmendmentCoverageConfirmationRequest.model_config["extra"] == "forbid"

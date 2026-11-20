@@ -555,6 +555,7 @@ export function CardModal({
     && perms.has('amendment.revision.create');
   const canAssociateAmendment = card?.status !== 'rejected'
     && perms.has('amendment.revision.associate');
+  const canConfirmAmendmentCoverage = perms.has('amendment.coverage.confirm');
   const canReadBoardAgents = perms.has('agent.board_access.read');
   const hasAmendmentWorkspace = Boolean(
     bugRegressionPreview?.semantic_gap_required
@@ -1018,6 +1019,24 @@ export function CardModal({
       setAmendmentBusy(false);
     }
   }, [api, canAssociateAmendment, card, silentRefresh]);
+
+  const handleConfirmAmendmentCoverage = useCallback(async (
+    amendmentId: string,
+    testTaskId: string,
+    scenarioId: string,
+  ) => {
+    if (!card || !canConfirmAmendmentCoverage) return;
+    setAmendmentBusy(true);
+    try {
+      await api.confirmAmendmentCoverage(card.board_id, amendmentId, testTaskId, scenarioId);
+      toast.success('Amendment coverage confirmed');
+      await silentRefresh(card.id);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Failed to confirm amendment coverage');
+    } finally {
+      setAmendmentBusy(false);
+    }
+  }, [api, canConfirmAmendmentCoverage, card, silentRefresh]);
 
   useEffect(() => {
     if (selectedCardId && isOpen) {
@@ -2441,9 +2460,11 @@ export function CardModal({
                         bugRegressionPreview={bugRegressionPreview}
                         onCreateAmendment={handleCreateAmendment}
                         onAssociate={handleAssociateAmendment}
+                        onConfirmCoverage={handleConfirmAmendmentCoverage}
                         busy={amendmentBusy}
                         canCreate={canCreateAmendment}
                         canAssociate={canAssociateAmendment}
+                        canConfirmCoverage={canConfirmAmendmentCoverage}
                       />
                     </AccessibleTabPanel>
                   )}

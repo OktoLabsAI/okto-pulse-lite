@@ -226,7 +226,7 @@ from core.services.bug_regression_scenarios import (
 from core.services.bug_workflow_remediation import (
     BugWorkflowRemediationMessageBuilder,
 )
-from core.services.card_errors import CardOperationError
+from core.services.card_errors import AmendmentCoverageNotFoundError, CardOperationError
 from core.services.card_operational_freeze import (
     require_card_operational_mutation_allowed,
     require_normal_card_spec_content_allowed,
@@ -5474,11 +5474,11 @@ class CardService:
         svc = AmendmentRevisionService(self.db)
         amendment = await svc.get(amendment_id)
         if amendment is None:
-            raise ValueError(f"Amendment '{amendment_id}' not found")
+            raise AmendmentCoverageNotFoundError(f"Amendment '{amendment_id}' not found")
         if expected_board_id is not None and amendment.board_id != expected_board_id:
             # Keep cross-board identifiers indistinguishable from missing ones and,
             # critically, fail before validator checks or any attestation write.
-            raise ValueError(f"Amendment '{amendment_id}' not found")
+            raise AmendmentCoverageNotFoundError(f"Amendment '{amendment_id}' not found")
 
         # 1. binding: the artifact MUST be declared by THIS amendment.
         if regression_test_task_id not in (amendment.regression_test_task_ids or []):
@@ -5501,7 +5501,7 @@ class CardService:
 
         test_task = await _application_get(self.db, "card", regression_test_task_id)
         if not test_task or test_task.board_id != amendment.board_id:
-            raise ValueError(
+            raise AmendmentCoverageNotFoundError(
                 f"Regression test task '{regression_test_task_id}' not found on this board"
             )
 

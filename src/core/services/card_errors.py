@@ -54,4 +54,8 @@ class CardOperationError(ValueError):
         return payload
 
 
-__all__ = ["CardOperationError"]
+class AmendmentCoverageNotFoundError(ValueError):
+    """The amendment or its regression task is absent from the authorized board."""
+
+
+__all__ = ["AmendmentCoverageNotFoundError", "CardOperationError"]

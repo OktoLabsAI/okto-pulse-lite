@@ -26,7 +26,7 @@ from pulse_lite.main import create_community_app
 
 CORE_BASELINE = "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
 COMMUNITY_BASELINE = "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
-ROUTE_PREFIX = "api_routes:community:"
+ROUTE_PREFIXES = ("api_routes:community:", "api_routes:lite:")
 REST_ROUTE_FIELDS = ("rest_name_match_candidates", "rest_shared_use_case_routes", "rest_verified_routes")
 
 
@@ -122,9 +122,9 @@ def check_crosswalk(root: Path, native: dict, public: dict, routes: dict) -> dic
             if not any(json.loads(row[field]) for field in REST_ROUTE_FIELDS):
                 rest_without_route_candidate.append(name)
             for route in json.loads(row["rest_verified_routes"]):
-                if not route.startswith(ROUTE_PREFIX):
+                if not route.startswith(ROUTE_PREFIXES):
                     raise ValueError(f"Invalid REST route identifier for {name}: {route}")
-                method, path = route.removeprefix(ROUTE_PREFIX).split(":", 1)
+                _, _, method, path = route.split(":", 3)
                 if method.lower() not in routes.get(path, {}):
                     raise ValueError(f"The installed OpenAPI omits {method} {path} for {name}")
                 stated_rest_destinations.setdefault(name, []).append(f"{method} {path}")

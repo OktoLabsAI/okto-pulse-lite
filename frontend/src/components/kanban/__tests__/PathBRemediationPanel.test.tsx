@@ -56,6 +56,7 @@ function renderPanel(props: {
   preview?: BugRegressionScenarioPreview | null;
   onCreate?: () => void;
   onAssociate?: (id: string) => void;
+  onConfirmCoverage?: (amendmentId: string, testTaskId: string, scenarioId: string) => void;
   canCreate?: boolean;
   canAssociate?: boolean;
 }) {
@@ -68,6 +69,7 @@ function renderPanel(props: {
       bugRegressionPreview={props.preview ?? null}
       onCreateAmendment={onCreate}
       onAssociate={onAssociate}
+      onConfirmCoverage={props.onConfirmCoverage}
       canCreate={props.canCreate}
       canAssociate={props.canAssociate}
     />,
@@ -76,6 +78,38 @@ function renderPanel(props: {
 }
 
 describe('PathBRemediationPanel', () => {
+  it('confirms only the Test Card and pending scenario selected for the governing revision', () => {
+    const confirm = vi.fn();
+    const governing = revision({
+      id: 'governing',
+      status: 'done',
+      lineage_state: 'complete',
+      regression_test_task_ids: ['bound-test'],
+      regression_scenario_ids: ['pending-scenario', 'other-scenario'],
+    });
+    renderPanel({
+      revisions: [revision({ id: 'different', regression_test_task_ids: ['unbound-test'] }), governing],
+      preview: PATH_B_PREVIEW,
+      pathBResolution: {
+        coverage_state: 'coverage_pending',
+        amendment_revision_id: governing.id,
+        safe_next_actions: ['confirm_validator_coverage'],
+        coverage_pending_scenarios: ['pending-scenario'],
+      },
+      onConfirmCoverage: confirm,
+    });
+    const action = screen.getByRole('button', { name: 'Confirm coverage' });
+    expect(action).toBeDisabled();
+    expect(screen.queryByRole('option', { name: 'unbound-test' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'other-scenario' })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Regression Test Card'), { target: { value: 'bound-test' } });
+    fireEvent.change(screen.getByLabelText('Regression scenario'), { target: { value: 'pending-scenario' } });
+    expect(confirm).not.toHaveBeenCalled();
+    fireEvent.click(action);
+    expect(confirm).toHaveBeenCalledExactlyOnceWith('governing', 'bound-test', 'pending-scenario');
+    expect(screen.getByTestId('coverage-state-badge')).toHaveTextContent('Coverage pending');
+  });
+
   it('replaces prior readiness with pending when the authoritative proof becomes stale', () => {
     const onCreate = vi.fn();
     const onAssociate = vi.fn();

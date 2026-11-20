@@ -1021,6 +1021,70 @@ async def test_confirm_amendment_coverage_enables_gate_allow():
     assert preview["coverage_state"] == "path_b_ready"
 
 
+async def test_rest_confirms_bound_amendment_coverage_and_preserves_gate():
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from core.domain.realm import LOCAL_REALM_ID
+    from core.infra.database import get_session_factory
+    from core.ports.authentication import Principal
+    from core.ports.permission_policy import registered_permission_flags
+    from core.runtime_registry import resolve_unit_of_work_factory
+    from pulse_lite.api.amendment_revisions import router
+    from pulse_lite.api.auth_deps import require_principal
+    from pulse_lite.api.deps import get_unit_of_work
+
+    factory = get_session_factory()
+    async with factory() as db:
+        ids = await _seed_path_b_board(db, amendment_kwargs={})
+        board = await db.get(Board, ids["board"])
+        board.realm_id = LOCAL_REALM_ID
+        other_board = f"other-{ids['board']}"
+        db.add(Board(id=other_board, name="Other Board", owner_id=USER_ID, realm_id=LOCAL_REALM_ID))
+        await _make_artifact_ready(db, ids)
+        await db.commit()
+
+    async def _uow():
+        async with factory() as db:
+            yield resolve_unit_of_work_factory().wrap(db)
+
+    app = FastAPI()
+    app.include_router(router, prefix="/api/v1")
+    app.dependency_overrides[get_unit_of_work] = _uow
+    app.dependency_overrides[require_principal] = lambda: Principal(
+        subject=USER_ID, realm_id=LOCAL_REALM_ID, actor_kind="human",
+        claims={"permissions": registered_permission_flags()},
+    )
+    suffix = f"/amendment-revisions/{ids['amendment']}/coverage-confirmation"
+    path = f"/api/v1/boards/{ids['board']}{suffix}"
+    payload = {"regression_test_task_id": ids["test"], "regression_scenario_id": ids["foreign_scenario"]}
+    with TestClient(app) as client:
+        rejected = client.post(path, json={**payload, "regression_scenario_id": "unbound"})
+        assert rejected.status_code == 409, rejected.text
+        assert rejected.json()["detail"]["code"] == "coverage_binding_invalid"
+        foreign = client.post(f"/api/v1/boards/{other_board}{suffix}", json=payload)
+        assert foreign.status_code == 404, foreign.text
+        forged = client.post(path, json={**payload, "validator_id": "forged"})
+        assert forged.status_code == 422, forged.text
+
+        async with factory() as db:
+            before = await BugRegressionScenarioPreviewService(db).resolve(
+                board_id=ids["board"], bug_id=ids["bug"], candidate_scenario_ids=[ids["foreign_scenario"]],
+            )
+        assert before["coverage_state"] == "coverage_pending"
+
+        saved = client.post(path, json=payload)
+        assert saved.status_code == 200, saved.text
+        confirmation = saved.json()["coverage_confirmation"]
+        assert confirmation["validator_id"] == USER_ID
+        assert confirmation["evidence_ref"] == "tests/test_reg.py::test_reg_case"
+
+    async with factory() as db:
+        after = await BugRegressionScenarioPreviewService(db).resolve(
+            board_id=ids["board"], bug_id=ids["bug"], candidate_scenario_ids=[ids["foreign_scenario"]],
+        )
+    assert after["coverage_state"] == "path_b_ready"
+
+
 async def test_confirm_rejects_foreign_artifact_binding():
     from core.infra.database import get_session_factory
 

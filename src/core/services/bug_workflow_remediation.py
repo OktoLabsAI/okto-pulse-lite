@@ -215,9 +215,8 @@ class BugWorkflowRemediationMessageBuilder:
                 ),
                 detail=(
                     "Register re-executable evidence on the declared regression "
-                    "scenario, then have the validator run "
-                    "okto_pulse_confirm_amendment_coverage. Amendment promotion "
-                    "alone never closes coverage."
+                    "scenario, then select the bound Test Card and scenario in "
+                    "the Amendment tab and confirm coverage."
                 ),
                 actions=(
                     BugWorkflowRemediationAction(

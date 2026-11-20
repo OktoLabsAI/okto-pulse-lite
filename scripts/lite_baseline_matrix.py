@@ -350,12 +350,24 @@ VERIFIED_UI_ONLY_TOOLS = frozenset({
     "update_default_guideline_refs",
 })
 
+AMENDMENT_COVERAGE_REST = "POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation"
+AMENDMENT_COVERAGE_REST_ID = f"api_routes:lite:{AMENDMENT_COVERAGE_REST}"
+AMENDMENT_COVERAGE_DELTA = (
+    "M02/M07/R08/K17",
+    "Expose the existing bound-evidence coverage confirmation in the native Amendment workflow.",
+)
+
 AGENT_PROFILE_REST_TEST = (
     "upstream/core/tests/test_r01a_agents_crud_uow.py::"
     "test_native_rest_preserves_agent_profile_and_board_members"
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "confirm_amendment_coverage": (
+        (AMENDMENT_COVERAGE_REST,),
+        "authorized confirmation of the bound Test Card and scenario with native gate-consumability checks",
+        "upstream/core/tests/test_bug_regression_locked_spec.py::test_rest_confirms_bound_amendment_coverage_and_preserves_gate",
+    ),
     "kg_find_similar_decisions": (
         ("GET:/api/v1/kg/boards/{board_id}/similar",),
         "canonical Decision ranking with topic, top_k and minimum similarity in the REST list envelope",
@@ -588,6 +600,16 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("community", "src/okto_pulse/community/api/amendment_revisions.py"): AMENDMENT_COVERAGE_DELTA,
+    ("community", "frontend/src/components/kanban/PathBRemediationPanel.tsx"): AMENDMENT_COVERAGE_DELTA,
+    ("community", "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx"): AMENDMENT_COVERAGE_DELTA,
+    ("core", "src/okto_pulse/core/services/bug_workflow_remediation.py"): AMENDMENT_COVERAGE_DELTA,
+    ("core", "src/okto_pulse/core/services/card_errors.py"): AMENDMENT_COVERAGE_DELTA,
+    ("core", "tests/test_bug_regression_locked_spec.py"): AMENDMENT_COVERAGE_DELTA,
+    ("core", "tests/test_bug_flow_doc_reconciliation.py"): (
+        "M01/M02/M07/R07/R08/K17",
+        "Resolve native resources from the installed Core root and verify the closed REST confirmation contract.",
+    ),
     **{
         ("core", f"tests/{name}"): ("M01/R07", "Inspect the actual checked-out package while preserving the original boundary assertions.")
         for name in (
@@ -764,8 +786,8 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/api/router.py"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "frontend/src/components/specs/SpecCoveragePanel.tsx"): SCOPED_DELIVERY_PROGRESS_DELTA,
     ("community", "frontend/src/services/api.ts"): (
-        "M05/A1-05/A1-12",
-        "Expose recorded progress and report the actual outcome of guideline unlink requests.",
+        "M02/M05/M07/R08/K17/A1-05/A1-12",
+        "Expose recorded progress, submit bound amendment coverage, and report the actual outcome of guideline unlink requests.",
     ),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_guideline_policy.py"): (
         "A1-12", "Preserve a default binding's existing template proof when appending an unlink.",
@@ -883,7 +905,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01/A1-06", "Introduce separately versioned Ideation and Spec lifecycle permissions while translating existing validator grants."),
     ("core", "src/okto_pulse/core/domain/quality_assessment_lifecycle.py"): SPEC_VALIDATION_DELTA,
     ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M03/M08", "Apply the native dependency fence to Spec starts from review."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/R01/R05/R06/R08/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards in the REST/UI collection writer, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds."),
+    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/R01/R05/R06/R08/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds."),
     ("community", "src/okto_pulse/community/api/specs.py"): (
         f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
         f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal through the Spec collection writer.",
@@ -927,7 +949,7 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M04/M08/R01/A1-06", "Freeze Checklist configuration, lint and Guidelines scope at first admission into Spec Review."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M03/M10/M11", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction."),
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): ("M05/M08/R01/R02", "Describe progress validation and preserve author separation guidance."),
-    ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M05/M08/R02/R05/A1-05", "Use recorded progress for the native transition, show Delivery progress, and describe current validation access."),
+    ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M02/M05/M07/M08/R02/R05/R08/K17/A1-05", "Use recorded progress for the native transition, show Delivery progress and validation access, and submit bound coverage evidence in the Amendment tab."),
     ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05", "Verify the native move using recorded progress in the existing Delivery panel."),
     ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/A1-06", "Open native validation directly in Review. Show the actual start blocker and keep the dependency link."),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx"): ("M08/A1-06", "Verify that the Spec start diagnostic uses the actual blocked gate."),
@@ -1021,7 +1043,7 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
     known = {row["name"].removeprefix("okto_pulse_") for row in tools}
     if unknown := (mcp_mapping.keys() | FORMAL_REMOVALS.keys() | VERIFIED_REST_DESTINATIONS.keys()) - known:
         raise ValueError(f"Unknown baseline tools: {sorted(unknown)}")
-    route_ids = {route["id"] for route in routes}
+    route_ids = {route["id"] for route in routes} | {AMENDMENT_COVERAGE_REST_ID}
 
     rows = []
     for row in tools:
@@ -1055,7 +1077,11 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
         verification = "PENDING implementation and equivalence tests"
         if name in VERIFIED_REST_DESTINATIONS:
             method_routes, mapping, test = VERIFIED_REST_DESTINATIONS[name]
-            verified_routes = [f"api_routes:community:{method_route}" for method_route in method_routes]
+            verified_routes = [
+                AMENDMENT_COVERAGE_REST_ID if method_route == AMENDMENT_COVERAGE_REST
+                else f"api_routes:community:{method_route}"
+                for method_route in method_routes
+            ]
             if destination != "REST/UI-only" or not route_ids.issuperset(verified_routes):
                 raise ValueError(f"Invalid verified REST destinations for {old_tool}: {verified_routes}")
             verification = f"CHECKPOINT native REST {mapping}; {test}"
@@ -1321,6 +1347,15 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
             "authority": SCOPED_DELIVERY_PROGRESS_DELTA[0],
             "justification": SCOPED_DELIVERY_PROGRESS_DELTA[1],
         })
+    matrix.append({
+        "id": AMENDMENT_COVERAGE_REST_ID,
+        "repository": "lite",
+        "path": "src/pulse_lite/api/amendment_revisions.py",
+        "symbol": "confirm_amendment_coverage",
+        "disposition": "MODIFY",
+        "authority": AMENDMENT_COVERAGE_DELTA[0],
+        "justification": AMENDMENT_COVERAGE_DELTA[1],
+    })
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
         raise ValueError("Duplicate surface in change matrix")

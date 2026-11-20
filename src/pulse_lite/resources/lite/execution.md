@@ -9,4 +9,8 @@ work. Use `pulse_next` to inspect unresolved blockers.
 Pass its `transition_revision` as `expected_revision` to `pulse_transition`
 when starting, blocking, resuming or completing a Card.
 
+For cross-Spec regression coverage, open the Bug's Amendment tab. Select the
+bound Test Card and regression scenario after recording re-executable evidence.
+The coverage confirmation uses the existing eligibility checks.
+
 Post via `pulse_message_post` and read with `profile: "discussion"`.

@@ -9,9 +9,9 @@ forbid extra fields and named bypass intents are rejected with a structured erro
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
-from fastapi import APIRouter, Body, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, HTTPException, status
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from pulse_lite.api.deps import get_unit_of_work
@@ -27,6 +27,10 @@ from core.application.use_cases.admin_catalog import (
     TransitionAmendmentRevisionCommand,
     TransitionAmendmentRevisionUseCase,
 )
+from core.application.use_cases.confirm_amendment_coverage import (
+    ConfirmAmendmentCoverageCommand,
+    ConfirmAmendmentCoverageUseCase,
+)
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from pulse_lite.api.auth_deps import require_principal
 from core.application.use_cases import PermissionDeniedError
@@ -36,6 +40,9 @@ from core.services.amendment_revision_api import (
     AmendmentRevisionApiError,
     reject_bypass_fields,
 )
+from core.services.card_errors import AmendmentCoverageNotFoundError, CardOperationError
+from core.services.bug_regression_scenarios import CoverageBasis
+from core.services.gate_contracts import GateContractError
 
 router = APIRouter()
 
@@ -71,6 +78,29 @@ class AmendmentRevisionLifecycleRequest(BaseModel):
     lineage_state: str | None = None
 
 
+class AmendmentCoverageConfirmationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    regression_test_task_id: str
+    regression_scenario_id: str
+
+
+class AmendmentCoverageConfirmation(BaseModel):
+    basis: CoverageBasis
+    validator_id: str
+    amendment_revision_id: str
+    regression_test_task_id: str
+    regression_scenario_id: str
+    evidence_ref: str
+    confirmed_at: str
+    delivery_attribution: dict[str, Any] | None = None
+
+
+class AmendmentCoverageConfirmationResponse(BaseModel):
+    success: Literal[True]
+    coverage_confirmation: AmendmentCoverageConfirmation
+
+
 def _err(exc: AmendmentRevisionApiError) -> HTTPException:
     return HTTPException(status_code=exc.status_code, detail=exc.to_dict())
 
@@ -85,6 +115,44 @@ def _invalid_request(exc: ValidationError) -> HTTPException:
             "details": exc.errors(include_url=False),
         },
     )
+
+
+@router.post(
+    "/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation",
+    response_model=AmendmentCoverageConfirmationResponse,
+    response_model_exclude_unset=True,
+    responses={
+        403: {"description": "The current actor lacks amendment coverage permission."},
+        404: {"description": "The amendment or Test Card is absent from this Board."},
+        409: {"description": "The submitted evidence did not satisfy the coverage gate."},
+    },
+)
+async def confirm_amendment_coverage(
+    board_id: str,
+    amendment_id: str,
+    payload: AmendmentCoverageConfirmationRequest,
+    db: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_principal),
+) -> dict[str, Any]:
+    """Confirm coverage using the current evidence bound to the amendment."""
+    try:
+        result = await ConfirmAmendmentCoverageUseCase().execute(
+            ConfirmAmendmentCoverageCommand(
+                board_id=board_id,
+                amendment_id=amendment_id,
+                regression_test_task_id=payload.regression_test_task_id,
+                regression_scenario_id=payload.regression_scenario_id,
+            ),
+            actor=RESTAdapterContract.actor_from_principal(principal, board_id=board_id),
+            uow=db,
+        )
+    except AmendmentCoverageNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except (CardOperationError, GateContractError) as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.to_dict()) from exc
+    except (PermissionDeniedError, ValueError) as exc:
+        raise RESTAdapterContract.http_error(exc) from exc
+    return {"success": True, "coverage_confirmation": result.coverage_confirmation}
 
 
 @router.post("/boards/{board_id}/bugs/{bug_id}/amendment-revisions")

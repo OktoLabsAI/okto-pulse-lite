@@ -3,8 +3,7 @@
 // Sibling of BugWorkflowRemediationPanel: that panel summarizes the gate +
 // candidate scenarios; THIS panel shows Path A / Path B as DISTINCT
 // concepts, the amendment lineage + coverage states, reason codes, and the SAFE
-// remediation actions (create amendment / associate revision / open resolver
-// details). It NEVER offers a skip/bypass/override — the gate is only remediated.
+// remediation actions for lineage and evidence.
 import { useState } from 'react';
 import { AlertCircle, Check, ChevronDown, ChevronRight, Link2, Plus } from 'lucide-react';
 
@@ -81,18 +80,22 @@ export function PathBRemediationPanel({
   bugRegressionPreview,
   onCreateAmendment,
   onAssociate,
+  onConfirmCoverage,
   busy = false,
   canCreate = true,
   canAssociate = true,
+  canConfirmCoverage = true,
 }: {
   revisions: AmendmentRevision[];
   pathBResolution: AmendmentPathBResolution | null;
   bugRegressionPreview: BugRegressionScenarioPreview | null;
   onCreateAmendment: () => void;
   onAssociate: (amendmentId: string) => void;
+  onConfirmCoverage?: (amendmentId: string, testTaskId: string, scenarioId: string) => void;
   busy?: boolean;
   canCreate?: boolean;
   canAssociate?: boolean;
+  canConfirmCoverage?: boolean;
 }) {
   const [showResolver, setShowResolver] = useState(false);
 
@@ -110,6 +113,13 @@ export function PathBRemediationPanel({
   const missingLinks = pathBResolution?.missing_links ?? [];
   const safeActions = pathBResolution?.safe_next_actions ?? [];
   const rejected = pathBResolution?.rejected_scenarios ?? [];
+  const pendingRevision = pathBResolution?.coverage_state === 'coverage_pending'
+    && safeActions.includes('confirm_validator_coverage')
+    ? revisions.find((rev) => rev.id === pathBResolution.amendment_revision_id)
+    : undefined;
+  const pendingScenarios = pendingRevision?.regression_scenario_ids.filter(
+    (id) => pathBResolution?.coverage_pending_scenarios?.includes(id),
+  ) ?? [];
 
   return (
     <div
@@ -220,7 +230,19 @@ export function PathBRemediationPanel({
             )}
           </div>
 
-          {/* Safe actions (FR5: NO skip/bypass — create/associate only, user click) */}
+          {onConfirmCoverage && pendingRevision && pendingScenarios.length > 0
+            && pendingRevision.regression_test_task_ids.length > 0 && (
+              <CoverageConfirmation
+                key={pendingRevision.id}
+                testTaskIds={pendingRevision.regression_test_task_ids}
+                scenarioIds={pendingScenarios}
+                disabled={busy || !canConfirmCoverage}
+                onConfirm={(testTaskId, scenarioId) =>
+                  onConfirmCoverage(pendingRevision.id, testTaskId, scenarioId)}
+              />
+          )}
+
+          {/* Remediation actions require a user click. */}
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -264,5 +286,60 @@ export function PathBRemediationPanel({
         </>
       )}
     </div>
+  );
+}
+
+function CoverageConfirmation({
+  testTaskIds,
+  scenarioIds,
+  disabled,
+  onConfirm,
+}: {
+  testTaskIds: string[];
+  scenarioIds: string[];
+  disabled: boolean;
+  onConfirm: (testTaskId: string, scenarioId: string) => void;
+}) {
+  const [testTaskId, setTestTaskId] = useState('');
+  const [scenarioId, setScenarioId] = useState('');
+  const selectedTask = testTaskIds.includes(testTaskId) ? testTaskId : '';
+  const selectedScenario = scenarioIds.includes(scenarioId) ? scenarioId : '';
+
+  return (
+    <fieldset disabled={disabled} className="space-y-2 rounded border border-gray-200 p-3 text-xs dark:border-gray-700">
+      <legend className="px-1 font-semibold">Regression evidence</legend>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <label className="flex min-w-0 flex-col gap-1">
+          Regression Test Card
+          <select
+            value={selectedTask}
+            onChange={(event) => setTestTaskId(event.target.value)}
+            className="rounded border border-gray-300 bg-transparent p-1 dark:border-gray-600"
+          >
+            <option value="">Select a Test Card</option>
+            {testTaskIds.map((id) => <option key={id} value={id}>{id}</option>)}
+          </select>
+        </label>
+        <label className="flex min-w-0 flex-col gap-1">
+          Regression scenario
+          <select
+            value={selectedScenario}
+            onChange={(event) => setScenarioId(event.target.value)}
+            className="rounded border border-gray-300 bg-transparent p-1 dark:border-gray-600"
+          >
+            <option value="">Select a scenario</option>
+            {scenarioIds.map((id) => <option key={id} value={id}>{id}</option>)}
+          </select>
+        </label>
+      </div>
+      <button
+        type="button"
+        disabled={!selectedTask || !selectedScenario}
+        onClick={() => onConfirm(selectedTask, selectedScenario)}
+        className="rounded border border-gray-300 px-2 py-1 font-medium disabled:opacity-50 dark:border-gray-600"
+      >
+        Confirm coverage
+      </button>
+    </fieldset>
   );
 }
