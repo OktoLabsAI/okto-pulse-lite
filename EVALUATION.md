@@ -38,5 +38,11 @@ three failures. The full Lite frontend suite passed 3,109 tests across
 
 Tool calls, token cost, model completion, guidance correctness, latency and
 error rate remain pending for the three local model scenarios in the plan.
-The available Hugging Face cache contains a MiniLM embedding model. A
-generative model was unavailable in the validation environment.
+The local preflight loaded the pinned Qwen3.5 4B Q4_K_M model in llama.cpp
+on an RTX 3070 Laptop GPU with a 65,536-token context. The model returned
+one structured tool call with the expected arguments in 55.25 seconds.
+The model server reported 282 prompt and 27 completion tokens for that
+request. The preflight covered local inference and tool-call parsing.
+[Preflight measurements](inventory/r5-local-model-preflight.json) ·
+[Pinned model](https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/tree/8d43d974efc48399cb58957ad49c8b26bf5a109c) ·
+[Runtime release](https://github.com/ggml-org/llama.cpp/releases/tag/b12556).
