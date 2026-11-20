@@ -134,6 +134,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_single_agent_spec_execution.py": {
+        "test_one_agent_preserves_assessments_and_evidence_through_spec_done",
+    },
     "tests/test_native_br_verification_reuse.py": {
         "test_blocking_condition_reuses_one_test_card_and_authenticated_run",
     },
@@ -1338,6 +1341,33 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "pyproject.toml"): (
+        "M01/R07", "Consolidate Core package metadata and dependencies into the sole root distribution.",
+    ),
+    ("core", "uv.lock"): (
+        "M01/R07", "Consolidate the Core resolution into the root lock for the single distribution.",
+    ),
+    ("community", "frontend/package.json"): (
+        "M01/R07/A1-10", "Generate and verify Mermaid preview assets with the existing frontend build and test commands.",
+    ),
+    ("community", "frontend/tests/e2e/lineage-without-sprints.spec.ts"): (
+        "K03/K04/K17/A1-11", "Exercise the board activation and revision probes while retaining the lineage navigation and read-side assertions.",
+    ),
+    ("community", "scripts/benchmark_readiness_fixture.py"): (
+        "M01/K17", "Resolve the retained readiness benchmark imports in the consolidated package layout.",
+    ),
+    ("community", "scripts/check_readiness_rollback.py"): (
+        "M01/K17", "Run the original rollback assessment from the monorepo source root.",
+    ),
+    ("community", "scripts/stress_readiness_fixture.py"): (
+        "M01/K17", "Resolve the retained readiness stress fixture imports in the consolidated package layout.",
+    ),
+    ("community", "tests/repo_layout.py"): (
+        "M01/K17", "Allow fixture source resolution from the monorepo and retain the paired checkout fallback.",
+    ),
+    ("community", "tests/test_single_agent_spec_execution.py"): (
+        "M01/K15/K17/A1-05", "Use the fixture database to reserve native verification while retaining the full MCP Draft-to-Done flow.",
+    ),
     ("community", "tests/test_native_br_verification_reuse.py"): (
         "K15/K17/A1-05", "Exercise native reservation, authenticated publication and shared verification across the delivery obligations.",
     ),
@@ -1959,7 +1989,7 @@ FILE_DELTAS = {
     ("community", "pyproject.toml"): ("M01/R07", "Merge package metadata, dependencies, entry points and wheel contents."),
     ("community", "uv.lock"): ("M01/R07", "Resolve the single distribution and retain the pinned runtime dependency versions."),
     ("community", "build.sh"): ("M01/R07", "Build one wheel and verify the packaged frontend."),
-    ("community", ".github/workflows/ci.yml"): ("M01/R07", "Validate the merged sources and run F16 from the installed Lite wheel."),
+    ("community", ".github/workflows/ci.yml"): ("M01/R07", "Validate the census and matrix, exercise merged sources and run F16 from the installed Lite wheel."),
     ("community", ".github/workflows/release.yml"): ("M01/M02/M12/R07/R08", "Gate the Lite wheel and image on the same tag, including installed F16, the Lite MCP contract and cold startup."),
     ("community", "tests/test_release_artifact_gate.py"): ("M01/R07", "Keep the historical paired probes under test and qualify the current distribution through the single-wheel workflow."),
     ("community", "tests/test_global_discovery_recovery_installed_e2e.py"): ("M01/R07", "Pin the native registry to the measured Core v0.4.3 inventory for installed recovery verification."),

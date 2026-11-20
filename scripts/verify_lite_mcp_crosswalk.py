@@ -66,7 +66,7 @@ async def reject_dispatch(*_args, **_kwargs):
     raise AssertionError("Catalog inspection must not dispatch tools or open a unit of work")
 
 
-async def measure_registries() -> tuple[dict, dict, dict, set[str]]:
+async def measure_registries() -> tuple[dict, dict, dict, set[str], dict[str, str]]:
     with TemporaryDirectory(prefix="pulse-lite-mcp-crosswalk-") as tmp:
         # This entry point runs in its own interpreter. All writable paths resolve
         # inside the disposable home even if the shell configures another store.
@@ -115,7 +115,13 @@ async def measure_registries() -> tuple[dict, dict, dict, set[str]]:
             for route in api_routes
             for method in route.methods
         }
-        return native_schemas, public, app.openapi(), registered_routes
+        framework_routes = {
+            f"{method}:{route.path}": route.endpoint.__name__
+            for route in app.routes
+            if getattr(getattr(route, "endpoint", None), "__module__", None) == "fastapi.applications"
+            for method in route.methods
+        }
+        return native_schemas, public, app.openapi(), registered_routes, framework_routes
 
 
 def changed_paths(before, after, prefix: str = "") -> list[str]:
@@ -176,7 +182,9 @@ def schema_field_changes(before: dict, after: dict, pointers: list[str]) -> list
     return fields
 
 
-def check_rest_contract(root: Path, installed: dict, registered_routes: set[str]) -> dict:
+def check_rest_contract(
+    root: Path, installed: dict, registered_routes: set[str], framework_routes: dict[str, str],
+) -> dict:
     baseline_path = root / "inventory" / "baseline-openapi.json"
     baseline = read_json(baseline_path)
     original, candidate = openapi_operations(baseline), openapi_operations(installed)
@@ -186,6 +194,17 @@ def check_rest_contract(root: Path, installed: dict, registered_routes: set[str]
         key.removeprefix(ROUTE_PREFIXES[0]) for key in matrix if key.startswith(ROUTE_PREFIXES[0])
     }
     source_operation_keys = {route.replace(":path}", "}"): route for route in source_registrations}
+    with (root / "inventory/api_routes.csv").open(encoding="utf-8", newline="") as stream:
+        baseline_framework = {
+            f"{row['method']}:{row['route']}": row["handler"] for row in csv.DictReader(stream)
+            if row["repository"] == "dependency"
+        }
+    if framework_routes != baseline_framework:
+        changed_framework = sorted(
+            key for key in framework_routes.keys() | baseline_framework.keys()
+            if framework_routes.get(key) != baseline_framework.get(key)
+        )
+        raise ValueError(f"Changed framework REST registrations: {changed_framework}")
     expected_additions = {
         key.removeprefix(ROUTE_PREFIXES[1]) for key in matrix if key.startswith(ROUTE_PREFIXES[1])
         if matrix[key]["disposition"] == "MODIFY"
@@ -244,6 +263,9 @@ def check_rest_contract(root: Path, installed: dict, registered_routes: set[str]
         "installed_openapi_canonical_sha256": sha256(json.dumps(installed, sort_keys=True).encode()).hexdigest(),
         "baseline_route_registrations": len(source_registrations),
         "installed_route_registrations": len(registered_routes),
+        "framework_registrations": dict(sorted(framework_routes.items())),
+        "baseline_route_registrations_including_framework": len(source_registrations) + len(baseline_framework),
+        "installed_route_registrations_including_framework": len(registered_routes) + len(framework_routes),
         "preserved_registrations_outside_openapi": sorted(
             registration for key, registration in source_operation_keys.items() if key not in original
         ),
@@ -329,7 +351,7 @@ def main() -> None:
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--rest-report", type=Path)
     args = parser.parse_args()
-    native, public, openapi, routes = asyncio.run(measure_registries())
+    native, public, openapi, routes, framework_routes = asyncio.run(measure_registries())
     report = check_crosswalk(args.source_root, native, public, openapi["paths"])
     with args.wheel.open("rb") as stream:
         wheel_digest = file_digest(stream, "sha256").hexdigest()
@@ -346,7 +368,7 @@ def main() -> None:
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Checked all {report['baseline_tool_count']} pinned names and {len(report['public_tools'])} installed public tools")
     if args.rest_report:
-        rest = check_rest_contract(args.source_root, openapi, routes)
+        rest = check_rest_contract(args.source_root, openapi, routes, framework_routes)
         rest.update({
             **provenance,
             "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked.",

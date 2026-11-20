@@ -1,0 +1,206 @@
+"""Check that the frozen inventories, change matrix and coverage index agree."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import csv
+from hashlib import file_digest
+import json
+from pathlib import Path
+
+from lite_baseline_inventory import BASELINES, ROOT, write_json
+
+
+INVENTORY = Path("inventory")
+SOURCE_TABLES = (
+    "architecture", "domain", "files", "frontend_test_files",
+    "gate_candidates", "resource_candidates", "test_baseline",
+)
+DISPOSITIONS = {"KEEP", "MODIFY", "REMOVE", "UNDECIDED_BLOCKING"}
+
+
+def indexed_csv(root: Path, path: Path) -> dict[str, dict]:
+    with (root / path).open(encoding="utf-8", newline="") as stream:
+        rows: dict[str, dict] = {}
+        for row in csv.DictReader(stream):
+            identity = row["id"]
+            if not identity or identity in rows:
+                raise ValueError(f"{path} has a missing or duplicate ID: {identity!r}")
+            rows[identity] = row
+    return rows
+
+
+def same_ids(label: str, expected, actual) -> None:
+    expected_ids, actual_ids = set(expected), set(actual)
+    missing, extra = expected_ids - actual_ids, actual_ids - expected_ids
+    if missing or extra:
+        raise ValueError(f"{label}: missing {sorted(missing)[:10]}, extra {sorted(extra)[:10]}")
+
+
+def require_fields(label: str, recorded: dict, expected: dict) -> None:
+    if any(recorded.get(field) != value for field, value in expected.items()):
+        raise ValueError(f"{label} disagrees with {expected}")
+
+
+def verify(root: Path) -> dict:
+    def document(name: str) -> dict:
+        return json.loads((root / INVENTORY / name).read_bytes())
+
+    origins = document("baseline-identity.json")["origins"]
+    same_ids("Pinned editions", BASELINES, origins)
+    for edition, (_, commit, tree) in BASELINES.items():
+        require_fields(edition, origins[edition], {"git_commit": commit, "git_tree": tree, "version": "0.4.3"})
+
+    snapshots = {
+        name: indexed_csv(root, INVENTORY / f"{name}.csv") for name in SOURCE_TABLES
+    }
+    source = indexed_csv(root, INVENTORY / "SOURCE_CHANGE_MATRIX.csv")
+    all_source = {key: row for table in snapshots.values() for key, row in table.items()}
+    same_ids("Frozen source matrix", all_source, source)
+    counts = {name: len(rows) for name, rows in snapshots.items()}
+    if len(all_source) != sum(counts.values()):
+        raise ValueError("Frozen source inventories share IDs")
+    require_fields("Source census", document("source-census.json"), {
+        "counts": counts, "total": len(all_source),
+        "dispositions": dict(Counter(row["disposition"] for row in source.values())),
+    })
+
+    files = snapshots["files"]
+    file_counts = Counter(row["repository"] for row in files.values())
+    same_ids("Editions in file inventory", BASELINES, file_counts)
+    for edition in BASELINES:
+        require_fields(f"{edition} file count", origins[edition], {"files": file_counts[edition]})
+    for identity, row in all_source.items():
+        edition, path = row["repository"], row["path"]
+        if f"files:{edition}:{path}" not in files:
+            raise ValueError(f"Frozen source row {identity} does not refer to an inventoried file")
+        require_fields(identity, source[identity], {
+            "repository": edition, "path": path, "symbol": row["symbol"],
+        })
+
+    tools = indexed_csv(root, INVENTORY / "mcp_tools.csv")
+    routes = indexed_csv(root, INVENTORY / "api_routes.csv")
+    resources = indexed_csv(root, INVENTORY / "resources.csv")
+    ui = indexed_csv(root, INVENTORY / "ui_components.csv")
+    gates = indexed_csv(root, Path("GATE_MATRIX.csv"))
+    addendum = indexed_csv(root, INVENTORY / "r5-addendum-crosswalk.csv")
+    crosswalk = indexed_csv(root, Path("MCP_TOOL_CROSSWALK.csv"))
+    same_ids("MCP crosswalk", tools, crosswalk)
+    schemas = document("baseline-mcp-schemas.json")
+    same_ids("Pinned MCP schemas", (row["name"] for row in tools.values()), schemas)
+    for identity, tool in tools.items():
+        require_fields(identity, crosswalk[identity], {
+            "old_tool": tool["name"], "origin_path": tool["path"], "schema_baseline": tool["schema"],
+        })
+    recorded_resources = {row["uri"] for row in resources.values() if row["id"].startswith("mcp_resource:")}
+    same_ids("Pinned MCP resources", document("baseline-mcp-resources.json"), recorded_resources)
+
+    app_routes = {key for key, row in routes.items() if row["repository"] == "community"}
+    framework_routes = {
+        f"{row['method']}:{row['route']}" for row in routes.values() if row["repository"] == "dependency"
+    }
+    if len(routes) != len(app_routes) + len(framework_routes):
+        raise ValueError("REST inventory has routes outside the application and framework registrations")
+    require_fields("Pinned registry counts", document("baseline-contract-counts.json"), {
+        "core_and_transport_tool_count": len(tools),
+        "community_resource_count": len(recorded_resources),
+        "http_route_method_count": len(routes),
+        "websocket_route_count": len(document("baseline-websockets.json")),
+    })
+
+    for row in ui.values():
+        file_id = f"files:community:{row['path']}"
+        require_fields(row["id"], row, {"git_blob": files[file_id]["git_blob"]})
+    matrix = indexed_csv(root, Path("CHANGE_MATRIX.csv"))
+    additions = {key for key, row in matrix.items() if row["repository"] == "lite"}
+    for identity in additions:
+        if not identity.startswith(("files:lite:", "api_routes:lite:")) or not (root / matrix[identity]["path"]).is_file():
+            raise ValueError(f"Declared Lite addition does not resolve to a source file: {identity}")
+    expected_ids = source.keys() | tools.keys() | routes.keys() | resources.keys() | ui.keys() | gates.keys() | addendum.keys()
+    same_ids("Change matrix", expected_ids | additions, matrix)
+
+    for table, symbol_field in ((source, "symbol"), (routes, "handler"), (tools, "handler"),
+                               (ui, "symbol"), (resources, "symbol"), (addendum, "baseline_symbol")):
+        for identity, row in table.items():
+            expected = {"path": row["path"]}
+            if identity in tools:
+                expected["symbol"] = row["name"]
+            elif identity in resources and not row[symbol_field]:
+                expected["symbol"] = row["id"] if row["id"].startswith("mcp_resource:") else ""
+            else:
+                expected["symbol"] = row[symbol_field]
+            if identity not in tools:
+                expected["repository"] = row["repository"]
+            require_fields(identity, matrix[identity], expected)
+    for identity, gate in gates.items():
+        require_fields(identity, matrix[identity], {
+            "disposition": gate["disposition"], "authority": gate["authority"],
+        })
+
+    coverage = document("feature-preservation-coverage.json")
+    entries = coverage["surfaces"]
+    same_ids("Preservation coverage index", matrix, entries)
+    dispositions = Counter()
+    evidence_paths: set[str] = set()
+    entries_with_evidence = Counter()
+    for identity, row in matrix.items():
+        disposition = row["disposition"]
+        if disposition not in DISPOSITIONS:
+            raise ValueError(f"Invalid disposition for {identity}: {disposition}")
+        if disposition in {"MODIFY", "REMOVE"} and (
+            row["authority"] in {"", "DEFAULT KEEP"} or not row["justification"].strip()
+        ):
+            raise ValueError(f"Changed surface has no authority or justification: {identity}")
+        require_fields(identity, entries[identity], {"disposition": disposition})
+        dispositions[disposition] += 1
+        evidence = entries[identity]["evidence"]
+        if not isinstance(evidence, list) or any(not isinstance(path, str) for path in evidence):
+            raise ValueError(f"Invalid evidence references for {identity}")
+        if evidence:
+            entries_with_evidence[disposition] += 1
+            evidence_paths.update(evidence)
+    declared_counts = coverage["dispositions"]
+    if (set(declared_counts) - DISPOSITIONS or
+            any(declared_counts.get(name, 0) != dispositions[name] for name in DISPOSITIONS)):
+        raise ValueError("Preservation coverage disposition counts disagree with the matrix")
+    if coverage["total_inventory"] != len(matrix):
+        raise ValueError("Preservation coverage total disagrees with the matrix")
+    for name in evidence_paths:
+        path = (root / name).resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            raise ValueError(f"Missing preservation evidence: {name}")
+
+    with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
+        matrix_sha256 = file_digest(stream, "sha256").hexdigest()
+    return {
+        "matrix_sha256": matrix_sha256,
+        "baseline_git_files": dict(file_counts),
+        "source_inventory_counts": counts,
+        "derived_inventories": {
+            "rest_application_registrations": len(app_routes),
+            "rest_framework_registrations": sorted(framework_routes),
+            "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
+            "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
+            "addendum_rows": len(addendum), "lite_additions": len(additions),
+        },
+        "matrix_rows": len(matrix),
+        "matrix_dispositions": dict(dispositions),
+        "rows_with_evidence_links": dict(entries_with_evidence),
+        "distinct_evidence_paths": len(evidence_paths),
+        "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    report = verify(ROOT)
+    if args.output:
+        write_json(args.output, report)
+    print(f"Verified {report['matrix_rows']} matrix and inventory identities")
+
+
+if __name__ == "__main__":
+    main()

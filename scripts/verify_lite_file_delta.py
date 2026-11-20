@@ -1,0 +1,155 @@
+"""Audit pinned Git files against the declared source and packaging deltas."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import csv
+from hashlib import sha256
+from io import StringIO
+import json
+from pathlib import Path
+import subprocess
+
+from lite_baseline_inventory import BASELINES, ROOT, git, tree_files, write_json
+from lite_relocate_sources import transform
+
+
+PACKAGE_PATHS = {"core": "src/core/", "community": "src/pulse_lite/"}
+CONSOLIDATED_CORE_FILES = {"pyproject.toml", "uv.lock"}
+
+
+def destination(edition: str, path: str) -> str:
+    prefix = f"src/okto_pulse/{edition}/"
+    if path.startswith(prefix):
+        return PACKAGE_PATHS[edition] + path.removeprefix(prefix)
+    if edition == "core" and path not in CONSOLIDATED_CORE_FILES:
+        return f"upstream/core/{path}"
+    return path
+
+
+def read_blobs(identifiers: set[str]) -> dict[str, bytes]:
+    order = sorted(identifiers)
+    requests = "".join(f"{oid}\n" for oid in order).encode()
+    output = subprocess.check_output(["git", "-C", str(ROOT), "cat-file", "--batch"], input=requests)
+    blobs = {}
+    offset = 0
+    for oid in order:
+        header_end = output.index(b"\n", offset)
+        returned, kind, size = output[offset:header_end].decode().split()
+        if returned != oid or kind != "blob":
+            raise ValueError(f"Expected Git blob {oid}, received {returned} {kind}")
+        end = header_end + 1 + int(size)
+        blobs[oid] = output[header_end + 1:end]
+        offset = end + 1
+    if offset != len(output):
+        raise ValueError("Unexpected additional Git blob data")
+    return blobs
+
+
+def relocation_witness(before: bytes, row: dict) -> bool:
+    if row["authority"] != "M01":
+        return False
+    # The manifest was generated from working copies on Windows. Git stores
+    # some of those files with LF while the recorded bytes used CRLF.
+    crlf = before.replace(b"\n", b"\r\n") if b"\r\n" not in before else before
+    return any(
+        sha256(payload).hexdigest() == row["sha256_before"]
+        and sha256(transform(payload)).hexdigest() == row["sha256_after"]
+        for payload in (before, crlf)
+    )
+
+
+def committed_csv(commit: str, path: str) -> list[dict]:
+    return list(csv.DictReader(StringIO(git("show", f"{commit}:{path}").decode())))
+
+
+def verify(candidate: str) -> dict:
+    commit = git("rev-parse", "--verify", "--end-of-options", f"{candidate}^{{commit}}").decode().strip()
+    original = {edition: tree_files(baseline) for edition, (_, baseline, _) in BASELINES.items()}
+    current = tree_files(commit)
+    matrix = {row["id"]: row for row in committed_csv(commit, "CHANGE_MATRIX.csv")}
+    relocations = {row["path"]: row for row in committed_csv(commit, "inventory/module-relocation.csv")}
+    blob_ids = set()
+    comparisons = []
+    for edition, files in original.items():
+        for path, old in files.items():
+            target = destination(edition, path)
+            identity = f"files:{edition}:{path}"
+            row = matrix[identity]
+            if row["repository"] != edition or row["path"] != path:
+                raise ValueError(f"Incorrect source identity for {identity}")
+            new = current.get(target)
+            comparisons.append((row, target, old, new))
+            if new and old != new and target in relocations:
+                blob_ids.update((old[1], new[1]))
+
+    blobs = read_blobs(blob_ids)
+    outcomes: dict[str, Counter] = {}
+    remaining = []
+    m01_followup = []
+    for row, target, old, new in comparisons:
+        disposition = row["disposition"]
+        relocation = relocations.get(target)
+        if new is None:
+            change = "destination_missing"
+        elif old == new:
+            change = "identical"
+        elif relocation is not None:
+            before = blobs[old[1]]
+            after = blobs[new[1]]
+            namespace = old[0] == new[0] and transform(before) == after
+            attested = relocation_witness(before, relocation)
+            if namespace and attested:
+                change = "recorded_namespace_rewrite"
+            elif namespace:
+                change = "namespace_rewrite_without_matching_manifest"
+            else:
+                change = "further_changes_after_namespace_rewrite" if attested else "changed_with_unmatched_manifest"
+        else:
+            change = "changed"
+        if disposition not in outcomes:
+            outcomes[disposition] = Counter()
+        outcomes[disposition][change] += 1
+        record = {
+            "id": row["id"], "candidate_path": target, "authority": row["authority"],
+            "observed": change, "baseline_blob": old[1], "candidate_blob": new[1] if new else None,
+        }
+        if change not in {"identical", "recorded_namespace_rewrite"}:
+            if disposition == "KEEP":
+                remaining.append(record)
+            elif row["authority"] == "M01":
+                m01_followup.append(record)
+
+    return {
+        "candidate_commit": commit,
+        "change_matrix_git_blob": current["CHANGE_MATRIX.csv"][1],
+        "pinned_git_files": sum(len(files) for files in original.values()),
+        "pinned_file_outcomes": {key: dict(value) for key, value in outcomes.items()},
+        "keep_files_requiring_review": remaining,
+        "m01_files_requiring_review_beyond_namespace_rewrite": m01_followup,
+        "scope": (
+            "Git modes and blobs at the pinned source paths and established destinations. "
+            "Namespace rewrites are checked against the existing relocation manifest. "
+            "Semantic equivalence and authorized changes beyond those rewrites require separate evidence."
+        ),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", default="HEAD")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    result = verify(args.candidate)
+    if args.output:
+        write_json(args.output, result)
+    print(json.dumps({
+        "pinned_files": result["pinned_git_files"],
+        "keep_files_requiring_review": len(result["keep_files_requiring_review"]),
+        "m01_files_requiring_review": len(result["m01_files_requiring_review_beyond_namespace_rewrite"]),
+    }))
+
+
+if __name__ == "__main__":
+    main()

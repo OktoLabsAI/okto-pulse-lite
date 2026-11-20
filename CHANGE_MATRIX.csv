@@ -4206,7 +4206,7 @@ files:community:.gitattributes,community,.gitattributes,,MODIFY,M01,Keep package
 files:community:.github/CODEOWNERS,community,.github/CODEOWNERS,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/dependabot.yml,community,.github/dependabot.yml,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/pull_request_template.md,community,.github/pull_request_template.md,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:.github/workflows/ci.yml,community,.github/workflows/ci.yml,,MODIFY,M01/R07,Validate the merged sources and run F16 from the installed Lite wheel.
+files:community:.github/workflows/ci.yml,community,.github/workflows/ci.yml,,MODIFY,M01/R07,"Validate the census and matrix, exercise merged sources and run F16 from the installed Lite wheel."
 files:community:.github/workflows/claude-code-review.yml,community,.github/workflows/claude-code-review.yml,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/workflows/claude.yml,community,.github/workflows/claude.yml,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/workflows/release.yml,community,.github/workflows/release.yml,,MODIFY,M01/M02/M12/R07/R08,"Gate the Lite wheel and image on the same tag, including installed F16, the Lite MCP contract and cold startup."
@@ -4819,7 +4819,7 @@ files:community:frontend/explore2.spec.ts,community,frontend/explore2.spec.ts,,K
 files:community:frontend/index.html,community,frontend/index.html,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/nginx.conf,community,frontend/nginx.conf,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/package-lock.json,community,frontend/package-lock.json,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:frontend/package.json,community,frontend/package.json,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:frontend/package.json,community,frontend/package.json,,MODIFY,M01/R07/A1-10,Generate and verify Mermaid preview assets with the existing frontend build and test commands.
 files:community:frontend/playwright.architecture.config.ts,community,frontend/playwright.architecture.config.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/playwright.config.ts,community,frontend/playwright.config.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/playwright.installed-delivery.config.ts,community,frontend/playwright.installed-delivery.config.ts,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -5583,7 +5583,7 @@ files:community:frontend/tests/e2e/historical-context.spec.ts,community,frontend
 files:community:frontend/tests/e2e/installed-delivery.spec.ts,community,frontend/tests/e2e/installed-delivery.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts,community,frontend/tests/e2e/kg-canvas-auto-update.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/e2e/kg-health.spec.ts,community,frontend/tests/e2e/kg-health.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts,community,frontend/tests/e2e/lineage-without-sprints.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts,community,frontend/tests/e2e/lineage-without-sprints.spec.ts,,MODIFY,K03/K04/K17/A1-11,Exercise the board activation and revision probes while retaining the lineage navigation and read-side assertions.
 files:community:frontend/tests/e2e/onboarding.spec.ts,community,frontend/tests/e2e/onboarding.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/e2e/readiness-persisted.spec.ts,community,frontend/tests/e2e/readiness-persisted.spec.ts,,MODIFY,M05,Open persisted readiness through the existing Details control and verify scope denial at the Delivery summary.
 files:community:frontend/tests/fixtures/architecture-canvas.html,community,frontend/tests/fixtures/architecture-canvas.html,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -5660,12 +5660,12 @@ files:community:output/task-delivery-regression-2.json,community,output/task-del
 files:community:output/task-delivery-regression-3.json,community,output/task-delivery-regression-3.json,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:output/task-delivery-regression.json,community,output/task-delivery-regression.json,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:pyproject.toml,community,pyproject.toml,,MODIFY,M01/R07,"Merge package metadata, dependencies, entry points and wheel contents."
-files:community:scripts/benchmark_readiness_fixture.py,community,scripts/benchmark_readiness_fixture.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:scripts/benchmark_readiness_fixture.py,community,scripts/benchmark_readiness_fixture.py,,MODIFY,M01/K17,Resolve the retained readiness benchmark imports in the consolidated package layout.
 files:community:scripts/benchmark_write_overhead.py,community,scripts/benchmark_write_overhead.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/benchmarks/README.md,community,scripts/benchmarks/README.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/benchmarks/test_native_delivery.py,community,scripts/benchmarks/test_native_delivery.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/build-community-release.sh,community,scripts/build-community-release.sh,,MODIFY,M01/R07,Route the former release build command to the single Lite wheel builder.
-files:community:scripts/check_readiness_rollback.py,community,scripts/check_readiness_rollback.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:scripts/check_readiness_rollback.py,community,scripts/check_readiness_rollback.py,,MODIFY,M01/K17,Run the original rollback assessment from the monorepo source root.
 files:community:scripts/compare_mcp_measurements.py,community,scripts/compare_mcp_measurements.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/inspect_readiness_runtime.py,community,scripts/inspect_readiness_runtime.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/measure_m4_non_public_vector_indexes.py,community,scripts/measure_m4_non_public_vector_indexes.py,,MODIFY,M01/K09/K17,Resolve the consolidated Core and Lite source trees when recording the native Grafx measurements.
@@ -5679,7 +5679,7 @@ files:community:scripts/r05e_community_preservation_smoke.py,community,scripts/r
 files:community:scripts/release_artifact_gate.py,community,scripts/release_artifact_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/release_mcp_smoke.py,community,scripts/release_mcp_smoke.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/release_runtime_matrix_probe.py,community,scripts/release_runtime_matrix_probe.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:scripts/stress_readiness_fixture.py,community,scripts/stress_readiness_fixture.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:scripts/stress_readiness_fixture.py,community,scripts/stress_readiness_fixture.py,,MODIFY,M01/K17,Resolve the retained readiness stress fixture imports in the consolidated package layout.
 files:community:scripts/upgrade_readiness_schema.py,community,scripts/upgrade_readiness_schema.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/validate_readiness_upgrade.py,community,scripts/validate_readiness_upgrade.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/verify_readiness_previous_binary.py,community,scripts/verify_readiness_previous_binary.py,,MODIFY,M01/M12,Upgrade a disposable copy with Lite and verify the previous Community and Core binary versions.
@@ -6140,7 +6140,7 @@ files:community:tests/logical_transfer_matrix_support.py,community,tests/logical
 files:community:tests/mpulse7_gate_support.py,community,tests/mpulse7_gate_support.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/native_contract_distribution_probe.py,community,tests/native_contract_distribution_probe.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/predecessor_export_probe.py,community,tests/predecessor_export_probe.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/repo_layout.py,community,tests/repo_layout.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/repo_layout.py,community,tests/repo_layout.py,,MODIFY,M01/K17,Allow fixture source resolution from the monorepo and retain the paired checkout fallback.
 files:community:tests/spec_validation_fixtures.py,community,tests/spec_validation_fixtures.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/task_delivery_scenario_runner.py,community,tests/task_delivery_scenario_runner.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/telemetry_behavioral/conftest.py,community,tests/telemetry_behavioral/conftest.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -6781,7 +6781,7 @@ files:community:tests/test_seed_demo.py,community,tests/test_seed_demo.py,,MODIF
 files:community:tests/test_semantic_subject_concurrent_qa_answers.py,community,tests/test_semantic_subject_concurrent_qa_answers.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_serve_lock.py,community,tests/test_serve_lock.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_shutdown_signal_ownership.py,community,tests/test_shutdown_signal_ownership.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_single_agent_spec_execution.py,community,tests/test_single_agent_spec_execution.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_single_agent_spec_execution.py,community,tests/test_single_agent_spec_execution.py,,MODIFY,M01/K15/K17/A1-05,Use the fixture database to reserve native verification while retaining the full MCP Draft-to-Done flow.
 files:community:tests/test_ska_permission_lineage_adapter.py,community,tests/test_ska_permission_lineage_adapter.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_ska_structured_spec_snapshot.py,community,tests/test_ska_structured_spec_snapshot.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_skb31_semantic_guideline_v2_openapi_drift.py,community,tests/test_skb31_semantic_guideline_v2_openapi_drift.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -7389,7 +7389,7 @@ files:core:docs/pulse-simplification/public-surfaces-f4-live.json,core,docs/puls
 files:core:docs/pulse-simplification/public-surfaces-f4-post-tuning.json,core,docs/pulse-simplification/public-surfaces-f4-post-tuning.json,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:docs/pulse-simplification/surface-inventory-2026-09-19.json,core,docs/pulse-simplification/surface-inventory-2026-09-19.json,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:docs/runbooks/metrics_publish_health_triage.md,core,docs/runbooks/metrics_publish_health_triage.md,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:pyproject.toml,core,pyproject.toml,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:pyproject.toml,core,pyproject.toml,,MODIFY,M01/R07,Consolidate Core package metadata and dependencies into the sole root distribution.
 files:core:scripts/check_markdown_links.py,core,scripts/check_markdown_links.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:scripts/fix_spec_ac_split.py,core,scripts/fix_spec_ac_split.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:scripts/r05e_prepare_wheelhouse.py,core,scripts/r05e_prepare_wheelhouse.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9537,7 +9537,7 @@ files:core:tests/test_verification_plan.py,core,tests/test_verification_plan.py,
 files:core:tests/test_verification_report.py,core,tests/test_verification_report.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_workspace_revisions_contract.py,core,tests/test_workspace_revisions_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/testing_kg_registry.py,core,tests/testing_kg_registry.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:uv.lock,core,uv.lock,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:uv.lock,core,uv.lock,,MODIFY,M01/R07,Consolidate the Core resolution into the root lock for the single distribution.
 files:core:verification/e2e043_acceptance.py,core,verification/e2e043_acceptance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:lite:frontend/src/components/architecture/ArchitectureMermaidPreview.tsx,lite,frontend/src/components/architecture/ArchitectureMermaidPreview.tsx,,MODIFY,A1-10,Preview authored Mermaid source in the original architecture editor.
 files:lite:frontend/src/components/code-traceability/ScopeProgressPanel.tsx,lite,frontend/src/components/code-traceability/ScopeProgressPanel.tsx,,MODIFY,M05/M07/A1-05,Show separate recorded implementation and validation in native detail views.
@@ -9870,7 +9870,7 @@ frontend_test_files:community:frontend/tests/e2e/historical-context.spec.ts,comm
 frontend_test_files:community:frontend/tests/e2e/installed-delivery.spec.ts,community,frontend/tests/e2e/installed-delivery.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts,community,frontend/tests/e2e/kg-canvas-auto-update.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/e2e/kg-health.spec.ts,community,frontend/tests/e2e/kg-health.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
-frontend_test_files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts,community,frontend/tests/e2e/lineage-without-sprints.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
+frontend_test_files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts,community,frontend/tests/e2e/lineage-without-sprints.spec.ts,,MODIFY,K03/K04/K17/A1-11,Exercise the board activation and revision probes while retaining the lineage navigation and read-side assertions.
 frontend_test_files:community:frontend/tests/e2e/onboarding.spec.ts,community,frontend/tests/e2e/onboarding.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/e2e/readiness-persisted.spec.ts,community,frontend/tests/e2e/readiness-persisted.spec.ts,,MODIFY,M05,Open persisted readiness through the existing Details control and verify scope denial at the Delivery summary.
 frontend_test_files:community:frontend/tests/unit/forceLayout.bench.test.ts,community,frontend/tests/unit/forceLayout.bench.test.ts,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -15628,7 +15628,7 @@ test_baseline:community:tests/test_serve_lock.py#test_stale_heartbeat_with_dead_
 test_baseline:community:tests/test_serve_lock.py#test_transient_malformed_read_then_valid_active_owner_still_blocks,community,tests/test_serve_lock.py,test_transient_malformed_read_then_valid_active_owner_still_blocks,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_serve_lock.py#test_valid_stale_dead_lock_still_allows_guard_and_takeover,community,tests/test_serve_lock.py,test_valid_stale_dead_lock_still_allows_guard_and_takeover,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_shutdown_signal_ownership.py#test_sigint_handler_is_owned_and_prior_handler_restored,community,tests/test_shutdown_signal_ownership.py,test_sigint_handler_is_owned_and_prior_handler_restored,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:community:tests/test_single_agent_spec_execution.py#test_one_agent_preserves_assessments_and_evidence_through_spec_done,community,tests/test_single_agent_spec_execution.py,test_one_agent_preserves_assessments_and_evidence_through_spec_done,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:community:tests/test_single_agent_spec_execution.py#test_one_agent_preserves_assessments_and_evidence_through_spec_done,community,tests/test_single_agent_spec_execution.py,test_one_agent_preserves_assessments_and_evidence_through_spec_done,MODIFY,M01/K15/K17/A1-05,Use the fixture database to reserve native verification while retaining the full MCP Draft-to-Done flow.
 test_baseline:community:tests/test_ska_permission_lineage_adapter.py#test_clone_stores_lineage_delta_and_inherits_future_base_leaves,community,tests/test_ska_permission_lineage_adapter.py,test_clone_stores_lineage_delta_and_inherits_future_base_leaves,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_ska_permission_lineage_adapter.py#test_custom_lineage_inherits_base_preserves_false_and_honors_ceiling,community,tests/test_ska_permission_lineage_adapter.py,test_custom_lineage_inherits_base_preserves_false_and_honors_ceiling,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_ska_permission_lineage_adapter.py#test_cycle_dangling_and_unknown_direct_preset_fail_closed,community,tests/test_ska_permission_lineage_adapter.py,test_cycle_dangling_and_unknown_direct_preset_fail_closed,KEEP,DEFAULT KEEP,Baseline preservation

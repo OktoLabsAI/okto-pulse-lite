@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from pulse_lite.adapters.mcp_auth import make_community_mcp_authenticator
 from pulse_lite.adapters.mcp_host import CommunityMcpHostProvider
+from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationReservationPort
 from pulse_lite.adapters.sqlalchemy_models import (
     Agent, AgentBoard, Board, Card, CardDeliveryEvidenceRecordRow, PermissionPreset,
     QualityAssessmentReceiptRow, Spec,
@@ -29,6 +30,7 @@ from core.ports.permission_policy import builtin_permission_presets
 from core.ports.quality_assessment import register_quality_assessment_preflight_reader
 from core.ports.structured_spec import register_structured_spec_store
 from core.ports.validation_cycle import register_validation_cycle_reader
+from core.ports.verification_currentness import register_verification_reservation_port
 from core.runtime_registry import register_unit_of_work_factory
 from core.services.main import AgentService
 
@@ -204,6 +206,7 @@ async def test_one_agent_preserves_assessments_and_evidence_through_spec_done(
     register_unit_of_work_factory(CommunityUnitOfWorkFactory(factory))
     register_quality_assessment_preflight_reader(CommunitySqlAlchemyQualityAssessmentPreflightReader(factory))
     register_validation_cycle_reader(CommunitySqlAlchemyValidationCycleReader(factory))
+    register_verification_reservation_port(CommunityVerificationReservationPort(factory))
     server.register_mcp_authenticator(make_community_mcp_authenticator(session_factory=factory))
     server._permission_cache.clear()
     identity = 'solo'

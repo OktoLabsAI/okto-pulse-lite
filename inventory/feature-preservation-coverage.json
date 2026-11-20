@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26577,
-    "MODIFY": 3751,
+    "KEEP": 26566,
+    "MODIFY": 3762,
     "REMOVE": 3
   },
   "surfaces": {
@@ -20326,7 +20326,7 @@
       "evidence": []
     },
     "files:community:frontend/package.json": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/playwright.architecture.config.ts": {
@@ -25174,7 +25174,7 @@
       "evidence": []
     },
     "files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/tests/e2e/onboarding.spec.ts": {
@@ -25494,7 +25494,7 @@
       "evidence": []
     },
     "files:community:scripts/benchmark_readiness_fixture.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:scripts/benchmark_write_overhead.py": {
@@ -25514,7 +25514,7 @@
       "evidence": []
     },
     "files:community:scripts/check_readiness_rollback.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:scripts/compare_mcp_measurements.py": {
@@ -25570,7 +25570,7 @@
       "evidence": []
     },
     "files:community:scripts/stress_readiness_fixture.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:scripts/upgrade_readiness_schema.py": {
@@ -27439,7 +27439,7 @@
       "evidence": []
     },
     "files:community:tests/repo_layout.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/spec_validation_fixtures.py": {
@@ -30113,7 +30113,7 @@
       "evidence": []
     },
     "files:community:tests/test_single_agent_spec_execution.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_ska_permission_lineage_adapter.py": {
@@ -32557,7 +32557,7 @@
       "evidence": []
     },
     "files:core:pyproject.toml": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:scripts/check_markdown_links.py": {
@@ -41282,7 +41282,7 @@
       "evidence": []
     },
     "files:core:uv.lock": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:verification/e2e043_acceptance.py": {
@@ -43246,7 +43246,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/tests/e2e/onboarding.spec.ts": {
@@ -67279,7 +67279,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_single_agent_spec_execution.py#test_one_agent_preserves_assessments_and_evidence_through_spec_done": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_ska_permission_lineage_adapter.py#test_clone_stores_lineage_delta_and_inherits_future_base_leaves": {
