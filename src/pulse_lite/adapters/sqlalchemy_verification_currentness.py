@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from dataclasses import dataclass
+from datetime import datetime, timezone
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -37,6 +39,13 @@ from .sqlalchemy_models import (
 MAX_SCENARIOS = 5000
 MAX_FACTS = 20000
 _SCOPE_KEYS = ("board_id", "spec_id", "spec_edition", "scenario_id")
+
+
+@dataclass(frozen=True, slots=True)
+class OperationalVerificationOutcome:
+    scenario_sha256: str
+    status: str
+    recorded_at: datetime
 
 
 def _where(model, scope):
@@ -359,7 +368,7 @@ class CommunityVerificationCurrentnessStore:
                 await self.session.execute(insert(Acceptance).values(**scope.model_dump(), id=identity,
                     reservation_id=context.reservation_id, generation=context.generation, ordinal=context.ordinal,
                     basis_digest=result.basis.digest, receipt_id=result.receipt_id, result=result.model_dump(mode="json"),
-                    evidence=deepcopy(evidence), evidence_status=evidence_status))
+                    evidence=deepcopy(evidence), evidence_status=evidence_status, created_at=datetime.now(timezone.utc)))
                 statement = sqlite_insert(Head).values(**scope.model_dump(), generation=context.generation,
                     basis_digest=result.basis.digest, ordinal=context.ordinal, accepted_result_id=identity)
                 statement = statement.on_conflict_do_update(index_elements=[*_SCOPE_KEYS, "generation", "basis_digest"],
@@ -375,6 +384,48 @@ class CommunityVerificationCurrentnessStore:
                     deepcopy(evidence), evidence_status), False, plan.replace_operational_summary)
         except DBAPIError as exc:
             raise VerificationCurrentnessError("verification_currentness_conflict") from exc
+
+    async def read_operational_results(
+        self, *, board_id: str, spec_ids: list[str],
+    ) -> dict[str, dict[str, OperationalVerificationOutcome]]:
+        """Read the accepted operational result for each current scenario."""
+        statement = select(State, Head, Acceptance, Reservation).select_from(State).join(
+            Spec, and_(Spec.id == State.spec_id, Spec.board_id == State.board_id,
+                       Spec.edition == State.spec_edition),
+        ).join(
+            Head, and_(*(getattr(State, key) == getattr(Head, key) for key in _SCOPE_KEYS),
+                       Head.generation == State.generation, Head.ordinal == State.summary_ordinal),
+        ).join(
+            Acceptance, Acceptance.id == Head.accepted_result_id,
+        ).join(
+            Reservation, Reservation.id == Acceptance.reservation_id,
+        ).where(
+            State.board_id == board_id, State.spec_id.in_(spec_ids), State.deleted.is_(False),
+            State.summary_ordinal > 0,
+        ).execution_options(populate_existing=True, autoflush=False, yield_per=32)
+        summaries: dict[str, dict[str, OperationalVerificationOutcome]] = {}
+        rows = await self.session.stream(statement)
+        try:
+            async for state, head, row, reservation in rows:
+                try:
+                    accepted = self._accepted(row, reservation, current=True)
+                    self._require_head(head, accepted)
+                    context = accepted.result.context
+                    require_current_verification_context(
+                        context, scope=context.scope, generation=state.generation,
+                        scenario_sha256=state.scenario_sha256, verification_method=state.verification_method,
+                    )
+                except (VerificationCurrentnessError, ValueError, TypeError, KeyError, OSError):
+                    continue
+                recorded_at = row.created_at
+                if recorded_at.tzinfo is None:
+                    recorded_at = recorded_at.replace(tzinfo=timezone.utc)
+                summaries.setdefault(state.spec_id, {})[state.scenario_id] = OperationalVerificationOutcome(
+                    context.scenario_sha256, accepted.evidence_status, recorded_at,
+                )
+        finally:
+            await rows.close()
+        return summaries
 
     async def read_current(self, *, board_id, spec_id, spec_edition, scenario_ids, accepted_result_ids=()):
         """Indexed current heads plus explicitly requested history; never latest pass."""

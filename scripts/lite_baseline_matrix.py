@@ -115,6 +115,14 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_test_scenario_lifecycle.py": {
+        "test_done_spec_test_card_can_record_evidence_then_move_done",
+        "test_rest_status_endpoint_gate_and_scoped",
+        "test_status_allowed_in_progress_blocked_validated_done",
+        "test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card",
+        "test_status_path_does_not_call_update_spec",
+        "test_status_path_preserves_non_target_scenarios",
+    },
     "tests/test_delivery_readiness_rejections.py": {
         "test_selected_test_preserves_unresolved_or_ambiguous_scenario",
     },
@@ -1226,6 +1234,12 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "tests/test_test_scenario_lifecycle.py"): (
+        "M01/M05/M08/K15/A1-05/A1-07", "Exercise native scenario publication and scoped Lite progress with authenticated evidence.",
+    ),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_verification_currentness.py"): (
+        "M01/M05/M06/K15/A1-05/A1-07", "Project authenticated operational outcomes in current Spec editions for the shared Lite progress and gate.",
+    ),
     ("community", "tests/test_delivery_execution_sets.py"): (
         "M01/K15/A1-05", "Provide native verification fixtures for scenarios seeded in the disposable Community test schema.",
     ),

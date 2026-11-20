@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the ninth completed shard. Targeted runs recovered all failures from shards 04, 05, 07, 08 and 09. Later shards remain open.",
+  "scope": "Community qualification through the tenth completed shard. Targeted retests recovered earlier failures. Shard 10 failures and later shards remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -398,6 +398,39 @@
         "A duplicated exact verification result receives one fact. Conflicting facts for the same identity and removed scenarios receive no credit and keep the typed rejection.",
         "The stored selection remains readable across an expanded scope; a materially changed requirement receives no historical credit."
       ]
+    },
+    "tenth_completed_shard": {
+      "event": "shard_finished",
+      "pid": 5604,
+      "exit": 1,
+      "seconds": 1297.968,
+      "output_sha256": "0f1fc876b88f2fef935d9f3147af772dff801c3a7e1d93b729ca2201c130f5b5",
+      "shard": "10",
+      "expected": 254,
+      "junit_sha256": "0f6b67e5d4d9fee688822a76097ce5a42b008a58970dfee2931e6fa3275fd1e2",
+      "results": {
+        "tests": 254,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failure_cases": [
+        {
+          "node": "tests.test_execution_contract_integration::test_scopes_persist_and_signed_test_completes_shared_rollup",
+          "reason": "ValueError: delivery_current_verified_test_and_implementation_required"
+        },
+        {
+          "node": "tests.test_f01_community_orm_ownership::test_community_metadata_matches_complete_current_schema_contract",
+          "reason": "AssertionError: assert 172 == 168"
+        }
+      ]
+    },
+    "first_ten_shard_results": {
+      "tests": 2507,
+      "passed": 2489,
+      "failures": 17,
+      "errors": 0,
+      "skipped": 1
     }
   }
 }

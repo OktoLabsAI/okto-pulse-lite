@@ -40,17 +40,104 @@ from core.services.resource_gate import ResourceGateService
 from core.services.test_scenario_lifecycle import StatusNotMutableError
 
 USER = "tsl-user"
-# A grandfathered direct automated-test-pointer (test_file_path + test_function)
-# so it passes the spec-9e0bf979 write gate; the run-log fields are kept because
-# some assertions read evidence["last_run_at"]. These lifecycle tests exercise
-# status mutability / narrow-persist / REST gating, NOT evidence quality — the
-# re-executable evidence contract itself is covered in test_evidence_class_contract.
+# Historical direct test pointer used to exercise edit and rejection paths.
 _VALID_EVIDENCE = {
     "test_file_path": "tests/test_test_scenario_lifecycle.py",
     "test_function": "test_lifecycle_evidence",
     "last_run_at": "2026-01-01T00:00:00",
     "output_snippet": "1 passed",
 }
+
+
+@pytest.fixture
+def issued_scenario_evidence(db_factory, tmp_path):
+    from core.domain.verification_currentness import VerificationScope, canonical_scenario_sha256
+    from core.ports.test_evidence import (
+        register_test_evidence_write_verifier,
+        reset_test_evidence_write_verifier_for_tests,
+    )
+    from core.ports.verification_currentness import (
+        VerificationReservationRequest,
+        register_verification_currentness_store_factory,
+        reset_verification_currentness_store_factory_for_tests,
+    )
+    from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
+    from pulse_lite.adapters.external_test_runner import SCHEMA
+    from pulse_lite.adapters.sqlalchemy_models import VerificationScenarioStateRow
+    from pulse_lite.adapters.sqlalchemy_verification_currentness import (
+        CommunityVerificationCurrentnessStore,
+        CommunityVerificationReservationPort,
+    )
+    from pulse_lite.adapters.test_evidence import (
+        CommunityEvidenceLedger,
+        CommunityTestEvidenceWriteVerifier,
+        ProductExecutionObservation,
+        _execute_validated_manifest_and_build_evidence_v2,
+        _persist_inline_manifest,
+    )
+
+    ledger = CommunityEvidenceLedger(evidence_root=tmp_path / "scenario-evidence")
+
+    async def issue(spec_id, scenario_id, *, actor_kind="user"):
+        async with db_factory() as db:
+            spec = await db.get(Spec, spec_id)
+            scenario = next(item for item in spec.test_scenarios if item["id"] == scenario_id)
+            digest = compute_test_scenario_semantic_sha256(
+                board_id=spec.board_id, spec_id=spec_id, scenario=scenario,
+                acceptance_criteria=spec.acceptance_criteria,
+            )
+            scope = VerificationScope(
+                board_id=spec.board_id, spec_id=spec_id, spec_edition=spec.edition, scenario_id=scenario_id,
+            )
+            method = scenario.get("verification_method") or "automated_test"
+            # The Core fixture seeds Specs directly. Add the initial subject
+            # state normally populated by the Community schema's triggers.
+            db.add(VerificationScenarioStateRow(
+                **scope.model_dump(), generation=1, scenario_sha256=canonical_scenario_sha256(digest),
+                verification_method=method,
+            ))
+            expected_version = spec.version
+            await db.commit()
+
+        reservation = await CommunityVerificationReservationPort(db_factory).reserve(
+            VerificationReservationRequest(
+                scope, canonical_scenario_sha256(digest), method, USER, actor_kind, expected_version,
+            )
+        )
+        basis = {
+            "source_ref": "fixture://scenario-lifecycle",
+            "revision": "a" * 40,
+            "runner_ref": "pytest-scenario-lifecycle",
+            "test_ids": ["test_scenario_lifecycle.fixture_observation"],
+        }
+        addressed = {
+            "board_id": scope.board_id, "spec_id": scope.spec_id,
+            "scenario_id": scope.scenario_id, "scenario_sha256": digest,
+        }
+        manifest = {
+            "schema_version": SCHEMA, "purpose": "test_scenario_evidence", **addressed,
+            "execution_basis": basis,
+        }
+        raw, reference = _persist_inline_manifest(manifest, ledger=ledger)
+
+        def observe(*_):
+            return ProductExecutionObservation(
+                "scenario-lifecycle-observation", "passed",
+                ({"name": "scenario", "expected": "ready", "observed": "ready", "status": "passed"},),
+                "2026-07-14T15:00:00Z",
+            )
+
+        return await _execute_validated_manifest_and_build_evidence_v2(
+            manifest=raw, canonical_ref=reference, normalized_manifest=manifest,
+            **addressed, status="passed", actor_id=USER, executor=observe, ledger=ledger,
+            environment="pytest", execution_basis=basis, verification_context=reservation.context,
+        )
+
+    register_verification_currentness_store_factory(CommunityVerificationCurrentnessStore)
+    register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=ledger))
+    yield issue
+    reset_test_evidence_write_verifier_for_tests()
+    reset_verification_currentness_store_factory_for_tests()
 
 
 async def _seed_spec(
@@ -654,7 +741,7 @@ async def test_delete_spec_removes_only_its_scenario_ids_from_surviving_card(
 # ====================================================================
 
 
-async def test_status_allowed_in_progress_blocked_validated_done(db_factory):
+async def test_status_allowed_in_progress_blocked_validated_done(db_factory, issued_scenario_evidence):
     # ts_29836555
     scenarios = [{"id": "ts_a", "title": "A", "status": "ready"}]
 
@@ -666,10 +753,11 @@ async def test_status_allowed_in_progress_blocked_validated_done(db_factory):
         locked=True,
         scenarios=list(scenarios),
     )
+    evidence = await issued_scenario_evidence(ip_id, "ts_a")
     async with db_factory() as db:
         svc = SpecService(db)
         res = await svc.set_test_scenario_status(
-            ip_id, USER, "ts_a", "passed", _VALID_EVIDENCE
+            ip_id, USER, "ts_a", "passed", evidence, actor_kind="user",
         )
         assert res["new_status"] == "passed"
 
@@ -689,6 +777,7 @@ async def test_status_allowed_in_progress_blocked_validated_done(db_factory):
 async def test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card(
     db_factory,
     locked_status: SpecStatus,
+    issued_scenario_evidence,
 ):
     # Regression for post-lock / post-done regression evidence: status changes
     # are operational evidence, not semantic spec edits, but only after a real
@@ -701,10 +790,11 @@ async def test_status_allowed_on_locked_spec_when_scenario_has_executable_test_c
         card_scenarios=["ts_a"],
         card_status=CardStatus.VALIDATION,
     )
+    evidence = await issued_scenario_evidence(spec_id, "ts_a")
     async with db_factory() as db:
         svc = SpecService(db)
         res = await svc.set_test_scenario_status(
-            spec_id, USER, "ts_a", "passed", _VALID_EVIDENCE
+            spec_id, USER, "ts_a", "passed", evidence, actor_kind="user",
         )
         assert res["new_status"] == "passed"
 
@@ -713,7 +803,7 @@ async def test_status_allowed_on_locked_spec_when_scenario_has_executable_test_c
         card = await db.get(Card, card_id)
         scenario = next(sc for sc in spec.test_scenarios if sc["id"] == "ts_a")
         assert scenario["status"] == "passed"
-        assert scenario["evidence"] == _VALID_EVIDENCE
+        assert scenario["evidence"] == evidence
         assert spec.status == locked_status
         if locked_status == SpecStatus.VALIDATED:
             assert spec.current_validation_id == "val_x"
@@ -738,7 +828,9 @@ async def test_status_still_blocked_on_done_spec_when_test_card_not_executable(
             )
 
 
-async def test_done_spec_test_card_can_record_evidence_then_move_done(db_factory):
+async def test_done_spec_test_card_can_record_evidence_then_move_done(
+    db_factory, issued_scenario_evidence, monkeypatch,
+):
     # Regression for the observed catch-22: a done spec's residual/regression
     # test card must be closable without reopening the spec when the scenario is
     # already linked to that executable test card.
@@ -749,15 +841,32 @@ async def test_done_spec_test_card_can_record_evidence_then_move_done(db_factory
         card_scenarios=["ts_a"],
         card_status=CardStatus.VALIDATION,
     )
+    evidence = await issued_scenario_evidence(spec_id, "ts_a")
+    from core.ports.relational_application import require_relational_application_adapter
+    from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore
+
+    monkeypatch.setattr(
+        type(require_relational_application_adapter()), "lite_progress_completion",
+        lambda _adapter, session: CommunityLiteProgressStore(session), raising=False,
+    )
     async with db_factory() as db:
         await _mark_card_resources_na(db, board_id, card_id)
+        store = CommunityLiteProgressStore(db)
+        before_revision = await store.card_revision(board_id=board_id, card_id=card_id)
         await SpecService(db).set_test_scenario_status(
             spec_id,
             USER,
             "ts_a",
             "passed",
-            _VALID_EVIDENCE,
+            evidence,
+            actor_kind="user",
         )
+        assert await store.card_revision(board_id=board_id, card_id=card_id) == before_revision + 1
+        scope = await store.authored_scope(board_id=board_id, spec_id=spec_id)
+        progress = await store.project(scope, board_id=board_id, spec_id=spec_id, card_id=card_id)
+        assert (progress.validation.completed, progress.validation.total) == (1, 1)
+        board_source, = [source async for source in store.board_spec_progress(board_id)]
+        assert board_source.progress.validation == progress.validation
         moved = await CardService(db).move_card(
             card_id,
             USER,
@@ -776,8 +885,54 @@ async def test_done_spec_test_card_can_record_evidence_then_move_done(db_factory
         spec = await db.get(Spec, spec_id)
         scenario = next(sc for sc in spec.test_scenarios if sc["id"] == "ts_a")
         assert scenario["status"] == "passed"
-        assert scenario["evidence"] == _VALID_EVIDENCE
+        assert scenario["evidence"] == evidence
         assert spec.status == SpecStatus.DONE
+
+
+async def test_native_and_declared_scenario_progress_follow_current_scope(db_factory, issued_scenario_evidence):
+    from core.application.use_cases.base import ActorContext
+    from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore
+
+    board_id, spec_id, card_id = await _seed_spec(
+        db_factory,
+        status=SpecStatus.IN_PROGRESS,
+        scenarios=[{"id": "ts_a", "title": "A", "status": "ready"}],
+        card_scenarios=["ts_a"],
+        card_status=CardStatus.IN_PROGRESS,
+    )
+    evidence = await issued_scenario_evidence(spec_id, "ts_a")
+    async with db_factory() as db:
+        store = CommunityLiteProgressStore(db)
+        scope = await store.authored_scope(board_id=board_id, spec_id=spec_id)
+        declared = {
+            "actor": ActorContext(USER, "service", actor_kind="user"),
+            "board_id": board_id, "spec_id": spec_id, "card_id": card_id,
+            "kind": "scenario", "item_id": "ts_a", "subject_digest": scope.scenarios["ts_a"].digest,
+        }
+        await store.record_result(**declared, result={"status": "failed"})
+        await db.commit()
+
+        await SpecService(db).set_test_scenario_status(
+            spec_id, USER, "ts_a", "passed", evidence, actor_kind="user",
+        )
+        progress = await store.project(scope, board_id=board_id, spec_id=spec_id)
+        assert progress.validation.completed == 1
+
+        await store.record_result(**declared, result={"status": "failed"})
+        await db.commit()
+        progress = await store.project(scope, board_id=board_id, spec_id=spec_id)
+        assert progress.validation.completed == 0
+        assert next(item for item in progress.items if item.kind == "scenario").status == "failed"
+        source, = [item async for item in store.board_spec_progress(board_id)]
+        assert source.progress == progress
+
+        spec = await db.get(Spec, spec_id)
+        spec.test_scenarios = [dict(spec.test_scenarios[0], given="New conditions require a new observation")]
+        await db.commit()
+        changed = await store.authored_scope(board_id=board_id, spec_id=spec_id)
+        progress = await store.project(changed, board_id=board_id, spec_id=spec_id)
+        assert progress.validation.completed == 0
+        assert next(item for item in progress.items if item.kind == "scenario").status == "stale"
 
 
 async def test_status_rejects_gated_without_evidence(db_factory):
@@ -797,7 +952,7 @@ async def test_status_rejects_gated_without_evidence(db_factory):
 # ====================================================================
 
 
-async def test_status_path_does_not_call_update_spec(db_factory, monkeypatch):
+async def test_status_path_does_not_call_update_spec(db_factory, monkeypatch, issued_scenario_evidence):
     # ts_144b47eb — scoped path bypasses update_spec AND the content-lock.
     _b, spec_id, _c = await _seed_spec(
         db_factory,
@@ -805,6 +960,7 @@ async def test_status_path_does_not_call_update_spec(db_factory, monkeypatch):
         locked=True,
         scenarios=[{"id": "ts_a", "title": "A", "status": "ready"}],
     )
+    evidence = await issued_scenario_evidence(spec_id, "ts_a")
     async with db_factory() as db:
         svc = SpecService(db)
 
@@ -813,12 +969,12 @@ async def test_status_path_does_not_call_update_spec(db_factory, monkeypatch):
 
         monkeypatch.setattr(SpecService, "update_spec", _boom)
         res = await svc.set_test_scenario_status(
-            spec_id, USER, "ts_a", "passed", _VALID_EVIDENCE
+            spec_id, USER, "ts_a", "passed", evidence, actor_kind="user",
         )
         assert res["new_status"] == "passed"
 
 
-async def test_status_path_preserves_non_target_scenarios(db_factory):
+async def test_status_path_preserves_non_target_scenarios(db_factory, issued_scenario_evidence):
     # ts_144b47eb — non-target scenarios stay semantically identical.
     other = {
         "id": "ts_y",
@@ -834,10 +990,11 @@ async def test_status_path_preserves_non_target_scenarios(db_factory):
         status=SpecStatus.APPROVED,
         scenarios=[{"id": "ts_x", "title": "X", "status": "ready"}, dict(other)],
     )
+    evidence = await issued_scenario_evidence(spec_id, "ts_x")
     async with db_factory() as db:
         svc = SpecService(db)
         await svc.set_test_scenario_status(
-            spec_id, USER, "ts_x", "passed", _VALID_EVIDENCE
+            spec_id, USER, "ts_x", "passed", evidence, actor_kind="user",
         )
     async with db_factory() as db:
         svc = SpecService(db)
@@ -900,7 +1057,7 @@ async def rest_client(db_factory):
     return TestClient(app), approved_id, validated_id
 
 
-def test_rest_status_endpoint_gate_and_scoped(rest_client):
+async def test_rest_status_endpoint_gate_and_scoped(rest_client, issued_scenario_evidence):
     # ts_144b47eb — REST PATCH rejects passed without evidence (422), accepts with.
     client, spec_id, _validated = rest_client
     base = f"/api/v1/specs/{spec_id}/scenarios/ts_a/status"
@@ -908,7 +1065,8 @@ def test_rest_status_endpoint_gate_and_scoped(rest_client):
     resp = client.patch(base, json={"status": "passed"})
     assert resp.status_code == 422, resp.text
 
-    resp = client.patch(base, json={"status": "passed", "evidence": _VALID_EVIDENCE})
+    evidence = await issued_scenario_evidence(spec_id, "ts_a", actor_kind="human")
+    resp = client.patch(base, json={"status": "passed", "evidence": evidence})
     assert resp.status_code == 200, resp.text
     assert resp.json()["scenario"]["status"] == "passed"
 

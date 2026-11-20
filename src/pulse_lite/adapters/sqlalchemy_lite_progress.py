@@ -22,6 +22,7 @@ from pulse_lite.adapters.sqlalchemy_models import (
     LiteCardProgressRevisionRow, LiteCorrectiveLinkRow, LiteMutationReceiptRow,
     LiteProgressResultRow, QAItem, Refinement, RefinementQAItem, Spec, SpecQAItem,
 )
+from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
 
 
 class LiteMutationConflict(ValueError):
@@ -254,22 +255,25 @@ class CommunityLiteProgressStore:
             )
             for link in links:
                 corrections[link.spec_id].append(link)
-            observations = defaultdict(dict)
+            observations = defaultdict(list)
             for row in await self.session.execute(
                 select(LiteProgressResultRow.spec_id, LiteProgressResultRow.kind, LiteProgressResultRow.item_id,
-                       LiteProgressResultRow.card_id, LiteProgressResultRow.subject_digest, LiteProgressResultRow.result).where(
+                       LiteProgressResultRow.card_id, LiteProgressResultRow.subject_digest,
+                       LiteProgressResultRow.result, LiteProgressResultRow.reported_at).where(
                     LiteProgressResultRow.board_id == board_id, LiteProgressResultRow.spec_id.in_(spec_ids),
                 )
             ):
-                observations[row.spec_id][(row.kind, row.item_id)] = ProgressObservation(
-                    row.card_id, row.subject_digest, row.result["status"],
-                )
+                observations[row.spec_id].append(row)
+            native = await CommunityVerificationCurrentnessStore(self.session).read_operational_results(
+                board_id=board_id, spec_ids=spec_ids,
+            )
             for spec in batch:
                 spec_cards = cards[spec.id]
                 scope = self._build_scope(board_id, spec.id, spec, spec_cards, corrections[spec.id])
                 yield SpecProgressSource(
                     spec.id, spec.title, spec.version, spec.status, spec.skip_delivery_evidence,
-                    frozenset(row.status for row in spec_cards), scope, scope.project(observations[spec.id]),
+                    frozenset(row.status for row in spec_cards), scope,
+                    self._project(scope, observations[spec.id], native.get(spec.id, {})),
                 )
             if len(batch) < _PROGRESS_BATCH_SIZE:
                 break
@@ -368,10 +372,29 @@ class CommunityLiteProgressStore:
         self, scope: AuthoredProgressScope, *, board_id: str, spec_id: str, card_id: str | None = None,
     ) -> ScopeProgress:
         heads = await self.results(board_id=board_id, spec_id=spec_id)
-        return scope.project({
+        native = await CommunityVerificationCurrentnessStore(self.session).read_operational_results(
+            board_id=board_id, spec_ids=[spec_id],
+        )
+        return self._project(scope, heads.values(), native.get(spec_id, {}), card_id=card_id)
+
+    @staticmethod
+    def _project(scope, declared, native, *, card_id=None):
+        heads = {(row.kind, row.item_id): row for row in declared}
+        observations = {
             key: ProgressObservation(row.card_id, row.subject_digest, row.result["status"])
             for key, row in heads.items()
-        }, card_id=card_id)
+        }
+        for scenario_id, outcome in native.items():
+            subject = scope.scenarios.get(scenario_id)
+            digest = "sha256:" + outcome.scenario_sha256
+            if subject is None or subject.digest != digest:
+                continue
+            key = ("scenario", scenario_id)
+            declared_result = heads.get(key)
+            if (declared_result is None or declared_result.subject_digest != digest
+                    or outcome.recorded_at > declared_result.reported_at):
+                observations[key] = ProgressObservation(None, digest, outcome.status)
+        return scope.project(observations, card_id=card_id)
 
     async def record_result(
         self, *, actor: ActorContext, board_id: str, spec_id: str, card_id: str,

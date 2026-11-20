@@ -1,0 +1,62 @@
+{
+  "candidate_parent": "291c42e1",
+  "authority": [
+    "M05",
+    "M06",
+    "M08",
+    "K05",
+    "K15",
+    "A1-05",
+    "A1-07",
+    "A75",
+    "A79",
+    "A82"
+  ],
+  "control": {
+    "accepted_native_result_visible_in_lite_card_validation": false,
+    "tests": 2,
+    "passed": 1,
+    "failures": 1,
+    "hashes": {
+      "junit.xml": "37ee9193f7c79d583dedcd752caf8ef8b9a98c0c1347f88ddf8df4e0ba4826fe",
+      "pytest.log": "e1895da84fb3b9d76748a4133b092c3c9190f6286cf9c7b0292776231cb3aa63"
+    }
+  },
+  "core_retest": {
+    "complete_progress_projection_build": true,
+    "tests": 104,
+    "passed": 104,
+    "failures": 0,
+    "hashes": {
+      "junit.xml": "4df71b0b8018233eae52574ab102bb33ba555950e7c6595957015d2df2e8d978",
+      "pytest.log": "90cefa6912c587ecebd851bb013e86b936f971e2d0d35d5d15d8c3025b0cf4b3"
+    }
+  },
+  "community_retest": {
+    "timing": "Before final change to retain compact summaries in the batch reader.",
+    "tests": 112,
+    "passed": 112,
+    "failures": 0,
+    "hashes": {
+      "junit.xml": "cd32224fcf0e1cd38cd92dd72324cabe7cd749de115b8ba639c998f7feceb2f7",
+      "pytest.log": "742b42dd89d4c0997457a682e64f85524b6e1c33446b27cbb3529d0caa91989a"
+    }
+  },
+  "recovered_shared_failures": [
+    "test_test_scenario_lifecycle::test_done_spec_test_card_can_record_evidence_then_move_done",
+    "test_test_scenario_lifecycle::test_rest_status_endpoint_gate_and_scoped",
+    "test_test_scenario_lifecycle::test_status_allowed_in_progress_blocked_validated_done",
+    "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[done]",
+    "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[validated]",
+    "test_test_scenario_lifecycle::test_status_path_does_not_call_update_spec",
+    "test_test_scenario_lifecycle::test_status_path_preserves_non_target_scenarios"
+  ],
+  "verification": [
+    "Current authenticated operational scenario results from the native reader contribute to the shared Spec, Card and Board progress projection.",
+    "The projected validation changes from zero of one to one of one, advances the linked Card revision and permits the scoped Test Card to close on its Done Spec.",
+    "A newer report for the same scope supersedes an older status, and a changed scenario digest leaves the prior declared result stale.",
+    "REST scoped status recognizes the transport's actual human actor, including the persisted reservation match.",
+    "Current native rows are filtered by Board, Spec, edition, scenario, generation and authoritative summary ordinal."
+  ],
+  "release_qualification": "The targeted native adapter and completion reader checks passed. Installed release smoke remains open."
+}

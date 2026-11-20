@@ -128,6 +128,15 @@ Spec revision and blocking count and opens the criterion and scenario details.
 The dashboard loads this projection when the section is opened.
 [Installed Board contract comparison](../inventory/r5-board-scope-progress-openapi-diff.json).
 
+Authenticated outcomes accepted by the native scenario writer also feed the
+shared Card, Spec and Board progress projection. The reader uses the
+operational result from the current Spec edition and requires the authored
+scenario digest to match. The newer persisted outcome takes precedence when
+both the native writer and a Lite report recorded a result for that digest.
+A tie retains the existing declared result. Native publication advances
+the linked Card progress revisions in the same transaction.
+[Native scenario progress verification](../inventory/r5-native-scenario-scope-progress-verification.json).
+
 The retained Card status and Readiness scenario runners resolve the
 Community test sources from the monorepo or an explicitly configured
 checkout. The Card runner isolates nested Pytest runs and checks the Core

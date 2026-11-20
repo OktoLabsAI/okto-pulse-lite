@@ -47,8 +47,8 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first nine
-groups recorded 2,237 passes, 15 failures and one skip in 2,253 cases.
+7,860 cases across 33 groups under the broad test selection. The first ten
+groups recorded 2,489 passes, 17 failures and one skip in 2,507 cases.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -81,6 +81,8 @@ only current credit. The other two cases verified the existing typed
 rejection for removed or conflicting scenario bindings. Repeated copies of
 one identical result contributed a single fact. All 41 cases in the
 combined Community retest passed.
+The tenth group passed 252 cases. Its two failures concern signed execution
+rollup and the ORM metadata table census.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
@@ -1087,9 +1089,18 @@ the reviewed gate with Review and Approved as its source states and the
 same native promotion to Validated. The focused regression selection passed
 all 76 cases. The projection fixture now supplies a complete empty
 architecture population for the same Spec. The 56-case retest passed,
-including all three shared projection failures. Seven shared scenario
-status cases remain under review.
+including all three shared projection failures.
 [Card start and Spec validation evidence](inventory/r5-core-start-validation-reconciliation.json).
+
+All seven inherited scenario status failures passed with authenticated native
+results. The retained REST writer resolves the human actor's reservation.
+Native completion now reads the accepted operational result for the current
+Spec edition. The Test Card and Board projections both changed from zero
+of one to one of one, and the linked Card revision advanced before the Test
+Card closed against its Done Spec. The regression also covers newer declared
+results and stale declarations after a change to the scenario's semantics.
+The focused Core and Community selections passed 104 and 112 cases.
+[Native scenario progress and completion](inventory/r5-native-scenario-scope-progress-verification.json).
 
 A23 and A84 passed on the pinned baseline and the installed Lite wheel.
 The native Ideation, Refinement and Spec routes confirmed Knowledge creation,

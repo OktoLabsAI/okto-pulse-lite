@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26625,
-    "MODIFY": 3702,
+    "KEEP": 26618,
+    "MODIFY": 3709,
     "REMOVE": 3
   },
   "surfaces": {
@@ -3850,7 +3850,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_verification_currentness.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlite_delivery_contract.py": {
       "disposition": "MODIFY",
@@ -26521,7 +26523,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_verification_currentness.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlite_delivery_contract.py": {
       "disposition": "MODIFY",
@@ -36095,7 +36099,9 @@
     },
     "files:core:src/okto_pulse/core/services/main.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/missing_link_gate.py": {
       "disposition": "MODIFY",
@@ -41149,8 +41155,10 @@
       "evidence": []
     },
     "files:core:tests/test_test_scenario_lifecycle.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "files:core:tests/test_test_theater_gate.py": {
       "disposition": "KEEP",
@@ -111651,8 +111659,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_done_spec_test_card_can_record_evidence_then_move_done": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_draft_reopen_allows_update_and_delete_after_previous_validation": {
       "disposition": "KEEP",
@@ -111675,8 +111685,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_rest_status_endpoint_gate_and_scoped": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_semantic_edit_invalidates_evidence_cosmetic_preserves": {
       "disposition": "KEEP",
@@ -111687,20 +111699,28 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_allowed_in_progress_blocked_validated_done": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_path_does_not_call_update_spec": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_path_preserves_non_target_scenarios": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_rejects_gated_without_evidence": {
       "disposition": "KEEP",

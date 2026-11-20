@@ -92,15 +92,7 @@
     "test_spec_takedown_ts1_ts8": 9,
     "test_r6_imp3_schema_safe_and_graph_layer_echo": 6
   },
-  "shared_failures_pending": [
-    "test_test_scenario_lifecycle::test_done_spec_test_card_can_record_evidence_then_move_done",
-    "test_test_scenario_lifecycle::test_rest_status_endpoint_gate_and_scoped",
-    "test_test_scenario_lifecycle::test_status_allowed_in_progress_blocked_validated_done",
-    "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[done]",
-    "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[validated]",
-    "test_test_scenario_lifecycle::test_status_path_does_not_call_update_spec",
-    "test_test_scenario_lifecycle::test_status_path_preserves_non_target_scenarios"
-  ],
+  "shared_failures_pending": [],
   "scope": "Paired frozen controls and the focused R5 test recovery. Broad qualification remains open.",
   "native_projection_retest": {
     "fixture_parent_commit": "5dd2f695",
@@ -116,5 +108,15 @@
       "junit.xml": "6c150b65350eebd73a99d9cd756214c074586db390b2d195296fa5b8abc1c630",
       "pytest.log": "0b4ec292c92b11b3076df182bc54e5a6231042033172926498d7f3a891eb74bf"
     }
-  }
+  },
+  "resolved_scenario_failures": [
+    "test_test_scenario_lifecycle::test_done_spec_test_card_can_record_evidence_then_move_done",
+    "test_test_scenario_lifecycle::test_rest_status_endpoint_gate_and_scoped",
+    "test_test_scenario_lifecycle::test_status_allowed_in_progress_blocked_validated_done",
+    "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[done]",
+    "test_test_scenario_lifecycle::test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card[validated]",
+    "test_test_scenario_lifecycle::test_status_path_does_not_call_update_spec",
+    "test_test_scenario_lifecycle::test_status_path_preserves_non_target_scenarios"
+  ],
+  "scenario_readiness_and_completion_evidence": "inventory/r5-native-scenario-scope-progress-verification.json"
 }
