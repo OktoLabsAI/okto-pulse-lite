@@ -5,7 +5,6 @@ lifecycle are real. Membership is supplied by the shared report fixture; this
 is not an authentication-transport test. The product probe uses its ASGI route
 without starting background workers or touching an existing installation.
 """
-import copy
 import json
 
 import httpx
@@ -57,24 +56,12 @@ async def test_signed_test_closeout_separates_product_proof_from_projection(
         'then': f'the installed version is {settings.app_version}'})
     monkeypatch.setattr(signed, 'ACCEPTANCE_CRITERIA', [{**signed.ACCEPTANCE_CRITERIA[0],
         'text': f'Health reports {settings.app_version}'}])
-    issued = []
 
-    original_produce = signed._produce
+    async def probe(_native_manifest, manifest_ref):
+        executor = CommunityHttpManifestExecutor(
+            base_url='http://127.0.0.1', transport=httpx.ASGITransport(app=app))
+        return await executor(signed._manifest(expected=settings.app_version), manifest_ref)
 
-    async def produce(path, *, execution_basis):
-        async def probe(_native_manifest, _manifest_ref):
-            executor = CommunityHttpManifestExecutor(
-                base_url='http://127.0.0.1', transport=httpx.ASGITransport(app=app))
-            return await executor(signed._manifest(expected=settings.app_version), 'product.json')
-
-        # Retain the accepted source/revision binding while obtaining the actual
-        # ASGI product observation; no authenticated/verified flag is fabricated.
-        evidence_ledger, calls, evidence = await original_produce(
-            path, execution_basis=execution_basis, executor=probe)
-        issued.append(copy.deepcopy(evidence))
-        return evidence_ledger, calls, evidence
-
-    monkeypatch.setattr(signed, '_produce', produce)
     session = None
     try:
         session, uow, actor = await adopted.setup(ledger, tmp_path, monkeypatch)
@@ -105,6 +92,13 @@ async def test_signed_test_closeout_separates_product_proof_from_projection(
                 changed_at=datetime.now(timezone.utc),
             )
         await session.commit()
+        # Reserve and publish the observation against the finalized Card and
+        # Spec basis. The real ASGI probe supplies the assertions for signing.
+        basis = ledger[2]['execution_attestation']['execution_basis']
+        issued, _ = await adopted.contract.delivery.issue_runner_verification(
+            session, tmp_path / 'product-verification', source_ref=basis['source_ref'],
+            revision=basis['revision'], executor=probe,
+        )
         artifacts = require_rebuild_audit_artifact_store()
         if substantive:
             item = CognitiveConsolidationItem(item_id='contradictory-evidence',
@@ -120,9 +114,8 @@ async def test_signed_test_closeout_separates_product_proof_from_projection(
         diagnostics = CognitiveReadinessService(cognitive)
         diagnostic = await diagnostics.evaluate_artifact(session, board_id=BOARD, source_ref='test:test')
         assert diagnostic.tier == 'canonical_debt_open'
-        assert len(issued) == 1
         spec = await session.get(Spec, SPEC)
-        assert spec.test_scenarios[0]['evidence'] == issued[0]
+        assert spec.test_scenarios[0]['evidence'] == issued
         command = card_delivery_command(board_id=BOARD, card_id='test', spec_id=SPEC, evidence=dict(
             contract_version='card-delivery-report/v1', expected_card_status='in_progress',
             batch=dict(contract_version='card-delivery-batch/v1', expected_card_version=1,
@@ -154,7 +147,7 @@ async def test_signed_test_closeout_separates_product_proof_from_projection(
         after_diagnostic = await diagnostics.evaluate_artifact(session, board_id=BOARD, source_ref='test:test')
         assert after_diagnostic.tier == 'canonical_debt_open'
         await session.refresh(spec)
-        assert spec.test_scenarios[0]['evidence'] == issued[0]
+        assert spec.test_scenarios[0]['evidence'] == issued
     finally:
         if session is not None:
             await session.close()

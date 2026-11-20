@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the sixth completed shard, with targeted retests of the fourth and fifth shard failures. Later shards remain open.",
+  "scope": "Community qualification through the seventh completed shard, with targeted retests of the fourth, fifth and seventh shard failures. Later shards remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -154,6 +154,45 @@
       "passed": 1,
       "junit_sha256": "87b2e80d17d3dc6c7315ad3b9eb490c4156a9bf9cf2df3f277e8f114f94a1ae5",
       "log_sha256": "2c2d5ecc97ac967a69057886ae43f3a9079e515c049f8a0990c0665d14ee70c8"
+    },
+    "seventh_completed_shard": {
+      "event": "shard_finished",
+      "pid": 34572,
+      "exit": 1,
+      "seconds": 328.109,
+      "output_sha256": "deeb4aa24c1198e9546a76f3be48562a22c8c9745333a4e8d4a85c3d491062db",
+      "shard": "07",
+      "expected": 249,
+      "junit_sha256": "4f40812fd67cc55c55e7916ebbc8581093a00938468222d2835bd0fef10c2b5d",
+      "results": {
+        "tests": 249,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 1
+      }
+    },
+    "first_seven_shard_results": {
+      "tests": 1760,
+      "passed": 1755,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 1
+    },
+    "seventh_shard_failure_retest": {
+      "parent_commit": "5698d541",
+      "failure_cases": [
+        "test_signed_test_closeout_separates_product_proof_from_projection[False]",
+        "test_signed_test_closeout_separates_product_proof_from_projection[True]"
+      ],
+      "root_cause": "The closeout fixture issued evidence before finalizing the Spec and Card verification basis.",
+      "resolution": "Reserve, execute the actual product health probe, sign and publish the native run after the fixture changes its basis.",
+      "scenarios": [
+        "Projection debt remains visible while a Test Card closes on current signed proof.",
+        "Substantive cognitive debt blocks the same closeout without writing partial delivery records."
+      ],
+      "passed": 50,
+      "junit_sha256": "1425074b2d7212a104e4d53489d50cb85d4a289f5f6fc09ad38dc23c1008259d",
+      "log_sha256": "184e32022c1598ca37ae2aba806a4215083d216d2982e227db49af1d1ec16c7d"
     }
   }
 }

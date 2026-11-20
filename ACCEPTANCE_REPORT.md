@@ -47,9 +47,10 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first six
-groups recorded 1,509 passes and two failures in 1,511 cases. The selection
-omits 14 Community e2e or stress cases, six of which passed separately.
+7,860 cases across 33 groups under the broad test selection. The first seven
+groups recorded 1,755 passes, four failures and one skip in 1,760 cases.
+The selection omits 14 Community e2e or stress cases, six of which passed
+separately.
 
 The fourth Community group passed 253 cases and exposed one setup failure.
 The Board-erasure fixture now registers the native relational projection
@@ -60,6 +61,12 @@ regression selection passed all 26 tests. The fifth group hit the nested
 five-second Vitest timeout in the SC17 Card header refresh case. An isolated
 retest on the same frozen commit passed SC17 with the original command
 and timeout. The sixth group passed all 260 cases.
+The two seventh-group failures came from a fixture that issued its signed
+health probe before finalizing the verification basis. With a real probe
+reserved, signed and published after those writes, both cases passed in a
+50-case regression selection. Projection debt remained visible while current
+proof admitted Test Card closeout. Substantive cognitive debt blocked closeout
+without a partial delivery record.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,

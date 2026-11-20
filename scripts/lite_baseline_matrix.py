@@ -114,6 +114,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_completion_authenticated_delivery.py": {
+        "test_signed_test_closeout_separates_product_proof_from_projection",
+    },
     "tests/test_r5_impl3_qa_role_separation.py": {
         "test_ac8_qa_service_flag_off_same_principal_accepted",
         "test_ac8_spec_qa_service_flag_off_same_principal_accepted",
@@ -1184,6 +1187,12 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_completion_authenticated_delivery.py"): (
+        "M01/K15/A1-05", "Publish the real health probe through native verification after its Card and Spec basis is finalized.",
+    ),
+    ("community", "tests/test_delivery_evidence_integration.py"): (
+        "M01/K15/A1-05", "Allow the shared verification fixture to execute and sign a real product observation.",
+    ),
     ("core", "tests/test_r5_impl3_qa_role_separation.py"): (
         "M03/R02/K15", "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",
     ),

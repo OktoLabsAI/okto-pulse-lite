@@ -93,7 +93,7 @@ async def publish_verification(session, evidence, status, *, actor_id=ACTOR_ID, 
 
 
 async def issue_runner_verification(session, tmp_path, *, source_ref, revision, outcome='passed',
-                                    companions=(), executed_at='2026-07-14T15:00:00Z'):
+                                    companions=(), executed_at='2026-07-14T15:00:00Z', executor=None):
     from pulse_lite.adapters.test_evidence import (CommunityEvidenceLedger,
         _persist_inline_manifest, _execute_validated_manifest_and_build_evidence_v2, ProductExecutionObservation)
     from pulse_lite.adapters.external_test_runner import SCHEMA
@@ -112,7 +112,8 @@ async def issue_runner_verification(session, tmp_path, *, source_ref, revision, 
         return ProductExecutionObservation('controlled-delivery-run', outcome,
             (dict(name='about-version', expected='0.3.0', observed='0.3.0' if outcome == 'passed' else 'wrong', status=outcome),), executed_at)
     evidence = await _execute_validated_manifest_and_build_evidence_v2(manifest=raw, canonical_ref=reference,
-        normalized_manifest=manifest, **scope, status=outcome, actor_id=ACTOR_ID, executor=observe,
+        normalized_manifest=manifest, **scope, status=outcome, actor_id=ACTOR_ID,
+        executor=observe if executor is None else executor,
         ledger=evidence_ledger, environment='pytest', execution_basis=basis, verification_context=context)
     acceptance = await publish_verification(session, evidence, outcome)
     return evidence, acceptance

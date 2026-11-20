@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26658,
-    "MODIFY": 3669,
+    "KEEP": 26655,
+    "MODIFY": 3672,
     "REMOVE": 3
   },
   "surfaces": {
@@ -28004,8 +28004,10 @@
       "evidence": []
     },
     "files:community:tests/test_completion_authenticated_delivery.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_completion_readiness_surfaces.py": {
       "disposition": "KEEP",
@@ -28080,8 +28082,10 @@
       "evidence": []
     },
     "files:community:tests/test_delivery_evidence_integration.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_delivery_execution_sets.py": {
       "disposition": "KEEP",
@@ -55375,8 +55379,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_completion_authenticated_delivery.py#test_signed_test_closeout_separates_product_proof_from_projection": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_completion_readiness_surfaces.py#test_projection_cannot_hide_expired_skip_in_transport_annotations": {
       "disposition": "KEEP",
