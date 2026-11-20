@@ -494,6 +494,20 @@ the full record with the text. Payloads consisting solely of `content` still
 open in the plain-text editor. The existing REST payload, version fields,
 catalog scopes and board pins serve both authoring forms.
 
+## Lineage from nested entity details
+
+`LineageGraphModal.tsx` previously put the graph and the entity detail at the
+same stacking level. A graph launched from a nested Spec could render under
+the detail's backdrop, which intercepted pointer events on the links.
+
+The graph now opens above its source detail. When a node opens a linked detail,
+the graph retains its state and returns to the foreground on Back. Escape
+closes the foreground graph and returns focus to its launcher. The packaged
+frontend carries the same correction. The existing lineage unit harness
+provides the modal stack, and the installed regression covers pointer and
+keyboard navigation through the original Spec and Task details.
+[Matrix and verification evidence](../inventory/r5-cross-reference-verification.json).
+
 ## Mockup lineage on collection edits
 
 The public `ScreenMockup` shape carries authorable fields. The 0.4.3

@@ -118,6 +118,15 @@ unmasked difference across the five paired captures is 0.1071%.
 [Baseline captures](output/playwright/r5-native-lineage-baseline).
 [Lite captures](output/playwright/r5-native-lineage-lite).
 
+In both v0.4.3 Community and the earlier R5 wheel, opening lineage from a nested
+Spec placed the detail's backdrop over the graph. The corrected wheel opens the
+same graph above its source detail, preserves the selected node while its detail
+is open, and restores keyboard focus when the graph closes. The paired desktop
+captures include the original covered dialog and the reachable Task after the
+correction. The trace follows the retained Story, Ideation, Refinement, Spec,
+prerequisite and Task links through their original detail surfaces.
+[Cross-reference captures](output/playwright/r5-cross-reference).
+
 The [native Design System and mockup test](frontend/tests/e2e/installed-design-resources.spec.ts)
 traverses the header catalog and Spec Resources on both installed builds.
 The populated Design System panel is pixel-identical. The desktop and

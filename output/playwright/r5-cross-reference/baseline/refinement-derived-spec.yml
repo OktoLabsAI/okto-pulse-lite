@@ -1,0 +1,283 @@
+- generic [ref=e31]:
+  - banner [ref=e32]:
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - button "Hide sidebar" [ref=e35] [cursor=pointer]
+        - img "Okto Pulse" [ref=e40]
+        - generic [ref=e66]: / My Board
+      - generic [ref=e67]:
+        - button "Refresh board" [ref=e68] [cursor=pointer]
+        - button [ref=e75] [cursor=pointer]
+  - generic [ref=e41]:
+    - complementary [ref=e42]:
+      - generic [ref=e43]:
+        - generic [ref=e45]:
+          - heading "Boards" [level=2] [ref=e46]
+          - button "New board" [ref=e47] [cursor=pointer]
+        - navigation [ref=e49]:
+          - generic [ref=e50]:
+            - heading "My Boards" [level=3] [ref=e51]
+            - list [ref=e52]:
+              - listitem [ref=e53]:
+                - button "My Board" [ref=e54] [cursor=pointer]
+    - main [ref=e61]:
+      - group "Board views" [ref=e79]:
+        - button "Stories" [pressed] [ref=e80] [cursor=pointer]
+        - button "Ideations" [ref=e84] [cursor=pointer]
+        - button "Refinements" [ref=e87] [cursor=pointer]
+        - button "Specs" [ref=e92] [cursor=pointer]
+        - button "Tasks" [ref=e97] [cursor=pointer]
+      - generic [ref=e104]:
+        - generic [ref=e105]:
+          - generic [ref=e106]:
+            - heading "Stories" [level=2] [ref=e107]
+            - generic [ref=e108]: (1 of 1)
+          - generic [ref=e109]:
+            - textbox "Search stories..." [ref=e111]
+            - group "View mode" [ref=e112]:
+              - button "List view" [pressed] [ref=e113] [cursor=pointer]
+              - button "Grid view" [ref=e115] [cursor=pointer]
+            - button "New Story" [ref=e121] [cursor=pointer]
+        - generic [ref=e123]:
+          - button "All" [ref=e124] [cursor=pointer]
+          - button "Draft" [ref=e125] [cursor=pointer]
+          - button "Triage" [ref=e126] [cursor=pointer]
+          - button "Ready" [ref=e127] [cursor=pointer]
+          - button "Converted" [ref=e128] [cursor=pointer]
+          - button "Show archived" [ref=e129] [cursor=pointer]
+        - generic [ref=e130]:
+          - complementary [ref=e131]:
+            - generic [ref=e132]:
+              - generic [ref=e133]: Topics
+              - button "New Topic" [ref=e138] [cursor=pointer]
+            - generic [ref=e140]:
+              - button "All topics 1" [ref=e141] [cursor=pointer]:
+                - generic [ref=e142]: All topics
+                - generic [ref=e143]: "1"
+              - generic [ref=e144]:
+                - button "Cross-reference topic 1" [ref=e145] [cursor=pointer]:
+                  - generic [ref=e146]: Cross-reference topic
+                  - generic [ref=e147]: "1"
+                - 'button "Topic actions: Cross-reference topic" [ref=e148] [cursor=pointer]'
+          - generic [ref=e153]:
+            - generic [ref=e157] [cursor=pointer]:
+              - generic [ref=e158]:
+                - generic [ref=e159]: Converted
+                - generic [ref=e160]: Cross-reference topic
+              - heading "Cross-reference Story" [level=3] [ref=e161]
+              - paragraph [ref=e162]: Keep the source links queryable.
+              - generic [ref=e163]:
+                - generic [ref=e164]: "As: Maintainer"
+                - generic [ref=e165]: "Want: Trace a work item"
+                - generic [ref=e166]: "So: Find the right handoff"
+            - generic [ref=e173]:
+              - status [ref=e174]: Showing 1–1 of 1 matching. 1 overall. Page 1 of 1.
+              - generic [ref=e175]:
+                - generic [ref=e176]:
+                  - generic [ref=e177]: Items per page
+                  - combobox "Items per page" [ref=e178]:
+                    - option "25" [selected]
+                    - option "50"
+                    - option "100"
+                - navigation "Stories pagination" [ref=e179]:
+                  - generic [ref=e180]:
+                    - button "Previous page" [disabled] [ref=e181]: Previous
+                    - button "Page 1" [disabled] [ref=e182]: "1"
+                    - button "Next page" [disabled] [ref=e183]: Next
+        - generic [ref=e313]:
+          - generic [ref=e314]:
+            - generic [ref=e315]:
+              - generic [ref=e316]:
+                - heading "Cross-reference Story" [level=3] [ref=e319]
+                - generic "Saved story status" [ref=e320]: Converted
+              - generic [ref=e321]: Cross-reference topic
+            - generic [ref=e322]:
+              - button "Open lineage graph" [ref=e323] [cursor=pointer]
+              - button "Export report" [ref=e328] [cursor=pointer]
+              - button "Refresh" [ref=e332] [cursor=pointer]
+              - button "Expand" [ref=e338] [cursor=pointer]
+              - button "Close" [ref=e344] [cursor=pointer]
+          - generic [ref=e349]:
+            - button "Details" [ref=e350] [cursor=pointer]
+            - button "Mockups" [ref=e351] [cursor=pointer]
+            - button "Links1" [ref=e352] [cursor=pointer]
+            - button "Activity" [ref=e353] [cursor=pointer]
+          - generic [ref=e422]:
+            - generic [ref=e423]:
+              - generic [ref=e424]:
+                - heading "Linked Ideation" [level=4] [ref=e425]
+                - button "Lineage" [ref=e426] [cursor=pointer]
+              - generic [ref=e432]:
+                - generic [ref=e433]: 981a3382-b334-4e6d-a599-1e7bcd15f45d
+                - generic [ref=e434]: 20/11/2026, 10:45:10
+            - generic [ref=e435]: This Story already has its Ideation link. A Story can link to only one Ideation.
+            - generic [ref=e437]:
+              - generic [ref=e438]:
+                - generic [ref=e439]: Create Ideation
+                - generic [ref=e440]: Requires Ready status and no existing Ideation link.
+              - button "Convert" [disabled] [ref=e441]
+          - generic [ref=e409]:
+            - button "Archive story" [ref=e411] [cursor=pointer]
+            - generic [ref=e415]:
+              - button "Close" [ref=e416] [cursor=pointer]
+              - button "Save" [ref=e417] [cursor=pointer]
+  - 'status "Cognitive pipeline working: 0 running, 6 pending" [ref=e184]':
+    - generic [ref=e195]: processing · 6 pending
+  - status [ref=e196]:
+    - generic [ref=e197]:
+      - generic [ref=e198]: Consolidation in progress
+      - generic [ref=e199]: 0%
+    - generic [ref=e201]:
+      - generic [ref=e202]:
+        - generic [ref=e203]: Pending
+        - generic [ref=e204]: "6"
+      - generic [ref=e205]:
+        - generic [ref=e206]: Running
+        - generic [ref=e207]: "0"
+      - generic [ref=e208]:
+        - generic [ref=e209]: Processed
+        - generic [ref=e210]: "0"
+      - generic [ref=e211]:
+        - generic [ref=e212]: Paused
+        - generic [ref=e213]: "0"
+  - dialog "SDLC Lineage" [ref=e445]:
+    - generic [ref=e446]:
+      - generic [ref=e447]:
+        - generic [ref=e448]: SDLC Lineage
+        - generic [ref=e453]: Cross-reference Ideation
+      - generic [ref=e454]:
+        - button "Source paths" [ref=e455] [cursor=pointer]
+        - group "Graph view" [ref=e456]:
+          - button "Origin / derivation" [pressed] [ref=e457] [cursor=pointer]
+          - button "Dependencies" [ref=e462] [cursor=pointer]
+        - button "Refresh" [ref=e466] [cursor=pointer]
+        - button "Fullscreen" [ref=e472] [cursor=pointer]
+        - button "Close" [ref=e478] [cursor=pointer]
+    - region "Origin and derivation graph for Cross-reference Ideation" [ref=e482]:
+      - 'group "Graph legend: SDLC stages" [ref=e483]':
+        - generic [ref=e484]: Stories
+        - generic [ref=e485]: Ideation
+        - generic [ref=e486]: Refinement
+        - generic [ref=e487]: Spec
+        - generic [ref=e488]: Tasks / Tests
+        - generic [ref=e489]: Bugs
+      - generic [ref=e490]:
+        - generic [ref=e491]: Cross-reference Ideation
+        - generic [ref=e496]: ideation / done
+        - button "Show details" [ref=e497] [cursor=pointer]
+      - group [ref=e502]:
+        - generic "Status colors" [ref=e503] [cursor=pointer]
+      - application [ref=e504]:
+        - generic [ref=e506]:
+          - generic:
+            - generic:
+              - img:
+                - group "Edge from story:974f1fa6-6515-423c-8462-022b689809c6 to ideation:981a3382-b334-4e6d-a599-1e7bcd15f45d" [ref=e507] [cursor=pointer]:
+                  - generic [ref=e508]: feeds
+              - img:
+                - group "Edge from ideation:981a3382-b334-4e6d-a599-1e7bcd15f45d to refinement:329e274d-9ca9-44be-a0d7-b85bfc6b3884" [ref=e510] [cursor=pointer]:
+                  - generic [ref=e511]: refines
+              - img:
+                - group "Edge from refinement:329e274d-9ca9-44be-a0d7-b85bfc6b3884 to spec:0445869f-0dca-5a25-84fe-a960ca236f29" [ref=e513] [cursor=pointer]:
+                  - generic [ref=e514]: spec
+              - img:
+                - group "Edge from spec:0445869f-0dca-5a25-84fe-a960ca236f29 to task:419156a1-21b0-5366-975c-6b1162d6de27" [ref=e516] [cursor=pointer]:
+                  - generic [ref=e517]: card
+            - generic:
+              - group [ref=e519] [cursor=pointer]:
+                - generic [ref=e520]:
+                  - generic "story" [ref=e527]
+                  - generic [ref=e528]:
+                    - generic "Cross-reference Story" [ref=e529]
+                    - generic "converted" [ref=e531]
+              - group [ref=e538] [cursor=pointer]:
+                - generic [ref=e539]:
+                  - generic "ideation" [ref=e546]
+                  - generic [ref=e547]:
+                    - generic "Cross-reference Ideation" [ref=e548]
+                    - generic "done" [ref=e550]
+              - group [ref=e557] [cursor=pointer]:
+                - generic [ref=e558]:
+                  - generic "refinement" [ref=e567]
+                  - generic [ref=e568]:
+                    - generic "Cross-reference Refinement" [ref=e569]
+                    - generic "done" [ref=e571]
+              - group [ref=e578] [cursor=pointer]:
+                - generic [ref=e579]:
+                  - generic "spec" [ref=e587]
+                  - generic [ref=e588]:
+                    - generic "Cross-reference Refinement" [ref=e589]
+                    - generic "draft" [ref=e591]
+              - group [ref=e598] [cursor=pointer]:
+                - generic [ref=e599]:
+                  - generic "task" [ref=e607]
+                  - generic [ref=e608]:
+                    - generic "Cross-reference Task" [ref=e609]
+                    - generic "not started" [ref=e611]
+        - img "Mini Map" [ref=e619]
+        - generic "Control Panel" [ref=e625]:
+          - button "Zoom In" [ref=e626] [cursor=pointer]
+          - button "Zoom Out" [ref=e629] [cursor=pointer]
+          - button "Fit View" [ref=e632] [cursor=pointer]
+  - button "Back (1)" [ref=e789] [cursor=pointer]:
+    - text: Back
+    - generic [ref=e792]: (1)
+  - generic [ref=e794]:
+    - generic [ref=e795]:
+      - generic [ref=e796]:
+        - generic [ref=e797]: Done
+        - heading "Cross-reference Refinement" [level=2] [ref=e801]
+        - generic [ref=e802]: Edition 1
+      - generic [ref=e803]:
+        - button "Open lineage graph" [ref=e804] [cursor=pointer]
+        - button "Export report" [ref=e809] [cursor=pointer]
+        - button "Refresh" [ref=e813] [cursor=pointer]
+        - button "Expand" [ref=e819] [cursor=pointer]
+        - button [ref=e825] [cursor=pointer]
+    - generic [ref=e829]:
+      - generic [ref=e830]: "Move to:"
+      - button "Draft" [ref=e831] [cursor=pointer]
+    - generic [ref=e834]:
+      - generic [ref=e835]:
+        - generic [ref=e836]: "From:"
+        - button "Open ideation Cross-reference Ideation" [ref=e837] [cursor=pointer]:
+          - generic [ref=e840]: Cross-reference Ideation
+          - generic [ref=e841]: v6
+      - generic [ref=e842]:
+        - generic [ref=e843]: "To:"
+        - button "Open spec Cross-reference Refinement" [ref=e844] [cursor=pointer]:
+          - generic [ref=e848]: Cross-reference Refinement
+          - generic [ref=e849]: Draft
+          - generic "Edition 1" [ref=e850]
+    - generic [ref=e852]:
+      - tablist "Refinement sections" [ref=e853]:
+        - tab "Details" [ref=e854] [cursor=pointer]
+        - tab "Research decisions" [ref=e859] [cursor=pointer]
+        - tab "Code Evidence" [ref=e863] [cursor=pointer]
+        - tab "Resources" [ref=e874] [cursor=pointer]
+        - tab "Q&A" [ref=e880] [cursor=pointer]
+        - tab "References" [selected] [ref=e885] [cursor=pointer]
+        - tab "Validation" [ref=e890] [cursor=pointer]
+        - tab "Versions" [ref=e894] [cursor=pointer]
+        - tab "Activity" [ref=e899] [cursor=pointer]
+      - button "Scroll Refinement sections right" [ref=e905] [cursor=pointer]
+    - tabpanel "References" [ref=e958]:
+      - generic [ref=e959]:
+        - tablist "Refinement reference sections" [ref=e961]:
+          - tab "Origin ideation 1" [ref=e962] [cursor=pointer]:
+            - generic [ref=e963]: Origin ideation
+            - generic [ref=e964]: "1"
+          - tab "Derived specs 1" [active] [selected] [ref=e965] [cursor=pointer]:
+            - generic [ref=e966]: Derived specs
+            - generic [ref=e967]: "1"
+        - tabpanel "Derived specs 1" [ref=e976]:
+          - button "Open spec Cross-reference Refinement" [ref=e978] [cursor=pointer]:
+            - generic [ref=e982]: Cross-reference Refinement
+            - generic [ref=e983]: Draft
+            - generic "Edition 1" [ref=e984]
+          - button "Create Spec Draft" [ref=e985] [cursor=pointer]
+    - generic [ref=e951]:
+      - button "Delete refinement" [ref=e952] [cursor=pointer]
+      - generic [ref=e953]:
+        - button "Create Spec Draft" [ref=e954] [cursor=pointer]
+        - button "Close" [ref=e957] [cursor=pointer]

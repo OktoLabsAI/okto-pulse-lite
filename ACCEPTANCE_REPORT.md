@@ -959,6 +959,15 @@ Card resource details from the earlier paired runs. The marked Ideation
 lifecycle change adds Evaluating above the preserved Resources tabs.
 [Entity resource evidence](inventory/r5-knowledge-resources-verification.json).
 
+A27 passed on the installed wheel. The browser followed Story through Ideation,
+Refinement, the derived Spec and its Task, opened both directions of a Spec
+dependency, and followed breadcrumbs and references back to the Story. The
+installed v0.4.3 and the earlier R5 wheel both reproduced the covered lineage
+dialog. The matrix records the layering and focus correction required to make
+the existing links reachable. The four installed browser tests passed, and the
+five graph source tables stayed unchanged through those tests.
+[Cross-reference evidence](inventory/r5-cross-reference-verification.json).
+
 A18, A19 and A89 passed. The paired Chromium runs created global and
 inline Guidelines, set a default for new boards and published a revision.
 Explicit adoption advanced one board to version 1.0.1, with its inline

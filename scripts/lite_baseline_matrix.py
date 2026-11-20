@@ -39,6 +39,8 @@ GATE_TEST_EVIDENCE = {
     "gate_contract:resource_gate": f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}",
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/traceability/LineageGraphModal.tsx": {"<module>", "LineageGraphModal"},
+    "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": {"<module>"},
     "frontend/src/components/board/DefaultBoardConfigPanel.tsx": {
         "<module>", "DEFAULT_TEMPLATE_SETTINGS", "toBoardSettings", "DefaultBoardConfigPanel",
     },
@@ -1116,6 +1118,12 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("community", "frontend/src/components/traceability/LineageGraphModal.tsx"): (
+        "K03/A1-11/A27/A62", "Keep graph links reachable from a nested detail and preserve keyboard and Back navigation.",
+    ),
+    ("community", "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx"): (
+        "K03/A1-11/A27/A62", "Supply the entity modal stack to the existing lineage test harness.",
+    ),
     ("core", "tests/test_kg_mcp_list_cognitive_pending_items.py"): (
         "M01/M02/R08/K17", "Gate access before opening storage through the shared cognitive pending page reader.",
     ),

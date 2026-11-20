@@ -25,7 +25,7 @@ A23,KB CRUD/preview,PASS,inventory/r5-knowledge-resources-verification.json
 A24,Mermaid/diagrama CRUD/preview,PASS,inventory/r5-a1-mermaid-verification.json
 A25,HTML mockup CRUD/sanitização/preview,PASS,inventory/r5-a1-design-resources-verification.json
 A26,recursos em detalhe de entidade,PASS,inventory/r5-a1-design-resources-verification.json; inventory/r5-a1-mockup-ancestry-verification.json; inventory/r5-knowledge-resources-verification.json
-A27,links cruzados não quebrados,PARTIAL,inventory/r5-a1-lineage-verification.json; inventory/r5-a1-mockup-ancestry-verification.json; inventory/r5-knowledge-resources-verification.json
+A27,links cruzados não quebrados,PASS,inventory/r5-cross-reference-verification.json; inventory/r5-a1-lineage-verification.json; inventory/r5-a1-mockup-ancestry-verification.json; inventory/r5-knowledge-resources-verification.json
 A28,página Analytics acessível,PASS,inventory/r5-analytics-preservation-verification.json
 A29,overview e filtros,PASS,inventory/r5-analytics-preservation-verification.json
 A30,coverage correta,PASS,inventory/r5-analytics-preservation-verification.json

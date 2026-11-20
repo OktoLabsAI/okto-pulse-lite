@@ -2,8 +2,8 @@
   "total_inventory": 30325,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26702,
-    "MODIFY": 3620,
+    "KEEP": 26696,
+    "MODIFY": 3626,
     "REMOVE": 3
   },
   "surfaces": {
@@ -22284,8 +22284,10 @@
       "evidence": []
     },
     "files:community:frontend/src/components/traceability/LineageGraphModal.tsx": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-cross-reference-verification.json"
+      ]
     },
     "files:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx": {
       "disposition": "MODIFY",
@@ -22298,9 +22300,10 @@
       "evidence": []
     },
     "files:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-cross-reference-verification.json"
       ]
     },
     "files:community:frontend/src/components/traceability/__tests__/lineageStatusStyle.test.ts": {
@@ -40576,9 +40579,10 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-cross-reference-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/traceability/__tests__/lineageStatusStyle.test.ts": {
@@ -119643,8 +119647,10 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#<module>::1": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-cross-reference-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#ACCESSIBLE_RELATION_LIMIT::55": {
       "disposition": "KEEP",
@@ -119679,8 +119685,10 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageGraphModal:LineageGraphModal:902": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-cross-reference-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageNode:LineageNode:190": {
       "disposition": "KEEP",
@@ -119735,8 +119743,10 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx#<module>::1": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-cross-reference-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx#DependencyOverlay::9": {
       "disposition": "KEEP",
