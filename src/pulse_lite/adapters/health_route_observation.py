@@ -29,7 +29,7 @@ async def observe_graph_route_metadata(
 
         bundle = require_community_routed_graph_composition()
         capability = bundle.board.graph_health_observation
-        remaining = deadline - time.monotonic()
+        remaining = min(_ROUTE_OBSERVATION_SECONDS, deadline - time.monotonic())
         if capability is None or remaining <= 0:
             return observation_id, unavailable
         with capability.scope(board_id, timeout_seconds=remaining):
