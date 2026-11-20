@@ -1,5 +1,5 @@
 {
-  "scope": "Community selection and qualification evidence through the second completed shard.",
+  "scope": "Community selection and qualification evidence through the third completed shard.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -54,6 +54,22 @@
       "junit_sha256": "2b0be92dc00d63a5d33d57dd707a1381ab94b8687a445c1d4629876c5e38e17f",
       "results": {
         "tests": 237,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "third_completed_shard": {
+      "event": "shard_finished",
+      "pid": 42232,
+      "exit": 0,
+      "seconds": 1097.516,
+      "output_sha256": "ddd4c4d76e465e0ad68bb962f78fee3fabf15126006e7dc219918e37306b9157",
+      "shard": "03",
+      "expected": 249,
+      "junit_sha256": "b5062c8b0e2c94785eb8cc31dae11cea888311d8f33c4046e0dc16ec503385ec",
+      "results": {
+        "tests": 249,
         "failures": 0,
         "errors": 0,
         "skipped": 0

@@ -47,8 +47,8 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first two
-groups passed all 492 cases and wrote both JUnit reports. The selection
+7,860 cases across 33 groups under the broad test selection. The first three
+groups passed all 741 cases and wrote their JUnit reports. The selection
 omits 14 Community e2e or stress cases, four of which passed separately.
 Core was still running at this checkpoint.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
@@ -61,9 +61,21 @@ all four release counters at zero. The paired Core comparison reproduced
 14 failures on the tag and in Lite. Four additional Lite failures came from
 the relocated quality resource paths. The Core retest passed all 19 cases
 after resolving those paths and composing the required reservation port and
-actor attribution in the Evidence V2 fixtures. Five inherited decision
-identity cases still fail with `KeyError` when a record has no native `id`.
+actor attribution in the Evidence V2 fixtures. At that comparison, five
+inherited decision identity cases returned `KeyError` for missing native IDs.
 [Core and marked-test evidence](inventory/r5-core-and-opt-in-qualification.json).
+
+The deterministic worker now applies the shared native ID validator while it
+indexes decisions for supersedence. All 11 malformed inputs in the installed
+comparison returned `spec_child_identity_required`. Four valid projections
+had identical complete output, including reordered decisions, a missing
+predecessor and a withdrawn link. Focused runs passed 163 Core and 12
+Community tests. The original Refinement research-decision list returned the
+same three stored entries in one REST offset page and two native MCP keyset
+pages. The ledger and status filters matched. Thirty ledger and route tests
+passed, and the installed registry verified this REST destination in the
+crosswalk. The aggregate A44 and A92 checks remain open.
+[Decision identity and ledger verification](inventory/r5-native-decision-identity-verification.json).
 
 A69 passed on the installed wheel. A board-assigned agent used the native REST
 operations to register a workspace fingerprint and code evidence. The stored

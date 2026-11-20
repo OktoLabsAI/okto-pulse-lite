@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
+from fastapi import FastAPI
+from httpx import ASGITransport, AsyncClient
 import pytest
 import pytest_asyncio
 from sqlalchemy import delete, event, func, select, update
@@ -17,6 +21,7 @@ from sqlalchemy.ext.asyncio import (
 )
 
 import pulse_lite.adapters.sqlalchemy_research_decision_ledger as rdl_adapter_module
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.current_relational_schema import (
     current_schema_contract, initialize_current_schema,
 )
@@ -44,6 +49,11 @@ from pulse_lite.adapters.sqlalchemy_research_decision_ledger import (
 from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.refinements import router as refinements_router
+from core.application.use_cases.base import ActorContext
 from core.application.domain_event_delivery import (
     event_from_stored,
 )
@@ -61,6 +71,8 @@ from core.domain.research_decision_ledger import (
     ResearchDecisionContent,
     ResearchDecisionStatus,
 )
+from core.mcp import server as native_mcp
+from core.ports.relational_application import register_relational_application_adapter
 from core.ports.research_decision_ledger import (
     ResearchDecisionIdempotencyConflict,
     ResearchDecisionListQuery,
@@ -516,6 +528,61 @@ async def test_list_uses_stable_bounded_keyset_pagination(rig) -> None:
         assert first.has_more is True
         assert [entry.content.unknown for entry in second.items] == ["Unknown 0"]
         assert second.has_more is False
+
+
+async def test_research_decision_list_retains_native_entries_in_rest(rig, monkeypatch) -> None:
+    async with rig() as session:
+        adapter = CommunitySqlAlchemyResearchDecisionLedger(session)
+        for index in range(3):
+            await adapter.apply_bundle_cas(_append_bundle(
+                f"parity-{index}", version=index + 1,
+                unknown=f"Question {index}", offset_seconds=index,
+            ))
+            await session.commit()
+
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    uows = CommunityUnitOfWorkFactory(rig)
+
+    async def agent_context(_board_id):
+        return SimpleNamespace(agent_id="owner", realm_id="local", permissions=None)
+
+    async def rest_uow():
+        actor = ActorContext("owner", "rest", actor_kind="human", realm_id="local")
+        async with uows(actor=actor) as uow:
+            yield uow
+
+    monkeypatch.setattr(native_mcp, "_get_agent_ctx", agent_context)
+    monkeypatch.setattr(native_mcp, "get_unit_of_work_factory_for_mcp", lambda: uows)
+    app = FastAPI()
+    app.include_router(refinements_router, prefix="/api/v1")
+    app.dependency_overrides[require_user] = lambda: "owner"
+    app.dependency_overrides[get_unit_of_work] = rest_uow
+
+    async def native_list(**options):
+        return json.loads(await native_mcp.okto_pulse_list_research_decisions.fn(
+            board_id=BOARD_ID, refinement_id=REFINEMENT_ID, **options,
+        ))
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        path = f"/api/v1/refinements/{REFINEMENT_ID}/research-decisions"
+        result = await client.get(path, params={"limit": 25})
+        assert result.status_code == 200, result.text
+        rest = result.json()
+        first = await native_list(limit=2)
+        assert first["outcome"] == "success", first
+        assert first["data"]["has_more"] is True
+        second = await native_list(limit=2, cursor=first["data"]["next_cursor"])
+        assert second["outcome"] == "success", second
+        assert second["data"]["has_more"] is False
+        assert rest["total_filtered"] == rest["total_overall"] == 3
+        assert rest["items"] == first["data"]["items"] + second["data"]["items"]
+
+        ledger_id = rest["items"][1]["ledger_id"]
+        filtered = await client.get(path, params={"ledger_id": ledger_id, "status": "open"})
+        assert filtered.status_code == 200, filtered.text
+        native_filtered = await native_list(ledger_id=ledger_id, status="open")
+        assert native_filtered["outcome"] == "success", native_filtered
+        assert filtered.json()["items"] == native_filtered["data"]["items"] == [rest["items"][1]]
 
 
 async def test_rest_offset_page_has_exact_filtered_and_overall_totals(

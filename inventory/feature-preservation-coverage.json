@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26677,
-    "MODIFY": 3650,
+    "KEEP": 26676,
+    "MODIFY": 3651,
     "REMOVE": 3
   },
   "surfaces": {
@@ -1438,7 +1438,8 @@
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/research-decisions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-decision-identity-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/research-decisions/head": {
@@ -4747,7 +4748,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/processors/deterministic_kg.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-decision-identity-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/processors/event_delivery.py": {
       "disposition": "MODIFY",
@@ -30295,8 +30298,10 @@
       "evidence": []
     },
     "files:community:tests/test_sqlalchemy_research_decision_ledger.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-decision-identity-verification.json"
+      ]
     },
     "files:community:tests/test_sqlalchemy_semantic_session_composition.py": {
       "disposition": "KEEP",
@@ -32939,7 +32944,9 @@
     },
     "files:core:src/okto_pulse/core/application/processors/deterministic_kg.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-decision-identity-verification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/processors/event_delivery.py": {
       "disposition": "MODIFY",
@@ -49376,7 +49383,8 @@
     "mcp_tools:core:okto_pulse_list_research_decisions": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-native-decision-identity-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_screen_mockups": {
@@ -90881,11 +90889,15 @@
     },
     "test_baseline:core:tests/test_kg_native_child_identity.py#test_native_child_identity_survives_reorder": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-decision-identity-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_native_child_identity.py#test_projection_rejects_missing_native_child_identity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-decision-identity-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_native_generation.py#test_fresh_bootstrap_has_generation_on_all_node_types": {
       "disposition": "KEEP",

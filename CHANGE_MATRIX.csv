@@ -6846,7 +6846,7 @@ files:community:tests/test_sqlalchemy_architecture_persistence.py,community,test
 files:community:tests/test_sqlalchemy_checklist.py,community,tests/test_sqlalchemy_checklist.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_sqlalchemy_database_lifecycle_lock.py,community,tests/test_sqlalchemy_database_lifecycle_lock.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_sqlalchemy_quality_assessment.py,community,tests/test_sqlalchemy_quality_assessment.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_sqlalchemy_research_decision_ledger.py,community,tests/test_sqlalchemy_research_decision_ledger.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_sqlalchemy_research_decision_ledger.py,community,tests/test_sqlalchemy_research_decision_ledger.py,,MODIFY,M02/R08/K17/A1-04,Compare native MCP and REST pagination over the same persisted decision entries.
 files:community:tests/test_sqlalchemy_semantic_session_composition.py,community,tests/test_sqlalchemy_semantic_session_composition.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_sqlalchemy_session_transaction_recovery.py,community,tests/test_sqlalchemy_session_transaction_recovery.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_sqlalchemy_validation_cycle.py,community,tests/test_sqlalchemy_validation_cycle.py,,KEEP,DEFAULT KEEP,Baseline preservation

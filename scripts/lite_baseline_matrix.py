@@ -889,6 +889,11 @@ VERIFIED_REST_DESTINATIONS = {
         "native topic history, filters and timestamps. The pinned Grafx adapter uses title matching when semantic enrichment is unavailable",
         KG_QUERY_REST_TEST,
     ),
+    "list_research_decisions": (
+        ("GET:/api/v1/refinements/{refinement_id}/research-decisions",),
+        "immutable Refinement entries, order and filters, with the native REST offset and MCP keyset envelopes",
+        "tests/test_sqlalchemy_research_decision_ledger.py::test_research_decision_list_retains_native_entries_in_rest",
+    ),
     "kg_explain_constraint": (
         (KG_CONSTRAINT_CONTEXT_REST,),
         "native graph Constraint ID and recorded Bug associations with attribution. Pinned Grafx returns an empty origins set",
@@ -1166,6 +1171,9 @@ REFINEMENT_AMBIGUITY_DOCS = {
 FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/processors/deterministic_kg.py"): (
         "M01/M11/K15/A1-04", "Validate native decision IDs before indexing explicit supersedence in KG projection.",
+    ),
+    ("community", "tests/test_sqlalchemy_research_decision_ledger.py"): (
+        "M02/R08/K17/A1-04", "Compare native MCP and REST pagination over the same persisted decision entries.",
     ),
     ("community", "frontend/src/components/traceability/LineageGraphModal.tsx"): (
         "K03/A1-11/A27/A62", "Keep graph links reachable from a nested detail and preserve keyboard and Back navigation.",
