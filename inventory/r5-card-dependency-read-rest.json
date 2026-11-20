@@ -1,0 +1,226 @@
+{
+  "source_commit": "fc0edd790b5b3cf255ef884ab91a0f3e97143510",
+  "control_source_commit": "d8ece0a0c49eb1ff410d3d945a954124a97734a6",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "authority": [
+    "M02",
+    "M14",
+    "R08",
+    "K15",
+    "K17"
+  ],
+  "native_tool": "okto_pulse_get_card_dependencies",
+  "lite_tool": "pulse_read",
+  "rest_route": "GET /api/v1/boards/{board_id}/cards/{card_id}/dependencies",
+  "preserved_operator_routes": [
+    "GET /api/v1/cards/{card_id}/dependencies",
+    "GET /api/v1/cards/{card_id}/dependents"
+  ],
+  "verified_behavior": [
+    "The assigned Board credential can read prerequisites and dependents together with native readiness.",
+    "Done and Cancelled prerequisites do not contribute blockers. An active prerequisite contributes its title to blockers.",
+    "Missing and inaccessible subjects use scoped non-disclosing errors. Existing foreign edges remain absent from the read.",
+    "The route and native MCP handler return the same closed projection. Reads leave stored edges intact."
+  ],
+  "tests": {
+    "new_test_before_route": {
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 24.583,
+      "junit_sha256": "b11b448e16084e5c227427b76104e9936b30289955a3de9591135833a00d65a2"
+    },
+    "prior_revision_control": {
+      "passed": 35,
+      "failed": 5,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 84.129,
+      "junit_sha256": "4d3d95ef635715f2511e38bf4a4fab4e6f4fb5d33cae13bc4c49912329850533"
+    },
+    "qualified_group": {
+      "passed": 36,
+      "failed": 5,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 78.407,
+      "junit_sha256": "6a4fe96d28afc2045c9e3c9ee94c654350eeeb2a4e2eee0fc0f11a619766c0b7"
+    },
+    "previous_case_identities": 40,
+    "previous_failures_reproduced": {
+      "upstream.core.tests.test_card_cross_board_hardening::test_native_rest_preserves_bug_conclusion_details": "RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.",
+      "upstream.core.tests.test_card_cross_board_hardening::test_native_rest_preserves_card_scoped_activity": "RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.",
+      "upstream.core.tests.test_card_cross_board_hardening::test_delete_bug_has_no_retired_lane_lookup[rest]": "RuntimeError: AuthenticationPort not configured. Call configure_auth() from the edition composition root first.",
+      "upstream.core.tests.test_r01a_mcp_card_uow::test_card_reads_expose_same_subject_version": "RuntimeError: resource_gate_relational_adapter_not_configured",
+      "upstream.core.tests.test_r01a_mcp_card_uow::test_move_tool_forwards_typed_delivery_selection_to_report_writer": "KeyError: 'success'"
+    },
+    "new_failures": [],
+    "added_parity_test_passed": true
+  },
+  "import_boundary": {
+    "inventory_count": 1518,
+    "public_contract": 1518,
+    "governed_temporary_reach_in": 0
+  },
+  "openapi_paths": 376,
+  "openapi_schemas": 804,
+  "only_openapi_additions": {
+    "operation": {
+      "tags": [
+        "boards"
+      ],
+      "summary": "Get Card Dependency Read",
+      "description": "Read a Card's prerequisites, dependents and readiness on an assigned Board.",
+      "operationId": "get_card_dependency_read_api_v1_boards__board_id__cards__card_id__dependencies_get",
+      "security": [
+        {
+          "HTTPBearer": []
+        }
+      ],
+      "parameters": [
+        {
+          "name": "board_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Board Id"
+          }
+        },
+        {
+          "name": "card_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Card Id"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CardDependencyReadResponse"
+              }
+            }
+          }
+        },
+        "422": {
+          "description": "Validation Error",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "CardDependencyReadResponse": {
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "title": "Card Id"
+          },
+          "can_advance": {
+            "type": "boolean",
+            "title": "Can Advance"
+          },
+          "blocking_titles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blocking Titles"
+          },
+          "depends_on": {
+            "items": {
+              "$ref": "#/components/schemas/CardDependencySummary"
+            },
+            "type": "array",
+            "title": "Depends On"
+          },
+          "dependents": {
+            "items": {
+              "$ref": "#/components/schemas/CardDependencySummary"
+            },
+            "type": "array",
+            "title": "Dependents"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "card_id",
+          "can_advance",
+          "blocking_titles",
+          "depends_on",
+          "dependents"
+        ],
+        "title": "CardDependencyReadResponse"
+      },
+      "CardDependencySummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CardStatus"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "status"
+        ],
+        "title": "CardDependencySummary"
+      },
+      "CardStatus": {
+        "type": "string",
+        "enum": [
+          "not_started",
+          "started",
+          "in_progress",
+          "validation",
+          "rejected",
+          "on_hold",
+          "done",
+          "cancelled"
+        ],
+        "title": "CardStatus",
+        "description": "Card status values, including Started for reading legacy stored rows.\n\nStarted is not a valid creation or delivery-report target. The startup\nnormalization consumes existing rows before the operational lifecycle.\nRemove this temporary operational enum member in the next version, while\nretaining the versioned SQL upgrade path for installations that skip releases."
+      }
+    }
+  },
+  "installed_smoke": {
+    "disposable_home": true,
+    "unauthenticated_status": 401,
+    "unassigned_status": 404,
+    "read_matches_existing_operator_routes": true,
+    "blocking_readiness": true,
+    "unknown_subject_status": 404
+  },
+  "wheel_sha256": "10c8abd3dc9105207a6d13c309308f6234bb5731a725d7fdcf628d0f4b9a29d9",
+  "wheel_runtime_sources_compared": [
+    "core/application/use_cases/mcp_card_crud.py",
+    "core/mcp/server.py",
+    "pulse_lite/api/boards.py"
+  ],
+  "installed_verified_rest_mappings": 88,
+  "previous_verified_rest_mappings_identical": true,
+  "original_stores_used": false
+}

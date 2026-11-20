@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30321,
+  "total_inventory": 30322,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26707,
-    "MODIFY": 3611,
+    "MODIFY": 3612,
     "REMOVE": 3
   },
   "surfaces": {
@@ -643,11 +643,15 @@
     },
     "api_routes:community:GET:/api/v1/cards/{card_id}/dependencies": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-card-dependency-read-rest.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/cards/{card_id}/dependents": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-card-dependency-read-rest.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/cards/{card_id}/knowledge": {
       "disposition": "KEEP",
@@ -1856,6 +1860,12 @@
     "api_routes:lite:GET:/api/v1/boards/{board_id}/architecture/schema": {
       "disposition": "MODIFY",
       "evidence": []
+    },
+    "api_routes:lite:GET:/api/v1/boards/{board_id}/cards/{card_id}/dependencies": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-card-dependency-read-rest.json"
+      ]
     },
     "api_routes:lite:GET:/api/v1/boards/{board_id}/me/mentions": {
       "disposition": "MODIFY",
@@ -3084,7 +3094,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/boards.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-card-dependency-read-rest.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/bug_clusters.py": {
       "disposition": "MODIFY",
@@ -4128,7 +4140,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_card_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-card-dependency-read-rest.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_collaboration.py": {
       "disposition": "MODIFY",
@@ -5753,7 +5767,8 @@
     "architecture:core:src/okto_pulse/core/mcp/server.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-dependency-rest.json"
+        "inventory/r5-spec-dependency-rest.json",
+        "inventory/r5-card-dependency-read-rest.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/mcp/ska_resource_manifest.py": {
@@ -24561,7 +24576,9 @@
     },
     "files:community:src/okto_pulse/community/api/boards.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-card-dependency-read-rest.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/bug_clusters.py": {
       "disposition": "MODIFY",
@@ -31132,7 +31149,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_card_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-card-dependency-read-rest.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_collaboration.py": {
       "disposition": "MODIFY",
@@ -32999,7 +33018,8 @@
     "files:core:src/okto_pulse/core/mcp/server.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-dependency-rest.json"
+        "inventory/r5-spec-dependency-rest.json",
+        "inventory/r5-card-dependency-read-rest.json"
       ]
     },
     "files:core:src/okto_pulse/core/mcp/ska_resource_manifest.py": {
@@ -46313,7 +46333,9 @@
     },
     "mcp_tools:core:okto_pulse_get_card_dependencies": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-card-dependency-read-rest.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_get_card_knowledge": {
       "disposition": "MODIFY",
@@ -73192,7 +73214,9 @@
     },
     "test_baseline:core:tests/test_card_cross_board_hardening.py#test_dependencies_hide_foreign_source_and_corrupt_foreign_edges": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-card-dependency-read-rest.json"
+      ]
     },
     "test_baseline:core:tests/test_card_cross_board_hardening.py#test_mcp_card_use_cases_reject_actor_command_board_spoof_before_services": {
       "disposition": "KEEP",

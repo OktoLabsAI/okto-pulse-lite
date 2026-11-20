@@ -472,6 +472,10 @@ SPEC_DEPENDENCY_REST_ROUTES = {
 SPEC_DEPENDENCY_REST_ROUTE_IDS = {
     f"api_routes:community:{route}" for route in SPEC_DEPENDENCY_REST_ROUTES.values()
 }
+CARD_DEPENDENCY_READ_REST = "GET:/api/v1/boards/{board_id}/cards/{card_id}/dependencies"
+CARD_DEPENDENCY_READ_TEST = (
+    "tests/test_agent_card_dependencies_rest.py::test_agent_card_dependencies_match_native_and_stay_on_assigned_board"
+)
 LITE_REST_DESTINATIONS = {
     **{
         f"{method}:{CONSOLIDATION_BASE}{suffix}": (
@@ -482,6 +486,10 @@ LITE_REST_DESTINATIONS = {
     BOARD_ACTIVITY_REST: (
         "src/pulse_lite/api/board_activity.py", "get_board_activity",
         ("M02/M14/R08/K15/K17", "Expose the native filtered activity feed to assigned Board agents."),
+    ),
+    CARD_DEPENDENCY_READ_REST: (
+        "src/pulse_lite/api/boards.py", "get_card_dependency_read",
+        ("M02/M14/R08/K15/K17", "Preserve the native combined dependency and readiness read for assigned Board agents."),
     ),
     KG_REFLECTIVE_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "query_reflective",
@@ -604,6 +612,11 @@ VERIFIED_REST_DESTINATIONS = {
         (SPEC_DEPENDENCY_REST_ROUTES["remove_spec_dependency"],),
         "versioned prerequisite removal, actor-qualified replay and retained audit snapshots",
         SPEC_DEPENDENCY_REST_TEST,
+    ),
+    "get_card_dependencies": (
+        (CARD_DEPENDENCY_READ_REST,),
+        "Board-scoped prerequisite and dependent rows with native advance-readiness and scoped visibility",
+        CARD_DEPENDENCY_READ_TEST,
     ),
     "list_architecture_candidates": (
         ("GET:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates",),
@@ -1576,7 +1589,7 @@ FILE_DELTAS = {
     ("core", "tests/test_task_reviewer_separation.py"): ("M04/M08/R02", "Verify advisory attribution, legacy settings, and refusal of invalid executor history."),
     ("core", "tests/test_add_business_rule_structured_fr.py"): ("M14/R04", "Exercise structured requirement links with the current local operator permissions."),
     ("core", "src/okto_pulse/core/services/default_board_configuration.py"): ("M01/M08/R02", "Document the advisory default for board creation and versioned templates."),
-    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/R02/R08/K09/K17", "Document advisory attribution and share native copy outcomes, default-board version pages and Spec dependency audit records across transports."),
+    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/R02/R08/K09/K17", "Document advisory attribution and share native copy outcomes, default-board version pages, Spec dependency audits and Card dependency reads across transports."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/errors.md"): ("M08/R02", "Document current attribution integrity errors."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/projection_profiles.md"): ("M08/R02", "Describe how to handle the remaining domain blockers."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/spec_gates.md"): ("M08/R02", "Document task validation gates and advisory attribution."),
@@ -1655,7 +1668,8 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/services/code_traceability_gate.py"): ("M03/M08", "Apply the Spec evidence disposition to a direct start."),
     ("core", "src/okto_pulse/core/services/gate_contracts.py"): SPEC_VALIDATION_DELTA,
     ("core", "src/okto_pulse/core/application/use_cases/mcp_spec_crud.py"): ("M02/M03", "Keep native Spec create and update in the Lite writer's transaction."),
-    ("core", "src/okto_pulse/core/application/use_cases/mcp_card_crud.py"): ("M02/M06/M07", "Keep native Card creation and updates in the Lite writer's transaction."),
+    ("core", "src/okto_pulse/core/application/use_cases/mcp_card_crud.py"): ("M02/M06/M07/R08/K17", "Keep native Card authoring in the Lite writer's transaction and share the native dependency response with REST."),
+    ("community", "src/okto_pulse/community/api/boards.py"): ("M01/M02/M14/R08/K15/K17", "Preserve native Card dependency readiness for an assigned Board agent."),
     ("core", "src/okto_pulse/core/application/use_cases/card_crud.py"): ("M02/M06/K04", "Keep native Card dependency writes in the Lite writer's transaction."),
     ("core", "src/okto_pulse/core/application/use_cases/knowledge_propagation.py"): ("M02/M06/K09", "Keep governed Card Knowledge creation in the Lite writer's transaction."),
     ("core", "src/okto_pulse/core/kg/tier_power.py"): ("M02/M11", "Read active source details for ranked hits and exact proposal citations."),

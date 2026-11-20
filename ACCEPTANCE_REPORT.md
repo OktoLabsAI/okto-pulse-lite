@@ -699,8 +699,17 @@ listed and removed dependencies on a disposable Board. Its OpenAPI changed
 only the optional fields in two schemas across 375 paths and 801 schemas.
 [Spec dependency evidence](inventory/r5-spec-dependency-rest.json).
 
+Board-assigned agents can read Card prerequisites, dependents and advance
+readiness together through the native projection. The installed wheel
+verified Board assignment, blocker titles, inaccessible subjects and the two
+existing operator reads. OpenAPI added that route and its three referenced
+schemas, bringing the totals to 376 paths and 804 schemas. The expanded
+Card group passed 36 cases. Its five failures also occurred with the same
+messages in the detached control. Those cases remain open.
+[Card dependency read evidence](inventory/r5-card-dependency-read-rest.json).
+
 The latest installed registry check found all 290 retained native tool names,
-19 public Lite tools, and registered REST destinations for 87 verified mappings.
+19 public Lite tools, and registered REST destinations for 88 verified mappings.
 The individual preservation reports record the handler and persistence checks.
 [Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
 

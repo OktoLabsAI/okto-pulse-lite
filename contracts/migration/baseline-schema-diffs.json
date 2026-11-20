@@ -6563,9 +6563,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "limit",
@@ -6575,7 +6573,13 @@
       "target_id",
       "target_type"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-card-dependency-read-rest.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/boards/{board_id}/cards/{card_id}/dependencies",
+    "rest_field_mapping": {
+      "board_id": "path.board_id, bound to an assigned Board credential",
+      "card_id": "path.card_id, resolved inside that Board"
+    }
   },
   "okto_pulse_get_card_knowledge": {
     "destination": "pulse_read",

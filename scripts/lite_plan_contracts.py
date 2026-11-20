@@ -29,6 +29,7 @@ KG_LEARNING_AND_READINESS_LIST_EVIDENCE = "inventory/r5-kg-learning-capture-read
 KG_HEALTH_PROFILE_EVIDENCE = "inventory/r5-kg-health-profiles.json"
 KG_COGNITIVE_PENDING_LIST_EVIDENCE = "inventory/r5-kg-cognitive-pending-list.json"
 SPEC_DEPENDENCY_REST_EVIDENCE = "inventory/r5-spec-dependency-rest.json"
+CARD_DEPENDENCY_READ_EVIDENCE = "inventory/r5-card-dependency-read-rest.json"
 KG_COGNITIVE_READINESS_EVIDENCE = "inventory/r5-kg-cognitive-readiness-evaluation.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
@@ -64,6 +65,10 @@ SPEC_DEPENDENCY_MUTATION_FIELDS = {
 }
 
 REST_FIELD_VERIFICATION = {
+    "get_card_dependencies": (CARD_DEPENDENCY_READ_EVIDENCE, {
+        "board_id": "path.board_id, bound to an assigned Board credential",
+        "card_id": "path.card_id, resolved inside that Board",
+    }),
     "add_spec_dependency": (SPEC_DEPENDENCY_REST_EVIDENCE, {
         **SPEC_DEPENDENCY_SCOPE,
         **SPEC_DEPENDENCY_MUTATION_FIELDS,
