@@ -499,6 +499,11 @@ KNOWLEDGE_CREATION_REST = {
 KNOWLEDGE_CREATION_TEST = (
     "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance"
 )
+DISCOVERY_DETAIL_REST = {
+    f"get_{kind}": f"GET:/api/v1/{kind}s/{{{kind}_id}}"
+    for kind in ("ideation", "refinement")
+}
+DISCOVERY_DETAIL_TEST = "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions"
 LITE_KNOWLEDGE_ERROR_FILES = {
     "src/pulse_lite/inbound/lite_mcp_resources.py": "_resource_error",
     "src/pulse_lite/inbound/lite_mcp_errors.py": "LiteToolError",
@@ -626,6 +631,10 @@ RESOURCE_GATE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    **{
+        name: ((route,), "native entity details, ancestry and Board-scoped foreign lookup", DISCOVERY_DETAIL_TEST)
+        for name, route in DISCOVERY_DETAIL_REST.items()
+    },
     **{
         name: ((route,), "native Knowledge content, entity scope, governance metadata and typed validation", KNOWLEDGE_CREATION_TEST)
         for name, route in KNOWLEDGE_CREATION_REST.items()

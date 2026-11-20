@@ -150,8 +150,14 @@
       "GET /api/v1/refinements/{refinement_id}/quality-assessments/current",
       "GET /api/v1/specs/{spec_id}/quality-assessments/current"
     ],
+    "okto_pulse_get_ideation": [
+      "GET /api/v1/ideations/{ideation_id}"
+    ],
     "okto_pulse_get_my_profile": [
       "GET /api/v1/agents/{agent_id}"
+    ],
+    "okto_pulse_get_refinement": [
+      "GET /api/v1/refinements/{refinement_id}"
     ],
     "okto_pulse_get_requirement_verification": [
       "GET /api/v1/boards/{board_id}/specs/{spec_id}/requirement-verification"

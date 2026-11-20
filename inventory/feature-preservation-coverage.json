@@ -767,7 +767,9 @@
     },
     "api_routes:community:GET:/api/v1/ideations/{ideation_id}": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-lineage-verification.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/ideations/{ideation_id}/architecture": {
       "disposition": "KEEP",
@@ -973,7 +975,9 @@
     },
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-lineage-verification.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/architecture": {
       "disposition": "KEEP",
@@ -46449,7 +46453,9 @@
     },
     "mcp_tools:core:okto_pulse_get_ideation": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-lineage-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_get_ideation_context": {
       "disposition": "MODIFY",
@@ -46489,7 +46495,9 @@
     },
     "mcp_tools:core:okto_pulse_get_refinement": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-lineage-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_get_refinement_context": {
       "disposition": "MODIFY",

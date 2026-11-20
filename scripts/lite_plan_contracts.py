@@ -38,6 +38,7 @@ KG_COGNITIVE_PENDING_LIST_EVIDENCE = "inventory/r5-kg-cognitive-pending-list.jso
 SPEC_DEPENDENCY_REST_EVIDENCE = "inventory/r5-spec-dependency-rest.json"
 CARD_DEPENDENCY_READ_EVIDENCE = "inventory/r5-card-dependency-read-rest.json"
 KNOWLEDGE_RESOURCES_EVIDENCE = "inventory/r5-knowledge-resources-verification.json"
+DISCOVERY_DETAIL_EVIDENCE = "inventory/r5-a1-lineage-verification.json"
 KG_COGNITIVE_READINESS_EVIDENCE = "inventory/r5-kg-cognitive-readiness-evaluation.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
@@ -73,6 +74,13 @@ SPEC_DEPENDENCY_MUTATION_FIELDS = {
 }
 
 REST_FIELD_VERIFICATION = {
+    **{
+        f"get_{kind}": (DISCOVERY_DETAIL_EVIDENCE, {
+            "board_id": "the Board resolved and authorized from the subject entity",
+            f"{kind}_id": f"path.{kind}_id for the native detail; Lite pulse_read uses target_id and profile=full",
+        })
+        for kind in ("ideation", "refinement")
+    },
     **{
         f"add_{kind}_knowledge": (KNOWLEDGE_RESOURCES_EVIDENCE, {
             "board_id": "the Board associated with the parent in its authenticated scope",

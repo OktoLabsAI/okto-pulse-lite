@@ -7323,9 +7323,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "ideation_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "limit",
@@ -7335,7 +7333,13 @@
       "target_id",
       "target_type"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-a1-lineage-verification.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/ideations/{ideation_id}",
+    "rest_field_mapping": {
+      "board_id": "the Board resolved and authorized from the subject entity",
+      "ideation_id": "path.ideation_id for the native detail; Lite pulse_read uses target_id and profile=full"
+    }
   },
   "okto_pulse_get_ideation_context": {
     "destination": "pulse_read",
@@ -7714,9 +7718,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "refinement_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "limit",
@@ -7726,7 +7728,13 @@
       "target_id",
       "target_type"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-a1-lineage-verification.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/refinements/{refinement_id}",
+    "rest_field_mapping": {
+      "board_id": "the Board resolved and authorized from the subject entity",
+      "refinement_id": "path.refinement_id for the native detail; Lite pulse_read uses target_id and profile=full"
+    }
   },
   "okto_pulse_get_refinement_context": {
     "destination": "pulse_read",

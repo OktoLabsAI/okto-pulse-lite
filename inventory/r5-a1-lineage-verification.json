@@ -34,6 +34,22 @@
     "tests/test_lineage_query_transport.py",
     "tests/test_skm_spec_dependency_persistence.py"
   ],
+  "preserved_detail_transports": {
+    "source_commit": "ee1b99be896a4e0f35688d832815c587a3cd5dff",
+    "test": "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions",
+    "passed": 1,
+    "native_reads": {
+      "okto_pulse_get_ideation": "GET /api/v1/ideations/{ideation_id}",
+      "okto_pulse_get_refinement": "GET /api/v1/refinements/{refinement_id}"
+    },
+    "public_read": "pulse_read profile=full",
+    "verification": [
+      "Native IDs, common detail fields and ancestry across native MCP, REST and public MCP",
+      "Native QA items, Spec references and Board-scoped foreign lookup without disclosure"
+    ],
+    "installed_rest_registration": "inventory/r5-installed-mcp-crosswalk.json",
+    "disposable_store": true
+  },
   "browser": {
     "test": "frontend/tests/e2e/installed-lineage.spec.ts",
     "fixture": "scripts/seed_lineage_fixture.py",

@@ -720,7 +720,10 @@ failing cases, including native delivery selection and its persisted manifest.
 [Card dependency read evidence](inventory/r5-card-dependency-read-rest.json).
 
 The latest installed registry check found all 290 retained native tool names,
-19 public Lite tools, and registered REST destinations for 92 verified mappings.
+19 public Lite tools, and registered REST destinations for 94 verified mappings.
+The Ideation and Refinement detail checks matched common fields, ancestry and
+QA and Spec references across native MCP, REST and public Lite MCP. They also
+verified that a foreign Board lookup with an assigned agent reveals no record.
 The individual preservation reports record the handler and persistence checks.
 [Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
 
