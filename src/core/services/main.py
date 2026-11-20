@@ -10220,7 +10220,7 @@ class SpecService:
                     target_scenario["evidence"] = evidence
                 spec.test_scenarios = scenarios
                 spec.mark_dirty("test_scenarios")
-                if publication:
+                if publication or existing_evidence is not None:
                     from core.services.lite_completion import completion_store
 
                     lite_progress = completion_store(self.db)
@@ -10228,6 +10228,7 @@ class SpecService:
                         linked_cards = await lite_progress.scenario_card_links(
                             board_id=spec.board_id, spec_id=spec.id, scenario_id=scenario_id,
                             declared_card_ids=frozenset(target_scenario.get("linked_task_ids") or ()),
+                            include_corrections=True,
                         )
                         await lite_progress.advance_related_card_revisions(
                             board_id=spec.board_id, spec_id=spec.id, card_ids=frozenset(linked_cards),

@@ -273,7 +273,7 @@ class CommunityLiteProgressStore:
                 yield SpecProgressSource(
                     spec.id, spec.title, spec.version, spec.status, spec.skip_delivery_evidence,
                     frozenset(row.status for row in spec_cards), scope,
-                    self._project(scope, observations[spec.id], native.get(spec.id, {})),
+                    scope.project(self._observations(scope, observations[spec.id], native.get(spec.id, {}))),
                 )
             if len(batch) < _PROGRESS_BATCH_SIZE:
                 break
@@ -325,12 +325,20 @@ class CommunityLiteProgressStore:
 
     async def scenario_card_links(
         self, *, board_id: str, spec_id: str, scenario_id: str, declared_card_ids: frozenset[str],
+        include_corrections: bool = False,
     ) -> list[str]:
-        cards = await self.session.execute(
+        cards = (await self.session.execute(
             select(Card.id, Card.test_scenario_ids).where(*self._active_cards(board_id, spec_id))
-        )
-        return sorted(identity for identity, links in cards
-                      if identity in declared_card_ids or scenario_id in (links or ()))
+        )).all()
+        linked = {identity for identity, links in cards
+                  if identity in declared_card_ids or scenario_id in (links or ())}
+        if not include_corrections:
+            return sorted(linked)
+        active = {identity for identity, _ in cards}
+        corrections = await self.corrective_links(board_id=board_id, spec_id=spec_id)
+        corrective = {link.bug_id for link in corrections if link.bug_id in active
+                      and link.origin_id in linked and scenario_id in link.scenario_ids}
+        return sorted(linked | corrective)
 
     async def scenarios_created_after_completion(
         self, *, board_id: str, spec_id: str, card_id: str, scenario_ids: tuple[str, ...],
@@ -371,17 +379,23 @@ class CommunityLiteProgressStore:
     async def project(
         self, scope: AuthoredProgressScope, *, board_id: str, spec_id: str, card_id: str | None = None,
     ) -> ScopeProgress:
+        observations = await self.observations(scope, board_id=board_id, spec_id=spec_id)
+        return scope.project(observations, card_id=card_id)
+
+    async def observations(
+        self, scope: AuthoredProgressScope, *, board_id: str, spec_id: str,
+    ) -> dict[tuple[str, str], ProgressObservation]:
         heads = await self.results(board_id=board_id, spec_id=spec_id)
         native = await CommunityVerificationCurrentnessStore(self.session).read_operational_results(
             board_id=board_id, spec_ids=[spec_id],
         )
-        return self._project(scope, heads.values(), native.get(spec_id, {}), card_id=card_id)
+        return self._observations(scope, heads.values(), native.get(spec_id, {}))
 
     @staticmethod
-    def _project(scope, declared, native, *, card_id=None):
+    def _observations(scope, declared, native):
         heads = {(row.kind, row.item_id): row for row in declared}
         observations = {
-            key: ProgressObservation(row.card_id, row.subject_digest, row.result["status"])
+            key: ProgressObservation(row.card_id, row.subject_digest, row.result["status"], row.reported_at)
             for key, row in heads.items()
         }
         for scenario_id, outcome in native.items():
@@ -392,9 +406,9 @@ class CommunityLiteProgressStore:
             key = ("scenario", scenario_id)
             declared_result = heads.get(key)
             if (declared_result is None or declared_result.subject_digest != digest
-                    or outcome.recorded_at > declared_result.reported_at):
-                observations[key] = ProgressObservation(None, digest, outcome.status)
-        return scope.project(observations, card_id=card_id)
+                    or (outcome.recorded_at is not None and outcome.recorded_at > declared_result.reported_at)):
+                observations[key] = ProgressObservation(None, digest, outcome.status, outcome.observed_at)
+        return observations
 
     async def record_result(
         self, *, actor: ActorContext, board_id: str, spec_id: str, card_id: str,

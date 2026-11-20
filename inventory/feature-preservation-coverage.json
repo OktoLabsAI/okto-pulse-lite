@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26605,
-    "MODIFY": 3722,
+    "KEEP": 26598,
+    "MODIFY": 3729,
     "REMOVE": 3
   },
   "surfaces": {
@@ -17626,8 +17626,10 @@
       "evidence": []
     },
     "domain:core:src/okto_pulse/core/services/main.py#SpecService.set_test_scenario_status": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/main.py#SpecService.validate_transition_source_context": {
       "disposition": "KEEP",
@@ -28742,8 +28744,10 @@
       "evidence": []
     },
     "files:community:tests/test_grafx_projection_active_set.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_grafx_query_deadline.py": {
       "disposition": "KEEP",
@@ -30464,8 +30468,10 @@
       "evidence": []
     },
     "files:community:tests/test_verification_currentness_invalidation.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "files:community:tests/test_verification_currentness_store.py": {
       "disposition": "KEEP",
@@ -60215,8 +60221,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_grafx_projection_active_set.py#test_the_provider_under_test_is_this_worktree": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_grafx_projection_active_set.py#test_the_rdl_route_refuses_an_out_of_scope_intent": {
       "disposition": "KEEP",
@@ -69825,8 +69833,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_verification_currentness_invalidation.py#test_edit_restore_identical_semantics_never_revives_proof": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_currentness_invalidation.py#test_exact_replay_and_unused_reservation_do_not_churn_readiness": {
       "disposition": "KEEP",
@@ -69849,8 +69859,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_verification_currentness_invalidation.py#test_new_outcomes_preserve_other_bases_including_incomplete_ready_summary": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_currentness_invalidation.py#test_noop_does_not_advance_generation_or_policy_epoch": {
       "disposition": "KEEP",
@@ -69877,8 +69889,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_verification_currentness_invalidation.py#test_spec_delete_recreate_and_edition_return_cannot_restore_old_authority": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-scenario-scope-progress-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_currentness_invalidation.py#test_unrelated_scenario_criterion_and_cosmetic_edits_preserve_current_fact": {
       "disposition": "KEEP",

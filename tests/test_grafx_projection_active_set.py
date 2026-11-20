@@ -13,6 +13,7 @@ from typing import Any
 
 import okto_grafx
 import pytest
+from core.application.boundary.repository_checkout import repository_package_path
 from core.kg.interfaces.graph_errors import GraphError, GraphLockContention
 from core.kg.interfaces.graph_transaction import (
     SOURCE_PROJECTION_REMOVED_REASON,
@@ -83,14 +84,8 @@ def test_the_provider_under_test_is_this_worktree() -> None:
     """
 
     resolved = Path(provider_module.__file__).resolve()
-    expected = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "community"
-        / "adapters"
-        / "grafx_graph_transaction.py"
-    )
+    root = Path(__file__).resolve().parents[1]
+    expected = repository_package_path(root, "community") / "adapters" / "grafx_graph_transaction.py"
     assert resolved == expected.resolve(), f"provider resolved to {resolved}"
 
 

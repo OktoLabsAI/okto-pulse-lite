@@ -50,11 +50,12 @@ async def lite_bug_regression_ready(store, *, bug, spec, origin, require_passed:
     created_at = bug.created_at
     if created_at.tzinfo is None:
         created_at = created_at.replace(tzinfo=timezone.utc)
-    heads = await store.results(board_id=spec.board_id, spec_id=spec.id)
+    observations = await store.observations(scope, board_id=spec.board_id, spec_id=spec.id)
     for item in eligible:
-        row = heads.get(("scenario", item.scenario_id))
-        if (row and row.subject_digest == candidates[item.scenario_id].digest
-            and row.result["status"] == "passed" and row.reported_at >= created_at):
+        observation = observations.get(("scenario", item.scenario_id))
+        if (observation and observation.digest == candidates[item.scenario_id].digest
+            and observation.status == "passed" and observation.observed_at is not None
+            and observation.observed_at >= created_at):
             return True
     return False
 

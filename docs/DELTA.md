@@ -134,7 +134,14 @@ operational result from the current Spec edition and requires the authored
 scenario digest to match. The newer persisted outcome takes precedence when
 both the native writer and a Lite report recorded a result for that digest.
 A tie retains the existing declared result. Native publication advances
-the linked Card progress revisions in the same transaction.
+the linked Card progress revisions in the same transaction, including Bugs
+with active corrective scenario links.
+
+Direct Bug regression checks use the same current observation. Signed
+reports use the authenticated observation time for the post-Bug requirement.
+The projection marks invalidated native history as stale and an
+inconclusive current observation as blocked. Prior generations and
+editions remain available through native history.
 [Native scenario progress verification](../inventory/r5-native-scenario-scope-progress-verification.json).
 
 The retained Card status and Readiness scenario runners resolve the

@@ -58,7 +58,7 @@
     "REST scoped status recognizes the transport's actual human actor, including the persisted reservation match.",
     "Current native rows are filtered by Board, Spec, edition, scenario, generation and authoritative summary ordinal."
   ],
-  "release_qualification": "Installed wheel startup, restart, initialization and backup restoration passed. Full acceptance remains open.",
+  "release_qualification": "The previous installed wheel completed startup, restart, initialization and backup restoration. The new Bug regression and stale-history candidate completed focused tests. Full acceptance remains open.",
   "installed_smoke": {
     "wheel_runtime_commit": "4afcee81",
     "wheel": "D:/tmp/r5q/native-progress-final-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
@@ -93,5 +93,79 @@
       "wheel_sha256": "60fe18bbec8a544597dc0b06b3787ff18ffa332897f35d35b4f89339621dfbff",
       "installed_member_count": 1478
     }
+  },
+  "bug_regression_and_stale_history": {
+    "candidate_parent": "9806bada",
+    "control": {
+      "projection": {
+        "tests": 3,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0,
+        "directory": "D:/tmp/r5q/native-bug-progress-red",
+        "hashes": {
+          "junit.xml": "cdd1054f3b00ebcc87b845464f6d06bf0bbc4151a2d137b0a13bb627420c67b1",
+          "pytest.log": "1ea82f64e262c2a260a667eb471ab7247e63627d76d4cdb815f88317aa2fb08c"
+        }
+      },
+      "eligible_bug_gate": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0,
+        "directory": "D:/tmp/r5q/native-bug-progress-gate-red-fenced",
+        "hashes": {
+          "junit.xml": "c490d08703c8b1e2c19fc1e4a25bc566c67b04889dafc2db9725b4ea942ac2fe",
+          "pytest.log": "dd26d10e5987c3f8332eed76766d08f3b1627f3e02e2b9de8808031355530584"
+        }
+      },
+      "observed": "An authenticated eligible result was refused by the Bug gate. Two existing native invalidation tests also showed not_run for invalidated history. The first run's unrelated Bug fixture failed to extract the report timestamp. The separate gate control uses the signed report observation timestamp."
+    },
+    "core": {
+      "tests": 116,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 116,
+      "directory": "D:/tmp/r5q/native-bug-progress-core",
+      "hashes": {
+        "junit.xml": "0287a354e467e0ddeb6a9a20e05e1c9dba307946b4a48556613b6dad6d2cae47",
+        "pytest.log": "98c08904ec4e35985a0994f50e2766f52ec74f3d3489bf779d0d96139460b468"
+      }
+    },
+    "community": {
+      "tests": 121,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 121,
+      "directory": "D:/tmp/r5q/native-bug-progress-community",
+      "hashes": {
+        "junit.xml": "dfebbcaa2cbbb8eb20dbcd55725a9cbd2d7daf51052ed5059a78f0014d44ee3e",
+        "pytest.log": "d39d01ae091fa123f16f8149b69efbe8f6dbe563315b76c0302b6a7241401d9b"
+      }
+    },
+    "final_invalidation_module": {
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 33,
+      "directory": "D:/tmp/r5q/native-bug-progress-final-invalidation",
+      "hashes": {
+        "junit.xml": "3927abfa6b8e72389aba4532117811be7eb12b33f421e562337f9816364e8b84",
+        "pytest.log": "5e54ebf325064690734bf489fc3f2f165dbe6fe4bd170b9e5de7993340f244db"
+      }
+    },
+    "verification": [
+      "The Bug regression gate uses the same current scenario observation as the scope progress projection.",
+      "An authenticated report counts as post-Bug evidence only when its signed observation time is at or after Bug creation, regardless of when the report was published.",
+      "Native accepted results advance revisions for active corrective links as well as direct scenario links.",
+      "A current failure replaces a pass. An inconclusive native result becomes blocked in Lite, and an invalidated native result becomes stale without reviving a passing result from an earlier generation or edition.",
+      "The Board and Spec projections agree. Never executed scenarios remain not_run."
+    ],
+    "package_execution": "Source-level qualification is complete for the stated selections. The rebuilt and independently installed wheel is undergoing startup and restore checks."
   }
 }

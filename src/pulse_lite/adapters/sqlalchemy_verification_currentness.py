@@ -11,6 +11,7 @@ from uuid import uuid4
 from sqlalchemy import and_, exists, insert, or_, select, text, tuple_, update
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import DBAPIError
+from sqlalchemy.orm import aliased
 
 from core.domain.verification_currentness import (
     AuthenticatedVerificationResult, VerificationContext, VerificationCurrentnessError,
@@ -45,11 +46,23 @@ _SCOPE_KEYS = ("board_id", "spec_id", "spec_edition", "scenario_id")
 class OperationalVerificationOutcome:
     scenario_sha256: str
     status: str
-    recorded_at: datetime
+    recorded_at: datetime | None
+    observed_at: datetime | None
 
 
 def _where(model, scope):
     return tuple(getattr(model, key) == getattr(scope, key) for key in _SCOPE_KEYS)
+
+
+def _signed_observation_time(evidence: dict) -> datetime | None:
+    if evidence.get("evidence_class") == "verification_report":
+        value = evidence["verification_report"].get("observed_at")
+    else:
+        value = (evidence.get("execution_attestation") or {}).get("executed_at")
+    if not isinstance(value, str):
+        return None
+    observed_at = datetime.fromisoformat(value)
+    return observed_at if observed_at.utcoffset() is not None else None
 
 
 def _reservation(row):
@@ -388,25 +401,45 @@ class CommunityVerificationCurrentnessStore:
     async def read_operational_results(
         self, *, board_id: str, spec_ids: list[str],
     ) -> dict[str, dict[str, OperationalVerificationOutcome]]:
-        """Read the accepted operational result for each current scenario."""
+        """Read current operational results and identify invalidated history."""
+        # Historical rows identify stale evidence without supplying progress
+        # credit. The acceptance scope index avoids loading historical payloads.
+        earlier = aliased(State)
+        previous_observation = or_(
+            exists(select(Acceptance.id).where(
+                *_where(Acceptance, State), Acceptance.generation < State.generation,
+            ).correlate(State)),
+            exists(select(earlier.scenario_id).where(
+                earlier.board_id == State.board_id, earlier.spec_id == State.spec_id,
+                earlier.scenario_id == State.scenario_id, earlier.spec_edition < State.spec_edition,
+                exists(select(Acceptance.id).where(*_where(Acceptance, earlier)).correlate(earlier)),
+            ).correlate(State)),
+        )
         statement = select(State, Head, Acceptance, Reservation).select_from(State).join(
             Spec, and_(Spec.id == State.spec_id, Spec.board_id == State.board_id,
                        Spec.edition == State.spec_edition),
-        ).join(
-            Head, and_(*(getattr(State, key) == getattr(Head, key) for key in _SCOPE_KEYS),
-                       Head.generation == State.generation, Head.ordinal == State.summary_ordinal),
-        ).join(
+        ).outerjoin(
+            Head, and_(*_where(Head, State), Head.generation == State.generation,
+                       Head.ordinal == State.summary_ordinal),
+        ).outerjoin(
             Acceptance, Acceptance.id == Head.accepted_result_id,
-        ).join(
+        ).outerjoin(
             Reservation, Reservation.id == Acceptance.reservation_id,
         ).where(
             State.board_id == board_id, State.spec_id.in_(spec_ids), State.deleted.is_(False),
-            State.summary_ordinal > 0,
+            or_(State.summary_ordinal > 0, previous_observation),
         ).execution_options(populate_existing=True, autoflush=False, yield_per=32)
         summaries: dict[str, dict[str, OperationalVerificationOutcome]] = {}
         rows = await self.session.stream(statement)
         try:
             async for state, head, row, reservation in rows:
+                if state.summary_ordinal == 0:
+                    summaries.setdefault(state.spec_id, {})[state.scenario_id] = OperationalVerificationOutcome(
+                        state.scenario_sha256, "stale", None, None,
+                    )
+                    continue
+                if head is None or row is None or reservation is None:
+                    continue
                 try:
                     accepted = self._accepted(row, reservation, current=True)
                     self._require_head(head, accepted)
@@ -415,13 +448,16 @@ class CommunityVerificationCurrentnessStore:
                         context, scope=context.scope, generation=state.generation,
                         scenario_sha256=state.scenario_sha256, verification_method=state.verification_method,
                     )
+                    observed_at = _signed_observation_time(accepted.evidence)
                 except (VerificationCurrentnessError, ValueError, TypeError, KeyError, OSError):
                     continue
                 recorded_at = row.created_at
                 if recorded_at.tzinfo is None:
                     recorded_at = recorded_at.replace(tzinfo=timezone.utc)
+                status = accepted.result.outcome
                 summaries.setdefault(state.spec_id, {})[state.scenario_id] = OperationalVerificationOutcome(
-                    context.scenario_sha256, accepted.evidence_status, recorded_at,
+                    context.scenario_sha256, status if status in {"passed", "failed"} else "blocked",
+                    recorded_at, observed_at,
                 )
         finally:
             await rows.close()

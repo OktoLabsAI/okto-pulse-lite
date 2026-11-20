@@ -2,6 +2,7 @@
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from datetime import datetime
 
 from core.domain.delivery_assessment import resolve_delivery_gate_policy
 from core.domain.delivery_inventory import acceptance_criterion_obligations
@@ -22,6 +23,7 @@ class ProgressObservation:
     card_id: str | None
     digest: str
     status: str
+    observed_at: datetime | None = None
 
 
 @dataclass(frozen=True, slots=True)

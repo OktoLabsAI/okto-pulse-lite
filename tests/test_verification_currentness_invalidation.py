@@ -1,6 +1,7 @@
 """Native SQL/ORM mutation fences with real signed observations in isolated DBs."""
 
 from copy import deepcopy
+from datetime import datetime, timedelta
 import json
 
 import pytest
@@ -14,10 +15,16 @@ from pulse_lite.adapters.current_relational_schema import current_schema_contrac
 from pulse_lite.adapters.sqlalchemy_database import (
     build_community_session_factory, install_community_sqlite_pragmas,
 )
+from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore
+from pulse_lite.adapters.sqlalchemy_models import Card
+from pulse_lite.adapters import sqlalchemy_verification_currentness
 from pulse_lite.adapters.sqlite_verification_currentness import (
     install_verification_currentness_functions, install_verification_currentness_triggers, scenario_facts,
 )
 from core.domain.verification_currentness import MAX_VERIFICATION_COUNTER, VerificationCurrentnessError
+from core.application.use_cases.base import ActorContext
+from core.domain.enums import CardStatus, CardType
+from core.services import lite_completion
 import test_verification_currentness_store as existing
 from test_verification_currentness_store import Acceptance, Reservation, Spec, State
 
@@ -107,7 +114,11 @@ async def test_all_native_writers_invalidate_only_affected_scenario(authority, n
 
 
 @pytest.mark.asyncio
-async def test_new_outcomes_preserve_other_bases_including_incomplete_ready_summary(authority, native_owner):
+async def test_new_outcomes_preserve_other_bases_including_incomplete_ready_summary(
+    authority, native_owner, monkeypatch,
+):
+    monkeypatch.setattr(sqlalchemy_verification_currentness, "resolve_test_evidence_write_verifier",
+                        lambda: authority.verifier)
     accepted = await native_owner.publish(await authority.issue("a"))
     await native_owner.publish(await authority.issue("b"))
     await native_owner.publish(await authority.issue("b", "failed"))
@@ -117,6 +128,12 @@ async def test_new_outcomes_preserve_other_bases_including_incomplete_ready_summ
     assert {row.result.outcome for row in read.results} == {"passed", "failed", "inconclusive"}
     assert next(row for row in read.results if row.accepted_result_id == accepted["accepted_result_id"]).current
     assert (await states(authority))[0]["generation"] == 1
+    async with authority.factory() as session:
+        store = CommunityLiteProgressStore(session)
+        scope = await store.authored_scope(board_id="board", spec_id="spec")
+        progress = await store.project(scope, board_id="board", spec_id="spec")
+        assert progress.validation.completed == 0
+        assert next(item for item in progress.items if item.id == "ts").status == "blocked"
 
 
 @pytest.mark.asyncio
@@ -138,11 +155,29 @@ async def test_exact_replay_and_unused_reservation_do_not_churn_readiness(author
 async def test_edit_restore_identical_semantics_never_revives_proof(authority, native_owner):
     issued = await authority.issue()
     await native_owner.publish(issued)
-    await scenario_edit(authority, lambda s, c: s[0].update(then="Changed"))
+    def edit(scenarios, _):
+        scenarios[0]["then"] = "Changed"
+        scenarios.append({"id": "untested", "given": "Available", "when": "Read", "then": "Shown"})
+
+    await scenario_edit(authority, edit)
+    async with authority.factory() as session:
+        source, = [source async for source in CommunityLiteProgressStore(session).board_spec_progress("board")]
+        assert {item.id: item.status for item in source.progress.items if item.kind == "scenario"} == {
+            "ts": "stale", "untested": "not_run",
+        }
+
     await scenario_edit(authority, lambda s, c: s[0].update(then="Public ports only"))
     state = (await states(authority))[0]
     assert state["generation"] == 3 and state["scenario_sha256"] == authority.digest
     assert not (await authority.read()).results
+    async with authority.factory() as session:
+        store = CommunityLiteProgressStore(session)
+        scope = await store.authored_scope(board_id="board", spec_id="spec")
+        progress = await store.project(scope, board_id="board", spec_id="spec")
+        assert (progress.validation.completed, progress.validation.total) == (0, 2)
+        source, = [source async for source in store.board_spec_progress("board")]
+        assert source.progress == progress
+        assert next(item for item in progress.items if item.id == "ts").status == "stale"
     with pytest.raises(VerificationCurrentnessError, match="verification_context_stale|verification_currentness_conflict"):
         await authority.publish(issued)
 
@@ -220,12 +255,60 @@ async def test_spec_delete_recreate_and_edition_return_cannot_restore_old_author
     async with authority.factory.begin() as session:
         await session.execute(update(Spec).values(edition=3))
     assert [(s["spec_edition"], s["deleted"]) for s in await states(authority)] == [(2, True), (3, False)]
+    async with authority.factory() as session:
+        source, = [source async for source in CommunityLiteProgressStore(session).board_spec_progress("board")]
+        assert next(item for item in source.progress.items if item.id == "ts").status == "stale"
     # Preserve the existing monotonic started-edition guard too.
     with pytest.raises(DBAPIError, match="spec_dependency_started_edition_invalid"):
         async with authority.factory.begin() as session:
             await session.execute(update(Spec).values(edition=2))
     assert (await states(authority))[0]["generation"] == 4
     assert not (await authority.read()).complete
+
+
+@pytest.mark.asyncio
+async def test_bug_regression_uses_current_native_observation_and_preserves_corrective_scope(
+    authority, native_owner, monkeypatch,
+):
+    monkeypatch.setattr(lite_completion, "completion_store", CommunityLiteProgressStore)
+    monkeypatch.setattr(sqlalchemy_verification_currentness, "resolve_test_evidence_write_verifier",
+                        lambda: authority.verifier)
+    issued = await authority.issue()
+    observed_at = datetime.fromisoformat(issued.evidence["verification_report"]["observed_at"])
+    async with authority.factory.begin() as session:
+        fields = {"board_id": "board", "spec_id": "spec", "created_by": "actor"}
+        await session.execute(insert(Card).values(**fields, id="origin", title="Original work",
+            card_type=CardType.NORMAL, status=CardStatus.DONE, test_scenario_ids=["ts"]))
+        bugs = {**fields, "card_type": CardType.BUG, "status": CardStatus.IN_PROGRESS, "origin_task_id": "origin"}
+        await session.execute(insert(Card).values(**bugs, id="before-observation", title="Earlier bug",
+            created_at=observed_at - timedelta(seconds=1)))
+        await session.execute(insert(Card).values(**bugs, id="after-observation", title="Later bug",
+            test_scenario_ids=["ts"], created_at=observed_at + timedelta(seconds=1)))
+        store = CommunityLiteProgressStore(session)
+        store.add_corrective_link(actor=ActorContext("actor", "rest", actor_kind="human"),
+                                  board_id="board", spec_id="spec", bug_id="before-observation", origin_id="origin",
+                                  criterion_ids=[], scenario_ids=["ts"])
+        await session.flush()
+        service = native_owner.module.CardService(session)
+        earlier = await session.get(Card, "before-observation")
+        assert await service._has_direct_bug_regression(earlier, require_passed=False)
+        assert not await service._has_direct_bug_regression(earlier, require_passed=True)
+        revision = await store.card_revision(board_id="board", card_id=earlier.id)
+
+    await native_owner.publish(issued)
+    async with authority.factory() as session:
+        service = native_owner.module.CardService(session)
+        earlier = await session.get(Card, "before-observation")
+        later = await session.get(Card, "after-observation")
+        assert await service._has_direct_bug_regression(earlier, require_passed=True)
+        assert not await service._has_direct_bug_regression(later, require_passed=True)
+        store = CommunityLiteProgressStore(session)
+        assert await store.card_revision(board_id="board", card_id=earlier.id) == revision + 1
+
+    await native_owner.publish(await authority.issue(outcome="failed"))
+    async with authority.factory() as session:
+        earlier = await session.get(Card, "before-observation")
+        assert not await native_owner.module.CardService(session)._has_direct_bug_regression(earlier, require_passed=True)
 
 
 @pytest.mark.asyncio

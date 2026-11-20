@@ -52,7 +52,9 @@ GATE_TEST_EVIDENCE = {
     "board_setting:delivery_evidence_gate": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
     "board_setting:require_task_validation": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
     "board_setting:require_spec_validation": f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}",
-    "board_setting:require_test_task_for_bug": GATE_POLICY_VERIFICATION,
+    "board_setting:require_test_task_for_bug": (
+        f"{GATE_POLICY_VERIFICATION}; inventory/r5-native-scenario-scope-progress-verification.json"
+    ),
     "board_setting:require_ideation_ambiguity_gate": AMBIGUITY_GATE_VERIFICATION,
     "board_setting:max_ideation_ambiguity": AMBIGUITY_GATE_VERIFICATION,
     "board_setting:require_refinement_ambiguity_gate": AMBIGUITY_GATE_VERIFICATION,
@@ -115,6 +117,14 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_grafx_projection_active_set.py": {
+        "test_the_provider_under_test_is_this_worktree",
+    },
+    "tests/test_verification_currentness_invalidation.py": {
+        "test_edit_restore_identical_semantics_never_revives_proof",
+        "test_new_outcomes_preserve_other_bases_including_incomplete_ready_summary",
+        "test_spec_delete_recreate_and_edition_return_cannot_restore_old_authority",
+    },
     "tests/test_global_discovery_recovery_runtime_composition.py": {
         "test_source_revision_installs_the_exact_closed_trigger_manifest",
     },
@@ -1255,6 +1265,13 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_grafx_projection_active_set.py"): (
+        "M01/R07/K17", "Verify that the real Grafx provider is imported from this monorepo checkout.",
+    ),
+    ("community", "tests/test_verification_currentness_invalidation.py"): (
+        "M05/M07/M08/K15/A1-05/A1-07",
+        "Verify stale and inconclusive evidence in Lite progress and current signed evidence in Bug regression.",
+    ),
     ("community", "tests/test_global_discovery_recovery_runtime_composition.py"): (
         "M01/K05/K17", "Verify installed trigger SQL against the preserved v0.4.3 revision manifest.",
     ),
@@ -1280,7 +1297,8 @@ FILE_DELTAS = {
         "M01/M05/M08/K15/A1-05/A1-07", "Exercise native scenario publication and scoped Lite progress with authenticated evidence.",
     ),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_verification_currentness.py"): (
-        "M01/M05/M06/K15/A1-05/A1-07", "Project authenticated operational outcomes in current Spec editions for the shared Lite progress and gate.",
+        "M01/M05/M06/M07/M08/K15/A1-05/A1-07",
+        "Project authenticated operational outcomes and stale history for shared progress and Bug regression.",
     ),
     ("community", "tests/test_delivery_execution_sets.py"): (
         "M01/K15/A1-05", "Provide native verification fixtures for scenarios seeded in the disposable Community test schema.",
@@ -2325,6 +2343,7 @@ def apply_source_delta(entry: dict) -> None:
         or (entry["id"].startswith("test_baseline:") and entry["symbol"] in TEST_DELTA_SYMBOLS.get(path, ()))
         or (path in REFINEMENT_AMBIGUITY_DOCS and entry["id"].startswith("resource_candidates:"))
         or entry["id"] in {
+            "domain:core:src/okto_pulse/core/services/main.py#SpecService.set_test_scenario_status",
             "domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141",
             "domain:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentService._validate_authority_and_status",
         }

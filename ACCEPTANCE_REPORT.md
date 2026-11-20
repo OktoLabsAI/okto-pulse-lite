@@ -47,8 +47,8 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first thirteen
-groups recorded 3,239 passes, 23 failures and two skips in 3,264 cases.
+7,860 cases across 33 groups under the broad test selection. The first fifteen
+groups recorded 3,734 passes, 24 failures and two skips in 3,760 cases.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -93,7 +93,10 @@ Pulse Lite release label and match the reconstructed closure report.
 The twelfth group passed 240 cases. Both failures passed after pinning the
 retained v10 manifest. The tag and Lite had identical SQL for all
 119 triggers across the 39 inputs. The thirteenth group passed all
-258 cases.
+258 cases and the fourteenth passed all 251. The fifteenth passed 244 cases.
+Its source guard still expected the old package path. The monorepo-aware
+guard checks the imported Grafx provider against this checkout. All 42 tests
+in the provider's real Grafx active-set module passed in the retest.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
@@ -1117,6 +1120,17 @@ initialization, restart and full backup and restore. The authenticated
 listener exposed 19 MCP tools and eight resources. A disposable unmarked
 store kept its original files.
 [Native scenario progress and completion](inventory/r5-native-scenario-scope-progress-verification.json).
+
+The Bug regression gate now reads the same current outcome as the progress
+projection. An eligible signed result counts when its observation occurred
+after the Bug was created. A report filed later for an observation taken
+before the Bug fails that timing rule. Publication advances the revision of
+the active Bug linked through `corrects`. The Board and Spec projections show
+invalidated history as stale across a semantic edit, a reversal and a new
+edition. An inconclusive report remains blocking. The focused tests passed
+116 Core cases and 121 Community cases. The final invalidation module
+passed all 33 cases after adding the inconclusive report assertion.
+[Bug regression and invalidation evidence](inventory/r5-native-scenario-scope-progress-verification.json).
 
 A23 and A84 passed on the pinned baseline and the installed Lite wheel.
 The native Ideation, Refinement and Spec routes confirmed Knowledge creation,

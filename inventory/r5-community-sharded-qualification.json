@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the thirteenth completed shard. All observed failures through this checkpoint passed in their targeted retests. Later shards remain open.",
+  "scope": "Community qualification through the fifteenth completed shard. Every observed failure through this checkpoint passed in its targeted retest. Later shards remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -515,7 +515,7 @@
         },
         {
           "node": "tests.test_frontend_release_version::test_about_version_is_injected_from_authoritative_pyproject",
-          "reason": "assert \"'Local edition \u00b7 v' : 'Community Edition \u2014 v'}{__APP_VERSION__}\" in \"/**\\n * Header component\\n */\\n\\nimport { useState, useRef, useEffect } from 'react';\\nimport { createPortal } from '...        </p>\\n              </div>\\n            </div>\\n          </div>\\n        </div>\\n      )}\\n    </>\\n  );\\n}\\n\""
+          "reason": "assert \"'Local edition · v' : 'Community Edition — v'}{__APP_VERSION__}\" in \"/**\\n * Header component\\n */\\n\\nimport { useState, useRef, useEffect } from 'react';\\nimport { createPortal } from '...        </p>\\n              </div>\\n            </div>\\n          </div>\\n        </div>\\n      )}\\n    </>\\n  );\\n}\\n\""
         },
         {
           "node": "tests.test_global_discovery_recovery_lifespan::test_combined_lifespan_orders_recovery_before_graph_and_database_close",
@@ -694,6 +694,57 @@
       "errors": 0,
       "skipped": 2,
       "passed": 3239
+    },
+    "fourteenth_completed_shard": {
+      "event": "shard_finished",
+      "pid": 22692,
+      "exit": 0,
+      "seconds": 620.11,
+      "output_sha256": "88989a1ad1a2ecb5f57e2229aa15c4e2a2a287fb1b1f1376df69f0dc32b3eaa4",
+      "shard": "14",
+      "expected": 251,
+      "junit_sha256": "f0e3a160521e9fcaecd74d0f3cc067345deebb6208daf2af26794cde2edffb59",
+      "results": {
+        "tests": 251,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "fifteenth_completed_shard": {
+      "event": "shard_finished",
+      "pid": 15852,
+      "exit": 1,
+      "seconds": 570.515,
+      "output_sha256": "0b64b28cd68352106f6d50f97caa9d53d4bb1f420057c88a3a5a7603d033e053",
+      "shard": "15",
+      "expected": 245,
+      "junit_sha256": "69d27185a62b2d33e2b97e155327e35b83ca9eaff2be8eb5bba0875430701d2f",
+      "results": {
+        "tests": 245,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "fifteenth_shard_retest": {
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 42,
+      "directory": "D:/tmp/r5q/community-shard15-source-retest",
+      "hashes": {
+        "junit.xml": "65240e5613ada287ccb2d9db676a4e97a12fa133db3fdc5493a8c24a35545700",
+        "pytest.log": "c51cdee3e296e30b73a838e397a42190529be083f2032916f4388d376de81287"
+      }
+    },
+    "first_fifteen_shard_results": {
+      "tests": 3760,
+      "failures": 24,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 3734
     }
   }
 }
