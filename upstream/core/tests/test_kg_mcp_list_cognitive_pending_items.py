@@ -616,10 +616,10 @@ def test_exact_permission_denial_short_circuits_before_storage_read(
     def _unexpected_store():
         raise AssertionError("artifact store must not open before authorization")
 
-    from core.mcp import kg_tools
+    from core.kg import cognitive_pending_list
 
     monkeypatch.setattr(
-        kg_tools,
+        cognitive_pending_list,
         "require_rebuild_audit_artifact_store",
         _unexpected_store,
     )

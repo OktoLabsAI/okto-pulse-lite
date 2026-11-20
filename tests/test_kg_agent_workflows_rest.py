@@ -77,7 +77,11 @@ async def workflows(tmp_path):
             ))
             factory = CommunityUnitOfWorkFactory(sessions)
             register_unit_of_work_factory(factory)
-            settings = CommunitySettings(data_dir=str(tmp_path / "data"), kg_embedding_mode="stub")
+            settings = CommunitySettings(
+                data_dir=str(tmp_path / "data"),
+                kg_base_dir=str(tmp_path / "kg"),
+                kg_embedding_mode="stub",
+            )
             configure_community_kg_registry(sessions, settings=settings, auth_context_factory=AuthContext)
             registry = get_kg_registry()
             app = FastAPI()
