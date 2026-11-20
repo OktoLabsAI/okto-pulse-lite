@@ -567,6 +567,43 @@ async def test_mcp_get_architecture_schema_exposes_authoring_contract(_seed_spec
 
 
 @pytest.mark.asyncio
+async def test_rest_reads_native_architecture_schema_with_board_scope(_seed_spec_card, db_factory):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from pulse_lite.api.architecture import router
+    from pulse_lite.api.auth_deps import require_user
+    from pulse_lite.api.deps import get_unit_of_work
+    from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
+
+    board_id, _, _ = _seed_spec_card
+    foreign_id = _id("foreign")
+    async with db_factory() as db:
+        db.add(Board(id=foreign_id, name="Foreign architecture", owner_id="another-owner"))
+        await db.commit()
+    native = await _call("okto_pulse_get_architecture_design_schema", board_id=board_id)
+    assert native["success"] is True
+
+    app = FastAPI()
+    app.include_router(router, prefix="/api/v1")
+    factory = SQLAlchemyUnitOfWorkFactory(db_factory)
+
+    async def override_uow():
+        async with db_factory() as db:
+            yield factory.wrap(db)
+
+    app.dependency_overrides[get_unit_of_work] = override_uow
+    app.dependency_overrides[require_user] = lambda: USER_ID
+    with TestClient(app) as client:
+        allowed = client.get(f"/api/v1/boards/{board_id}/architecture/schema")
+        assert allowed.status_code == 200, allowed.text
+        assert allowed.json() == native
+        foreign = client.get(f"/api/v1/boards/{foreign_id}/architecture/schema")
+        absent = client.get(f"/api/v1/boards/{_id('missing')}/architecture/schema")
+    assert foreign.status_code == absent.status_code == 404
+    assert foreign.json() == absent.json() == {"detail": "Board not found"}
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("boundaries,valid", [
     (["Browser, isolated", "No direct SQL"], True),
     ([], True), ("Browser", False), (None, False), ([" "], False), (["Browser", 7], False),

@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 
 from pulse_lite.api.deps import get_unit_of_work
 from core.application.use_cases import ConflictError, EntityNotFoundError
+from core.application.use_cases.board_access import load_accessible_board
 from core.application.errors import CardOperationError
 from core.domain.human_validation_cycle import (
     SubjectEditRequiresDraftError,
@@ -61,6 +62,7 @@ from core.services.architecture import (
     CARD_ARCHITECTURE_READ_ONLY_MESSAGE,
     CardArchitectureReadOnlyError,
     ArchitectureWarningAcknowledgementRequired,
+    architecture_design_payload_schema,
 )
 from core.services.effective_resource_propagation import (
     ResourceLineageResolutionError,
@@ -128,6 +130,11 @@ class ArchitecturePayloadValidationResponse(BaseModel):
     suppressed_warnings: list[dict[str, Any]] = Field(default_factory=list)
     suggested_fixes: list[str]
     summary: dict[str, Any]
+
+
+class ArchitectureAuthoringSchemaResponse(BaseModel):
+    success: Literal[True]
+    schema_data: dict[str, Any] = Field(alias="schema")
 
 
 def _http_error_from_value(error: ValueError) -> HTTPException:
@@ -329,6 +336,25 @@ async def create_card_architecture(
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
 ):
     return await _create_architecture("card", card_id, data, user_id, uow)
+
+
+@router.get(
+    "/boards/{board_id}/architecture/schema",
+    response_model=ArchitectureAuthoringSchemaResponse,
+    responses={404: {"description": "The Board is missing or inaccessible."}},
+)
+async def get_architecture_authoring_schema(
+    board_id: str,
+    user_id: str = Depends(require_user),
+    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+) -> ArchitectureAuthoringSchemaResponse:
+    """Read the native architecture payload contract for an accessible Board."""
+    actor = RESTAdapterContract.actor(user_id, board_id=board_id)
+    if await load_accessible_board(uow, board_id, actor) is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Board not found")
+    return ArchitectureAuthoringSchemaResponse(
+        success=True, schema=architecture_design_payload_schema(),
+    )
 
 
 @router.post(

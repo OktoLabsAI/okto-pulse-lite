@@ -13,6 +13,10 @@ Architecture tab previews Mermaid and retains the Excalidraw editor/import
 (`format: "excalidraw_json"`). The scoped `native` profile returns the revision
 and reusable content reference.
 
+Read the native architecture contract at
+`GET /api/v1/boards/{board_id}/architecture/schema`. Validate a draft with
+`POST /api/v1/architecture/validate` before saving.
+
 The local REST API accepts annotations on source mockups and copies Spec
 context into Cards. Use the Board-scoped `annotations`, `copy-mockups`, and
 `copy-answered-qa` operations in OpenAPI. Copied mockups are governed Card

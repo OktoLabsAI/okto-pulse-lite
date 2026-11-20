@@ -447,6 +447,7 @@ api_routes:dependency:HEAD:/docs,dependency,fastapi.applications,swagger_ui_html
 api_routes:dependency:HEAD:/docs/oauth2-redirect,dependency,fastapi.applications,swagger_ui_redirect,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:dependency:HEAD:/openapi.json,dependency,fastapi.applications,openapi,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:dependency:HEAD:/redoc,dependency,fastapi.applications,redoc_html,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
+api_routes:lite:GET:/api/v1/boards/{board_id}/architecture/schema,lite,src/pulse_lite/api/architecture.py,get_architecture_authoring_schema,MODIFY,M02/R08/K09/K17/A1-10,Expose the native architecture authoring schema for an accessible Board.
 api_routes:lite:GET:/api/v1/boards/{board_id}/scope-progress,lite,src/pulse_lite/api/scope_progress.py,get_board_scope_progress,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
 api_routes:lite:GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress,lite,src/pulse_lite/api/scope_progress.py,get_scope_progress,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
 api_routes:lite:POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation,lite,src/pulse_lite/api/amendment_revisions.py,confirm_amendment_coverage,MODIFY,M02/M07/R08/K17,Expose the existing bound-evidence coverage confirmation in the native Amendment workflow.

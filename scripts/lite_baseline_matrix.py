@@ -362,6 +362,7 @@ RESOURCE_ACTIONS_DELTA = (
 ANNOTATE_MOCKUP_REST = "POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations"
 COPY_MOCKUPS_REST = "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups"
 COPY_ANSWERED_QA_REST = "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa"
+ARCHITECTURE_SCHEMA_REST = "GET:/api/v1/boards/{board_id}/architecture/schema"
 LITE_REST_DESTINATIONS = {
     AMENDMENT_COVERAGE_REST: (
         "src/pulse_lite/api/amendment_revisions.py", "confirm_amendment_coverage", AMENDMENT_COVERAGE_DELTA,
@@ -374,6 +375,10 @@ LITE_REST_DESTINATIONS = {
     ),
     COPY_ANSWERED_QA_REST: (
         "src/pulse_lite/api/resource_actions.py", "copy_answered_spec_qa_to_card", RESOURCE_ACTIONS_DELTA,
+    ),
+    ARCHITECTURE_SCHEMA_REST: (
+        "src/pulse_lite/api/architecture.py", "get_architecture_authoring_schema",
+        ("M02/R08/K09/K17/A1-10", "Expose the native architecture authoring schema for an accessible Board."),
     ),
 }
 
@@ -389,6 +394,11 @@ AGENT_PROFILE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "get_architecture_design_schema": (
+        (ARCHITECTURE_SCHEMA_REST,),
+        "Board-scoped read of the native Mermaid, Excalidraw and semantic registry authoring contract",
+        "upstream/core/tests/test_architecture_mcp.py::test_rest_reads_native_architecture_schema_with_board_scope",
+    ),
     "remove_spec_entity": (
         ("PATCH:/api/v1/specs/{spec_id}",
          "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview",

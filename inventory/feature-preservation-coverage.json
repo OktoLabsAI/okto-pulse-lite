@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30295,
+  "total_inventory": 30296,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26803,
-    "MODIFY": 3489,
+    "MODIFY": 3490,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1798,6 +1798,10 @@
     },
     "api_routes:dependency:HEAD:/redoc": {
       "disposition": "KEEP",
+      "evidence": []
+    },
+    "api_routes:lite:GET:/api/v1/boards/{board_id}/architecture/schema": {
+      "disposition": "MODIFY",
       "evidence": []
     },
     "api_routes:lite:GET:/api/v1/boards/{board_id}/scope-progress": {
