@@ -64,6 +64,8 @@ PUBLIC_CORE_CONTRACT_SURFACES: tuple[str, ...] = tuple(
             "core.kg.cognitive_action_center",
             "core.kg.cognitive_badge_resolver",
             "core.kg.cognitive_readiness",
+            "core.kg.cognitive_pending_list.CognitivePendingListError",
+            "core.kg.cognitive_pending_list.list_cognitive_pending_page",
             "core.kg.cognitive_pending_update.CognitivePendingUpdateError",
             "core.kg.cognitive_pending_update.update_agent_cognitive_pending_item",
             "core.kg.config_guard",

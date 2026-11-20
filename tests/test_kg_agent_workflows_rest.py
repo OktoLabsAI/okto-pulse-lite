@@ -407,3 +407,77 @@ async def test_cognitive_pending_rest_matches_native_validation_and_persists_one
         projection["item"].pop("updated_at")
     assert result == native
     assert result["counts"]["consolidated"] == result["counts"]["pending"] == 1
+
+@pytest.mark.asyncio
+async def test_cognitive_pending_page_rest_matches_native_and_keeps_ledger_read_only(workflows):
+    from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
+
+    client, catalog, registry, headers = workflows
+    board_id = "assigned"
+    path = f"/api/v1/kg/boards/{board_id}/cognitive-pending/items"
+    tool = await catalog.get_tool("okto_pulse_kg_list_cognitive_pending_items")
+
+    assert (await client.get(path)).status_code == 401
+    assert (await client.get(path.replace("assigned", "foreign"), headers=headers)).status_code == 404
+    empty = await client.get(path, headers=headers)
+    assert empty.status_code == 200, empty.text
+    assert empty.json() == json.loads(await tool.fn(board_id=board_id))
+    assert empty.json()["selected_kg_generation_id"] is None
+    assert not empty.json()["items"]
+
+    gen = generate_kg_generation_id()
+    artifacts = registry.require_rebuild_audit_artifact_store()
+    marker = CognitivePendingMarker(artifact_store=artifacts)
+    marker.mark_for_generation(
+        board_id=board_id, kg_generation_id=gen, event_ref="page-fixture",
+        source_set=[
+            {"artifact_type": "spec", "id": f"page-{index:03d}", "source_ref": f"spec:page-{index:03d}"}
+            for index in range(107)
+        ],
+    )
+    ledger = CognitiveConsolidationItemStore(artifact_store=artifacts)
+    first = ledger.list_items(board_id, gen)[0]
+    changed = ledger.update_item(
+        board_id=board_id, kg_generation_id=gen, item_id=first.item_id,
+        new_status="in_progress", updated_by_agent_id="kg-agent",
+    )
+    assert changed is not None
+    before = ledger.list_items(board_id, gen)
+
+    for params, count in (
+        ({}, 100),
+        ({"kg_generation_id": gen, "limit": 200}, 107),
+        ({"status_filter": "pending", "limit": 1, "offset": 105}, 1),
+        ({"status": "in_progress", "status_filter": "pending"}, 1),
+        ({"offset": 107}, 0),
+    ):
+        response = await client.get(path, headers=headers, params=params)
+        assert response.status_code == 200, (params, response.text)
+        page = response.json()
+        assert page == json.loads(await tool.fn(board_id=board_id, **params))
+        assert page["selected_kg_generation_id"] == gen
+        assert len(page["items"]) == page["counts"]["total"] == count
+
+    for params, code, status in (
+        ({"status": "invalid"}, "invalid_status", 400),
+        ({"limit": 201}, "invalid_limit", 422),
+        ({"offset": -1}, "invalid_offset", 422),
+        ({"kg_generation_id": "absent-generation"}, "generation_not_found", 404),
+    ):
+        response = await client.get(path, headers=headers, params=params)
+        assert response.status_code == status, response.text
+        detail = response.json()["detail"]
+        assert detail == json.loads(await tool.fn(board_id=board_id, **params))["error"]
+        assert detail["code"] == code
+
+    broken_gen = generate_kg_generation_id()
+    broken_key = RebuildAuditKey(namespace="cognitive_pending", board_id=board_id, kg_generation_id=broken_gen)
+    broken = {"board_id": board_id, "kg_generation_id": broken_gen, "pending_count": 1}
+    artifacts.write_json_atomic(broken_key, broken)
+    response = await client.get(path, headers=headers, params={"kg_generation_id": broken_gen})
+    assert response.status_code == 503
+    detail = response.json()["detail"]
+    assert detail == json.loads(await tool.fn(board_id=board_id, kg_generation_id=broken_gen))["error"]
+    assert detail["code"] == "cognitive_pending_unavailable"
+    assert artifacts.read_json(broken_key) == broken
+    assert ledger.list_items(board_id, gen) == before

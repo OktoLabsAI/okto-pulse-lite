@@ -22,6 +22,7 @@ from core.application.use_cases.cognitive_readiness import (
 )
 from core.domain.code_traceability_kg import CODE_TRACEABILITY_KG_READ_PERMISSIONS
 from core.kg.blocking_io import run_blocking_graph_io
+from core.kg.cognitive_pending_list import CognitivePendingListError, list_cognitive_pending_page
 from core.kg.cognitive_pending_update import CognitivePendingUpdateError, update_agent_cognitive_pending_item
 from core.kg.cognitive_readiness import CognitiveReadinessError, completion_would_block_done
 from core.kg.graph_export import GraphExportError, export_board_jsonld
@@ -33,7 +34,7 @@ from core.kg.query_contract import (
     parse_related_context_rel_types,
     validate_related_context_artifact_ref,
 )
-from core.kg.rebuild_audit import CognitiveItemStatus, CognitiveUnsafePayloadSurface
+from core.kg.rebuild_audit import CognitiveItemListSurface, CognitiveItemStatus, CognitiveUnsafePayloadSurface
 from core.kg.reflective_query import ReflectiveQueryInputError, execute_reflective_query, validate_reflective_query
 from core.kg.tier_power import TierPowerError
 from core.kg.tool_schemas import ContextHop, RelatedContextResponse
@@ -42,7 +43,7 @@ from core.ports.kg_query_policy import KGQueryPolicy
 from pulse_lite.api import kg_routes as kg
 from pulse_lite.api.auth_deps import require_agent_principal
 from pulse_lite.api.deps import _request_unit_of_work, require_agent_board_access
-from pulse_lite.api.kg_cognitive_pending import CognitivePendingCounts
+from pulse_lite.api.kg_cognitive_pending import CognitivePendingCounts, CognitivePendingItem
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 
 
@@ -151,6 +152,13 @@ class UpdatedCognitivePendingItem(BaseModel):
     evidence_refs: list[str]
     generated_candidate_decision_ids: list[str]
     promoted_formal_decision_ids: list[str]
+
+
+class CognitivePendingPageResponse(BaseModel):
+    board_id: str
+    selected_kg_generation_id: str | None
+    counts: CognitivePendingCounts
+    items: list[CognitivePendingItem]
 
 
 class CognitivePendingUpdateResponse(BaseModel):
@@ -333,6 +341,45 @@ async def evaluate_cognitive_readiness(
         would_block_done=completion_would_block_done(verdict, result.enforcement_active),
         enforcement_active=result.enforcement_active,
     )
+
+
+_LIST_ERROR_STATUS = {
+    "invalid_status": 400, "generation_not_found": 404, "cognitive_pending_unavailable": 503,
+}
+
+
+@router.get("/cognitive-pending/items", response_model=CognitivePendingPageResponse)
+async def get_cognitive_pending_page(
+    board_id: str, request: Request, principal: AgentPrincipal,
+    kg_generation_id: str | None = None, status: str | None = None,
+    limit: int = 100, offset: int = 0, status_filter: str | None = None,
+):
+    """Read the assigned Board's pending ledger with counts for the returned page."""
+    operation = "kg.operations.cognitive.read"
+    scoped_principal = replace(principal, claims={
+        **principal.claims, "permissions": ("board.read", operation),
+    })
+    actor = RESTAdapterContract.actor_from_principal(scoped_principal, board_id=board_id)
+    async with _request_unit_of_work(request, scoped_principal, write_intent=False, board_id=board_id) as uow:
+        await require_agent_board_access(uow, principal, board_id)
+        await kg._require_kg_operation(
+            actor, operation=operation, uow=uow, board_id=board_id, require_board_read=True,
+        )
+    try:
+        return await run_blocking_graph_io(
+            partial(
+                list_cognitive_pending_page,
+                board_id=board_id, surface=CognitiveItemListSurface.REST,
+                kg_generation_id=kg_generation_id, status=status, limit=limit, offset=offset,
+                status_filter=status_filter,
+            ),
+            task_name=f"lite.kg.cognitive_pending.read:{board_id}",
+        )
+    except CognitivePendingListError as exc:
+        raise HTTPException(
+            status_code=_LIST_ERROR_STATUS.get(exc.code, 422),
+            detail={"code": exc.code, "message": str(exc), **exc.details},
+        ) from exc
 
 
 _UPDATE_ERROR_STATUS = {"item_not_found": 404, "human_only_reason_code": 403, "store_error": 503}

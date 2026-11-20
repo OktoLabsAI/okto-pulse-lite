@@ -27,6 +27,7 @@ from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
 )
+from core.kg.cognitive_pending_list import CognitivePendingListError, list_cognitive_pending_page
 from core.kg.cognitive_pending_update import (
     CognitivePendingUpdateError,
     update_agent_cognitive_pending_item,
@@ -49,18 +50,11 @@ from core.kg.primitives import (
     get_similar_nodes,
 )
 from core.kg.rebuild_audit import (
-    CognitiveConsolidationItemStore,
     CognitiveItemListOutcome,
     CognitiveItemListReasonCode,
     CognitiveItemListSurface,
-    CognitiveItemStatus,
     CognitiveUnsafePayloadSurface,
     _emit_list_sample,
-    compute_status_counts,
-    emit_operational_inspection_sample,
-    empty_status_counts,
-    project_item_for_api,
-    require_rebuild_audit_artifact_store,
 )
 
 from core.kg.schemas import (
@@ -72,11 +66,6 @@ from core.kg.schemas import (
     GetSimilarNodesRequest,
     ProposeReconciliationRequest,
     PublicAddEdgeCandidateRequest,
-)
-
-
-_VALID_LIST_STATUS_FILTERS: frozenset[str] = frozenset(
-    s.value for s in CognitiveItemStatus
 )
 
 
@@ -581,17 +570,12 @@ offset >= 0. Full args: okto-pulse://reference/tool-docs/kg."""
         if agent is None:
             return _err("unauthorized", "authentication required")
 
-        # ``status`` is the contract parameter; ``status_filter`` is kept
-        # only as a compatibility alias and ignored when ``status`` is set.
-        effective_status = status if status is not None else status_filter
-        status_present = effective_status is not None
-
         if not isinstance(board_id, str) or not board_id:
             _emit_list_sample(
                 surface=CognitiveItemListSurface.MCP.value,
                 board_id="",
                 outcome=CognitiveItemListOutcome.VALIDATION_ERROR.value,
-                status_filter_present=status_present,
+                status_filter_present=status is not None or status_filter is not None,
                 reason_code=CognitiveItemListReasonCode.MISSING_BOARD_ID.value,
                 item_count=0,
             )
@@ -631,125 +615,15 @@ offset >= 0. Full args: okto-pulse://reference/tool-docs/kg."""
                 required_permission=operation,
             )
 
-        if status_present and effective_status not in _VALID_LIST_STATUS_FILTERS:
-            _emit_list_sample(
-                surface=CognitiveItemListSurface.MCP.value,
-                board_id=board_id,
-                outcome=CognitiveItemListOutcome.VALIDATION_ERROR.value,
-                status_filter_present=True,
-                reason_code=CognitiveItemListReasonCode.INVALID_STATUS.value,
-                item_count=0,
-            )
-            return _err(
-                "invalid_status",
-                (
-                    "status must be one of "
-                    f"{sorted(_VALID_LIST_STATUS_FILTERS)}"
-                ),
-                provided=effective_status,
-                reason_code=CognitiveItemListReasonCode.INVALID_STATUS.value,
-            )
-
-        # Bounded limit/offset per api_ae3a932a.
-        if not isinstance(limit, int) or not 1 <= limit <= 200:
-            return _err(
-                "invalid_limit",
-                "limit must be an integer in [1, 200]",
-                provided=limit,
-            )
-        if not isinstance(offset, int) or offset < 0:
-            return _err(
-                "invalid_offset",
-                "offset must be a non-negative integer",
-                provided=offset,
-            )
-
         try:
-            store = CognitiveConsolidationItemStore(
-                artifact_store=require_rebuild_audit_artifact_store()
+            page = list_cognitive_pending_page(
+                board_id=board_id, surface=CognitiveItemListSurface.MCP,
+                kg_generation_id=kg_generation_id, status=status, limit=limit,
+                offset=offset, status_filter=status_filter,
             )
-
-            explicit_generation = bool(kg_generation_id)
-            resolved_generation = (
-                kg_generation_id
-                if explicit_generation
-                else store.latest_generation(board_id)
-            )
-
-            if explicit_generation and not store.record_exists(
-                board_id, resolved_generation
-            ):
-                # Codex audit val_ead80fbd: explicit gen + missing record =
-                # typed generation_not_found, not silent empty success.
-                _emit_list_sample(
-                    surface=CognitiveItemListSurface.MCP.value,
-                    board_id=board_id,
-                    outcome=CognitiveItemListOutcome.NOT_FOUND.value,
-                    status_filter_present=status_present,
-                    reason_code=CognitiveItemListReasonCode.NO_GENERATION_FOUND.value,
-                    item_count=0,
-                )
-                return _err(
-                    "generation_not_found",
-                    "no cognitive pending record exists for the requested generation",
-                    board_id=board_id,
-                    kg_generation_id=resolved_generation,
-                    reason_code=CognitiveItemListReasonCode.NO_GENERATION_FOUND.value,
-                )
-
-            if resolved_generation is None:
-                # No explicit gen + no latest = empty board (safe empty per
-                # Codex audit: keep the friendly response for THIS case).
-                _emit_list_sample(
-                    surface=CognitiveItemListSurface.MCP.value,
-                    board_id=board_id,
-                    outcome=CognitiveItemListOutcome.NOT_FOUND.value,
-                    status_filter_present=status_present,
-                    reason_code=CognitiveItemListReasonCode.NO_GENERATION_FOUND.value,
-                    item_count=0,
-                )
-                return json.dumps({
-                    "board_id": board_id,
-                    "selected_kg_generation_id": None,
-                    "counts": empty_status_counts(),
-                    "items": [],
-                }, default=str)
-
-            page_items = store.list_items(
-                board_id,
-                resolved_generation,
-                status_filter=effective_status,
-                limit=limit,
-                offset=offset,
-            )
-
-        except Exception:
-            return _err("cognitive_pending_unavailable", "item store could not be read")
-
-        counts = compute_status_counts(page_items)
-        item_count = counts["total"]
-
-        _emit_list_sample(
-            surface=CognitiveItemListSurface.MCP.value,
-            board_id=board_id,
-            outcome=CognitiveItemListOutcome.SUCCESS.value,
-            status_filter_present=status_present,
-            reason_code=CognitiveItemListReasonCode.NONE.value,
-            item_count=item_count,
-        )
-        # or_b8ff0cc2: count this operational-inspection listing (cognitive
-        # pending domain) so absence of drill-down usage is diagnosable.
-        emit_operational_inspection_sample(
-            signal="cognitive_pending", surface="mcp", outcome="success",
-            board_id=board_id, item_count=item_count,
-        )
-
-        return json.dumps({
-            "board_id": board_id,
-            "selected_kg_generation_id": resolved_generation,
-            "counts": counts,
-            "items": [project_item_for_api(item) for item in page_items],
-        }, default=str)
+        except CognitivePendingListError as exc:
+            return _err(exc.code, str(exc), **exc.details)
+        return json.dumps(page, default=str)
 
     @mcp.tool()
     async def okto_pulse_kg_update_cognitive_pending_item(
