@@ -158,3 +158,97 @@ async def test_mcp_health_readiness_tool_exposes_signals(db_factory, monkeypatch
     bad = json.loads(await tool.fn(board_id=board_id, profile="bogus"))
     assert bad.get("error_code") == "unsupported_projection"
     assert bad.get("supported_profiles") == ["summary", "detail", "full"]
+
+@pytest.mark.asyncio
+async def test_rest_health_profiles_and_readiness_match_native_mcp(db_factory, monkeypatch):
+    from copy import deepcopy
+    from contextlib import asynccontextmanager
+
+    from fastapi import FastAPI
+    from httpx import ASGITransport, AsyncClient
+
+    from core.application.use_cases.base import ActorContext
+    from core.mcp import server
+    from core.runtime_registry import resolve_unit_of_work_factory
+    from core.services import kg_health_service
+    from pulse_lite.api import kg_health
+    from pulse_lite.api.auth_deps import require_user
+    from pulse_lite.api.deps import get_unit_of_work
+
+    board, artifact = await _seed_board_with_dlq(db_factory)
+    async with db_factory() as session:
+        source = await get_kg_health(board, session)
+
+    async def same_snapshot(board_id, _db, *, scheduler_control=None):
+        assert board_id == board
+        return deepcopy(source)
+
+    monkeypatch.setattr(kg_health_service, "get_kg_health", same_snapshot)
+    principal = SimpleNamespace(agent_id="owner", permissions=["*"], realm_id="local")
+
+    async def assigned_agent(board_id):
+        return principal if board_id == board else None
+
+    async def rest_uow():
+        async with db_factory() as session:
+            yield resolve_unit_of_work_factory().wrap(session)
+
+    @asynccontextmanager
+    async def mcp_uow(*, actor):
+        assert actor.board_id == board and actor.actor_id == principal.agent_id
+        async with db_factory() as session:
+            yield resolve_unit_of_work_factory().wrap(session)
+
+    monkeypatch.setattr(server, "_get_agent_ctx", assigned_agent)
+    monkeypatch.setattr(server, "get_unit_of_work_factory_for_mcp", lambda: mcp_uow)
+    profile = await server.mcp.get_tool("okto_pulse_kg_health")
+    readiness = await server.mcp.get_tool("okto_pulse_kg_health_readiness")
+    app = FastAPI()
+    app.include_router(kg_health.router, prefix="/api/v1")
+    app.dependency_overrides[require_user] = lambda: "owner"
+    app.dependency_overrides[get_unit_of_work] = rest_uow
+    health_url = "/api/v1/kg/health/profile"
+    readiness_url = "/api/v1/kg/health-readiness"
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        for selected in ("summary", "detail", "full", ""):
+            params = {"board_id": board, "profile": selected}
+            body = await client.get(health_url, params=params)
+            assert body.status_code == 200, (selected, body.text)
+            assert body.json() == json.loads(await profile.fn(**params))
+            assert body.json()["operational_domains"]["dead_letter"]["count"] == 1
+            assert ("root_cause" in body.json()) is (selected == "full")
+        default = await client.get(health_url, params={"board_id": board})
+        assert default.status_code == 200 and default.json() == json.loads(await profile.fn(board_id=board))
+
+        for selected in ("summary", "full", "legacy"):
+            params = {"board_id": board, "profile": selected}
+            body = await client.get(readiness_url, params=params)
+            assert body.status_code == 200, (selected, body.text)
+            actual = body.json()
+            assert actual == json.loads(await readiness.fn(**params))
+            assert actual["technical_signals"]["technical_dlq_count"] == 1
+            assert actual["technical_signals"]["active_queue_count"] == 0
+            assert actual["readiness"]["blocking"]
+            assert actual["readiness"]["would_block_done"] is None
+            assert artifact not in body.text
+            assert ("root_cause" in actual) is (selected == "full")
+
+        invalid = await client.get(health_url, params={"board_id": board, "profile": "invalid"})
+        assert invalid.status_code == 400
+        assert invalid.json()["detail"] == json.loads(await profile.fn(board_id=board, profile="invalid"))
+        assert (await client.get(readiness_url, params={"board_id": board, "profile": "invalid"})).status_code == 400
+        assert (await client.get(readiness_url, params={"board_id": board, "artifact_ref": artifact})).status_code == 422
+        assert (await client.get(health_url, params={"board_id": "missing"})).status_code == 404
+
+        principal.permissions = ["board.read", "kg.operations.health.read"]
+        monkeypatch.setattr(kg_health, "_board_actor", lambda user_id, board_id: ActorContext(
+            user_id, "rest", board_id=board_id, permissions=principal.permissions,
+        ))
+        masked = await client.get(health_url, params={"board_id": board})
+        assert masked.status_code == 200 and masked.json() == json.loads(await profile.fn(board_id=board))
+        assert masked.json()["metric_status"] == "unavailable"
+        assert "total_nodes" not in masked.json()
+        assert masked.json()["operational_domains"]["dead_letter"]["count"] == 1
+        denied = await client.get(readiness_url, params={"board_id": board})
+        assert denied.status_code == 403

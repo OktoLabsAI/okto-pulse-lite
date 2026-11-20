@@ -15,7 +15,7 @@ unavailable is not zero").
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
@@ -33,6 +33,7 @@ from core.application.use_cases.kg_health import (
 from core.application.use_cases.base import PermissionDeniedError
 from core.application.use_cases.code_traceability_kg_access import (
     EvaluateCodeTraceabilityKGReadAccessUseCase,
+    mask_code_traceability_graph_metrics,
     require_code_traceability_safe_arbitrary_query,
 )
 from core.application.use_cases.operational_rest import (
@@ -45,6 +46,7 @@ from core.application.errors import (
     CognitiveEffectivenessError,
 )
 from core.kg.interfaces.graph_errors import GraphError
+from core.mcp.kg_query_safety import KGHealthMCPProjection
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from pulse_lite.api.auth_deps import require_user
 from core.repositories import PulseUnitOfWork
@@ -509,6 +511,42 @@ async def get_kg_health_endpoint(
     except (AccessBoardNotFoundError, KgBoardNotFoundError) as exc:
         raise HTTPException(status_code=404, detail="Board not found") from exc
     return KGHealthResponse(**data)
+
+
+@router.get("/kg/health/profile")
+async def get_kg_health_profile(
+    request: Request,
+    board_id: str = Query(..., description="Board ID (uuid)"),
+    profile: str = Query("summary", description="summary | detail | full"),
+    user_id: str = Depends(require_user),
+    db: PulseUnitOfWork = Depends(get_unit_of_work),
+) -> dict[str, Any]:
+    """Read the native KG health profile and its operational stop rules for a Board."""
+    actor = _board_actor(user_id, board_id)
+    try:
+        result = await GetKgHealthUseCase().execute(
+            GetKgHealthCommand(
+                board_id,
+                scheduler_control=scheduler_control_from_request(request),
+            ),
+            actor=actor,
+            uow=db,
+        )
+        ct_access = await EvaluateCodeTraceabilityKGReadAccessUseCase().execute(
+            actor=actor, board_id=board_id, uow=db,
+        )
+    except PermissionDeniedError as exc:
+        raise RESTAdapterContract.http_error(exc) from exc
+    except (AccessBoardNotFoundError, KgBoardNotFoundError) as exc:
+        raise HTTPException(status_code=404, detail="Board not found") from exc
+
+    projected = KGHealthMCPProjection().project(
+        mask_code_traceability_graph_metrics(result.data, ct_access),
+        profile=profile,
+    )
+    if projected.get("error_code") == "unsupported_projection":
+        raise HTTPException(status_code=400, detail=projected)
+    return projected
 
 
 @router.get("/kg/health-readiness")
