@@ -70,11 +70,22 @@
     "okto_pulse_convert_stories_to_ideation": [
       "POST /api/v1/boards/{board_id}/stories/convert-to-ideation"
     ],
+    "okto_pulse_delete_screen_mockup": [
+      "PATCH /api/v1/specs/{spec_id}"
+    ],
+    "okto_pulse_delete_test_scenario": [
+      "PATCH /api/v1/specs/{spec_id}"
+    ],
     "okto_pulse_derive_spec_from_ideation": [
       "POST /api/v1/ideations/{ideation_id}/derive-spec"
     ],
     "okto_pulse_derive_spec_from_refinement": [
       "POST /api/v1/refinements/{refinement_id}/derive-spec"
+    ],
+    "okto_pulse_get_analytics": [
+      "GET /api/v1/analytics/overview",
+      "GET /api/v1/boards/{board_id}/analytics/coverage/canonical",
+      "GET /api/v1/boards/{board_id}/analytics/delivery-intelligence"
     ],
     "okto_pulse_get_current_quality_assessment": [
       "GET /api/v1/ideations/{ideation_id}/quality-assessments/current",
@@ -101,12 +112,19 @@
     "okto_pulse_list_semantic_guideline_waivers": [
       "GET /api/v1/boards/{board_id}/policy-waivers"
     ],
+    "okto_pulse_list_snapshots": [
+      "GET /api/v1/ideations/{ideation_id}/snapshots",
+      "GET /api/v1/refinements/{refinement_id}/snapshots"
+    ],
     "okto_pulse_record_ambiguity_assessment": [
       "POST /api/v1/ideations/{ideation_id}/quality-assessments",
       "POST /api/v1/refinements/{refinement_id}/quality-assessments"
     ],
     "okto_pulse_request_semantic_guideline_waiver": [
       "POST /api/v1/boards/{board_id}/policy-waivers"
+    ],
+    "okto_pulse_resolve_bug_regression_scenarios": [
+      "GET /api/v1/cards/{card_id}/regression-scenario-candidates"
     ],
     "okto_pulse_restore_topic": [
       "PATCH /api/v1/topics/{topic_id}"
@@ -119,6 +137,11 @@
     ],
     "okto_pulse_revoke_semantic_guideline_waiver": [
       "POST /api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke"
+    ],
+    "okto_pulse_update_spec_entity": [
+      "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}",
+      "PATCH /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}",
+      "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"
     ]
   },
   "rest_ui_only_without_route_candidates": [
@@ -126,10 +149,7 @@
     "okto_pulse_confirm_amendment_coverage",
     "okto_pulse_copy_mockups_to_card",
     "okto_pulse_copy_qa_to_card",
-    "okto_pulse_delete_screen_mockup",
-    "okto_pulse_delete_test_scenario",
     "okto_pulse_get_activity_log",
-    "okto_pulse_get_analytics",
     "okto_pulse_get_architecture_design_schema",
     "okto_pulse_get_my_profile",
     "okto_pulse_get_task_conclusions",
@@ -157,16 +177,13 @@
     "okto_pulse_list_agents",
     "okto_pulse_list_board_members",
     "okto_pulse_list_my_mentions",
-    "okto_pulse_list_snapshots",
     "okto_pulse_mark_as_seen",
     "okto_pulse_remove_spec_entity",
-    "okto_pulse_resolve_bug_regression_scenarios",
-    "okto_pulse_update_my_profile",
-    "okto_pulse_update_spec_entity"
+    "okto_pulse_update_my_profile"
   ],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "ce398c2b",
-  "wheel_sha256": "7ba256f68763126fe92783eda86efff337a7c36086b016a12f7c57a7b76f1801",
+  "wheel_source_commit": "6ee4824ec1d744b2b82ee3e675136b3d3981de50",
+  "wheel_sha256": "965771861dc31766dcc0d96a1d266f6dd4099c0dbff6bb3224ad653af033d6f4",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

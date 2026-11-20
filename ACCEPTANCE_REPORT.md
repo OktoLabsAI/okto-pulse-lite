@@ -412,12 +412,23 @@ installed from the pinned repositories.
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
-descriptions in the Delivery report input. Sixteen legacy tools now have
-explicit destinations across 23 installed REST operations. The 42 Story,
-Topic and derivation tests and 152 Quality Assessment and policy-waiver
-tests passed. A44 remains partial with 41 REST/UI-only rows that still
-need a route candidate and with field-level mappings still in progress.
-[Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json).
+descriptions in the Delivery report input. Twenty-two legacy tools now
+have explicit destinations across 33 installed REST operations. The 42
+Story, Topic and derivation tests and 152 Quality Assessment and
+policy-waiver tests passed. The follow-up passed 116 Spec, scenario and
+regression tests and two comparisons of persisted Ideation and Refinement
+snapshot fields. Regression preview evidence covers the candidate query
+with IDs. The native MCP handler retains the explicit empty-list input.
+Structured Spec operations, Analytics and mockup deletion have scoped
+destinations for the operations listed in the crosswalk. On the installed
+wheel and disposable SQLite, the Spec collection writer rejected a stale
+snapshot and a Rejected Card handoff with HTTP 409. It removed the selected
+scenario and both of its Card references in one successful write and
+kept the other scenario's links. A44 remains partial with 35 REST/UI-only
+rows that still need a route candidate and with field-level mappings in
+progress.
+[Installed MCP crosswalk evidence](inventory/r5-installed-mcp-crosswalk.json) and
+[scenario removal evidence](inventory/r5-scenario-rest-preservation.json).
 The cross-surface A92 audit remains open.
 
 The Knowledge search and proposal handlers now use the Core application's
