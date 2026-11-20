@@ -49,7 +49,7 @@ descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
 7,860 cases across 33 groups under the broad test selection. The first three
 groups passed all 741 cases and wrote their JUnit reports. The selection
-omits 14 Community e2e or stress cases, four of which passed separately.
+omits 14 Community e2e or stress cases, six of which passed separately.
 Core was still running at this checkpoint.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
@@ -76,6 +76,22 @@ pages. The ledger and status filters matched. Thirty ledger and route tests
 passed, and the installed registry verified this REST destination in the
 crosswalk. The aggregate A44 and A92 checks remain open.
 [Decision identity and ledger verification](inventory/r5-native-decision-identity-verification.json).
+
+The updated wheel passed the external startup, restart and full-restore
+probe. Each launch served the packaged UI, kept both Board graphs ready,
+and exposed 19 MCP tools and eight resources. The local operator's topic
+persisted, and the scratch unmarked store kept its database and file list.
+The two additional marked fixture tests passed path isolation and validation
+of the selected Grafx wheel hash before installation.
+[Current wheel smoke](inventory/r5-current-installed-wheel-smoke.json) ·
+[Marked-test evidence](inventory/r5-core-and-opt-in-qualification.json).
+
+The complete frontend run collected 3,105 tests across 307 files. It passed
+3,100 and five reached the five-second test timeout at four workers. The
+serial run passed all 210 tests in the four affected files with the same
+five-second timeout, including the five previous timeouts. A second complete
+run uses two workers and a 15-second command-line timeout.
+[Current frontend suite evidence](inventory/r5-current-frontend-suite.json).
 
 A69 passed on the installed wheel. A board-assigned agent used the native REST
 operations to register a workspace fingerprint and code evidence. The stored

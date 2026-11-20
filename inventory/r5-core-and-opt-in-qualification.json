@@ -147,5 +147,15 @@
     "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity8-decisions-decision]",
     "test_kg_native_child_identity::test_projection_rejects_missing_native_child_identity[identity9-decisions-decision]"
   ],
-  "inherited_graph_identity_resolution": "inventory/r5-native-decision-identity-verification.json"
+  "inherited_graph_identity_resolution": "inventory/r5-native-decision-identity-verification.json",
+  "installed_recovery_fixture_guards": {
+    "source_commit": "73f76d8c550e59c5c18bf575887d7301ea596ff0",
+    "passed": 2,
+    "junit_sha256": "e947d87d474805bc0252c6434222f507caac2927fa76f914ea680ad307946f17",
+    "tests": [
+      "test_installed_runtime_paths_override_parent_campaign",
+      "test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install"
+    ],
+    "scope": "Disposable path mapping and distribution hash validation using generated fixture files."
+  }
 }

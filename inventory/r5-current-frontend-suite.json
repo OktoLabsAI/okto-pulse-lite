@@ -1,0 +1,64 @@
+{
+  "frontend_checkout_at_launch": "96f18466",
+  "wheel_source_commit": "ee0c7774c065659d5976712d139b74289ddf3821",
+  "wheel_sha256": "d4fe052664479ada1fabf61d4a962fa8203e2d7203d975d9f28bb3913653672c",
+  "source_scope": "The committed frontend source and bundled frontend assets were identical across these revisions.",
+  "frontend_contract_sha256": "6e48031ecad5c363b1adc3d3d445b877b26c42b77747cfa4c9b03b4f4804e0e2",
+  "node_version": "24.15.0",
+  "complete_run": {
+    "workers": 4,
+    "test_timeout_ms": 5000,
+    "files": 307,
+    "tests": 3105,
+    "results": {
+      "passed": 3100,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "4c74fe825a3872d426881990bdf028d5d4ff4e276d2a8b2f2ae948843ee75570",
+    "log_sha256": "973f4d70f6164db78169c14612e5cd1505f7ce25982ed6ed519ce9ab398f936f"
+  },
+  "timed_out_tests": [
+    {
+      "file": "src/components/kanban/__tests__/CardModal.test.tsx",
+      "test": "CardModal > clears foreign Spec context during a pending or failed card switch",
+      "seconds_until_failure": 6.7121259
+    },
+    {
+      "file": "src/components/kanban/__tests__/CardModal.test.tsx",
+      "test": "CardModal > clears foreign Spec context during a pending or failed header refresh",
+      "seconds_until_failure": 5.2664291
+    },
+    {
+      "file": "src/components/specs/__tests__/SpecModal.dependencies.test.tsx",
+      "test": "SpecModal Dependencies workspace > submits add with CAS/idempotency and requires a reason before removal",
+      "seconds_until_failure": 5.6403848
+    },
+    {
+      "file": "src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+      "test": "SpecModal validation navigation > refreshes Project Structure through the watcher without replacing its authored base",
+      "seconds_until_failure": 5.0663336
+    },
+    {
+      "file": "src/components/specs/__tests__/TextRequirementsTab.test.tsx",
+      "test": "structured FR and AC cards > distinguishes native version_conflict from a generic HTTP conflict",
+      "seconds_until_failure": 5.0579616
+    }
+  ],
+  "serial_retest": {
+    "workers": 1,
+    "test_timeout_ms": 5000,
+    "files": 4,
+    "tests": 210,
+    "results": {
+      "passed": 210,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "fc4d9cdea667ee848857b1f854753869b70cd4cb9fd33ab6bfbb077ca76a03fc",
+    "log_sha256": "1ddeabd301fcb77dc70354609ded8203de04263164c9cf3eb3a2ee7f6cbc467e"
+  },
+  "scope": "Complete Vitest selection followed by a serial rerun of all four affected files. A green complete run is still pending."
+}

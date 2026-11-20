@@ -1,0 +1,38 @@
+{
+  "wheel_source_commit": "ee0c7774c065659d5976712d139b74289ddf3821",
+  "wheel_sha256": "d4fe052664479ada1fabf61d4a962fa8203e2d7203d975d9f28bb3913653672c",
+  "scope": "External wheel probe in disposable homes, with a fresh startup, restart and launch after full restore.",
+  "result_sha256": "8670d1b3221ad7719ca902d11056c16a1d2bf8c2438b6cfe28a1f1690a0c122e",
+  "result": {
+    "version": "pulse-lite 0.4.3",
+    "runtime": {
+      "boards": [
+        "942e2dbd-f78f-5a87-894b-9c33f58711d1",
+        "c0021173-5b39-4e62-962a-0403c6ed8b2a"
+      ],
+      "html_sha256": "f7ab4979d36e06b75ab2f6ce8dba49cffa0a812539f85a052e5ac289b3d7f1d8",
+      "tools": 19,
+      "resources": 8,
+      "authenticated_project_read": true,
+      "board_graph_ready": true,
+      "created_project_id": "942e2dbd-f78f-5a87-894b-9c33f58711d1",
+      "created_project_graph_ready": true,
+      "local_operator_topic_persisted": true
+    },
+    "restart": true,
+    "init": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true,
+    "backup_source_files": 1681,
+    "provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1474,
+      "payload_sha256": "9825c078fa52c4ea36a678b9ae39be2913ae0d5151f81f221ce38e96861ccd7e",
+      "wheel_sha256": "d4fe052664479ada1fabf61d4a962fa8203e2d7203d975d9f28bb3913653672c",
+      "installed_member_count": 1478
+    }
+  }
+}
