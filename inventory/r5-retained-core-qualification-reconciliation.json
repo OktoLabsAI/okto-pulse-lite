@@ -1,0 +1,119 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "frozen_regression_control_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+  "qualification_source_commit": "b987776da484df2f0b3a087369ea950da3bde621",
+  "groups": {
+    "cognitive": {
+      "pinned": {
+        "passed": 29,
+        "failed": 24,
+        "seconds": 50.381,
+        "junit_sha256": "dbeddae563009ffc2c27dfa53db1555754ba8ea4129e38f5306f1f19205fa83e"
+      },
+      "before": {
+        "passed": 29,
+        "failed": 24,
+        "seconds": 47.825,
+        "junit_sha256": "ac906947b379f3f8b3782afd29f2f0e6572104890d12a07a8c9bc774b23d60f5"
+      },
+      "after": {
+        "passed": 65,
+        "failed": 0,
+        "seconds": 41.51,
+        "junit_sha256": "433a4fa746f1b8377c474833dbb810760af2bb51aeeb9c7246aee20a1c8dac52"
+      },
+      "inherited_failures": [
+        "test_cognitive_action_center_s3_1::test_rest_happy_path",
+        "test_cognitive_action_center_s3_1::test_signal_filter_and_pagination",
+        "test_cognitive_action_center_s3_1::test_ts_290926c7_read_model_never_writes",
+        "test_cognitive_action_center_s3_1::test_ts_95b27c55_skip_valid_vs_expired",
+        "test_cognitive_action_center_s3_1::test_ts_d3ae61b3_all_tiers_and_task_advisory",
+        "test_cognitive_action_center_s3_1::test_ts_ee91c90f_card_bug_aliases_one_precedence",
+        "test_cognitive_closeout_service_wiring::test_advisory_default_board_does_not_block_on_open_debt",
+        "test_cognitive_closeout_service_wiring::test_advisory_default_does_not_instantiate_readiness_service",
+        "test_cognitive_closeout_service_wiring::test_blocking_policy_no_debt_passes",
+        "test_cognitive_closeout_service_wiring::test_board_skip_allows_done_but_keeps_pending_item_visible_and_status_done",
+        "test_cognitive_closeout_service_wiring::test_done_does_not_require_technical_dlq_maintenance",
+        "test_cognitive_closeout_service_wiring::test_done_preserves_validation_with_only_projection_debt",
+        "test_cognitive_closeout_service_wiring::test_move_card_done_blocks_task_and_test_before_status_mutation[normal-task]",
+        "test_cognitive_closeout_service_wiring::test_submit_task_validation_records_cognitive_rejection",
+        "test_cognitive_mcp_tools_s3_2::test_evaluate_tool_mirrors_service",
+        "test_cognitive_mcp_tools_s3_2::test_record_then_clear_reopen_central",
+        "test_cognitive_mcp_tools_s3_2::test_revisit_required_needs_future_revisit_at",
+        "test_cognitive_mcp_tools_s3_2::test_ts_87b584b4_reason_code_registry_closed",
+        "test_cognitive_mcp_tools_s3_2::test_ts_9862838e_list_all_signals",
+        "test_cognitive_mcp_tools_s3_2::test_ts_d3ae61b3_mcp_all_tiers_task_advisory",
+        "test_cognitive_mcp_tools_s3_2::test_ts_d5d8b99e_bug_twin_in_catalog",
+        "test_cognitive_mcp_tools_s3_2::test_ts_e1b66ffa_skip_blocked_by_dlq_409_no_write",
+        "test_cognitive_mcp_tools_s3_2::test_ts_ee91c90f_mcp_aliases_one_precedence",
+        "test_cognitive_mcp_tools_s3_2::test_would_block_done_enforcement"
+      ],
+      "relocation_failures": []
+    },
+    "code_traceability": {
+      "pinned": {
+        "passed": 3,
+        "failed": 1,
+        "seconds": 14.108,
+        "junit_sha256": "ea0bcd895dd2b8e8c6571df9e6588becb4c2eb50bc420ed2d87b06383d49b4a1"
+      },
+      "before": {
+        "passed": 0,
+        "failed": 4,
+        "seconds": 13.77,
+        "junit_sha256": "3b19c12cd76dfe43dc65645003645149dd1c7f1e56eb7c8e30568b2908ce0226"
+      },
+      "after": {
+        "passed": 91,
+        "failed": 0,
+        "seconds": 19.652,
+        "junit_sha256": "5cdc7a992698fdf7eec0fe054f97fee20afa5a68e6960dcac0cf4e7384ea12ac"
+      },
+      "inherited_failures": [
+        "test_code_traceability_events_kg::test_event_registry_contains_exact_current_traceability_event_names"
+      ],
+      "relocation_failures": [
+        "test_code_traceability_application::test_application_layer_has_no_repository_reader_imports",
+        "test_code_traceability_contracts::test_public_contracts_do_not_import_repository_access_mechanisms",
+        "test_code_traceability_mcp_surface::test_mcp_adapter_has_no_source_acquisition_capability"
+      ]
+    },
+    "card_resequence": {
+      "pinned": {
+        "passed": 14,
+        "failed": 3,
+        "seconds": 14.973,
+        "junit_sha256": "7f0053a20efc0d64039ec2aa0a735df685abc8e04e901e25a0efda68c353fe6d"
+      },
+      "before": {
+        "passed": 14,
+        "failed": 3,
+        "seconds": 15.204,
+        "junit_sha256": "132bdfebf8f6e033258431b66ca878d4fe9a0fc9b2250fc133d3a32d11519f53"
+      },
+      "after": {
+        "passed": 17,
+        "failed": 0,
+        "seconds": 12.863,
+        "junit_sha256": "c262433be36fcef1e242836b2bb40e4a2f0000a92065b9c2ad84e0f7f518ff8e"
+      },
+      "inherited_failures": [
+        "test_card_resequence::test_minus_one_and_none_append_to_end_of_active_range",
+        "test_card_resequence::test_positional_move_resequences_both_columns",
+        "test_card_resequence_contract::test_move_card_forwards_anchor_selectors"
+      ],
+      "relocation_failures": []
+    }
+  },
+  "changes": {
+    "cognitive": "Serialize fixtures through the native cognitive-item record and link the Task to its real Spec requirement before checking cognitive closeout.",
+    "code_traceability": "Inspect the resolved package in the baseline source guards and assert the exact cardinality and uniqueness of the retained 64-name event registry.",
+    "card_resequence": "Use the canonical in-progress column with position and anchor selectors and retain legacy started row cases at the lower level."
+  },
+  "pinned_event_registry_source_unchanged_after_namespace_relocation": true,
+  "pinned_event_registry_sha256": "c21e50b3d449122f62bd30a726386f485797e7b8480a3ba069a956f54ba55ba4",
+  "runtime_diff_from_preceding_verified_r5": [],
+  "coverage_matrix_rows_linked": 176,
+  "original_stores_used": false
+}

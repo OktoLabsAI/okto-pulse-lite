@@ -761,6 +761,24 @@ The focused runs passed 83 Community, 93 Core and
 The installed session flow preserved access denials, node staging and abort.
 [Retained REST boundary evidence](inventory/r5-retained-rest-boundary-verification.json).
 
+The frozen Core regression exposed three groups of qualification failures.
+The pinned tag reproduced 24 cognitive failures from sparse records and
+missing Task requirements. Using native fixture serialization and valid Task
+links restored the checks. All 65 cognitive cases passed, including REST and
+MCP parity and the completion safeguards.
+
+Three Code Traceability source guards still resolved the old checkout layout.
+They now inspect the resolved package. The pinned tag also reproduced the
+outdated 63-event expectation. The retained registry has 64 unique names and
+its source matches the pinned tag after namespace relocation. All 91 Code
+Traceability cases passed.
+
+Both controls rejected the obsolete `started` status in three public Card
+move tests. The fixtures now exercise `in_progress` for the position and
+anchor cases. Low-level tests still verify ordering of historical `started`
+rows. All 17 resequencing cases passed.
+[Core qualification evidence](inventory/r5-retained-core-qualification-reconciliation.json).
+
 A15 passed. The installed OpenAPI retains all 58 fields across Board Settings,
 Code Traceability, Analytics and Flow Health. Both TypeScript settings
 interfaces match the pinned declarations. The form retained all 32 remaining

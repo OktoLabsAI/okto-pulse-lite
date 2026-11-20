@@ -8591,8 +8591,8 @@ files:core:tests/test_card_origin_create_invariants.py,core,tests/test_card_orig
 files:core:tests/test_card_reference_context.py,core,tests/test_card_reference_context.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_reference_context_transports.py,core,tests/test_card_reference_context_transports.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_relation_preflight_invariants.py,core,tests/test_card_relation_preflight_invariants.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_card_resequence.py,core,tests/test_card_resequence.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_card_resequence_contract.py,core,tests/test_card_resequence_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_card_resequence.py,core,tests/test_card_resequence.py,,MODIFY,M01/K15,Exercise public Card moves in the canonical active column while retaining legacy row coverage.
+files:core:tests/test_card_resequence_contract.py,core,tests/test_card_resequence_contract.py,,MODIFY,M01/K15,Exercise public Card moves in the canonical active column while retaining legacy row coverage.
 files:core:tests/test_card_rest_scope_hardening.py,core,tests/test_card_rest_scope_hardening.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_scenario_divergence_gate.py,core,tests/test_card_scenario_divergence_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_card_scenario_invalidation.py,core,tests/test_card_scenario_invalidation.py,,MODIFY,M02/R08/K17,Verify that both scoped deletion and the REST collection writer invalidate each Card traceability projection.
@@ -8612,27 +8612,27 @@ files:core:tests/test_clean_break_spec_mutation_surface.py,core,tests/test_clean
 files:core:tests/test_code_evidence_projection_ownership.py,core,tests/test_code_evidence_projection_ownership.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_code_evidence_sanitization.py,core,tests/test_code_evidence_sanitization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_code_traceability_agent_resolution_acceptance.py,core,tests/test_code_traceability_agent_resolution_acceptance.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_code_traceability_application.py,core,tests/test_code_traceability_application.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_code_traceability_contracts.py,core,tests/test_code_traceability_contracts.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_code_traceability_application.py,core,tests/test_code_traceability_application.py,,MODIFY,M01/K17/A1-01,Resolve the actual Core source and preserve the original source-acquisition checks.
+files:core:tests/test_code_traceability_contracts.py,core,tests/test_code_traceability_contracts.py,,MODIFY,M01/K17/A1-01,Resolve the actual Core source and preserve the original source-acquisition checks.
 files:core:tests/test_code_traceability_event_effects_observability.py,core,tests/test_code_traceability_event_effects_observability.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_code_traceability_events_kg.py,core,tests/test_code_traceability_events_kg.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_code_traceability_events_kg.py,core,tests/test_code_traceability_events_kg.py,,MODIFY,M01/K17/A1-01,Check the unmodified 64-name event registry from the pinned Core tag.
 files:core:tests/test_code_traceability_gate.py,core,tests/test_code_traceability_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_code_traceability_kg_authorization.py,core,tests/test_code_traceability_kg_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_code_traceability_mcp_surface.py,core,tests/test_code_traceability_mcp_surface.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_code_traceability_mcp_surface.py,core,tests/test_code_traceability_mcp_surface.py,,MODIFY,M01/K17/A1-01,Resolve the actual Core source and preserve the original source-acquisition checks.
 files:core:tests/test_code_traceability_overlap_rebuild.py,core,tests/test_code_traceability_overlap_rebuild.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_code_traceability_settings_permissions.py,core,tests/test_code_traceability_settings_permissions.py,,MODIFY,M03/M04/M08/R01/A1-06,Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.
 files:core:tests/test_cognitive_action_center_rest_s3_3.py,core,tests/test_cognitive_action_center_rest_s3_3.py,,MODIFY,M02/M11/R08/K17,"Seed valid cognitive ledger rows and verify skip, reopen, debt protection and a filtered verdict."
-files:core:tests/test_cognitive_action_center_s3_1.py,core,tests/test_cognitive_action_center_s3_1.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_cognitive_action_center_s3_1.py,core,tests/test_cognitive_action_center_s3_1.py,,MODIFY,M01/K15/K17,Seed cognitive records with the native persisted item serializer.
 files:core:tests/test_cognitive_action_center_sections.py,core,tests/test_cognitive_action_center_sections.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_cognitive_closeout_compatibility_guardrails.py,core,tests/test_cognitive_closeout_compatibility_guardrails.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_cognitive_closeout_gate.py,core,tests/test_cognitive_closeout_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_cognitive_closeout_production_rkg03.py,core,tests/test_cognitive_closeout_production_rkg03.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_cognitive_closeout_relational_commit.py,core,tests/test_cognitive_closeout_relational_commit.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_cognitive_closeout_service_wiring.py,core,tests/test_cognitive_closeout_service_wiring.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_cognitive_closeout_service_wiring.py,core,tests/test_cognitive_closeout_service_wiring.py,,MODIFY,M01/K15/K17,Link the Task fixture to its Spec requirement before testing cognitive completion.
 files:core:tests/test_cognitive_closure_store_s1.py,core,tests/test_cognitive_closure_store_s1.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_cognitive_effectiveness_inventory_rkg01.py,core,tests/test_cognitive_effectiveness_inventory_rkg01.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_cognitive_ledger_native_admission.py,core,tests/test_cognitive_ledger_native_admission.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_cognitive_mcp_tools_s3_2.py,core,tests/test_cognitive_mcp_tools_s3_2.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_cognitive_mcp_tools_s3_2.py,core,tests/test_cognitive_mcp_tools_s3_2.py,,MODIFY,M01/K15/K17,Seed cognitive records with the native persisted item serializer.
 files:core:tests/test_cognitive_policy_preservation.py,core,tests/test_cognitive_policy_preservation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_cognitive_projection.py,core,tests/test_cognitive_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_cognitive_readiness_s1_2.py,core,tests/test_cognitive_readiness_s1_2.py,,KEEP,DEFAULT KEEP,Baseline preservation
