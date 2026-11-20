@@ -1,5 +1,7 @@
 """Independent serial oracles for the composed Pulse operations on real Grafx."""
 
+import asyncio
+import json
 from collections import Counter
 from contextlib import contextmanager
 from statistics import median
@@ -14,7 +16,7 @@ from pulse_lite.adapters.grafx_relationship_layout import (
     resolve_relationship_table,
 )
 from test_grafx_composed_reads import ObservedReader
-from test_grafx_graph_store import BOARD_ID, DIMENSION, _attrs, real_store  # noqa: F401
+from test_grafx_graph_store import BOARD_ID, DIMENSION, _attrs, _edge_attrs, real_store  # noqa: F401
 
 
 @pytest.fixture(scope="module")
@@ -317,3 +319,149 @@ def test_rest_similar_decisions_keep_canonical_ranking(graph_rest_client, monkey
     assert events and events == ["enter", "exit"] * (len(events) // 2)
     admitted.assert_awaited_once()
     assert admitted.call_args.kwargs["operation"] == "kg.query.similar_decisions"
+
+
+@pytest.fixture(scope="module")
+def retained_knowledge(composed_graph):
+    store, _db = composed_graph
+    nodes = (
+        ("Decision", "decision", "Retention policy", 0.9),
+        ("Decision", "draft-decision", "Retention review", 0.6),
+        ("Alternative", "alternative", "Retain raw files", 0.9),
+        ("Alternative", "other-alternative", "Retain only hashes", 0.6),
+        ("Constraint", "constraint", "Delete expired records", 0.9),
+        ("Bug", "bug", "Retention incident", 0.9),
+        ("Learning", "learning", "Recheck expiration after restart", 0.9),
+        ("Learning", "other-learning", "Review time zone handling", 0.6),
+    )
+    for node_type, node_id, title, confidence in nodes:
+        attrs = _attrs(title, f"spec:retention/{node_id}", "retained-knowledge")
+        attrs["source_confidence"] = confidence
+        store.create_node(BOARD_ID, node_type, f"retained:{node_id}", attrs)
+    edges = (
+        ("relates_to", "Decision", "decision", "Alternative", "alternative"),
+        ("relates_to", "Decision", "decision", "Alternative", "other-alternative"),
+        ("violates", "Bug", "bug", "Constraint", "constraint"),
+        ("validates", "Learning", "learning", "Bug", "bug"),
+        ("validates", "Learning", "other-learning", "Bug", "bug"),
+    )
+    for edge, source_type, source, target_type, target in edges:
+        attrs = _edge_attrs("retained-knowledge", f"retention/{edge}")
+        if edge == "violates":
+            attrs.update(
+                rule_id="violates/bug_origin_proxy_tr/retention-origin@v2.1",
+                created_by="worker_layer1",
+                fallback_reason="inferred_origin_proxy:card:retention-origin",
+            )
+        store.create_edge(
+            BOARD_ID, edge, f"retained:{source}", f"retained:{target}",
+            attrs, from_type=source_type, to_type=target_type,
+        )
+
+
+@pytest.fixture
+def knowledge_query_client(retained_knowledge, graph_rest_client, monkeypatch):
+    from core.kg.interfaces import registry
+    from core.kg.providers.testing.memory import InMemoryCacheBackend
+
+    cache = InMemoryCacheBackend()
+    monkeypatch.setattr(
+        registry, "get_kg_registry",
+        lambda: SimpleNamespace(require_cache_backend=lambda: cache),
+    )
+    return graph_rest_client
+
+
+def test_rest_preserves_native_knowledge_query_payloads(knowledge_query_client, monkeypatch):
+    from fastmcp import Client, FastMCP
+    from core.kg import kg_service
+    from core.mcp import kg_query_tools
+
+    client, _store, events, admitted = knowledge_query_client
+    agent = SimpleNamespace(id="test-user", permissions=["*"])
+    monkeypatch.setattr(kg_query_tools, "_get_user_boards", AsyncMock(return_value=(agent, [BOARD_ID])))
+    monkeypatch.setattr(kg_query_tools, "get_kg_service", kg_service.KGService)
+    host = FastMCP("Native Knowledge query reference")
+    kg_query_tools.register_kg_query_tools(
+        host, get_agent=None, get_uow=None, get_board_agent=AsyncMock(return_value=agent),
+    )
+    cases = (
+        ("decisions/history", {"topic": "Retention", "use_semantic": False}, {},
+         "get_decision_history", "kg.query.decision_history"),
+        ("constraints/retained:constraint/context", {}, {"constraint_id": "retained:constraint"},
+         "explain_constraint", "kg.query.constraint_explain"),
+        ("decisions/retained:decision/alternatives", {}, {"decision_id": "retained:decision"},
+         "list_alternatives", "kg.query.alternatives"),
+        ("bug-learnings", {"area": "Retention"}, {},
+         "get_learning_from_bugs", "kg.query.learning_from_bugs"),
+    )
+
+    async def native_payloads():
+        async with Client(host) as mcp:
+            return [
+                json.loads((await mcp.call_tool(
+                    f"okto_pulse_kg_{name}", {"board_id": BOARD_ID, **params, **path_args},
+                )).content[0].text)
+                for _route, params, path_args, name, _operation in cases
+            ]
+
+    responses = {}
+    for (route, params, _path_args, _name, operation), expected in zip(
+        cases, asyncio.run(native_payloads()), strict=True,
+    ):
+        result = client.get(f"/api/v1/kg/boards/{BOARD_ID}/{route}", params=params)
+        assert result.status_code == 200, result.text
+        assert "error" not in expected, expected
+        responses[operation] = result.json()
+        assert result.json() == expected
+
+    decisions = responses["kg.query.decision_history"]["decisions"]
+    assert {row["id"] for row in decisions} == {"retained:decision", "retained:draft-decision"}
+    constraint = responses["kg.query.constraint_explain"]["constraint"]
+    assert constraint["source_artifact_ref"] == "spec:retention/constraint"
+    assert constraint["origins"] == []
+    violation, = constraint["violations"]
+    assert violation["id"] == "retained:bug"
+    assert violation["assertion_basis"] == "origin_proxy"
+    assert violation["causal_conclusion"] == "not_established"
+    assert violation["origin_card_ref"] == "card:retention-origin"
+    alternatives = responses["kg.query.alternatives"]["alternatives"]
+    assert alternatives[0]["id"] == "retained:alternative"
+    assert alternatives[0]["justification"] == "justification"
+    learnings = responses["kg.query.learning_from_bugs"]["learnings"]
+    assert learnings[0]["learning_id"] == "retained:learning"
+    assert learnings[0]["bug_id"] == "retained:bug"
+    assert events and events == ["enter", "exit"] * (len(events) // 2)
+    assert [call.kwargs["operation"] for call in admitted.await_args_list] == [
+        case[-1] for case in cases
+    ]
+    assert all(call.kwargs["require_board_read"] for call in admitted.await_args_list)
+
+    missing = client.get(f"/api/v1/kg/boards/{BOARD_ID}/constraints/missing/context")
+    assert missing.status_code == 404
+    assert missing.json()["type"] == "/errors/not_found"
+
+
+@pytest.mark.parametrize(
+    ("route", "params", "filter_params"),
+    [
+        ("decisions/history", {"topic": "Retention", "use_semantic": False}, {"min_confidence": 0.8}),
+        ("decisions/retained:decision/alternatives", {}, {"max_rows": 1}),
+        ("bug-learnings", {"area": "Retention"}, {"min_confidence": 0.8, "max_rows": 1}),
+    ],
+)
+def test_rest_knowledge_query_cache_keeps_requested_filters(
+    knowledge_query_client, route, params, filter_params,
+):
+    client, _store, events, _admitted = knowledge_query_client
+    url = f"/api/v1/kg/boards/{BOARD_ID}/{route}"
+    all_results = client.get(url, params=params)
+    assert all_results.status_code == 200, all_results.text
+    assert all_results.json()["count"] == 2
+    limited = client.get(url, params={**params, **filter_params})
+    assert limited.status_code == 200, limited.text
+    assert limited.json()["count"] == 1
+    graph_call_count = len(events)
+    assert client.get(url, params=params).json() == all_results.json()
+    assert client.get(url, params={**params, **filter_params}).json() == limited.json()
+    assert len(events) == graph_call_count

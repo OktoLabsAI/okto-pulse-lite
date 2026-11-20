@@ -450,6 +450,10 @@ api_routes:dependency:HEAD:/redoc,dependency,fastapi.applications,redoc_html,KEE
 api_routes:lite:GET:/api/v1/boards/{board_id}/architecture/schema,lite,src/pulse_lite/api/architecture.py,get_architecture_authoring_schema,MODIFY,M02/R08/K09/K17/A1-10,Expose the native architecture authoring schema for an accessible Board.
 api_routes:lite:GET:/api/v1/boards/{board_id}/scope-progress,lite,src/pulse_lite/api/scope_progress.py,get_board_scope_progress,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
 api_routes:lite:GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress,lite,src/pulse_lite/api/scope_progress.py,get_scope_progress,MODIFY,M05/A1-05,Show current criterion and scenario progress next to the native delivery proof.
+api_routes:lite:GET:/api/v1/kg/boards/{board_id}/bug-learnings,lite,src/pulse_lite/api/kg_routes.py,get_learning_from_bugs,MODIFY,M02/M11/R08/K17,Read graph Learnings associated with Bugs in a requested area.
+api_routes:lite:GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context,lite,src/pulse_lite/api/kg_routes.py,explain_constraint,MODIFY,M02/M11/R08/K17/A1-04,Read graph constraints and recorded Bug associations with provenance.
+api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/history,lite,src/pulse_lite/api/kg_routes.py,get_decision_history,MODIFY,M02/M11/R08/K17/A1-04,Read decisions by topic with native history filters and ordering.
+api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives,lite,src/pulse_lite/api/kg_routes.py,list_alternatives,MODIFY,M02/M11/R08/K17/A1-04,Read recorded alternatives and rationale for a decision.
 api_routes:lite:POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation,lite,src/pulse_lite/api/amendment_revisions.py,confirm_amendment_coverage,MODIFY,M02/M07/R08/K17,Expose the existing bound-evidence coverage confirmation in the native Amendment workflow.
 api_routes:lite:POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa,lite,src/pulse_lite/api/resource_actions.py,copy_answered_spec_qa_to_card,MODIFY,M02/R08/K09/K17/A1-09,Expose the native source annotation and governed Spec-to-Card resource copy.
 api_routes:lite:POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups,lite,src/pulse_lite/api/resource_actions.py,copy_spec_mockups_to_card,MODIFY,M02/R08/K09/K17/A1-09,Expose the native source annotation and governed Spec-to-Card resource copy.
@@ -1271,7 +1275,7 @@ architecture:core:src/okto_pulse/core/kg/interfaces/registry.py,core,src/okto_pu
 architecture:core:src/okto_pulse/core/kg/interfaces/reranker.py,core,src/okto_pulse/core/kg/interfaces/reranker.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/interfaces/session_store.py,core,src/okto_pulse/core/kg/interfaces/session_store.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/interfaces/storage_ref.py,core,src/okto_pulse/core/kg/interfaces/storage_ref.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-architecture:core:src/okto_pulse/core/kg/kg_service.py,core,src/okto_pulse/core/kg/kg_service.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+architecture:core:src/okto_pulse/core/kg/kg_service.py,core,src/okto_pulse/core/kg/kg_service.py,,MODIFY,M01/M02/M11/R08/K17,"Use the effective filters in the native cache keys for Decision history, alternatives and Bug Learnings."
 architecture:core:src/okto_pulse/core/kg/learning_invalidation.py,core,src/okto_pulse/core/kg/learning_invalidation.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/llm_provider_bridge_cache.py,core,src/okto_pulse/core/kg/llm_provider_bridge_cache.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/kg/logical_transfer/__init__.py,core,src/okto_pulse/core/kg/logical_transfer/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -7843,7 +7847,7 @@ files:core:src/okto_pulse/core/kg/interfaces/registry.py,core,src/okto_pulse/cor
 files:core:src/okto_pulse/core/kg/interfaces/reranker.py,core,src/okto_pulse/core/kg/interfaces/reranker.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/interfaces/session_store.py,core,src/okto_pulse/core/kg/interfaces/session_store.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/interfaces/storage_ref.py,core,src/okto_pulse/core/kg/interfaces/storage_ref.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:core:src/okto_pulse/core/kg/kg_service.py,core,src/okto_pulse/core/kg/kg_service.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+files:core:src/okto_pulse/core/kg/kg_service.py,core,src/okto_pulse/core/kg/kg_service.py,,MODIFY,M01/M02/M11/R08/K17,"Use the effective filters in the native cache keys for Decision history, alternatives and Bug Learnings."
 files:core:src/okto_pulse/core/kg/learning_invalidation.py,core,src/okto_pulse/core/kg/learning_invalidation.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/llm_provider_bridge_cache.py,core,src/okto_pulse/core/kg/llm_provider_bridge_cache.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/logical_transfer/__init__.py,core,src/okto_pulse/core/kg/logical_transfer/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -8897,7 +8901,7 @@ files:core:tests/test_kg_cursor_timestamp_pagination.py,core,tests/test_kg_curso
 files:core:tests/test_kg_decay_tick_resilience.py,core,tests/test_kg_decay_tick_resilience.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_decision_declared_relationships.py,core,tests/test_kg_decision_declared_relationships.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_decision_history_provenance.py,core,tests/test_kg_decision_history_provenance.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_kg_decision_history_semantic.py,core,tests/test_kg_decision_history_semantic.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_decision_history_semantic.py,core,tests/test_kg_decision_history_semantic.py,,MODIFY,M02/M11/R08/K17,Verify that the native semantic cache distinguishes similarity and confidence filters.
 files:core:tests/test_kg_decision_reconciliation_history.py,core,tests/test_kg_decision_reconciliation_history.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_decisions.py,core,tests/test_kg_decisions.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_dedup_nc8.py,core,tests/test_kg_dedup_nc8.py,,KEEP,DEFAULT KEEP,Baseline preservation

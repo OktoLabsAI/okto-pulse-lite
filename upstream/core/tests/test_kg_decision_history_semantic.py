@@ -12,6 +12,8 @@ import inspect
 import os
 import sys
 from datetime import datetime, timezone
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
@@ -179,3 +181,34 @@ class TestSemanticSkippedWhenMaxRowsReached:
             assert calls["semantic"] == 0
         finally:
             kg_service_mod._get_graph_store = original
+
+
+def test_semantic_cache_distinguishes_similarity_and_confidence(monkeypatch):
+    from core.kg import kg_service
+    from core.kg.interfaces import registry
+    from core.kg.providers.testing.memory import InMemoryCacheBackend
+
+    def matching_rows(_board_id, _node_type, _vector, filters, min_similarity):
+        if min_similarity > 0.7 or filters.min_confidence > 0.8:
+            return []
+        return [["decision", "Persisted decision", "Content", "ts", 0.8, 0.7, None, "spec:1"]]
+
+    graph = SimpleNamespace(
+        find_by_topic=Mock(return_value=[]),
+        find_by_topic_semantic=Mock(side_effect=matching_rows),
+    )
+    cache = InMemoryCacheBackend()
+    embedding = SimpleNamespace(encode=lambda _topic: [1.0])
+    monkeypatch.setattr(kg_service, "_get_graph_store", lambda: graph)
+    monkeypatch.setattr(registry, "get_kg_registry", lambda: SimpleNamespace(
+        require_cache_backend=lambda: cache, require_embedding_provider=lambda: embedding,
+    ))
+    service = KGService()
+    common = ("board", "retention")
+    original = service.get_decision_history(*common)
+    assert [row["id"] for row in original] == ["decision"]
+    assert service.get_decision_history(*common, min_similarity=0.9) == []
+    assert service.get_decision_history(*common, min_confidence=0.9) == []
+    assert service.get_decision_history(*common) == original
+    assert graph.find_by_topic_semantic.call_count == 3
+    assert graph.find_by_topic.call_count == 2

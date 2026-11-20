@@ -363,6 +363,11 @@ ANNOTATE_MOCKUP_REST = "POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}
 COPY_MOCKUPS_REST = "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups"
 COPY_ANSWERED_QA_REST = "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa"
 ARCHITECTURE_SCHEMA_REST = "GET:/api/v1/boards/{board_id}/architecture/schema"
+KG_DECISION_HISTORY_REST = "GET:/api/v1/kg/boards/{board_id}/decisions/history"
+KG_CONSTRAINT_CONTEXT_REST = "GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context"
+KG_ALTERNATIVES_REST = "GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives"
+KG_BUG_LEARNINGS_REST = "GET:/api/v1/kg/boards/{board_id}/bug-learnings"
+KG_QUERY_AUTHORITY = "M02/M11/R08/K17/A1-04"
 LITE_REST_DESTINATIONS = {
     AMENDMENT_COVERAGE_REST: (
         "src/pulse_lite/api/amendment_revisions.py", "confirm_amendment_coverage", AMENDMENT_COVERAGE_DELTA,
@@ -380,6 +385,22 @@ LITE_REST_DESTINATIONS = {
         "src/pulse_lite/api/architecture.py", "get_architecture_authoring_schema",
         ("M02/R08/K09/K17/A1-10", "Expose the native architecture authoring schema for an accessible Board."),
     ),
+    KG_DECISION_HISTORY_REST: (
+        "src/pulse_lite/api/kg_routes.py", "get_decision_history",
+        (KG_QUERY_AUTHORITY, "Read decisions by topic with native history filters and ordering."),
+    ),
+    KG_CONSTRAINT_CONTEXT_REST: (
+        "src/pulse_lite/api/kg_routes.py", "explain_constraint",
+        (KG_QUERY_AUTHORITY, "Read graph constraints and recorded Bug associations with provenance."),
+    ),
+    KG_ALTERNATIVES_REST: (
+        "src/pulse_lite/api/kg_routes.py", "list_alternatives",
+        (KG_QUERY_AUTHORITY, "Read recorded alternatives and rationale for a decision."),
+    ),
+    KG_BUG_LEARNINGS_REST: (
+        "src/pulse_lite/api/kg_routes.py", "get_learning_from_bugs",
+        ("M02/M11/R08/K17", "Read graph Learnings associated with Bugs in a requested area."),
+    ),
 }
 
 
@@ -391,6 +412,11 @@ def rest_destination_id(method_route: str) -> str:
 AGENT_PROFILE_REST_TEST = (
     "upstream/core/tests/test_r01a_agents_crud_uow.py::"
     "test_native_rest_preserves_agent_profile_and_board_members"
+)
+
+KG_QUERY_REST_TEST = (
+    "tests/test_grafx_composed_store_reads.py::test_rest_preserves_native_knowledge_query_payloads; "
+    "tests/test_kg_power_rest_authorization.py"
 )
 
 VERIFIED_REST_DESTINATIONS = {
@@ -430,6 +456,26 @@ VERIFIED_REST_DESTINATIONS = {
         ("GET:/api/v1/kg/boards/{board_id}/similar",),
         "canonical Decision ranking with topic, top_k and minimum similarity in the REST list envelope",
         "tests/test_grafx_composed_store_reads.py::test_rest_similar_decisions_keep_canonical_ranking",
+    ),
+    "kg_get_decision_history": (
+        (KG_DECISION_HISTORY_REST,),
+        "native topic history, filters and timestamps. The pinned Grafx adapter uses title matching when semantic enrichment is unavailable",
+        KG_QUERY_REST_TEST,
+    ),
+    "kg_explain_constraint": (
+        (KG_CONSTRAINT_CONTEXT_REST,),
+        "native graph Constraint ID and recorded Bug associations with attribution. Pinned Grafx returns an empty origins set",
+        KG_QUERY_REST_TEST,
+    ),
+    "kg_list_alternatives": (
+        (KG_ALTERNATIVES_REST,),
+        "native Decision ID, alternative provenance, rationale and row limit",
+        KG_QUERY_REST_TEST,
+    ),
+    "kg_get_learning_from_bugs": (
+        (KG_BUG_LEARNINGS_REST,),
+        "native Bug area filter, Learning confidence, limit and origin Bug",
+        KG_QUERY_REST_TEST,
     ),
     "kg_get_supersedence_chain": (
         ("GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}",),
@@ -658,6 +704,14 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/kg/kg_service.py"): (
+        "M01/M02/M11/R08/K17",
+        "Use the effective filters in the native cache keys for Decision history, alternatives and Bug Learnings.",
+    ),
+    ("core", "tests/test_kg_decision_history_semantic.py"): (
+        "M02/M11/R08/K17",
+        "Verify that the native semantic cache distinguishes similarity and confidence filters.",
+    ),
     ("core", "src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py"): RESOURCE_ACTIONS_DELTA,
     ("community", "src/okto_pulse/community/api/amendment_revisions.py"): AMENDMENT_COVERAGE_DELTA,
     ("community", "frontend/src/components/kanban/PathBRemediationPanel.tsx"): AMENDMENT_COVERAGE_DELTA,

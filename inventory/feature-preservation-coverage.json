@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30296,
+  "total_inventory": 30300,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26803,
-    "MODIFY": 3490,
+    "KEEP": 26802,
+    "MODIFY": 3495,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1809,6 +1809,22 @@
       "evidence": []
     },
     "api_routes:lite:GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/bug-learnings": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/history": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives": {
       "disposition": "MODIFY",
       "evidence": []
     },
@@ -35601,7 +35617,7 @@
       "evidence": []
     },
     "files:core:tests/test_kg_decision_history_semantic.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_kg_decision_reconciliation_history.py": {

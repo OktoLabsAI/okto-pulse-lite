@@ -968,6 +968,12 @@ class KGService:
         store = _get_graph_store()
         f = _filters(min_confidence, max_rows, defaults=self.defaults)
 
+        cache_params = {
+            "topic": topic,
+            "max_rows": f.max_rows,
+            "min_confidence": f.min_confidence,
+            "min_relevance": f.min_relevance,
+        }
         # Text match first — deterministic, always-available, low cost. Semantic
         # enrichment runs only if we still have budget (fewer hits than max_rows)
         # so the happy-path performance and test ergonomics match the legacy
@@ -975,7 +981,7 @@ class KGService:
         text_rows = self._cached_call(
             "get_decision_history",
             board_id,
-            {"topic": topic},
+            cache_params,
             lambda: store.find_by_topic(board_id, "Decision", topic, f),
         )
 
@@ -994,7 +1000,7 @@ class KGService:
                 semantic_rows = self._cached_call(
                     "get_decision_history.semantic",
                     board_id,
-                    {"topic": topic, "top_k": f.max_rows},
+                    {**cache_params, "min_similarity": min_similarity},
                     lambda: store.find_by_topic_semantic(
                         board_id,
                         "Decision",
@@ -1456,7 +1462,7 @@ class KGService:
         rows = self._cached_call(
             "list_alternatives",
             board_id,
-            {"decision_id": decision_id},
+            {"decision_id": decision_id, "max_rows": limit},
             lambda: store.get_alternatives(board_id, decision_id, limit),
         )
         return [
@@ -1489,7 +1495,12 @@ class KGService:
         rows = self._cached_call(
             "get_learning_from_bugs",
             board_id,
-            {"area": area},
+            {
+                "area": area,
+                "max_rows": f.max_rows,
+                "min_confidence": f.min_confidence,
+                "min_relevance": f.min_relevance,
+            },
             lambda: store.get_learnings_for_area(board_id, area, f),
         )
         return [

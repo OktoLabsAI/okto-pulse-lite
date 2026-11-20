@@ -40,6 +40,34 @@ def _actor(permissions: Any, *, board_id: str | None = BOARD_ID) -> ActorContext
     )
 
 
+_KNOWLEDGE_QUERY_CASES = (
+    (
+        "kg.query.decision_history",
+        lambda actor, uow: kg_routes.get_decision_history(
+            BOARD_ID, "policy", actor=actor, uow=uow,
+        ),
+    ),
+    (
+        "kg.query.constraint_explain",
+        lambda actor, uow: kg_routes.explain_constraint(
+            BOARD_ID, "constraint-1", actor=actor, uow=uow,
+        ),
+    ),
+    (
+        "kg.query.alternatives",
+        lambda actor, uow: kg_routes.list_alternatives(
+            BOARD_ID, "decision-1", actor=actor, uow=uow,
+        ),
+    ),
+    (
+        "kg.query.learning_from_bugs",
+        lambda actor, uow: kg_routes.get_learning_from_bugs(
+            BOARD_ID, "policy", actor=actor, uow=uow,
+        ),
+    ),
+)
+
+
 _DENIAL_CASES = (
     (
         "kg.query.related_context",
@@ -110,6 +138,7 @@ _DENIAL_CASES = (
             uow=uow,
         ),
     ),
+    *_KNOWLEDGE_QUERY_CASES,
 )
 
 
@@ -127,6 +156,7 @@ _BOARD_SCOPED_CASES = (
             uow=uow,
         ),
     ),
+    *_KNOWLEDGE_QUERY_CASES,
 )
 
 # Raw Cypher is intentionally absent: unlike the bounded semantic readers it

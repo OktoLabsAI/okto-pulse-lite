@@ -14,9 +14,9 @@ from __future__ import annotations
 import hashlib
 import logging
 from time import perf_counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from datetime import datetime, timezone
-from typing import Annotated, Any
+from typing import Annotated, Any, TypeVar
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -36,6 +36,16 @@ from core.kg.kg_service import (
     KGToolError,
     get_kg_service,
     normalize_graph_layer,
+)
+from core.kg.tool_schemas import (
+    AlternativeResult,
+    AlternativesResponse,
+    ConstraintExplanation,
+    ConstraintExplanationResponse,
+    DecisionHistoryResponse,
+    KGNodeResult,
+    LearningResult,
+    LearningsResponse,
 )
 from core.kg.tier_power import (
     TierPowerError,
@@ -1167,6 +1177,109 @@ async def get_supersedence(
         return _handle_kg_error(e)
     except GraphError as exc:
         return _graph_problem(exc)
+
+
+_KnowledgeResponse = TypeVar("_KnowledgeResponse", bound=BaseModel)
+
+
+async def _read_knowledge_query(
+    board_id: str,
+    operation: str,
+    actor: ActorContext,
+    uow: PulseUnitOfWork,
+    query: Callable[[], _KnowledgeResponse],
+) -> _KnowledgeResponse | JSONResponse:
+    await _require_kg_operation(
+        actor, operation=operation, uow=uow, board_id=board_id, require_board_read=True,
+    )
+    try:
+        return await run_blocking_graph_io(
+            query, task_name=f"community.{operation}.read:{board_id}",
+        )
+    except KGToolError as exc:
+        return _handle_kg_error(exc)
+    except GraphError as exc:
+        return _graph_problem(exc)
+
+
+@router.get("/boards/{board_id}/decisions/history", response_model=DecisionHistoryResponse)
+async def get_decision_history(
+    board_id: str,
+    topic: str,
+    min_confidence: float = 0.5,
+    max_rows: int = 100,
+    use_semantic: bool = True,
+    min_similarity: float = 0.3,
+    actor: ActorContext = Depends(require_kg_board_actor),
+    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+) -> DecisionHistoryResponse | JSONResponse:
+    """Read decision history by topic with the native graph filters and ordering."""
+
+    def read() -> DecisionHistoryResponse:
+        rows = get_kg_service().get_decision_history(
+            board_id, topic, min_confidence=min_confidence, max_rows=max_rows,
+            use_semantic=use_semantic, min_similarity=min_similarity,
+        )
+        return DecisionHistoryResponse(decisions=[KGNodeResult(**row) for row in rows], count=len(rows))
+
+    return await _read_knowledge_query(board_id, "kg.query.decision_history", actor, uow, read)
+
+
+@router.get(
+    "/boards/{board_id}/constraints/{constraint_id}/context",
+    response_model=ConstraintExplanationResponse,
+    responses={404: {"description": "The Board or Constraint could not be found."}},
+)
+async def explain_constraint(
+    board_id: str,
+    constraint_id: str,
+    actor: ActorContext = Depends(require_kg_board_actor),
+    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+) -> ConstraintExplanationResponse | JSONResponse:
+    """Read a graph constraint, its origins and its recorded Bug associations."""
+
+    def read() -> ConstraintExplanationResponse:
+        result = get_kg_service().explain_constraint(board_id, constraint_id)
+        return ConstraintExplanationResponse(constraint=ConstraintExplanation(**result))
+
+    return await _read_knowledge_query(board_id, "kg.query.constraint_explain", actor, uow, read)
+
+
+@router.get("/boards/{board_id}/decisions/{decision_id}/alternatives", response_model=AlternativesResponse)
+async def list_alternatives(
+    board_id: str,
+    decision_id: str,
+    max_rows: int = 100,
+    actor: ActorContext = Depends(require_kg_board_actor),
+    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+) -> AlternativesResponse | JSONResponse:
+    """Read the alternatives and recorded rationale for a decision."""
+
+    def read() -> AlternativesResponse:
+        rows = get_kg_service().list_alternatives(board_id, decision_id, max_rows=max_rows)
+        return AlternativesResponse(alternatives=[AlternativeResult(**row) for row in rows], count=len(rows))
+
+    return await _read_knowledge_query(board_id, "kg.query.alternatives", actor, uow, read)
+
+
+@router.get("/boards/{board_id}/bug-learnings", response_model=LearningsResponse)
+async def get_learning_from_bugs(
+    board_id: str,
+    area: str,
+    min_confidence: float = 0.5,
+    max_rows: int = 100,
+    actor: ActorContext = Depends(require_kg_board_actor),
+    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+) -> LearningsResponse | JSONResponse:
+    """Read graph Learnings associated with Bugs in the requested area."""
+
+    def read() -> LearningsResponse:
+        rows = get_kg_service().get_learning_from_bugs(
+            board_id, area, min_confidence=min_confidence, max_rows=max_rows,
+        )
+        return LearningsResponse(learnings=[LearningResult(**row) for row in rows], count=len(rows))
+
+    return await _read_knowledge_query(board_id, "kg.query.learning_from_bugs", actor, uow, read)
 
 
 @router.get("/boards/{board_id}/contradictions")

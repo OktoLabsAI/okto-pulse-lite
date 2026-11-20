@@ -21,3 +21,7 @@ The local REST API accepts annotations on source mockups and copies Spec
 context into Cards. Use the Board-scoped `annotations`, `copy-mockups`, and
 `copy-answered-qa` operations in OpenAPI. Copied mockups are governed Card
 snapshots. The Q&A copy creates one comment from answered questions.
+
+The Board-scoped Knowledge Graph reads in OpenAPI include decision history,
+recorded alternatives, constraint context and lessons learned from Bugs.
+Use the graph's Decision or Constraint IDs for the individual reads.
