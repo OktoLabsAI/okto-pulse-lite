@@ -951,6 +951,33 @@ SPEC_VALIDATION_DELTA = (
 
 FILE_DELTAS = {
     **{
+        ("core", f"tests/{name}"): (
+            "M01/K17/A1-01", "Resolve the actual Core source and preserve the original source-acquisition checks.",
+        )
+        for name in (
+            "test_code_traceability_application.py", "test_code_traceability_contracts.py",
+            "test_code_traceability_mcp_surface.py",
+        )
+    },
+    ("core", "tests/test_code_traceability_events_kg.py"): (
+        "M01/K17/A1-01", "Check the unmodified 64-name event registry from the pinned Core tag.",
+    ),
+    **{
+        ("core", f"tests/{name}"): (
+            "M01/K15/K17", "Seed cognitive records with the native persisted item serializer.",
+        )
+        for name in ("test_cognitive_action_center_s3_1.py", "test_cognitive_mcp_tools_s3_2.py")
+    },
+    ("core", "tests/test_cognitive_closeout_service_wiring.py"): (
+        "M01/K15/K17", "Link the Task fixture to its Spec requirement before testing cognitive completion.",
+    ),
+    **{
+        ("core", f"tests/{name}"): (
+            "M01/K15", "Exercise public Card moves in the canonical active column while retaining legacy row coverage.",
+        )
+        for name in ("test_card_resequence.py", "test_card_resequence_contract.py")
+    },
+    **{
         ("community", f"tests/{name}"): (
             "M02/R08/K17/A1-04",
             "Compare the retained REST and native MCP contract under the same scoped fixture.",

@@ -175,19 +175,19 @@ async def test_move_card_forwards_anchor_selectors(db_factory) -> None:
     from core.services.main import CardService
     from sqlalchemy_test_models import CardStatus
 
-    ids = await _seed_board(db_factory)
+    ids = await _seed_board(db_factory, active_status=CardStatus.IN_PROGRESS)
     async with db_factory() as db:
         # CardMove now exposes the anchors; move_card forwards them.
         await CardService(db).move_card(
             ids["c0"],
             "resequence-test-user",
-            CardMove(status=CardStatus.STARTED, before_id=ids["s1"]),
+            CardMove(status=CardStatus.IN_PROGRESS, before_id=ids["s1"]),
         )
         await db.commit()
     snap = await _snapshot(db_factory, ids["board"])
-    assert snap[ids["s0"]] == ("started", 0, False)
-    assert snap[ids["c0"]] == ("started", 1, False)  # immediately before s1
-    assert snap[ids["s1"]] == ("started", 2, False)
+    assert snap[ids["s0"]] == ("in_progress", 0, False)
+    assert snap[ids["c0"]] == ("in_progress", 1, False)  # immediately before s1
+    assert snap[ids["s1"]] == ("in_progress", 2, False)
 
     # Conflicting selectors are now rejected at PARSE time by the CardMove
     # model validator — preflight BEFORE any service effect (round-3 fix):
@@ -202,7 +202,7 @@ async def test_move_card_forwards_anchor_selectors(db_factory) -> None:
         {"before_id": "   "},
     ):
         with pytest.raises(ValidationError, match="card_move_"):
-            CardMove(status=CardStatus.STARTED, **kwargs)
+            CardMove(status=CardStatus.IN_PROGRESS, **kwargs)
     assert await _snapshot(db_factory, ids["board"]) == before
 
 

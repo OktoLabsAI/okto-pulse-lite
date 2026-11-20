@@ -251,6 +251,9 @@ async def _seed_card(
                 title="CCG card spec",
                 status=SpecStatus.IN_PROGRESS,
                 created_by=USER_ID,
+                functional_requirements=[
+                    {"id": "fr_ccg_closeout", "text": "Deliver the scoped task", "linked_task_ids": [card_id]},
+                ] if card_type == CardType.NORMAL else [],
                 acceptance_criteria=[],
                 test_scenarios=[],
                 **_direct_spec_context_fields(spec_id),

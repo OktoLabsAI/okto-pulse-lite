@@ -211,14 +211,10 @@ def test_entity_workflows_bridge_to_code_traceability_recording_contract() -> No
 
 
 def test_mcp_adapter_has_no_source_acquisition_capability() -> None:
-    path = (
-        Path(__file__).parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
-        / "mcp"
-        / "code_traceability_tools.py"
-    )
+    from repository_checkout_testing import core_source_for
+
+    root = core_source_for(Path(__file__).resolve().parents[1])
+    path = root / "mcp/code_traceability_tools.py"
     source = path.read_text(encoding="utf-8")
     tree = ast.parse(source)
     imported = {

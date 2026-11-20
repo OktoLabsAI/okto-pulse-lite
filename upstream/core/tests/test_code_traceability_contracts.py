@@ -966,7 +966,9 @@ def test_missing_adapters_fail_closed_with_typed_errors() -> None:
 
 
 def test_public_contracts_do_not_import_repository_access_mechanisms() -> None:
-    root = Path(__file__).parents[1] / "src" / "okto_pulse" / "core"
+    from repository_checkout_testing import core_source_for
+
+    root = core_source_for(Path(__file__).resolve().parents[1])
     files = (
         root / "domain" / "code_traceability.py",
         root / "models" / "code_traceability.py",

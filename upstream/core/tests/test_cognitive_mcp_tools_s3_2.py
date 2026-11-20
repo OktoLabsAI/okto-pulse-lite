@@ -31,9 +31,9 @@ from core.kg.rebuild_audit import (
     compute_cognitive_item_id,
     require_rebuild_audit_artifact_store,
 )
-from core.kg.interfaces.rebuild_audit_storage import RebuildAuditKey
 from sqlalchemy_test_models import Board, ConsolidationDeadLetter
 from core.services.canonical_debt_service import upsert_canonical_debt
+from test_cognitive_action_center_s3_1 import _seed_items
 
 NOW = datetime(2026, 6, 17, 12, 0, 0, tzinfo=timezone.utc)
 UUID_A = "aaaaaaaa-1111-1111-1111-aaaaaaaaaaaa"
@@ -42,41 +42,6 @@ UUID_C = "cccccccc-3333-3333-3333-cccccccccccc"
 UUID_T = "dddddddd-4444-4444-4444-dddddddddddd"
 FUTURE = (NOW + timedelta(days=2)).isoformat()
 PAST = (NOW - timedelta(hours=1)).isoformat()
-
-
-def _seed_items(store, board, gen, specs):
-    items, pending_refs = [], []
-    for spec in specs:
-        src = spec["source_ref"]
-        iid = compute_cognitive_item_id(board, gen, src)
-        d = {
-            "item_id": iid, "board_id": board, "kg_generation_id": gen,
-            "source_ref": src,
-            "artifact_type": spec.get("artifact_type", src.split(":", 1)[0]),
-            "status": spec["status"],
-            "recorded_at": "2026-06-17T00:00:00+00:00",
-        }
-        for k in ("reason_code", "revisit_at", "outcome_type"):
-            if spec.get(k) is not None:
-                d[k] = spec[k]
-        items.append(d)
-        if spec["status"] == CognitiveItemStatus.PENDING.value:
-            pending_refs.append(src)
-    record = {
-        "board_id": board,
-        "kg_generation_id": gen,
-        "pending_count": len(pending_refs), "pending_refs": pending_refs,
-        "status": "pending" if pending_refs else "consolidated",
-        "recorded_at": "2026-06-17T00:00:00+00:00", "items": items,
-    }
-    store.artifact_store.write_json_atomic(
-        RebuildAuditKey(
-            namespace="cognitive_pending",
-            board_id=board,
-            kg_generation_id=gen,
-        ),
-        record,
-    )
 
 
 async def _board(db_factory, board_id, settings=None):

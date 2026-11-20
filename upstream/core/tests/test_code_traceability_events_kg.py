@@ -177,7 +177,7 @@ def _target() -> dict[str, object]:
 def test_event_registry_contains_exact_current_traceability_event_names():
     actual = {event.event_type for event in _TRACEABILITY_EVENT_CLASSES}
     assert actual == _TRACEABILITY_EVENT_TYPES
-    assert len(EVENT_TYPES) == 63  # Current registry without legacy classification.
+    assert len(EVENT_TYPES) == len(set(EVENT_TYPES)) == 64  # Pinned v0.4.3 registry.
     assert _TRACEABILITY_EVENT_TYPES.issubset(EVENT_TYPES)
     for event_class in _TRACEABILITY_EVENT_CLASSES:
         assert resolve_event_class(event_class.event_type) is event_class

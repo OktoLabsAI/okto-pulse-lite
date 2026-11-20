@@ -49,6 +49,7 @@ from core.kg.cognitive_readiness import (
     CognitiveReadinessService,
 )
 from core.kg.rebuild_audit import (
+    CognitiveConsolidationItem,
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     CognitivePendingOutcomeType,
@@ -75,17 +76,19 @@ def _seed_items(store, board, gen, specs):
     for spec in specs:
         src = spec["source_ref"]
         iid = compute_cognitive_item_id(board, gen, src)
-        d = {
-            "item_id": iid, "board_id": board, "kg_generation_id": gen,
-            "source_ref": src,
-            "artifact_type": spec.get("artifact_type", src.split(":", 1)[0]),
-            "status": spec["status"],
-            "recorded_at": "2026-06-17T00:00:00+00:00",
-        }
-        for k in ("reason_code", "revisit_at", "outcome_type"):
-            if spec.get(k) is not None:
-                d[k] = spec[k]
-        items.append(d)
+        item = CognitiveConsolidationItem(
+            item_id=iid,
+            board_id=board,
+            kg_generation_id=gen,
+            source_ref=src,
+            artifact_type=spec.get("artifact_type", src.split(":", 1)[0]),
+            status=spec["status"],
+            recorded_at="2026-06-17T00:00:00+00:00",
+            reason_code=spec.get("reason_code"),
+            revisit_at=spec.get("revisit_at"),
+            outcome_type=spec.get("outcome_type"),
+        )
+        items.append(item.to_dict())
         if spec["status"] == CognitiveItemStatus.PENDING.value:
             pending_refs.append(src)
     record = {

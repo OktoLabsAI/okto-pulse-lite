@@ -21,16 +21,18 @@ pytestmark = pytest.mark.asyncio
 USER_ID = "resequence-test-user"
 
 
-async def _seed_board(db_factory):
+async def _seed_board(db_factory, *, active_status=None):
     """Board + in-progress spec + two columns with an archived straggler each.
 
     not_started: c0..c3 active (positions 0..3), ca archived at position 9.
-    started:     s0, s1 active (positions 0, 1), sa archived at position 7.
+    destination: s0, s1 active (positions 0, 1), sa archived at position 7.
+    Low-level resequencing cases default to the historical started column.
     The sparse archived positions replicate the legacy state the resequencer
     must normalize into the n..m tail.
     """
     from sqlalchemy_test_models import Board, Card, CardStatus, Spec, SpecStatus
 
+    active_status = active_status or CardStatus.STARTED
     token = uuid.uuid4().hex[:8]
     board_id = f"rsq-board-{token}"
     spec_id = f"rsq-spec-{token}"
@@ -82,9 +84,9 @@ async def _seed_board(db_factory):
                 _card("c2", CardStatus.NOT_STARTED, 2),
                 _card("c3", CardStatus.NOT_STARTED, 3),
                 _card("ca", CardStatus.NOT_STARTED, 9, archived=True),
-                _card("s0", CardStatus.STARTED, 0),
-                _card("s1", CardStatus.STARTED, 1),
-                _card("sa", CardStatus.STARTED, 7, archived=True),
+                _card("s0", active_status, 0),
+                _card("s1", active_status, 1),
+                _card("sa", active_status, 7, archived=True),
             ]
         )
         await db.commit()
@@ -116,20 +118,20 @@ async def test_positional_move_resequences_both_columns(db_factory) -> None:
     from core.services.main import CardService
     from sqlalchemy_test_models import CardStatus
 
-    ids = await _seed_board(db_factory)
+    ids = await _seed_board(db_factory, active_status=CardStatus.IN_PROGRESS)
     async with db_factory() as db:
         moved = await CardService(db).move_card(
-            ids["c2"], USER_ID, CardMove(status=CardStatus.STARTED, position=0)
+            ids["c2"], USER_ID, CardMove(status=CardStatus.IN_PROGRESS, position=0)
         )
         assert moved is not None
         await db.commit()
 
     snap = await _snapshot(db_factory, ids["board"])
     # Target column: c2 inserted at index 0, actives dense, archived at tail.
-    assert snap[ids["c2"]] == ("started", 0, False)
-    assert snap[ids["s0"]] == ("started", 1, False)
-    assert snap[ids["s1"]] == ("started", 2, False)
-    assert snap[ids["sa"]] == ("started", 3, True)
+    assert snap[ids["c2"]] == ("in_progress", 0, False)
+    assert snap[ids["s0"]] == ("in_progress", 1, False)
+    assert snap[ids["s1"]] == ("in_progress", 2, False)
+    assert snap[ids["sa"]] == ("in_progress", 3, True)
     # Source column: gap closed, archived straggler pulled into the dense tail.
     assert snap[ids["c0"]] == ("not_started", 0, False)
     assert snap[ids["c1"]] == ("not_started", 1, False)
@@ -142,24 +144,24 @@ async def test_minus_one_and_none_append_to_end_of_active_range(db_factory) -> N
     from core.services.main import CardService
     from sqlalchemy_test_models import CardStatus
 
-    ids = await _seed_board(db_factory)
+    ids = await _seed_board(db_factory, active_status=CardStatus.IN_PROGRESS)
     async with db_factory() as db:
         # Legacy defect: max(position)+1 over the whole column would yield 8
         # (after archived sa@7). The contract lands at the end of the ACTIVES.
         await CardService(db).move_card(
-            ids["c0"], USER_ID, CardMove(status=CardStatus.STARTED, position=-1)
+            ids["c0"], USER_ID, CardMove(status=CardStatus.IN_PROGRESS, position=-1)
         )
         await db.commit()
     async with db_factory() as db:
         await CardService(db).move_card(
-            ids["c1"], USER_ID, CardMove(status=CardStatus.STARTED, position=None)
+            ids["c1"], USER_ID, CardMove(status=CardStatus.IN_PROGRESS, position=None)
         )
         await db.commit()
 
     snap = await _snapshot(db_factory, ids["board"])
-    assert snap[ids["c0"]] == ("started", 2, False)  # after s0, s1
-    assert snap[ids["c1"]] == ("started", 3, False)  # after c0
-    assert snap[ids["sa"]] == ("started", 4, True)  # archived tail renumbered
+    assert snap[ids["c0"]] == ("in_progress", 2, False)  # after s0, s1
+    assert snap[ids["c1"]] == ("in_progress", 3, False)  # after c0
+    assert snap[ids["sa"]] == ("in_progress", 4, True)  # archived tail renumbered
     assert all(position >= 0 for (_, position, _) in snap.values())
 
 

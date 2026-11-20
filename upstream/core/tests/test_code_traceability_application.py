@@ -4085,14 +4085,16 @@ async def test_waiver_mark_and_clear_are_explicit_monotonic_and_idempotent() -> 
 
 
 def test_application_layer_has_no_repository_reader_imports() -> None:
-    root = Path(__file__).resolve().parents[1]
+    from repository_checkout_testing import core_source_for
+
+    root = core_source_for(Path(__file__).resolve().parents[1])
     files = (
-        root / "src/core/services/code_investigation.py",
-        root / "src/core/services/code_evidence.py",
-        root / "src/core/services/implementation_targets.py",
-        root / "src/core/services/code_overlap.py",
-        root / "src/core/services/code_traceability_waivers.py",
-        root / "src/core/application/use_cases/code_traceability.py",
+        root / "services/code_investigation.py",
+        root / "services/code_evidence.py",
+        root / "services/implementation_targets.py",
+        root / "services/code_overlap.py",
+        root / "services/code_traceability_waivers.py",
+        root / "application/use_cases/code_traceability.py",
     )
     forbidden_roots = {
         "aiofiles",
