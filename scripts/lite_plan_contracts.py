@@ -22,6 +22,7 @@ DEFAULT_BOARD_CONFIG_EVIDENCE = "inventory/r5-default-board-administration-verif
 RESOURCE_GATE_EVIDENCE = "inventory/r5-resource-gate-rest-verification.json"
 ARCHITECTURE_COPY_EVIDENCE = "inventory/r5-architecture-copy-rest-verification.json"
 KG_JSONLD_EXPORT_EVIDENCE = "inventory/r5-kg-jsonld-export-verification.json"
+KG_RELATED_CONTEXT_EVIDENCE = "inventory/r5-kg-related-context-verification.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
 )
@@ -31,6 +32,16 @@ RESOURCE_GATE_SCOPE_FIELDS = {
     "entity_id": "path.entity_id within the named board",
 }
 REST_FIELD_VERIFICATION = {
+    "kg_get_related_context": (KG_RELATED_CONTEXT_EVIDENCE, {
+        "board_id": "path.board_id within the active agent's assigned boards",
+        "artifact_id": "required query.artifact_id. Raw historical references and typed Spec or Card references follow the native contract",
+        "min_confidence": "query.min_confidence, defaults to 0.5",
+        "max_rows": "query.max_rows, defaults to 100",
+        "rel_types": "query.rel_types uses the native comma- or pipe-delimited first-hop relationship names",
+        "direction": "query.direction, defaults to both and filters the first hop",
+        "max_depth": "query.max_depth accepts 1 or 2 and defaults to 2",
+        "graph_layer": "query.graph_layer accepts canonical, working or all. The response reports the applied layer",
+    }),
     "kg_export_jsonld": (KG_JSONLD_EXPORT_EVIDENCE, {
         "board_id": "path.board_id within the authenticated agent's assigned boards",
         "cursor": "query.cursor from the previous page's next_cursor. Omission starts at the first page",

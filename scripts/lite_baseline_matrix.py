@@ -399,6 +399,7 @@ KG_BUG_LEARNINGS_REST = "GET:/api/v1/kg/boards/{board_id}/bug-learnings"
 KG_TAKEDOWN_REST = "GET:/api/v1/kg/boards/{board_id}/audit/takedown"
 KG_GROUNDING_REST = "POST:/api/v1/kg/boards/{board_id}/grounding"
 KG_JSONLD_EXPORT_REST = "GET:/api/v1/kg/boards/{board_id}/export/jsonld"
+KG_RELATED_CONTEXT_REST = "GET:/api/v1/kg/boards/{board_id}/related-context"
 KG_REFLECTIVE_REST = "POST:/api/v1/kg/boards/{board_id}/query/reflective"
 KG_COGNITIVE_UPDATE_REST = (
     "PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}"
@@ -454,6 +455,10 @@ LITE_REST_DESTINATIONS = {
     KG_JSONLD_EXPORT_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "export_jsonld",
         (KG_AGENT_WORKFLOW_AUTHORITY, "Export the assigned Board graph with native cursor pagination and PROV-O provenance."),
+    ),
+    KG_RELATED_CONTEXT_REST: (
+        "src/pulse_lite/api/kg_agent_workflows.py", "get_related_context",
+        (KG_AGENT_WORKFLOW_AUTHORITY, "Read the assigned Board graph around an artifact with native direction, depth, layer and relationship filters."),
     ),
     KG_COGNITIVE_UPDATE_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "update_cognitive_pending_item",
@@ -538,6 +543,11 @@ RESOURCE_GATE_REST_TEST = (
 )
 
 VERIFIED_REST_DESTINATIONS = {
+    "kg_get_related_context": (
+        (KG_RELATED_CONTEXT_REST,),
+        "native artifact anchors, filtered neighborhoods, applied graph layer and validation within an assigned Board",
+        "tests/test_kg_agent_workflows_rest.py::test_related_context_rest_preserves_native_filters",
+    ),
     "kg_export_jsonld": (
         (KG_JSONLD_EXPORT_REST,),
         "deterministic JSON-LD export with native page boundaries and protected provenance within an assigned Board",
@@ -975,7 +985,7 @@ FILE_DELTAS = {
     ),
     ("core", "src/okto_pulse/core/kg/kg_service.py"): (
         "M01/M02/M11/R08/K17",
-        "Use the effective filters in the native cache keys for Decision history, alternatives and Bug Learnings.",
+        "Use the effective filters in native cache keys for Decision history, alternatives, Bug Learnings and related context.",
     ),
     ("core", "tests/test_kg_decision_history_semantic.py"): (
         "M02/M11/R08/K17",
@@ -1144,6 +1154,12 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_kg_graph_export.py"): (
         "M02/M11/R08/K17", "Verify the native export contract and the assigned-agent REST destination.",
+    ),
+    ("core", "src/okto_pulse/core/kg/query_contract.py"): (
+        "M01/M02/R08/K17", "Share the native related-context relationship filter parser across transports.",
+    ),
+    ("core", "src/okto_pulse/core/mcp/kg_query_tools.py"): (
+        "M01/M02/R08/K17", "Use the shared related-context filter parser in the native MCP handler.",
     ),
     ("core", "tests/test_default_board_config_api.py"): (
         "M02/R08/K17", "Compare native default-board template administration and history to the existing REST destinations.",

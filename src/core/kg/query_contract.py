@@ -138,6 +138,14 @@ KGEdgeType = Enum(
 )
 
 
+def parse_related_context_rel_types(value: str) -> list[str] | None:
+    """Read the native comma- or pipe-delimited first-hop relationship filter."""
+    if not value:
+        return None
+    tokens = [token.strip() for token in value.replace("|", ",").split(",")]
+    return [token for token in tokens if token]
+
+
 def validate_related_context_artifact_ref(value: str) -> str | None:
     """Validate a public related-context anchor without guessing its type.
 
@@ -219,6 +227,7 @@ __all__ = [
     "TYPED_ARTIFACT_KINDS",
     "TypedArtifactKind",
     "edge_type_values",
+    "parse_related_context_rel_types",
     "query_contract_document",
     "validate_related_context_artifact_ref",
 ]

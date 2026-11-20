@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import create_async_engine
 
+from core.domain.realm import RealmScope
 from core.kg.cognitive_readiness import R7_HOLD_REASON_CODES
 from core.kg.graph_export import export_board_jsonld
 from core.kg.interfaces import get_kg_registry
@@ -17,6 +18,7 @@ from core.kg.rebuild_generation import generate_kg_generation_id
 from core.mcp.catalog import CoreMcpCatalog
 from core.mcp.kg_export_tools import register_kg_export_tools
 from core.mcp.kg_power_tools import register_kg_power_tools
+from core.mcp.kg_query_tools import register_kg_query_tools
 from core.mcp.kg_tools import register_kg_tools
 from core.ports.relational_application import register_relational_application_adapter
 from core.runtime_context import RuntimeValueRegistry, runtime_value_scope
@@ -45,6 +47,9 @@ async def workflows(tmp_path):
 
         async def get_accessible_boards(self):
             return ["assigned"]
+
+        async def get_realm_scope(self):
+            return RealmScope.local()
 
     async def get_agent():
         return identity
@@ -85,6 +90,7 @@ async def workflows(tmp_path):
             register_kg_power_tools(catalog, get_agent=get_agent, get_board_agent=get_board_agent)
             register_kg_tools(catalog, get_agent=get_agent, get_board_agent=get_board_agent, get_uow=factory)
             register_kg_export_tools(catalog, get_agent=get_agent, get_board_agent=get_board_agent)
+            register_kg_query_tools(catalog, get_agent=get_agent, get_board_agent=get_board_agent, get_uow=factory)
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
                     yield client, catalog, registry, {"Authorization": f"Bearer {secret}"}
@@ -164,6 +170,99 @@ async def test_jsonld_export_rest_returns_no_partial_document_for_unreadable_gra
         "code": expected["error"], "message": "Board graph could not be exported",
     }}
     assert expected["error"] == "kg_export_failed"
+
+
+@pytest.mark.asyncio
+async def test_related_context_rest_preserves_native_filters(workflows):
+    client, catalog, registry, headers = workflows
+    board_id = "assigned"
+    require_community_routed_graph_composition(registry).initialize_board_route(board_id)
+    await registry.graph_schema_manager.ensure_bootstrapped(board_id)
+    store = registry.graph_store
+    artifact = "spec:11111111-1111-1111-1111-111111111111"
+    for node_id, layer, confidence, source_ref in (
+        ("anchor", "canonical", 0.95, artifact),
+        ("weak-anchor", "canonical", 0.2, artifact),
+        ("outgoing", "canonical", 0.9, "spec:neighbour"),
+        ("incoming", "canonical", 0.9, "spec:neighbour"),
+        ("second-hop", "canonical", 0.9, "spec:neighbour"),
+        ("working", "working", 0.9, "spec:neighbour"),
+    ):
+        store.create_node(board_id, "Entity", node_id, {
+            "title": node_id, "graph_layer": layer, "source_confidence": confidence,
+            "source_artifact_ref": source_ref,
+        })
+    for source, target in (
+        ("anchor", "outgoing"), ("incoming", "anchor"), ("outgoing", "second-hop"),
+        ("weak-anchor", "second-hop"), ("anchor", "working"),
+    ):
+        store.create_edge(
+            board_id, "belongs_to", source, target, {"confidence": 0.9, "layer": "cognitive"},
+            from_type="Entity", to_type="Entity",
+        )
+
+    path = f"/api/v1/kg/boards/{board_id}/related-context"
+    anchor = {"artifact_id": artifact}
+    assert (await client.get(path, params=anchor)).status_code == 401
+    assert (
+        await client.get(path.replace("assigned", "foreign"), headers=headers, params=anchor)
+    ).status_code == 404
+    tool = await catalog.get_tool("okto_pulse_kg_get_related_context")
+
+    async def query(**params):
+        query_params = {**anchor, **params}
+        response = await client.get(path, headers=headers, params=query_params)
+        assert response.status_code == 200, response.text
+        expected = json.loads(await tool.fn(board_id=board_id, **query_params))
+        assert response.json() == expected
+        return expected
+
+    outgoing = await query(direction="outgoing", max_depth=1, rel_types=" belongs_to | supersedes, ")
+    assert outgoing["applied_graph_layer"] == "canonical"
+    assert outgoing["count"] == 1
+    [hop] = outgoing["context"]
+    assert (hop["center_id"], hop["hop1_id"], hop["hop2_id"], hop["rel1_type"]) == (
+        "anchor", "outgoing", None, "belongs_to",
+    )
+    incoming = await query(direction="incoming", max_depth=1, rel_types="belongs_to")
+    assert {row["hop1_id"] for row in incoming["context"]} == {"incoming"}
+    expanded = await query(direction="outgoing", max_depth=2, rel_types="belongs_to")
+    assert "second-hop" in {row["hop2_id"] for row in expanded["context"]}
+    all_layers = await query(direction="outgoing", max_depth=1, graph_layer="all")
+    assert all_layers["applied_graph_layer"] == "all"
+    assert {row["hop1_id"] for row in all_layers["context"]} == {"outgoing", "working"}
+    assert (await query(direction="outgoing", max_depth=1, graph_layer="all", max_rows=1))["count"] == 1
+    weaker = await query(direction="outgoing", max_depth=1, min_confidence=0.1)
+    assert {row["center_id"] for row in weaker["context"]} == {"anchor", "weak-anchor"}
+    assert (await query(direction="outgoing", max_depth=1, rel_types="supersedes"))["context"] == []
+    assert (await query())["count"] > 1
+    assert (await query(max_rows=1))["count"] == 1
+    after_filter = await query(min_confidence=0.1)
+    assert {row["center_id"] for row in after_filter["context"]} == {"anchor", "weak-anchor"}
+
+    for bad in (
+        {"artifact_id": artifact.removeprefix("spec:")},
+        {"direction": "sideways"}, {"max_depth": 3},
+    ):
+        params = {**anchor, **bad}
+        invalid = await client.get(path, headers=headers, params=params)
+        native = json.loads(await tool.fn(board_id=board_id, **params))
+        assert invalid.status_code == 422
+        assert invalid.json() == {"detail": native["error"]}
+
+    invalid_layer = {**anchor, "graph_layer": "unknown"}
+    response = await client.get(path, headers=headers, params=invalid_layer)
+    native_error = json.loads(await tool.fn(board_id=board_id, **invalid_layer))["error"]
+    assert response.status_code == 400
+    assert response.json()["type"] == f"/errors/{native_error['code']}" == "/errors/invalid_param"
+    assert response.json()["detail"] == native_error["message"]
+
+    invalid_edge = {**anchor, "rel_types": "invalid_edge"}
+    response = await client.get(path, headers=headers, params=invalid_edge)
+    native_error = json.loads(await tool.fn(board_id=board_id, **invalid_edge))["error"]
+    assert native_error["code"] == "graph_error"
+    assert response.status_code == 500
+    assert response.json()["detail"] == native_error["message"]
 
 
 @pytest.mark.asyncio

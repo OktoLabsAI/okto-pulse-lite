@@ -1093,6 +1093,13 @@ class KGService:
             if include_code_traceability
             else {"include_code_traceability": False}
         )
+        cache_params = {
+            "artifact_id": artifact_id,
+            "min_confidence": f.min_confidence,
+            "max_rows": f.max_rows,
+            "graph_layer": layer,
+            "include_code_traceability": include_code_traceability,
+        }
 
         # Prefer the filtered method when the store implements it; otherwise
         # fall back to the legacy 2-hop undirected query (caller gets a hint
@@ -1100,14 +1107,11 @@ class KGService:
         if hasattr(store, "find_by_artifact_filtered") and (
             rel_types is not None or direction != "both" or max_depth != 2
         ):
-            cache_params = {
-                "artifact_id": artifact_id,
+            cache_params.update({
                 "rel_types": sorted(rel_types) if rel_types else None,
                 "direction": direction,
                 "max_depth": max_depth,
-                "graph_layer": layer,
-                "include_code_traceability": include_code_traceability,
-            }
+            })
             rows = self._cached_call(
                 "get_related_context.filtered",
                 board_id,
@@ -1127,11 +1131,7 @@ class KGService:
             rows = self._cached_call(
                 "get_related_context",
                 board_id,
-                {
-                    "artifact_id": artifact_id,
-                    "graph_layer": layer,
-                    "include_code_traceability": include_code_traceability,
-                },
+                cache_params,
                 lambda: store.find_by_artifact(
                     board_id,
                     artifact_id,

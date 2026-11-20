@@ -22,11 +22,16 @@ from core.kg.cognitive_pending_update import CognitivePendingUpdateError, update
 from core.kg.graph_export import GraphExportError, export_board_jsonld
 from core.kg.interfaces.graph_errors import GraphError, GraphQueryTimeout
 from core.kg.interfaces.reflective_query import Adequacy, CriticAction
-from core.kg.kg_service import KGToolError
-from core.kg.query_contract import GraphLayer
+from core.kg.kg_service import KGToolError, get_kg_service, normalize_graph_layer
+from core.kg.query_contract import (
+    GraphLayer,
+    parse_related_context_rel_types,
+    validate_related_context_artifact_ref,
+)
 from core.kg.rebuild_audit import CognitiveItemStatus, CognitiveUnsafePayloadSurface
 from core.kg.reflective_query import ReflectiveQueryInputError, execute_reflective_query, validate_reflective_query
 from core.kg.tier_power import TierPowerError
+from core.kg.tool_schemas import ContextHop, RelatedContextResponse
 from core.ports.authentication import Principal
 from core.ports.kg_query_policy import KGQueryPolicy
 from pulse_lite.api import kg_routes as kg
@@ -151,27 +156,33 @@ class CognitivePendingUpdateResponse(BaseModel):
     counts: CognitivePendingCounts
 
 
+async def _authorize_graph_read(
+    request: Request, principal: Principal, board_id: str, operation: str,
+) -> bool:
+    scoped_principal = replace(principal, claims={
+        **principal.claims,
+        "permissions": ("board.read", operation, *CODE_TRACEABILITY_KG_READ_PERMISSIONS),
+    })
+    actor = RESTAdapterContract.actor_from_principal(scoped_principal, board_id=board_id)
+    async with _request_unit_of_work(request, scoped_principal, write_intent=False, board_id=board_id) as uow:
+        await require_agent_board_access(uow, principal, board_id)
+        await kg._require_kg_operation(
+            actor, operation=operation, uow=uow, board_id=board_id, require_board_read=True,
+        )
+        access = await kg._code_traceability_kg_read_access(actor=actor, board_id=board_id, uow=uow)
+        return access.allowed
+
+
 @router.get("/export/jsonld", response_model=GraphExportPage, response_class=GraphExportResponse)
 async def export_jsonld(
     board_id: str, request: Request, principal: AgentPrincipal,
     cursor: str = "", page_size: int = 200,
 ):
     """Export one read-only JSON-LD page of the assigned Board with native provenance."""
-    scoped_principal = replace(principal, claims={
-        **principal.claims,
-        "permissions": ("board.read", "kg.query.global", *CODE_TRACEABILITY_KG_READ_PERMISSIONS),
-    })
-    actor = RESTAdapterContract.actor_from_principal(scoped_principal, board_id=board_id)
-    async with _request_unit_of_work(request, scoped_principal, write_intent=False, board_id=board_id) as uow:
-        await require_agent_board_access(uow, principal, board_id)
-        await kg._require_kg_operation(
-            actor, operation="kg.query.global", uow=uow, board_id=board_id, require_board_read=True,
-        )
-        access = await kg._code_traceability_kg_read_access(actor=actor, board_id=board_id, uow=uow)
-
+    include_code = await _authorize_graph_read(request, principal, board_id, "kg.query.global")
     read = partial(
         export_board_jsonld, board_id, cursor=cursor or None,
-        page_size=max(1, min(page_size, 1000)), include_code_traceability=access.allowed,
+        page_size=max(1, min(page_size, 1000)), include_code_traceability=include_code,
     )
     try:
         return await asyncio.wait_for(
@@ -186,6 +197,41 @@ async def export_jsonld(
         raise HTTPException(504, detail={
             "code": "kg_export_timeout", "message": "Board graph export exceeded its deadline",
         }) from error
+
+
+@router.get("/related-context", response_model=RelatedContextResponse)
+async def get_related_context(
+    board_id: str, request: Request, principal: AgentPrincipal, artifact_id: str,
+    min_confidence: float = 0.5, max_rows: int = 100, rel_types: str = "",
+    direction: str = "both", max_depth: int = 2, graph_layer: str = "canonical",
+):
+    """Read the native bounded graph neighborhood of a Spec or Card reference."""
+    include_code = await _authorize_graph_read(request, principal, board_id, "kg.query.related_context")
+    try:
+        layer = normalize_graph_layer(graph_layer)
+        ref_error = validate_related_context_artifact_ref(artifact_id)
+        if ref_error:
+            raise HTTPException(422, detail={
+                "code": "invalid_artifact_ref", "message": ref_error,
+                "supported": ["spec:<uuid>", "card:<uuid>"],
+                "examples": ["spec:11111111-1111-1111-1111-111111111111"],
+            })
+        read = partial(
+            get_kg_service().get_related_context,
+            board_id, artifact_id, min_confidence=min_confidence, max_rows=max_rows,
+            rel_types=parse_related_context_rel_types(rel_types), direction=direction,
+            max_depth=max_depth, graph_layer=layer, include_code_traceability=include_code,
+        )
+        rows = await run_blocking_graph_io(read, task_name=f"community.kg.related-context:{board_id}")
+        return RelatedContextResponse(
+            context=[ContextHop(**row) for row in rows], count=len(rows), applied_graph_layer=layer,
+        )
+    except ValueError as error:
+        raise HTTPException(422, detail={"code": "invalid_argument", "message": str(error)}) from error
+    except KGToolError as error:
+        return kg._handle_kg_error(error)
+    except GraphError as error:
+        return kg._graph_problem(error)
 
 
 @router.post("/query/reflective", response_model=ReflectiveQueryResponse)

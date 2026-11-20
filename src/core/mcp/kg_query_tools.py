@@ -23,6 +23,7 @@ from core.kg.kg_service import (
 )
 from core.kg.query_contract import (
     TYPED_ARTIFACT_KINDS,
+    parse_related_context_rel_types,
     validate_related_context_artifact_ref,
 )
 from core.kg.tool_schemas import (
@@ -388,16 +389,12 @@ okto-pulse://reference/tool-docs/kg."""
                     supported=["spec:<uuid>", "card:<uuid>"],
                     examples=["spec:11111111-1111-1111-1111-111111111111"],
                 )
-            parsed_types: list[str] | None = None
-            if rel_types:
-                tokens = [t.strip() for t in rel_types.replace("|", ",").split(",")]
-                parsed_types = [t for t in tokens if t]
             logger.debug("[KG] kg_get_related_context offloading to thread")
             rows = await asyncio.to_thread(
                 svc.get_related_context,
                 board_id, artifact_id,
                 min_confidence=min_confidence, max_rows=max_rows,
-                rel_types=parsed_types, direction=direction, max_depth=max_depth,
+                rel_types=parse_related_context_rel_types(rel_types), direction=direction, max_depth=max_depth,
                 graph_layer=applied_layer,
                 **ct_visibility_kwargs,
             )
