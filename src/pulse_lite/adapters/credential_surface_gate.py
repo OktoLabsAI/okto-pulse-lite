@@ -19,35 +19,39 @@ _CREDENTIAL_LITERAL_MARKERS = (
     "API Key",
     "MCP URL",
 )
+_LITE_PACKAGE = "pulse_lite"
+_LEGACY_PACKAGE = "okto_pulse/community"
+_LITE_INIT = "_init_local_data."
+_LEGACY_INIT = "cmd_init."
 
 _ALLOWLIST: dict[tuple[str, str, str], str] = {
     (
-        "okto_pulse/community/seed.py",
+        "pulse_lite/seed.py",
         "seed_community_defaults",
         "return_secret",
     ): "first boot returns plaintext only to the caller that immediately reveals it",
     (
-        "okto_pulse/community/cli.py",
-        "cmd_init._init._on_primary_committed",
+        "pulse_lite/cli.py",
+        f"{_LITE_INIT}_init._on_primary_committed",
         "stdout_secret",
     ): "init prints the freshly seeded reveal-once key",
     (
-        "okto_pulse/community/cli.py",
-        "cmd_init._init._on_primary_committed",
+        "pulse_lite/cli.py",
+        f"{_LITE_INIT}_init._on_primary_committed",
         "credential_interpolation",
     ): "init formats the freshly seeded reveal-once key for stdout",
     (
-        "okto_pulse/community/cli.py",
+        "pulse_lite/cli.py",
         "_generate_mcp_json",
         "credential_interpolation",
     ): ".mcp.json export receives only freshly revealed credentials",
     (
-        "okto_pulse/community/main.py",
+        "pulse_lite/main.py",
         "create_community_app.combined_lifespan._on_primary_committed",
         "stdout_secret",
     ): "serve first boot prints the freshly seeded reveal-once key",
     (
-        "okto_pulse/community/main.py",
+        "pulse_lite/main.py",
         "create_community_app.combined_lifespan._on_primary_committed",
         "credential_interpolation",
     ): "serve first boot prints the freshly seeded reveal-once MCP URL",
@@ -79,7 +83,7 @@ class CredentialSurfaceReport:
 
 def _default_source_root() -> Path:
     # src/pulse_lite/adapters/credential_surface_gate.py -> src/
-    return Path(__file__).resolve().parents[3]
+    return Path(__file__).resolve().parents[2]
 
 
 def _function_stack(parent_map: dict[ast.AST, ast.AST], node: ast.AST) -> str:
@@ -151,6 +155,10 @@ def _api_key_field_call(node: ast.Call) -> bool:
 
 
 def _allowlist_reason(file: str, function: str, kind: str) -> str | None:
+    if file.startswith(f"{_LEGACY_PACKAGE}/"):
+        file = f"{_LITE_PACKAGE}/{file.removeprefix(f'{_LEGACY_PACKAGE}/')}"
+        if file == f"{_LITE_PACKAGE}/cli.py" and function.startswith(_LEGACY_INIT):
+            function = _LITE_INIT + function.removeprefix(_LEGACY_INIT)
     exact = _ALLOWLIST.get((file, function, kind))
     if exact is not None:
         return exact
@@ -185,9 +193,8 @@ def _finding(
     )
 
 
-def _iter_python_files(root: Path) -> Iterable[Path]:
-    community = root / "okto_pulse" / "community"
-    for py in sorted(community.rglob("*.py")):
+def _iter_python_files(package: Path) -> Iterable[Path]:
+    for py in sorted(package.rglob("*.py")):
         parts = set(py.parts)
         if "__pycache__" in parts or "frontend_dist" in parts:
             continue
@@ -199,14 +206,18 @@ def run_community_credential_surface_gate(
 ) -> CredentialSurfaceReport:
     """Scan Community Python sources for plaintext credential exposure.
 
-    ``source_root`` is the directory that contains ``okto_pulse/``. The default
-    scans the installed/local package source tree.
+    ``source_root`` is the parent of the Lite or legacy namespace package.
+    The default scans the package that supplies this checker.
     """
     root = source_root or _default_source_root()
     root = Path(root)
+    package = root / _LITE_PACKAGE
+    if not package.is_dir():
+        package = root / _LEGACY_PACKAGE
+    scanned = package.relative_to(root).as_posix()
     findings: list[CredentialSurfaceFinding] = []
 
-    for py in _iter_python_files(root):
+    for py in _iter_python_files(package):
         rel = py.relative_to(root).as_posix()
         try:
             tree = ast.parse(py.read_text(encoding="utf-8"))
@@ -284,10 +295,14 @@ def run_community_credential_surface_gate(
 
     violations = tuple(f for f in findings if not f.allowlisted)
     allowlist = tuple(
-        (file, function, kind, reason)
+        (
+            f"{scanned}/{file.removeprefix(f'{_LITE_PACKAGE}/')}",
+            _LEGACY_INIT + function.removeprefix(_LITE_INIT)
+            if scanned == _LEGACY_PACKAGE and function.startswith(_LITE_INIT) else function,
+            kind, reason,
+        )
         for (file, function, kind), reason in sorted(_ALLOWLIST.items())
     )
-    scanned = (root / "okto_pulse" / "community").relative_to(root).as_posix()
     return CredentialSurfaceReport(
         findings=tuple(findings),
         violations=violations,

@@ -126,6 +126,14 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_hnd2_credential_surface_gate.py": {
+        "test_hnd2_credential_surface_gate_blocks_printing_agent_api_key",
+        "test_hnd2_credential_surface_gate_real_tree_allows_only_governed_surfaces",
+        "test_hnd2_init_requires_primary_delivery_without_recovering_returned_key",
+    },
+    "tests/test_issue_84_88_regressions.py": {
+        "test_acceptance_uses_settings_data_home",
+    },
     "tests/test_grafx_projection_active_set.py": {
         "test_the_provider_under_test_is_this_worktree",
     },
@@ -1274,6 +1282,18 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "src/okto_pulse/community/adapters/credential_surface_gate.py"): (
+        "M01/M12/M14/K17",
+        "Scan the relocated package and preserve the reveal-once authorization and legacy source audits.",
+    ),
+    ("community", "tests/test_hnd2_credential_surface_gate.py"): (
+        "M01/M12/M14/K17",
+        "Verify credential output guards and reveal-once initialization in the Lite package and local SQLite home.",
+    ),
+    ("community", "tests/test_issue_84_88_regressions.py"): (
+        "M12/K15",
+        "Check acceptance in the isolated Lite default home and preserve the legacy location.",
+    ),
     ("community", "tests/test_grafx_projection_active_set.py"): (
         "M01/R07/K17", "Verify that the real Grafx provider is imported from this monorepo checkout.",
     ),
@@ -2364,6 +2384,7 @@ def apply_source_delta(entry: dict) -> None:
         or (entry["id"].startswith("test_baseline:") and entry["symbol"] in TEST_DELTA_SYMBOLS.get(path, ()))
         or (path in REFINEMENT_AMBIGUITY_DOCS and entry["id"].startswith("resource_candidates:"))
         or entry["id"] in {
+            "gate_candidates:community:src/okto_pulse/community/adapters/credential_surface_gate.py#run_community_credential_surface_gate",
             "domain:core:src/okto_pulse/core/services/main.py#SpecService.set_test_scenario_status",
             "domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141",
             "domain:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentService._validate_authority_and_status",

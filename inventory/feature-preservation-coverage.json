@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26598,
-    "MODIFY": 3729,
+    "KEEP": 26591,
+    "MODIFY": 3736,
     "REMOVE": 3
   },
   "surfaces": {
@@ -2986,7 +2986,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/credential_surface_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-lite-credential-surface-verification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/current_data_seeds.py": {
       "disposition": "MODIFY",
@@ -25651,7 +25653,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/credential_surface_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-lite-credential-surface-verification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/current_data_seeds.py": {
       "disposition": "MODIFY",
@@ -28916,8 +28920,10 @@
       "evidence": []
     },
     "files:community:tests/test_hnd2_credential_surface_gate.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lite-credential-surface-verification.json"
+      ]
     },
     "files:community:tests/test_human_task_delivery_report.py": {
       "disposition": "KEEP",
@@ -28948,8 +28954,10 @@
       "evidence": []
     },
     "files:community:tests/test_issue_84_88_regressions.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lite-credential-surface-verification.json"
+      ]
     },
     "files:community:tests/test_joint_recovery_kg_artifacts.py": {
       "disposition": "KEEP",
@@ -43255,8 +43263,10 @@
       "evidence": []
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/credential_surface_gate.py#run_community_credential_surface_gate": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lite-credential-surface-verification.json"
+      ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/delivery_readiness_cursor.py#CommunityReadinessCursorCodec.__init__": {
       "disposition": "KEEP",
@@ -61330,16 +61340,22 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_hnd2_credential_surface_gate.py#test_hnd2_credential_surface_gate_blocks_printing_agent_api_key": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lite-credential-surface-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_hnd2_credential_surface_gate.py#test_hnd2_credential_surface_gate_real_tree_allows_only_governed_surfaces": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lite-credential-surface-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_hnd2_credential_surface_gate.py#test_hnd2_init_requires_primary_delivery_without_recovering_returned_key": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lite-credential-surface-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_human_task_delivery_report.py#test_human_report_reuses_existing_assessment_without_new_technical_claim": {
       "disposition": "KEEP",
@@ -61454,8 +61470,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_issue_84_88_regressions.py#test_acceptance_uses_settings_data_home": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lite-credential-surface-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_issue_84_88_regressions.py#test_cors_configuration_is_honored": {
       "disposition": "KEEP",

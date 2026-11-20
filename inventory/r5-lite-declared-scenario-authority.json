@@ -67,5 +67,97 @@
     "The fixture registers native SQLite verification triggers. The runtime uses the existing tables, triggers and JSON result column."
   ],
   "public_contract": "The stored authority is private metadata. Public schemas and durable replay envelopes keep their existing fields.",
-  "installed_check": "The new wheel is being qualified outside the source checkout."
+  "installed_check": {
+    "runtime_commit": "b1737ed96eefa3118df9ee982586ac1398746f94",
+    "wheel": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "d15a43a1c1e14f8585c480354138acbde4046cd9eee483ec3bd72f643fa06865"
+    },
+    "smoke_log": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-pkg/smoke.json",
+      "sha256": "19e1b261b3a98e294a95521ee1398a5b1fe4b832e5c5feb3acd5f520414e49dd"
+    },
+    "isolated_dependencies": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-pkg/dependencies.txt",
+      "sha256": "8139c5ac9c51a6776da69e9de993ff97b95b172a5cb24326491eb529dacdd88f"
+    },
+    "version": "pulse-lite 0.4.3",
+    "runtime": {
+      "boards": [
+        "1abad259-c9ce-5355-a6d4-5ec9dc0404c4",
+        "997f1959-629c-405e-b3e1-f9ad669d345b"
+      ],
+      "html_sha256": "f7ab4979d36e06b75ab2f6ce8dba49cffa0a812539f85a052e5ac289b3d7f1d8",
+      "tools": 19,
+      "resources": 8,
+      "authenticated_project_read": true,
+      "board_graph_ready": true,
+      "created_project_id": "1abad259-c9ce-5355-a6d4-5ec9dc0404c4",
+      "created_project_graph_ready": true,
+      "local_operator_topic_persisted": true
+    },
+    "restart": true,
+    "init": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true,
+    "backup_source_files": 1681,
+    "provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1474,
+      "payload_sha256": "4793ad6ca90a53bdfea7d75539dcd264c719549f3f0ce74508b19382f062a8a0",
+      "wheel_sha256": "d15a43a1c1e14f8585c480354138acbde4046cd9eee483ec3bd72f643fa06865",
+      "installed_member_count": 1478
+    },
+    "persisted_scenario_probe": {
+      "log": {
+        "path": "D:/tmp/r5q/declared-scenario-authority-pkg/persisted-scenario.json",
+        "sha256": "aeae6d236253c6e98754eb4c9c53bae32d120fb751ad09c4b232c76397513b6a"
+      },
+      "installed_scope_projection": true,
+      "fixture_read_only": true,
+      "fixture_sha256": "91189bbac73d32a4f974ba4eb6b13b18f474c55eebdcb1958d54238d6312d724",
+      "scenario_statuses": {
+        "new-scenario": "passed",
+        "shared": "stale"
+      },
+      "validation": {
+        "completed": 1,
+        "total": 2,
+        "percent": 50
+      },
+      "card_spec_board_agree": true
+    }
+  },
+  "sqlite_access": {
+    "log": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-final/query-plan.json",
+      "sha256": "acb8393816cd55358ec344d2ea944d77baa10d103d432da3f5a150fc294a0bb3"
+    },
+    "sqlite_query_plan": [
+      "SEARCH specs USING INDEX sqlite_autoindex_specs_1 (id=?)",
+      "SEARCH lite_progress_results USING INDEX ix_lite_progress_board (board_id=?)",
+      "SEARCH verification_scenario_states USING INDEX sqlite_autoindex_verification_scenario_states_1 (board_id=? AND spec_id=? AND spec_edition=? AND scenario_id=?) LEFT-JOIN",
+      "CORRELATED SCALAR SUBQUERY 1",
+      "SEARCH verification_scenario_states_1 USING COVERING INDEX sqlite_autoindex_verification_scenario_states_1 (board_id=? AND spec_id=? AND spec_edition<?)"
+    ],
+    "scenario_rows_with_private_authority": 2
+  },
+  "broad_community_regression": {
+    "tests": 124,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 124,
+    "junit": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-community-composed/junit.xml",
+      "sha256": "9087c489dcd6e2ba50fed1e11c4677d4f54361ffb55fb179faf7f7d5238ce045"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/declared-scenario-authority-community-composed/pytest.log",
+      "sha256": "424ac2b1116a872977e43fbb573e5453ae94752a7fc1d0c92020e349fe5ff4f2"
+    }
+  }
 }

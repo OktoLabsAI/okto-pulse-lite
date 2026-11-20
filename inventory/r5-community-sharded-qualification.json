@@ -768,6 +768,55 @@
       "errors": 0,
       "skipped": 2,
       "passed": 3991
+    },
+    "seventeenth_shard_focused_retest": {
+      "scope": "Six observed failures independently reproduced on R5. Frozen group totals are pending.",
+      "evidence": "inventory/r5-lite-credential-surface-verification.json",
+      "r5_control": {
+        "tests": 19,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 13,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard17-focused-control/junit.xml",
+          "sha256": "b65c6c60ef559b68195ce625bb850b84eac91da9f4703f3a261e18f9973f4b1e"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard17-focused-control/pytest.log",
+          "sha256": "872d0334aa88f2bb927fe54058c48c34d4128f5f2a7ad65bbcd59f238769d6ff"
+        }
+      },
+      "pinned_control": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 19,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard17-focused-tag/junit.xml",
+          "sha256": "2eb200207fbddf1dad1f403ca2ab13a84d22d12aea080ddef7a50ce938107d62"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard17-focused-tag/pytest.log",
+          "sha256": "790f0db6e3b2201ce341d4c06d2eda6a44d7a99b94891eb82dedf4158479f596"
+        }
+      },
+      "r5_retest": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 20,
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard17-focused-retest/junit.xml",
+          "sha256": "97ba7bb55e33745ba55df033d0f8a5d20be7f6b8995e9ab5ba500c834facdf59"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard17-focused-retest/pytest.log",
+          "sha256": "6444420493bb9e402b85b09ae25da748cbe67c2a0b33493bbc93f7b5fccbd9c4"
+        }
+      }
     }
   }
 }

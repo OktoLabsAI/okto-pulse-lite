@@ -100,6 +100,15 @@ in the provider's real Grafx active-set module passed in the retest. The
 sixteenth group passed all 257 cases.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
+The running seventeenth group exposed six failures that also reproduced
+in a focused R5 control. The credential audit had reported no findings
+from an empty legacy path. It now scans the Lite package and matches
+the exact reveal-once callback moved by the CLI initialization split.
+The CLI tests use a disposable Lite SQLite path and verify the actual
+credential delivery callback. The terms tests pin the isolated Lite home
+and check that the legacy home stays untouched. All 20 focused cases passed.
+[Credential audit and data-home verification](inventory/r5-lite-credential-surface-verification.json).
+
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
 five errors, 17 skips and two deselections. Its JUnit classifies the
 failure and error cases across 141 modules. The later 66-case gate run
@@ -1164,6 +1173,10 @@ the result current. The corrective gate accepted the stale scenario as
 pending work and refused the same scenario while its result was current.
 The original MCP receipt still replayed its stored response. Focused
 selections passed 46 Community cases and 116 Core cases.
+The broader Community selection passed all 124 cases with the native
+verification triggers registered in its fixture. The independently
+installed wheel agreed across Card, Spec and Board in a read-only probe of
+the persisted scenario data and passed startup, restart and full restore.
 [Declared scenario verification](inventory/r5-lite-declared-scenario-authority.json).
 
 A23 and A84 passed on the pinned baseline and the installed Lite wheel.

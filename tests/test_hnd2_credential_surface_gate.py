@@ -22,9 +22,10 @@ def test_hnd2_credential_surface_gate_real_tree_allows_only_governed_surfaces():
     report = run_community_credential_surface_gate()
 
     assert report.ok, f"unexpected credential surface violations: {report.violations}"
+    assert report.scanned_root == "pulse_lite"
     allowed = {(f.file, f.function, f.kind, f.symbol) for f in report.findings}
     assert (
-        "okto_pulse/community/seed.py",
+        "pulse_lite/seed.py",
         "seed_community_defaults",
         "return_secret",
         "api_key",
@@ -32,17 +33,20 @@ def test_hnd2_credential_surface_gate_real_tree_allows_only_governed_surfaces():
     assert not any(
         finding.kind == "persisted_agent_api_key_read"
         for finding in report.findings
-        if finding.file == "okto_pulse/community/cli.py"
+        if finding.file == "pulse_lite/cli.py"
     )
+    assert ("pulse_lite/cli.py", "_init_local_data._init._on_primary_committed",
+            "stdout_secret", "api_key") in allowed
     assert all(f.allowlisted for f in report.findings)
 
 
-def test_hnd2_credential_surface_gate_blocks_printing_agent_api_key(tmp_path):
+@pytest.mark.parametrize("package", ["pulse_lite", "okto_pulse/community"])
+def test_hnd2_credential_surface_gate_blocks_printing_agent_api_key(tmp_path, package):
     from pulse_lite.adapters.credential_surface_gate import (
         run_community_credential_surface_gate,
     )
 
-    rogue = tmp_path / "okto_pulse" / "community" / "rogue.py"
+    rogue = tmp_path / package / "rogue.py"
     rogue.parent.mkdir(parents=True)
     rogue.write_text(
         "def leak(agent):\n    print(agent.api_key)\n",
@@ -116,7 +120,7 @@ def test_hnd2_init_requires_primary_delivery_without_recovering_returned_key(
             self.upload_dir = str(tmp_path / "pulse" / "uploads")
             self.kg_base_dir = str(tmp_path / "pulse" / "kg")
             self.metrics_dir = str(tmp_path / "pulse" / "metrics")
-            self.database_url = "sqlite+aiosqlite:///:memory:"
+            self.database_url = f"sqlite+aiosqlite:///{(tmp_path / 'pulse/data/pulse.db').as_posix()}"
             self.mcp_port = 8101
 
     async def fake_init_db():
@@ -191,6 +195,12 @@ def test_hnd2_init_requires_primary_delivery_without_recovering_returned_key(
         return "board:board-1", "v1"
 
     monkeypatch.setattr(cli, "_bootstrap_board_graph", fake_bootstrap_board_graph)
+    completed = []
+
+    async def complete_seed_board_graph(_db, board_id):
+        completed.append(board_id)
+
+    monkeypatch.setattr(community_seed, "complete_seed_board_graph", complete_seed_board_graph)
 
     if deliver_primary:
         cmd_init(SimpleNamespace(mcp_port=8101, agents=None))
@@ -202,3 +212,4 @@ def test_hnd2_init_requires_primary_delivery_without_recovering_returned_key(
     assert (revealed_key in captured.out) is deliver_primary
     assert persisted_marker not in captured.out
     assert persisted_marker not in captured.err
+    assert completed == (["board-1"] if deliver_primary else [])

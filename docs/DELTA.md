@@ -156,6 +156,14 @@ The Card, Spec and Board views and the corrective assignment gate use
 the same current observation.
 [Declared scenario verification](../inventory/r5-lite-declared-scenario-authority.json).
 
+The credential surface audit now resolves its own package in the source
+checkout and wheel. Its six allowlist rules apply to the same first-boot
+and export functions, including the CLI callback moved into
+`_init_local_data`. Explicit source audits also accept the original
+package layout. The regression tests check reveal-once delivery and
+refuse an unauthorized credential read and print in both layouts.
+[Credential surface verification](../inventory/r5-lite-credential-surface-verification.json).
+
 The retained Card status and Readiness scenario runners resolve the
 Community test sources from the monorepo or an explicitly configured
 checkout. The Card runner isolates nested Pytest runs and checks the Core
