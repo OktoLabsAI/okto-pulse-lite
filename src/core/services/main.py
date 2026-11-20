@@ -9943,6 +9943,37 @@ class SpecService:
             "scenario": new_target,
         }
 
+    async def _prepare_scenario_card_unlinks(
+        self, spec_id: str, removed_ids: set[str]
+    ) -> list[tuple[Card, list[str]]]:
+        if not removed_ids:
+            return []
+        cards = await _application_list(
+            self.db,
+            "card",
+            filters=(_apf("spec_id", "eq", spec_id),),
+        )
+        unlinks = []
+        for card in cards:
+            current_ids = getattr(card, "test_scenario_ids", None) or []
+            remaining_ids = [
+                item for item in current_ids
+                if not isinstance(item, str) or item not in removed_ids
+            ]
+            if len(remaining_ids) != len(current_ids):
+                require_card_operational_mutation_allowed(
+                    card,
+                    operation="delete_linked_test_scenario",
+                )
+                unlinks.append((card, remaining_ids))
+        return unlinks
+
+    @staticmethod
+    def _apply_scenario_card_unlinks(unlinks: list[tuple[Card, list[str]]]) -> None:
+        for card, remaining_ids in unlinks:
+            card.test_scenario_ids = remaining_ids
+            card.mark_dirty("test_scenario_ids")
+
     async def delete_test_scenario(
         self, spec_id: str, user_id: str, scenario_id: str
     ) -> dict:
@@ -9966,21 +9997,7 @@ class SpecService:
         # Preflight every affected card before update_spec stages the first
         # mutation. Removing a scenario also rewrites Card traceability and is
         # forbidden while any referencing card is in the Rejected handoff.
-        cards = await _application_list(
-            self.db,
-            "card",
-            filters=(_apf("spec_id", "eq", spec_id),),
-        )
-        referencing_cards = [
-            card
-            for card in cards
-            if scenario_id in (getattr(card, "test_scenario_ids", None) or [])
-        ]
-        for card in referencing_cards:
-            require_card_operational_mutation_allowed(
-                card,
-                operation="delete_linked_test_scenario",
-            )
+        unlinks = await self._prepare_scenario_card_unlinks(spec_id, {scenario_id})
 
         updated_spec = await self.update_spec(
             spec_id,
@@ -9996,12 +10013,8 @@ class SpecService:
 
         # Cascade: drop the scenario id from every card that references it, in
         # the SAME transaction â†’ all-or-nothing, no orphan in Card.test_scenario_ids.
-        cards_unlinked: list[str] = []
-        for card in referencing_cards:
-            ids = list(card.test_scenario_ids or [])
-            card.test_scenario_ids = [i for i in ids if i != scenario_id]
-            card.mark_dirty("test_scenario_ids")
-            cards_unlinked.append(card.id)
+        self._apply_scenario_card_unlinks(unlinks)
+        cards_unlinked = [card.id for card, _ in unlinks]
 
         await _application_add(
             self.db,
@@ -10478,12 +10491,12 @@ class SpecService:
         expected_collection_version = update_data.pop("expected_spec_version", None)
         expected_scenario_snapshot = update_data.pop("expected_scenario_snapshot", None)
         expected_mockup_snapshot = update_data.pop("expected_mockup_snapshot", None)
-        replacing_scenarios = update_data.get("test_scenarios") is not None
+        replacing_scenarios = "test_scenarios" in update_data
         extending_scenarios = (
             isinstance(data, SpecUpdate)
             and spec.status == SpecStatus.IN_PROGRESS
             and set(update_data) == {"test_scenarios"}
-            and replacing_scenarios
+            and update_data.get("test_scenarios") is not None
             and expected_collection_version is not None
             and expected_scenario_snapshot is not None
         )
@@ -11140,6 +11153,22 @@ class SpecService:
                 self.db, spec, update_data["screen_mockups"], entity_type="spec"
             )
 
+        scenario_unlinks: list[tuple[Card, list[str]]] = []
+        if replacing_scenarios and isinstance(data, SpecUpdate):
+            current_scenario_ids = {
+                item["id"]
+                for item in (spec.test_scenarios or [])
+                if isinstance(item, dict) and isinstance(item.get("id"), str)
+            }
+            next_scenario_ids = {
+                item["id"]
+                for item in (update_data["test_scenarios"] or [])
+                if isinstance(item, dict) and isinstance(item.get("id"), str)
+            }
+            scenario_unlinks = await self._prepare_scenario_card_unlinks(
+                spec_id, current_scenario_ids - next_scenario_ids
+            )
+
         json_fields = {
             "test_scenarios",
             "screen_mockups",
@@ -11171,6 +11200,8 @@ class SpecService:
             setattr(spec, key, value)
             if key in json_fields:
                 spec.mark_dirty(key)
+
+        self._apply_scenario_card_unlinks(scenario_unlinks)
 
         old_version = spec.version
         if bumps_version:

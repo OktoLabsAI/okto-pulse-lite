@@ -143,30 +143,44 @@ async def test_real_card_update_emits_one_durable_invalidation_and_no_event_for_
 
 
 @pytest.mark.asyncio
-async def test_real_scenario_deletion_reenqueues_both_reference_sources_after_cascade(db_factory):
+@pytest.mark.parametrize("collection_patch", [False, True])
+async def test_real_scenario_deletion_reenqueues_both_reference_sources_after_cascade(
+    db_factory, collection_patch
+):
     from sqlalchemy import select
     from sqlalchemy_test_models import Board, Spec, Card, DomainEventRow
+    from core.models.schemas import SpecUpdate
     from core.services.main import SpecService
+    suffix = "collection" if collection_patch else "scoped"
+    board_id = f"board-scenario-delete-{suffix}"
+    spec_id = f"spec-scenario-delete-{suffix}"
+    backlink_id = f"backlink-delete-{suffix}"
+    card_side_id = f"card-side-delete-{suffix}"
     async with db_factory() as db:
-        db.add(Board(id='board-scenario-delete', name='Board', owner_id='owner'))
-        db.add(Spec(id='spec-scenario-delete', board_id='board-scenario-delete', title='Spec',
+        db.add(Board(id=board_id, name='Board', owner_id='owner'))
+        db.add(Spec(id=spec_id, board_id=board_id, title='Spec',
             status='draft', created_by='owner', test_scenarios=[{'id': 'ts_remove', 'title': 'Scenario',
-                'given': 'Given', 'when': 'When', 'then': 'Then', 'linked_task_ids': ['backlink-delete']}]))
-        for identity, links in [('backlink-delete', []), ('card-side-delete', ['ts_remove'])]:
-            db.add(Card(id=identity, board_id='board-scenario-delete', spec_id='spec-scenario-delete',
+                'given': 'Given', 'when': 'When', 'then': 'Then', 'linked_task_ids': [backlink_id]}]))
+        for identity, links in [(backlink_id, []), (card_side_id, ['ts_remove'])]:
+            db.add(Card(id=identity, board_id=board_id, spec_id=spec_id,
                 title='Card', status='not_started', card_type='normal', created_by='owner', test_scenario_ids=links))
         await db.commit()
-        result = await SpecService(db).delete_test_scenario('spec-scenario-delete', 'owner', 'ts_remove')
-        assert result['cards_unlinked'] == ['card-side-delete']
-        assert (await db.execute(select(Card.test_scenario_ids).where(Card.id == 'card-side-delete'))).scalar_one() == []
+        service = SpecService(db)
+        if collection_patch:
+            await service.update_spec(spec_id, 'owner', SpecUpdate(test_scenarios=[]))
+            await db.commit()
+        else:
+            result = await service.delete_test_scenario(spec_id, 'owner', 'ts_remove')
+            assert result['cards_unlinked'] == [card_side_id]
+        assert (await db.execute(select(Card.test_scenario_ids).where(Card.id == card_side_id))).scalar_one() == []
         row = (await db.execute(select(DomainEventRow).where(
-            DomainEventRow.board_id == 'board-scenario-delete',
+            DomainEventRow.board_id == board_id,
             DomainEventRow.event_type == 'spec.semantic_changed'))).scalar_one()
         event = SpecSemanticChanged(board_id=row.board_id, actor_id=row.actor_id, **row.payload_json)
-        assert event.projection_card_ids == ['backlink-delete']
+        assert event.projection_card_ids == [backlink_id]
         handler = ConsolidationEnqueuer()
         handler._enqueue_one = AsyncMock()
         await handler.handle(event, db)
         targets = [(call.args[1], call.args[2]) for call in handler._enqueue_one.await_args_list]
-        assert set(targets) == {('spec', 'spec-scenario-delete'), ('card', 'backlink-delete'), ('card', 'card-side-delete')}
+        assert set(targets) == {('spec', spec_id), ('card', backlink_id), ('card', card_side_id)}
         assert len(targets) == 3

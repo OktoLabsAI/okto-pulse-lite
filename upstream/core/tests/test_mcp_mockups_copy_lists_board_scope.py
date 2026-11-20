@@ -551,6 +551,48 @@ async def _call(db_factory, tool_name: str, **kwargs) -> dict:
         return json.loads(await tool.fn(**kwargs))
 
 
+@pytest.mark.parametrize(
+    ("entity_type", "collection"),
+    [("ideation", "ideations"), ("refinement", "refinements")],
+)
+async def test_native_rest_snapshots_preserve_legacy_list(
+    db_factory, scope_graph, entity_type, collection
+):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from pulse_lite.api import ideations, refinements
+    from pulse_lite.api.auth_deps import require_user
+    from pulse_lite.api.deps import get_unit_of_work
+
+    app = FastAPI()
+    app.include_router(ideations.router, prefix="/api/v1")
+    app.include_router(refinements.router, prefix="/api/v1")
+    factory = SQLAlchemyUnitOfWorkFactory(db_factory)
+
+    async def override_uow():
+        async with db_factory() as session:
+            yield factory.wrap(session)
+
+    app.dependency_overrides[get_unit_of_work] = override_uow
+    app.dependency_overrides[require_user] = lambda: USER_ID
+    entity_id = scope_graph[f"{entity_type}_a"]
+    legacy = await _call(
+        db_factory,
+        "okto_pulse_list_snapshots",
+        board_id=scope_graph["board_a"],
+        entity_type=entity_type,
+        entity_id=entity_id,
+    )
+
+    response = TestClient(app).get(f"/api/v1/{collection}/{entity_id}/snapshots")
+    assert response.status_code == 200, response.text
+    snapshots = response.json()
+    assert len(snapshots) == legacy["count"] == 1
+    legacy_item = legacy["snapshots"][0]
+    assert {field: snapshots[0][field] for field in legacy_item} == legacy_item
+    assert SECRET not in response.text
+
+
 async def _graph_state(db_factory, ids: dict[str, str]) -> dict:
     async with db_factory() as db:
         entities = {}

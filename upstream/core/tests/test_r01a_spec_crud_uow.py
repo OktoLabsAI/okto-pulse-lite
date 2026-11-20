@@ -180,6 +180,46 @@ _IR_CHANGE = {"integration_requirements": [{"id": "ir-fu3a-1", "title": "svc", "
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("frozen", [False, True])
+async def test_scenario_collection_remove_preserves_native_card_cascade(frozen: bool) -> None:
+    from sqlalchemy_test_models import Card, CardStatus, Spec
+
+    board_id = await _seed_board()
+    spec_id = await _seed_spec(board_id)
+    client = _client()
+    path = f"{PREFIX}/specs/{spec_id}"
+    removed = {"id": "ts_remove", "title": "Remove", "given": "g", "when": "w",
+               "then": "t", "scenario_type": "unit"}
+    kept = {**removed, "id": "ts_keep", "title": "Keep"}
+    initial = client.patch(path, json={"test_scenarios": [removed, kept]})
+    assert initial.status_code == 200, initial.text
+    current = initial.json()
+    card_id = str(uuid.uuid4())
+    async with get_session_factory()() as db:
+        db.add(Card(id=card_id, board_id=board_id, spec_id=spec_id, title="Linked Task",
+                    status=CardStatus.REJECTED if frozen else CardStatus.NOT_STARTED,
+                    created_by=USER, test_scenario_ids=["ts_remove", "ts_keep"]))
+        await db.commit()
+
+    request = {"test_scenarios": [kept], "expected_spec_version": current["version"],
+               "expected_scenario_snapshot": current["scenario_snapshot"]}
+    stale = client.patch(path, json={**request, "expected_scenario_snapshot": "0" * 64})
+    assert stale.status_code == 409, stale.text
+    assert stale.json()["detail"] == "scenario_snapshot_conflict"
+    saved = client.patch(path, json=request)
+    if frozen:
+        assert saved.status_code == 409, saved.text
+        assert saved.json()["detail"]["code"] == "card_rejected_rework_handoff_required"
+    else:
+        assert saved.status_code == 200, saved.text
+
+    expected_ids = ["ts_remove", "ts_keep"] if frozen else ["ts_keep"]
+    async with get_session_factory()() as db:
+        assert (await db.get(Card, card_id)).test_scenario_ids == expected_ids
+        assert [scenario["id"] for scenario in (await db.get(Spec, spec_id)).test_scenarios] == expected_ids
+
+
+@pytest.mark.asyncio
 async def test_update_spec_403_when_permission_denied() -> None:
     """A change that requires a permission (integration_requirements) is rejected
     with 403 when the actor lacks it — the migrated use case raises

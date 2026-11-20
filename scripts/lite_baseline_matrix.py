@@ -351,6 +351,41 @@ VERIFIED_UI_ONLY_TOOLS = frozenset({
 })
 
 VERIFIED_REST_DESTINATIONS = {
+    "list_snapshots": (
+        ("GET:/api/v1/ideations/{ideation_id}/snapshots",
+         "GET:/api/v1/refinements/{refinement_id}/snapshots"),
+        "Ideation and Refinement snapshot fields in REST list responses",
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py::test_native_rest_snapshots_preserve_legacy_list",
+    ),
+    "resolve_bug_regression_scenarios": (
+        ("GET:/api/v1/cards/{card_id}/regression-scenario-candidates",),
+        "read-only candidate preview with affected Task and candidate ID query filters",
+        "upstream/core/tests/test_bug_regression_preview.py::test_rest_preview_route_uses_same_candidate_payload",
+    ),
+    "delete_test_scenario": (
+        ("PATCH:/api/v1/specs/{spec_id}",),
+        "versioned scenario collection removal with atomic Card unlink and Rejected handoff",
+        "upstream/core/tests/test_r01a_spec_crud_uow.py::test_scenario_collection_remove_preserves_native_card_cascade",
+    ),
+    "delete_screen_mockup": (
+        ("PATCH:/api/v1/specs/{spec_id}",),
+        "Spec UI removes the selected screen through the versioned screen_mockups collection",
+        "inventory/r5-a1-design-resources-verification.json",
+    ),
+    "get_analytics": (
+        ("GET:/api/v1/analytics/overview",
+         "GET:/api/v1/boards/{board_id}/analytics/coverage/canonical",
+         "GET:/api/v1/boards/{board_id}/analytics/delivery-intelligence"),
+        "Analytics overview, canonical Coverage and Delivery Intelligence",
+        "inventory/r5-mcp-rest-boundary-verification.json",
+    ),
+    "update_spec_entity": (
+        ("POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}",
+         "PATCH:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}",
+         "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"),
+        "structured create, versioned criterion edit and decision impact acknowledgement",
+        "upstream/core/tests/test_spec_structured_entities.py::test_rest_create_structured_spec_entity_uses_service, test_rest_criterion_verification_uses_existing_versioned_writer, test_rest_structured_endpoints_return_typed_error_contracts",
+    ),
     "archive_topic": (
         ("PATCH:/api/v1/topics/{topic_id}",), "archived=true",
         "upstream/core/tests/test_r01a_stories_uow.py::test_topic_create_list_update_delete",
@@ -757,7 +792,11 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01/A1-06", "Introduce separately versioned Ideation and Spec lifecycle permissions while translating existing validator grants."),
     ("core", "src/okto_pulse/core/domain/quality_assessment_lifecycle.py"): SPEC_VALIDATION_DELTA,
     ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M03/M08", "Apply the native dependency fence to Spec starts from review."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/R01/R05/R06/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds."),
+    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/R01/R05/R06/R08/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards in the REST/UI collection writer, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds."),
+    ("community", "src/okto_pulse/community/api/specs.py"): (
+        f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
+        f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal through the Spec collection writer.",
+    ),
     ("core", "src/okto_pulse/core/application/use_cases/boards_crud.py"): ("M02/M03", "Stage native archive and restore cascades with their Lite activity and replay receipt."),
     ("core", "src/okto_pulse/core/services/delivery_evidence.py"): ("M05/M08/R03/R05", "Use current scope results for Lite completion and keep evidence recording and projections."),
     ("core", "src/okto_pulse/core/services/delivery_readiness_lifecycle.py"): ("M05/M08", "Evaluate the same progress gate in native completion readiness."),
@@ -929,6 +968,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             if destination != "REST/UI-only" or not route_ids.issuperset(verified_routes):
                 raise ValueError(f"Invalid verified REST destinations for {old_tool}: {verified_routes}")
             verification = f"CHECKPOINT native REST {mapping}; {test}"
+            if name in VERIFIED_UI_ONLY_TOOLS:
+                verification = f"PASS native UI and absent from Lite MCP; {verification}"
         elif name in VERIFIED_UI_ONLY_TOOLS:
             verification = "PASS native UI and absent from Lite MCP; inventory/r5-mcp-rest-boundary-verification.json"
         elif name in {

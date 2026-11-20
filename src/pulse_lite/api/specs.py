@@ -1658,6 +1658,11 @@ async def update_spec(
         raise RESTAdapterContract.http_error(e) from e
     except LifecycleTransitionConflictError as e:
         raise RESTAdapterContract.http_error(e) from e
+    except CardOperationError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=exc.to_dict(),
+        ) from exc
     except ValueError as e:
         raise HTTPException(
             status_code=(
