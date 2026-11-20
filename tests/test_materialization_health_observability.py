@@ -134,6 +134,14 @@ def test_mutation_guard_bounds_consumed_paths_even_when_duplicated(tmp_path, mon
     assert len(consumed) == 2001
 
 
+def test_mutation_guard_caps_scope_timeout_when_monotonic_clock_does_not_advance(monkeypatch):
+    monkeypatch.setattr(time, "monotonic", lambda: 169_473.406)
+    guard = CommunityFilesystemMutationGuard(
+        board_paths=lambda _board: (), discovery_paths=lambda: (), graph_health_observation=_Observation(),
+    )
+    assert guard.capture("board").sha256 is not None
+
+
 def test_mutation_guard_discards_late_stat_and_does_not_report_clean(tmp_path, monkeypatch):
     from pulse_lite.adapters import materialization_health_observability as module
 

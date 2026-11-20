@@ -40,16 +40,16 @@ def _load_dependencies(grafx_repo: Path, core_repo: Path) -> dict[str, str]:
     required = (
         grafx_repo / "src" / "okto_grafx" / "__init__.py",
         grafx_repo / "bench" / "recall_corpus.py",
-        core_repo / "src" / "okto_pulse" / "core",
-        pulse_repo / "src" / "okto_pulse" / "community",
+        core_repo / "src" / "core",
+        pulse_repo / "src" / "pulse_lite",
     )
     missing = tuple(str(path) for path in required if not path.exists())
     if missing:
         raise ValueError(f"required source path is absent: {missing}")
 
     sys.path[:0] = [
-        str(pulse_repo / "src"),
         str(core_repo / "src"),
+        str(pulse_repo / "src"),
         str(grafx_repo / "src"),
         str(grafx_repo),
     ]
@@ -77,10 +77,10 @@ def _load_dependencies(grafx_repo: Path, core_repo: Path) -> dict[str, str]:
         vector_bytes_f64 as loaded_bytes_f64,
     )  # noqa: PLC0415
     from okto_grafx import Timestamp as LoadedTimestamp  # noqa: PLC0415
-    from okto_pulse.core.kg import (
+    from core.kg import (
         schema_contract as loaded_core_contract,
     )  # noqa: PLC0415
-    from okto_pulse.community.adapters.grafx_schema_bootstrap import (  # noqa: PLC0415
+    from pulse_lite.adapters.grafx_schema_bootstrap import (  # noqa: PLC0415
         ensure_current_grafx_board_schema as loaded_bootstrap,
     )
 
@@ -97,8 +97,8 @@ def _load_dependencies(grafx_repo: Path, core_repo: Path) -> dict[str, str]:
     for label, observed, expected in (
         ("okto_grafx", loaded_grafx_path, expected_grafx_src),
         ("bench.recall_corpus", loaded_corpus_path, expected_grafx_root),
-        ("okto_pulse.core", loaded_core_path, expected_core_src),
-        ("okto_pulse.community", loaded_bootstrap_path, expected_pulse_src),
+        ("core", loaded_core_path, expected_core_src),
+        ("pulse_lite", loaded_bootstrap_path, expected_pulse_src),
     ):
         if expected not in observed.parents:
             raise RuntimeError(

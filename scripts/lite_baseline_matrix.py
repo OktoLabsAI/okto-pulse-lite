@@ -134,6 +134,12 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_m4_non_public_vector_measurement_driver.py": {
+        "test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+    },
+    "tests/test_mcp_host_adapter.py": {
+        "test_community_main_builds_mcp_listener_from_community_adapter",
+    },
     "tests/test_kg_events_adapter.py": {
         "test_local_reader_does_not_reach_into_core_database_infrastructure",
     },
@@ -1329,6 +1335,26 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "scripts/measure_m4_non_public_vector_indexes.py"): (
+        "M01/K09/K17",
+        "Resolve the consolidated Core and Lite source trees when recording the native Grafx measurements.",
+    ),
+    ("community", "tests/test_m4_non_public_vector_measurement_driver.py"): (
+        "M01/K09/K17",
+        "Verify exact dependency source origins from an independent directory without PYTHONPATH.",
+    ),
+    ("community", "src/okto_pulse/community/adapters/materialization_health_observability.py"): (
+        "M01/K09/K17",
+        "Keep the mutation guard observation timeout within its native limit when the clock does not advance.",
+    ),
+    ("community", "tests/test_materialization_health_observability.py"): (
+        "K09/K17",
+        "Cover the mutation guard when consecutive monotonic readings return the same value.",
+    ),
+    ("community", "tests/test_mcp_host_adapter.py"): (
+        "M02/R08/K17",
+        "Require the Lite-owned public MCP host and preserve the Core transport ownership boundary.",
+    ),
     ("community", "src/okto_pulse/community/adapters/credential_surface_gate.py"): (
         "M01/M12/M14/K17",
         "Scan the relocated package and preserve the reveal-once authorization and legacy source audits.",

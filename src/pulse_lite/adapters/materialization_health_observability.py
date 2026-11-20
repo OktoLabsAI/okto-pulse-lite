@@ -20,6 +20,9 @@ from core.ports.materialization_health import (
 )
 
 
+_MAX_OBSERVATION_SECONDS = 0.35
+
+
 @dataclass(frozen=True, slots=True)
 class FilesystemMetadataSnapshot:
     sha256: str | None
@@ -90,13 +93,16 @@ class CommunityFilesystemMutationGuard:
         try:
             if self._graph_health_observation is None:
                 raise RuntimeError("graph_health_observation_unavailable")
-            deadline = min(deadline_at if deadline_at is not None else float("inf"), time.monotonic() + 0.35)
+            deadline = min(
+                deadline_at if deadline_at is not None else float("inf"),
+                time.monotonic() + _MAX_OBSERVATION_SECONDS,
+            )
 
             def remaining():
                 seconds = deadline - time.monotonic()
                 if seconds <= 0:
                     raise TimeoutError("mutation_guard_observation_timeout")
-                return seconds
+                return min(seconds, _MAX_OBSERVATION_SECONDS)
 
             with self._graph_health_observation.scope(str(board_id), timeout_seconds=remaining()):
                 paths: set[Path] = set()

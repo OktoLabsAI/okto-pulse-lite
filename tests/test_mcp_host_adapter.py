@@ -496,15 +496,17 @@ def test_community_host_reads_fastmcp_request_context_for_the_core_port(monkeypa
 
 
 def test_community_main_builds_mcp_listener_from_community_adapter() -> None:
-    source = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "pulse_lite"
-        / "main.py"
-    ).read_text(encoding="utf-8")
+    from pulse_lite import main
 
-    assert "build_community_mcp_asgi_app" in source
-    assert "from core.mcp import build_mcp_asgi_app" not in source
+    tree = ast.parse(Path(main.__file__).read_text(encoding="utf-8"))
+    host_imports = {
+        (node.module, alias.name)
+        for node in ast.walk(tree)
+        if isinstance(node, ast.ImportFrom)
+        for alias in node.names
+        if alias.name.endswith("mcp_asgi_app")
+    }
+    assert host_imports == {("pulse_lite.adapters.lite_mcp_host", "build_lite_mcp_asgi_app")}
 
 
 @pytest.mark.parametrize("adapter", ["mcp_host.py", "lite_mcp_host.py"])

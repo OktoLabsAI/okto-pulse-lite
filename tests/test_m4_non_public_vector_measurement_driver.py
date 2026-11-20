@@ -9,7 +9,6 @@ import sys
 from pathlib import Path
 
 import okto_grafx
-from core.kg import schema_contract
 
 
 def test_driver_dependency_check_is_independent_of_cwd_and_pythonpath(
@@ -22,7 +21,6 @@ def test_driver_dependency_check_is_independent_of_cwd_and_pythonpath(
         if configured_grafx
         else Path(okto_grafx.__file__).resolve().parents[2]
     )
-    core_repo = Path(schema_contract.__file__).resolve().parents[4]
     script = pulse_repo / "scripts" / "measure_m4_non_public_vector_indexes.py"
     environment = os.environ.copy()
     environment.pop("PYTHONPATH", None)
@@ -34,7 +32,7 @@ def test_driver_dependency_check_is_independent_of_cwd_and_pythonpath(
             "--grafx-repo",
             str(grafx_repo),
             "--core-repo",
-            str(core_repo),
+            str(pulse_repo),
             "--check-only",
         ],
         cwd=tmp_path,
@@ -52,5 +50,5 @@ def test_driver_dependency_check_is_independent_of_cwd_and_pythonpath(
     }
     assert (grafx_repo / "src").resolve() in resolved["okto_grafx"].parents
     assert grafx_repo.resolve() in resolved["recall_corpus"].parents
-    assert (core_repo / "src").resolve() in resolved["pulse_core"].parents
-    assert (pulse_repo / "src").resolve() in resolved["pulse_community"].parents
+    assert (pulse_repo / "src" / "core").resolve() in resolved["pulse_core"].parents
+    assert (pulse_repo / "src" / "pulse_lite").resolve() in resolved["pulse_community"].parents
