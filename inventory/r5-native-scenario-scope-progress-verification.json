@@ -58,7 +58,7 @@
     "REST scoped status recognizes the transport's actual human actor, including the persisted reservation match.",
     "Current native rows are filtered by Board, Spec, edition, scenario, generation and authoritative summary ordinal."
   ],
-  "release_qualification": "The previous installed wheel completed startup, restart, initialization and backup restoration. The new Bug regression and stale-history candidate completed focused tests. Full acceptance remains open.",
+  "release_qualification": "The rebuilt candidate passed independent installation, explicit initialization, startup, restart, and backup restoration. Full acceptance remains open.",
   "installed_smoke": {
     "wheel_runtime_commit": "4afcee81",
     "wheel": "D:/tmp/r5q/native-progress-final-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
@@ -166,6 +166,62 @@
       "A current failure replaces a pass. An inconclusive native result becomes blocked in Lite, and an invalidated native result becomes stale without reviving a passing result from an earlier generation or edition.",
       "The Board and Spec projections agree. Never executed scenarios remain not_run."
     ],
-    "package_execution": "Source-level qualification is complete for the stated selections. The rebuilt and independently installed wheel is undergoing startup and restore checks."
+    "package_execution": "Built offline and installed from the wheel in a fresh virtual environment. Source and installed payload bytes were checked before the smoke.",
+    "source_closure": {
+      "rendered_report": "D:/tmp/r5q/bug-progress-current-closure.md",
+      "sha256": "84c9dcc496b4e62587d92a53f89c1ea74df26956ebf25721646fdc2e78148dfe",
+      "core_import_rows": 8185,
+      "community_to_core_import_rows": 1519,
+      "direct_dependency_rows": 30,
+      "zero_limit_budgets": 8
+    },
+    "installed_wheel": {
+      "runtime_commit": "e26b132bb00ef441f6f9e8734e23e292e311cee0",
+      "wheel": {
+        "path": "D:/tmp/r5q/native-bug-progress-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "dd84a2ac7eecbee6185e3804e7b6bf005a95ea869fb4cb6cda257b5f2f0234a6"
+      },
+      "smoke_log": {
+        "path": "D:/tmp/r5q/native-bug-progress-pkg/smoke.json",
+        "sha256": "541519a7aee6b6cf3a0d177f3c20b70cfcf0c7cd29746c2648dd0dc6af5286d9"
+      },
+      "dependency_resolution": {
+        "fastapi": "0.165.0",
+        "fastmcp": "2.14.7",
+        "okto-grafx": "0.0.8",
+        "starlette": "1.10.0",
+        "uvicorn": "0.54.0"
+      },
+      "version": "pulse-lite 0.4.3",
+      "runtime": {
+        "boards": [
+          "04b8aa3f-ba5f-5670-8d8a-985f4d35f6d1",
+          "614e5c4f-e9d6-4397-80eb-1b75ce4ca0d7"
+        ],
+        "html_sha256": "f7ab4979d36e06b75ab2f6ce8dba49cffa0a812539f85a052e5ac289b3d7f1d8",
+        "tools": 19,
+        "resources": 8,
+        "authenticated_project_read": true,
+        "board_graph_ready": true,
+        "created_project_id": "04b8aa3f-ba5f-5670-8d8a-985f4d35f6d1",
+        "created_project_graph_ready": true,
+        "local_operator_topic_persisted": true
+      },
+      "restart": true,
+      "init": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true,
+      "backup_source_files": 1681,
+      "provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1474,
+        "payload_sha256": "f5d1422d4d93a6d16bd3b0b4669bad729fa3a7d69df91004fa4b4ef3b37d6cba",
+        "wheel_sha256": "dd84a2ac7eecbee6185e3804e7b6bf005a95ea869fb4cb6cda257b5f2f0234a6",
+        "installed_member_count": 1478
+      }
+    }
   }
 }

@@ -276,6 +276,14 @@ the settings and transition calls succeeded.
 [Board Config captures](output/playwright/r5-ambiguity-gates).
 [Installed gate evidence](inventory/r5-ambiguity-gate-settings-verification.json).
 
+The installed Board Config panel offered the native checklist controls on a
+fresh Board. Saving Blocking with Tab and Enter persisted the first
+`/specify/v1` binding. The restarted panel showed the same mode and revision,
+and the captured panels were pixel-identical. The REST gate decision and
+Board graph activation both matched across launches.
+[Checklist capture](output/playwright/r5-checklist-gate/checklist-policy.png).
+[Installed verification](inventory/r5-checklist-gate-board-settings-verification.json).
+
 The source verifier compared the pinned Community tag with the committed R5
 tree and its change matrix. All 736 original paths under `frontend/src` are
 present. It found 685 identical files, 51 modifications and 5 classified

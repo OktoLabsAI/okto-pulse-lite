@@ -1083,6 +1083,15 @@ Board activation HTTP 503 and a checklist binding HTTP 422. Aggregate A16
 remains partial.
 [Design System gate verification](inventory/r5-design-system-gate-settings-verification.json).
 
+The installed follow-up reproduced the seeded Board's unconfigured checklist
+response. The original panel offered policy setup and saved Blocking from the
+keyboard. The REST binding and gate returned HTTP 200 on both launches. The
+same Draft Spec remained blocked with `checklist_receipt_required`, and the
+same policy digest and screenshot persisted after restart. Board graph
+activation returned HTTP 200 and `ready` before and after restart. The
+native checklist regression suite passed 57 cases.
+[Installed Checklist and Board graph evidence](inventory/r5-checklist-gate-board-settings-verification.json).
+
 The pinned Core passed 53 of 65 cases across six retained gate, readiness and
 Q&A test modules. The prior R5 checkout passed 33, with 12 failures common
 to both controls. The updated R5 passed all 66 cases, including all 12 shared
@@ -1130,6 +1139,8 @@ invalidated history as stale across a semantic edit, a reversal and a new
 edition. An inconclusive report remains blocking. The focused tests passed
 116 Core cases and 121 Community cases. The final invalidation module
 passed all 33 cases after adding the inconclusive report assertion.
+The rebuilt wheel matched the source and verified initialization, restart
+and full backup restoration from an isolated installation.
 [Bug regression and invalidation evidence](inventory/r5-native-scenario-scope-progress-verification.json).
 
 A23 and A84 passed on the pinned baseline and the installed Lite wheel.

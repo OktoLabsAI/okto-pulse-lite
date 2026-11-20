@@ -78,5 +78,6 @@
     "The initial server exceeded a 45-second graceful shutdown and the test terminated its disposable process.",
     "The restart reopened the same home after both initial listeners closed. It passed the browser and policy checks and shut down normally."
   ],
-  "scope_limits": "A16 is verified for the Design System gate. Board activation and checklist binding errors remain under review. The result leaves the aggregate A16 and A92 release status open."
+  "scope_limits": "A16 is verified for the Design System gate. The later installed-candidate proof explains the native unconfigured Checklist response and passes checklist editing, persistence, and Board graph activation. Aggregate A16 and A92 release status remain open.",
+  "follow_up": "inventory/r5-checklist-gate-board-settings-verification.json"
 }

@@ -1,0 +1,139 @@
+{
+  "authority": [
+    "K06",
+    "M08",
+    "A16",
+    "A62",
+    "A81",
+    "A83",
+    "A92"
+  ],
+  "runtime_commit": "e26b132bb00ef441f6f9e8734e23e292e311cee0",
+  "wheel_sha256": "dd84a2ac7eecbee6185e3804e7b6bf005a95ea869fb4cb6cda257b5f2f0234a6",
+  "baseline": {
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "identical_frontend_blobs": {
+      "frontend/src/components/board/ChecklistBindingSettings.tsx": "06435d37f62fc566bcc46cda8eb0ddb72cd72d3b",
+      "frontend/src/components/board/ChecklistModeSelector.tsx": "ff305a8136c944f1075451e604dfbc01734b8f97",
+      "frontend/src/services/__tests__/api.checklistBinding.test.ts": "dc1e95c7f8b572b5fdd69ba0302da956ecd38155"
+    }
+  },
+  "initial_empty_checklist": {
+    "unconfigured_seeded_board_http": 422,
+    "reason_contract": "checklist_board_binding_missing",
+    "browser_snapshot": {
+      "path": "D:/tmp/r5q/checklist-board-proof/output/playwright/initial-settings.yml",
+      "sha256": "0c0ca426c777d9acbfa21e6fee4c182091f8ceb1cd04105ee9bef1e6d264dc5b"
+    },
+    "observed": "The native panel showed the unconfigured-board state and let the operator choose a mode."
+  },
+  "applied": {
+    "method": "Board Config UI, keyboard Tab and Enter to save",
+    "board_id": "d51b184b-8441-4e6a-923f-884db1f4c261",
+    "spec_id": "26322de6-f8a0-4228-9272-67713ac9f7ac",
+    "binding": {
+      "id": "a924e73fc8396010da23b384b059fbe453e71c6b9741db0878cf0c4bb39e683e",
+      "board_id": "d51b184b-8441-4e6a-923f-884db1f4c261",
+      "target_type": "spec",
+      "phase": "spec_validation",
+      "mode": "blocking",
+      "version": 1,
+      "expected_revision": 1,
+      "digest": "a924e73fc8396010da23b384b059fbe453e71c6b9741db0878cf0c4bb39e683e",
+      "template_version_id": "/specify/v1"
+    },
+    "checklist_gate_http": 200,
+    "checklist_gate": {
+      "status": "not_started",
+      "lifecycle_state": "pending",
+      "subject": {
+        "board_id": "d51b184b-8441-4e6a-923f-884db1f4c261",
+        "spec_id": "26322de6-f8a0-4228-9272-67713ac9f7ac",
+        "spec_version": 1,
+        "spec_edition": 1,
+        "content_digest": "9741a58e52d7562218126dadf5b333a68650896e03202a5ec34f47528ebe4285",
+        "input_digest": "bf1515d75c314cc87b124428b95bad3740f3ba9eb1d221c69c4594fc974b12c4",
+        "status": "draft",
+        "archived": false
+      },
+      "binding": {
+        "id": "a924e73fc8396010da23b384b059fbe453e71c6b9741db0878cf0c4bb39e683e",
+        "board_id": "d51b184b-8441-4e6a-923f-884db1f4c261",
+        "target_type": "spec",
+        "phase": "spec_validation",
+        "mode": "blocking",
+        "version": 1,
+        "expected_revision": 1,
+        "digest": "a924e73fc8396010da23b384b059fbe453e71c6b9741db0878cf0c4bb39e683e",
+        "template_version_id": "/specify/v1"
+      },
+      "current_receipt": null,
+      "currentness": null,
+      "gate": {
+        "mode": "blocking",
+        "allowed": false,
+        "reason": "checklist_receipt_required",
+        "currentness": null
+      }
+    },
+    "activation_http": 200,
+    "activation": {
+      "board_id": "d51b184b-8441-4e6a-923f-884db1f4c261",
+      "state": "ready"
+    }
+  },
+  "after_restart": {
+    "same_board_and_spec": true,
+    "same_mode_revision_and_digest": true,
+    "same_gate_result": true,
+    "graph_activation_http": 200,
+    "graph_state": "ready",
+    "identical_checklist_screenshot": true
+  },
+  "artifacts": {
+    "versioned_screenshot": {
+      "path": "output/playwright/r5-checklist-gate/checklist-policy.png",
+      "sha256": "3c411a9634a42e48ef21187ead2440f91fff58c946ebffc25248812d1de0f196"
+    },
+    "initial": {
+      "browser_snapshot": {
+        "path": "D:/tmp/r5q/checklist-board-proof/output/playwright/initial-saved.yml",
+        "sha256": "611db9b867317a4fd0a355e3589cf01a69426e0ebc5faed86371bbad7767c5e3"
+      },
+      "screenshot": {
+        "path": "D:/tmp/r5q/checklist-board-proof/output/playwright/initial-checklist.png",
+        "sha256": "3c411a9634a42e48ef21187ead2440f91fff58c946ebffc25248812d1de0f196"
+      },
+      "rest": {
+        "path": "D:/tmp/r5q/checklist-board-proof/initial-proof.json",
+        "sha256": "4699f96a742134862ab1bed093b1e2d3e1277e1ca71188359375f848226c55b7"
+      }
+    },
+    "restart": {
+      "browser_snapshot": {
+        "path": "D:/tmp/r5q/checklist-board-proof/output/playwright/restart-settings.yml",
+        "sha256": "651d70daf49318bfb3338b6ef03379dd5ad689e62d7b7420600add9731e80c5f"
+      },
+      "screenshot": {
+        "path": "D:/tmp/r5q/checklist-board-proof/output/playwright/restart-checklist.png",
+        "sha256": "3c411a9634a42e48ef21187ead2440f91fff58c946ebffc25248812d1de0f196"
+      },
+      "rest": {
+        "path": "D:/tmp/r5q/checklist-board-proof/restart-proof.json",
+        "sha256": "4699f96a742134862ab1bed093b1e2d3e1277e1ca71188359375f848226c55b7"
+      }
+    }
+  },
+  "native_regressions": {
+    "passed": 57,
+    "junit": {
+      "path": "D:/tmp/r5q/board-checklist-gate-retained/junit.xml",
+      "sha256": "c59ab08248d644fdf276c07f9fe5497d867173990d2e61fd9cd207e3c7764acf"
+    },
+    "log": {
+      "path": "D:/tmp/r5q/board-checklist-gate-retained/pytest.log",
+      "sha256": "53ddd309e69a1c569bc224c5ad92eb49da6847d125c385e6d4e1f1d140e8a402"
+    }
+  },
+  "scope_limit": "The retained Checklist gate and seeded Board activation are verified on this candidate. Aggregate Board-gate and release acceptance remain open."
+}

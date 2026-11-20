@@ -47,11 +47,14 @@ SPEC_VALIDATION_TEST_EVIDENCE = (
     "tests/test_lite_completion.py; tests/test_spec_planning_lint_parity.py; "
     "tests/test_spec_planning_policy_parity.py"
 )
+CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 GATE_TEST_EVIDENCE = {
     "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
     "board_setting:delivery_evidence_gate": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
     "board_setting:require_task_validation": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
-    "board_setting:require_spec_validation": f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}",
+    "board_setting:require_spec_validation": (
+        f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}"
+    ),
     "board_setting:require_test_task_for_bug": (
         f"{GATE_POLICY_VERIFICATION}; inventory/r5-native-scenario-scope-progress-verification.json"
     ),
@@ -59,7 +62,9 @@ GATE_TEST_EVIDENCE = {
     "board_setting:max_ideation_ambiguity": AMBIGUITY_GATE_VERIFICATION,
     "board_setting:require_refinement_ambiguity_gate": AMBIGUITY_GATE_VERIFICATION,
     "board_setting:max_refinement_ambiguity": AMBIGUITY_GATE_VERIFICATION,
-    "gate_contract:spec_validation": f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}",
+    "gate_contract:spec_validation": (
+        f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}"
+    ),
     "gate_contract:test_card_completion": GATE_POLICY_VERIFICATION,
     "gate_contract:resource_gate": f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}",
 }
