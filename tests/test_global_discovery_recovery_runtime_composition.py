@@ -1227,10 +1227,10 @@ def test_source_revision_installs_the_exact_closed_trigger_manifest(
 
     assert set(expected) == {str(row["name"]) for row in rows}
     assert len(expected) == len(GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES) * 3 + 2
-    # Only native v0.4.0 sources participate in the revision fence.
+    # The pinned v10 manifest includes both Task requirement decision tables.
     assert "sprints" not in GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES
-    assert len(GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES) == 37
-    assert len(expected) == 113
+    assert len(GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES) == 39
+    assert len(expected) == 119
     assert {
         "ideation_qa_items",
         "quality_assessment_receipts",
@@ -1240,9 +1240,11 @@ def test_source_revision_installs_the_exact_closed_trigger_manifest(
         "research_decision_heads",
         "spec_dependencies",
         "spec_qa_items",
+        "task_requirement_decision_operations",
+        "task_requirement_decisions",
     }.issubset(GLOBAL_DISCOVERY_SOURCE_REVISION_INPUT_TABLES)
     assert (
-        GLOBAL_DISCOVERY_SOURCE_TRIGGER_MANIFEST_VERSION == "gdsr-trigger-manifest-v9"
+        GLOBAL_DISCOVERY_SOURCE_TRIGGER_MANIFEST_VERSION == "gdsr-trigger-manifest-v10"
     )
     for row in rows:
         name = str(row["name"])

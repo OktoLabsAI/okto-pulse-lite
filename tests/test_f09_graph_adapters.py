@@ -5,6 +5,7 @@ from __future__ import annotations
 import inspect
 from pathlib import Path
 
+from core.application.boundary.repository_checkout import repository_package_path
 from pulse_lite.adapters.local_storage_ref import (
     local_storage_ref,
     resolve_local_storage_ref,
@@ -74,31 +75,12 @@ def test_f09_global_runtime_exposes_typed_contract_without_native_openers() -> N
 
 
 def test_f09_community_owns_graph_ddl_pool_and_concrete_search_adapter() -> None:
+    adapters = repository_package_path(COMMUNITY_ROOT, "community") / "adapters"
     community_sources = {
-        "graph_ddl": COMMUNITY_ROOT
-        / "src"
-        / "okto_pulse"
-        / "community"
-        / "adapters"
-        / "graph_ddl.py",
-        "pool": COMMUNITY_ROOT
-        / "src"
-        / "okto_pulse"
-        / "community"
-        / "adapters"
-        / "grafx_database_pool.py",
-        "hybrid": COMMUNITY_ROOT
-        / "src"
-        / "okto_pulse"
-        / "community"
-        / "adapters"
-        / "hybrid_search.py",
-        "chaos": COMMUNITY_ROOT
-        / "src"
-        / "okto_pulse"
-        / "community"
-        / "adapters"
-        / "kg_chaos_executor.py",
+        "graph_ddl": adapters / "graph_ddl.py",
+        "pool": adapters / "grafx_database_pool.py",
+        "hybrid": adapters / "hybrid_search.py",
+        "chaos": adapters / "kg_chaos_executor.py",
     }
     assert all(path.exists() for path in community_sources.values())
     from pulse_lite.adapters.grafx_schema_manifest import build_grafx_schema_manifest
@@ -106,15 +88,6 @@ def test_f09_community_owns_graph_ddl_pool_and_concrete_search_adapter() -> None
     assert manifest.nodes and manifest.relationships
     assert all(table.ddl().startswith("CREATE NODE TABLE ") for table in manifest.nodes)
     assert all(table.ddl().startswith("CREATE REL TABLE ") for table in manifest.relationships)
-    assert not (
-        CORE_ROOT / "src" / "okto_pulse" / "core" / "kg" / "connection_pool.py"
-    ).exists()
-    assert not (
-        CORE_ROOT
-        / "src"
-        / "okto_pulse"
-        / "core"
-        / "kg"
-        / "hybrid_search"
-        / "kuzu_adapter.py"
-    ).exists()
+    core_kg = repository_package_path(CORE_ROOT, "core") / "kg"
+    assert not (core_kg / "connection_pool.py").exists()
+    assert not (core_kg / "hybrid_search" / "kuzu_adapter.py").exists()

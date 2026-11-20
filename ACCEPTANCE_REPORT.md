@@ -47,8 +47,8 @@ backup and restore. [Installed storage checks](inventory/r5-a92-installed-storag
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first ten
-groups recorded 2,489 passes, 17 failures and one skip in 2,507 cases.
+7,860 cases across 33 groups under the broad test selection. The first thirteen
+groups recorded 3,239 passes, 23 failures and two skips in 3,264 cases.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -86,6 +86,14 @@ The signed rollup fixture published a result for the adopted scope before
 selecting its evidence. The ORM census matched the exact metadata digest
 of the 168 inherited tables and the complete 172-table Lite metadata
 with the four approved additions.
+The eleventh group passed 252 cases and recorded four failures and one
+skip. All four failures passed in the focused retests. The checks now
+locate the graph adapters and lifespan code in the monorepo, pin the
+Pulse Lite release label and match the reconstructed closure report.
+The twelfth group passed 240 cases. Both failures passed after pinning the
+retained v10 manifest. The tag and Lite had identical SQL for all
+119 triggers across the 39 inputs. The thirteenth group passed all
+258 cases.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,
@@ -1103,6 +1111,11 @@ of one to one of one, and the linked Card revision advanced before the Test
 Card closed against its Done Spec. The regression also covers newer declared
 results and stale declarations after a change to the scenario's semantics.
 The focused Core and Community selections passed 104 and 112 cases.
+The final Core run included the compact outcome read. The installed wheel
+from runtime commit `4afcee81` matched its source and passed explicit
+initialization, restart and full backup and restore. The authenticated
+listener exposed 19 MCP tools and eight resources. A disposable unmarked
+store kept its original files.
 [Native scenario progress and completion](inventory/r5-native-scenario-scope-progress-verification.json).
 
 A23 and A84 passed on the pinned baseline and the installed Lite wheel.

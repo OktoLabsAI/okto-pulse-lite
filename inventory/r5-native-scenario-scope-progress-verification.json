@@ -58,5 +58,40 @@
     "REST scoped status recognizes the transport's actual human actor, including the persisted reservation match.",
     "Current native rows are filtered by Board, Spec, edition, scenario, generation and authoritative summary ordinal."
   ],
-  "release_qualification": "The targeted native adapter and completion reader checks passed. Installed release smoke remains open."
+  "release_qualification": "Installed wheel startup, restart, initialization and backup restoration passed. Full acceptance remains open.",
+  "installed_smoke": {
+    "wheel_runtime_commit": "4afcee81",
+    "wheel": "D:/tmp/r5q/native-progress-final-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "smoke_log_sha256": "0e434fa42e689a4920ffe9e64974d3b636ac5d41c0ab82d9aa2c3e83e02849f7",
+    "version": "pulse-lite 0.4.3",
+    "runtime": {
+      "boards": [
+        "55453a67-19b6-5587-8e15-d838134f819e",
+        "7c2bd293-3c12-4e08-b2d1-627e1821ed13"
+      ],
+      "html_sha256": "f7ab4979d36e06b75ab2f6ce8dba49cffa0a812539f85a052e5ac289b3d7f1d8",
+      "tools": 19,
+      "resources": 8,
+      "authenticated_project_read": true,
+      "board_graph_ready": true,
+      "created_project_id": "55453a67-19b6-5587-8e15-d838134f819e",
+      "created_project_graph_ready": true,
+      "local_operator_topic_persisted": true
+    },
+    "restart": true,
+    "init": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true,
+    "backup_source_files": 1681,
+    "provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1474,
+      "payload_sha256": "66735232ae2b1f1f037601418c812d1c1d68bdbbc486727e7a6892f25eea3e36",
+      "wheel_sha256": "60fe18bbec8a544597dc0b06b3787ff18ffa332897f35d35b4f89339621dfbff",
+      "installed_member_count": 1478
+    }
+  }
 }

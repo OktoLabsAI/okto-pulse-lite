@@ -115,6 +115,21 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_global_discovery_recovery_runtime_composition.py": {
+        "test_source_revision_installs_the_exact_closed_trigger_manifest",
+    },
+    "tests/test_governed_artifact_deletion_persistence.py": {
+        "test_deletion_tombstone_participates_in_schema_and_revision_manifests",
+    },
+    "tests/test_f09_graph_adapters.py": {
+        "test_f09_community_owns_graph_ddl_pool_and_concrete_search_adapter",
+    },
+    "tests/test_frontend_release_version.py": {
+        "test_about_version_is_injected_from_authoritative_pyproject",
+    },
+    "tests/test_global_discovery_recovery_lifespan.py": {
+        "test_combined_lifespan_orders_recovery_before_graph_and_database_close",
+    },
     "tests/test_execution_contract_integration.py": {
         "test_scopes_persist_and_signed_test_completes_shared_rollup",
     },
@@ -1240,6 +1255,18 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_global_discovery_recovery_runtime_composition.py"): (
+        "M01/K05/K17", "Verify installed trigger SQL against the preserved v0.4.3 revision manifest.",
+    ),
+    ("community", "tests/test_governed_artifact_deletion_persistence.py"): (
+        "M01/K05/K17", "Verify tombstone participation under the pinned v10 trigger manifest.",
+    ),
+    ("community", "tests/test_f09_graph_adapters.py"): (
+        "M01/R07/K17", "Resolve the monorepo packages when checking graph backend ownership and DDL.",
+    ),
+    ("community", "tests/test_global_discovery_recovery_lifespan.py"): (
+        "M01/R07/K17", "Inspect the relocated app lifecycle and verify the native recovery shutdown order.",
+    ),
     ("community", "tests/test_execution_contract_integration.py"): (
         "M01/K15/A1-05", "Publish verification for the adopted scope before selecting signed proof in the integration test.",
     ),

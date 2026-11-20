@@ -35,7 +35,7 @@ def test_about_version_is_injected_from_authoritative_pyproject() -> None:
 
     assert "../pyproject.toml" in vite_config
     assert "__APP_VERSION__: JSON.stringify(communityVersion)" in vite_config
-    assert "'Local edition · v' : 'Community Edition — v'}{__APP_VERSION__}" in header
+    assert "'Pulse Lite · Local edition · v' : 'Community Edition — v'}{__APP_VERSION__}" in header
     assert "Community Edition — v0." not in header
 
 

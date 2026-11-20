@@ -9,10 +9,10 @@ from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 
+from core.application.boundary.repository_checkout import repository_package_path
 
-MAIN_PATH = (
-    Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "community" / "main.py"
-)
+
+MAIN_PATH = repository_package_path(Path(__file__).resolve().parents[1], "community") / "main.py"
 
 
 def test_recovery_runtime_composition_uses_live_registry_and_database_url(
