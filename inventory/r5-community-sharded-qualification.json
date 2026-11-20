@@ -1,0 +1,47 @@
+{
+  "scope": "Community test selection and qualification evidence at the first completed shard.",
+  "monolithic_run": {
+    "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+    "terminal": true,
+    "report_error": "OSError: [Errno 24] Too many open files during JUnit report creation",
+    "junit_produced": false,
+    "log_sha256": "3153c63e562c695477576b23df43d20199270c3fa1338abe1e746222256bc56a",
+    "log": "D:/tmp/r5c-897/community/pytest.log"
+  },
+  "initial_shard_collection": {
+    "exit": 2,
+    "reason": "The collection launcher did not include the checkout root on its import path for two packaging test modules.",
+    "log_sha256": "be678d3b473a5389b34b6c10d86fedca10e164098d2944036175db79e527fd1b"
+  },
+  "corrected_shard_run": {
+    "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+    "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+    "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+    "marker_expression": "not e2e and not stress",
+    "selected_cases": 7860,
+    "selected_files": 763,
+    "deselected_for_separate_runs": 14,
+    "shards": 33,
+    "isolation": "One new Python process, temporary data paths and JUnit output per group of complete test files.",
+    "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+    "manifest": "D:/tmp/r5q/run2/manifest.json",
+    "events": "D:/tmp/r5q/run2/events.jsonl",
+    "runner_sha256": "e85333db221cace4e69f1627b8153d35f2466fb2406dc43c58b1fe8b40562315",
+    "first_completed_shard": {
+      "event": "shard_finished",
+      "pid": 23076,
+      "exit": 0,
+      "seconds": 86.813,
+      "output_sha256": "870ec0e9e3a1e37b7c23e2c74dbc4d9542f1ed404fe8b8f15482458e211a984a",
+      "shard": "01",
+      "expected": 255,
+      "junit_sha256": "b14f49ff19f98f71e1b2fff4387833aa274aa373d4ca5e36d100cc9a27864fd2",
+      "results": {
+        "tests": 255,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  }
+}

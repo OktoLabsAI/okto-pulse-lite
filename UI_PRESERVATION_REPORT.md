@@ -270,7 +270,15 @@ Board Config, enabled them and set their limits to 3. A new browser session
 displayed both limits at 3 after the server restarted using the same store.
 The same controls then raised the limits to 4. The focused Quality Panel suite
 recorded assessments through the form in both Review and Approved. The installed
-runtime recorded the Review assessment through REST. Two cold Board activation
-requests returned HTTP 503 while the settings and transition calls succeeded.
+runtime recorded the Review assessment through REST. Two Board activation
+requests returned HTTP 503 after settings edits. Other activation calls and
+the settings and transition calls succeeded.
 [Board Config captures](output/playwright/r5-ambiguity-gates).
 [Installed gate evidence](inventory/r5-ambiguity-gate-settings-verification.json).
+
+The source verifier compared the pinned Community tag with the committed R5
+tree and its change matrix. All 736 original paths under `frontend/src` are
+present. It found 685 identical files, 51 modifications and 5 classified
+additions. The per-path evidence includes the governing matrix row. Paired
+visual and behavioral checks remain the evidence for functionality under A61.
+[Frontend source audit](inventory/ui-preservation-source.json).

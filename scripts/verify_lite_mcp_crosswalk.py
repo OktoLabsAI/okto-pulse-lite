@@ -1,4 +1,4 @@
-"""Compare the pinned tool inventory, installed registries and crosswalk."""
+"""Compare the pinned tool inventory, installed contracts and crosswalk."""
 
 from __future__ import annotations
 
@@ -6,12 +6,13 @@ import argparse
 import asyncio
 from collections import Counter
 import csv
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from fastapi.routing import APIRoute
 from fastmcp import Client
 
 from core import configure_settings
@@ -28,6 +29,33 @@ CORE_BASELINE = "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
 COMMUNITY_BASELINE = "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
 ROUTE_PREFIXES = ("api_routes:community:", "api_routes:lite:")
 REST_ROUTE_FIELDS = ("rest_name_match_candidates", "rest_shared_use_case_routes", "rest_verified_routes")
+HTTP_METHODS = {"get", "put", "post", "delete", "options", "head", "patch", "trace"}
+DELIVERY_DESCRIPTIONS = {f"/properties/{field}/description" for field in (
+    "completeness", "completeness_justification", "conclusion",
+)}
+DEPENDENCY_HISTORY_PROPERTIES = {f"/properties/{field}" for field in (
+    "source_edition_on_create", "source_edition_on_remove", "source_title_on_create",
+    "source_title_on_remove", "target_edition_on_remove", "target_title_on_remove",
+)}
+REST_SCHEMA_DELTAS = {
+    "BoardSettings": ("M03/M08/R02", {
+        "/properties/allow_agent_self_answering/default", "/properties/reviewer_separation_mode/default",
+    }),
+    "CardMove": ("M07/M08/R05", DELIVERY_DESCRIPTIONS),
+    "DeliveryReportMove": ("M07/M08/R05", DELIVERY_DESCRIPTIONS),
+    "GuidelineRevisionPatchRequest": ("A1-12", {"/properties/metrics"}),
+    "LineagePathStep": ("M07", {"/properties/relation/enum"}),
+    "PreviewGuidelineImpactRequest": ("A1-12", {"/properties/proposed_metric_threshold_overrides"}),
+    "SpecDependencyListItemResponse": ("M02/M03/M08/R08/K15/K17", DEPENDENCY_HISTORY_PROPERTIES),
+    "SpecDependencyRecordResponse": ("M02/M03/M08/R08/K15/K17", DEPENDENCY_HISTORY_PROPERTIES),
+    "SpecValidationConclusionResponse": ("M03/M04/M08/R01/A1-06", {"/properties/spec_status/enum"}),
+}
+GUIDELINE_SCHEMA_REPLACEMENTS = {
+    f"{component}-{direction}": "A1-12/A1-13"
+    for component in ("GuidelineExportAggregateV3", "GuidelineExportRevisionV3", "GuidelineExportV3Request")
+    for direction in ("Input", "Output")
+}
+GUIDELINE_SCHEMA_REPLACEMENTS["GuidelineMetricRequest"] = "A1-12"
 
 
 def read_json(path: Path) -> dict:
@@ -38,7 +66,7 @@ async def reject_dispatch(*_args, **_kwargs):
     raise AssertionError("Catalog inspection must not dispatch tools or open a unit of work")
 
 
-async def measure_registries() -> tuple[dict, dict, dict]:
+async def measure_registries() -> tuple[dict, dict, dict, set[str]]:
     with TemporaryDirectory(prefix="pulse-lite-mcp-crosswalk-") as tmp:
         # This entry point runs in its own interpreter. All writable paths resolve
         # inside the disposable home even if the shell configures another store.
@@ -73,7 +101,13 @@ async def measure_registries() -> tuple[dict, dict, dict]:
         public = {tool.name: {"input": tool.inputSchema, "output": tool.outputSchema} for tool in tools}
         if len(tools) != len(public):
             raise ValueError("The Lite listener advertises duplicate tools")
-        return native_schemas, public, create_community_app().openapi()["paths"]
+        app = create_community_app()
+        registered_routes = {
+            f"{method}:{route.path}"
+            for route in app.routes if isinstance(route, APIRoute)
+            for method in route.methods
+        }
+        return native_schemas, public, app.openapi(), registered_routes
 
 
 def changed_paths(before, after, prefix: str = "") -> list[str]:
@@ -90,6 +124,131 @@ def changed_paths(before, after, prefix: str = "") -> list[str]:
                 changed.extend(changed_paths(before[key], after[key], path))
         return changed
     return [prefix]
+
+
+def openapi_operations(document: dict) -> dict[str, dict]:
+    return {
+        f"{method.upper()}:{path}": operation
+        for path, path_item in document["paths"].items()
+        for method, operation in path_item.items() if method in HTTP_METHODS
+    }
+
+
+def pointer_value(document: dict, pointer: str):
+    value = document
+    for segment in pointer[1:].split("/"):
+        value = value[segment.replace("~1", "/").replace("~0", "~")]
+    return value
+
+
+def resolve_local_references(value, document: dict, stack: tuple[str, ...] = ()):
+    if isinstance(value, list):
+        return [resolve_local_references(item, document, stack) for item in value]
+    if not isinstance(value, dict):
+        return value
+    if "$ref" not in value:
+        return {key: resolve_local_references(item, document, stack) for key, item in value.items()}
+    ref = value["$ref"]
+    if not ref.startswith("#/components/") or ref in stack or len(value) != 1:
+        raise ValueError(f"Cannot compare changed reference {ref} safely")
+    target = pointer_value(document, ref[1:])
+    return resolve_local_references(target, document, (*stack, ref))
+
+
+def schema_field_changes(before: dict, after: dict, pointers: list[str]) -> list[dict]:
+    fields = []
+    for pointer in pointers:
+        field = {"pointer": pointer}
+        for side, schema in (("before", before), ("after", after)):
+            try:
+                field[side] = pointer_value(schema, pointer)
+            except KeyError:
+                pass
+        fields.append(field)
+    return fields
+
+
+def check_rest_contract(root: Path, installed: dict, registered_routes: set[str]) -> dict:
+    baseline_path = root / "inventory" / "baseline-openapi.json"
+    baseline = read_json(baseline_path)
+    original, candidate = openapi_operations(baseline), openapi_operations(installed)
+    with (root / "CHANGE_MATRIX.csv").open(encoding="utf-8", newline="") as stream:
+        matrix = {row["id"]: row for row in csv.DictReader(stream) if row["id"].startswith(ROUTE_PREFIXES)}
+    source_registrations = {
+        key.removeprefix(ROUTE_PREFIXES[0]) for key in matrix if key.startswith(ROUTE_PREFIXES[0])
+    }
+    source_operation_keys = {route.replace(":path}", "}"): route for route in source_registrations}
+    expected_additions = {
+        key.removeprefix(ROUTE_PREFIXES[1]) for key in matrix if key.startswith(ROUTE_PREFIXES[1])
+        if matrix[key]["disposition"] == "MODIFY"
+    }
+    if removed := sorted(source_registrations - registered_routes):
+        raise ValueError(f"Missing installed REST registrations: {removed}")
+    if unexpected := sorted(registered_routes - source_registrations - expected_additions):
+        raise ValueError(f"Installed REST registrations without matrix entries: {unexpected}")
+    if missing := sorted(original.keys() - candidate.keys()):
+        raise ValueError(f"Baseline REST operations missing from OpenAPI: {missing}")
+
+    added = candidate.keys() - original.keys()
+    if added != expected_additions:
+        raise ValueError(f"Added OpenAPI operations differ from the matrix: {sorted(added ^ expected_additions)}")
+    changed = {}
+    for key in sorted(original):
+        pointers = changed_paths(original[key], candidate[key])
+        if not pointers:
+            continue
+        row = matrix[f"{ROUTE_PREFIXES[0]}{source_operation_keys[key]}"]
+        equivalent = None
+        if row["disposition"] == "KEEP":
+            resolved = resolve_local_references(original[key], baseline)
+            if resolved != resolve_local_references(candidate[key], installed):
+                raise ValueError(f"Changed KEEP REST contract: {key} {pointers}")
+            equivalent = sha256(json.dumps(resolved, sort_keys=True).encode()).hexdigest()
+        elif row["disposition"] != "MODIFY" or row["authority"] in ("", "DEFAULT KEEP"):
+            raise ValueError(f"Changed REST operation has no declared authority: {key}")
+        changed[key] = {"pointers": pointers, "disposition": row["disposition"], "authority": row["authority"]}
+        if equivalent:
+            changed[key]["identical_resolved_contract_sha256"] = equivalent
+
+    original_schemas = baseline["components"]["schemas"]
+    candidate_schemas = installed["components"]["schemas"]
+    schema_removals = original_schemas.keys() - candidate_schemas.keys()
+    if schema_removals != GUIDELINE_SCHEMA_REPLACEMENTS.keys():
+        raise ValueError(f"Unreconciled REST component removals: {sorted(schema_removals ^ GUIDELINE_SCHEMA_REPLACEMENTS.keys())}")
+    schema_changes = {}
+    for key in sorted(original_schemas.keys() & candidate_schemas.keys()):
+        pointers = changed_paths(original_schemas[key], candidate_schemas[key])
+        if not pointers:
+            continue
+        authority, expected = REST_SCHEMA_DELTAS.get(key, (None, set()))
+        if set(pointers) != expected:
+            raise ValueError(f"Unreconciled REST schema changes in {key}: {sorted(set(pointers) ^ expected)}")
+        schema_changes[key] = {
+            "authority": authority,
+            "fields": schema_field_changes(original_schemas[key], candidate_schemas[key], pointers),
+        }
+    if baseline["components"].get("securitySchemes") != installed["components"].get("securitySchemes"):
+        raise ValueError("REST security scheme declarations differ from the baseline")
+
+    return {
+        "baseline_openapi_sha256": sha256(baseline_path.read_bytes()).hexdigest(),
+        "baseline_openapi_canonical_sha256": sha256(json.dumps(baseline, sort_keys=True).encode()).hexdigest(),
+        "installed_openapi_canonical_sha256": sha256(json.dumps(installed, sort_keys=True).encode()).hexdigest(),
+        "baseline_route_registrations": len(source_registrations),
+        "installed_route_registrations": len(registered_routes),
+        "preserved_registrations_outside_openapi": sorted(
+            registration for key, registration in source_operation_keys.items() if key not in original
+        ),
+        "baseline_operations": len(original), "installed_operations": len(candidate),
+        "removed_operations": [],
+        "added_operations": {key: matrix[f"{ROUTE_PREFIXES[1]}{key}"]["authority"] for key in sorted(added)},
+        "changed_operations": changed,
+        "baseline_schema_count": len(original_schemas), "installed_schema_count": len(candidate_schemas),
+        "added_schemas": sorted(candidate_schemas.keys() - original_schemas.keys()),
+        "removed_schema_names": GUIDELINE_SCHEMA_REPLACEMENTS,
+        "changed_schemas": schema_changes,
+        "security_schemes_identical": True,
+    }
 
 
 def check_crosswalk(root: Path, native: dict, public: dict, routes: dict) -> dict:
@@ -160,19 +319,32 @@ def main() -> None:
     parser.add_argument("--wheel", type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--rest-report", type=Path)
     args = parser.parse_args()
-    report = check_crosswalk(args.source_root, *asyncio.run(measure_registries()))
+    native, public, openapi, routes = asyncio.run(measure_registries())
+    report = check_crosswalk(args.source_root, native, public, openapi["paths"])
     with args.wheel.open("rb") as stream:
         wheel_digest = file_digest(stream, "sha256").hexdigest()
-    report.update({
+    provenance = {
         "baseline_core_commit": CORE_BASELINE,
         "baseline_community_commit": COMMUNITY_BASELINE,
         "wheel_source_commit": args.source_commit,
         "wheel_sha256": wheel_digest,
+    }
+    report.update({
+        **provenance,
         "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched.",
     })
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Checked all {report['baseline_tool_count']} pinned names and {len(report['public_tools'])} installed public tools")
+    if args.rest_report:
+        rest = check_rest_contract(args.source_root, openapi, routes)
+        rest.update({
+            **provenance,
+            "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked.",
+        })
+        args.rest_report.write_text(json.dumps(rest, indent=2) + "\n", encoding="utf-8")
+        print(f"Checked {rest['installed_route_registrations']} installed REST registrations")
 
 
 if __name__ == "__main__":

@@ -1,96 +1,350 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "candidate_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+  "change_matrix_blob": "d6b134a468674361479f1b1150fc5362823ee632",
   "original_paths": 736,
+  "unchanged_paths": 685,
+  "modified_paths": 51,
+  "added_paths": 5,
+  "removed_paths": 0,
   "changes": [
     {
       "change": "M",
+      "path": "frontend/src/components/analytics/BoardDashboard.tsx",
+      "authority": "M05/A1-05",
+      "matrix_id": "files:community:frontend/src/components/analytics/BoardDashboard.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx",
+      "authority": "A1-10",
+      "matrix_id": "files:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx"
+    },
+    {
+      "change": "A",
+      "path": "frontend/src/components/architecture/ArchitectureMermaidPreview.tsx",
+      "authority": "A1-10",
+      "matrix_id": "files:lite:frontend/src/components/architecture/ArchitectureMermaidPreview.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/architecture/ArchitectureTab.tsx",
+      "authority": "A1-10",
+      "matrix_id": "files:community:frontend/src/components/architecture/ArchitectureTab.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx",
+      "authority": "A1-10",
+      "matrix_id": "files:community:frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx"
+    },
+    {
+      "change": "M",
       "path": "frontend/src/components/board/BoardSettingsForm.tsx",
-      "authority": "M05/M08/R01/R02"
+      "authority": "M03/M05/M08/R01/R02/A1-06",
+      "matrix_id": "files:community:frontend/src/components/board/BoardSettingsForm.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/board/DefaultBoardConfigPanel.tsx",
+      "authority": "M03/M08/R02",
+      "matrix_id": "files:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/board/DesignSystemPanel.tsx",
+      "authority": "A1-14",
+      "matrix_id": "files:community:frontend/src/components/board/DesignSystemPanel.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
-      "authority": "M08/R02"
+      "authority": "M08/R02",
+      "matrix_id": "files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
-      "authority": "M08/R02"
+      "authority": "M03/M08/R02",
+      "matrix_id": "files:community:frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx",
+      "authority": "A1-14",
+      "matrix_id": "files:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/board/reviewerSeparationSettings.ts",
-      "authority": "M08/R02"
+      "authority": "M08/R02",
+      "matrix_id": "files:community:frontend/src/components/board/reviewerSeparationSettings.ts"
     },
     {
       "change": "M",
       "path": "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx",
-      "authority": "M05/M08/R05"
+      "authority": "M05/M08/R05",
+      "matrix_id": "files:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"
+    },
+    {
+      "change": "A",
+      "path": "frontend/src/components/code-traceability/ScopeProgressPanel.tsx",
+      "authority": "M05/M07/A1-05",
+      "matrix_id": "files:lite:frontend/src/components/code-traceability/ScopeProgressPanel.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/guidelines/GuidelineImpactDialog.tsx",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/guidelines/GuidelinesPanel.tsx",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/components/guidelines/GuidelinesPanel.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/guidelines/guidelineEditorShared.ts",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/components/guidelines/guidelineEditorShared.ts"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/guidelines/semanticMetricEditorModel.ts",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts"
     },
     {
       "change": "M",
       "path": "frontend/src/components/help/HelpPanel.tsx",
-      "authority": "M13/M14/R04"
+      "authority": "M13/M14/R04/A1-13",
+      "matrix_id": "files:community:frontend/src/components/help/HelpPanel.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx",
+      "authority": "M03/M08/M13/A1-06",
+      "matrix_id": "files:community:frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx",
-      "authority": "M14/R04"
+      "authority": "M14/R04",
+      "matrix_id": "files:community:frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"
     },
     {
       "change": "A",
       "path": "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx",
-      "authority": "M13"
+      "authority": "M13",
+      "matrix_id": "files:lite:frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx",
-      "authority": "M14/R04"
+      "authority": "M14/R04/A1-13",
+      "matrix_id": "files:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/kanban/CardModal.tsx",
-      "authority": "M05/M08/R05"
+      "authority": "M02/M05/M07/M08/R02/R05/R08/K17/A1-05",
+      "matrix_id": "files:community:frontend/src/components/kanban/CardModal.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/kanban/PathBRemediationPanel.tsx",
+      "authority": "M02/M07/R08/K17",
+      "matrix_id": "files:community:frontend/src/components/kanban/PathBRemediationPanel.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/kanban/__tests__/CardModal.test.tsx",
-      "authority": "M05/M08/R05"
+      "authority": "M05/M08/R05",
+      "matrix_id": "files:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx",
+      "authority": "M02/M07/R08/K17",
+      "matrix_id": "files:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
-      "authority": "M14/R04"
+      "authority": "M14/R04",
+      "matrix_id": "files:community:frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/layout/AgentsModal.tsx",
-      "authority": "M14/R04"
+      "authority": "M14/R04",
+      "matrix_id": "files:community:frontend/src/components/layout/AgentsModal.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/layout/Header.board-settings.test.tsx",
-      "authority": "M14/R04"
+      "authority": "M13/M14/R04",
+      "matrix_id": "files:community:frontend/src/components/layout/Header.board-settings.test.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/layout/Header.tsx",
-      "authority": "M13/M14/R04"
+      "authority": "M03/M08/M13/M14/R02/R04",
+      "matrix_id": "files:community:frontend/src/components/layout/Header.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/quality/QualityPanel.tsx",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "matrix_id": "files:community:frontend/src/components/quality/QualityPanel.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "matrix_id": "files:community:frontend/src/components/quality/__tests__/QualityPanel.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/specs/SpecCoveragePanel.tsx",
+      "authority": "M05/A1-05",
+      "matrix_id": "files:community:frontend/src/components/specs/SpecCoveragePanel.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/specs/SpecModal.tsx",
+      "authority": "M08/R01/A1-06",
+      "matrix_id": "files:community:frontend/src/components/specs/SpecModal.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/specs/SpecValidationPanel.tsx",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "matrix_id": "files:community:frontend/src/components/specs/SpecValidationPanel.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx",
-      "authority": "M06"
+      "authority": "M06",
+      "matrix_id": "files:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx",
+      "authority": "M08/A1-06",
+      "matrix_id": "files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "matrix_id": "files:community:frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/specs/specValidationAvailability.ts",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "matrix_id": "files:community:frontend/src/components/specs/specValidationAvailability.ts"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/traceability/LineageGraphModal.tsx",
+      "authority": "K03/A1-11/A27/A62",
+      "matrix_id": "files:community:frontend/src/components/traceability/LineageGraphModal.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/traceability/LineagePathsPanel.test.tsx",
-      "authority": "M07"
+      "authority": "M07",
+      "matrix_id": "files:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx",
+      "authority": "K03/A1-11/A27/A62",
+      "matrix_id": "files:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx"
     },
     {
       "change": "M",
       "path": "frontend/src/components/traceability/lineageQueryTypes.ts",
-      "authority": "M07"
+      "authority": "M07",
+      "matrix_id": "files:community:frontend/src/components/traceability/lineageQueryTypes.ts"
+    },
+    {
+      "change": "A",
+      "path": "frontend/src/services/__tests__/api.guidelineUnlink.test.ts",
+      "authority": "K07",
+      "matrix_id": "files:lite:frontend/src/services/__tests__/api.guidelineUnlink.test.ts"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/services/api.ts",
+      "authority": "M02/M05/M07/R08/K17/A1-05/A1-12",
+      "matrix_id": "files:community:frontend/src/services/api.ts"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/services/policy-governance-api.test.ts",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/services/policy-governance-api.test.ts"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/services/policy-governance-api.ts",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/services/policy-governance-api.ts"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/types/index.ts",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "matrix_id": "files:community:frontend/src/types/index.ts"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/types/policy-governance.ts",
+      "authority": "A1-13",
+      "matrix_id": "files:community:frontend/src/types/policy-governance.ts"
+    },
+    {
+      "change": "A",
+      "path": "frontend/src/types/scope-progress.ts",
+      "authority": "M05/M07/A1-05",
+      "matrix_id": "files:lite:frontend/src/types/scope-progress.ts"
     }
-  ]
+  ],
+  "scope": "Git paths and blob or mode changes under frontend/src. Behavioral and rendered evidence is tracked separately."
 }

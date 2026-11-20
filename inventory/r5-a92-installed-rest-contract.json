@@ -1,0 +1,532 @@
+{
+  "baseline_openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
+  "baseline_openapi_canonical_sha256": "f3309491f58941298042f896c2243c6492faf86382a0aac48ed5e5612c239378",
+  "installed_openapi_canonical_sha256": "3d043178e12c944f246271f036332adb81caa84992cdfd96014b07ed5cac690e",
+  "baseline_route_registrations": 425,
+  "installed_route_registrations": 457,
+  "preserved_registrations_outside_openapi": [
+    "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
+  ],
+  "baseline_operations": 424,
+  "installed_operations": 456,
+  "removed_operations": [],
+  "added_operations": {
+    "GET:/api/v1/boards/{board_id}/activity": "M02/M14/R08/K15/K17",
+    "GET:/api/v1/boards/{board_id}/architecture/schema": "M02/R08/K09/K17/A1-10",
+    "GET:/api/v1/boards/{board_id}/cards/{card_id}/dependencies": "M02/M14/R08/K15/K17",
+    "GET:/api/v1/boards/{board_id}/me/mentions": "M02/M14/R08/K15/K17",
+    "GET:/api/v1/boards/{board_id}/me/mentions/summary": "M02/M14/R08/K15/K17",
+    "GET:/api/v1/boards/{board_id}/scope-progress": "M05/A1-05",
+    "GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress": "M05/A1-05",
+    "GET:/api/v1/kg/boards/{board_id}/audit/takedown": "M02/M11/R08/K15/K17",
+    "GET:/api/v1/kg/boards/{board_id}/bug-learnings": "M02/M11/R08/K17",
+    "GET:/api/v1/kg/boards/{board_id}/cognitive-pending/items": "M02/M11/M14/R08/K15/K17",
+    "GET:/api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate": "M02/M11/M14/R08/K15/K17",
+    "GET:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar": "M02/M11/M14/R08/K15/K17",
+    "GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context": "M02/M11/R08/K17/A1-04",
+    "GET:/api/v1/kg/boards/{board_id}/decisions/history": "M02/M11/R08/K17/A1-04",
+    "GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives": "M02/M11/R08/K17/A1-04",
+    "GET:/api/v1/kg/boards/{board_id}/export/jsonld": "M02/M11/M14/R08/K15/K17",
+    "GET:/api/v1/kg/boards/{board_id}/related-context": "M02/M11/M14/R08/K15/K17",
+    "GET:/api/v1/kg/health/profile": "M02/M11/R08/K17",
+    "PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation": "M02/M07/R08/K17",
+    "POST:/api/v1/boards/{board_id}/me/mentions/seen": "M02/M14/R08/K15/K17",
+    "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa": "M02/R08/K09/K17/A1-09",
+    "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups": "M02/R08/K09/K17/A1-09",
+    "POST:/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations": "M02/R08/K09/K17/A1-09",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/abort": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/commit": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/edges": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/grounding": "M02/M11/R08/K17",
+    "POST:/api/v1/kg/boards/{board_id}/query/reflective": "M02/M11/M14/R08/K15/K17"
+  },
+  "changed_operations": {
+    "GET:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload": {
+      "pointers": [
+        "/parameters"
+      ],
+      "disposition": "MODIFY",
+      "authority": "A1-10"
+    },
+    "GET:/api/v1/boards/{board_id}/guidelines/export": {
+      "pointers": [
+        "/responses/200/content/application~1json/schema/$ref"
+      ],
+      "disposition": "KEEP",
+      "authority": "DEFAULT KEEP",
+      "identical_resolved_contract_sha256": "97237e0062fb75214231e32e962601347fd9182c0b27357d8961209b38c6c09d"
+    },
+    "GET:/api/v1/default-board-config/versions": {
+      "pointers": [
+        "/description",
+        "/parameters"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M01/M02/R08/K17"
+    },
+    "GET:/api/v1/kg/boards/{board_id}/contradictions": {
+      "pointers": [
+        "/description",
+        "/parameters"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M01/M02/M11/R08/K17"
+    },
+    "GET:/api/v1/me/permissions": {
+      "pointers": [
+        "/description"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M14/R04"
+    },
+    "POST:/api/v1/boards/{board_id}/guidelines/import": {
+      "pointers": [
+        "/requestBody/content/application~1json/schema/$ref"
+      ],
+      "disposition": "MODIFY",
+      "authority": "A1-13"
+    },
+    "POST:/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}": {
+      "pointers": [
+        "/description",
+        "/parameters",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/items",
+        "/responses/200/content/application~1json/schema/type"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/A1-10"
+    }
+  },
+  "baseline_schema_count": 729,
+  "installed_schema_count": 804,
+  "added_schemas": [
+    "AbortConsolidationResponse",
+    "AbortSessionBody",
+    "AddEdgeBody",
+    "AddEdgeCandidateResponse",
+    "AddNodeBody",
+    "AddNodeCandidateResponse",
+    "Adequacy",
+    "AgentMentionsResponse",
+    "AlternativeResult",
+    "AlternativesResponse",
+    "AmendmentCoverageConfirmation",
+    "AmendmentCoverageConfirmationRequest",
+    "AmendmentCoverageConfirmationResponse",
+    "AnnotationRequest",
+    "AnnotationResponse",
+    "ArchitectureAuthoringSchemaResponse",
+    "ArchitectureCopyFollowUp",
+    "ArchitectureCopyFull",
+    "ArchitectureCopyProjection",
+    "ArchitectureCopySummary",
+    "BeginConsolidationResponse",
+    "BeginSessionBody",
+    "BoardActivityPage",
+    "BoardActivityRow",
+    "BoardScopeProgressResponse",
+    "BoardSpecProgressView",
+    "CardDependencyReadResponse",
+    "CardDependencySummary",
+    "CardStatus",
+    "CognitiveItemStatus",
+    "CognitivePendingPageResponse",
+    "CognitivePendingUpdateBody",
+    "CognitivePendingUpdateResponse",
+    "CognitiveReadinessResponse",
+    "CommitConsolidationResponse",
+    "CommitSessionBody",
+    "ConstraintExplanation",
+    "ConstraintExplanationResponse",
+    "ContextHop",
+    "CopyAnsweredSpecQaResponse",
+    "CopySpecMockupsRequest",
+    "CopySpecMockupsResponse",
+    "CoverageBasis",
+    "CriticAction",
+    "DecisionHistoryResponse",
+    "EntityGroundingRequest",
+    "EntityGroundingResponse",
+    "GetSimilarNodesResponse",
+    "GraphExportPage",
+    "GuidelineExportAggregateV3",
+    "GuidelineExportRevisionV3",
+    "GuidelineExportV3Request",
+    "GuidelineImportAggregateV3",
+    "GuidelineImportRevisionV3",
+    "GuidelineImportV3Request",
+    "KGEdgeType",
+    "KGNodeResult",
+    "KGNodeType",
+    "LearningResult",
+    "LearningsResponse",
+    "MarkMentionsSeenRequest",
+    "MarkMentionsSeenResponse",
+    "NodeCandidate",
+    "ProposeReconciliationResponse",
+    "PublicEdgeCandidate",
+    "ReconciliationHint",
+    "ReconciliationOperation",
+    "ReflectiveQueryBody",
+    "ReflectiveQueryBudget",
+    "ReflectiveQueryIteration",
+    "ReflectiveQueryProvider",
+    "ReflectiveQueryResponse",
+    "ReflectiveQueryRetrieval",
+    "RelatedContextResponse",
+    "ScopeProgressItemView",
+    "ScopeProgressMetric",
+    "ScopeProgressResponse",
+    "SessionStatus",
+    "SimilarNode",
+    "TakedownTimelineResponse",
+    "UnseenMentionsSummary",
+    "UpdatedCognitivePendingItem"
+  ],
+  "removed_schema_names": {
+    "GuidelineExportAggregateV3-Input": "A1-12/A1-13",
+    "GuidelineExportAggregateV3-Output": "A1-12/A1-13",
+    "GuidelineExportRevisionV3-Input": "A1-12/A1-13",
+    "GuidelineExportRevisionV3-Output": "A1-12/A1-13",
+    "GuidelineExportV3Request-Input": "A1-12/A1-13",
+    "GuidelineExportV3Request-Output": "A1-12/A1-13",
+    "GuidelineMetricRequest": "A1-12"
+  },
+  "changed_schemas": {
+    "BoardSettings": {
+      "authority": "M03/M08/R02",
+      "fields": [
+        {
+          "pointer": "/properties/allow_agent_self_answering/default",
+          "before": false,
+          "after": true
+        },
+        {
+          "pointer": "/properties/reviewer_separation_mode/default",
+          "before": "enforce",
+          "after": "warn"
+        }
+      ]
+    },
+    "CardMove": {
+      "authority": "M07/M08/R05",
+      "fields": [
+        {
+          "pointer": "/properties/completeness/description",
+          "before": "0-100: quanto do trabalho planejado foi implementado (obrigatorio em validation/done).",
+          "after": "0-100: quanto do trabalho planejado foi implementado, quando houver relatorio de execucao."
+        },
+        {
+          "pointer": "/properties/completeness_justification/description",
+          "before": "Justificativa para o score de completeness (obrigatorio em validation/done).",
+          "after": "Justificativa para a pontuacao de completude do relatorio de execucao."
+        },
+        {
+          "pointer": "/properties/conclusion/description",
+          "before": "Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes.",
+          "after": "Resumo do relatorio de execucao ao mover para 'validation' ou 'done'."
+        }
+      ]
+    },
+    "DeliveryReportMove": {
+      "authority": "M07/M08/R05",
+      "fields": [
+        {
+          "pointer": "/properties/completeness/description",
+          "before": "0-100: quanto do trabalho planejado foi implementado (obrigatorio em validation/done).",
+          "after": "0-100: quanto do trabalho planejado foi implementado, quando houver relatorio de execucao."
+        },
+        {
+          "pointer": "/properties/completeness_justification/description",
+          "before": "Justificativa para o score de completeness (obrigatorio em validation/done).",
+          "after": "Justificativa para a pontuacao de completude do relatorio de execucao."
+        },
+        {
+          "pointer": "/properties/conclusion/description",
+          "before": "Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes.",
+          "after": "Resumo do relatorio de execucao ao mover para 'validation' ou 'done'."
+        }
+      ]
+    },
+    "GuidelineRevisionPatchRequest": {
+      "authority": "A1-12",
+      "fields": [
+        {
+          "pointer": "/properties/metrics",
+          "before": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/GuidelineMetricRequest"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics"
+          }
+        }
+      ]
+    },
+    "LineagePathStep": {
+      "authority": "M07",
+      "fields": [
+        {
+          "pointer": "/properties/relation/enum",
+          "before": [
+            "precedes",
+            "derived_from",
+            "belongs_to",
+            "originates_bug",
+            "feeds_ideation",
+            "amendment_of",
+            "affects",
+            "regression_test"
+          ],
+          "after": [
+            "precedes",
+            "derived_from",
+            "belongs_to",
+            "originates_bug",
+            "feeds_ideation",
+            "amendment_of",
+            "affects",
+            "regression_test",
+            "corrects"
+          ]
+        }
+      ]
+    },
+    "PreviewGuidelineImpactRequest": {
+      "authority": "A1-12",
+      "fields": [
+        {
+          "pointer": "/properties/proposed_metric_threshold_overrides",
+          "before": {
+            "patternProperties": {
+              "^[A-Za-z][A-Za-z0-9_.:-]*$": {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 0.0
+              }
+            },
+            "propertyNames": {
+              "maxLength": 128,
+              "minLength": 1
+            },
+            "type": "object",
+            "title": "Proposed Metric Threshold Overrides"
+          }
+        }
+      ]
+    },
+    "SpecDependencyListItemResponse": {
+      "authority": "M02/M03/M08/R08/K15/K17",
+      "fields": [
+        {
+          "pointer": "/properties/source_edition_on_create",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Edition On Create"
+          }
+        },
+        {
+          "pointer": "/properties/source_edition_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Edition On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/source_title_on_create",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Title On Create"
+          }
+        },
+        {
+          "pointer": "/properties/source_title_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Title On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/target_edition_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Edition On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/target_title_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Title On Remove"
+          }
+        }
+      ]
+    },
+    "SpecDependencyRecordResponse": {
+      "authority": "M02/M03/M08/R08/K15/K17",
+      "fields": [
+        {
+          "pointer": "/properties/source_edition_on_create",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Edition On Create"
+          }
+        },
+        {
+          "pointer": "/properties/source_edition_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Edition On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/source_title_on_create",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Title On Create"
+          }
+        },
+        {
+          "pointer": "/properties/source_title_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Title On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/target_edition_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Edition On Remove"
+          }
+        },
+        {
+          "pointer": "/properties/target_title_on_remove",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Title On Remove"
+          }
+        }
+      ]
+    },
+    "SpecValidationConclusionResponse": {
+      "authority": "M03/M04/M08/R01/A1-06",
+      "fields": [
+        {
+          "pointer": "/properties/spec_status/enum",
+          "before": [
+            "approved",
+            "validated"
+          ],
+          "after": [
+            "review",
+            "approved",
+            "validated"
+          ]
+        }
+      ]
+    }
+  },
+  "security_schemes_identical": true,
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+  "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+  "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked."
+}

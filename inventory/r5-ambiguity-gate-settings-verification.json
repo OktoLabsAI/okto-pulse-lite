@@ -162,7 +162,7 @@
     "output/playwright/r5-ambiguity-gates/relaxed-after-restart.png": "321efda2bd2c3dc8161d03446ae39fc2464c5f1aff58949882b179abb53bcaf0"
   },
   "observations": [
-    "Two cold Board graph activation calls returned HTTP 503 during the first session.",
+    "Two Board graph activation calls returned HTTP 503 after settings edits in the first session, between successful activation calls.",
     "The fixture has no Spec checklist binding. The existing route returned HTTP 422 with checklist_board_binding_missing, handled by the client as an unconfigured policy.",
     "A16 remains partial across the board setting inventory."
   ]

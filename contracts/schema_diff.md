@@ -87,3 +87,12 @@ copy counts. The field is optional for direct creates, updates and saved
 responses from before its introduction. The link diagnostic uses the same
 permission-scoped projection as the retained REST read and edit.
 [Spec integration test](../tests/test_lite_mcp_specs.py).
+
+## Installed REST registry and schema diff
+
+The wheel retains the 424 OpenAPI operations and the internal readiness
+requeue registered by the tag. The registry adds 32 operations classified in
+the change matrix. The whole-surface diff lists changed declarations and
+records the before and after values for the nine modified component schemas.
+It also resolves the guideline export references and compares their wire
+shape. [Installed REST diff](../inventory/r5-a92-installed-rest-contract.json).

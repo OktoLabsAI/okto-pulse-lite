@@ -23,6 +23,35 @@ UI, REST, MCP and storage deltas with the matrix and completes the associated
 test runs.
 [Code intelligence baseline and test scope](docs/CODE_INTELLIGENCE_PRESERVATION.md).
 
+The current candidate retains all 736 original frontend source paths. The
+audit matched 685 identical paths, 51 modifications and 5 additions to the
+pinned tag and matrix. The installed REST registry retains all 425 original
+operations, including the internal readiness requeue outside OpenAPI, and
+registers 32 classified additions. Six declaration changes use MODIFY rows.
+The seventh, the original guideline export, resolves to the same wire schema.
+The same wheel exposes 19 public MCP tools and retains all 290 original tool
+registrations internally. These checks cover source paths and registered
+contracts. Functional qualification remains open under A92.
+[Frontend source audit](inventory/ui-preservation-source.json) ·
+[Installed REST diff](inventory/r5-a92-installed-rest-contract.json) ·
+[Installed MCP crosswalk](inventory/r5-installed-mcp-crosswalk.json).
+
+The same wheel preserved all 1,043 SQLite objects from the tag through three
+additive copy upgrades to format 411. Starting it with a disposable legacy
+home returned `STORE_INCOMPATIBLE` and kept its file list and database hash.
+The installed and restored Board graph catalogs match the tagged catalog at
+97 tables and 11 embedding spaces. The explicit-init fixture additionally
+verified 11 Global Discovery tables and four embedding spaces after a full
+backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
+
+The frozen Community run at `8971081d` reached pytest shutdown with its file
+descriptors exhausted and could not write JUnit. The replacement run uses
+fixed sources and a new process per group of whole test files. It collected
+7,860 cases across 33 groups under the broad test selection. The first
+group passed all 255 cases and wrote its JUnit. Fourteen e2e or stress cases
+remain outside that selection. Core was still running at this checkpoint.
+[Community test run and logs](inventory/r5-community-sharded-qualification.json).
+
 A69 passed on the installed wheel. A board-assigned agent used the native REST
 operations to register a workspace fingerprint and code evidence. The stored
 fields, currentness and source-role counts matched the same synthetic Git
@@ -934,8 +963,9 @@ allowed both subjects to reach Done in their current editions. The Refinement
 recorded its assessment and completed directly from Review. The installed
 exercise used REST for assessment records and transitions. Focused runs passed
 63 backend, 30 Core gate and 99 frontend tests. A16 remains partial across the
-full setting inventory. Two cold Board activation requests returned HTTP 503
-during the first Chromium run. The gate edits and transitions succeeded.
+full setting inventory. Two Board activation requests returned HTTP 503
+after settings edits in the first Chromium run. Other activation calls,
+the gate edits and the transition checks succeeded.
 [Ambiguity gate verification](inventory/r5-ambiguity-gate-settings-verification.json).
 
 A23 and A84 passed on the pinned baseline and the installed Lite wheel.

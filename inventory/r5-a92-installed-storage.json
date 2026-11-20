@@ -1,0 +1,343 @@
+{
+  "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+  "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+  "scope": "Tagged disposable fixtures and separate installed wheel homes. Full recovery wrote into two new disposable homes.",
+  "sqlite": {
+    "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "scope": "SQLite schema and verified copy upgrades using disposable test artifacts.",
+    "databases": {
+      "baseline": {
+        "version": 408,
+        "schema_sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+        "database_sha256": "339c75c2ae6bb2757f873b118648c81242ffdc049355781269093013486c2b66"
+      },
+      "installed": {
+        "version": 411,
+        "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "database_sha256": "764f64ce0b7e64912876f8aec46e63dc2baa9ad62c764068a62e3cc2e679ae20"
+      },
+      "restored": {
+        "version": 411,
+        "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "database_sha256": "3b00bced1ef30cb49be66b6dae9fbd7c0b7010274c8cd62a6980480d6f04050f"
+      }
+    },
+    "baseline_objects_preserved": 1043,
+    "installed_objects": 1058,
+    "removed_or_changed_baseline_objects": 0,
+    "baseline_startup_refusal": {
+      "exit_code": 2,
+      "reason": "STORE_INCOMPATIBLE",
+      "database_sha256_before_and_after": "339c75c2ae6bb2757f873b118648c81242ffdc049355781269093013486c2b66",
+      "home_paths_before_and_after": [
+        "data",
+        "data/pulse.db"
+      ]
+    },
+    "steps": [
+      {
+        "source_version": 408,
+        "target_version": 409,
+        "authority": [
+          "M01",
+          "M05",
+          "M12",
+          "R03",
+          "A1-05"
+        ],
+        "target_schema_sha256": "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4",
+        "unchanged_schema_objects": 1043,
+        "preserved_tables": 168,
+        "preserved_tables_sha256": "95c7d93bace51332b6b6d7980135bf52381c7d6c11874637f3798825a76bdc91",
+        "source_database_unchanged": true,
+        "added_objects": [
+          {
+            "kind": "index",
+            "name": "ix_lite_progress_board",
+            "table": "lite_progress_results"
+          },
+          {
+            "kind": "index",
+            "name": "ix_lite_progress_card",
+            "table": "lite_progress_results"
+          },
+          {
+            "kind": "table",
+            "name": "lite_mutation_receipts",
+            "table": "lite_mutation_receipts"
+          },
+          {
+            "kind": "table",
+            "name": "lite_progress_results",
+            "table": "lite_progress_results"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_mutation_receipt_delete",
+            "table": "lite_mutation_receipts"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_mutation_receipt_update",
+            "table": "lite_mutation_receipts"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_progress_scope_insert",
+            "table": "lite_progress_results"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_progress_scope_update",
+            "table": "lite_progress_results"
+          }
+        ]
+      },
+      {
+        "source_version": 409,
+        "target_version": 410,
+        "authority": [
+          "M06",
+          "M07",
+          "M12"
+        ],
+        "target_schema_sha256": "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988",
+        "unchanged_schema_objects": 1051,
+        "preserved_tables": 170,
+        "preserved_tables_sha256": "c03f4a748e16cafea091ab11a69c8085786786b848e7f42c37f6ace98f856039",
+        "source_database_unchanged": true,
+        "added_objects": [
+          {
+            "kind": "index",
+            "name": "ix_lite_corrective_origin",
+            "table": "lite_corrective_links"
+          },
+          {
+            "kind": "index",
+            "name": "ix_lite_corrective_spec",
+            "table": "lite_corrective_links"
+          },
+          {
+            "kind": "index",
+            "name": "ux_lite_corrective_bug_active",
+            "table": "lite_corrective_links"
+          },
+          {
+            "kind": "table",
+            "name": "lite_corrective_links",
+            "table": "lite_corrective_links"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_corrective_history_update",
+            "table": "lite_corrective_links"
+          },
+          {
+            "kind": "trigger",
+            "name": "trg_lite_corrective_scope_insert",
+            "table": "lite_corrective_links"
+          }
+        ]
+      },
+      {
+        "source_version": 410,
+        "target_version": 411,
+        "authority": [
+          "M05",
+          "M08",
+          "M12",
+          "A1-07"
+        ],
+        "target_schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "unchanged_schema_objects": 1057,
+        "preserved_tables": 171,
+        "preserved_tables_sha256": "8dfbb1fb8704e78721939309e8f8491eb61c896d2a39ed065d83bfbd0f577650",
+        "source_database_unchanged": true,
+        "added_objects": [
+          {
+            "kind": "table",
+            "name": "lite_card_progress_revisions",
+            "table": "lite_card_progress_revisions"
+          }
+        ]
+      }
+    ],
+    "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+    "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203"
+  },
+  "grafx_auto_init": {
+    "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+    "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+    "grafx_version": "0.0.8",
+    "scope": "Physical tables, embedding spaces and recovery contracts opened read-only on copies.",
+    "homes": {
+      "baseline": {
+        "board": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        },
+        "global_discovery": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 1,
+          "tables": 11,
+          "node_tables": 4,
+          "relationship_tables": 7,
+          "embedding_spaces": 4,
+          "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+          "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+        }
+      },
+      "installed": {
+        "board": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        }
+      },
+      "initialized": {
+        "board": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        },
+        "global_discovery": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 1,
+          "tables": 11,
+          "node_tables": 4,
+          "relationship_tables": 7,
+          "embedding_spaces": 4,
+          "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+          "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+        }
+      },
+      "restored": {
+        "board": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        }
+      }
+    }
+  },
+  "grafx_explicit_init": {
+    "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+    "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+    "grafx_version": "0.0.8",
+    "scope": "Physical tables, embedding spaces and recovery contracts opened read-only on copies.",
+    "homes": {
+      "baseline": {
+        "board": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        },
+        "global_discovery": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 1,
+          "tables": 11,
+          "node_tables": 4,
+          "relationship_tables": 7,
+          "embedding_spaces": 4,
+          "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+          "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+        }
+      },
+      "installed": {
+        "board": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        },
+        "global_discovery": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 1,
+          "tables": 11,
+          "node_tables": 4,
+          "relationship_tables": 7,
+          "embedding_spaces": 4,
+          "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+          "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+        }
+      },
+      "initialized": {
+        "board": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        },
+        "global_discovery": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 1,
+          "tables": 11,
+          "node_tables": 4,
+          "relationship_tables": 7,
+          "embedding_spaces": 4,
+          "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+          "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+        }
+      },
+      "restored": {
+        "board": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 0,
+          "tables": 97,
+          "node_tables": 12,
+          "relationship_tables": 85,
+          "embedding_spaces": 11,
+          "catalog_sha256": "b2dd97507104423803722a964a2ced913701c9f8a9f319cef2210b87e3278f45",
+          "logical_schema_sha256": "f37c4c9481e0c8e7b1ba95a2c9abd0fb2f349b3592f5f606db9c76d2a77d6122"
+        },
+        "global_discovery": {
+          "catalogs_checked": 1,
+          "copies_checkpointed": 1,
+          "tables": 11,
+          "node_tables": 4,
+          "relationship_tables": 7,
+          "embedding_spaces": 4,
+          "catalog_sha256": "3f00156d9183f495bdd4d1d814cb9c13629b726d11403ccd6e434f8ad9949025",
+          "logical_schema_sha256": "4f2c60ca7f768aefe3b9e0de6e2bc00fc1a6eb4dd5c75111aa88b20fd7153e1b"
+        }
+      }
+    }
+  },
+  "grafx_scope": "The serve-created fixture had a materialized Board graph. The explicit-init fixture had Board and Global Discovery graphs. Both were backed up and restored to new homes."
+}
