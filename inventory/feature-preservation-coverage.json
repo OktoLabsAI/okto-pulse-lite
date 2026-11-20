@@ -2,10 +2,9 @@
   "total_inventory": 30318,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26727,
-    "MODIFY": 3588,
-    "REMOVE": 3,
-    "UNDECIDED_BLOCKING": 0
+    "KEEP": 26725,
+    "MODIFY": 3590,
+    "REMOVE": 3
   },
   "surfaces": {
     "A1-01": {
@@ -2564,7 +2563,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/routed_board_graph_composition.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-grafx-query-reader-preparation.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/routed_board_graph_facades.py": {
       "disposition": "MODIFY",
@@ -24016,7 +24017,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/routed_board_graph_composition.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-grafx-query-reader-preparation.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/routed_board_graph_facades.py": {
       "disposition": "MODIFY",
@@ -27765,8 +27768,10 @@
       "evidence": []
     },
     "files:community:tests/test_routed_board_graph_composition.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-grafx-query-reader-preparation.json"
+      ]
     },
     "files:community:tests/test_routed_board_graph_facades.py": {
       "disposition": "KEEP",
@@ -63432,7 +63437,9 @@
     },
     "test_baseline:community:tests/test_routed_board_graph_composition.py#test_coverage_cold_readers_never_open_checkpoint_or_prepare": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-grafx-query-reader-preparation.json"
+      ]
     },
     "test_baseline:community:tests/test_routed_board_graph_composition.py#test_coverage_unconfigured_readers_report_configuration_without_opening": {
       "disposition": "KEEP",
@@ -63447,8 +63454,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_routed_board_graph_composition.py#test_first_reader_join_checkpoints_transparently_when_wal_is_ahead": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-grafx-query-reader-preparation.json"
+      ]
     },
     "test_baseline:community:tests/test_routed_board_graph_composition.py#test_grafx_common_write_fence_rejects_stale_route": {
       "disposition": "KEEP",

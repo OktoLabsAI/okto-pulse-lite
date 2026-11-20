@@ -1,0 +1,41 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "lifecycle_prepare_method_matches_pinned_before_change": true,
+  "source_commit": "60a55f8d4a63f534a59c96b889681e4fc132bbea",
+  "authority": [
+    "M01",
+    "K15",
+    "K17"
+  ],
+  "native_probe": {
+    "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+    "pool_reason": "pool_open_failed",
+    "cause_type": "GrafxUnsupportedOperation",
+    "read_only": true,
+    "cause_message": "A read-only open cannot prove a checkpoint-complete database from commit.state and the WAL. Open writable, run recovery and checkpoint, then reopen read-only. [code=unsupported_operation retryable=False]"
+  },
+  "before": {
+    "passed": 1,
+    "failed": 1,
+    "errors": 0,
+    "seconds": 4.458,
+    "junit_sha256": "9bf7d0d36711d71de9318057e1ec6f366f00d7aef1b93d22c5d70cd50c3d1262"
+  },
+  "after": {
+    "passed": 79,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 31.25,
+    "junit_sha256": "e7cc0b6c8bddec98d92fb1b2ca7d75db759baa1ee3f3904c05a497dc80f61986"
+  },
+  "verified": [
+    "Foreground and lifecycle reader preparation recover a checkpoint-incomplete join.",
+    "Recovery retries the selected reader under the existing write fence.",
+    "Coverage cannot open a cold participant, acquire a writer or checkpoint.",
+    "Activation observation and KG authorization remain qualified."
+  ],
+  "full_learning_rerun": "in progress",
+  "coverage_matrix_rows_linked": 5,
+  "original_stores_used": false
+}

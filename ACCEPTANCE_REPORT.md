@@ -424,6 +424,16 @@ Grafx pool failures reproduced. The authored-Learning debt recovery case
 passed by itself and immediately after all 16 history tests. History alone
 did not reproduce the combined-run failure.
 [Learning isolation evidence](inventory/r5-learning-scope-history-reconciliation.json).
+
+The Grafx connector traced a reader refusal to a WAL that was ahead of the
+checkpoint. Lifecycle preparation used a separate reader open from the
+foreground path and could leave the generation without a prepared reader.
+Both paths now use the same fenced checkpoint recovery for that native
+condition. Coverage still uses existing readers only. The lifecycle case
+failed before the change and passed afterward with the 79 focused tests.
+The five-module Learning rerun is underway.
+[Grafx reader preparation evidence](inventory/r5-grafx-query-reader-preparation.json).
+
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field

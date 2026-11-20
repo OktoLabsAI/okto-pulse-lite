@@ -87,6 +87,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_routed_board_graph_composition.py": {
+        "test_first_reader_join_checkpoints_transparently_when_wal_is_ahead",
+    },
     "tests/test_commit_coordinator.py": {
         "test_instructions_drop_manual_serialisation_line", "test_version_pinned_in_pyproject",
     },
@@ -955,6 +958,12 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("community", "src/okto_pulse/community/adapters/routed_board_graph_composition.py"): (
+        "M01/K15/K17", "Prepare cold Grafx reader lanes through the existing fenced checkpoint recovery.",
+    ),
+    ("community", "tests/test_routed_board_graph_composition.py"): (
+        "M01/K15/K17", "Verify checkpoint recovery for both foreground and lifecycle reader admission.",
+    ),
     **{
         ("core", f"tests/{name}"): (
             "M01/K17/A1-01", "Resolve the actual Core source and preserve the original source-acquisition checks.",
