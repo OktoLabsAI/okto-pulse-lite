@@ -7,18 +7,13 @@ Local First reader registration and shutdown hook for ``kg_events_hub``.
 from __future__ import annotations
 
 import ast
-from pathlib import Path
+from inspect import getsource
+
+import pulse_lite.main as community_main
 
 
 def test_combined_lifespan_registers_and_shutdowns_kg_events_hub() -> None:
-    source = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "community"
-        / "main.py"
-    ).read_text(encoding="utf-8")
-    tree = ast.parse(source)
+    tree = ast.parse(getsource(community_main))
 
     combined = next(
         node

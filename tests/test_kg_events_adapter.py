@@ -5,12 +5,13 @@ from __future__ import annotations
 import ast
 import asyncio
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
+from inspect import getsource
 
 import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+import pulse_lite.adapters.kg_events as kg_events_adapter
 from pulse_lite.adapters.kg_events import (
     CommunityKGEventsReader,
     cancel_safe_community_session_scope,
@@ -230,15 +231,7 @@ def test_registration_composes_the_public_core_port() -> None:
 
 
 def test_local_reader_does_not_reach_into_core_database_infrastructure() -> None:
-    source_path = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "community"
-        / "adapters"
-        / "kg_events.py"
-    )
-    tree = ast.parse(source_path.read_text(encoding="utf-8"))
+    tree = ast.parse(getsource(kg_events_adapter))
     imported_modules = {
         node.module
         for node in ast.walk(tree)
