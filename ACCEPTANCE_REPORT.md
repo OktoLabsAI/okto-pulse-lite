@@ -509,6 +509,25 @@ after an application restart. The OpenAPI comparison covers the added query
 parameters and the existing response contract.
 [Version history evidence](inventory/r5-default-board-version-pages.json).
 
+Five more default-board configuration operations now have field-level REST
+mappings. The paired tests compared the active template, the applied board
+diff and typed missing-resource responses. They created templates with the
+same settings, immutable Guideline revision and Design System version, then
+verified single-active behavior and retained history through activation and
+deactivation. Nine Core tests passed on each revision. The related R5 suite
+passed 48 tests. The installed OpenAPI matched the pinned operations and
+their referenced schemas.
+[Default-board administration evidence](inventory/r5-default-board-administration-verification.json).
+
+The Resource Gate summary, N/A mark and N/A clear have field-level REST
+mappings. The paired test verified the missing-justification response,
+effective marker, warning, exact cleared count, and updated summary. It
+read both persisted marks to confirm actor, provenance, justification and
+clear reason. Seven Core tests passed on each revision, including the board
+share write denial. The installed OpenAPI matched all three pinned operations
+and their referenced schemas.
+[Resource Gate evidence](inventory/r5-resource-gate-rest-verification.json).
+
 The Board-scoped agent mention routes preserve personal comment and Q&A
 mentions, seen history and the unread summary. The SQLite test compared
 the native MCP responses and confirmed literal name matching, including

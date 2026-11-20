@@ -1,0 +1,118 @@
+{
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_tests_commit": "21b3e4bdf5908e5fa658e953fc078658400e8b19",
+  "runtime_code_equivalent_to_verified_wheel_reference": "ea7f024e3a74400850ba70a70a8cddaf45a11075",
+  "original_stores_used": false,
+  "authority": [
+    "M02",
+    "R08",
+    "K17",
+    "A44",
+    "A92"
+  ],
+  "pinned_core": {
+    "passed": 9,
+    "seconds": 135.451,
+    "junit_sha256": "997105d4c38627ba6fe1f2615841b9bdc7a0219b86be195fb1ddc3bfb5170521"
+  },
+  "r5_core": {
+    "passed": 9,
+    "seconds": 143.37,
+    "junit_sha256": "d8d9690d18ab662bffee4ebef0bcdc3dd37f93e41b4cc15614f67d00b5b06f06"
+  },
+  "r5_related_suite_prior_test_revision": {
+    "passed": 48,
+    "seconds": 764.621,
+    "junit_sha256": "c86079725b12b1cd984f1697650ac097c7f3e540b5ee92eab742758a6b806c92"
+  },
+  "pagination_report": "inventory/r5-default-board-version-pages.json",
+  "verified_behavior": {
+    "exact_active_configuration_and_applied_board_diff": true,
+    "missing_board_code_and_message": true,
+    "same_template_settings_and_refs_in_both_writes": true,
+    "ignored_only_generated_template_ids_versions_and_timestamps": true,
+    "pinned_global_guideline_revision_and_design_system_version": true,
+    "single_activated_version_and_absent_state": true,
+    "both_deactivation_paths_preserve_complete_version_history": true,
+    "typed_404_for_unknown_activation_and_deactivation_template": true
+  },
+  "installed_openapi": {
+    "wheel_sha256": "e697de70b0e064d62f475bc5d17c6ba7e3fb67255ac7e7dd6e940bc37f108784",
+    "pinned_openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
+    "raw_comparison_sha256": "91df1d72b6e74c18ef0b4954568fd9767a1319ddd56b37cbee176743331ffa19",
+    "operations": {
+      "GET /api/v1/default-board-config/active": {
+        "operation_identical": true,
+        "referenced_components_identical": true,
+        "canonical_operation_sha256": "cb5f9f95b4ab818e2798c5e2d22d9b6d595263afd9ec5308e346efa7fc9166ba"
+      },
+      "GET /api/v1/boards/{board_id}/default-config-diff": {
+        "operation_identical": true,
+        "referenced_components_identical": true,
+        "canonical_operation_sha256": "319f1a84da6824301d69d4c4cd902a70ffaf465759dd5f942e4b128df1630cf4"
+      },
+      "POST /api/v1/default-board-config/versions": {
+        "operation_identical": true,
+        "referenced_components_identical": true,
+        "canonical_operation_sha256": "3718bff8523ccbe43c0553277745a23a859d60b3394a4e9a47818a1b96c53fb3"
+      },
+      "POST /api/v1/default-board-config/versions/{template_id}/activate": {
+        "operation_identical": true,
+        "referenced_components_identical": true,
+        "canonical_operation_sha256": "73d653fbf970e4efb24b2818362a9e6df02c85209822023530c392bea560e831"
+      },
+      "POST /api/v1/default-board-config/versions/{template_id}/deactivate": {
+        "operation_identical": true,
+        "referenced_components_identical": true,
+        "canonical_operation_sha256": "399b5cfb9bd01b5e86b5b762d97ea40987d266cf0237a1c9e7e1dfd3040f83b3"
+      }
+    }
+  },
+  "destinations": {
+    "okto_pulse_activate_default_board_config_version": {
+      "route": "POST /api/v1/default-board-config/versions/{template_id}/activate",
+      "input_field_mapping": {
+        "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+        "template_id": "path.template_id. Activation updates the single active version for its scope"
+      },
+      "paired_test": "upstream/core/tests/test_default_board_config_api.py::test_mcp_twin_create_and_activate_version"
+    },
+    "okto_pulse_create_default_board_config_version": {
+      "route": "POST /api/v1/default-board-config/versions",
+      "input_field_mapping": {
+        "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+        "scope": "body.scope, defaults to global",
+        "settings_payload": "body.settings_payload, validated as BoardSettings. Set operator-owned gate defaults explicitly when carrying them forward",
+        "guideline_default_refs": "body.guideline_default_refs with exact immutable global revision pins and optional priority",
+        "design_system_default_ref": "body.design_system_default_ref with Design System identity, version, snapshot and gate mode",
+        "activate": "body.activate, defaults to false"
+      },
+      "paired_test": "upstream/core/tests/test_default_board_config_api.py::test_mcp_twin_create_and_activate_version"
+    },
+    "okto_pulse_deactivate_default_board_config_version": {
+      "route": "POST /api/v1/default-board-config/versions/{template_id}/deactivate",
+      "input_field_mapping": {
+        "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+        "template_id": "path.template_id. Deactivation retains the version record"
+      },
+      "paired_test": "upstream/core/tests/test_default_board_config_api.py::test_mcp_twin_create_and_activate_version"
+    },
+    "okto_pulse_get_active_default_board_config": {
+      "route": "GET /api/v1/default-board-config/active",
+      "input_field_mapping": {
+        "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+        "scope": "query.scope, defaults to global"
+      },
+      "paired_test": "upstream/core/tests/test_default_board_config_api.py::test_mcp_twin_active_versions_and_diff"
+    },
+    "okto_pulse_get_board_default_config_diff": {
+      "route": "GET /api/v1/boards/{board_id}/default-config-diff",
+      "input_field_mapping": {
+        "board_id": "path.board_id, scoped to the accessible Board"
+      },
+      "paired_test": "upstream/core/tests/test_default_board_config_api.py::test_mcp_twin_active_versions_and_diff"
+    }
+  },
+  "coverage_matrix_rows_linked": 59
+}

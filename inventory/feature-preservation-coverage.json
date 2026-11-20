@@ -2,8 +2,8 @@
   "total_inventory": 30315,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26758,
-    "MODIFY": 3554,
+    "KEEP": 26754,
+    "MODIFY": 3558,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -182,7 +182,9 @@
     },
     "api_routes:community:DELETE:/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable/{resource_type}": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "api_routes:community:DELETE:/api/v1/specs/{spec_id}": {
       "disposition": "KEEP",
@@ -422,7 +424,9 @@
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/default-config-diff": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/design-system": {
       "disposition": "KEEP",
@@ -674,7 +678,9 @@
     },
     "api_routes:community:GET:/api/v1/default-board-config/active": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/default-board-config/export": {
       "disposition": "KEEP",
@@ -992,7 +998,9 @@
     },
     "api_routes:community:GET:/api/v1/resource-gate/{entity_type}/{entity_id}": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/resource-gate/{entity_type}/{entity_id}/effective-resources": {
       "disposition": "KEEP",
@@ -1472,15 +1480,21 @@
     },
     "api_routes:community:POST:/api/v1/default-board-config/versions": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/default-board-config/versions/{template_id}/activate": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/default-board-config/versions/{template_id}/deactivate": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/default-board-configurations/{template_id}/design-system": {
       "disposition": "KEEP",
@@ -1644,7 +1658,9 @@
     },
     "api_routes:community:POST:/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/architecture": {
       "disposition": "MODIFY",
@@ -34718,7 +34734,9 @@
     },
     "files:core:tests/test_default_board_config_api.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "files:core:tests/test_default_board_config_forward_only.py": {
       "disposition": "KEEP",
@@ -37525,8 +37543,10 @@
       "evidence": []
     },
     "files:core:tests/test_resource_gate_mcp.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "files:core:tests/test_resource_gate_na_inheritance.py": {
       "disposition": "MODIFY",
@@ -44420,7 +44440,9 @@
     },
     "mcp_tools:core:okto_pulse_activate_default_board_config_version": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_add_api_contract": {
       "disposition": "MODIFY",
@@ -44560,7 +44582,9 @@
     },
     "mcp_tools:core:okto_pulse_clear_resource_not_applicable": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_confirm_amendment_coverage": {
       "disposition": "MODIFY",
@@ -44592,7 +44616,9 @@
     },
     "mcp_tools:core:okto_pulse_create_default_board_config_version": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_create_design_system": {
       "disposition": "MODIFY",
@@ -44632,7 +44658,9 @@
     },
     "mcp_tools:core:okto_pulse_deactivate_default_board_config_version": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_delete_architecture_design": {
       "disposition": "MODIFY",
@@ -44736,7 +44764,9 @@
     },
     "mcp_tools:core:okto_pulse_get_active_default_board_config": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_get_activity_log": {
       "disposition": "MODIFY",
@@ -44768,7 +44798,9 @@
     },
     "mcp_tools:core:okto_pulse_get_board_default_config_diff": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_get_board_design_system": {
       "disposition": "MODIFY",
@@ -44916,7 +44948,9 @@
     },
     "mcp_tools:core:okto_pulse_get_resource_gate_summary": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_get_semantic_guideline_assessment": {
       "disposition": "MODIFY",
@@ -45310,7 +45344,9 @@
     },
     "mcp_tools:core:okto_pulse_mark_resource_not_applicable": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_merge_topics": {
       "disposition": "MODIFY",
@@ -74572,197 +74608,292 @@
     },
     "test_baseline:core:tests/test_default_board_config_api.py#test_diff_native_board_without_template_reports_no_snapshot": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_api.py#test_empty_snapshot_is_distinct_from_absent_and_not_comparable": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_api.py#test_get_active_none_when_no_template": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_api.py#test_get_active_rejects_corrupt_persisted_checklist_mode": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_api.py#test_mcp_twin_active_versions_and_diff": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_api.py#test_mcp_twin_create_and_activate_version": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_api.py#test_mcp_version_history_uses_bounded_adjacent_pages": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-default-board-version-pages.json"
+        "inventory/r5-default-board-version-pages.json",
+        "inventory/r5-default-board-administration-verification.json"
       ]
     },
     "test_baseline:core:tests/test_default_board_config_api.py#test_ts_a0d901b3_snapshot_presence_and_empty_template_exact_oracles": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_api.py#test_ts_dc86816b_admin_surface_active_history_and_diff": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_forward_only.py#test_board_reads_effective_guidelines_via_links_and_inline": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_forward_only.py#test_default_state_is_derived_from_template_refs_not_a_flag": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_forward_only.py#test_existing_links_survive_default_removal_and_new_board_excludes_it": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_forward_only.py#test_future_template_change_does_not_mutate_existing_links": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_forward_only.py#test_no_parallel_default_store_via_model_introspection": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_guidelines.py#test_active_update_creates_new_version_and_keeps_old_intact": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_guidelines.py#test_active_update_each_change_bumps_version": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_guidelines.py#test_default_state_derived_from_template_not_guideline_flag": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_guidelines.py#test_draft_update_mutates_in_place": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_guidelines.py#test_inline_missing_and_boardscoped_refs_rejected_failclosed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_guidelines.py#test_mcp_twin_list_candidates_and_update_refs": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_materialization.py#test_applied_to_board_audit_is_queryable": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_materialization.py#test_apply_default_guidelines_refuses_duplicates_and_is_idempotent": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_materialization.py#test_board_creation_materializes_links_with_provenance": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_config_materialization.py#test_forced_apply_failure_aborts_transactionally": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_activate_second_template_audits_supersede_of_first": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_create_board_applies_active_template_and_persists_snapshot": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_create_board_without_template_uses_defaults_no_snapshot": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_create_version_rejects_invalid_settings_payload": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_default_guideline_non_global_blocks_activation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_default_guideline_not_found_blocks_activation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_design_system_default_invalid_gate_mode_blocks_activation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_global_audit_events_reconstituible_by_query": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_materialize_default_guidelines_is_idempotent_and_unique": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_no_active_template_materializes_no_guidelines": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_partial_override_wins_and_records_override_summary": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_resolve_active_none_when_no_active_template": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_single_active_per_scope_enforced": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_snapshot_outside_board_settings_and_not_masked_by_boardsettings": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_spec_checklist_default_is_versioned_snapshotted_and_inherited": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_spec_checklist_default_rejects_unknown_modes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_template_change_after_creation_does_not_mutate_existing_board": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_tr11_board_response_contract_exposes_default_config_snapshot": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_ts_3312f7bd_bootstrap_fallback_no_template_no_error": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_ts_cdb70cc0_inline_guideline_default_blocks_activation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_ts_cdb70cc0_valid_template_materializes_global_board_guidelines": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_ts_d3363274_adapter_failure_rolls_back_board_creation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_ts_d45c1602_umbrella_applies_both_defaults_without_parallel_store": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_board_configuration.py#test_ts_dcd56041_template_changes_preserve_boards_created_without_template": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-default-board-administration-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_default_cognitive_policy_authority.py#test_agent_cannot_change_effective_template_cognitive_policy": {
       "disposition": "KEEP",
@@ -93918,7 +94049,9 @@
     },
     "test_baseline:core:tests/test_operational_rest_board_share_scope.py#test_shared_resource_gate_read_does_not_grant_write": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_optional_graph_observations.py#test_new_ports_do_not_import_community_or_database_implementations": {
       "disposition": "KEEP",
@@ -101134,27 +101267,39 @@
     },
     "test_baseline:core:tests/test_resource_gate_api.py#test_resource_gate_coverage_obligations_prefer_direct_snapshots": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_resource_gate_api.py#test_resource_gate_coverage_obligations_use_inherited_when_no_direct_snapshot": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_resource_gate_api.py#test_resource_gate_identity_values_include_copied_card_kb_source": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_resource_gate_api.py#test_resource_gate_spec_coverage_respects_board_setting": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_resource_gate_api.py#test_resource_gate_summary_mark_and_clear_na": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_resource_gate_mcp.py#test_resource_gate_mcp_summary_mark_and_clear_na": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-gate-rest-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_resource_gate_na_inheritance.py#test_ac1_parent_na_inherits_to_child": {
       "disposition": "KEEP",

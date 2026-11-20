@@ -101,12 +101,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "template_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-default-board-administration-verification.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/default-board-config/versions/{template_id}/activate",
+    "rest_field_mapping": {
+      "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+      "template_id": "path.template_id. Activation updates the single active version for its scope"
+    }
   },
   "okto_pulse_add_api_contract": {
     "destination": "pulse_requirement_save",
@@ -3107,15 +3110,18 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "entity_id",
-      "entity_type",
-      "reason",
-      "resource_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-resource-gate-rest-verification.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable/{resource_type}",
+    "rest_field_mapping": {
+      "board_id": "required query.board_id",
+      "entity_type": "path.entity_type, limited to ideation, refinement, spec or card",
+      "entity_id": "path.entity_id within the named board",
+      "resource_type": "path.resource_type",
+      "reason": "optional body.reason. The internal clear reason defaults to cleared"
+    }
   },
   "okto_pulse_confirm_amendment_coverage": {
     "destination": "REST/UI-only",
@@ -3814,16 +3820,19 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "activate",
-      "board_id",
-      "design_system_default_ref",
-      "guideline_default_refs",
-      "scope",
-      "settings_payload"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-default-board-administration-verification.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/default-board-config/versions",
+    "rest_field_mapping": {
+      "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+      "scope": "body.scope, defaults to global",
+      "settings_payload": "body.settings_payload, validated as BoardSettings. Set operator-owned gate defaults explicitly when carrying them forward",
+      "guideline_default_refs": "body.guideline_default_refs with exact immutable global revision pins and optional priority",
+      "design_system_default_ref": "body.design_system_default_ref with Design System identity, version, snapshot and gate mode",
+      "activate": "body.activate, defaults to false"
+    }
   },
   "okto_pulse_create_design_system": {
     "destination": "REST/UI-only",
@@ -4887,12 +4896,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "template_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-default-board-administration-verification.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/default-board-config/versions/{template_id}/deactivate",
+    "rest_field_mapping": {
+      "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+      "template_id": "path.template_id. Deactivation retains the version record"
+    }
   },
   "okto_pulse_delete_architecture_design": {
     "destination": "REST/UI-only",
@@ -6093,12 +6105,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "scope"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-default-board-administration-verification.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/default-board-config/active",
+    "rest_field_mapping": {
+      "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+      "scope": "query.scope, defaults to global"
+    }
   },
   "okto_pulse_get_activity_log": {
     "destination": "REST/UI-only",
@@ -6403,11 +6418,14 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-default-board-administration-verification.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/boards/{board_id}/default-config-diff",
+    "rest_field_mapping": {
+      "board_id": "path.board_id, scoped to the accessible Board"
+    }
   },
   "okto_pulse_get_board_design_system": {
     "destination": "pulse_read",
@@ -8012,17 +8030,21 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "entity_id",
-      "entity_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "limit",
       "target_id",
       "target_type"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-resource-gate-rest-verification.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/resource-gate/{entity_type}/{entity_id}",
+    "rest_field_mapping": {
+      "board_id": "required query.board_id",
+      "entity_type": "path.entity_type, limited to ideation, refinement, spec or card",
+      "entity_id": "path.entity_id within the named board"
+    }
   },
   "okto_pulse_get_semantic_guideline_assessment": {
     "destination": "REST/UI-only",
@@ -13882,15 +13904,18 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "entity_id",
-      "entity_type",
-      "justification",
-      "resource_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-resource-gate-rest-verification.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable",
+    "rest_field_mapping": {
+      "board_id": "required query.board_id",
+      "entity_type": "path.entity_type, limited to ideation, refinement, spec or card",
+      "entity_id": "path.entity_id within the named board",
+      "resource_type": "body.resource_type",
+      "justification": "body.justification. Use body.source_channel=mcp to record native provenance and apply its mandatory-justification rule"
+    }
   },
   "okto_pulse_merge_topics": {
     "destination": "REST/UI-only",

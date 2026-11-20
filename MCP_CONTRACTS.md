@@ -9,6 +9,12 @@ models from the captured 0.4.3 contracts and records the delta in
 [crosswalk](MCP_TOOL_CROSSWALK.csv) traces each baseline tool to its
 replacement, retained application surface or authorized removal.
 
+The generated baseline differences record field mappings for verified native
+REST destinations, including global default-board templates and the complete
+Resource Gate summary and N/A lifecycle. Those Resource Gate routes retain
+the full evidence used by the compact next-action projection.
+[Field-level schema differences](contracts/migration/baseline-schema-diffs.json).
+
 ## Verified read operations
 
 - `pulse_read` resolves a board-scoped entity or context and reads versioned
