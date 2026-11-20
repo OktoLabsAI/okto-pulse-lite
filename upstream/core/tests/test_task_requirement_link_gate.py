@@ -157,7 +157,7 @@ async def test_card_start_requires_direct_requirement_link(db_factory):
     async with db_factory() as db:
         service = CardService(db)
         with pytest.raises(CardOperationError) as exc:
-            await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.STARTED))
+            await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.IN_PROGRESS))
 
     assert exc.value.code == "task_requirement_link_required"
     assert exc.value.facts["required_link_types"] == ["fr", "tr", "rule", "ir", "or"]
@@ -169,10 +169,10 @@ async def test_card_start_allows_structured_fr_link(db_factory):
 
     async with db_factory() as db:
         service = CardService(db)
-        moved = await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.STARTED))
+        moved = await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.IN_PROGRESS))
 
     assert moved is not None
-    assert moved.status == CardStatus.STARTED
+    assert moved.status == CardStatus.IN_PROGRESS
 
 
 @pytest.mark.asyncio
@@ -181,10 +181,10 @@ async def test_card_start_allows_human_card_skip(db_factory):
 
     async with db_factory() as db:
         service = CardService(db)
-        moved = await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.STARTED))
+        moved = await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.IN_PROGRESS))
 
     assert moved is not None
-    assert moved.status == CardStatus.STARTED
+    assert moved.status == CardStatus.IN_PROGRESS
 
 
 @pytest.mark.asyncio
@@ -196,10 +196,10 @@ async def test_card_start_allows_board_skip(db_factory):
 
     async with db_factory() as db:
         service = CardService(db)
-        moved = await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.STARTED))
+        moved = await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.IN_PROGRESS))
 
     assert moved is not None
-    assert moved.status == CardStatus.STARTED
+    assert moved.status == CardStatus.IN_PROGRESS
 
 
 @pytest.mark.asyncio
@@ -207,7 +207,7 @@ async def test_missing_gate_key_uses_current_default_and_requires_link(db_factor
     _, _, card_id = await _seed_card_case(db_factory, board_settings={})
     async with db_factory() as db:
         with pytest.raises(CardOperationError) as exc:
-            await CardService(db).move_card(card_id, USER_ID, CardMove(status=CardStatus.STARTED))
+            await CardService(db).move_card(card_id, USER_ID, CardMove(status=CardStatus.IN_PROGRESS))
     assert exc.value.code == "task_requirement_link_required"
 
 
@@ -258,10 +258,10 @@ async def test_card_without_spec_id_is_out_of_scope_for_requirement_gate(db_fact
 
     async with db_factory() as db:
         service = CardService(db)
-        moved = await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.STARTED))
+        moved = await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.IN_PROGRESS))
 
     assert moved is not None
-    assert moved.status == CardStatus.STARTED
+    assert moved.status == CardStatus.IN_PROGRESS
 
 
 @pytest.mark.asyncio
@@ -288,7 +288,7 @@ async def test_cross_spec_requirement_link_does_not_satisfy_card_gate(db_factory
     async with db_factory() as db:
         service = CardService(db)
         with pytest.raises(CardOperationError) as exc:
-            await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.STARTED))
+            await service.move_card(card_id, USER_ID, CardMove(status=CardStatus.IN_PROGRESS))
 
     assert exc.value.code == "task_requirement_link_required"
 

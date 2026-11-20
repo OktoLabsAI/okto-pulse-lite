@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26655,
-    "MODIFY": 3672,
+    "KEEP": 26644,
+    "MODIFY": 3683,
     "REMOVE": 3
   },
   "surfaces": {
@@ -41071,8 +41071,10 @@
       "evidence": []
     },
     "files:core:tests/test_task_requirement_link_gate.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "files:core:tests/test_task_reviewer_separation.py": {
       "disposition": "MODIFY",
@@ -41171,8 +41173,10 @@
       "evidence": []
     },
     "files:core:tests/test_validation_gates_unchanged.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "files:core:tests/test_validation_override_schema_contract.py": {
       "disposition": "KEEP",
@@ -111087,28 +111091,40 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_card_start_allows_board_skip": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_card_start_allows_human_card_skip": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_card_start_allows_structured_fr_link": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_card_start_requires_direct_requirement_link": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_card_without_spec_id_is_out_of_scope_for_requirement_gate": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_cross_spec_requirement_link_does_not_satisfy_card_gate": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_default_board_config_create_materializes_current_default": {
       "disposition": "KEEP",
@@ -111131,8 +111147,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_missing_gate_key_uses_current_default_and_requires_link": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_settings_patch_materializes_current_default": {
       "disposition": "KEEP",
@@ -112015,12 +112033,16 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_validation_gates_unchanged.py#TestValidationGatesUnchanged.test_submit_spec_validation_has_marker_strings": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "test_baseline:core:tests/test_validation_gates_unchanged.py#TestValidationGatesUnchanged.test_versioned_baseline_hashes_are_unchanged": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-start-validation-reconciliation.json"
+      ]
     },
     "test_baseline:core:tests/test_validation_override_schema_contract.py#test_spec_response_exposes_validation_overrides": {
       "disposition": "KEEP",

@@ -1065,6 +1065,16 @@ actions without changing ledger status, humans can apply and remove skips
 with an audit, and active skips leave canonical debt and DLQ blockers visible.
 [Retained gate test verification](inventory/r5-gate-test-authority-verification.json).
 
+In a second paired run, the pinned Core passed 50 of 77 cases and R5 passed
+58. All nine Spec takedown and six graph-layer cases that failed in the
+earlier frozen Core run passed in the R5 comparison. The Card start tests
+now use the native `in_progress` transition. The Spec validation test pins
+the reviewed gate with Review and Approved as its source states and the
+same native promotion to Validated. The focused regression selection
+passed all 76 cases. Ten shared projection and scenario failures remain
+under review.
+[Card start and Spec validation evidence](inventory/r5-core-start-validation-reconciliation.json).
+
 A23 and A84 passed on the pinned baseline and the installed Lite wheel.
 The native Ideation, Refinement and Spec routes confirmed Knowledge creation,
 listing, preview, deletion and provenance. Chromium created and removed

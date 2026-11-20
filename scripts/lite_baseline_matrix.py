@@ -115,6 +115,19 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_task_requirement_link_gate.py": {
+        "test_card_start_requires_direct_requirement_link",
+        "test_card_start_allows_structured_fr_link",
+        "test_card_start_allows_human_card_skip",
+        "test_card_start_allows_board_skip",
+        "test_missing_gate_key_uses_current_default_and_requires_link",
+        "test_card_without_spec_id_is_out_of_scope_for_requirement_gate",
+        "test_cross_spec_requirement_link_does_not_satisfy_card_gate",
+    },
+    "tests/test_validation_gates_unchanged.py": {
+        "TestValidationGatesUnchanged.test_submit_spec_validation_has_marker_strings",
+        "TestValidationGatesUnchanged.test_versioned_baseline_hashes_are_unchanged",
+    },
     "tests/test_completion_authenticated_delivery.py": {
         "test_signed_test_closeout_separates_product_proof_from_projection",
     },
@@ -1188,6 +1201,12 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "tests/test_task_requirement_link_gate.py"): (
+        "M08/K05/R07", "Exercise the existing requirement-link and Board scope rules on the canonical Card start transition.",
+    ),
+    ("core", "tests/test_validation_gates_unchanged.py"): (
+        "M03/M04/M08/R01/R07/A1-06", "Pin the relocated Spec validation gate with its authorized Review and Approved sources.",
+    ),
     ("community", "tests/test_completion_authenticated_delivery.py"): (
         "M01/K15/A1-05", "Publish the real health probe through native verification after its Card and Spec basis is finalized.",
     ),
