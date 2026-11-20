@@ -41,7 +41,9 @@
     },
     "A1-09": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-design-system-gate-settings-verification.json"
+      ]
     },
     "A1-10": {
       "disposition": "MODIFY",
@@ -7969,7 +7971,9 @@
     },
     "board_setting:design_system_gate_mode": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-design-system-gate-settings-verification.json"
+      ]
     },
     "board_setting:impact_evidence_mode": {
       "disposition": "KEEP",

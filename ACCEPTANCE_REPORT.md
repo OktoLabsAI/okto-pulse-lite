@@ -1042,6 +1042,17 @@ after settings edits in the first Chromium run. Other activation calls,
 the gate edits and the transition checks succeeded.
 [Ambiguity gate verification](inventory/r5-ambiguity-gate-settings-verification.json).
 
+On the installed wheel, Board Config saved Advisory and Blocking for the
+Design System Gate. The native mockup route saved an unchecked mockup in
+Off and returned a warning while saving in Advisory. Blocking returned
+HTTP 422 with `design_system_required` and preserved the Spec version.
+After reopening the same disposable home, Chromium still showed Blocking
+and the same request left the same two mockups in that Spec. The first
+server exceeded its graceful shutdown window. Both phases also recorded
+Board activation HTTP 503 and a checklist binding HTTP 422. Aggregate A16
+remains partial.
+[Design System gate verification](inventory/r5-design-system-gate-settings-verification.json).
+
 The pinned Core passed 53 of 65 cases across six retained gate, readiness and
 Q&A test modules. The prior R5 checkout passed 33, with 12 failures common
 to both controls. The updated R5 passed all 66 cases, including all 12 shared

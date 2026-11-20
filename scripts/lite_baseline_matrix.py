@@ -48,6 +48,7 @@ SPEC_VALIDATION_TEST_EVIDENCE = (
     "tests/test_spec_planning_policy_parity.py"
 )
 GATE_TEST_EVIDENCE = {
+    "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
     "board_setting:delivery_evidence_gate": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
     "board_setting:require_task_validation": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
     "board_setting:require_spec_validation": f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}",
