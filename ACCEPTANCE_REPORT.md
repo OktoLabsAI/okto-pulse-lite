@@ -449,6 +449,18 @@ assignment. The added OpenAPI operation preserved 369 paths and 790 schemas.
 [Board activity evidence](inventory/r5-board-activity-verification.json) and
 [installed OpenAPI diff](inventory/r5-board-activity-openapi-diff.json).
 
+The Discovery tool advertises the Board ID and the other required write
+arguments at the top level. Its conditional schema preserves all six
+create and edit payload variants for Story, Ideation and Refinement.
+The guide explains where the Board and Topic IDs belong. The Specification,
+Execution and Project Resources guides now match their versioned manifest
+entries. Specification and Project Resources have byte limits that cover
+their existing instructions. Ten focused tests passed. The installed wheel
+matched all 38 published tool schemas, read all eight guides through MCP
+and the Board-scoped `pulse_read` fallback, and verified authenticated Topic
+lookup, draft Story creation and readback on a disposable store.
+[Verification evidence](inventory/r5-discovery-envelope-verification.json).
+
 The 18 composed graph tests passed, including ranked canonical decisions
 and Decision supersedence through REST on native Grafx. The 165 graph
 dispatch, authorization, statement policy, native query and cognitive

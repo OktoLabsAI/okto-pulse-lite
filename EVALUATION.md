@@ -1,8 +1,8 @@
 # R5 evaluation
 
-The installed Pulse Lite listener publishes 19 tools and eight guides.
-The smoke measured exact names and schema definitions and authenticated
-a project read before restart, after restart and after restoring a backup.
+The initial installed-wheel audit counted 19 tools and eight guides.
+It measured exact names and schema definitions and authenticated a project
+read before restart, after restart and after restoring a backup.
 [Installed wheel evidence](inventory/lite-ancestry-wheel-verification.json).
 
 | Measured registry | Upstream 0.4.3 | Pulse Lite |

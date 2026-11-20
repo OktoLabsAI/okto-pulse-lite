@@ -1,0 +1,113 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "A41",
+    "A42",
+    "A43"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "wheel_source_commit": "48d3b2a7aa69c66049161d011cddd44d86e5533c",
+  "input_contract": {
+    "previous_implementation": "e5b090b522e0a47731c44bad2f6c6b163cf619ba",
+    "tool": "pulse_discovery_save",
+    "new_top_level_required": [
+      "board_id",
+      "kind",
+      "request_id",
+      "patch"
+    ],
+    "unchanged_validation": {
+      "reconstructed_equivalent_create_edit_branches": 6,
+      "nested_schema_definitions_match": true,
+      "closed_envelope": true,
+      "entity_and_revision_required_together": true
+    },
+    "candidate_validation_sha256": "8e87d85b1e09a79f8fce056266c5f9ae48ad8f0be7133cb1e904dc14a18049fa"
+  },
+  "operational_resources": {
+    "updated_entries": {
+      "specification": {
+        "before": {
+          "version": 3,
+          "sha256": "91c05b363d2b55ab28ee5012481b5feb2e7cbf297751e1115c27a21af4e8f249",
+          "content_bytes": 716,
+          "token_budget": 768
+        },
+        "after": {
+          "version": 4,
+          "sha256": "bfecc983e2ba39eb78289e803a1476655c03b750187830768cf76cf7a4eceb0a",
+          "content_bytes": 1280,
+          "token_budget": 1280
+        }
+      },
+      "execution": {
+        "before": {
+          "version": 4,
+          "sha256": "44633d4a1ef59378c11f2c0cb6d5c39569058a9bd734d47e08fd928f96d2170e",
+          "content_bytes": 551,
+          "token_budget": 768
+        },
+        "after": {
+          "version": 5,
+          "sha256": "0a55cb2a7c4d51b7b14d05ffc69de053666fb34d15b78c5f014adbdad78df2a5",
+          "content_bytes": 760,
+          "token_budget": 768
+        }
+      },
+      "project-resources": {
+        "before": {
+          "version": 4,
+          "sha256": "357a543500af3aac71b2edae0828dc8be5c75ac8837253f7dd2c83d8a5e91475",
+          "content_bytes": 764,
+          "token_budget": 768
+        },
+        "after": {
+          "version": 5,
+          "sha256": "6c3e8cf02bc3b39209a6a048eec818b978839fd5e9474cdf91f732792ce64459",
+          "content_bytes": 2714,
+          "token_budget": 2714
+        }
+      }
+    },
+    "discovery": {
+      "name": "discovery",
+      "uri": "pulse-lite://guides/discovery",
+      "version": 5,
+      "sha256": "6b40df379f9332f9cc02cbe12cd60819a0ec892100175909f85cc3caaf1977d0",
+      "content_bytes": 766,
+      "token_budget": 768
+    }
+  },
+  "source_test_runs": {
+    "tests/test_lite_mcp_discovery.py and tests/test_lite_mcp_host.py": 6,
+    "tests/test_lite_operational_resources.py": 4
+  },
+  "installed_package_manifest": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1473,
+    "payload_sha256": "f0d44ebb6aece12450ec8cb7548f29caa57ec05de7587b5cf70500080aa912dd",
+    "wheel_sha256": "4696a16b41b7159a6794ceb055041701391b9702ca38223a994560d02e5c872a",
+    "installed_member_count": 1477
+  },
+  "benchmark_v2_scoring_check": {
+    "allowed_draft_transitions": [
+      "ready",
+      "triage"
+    ],
+    "previous_baseline_selected": "ready",
+    "previous_baseline_plain_json": false,
+    "ambiguous_fenced_answers_rejected": true
+  },
+  "original_stores_used": false,
+  "authenticated_installed_runtime": {
+    "catalog_count": 19,
+    "resources": 8,
+    "topics": 3,
+    "authenticated_mcp_topic_list_draft_create_and_story_readback": true,
+    "exact_input_and_output_schemas": 38,
+    "native_and_fallback_guides_verified": 8
+  }
+}
