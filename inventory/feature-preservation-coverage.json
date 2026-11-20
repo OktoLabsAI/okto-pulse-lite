@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30316,
+  "total_inventory": 30317,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26748,
-    "MODIFY": 3565,
+    "MODIFY": 3566,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1872,6 +1872,12 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-kg-jsonld-export-verification.json"
+      ]
+    },
+    "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/related-context": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-related-context-verification.json"
       ]
     },
     "api_routes:lite:PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}": {
@@ -36816,7 +36822,9 @@
     },
     "files:core:tests/test_kg_related_context_filters.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-related-context-verification.json"
+      ]
     },
     "files:core:tests/test_kg_relevance_dynamic.py": {
       "disposition": "MODIFY",
@@ -46309,7 +46317,9 @@
     },
     "mcp_tools:core:okto_pulse_kg_get_related_context": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-related-context-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_get_similar_nodes": {
       "disposition": "MODIFY",
@@ -89672,35 +89682,51 @@
     },
     "test_baseline:core:tests/test_kg_related_context_filters.py#TestRoutingToFilteredPath.test_defaults_route_to_legacy": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-related-context-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_related_context_filters.py#TestRoutingToFilteredPath.test_direction_routes_to_filtered": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-related-context-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_related_context_filters.py#TestRoutingToFilteredPath.test_max_depth_1_routes_to_filtered": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-related-context-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_related_context_filters.py#TestRoutingToFilteredPath.test_rel_types_routes_to_filtered": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-related-context-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_related_context_filters.py#TestSignatureContract.test_service_signature": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-related-context-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_related_context_filters.py#TestStoreMethodSignature.test_memory_store_exposes_method": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-related-context-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_related_context_filters.py#TestValidation.test_rejects_invalid_direction": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-related-context-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_related_context_filters.py#TestValidation.test_rejects_invalid_max_depth": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-related-context-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_relevance_dynamic.py#test_cancelled_batch_recompute_preserves_penalty_and_refreshes_base_score": {
       "disposition": "KEEP",

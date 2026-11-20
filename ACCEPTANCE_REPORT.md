@@ -596,8 +596,18 @@ after an application restart. Its OpenAPI added one path and one component
 schema while preserving the 370 paths and 796 schemas from the preceding wheel.
 [JSON-LD export evidence](inventory/r5-kg-jsonld-export-verification.json).
 
+Related graph context is available to an active agent on an assigned Board.
+REST and native MCP returned the same bounded neighborhood and provenance.
+The pinned Core cache reused results when the row limit fell or the confidence
+threshold rose. R5 honors both filters on a warm cache, with or without other
+graph filters. Eight focused Core tests passed on each version, and five REST
+workflow tests passed on R5. The installed wheel verified access controls,
+filtering, a lower row limit on a warm cache, and the same result after restart.
+OpenAPI preserved all 371 existing paths and 797 existing schemas.
+[Related context evidence](inventory/r5-kg-related-context-verification.json).
+
 The latest installed registry check found all 290 retained native tool names,
-19 public Lite tools, and registered REST destinations for 70 verified mappings.
+19 public Lite tools, and registered REST destinations for 71 verified mappings.
 The individual preservation reports record the handler and persistence checks.
 [Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
 

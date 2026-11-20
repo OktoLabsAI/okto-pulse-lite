@@ -29,6 +29,14 @@ as `cursor` to continue until `last_page` is true. Each edge travels with
 the page of its source node.
 [JSON-LD export contract](inventory/r5-kg-jsonld-export-verification.json).
 
+The former related-context tool uses
+`GET /api/v1/kg/boards/{board_id}/related-context` with an active bearer
+credential assigned to that Board. Pass the native `artifact_id` and optional
+`min_confidence`, `max_rows`, `rel_types`, `direction`, `max_depth` and
+`graph_layer` filters. Relationship types accept commas or pipes. The response
+retains the native context hops and provenance.
+[Related context contract](inventory/r5-kg-related-context-verification.json).
+
 ## Verified read operations
 
 - `pulse_read` resolves a board-scoped entity or context and reads versioned

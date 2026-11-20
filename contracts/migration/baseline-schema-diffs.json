@@ -9865,18 +9865,21 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "artifact_id",
-      "board_id",
-      "direction",
-      "graph_layer",
-      "max_depth",
-      "max_rows",
-      "min_confidence",
-      "rel_types"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-related-context-verification.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/kg/boards/{board_id}/related-context",
+    "rest_field_mapping": {
+      "board_id": "path.board_id within the active agent's assigned boards",
+      "artifact_id": "required query.artifact_id. Raw historical references and typed Spec or Card references follow the native contract",
+      "min_confidence": "query.min_confidence, defaults to 0.5",
+      "max_rows": "query.max_rows, defaults to 100",
+      "rel_types": "query.rel_types uses the native comma- or pipe-delimited first-hop relationship names",
+      "direction": "query.direction, defaults to both and filters the first hop",
+      "max_depth": "query.max_depth accepts 1 or 2 and defaults to 2",
+      "graph_layer": "query.graph_layer accepts canonical, working or all. The response reports the applied layer"
+    }
   },
   "okto_pulse_kg_get_similar_nodes": {
     "destination": "pulse_knowledge_search",

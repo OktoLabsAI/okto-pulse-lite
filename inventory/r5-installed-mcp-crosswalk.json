@@ -186,6 +186,9 @@
     "okto_pulse_kg_get_learning_from_bugs": [
       "GET /api/v1/kg/boards/{board_id}/bug-learnings"
     ],
+    "okto_pulse_kg_get_related_context": [
+      "GET /api/v1/kg/boards/{board_id}/related-context"
+    ],
     "okto_pulse_kg_get_similar_nodes": [
       "GET /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar"
     ],
@@ -294,7 +297,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "f070abfd3309720738a12f34e93372a58ddfbe04",
-  "wheel_sha256": "12726a2dbae61929f691707b211fa2d8d7b0b265214f4e53698ce55ef3c2887f",
+  "wheel_source_commit": "9e950700d813d90c25f3c34e1ae21d23f14e57ec",
+  "wheel_sha256": "a7342d73886c87bafc7994d3c49cbae351328018f4d24365d9e926e7bb23a710",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }
