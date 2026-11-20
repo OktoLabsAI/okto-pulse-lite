@@ -14,7 +14,7 @@ A12,graph navigation + minimap + status,PASS,inventory/r5-a1-lineage-verificatio
 A13,zoom/pan/fullscreen,PASS,inventory/r5-a1-lineage-verification.json
 A14,ausência de escrita ao abrir diagrama.,PASS,inventory/r5-a1-lineage-verification.json
 A15,board settings sem perda de campos não removidos,PASS,inventory/r5-installed-board-settings-preservation.json; GATE_MATRIX.csv; inventory/visual-comparison.json
-A16,"gates editáveis, persistentes e efetivos",PARTIAL,inventory/r5-gate-policy-verification.json
+A16,"gates editáveis, persistentes e efetivos",PARTIAL,inventory/r5-gate-policy-verification.json; inventory/r5-ambiguity-gate-settings-verification.json
 A17,duas policies diferentes decidem de forma diferente,PASS,inventory/r5-gate-policy-verification.json
 A18,guidelines CRUD/revisões/escopos,PASS,inventory/r5-guidelines-parity-verification.json
 A19,guidelines entram no contexto,PASS,inventory/r5-guidelines-parity-verification.json

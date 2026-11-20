@@ -921,10 +921,22 @@ Blocking and could move to Done under Advisory. The policy was changed using
 Board Config. Its values, revisions and decisions matched after restarting
 the same wheel. The Bug preview accepted the previously recorded passing
 regression scenario and identified the actual remaining implementation blocker.
-This also verifies A17 and A50. A16 remains partial because the installed
-edit and restart exercise covered the Delivery Evidence Gate control.
+This also verifies A17 and A50. The Delivery Evidence Gate is one of the
+installed controls verified under A16.
 Focused suites passed 121 backend, 169 frontend and two installed Chromium tests.
 [Installed gate verification](inventory/r5-gate-policy-verification.json).
+
+Chromium also enabled both ambiguity gates from Board Config. With a limit of
+3, the existing assessments scored 4 and blocked the Ideation and Refinement
+with HTTP 400. After restart, both controls and both stored assessments retained
+their values and the transitions were still blocked. Raising both limits to 4
+allowed both subjects to reach Done in their current editions. The Refinement
+recorded its assessment and completed directly from Review. The installed
+exercise used REST for assessment records and transitions. Focused runs passed
+63 backend, 30 Core gate and 99 frontend tests. A16 remains partial across the
+full setting inventory. Two cold Board activation requests returned HTTP 503
+during the first Chromium run. The gate edits and transitions succeeded.
+[Ambiguity gate verification](inventory/r5-ambiguity-gate-settings-verification.json).
 
 A23 and A84 passed on the pinned baseline and the installed Lite wheel.
 The native Ideation, Refinement and Spec routes confirmed Knowledge creation,

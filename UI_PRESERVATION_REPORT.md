@@ -264,3 +264,13 @@ verify the atomic change from generation g1 to g2, scope isolation,
 independent Spec failures and accessible phase and freshness labels.
 The 100 warm fixture openings had a maximum of 397.6 ms against the
 one-second bound. [Browser measurements](inventory/r5-readiness-scenario-verification.json).
+
+The installed Chromium run opened both original ambiguity gate controls from
+Board Config, enabled them and set their limits to 3. A new browser session
+displayed both limits at 3 after the server restarted using the same store.
+The same controls then raised the limits to 4. The focused Quality Panel suite
+recorded assessments through the form in both Review and Approved. The installed
+runtime recorded the Review assessment through REST. Two cold Board activation
+requests returned HTTP 503 while the settings and transition calls succeeded.
+[Board Config captures](output/playwright/r5-ambiguity-gates).
+[Installed gate evidence](inventory/r5-ambiguity-gate-settings-verification.json).

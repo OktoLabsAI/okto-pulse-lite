@@ -25,6 +25,7 @@ ADDENDUM_GATE_AUTHORITIES = {
     "human_control_required": "A1-06/A1-07",
 }
 GATE_POLICY_VERIFICATION = "inventory/r5-gate-policy-verification.json"
+AMBIGUITY_GATE_VERIFICATION = "inventory/r5-ambiguity-gate-settings-verification.json"
 SPEC_VALIDATION_TEST_EVIDENCE = (
     "tests/test_lite_completion.py; tests/test_spec_planning_lint_parity.py; "
     "tests/test_spec_planning_policy_parity.py"
@@ -34,6 +35,10 @@ GATE_TEST_EVIDENCE = {
     "board_setting:require_task_validation": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
     "board_setting:require_spec_validation": f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}",
     "board_setting:require_test_task_for_bug": GATE_POLICY_VERIFICATION,
+    "board_setting:require_ideation_ambiguity_gate": AMBIGUITY_GATE_VERIFICATION,
+    "board_setting:max_ideation_ambiguity": AMBIGUITY_GATE_VERIFICATION,
+    "board_setting:require_refinement_ambiguity_gate": AMBIGUITY_GATE_VERIFICATION,
+    "board_setting:max_refinement_ambiguity": AMBIGUITY_GATE_VERIFICATION,
     "gate_contract:spec_validation": f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}",
     "gate_contract:test_card_completion": GATE_POLICY_VERIFICATION,
     "gate_contract:resource_gate": f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}",
