@@ -45,6 +45,14 @@ credential assigned to that Board. Pass the native `artifact_id` and optional
 retains the native context hops and provenance.
 [Related context contract](inventory/r5-kg-related-context-verification.json).
 
+The former cognitive readiness evaluation uses
+`GET /api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate` with an active
+bearer credential assigned to that Board. Pass `source_ref` and optionally
+`kg_generation_id`. The endpoint returns the Core verdict for registered and
+unregistered references. Task and Test references retain the native advisory
+semantics. The route reads the ledger without changing it.
+[Cognitive readiness contract](inventory/r5-kg-cognitive-readiness-evaluation.json).
+
 ## Verified read operations
 
 - `pulse_read` resolves a board-scoped entity or context and reads versioned

@@ -417,6 +417,13 @@ concurrent run reported `pool_open_failed`. Both signed delivery closeout
 cases still fail with `delivery_current_verified_test_and_implementation_required`.
 The two failures reproduced with both original `v0.4.3` distributions
 installed from the pinned repositories.
+
+A full rerun of the five Learning modules with a shorter temporary root
+passed 36 tests. The ten history setup errors cleared, and the same 16
+Grafx pool failures reproduced. The authored-Learning debt recovery case
+passed by itself and immediately after all 16 history tests. History alone
+did not reproduce the combined-run failure.
+[Learning isolation evidence](inventory/r5-learning-scope-history-reconciliation.json).
 The installed MCP audit reconciled all 290 pinned tool names with the
 retained native registry and all 19 published Lite tools with their 38
 versioned schemas. The native schema delta consists of three field
@@ -605,6 +612,15 @@ workflow tests passed on R5. The installed wheel verified access controls,
 filtering, a lower row limit on a warm cache, and the same result after restart.
 OpenAPI preserved all 371 existing paths and 797 existing schemas.
 [Related context evidence](inventory/r5-kg-related-context-verification.json).
+
+Direct cognitive readiness evaluation is available to an active agent on an
+assigned Board. The six REST workflow tests passed. The parity test compared
+registered and unregistered references against native MCP, checked explicit
+and latest generations, and verified the ledger after the reads. The installed
+wheel verified access controls, the canonical Spec reference, and the advisory
+Task verdict. Its OpenAPI added one path and one schema while preserving the
+372 paths and 799 schemas from the preceding wheel.
+[Cognitive readiness evidence](inventory/r5-kg-cognitive-readiness-evaluation.json).
 
 The latest installed registry check found all 290 retained native tool names,
 19 public Lite tools, and registered REST destinations for 75 verified mappings.

@@ -53,5 +53,25 @@
       "tests.test_learning_scoped_materialization": 6
     },
     "scratch_run": true
+  },
+  "debt_recovery_order_checks": {
+    "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+    "target": "test_debt_reconciliation_rolls_back_with_failed_relational_ack",
+    "isolated": {
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 80.084,
+      "junit_sha256": "b5bc8456db1fe68083b1b2c04946fd293ae701a6daad4957b3d9f39aad1b3736"
+    },
+    "after_history": {
+      "passed": 17,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 140.797,
+      "junit_sha256": "fdacdd3cb8ccaf557baea44af14fd96366320ce9a07d44a81cd108eda81e29c8"
+    },
+    "history_alone_reproduced_failure": false,
+    "scratch_run": true
   }
 }

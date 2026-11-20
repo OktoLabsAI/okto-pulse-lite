@@ -175,7 +175,7 @@
       "POST /api/v1/bugs/{bug_id}/cognitive-closure/evaluate"
     ],
     "okto_pulse_kg_evaluate_cognitive_readiness": [
-      "GET /api/v1/kg/{board_id}/cognitive-readiness/items"
+      "GET /api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate"
     ],
     "okto_pulse_kg_explain_constraint": [
       "GET /api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context"
@@ -309,7 +309,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "e35ad849cbb252b904ea6e558107ba476e18d3d6",
-  "wheel_sha256": "68a1bacf81e136bc44d734f6e9c2fe5d904d0a6bc36a196f39d36d1c1e28ba48",
+  "wheel_source_commit": "57d382d6cdcb803fb39cd03e3cc6bd5468ff5ec3",
+  "wheel_sha256": "224701a707d68177d559be8fde35346b494d3c0aec8fbd78f7415405364ff283",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

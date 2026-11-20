@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30317,
+  "total_inventory": 30318,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26727,
-    "MODIFY": 3587,
+    "MODIFY": 3588,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1859,6 +1859,12 @@
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/bug-learnings": {
       "disposition": "MODIFY",
       "evidence": []
+    },
+    "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-cognitive-readiness-evaluation.json"
+      ]
     },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar": {
       "disposition": "MODIFY",
@@ -35307,7 +35313,8 @@
     "files:core:tests/test_cognitive_mcp_tools_s3_2.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-core-qualification-reconciliation.json"
+        "inventory/r5-retained-core-qualification-reconciliation.json",
+        "inventory/r5-kg-cognitive-readiness-evaluation.json"
       ]
     },
     "files:core:tests/test_cognitive_policy_preservation.py": {
@@ -46421,7 +46428,9 @@
     },
     "mcp_tools:core:okto_pulse_kg_evaluate_cognitive_readiness": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cognitive-readiness-evaluation.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_explain_constraint": {
       "disposition": "MODIFY",
@@ -75288,7 +75297,8 @@
     "test_baseline:core:tests/test_cognitive_mcp_tools_s3_2.py#test_evaluate_tool_mirrors_service": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-core-qualification-reconciliation.json"
+        "inventory/r5-retained-core-qualification-reconciliation.json",
+        "inventory/r5-kg-cognitive-readiness-evaluation.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_mcp_tools_s3_2.py#test_list_invalid_filter_400_via_mcp": {
