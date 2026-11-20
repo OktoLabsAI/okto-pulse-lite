@@ -247,6 +247,8 @@ def _predicate(model: Any, item: ApplicationFilter):
         return (
             select(1).select_from(values).where(values.c.value == item.value).exists()
         )
+    if item.operator == "icontains":
+        return column.icontains(item.value, autoescape=True)
     if item.operator == "ilike":
         return column.ilike(item.value)
     raise ValueError(f"unsupported_application_operator:{item.operator}")

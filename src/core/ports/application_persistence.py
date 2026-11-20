@@ -27,6 +27,7 @@ ApplicationOperator = Literal[
     "contains",
     "json_member",
     "ilike",
+    "icontains",
 ]
 
 

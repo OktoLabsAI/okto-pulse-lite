@@ -13,8 +13,9 @@ from contextlib import AsyncExitStack, asynccontextmanager
 
 from fastapi import Depends, HTTPException, Request
 
-from pulse_lite.api.auth_deps import require_code_traceability_principal, require_principal
+from pulse_lite.api.auth_deps import require_agent_principal, require_code_traceability_principal, require_principal
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.domain.realm import LOCAL_REALM_ID
 from core.ports.authentication import Principal
 from core.ports.scheduler import SchedulerControl
 from core.repositories import PulseUnitOfWork, UnitOfWorkFactory
@@ -84,6 +85,24 @@ async def get_code_traceability_unit_of_work(
                 "details": {},
                 "remediation": [],
             })
+        yield uow
+
+
+async def get_agent_board_unit_of_work(
+    request: Request,
+    board_id: str,
+    principal: Principal = Depends(require_agent_principal),
+) -> AsyncIterator[PulseUnitOfWork]:
+    """Bind an active agent and its Board assignment to the request transaction."""
+    async with _request_unit_of_work(
+        request, principal, write_intent=request.method in WRITE_HTTP_METHODS,
+        board_id=board_id,
+    ) as uow:
+        if not await uow.services.agent_authentication.agent_has_board_access(principal.subject, board_id):
+            raise HTTPException(status_code=404, detail="Board not found")
+        board = await uow.boards.get(board_id)
+        if board is None or (board.realm_id or LOCAL_REALM_ID) != principal.realm_id:
+            raise HTTPException(status_code=404, detail="Board not found")
         yield uow
 
 

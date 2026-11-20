@@ -369,6 +369,10 @@ KG_ALTERNATIVES_REST = "GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}
 KG_BUG_LEARNINGS_REST = "GET:/api/v1/kg/boards/{board_id}/bug-learnings"
 KG_TAKEDOWN_REST = "GET:/api/v1/kg/boards/{board_id}/audit/takedown"
 KG_GROUNDING_REST = "POST:/api/v1/kg/boards/{board_id}/grounding"
+AGENT_MENTIONS_REST = "GET:/api/v1/boards/{board_id}/me/mentions"
+AGENT_MENTIONS_SEEN_REST = "POST:/api/v1/boards/{board_id}/me/mentions/seen"
+AGENT_MENTIONS_SUMMARY_REST = "GET:/api/v1/boards/{board_id}/me/mentions/summary"
+AGENT_MENTIONS_AUTHORITY = "M02/M14/R08/K15/K17"
 KG_QUERY_AUTHORITY = "M02/M11/R08/K17/A1-04"
 LITE_REST_DESTINATIONS = {
     AMENDMENT_COVERAGE_REST: (
@@ -411,6 +415,18 @@ LITE_REST_DESTINATIONS = {
         "src/pulse_lite/api/kg_routes.py", "verify_answer_grounding",
         ("M02/M11/R08/K17", "Check answer entities against caller-supplied Knowledge Graph rows."),
     ),
+    AGENT_MENTIONS_REST: (
+        "src/pulse_lite/api/me.py", "list_my_mentions",
+        (AGENT_MENTIONS_AUTHORITY, "Read comments and Q&A mentioning the authenticated agent on an assigned Board."),
+    ),
+    AGENT_MENTIONS_SEEN_REST: (
+        "src/pulse_lite/api/me.py", "mark_my_mentions_seen",
+        (AGENT_MENTIONS_AUTHORITY, "Record the authenticated agent's seen items through the native transaction."),
+    ),
+    AGENT_MENTIONS_SUMMARY_REST: (
+        "src/pulse_lite/api/me.py", "get_my_unseen_mentions",
+        (AGENT_MENTIONS_AUTHORITY, "Read the agent's native mention counts and recent Board activity."),
+    ),
 }
 
 
@@ -429,7 +445,26 @@ KG_QUERY_REST_TEST = (
     "tests/test_kg_power_rest_authorization.py"
 )
 
+AGENT_MENTIONS_REST_TEST = (
+    "tests/test_agent_mentions_rest.py::test_agent_mentions_rest_matches_native_and_serializes_seen_replay"
+)
+
 VERIFIED_REST_DESTINATIONS = {
+    "list_my_mentions": (
+        (AGENT_MENTIONS_REST,),
+        "native per-agent comment and Q&A projection with the unseen-only default and optional seen history",
+        AGENT_MENTIONS_REST_TEST,
+    ),
+    "mark_as_seen": (
+        (AGENT_MENTIONS_SEEN_REST,),
+        "native mention selection, deduplication, and seen audit. REST authenticates an active key and opens a serialized write transaction",
+        AGENT_MENTIONS_REST_TEST,
+    ),
+    "get_unseen_summary": (
+        (AGENT_MENTIONS_SUMMARY_REST,),
+        "native Board and agent-scoped mention counts and recent activity",
+        AGENT_MENTIONS_REST_TEST,
+    ),
     "get_architecture_design_schema": (
         (ARCHITECTURE_SCHEMA_REST,),
         "Board-scoped read of the native Mermaid, Excalidraw and semantic registry authoring contract",
@@ -724,6 +759,14 @@ SPEC_VALIDATION_DELTA = (
 )
 
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/ports/application_persistence.py"): (
+        "M01/M02/M14/R08/K17",
+        "Support case-insensitive literal matching for agent mentions.",
+    ),
+    ("core", "tests/sqlalchemy_application_persistence.py"): (
+        "M01/M02/M14/R08/K17",
+        "Mirror literal mention lookup in the Core test adapter.",
+    ),
     ("core", "src/okto_pulse/core/application/boundary/gates.py"): (
         "M01/R07",
         "Audit the root manifest, resource directory mappings and the single Lite wheel package boundary.",
@@ -957,8 +1000,14 @@ FILE_DELTAS = {
     ("community", "tests/test_skb_b11_default_guideline_community.py"): (
         "A1-12", "Verify the default pin and its provenance remain in history after unlink.",
     ),
-    ("community", "src/okto_pulse/community/api/auth_deps.py"): CODE_ATTESTATION_DELTA,
-    ("community", "src/okto_pulse/community/api/deps.py"): CODE_ATTESTATION_DELTA,
+    ("community", "src/okto_pulse/community/api/auth_deps.py"): (
+        CODE_ATTESTATION_DELTA[0] + "/R08/K17",
+        CODE_ATTESTATION_DELTA[1] + " Share the agent-key authentication with the per-agent mention routes.",
+    ),
+    ("community", "src/okto_pulse/community/api/deps.py"): (
+        CODE_ATTESTATION_DELTA[0] + "/R08/K15/K17",
+        CODE_ATTESTATION_DELTA[1] + " Check the mention route's Board assignment in the request transaction.",
+    ),
     ("community", "src/okto_pulse/community/api/code_traceability.py"): CODE_ATTESTATION_DELTA,
     ("community", "frontend/src/components/board/DesignSystemPanel.tsx"): ("A1-14", "Preserve structured tokens and rules when the editor loads a payload containing prose."),
     ("community", "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx"): ("A1-14", "Verify that editing prose preserves the structured fields from the native payload."),
@@ -1034,7 +1083,7 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/auth.py"): ("M14/R04", "Identify the authenticated local operator independently from enrolled agents."),
     ("community", "src/okto_pulse/community/adapters/mcp_auth.py"): ("M14/R04", "Use the active key lookup for Lite MCP and resolve board access separately."),
     ("community", "src/okto_pulse/community/adapters/relational_application.py"): ("M14/R04", "Resolve the local operator without inherited agent policy and retain preset records."),
-    ("community", "src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py"): ("M14/R04", "Resolve authenticated local ownership without inheriting an agent preset."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py"): ("M14/R04/R08/K17", "Resolve authenticated local ownership and match agent mentions literally."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py"): ("M14/R04", "Resolve the local operator independently from enrolled agents while checking board membership."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py"): ("M08/R01/M14/R04/A1-06", "Use local operator authority for assessment evidence while checking board membership. Accept Spec requirement lint during Review."),
     ("community", "src/okto_pulse/community/api/me.py"): ("M14/R04", "Describe the local operator projection while retaining the REST response schema."),
@@ -1067,7 +1116,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01/A1-06", "Introduce separately versioned Ideation and Spec lifecycle permissions while translating existing validator grants."),
     ("core", "src/okto_pulse/core/domain/quality_assessment_lifecycle.py"): SPEC_VALIDATION_DELTA,
     ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M03/M08", "Apply the native dependency fence to Spec starts from review."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/R01/R05/R06/R08/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds."),
+    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches."),
     ("community", "src/okto_pulse/community/api/specs.py"): (
         f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
         f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal through the Spec collection writer.",

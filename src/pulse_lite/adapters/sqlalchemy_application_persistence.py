@@ -20,7 +20,7 @@ from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import (
     materialize_pending_semantic_subject_mutations,
 )
 from pulse_lite.auth import is_local_operator, local_operator_permissions
-from pulse_lite.sql_like import SQL_LIKE_ESCAPE
+from pulse_lite.sql_like import SQL_LIKE_ESCAPE, literal_contains_pattern
 from core.ports.application_persistence import (
     ApplicationFilter,
     ApplicationGroupCount,
@@ -380,6 +380,8 @@ def _predicate(model: Any, item: ApplicationFilter):
         return (
             select(1).select_from(values).where(values.c.value == item.value).exists()
         )
+    if item.operator == "icontains":
+        return column.like(literal_contains_pattern(item.value), escape=SQL_LIKE_ESCAPE)
     if item.operator == "ilike":
         # Community persistence is SQLite-backed.  SQLite LIKE is already
         # ASCII case-insensitive by default, while SQLAlchemy's generic ILIKE

@@ -113,6 +113,18 @@ async def require_code_traceability_principal(
     """Accept agent keys on the REST destinations for optional Code Evidence."""
     if "authorization" not in request.headers:
         return local_principal
+    principal = await require_agent_principal(request, credentials)
+    return replace(principal, claims={
+        **principal.claims,
+        "permissions": _CODE_ATTESTATION_PERMISSIONS,
+    })
+
+
+async def require_agent_principal(
+    request: Request,
+    credentials: HTTPAuthorizationCredentials | None = Depends(security),
+) -> Principal:
+    """Authenticate an active local agent using the installed key provider."""
     if credentials is None:
         raise _as_http_error(InvalidCredential())
     authenticator = getattr(request.app.state, "code_traceability_authenticator", None)
@@ -124,11 +136,7 @@ async def require_code_traceability_principal(
     principal = principal_from_auth_session(session)
     if principal is None or principal.realm_id != LOCAL_REALM_ID:
         raise _as_http_error(InvalidCredential())
-    return replace(principal, claims={
-        **principal.claims,
-        "auth_channel": "rest",
-        "permissions": _CODE_ATTESTATION_PERMISSIONS,
-    })
+    return replace(principal, claims={**principal.claims, "auth_channel": "rest"})
 
 
 def require_user(user_id: str = Depends(get_current_user_id)) -> str:

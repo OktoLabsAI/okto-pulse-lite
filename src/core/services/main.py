@@ -19245,7 +19245,7 @@ async def mcp_list_my_mentions(
     if not agent_name or not agent_name.strip():
         return [], include_seen
 
-    mention_pattern = f"%@{agent_name or ''}%"
+    mention_text = f"@{agent_name}"
     show_all = include_seen
 
     seen = await _application_list(
@@ -19290,7 +19290,7 @@ async def mcp_list_my_mentions(
             "comment",
             filters=(
                 _apf("card_id", "in", list(card_titles)),
-                _apf("content", "ilike", mention_pattern),
+                _apf("content", "icontains", mention_text),
             ),
             order_by=(("created_at", True),),
         )
@@ -19305,8 +19305,8 @@ async def mcp_list_my_mentions(
             "qa_item",
             filters=(_apf("card_id", "in", list(card_titles)),),
             any_filters=(
-                _apf("question", "ilike", mention_pattern),
-                _apf("answer", "ilike", mention_pattern),
+                _apf("question", "icontains", mention_text),
+                _apf("answer", "icontains", mention_text),
             ),
             order_by=(("created_at", True),),
         )
@@ -19321,8 +19321,8 @@ async def mcp_list_my_mentions(
             "spec_qa_item",
             filters=(_apf("spec_id", "in", list(spec_titles)),),
             any_filters=(
-                _apf("question", "ilike", mention_pattern),
-                _apf("answer", "ilike", mention_pattern),
+                _apf("question", "icontains", mention_text),
+                _apf("answer", "icontains", mention_text),
             ),
             order_by=(("created_at", True),),
         )
@@ -19337,8 +19337,8 @@ async def mcp_list_my_mentions(
             "ideation_qa_item",
             filters=(_apf("ideation_id", "in", list(ideation_titles)),),
             any_filters=(
-                _apf("question", "ilike", mention_pattern),
-                _apf("answer", "ilike", mention_pattern),
+                _apf("question", "icontains", mention_text),
+                _apf("answer", "icontains", mention_text),
             ),
             order_by=(("created_at", True),),
         )
@@ -19355,8 +19355,8 @@ async def mcp_list_my_mentions(
             "refinement_qa_item",
             filters=(_apf("refinement_id", "in", list(refinement_titles)),),
             any_filters=(
-                _apf("question", "ilike", mention_pattern),
-                _apf("answer", "ilike", mention_pattern),
+                _apf("question", "icontains", mention_text),
+                _apf("answer", "icontains", mention_text),
             ),
             order_by=(("created_at", True),),
         )

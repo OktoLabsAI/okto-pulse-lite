@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30302,
+  "total_inventory": 30305,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26800,
-    "MODIFY": 3499,
+    "KEEP": 26799,
+    "MODIFY": 3503,
     "REMOVE": 3,
     "UNDECIDED_BLOCKING": 0
   },
@@ -1804,6 +1804,14 @@
       "disposition": "MODIFY",
       "evidence": []
     },
+    "api_routes:lite:GET:/api/v1/boards/{board_id}/me/mentions": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:GET:/api/v1/boards/{board_id}/me/mentions/summary": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
     "api_routes:lite:GET:/api/v1/boards/{board_id}/scope-progress": {
       "disposition": "MODIFY",
       "evidence": []
@@ -1833,6 +1841,10 @@
       "evidence": []
     },
     "api_routes:lite:POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
+    "api_routes:lite:POST:/api/v1/boards/{board_id}/me/mentions/seen": {
       "disposition": "MODIFY",
       "evidence": []
     },
@@ -33445,7 +33457,7 @@
       "evidence": []
     },
     "files:core:tests/sqlalchemy_application_persistence.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/sqlalchemy_architecture_persistence.py": {
