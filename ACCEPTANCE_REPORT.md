@@ -1189,6 +1189,18 @@ after settings edits in the first Chromium run. Other activation calls,
 the gate edits and the transition checks succeeded.
 [Ambiguity gate verification](inventory/r5-ambiguity-gate-settings-verification.json).
 
+Board Config saved all five native Spec Validation thresholds on the
+installed wheel. REST confirmed each edit, and a fresh Chromium session
+displayed the same values for the same Board after restarting the server.
+In the native REST fixture, the stricter settings rejected the same five
+scores from Review and Approved. Setting the bounds to the submitted scores
+allowed each Spec to become Validated in its existing edition. The two
+history entries retained their own thresholds and decision reasons. The
+Approved case also passed on both pinned tags. The Lite selection passed 69
+source cases and two isolated wheel cases. Both launches recorded a
+separate 422 response for the fresh Board's unconfigured checklist binding.
+[Spec Validation threshold evidence](inventory/r5-spec-validation-thresholds-verification.json).
+
 On the installed wheel, Board Config saved Advisory and Blocking for the
 Design System Gate. The native mockup route saved an unchecked mockup in
 Off and returned a warning while saving in Advisory. Blocking returned

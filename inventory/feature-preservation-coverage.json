@@ -8019,7 +8019,9 @@
     },
     "board_setting:max_spec_ambiguity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-validation-thresholds-verification.json"
+      ]
     },
     "board_setting:min_completeness": {
       "disposition": "KEEP",
@@ -8031,19 +8033,27 @@
     },
     "board_setting:min_spec_assertiveness": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-validation-thresholds-verification.json"
+      ]
     },
     "board_setting:min_spec_clarity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-validation-thresholds-verification.json"
+      ]
     },
     "board_setting:min_spec_confidence": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-validation-thresholds-verification.json"
+      ]
     },
     "board_setting:min_spec_decidability": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-validation-thresholds-verification.json"
+      ]
     },
     "board_setting:missing_link_gate": {
       "disposition": "KEEP",
@@ -8069,7 +8079,9 @@
     },
     "board_setting:require_spec_validation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-validation-thresholds-verification.json"
+      ]
     },
     "board_setting:require_task_validation": {
       "disposition": "MODIFY",
@@ -48133,7 +48145,9 @@
     },
     "gate_contract:spec_validation": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-validation-thresholds-verification.json"
+      ]
     },
     "gate_contract:state_transition": {
       "disposition": "KEEP",

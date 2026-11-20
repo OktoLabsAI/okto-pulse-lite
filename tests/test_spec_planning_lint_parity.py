@@ -58,7 +58,9 @@ def _validation_payload():
 
 @pytest_asyncio.fixture
 async def composition_client(db_factory, monkeypatch, request):
-    from pulse_lite.api import specs, allowed_transitions, auth_deps
+    from pulse_lite.api import specs, allowed_transitions, auth_deps, boards
+    from core.ports.authentication import Principal
+    from core.ports.permission_policy import registered_permission_flags
     # The reusable fixture bypasses lint for unrelated gate cases. This suite
     # restores the actual requirement-lint predicate before doing any work.
     monkeypatch.setattr(SpecService, '_enforce_spec_requirement_lint_gate', _NATIVE_LINT_GATE)
@@ -93,6 +95,11 @@ async def composition_client(db_factory, monkeypatch, request):
     app = FastAPI()
     app.include_router(specs.router, prefix='/api/v1')
     app.include_router(allowed_transitions.router, prefix='/api/v1')
+    app.include_router(boards.router, prefix='/api/v1/boards')
+    app.dependency_overrides[auth_deps.require_principal] = lambda: Principal(
+        subject=USER_ID, realm_id='local', actor_kind='human',
+        claims={"permissions": registered_permission_flags()},
+    )
     app.dependency_overrides[auth_deps.require_user] = lambda: USER_ID
     app.dependency_overrides[auth_deps.get_realm_id] = lambda: 'local'
     app.dependency_overrides[specs.get_unit_of_work] = uow_dependency
@@ -234,3 +241,88 @@ async def test_native_lint_readiness_and_public_promotions(
         assert after[4] == before[4]  # original decomposition is reused
         assert len(after[3] or []) == int(quality_enabled)
         assert after[5][-1] == before[5][-1]  # conclusion never rewrites the lint evidence
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("composition_client", ["review", "approved"], indirect=True)
+async def test_edited_board_thresholds_govern_native_validation_and_preserve_its_history(
+    composition_client, db_factory,
+):
+    client, spec_id, _ = composition_client
+    async with db_factory() as db:
+        spec = await db.get(Spec, spec_id)
+        board_id, initial_status = spec.board_id, spec.status.value
+        async with CommunityUnitOfWork(db, actor=ACTOR, realm_scope=RealmScope.local()) as uow:
+            await SpecService(db).submit_spec_evaluation(
+                spec_id, USER_ID, "Planning reviewer", decomposition_payload(),
+            )
+            await uow.commit()
+    await _record_lint(db_factory, board_id, spec_id, findings=())
+
+    board_path = f"/api/v1/boards/{board_id}"
+    spec_path = f"/api/v1/specs/{spec_id}"
+    strict = {
+        "min_spec_confidence": 89,
+        "min_spec_clarity": 84,
+        "min_spec_assertiveness": 85,
+        "min_spec_decidability": 83,
+        "max_spec_ambiguity": 20,
+    }
+    permissive = {
+        "min_spec_confidence": 88,
+        "min_spec_clarity": 83,
+        "min_spec_assertiveness": 84,
+        "min_spec_decidability": 82,
+        "max_spec_ambiguity": 21,
+    }
+    scores = {
+        **_validation_payload(),
+        "confidence": 88, "clarity": 83, "assertiveness": 84, "decidability": 82,
+        "ambiguity": 21,
+    }
+    outcomes = []
+    for head, thresholds in enumerate((strict, permissive)):
+        saved = client.patch(board_path, json={"settings": thresholds})
+        assert saved.status_code == 200, saved.text
+        persisted_board = client.get(board_path)
+        assert persisted_board.status_code == 200, persisted_board.text
+        settings = persisted_board.json()["settings"]
+        assert settings["require_spec_validation"] is True
+        assert {key: settings[key] for key in thresholds} == thresholds
+        async with db_factory() as db:
+            spec = await db.get(Spec, spec_id)
+            request = {
+                **scores,
+                "expected_validation_edition": spec.edition,
+                "expected_spec_version": spec.version,
+                "expected_planning_manifest": await current_manifest(db, spec_id),
+                "expected_head_revision": head,
+                "idempotency_key": f"edited-board-thresholds-{head}",
+            }
+        response = client.post(f"{spec_path}/validation", json=request)
+        assert response.status_code == 201, response.text
+        outcomes.append(response.json())
+
+    rejected, accepted = outcomes
+    assert rejected["outcome"] == "failed"
+    assert rejected["spec_status"] == initial_status
+    assert rejected["planning_blockers"] == ["spec_validation_failed"]
+    assert accepted["outcome"] == "success"
+    assert accepted["spec_status"] == "validated"
+    assert rejected["validation_edition"] == accepted["validation_edition"]
+    history = client.get(f"{spec_path}/validations")
+    assert history.status_code == 200, history.text
+    previous, current = sorted(history.json()["validations"], key=lambda record: record["head_revision"])
+    assert previous["validation_id"] == rejected["validation_id"] and previous["head_revision"] == 1
+    assert previous["resolved_thresholds"] == strict
+    assert previous["threshold_violations"] == [
+        "confidence 88 < min 89",
+        "clarity 83 < min 84",
+        "assertiveness 84 < min 85",
+        "decidability 82 < min 83",
+        "ambiguity 21 > max 20",
+    ]
+    assert current["validation_id"] == accepted["validation_id"] and current["head_revision"] == 2
+    assert current["resolved_thresholds"] == permissive
+    assert current["threshold_violations"] == []
+    assert not previous["is_current"] and current["is_current"]
