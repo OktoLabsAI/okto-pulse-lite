@@ -145,7 +145,12 @@ async def test_selected_test_preserves_unresolved_or_ambiguous_scenario(ledger, 
     snapshot = await store.load_card_snapshot(scope)
     native = snapshot.effective_context.native_verification
     if ambiguous:
-        population = replace(native, runs=(*native.runs, *native.runs))
+        run, = native.runs
+        assert run.outcome == 'passed'
+        duplicate = await store.load_card_snapshot(
+            scope, native_verification=replace(native, runs=(run, run)))
+        assert duplicate.tests == snapshot.tests
+        population = replace(native, runs=(run, replace(run, outcome='failed')))
         result = await store.load_card_snapshot(scope, native_verification=population)
     else:
         await session.execute(update(Spec).where(Spec.id == SPEC_ID).values(test_scenarios=[]))
@@ -153,8 +158,8 @@ async def test_selected_test_preserves_unresolved_or_ambiguous_scenario(ledger, 
         result = await store.load_card_snapshot(scope)
     assert not result.tests
     assert result.rejected_records[0].record_id == test['id']
-    expected = 'delivery_scenario_ambiguous' if ambiguous else 'delivery_scenario_unresolved'
-    assert result.rejected_records[0].reason_codes == (expected,)
+    assert result.rejected_records[0].reason_codes == ('delivery_current_scenario_binding_invalid',)
+    assert not evaluate_delivery_coverage(result).allowed
 
 
 async def test_actual_snapshot_produces_independent_proof_metrics_before_done(ledger):

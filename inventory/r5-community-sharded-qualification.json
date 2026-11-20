@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the ninth completed shard. Targeted runs recovered all failures from shards 04, 05, 07 and 08. Shard 09 failures and later shards remain open.",
+  "scope": "Community qualification through the ninth completed shard. Targeted runs recovered all failures from shards 04, 05, 07, 08 and 09. Later shards remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -358,6 +358,46 @@
         "junit.xml": "de16f3db4d4f69d8760b5134b8d5c18a532934dba0611d75ad8d09add94f3c6e",
         "pytest.log": "ec44ae4b9330909a22e39214ce0dea268a7f2d23703b6f21ebbf2f96dffa54ac"
       }
+    },
+    "ninth_shard_pinned_control": {
+      "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "tests": 5,
+      "passed": 0,
+      "failures": 5,
+      "sha256": {
+        "junit.xml": "ddc9205b7a7718d3e668c7aee33fdad3d27a41e95e341d565a1e951b6b7c3e44",
+        "pytest.log": "caf82ab9539fcecaf7f51eafb66367cd59938506cda454fe4593f5ad75f4d8a6"
+      },
+      "failed_cases": [
+        "tests.test_delivery_readiness_rejections::test_selected_test_preserves_unresolved_or_ambiguous_scenario[False-native_schema]",
+        "tests.test_delivery_readiness_rejections::test_selected_test_preserves_unresolved_or_ambiguous_scenario[True-native_schema]",
+        "tests.test_delivery_selection::test_known_scope_change_preserves_history_and_keeps_rollup_readable[changed_requirement-composed0]",
+        "tests.test_delivery_selection::test_known_scope_change_preserves_history_and_keeps_rollup_readable[new_bug-composed0]",
+        "tests.test_delivery_selection::test_real_card_report_and_delivery_store_share_manifest_and_gate[composed0]"
+      ]
+    },
+    "ninth_shard_retest": {
+      "fixture_parent_commit": "54e8f800",
+      "tests": 41,
+      "passed": 41,
+      "failures": 0,
+      "sha256": {
+        "junit.xml": "2ffca2057befc52c81d3d7b1409258a6b7a2e97a595e59d7d7125db92e6fc120",
+        "pytest.log": "9af33fff51ecf75459b9e09ba898124efce7ac75b0bd1f56f74efb4799c04ed1"
+      },
+      "recovered_cases": [
+        "tests.test_delivery_readiness_rejections::test_selected_test_preserves_unresolved_or_ambiguous_scenario[False-native_schema]",
+        "tests.test_delivery_readiness_rejections::test_selected_test_preserves_unresolved_or_ambiguous_scenario[True-native_schema]",
+        "tests.test_delivery_selection::test_known_scope_change_preserves_history_and_keeps_rollup_readable[changed_requirement-composed0]",
+        "tests.test_delivery_selection::test_known_scope_change_preserves_history_and_keeps_rollup_readable[new_bug-composed0]",
+        "tests.test_delivery_selection::test_real_card_report_and_delivery_store_share_manifest_and_gate[composed0]"
+      ],
+      "verification": [
+        "The contribution, selection and reopen fixtures install the native store and SQLite verification state together.",
+        "A duplicated exact verification result receives one fact. Conflicting facts for the same identity and removed scenarios receive no credit and keep the typed rejection.",
+        "The stored selection remains readable across an expanded scope; a materially changed requirement receives no historical credit."
+      ]
     }
   }
 }

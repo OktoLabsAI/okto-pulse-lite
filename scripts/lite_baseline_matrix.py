@@ -115,6 +115,14 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_delivery_readiness_rejections.py": {
+        "test_selected_test_preserves_unresolved_or_ambiguous_scenario",
+    },
+    "tests/test_delivery_selection.py": {
+        "test_known_scope_change_preserves_history_and_keeps_rollup_readable",
+        "test_real_card_report_and_delivery_store_share_manifest_and_gate",
+        "test_reopened_spec_projects_old_done_card_as_zero_current_proof",
+    },
     "tests/test_delivery_contributions.py": {
         "test_mixed_declarations_persist_and_gate_matches_rollup",
     },
@@ -1218,6 +1226,15 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_delivery_execution_sets.py"): (
+        "M01/K15/A1-05", "Provide native verification fixtures for scenarios seeded in the disposable Community test schema.",
+    ),
+    ("community", "tests/test_delivery_readiness_rejections.py"): (
+        "K05/K15/A1-07", "Retain rejection of missing or conflicting run bindings and verify that exact duplicates add no credit.",
+    ),
+    ("community", "tests/test_delivery_selection.py"): (
+        "M01/M06/K15/A1-05/A1-07", "Initialize native verification before checking current credit and selection history across scope changes.",
+    ),
     ("community", "tests/test_delivery_contributions.py"): (
         "M01/M05/K15/A1-05", "Compose verification subject state for the retained contribution and maturity assertions.",
     ),

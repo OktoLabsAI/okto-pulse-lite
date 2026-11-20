@@ -75,7 +75,12 @@ The contribution rollup fixture initialized native verification state.
 Readiness ran the same 22 or 24 SQL statements after adding 30 Cards.
 The ninth group passed 252 cases and recorded five failures in readiness
 rejections and delivery selection. All five reproduced in the 30-case R5
-control. The tenth group is running.
+control and on the pinned tags. With native verification state initialized,
+three scope and selection cases preserved their frozen history and projected
+only current credit. The other two cases verified the existing typed
+rejection for removed or conflicting scenario bindings. Repeated copies of
+one identical result contributed a single fact. All 41 cases in the
+combined Community retest passed.
 [Community test run and logs](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,

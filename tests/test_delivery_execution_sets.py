@@ -50,6 +50,31 @@ def native_verifier(tmp_path):
     reset_test_evidence_write_verifier_for_tests()
 
 
+@pytest.fixture
+def native_verification_store():
+    from core.ports.verification_currentness import (
+        register_verification_currentness_store_factory,
+        reset_verification_currentness_store_factory_for_tests,
+    )
+    from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
+    from pulse_lite.adapters.sqlite_verification_currentness import (
+        install_verification_currentness_functions,
+        install_verification_currentness_triggers,
+    )
+
+    async def install(session):
+        def configure(connection):
+            install_verification_currentness_functions(connection.connection.dbapi_connection)
+            install_verification_currentness_triggers(connection)
+
+        connection = await session.connection()
+        await connection.run_sync(configure)
+
+    register_verification_currentness_store_factory(CommunityVerificationCurrentnessStore)
+    yield install
+    reset_verification_currentness_store_factory_for_tests()
+
+
 def composite_batch(*, invalid=False, duplicates=False):
     data = command().model_dump()
     first = data["entries"][0]

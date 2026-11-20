@@ -2,8 +2,8 @@
   "total_inventory": 30330,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26632,
-    "MODIFY": 3695,
+    "KEEP": 26625,
+    "MODIFY": 3702,
     "REMOVE": 3
   },
   "surfaces": {
@@ -28096,8 +28096,10 @@
       ]
     },
     "files:community:tests/test_delivery_execution_sets.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_delivery_history_read_cost.py": {
       "disposition": "KEEP",
@@ -28202,8 +28204,10 @@
       "evidence": []
     },
     "files:community:tests/test_delivery_readiness_rejections.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_delivery_readiness_scenarios.py": {
       "disposition": "KEEP",
@@ -28260,8 +28264,10 @@
       ]
     },
     "files:community:tests/test_delivery_selection.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_delivery_summary_cursor.py": {
       "disposition": "KEEP",
@@ -56469,8 +56475,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_delivery_readiness_rejections.py#test_selected_test_preserves_unresolved_or_ambiguous_scenario": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_readiness_rejections.py#test_target_revision_invalidation_keeps_exact_cause": {
       "disposition": "KEEP",
@@ -56733,20 +56741,26 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_delivery_selection.py#test_known_scope_change_preserves_history_and_keeps_rollup_readable": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_selection.py#test_omitting_material_checkpoint_cannot_restore_selected_proof": {
       "disposition": "KEEP",
       "evidence": []
     },
     "test_baseline:community:tests/test_delivery_selection.py#test_real_card_report_and_delivery_store_share_manifest_and_gate": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_selection.py#test_reopened_spec_projects_old_done_card_as_zero_current_proof": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_delivery_selection.py#test_seal_rejects_stale_or_foreign_selection_without_writes": {
       "disposition": "KEEP",

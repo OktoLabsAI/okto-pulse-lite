@@ -4,7 +4,12 @@ import pytest
 from sqlalchemy import update
 
 from test_delivery_inline_execution import composed as _composed, db as _db, counts
-from test_delivery_execution_sets import native_verifier as _native_verifier, composite_batch, seed_scope
+from test_delivery_execution_sets import (
+    composite_batch,
+    native_verification_store,
+    native_verifier as _native_verifier,
+    seed_scope,
+)
 from test_delivery_progress_currentness import checkpoint
 from pulse_lite.adapters.sqlalchemy_models import Card, Spec
 from core.domain.delivery_evidence import CardDeliveryScope, implementation_binding_ready
@@ -87,18 +92,12 @@ async def test_invalid_manifest_propagates_incomplete_to_entire_spec_rollup(comp
 @pytest.mark.asyncio
 @pytest.mark.parametrize("composed", [("target", "target-two")], indirect=True)
 @pytest.mark.parametrize("corrupt", [False, True])
-async def test_reopened_spec_projects_old_done_card_as_zero_current_proof(composed, corrupt, native_reopen_verification):
+async def test_reopened_spec_projects_old_done_card_as_zero_current_proof(composed, corrupt, native_verification_store):
     session, uow, use_case, actor = composed
     store = uow.services.delivery_evidence
     # This metadata-only fixture needs the native edition/scenario triggers:
     # reopening must initialize an unverified generation for the new edition.
-    from pulse_lite.adapters.sqlite_verification_currentness import (
-        install_verification_currentness_functions,
-        install_verification_currentness_triggers,
-    )
-    connection = await session.connection()
-    await connection.run_sync(lambda conn: install_verification_currentness_functions(conn.connection.dbapi_connection))
-    await connection.run_sync(install_verification_currentness_triggers)
+    await native_verification_store(session)
     await seed_scope(session)
     saved = await use_case.execute(composite_batch(), actor=actor, uow=uow)
     manifest = await store.seal_selection(
@@ -134,24 +133,13 @@ async def test_reopened_spec_projects_old_done_card_as_zero_current_proof(compos
         assert "delivery_projection_incomplete" not in projection["blockers"]
 
 
-@pytest.fixture
-def native_reopen_verification():
-    from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
-    from core.ports.verification_currentness import (
-        register_verification_currentness_store_factory,
-        reset_verification_currentness_store_factory_for_tests,
-    )
-    register_verification_currentness_store_factory(CommunityVerificationCurrentnessStore)
-    yield
-    reset_verification_currentness_store_factory_for_tests()
-
-
 @pytest.mark.asyncio
 @pytest.mark.parametrize("composed", [("target", "target-two")], indirect=True)
 @pytest.mark.parametrize("change", ["new_bug", "changed_requirement"])
-async def test_known_scope_change_preserves_history_and_keeps_rollup_readable(composed, change):
+async def test_known_scope_change_preserves_history_and_keeps_rollup_readable(composed, change, native_verification_store):
     session, uow, use_case, actor = composed
     store = uow.services.delivery_evidence
+    await native_verification_store(session)
     await seed_scope(session)
     saved = await use_case.execute(composite_batch(), actor=actor, uow=uow)
     normal_manifest = await store.seal_selection(SCOPE,
@@ -214,7 +202,7 @@ async def test_seal_rejects_stale_or_foreign_selection_without_writes(composed, 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("composed", [("target", "target-two")], indirect=True)
-async def test_real_card_report_and_delivery_store_share_manifest_and_gate(composed, monkeypatch):
+async def test_real_card_report_and_delivery_store_share_manifest_and_gate(composed, monkeypatch, native_verification_store):
     from pulse_lite.adapters.sqlalchemy_application_persistence import CommunitySqlAlchemyApplicationPersistence
     from core.ports.application_persistence import register_application_persistence_port
     from core.domain.realm import RealmScope
@@ -240,6 +228,7 @@ async def test_real_card_report_and_delivery_store_share_manifest_and_gate(compo
     register_domain_event_fact_reader(CommunitySqlAlchemyDomainEventFactReader())
     register_domain_event_publisher(CommunitySqlAlchemyDomainEventPublisher())
     register_critical_context_read_port(CommunitySqlAlchemyCriticalContextReader())
+    await native_verification_store(session)
     await seed_scope(session)
     saved = await use_case.execute(composite_batch(), actor=actor, uow=uow)
     identity = saved["entries"][2]["id"]
