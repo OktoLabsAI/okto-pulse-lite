@@ -105,10 +105,23 @@ whether each Board-scoped call supplies the fixture Board ID without
 retaining the argument value. The same Board-scope guard applies.
 [Benchmark runner](scripts/benchmark_local_model.py).
 
-The direct and full Pulse scenarios each completed all three tasks with the
-revised rubric. The direct response was plain JSON. The full Pulse response
-included a fenced JSON object. The first Lite attempt exceeded the
-360-second application startup limit before sending any model request. A
-Lite-only retry uses the same wheel, model, seed, context and tool catalog
-with a 900-second startup limit. Application startup is outside the measured
-model workflow latency. [Rubric 2 measurements](inventory/r5-local-story-evaluation-v2.json).
+| Scenario | Tasks | Next state | Plain JSON | Calls | Call errors | Initial prompt tokens | Total model tokens | Cached prompt tokens | Seconds |
+|---|---:|---|---|---:|---:|---:|---:|---:|---:|
+| Direct instruction | 3/3 | `ready` | Yes | 3 | 0/3 | 564 | 4,288 | 2,711 | 28.390 |
+| Full Pulse 0.4.3 | 3/3 | `ready` | No | 4 | 1/4 | 77,173 | 391,240 | 311,923 | 384.297 |
+| Pulse Lite | 3/3 | `ready` | No | 22 | 18/22 | 66,261 | 475,828 | 405,117 | 426.625 |
+
+All three saved and read back exactly one draft Story. The two Pulse
+responses included a fenced JSON object. All five Lite calls measured by
+the Board-scope check carried the fixture Board ID. The workflow guard
+rejected 17 attempted Lite transitions before dispatch. One list call
+also returned an error. Lite rendered 14.1% fewer initial prompt tokens
+than Full Pulse and used 21.6% more tokens across the workflow.
+
+The first Lite attempt exceeded the 360-second application startup limit
+before sending any model request. The completed Lite retry used a separate
+model process, the same pinned wheel and settings, and a 900-second startup
+limit. Each scenario started with zero cached prompt tokens. Application
+startup is outside the measured workflow latency. The comparison covers one
+synthetic workflow, model and seed.
+[Rubric 2 measurements](inventory/r5-local-story-evaluation-v2.json).
