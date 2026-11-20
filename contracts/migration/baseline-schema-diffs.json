@@ -9403,20 +9403,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "applicability",
-      "board_id",
-      "bug_id",
-      "capture_id",
-      "content",
-      "context",
-      "expected_source_digest",
-      "expected_source_version",
-      "intent",
-      "scenario_ids"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-learning-capture-readiness-list.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/bugs/{bug_id}/learning-captures",
+    "rest_field_mapping": {
+      "bug_id": "path.bug_id with the native Bug and Board binding",
+      "board_id": "body.board_id within the authorized Board",
+      "capture_id": "body.capture_id, the authenticated author's replay key on the Board",
+      "expected_source_digest": "body.expected_source_digest from the context response",
+      "expected_source_version": "body.expected_source_version from source_policy_version",
+      "content": "body.content, authored Learning content",
+      "context": "body.context, authored source context",
+      "applicability": "body.applicability, authored applicability",
+      "scenario_ids": "body.scenario_ids, native authenticated scenario references",
+      "intent": "body.intent, native create, reuse or source_bug supersede union"
+    }
   },
   "okto_pulse_kg_evaluate_bug_cognitive_closure": {
     "destination": "REST/UI-only",
@@ -9784,13 +9787,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "bug_id",
-      "candidate_query"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-learning-capture-readiness-list.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/bugs/{bug_id}/learning-capture-context",
+    "rest_field_mapping": {
+      "board_id": "required query.board_id within the authorized Board",
+      "bug_id": "path.bug_id with the native Bug and Board binding",
+      "candidate_query": "optional query.candidate_query for the native source-qualified suggestions"
+    }
   },
   "okto_pulse_kg_get_learning_from_bugs": {
     "destination": "REST/UI-only",
@@ -10230,20 +10236,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "artifact_id",
-      "board_id",
-      "kg_generation_id",
-      "limit",
-      "offset",
-      "reason_code",
-      "search",
-      "signal",
-      "source_ref",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-learning-capture-readiness-list.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/kg/{board_id}/cognitive-readiness/items",
+    "rest_field_mapping": {
+      "board_id": "path.board_id within the accessible Board",
+      "signal": "query.signal, defaults to all and uses the native signal taxonomy",
+      "artifact_id": "query.artifact_id, resolved with native artifact aliases",
+      "source_ref": "query.source_ref, selects the original source reference",
+      "reason_code": "query.reason_code, filters the cognitive reason code",
+      "status": "query.status, filters the native signal status",
+      "search": "query.search, native case-insensitive matching",
+      "limit": "query.limit, 1 to 200, defaults to 50",
+      "offset": "query.offset, bounded nonnegative REST offset after filtering",
+      "kg_generation_id": "query.kg_generation_id. Omission or an empty value selects the latest generation"
+    }
   },
   "okto_pulse_kg_list_learning_captures": {
     "destination": "REST/UI-only",
@@ -10282,14 +10291,17 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "bug_id",
-      "cursor",
-      "limit"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-learning-capture-readiness-list.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/bugs/{bug_id}/learning-captures",
+    "rest_field_mapping": {
+      "board_id": "required query.board_id within the authorized Board",
+      "bug_id": "path.bug_id with the native Bug and Board binding",
+      "cursor": "query.cursor from the preceding response's next_cursor",
+      "limit": "query.limit defaults to 20 and accepts 1 to 50"
+    }
   },
   "okto_pulse_kg_propose_reconciliation": {
     "destination": "pulse_knowledge_propose",

@@ -689,6 +689,26 @@ VERIFIED_REST_DESTINATIONS = {
         "authorized confirmation of the bound Test Card and scenario with native gate-consumability checks",
         "upstream/core/tests/test_bug_regression_locked_spec.py::test_rest_confirms_bound_amendment_coverage_and_preserves_gate",
     ),
+    "kg_get_learning_capture_context": (
+        ("GET:/api/v1/bugs/{bug_id}/learning-capture-context",),
+        "source digest, policy version, authenticated scenario choices and optional candidate query",
+        "tests/test_learning_capture_rest.py::test_learning_capture_rest_and_native_mcp_share_source_write_and_history",
+    ),
+    "kg_create_learning_capture": (
+        ("POST:/api/v1/bugs/{bug_id}/learning-captures",),
+        "standalone capture with the native closed body, scoped intent, idempotent reply and authored provenance",
+        "tests/test_learning_capture_rest.py::test_learning_capture_rest_and_native_mcp_share_source_write_and_history",
+    ),
+    "kg_list_learning_captures": (
+        ("GET:/api/v1/bugs/{bug_id}/learning-captures",),
+        "paginated authored history, native cursor, durable fingerprints and source provenance",
+        "tests/test_learning_capture_rest.py::test_learning_capture_rest_and_native_mcp_share_source_write_and_history",
+    ),
+    "kg_list_cognitive_readiness_items": (
+        ("GET:/api/v1/kg/{board_id}/cognitive-readiness/items",),
+        "the selected generation, bounded filters, central verdict and enforcement; REST Board ID is in the path",
+        "upstream/core/tests/test_cognitive_action_center_rest_s3_3.py::test_rest_and_native_mcp_list_same_cognitive_signals",
+    ),
     "kg_find_contradictions": (
         ("GET:/api/v1/kg/boards/{board_id}/contradictions",),
         "native contradiction pairs, node filtering and max_rows; REST retains the contradictions and total envelope",
@@ -1179,8 +1199,17 @@ FILE_DELTAS = {
     ("core", "tests/test_bug_evaluate_s2.py"): (
         "M02/M11/R08/K17", "Compare the retained REST and native MCP Bug evaluation verdict on the same persisted debt and pending item.",
     ),
+    ("community", "src/okto_pulse/community/api/cognitive_action_center.py"): (
+        "M01/M02/M11/R08/K17", "Treat an empty generation query as the latest generation on the retained cognitive readiness list.",
+    ),
+    ("core", "src/okto_pulse/core/kg/cognitive_readiness.py"): (
+        "M01/M02/M11/R08/K17", "Return the existing typed source-unavailable error when a diagnostic readiness reader fails.",
+    ),
+    ("community", "tests/test_learning_capture_rest.py"): (
+        "M02/M11/R08/K15/K17", "Compare signed-source preview, standalone capture and durable history with the native MCP handlers.",
+    ),
     ("core", "tests/test_cognitive_action_center_rest_s3_3.py"): (
-        "M02/M11/R08/K17", "Seed valid cognitive ledger rows and verify skip, reopen, debt protection and a filtered verdict.",
+        "M02/M11/R08/K17", "Seed valid cognitive ledger rows and verify skip, reopen, debt protection and filtered REST/MCP verdicts.",
     ),
     ("core", "tests/test_mcp_mockups_copy_lists_board_scope.py"): (
         "M02/R08/K09/K17/A1-09", "Compare retained snapshot fields and verify source annotations and governed copies across Board boundaries.",
@@ -1899,6 +1928,7 @@ def apply_source_delta(entry: dict) -> None:
         or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
         or entry["id"] in {
             "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions",
+            "api_routes:community:GET:/api/v1/kg/{board_id}/cognitive-readiness/items",
             "api_routes:community:GET:/api/v1/me/permissions",
             "api_routes:community:GET:/api/v1/default-board-config/versions",
             "api_routes:community:POST:/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}",

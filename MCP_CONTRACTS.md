@@ -64,6 +64,22 @@ Passing `board_id` uses the accessible Board. Omitting it returns the static
 graph contract without looking up a Board.
 [Contradictions and schema contracts](inventory/r5-kg-contradictions-schema-preservation.json).
 
+Learning capture uses the retained Bug routes. Read
+`GET /api/v1/bugs/{bug_id}/learning-capture-context` with `board_id` and optional
+`candidate_query` for the authenticated scenario choices and current source
+digest and policy version. Submit the native request body to
+`POST /api/v1/bugs/{bug_id}/learning-captures`. The Bug ID comes from the path.
+Exact retries under the same author key return the original receipt.
+`GET /api/v1/bugs/{bug_id}/learning-captures` uses the native cursor and limit
+for durable history.
+
+`GET /api/v1/kg/{board_id}/cognitive-readiness/items` preserves the native
+filters, pagination, verdict and enforcement summary. The Board ID is selected
+by the path. Omit the generation or leave it empty to read the latest.
+Unreadable diagnostic sources return the bounded
+`readiness_source_unavailable` error.
+[Learning capture and readiness list contracts](inventory/r5-kg-learning-capture-readiness-list.json).
+
 ## Verified read operations
 
 - `pulse_read` resolves a board-scoped entity or context and reads versioned

@@ -171,6 +171,9 @@
     "okto_pulse_kg_commit_consolidation": [
       "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/commit"
     ],
+    "okto_pulse_kg_create_learning_capture": [
+      "POST /api/v1/bugs/{bug_id}/learning-captures"
+    ],
     "okto_pulse_kg_evaluate_bug_cognitive_closure": [
       "POST /api/v1/bugs/{bug_id}/cognitive-closure/evaluate"
     ],
@@ -192,6 +195,9 @@
     "okto_pulse_kg_get_decision_history": [
       "GET /api/v1/kg/boards/{board_id}/decisions/history"
     ],
+    "okto_pulse_kg_get_learning_capture_context": [
+      "GET /api/v1/bugs/{bug_id}/learning-capture-context"
+    ],
     "okto_pulse_kg_get_learning_from_bugs": [
       "GET /api/v1/kg/boards/{board_id}/bug-learnings"
     ],
@@ -206,6 +212,12 @@
     ],
     "okto_pulse_kg_list_alternatives": [
       "GET /api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives"
+    ],
+    "okto_pulse_kg_list_cognitive_readiness_items": [
+      "GET /api/v1/kg/{board_id}/cognitive-readiness/items"
+    ],
+    "okto_pulse_kg_list_learning_captures": [
+      "GET /api/v1/bugs/{bug_id}/learning-captures"
     ],
     "okto_pulse_kg_propose_reconciliation": [
       "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation"
@@ -315,7 +327,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "5692aa5aebebc3b21643f98e051998bb1071ea52",
-  "wheel_sha256": "7cb9f970335bf7bfacb34d105eb8e77bddf5726af8499e74bbe6d9e00d1c5fc5",
+  "wheel_source_commit": "5c3bfc5ad70d5c209584c3bde8bfd186cc151020",
+  "wheel_sha256": "f533cd11746a0741b8e8bec3fa75258952998a13735f83ac320b30371bd58585",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

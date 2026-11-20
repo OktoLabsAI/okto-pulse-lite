@@ -643,8 +643,18 @@ the retired internal schema option. Its OpenAPI kept all 373 paths and
 operation.
 [Contradictions and schema evidence](inventory/r5-kg-contradictions-schema-preservation.json).
 
+The retained Bug routes matched native MCP for source preview, authorized
+capture, exact replay and durable history. All 48 capture tests passed against
+disposable SQLite and signed scenario evidence. The readiness list retained
+the native filters, pagination, alias resolution and enforcement summary.
+The focused readiness group passed 14 cases after the empty-generation
+binding was aligned with native MCP. An unreadable diagnostic source now
+returns the existing typed HTTP 503 response. The installed package checked
+route handling on a fresh local home and had identical OpenAPI.
+[Learning capture and readiness list evidence](inventory/r5-kg-learning-capture-readiness-list.json).
+
 The latest installed registry check found all 290 retained native tool names,
-19 public Lite tools, and registered REST destinations for 77 verified mappings.
+19 public Lite tools, and registered REST destinations for 81 verified mappings.
 The individual preservation reports record the handler and persistence checks.
 [Installed registry evidence](inventory/r5-installed-mcp-crosswalk.json).
 

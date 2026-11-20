@@ -2,8 +2,8 @@
   "total_inventory": 30318,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26721,
-    "MODIFY": 3594,
+    "KEEP": 26719,
+    "MODIFY": 3596,
     "REMOVE": 3
   },
   "surfaces": {
@@ -615,11 +615,15 @@
     },
     "api_routes:community:GET:/api/v1/bugs/{bug_id}/learning-capture-context": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/bugs/{bug_id}/learning-captures": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/cards/{card_id}": {
       "disposition": "KEEP",
@@ -898,8 +902,10 @@
       ]
     },
     "api_routes:community:GET:/api/v1/kg/{board_id}/cognitive-readiness/items": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "api_routes:community:GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics": {
       "disposition": "KEEP",
@@ -1443,7 +1449,9 @@
     },
     "api_routes:community:POST:/api/v1/bugs/{bug_id}/learning-captures": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "api_routes:community:POST:/api/v1/cards/{card_id}/architecture": {
       "disposition": "KEEP",
@@ -1866,7 +1874,8 @@
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kg-cognitive-readiness-evaluation.json"
+        "inventory/r5-kg-cognitive-readiness-evaluation.json",
+        "inventory/r5-kg-learning-capture-readiness-list.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar": {
@@ -3079,7 +3088,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/cognitive_action_center.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/columns_pagination.py": {
       "disposition": "MODIFY",
@@ -4941,7 +4952,9 @@
     },
     "architecture:core:src/okto_pulse/core/kg/cognitive_readiness.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/cognitive_rebuild.py": {
       "disposition": "MODIFY",
@@ -24537,7 +24550,9 @@
     },
     "files:community:src/okto_pulse/community/api/cognitive_action_center.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/columns_pagination.py": {
       "disposition": "MODIFY",
@@ -26930,8 +26945,10 @@
       "evidence": []
     },
     "files:community:tests/test_learning_capture_rest.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "files:community:tests/test_learning_capture_validation_binding.py": {
       "disposition": "KEEP",
@@ -31921,7 +31938,9 @@
     },
     "files:core:src/okto_pulse/core/kg/cognitive_readiness.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/cognitive_rebuild.py": {
       "disposition": "MODIFY",
@@ -35280,7 +35299,8 @@
     "files:core:tests/test_cognitive_action_center_rest_s3_3.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-core-qualification-reconciliation.json"
+        "inventory/r5-retained-core-qualification-reconciliation.json",
+        "inventory/r5-kg-learning-capture-readiness-list.json"
       ]
     },
     "files:core:tests/test_cognitive_action_center_s3_1.py": {
@@ -46441,7 +46461,9 @@
     },
     "mcp_tools:core:okto_pulse_kg_create_learning_capture": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_evaluate_bug_cognitive_closure": {
       "disposition": "MODIFY",
@@ -46479,7 +46501,9 @@
     },
     "mcp_tools:core:okto_pulse_kg_get_learning_capture_context": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_get_learning_from_bugs": {
       "disposition": "MODIFY",
@@ -46517,11 +46541,15 @@
     },
     "mcp_tools:core:okto_pulse_kg_list_cognitive_readiness_items": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_list_learning_captures": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_kg_propose_reconciliation": {
       "disposition": "MODIFY",
@@ -59719,7 +59747,9 @@
     },
     "test_baseline:community:tests/test_learning_capture_mcp.py#test_mcp_history_requires_cognitive_read_authority_and_returns_persisted_capture": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_capture_mcp.py#test_mcp_missing_auth_and_bug_do_not_write_or_leak": {
       "disposition": "KEEP",
@@ -59739,7 +59769,9 @@
     },
     "test_baseline:community:tests/test_learning_capture_rest.py#test_rest_context_capture_commit_and_exact_retry": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-learning-capture-readiness-list.json"
+      ]
     },
     "test_baseline:community:tests/test_learning_capture_rest.py#test_rest_missing_bug_is_not_found_and_internal_failures_do_not_leak_details": {
       "disposition": "KEEP",
@@ -74862,7 +74894,8 @@
     "test_baseline:core:tests/test_cognitive_action_center_rest_s3_3.py#test_rest_list_enforcement_annotation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-core-qualification-reconciliation.json"
+        "inventory/r5-retained-core-qualification-reconciliation.json",
+        "inventory/r5-kg-learning-capture-readiness-list.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_rest_s3_3.py#test_rest_list_keeps_projection_visible_without_completion_block": {

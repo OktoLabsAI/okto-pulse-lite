@@ -25,6 +25,7 @@ ARCHITECTURE_CONTRACT_EVIDENCE = "inventory/r5-architecture-contract-preservatio
 KG_JSONLD_EXPORT_EVIDENCE = "inventory/r5-kg-jsonld-export-verification.json"
 KG_RELATED_CONTEXT_EVIDENCE = "inventory/r5-kg-related-context-verification.json"
 KG_CONTRADICTIONS_AND_SCHEMA_EVIDENCE = "inventory/r5-kg-contradictions-schema-preservation.json"
+KG_LEARNING_AND_READINESS_LIST_EVIDENCE = "inventory/r5-kg-learning-capture-readiness-list.json"
 KG_COGNITIVE_READINESS_EVIDENCE = "inventory/r5-kg-cognitive-readiness-evaluation.json"
 DEFAULT_BOARD_AUTH_CONTEXT = (
     "Native MCP authentication context. The global REST catalogue uses the local operator principal."
@@ -44,7 +45,45 @@ ARCHITECTURE_CANDIDATE_DETAIL_FIELDS = {
     "candidate_id": "query.candidate_id paired with source_digest for detail. Omit both to list",
     "source_digest": "query.source_digest paired with candidate_id. A stale digest returns HTTP 409",
 }
+LEARNING_CAPTURE_READ_SCOPE = {
+    "board_id": "required query.board_id within the authorized Board",
+    "bug_id": "path.bug_id with the native Bug and Board binding",
+}
+
 REST_FIELD_VERIFICATION = {
+    "kg_get_learning_capture_context": (KG_LEARNING_AND_READINESS_LIST_EVIDENCE, {
+        **LEARNING_CAPTURE_READ_SCOPE,
+        "candidate_query": "optional query.candidate_query for the native source-qualified suggestions",
+    }),
+    "kg_create_learning_capture": (KG_LEARNING_AND_READINESS_LIST_EVIDENCE, {
+        "bug_id": "path.bug_id with the native Bug and Board binding",
+        "board_id": "body.board_id within the authorized Board",
+        "capture_id": "body.capture_id, the authenticated author's replay key on the Board",
+        "expected_source_digest": "body.expected_source_digest from the context response",
+        "expected_source_version": "body.expected_source_version from source_policy_version",
+        "content": "body.content, authored Learning content",
+        "context": "body.context, authored source context",
+        "applicability": "body.applicability, authored applicability",
+        "scenario_ids": "body.scenario_ids, native authenticated scenario references",
+        "intent": "body.intent, native create, reuse or source_bug supersede union",
+    }),
+    "kg_list_learning_captures": (KG_LEARNING_AND_READINESS_LIST_EVIDENCE, {
+        **LEARNING_CAPTURE_READ_SCOPE,
+        "cursor": "query.cursor from the preceding response's next_cursor",
+        "limit": "query.limit defaults to 20 and accepts 1 to 50",
+    }),
+    "kg_list_cognitive_readiness_items": (KG_LEARNING_AND_READINESS_LIST_EVIDENCE, {
+        "board_id": "path.board_id within the accessible Board",
+        "signal": "query.signal, defaults to all and uses the native signal taxonomy",
+        "artifact_id": "query.artifact_id, resolved with native artifact aliases",
+        "source_ref": "query.source_ref, selects the original source reference",
+        "reason_code": "query.reason_code, filters the cognitive reason code",
+        "status": "query.status, filters the native signal status",
+        "search": "query.search, native case-insensitive matching",
+        "limit": "query.limit, 1 to 200, defaults to 50",
+        "offset": "query.offset, bounded nonnegative REST offset after filtering",
+        "kg_generation_id": "query.kg_generation_id. Omission or an empty value selects the latest generation",
+    }),
     "kg_find_contradictions": (KG_CONTRADICTIONS_AND_SCHEMA_EVIDENCE, {
         "board_id": "path.board_id within the accessible Board",
         "node_id": "query.node_id. Omission or an empty value returns pairs across the Board",
