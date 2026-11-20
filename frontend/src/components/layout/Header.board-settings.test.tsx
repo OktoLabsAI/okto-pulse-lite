@@ -270,7 +270,7 @@ describe('Header Board settings resource automation', () => {
     expect(menu).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(menu);
     expect(menu).toHaveAttribute('aria-expanded', 'true');
-    const board = screen.getByRole('button', { name: 'Board', exact: true });
+    const board = screen.getByRole('button', { name: 'Board' });
     expect(document.getElementById(menu.getAttribute('aria-controls')!)).toContainElement(board);
     board.focus();
     fireEvent.keyDown(board, { key: 'Escape' });
@@ -292,7 +292,7 @@ describe('Header Board settings resource automation', () => {
     render(<Header />);
     const menu = screen.getByRole('button', { name: 'Board and application menu' });
     fireEvent.click(menu);
-    const action = screen.getByRole('button', { name: entry, exact: true });
+    const action = screen.getByRole('button', { name: entry });
     action.focus();
     fireEvent.click(action);
     const dialog = screen.getByRole('dialog', { name });
@@ -311,7 +311,7 @@ describe('Header Board settings resource automation', () => {
     render(<Header />);
     const menu = screen.getByRole('button', { name: 'Board and application menu' });
     fireEvent.click(menu);
-    const helpAction = screen.getByRole('button', { name: 'Help', exact: true });
+    const helpAction = screen.getByRole('button', { name: 'Help' });
     helpAction.focus();
     fireEvent.click(helpAction);
     const help = screen.getByRole('dialog', { name: 'Help Guide' });
