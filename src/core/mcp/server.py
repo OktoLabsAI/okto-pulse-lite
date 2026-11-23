@@ -14,6 +14,7 @@ from collections.abc import Mapping
 from contextlib import AsyncExitStack, nullcontext
 from dataclasses import replace as dataclass_replace
 from datetime import datetime
+from core.mcp.history_projection import project_history_page
 from core.models.bug_clusters import BugClustersRequest
 from core.models.spec_coverage_query import SpecCoverageRequest
 from core.models.decision_impact import DecisionImpactRequest
@@ -7672,32 +7673,12 @@ async def okto_pulse_get_ideation_history(
         except HistoryReadValidationError as exc:
             return json.dumps(exc.to_error_dict())
 
-        entries = result.entries
         return json.dumps(
-            {
-                "ideation_id": ideation_id,
-                "count": len(entries),
-                "total": result.total,
-                "offset": command.offset,
-                "limit": command.limit,
-                "has_more": result.has_more,
-                "next_offset": result.next_offset,
-                "truncated": result.truncated,
-                "history": [
-                    {
-                        "id": e.id,
-                        "action": e.action,
-                        "actor_type": e.actor_type,
-                        "actor_id": e.actor_id,
-                        "actor_name": e.actor_name,
-                        "changes": e.changes,
-                        "summary": e.summary,
-                        "version": e.version,
-                        "created_at": e.created_at.isoformat(),
-                    }
-                    for e in entries
-                ],
-            },
+            project_history_page(
+                "ideation", ideation_id, result.entries, limit=command.limit, offset=command.offset,
+                total=result.total, has_more=result.has_more, next_offset=result.next_offset,
+                truncated=result.truncated,
+            ),
             default=str,
         )
 
@@ -8809,32 +8790,12 @@ async def okto_pulse_get_refinement_history(
         except HistoryReadValidationError as exc:
             return json.dumps(exc.to_error_dict())
 
-        entries = result.entries
         return json.dumps(
-            {
-                "refinement_id": refinement_id,
-                "count": len(entries),
-                "total": result.total,
-                "offset": command.offset,
-                "limit": command.limit,
-                "has_more": result.has_more,
-                "next_offset": result.next_offset,
-                "truncated": result.truncated,
-                "history": [
-                    {
-                        "id": e.id,
-                        "action": e.action,
-                        "actor_type": e.actor_type,
-                        "actor_id": e.actor_id,
-                        "actor_name": e.actor_name,
-                        "changes": e.changes,
-                        "summary": e.summary,
-                        "version": e.version,
-                        "created_at": e.created_at.isoformat(),
-                    }
-                    for e in entries
-                ],
-            },
+            project_history_page(
+                "refinement", refinement_id, result.entries, limit=command.limit, offset=command.offset,
+                total=result.total, has_more=result.has_more, next_offset=result.next_offset,
+                truncated=result.truncated,
+            ),
             default=str,
         )
 
@@ -16406,32 +16367,12 @@ async def okto_pulse_get_spec_history(
     except HistoryReadValidationError as exc:
         return json.dumps(exc.to_error_dict())
 
-    entries = result.history
     return json.dumps(
-        {
-            "spec_id": spec_id,
-            "count": len(entries),
-            "total": result.total,
-            "offset": command.offset,
-            "limit": command.limit,
-            "has_more": result.has_more,
-            "next_offset": result.next_offset,
-            "truncated": result.truncated,
-            "history": [
-                {
-                    "id": e.id,
-                    "action": e.action,
-                    "actor_type": e.actor_type,
-                    "actor_id": e.actor_id,
-                    "actor_name": e.actor_name,
-                    "changes": e.changes,
-                    "summary": e.summary,
-                    "version": e.version,
-                    "created_at": e.created_at.isoformat(),
-                }
-                for e in entries
-            ],
-        },
+        project_history_page(
+            "spec", spec_id, result.history, limit=command.limit, offset=command.offset,
+            total=result.total, has_more=result.has_more, next_offset=result.next_offset,
+            truncated=result.truncated,
+        ),
         default=str,
     )
 

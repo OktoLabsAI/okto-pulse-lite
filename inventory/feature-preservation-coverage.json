@@ -1192,7 +1192,8 @@
     "api_routes:community:GET:/api/v1/ideations/{ideation_id}/snapshots/{version}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-planning-history-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/ideations/{subject_id}/validation-cycle": {
@@ -1503,7 +1504,8 @@
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/snapshots/{version}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-planning-history-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/refinements/{subject_id}/validation-cycle": {
@@ -35455,7 +35457,8 @@
         "inventory/r5-spec-evaluation-transport-parity.json",
         "inventory/r5-planning-context-transport-parity.json",
         "inventory/r5-card-context-transport-parity.json",
-        "inventory/r5-spec-collection-transport-parity.json"
+        "inventory/r5-spec-collection-transport-parity.json",
+        "inventory/r5-planning-history-transport-parity.json"
       ]
     },
     "files:core:src/okto_pulse/core/mcp/ska_resource_manifest.py": {
@@ -41653,7 +41656,8 @@
         "inventory/r5-planning-context-transport-parity.json",
         "inventory/r5-card-context-transport-parity.json",
         "inventory/r5-allowed-transitions-transport-parity.json",
-        "inventory/r5-spec-collection-transport-parity.json"
+        "inventory/r5-spec-collection-transport-parity.json",
+        "inventory/r5-planning-history-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -49248,7 +49252,8 @@
     "mcp_tools:core:okto_pulse_get_ideation_history": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-planning-history-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_ideation_knowledge": {
@@ -49260,7 +49265,8 @@
     "mcp_tools:core:okto_pulse_get_ideation_snapshot": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-planning-history-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_implementation_overlaps": {
@@ -49311,7 +49317,8 @@
     "mcp_tools:core:okto_pulse_get_refinement_history": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-planning-history-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_refinement_knowledge": {
@@ -49323,7 +49330,8 @@
     "mcp_tools:core:okto_pulse_get_refinement_snapshot": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-planning-history-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_requirement_lint_preflight": {
@@ -49382,7 +49390,8 @@
     "mcp_tools:core:okto_pulse_get_spec_history": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-planning-history-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_spec_knowledge": {

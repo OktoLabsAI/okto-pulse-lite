@@ -889,8 +889,15 @@ previews with native MCP and validates the canonical REST response shape.
 For five Spec collections, the Lite list carries the native requirement and
 scenario projections in bounded pages. The transport fixture checks resolved
 and unresolved references, inactive entries, scenario filters, whole-Spec
-coverage, Board scope, and stale cursors. A44 has 51 rows still pending.
+coverage, Board scope, and stale cursors.
 [Spec collection transport evidence](inventory/r5-spec-collection-transport-parity.json).
+
+Planning history uses the same row projection on Lite and native MCP.
+The fixture covers ordered diffs, exact totals, attribution, permissions
+and a concurrent history insert. The installed REST routes return the two
+immutable planning snapshot types and their stored Q&A. A44 has 46 rows
+still pending.
+[Planning history and snapshot evidence](inventory/r5-planning-history-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

@@ -339,6 +339,19 @@ according to the credential's assessment-read permission. Use the
 `transition_revision` from `pulse_next` when submitting a transition.
 [Field mappings and transport evidence](inventory/r5-allowed-transitions-transport-parity.json).
 
+## Planning history and snapshots
+
+Use `pulse_read` with `profile: "history"`, a planning entity ID as
+`target_id`, and `target_type` of `ideation`, `refinement` or `spec`.
+The default page is 30 entries. Supply integer `limit` and `offset` to read
+a different page. The result includes ordered field changes, author, time,
+version, the exact total and `next_offset`. The response revision identifies
+the page returned.
+
+The app and REST API serve the immutable Ideation and Refinement snapshots
+by entity ID and version via their `/snapshots/{version}` routes.
+[Field mappings and transport evidence](inventory/r5-planning-history-transport-parity.json).
+
 ## Native Spec collections
 
 Use `pulse_list` with `projection: "native"` and the Spec ID in

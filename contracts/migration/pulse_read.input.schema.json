@@ -22,7 +22,7 @@
     "limit": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 100,
+      "maximum": 200,
       "default": 25
     },
     "target_type": {
@@ -61,7 +61,8 @@
         "native",
         "evaluations",
         "context",
-        "allowed_transitions"
+        "allowed_transitions",
+        "history"
       ]
     },
     "current_status": {
@@ -366,13 +367,70 @@
               "required": [
                 "view"
               ]
-            },
-            {
-              "required": [
-                "offset"
-              ]
             }
           ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "history"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "ideation",
+              "refinement",
+              "spec"
+            ]
+          },
+          "offset": {
+            "maximum": 9223372036854775807
+          },
+          "limit": {
+            "default": 30
+          }
+        },
+        "required": [
+          "target_id"
+        ],
+        "not": {
+          "required": [
+            "cursor"
+          ]
+        }
+      },
+      "else": {
+        "properties": {
+          "limit": {
+            "maximum": 100
+          }
+        },
+        "if": {
+          "properties": {
+            "profile": {
+              "const": "evaluations"
+            }
+          },
+          "required": [
+            "profile"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "offset"
+            ]
+          }
         }
       }
     },
@@ -850,7 +908,8 @@
               "enum": [
                 "evaluations",
                 "context",
-                "allowed_transitions"
+                "allowed_transitions",
+                "history"
               ]
             }
           },

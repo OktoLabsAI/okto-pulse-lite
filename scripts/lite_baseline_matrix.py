@@ -811,6 +811,7 @@ LITE_MCP_FILE_DELTAS = {
         "_LiteTool, _read, _list, build_lite_mcp_host", "M02/M09/R08/K08/K09/K12/K15/K17/A1-08/A1-14",
         "Preserve the native Knowledge governance rejection and field issues in Lite MCP. "
         "Dispatch scoped Design System catalog, Spec evaluations, allowed transitions and native Card and planning contexts through pulse_read. "
+        "Expose bounded native change history in pulse_read. "
         "Dispatch native Spec collections through the paginated Lite list. "
         "Advertise author-owned comment and Spec evaluation mutations.",
     ),
@@ -977,6 +978,9 @@ PLANNING_CONTEXT_TRANSPORT_TEST = "inventory/r5-planning-context-transport-parit
 CARD_CONTEXT_TRANSPORT_TEST = "inventory/r5-card-context-transport-parity.json"
 ALLOWED_TRANSITIONS_TRANSPORT_TEST = "inventory/r5-allowed-transitions-transport-parity.json"
 SPEC_COLLECTION_TRANSPORT_TEST = "inventory/r5-spec-collection-transport-parity.json"
+PLANNING_HISTORY_TRANSPORT_TEST = "inventory/r5-planning-history-transport-parity.json"
+PLANNING_HISTORY_TOOLS = {f"get_{kind}_history": kind for kind in ("ideation", "refinement", "spec")}
+PLANNING_SNAPSHOT_KINDS = ("ideation", "refinement")
 NATIVE_SPEC_REQUIREMENT_LISTS = {
     "list_api_contracts": "api_contract",
     "list_business_rules": "business_rule",
@@ -988,6 +992,14 @@ COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    **{
+        f"get_{kind}_snapshot": (
+            (f"GET:/api/v1/{kind}s/{{{kind}_id}}/snapshots/{{version}}",),
+            "immutable planning snapshot, stored Q&A and author attribution",
+            PLANNING_HISTORY_TRANSPORT_TEST,
+        )
+        for kind in PLANNING_SNAPSHOT_KINDS
+    },
     "list_spec_evaluations": (
         ("GET:/api/v1/specs/{spec_id}/evaluations",),
         "native Current and Previous evaluation projections, paging and attribution",
@@ -2740,7 +2752,7 @@ FILE_DELTAS = {
     ("core", "tests/test_task_reviewer_separation.py"): ("M04/M08/R02", "Verify advisory attribution, legacy settings, and refusal of invalid executor history."),
     ("core", "tests/test_add_business_rule_structured_fr.py"): ("M14/R04", "Exercise structured requirement links with the current local operator permissions."),
     ("core", "src/okto_pulse/core/services/default_board_configuration.py"): ("M01/M08/R02", "Document the advisory default for board creation and versioned templates."),
-    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/M09/M14/R02/R08/K09/K12/K15/K17", "Document advisory attribution and share native copy outcomes, default-board version pages, dependency reads, evaluation deletion, context and Spec collection projections across transports. Keep Card context in one read snapshot and scope its dependencies to the Board."),
+    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/M09/M14/R02/R08/K09/K12/K15/K17", "Document advisory attribution and share native copy outcomes, default-board version pages, dependency reads, evaluation deletion, context, change history and Spec collection projections across transports. Keep Card context in one read snapshot and scope its dependencies to the Board."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/errors.md"): ("M08/R02", "Document current attribution integrity errors."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/projection_profiles.md"): ("M08/R02", "Describe how to handle the remaining domain blockers."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/spec_gates.md"): ("M08/R02", "Document task validation gates and advisory attribution."),
@@ -3034,6 +3046,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = f"CHECKPOINT canonical lifecycle discovery with scoped policy previews; {ALLOWED_TRANSITIONS_TRANSPORT_TEST}"
         elif name in NATIVE_SPEC_REQUIREMENT_LISTS or name == "list_test_scenarios":
             verification = f"CHECKPOINT native Spec collection fields, links and bounded pagination; {SPEC_COLLECTION_TRANSPORT_TEST}"
+        elif name in PLANNING_HISTORY_TOOLS:
+            verification = f"CHECKPOINT native planning change history and consistent page totals; {PLANNING_HISTORY_TRANSPORT_TEST}"
         elif destination == "pulse_discovery_save":
             verification = (
                 "CHECKPOINT native writer and field mapping. "

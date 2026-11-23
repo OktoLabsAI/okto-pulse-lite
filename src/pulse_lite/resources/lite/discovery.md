@@ -17,3 +17,6 @@ For `pulse_message_post` answers, use the question ID as `reply_to` and `expecte
 Read an Ideation or Refinement's consolidated context with `pulse_read` and
 `profile: "context"`. Use `context.profile: "summary"` for orientation or
 `"detail"` for selected content. The default `"full"` includes native references.
+
+Use `pulse_read` with `profile: "history"` to see ordered changes.
+Page with integer `limit` and `offset`, and follow `next_offset`.

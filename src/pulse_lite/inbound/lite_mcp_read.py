@@ -14,10 +14,15 @@ from core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase
 from core.application.use_cases.ideations_crud import GetIdeationCommand, GetIdeationUseCase
 from core.application.use_cases.lineage_query import LineageCommand, LineageUseCase, require_lineage_read
 from core.application.use_cases.mcp_admin_validation_analytics import McpGetDesignSystemCommand, McpGetDesignSystemUseCase
+from core.application.use_cases.mcp_ideation_crud import McpGetIdeationHistoryCommand, McpGetIdeationHistoryUseCase
+from core.application.use_cases.mcp_refinement_crud import (
+    McpGetRefinementHistoryCommand, McpGetRefinementHistoryUseCase,
+)
 from core.application.use_cases.operational_rest import GetLineageGraphCommand, GetLineageGraphUseCase
 from core.application.use_cases.refinements_crud import GetRefinementCommand, GetRefinementUseCase
-from core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase
+from core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase, ListSpecHistoryCommand, ListSpecHistoryUseCase
 from core.domain.delivery_inventory import delivery_digest
+from core.mcp.history_projection import project_history_page
 from core.models.lineage_query import LineageRequest, LineageResponse
 from core.models.schemas import (
     BoardResponse, BoardSummary, CardResponse, CardSummary, IdeationResponse, IdeationSummary,
@@ -37,6 +42,10 @@ _DETAIL_USE_CASES = {
     "refinement": (GetRefinementUseCase, GetRefinementCommand),
     "spec": (GetSpecUseCase, GetSpecCommand),
     "card": (GetCardUseCase, GetCardCommand),
+}
+_DISCOVERY_HISTORY_USE_CASES = {
+    "ideation": (McpGetIdeationHistoryCommand, McpGetIdeationHistoryUseCase),
+    "refinement": (McpGetRefinementHistoryCommand, McpGetRefinementHistoryUseCase),
 }
 _ENTITY_MODELS = {
     "board": (BoardSummary, BoardResponse),
@@ -103,6 +112,33 @@ async def read_entity(
         "revision": revision,
         "provenance": [{"type": target_type, "id": target_id}],
     }
+
+
+async def read_history(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+    board_id, kind, identity = arguments["board_id"], arguments["target_type"], arguments["target_id"]
+    limit, offset = arguments.get("limit", 30), arguments.get("offset", 0)
+    await uow.begin_consistent_read()
+    if await load_accessible_board(uow, board_id, actor) is None:
+        raise EntityNotFoundError("board", board_id)
+    await require_all(
+        actor, PermissionRequirement("board.read"), PermissionRequirement(f"{kind}.entity.read"),
+        PermissionRequirement(f"{kind}.history_read"), uow=uow, board_id=board_id,
+    )
+    if kind == "spec":
+        command = ListSpecHistoryCommand(identity, limit=limit, offset=offset)
+        history = await ListSpecHistoryUseCase().execute(command, actor=actor, uow=uow)
+        entries = history.history
+    else:
+        command_type, use_case = _DISCOVERY_HISTORY_USE_CASES[kind]
+        command = command_type(identity, board_id, limit, offset)
+        history = await use_case().execute(command, actor=actor, uow=uow)
+        entries = history.entries
+    payload = project_history_page(
+        kind, identity, entries, limit=command.limit, offset=command.offset,
+        total=history.total, has_more=history.has_more, next_offset=history.next_offset, truncated=history.truncated,
+    )
+    result = json.loads(json.dumps(payload, default=str))
+    return {"result": result, "revision": delivery_digest(result), "provenance": [{"type": kind, "id": identity}]}
 
 
 async def read_allowed_transitions(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:

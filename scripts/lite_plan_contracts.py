@@ -14,6 +14,9 @@ from lite_baseline_matrix import (
     NATIVE_DELETION_TRANSPORT_TEST,
     NATIVE_SPEC_REQUIREMENT_LISTS,
     PLANNING_CONTEXT_TRANSPORT_TEST,
+    PLANNING_HISTORY_TOOLS,
+    PLANNING_HISTORY_TRANSPORT_TEST,
+    PLANNING_SNAPSHOT_KINDS,
     SPEC_EVALUATION_TRANSPORT_TEST,
     SPEC_COLLECTION_TRANSPORT_TEST,
     TOPIC_DISCUSSION_TRANSPORT_TEST,
@@ -27,7 +30,7 @@ from lite_baseline_matrix import (
 from core.domain.guideline_policy import GUIDELINE_ID_MAX_LENGTH, GUIDELINE_REVISION_ID_MAX_LENGTH, POLICY_IMPACT_RECEIPT_ID_MAX_LENGTH
 from core.domain.spec_dependency import SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH
 from core.domain.test_scenarios import VALID_SCENARIO_TYPES
-from core.ports.application_persistence import PAGE_OFFSET_MAX
+from core.ports.application_persistence import PAGE_LIMIT_MAX, PAGE_OFFSET_MAX
 from pulse_lite.inbound.physical_identity import COMMUNITY_BOARD_ID_MAX_LENGTH
 
 
@@ -163,6 +166,13 @@ SPEC_COLLECTION_LITE_FIELDS["list_test_scenarios"] = {
 }
 
 REST_FIELD_VERIFICATION = {
+    **{
+        f"get_{kind}_snapshot": (PLANNING_HISTORY_TRANSPORT_TEST, {
+            "board_id": "authorized parent Board of the requested entity",
+            f"{kind}_id": f"path.{kind}_id", "version": "path.version as an integer",
+        })
+        for kind in PLANNING_SNAPSHOT_KINDS
+    },
     "list_spec_evaluations": (SPEC_EVALUATION_TRANSPORT_TEST, {
         "board_id": "resolved from the authorized Spec", "spec_id": "path.spec_id",
         "view": "query.view", "offset": "query.offset", "limit": "query.limit",
@@ -1121,7 +1131,8 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system", "test_scenario"),
-            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "evaluations", "context", "allowed_transitions"),
+            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "evaluations", "context", "allowed_transitions", "history"),
+            "limit": LIMIT | {"maximum": PAGE_LIMIT_MAX},
             "current_status": IDENTIFIER,
             "scope_ref": resource_scope("story", *QUESTION_SCOPE_TYPES),
             "resource_type": choices(*RESOURCE_PARENT_TYPES),
@@ -1164,7 +1175,22 @@ def input_for(models: dict, tools: dict) -> dict:
                     "if": {"required": ["evaluation_id"]},
                     "then": {"not": {"anyOf": [{"required": [field]} for field in ("view", "offset", "limit")]}},
                 },
-                "else": {"not": {"anyOf": [{"required": [field]} for field in ("evaluation_id", "view", "offset")]}},
+                "else": {"not": {"anyOf": [{"required": [field]} for field in ("evaluation_id", "view")]}},
+            },
+            {
+                "if": {"properties": {"profile": constant("history")}, "required": ["profile"]},
+                "then": {
+                    "properties": {
+                        "target_type": choices(*PLANNING_HISTORY_TOOLS.values()),
+                        "offset": {"maximum": PAGE_OFFSET_MAX}, "limit": {"default": 30},
+                    },
+                    "required": ["target_id"], "not": {"required": ["cursor"]},
+                },
+                "else": {
+                    "properties": {"limit": {"maximum": LIMIT["maximum"]}},
+                    "if": {"properties": {"profile": constant("evaluations")}, "required": ["profile"]},
+                    "else": {"not": {"required": ["offset"]}},
+                },
             },
             {
                 "if": {"properties": {"profile": constant("native")}, "required": ["profile"]},
@@ -1264,7 +1290,7 @@ def input_for(models: dict, tools: dict) -> dict:
                         "target_type": choices("story", "ideation", "refinement", "spec", "task", "test", "bug"),
                     },
                     "required": ["target_type"],
-                    "not": {"properties": {"profile": choices("evaluations", "context", "allowed_transitions")}, "required": ["profile"]},
+                    "not": {"properties": {"profile": choices("evaluations", "context", "allowed_transitions", "history")}, "required": ["profile"]},
                 },
                 "then": {
                     "required": ["target_id"],
@@ -1543,6 +1569,20 @@ def output_for() -> dict:
         ref(model) for model in ("FunctionalRequirement", "TechnicalRequirement", *typed_requirements)
     ]}
     criterion_entry = {"anyOf": [{"type": "string"}, {"type": "object"}]}
+    history_entry = {
+        "id": IDENTIFIER, "action": IDENTIFIER, "actor_type": IDENTIFIER,
+        "actor_id": {"type": "string"}, "actor_name": {"type": "string"},
+        "changes": nullable(array(ref("SpecHistoryChange"))), "summary": nullable({"type": "string"}),
+        "version": nullable({"type": "integer"}), "created_at": {"type": "string"},
+    }
+    history_page = {
+        "count": REVISION, "total": REVISION,
+        "offset": REVISION | {"maximum": PAGE_OFFSET_MAX},
+        "limit": {"type": "integer", "minimum": 1, "maximum": PAGE_LIMIT_MAX},
+        "next_offset": nullable(REVISION | {"maximum": PAGE_OFFSET_MAX}),
+        "has_more": BOOLEAN, "truncated": BOOLEAN,
+        "history": array(closed(history_entry, *history_entry)),
+    }
     scenario_coverage_fields = {
         "spec_id": IDENTIFIER, "total_scenarios": REVISION, "filtered_count": REVISION,
         "offset": {"type": "integer", "minimum": 0, "maximum": PAGE_OFFSET_MAX},
@@ -1643,6 +1683,8 @@ def output_for() -> dict:
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"), ref("LiteDesignSystemItem"),
                 planning_context, card_context, ref("AllowedTransitionsResponse"),
+                *(closed({**history_page, f"{kind}_id": IDENTIFIER}, *history_page, f"{kind}_id")
+                  for kind in PLANNING_HISTORY_TOOLS.values()),
                 closed({"evaluation": evaluation_history_item}, "evaluation"), closed(evaluation_page, *evaluation_page),
                 closed(resource_save_output(), "resource", "revision", "preview"),
                 closed({"board": ref("BoardSummary"), "effective_policy": ref("BoardSettings")}, "board", "effective_policy"),
@@ -2077,6 +2119,15 @@ def main() -> None:
             diffs[name].update(
                 old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
                 verification=SPEC_COLLECTION_TRANSPORT_TEST,
+            )
+        if short_name in PLANNING_HISTORY_TOOLS:
+            kind = PLANNING_HISTORY_TOOLS[short_name]
+            fields = {"board_id": "board_id", f"{kind}_id": "target_id", "limit": "limit", "offset": "offset"}
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
+                verification=PLANNING_HISTORY_TRANSPORT_TEST,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

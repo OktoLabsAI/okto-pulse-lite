@@ -402,6 +402,12 @@ scenario transitions. It supports entity-scoped previews and status-only
 discovery, and retains permission-based Policy Compliance redaction.
 [Allowed transitions transport evidence](../inventory/r5-allowed-transitions-transport-parity.json).
 
+The Lite MCP history profile reuses native projections for Ideation,
+Refinement and Spec. Page rows and totals share a read snapshot. Versioned
+Ideation and Refinement snapshots remain accessible through the existing
+application routes.
+[Planning history and snapshot evidence](../inventory/r5-planning-history-transport-parity.json).
+
 The Lite native Spec collection listing uses the Core use cases and the
 upstream business-rule, API-contract and scenario projectors. It preserves
 active status filtering, linked and unresolved references, scenario filters

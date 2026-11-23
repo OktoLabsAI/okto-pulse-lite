@@ -266,6 +266,19 @@ keeps the Core registry fields and the full, redacted and subject-required
 Policy Compliance decisions.
 [Field mappings and transport evidence](../inventory/r5-allowed-transitions-transport-parity.json).
 
+## Planning history and snapshots
+
+The three planning history tools use `pulse_read` with `profile=history`.
+Their entity ID becomes `target_id`. Send the old decimal `limit` and
+`offset` values as integers. The native fields and pagination metadata
+appear under `result`. The rows and total are read in one snapshot.
+
+The immutable Ideation and Refinement version tools map to the existing
+`GET /api/v1/{entity collection}/{entity_id}/snapshots/{version}` routes.
+The authenticated parent Board supplies scope. The REST response includes
+the snapshot ID and, for Refinement, delivery and provenance fields.
+[Field mappings and transport evidence](../inventory/r5-planning-history-transport-parity.json).
+
 ## Native Spec collections
 
 The legacy lists of business rules, API contracts, Integration Requirements,

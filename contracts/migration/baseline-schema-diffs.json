@@ -7621,9 +7621,7 @@
       "limit",
       "offset"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "ideation_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "current_status",
@@ -7636,7 +7634,13 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-history-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "ideation_id": "target_id",
+      "limit": "limit",
+      "offset": "offset"
+    }
   },
   "okto_pulse_get_ideation_knowledge": {
     "destination": "pulse_read",
@@ -7712,13 +7716,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "ideation_id",
-      "version"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-history-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/ideations/{ideation_id}/snapshots/{version}",
+    "rest_field_mapping": {
+      "board_id": "authorized parent Board of the requested entity",
+      "ideation_id": "path.ideation_id",
+      "version": "path.version as an integer"
+    }
   },
   "okto_pulse_get_implementation_overlaps": {
     "destination": "REST/UI-only",
@@ -8038,9 +8045,7 @@
       "limit",
       "offset"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "refinement_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "current_status",
@@ -8053,7 +8058,13 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-history-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "refinement_id": "target_id",
+      "limit": "limit",
+      "offset": "offset"
+    }
   },
   "okto_pulse_get_refinement_knowledge": {
     "destination": "pulse_read",
@@ -8129,13 +8140,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "refinement_id",
-      "version"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-history-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/refinements/{refinement_id}/snapshots/{version}",
+    "rest_field_mapping": {
+      "board_id": "authorized parent Board of the requested entity",
+      "refinement_id": "path.refinement_id",
+      "version": "path.version as an integer"
+    }
   },
   "okto_pulse_get_requirement_lint_preflight": {
     "destination": "REST/UI-only",
@@ -8598,9 +8612,7 @@
       "limit",
       "offset"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "current_status",
@@ -8613,7 +8625,13 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-history-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "target_id",
+      "limit": "limit",
+      "offset": "offset"
+    }
   },
   "okto_pulse_get_spec_knowledge": {
     "destination": "pulse_read",
