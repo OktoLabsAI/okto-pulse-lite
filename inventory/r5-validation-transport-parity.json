@@ -1,0 +1,269 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A68",
+    "A80",
+    "A81",
+    "A82",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M03",
+    "M05",
+    "M08",
+    "R08",
+    "K15",
+    "K17",
+    "A1-06"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "6ac9238f3809ec452fe3f38fb90242830b0a60577221be80b6fb8847ff61c492",
+  "preceding_wheel_sha256": "868f90bb9e40f332b4b8e5ef25b5f1f7759514f3a41dca60dcabf981cab4bc4e",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/adapters/sqlalchemy_unit_of_work.py",
+    "pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+    "pulse_lite/inbound/lite_mcp_progress.py",
+    "pulse_lite/resources/lite/manifest.json",
+    "pulse_lite/resources/lite/specification.md",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json",
+    "pulse_lite/resources/mcp-contracts/pulse_next.input.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_next.output.schema.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "packaged_guides_verified": 8,
+  "installed_specification_guide": {
+    "name": "specification",
+    "uri": "pulse-lite://guides/specification",
+    "version": 9,
+    "sha256": "1912feb5f83d589c7f90e46f2ea913186170dcbcb8c30b18532f69f3ea5d99c2",
+    "content_bytes": 2727,
+    "token_budget": 2727,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "verification": {
+    "source_sqlite": {
+      "passed": 3,
+      "failed": 0,
+      "junit_sha256": "1d958181747f8995ad0ae0d36259ead2c9b8eb79e92743457eb350879af4c3fa"
+    },
+    "installed_sqlite_and_controls": {
+      "passed": 23,
+      "failed": 0,
+      "junit_sha256": "424ac19f40873600f4846cf30b83b28f56ed4ccd0495f5194ac21b20123f0386"
+    }
+  },
+  "runtime_observations": [
+    "An active Spec's opt-in guide cycle matches REST and legacy MCP for defaults, guarded planning data, and previous results by offset and limit. Legacy Spec history matches the three native lifecycle filters.",
+    "A credential without Spec validation read cannot see the manifest, submission fence or stored result history.",
+    "The Lite flow uses the published planning manifest, edition, validation head and transition revision to submit assessment and start an approved Spec. It persists failed and successful attempts, rejects a stale head and replays the original request.",
+    "Native REST Task validation submits, moves the Task to Rejected, and persists one review. Native MCP and REST replay the same result and a changed request with the same key is rejected.",
+    "Task detail and history use the same public DTO. The native ledger retains its request identity, digest and original response. Standalone Card detail checks Board scope and the dedicated validation read permission."
+  ],
+  "operations": {
+    "okto_pulse_get_spec_validation_cycle": {
+      "method": "GET",
+      "path": "/api/v1/specs/{subject_id}/validation-cycle",
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.subject_id",
+        "include_previous": "query.include_previous",
+        "offset": "query.offset",
+        "limit": "query.limit",
+        "include_planning": "query.include_planning"
+      },
+      "lite_field_mapping": {
+        "input": {
+          "board_id": "board_id",
+          "spec_id": "target_id with target_type=spec",
+          "include_previous": "validation_cycle.include_previous",
+          "offset": "validation_cycle.offset",
+          "limit": "validation_cycle.limit",
+          "include_planning": "validation_cycle.include_planning"
+        },
+        "result": {
+          "data": "validation_cycle"
+        }
+      },
+      "legacy_required": [
+        "board_id",
+        "spec_id"
+      ],
+      "legacy_defaults": {
+        "include_previous": false,
+        "offset": 0,
+        "limit": 25,
+        "include_planning": false
+      },
+      "baseline_use_cases": [],
+      "compared_openapi_components": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/SpecPlanningComponentResponse",
+        "#/components/schemas/SpecPlanningManifest",
+        "#/components/schemas/SpecPlanningReadinessResponse",
+        "#/components/schemas/SpecValidationCycleResponse",
+        "#/components/schemas/SpecValidationSummaryResponse",
+        "#/components/schemas/ValidationCycleCheckResponse",
+        "#/components/schemas/ValidationCycleResultResponse",
+        "#/components/schemas/ValidationCycleResultType",
+        "#/components/schemas/ValidationCycleState",
+        "#/components/schemas/ValidationError",
+        "#/components/schemas/ValidationSubmissionFenceResponse"
+      ]
+    },
+    "okto_pulse_list_spec_validations": {
+      "method": "GET",
+      "path": "/api/v1/specs/{spec_id}/validations",
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.spec_id",
+        "limit": "query.limit",
+        "offset": "query.offset",
+        "lifecycle_state": "query.lifecycle_state"
+      },
+      "lite_field_mapping": null,
+      "legacy_required": [
+        "board_id",
+        "spec_id"
+      ],
+      "legacy_defaults": {
+        "limit": 50,
+        "offset": 0,
+        "lifecycle_state": "all"
+      },
+      "baseline_use_cases": [
+        "ListSpecValidationsUseCase"
+      ],
+      "compared_openapi_components": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/RecordedSpecValidationPinpointResponse",
+        "#/components/schemas/SpecValidationAnchorSnapshotResponse",
+        "#/components/schemas/SpecValidationListResponse",
+        "#/components/schemas/SpecValidationPinpointResponse",
+        "#/components/schemas/SpecValidationResponse",
+        "#/components/schemas/SpecValidationThresholds",
+        "#/components/schemas/ValidationError"
+      ]
+    },
+    "okto_pulse_get_task_validation": {
+      "method": "GET",
+      "path": "/api/v1/cards/{card_id}/validations/{validation_id}",
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Card",
+        "card_id": "path.card_id",
+        "validation_id": "path.validation_id"
+      },
+      "lite_field_mapping": {
+        "input": {
+          "board_id": "board_id",
+          "card_id": "target_id with the matching Task, Test or Bug target_type",
+          "validation_id": "validation_id"
+        },
+        "result": {
+          "$": "task_validation"
+        }
+      },
+      "legacy_required": [
+        "board_id",
+        "card_id",
+        "validation_id"
+      ],
+      "legacy_defaults": {},
+      "baseline_use_cases": [
+        "GetTaskValidationUseCase"
+      ],
+      "compared_openapi_components": [
+        "#/components/schemas/CardRejectionCauseResponse",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/TaskValidationResponse",
+        "#/components/schemas/ValidationError"
+      ]
+    },
+    "okto_pulse_list_task_validations": {
+      "method": "GET",
+      "path": "/api/v1/cards/{card_id}/validations",
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Card",
+        "card_id": "path.card_id"
+      },
+      "lite_field_mapping": null,
+      "legacy_required": [
+        "board_id",
+        "card_id"
+      ],
+      "legacy_defaults": {},
+      "baseline_use_cases": [
+        "ListTaskValidationsUseCase"
+      ],
+      "compared_openapi_components": [
+        "#/components/schemas/CardRejectionCauseResponse",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/TaskValidationListResponse",
+        "#/components/schemas/TaskValidationResponse",
+        "#/components/schemas/ValidationError"
+      ]
+    },
+    "okto_pulse_submit_task_validation": {
+      "method": "POST",
+      "path": "/api/v1/cards/{card_id}/validate",
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Card",
+        "card_id": "path.card_id",
+        "expected_subject_version": "body.expected_subject_version",
+        "idempotency_key": "body.idempotency_key",
+        "confidence": "body.confidence",
+        "confidence_justification": "body.confidence_justification",
+        "estimated_completeness": "body.estimated_completeness",
+        "completeness_justification": "body.completeness_justification",
+        "estimated_drift": "body.estimated_drift",
+        "drift_justification": "body.drift_justification",
+        "general_justification": "body.general_justification",
+        "recommendation": "body.recommendation",
+        "learning_capture": "body.learning_capture"
+      },
+      "lite_field_mapping": null,
+      "legacy_required": [
+        "board_id",
+        "card_id",
+        "expected_subject_version",
+        "idempotency_key",
+        "confidence",
+        "confidence_justification",
+        "estimated_completeness",
+        "completeness_justification",
+        "estimated_drift",
+        "drift_justification",
+        "general_justification",
+        "recommendation"
+      ],
+      "legacy_defaults": {
+        "learning_capture": null
+      },
+      "baseline_use_cases": [
+        "SubmitTaskValidationUseCase"
+      ],
+      "compared_openapi_components": [
+        "#/components/schemas/CardRejectionCauseResponse",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/LearningCaptureSelection",
+        "#/components/schemas/TaskValidationResponse",
+        "#/components/schemas/TaskValidationSubmit",
+        "#/components/schemas/ValidationError"
+      ]
+    }
+  },
+  "crosswalk_counts": {
+    "CHECKPOINT": 269,
+    "PENDING": 13,
+    "PASS": 8
+  }
+}

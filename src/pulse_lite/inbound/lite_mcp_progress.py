@@ -6,15 +6,19 @@ from hashlib import sha256
 import re
 from typing import Any
 
-from core.application.lite_scope_progress import AuthoredProgressScope
+from core.application.lite_scope_progress import AuthoredProgressScope, LiteCompletion, evaluate_completion
 from core.application.use_cases.allowed_transitions import ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase
-from core.application.use_cases.authorization import PermissionRequirement, require_all
+from core.application.use_cases.authorization import PermissionRequirement, decide_authorization, require_all
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.application.use_cases.board_access import load_accessible_board
+from core.application.use_cases.card_crud import GetTaskValidationCommand, GetTaskValidationUseCase
 from core.application.use_cases.mutation_permissions import entity_state
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
-from core.application.lite_scope_progress import LiteCompletion, evaluate_completion
+from core.models.schemas import project_task_validation_public
+from core.models.validation_cycle import project_validation_cycle
+from core.ports.spec_planning_manifest import SpecPlanningManifestUnavailable
+from core.ports.validation_cycle import ValidationCycleReadAccessDenied
 from pulse_lite.adapters.lite_operational_resources import operational_resources
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
@@ -431,7 +435,34 @@ async def read_scope_progress(
 async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     await uow.begin_consistent_read()
     target = await _target(arguments["board_id"], arguments["target_type"], arguments["target_id"], actor, uow)
-    return await _guide(target, actor=actor, uow=uow, cursor=arguments.get("cursor"), limit=int(arguments.get("limit", 25)))
+    validation = {}
+    if "validation_cycle" in arguments:
+        selectors = arguments["validation_cycle"]
+
+        def can(permission: str) -> bool:
+            requirement = (PermissionRequirement(permission, entity="spec", state=target.status)
+                           if permission.startswith("spec.") else PermissionRequirement(permission))
+            return decide_authorization(actor, requirement).allowed
+
+        try:
+            cycle = await uow.spec_validation_cycle(
+                subject=target.entity, can=can, include_previous=selectors.get("include_previous", False),
+                offset=int(selectors.get("offset", 0)), limit=int(selectors.get("limit", 25)),
+                include_planning=selectors.get("include_planning", False),
+            )
+        except ValidationCycleReadAccessDenied as exc:
+            raise PermissionDeniedError(exc.code) from exc
+        except SpecPlanningManifestUnavailable as exc:
+            raise LiteToolError("CONFLICT", exc.code, "Planning revision authority is unavailable.") from exc
+        validation["validation_cycle"] = project_validation_cycle(cycle)
+    if "validation_id" in arguments:
+        result = await GetTaskValidationUseCase().execute(
+            GetTaskValidationCommand(target.entity.id, arguments["validation_id"]), actor=actor, uow=uow,
+        )
+        validation["task_validation"] = project_task_validation_public(result.validation, card_id=target.entity.id)
+
+    guide = await _guide(target, actor=actor, uow=uow, cursor=arguments.get("cursor"), limit=int(arguments.get("limit", 25)))
+    return {**guide, **validation}
 
 
 async def transition_revision(target: _Target, uow: CommunityUnitOfWork, *, revision: int | None = None) -> int:

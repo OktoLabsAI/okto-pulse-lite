@@ -117,6 +117,12 @@
         },
         "related_bug": {
           "$ref": "#/$defs/LiteEntityReference"
+        },
+        "validation_cycle": {
+          "$ref": "#/$defs/SpecValidationCycleResponse"
+        },
+        "task_validation": {
+          "$ref": "#/$defs/TaskValidationResponse"
         }
       },
       "additionalProperties": false,
@@ -434,6 +440,41 @@
       "title": "BoardSettings",
       "description": "Board-level settings for governance rules."
     },
+    "CardRejectionCauseResponse": {
+      "properties": {
+        "kind": {
+          "type": "string",
+          "title": "Kind"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Id"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Code"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Summary"
+        }
+      },
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "code",
+        "summary"
+      ],
+      "title": "CardRejectionCauseResponse",
+      "description": "Bounded human-facing cause for a card currently awaiting rework."
+    },
     "CodeTraceabilityEnforcement": {
       "type": "string",
       "enum": [
@@ -741,6 +782,205 @@
         "next_action"
       ]
     },
+    "SpecPlanningComponentResponse": {
+      "properties": {
+        "key": {
+          "type": "string",
+          "title": "Key"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "blocked",
+            "unavailable"
+          ],
+          "title": "State"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "off",
+                "advisory",
+                "blocking"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mode"
+        },
+        "applicable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Applicable"
+        },
+        "native_result": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Native Result"
+        },
+        "result_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Result Ids"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Reason Codes"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Message"
+        },
+        "next_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Action"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "key",
+        "state",
+        "mode",
+        "applicable",
+        "native_result",
+        "result_ids",
+        "reason_codes",
+        "message",
+        "next_action"
+      ],
+      "title": "SpecPlanningComponentResponse"
+    },
+    "SpecPlanningManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "board_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Board Id",
+          "type": "string"
+        },
+        "spec_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Spec Id",
+          "type": "string"
+        },
+        "edition": {
+          "minimum": 1,
+          "title": "Edition",
+          "type": "integer"
+        },
+        "spec_version": {
+          "minimum": 1,
+          "title": "Spec Version",
+          "type": "integer"
+        },
+        "subject_incarnation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Subject Incarnation",
+          "type": "string"
+        },
+        "subject_revision": {
+          "minimum": 1,
+          "title": "Subject Revision",
+          "type": "integer"
+        },
+        "authority_incarnation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Authority Incarnation",
+          "type": "string"
+        },
+        "authority_revision": {
+          "minimum": 1,
+          "title": "Authority Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "board_id",
+        "spec_id",
+        "edition",
+        "spec_version",
+        "subject_incarnation",
+        "subject_revision",
+        "authority_incarnation",
+        "authority_revision"
+      ],
+      "title": "SpecPlanningManifest",
+      "type": "object"
+    },
+    "SpecPlanningReadinessResponse": {
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "blocked",
+            "unavailable"
+          ],
+          "title": "State"
+        },
+        "blocked_actions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Blocked Actions"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/SpecPlanningComponentResponse"
+          },
+          "type": "array",
+          "title": "Components"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "state",
+        "blocked_actions",
+        "components"
+      ],
+      "title": "SpecPlanningReadinessResponse"
+    },
     "SpecResourceType": {
       "type": "string",
       "enum": [
@@ -750,6 +990,535 @@
       ],
       "title": "SpecResourceType",
       "description": "Resource types supported by Spec-to-card auto propagation."
+    },
+    "SpecValidationCycleResponse": {
+      "properties": {
+        "subject_type": {
+          "type": "string",
+          "const": "spec",
+          "title": "Subject Type"
+        },
+        "subject_id": {
+          "type": "string",
+          "title": "Subject Id"
+        },
+        "edition": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Edition"
+        },
+        "subject_status": {
+          "type": "string",
+          "title": "Subject Status"
+        },
+        "visible_sections": {
+          "items": {
+            "$ref": "#/$defs/ValidationCycleResultType"
+          },
+          "type": "array",
+          "title": "Visible Sections"
+        },
+        "cycle_state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValidationCycleState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "current_result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValidationCycleResultResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "previous_result_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previous Result Count"
+        },
+        "previous_results": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ValidationCycleResultResponse"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previous Results"
+        },
+        "submission_fence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ValidationSubmissionFenceResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "planning_manifest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpecPlanningManifest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "planning_readiness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpecPlanningReadinessResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validation_summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpecValidationSummaryResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/ValidationCycleCheckResponse"
+          },
+          "type": "array",
+          "title": "Checks"
+        },
+        "remaining_actions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Remaining Actions"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "subject_type",
+        "subject_id",
+        "edition",
+        "subject_status",
+        "visible_sections",
+        "checks",
+        "remaining_actions"
+      ],
+      "title": "SpecValidationCycleResponse"
+    },
+    "SpecValidationSummaryResponse": {
+      "properties": {
+        "contract_version": {
+          "type": "string",
+          "const": "validation-summary/v1",
+          "title": "Contract Version"
+        },
+        "edition": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Edition"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "validated",
+            "validated_with_exception",
+            "ready_to_conclude",
+            "not_validated",
+            "unavailable",
+            "not_required"
+          ],
+          "title": "Verdict"
+        },
+        "planning_state": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "blocked",
+            "unavailable"
+          ],
+          "title": "Planning State"
+        },
+        "reason_code": {
+          "type": "string",
+          "title": "Reason Code"
+        },
+        "blockers_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Blockers Count"
+        },
+        "exception_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exception Count"
+        },
+        "next_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Next Action"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "contract_version",
+        "edition",
+        "verdict",
+        "planning_state",
+        "reason_code",
+        "blockers_count",
+        "exception_count",
+        "next_action"
+      ],
+      "title": "SpecValidationSummaryResponse"
+    },
+    "TaskValidationResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "card_id": {
+          "type": "string",
+          "title": "Card Id"
+        },
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "reviewer_id": {
+          "type": "string",
+          "title": "Reviewer Id"
+        },
+        "reviewer_name": {
+          "type": "string",
+          "maxLength": 255,
+          "title": "Reviewer Name"
+        },
+        "confidence": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Confidence"
+        },
+        "confidence_justification": {
+          "type": "string",
+          "title": "Confidence Justification"
+        },
+        "estimated_completeness": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Estimated Completeness"
+        },
+        "completeness_justification": {
+          "type": "string",
+          "title": "Completeness Justification"
+        },
+        "estimated_drift": {
+          "type": "integer",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Estimated Drift"
+        },
+        "drift_justification": {
+          "type": "string",
+          "title": "Drift Justification"
+        },
+        "general_justification": {
+          "type": "string",
+          "title": "General Justification"
+        },
+        "recommendation": {
+          "type": "string",
+          "enum": [
+            "approve",
+            "reject"
+          ],
+          "title": "Recommendation"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "success",
+            "failed"
+          ],
+          "title": "Outcome"
+        },
+        "validation_outcome": {
+          "type": "string",
+          "enum": [
+            "success",
+            "failed"
+          ],
+          "title": "Validation Outcome"
+        },
+        "completion_outcome": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "rejected"
+          ],
+          "title": "Completion Outcome"
+        },
+        "threshold_violations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Threshold Violations"
+        },
+        "created_at": {
+          "type": "string",
+          "title": "Created At"
+        },
+        "card_status": {
+          "type": "string",
+          "enum": [
+            "done",
+            "rejected"
+          ],
+          "title": "Card Status"
+        },
+        "resolved_thresholds": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Resolved Thresholds"
+        },
+        "reviewer_separation": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Reviewer Separation"
+        },
+        "expected_subject_version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Expected Subject Version"
+        },
+        "completion_gate_failures": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array",
+          "title": "Completion Gate Failures"
+        },
+        "rejection_cause": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CardRejectionCauseResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subject_version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Subject Version"
+        },
+        "replayed": {
+          "type": "boolean",
+          "title": "Replayed",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "id",
+        "card_id",
+        "board_id",
+        "reviewer_id",
+        "reviewer_name",
+        "confidence",
+        "confidence_justification",
+        "estimated_completeness",
+        "completeness_justification",
+        "estimated_drift",
+        "drift_justification",
+        "general_justification",
+        "recommendation",
+        "outcome",
+        "validation_outcome",
+        "completion_outcome",
+        "threshold_violations",
+        "created_at",
+        "card_status",
+        "resolved_thresholds",
+        "reviewer_separation",
+        "expected_subject_version",
+        "completion_gate_failures",
+        "subject_version"
+      ],
+      "title": "TaskValidationResponse",
+      "description": "Response for a task validation."
+    },
+    "ValidationCycleCheckResponse": {
+      "properties": {
+        "result_type": {
+          "$ref": "#/$defs/ValidationCycleResultType"
+        },
+        "status": {
+          "type": "string",
+          "title": "Status"
+        },
+        "summary": {
+          "type": "string",
+          "title": "Summary"
+        },
+        "details": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Details"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "result_type",
+        "status",
+        "summary"
+      ],
+      "title": "ValidationCycleCheckResponse"
+    },
+    "ValidationCycleResultResponse": {
+      "properties": {
+        "result_id": {
+          "type": "string",
+          "title": "Result Id"
+        },
+        "result_type": {
+          "$ref": "#/$defs/ValidationCycleResultType"
+        },
+        "subject_edition": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Subject Edition"
+        },
+        "status": {
+          "type": "string",
+          "title": "Status"
+        },
+        "summary": {
+          "additionalProperties": true,
+          "type": "object",
+          "title": "Summary"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "result_id",
+        "result_type",
+        "subject_edition",
+        "status",
+        "summary"
+      ],
+      "title": "ValidationCycleResultResponse"
+    },
+    "ValidationCycleResultType": {
+      "type": "string",
+      "enum": [
+        "ambiguity_assessment",
+        "spec_validation",
+        "requirement_lint",
+        "curated_checklist",
+        "policy_compliance"
+      ],
+      "title": "ValidationCycleResultType"
+    },
+    "ValidationCycleState": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "pending",
+        "in_progress",
+        "completed"
+      ],
+      "title": "ValidationCycleState"
+    },
+    "ValidationSubmissionFenceResponse": {
+      "properties": {
+        "expected_validation_edition": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Expected Validation Edition"
+        },
+        "expected_subject_version": {
+          "type": "integer",
+          "minimum": 1.0,
+          "title": "Expected Subject Version"
+        },
+        "expected_head_revision": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Expected Head Revision"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "expected_validation_edition",
+        "expected_subject_version",
+        "expected_head_revision"
+      ],
+      "title": "ValidationSubmissionFenceResponse"
     }
   }
 }

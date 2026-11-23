@@ -22,8 +22,14 @@ enter review and `start` to begin execution after satisfying the Board gates.
 
 When Spec Validation is enabled, submit the technical assessment from Review
 with `pulse_transition` using `action: "validate"` and `spec_validation`. Get
-the planning manifest and submission fence from
-`GET /api/v1/specs/{spec_id}/validation-cycle`. If Requirement Lint is pending,
+the planning manifest and submission fence from `pulse_next` with
+`target_type: "spec"` and `validation_cycle: {"include_planning": true}`.
+Pass `planning_manifest` as `expected_planning_manifest` and the fence's
+`expected_subject_version` as `expected_spec_version`. Copy the edition
+and head revision from the fence. Use `transition_revision` for the
+outer `expected_revision`. To inspect older
+attempts, set `include_previous: true` inside `validation_cycle` and page
+with its `offset` and `limit`. If Requirement Lint is pending,
 use `GET /api/v1/specs/{spec_id}/requirement-lint/preflight` and
 `POST /api/v1/specs/{spec_id}/requirement-lint` first. A successful assessment
 with ready planning moves the Spec to Validated. Use the returned revision for

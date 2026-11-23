@@ -1022,6 +1022,14 @@ LIFECYCLE_REST_ROUTES = {
        for kind in LIFECYCLE_MOVE_KINDS if kind != "story"},
     "evaluate_ideation": "POST:/api/v1/ideations/{ideation_id}/evaluate",
 }
+VALIDATION_TRANSPORT_TEST = "inventory/r5-validation-transport-parity.json"
+VALIDATION_REST_ROUTES = {
+    "get_spec_validation_cycle": "GET:/api/v1/specs/{subject_id}/validation-cycle",
+    "list_spec_validations": "GET:/api/v1/specs/{spec_id}/validations",
+    "get_task_validation": "GET:/api/v1/cards/{card_id}/validations/{validation_id}",
+    "list_task_validations": "GET:/api/v1/cards/{card_id}/validations",
+    "submit_task_validation": "POST:/api/v1/cards/{card_id}/validate",
+}
 PLANNING_HISTORY_TOOLS = {f"get_{kind}_history": kind for kind in ("ideation", "refinement", "spec")}
 PLANNING_SNAPSHOT_KINDS = ("ideation", "refinement")
 NATIVE_SPEC_REQUIREMENT_LISTS = {
@@ -1035,6 +1043,10 @@ COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    **{
+        name: ((route,), "validation projections, submission and history", VALIDATION_TRANSPORT_TEST)
+        for name, route in VALIDATION_REST_ROUTES.items()
+    },
     **{
         name: ((route,), "explicit lifecycle status and native move fields", LIFECYCLE_TRANSPORT_TEST)
         for name, route in LIFECYCLE_REST_ROUTES.items() if name != "evaluate_ideation"

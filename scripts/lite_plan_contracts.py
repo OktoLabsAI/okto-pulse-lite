@@ -34,6 +34,7 @@ from lite_baseline_matrix import (
     TOPIC_DISCUSSION_TRANSPORT_TEST,
     FORMAL_RECEIPT_REMOVAL_EVIDENCE,
     MCP_GROUPS,
+    VALIDATION_TRANSPORT_TEST,
     VERIFIED_FORMAL_REMOVALS,
     VERIFIED_REST_DESTINATIONS,
     read_csv,
@@ -265,7 +266,53 @@ LIFECYCLE_LITE_FIELDS = {
     } for kind in LIFECYCLE_MOVE_KINDS
 }
 
+SPEC_VALIDATION_CYCLE_FIELDS = ("include_previous", "offset", "limit", "include_planning")
+TASK_VALIDATION_SUBMIT_FIELDS = (
+    "expected_subject_version", "idempotency_key", "confidence", "confidence_justification",
+    "estimated_completeness", "completeness_justification", "estimated_drift", "drift_justification",
+    "general_justification", "recommendation", "learning_capture",
+)
+VALIDATION_REST_FIELDS = {
+    "get_spec_validation_cycle": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.subject_id",
+        **{field: f"query.{field}" for field in SPEC_VALIDATION_CYCLE_FIELDS},
+    },
+    "list_spec_validations": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.spec_id",
+        **{field: f"query.{field}" for field in ("limit", "offset", "lifecycle_state")},
+    },
+    "get_task_validation": {
+        "board_id": "resolved from the authorized Card",
+        "card_id": "path.card_id",
+        "validation_id": "path.validation_id",
+    },
+    "list_task_validations": {
+        "board_id": "resolved from the authorized Card",
+        "card_id": "path.card_id",
+    },
+    "submit_task_validation": {
+        "board_id": "resolved from the authorized Card",
+        "card_id": "path.card_id",
+        **{field: f"body.{field}" for field in TASK_VALIDATION_SUBMIT_FIELDS},
+    },
+}
+VALIDATION_LITE_FIELDS = {
+    "get_spec_validation_cycle": {
+        "board_id": "board_id",
+        "spec_id": "target_id with target_type=spec",
+        **{field: f"validation_cycle.{field}" for field in SPEC_VALIDATION_CYCLE_FIELDS},
+    },
+    "get_task_validation": {
+        "board_id": "board_id",
+        "card_id": "target_id with the matching Task, Test or Bug target_type",
+        "validation_id": "validation_id",
+    },
+}
+
 REST_FIELD_VERIFICATION = {
+    **{name: (VALIDATION_TRANSPORT_TEST, fields) for name, fields in VALIDATION_REST_FIELDS.items()},
     **{name: (LIFECYCLE_TRANSPORT_TEST, fields) for name, fields in LIFECYCLE_REST_FIELDS.items()},
     **{
         name: (DELIVERY_REST_TRANSPORT_TEST, {"board_id": "path.board_id", "spec_id": "path.spec_id", **fields})
@@ -1522,7 +1569,23 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_next": closed({
             **board, "target_type": targets, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
-        }, "board_id", "target_type", "target_id"),
+            "validation_cycle": closed({
+                "include_previous": {"type": "boolean", "default": False},
+                "offset": {"type": "integer", "minimum": 0, "default": 0},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 25},
+                "include_planning": {"type": "boolean", "default": False},
+            }),
+            "validation_id": IDENTIFIER,
+        }, "board_id", "target_type", "target_id", allOf=[
+            {
+                "if": {"required": ["validation_cycle"]},
+                "then": {"properties": {"target_type": constant("spec")}},
+            },
+            {
+                "if": {"required": ["validation_id"]},
+                "then": {"properties": {"target_type": choices("task", "test", "bug")}},
+            },
+        ]),
         "pulse_discovery_save": closed(
             {**discovery_scope, **discovery_edits}, *discovery_scope, allOf=discovery_conditions,
         ),
@@ -2223,7 +2286,11 @@ def output_for() -> dict:
     success["pulse_message_post"] = {"oneOf": [success["pulse_message_post"], closed({
         "deleted_comment_id": IDENTIFIER, "thread_revision": THREAD_REVISION,
     }, "deleted_comment_id", "thread_revision")]}
-    success["pulse_next"] = next_guide
+    success["pulse_next"] = {**next_guide, "properties": {
+        **next_guide["properties"],
+        "validation_cycle": ref("SpecValidationCycleResponse"),
+        "task_validation": ref("TaskValidationResponse"),
+    }}
     error = closed({"error": ref("LiteError")}, "error")
     return {name: {"oneOf": [payload, error]} for name, payload in success.items()}
 
@@ -2551,6 +2618,16 @@ def main() -> None:
             diffs[name]["transport_rule"] = (
                 "pulse_transition evaluate enters the evaluating state. "
                 "The native REST evaluate operation records scores without moving the Ideation."
+            )
+        if short_name in VALIDATION_LITE_FIELDS:
+            fields = VALIDATION_LITE_FIELDS[short_name]
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite validation field mapping for {name}")
+            diffs[name].update(
+                lite_field_mapping=fields,
+                lite_result_mapping={"$": "task_validation"} if short_name == "get_task_validation" else {
+                    "data": "validation_cycle",
+                },
             )
         if short_name in PLANNING_CONTEXT_LITE_FIELDS:
             fields = PLANNING_CONTEXT_LITE_FIELDS[short_name]

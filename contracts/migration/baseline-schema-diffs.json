@@ -8380,7 +8380,9 @@
       "cursor",
       "limit",
       "target_id",
-      "target_type"
+      "target_type",
+      "validation_cycle",
+      "validation_id"
     ],
     "verification": "inventory/r5-resource-gate-rest-verification.json",
     "rest_method": "GET",
@@ -8822,18 +8824,36 @@
       "board_id",
       "limit"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "include_planning",
-      "include_previous",
-      "offset",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "target_id",
-      "target_type"
+      "target_type",
+      "validation_cycle",
+      "validation_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-validation-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/specs/{subject_id}/validation-cycle",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Spec",
+      "spec_id": "path.subject_id",
+      "include_previous": "query.include_previous",
+      "offset": "query.offset",
+      "limit": "query.limit",
+      "include_planning": "query.include_planning"
+    },
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "target_id with target_type=spec",
+      "include_previous": "validation_cycle.include_previous",
+      "offset": "validation_cycle.offset",
+      "limit": "validation_cycle.limit",
+      "include_planning": "validation_cycle.include_planning"
+    },
+    "lite_result_mapping": {
+      "data": "validation_cycle"
+    }
   },
   "okto_pulse_get_task_conclusions": {
     "destination": "REST/UI-only",
@@ -8978,19 +8998,33 @@
     "candidate_input_schema": "pulse_next.input.schema.json",
     "candidate_output_schema": "pulse_next.output.schema.json",
     "same_envelope_names": [
-      "board_id"
-    ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id",
+      "board_id",
       "validation_id"
     ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "limit",
       "target_id",
-      "target_type"
+      "target_type",
+      "validation_cycle"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-validation-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/cards/{card_id}/validations/{validation_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Card",
+      "card_id": "path.card_id",
+      "validation_id": "path.validation_id"
+    },
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "card_id": "target_id with the matching Task, Test or Bug target_type",
+      "validation_id": "validation_id"
+    },
+    "lite_result_mapping": {
+      "$": "task_validation"
+    }
   },
   "okto_pulse_get_traceability_report": {
     "destination": "pulse_read",
@@ -11948,7 +11982,9 @@
       "cursor",
       "limit",
       "target_id",
-      "target_type"
+      "target_type",
+      "validation_cycle",
+      "validation_id"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -14214,15 +14250,18 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "lifecycle_state",
-      "limit",
-      "offset",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-validation-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/specs/{spec_id}/validations",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Spec",
+      "spec_id": "path.spec_id",
+      "limit": "query.limit",
+      "offset": "query.offset",
+      "lifecycle_state": "query.lifecycle_state"
+    }
   },
   "okto_pulse_list_task_validations": {
     "destination": "REST/UI-only",
@@ -14246,12 +14285,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-validation-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/cards/{card_id}/validations",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Card",
+      "card_id": "path.card_id"
+    }
   },
   "okto_pulse_list_test_scenarios": {
     "destination": "pulse_list",
@@ -20975,23 +21017,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "completeness_justification",
-      "confidence",
-      "confidence_justification",
-      "drift_justification",
-      "estimated_completeness",
-      "estimated_drift",
-      "expected_subject_version",
-      "general_justification",
-      "idempotency_key",
-      "learning_capture",
-      "recommendation"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-validation-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/cards/{card_id}/validate",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Card",
+      "card_id": "path.card_id",
+      "expected_subject_version": "body.expected_subject_version",
+      "idempotency_key": "body.idempotency_key",
+      "confidence": "body.confidence",
+      "confidence_justification": "body.confidence_justification",
+      "estimated_completeness": "body.estimated_completeness",
+      "completeness_justification": "body.completeness_justification",
+      "estimated_drift": "body.estimated_drift",
+      "drift_justification": "body.drift_justification",
+      "general_justification": "body.general_justification",
+      "recommendation": "body.recommendation",
+      "learning_capture": "body.learning_capture"
+    }
   },
   "okto_pulse_supersede_code_evidence": {
     "destination": "REST/UI-only",

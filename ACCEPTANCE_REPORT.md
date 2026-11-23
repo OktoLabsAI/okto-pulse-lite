@@ -950,8 +950,15 @@ the native context gate, request replay after a subsequent REST move and
 stale revision rejection. The six REST operations and their referenced
 schemas match the pinned contracts except for three Card report field
 descriptions that reflect the approved lifecycle change.
-A44 has 18 rows pending.
 [Lifecycle transition evidence](inventory/r5-lifecycle-transition-transport-parity.json).
+
+The optional Spec validation cycle in `pulse_next` preserves paged history,
+readiness and the permission-filtered submission fence. The Lite workflow
+uses that fence and the planning manifest to submit validation and start
+execution. Task validation detail uses the public review projection.
+The native REST submission and history routes preserve review attribution,
+replay and the stored result. A44 has 13 rows pending.
+[Validation transport evidence](inventory/r5-validation-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

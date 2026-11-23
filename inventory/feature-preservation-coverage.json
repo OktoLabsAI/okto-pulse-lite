@@ -26688,12 +26688,15 @@
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-overview-transport-parity.json"
+        "inventory/r5-board-overview-transport-parity.json",
+        "inventory/r5-validation-transport-parity.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-validation-transport-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_verification_currentness.py": {
       "disposition": "MODIFY",
@@ -49444,7 +49447,8 @@
     "mcp_tools:core:okto_pulse_get_spec_validation_cycle": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-validation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_task_conclusions": {
@@ -49463,7 +49467,8 @@
     "mcp_tools:core:okto_pulse_get_task_validation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-validation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_traceability_report": {
@@ -49999,13 +50004,15 @@
     "mcp_tools:core:okto_pulse_list_spec_validations": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-validation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_task_validations": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-validation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_test_scenarios": {
@@ -50309,7 +50316,8 @@
     "mcp_tools:core:okto_pulse_submit_task_validation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-validation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_supersede_code_evidence": {

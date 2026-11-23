@@ -382,6 +382,21 @@ fields and send actual line breaks in justifications. The operation keeps
 the Ideation in its current lifecycle state.
 [Field mappings and transport evidence](../inventory/r5-lifecycle-transition-transport-parity.json).
 
+## Validation reads and Task review
+
+The legacy Spec validation cycle takes `target_type=spec` and renames
+`spec_id` to `target_id` in `pulse_next`. Move the four optional selectors
+under `validation_cycle`. The returned cycle contains the native manifest,
+edition and head revision when the credential can read Spec validation.
+The equivalent REST route keeps the original query parameter names.
+
+Task validation detail uses the matching Card target type in `pulse_next`
+and the existing `validation_id` selector. The nested `task_validation`
+matches the REST DTO. The native ledger retains its request, digest and
+receipt data. Task submission, Task history and paged Spec history use
+their native REST routes.
+[Field mappings and transport evidence](../inventory/r5-validation-transport-parity.json).
+
 ## Planning history and snapshots
 
 The three planning history tools use `pulse_read` with `profile=history`.

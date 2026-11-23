@@ -1428,6 +1428,20 @@ class CommunitySqlAlchemyValidationCycleReader:
             raise TypeError("validation_cycle_session_factory_invalid")
         self._session_factory = session_factory
 
+    @classmethod
+    async def spec_cycle_in_transaction(
+        cls, session: AsyncSession, *, subject: Spec, can: Callable[[str], bool],
+        include_previous: bool, offset: int, limit: int, include_planning: bool,
+    ) -> ValidationCycleSummary:
+        """Read the native cycle for an authorized Spec in the caller's snapshot."""
+        visible_sections = tuple(section for section, permission in _SPEC_SECTION_PERMISSIONS if can(permission))
+        if not visible_sections and not include_planning:
+            raise ValidationCycleReadAccessDenied()
+        return await cls._spec_cycle(
+            session, subject, access=_ValidationCycleAccess(can, visible_sections),
+            include_previous=include_previous, offset=offset, limit=limit, include_planning=include_planning,
+        )
+
     @staticmethod
     async def spec_summary_in_transaction(
         session: AsyncSession, *, board_id: str, spec_id: str, can: Callable[[str], bool],
@@ -2075,8 +2089,9 @@ class CommunitySqlAlchemyValidationCycleReader:
             visible_sections=(ValidationCycleResultType.AMBIGUITY_ASSESSMENT,),
         )
 
+    @classmethod
     async def _spec_cycle(
-        self,
+        cls,
         session: AsyncSession,
         subject: Spec,
         *,
@@ -2107,7 +2122,7 @@ class CommunitySqlAlchemyValidationCycleReader:
             if include_previous
         )
         current = None if pointer is None else _spec_result(pointer)
-        checks, actions = await self._spec_checks(
+        checks, actions = await cls._spec_checks(
             session,
             subject,
             access=access,

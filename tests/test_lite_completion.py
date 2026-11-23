@@ -40,7 +40,7 @@ from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_transition
 
 from test_lite_mcp_spec_children import _draft_spec
-from test_spec_planning_lint_parity import _record_lint, _validation_payload, current_manifest, decomposition_payload
+from test_spec_planning_lint_parity import _record_lint, _validation_payload, decomposition_payload
 
 
 async def _record_subject(session, *, board, kind, identity, change):
@@ -277,22 +277,24 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert native.json()["detail"]["code"] == "spec_validation_gate_required"
             await _record_lint(factory, "work", "ready-to-start", findings=(), reviewer_id="owner")
 
-            async def spec_validation_payload(request_id, *, head_revision, **scores):
-                async with factory() as session:
-                    session.info["realm_scope"] = RealmScope.local()
-                    manifest = await current_manifest(session, "ready-to-start")
-                return {
+            async def spec_validation_payload(request_id, **scores):
+                next_work = await tool(
+                    "pulse_next", target_type="spec", target_id="ready-to-start", validation_cycle={},
+                )
+                cycle = next_work["validation_cycle"]
+                fence = cycle["submission_fence"]
+                return next_work["transition_revision"], {
                     **_validation_payload(),
                     "idempotency_key": request_id,
-                    "expected_planning_manifest": manifest,
-                    "expected_spec_version": manifest["spec_version"],
-                    "expected_validation_edition": manifest["edition"],
-                    "expected_head_revision": head_revision,
+                    "expected_planning_manifest": cycle["planning_manifest"],
+                    "expected_spec_version": fence["expected_subject_version"],
+                    "expected_validation_edition": fence["expected_validation_edition"],
+                    "expected_head_revision": fence["expected_head_revision"],
                     **scores,
                 }
 
-            revision = (await guide("spec", "ready-to-start"))["transition_revision"]
-            low_confidence = await spec_validation_payload("low-quality", head_revision=0, confidence=50)
+            revision, low_confidence = await spec_validation_payload("low-quality", confidence=50)
+            assert low_confidence["expected_head_revision"] == 0
             rejected = await transition("spec", "ready-to-start", "validate", "low-quality",
                                         revision, spec_validation=low_confidence)
             assert not rejected.isError, rejected.content
@@ -301,15 +303,17 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             replay = await transition("spec", "ready-to-start", "validate", "low-quality",
                                       revision, spec_validation=low_confidence)
             assert replay.structuredContent == rejected.structuredContent
-            stale_validation = await spec_validation_payload("stale-quality", head_revision=0)
-            stale = await transition("spec", "ready-to-start", "validate", "stale-quality",
+            current_revision, stale_validation = await spec_validation_payload("stale-quality")
+            assert stale_validation["expected_head_revision"] == 1
+            stale_validation["expected_head_revision"] = low_confidence["expected_head_revision"]
+            stale = await transition("spec", "ready-to-start", "validate", "stale-quality", current_revision,
                                      spec_validation=stale_validation)
             assert stale.structuredContent["error"]["details"]["reason"] == "spec_validation_source_changed"
 
-            current_validation = await spec_validation_payload(
-                "current-quality", head_revision=1, decomposition=decomposition_payload(),
+            current_revision, current_validation = await spec_validation_payload(
+                "current-quality", decomposition=decomposition_payload(),
             )
-            validated = await transition("spec", "ready-to-start", "validate", "current-quality",
+            validated = await transition("spec", "ready-to-start", "validate", "current-quality", current_revision,
                                          spec_validation=current_validation)
             assert not validated.isError, validated.content
             assert validated.structuredContent["state"] == "validated"

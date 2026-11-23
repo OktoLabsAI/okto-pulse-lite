@@ -79,6 +79,8 @@ from core.ports.knowledge_propagation import KnowledgeTargetKey
 
 if TYPE_CHECKING:
     from core.application.use_cases.base import ActorContext
+    from core.domain.validation_cycle import ValidationCycleSummary
+    from pulse_lite.adapters.sqlalchemy_models import Spec
 
 
 logger = logging.getLogger(__name__)
@@ -355,6 +357,17 @@ class CommunityUnitOfWork:
 
         return await CommunitySqlAlchemyValidationCycleReader.spec_summary_in_transaction(
             self._session, board_id=board_id, spec_id=spec_id, can=can,
+        )
+
+    async def spec_validation_cycle(
+        self, *, subject: Spec, can: Callable[[str], bool], include_previous: bool = False,
+        offset: int = 0, limit: int = 25, include_planning: bool = False,
+    ) -> ValidationCycleSummary:
+        from .sqlalchemy_validation_cycle import CommunitySqlAlchemyValidationCycleReader
+
+        return await CommunitySqlAlchemyValidationCycleReader.spec_cycle_in_transaction(
+            self._session, subject=subject, can=can, include_previous=include_previous,
+            offset=offset, limit=limit, include_planning=include_planning,
         )
 
     def stage_attachment_upload(self, attachment: Any) -> None:

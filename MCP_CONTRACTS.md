@@ -318,6 +318,25 @@ This updates the assessment while the Ideation is evaluating. The
 `pulse_transition` action `evaluate` enters that state.
 [Field mappings and transport evidence](inventory/r5-lifecycle-transition-transport-parity.json).
 
+## Validation cycle and history
+
+For an active Spec, pass `validation_cycle: {}` to `pulse_next` to include
+the native manifest, submission fence and current result when authorized.
+Inside `validation_cycle`, set `include_planning: true` for readiness and
+`include_previous: true` to page previous results with `offset` and `limit`.
+Pass `planning_manifest` as `spec_validation.expected_planning_manifest`.
+Copy the fence's edition and head revision. Its `expected_subject_version`
+becomes `expected_spec_version`. Use `transition_revision` as the outer
+`expected_revision`.
+
+For a Task, Test or Bug, pass its `validation_id` to `pulse_next` to include
+the public review record in `task_validation`. Native REST retains detailed
+and historical reads, including archived records. Submit Task reviews
+through `POST /api/v1/cards/{card_id}/validate` and read review history through
+`GET /api/v1/cards/{card_id}/validations`. Spec validation history is available
+through `GET /api/v1/specs/{spec_id}/validations`.
+[Field mappings and transport evidence](inventory/r5-validation-transport-parity.json).
+
 ## Spec decomposition evaluations
 
 Use `pulse_read` with `target_type: "spec"`, the Spec ID as `target_id`
