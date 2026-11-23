@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "9060542c67ac95d0617c1aacc8be53d2d45d936a673cf71b75d3cab97bedad67",
+  "matrix_sha256": "df9d0db5dc171fe12e6f8b3477e00b1ec7e52b3d4d5494278603103985a9564a",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -34,12 +34,12 @@
   },
   "matrix_rows": 30331,
   "matrix_dispositions": {
-    "KEEP": 26479,
-    "MODIFY": 3849,
+    "KEEP": 26474,
+    "MODIFY": 3854,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 787,
+    "MODIFY": 796,
     "KEEP": 2199,
     "REMOVE": 3
   },
@@ -80,6 +80,6 @@
     "path": "D:/tmp/r5q/transplant-blob-verification-rechecked.json",
     "sha256": "8efc2ac98c753883e79b22331cc714235804fdb24025f2235d3f5fef1ce7258e"
   },
-  "candidate_commit": "a1f976011fc8a5f187ba3339022681a6f2a499de",
-  "rows_without_evidence_links": 27342
+  "candidate_commit": "3a9a8ddca38f0212cdbdb0cc540f4247ec143008",
+  "rows_without_evidence_links": 27333
 }
