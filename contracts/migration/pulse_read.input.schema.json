@@ -635,7 +635,34 @@
             "enum": [
               "lifecycle",
               "context",
-              "allowed_transitions"
+              "allowed_transitions",
+              "detail"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "profile": {
+              "const": "detail"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "target_id"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "cursor"
+                ]
+              },
+              {
+                "required": [
+                  "limit"
+                ]
+              }
             ]
           }
         }

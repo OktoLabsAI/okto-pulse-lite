@@ -812,7 +812,7 @@ LITE_MCP_FILE_DELTAS = {
         "Preserve the native Knowledge governance rejection and field issues in Lite MCP. "
         "Dispatch scoped Design System catalog, Spec evaluations, allowed transitions and native Card and planning contexts through pulse_read. "
         "Expose bounded native change history in pulse_read. "
-        "Dispatch native Spec collections through the paginated Lite list. "
+        "Dispatch native Card and Spec collections through the paginated Lite list. "
         "Advertise author-owned comment and Spec evaluation mutations.",
     ),
 }
@@ -976,6 +976,7 @@ NATIVE_DELETION_TRANSPORT_TEST = "inventory/r5-native-deletion-transport-parity.
 SPEC_EVALUATION_TRANSPORT_TEST = "inventory/r5-spec-evaluation-transport-parity.json"
 PLANNING_CONTEXT_TRANSPORT_TEST = "inventory/r5-planning-context-transport-parity.json"
 CARD_CONTEXT_TRANSPORT_TEST = "inventory/r5-card-context-transport-parity.json"
+CARD_READ_TRANSPORT_TEST = "inventory/r5-card-read-transport-parity.json"
 ALLOWED_TRANSITIONS_TRANSPORT_TEST = "inventory/r5-allowed-transitions-transport-parity.json"
 SPEC_COLLECTION_TRANSPORT_TEST = "inventory/r5-spec-collection-transport-parity.json"
 PLANNING_HISTORY_TRANSPORT_TEST = "inventory/r5-planning-history-transport-parity.json"
@@ -2752,7 +2753,7 @@ FILE_DELTAS = {
     ("core", "tests/test_task_reviewer_separation.py"): ("M04/M08/R02", "Verify advisory attribution, legacy settings, and refusal of invalid executor history."),
     ("core", "tests/test_add_business_rule_structured_fr.py"): ("M14/R04", "Exercise structured requirement links with the current local operator permissions."),
     ("core", "src/okto_pulse/core/services/default_board_configuration.py"): ("M01/M08/R02", "Document the advisory default for board creation and versioned templates."),
-    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/M09/M14/R02/R08/K09/K12/K15/K17", "Document advisory attribution and share native copy outcomes, default-board version pages, dependency reads, evaluation deletion, context, change history and Spec collection projections across transports. Keep Card context in one read snapshot and scope its dependencies to the Board."),
+    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/M09/M14/R02/R08/K09/K11/K12/K15/K17", "Document advisory attribution and share native copy outcomes, default-board version pages, dependency reads, evaluation deletion, Card detail and lists, context, change history and Spec collection projections across transports. Keep Card context in one read snapshot and scope its dependencies to the Board."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/errors.md"): ("M08/R02", "Document current attribution integrity errors."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/projection_profiles.md"): ("M08/R02", "Describe how to handle the remaining domain blockers."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/spec_gates.md"): ("M08/R02", "Document task validation gates and advisory attribution."),
@@ -3042,6 +3043,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = f"CHECKPOINT native planning context profiles, include flags and board scope; {PLANNING_CONTEXT_TRANSPORT_TEST}"
         elif name == "get_task_context":
             verification = f"CHECKPOINT native Card context profiles, bounded gate view and one read snapshot; {CARD_CONTEXT_TRANSPORT_TEST}"
+        elif name in {"get_card", "list_cards_by_status"}:
+            verification = f"CHECKPOINT native compact Card reads, Board-scoped status filters and exact page totals; {CARD_READ_TRANSPORT_TEST}"
         elif name == "get_allowed_transitions":
             verification = f"CHECKPOINT canonical lifecycle discovery with scoped policy previews; {ALLOWED_TRANSITIONS_TRANSPORT_TEST}"
         elif name in NATIVE_SPEC_REQUIREMENT_LISTS or name == "list_test_scenarios":

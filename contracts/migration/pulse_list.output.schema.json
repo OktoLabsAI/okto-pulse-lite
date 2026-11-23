@@ -4,216 +4,364 @@
   "$comment": "Migration draft. Verify against the final Lite transport before release.",
   "oneOf": [
     {
-      "type": "object",
-      "properties": {
-        "items": {
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
                 "anyOf": [
                   {
                     "anyOf": [
                       {
-                        "$ref": "#/$defs/StoryResponse"
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/StoryResponse"
+                          },
+                          {
+                            "$ref": "#/$defs/IdeationResponse"
+                          },
+                          {
+                            "$ref": "#/$defs/RefinementResponse"
+                          }
+                        ]
                       },
                       {
-                        "$ref": "#/$defs/IdeationResponse"
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/SpecKnowledgeResponse"
+                          },
+                          {
+                            "$ref": "#/$defs/IdeationKnowledgeResponse"
+                          },
+                          {
+                            "$ref": "#/$defs/RefinementKnowledgeResponse"
+                          },
+                          {
+                            "$ref": "#/$defs/ArchitectureDesignResponse"
+                          },
+                          {
+                            "$ref": "#/$defs/ScreenMockup"
+                          },
+                          {
+                            "$ref": "#/$defs/AttachmentResponse"
+                          }
+                        ]
                       },
                       {
-                        "$ref": "#/$defs/RefinementResponse"
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/FunctionalRequirement"
+                          },
+                          {
+                            "$ref": "#/$defs/TechnicalRequirement"
+                          },
+                          {
+                            "$ref": "#/$defs/BusinessRule"
+                          },
+                          {
+                            "$ref": "#/$defs/ApiContract"
+                          },
+                          {
+                            "$ref": "#/$defs/IntegrationRequirement"
+                          },
+                          {
+                            "$ref": "#/$defs/ObservabilityRequirement"
+                          }
+                        ]
+                      },
+                      {
+                        "$ref": "#/$defs/BoardResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/CardResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/SpecResponse"
+                      },
+                      {
+                        "$ref": "#/$defs/Decision"
+                      },
+                      {
+                        "$ref": "#/$defs/TestScenario"
                       }
                     ]
                   },
                   {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/SpecKnowledgeResponse"
-                      },
-                      {
-                        "$ref": "#/$defs/IdeationKnowledgeResponse"
-                      },
-                      {
-                        "$ref": "#/$defs/RefinementKnowledgeResponse"
-                      },
-                      {
-                        "$ref": "#/$defs/ArchitectureDesignResponse"
-                      },
-                      {
-                        "$ref": "#/$defs/ScreenMockup"
-                      },
-                      {
-                        "$ref": "#/$defs/AttachmentResponse"
-                      }
-                    ]
+                    "$ref": "#/$defs/BoardSummary"
                   },
                   {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/FunctionalRequirement"
-                      },
-                      {
-                        "$ref": "#/$defs/TechnicalRequirement"
-                      },
-                      {
-                        "$ref": "#/$defs/BusinessRule"
-                      },
-                      {
-                        "$ref": "#/$defs/ApiContract"
-                      },
-                      {
-                        "$ref": "#/$defs/IntegrationRequirement"
-                      },
-                      {
-                        "$ref": "#/$defs/ObservabilityRequirement"
-                      }
-                    ]
+                    "$ref": "#/$defs/TopicResponse"
                   },
                   {
-                    "$ref": "#/$defs/BoardResponse"
+                    "$ref": "#/$defs/LiteWorkListItem"
                   },
                   {
-                    "$ref": "#/$defs/CardResponse"
+                    "$ref": "#/$defs/LiteSpecListItem"
                   },
                   {
-                    "$ref": "#/$defs/SpecResponse"
-                  },
-                  {
-                    "$ref": "#/$defs/Decision"
-                  },
-                  {
-                    "$ref": "#/$defs/TestScenario"
+                    "$ref": "#/$defs/LiteEffectiveResourceItem"
                   }
                 ]
-              },
-              {
-                "$ref": "#/$defs/BoardSummary"
-              },
-              {
-                "$ref": "#/$defs/TopicResponse"
-              },
-              {
-                "$ref": "#/$defs/LiteWorkListItem"
-              },
-              {
-                "$ref": "#/$defs/LiteSpecListItem"
-              },
-              {
-                "$ref": "#/$defs/LiteEffectiveResourceItem"
               }
-            ]
-          }
-        },
-        "next_cursor": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 2048
             },
-            {
-              "type": "null"
+            "next_cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "total_hint": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scenario_coverage": {
+              "type": "object",
+              "properties": {
+                "spec_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "total_scenarios": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "filtered_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "acceptance_criteria": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "index": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "text": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "object"
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "index",
+                      "text"
+                    ]
+                  }
+                },
+                "coverage": {
+                  "type": "object",
+                  "properties": {
+                    "total_criteria": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "covered": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "uncovered_indices": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "uncovered": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "object"
+                          }
+                        ]
+                      }
+                    },
+                    "details": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "total_criteria",
+                    "covered",
+                    "uncovered_indices",
+                    "uncovered",
+                    "details"
+                  ]
+                },
+                "summary": {
+                  "type": "object",
+                  "properties": {
+                    "by_status": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "by_type": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "linked": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "unlinked": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "by_status",
+                    "by_type",
+                    "linked",
+                    "unlinked"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "spec_id",
+                "total_scenarios",
+                "filtered_count",
+                "offset",
+                "limit",
+                "acceptance_criteria",
+                "coverage",
+                "summary"
+              ]
             }
+          },
+          "additionalProperties": false,
+          "required": [
+            "items",
+            "next_cursor",
+            "total_hint"
           ]
         },
-        "total_hint": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 0
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "scenario_coverage": {
+        {
           "type": "object",
           "properties": {
-            "spec_id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 255
-            },
-            "total_scenarios": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "filtered_count": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "offset": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 9223372036854775807
-            },
-            "limit": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 200
-            },
-            "acceptance_criteria": {
+            "items": {
               "type": "array",
               "items": {
                 "type": "object",
                 "properties": {
-                  "index": {
-                    "type": "integer",
-                    "minimum": 0
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
                   },
-                  "text": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "object"
-                      }
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "not_started",
+                      "started",
+                      "in_progress",
+                      "validation",
+                      "rejected",
+                      "on_hold",
+                      "done",
+                      "cancelled"
                     ]
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "index",
-                  "text"
-                ]
-              }
-            },
-            "coverage": {
-              "type": "object",
-              "properties": {
-                "total_criteria": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "covered": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "uncovered_indices": {
-                  "type": "array",
-                  "items": {
-                    "type": "integer",
-                    "minimum": 0
-                  }
-                },
-                "uncovered": {
-                  "type": "array",
-                  "items": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "object"
-                      }
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "critical",
+                      "very_high",
+                      "high",
+                      "medium",
+                      "low",
+                      "none"
                     ]
-                  }
-                },
-                "details": {
-                  "type": "object",
-                  "additionalProperties": {
+                  },
+                  "position": {
+                    "type": "integer"
+                  },
+                  "assignee_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "spec_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "due_date": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "archived": {
+                    "type": "boolean"
+                  },
+                  "test_scenario_ids": {
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -221,70 +369,83 @@
                       "maxLength": 255
                     }
                   }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "status",
+                  "priority",
+                  "position",
+                  "archived"
+                ]
+              }
+            },
+            "next_cursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                {
+                  "type": "null"
                 }
-              },
-              "additionalProperties": false,
-              "required": [
-                "total_criteria",
-                "covered",
-                "uncovered_indices",
-                "uncovered",
-                "details"
               ]
             },
-            "summary": {
+            "total_hint": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "card_page": {
               "type": "object",
               "properties": {
-                "by_status": {
-                  "type": "object",
-                  "additionalProperties": {
-                    "type": "integer",
-                    "minimum": 0
-                  }
-                },
-                "by_type": {
-                  "type": "object",
-                  "additionalProperties": {
-                    "type": "integer",
-                    "minimum": 0
-                  }
-                },
-                "linked": {
+                "total_all": {
                   "type": "integer",
                   "minimum": 0
                 },
-                "unlinked": {
+                "filtered_count": {
                   "type": "integer",
                   "minimum": 0
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9223372036854775807
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "include_archived": {
+                  "type": "boolean"
                 }
               },
               "additionalProperties": false,
               "required": [
-                "by_status",
-                "by_type",
-                "linked",
-                "unlinked"
+                "total_all",
+                "filtered_count",
+                "offset",
+                "limit",
+                "include_archived"
               ]
             }
           },
           "additionalProperties": false,
           "required": [
-            "spec_id",
-            "total_scenarios",
-            "filtered_count",
-            "offset",
-            "limit",
-            "acceptance_criteria",
-            "coverage",
-            "summary"
+            "items",
+            "next_cursor",
+            "total_hint",
+            "card_page"
           ]
         }
-      },
-      "additionalProperties": false,
-      "required": [
-        "items",
-        "next_cursor",
-        "total_hint"
       ]
     },
     {

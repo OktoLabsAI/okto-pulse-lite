@@ -396,6 +396,12 @@ and content manifest. Foreign Spec references and foreign dependencies are
 excluded from the visible context.
 [Card context transport evidence](../inventory/r5-card-context-transport-parity.json).
 
+`pulse_read` can return the compact native Card detail and `pulse_list`
+can return the native Board-wide Card status list. Both reuse the
+retained MCP projectors. The list keeps archive selection, the native
+status, Spec, priority and assignee filters, and both page totals.
+[Card detail and list evidence](../inventory/r5-card-read-transport-parity.json).
+
 `pulse_read` with `profile: "allowed_transitions"` uses the native Core
 lifecycle registry for Story, Ideation, Refinement, Spec, Card and executable
 scenario transitions. It supports entity-scoped previews and status-only

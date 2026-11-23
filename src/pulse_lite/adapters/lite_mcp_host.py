@@ -54,12 +54,12 @@ from pulse_lite.inbound.lite_mcp_planning_context import read_entity_context
 from pulse_lite.inbound.lite_mcp_specs import save_spec
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_list import (
-    LiteWorkListFilter, list_board_work, list_effective_resources, list_native_spec_children, list_spec_children,
+    LiteWorkListFilter, list_board_work, list_effective_resources, list_native_cards, list_native_spec_children, list_spec_children,
 )
 from pulse_lite.inbound.lite_mcp_progress import next_progress, report_progress
 from pulse_lite.inbound.lite_mcp_projects import read_project, save_project
 from pulse_lite.inbound.lite_mcp_read import (
-    read_allowed_transitions, read_dependencies, read_design_system, read_entity, read_guide, read_history, read_lineage,
+    read_allowed_transitions, read_card_detail, read_dependencies, read_design_system, read_entity, read_guide, read_history, read_lineage,
 )
 from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
 from pulse_lite.inbound.lite_mcp_resources import read_resource, save_resource
@@ -129,6 +129,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         return await read_project(**scope)
     if target == "design_system":
         return await read_design_system(**scope, target_id=target_id, profile=profile or "full")
+    if target == "card" and profile == "detail":
+        return await read_card_detail(arguments, actor, uow)
     if target == "lineage" and profile in {None, "summary"}:
         return await read_lineage(**scope, **page, target_id=target_id)
     if target == "lineage" and profile == "dependencies":
@@ -162,6 +164,8 @@ async def _list(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
     scope = {"board_id": arguments["board_id"], "actor": actor, "uow": uow}
     projection = arguments.get("projection", "summary")
     if projection == "native":
+        if entity_type == "card":
+            return await list_native_cards(arguments, actor, uow)
         return await list_native_spec_children(arguments, actor, uow)
     if entity_type == "board":
         if arguments.get("filter") or "cursor" in arguments:
@@ -333,7 +337,7 @@ def build_lite_mcp_host(
         ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
         ("pulse_read", "Read a board-scoped entity, change history, allowed transitions, Card or planning context, Spec evaluations, lineage, design system or guide.", _read, True, False),
-        ("pulse_list", "List work and native Spec collections within a board in bounded pages.", _list, True, False),
+        ("pulse_list", "List work, native Card results and Spec collections within a board in bounded pages.", _list, True, False),
         ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),
         ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),
         ("pulse_relation_save", "Manage Spec and Card precedence, corrective Bug links and Story origins.", save_relation, False, True),

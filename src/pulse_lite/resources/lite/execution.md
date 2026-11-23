@@ -16,6 +16,10 @@ Read consolidated Task, Test or Bug context via `pulse_read` with
 `target_type: "card"` and `profile: "context"`. Use `context.profile: "full"`
 and `context.context_scope: "gate"` for the bounded readiness view.
 
+List Tasks, Tests and Bugs with `pulse_list`, `entity_type: "card"` and
+`projection: "native"`. Read a Card's attachments and discussion with
+`pulse_read`, `target_type: "card"` and `profile: "detail"`.
+
 For cross-Spec regression coverage, open the Bug's Amendment tab. Select the
 bound Test Card and regression scenario after recording re-executable evidence.
 The coverage confirmation uses eligibility checks.

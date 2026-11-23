@@ -895,9 +895,14 @@ coverage, Board scope, and stale cursors.
 Planning history uses the same row projection on Lite and native MCP.
 The fixture covers ordered diffs, exact totals, attribution, permissions
 and a concurrent history insert. The installed REST routes return the two
-immutable planning snapshot types and their stored Q&A. A44 has 46 rows
-still pending.
+immutable planning snapshot types and their stored Q&A.
 [Planning history and snapshot evidence](inventory/r5-planning-history-transport-parity.json).
+
+Lite Card detail and status lists preserve the native compact projections.
+The fixtures compare mixed Card subtypes, attachment and discussion data,
+status and archive filters, both totals, pagination and Board scope.
+A44 has 44 rows still pending.
+[Card detail and list evidence](inventory/r5-card-read-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

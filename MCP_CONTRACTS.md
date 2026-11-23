@@ -327,6 +327,21 @@ native gate inputs. The returned `revision` identifies the view. Use the
 separate lifecycle revision for a transition.
 [Field mappings and transport evidence](inventory/r5-card-context-transport-parity.json).
 
+## Card detail and status list
+
+Use `pulse_read` with `target_type: "card"`, `profile: "detail"` and the
+Card ID as `target_id` for the compact native detail, including attachment
+metadata, questions, answers, comments and cancellation attribution.
+
+Use `pulse_list` with `entity_type: "card"` and `projection: "native"` to
+list Tasks, Tests and Bugs on one Board. The optional `filter` accepts
+`status`, `parent_id` (Spec ID), `priority`, `assignee_id` and
+`include_archived`. The `open` status covers active states. By default
+archives are excluded and pages contain up to 50 entries. Use an integer
+`limit` up to 200 and either `offset` or the returned `next_cursor`.
+`card_page` contains the native overall and filtered totals and page bounds.
+[Field mappings and transport evidence](inventory/r5-card-read-transport-parity.json).
+
 ## Allowed transitions
 
 Use `pulse_read` with `profile: "allowed_transitions"` and a `target_type` of

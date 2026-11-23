@@ -14,6 +14,7 @@ from core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase
 from core.application.use_cases.ideations_crud import GetIdeationCommand, GetIdeationUseCase
 from core.application.use_cases.lineage_query import LineageCommand, LineageUseCase, require_lineage_read
 from core.application.use_cases.mcp_admin_validation_analytics import McpGetDesignSystemCommand, McpGetDesignSystemUseCase
+from core.application.use_cases.mcp_card_crud import McpGetCardCommand, McpGetCardUseCase
 from core.application.use_cases.mcp_ideation_crud import McpGetIdeationHistoryCommand, McpGetIdeationHistoryUseCase
 from core.application.use_cases.mcp_refinement_crud import (
     McpGetRefinementHistoryCommand, McpGetRefinementHistoryUseCase,
@@ -23,6 +24,7 @@ from core.application.use_cases.refinements_crud import GetRefinementCommand, Ge
 from core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase, ListSpecHistoryCommand, ListSpecHistoryUseCase
 from core.domain.delivery_inventory import delivery_digest
 from core.mcp.history_projection import project_history_page
+from core.mcp.server import project_native_card_detail
 from core.models.lineage_query import LineageRequest, LineageResponse
 from core.models.schemas import (
     BoardResponse, BoardSummary, CardResponse, CardSummary, IdeationResponse, IdeationSummary,
@@ -112,6 +114,20 @@ async def read_entity(
         "revision": revision,
         "provenance": [{"type": target_type, "id": target_id}],
     }
+
+
+async def read_card_detail(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+    board_id, card_id = arguments["board_id"], arguments["target_id"]
+    await uow.begin_consistent_read()
+    if await load_accessible_board(uow, board_id, actor) is None:
+        raise EntityNotFoundError("board", board_id)
+    await require_all(
+        actor, PermissionRequirement("board.read"), PermissionRequirement("card.entity.read"),
+        uow=uow, board_id=board_id,
+    )
+    card = await McpGetCardUseCase().execute(McpGetCardCommand(card_id, board_id), actor=actor, uow=uow)
+    result = json.loads(json.dumps(project_native_card_detail(card.card), default=str))
+    return {"result": result, "revision": delivery_digest(result), "provenance": [{"type": "card", "id": card_id}]}
 
 
 async def read_history(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:

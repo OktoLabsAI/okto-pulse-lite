@@ -16,6 +16,7 @@ from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.entity_pagination import (
     ListEntityPageCommand, ListEntityUseCase, SURFACES,
 )
+from core.application.use_cases.mcp_board_crud import McpListCardsByStatusCommand, McpListCardsByStatusUseCase
 from core.application.use_cases.mcp_spec_crud import (
     McpListApiContractsCommand, McpListApiContractsUseCase,
     McpListBusinessRulesCommand, McpListBusinessRulesUseCase,
@@ -24,7 +25,9 @@ from core.application.use_cases.mcp_spec_crud import (
     McpListTestScenariosCommand, McpListTestScenariosUseCase,
 )
 from core.application.use_cases.operational_rest import GetEffectiveResourcesCommand, GetEffectiveResourcesUseCase
-from core.mcp.server import project_native_api_contracts, project_native_business_rules, project_native_test_scenarios
+from core.mcp.server import (
+    project_native_api_contracts, project_native_business_rules, project_native_card_list, project_native_test_scenarios,
+)
 from core.models.schemas import TopicResponse
 from core.models.spec_coverage_query import Closed
 from core.ports.application_persistence import PAGE_OFFSET_MAX, ApplicationFilter, PageRequest
@@ -265,6 +268,43 @@ def _page_spec_collection(
     end = offset + len(page)
     next_cursor = f"spec-list-v1:{query_hash}:{revision}:{end}" if end < len(items) else None
     return page, next_cursor
+
+
+async def list_native_cards(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+    board_id = arguments["board_id"]
+    filters = arguments.get("filter", {})
+    limit = arguments.get("limit", 50)
+    offset = arguments.get("offset", 0)
+    identity = [actor.realm_id, actor.source, actor.actor_id, board_id, limit, filters]
+    fingerprint = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+    cursor = arguments.get("cursor")
+    if cursor is not None:
+        match = re.fullmatch(r"card-list-v1:([0-9a-f]{64}):([1-9][0-9]{0,18})", cursor)
+        if match is None or match[1] != fingerprint or int(match[2]) > PAGE_OFFSET_MAX:
+            raise ValueError("list_cursor_invalid")
+        offset = int(match[2])
+
+    await uow.begin_consistent_read()
+    if await load_accessible_board(uow, board_id, actor) is None:
+        raise EntityNotFoundError("board", board_id)
+    await require_all(
+        actor, PermissionRequirement("board.read"), PermissionRequirement("card.entity.read"),
+        uow=uow, board_id=board_id,
+    )
+    include_archived = filters.get("include_archived", False)
+    command = McpListCardsByStatusCommand(
+        board_id, status=filters.get("status", ""), spec_id=filters.get("parent_id", ""),
+        priority=filters.get("priority", ""), assignee_id=filters.get("assignee_id", ""),
+        include_archived=include_archived, offset=offset, limit=limit,
+    )
+    result = await McpListCardsByStatusUseCase().execute(command, actor=actor, uow=uow)
+    payload = project_native_card_list(result.data, offset=offset, limit=limit, include_archived=include_archived)
+    meta = json.loads(json.dumps(payload, default=str))
+    items = meta.pop("cards")
+    next_offset = offset + len(items)
+    total = meta["filtered_count"]
+    next_cursor = f"card-list-v1:{fingerprint}:{next_offset}" if items and next_offset < total else None
+    return {"items": items, "total_hint": total, "next_cursor": next_cursor, "card_page": meta}
 
 
 async def list_native_spec_children(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:

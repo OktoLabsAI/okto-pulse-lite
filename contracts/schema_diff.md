@@ -257,6 +257,20 @@ Card with a foreign Spec is unavailable in this view. Dependencies shown
 in the view are scoped to its Board.
 [Field mappings and transport evidence](../inventory/r5-card-context-transport-parity.json).
 
+## Card detail and status list
+
+`okto_pulse_get_card` uses `pulse_read(target_type=card, profile=detail)`;
+`card_id` becomes `target_id`. The compact detail appears under `result`.
+The outer revision identifies the returned view.
+
+`okto_pulse_list_cards_by_status` uses `pulse_list(entity_type=card,
+projection=native)`. The legacy `spec_id` becomes `filter.parent_id`, and
+status, priority, assignee and archive selection go in `filter`. Omit empty
+optional selectors. `items` contains the native rows and `card_page` the
+Board total, filtered total and offset window. Lite bounds explicit limits at
+200 and supports a cursor tied to the Board, credential, filters and limit.
+[Field mappings and transport evidence](../inventory/r5-card-read-transport-parity.json).
+
 ## Allowed transitions
 
 `okto_pulse_get_allowed_transitions` maps to `pulse_read` with

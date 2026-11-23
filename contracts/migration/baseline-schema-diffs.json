@@ -6663,9 +6663,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "current_status",
@@ -6680,7 +6678,11 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-card-read-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "card_id": "target_id"
+    }
   },
   "okto_pulse_get_card_dependencies": {
     "destination": "pulse_read",
@@ -12033,20 +12035,24 @@
       "limit",
       "offset"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "assignee_id",
-      "include_archived",
-      "priority",
-      "spec_id",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "entity_type",
       "filter",
       "projection"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-card-read-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "status": "filter.status",
+      "spec_id": "filter.parent_id",
+      "priority": "filter.priority",
+      "assignee_id": "filter.assignee_id",
+      "include_archived": "filter.include_archived",
+      "offset": "offset",
+      "limit": "limit"
+    }
   },
   "okto_pulse_list_code_evidence": {
     "destination": "REST/UI-only",

@@ -20,6 +20,7 @@
         "task",
         "test",
         "bug",
+        "card",
         "topic",
         "requirement",
         "criterion",
@@ -74,11 +75,11 @@
         ]
       },
       "then": {
-        "required": [
-          "filter"
-        ],
         "oneOf": [
           {
+            "required": [
+              "filter"
+            ],
             "properties": {
               "entity_type": {
                 "const": "requirement"
@@ -121,6 +122,9 @@
             }
           },
           {
+            "required": [
+              "filter"
+            ],
             "properties": {
               "entity_type": {
                 "const": "scenario"
@@ -171,6 +175,65 @@
                 "offset"
               ]
             }
+          },
+          {
+            "properties": {
+              "entity_type": {
+                "const": "card"
+              },
+              "limit": {
+                "default": 50
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "assignee_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "not_started",
+                      "in_progress",
+                      "validation",
+                      "rejected",
+                      "on_hold",
+                      "done",
+                      "cancelled"
+                    ]
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "critical",
+                      "very_high",
+                      "high",
+                      "medium",
+                      "low",
+                      "none"
+                    ]
+                  },
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
           }
         ]
       },
@@ -178,6 +241,11 @@
         "properties": {
           "limit": {
             "maximum": 100
+          },
+          "entity_type": {
+            "not": {
+              "const": "card"
+            }
           },
           "filter": {
             "not": {
@@ -195,6 +263,11 @@
                 {
                   "required": [
                     "linked"
+                  ]
+                },
+                {
+                  "required": [
+                    "priority"
                   ]
                 }
               ]
@@ -357,6 +430,17 @@
           "enum": [
             "linked",
             "unlinked"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "critical",
+            "very_high",
+            "high",
+            "medium",
+            "low",
+            "none"
           ]
         }
       },

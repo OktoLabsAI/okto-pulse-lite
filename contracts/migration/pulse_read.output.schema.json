@@ -395,6 +395,236 @@
               ]
             },
             {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "started",
+                    "in_progress",
+                    "validation",
+                    "rejected",
+                    "on_hold",
+                    "done",
+                    "cancelled"
+                  ]
+                },
+                "priority": {
+                  "type": "string",
+                  "enum": [
+                    "critical",
+                    "very_high",
+                    "high",
+                    "medium",
+                    "low",
+                    "none"
+                  ]
+                },
+                "position": {
+                  "type": "integer"
+                },
+                "assignee_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "spec_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "due_date": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "archived": {
+                  "type": "boolean"
+                },
+                "board_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "details": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject_version": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "created_by": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "created_at": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "updated_at": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "pre_archive_status": {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "started",
+                    "in_progress",
+                    "validation",
+                    "rejected",
+                    "on_hold",
+                    "done",
+                    "cancelled"
+                  ]
+                },
+                "cancellation_reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cancelled_by": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "cancelled_at": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "filename": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "mime_type": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "size": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "uploaded_by": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "qa_items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "question": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "answer": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "asked_by": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "answered_by": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "comments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "content": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "author_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "id"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "status",
+                "priority",
+                "position",
+                "archived",
+                "board_id",
+                "subject_version"
+              ]
+            },
+            {
               "$ref": "#/$defs/AllowedTransitionsResponse"
             },
             {

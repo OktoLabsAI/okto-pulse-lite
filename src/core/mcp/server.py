@@ -3498,68 +3498,69 @@ async def okto_pulse_get_card(board_id: str, card_id: str) -> str:
         except EntityNotFoundError:
             return json.dumps({"error": "Card not found"})
 
-        from core.mcp.payload_compaction import compact_and_emit
+        return json.dumps(project_native_card_detail(card), default=str)
 
-        return json.dumps(
-            compact_and_emit(
-                {
-                    "id": card.id,
-                    "board_id": card.board_id,
-                    "spec_id": card.spec_id,
-                    "title": card.title,
-                    "description": card.description,
-                    "details": card.details,
-                    "status": card.status.value,
-                    "subject_version": _card_subject_version(card),
-                    **project_cancellation(card),
-                    "priority": card.priority.value,
-                    "position": card.position,
-                    "assignee_id": card.assignee_id,
-                    "created_by": card.created_by,
-                    "created_at": card.created_at.isoformat(),
-                    "updated_at": card.updated_at.isoformat(),
-                    "due_date": (card.due_date.isoformat() if card.due_date else None),
-                    "labels": card.labels or [],
-                    "archived": bool(getattr(card, "archived", False)),
-                    "pre_archive_status": getattr(
-                        getattr(card, "pre_archive_status", None),
-                        "value",
-                        getattr(card, "pre_archive_status", None),
-                    ),
-                    "attachments": [
-                        {
-                            "id": a.id,
-                            "filename": a.original_filename,
-                            "mime_type": a.mime_type,
-                            "size": a.size,
-                            "uploaded_by": a.uploaded_by,
-                        }
-                        for a in card.attachments
-                    ],
-                    "qa_items": [
-                        {
-                            "id": q.id,
-                            "question": q.question,
-                            "answer": q.answer,
-                            "asked_by": q.asked_by,
-                            "answered_by": q.answered_by,
-                        }
-                        for q in card.qa_items
-                    ],
-                    "comments": [
-                        {
-                            "id": c.id,
-                            "content": c.content,
-                            "author_id": c.author_id,
-                            "created_at": c.created_at.isoformat(),
-                        }
-                        for c in card.comments
-                    ],
-                },
-                tool_name="okto_pulse_get_card",
+
+def project_native_card_detail(card: Any) -> dict[str, Any]:
+    from core.mcp.payload_compaction import compact_and_emit
+
+    return compact_and_emit(
+        {
+            "id": card.id,
+            "board_id": card.board_id,
+            "spec_id": card.spec_id,
+            "title": card.title,
+            "description": card.description,
+            "details": card.details,
+            "status": card.status.value,
+            "subject_version": _card_subject_version(card),
+            **project_cancellation(card),
+            "priority": card.priority.value,
+            "position": card.position,
+            "assignee_id": card.assignee_id,
+            "created_by": card.created_by,
+            "created_at": card.created_at.isoformat(),
+            "updated_at": card.updated_at.isoformat(),
+            "due_date": (card.due_date.isoformat() if card.due_date else None),
+            "labels": card.labels or [],
+            "archived": bool(getattr(card, "archived", False)),
+            "pre_archive_status": getattr(
+                getattr(card, "pre_archive_status", None),
+                "value",
+                getattr(card, "pre_archive_status", None),
             ),
-            default=str,
-        )
+            "attachments": [
+                {
+                    "id": a.id,
+                    "filename": a.original_filename,
+                    "mime_type": a.mime_type,
+                    "size": a.size,
+                    "uploaded_by": a.uploaded_by,
+                }
+                for a in card.attachments
+            ],
+            "qa_items": [
+                {
+                    "id": q.id,
+                    "question": q.question,
+                    "answer": q.answer,
+                    "asked_by": q.asked_by,
+                    "answered_by": q.answered_by,
+                }
+                for q in card.qa_items
+            ],
+            "comments": [
+                {
+                    "id": c.id,
+                    "content": c.content,
+                    "author_id": c.author_id,
+                    "created_at": c.created_at.isoformat(),
+                }
+                for c in card.comments
+            ],
+        },
+        tool_name="okto_pulse_get_card",
+    )
 
 
 @mcp.tool()
@@ -5482,6 +5483,13 @@ async def okto_pulse_list_cards_by_status(
     except EntityNotFoundError:
         return json.dumps({"error": "Board not found"})
 
+    payload = project_native_card_list(page, offset=offset, limit=limit, include_archived=include_archived_value)
+    return json.dumps(payload, default=str)
+
+
+def project_native_card_list(
+    page: Any, *, offset: int, limit: int, include_archived: bool,
+) -> dict[str, Any]:
     paginated = page.items
     total_all = page.total_overall
     total_filtered = page.total_filtered
@@ -5494,7 +5502,7 @@ async def okto_pulse_list_cards_by_status(
             "filtered_count": total_filtered,
             "offset": offset,
             "limit": limit,
-            "include_archived": include_archived_value,
+            "include_archived": include_archived,
             "cards": [
                 {
                     "id": c.id,
@@ -5519,8 +5527,8 @@ async def okto_pulse_list_cards_by_status(
     # An empty collection is semantic on a list surface; compaction must not
     # erase the collection key and force clients to infer its shape.
     compacted.setdefault("cards", [])
-    compacted["include_archived"] = include_archived_value
-    return json.dumps(compacted, default=str)
+    compacted["include_archived"] = include_archived
+    return compacted
 
 
 # ============================================================================
