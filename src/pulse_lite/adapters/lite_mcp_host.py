@@ -54,7 +54,7 @@ from pulse_lite.inbound.lite_mcp_planning_context import read_entity_context
 from pulse_lite.inbound.lite_mcp_specs import save_spec
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_list import (
-    LiteWorkListFilter, list_board_work, list_effective_resources, list_native_board_entities, list_native_cards,
+    LiteWorkListFilter, list_board_work, list_effective_resources, list_granted_boards, list_native_board_entities, list_native_cards,
     list_native_spec_children, list_spec_children,
 )
 from pulse_lite.inbound.lite_mcp_progress import next_progress, report_progress
@@ -165,8 +165,10 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
 
 async def _list(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
     entity_type = arguments["entity_type"]
-    scope = {"board_id": arguments["board_id"], "actor": actor, "uow": uow}
     projection = arguments.get("projection", "summary")
+    if entity_type == "board" and projection == "native":
+        return await list_granted_boards(arguments, actor, uow)
+    scope = {"board_id": arguments["board_id"], "actor": actor, "uow": uow}
     if projection == "native":
         if entity_type == "card":
             return await list_native_cards(arguments, actor, uow)
@@ -343,7 +345,7 @@ def build_lite_mcp_host(
         ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
         ("pulse_read", "Read a board-scoped entity, change history, allowed transitions, Card or planning context, Spec evaluations, lineage, design system or guide.", _read, True, False),
-        ("pulse_list", "List work, native Card results and Spec collections within a board in bounded pages.", _list, True, False),
+        ("pulse_list", "Discover boards granted to the credential or list work within a board in bounded pages.", _list, True, False),
         ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),
         ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),
         ("pulse_relation_save", "Manage Spec and Card precedence, corrective Bug links and Story origins.", save_relation, False, True),
@@ -370,7 +372,7 @@ def build_lite_mcp_host(
             annotations=ToolAnnotations(readOnlyHint=read_only, destructiveHint=not read_only),
         )
         tool._resolve_actor = resolve_actor
-        if name in {"pulse_knowledge_search", "pulse_project_save"}:
+        if name in {"pulse_knowledge_search", "pulse_list", "pulse_project_save"}:
             tool._resolve_global_actor = resolve_global_actor
         tool._open_uow = open_uow
         tool._handler = handler

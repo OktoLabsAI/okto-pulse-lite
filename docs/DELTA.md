@@ -412,6 +412,11 @@ System projection. The relational adapter uses scoped SQL counts and
 projects selected collection pages from that same read snapshot.
 [Board overview evidence](../inventory/r5-board-overview-transport-parity.json).
 
+The Lite MCP Board directory uses the authenticated agent's stored grants
+and realm. It returns the native identity and Board fields using a scoped
+SQL count and a bounded read from the same snapshot.
+[Board directory evidence](../inventory/r5-board-directory-transport-parity.json).
+
 `pulse_read` with `profile: "allowed_transitions"` uses the native Core
 lifecycle registry for Story, Ideation, Refinement, Spec, Card and executable
 scenario transitions. It supports entity-scoped previews and status-only

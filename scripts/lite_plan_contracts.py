@@ -8,6 +8,7 @@ import json
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     ALLOWED_TRANSITIONS_TRANSPORT_TEST,
+    BOARD_DIRECTORY_TRANSPORT_TEST,
     BOARD_ENTITY_LIST_TRANSPORT_TEST,
     BOARD_OVERVIEW_TRANSPORT_TEST,
     CARD_CONTEXT_TRANSPORT_TEST,
@@ -1117,7 +1118,15 @@ def input_for(models: dict, tools: dict) -> dict:
             "entity_type": choices(*targets["enum"], "card", "topic", "requirement", "criterion", "scenario", "resource", "decision"),
             "filter": ref("LiteFilter"), "projection": choices("summary", "full", "native"), **paging,
             "limit": LIMIT | {"maximum": 200}, "offset": {"type": "integer", "minimum": 0, "maximum": PAGE_OFFSET_MAX},
-        }, "board_id", "entity_type", allOf=[
+        }, "entity_type", allOf=[
+            {
+                "if": {
+                    "properties": {"entity_type": constant("board"), "projection": constant("native")},
+                    "required": ["projection"],
+                },
+                "then": {"not": {"anyOf": [{"required": ["board_id"]}, {"required": ["filter"]}]}},
+                "else": {"required": ["board_id"]},
+            },
             {
                 "if": {"properties": {"projection": constant("native")}, "required": ["projection"]},
                 "then": {
@@ -1155,6 +1164,10 @@ def input_for(models: dict, tools: dict) -> dict:
                                     "include_archived": BOOLEAN,
                                 }),
                             },
+                            "not": {"required": ["cursor", "offset"]},
+                        },
+                        {
+                            "properties": {"entity_type": constant("board"), "limit": LIMIT},
                             "not": {"required": ["cursor", "offset"]},
                         },
                         *board_list_variants,
@@ -1965,6 +1978,13 @@ def output_for() -> dict:
         closed({**list_fields, "scenario_coverage": closed(scenario_coverage_fields, *scenario_coverage_fields)}, *list_fields),
         closed({**list_fields, "items": array(compact_card_list_item), "card_page": closed(card_page, *card_page)},
                *list_fields, "card_page"),
+        closed({
+            **list_fields,
+            "items": array(closed({
+                "id": IDENTIFIER, "name": {"type": "string"}, "description": nullable({"type": "string"}),
+            }, "id", "name", "description")),
+            "agent_id": IDENTIFIER, "agent_name": nullable({"type": "string"}),
+        }, *list_fields, "agent_id", "agent_name"),
         *native_board_pages,
     ]}
     transition = fields["pulse_transition"]
@@ -2359,6 +2379,14 @@ def main() -> None:
                 old_envelope_names_requiring_field_mapping=[], lite_field_mapping=BOARD_OVERVIEW_FIELDS,
                 lite_include_encoding="array of known collections. Expand legacy '*' to all four values.",
                 verification=BOARD_OVERVIEW_TRANSPORT_TEST,
+            )
+        if short_name == "list_my_boards":
+            if before:
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping={},
+                lite_selectors={"entity_type": "board", "projection": "native"},
+                verification=BOARD_DIRECTORY_TRANSPORT_TEST,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

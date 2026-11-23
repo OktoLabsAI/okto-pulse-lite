@@ -327,6 +327,16 @@ native gate inputs. The returned `revision` identifies the view. Use the
 separate lifecycle revision for a transition.
 [Field mappings and transport evidence](inventory/r5-card-context-transport-parity.json).
 
+## Boards available to the credential
+
+Call `pulse_list` with `{"entity_type":"board","projection":"native"}`
+to discover the Boards granted to your MCP credential in the local realm.
+The result includes `agent_id`, `agent_name` and the exact `total_hint`.
+Each item contains the Board ID, name and description. Boards are ordered by
+name and then ID. The default limit is 25 and the maximum is 100. Use
+`offset` or follow `next_cursor` with the same credential and limit.
+[Field mappings and transport evidence](inventory/r5-board-directory-transport-parity.json).
+
 ## Board overview
 
 Use `pulse_read` with `target_type: "board"` and `profile: "overview"`

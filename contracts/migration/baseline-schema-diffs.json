@@ -12869,7 +12869,12 @@
       "offset",
       "projection"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-board-directory-transport-parity.json",
+    "lite_field_mapping": {},
+    "lite_selectors": {
+      "entity_type": "board",
+      "projection": "native"
+    }
   },
   "okto_pulse_list_my_mentions": {
     "destination": "REST/UI-only",

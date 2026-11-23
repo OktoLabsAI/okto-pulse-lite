@@ -912,8 +912,13 @@ totals and cursor identity.
 The Board overview runs scoped count queries for all four collections and
 loads bounded rows for requested previews. The fixture compares native
 scope rules, Design System fallback and version drift, pagination and
-concurrent reads. A44 has 42 rows still pending.
+concurrent reads.
 [Board overview evidence](inventory/r5-board-overview-transport-parity.json).
+
+The MCP Board directory matches the native agent identity and membership
+fields. The transport fixtures cover grant revocation, realm isolation,
+credential-bound cursors and the read-only SQL page. A44 has 41 rows pending.
+[Board directory evidence](inventory/r5-board-directory-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

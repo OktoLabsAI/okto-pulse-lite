@@ -3,9 +3,9 @@
     {
       "name": "bootstrap",
       "uri": "pulse-lite://guides/bootstrap",
-      "version": 1,
-      "sha256": "6350f2d444a5553cc93c595ce0913ee4e11a4c99429f3389dbc634c7fb186a14",
-      "content_bytes": 602,
+      "version": 2,
+      "sha256": "530a6be115f9fde91c85a89aeb3afcba1c53dad48479ae2380e60d7f35d72d80",
+      "content_bytes": 693,
       "token_budget": 768
     },
     {

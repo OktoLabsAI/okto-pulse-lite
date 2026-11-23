@@ -814,6 +814,7 @@ LITE_MCP_FILE_DELTAS = {
         "Expose bounded native change history in pulse_read. "
         "Expose native Board overview counts and bounded collection previews in pulse_read. "
         "Dispatch native Board entities, Cards and Spec collections through the paginated Lite list. "
+        "Expose the authenticated credential's Board directory through pulse_list. "
         "Advertise author-owned comment and Spec evaluation mutations.",
     ),
 }
@@ -980,6 +981,7 @@ CARD_CONTEXT_TRANSPORT_TEST = "inventory/r5-card-context-transport-parity.json"
 CARD_READ_TRANSPORT_TEST = "inventory/r5-card-read-transport-parity.json"
 BOARD_ENTITY_LIST_TRANSPORT_TEST = "inventory/r5-board-entity-list-transport-parity.json"
 BOARD_OVERVIEW_TRANSPORT_TEST = "inventory/r5-board-overview-transport-parity.json"
+BOARD_DIRECTORY_TRANSPORT_TEST = "inventory/r5-board-directory-transport-parity.json"
 ALLOWED_TRANSITIONS_TRANSPORT_TEST = "inventory/r5-allowed-transitions-transport-parity.json"
 SPEC_COLLECTION_TRANSPORT_TEST = "inventory/r5-spec-collection-transport-parity.json"
 PLANNING_HISTORY_TRANSPORT_TEST = "inventory/r5-planning-history-transport-parity.json"
@@ -3052,6 +3054,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = f"CHECKPOINT native Board entity fields, filters, derivation and bounded pages; {BOARD_ENTITY_LIST_TRANSPORT_TEST}"
         elif name == "get_board":
             verification = f"CHECKPOINT native Board totals and effective Design System with paginated previews; {BOARD_OVERVIEW_TRANSPORT_TEST}"
+        elif name == "list_my_boards":
+            verification = f"CHECKPOINT native credential-scoped Board membership, identity and bounded pages; {BOARD_DIRECTORY_TRANSPORT_TEST}"
         elif name == "get_allowed_transitions":
             verification = f"CHECKPOINT canonical lifecycle discovery with scoped policy previews; {ALLOWED_TRANSITIONS_TRANSPORT_TEST}"
         elif name in NATIVE_SPEC_REQUIREMENT_LISTS or name == "list_test_scenarios":

@@ -10,7 +10,7 @@ from core.repositories import PulseUnitOfWork
 
 
 _WORKFLOW_ENTITIES = ("story.", "ideation.", "refinement.", "spec.", "test_scenario.", "card.")
-_GLOBAL_OPERATIONS = ("board.admin.create", "kg.query.global")
+_GLOBAL_OPERATIONS = ("agent.board_access.read", "board.admin.create", "kg.query.global")
 _BOARD_OPERATIONS = (
     "board.read",
     "board.admin.edit",

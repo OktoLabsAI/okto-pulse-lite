@@ -151,6 +151,8 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         for source in ():
             yield source
 
+    read_directory = AsyncMock(return_value=(1, [{"id": board.id, "name": "Work", "description": None}]))
+
     @asynccontextmanager
     async def open_uow(*, actor):
         assert actor.actor_id == identity.agent_id
@@ -161,6 +163,7 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
             )),
             boards=SimpleNamespace(get=lookup_board),
             lite_progress=SimpleNamespace(board_spec_progress=empty_board_progress),
+            board_overview=SimpleNamespace(list_granted_boards=read_directory),
             commit=AsyncMock(),
             begin_consistent_read=AsyncMock(),
             begin_write=AsyncMock(side_effect=OperationalError(None, None, sqlite3.OperationalError("database is locked"))),
@@ -242,6 +245,18 @@ def test_lite_streamable_http_uses_request_credentials_and_scoped_uow():
         assert anonymous["structuredContent"]["error"]["code"] == "NOT_FOUND"
         busy = call(None, 11, with_key=True, name="pulse_project_save", arguments=project)
         assert busy["structuredContent"]["error"]["details"]["reason"] == "persistence_busy"
+        directory = {"entity_type": "board", "projection": "native"}
+        anonymous = call(None, 13, with_key=False, name="pulse_list", arguments=directory)
+        assert anonymous["isError"]
+        assert anonymous["structuredContent"]["error"]["code"] == "NOT_FOUND"
+        read_directory.assert_not_awaited()
+        authenticated = call(None, 14, with_key=True, name="pulse_list", arguments=directory)
+        assert not authenticated["isError"], authenticated
+        assert authenticated["structuredContent"] == {
+            "items": [{"id": board.id, "name": "Work", "description": None}],
+            "total_hint": 1, "next_cursor": None, "agent_id": identity.agent_id, "agent_name": "Alice",
+        }
+        read_directory.assert_awaited_once_with(identity.agent_id, offset=0, limit=25)
 
 
 @pytest.mark.asyncio

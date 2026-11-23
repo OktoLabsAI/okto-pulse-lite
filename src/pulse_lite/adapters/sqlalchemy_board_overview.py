@@ -1,4 +1,4 @@
-"""Read bounded MCP Board previews from the native relational tables."""
+"""Read bounded MCP Board projections from the native relational tables."""
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -50,3 +50,13 @@ class CommunityBoardOverviewStore:
                 rows = await self._session.execute(scoped.offset(offset).limit(limit))
                 collections[kind] = rows.all()
         return counts, collections
+
+    async def list_granted_boards(self, agent_id: str, *, offset: int, limit: int) -> tuple[int, list[dict]]:
+        scoped = select(Board.id, Board.name, Board.description).join(
+            AgentBoard, AgentBoard.board_id == Board.id,
+        ).where(
+            AgentBoard.agent_id == agent_id, Board.realm_id == self._realm_scope.realm_id,
+        )
+        total = await self._session.scalar(scoped.with_only_columns(func.count(), maintain_column_froms=True))
+        result = await self._session.execute(scoped.order_by(Board.name, Board.id).offset(offset).limit(limit))
+        return total, [dict(row) for row in result.mappings()]

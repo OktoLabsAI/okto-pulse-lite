@@ -41665,7 +41665,8 @@
         "inventory/r5-planning-history-transport-parity.json",
         "inventory/r5-card-read-transport-parity.json",
         "inventory/r5-board-entity-list-transport-parity.json",
-        "inventory/r5-board-overview-transport-parity.json"
+        "inventory/r5-board-overview-transport-parity.json",
+        "inventory/r5-board-directory-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -49869,7 +49870,8 @@
     "mcp_tools:core:okto_pulse_list_my_boards": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-board-directory-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_my_mentions": {

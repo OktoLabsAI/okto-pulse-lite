@@ -59,10 +59,45 @@
   },
   "additionalProperties": false,
   "required": [
-    "board_id",
     "entity_type"
   ],
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "entity_type": {
+            "const": "board"
+          },
+          "projection": {
+            "const": "native"
+          }
+        },
+        "required": [
+          "projection"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "board_id"
+              ]
+            },
+            {
+              "required": [
+                "filter"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "board_id"
+        ]
+      }
+    },
     {
       "if": {
         "properties": {
@@ -226,6 +261,25 @@
                   }
                 },
                 "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "properties": {
+              "entity_type": {
+                "const": "board"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100,
+                "default": 25
               }
             },
             "not": {

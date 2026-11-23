@@ -257,6 +257,16 @@ Card with a foreign Spec is unavailable in this view. Dependencies shown
 in the view are scoped to its Board.
 [Field mappings and transport evidence](../inventory/r5-card-context-transport-parity.json).
 
+## Boards available to the credential
+
+`okto_pulse_list_my_boards` uses
+`pulse_list(entity_type=board, projection=native)` with the same MCP
+credential. `agent_id` and `agent_name` keep their field names, and
+`boards` becomes `items`. The Lite result adds `total_hint` and
+`next_cursor` for paging. Use `limit` with at most one of `offset`
+and `cursor`.
+[Field mappings and transport evidence](../inventory/r5-board-directory-transport-parity.json).
+
 ## Board overview
 
 `okto_pulse_get_board` uses `pulse_read(target_type=board, profile=overview)`.

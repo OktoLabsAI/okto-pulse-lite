@@ -36,6 +36,7 @@ from core.models.spec_coverage_query import Closed
 from core.ports.application_persistence import PAGE_OFFSET_MAX, ApplicationFilter, PageRequest
 from core.repositories import PulseUnitOfWork
 from core.services.spec_entity_canonicalization import spec_child_id, spec_child_text
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.api.pagination import board_scope, search_groups
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET, read_entity
@@ -278,7 +279,7 @@ def _native_board_list_window(
 ) -> tuple[int, int, str]:
     limit = arguments.get("limit", default_limit)
     offset = arguments.get("offset", 0)
-    identity = [actor.realm_id, actor.source, actor.actor_id, arguments["board_id"], limit, arguments.get("filter", {})]
+    identity = [actor.realm_id, actor.source, actor.actor_id, arguments.get("board_id"), limit, arguments.get("filter", {})]
     fingerprint = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     prefix = f"{cursor_namespace}:{fingerprint}:"
     cursor = arguments.get("cursor")
@@ -290,6 +291,20 @@ def _native_board_list_window(
             raise ValueError("list_cursor_invalid")
         offset = int(suffix)
     return limit, offset, prefix
+
+
+async def list_granted_boards(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    limit, offset, prefix = _native_board_list_window(
+        arguments, actor, default_limit=25, cursor_namespace="board-directory-v1",
+    )
+    await uow.begin_consistent_read()
+    await require_all(actor, PermissionRequirement("agent.board_access.read"), uow=uow)
+    total, items = await uow.board_overview.list_granted_boards(actor.actor_id, offset=offset, limit=limit)
+    end = offset + len(items)
+    return {
+        "items": items, "total_hint": total, "next_cursor": f"{prefix}{end}" if items and end < total else None,
+        "agent_id": actor.actor_id, "agent_name": actor.actor_name,
+    }
 
 
 async def list_native_cards(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:

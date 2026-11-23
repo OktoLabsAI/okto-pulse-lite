@@ -1,0 +1,115 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "M14",
+    "R08",
+    "K06",
+    "K08",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "943cfaea87bfbfce94ae0d50a906220aadfe24174a83a3b06e4f8308b339d76f",
+  "packaged_members_verified": [
+    "core/mcp/server.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/adapters/sqlalchemy_board_overview.py",
+    "pulse_lite/inbound/lite_mcp_access.py",
+    "pulse_lite/inbound/lite_mcp_list.py",
+    "pulse_lite/resources/lite/bootstrap.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_bootstrap_guide": {
+    "name": "bootstrap",
+    "uri": "pulse-lite://guides/bootstrap",
+    "version": 2,
+    "sha256": "530a6be115f9fde91c85a89aeb3afcba1c53dad48479ae2380e60d7f35d72d80",
+    "content_bytes": 693,
+    "token_budget": 768,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "missing_directory_in_preceding_wheel": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "b61106e1c5b73e3a27729bce1a4c2f5a44fd7fa21ff67d2c9b8d583a017ceafd"
+    },
+    "pinned_agent_profile_and_board_membership": {
+      "passed": 4,
+      "failed": 0,
+      "junit_sha256": "7358beb0b949aeb1ec7a5081016204ba640580972e38e2e738602b24785fbb8b"
+    },
+    "retained_agent_profile_and_board_membership": {
+      "passed": 4,
+      "failed": 0,
+      "junit_sha256": "6d2574b62b50c5e8679fa3f62985c5f833df8baa9e1191c2a4213c40fd7827d0"
+    },
+    "source_directory_board_overview_and_host": {
+      "passed": 7,
+      "failed": 0,
+      "junit_sha256": "25028dc75e79460b3d58578f58d834f46aa2054ed216a19d10ce0e4544fb35cb"
+    },
+    "installed_directory_board_overview_lists_host_and_guides": {
+      "passed": 12,
+      "failed": 0,
+      "junit_sha256": "76843bc7dadce26e03c23c428c0ea9d456fd96726dd5d325d6f1e27f26e60996"
+    }
+  },
+  "runtime_test": "tests/test_lite_mcp_board_directory.py::test_board_directory_preserves_native_memberships_and_binds_pages_to_credential",
+  "http_transport_test": "tests/test_lite_mcp_host.py::test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+  "schema_cases_verified": {
+    "inputs": 20,
+    "outputs": 6
+  },
+  "observed": [
+    "The preceding installed wheel rejected the selector for the missing Board ID.",
+    "The two Lite pages reconstructed the legacy Board fields and agent identity for 27 grants, with deterministic ID tie breaks.",
+    "The read used one scoped SQL count and one bounded projection of Board ID, name and description, with no commit.",
+    "Ownership alone, another agent's grants and a granted Board in another realm were excluded.",
+    "Other agents could retrieve their own grants, and an agent without grants received an empty page and identity.",
+    "The cursor was bound to the credential and page size. Revoked grants were excluded on the next read.",
+    "A Board-scoped summary remained usable. The streamable HTTP transport required the request's MCP credential for directory access."
+  ],
+  "fixture": "Disposable SQLite with 30 Boards in two realms and three agents.",
+  "operation": {
+    "source": "okto_pulse_list_my_boards",
+    "destination": "pulse_list",
+    "selectors": {
+      "entity_type": "board",
+      "projection": "native"
+    },
+    "field_mapping": {},
+    "legacy_required_fields": [],
+    "result_mapping": {
+      "boards": "items",
+      "agent_id": "agent_id",
+      "agent_name": "agent_name"
+    },
+    "page": {
+      "default_limit": 25,
+      "maximum_limit": 100,
+      "position": [
+        "offset",
+        "cursor"
+      ]
+    }
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 241,
+    "PENDING": 41,
+    "PASS": 8
+  },
+  "qualification": "Selected Board directory coverage. Aggregate A44 and A92 remain open."
+}
