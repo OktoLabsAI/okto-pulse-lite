@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26470,
-    "MODIFY": 3858,
+    "KEEP": 26467,
+    "MODIFY": 3861,
     "REMOVE": 3
   },
   "surfaces": {
@@ -1554,7 +1554,8 @@
     "api_routes:community:GET:/api/v1/specs/{spec_id}/evaluations": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-spec-evaluation-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/history": {
@@ -2555,7 +2556,8 @@
     "api_routes:community:POST:/api/v1/specs/{spec_id}/evaluations": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-spec-evaluation-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/integration-requirements/{requirement_id}/link-task/{card_id}": {
@@ -33658,7 +33660,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/spec_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-evaluation-transport-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/spec_dependencies.py": {
       "disposition": "MODIFY",
@@ -35447,7 +35451,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-dependency-rest.json",
-        "inventory/r5-card-dependency-read-rest.json"
+        "inventory/r5-card-dependency-read-rest.json",
+        "inventory/r5-spec-evaluation-transport-parity.json"
       ]
     },
     "files:core:src/okto_pulse/core/mcp/ska_resource_manifest.py": {
@@ -40413,7 +40418,8 @@
     "files:core:tests/test_r01a_mcp_spec_uow.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-deletion-transport-parity.json"
+        "inventory/r5-native-deletion-transport-parity.json",
+        "inventory/r5-spec-evaluation-transport-parity.json"
       ]
     },
     "files:core:tests/test_r01a_refinements_uow.py": {
@@ -41276,8 +41282,10 @@
       "evidence": []
     },
     "files:core:tests/test_spec_evaluation_rest_parity.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-evaluation-transport-parity.json"
+      ]
     },
     "files:core:tests/test_spec_legacy_version_bump.py": {
       "disposition": "KEEP",
@@ -41633,7 +41641,8 @@
       "evidence": [
         "inventory/r5-knowledge-resources-verification.json",
         "inventory/r5-design-system-transport-parity.json",
-        "inventory/r5-topic-discussion-transport-parity.json"
+        "inventory/r5-topic-discussion-transport-parity.json",
+        "inventory/r5-spec-evaluation-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -48961,7 +48970,8 @@
     "mcp_tools:core:okto_pulse_delete_spec_evaluation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-evaluation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_spec_knowledge": {
@@ -49350,7 +49360,8 @@
     "mcp_tools:core:okto_pulse_get_spec_evaluation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-evaluation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_spec_history": {
@@ -49906,7 +49917,8 @@
     "mcp_tools:core:okto_pulse_list_spec_evaluations": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-evaluation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_spec_validations": {
@@ -50198,7 +50210,8 @@
     "mcp_tools:core:okto_pulse_submit_spec_evaluation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-evaluation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_submit_spec_validation": {
@@ -110368,8 +110381,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_spec_evaluation_rest_parity.py#test_evaluation_rejected_in_draft": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-evaluation-transport-parity.json"
+      ]
     },
     "test_baseline:core:tests/test_spec_evaluation_rest_parity.py#test_evaluation_validates_scores_and_recommendation": {
       "disposition": "KEEP",
@@ -110388,8 +110403,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_spec_evaluation_rest_parity.py#test_mcp_tool_shares_service_write_path": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-evaluation-transport-parity.json"
+      ]
     },
     "test_baseline:core:tests/test_spec_evaluation_rest_parity.py#test_planner_without_evaluation_grant_cannot_approve_via_rest": {
       "disposition": "KEEP",

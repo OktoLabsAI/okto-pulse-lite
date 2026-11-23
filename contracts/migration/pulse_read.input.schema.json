@@ -57,7 +57,8 @@
         "discussion",
         "lifecycle",
         "project",
-        "native"
+        "native",
+        "evaluations"
       ]
     },
     "scope_ref": {
@@ -96,6 +97,23 @@
         "mockup",
         "attachment"
       ]
+    },
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "all",
+        "current",
+        "previous"
+      ]
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0
     }
   },
   "additionalProperties": false,
@@ -104,6 +122,80 @@
     "target_type"
   ],
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "evaluations"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "const": "spec"
+          }
+        },
+        "required": [
+          "target_id"
+        ],
+        "not": {
+          "required": [
+            "cursor"
+          ]
+        },
+        "if": {
+          "required": [
+            "evaluation_id"
+          ]
+        },
+        "then": {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "view"
+                ]
+              },
+              {
+                "required": [
+                  "offset"
+                ]
+              },
+              {
+                "required": [
+                  "limit"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "evaluation_id"
+              ]
+            },
+            {
+              "required": [
+                "view"
+              ]
+            },
+            {
+              "required": [
+                "offset"
+              ]
+            }
+          ]
+        }
+      }
+    },
     {
       "if": {
         "properties": {
@@ -486,7 +578,17 @@
         },
         "required": [
           "target_type"
-        ]
+        ],
+        "not": {
+          "properties": {
+            "profile": {
+              "const": "evaluations"
+            }
+          },
+          "required": [
+            "profile"
+          ]
+        }
       },
       "then": {
         "required": [

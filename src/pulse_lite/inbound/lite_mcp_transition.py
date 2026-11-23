@@ -29,6 +29,7 @@ from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_progress import (
     _Target, _accessible_board, _guide, _load_target_entity, _target, transition_revision,
 )
+from pulse_lite.inbound.lite_mcp_spec_evaluations import save_spec_evaluation
 
 
 _MOVES = {
@@ -100,7 +101,12 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
     replay = await uow.lite_progress.recall(**key)
     if replay is not None:
         return replay
-    target = await _target(board_id, ref["type"], ref["id"], actor, uow, board=board)
+    evaluation_action = arguments["action"] in {"submit_evaluation", "delete_evaluation"}
+    target = await _target(board_id, ref["type"], ref["id"], actor, uow, board=board, include_archived=evaluation_action)
+    if evaluation_action:
+        response = await save_spec_evaluation(arguments, actor, uow, target)
+        uow.lite_progress.remember(**key, response=response)
+        return response
     if await transition_revision(target, uow) != expected:
         raise LiteMutationConflict("transition_revision_changed")
 

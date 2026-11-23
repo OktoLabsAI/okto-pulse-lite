@@ -552,6 +552,116 @@
           }
         }
       ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "spec"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "action": {
+          "const": "submit_evaluation"
+        },
+        "evaluation": {
+          "$ref": "#/$defs/SpecEvaluationInput"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "entity_ref",
+        "expected_revision",
+        "action",
+        "evaluation"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "\\S"
+        },
+        "entity_ref": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "spec"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4503599627370496
+        },
+        "action": {
+          "const": "delete_evaluation"
+        },
+        "evaluation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "request_id",
+        "entity_ref",
+        "expected_revision",
+        "action",
+        "evaluation_id"
+      ]
     }
   ],
   "$defs": {

@@ -166,6 +166,422 @@
             {
               "type": "object",
               "properties": {
+                "evaluation": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "spec_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "spec_edition": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "spec_version": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "evaluator_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "evaluator_name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "evaluator_type": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "dimensions": {
+                      "type": "object",
+                      "properties": {
+                        "breakdown_completeness": {
+                          "type": "object",
+                          "properties": {
+                            "score": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "justification": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "score",
+                            "justification"
+                          ]
+                        },
+                        "granularity": {
+                          "type": "object",
+                          "properties": {
+                            "score": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "justification": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "score",
+                            "justification"
+                          ]
+                        },
+                        "dependency_coherence": {
+                          "type": "object",
+                          "properties": {
+                            "score": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "justification": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "score",
+                            "justification"
+                          ]
+                        },
+                        "test_coverage_quality": {
+                          "type": "object",
+                          "properties": {
+                            "score": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "justification": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "score",
+                            "justification"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "breakdown_completeness",
+                        "granularity",
+                        "dependency_coherence",
+                        "test_coverage_quality"
+                      ]
+                    },
+                    "overall_score": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "overall_justification": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "recommendation": {
+                      "type": "string",
+                      "enum": [
+                        "approve",
+                        "request_changes",
+                        "reject"
+                      ]
+                    },
+                    "stale": {
+                      "type": "boolean"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "is_current": {
+                      "type": "boolean"
+                    },
+                    "lifecycle_state": {
+                      "type": "string",
+                      "enum": [
+                        "current",
+                        "previous"
+                      ]
+                    },
+                    "stale_reason": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "stale_in_edition": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": true,
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "evaluation"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "spec_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "spec_status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "current_edition": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "evaluations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "spec_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "spec_edition": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "spec_version": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "evaluator_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "evaluator_name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "evaluator_type": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      "dimensions": {
+                        "type": "object",
+                        "properties": {
+                          "breakdown_completeness": {
+                            "type": "object",
+                            "properties": {
+                              "score": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "justification": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "score",
+                              "justification"
+                            ]
+                          },
+                          "granularity": {
+                            "type": "object",
+                            "properties": {
+                              "score": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "justification": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "score",
+                              "justification"
+                            ]
+                          },
+                          "dependency_coherence": {
+                            "type": "object",
+                            "properties": {
+                              "score": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "justification": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "score",
+                              "justification"
+                            ]
+                          },
+                          "test_coverage_quality": {
+                            "type": "object",
+                            "properties": {
+                              "score": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 100
+                              },
+                              "justification": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "score",
+                              "justification"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "breakdown_completeness",
+                          "granularity",
+                          "dependency_coherence",
+                          "test_coverage_quality"
+                        ]
+                      },
+                      "overall_score": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "overall_justification": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "recommendation": {
+                        "type": "string",
+                        "enum": [
+                          "approve",
+                          "request_changes",
+                          "reject"
+                        ]
+                      },
+                      "stale": {
+                        "type": "boolean"
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "is_current": {
+                        "type": "boolean"
+                      },
+                      "lifecycle_state": {
+                        "type": "string",
+                        "enum": [
+                          "current",
+                          "previous"
+                        ]
+                      },
+                      "stale_reason": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "stale_in_edition": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "id"
+                    ]
+                  },
+                  "maxItems": 100
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "view": {
+                  "type": "string",
+                  "enum": [
+                    "all",
+                    "current",
+                    "previous"
+                  ]
+                },
+                "active_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "previous_count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "spec_id",
+                "spec_status",
+                "current_edition",
+                "evaluations",
+                "total",
+                "offset",
+                "limit",
+                "view",
+                "active_count",
+                "previous_count"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
                 "resource": {
                   "type": "object",
                   "properties": {

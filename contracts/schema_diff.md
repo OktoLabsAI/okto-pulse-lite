@@ -215,6 +215,22 @@ use the native REST paths, which return HTTP 204.
 
 [Field mappings and transport evidence](../inventory/r5-native-deletion-transport-parity.json).
 
+## Spec decomposition evaluations
+
+The old Spec and evaluation IDs map to `target_id` and `evaluation_id`
+under `pulse_read` with `profile=evaluations`. Native history keeps its
+`view`, `offset` and `limit` fields. The list adds edition currentness and
+the single-record lookup returns the original stored fields.
+
+The old submission fields move under `evaluation` in `pulse_transition`
+with `action=submit_evaluation`. The action records the native evaluator,
+dimensions, recommendations and edition. `action=delete_evaluation` takes
+`evaluation_id` and returns `deleted_evaluation_id`. The Spec state and
+the new evaluation revision accompany both responses. The evaluation revision
+uses the ledger and Spec state, edition and version. Rejection by the native
+full-context check keeps its decision audit. No REST route is added by this binding.
+[Field mappings and transport evidence](../inventory/r5-spec-evaluation-transport-parity.json).
+
 ## Installed REST registry and schema diff
 
 The wheel retains the 424 OpenAPI operations and the internal readiness

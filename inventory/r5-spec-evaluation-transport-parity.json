@@ -1,0 +1,219 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A48",
+    "A50",
+    "A68",
+    "A81",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M03",
+    "R08",
+    "K12",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "d0f103ab82e8ec02d4290a29408a76f2e8ba5b5dbc8d1705c2f4818a6b4e4607",
+  "packaged_members_verified": [
+    "core/application/use_cases/spec_crud.py",
+    "core/mcp/server.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_transition.py",
+    "pulse_lite/inbound/lite_mcp_spec_evaluations.py",
+    "pulse_lite/resources/lite/specification.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_guide": {
+    "name": "specification",
+    "uri": "pulse-lite://guides/specification",
+    "version": 5,
+    "sha256": "27efc3f1e02f4eb77962d44b6e05cc09347a2427ebb557b35a0d27e7a9828ce2",
+    "content_bytes": 1734,
+    "token_budget": 1734,
+    "mime_type": "text/markdown"
+  },
+  "test_runs": {
+    "pinned_core_evaluation_currentness": {
+      "passed": 18,
+      "failed": 0,
+      "junit_sha256": "2ec20c6769659781b6d6a089409eb5cab534d0acb472b03265f4851f2f8fd67c"
+    },
+    "native_lite_candidate_control": {
+      "passed": 44,
+      "failed": 2,
+      "junit_sha256": "b421edc7ddec9463de11a5d9d0360bb6efd001eee7e8f74e58a45877e3de720b"
+    },
+    "no_public_evaluation_profile_before_change": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "43185bd8bc615cfe55363681cf2002e28155566d287afe751ed524c1369813b3"
+    },
+    "native_currentness_rest_legacy_mcp_and_reopen": {
+      "passed": 46,
+      "failed": 0,
+      "junit_sha256": "52e53a38eae0c320f7c36f24f246725baebc0a0ce2f97e591347d850b09774dd"
+    },
+    "source_wire_lifecycle_and_operational_guides": {
+      "passed": 11,
+      "failed": 0,
+      "junit_sha256": "ef6b89b6826a0ddc0c8d5cc1fad368dbe1b08bab7ba1decb11978cf5672216af"
+    },
+    "installed_wire_lifecycle_and_operational_guides": {
+      "passed": 11,
+      "failed": 0,
+      "junit_sha256": "d982b5d8f43f03396be4ce5dbfbf5b4b5c2c5626d8c404ea11d6b59da973a42a"
+    }
+  },
+  "runtime_test": "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history",
+  "fixture": "Disposable SQLite and local graph storage. No original stores used.",
+  "control_findings": [
+    "The Lite pulse_read profile enum rejected the evaluation history before this binding.",
+    "Two native tests needed their source lookup and Draft rejection assertions aligned with the monorepo and the already-admitted Review phase."
+  ],
+  "lite_runtime": [
+    "The native history page agrees with REST for default and filtered, paged reads. Direct lookup preserves original fields.",
+    "Submission stores a typed decomposition evaluation and preserves actor, dimensions, recommendation and edition. A new receipt is committed with the mutation.",
+    "The state stays Approved during both submission and deletion. The Draft state rejects a submission.",
+    "The default full-context gate records both its denial and its later successful decision. The failed request can be retried.",
+    "A foreign Board read fails closed and another evaluator cannot make the deletion. A stale revision produces a typed conflict.",
+    "An invalid deletion response rolls back the record and the receipt. Exact replay works after the deletion."
+  ],
+  "operations": {
+    "get_spec_evaluation": {
+      "destination": "pulse_read",
+      "selectors": {
+        "target_type": "spec",
+        "profile": "evaluations"
+      },
+      "lite_field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "target_id",
+        "evaluation_id": "evaluation_id"
+      },
+      "result": "Original stored evaluation.",
+      "legacy_required_fields": [
+        "board_id",
+        "spec_id",
+        "evaluation_id"
+      ]
+    },
+    "list_spec_evaluations": {
+      "destination": "pulse_read",
+      "selectors": {
+        "target_type": "spec",
+        "profile": "evaluations"
+      },
+      "lite_field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "target_id",
+        "view": "view",
+        "offset": "offset",
+        "limit": "limit"
+      },
+      "result": "Native history page ordered newest first.",
+      "legacy_required_fields": [
+        "board_id",
+        "spec_id"
+      ],
+      "rest": "GET:/api/v1/specs/{spec_id}/evaluations",
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.spec_id",
+        "view": "query.view",
+        "offset": "query.offset",
+        "limit": "query.limit"
+      },
+      "baseline_and_installed_rest_contract_match": true
+    },
+    "submit_spec_evaluation": {
+      "destination": "pulse_transition",
+      "selectors": {
+        "action": "submit_evaluation",
+        "entity_ref.type": "spec"
+      },
+      "lite_field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "entity_ref.id",
+        "breakdown_completeness": "evaluation.breakdown_completeness",
+        "breakdown_justification": "evaluation.breakdown_justification",
+        "granularity": "evaluation.granularity",
+        "granularity_justification": "evaluation.granularity_justification",
+        "dependency_coherence": "evaluation.dependency_coherence",
+        "dependency_justification": "evaluation.dependency_justification",
+        "test_coverage_quality": "evaluation.test_coverage_quality",
+        "test_coverage_justification": "evaluation.test_coverage_justification",
+        "overall_score": "evaluation.overall_score",
+        "overall_justification": "evaluation.overall_justification",
+        "recommendation": "evaluation.recommendation"
+      },
+      "result": "spec_evaluation contains the native record and before/after state.",
+      "legacy_required_fields": [
+        "board_id",
+        "spec_id",
+        "breakdown_completeness",
+        "breakdown_justification",
+        "granularity",
+        "granularity_justification",
+        "dependency_coherence",
+        "dependency_justification",
+        "test_coverage_quality",
+        "test_coverage_justification",
+        "overall_score",
+        "overall_justification",
+        "recommendation"
+      ],
+      "rest": "POST:/api/v1/specs/{spec_id}/evaluations",
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.spec_id",
+        "breakdown_completeness": "body.breakdown_completeness",
+        "breakdown_justification": "body.breakdown_justification",
+        "granularity": "body.granularity",
+        "granularity_justification": "body.granularity_justification",
+        "dependency_coherence": "body.dependency_coherence",
+        "dependency_justification": "body.dependency_justification",
+        "test_coverage_quality": "body.test_coverage_quality",
+        "test_coverage_justification": "body.test_coverage_justification",
+        "overall_score": "body.overall_score",
+        "overall_justification": "body.overall_justification",
+        "recommendation": "body.recommendation"
+      },
+      "baseline_and_installed_rest_contract_match": true
+    },
+    "delete_spec_evaluation": {
+      "destination": "pulse_transition",
+      "selectors": {
+        "action": "delete_evaluation",
+        "entity_ref.type": "spec"
+      },
+      "lite_field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "entity_ref.id",
+        "evaluation_id": "evaluation_id"
+      },
+      "result": "deleted_evaluation_id identifies the removed record.",
+      "legacy_required_fields": [
+        "board_id",
+        "spec_id",
+        "evaluation_id"
+      ]
+    }
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 221,
+    "PENDING": 61,
+    "PASS": 8
+  },
+  "qualification": "Selected transport coverage. A44 and final cross-surface A92 remain open."
+}

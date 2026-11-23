@@ -5455,8 +5455,8 @@
     }
   },
   "okto_pulse_delete_spec_evaluation": {
-    "destination": "REST/UI-only",
-    "authority": "M02/R08/K17",
+    "destination": "pulse_transition",
+    "authority": "M02/R08",
     "input_before": {
       "properties": {
         "board_id": {
@@ -5477,16 +5477,29 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": null,
-    "candidate_output_schema": null,
-    "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
+    "candidate_input_schema": "pulse_transition.input.schema.json",
+    "candidate_output_schema": "pulse_transition.output.schema.json",
+    "same_envelope_names": [
       "board_id",
-      "evaluation_id",
-      "spec_id"
+      "evaluation_id"
     ],
-    "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "old_envelope_names_requiring_field_mapping": [],
+    "new_envelope_names": [
+      "action",
+      "entity_ref",
+      "evaluation",
+      "expected_revision",
+      "reason",
+      "report",
+      "request_id",
+      "spec_validation"
+    ],
+    "verification": "inventory/r5-spec-evaluation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "entity_ref.id",
+      "evaluation_id": "evaluation_id"
+    }
   },
   "okto_pulse_delete_spec_knowledge": {
     "destination": "REST/UI-only",
@@ -6124,6 +6137,8 @@
     "new_envelope_names": [
       "action",
       "entity_ref",
+      "evaluation",
+      "evaluation_id",
       "expected_revision",
       "reason",
       "report",
@@ -6314,12 +6329,15 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -6430,12 +6448,15 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -6492,12 +6513,15 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -6551,12 +6575,15 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "inventory/r5-design-system-transport-parity.json",
     "rest_method": "GET",
@@ -6588,12 +6615,15 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -6626,12 +6656,15 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -6662,12 +6695,15 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "inventory/r5-card-dependency-read-rest.json",
     "rest_method": "GET",
@@ -6711,12 +6747,15 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -6861,12 +6900,15 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -7306,11 +7348,14 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "inventory/r5-design-system-transport-parity.json",
     "rest_method": "GET",
@@ -7430,12 +7475,15 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "inventory/r5-a1-lineage-verification.json",
     "rest_method": "GET",
@@ -7499,11 +7547,14 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -7538,19 +7589,21 @@
     "candidate_output_schema": "pulse_read.output.schema.json",
     "same_envelope_names": [
       "board_id",
-      "limit"
+      "limit",
+      "offset"
     ],
     "old_envelope_names_requiring_field_mapping": [
-      "ideation_id",
-      "offset"
+      "ideation_id"
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -7588,12 +7641,15 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -7825,12 +7881,15 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "inventory/r5-a1-lineage-verification.json",
     "rest_method": "GET",
@@ -7894,11 +7953,14 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -7933,19 +7995,21 @@
     "candidate_output_schema": "pulse_read.output.schema.json",
     "same_envelope_names": [
       "board_id",
-      "limit"
+      "limit",
+      "offset"
     ],
     "old_envelope_names_requiring_field_mapping": [
-      "offset",
       "refinement_id"
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -7983,12 +8047,15 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -8313,12 +8380,15 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -8382,16 +8452,19 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_get_spec_evaluation": {
-    "destination": "pulse_next",
+    "destination": "pulse_read",
     "authority": "M02/R08",
     "input_before": {
       "properties": {
@@ -8413,22 +8486,30 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": "pulse_next.input.schema.json",
-    "candidate_output_schema": "pulse_next.output.schema.json",
+    "candidate_input_schema": "pulse_read.input.schema.json",
+    "candidate_output_schema": "pulse_read.output.schema.json",
     "same_envelope_names": [
-      "board_id"
+      "board_id",
+      "evaluation_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "evaluation_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "limit",
+      "offset",
+      "profile",
+      "resource_type",
+      "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-evaluation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "target_id",
+      "evaluation_id": "evaluation_id"
+    }
   },
   "okto_pulse_get_spec_history": {
     "destination": "pulse_read",
@@ -8461,19 +8542,21 @@
     "candidate_output_schema": "pulse_read.output.schema.json",
     "same_envelope_names": [
       "board_id",
-      "limit"
+      "limit",
+      "offset"
     ],
     "old_envelope_names_requiring_field_mapping": [
-      "offset",
       "spec_id"
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -8511,12 +8594,15 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -8674,11 +8760,14 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -9044,12 +9133,15 @@
     ],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "pending field-level mapping and binding"
   },
@@ -11611,12 +11703,15 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
+      "evaluation_id",
       "limit",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "inventory/r5-native-deletion-transport-parity.json",
     "rest_method": "GET",
@@ -13742,11 +13837,14 @@
     ],
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
+      "evaluation_id",
+      "offset",
       "profile",
       "resource_type",
       "scope_ref",
       "target_id",
-      "target_type"
+      "target_type",
+      "view"
     ],
     "verification": "inventory/r5-spec-dependency-rest.json",
     "rest_method": "GET",
@@ -13765,8 +13863,8 @@
     }
   },
   "okto_pulse_list_spec_evaluations": {
-    "destination": "REST/UI-only",
-    "authority": "M02/R08/K17",
+    "destination": "pulse_read",
+    "authority": "M02/R08",
     "input_before": {
       "properties": {
         "board_id": {
@@ -13800,18 +13898,41 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": null,
-    "candidate_output_schema": null,
-    "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
+    "candidate_input_schema": "pulse_read.input.schema.json",
+    "candidate_output_schema": "pulse_read.output.schema.json",
+    "same_envelope_names": [
       "board_id",
       "limit",
       "offset",
-      "spec_id",
       "view"
     ],
-    "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "old_envelope_names_requiring_field_mapping": [],
+    "new_envelope_names": [
+      "cursor",
+      "evaluation_id",
+      "profile",
+      "resource_type",
+      "scope_ref",
+      "target_id",
+      "target_type"
+    ],
+    "verification": "inventory/r5-spec-evaluation-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/specs/{spec_id}/evaluations",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Spec",
+      "spec_id": "path.spec_id",
+      "view": "query.view",
+      "offset": "query.offset",
+      "limit": "query.limit"
+    },
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "target_id",
+      "view": "view",
+      "offset": "offset",
+      "limit": "limit"
+    }
   },
   "okto_pulse_list_spec_validations": {
     "destination": "REST/UI-only",
@@ -14680,6 +14801,8 @@
     "new_envelope_names": [
       "action",
       "entity_ref",
+      "evaluation",
+      "evaluation_id",
       "expected_revision",
       "reason",
       "report",
@@ -14728,6 +14851,8 @@
     "new_envelope_names": [
       "action",
       "entity_ref",
+      "evaluation",
+      "evaluation_id",
       "expected_revision",
       "reason",
       "report",
@@ -14776,6 +14901,8 @@
     "new_envelope_names": [
       "action",
       "entity_ref",
+      "evaluation",
+      "evaluation_id",
       "expected_revision",
       "reason",
       "report",
@@ -14824,6 +14951,8 @@
     "new_envelope_names": [
       "action",
       "entity_ref",
+      "evaluation",
+      "evaluation_id",
       "expected_revision",
       "reason",
       "report",
@@ -14867,6 +14996,8 @@
     "new_envelope_names": [
       "action",
       "entity_ref",
+      "evaluation",
+      "evaluation_id",
       "expected_revision",
       "reason",
       "report",
@@ -19989,30 +20120,51 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "breakdown_completeness",
-      "breakdown_justification",
-      "dependency_coherence",
-      "dependency_justification",
-      "granularity",
-      "granularity_justification",
-      "overall_justification",
-      "overall_score",
-      "recommendation",
-      "spec_id",
-      "test_coverage_justification",
-      "test_coverage_quality"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
+      "evaluation",
+      "evaluation_id",
       "expected_revision",
       "reason",
       "report",
       "request_id",
       "spec_validation"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-evaluation-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/specs/{spec_id}/evaluations",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Spec",
+      "spec_id": "path.spec_id",
+      "breakdown_completeness": "body.breakdown_completeness",
+      "breakdown_justification": "body.breakdown_justification",
+      "granularity": "body.granularity",
+      "granularity_justification": "body.granularity_justification",
+      "dependency_coherence": "body.dependency_coherence",
+      "dependency_justification": "body.dependency_justification",
+      "test_coverage_quality": "body.test_coverage_quality",
+      "test_coverage_justification": "body.test_coverage_justification",
+      "overall_score": "body.overall_score",
+      "overall_justification": "body.overall_justification",
+      "recommendation": "body.recommendation"
+    },
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "entity_ref.id",
+      "breakdown_completeness": "evaluation.breakdown_completeness",
+      "breakdown_justification": "evaluation.breakdown_justification",
+      "granularity": "evaluation.granularity",
+      "granularity_justification": "evaluation.granularity_justification",
+      "dependency_coherence": "evaluation.dependency_coherence",
+      "dependency_justification": "evaluation.dependency_justification",
+      "test_coverage_quality": "evaluation.test_coverage_quality",
+      "test_coverage_justification": "evaluation.test_coverage_justification",
+      "overall_score": "evaluation.overall_score",
+      "overall_justification": "evaluation.overall_justification",
+      "recommendation": "evaluation.recommendation"
+    }
   },
   "okto_pulse_submit_spec_validation": {
     "destination": "pulse_transition",
@@ -20364,6 +20516,8 @@
     "new_envelope_names": [
       "action",
       "entity_ref",
+      "evaluation",
+      "evaluation_id",
       "expected_revision",
       "reason",
       "report",

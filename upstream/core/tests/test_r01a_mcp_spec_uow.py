@@ -292,7 +292,7 @@ def test_api_contract_f9_f10_canonical_no_pydantic_url():
 def _stub_ctx():
     from core.domain.permissions import get_builtin_presets, resolve_permissions
     permissions = resolve_permissions(
-        {"spec": {"qa": {"delete": True}}},
+        {"spec": {"qa": {"delete": True}, "evaluations": {"delete": True}}},
         next(p['flags'] for p in get_builtin_presets() if p['name'] == 'Spec'), None
     )
     return type(

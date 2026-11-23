@@ -283,6 +283,22 @@ receipt. The response gives the new state, the next transition revision
 and any visible gates. Repeat an identical request with the same
 `request_id` to recover its response, including after a later move.
 
+## Spec decomposition evaluations
+
+Use `pulse_read` with `target_type: "spec"`, the Spec ID as `target_id`
+and `profile: "evaluations"`. Supply `evaluation_id` for the original
+record, or use the native `view`, `offset` and `limit` page selectors.
+The page defaults to `all`, offset zero and 25 records. It includes the
+native counts and distinguishes current and previous editions.
+
+Pass that read's `revision` as `expected_revision` to `pulse_transition`
+with a Spec `entity_ref` and `request_id`. Use `action: "submit_evaluation"`
+with the native `evaluation` input, or `action: "delete_evaluation"` with
+the `evaluation_id` of a record you authored. The response provides the
+updated evaluation revision and the current Spec state. An identical retry
+returns the original response. Use `pulse_next` for the current lifecycle gates.
+[Field mappings and transport evidence](inventory/r5-spec-evaluation-transport-parity.json).
+
 ## Discovery authoring
 
 `pulse_discovery_save` creates or partially updates a Story, Ideation or

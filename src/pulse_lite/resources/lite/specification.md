@@ -20,3 +20,10 @@ use `GET /api/v1/specs/{spec_id}/requirement-lint/preflight` and
 `POST /api/v1/specs/{spec_id}/requirement-lint` first. A successful assessment
 with ready planning moves the Spec to Validated. Use the returned revision for
 `start`. Approved remains available for optional review.
+
+To read decomposition evaluations, use `pulse_read` with `target_type: "spec"`
+and `profile: "evaluations"`. Use `evaluation_id` for one record, or use
+`view`, `offset` and `limit` for history. Pass that read's `revision` as
+`expected_revision` to `pulse_transition` with `submit_evaluation` and an
+`evaluation` payload, or with `delete_evaluation` and your own `evaluation_id`.
+Both actions require a `request_id`. The Spec stays in its current state.

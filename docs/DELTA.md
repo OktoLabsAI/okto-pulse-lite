@@ -376,6 +376,13 @@ records the attempt. A successful assessment can move the Spec to Validated.
 Starting execution still applies planning, Checklist, architecture, evaluation
 and dependency checks. Boards can also use the optional Approved path.
 
+The Lite catalog exposes native Spec decomposition history and details under
+`pulse_read`. Submission and deletion by the original author use
+`pulse_transition` with an evaluation revision and request ID. Both writes
+retain the Spec state. The original REST submission and list retain their
+native request and response contracts.
+[Spec evaluation transport evidence](../inventory/r5-spec-evaluation-transport-parity.json).
+
 The baseline's separate create and update tools for Story, Ideation and
 Refinement now share `pulse_discovery_save`. The Lite transport uses the
 same structured fields and native writers. Story topics are available

@@ -16227,41 +16227,19 @@ async def okto_pulse_delete_spec_evaluation(
     if perm_err:
         return _perm_error(perm_err)
 
-    from core.application.use_cases import GetSpecCommand, GetSpecUseCase
-    from core.application.use_cases.base import EntityNotFoundError
+    from core.application.use_cases.base import EntityNotFoundError, PermissionDeniedError
+    from core.application.use_cases.spec_crud import DeleteSpecEvaluationUseCase
     from core.inbound.mcp_adapter import MCPAdapterContract
 
     actor = MCPAdapterContract.actor(ctx, board_id=board_id)
-    async with get_unit_of_work_factory_for_mcp()(actor=actor) as uow:
-        try:
-            spec = (
-                await GetSpecUseCase().execute(
-                    GetSpecCommand(spec_id), actor=actor, uow=uow
-                )
-            ).spec
-        except EntityNotFoundError:
-            return json.dumps({"error": "Spec not found"})
-
-        evaluations = list(spec.evaluations or [])
-        target = None
-        for e in evaluations:
-            if e.get("id") == evaluation_id:
-                target = e
-                break
-
-        if not target:
-            return json.dumps({"error": f"Evaluation '{evaluation_id}' not found"})
-
-        if target.get("evaluator_id") != ctx.agent_id:
-            return json.dumps(
-                {
-                    "error": "Cannot delete evaluation: you can only delete your own evaluations"
-                }
-            )
-
-        evaluations.remove(target)
-        spec.evaluations = evaluations
-        await uow.commit()
+    try:
+        async with get_unit_of_work_factory_for_mcp()(actor=actor) as uow:
+            await DeleteSpecEvaluationUseCase().execute(spec_id, evaluation_id, actor=actor, uow=uow)
+    except EntityNotFoundError as exc:
+        message = "Spec not found" if exc.entity_type == "spec" else f"Evaluation '{evaluation_id}' not found"
+        return json.dumps({"error": message})
+    except PermissionDeniedError as exc:
+        return json.dumps({"error": str(exc)})
 
     return json.dumps({"success": True, "deleted_evaluation_id": evaluation_id})
 

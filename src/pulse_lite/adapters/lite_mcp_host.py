@@ -62,6 +62,7 @@ from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relat
 from pulse_lite.inbound.lite_mcp_resources import read_resource, save_resource
 from pulse_lite.inbound.lite_mcp_retire import read_lifecycle, retire_work
 from pulse_lite.inbound.lite_mcp_spec_children import save_criterion, save_decision, save_requirement, save_scenario
+from pulse_lite.inbound.lite_mcp_spec_evaluations import read_spec_evaluations
 from pulse_lite.inbound.lite_mcp_transition import save_transition
 
 
@@ -137,6 +138,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         return await read_knowledge_proposal(**scope, target_id=target_id)
     if profile == "lifecycle":
         return await read_lifecycle(**scope, target_type=target, target_id=target_id)
+    if profile == "evaluations":
+        return await read_spec_evaluations(arguments, actor, uow)
     if profile in {"questions", "discussion"}:
         return await read_thread(**scope, **page, target_type=target, target_id=target_id, profile=profile)
     if target not in {"context", "lineage", "resource"} and profile in {None, "summary", "full"}:
@@ -318,7 +321,7 @@ def build_lite_mcp_host(
     for name, description, handler, read_only, commit_on_success in (
         ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
-        ("pulse_read", "Read a board-scoped entity, context, lineage, design system or guide.", _read, True, False),
+        ("pulse_read", "Read a board-scoped entity, Spec evaluations, context, lineage, design system or guide.", _read, True, False),
         ("pulse_list", "List work within a board in bounded pages.", _list, True, False),
         ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),
         ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),
@@ -327,7 +330,7 @@ def build_lite_mcp_host(
         ("pulse_scenario_save", "Create a test scenario or edit its authored content in Draft.", save_scenario, False, True),
         ("pulse_requirement_save", "Create or edit a typed requirement in a Draft Spec.", save_requirement, False, True),
         ("pulse_decision_save", "Create, edit or supersede a decision in a Draft Spec.", save_decision, False, True),
-        ("pulse_transition", "Apply a governed lifecycle action to work on a board.", save_transition, False, True),
+        ("pulse_transition", "Apply a governed lifecycle action or manage your own Spec evaluations.", save_transition, False, True),
         ("pulse_discovery_save", (
             "Create or edit a Story, Ideation or Refinement. Pass the selected board_id, kind, request_id and patch "
             "at the top level. For a new Story, first list Topics and put title, description and topic_id in patch. "

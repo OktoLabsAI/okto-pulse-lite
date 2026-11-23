@@ -306,7 +306,9 @@ def test_evaluation_rejected_in_draft(spec_eval_client):
     client, _validated, draft_spec_id, _board = spec_eval_client
     resp = client.post(f"/api/v1/specs/{draft_spec_id}/evaluations", json=_evaluation_payload())
     assert resp.status_code == 409
-    assert "must be in 'approved' or 'validated' status" in resp.text
+    assert resp.json()["detail"] == (
+        "Spec must be in 'review', 'approved' or 'validated' to submit evaluations (currently 'draft')"
+    )
 
 
 @pytest.mark.asyncio
@@ -358,11 +360,9 @@ def test_mcp_tool_shares_service_write_path():
     """Anti-drift: o MCP tool não pode reconstruir a evaluation inline — deve
     delegar ao SpecService (caminho de escrita único)."""
     from pathlib import Path
+    from core.mcp import server
 
-    server_src = (
-        Path(__file__).resolve().parents[1]
-        / "src" / "okto_pulse" / "core" / "mcp" / "server.py"
-    ).read_text(encoding="utf-8")
+    server_src = Path(server.__file__).read_text(encoding="utf-8")
     start = server_src.index("async def okto_pulse_submit_spec_evaluation")
     end = server_src.index("async def okto_pulse_list_spec_evaluations")
     tool_body = server_src[start:end]

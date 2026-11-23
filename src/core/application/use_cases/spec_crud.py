@@ -2052,6 +2052,7 @@ class SubmitSpecEvaluationUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> SubmitSpecEvaluationResult:
         from core.services.gate_contracts import (
             spec_evaluation_success_envelope,
@@ -2071,13 +2072,12 @@ class SubmitSpecEvaluationUseCase:
             board_id=spec.board_id,
         )
 
-        try:
-            evaluator_name = await uow.services.resolve_actor_name(
-                actor.actor_id,
-                spec.board_id,
-            )
-        except Exception:
-            evaluator_name = actor.actor_id
+        evaluator_name = actor.actor_name if actor.source == "mcp" else None
+        if not evaluator_name:
+            try:
+                evaluator_name = await uow.services.resolve_actor_name(actor.actor_id, spec.board_id)
+            except Exception:
+                evaluator_name = actor.actor_id
 
         status_before = spec.status.value
         evaluation = await service.submit_spec_evaluation(
@@ -2085,12 +2085,13 @@ class SubmitSpecEvaluationUseCase:
             actor.actor_id,
             evaluator_name,
             command.data,
-            actor_type="user",
-            surface="api",
+            actor_type="agent" if actor.actor_kind == "agent" else "user",
+            surface="mcp" if actor.source == "mcp" else "api",
         )
         spec_after = await service.get_spec(command.spec_id)
         status_after = spec_after.status.value if spec_after else status_before
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return SubmitSpecEvaluationResult(
             spec_evaluation_success_envelope(
                 spec_id=command.spec_id,
@@ -2146,3 +2147,32 @@ class ListSpecEvaluationsUseCase:
             command.spec_id, view=command.view, offset=command.offset, limit=command.limit,
         )
         return ListSpecEvaluationsResult(result)
+
+
+class DeleteSpecEvaluationUseCase:
+    """Remove an evaluation identified by its Spec and author."""
+
+    async def execute(
+        self,
+        spec_id: str,
+        evaluation_id: str,
+        *,
+        actor: ActorContext,
+        uow: PulseUnitOfWork,
+        commit_changes: bool = True,
+    ) -> None:
+        await uow.begin_write()
+        spec = await _require_actor_board_spec(uow, spec_id, actor, write=True)
+        await require_authorization(actor, PermissionRequirement("spec.evaluations.delete"), uow=uow, board_id=spec.board_id)
+
+        evaluations = list(spec.evaluations or [])
+        entry = next((item for item in evaluations if item.get("id") == evaluation_id), None)
+        if entry is None:
+            raise EntityNotFoundError("spec_evaluation", evaluation_id)
+        if entry.get("evaluator_id") != actor.actor_id:
+            raise PermissionDeniedError("Cannot delete evaluation: you can only delete your own evaluations")
+        evaluations.remove(entry)
+        spec.evaluations = evaluations
+        spec.mark_dirty("evaluations")
+        if commit_changes:
+            await commit(uow)

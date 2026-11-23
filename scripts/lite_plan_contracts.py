@@ -10,6 +10,7 @@ from lite_baseline_matrix import (
     CHECKLIST_TRANSPORT_EVIDENCE,
     DESIGN_SYSTEM_TRANSPORT_TEST,
     NATIVE_DELETION_TRANSPORT_TEST,
+    SPEC_EVALUATION_TRANSPORT_TEST,
     TOPIC_DISCUSSION_TRANSPORT_TEST,
     FORMAL_RECEIPT_REMOVAL_EVIDENCE,
     MCP_GROUPS,
@@ -104,7 +105,32 @@ CHECKLIST_REST_FIELDS = {
 }
 
 
+SPEC_EVALUATION_INPUT_FIELDS = (
+    "breakdown_completeness", "breakdown_justification", "granularity", "granularity_justification",
+    "dependency_coherence", "dependency_justification", "test_coverage_quality", "test_coverage_justification",
+    "overall_score", "overall_justification", "recommendation",
+)
+
+SPEC_EVALUATION_LITE_FIELDS = {
+    "get_spec_evaluation": {"board_id": "board_id", "spec_id": "target_id", "evaluation_id": "evaluation_id"},
+    "list_spec_evaluations": {
+        "board_id": "board_id", "spec_id": "target_id", "view": "view", "offset": "offset", "limit": "limit",
+    },
+    "submit_spec_evaluation": {
+        "board_id": "board_id", "spec_id": "entity_ref.id", **{field: f"evaluation.{field}" for field in SPEC_EVALUATION_INPUT_FIELDS},
+    },
+    "delete_spec_evaluation": {"board_id": "board_id", "spec_id": "entity_ref.id", "evaluation_id": "evaluation_id"},
+}
+
 REST_FIELD_VERIFICATION = {
+    "list_spec_evaluations": (SPEC_EVALUATION_TRANSPORT_TEST, {
+        "board_id": "resolved from the authorized Spec", "spec_id": "path.spec_id",
+        "view": "query.view", "offset": "query.offset", "limit": "query.limit",
+    }),
+    "submit_spec_evaluation": (SPEC_EVALUATION_TRANSPORT_TEST, {
+        "board_id": "resolved from the authorized Spec", "spec_id": "path.spec_id",
+        **{field: f"body.{field}" for field in SPEC_EVALUATION_INPUT_FIELDS},
+    }),
     "list_attachments": (NATIVE_DELETION_TRANSPORT_TEST, {
         "board_id": "resolved from the authorized Card in REST; required in Lite pulse_read",
         "card_id": "path.card_id in REST or Lite target_id with a matching Card subtype and profile=full",
@@ -976,6 +1002,17 @@ def input_for(models: dict, tools: dict) -> dict:
             {**fields, "action": choices(*actions)}, *required, "action",
             **({"allOf": rules} if rules else {}),
         ))
+    evaluation_scope = {
+        **spec_authoring,
+        "entity_ref": closed({"type": constant("spec"), "id": IDENTIFIER}, "type", "id"),
+        "expected_revision": THREAD_REVISION,
+    }
+    transition_variants.extend([
+        closed({**evaluation_scope, "action": constant("submit_evaluation"), "evaluation": ref("SpecEvaluationInput")},
+               *evaluation_scope, "action", "evaluation"),
+        closed({**evaluation_scope, "action": constant("delete_evaluation"), "evaluation_id": IDENTIFIER},
+               *evaluation_scope, "action", "evaluation_id"),
+    ])
     return {
         "pulse_project_save": project_save_input(models),
         "pulse_list": closed({
@@ -1004,10 +1041,21 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system"),
-            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native"),
+            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "evaluations"),
             "scope_ref": resource_scope("story", *QUESTION_SCOPE_TYPES),
             "resource_type": choices(*RESOURCE_PARENT_TYPES),
+            "evaluation_id": IDENTIFIER, "view": choices("all", "current", "previous"), "offset": REVISION,
         }, "board_id", "target_type", allOf=[
+            {
+                "if": {"properties": {"profile": constant("evaluations")}, "required": ["profile"]},
+                "then": {
+                    "properties": {"target_type": constant("spec")},
+                    "required": ["target_id"], "not": {"required": ["cursor"]},
+                    "if": {"required": ["evaluation_id"]},
+                    "then": {"not": {"anyOf": [{"required": [field]} for field in ("view", "offset", "limit")]}},
+                },
+                "else": {"not": {"anyOf": [{"required": [field]} for field in ("evaluation_id", "view", "offset")]}},
+            },
             {
                 "if": {"properties": {"profile": constant("native")}, "required": ["profile"]},
                 "then": {
@@ -1093,6 +1141,7 @@ def input_for(models: dict, tools: dict) -> dict:
                         "target_type": choices("story", "ideation", "refinement", "spec", "task", "test", "bug"),
                     },
                     "required": ["target_type"],
+                    "not": {"properties": {"profile": constant("evaluations")}, "required": ["profile"]},
                 },
                 "then": {
                     "required": ["target_id"],
@@ -1379,6 +1428,27 @@ def output_for() -> dict:
         "thread": choices("questions", "discussion"), "items": array(message, maxItems=100),
         "total_hint": REVISION, "next_cursor": nullable(CURSOR),
     }, "thread", "items", "total_hint", "next_cursor")
+    score = {"type": "integer", "minimum": 0, "maximum": 100}
+    dimension = closed({"score": score, "justification": TEXT}, "score", "justification")
+    dimensions = ("breakdown_completeness", "granularity", "dependency_coherence", "test_coverage_quality")
+    evaluation_fields = {
+        "id": IDENTIFIER, "spec_id": IDENTIFIER, "spec_edition": REVISION, "spec_version": REVISION,
+        "evaluator_id": IDENTIFIER, "evaluator_name": TEXT, "evaluator_type": IDENTIFIER,
+        "dimensions": closed(dict.fromkeys(dimensions, dimension), *dimensions),
+        "overall_score": score, "overall_justification": TEXT,
+        "recommendation": choices("approve", "request_changes", "reject"),
+        "stale": BOOLEAN, "created_at": {"type": "string", "format": "date-time"},
+    }
+    evaluation_history_item = closed({
+        **evaluation_fields, "is_current": BOOLEAN, "lifecycle_state": choices("current", "previous"),
+        "stale_reason": TEXT, "stale_in_edition": REVISION,
+    }, "id") | {"additionalProperties": True}
+    evaluation_page = {
+        "spec_id": IDENTIFIER, "spec_status": IDENTIFIER, "current_edition": REVISION,
+        "evaluations": array(evaluation_history_item, maxItems=100), "total": REVISION, "offset": REVISION,
+        "limit": {"type": "integer", "minimum": 1, "maximum": 100}, "view": choices("all", "current", "previous"),
+        "active_count": REVISION, "previous_count": REVISION,
+    }
     outcomes = array(ref("LiteGateResult"))
     next_guide = closed({
         "target": ref("LiteEntityReference"), "revision": REVISION, "lifecycle": IDENTIFIER,
@@ -1411,6 +1481,7 @@ def output_for() -> dict:
             "result": {"anyOf": [
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"), ref("LiteDesignSystemItem"),
+                closed({"evaluation": evaluation_history_item}, "evaluation"), closed(evaluation_page, *evaluation_page),
                 closed(resource_save_output(), "resource", "revision", "preview"),
                 closed({"board": ref("BoardSummary"), "effective_policy": ref("BoardSettings")}, "board", "effective_policy"),
                 *(ref(name) for name in (
@@ -1482,9 +1553,21 @@ def output_for() -> dict:
     }
     success = {name: closed(properties, *properties) for name, properties in fields.items()}
     transition = fields["pulse_transition"]
-    success["pulse_transition"] = closed(
-        {**transition, "spec_validation": ref("SpecValidationConclusionResponse")}, *transition,
-    )
+    submission = {
+        "success": constant(True), "evaluation": closed(evaluation_fields, *evaluation_fields),
+        "state_changed": BOOLEAN, "status_before": IDENTIFIER, "status_after": IDENTIFIER,
+        "next_action": closed({
+            "tool": constant("pulse_next"), "hint": TEXT,
+            "params": closed({"board_id": IDENTIFIER, "target_type": constant("spec"), "target_id": IDENTIFIER},
+                             "board_id", "target_type", "target_id"),
+        }, "tool", "hint", "params"),
+    }
+    evaluation_result = {"state": IDENTIFIER, "revision": THREAD_REVISION}
+    success["pulse_transition"] = {"oneOf": [
+        closed({**transition, "spec_validation": ref("SpecValidationConclusionResponse")}, *transition),
+        closed({**evaluation_result, "spec_evaluation": closed(submission, *submission)}, *evaluation_result, "spec_evaluation"),
+        closed({**evaluation_result, "deleted_evaluation_id": IDENTIFIER}, *evaluation_result, "deleted_evaluation_id"),
+    ]}
     discovery_fields = fields["pulse_discovery_save"]
     success["pulse_discovery_save"] = closed({
         **discovery_fields, "resource_propagation": refinement_resource_propagation(),
@@ -1662,6 +1745,7 @@ def draft_examples() -> dict:
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
+    from core.domain.spec_evaluation import SpecEvaluationInput
     from core.models.knowledge_propagation import KnowledgeRelevanceLinkRequest
     from core.models.lineage_query import LineagePathStep
     from core.models.schemas import IdeationSummary, SpecValidationConclusionResponse, SpecValidationSubmit
@@ -1678,7 +1762,7 @@ def main() -> None:
             models.setdefault(name, definition)
         models.setdefault(model.__name__, projected)
     models["LineagePathStep"] = LineagePathStep.model_json_schema(mode="serialization")
-    for model in (SpecValidationSubmit, SpecValidationConclusionResponse):
+    for model in (SpecValidationSubmit, SpecValidationConclusionResponse, SpecEvaluationInput):
         schema = model.model_json_schema()
         models.update(schema.pop("$defs", {}))
         models[model.__name__] = schema
@@ -1789,6 +1873,14 @@ def main() -> None:
                 rest_path=path,
                 rest_field_mapping=fields,
                 verification=report,
+            )
+        if short_name in SPEC_EVALUATION_LITE_FIELDS:
+            fields = SPEC_EVALUATION_LITE_FIELDS[short_name]
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
+                verification=SPEC_EVALUATION_TRANSPORT_TEST,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

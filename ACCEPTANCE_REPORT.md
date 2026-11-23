@@ -857,10 +857,15 @@ cascades. The installed regression checked wrong parents and Boards,
 remaining siblings, filesystem bytes, and reversible Lite retirement.
 The legacy attachment list maps to the full Card read. The installed MCP
 and REST responses agreed on its attachment records before and after deletion.
-Nine REST signatures matched the tag. A44 has 65 rows still pending, including
-author-owned deletion of a Spec evaluation, which only has a legacy internal
-MCP entry point in this candidate.
+Nine REST signatures matched the tag.
 [Native deletion and attachment evidence](inventory/r5-native-deletion-transport-parity.json).
+
+The public Lite catalog can now read, submit and delete native decomposition
+evaluations. The deleting credential must own the record. Tests covered native
+REST history, current and previous editions, another Board, the default
+full-context gate, stale revisions, rollback and exact replay. Submission
+and deletion kept the Spec lifecycle state. A44 has 61 rows still pending.
+[Spec evaluation transport evidence](inventory/r5-spec-evaluation-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

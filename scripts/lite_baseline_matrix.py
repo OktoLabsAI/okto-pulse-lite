@@ -151,6 +151,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_spec_evaluation_rest_parity.py": {
+        "test_evaluation_rejected_in_draft", "test_mcp_tool_shares_service_write_path",
+    },
     "tests/test_r01a_specs_knowledge_qa_eval_uow.py": {"test_answer_self_answer_403_with_reason"},
     "tests/test_scenario_readiness_currentness.py": {
         "test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
@@ -636,11 +639,11 @@ MCP_GROUPS = {
         "get_design_system", "get_ideation_knowledge", "get_refinement_knowledge",
         "get_spec_knowledge", "get_card_knowledge", "get_architecture_design",
         "get_traceability_report", "get_choice_responses", "get_allowed_transitions",
-        "list_spec_dependencies",
+        "list_spec_dependencies", "get_spec_evaluation", "list_spec_evaluations",
     ),
     "pulse_next": (
         "list_blockers", "get_resource_gate_summary", "get_task_validation",
-        "get_spec_evaluation", "get_spec_validation_cycle",
+        "get_spec_validation_cycle",
     ),
     "pulse_discovery_save": (
         "create_story", "update_story", "create_ideation", "update_ideation",
@@ -673,7 +676,7 @@ MCP_GROUPS = {
     ),
     "pulse_transition": (
         "move_card", "move_ideation", "move_refinement", "move_spec", "move_story",
-        "evaluate_ideation", "submit_spec_evaluation", "submit_spec_validation",
+        "evaluate_ideation", "submit_spec_evaluation", "submit_spec_validation", "delete_spec_evaluation",
     ),
     "pulse_retire": ("archive_story", "restore_story", "archive_tree", "restore_tree"),
     "pulse_knowledge_search": ("kg_query_natural", "kg_query_global", "kg_get_similar_nodes"),
@@ -806,7 +809,8 @@ LITE_MCP_FILE_DELTAS = {
     "src/pulse_lite/adapters/lite_mcp_host.py": (
         "_LiteTool, _read, build_lite_mcp_host", "M02/M09/R08/K08/K09/K12/K15/K17/A1-08/A1-14",
         "Preserve the native Knowledge governance rejection and field issues in Lite MCP. "
-        "Dispatch scoped Design System catalog reads through pulse_read and advertise author-owned comment mutations.",
+        "Dispatch scoped Design System catalog and Spec evaluation reads through pulse_read. "
+        "Advertise author-owned comment and Spec evaluation mutations.",
     ),
 }
 LITE_RESOURCE_SAVE_FILE = "src/pulse_lite/inbound/lite_mcp_resources.py"
@@ -966,11 +970,22 @@ DESIGN_SYSTEM_DETAIL = f"{DESIGN_SYSTEM_CATALOG}/{{design_system_id}}"
 DESIGN_SYSTEM_BOARD = "/api/v1/boards/{board_id}/design-system"
 TOPIC_DISCUSSION_TRANSPORT_TEST = "inventory/r5-topic-discussion-transport-parity.json"
 NATIVE_DELETION_TRANSPORT_TEST = "inventory/r5-native-deletion-transport-parity.json"
+SPEC_EVALUATION_TRANSPORT_TEST = "inventory/r5-spec-evaluation-transport-parity.json"
 TOPIC_PATH = "/api/v1/topics/{topic_id}"
 COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    "list_spec_evaluations": (
+        ("GET:/api/v1/specs/{spec_id}/evaluations",),
+        "native Current and Previous evaluation projections, paging and attribution",
+        SPEC_EVALUATION_TRANSPORT_TEST,
+    ),
+    "submit_spec_evaluation": (
+        ("POST:/api/v1/specs/{spec_id}/evaluations",),
+        "native decomposition input, attribution and append without status change",
+        SPEC_EVALUATION_TRANSPORT_TEST,
+    ),
     "list_attachments": (
         ("GET:/api/v1/cards/{card_id}",),
         "full native Card attachments projection in REST and Lite pulse_read",
@@ -1782,7 +1797,10 @@ FILE_DELTAS = {
         "M14/K05/K15", "Verify native Topic create, edit, deletion and Board-contained merge while preserving Story-Ideation links.",
     ),
     ("core", "tests/test_r01a_mcp_spec_uow.py"): (
-        "K12/K15", "Supply the native Spec edition on the evaluation fixture for the retained internal history path.",
+        "K12/K15", "Supply the native Spec edition and explicit evaluation deletion permission in the retained internal history fixture.",
+    ),
+    ("core", "tests/test_spec_evaluation_rest_parity.py"): (
+        "M01/M03/K12", "Read the installed Core writer and verify the native Review admission with Draft rejection.",
     ),
     ("core", "tests/test_r01a_specs_knowledge_qa_eval_uow.py"): (
         "M03/R02/K12", "Verify the authorized same-actor Spec answer while preserving both attribution fields.",
@@ -2704,7 +2722,7 @@ FILE_DELTAS = {
     ("core", "tests/test_task_reviewer_separation.py"): ("M04/M08/R02", "Verify advisory attribution, legacy settings, and refusal of invalid executor history."),
     ("core", "tests/test_add_business_rule_structured_fr.py"): ("M14/R04", "Exercise structured requirement links with the current local operator permissions."),
     ("core", "src/okto_pulse/core/services/default_board_configuration.py"): ("M01/M08/R02", "Document the advisory default for board creation and versioned templates."),
-    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/R02/R08/K09/K17", "Document advisory attribution and share native copy outcomes, default-board version pages, Spec dependency audits and Card dependency reads across transports."),
+    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/R02/R08/K09/K12/K15/K17", "Document advisory attribution and share native copy outcomes, default-board version pages, Spec dependency audits, Card dependency reads and evaluation deletion across transports."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/errors.md"): ("M08/R02", "Document current attribution integrity errors."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/projection_profiles.md"): ("M08/R02", "Describe how to handle the remaining domain blockers."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/spec_gates.md"): ("M08/R02", "Document task validation gates and advisory attribution."),
@@ -2791,7 +2809,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/kg/interfaces/graph_query_execution.py"): ("M02/M11", "Declare the existing-only query option used by Lite search."),
     ("core", "src/okto_pulse/core/mcp/__init__.py"): ("M02/M11/M14", "Expose request-scoped authentication for Lite board access and Knowledge search."),
     ("community", "src/okto_pulse/community/adapters/grafx_query_execution.py"): ("M08/M11", "Keep reported query time within the configured budget despite monotonic clock rounding."),
-    ("core", "src/okto_pulse/core/application/use_cases/spec_crud.py"): ("M02/M03", "Share native Spec update permissions with Lite authoring."),
+    ("core", "src/okto_pulse/core/application/use_cases/spec_crud.py"): ("M02/M03/M10/R08/K12/K15", "Share Spec update permissions with Lite authoring. Stage native moves and author-owned evaluation writes with the aggregate request receipt."),
     ("core", "tests/test_delivery_readiness_authorization.py"): ("M02/M03", "Use the shared Spec update permission helper in the original readiness tests."),
     ("core", "tests/test_ir_or_requirements.py"): ("M02/M03", "Use the shared Spec update permission helper in the original requirement tests."),
     ("core", "src/okto_pulse/core/services/effective_resource_propagation.py"): ("M02/M03/K09", "Use native Knowledge assignments for the Lite Spec create path."),
@@ -2810,7 +2828,7 @@ FILE_DELTAS = {
         ("core", f"src/okto_pulse/core/application/use_cases/{module}.py"): (
             "M03/M10", "Allow the Lite transport to commit the native move with its request receipt.",
         )
-        for module in ("card_crud", "move_ideation", "refinements_crud", "spec_crud", "stories_crud")
+        for module in ("card_crud", "move_ideation", "refinements_crud", "stories_crud")
     },
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_checklist.py"): ("M03/M08", "Allow Checklist execution during the admitted review phase."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M04/M08/R01/A1-06", "Freeze Checklist configuration, lint and Guidelines scope at first admission into Spec Review."),
@@ -2988,6 +3006,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = f"PASS absent from public MCP with retained receipt contracts; {FORMAL_RECEIPT_REMOVAL_EVIDENCE}"
         elif name in VERIFIED_UI_ONLY_TOOLS:
             verification = "PASS native UI and absent from Lite MCP; inventory/r5-mcp-rest-boundary-verification.json"
+        elif name in {"get_spec_evaluation", "delete_spec_evaluation"}:
+            verification = f"CHECKPOINT native scoped evaluation detail and author-owned deletion; {SPEC_EVALUATION_TRANSPORT_TEST}"
         elif destination == "pulse_discovery_save":
             verification = (
                 "CHECKPOINT native writer and field mapping. "
