@@ -43,9 +43,9 @@
     "KEEP": 2199,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 76,
+  "distinct_evidence_paths": 77,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
-  "candidate_commit": "4b7e7590d719fb25c7d2e9edbfa881ca4ea51785",
+  "candidate_commit": "f77cadbf354635363ad048637f8a7bf1b4c87413",
   "rows_without_evidence_links": 27321,
   "installed_rest": {
     "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
