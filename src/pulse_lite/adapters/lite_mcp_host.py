@@ -333,7 +333,7 @@ def build_lite_mcp_host(
             "at the top level. For a new Story, first list Topics and put title, description and topic_id in patch. "
             "For an edit, add entity_id and the current expected_revision."
         ), save_discovery, False, True),
-        ("pulse_message_post", "Post a native question, answer, Card comment or choice.", post_message, False, True),
+        ("pulse_message_post", "Post a question, answer, choice or Card comment, or edit or delete your own Card comment.", post_message, False, True),
         ("pulse_spec_save", "Create or edit a Spec with native lineage and validation.", save_spec, False, True),
         ("pulse_card_save", "Create or edit a Task, Test or Bug and its prerequisites.", save_card, False, True),
         ("pulse_knowledge_search", "Find canonical Knowledge or effective resources with source references.", search_knowledge, True, False),

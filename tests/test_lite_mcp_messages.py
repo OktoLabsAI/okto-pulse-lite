@@ -15,7 +15,7 @@ from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
-from pulse_lite.adapters.sqlalchemy_models import Board, Card, Ideation, LiteMutationReceiptRow, Refinement
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Comment, Ideation, LiteMutationReceiptRow, Refinement
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.api import comments, ideations, qa, refinements, specs
 from pulse_lite.config import CommunitySettings
@@ -41,7 +41,7 @@ async def test_native_message_threads_across_rest_and_lite_mcp(tmp_path, monkeyp
     permissions = [
         "board.read", "card.entity.read", "card.qa.ask", "card.qa.answer", "card.qa.read",
         "ideation.move.draft_to_evaluating",
-        *(f"card.comments.{action}" for action in ("read", "create", "create_choice", "respond_choice")),
+        *(f"card.comments.{action}" for action in ("read", "create", "create_choice", "respond_choice", "edit", "delete")),
         *(f"{kind}.{action}" for kind in planning for action in ("entity.read", "qa.ask", "qa.ask_choice", "qa.answer", "qa.read")),
     ]
     owner = ActorContext("owner", "mcp", actor_name="Owner", actor_kind="agent", board_id="work", realm_id="local",
@@ -80,11 +80,13 @@ async def test_native_message_threads_across_rest_and_lite_mcp(tmp_path, monkeyp
                 _draft_spec(owner, "spec"),
                 Card(id="task", board_id="work", title="Task", created_by="owner"),
                 Card(id="bug", board_id="work", title="Bug", card_type=CardType.BUG, created_by="owner"),
+                Card(id="archived", board_id="work", title="Archived Card", created_by="owner", archived=True),
                 Card(id="hidden", board_id="foreign", title="Hidden", created_by="elsewhere"),
             ])
             await session.flush()
             session.add(Refinement(id="plan", board_id="work", ideation_id="idea", title="Plan",
                                    delivery_context="greenfield", created_by="owner"))
+            session.add(Comment(id="archived-comment", card_id="archived", author_id="owner", content="Earlier text"))
 
         async with (Client(build_lite_mcp_host(resolve_actor, open_uow)) as mcp,
                     AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as rest):
@@ -145,6 +147,10 @@ async def test_native_message_threads_across_rest_and_lite_mcp(tmp_path, monkeyp
                 "CONFLICT", "pulse_read", target_type="task", target_id="task", profile="questions",
                 limit=1, cursor=page["result"]["next_cursor"],
             ))["reason"] == "thread_revision_changed"
+            native_question_path = f"/qa/{native.json()['id']}"
+            assert (await rest.delete(native_question_path)).status_code == 204
+            assert (await rest.delete(native_question_path)).status_code == 404
+            assert [item["id"] for item in (await read(task))["result"]["items"]] == [question["message"]["id"]]
 
             choices = [
                 {"id": "current", "label": "Current revision", "recommended": True, "tradeoff": "Requires refresh"},
@@ -171,6 +177,11 @@ async def test_native_message_threads_across_rest_and_lite_mcp(tmp_path, monkeyp
                 response = await rest.get(f"/{prefix}/{identity}/qa")
                 assert response.status_code == 200, response.text
                 assert next(item for item in response.json() if item["id"] == choice["message"]["id"])["selected"] == ["current"]
+                text_path = f"/{prefix}/{identity}/qa/{text['message']['id']}"
+                assert (await rest.delete(f"/{prefix}/missing/qa/{text['message']['id']}")).status_code == 404
+                assert (await rest.delete(text_path)).status_code == 204
+                assert (await rest.delete(text_path)).status_code == 404
+                assert [item["id"] for item in (await read(scope))["result"]["items"]] == [choice["message"]["id"]]
 
             idea = {"type": "ideation", "id": "idea"}
             pending = await success("pulse_message_post", scope_ref=idea, message_type="question",
@@ -212,6 +223,60 @@ async def test_native_message_threads_across_rest_and_lite_mcp(tmp_path, monkeyp
             refreshed = await read(bug, "discussion")
             assert view["revision"] != refreshed["revision"]
 
+            comment_id = comment["message"]["id"]
+            edit = dict(scope_ref=bug, message_type="comment_edit", comment_id=comment_id,
+                        request_id="edit-comment", body="Confirmed the regression",
+                        expected_revision=refreshed["revision"])
+            edited = await success("pulse_message_post", **edit)
+            assert edited["message"]["id"] == comment_id
+            assert edited["message"]["content"] == edit["body"]
+            assert edited["message"]["author_id"] == owner.actor_id
+            assert (await read(bug, "discussion"))["revision"] == edited["thread_revision"]
+            assert edited == await success("pulse_message_post", **edit)
+
+            remove = dict(scope_ref=bug, message_type="comment_delete", comment_id=comment_id,
+                          request_id="delete-comment", expected_revision=edited["thread_revision"])
+            assert (await error("CONFLICT", "pulse_message_post", **{
+                **remove, "expected_revision": refreshed["revision"],
+            }))["reason"] == "thread_revision_changed"
+            await error("NOT_FOUND", "pulse_message_post", **{
+                **remove, "scope_ref": task, "expected_revision": (await read(task, "discussion"))["revision"],
+            })
+            current_actor = ActorContext("reader", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                                         permissions=permissions)
+            await error("NOT_FOUND", "pulse_message_post", **remove)
+            current_actor = owner
+
+            mutate_comment = lite_mcp_messages._mutate_comment
+
+            async def invalid_delete_output(*args, **kwargs):
+                result = await mutate_comment(*args, **kwargs)
+                return {**result, "thread_revision": 0}
+
+            with monkeypatch.context() as patch:
+                patch.setattr(lite_mcp_messages, "_mutate_comment", invalid_delete_output)
+                assert (await tool("pulse_message_post", **remove)).isError
+            unchanged = await read(bug, "discussion")
+            assert unchanged["revision"] == edited["thread_revision"]
+            assert comment_id in {item["id"] for item in unchanged["result"]["items"]}
+
+            deleted = await success("pulse_message_post", **remove)
+            assert deleted["deleted_comment_id"] == comment_id
+            assert deleted == await success("pulse_message_post", **remove)
+            assert edited == await success("pulse_message_post", **edit)
+            remaining = await read(bug, "discussion")
+            assert remaining["revision"] == deleted["thread_revision"]
+            assert [item["id"] for item in remaining["result"]["items"]] == [poll["message"]["id"]]
+
+            rest_comment = await rest.post("/comments/card/bug", json={"content": "Local comment"})
+            assert rest_comment.status_code == 201, rest_comment.text
+            rest_path = f"/comments/{rest_comment.json()['id']}"
+            corrected = await rest.patch(rest_path, json={"content": "Corrected local comment"})
+            assert corrected.status_code == 200, corrected.text
+            assert corrected.json()["content"] == "Corrected local comment"
+            assert (await rest.delete(rest_path)).status_code == 204
+            assert (await rest.delete(rest_path)).status_code == 404
+
             original_snapshot = lite_mcp_messages._thread_snapshot
 
             async def invalid_snapshot(*args, **kwargs):
@@ -226,8 +291,16 @@ async def test_native_message_threads_across_rest_and_lite_mcp(tmp_path, monkeyp
                 assert await session.get(LiteMutationReceiptRow, (
                     "work", "agent", "owner", "pulse_message_post", "rollback",
                 )) is None
-            assert (await read(bug, "discussion")) == refreshed
+            assert (await read(bug, "discussion")) == remaining
             saved = await success("pulse_message_post", **rollback)
             assert saved["message"]["content"] == "Atomic write"
+
+            archived = {"type": "task", "id": "archived"}
+            await error("POLICY_BLOCKED", "pulse_read", target_type="task", target_id="archived", profile="discussion")
+            await error("NOT_FOUND", "pulse_message_post", scope_ref=archived, message_type="comment_edit",
+                        comment_id="archived-comment", request_id="archived-edit", body="Historical correction",
+                        expected_revision=remaining["revision"])
+            await error("NOT_FOUND", "pulse_message_post", scope_ref=archived, message_type="comment",
+                        request_id="archived-new", body="New commentary")
     finally:
         await runtime.engine.dispose()

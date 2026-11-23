@@ -323,8 +323,11 @@ a Card poll. Plain Card comments and Card Q&A use separate threads.
 
 Read the thread with `pulse_read`, the subject reference, and
 `profile: "questions"` or `profile: "discussion"`. The read result
-includes `revision` and a cursor tied to that snapshot. The mutation
-returns the saved native record and `thread_revision`. Retry an
+includes `revision` and a cursor tied to that snapshot. To edit or delete
+your own Card comment, use `comment_edit` or `comment_delete` as
+`message_type`, with `comment_id` and the current `expected_revision`.
+An edit takes `body` and returns the saved record. A deletion returns
+`deleted_comment_id`. Both return the new `thread_revision`. Retry an
 identical mutation with its original `request_id` for exact replay.
 
 ## Spec authoring

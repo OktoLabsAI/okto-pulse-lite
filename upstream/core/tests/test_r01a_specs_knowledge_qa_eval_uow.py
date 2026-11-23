@@ -89,9 +89,7 @@ async def _seed_spec(owner: str = USER) -> str:
 
 
 async def _seed_question(spec_id: str, asked_by: str) -> str:
-    """Insert a raw Q&A item so the answerer differs from the asker (a
-    successful answer requires asked_by != answered_by under the default
-    self-answer policy)."""
+    """Insert a Q&A item with a known author for the transport tests."""
     from sqlalchemy_test_models import SpecQAItem
 
     async with get_session_factory()() as db:
@@ -230,17 +228,15 @@ async def test_qa_create_list_and_missing_spec_404(client) -> None:
 
 
 @pytest.mark.asyncio
-async def test_answer_self_answer_403_with_reason(client) -> None:
-    """Default board policy forbids the asker from answering: the use case
-    commits the audit side-effect and re-raises, the adapter returns the legacy
-    403 with the ``{reason, message}`` detail."""
+async def test_answer_self_answer_200_retains_attribution(client) -> None:
+    """The Lite policy lets the same actor ask and answer a Spec question."""
     spec_id = await _seed_spec()
     qa_id = client.post(f"{PREFIX}/specs/{spec_id}/qa", json={"question": "self?"}).json()["id"]
     resp = client.post(f"{PREFIX}/specs/{spec_id}/qa/{qa_id}/answer", json={"answer": "mine"})
-    assert resp.status_code == 403, resp.text
-    detail = resp.json()["detail"]
-    assert detail["reason"] == "self_answering_not_allowed"
-    assert "message" in detail
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["answer"] == "mine"
+    assert body["asked_by"] == body["answered_by"] == USER
 
 
 @pytest.mark.asyncio

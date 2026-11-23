@@ -563,6 +563,7 @@
       "body",
       "choice_mode",
       "choices",
+      "comment_id",
       "expected_revision",
       "message_type",
       "reply_kind",
@@ -610,6 +611,7 @@
       "body",
       "choice_mode",
       "choices",
+      "comment_id",
       "expected_revision",
       "message_type",
       "reply_kind",
@@ -1750,6 +1752,7 @@
       "body",
       "choice_mode",
       "choices",
+      "comment_id",
       "expected_revision",
       "message_type",
       "reply_kind",
@@ -1796,6 +1799,7 @@
       "body",
       "choice_mode",
       "choices",
+      "comment_id",
       "expected_revision",
       "message_type",
       "reply_kind",
@@ -1863,6 +1867,7 @@
       "body",
       "choice_mode",
       "choices",
+      "comment_id",
       "expected_revision",
       "message_type",
       "reply_kind",
@@ -1929,6 +1934,7 @@
       "body",
       "choice_mode",
       "choices",
+      "comment_id",
       "expected_revision",
       "message_type",
       "reply_kind",
@@ -2286,6 +2292,7 @@
       "body",
       "choice_mode",
       "choices",
+      "comment_id",
       "expected_revision",
       "message_type",
       "reply_kind",
@@ -2372,6 +2379,7 @@
       "body",
       "choice_mode",
       "choices",
+      "comment_id",
       "expected_revision",
       "message_type",
       "reply_kind",
@@ -2458,6 +2466,7 @@
       "body",
       "choice_mode",
       "choices",
+      "comment_id",
       "expected_revision",
       "message_type",
       "reply_kind",
@@ -2544,6 +2553,7 @@
       "body",
       "choice_mode",
       "choices",
+      "comment_id",
       "expected_revision",
       "message_type",
       "reply_kind",
@@ -4894,13 +4904,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "description",
-      "name"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-topic-discussion-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/boards/{board_id}/topics",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "name": "body.name",
+      "description": "body.description"
+    }
   },
   "okto_pulse_deactivate_default_board_config_version": {
     "destination": "REST/UI-only",
@@ -5035,8 +5048,8 @@
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_delete_comment": {
-    "destination": "REST/UI-only",
-    "authority": "M02/R08/K17",
+    "destination": "pulse_message_post",
+    "authority": "M02/R08",
     "input_before": {
       "properties": {
         "board_id": {
@@ -5053,15 +5066,33 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": null,
-    "candidate_output_schema": null,
-    "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
+    "candidate_input_schema": "pulse_message_post.input.schema.json",
+    "candidate_output_schema": "pulse_message_post.output.schema.json",
+    "same_envelope_names": [
       "board_id",
       "comment_id"
     ],
-    "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "old_envelope_names_requiring_field_mapping": [],
+    "new_envelope_names": [
+      "allow_free_text",
+      "body",
+      "choice_mode",
+      "choices",
+      "expected_revision",
+      "message_type",
+      "reply_kind",
+      "reply_to",
+      "request_id",
+      "scope_ref",
+      "selected"
+    ],
+    "verification": "inventory/r5-topic-discussion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/comments/{comment_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the Card in REST; required in Lite pulse_message_post",
+      "comment_id": "path.comment_id or Lite comment_id with message_type=comment_delete"
+    }
   },
   "okto_pulse_delete_design_system": {
     "destination": "REST/UI-only",
@@ -5184,13 +5215,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "ideation_id",
-      "qa_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-topic-discussion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/ideations/{ideation_id}/qa/{qa_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized ideation and question",
+      "ideation_id": "path.ideation_id",
+      "qa_id": "path.qa_id within the named parent"
+    }
   },
   "okto_pulse_delete_question": {
     "destination": "REST/UI-only",
@@ -5214,12 +5248,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "qa_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-topic-discussion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/qa/{qa_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the Card and question in the authorized Board",
+      "qa_id": "path.qa_id"
+    }
   },
   "okto_pulse_delete_refinement": {
     "destination": "REST/UI-only",
@@ -5310,13 +5347,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "qa_id",
-      "refinement_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-topic-discussion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/refinements/{refinement_id}/qa/{qa_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized refinement and question",
+      "refinement_id": "path.refinement_id",
+      "qa_id": "path.qa_id within the named parent"
+    }
   },
   "okto_pulse_delete_screen_mockup": {
     "destination": "REST/UI-only",
@@ -5487,13 +5527,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "qa_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-topic-discussion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/specs/{spec_id}/qa/{qa_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized spec and question",
+      "spec_id": "path.spec_id",
+      "qa_id": "path.qa_id within the named parent"
+    }
   },
   "okto_pulse_delete_test_scenario": {
     "destination": "REST/UI-only",
@@ -5551,12 +5594,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "topic_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-topic-discussion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/topics/{topic_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Topic",
+      "topic_id": "path.topic_id"
+    }
   },
   "okto_pulse_derive_spec_from_ideation": {
     "destination": "REST/UI-only",
@@ -14072,13 +14118,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "source_topic_id",
-      "target_topic_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-topic-discussion-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/topics/{source_topic_id}/merge",
+    "rest_field_mapping": {
+      "board_id": "resolved from the source and target Topics in the authorized Board",
+      "source_topic_id": "path.source_topic_id",
+      "target_topic_id": "body.target_topic_id"
+    }
   },
   "okto_pulse_move_card": {
     "destination": "pulse_transition",
@@ -18007,10 +18056,10 @@
     "candidate_output_schema": "pulse_message_post.output.schema.json",
     "same_envelope_names": [
       "board_id",
+      "comment_id",
       "selected"
     ],
     "old_envelope_names_requiring_field_mapping": [
-      "comment_id",
       "free_text"
     ],
     "new_envelope_names": [
@@ -21174,8 +21223,8 @@
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_update_comment": {
-    "destination": "REST/UI-only",
-    "authority": "M02/R08/K17",
+    "destination": "pulse_message_post",
+    "authority": "M02/R08",
     "input_before": {
       "properties": {
         "board_id": {
@@ -21196,16 +21245,34 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": null,
-    "candidate_output_schema": null,
-    "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
+    "candidate_input_schema": "pulse_message_post.input.schema.json",
+    "candidate_output_schema": "pulse_message_post.output.schema.json",
+    "same_envelope_names": [
       "board_id",
-      "comment_id",
-      "content"
+      "comment_id"
     ],
-    "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "old_envelope_names_requiring_field_mapping": [],
+    "new_envelope_names": [
+      "allow_free_text",
+      "body",
+      "choice_mode",
+      "choices",
+      "expected_revision",
+      "message_type",
+      "reply_kind",
+      "reply_to",
+      "request_id",
+      "scope_ref",
+      "selected"
+    ],
+    "verification": "inventory/r5-topic-discussion-transport-parity.json",
+    "rest_method": "PATCH",
+    "rest_path": "/api/v1/comments/{comment_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the Card in REST; required in Lite pulse_message_post",
+      "comment_id": "path.comment_id or Lite comment_id with message_type=comment_edit",
+      "content": "body.content in REST or Lite body"
+    }
   },
   "okto_pulse_update_default_guideline_refs": {
     "destination": "REST/UI-only",
@@ -22655,14 +22722,17 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "description",
-      "name",
-      "topic_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-topic-discussion-transport-parity.json",
+    "rest_method": "PATCH",
+    "rest_path": "/api/v1/topics/{topic_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Topic",
+      "topic_id": "path.topic_id",
+      "name": "optional body.name",
+      "description": "optional body.description"
+    }
   },
   "okto_pulse_upload_attachment": {
     "destination": "pulse_resource_save",

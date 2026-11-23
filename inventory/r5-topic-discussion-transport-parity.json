@@ -1,0 +1,296 @@
+{
+  "acceptance": [
+    "A07",
+    "A08",
+    "A44",
+    "A46",
+    "A47",
+    "A48",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M03",
+    "M14",
+    "R02",
+    "R08",
+    "K05",
+    "K09",
+    "K12",
+    "K15"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "8ad5226db33bdc4afdefd773dfe2172b0ac2199185bfbdabd80400e46daef2f3",
+  "regression_wheel_sha256": "9d6caa919478ecb621d906dd8dcc80cfaf883fcbeb33a4660cf382be82aef8e0",
+  "packaged_members_verified": [
+    "core/application/use_cases/mcp_collaboration.py",
+    "core/services/main.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_messages.py",
+    "pulse_lite/resources/lite/execution.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_guide": {
+    "name": "execution",
+    "uri": "pulse-lite://guides/execution",
+    "version": 6,
+    "sha256": "8b385840c474277a955103fcd28fac32729f28325b662bce2fc49f48c1a87869",
+    "content_bytes": 952,
+    "token_budget": 952,
+    "mime_type": "text/markdown"
+  },
+  "test_runs": {
+    "native_topic_and_story_before_scope_fix": {
+      "passed": 54,
+      "failed": 0,
+      "junit_sha256": "afcdaff3062124bdc3c5ac113bc055692da521ecd1ad691d1572486bf6d156ca"
+    },
+    "native_discussion_and_qa_current": {
+      "passed": 46,
+      "failed": 0,
+      "junit_sha256": "c0277da3eb8b869514674691f1ca81f33e85fab2fad9d9b6a09cf17a7fcedee5"
+    },
+    "comment_edit_rejected_by_old_lite_input": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "e115a667c702836d11e85e586e61bc046fe27881bb49c54b5f2eb72c8ade9fce"
+    },
+    "topic_merge_modified_an_unrelated_board_before_fix": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "f8fa32160200be26b7068b21d7a6681a606bcad80bbe5ca5902c62b2f2bd958a"
+    },
+    "source_topic_discussion_host_and_guides": {
+      "passed": 16,
+      "failed": 0,
+      "junit_sha256": "dcf64ff88526f0f4cafd83c37add20a80fb4e231dbaba3733ba491bbb065ee98"
+    },
+    "source_discussion_including_archived_card_policy": {
+      "passed": 1,
+      "failed": 0,
+      "junit_sha256": "84b9fc2ecb2a44e2ef1f6c86841e900cf4b1aad3cd67983e4e476606da03cd04"
+    },
+    "installed_topic_discussion_host_and_guides": {
+      "passed": 16,
+      "failed": 0,
+      "junit_sha256": "42533b0e1c1ad6b3fd91dedded6f4cb27f323c2b5cccbbe848a206fcbb0902ea"
+    }
+  },
+  "runtime_tests": [
+    "tests/test_c10_topic_group_counts.py::test_topic_merge_moves_only_board_stories_and_preserves_links",
+    "tests/test_lite_mcp_messages.py::test_native_message_threads_across_rest_and_lite_mcp",
+    "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution"
+  ],
+  "topic_fixture": {
+    "original_failure": "A merge rewrote a legacy Story reference on a different Board of the same realm.",
+    "observed": [
+      "The empty destination was created and renamed through REST. Deleting a Topic with Stories returned 409.",
+      "A merge moved two active Stories and one archived Story in the source Board, archived the source and preserved its Story-Ideation link.",
+      "Stories with stale source references on an unrelated Board and in another realm kept those references.",
+      "Removing an empty Topic returned the native deletion payload."
+    ]
+  },
+  "discussion_fixture": {
+    "original_failure": "The public MCP input schema did not admit editing or deleting an agent-owned comment. REST required the local operator to own the comment.",
+    "operation": "pulse_message_post",
+    "request_fields": [
+      "board_id",
+      "scope_ref",
+      "message_type",
+      "comment_id",
+      "request_id",
+      "expected_revision"
+    ],
+    "variants": {
+      "comment_edit": {
+        "additional_fields": [
+          "body"
+        ],
+        "returns": [
+          "message",
+          "thread_revision"
+        ]
+      },
+      "comment_delete": {
+        "returns": [
+          "deleted_comment_id",
+          "thread_revision"
+        ]
+      }
+    },
+    "observed": [
+      "The editable discussion requires a readable active Card in the same Board and a comment authored by the acting agent.",
+      "Native mutation permissions and author attribution apply. Attempted removal by another actor or through a different Card returned NOT_FOUND.",
+      "A stale thread revision returned CONFLICT. Successful responses report the revision in a subsequent read.",
+      "Invalid output validation rolled back native writes and receipts. Retries return the committed response, including after removal.",
+      "Native REST allowed the local author to update and delete their own comment and deleted Card, Ideation, Refinement and Spec questions while preserving neighbors.",
+      "The default Lite self-answer behavior kept the original actor in both attribution fields."
+    ]
+  },
+  "operations": {
+    "okto_pulse_create_topic": {
+      "rest": "POST:/api/v1/boards/{board_id}/topics",
+      "mapping": "Board-scoped creation with native Topic identity and counts",
+      "field_mapping": {
+        "board_id": "path.board_id",
+        "name": "body.name",
+        "description": "body.description"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "name"
+      ],
+      "baseline_and_installed_operation_and_component_signatures_match": true,
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_update_topic": {
+      "rest": "PATCH:/api/v1/topics/{topic_id}",
+      "mapping": "partial Topic rename and description edit with existing fields carried forward",
+      "field_mapping": {
+        "board_id": "resolved from the authorized Topic",
+        "topic_id": "path.topic_id",
+        "name": "optional body.name",
+        "description": "optional body.description"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "topic_id"
+      ],
+      "baseline_and_installed_operation_and_component_signatures_match": true,
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_delete_topic": {
+      "rest": "DELETE:/api/v1/topics/{topic_id}",
+      "mapping": "native empty-Topic deletion and conflict when Stories remain",
+      "field_mapping": {
+        "board_id": "resolved from the authorized Topic",
+        "topic_id": "path.topic_id"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "topic_id"
+      ],
+      "baseline_and_installed_operation_and_component_signatures_match": true,
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_merge_topics": {
+      "rest": "POST:/api/v1/topics/{source_topic_id}/merge",
+      "mapping": "Board-contained Story moves, source archival, counts and preserved Story-Ideation links",
+      "field_mapping": {
+        "board_id": "resolved from the source and target Topics in the authorized Board",
+        "source_topic_id": "path.source_topic_id",
+        "target_topic_id": "body.target_topic_id"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "source_topic_id",
+        "target_topic_id"
+      ],
+      "baseline_and_installed_operation_and_component_signatures_match": true,
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_update_comment": {
+      "rest": "PATCH:/api/v1/comments/{comment_id}",
+      "mapping": "native author-owned edit; Lite returns the updated message and discussion revision",
+      "field_mapping": {
+        "board_id": "resolved from the Card in REST; required in Lite pulse_message_post",
+        "comment_id": "path.comment_id or Lite comment_id with message_type=comment_edit",
+        "content": "body.content in REST or Lite body"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "comment_id",
+        "content"
+      ],
+      "baseline_and_installed_operation_and_component_signatures_match": true,
+      "destination": "pulse_message_post"
+    },
+    "okto_pulse_delete_comment": {
+      "rest": "DELETE:/api/v1/comments/{comment_id}",
+      "mapping": "native author-owned removal; Lite returns the deleted ID and discussion revision",
+      "field_mapping": {
+        "board_id": "resolved from the Card in REST; required in Lite pulse_message_post",
+        "comment_id": "path.comment_id or Lite comment_id with message_type=comment_delete"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "comment_id"
+      ],
+      "baseline_and_installed_operation_and_component_signatures_match": true,
+      "destination": "pulse_message_post"
+    },
+    "okto_pulse_delete_question": {
+      "rest": "DELETE:/api/v1/qa/{qa_id}",
+      "mapping": "Card question removal from the native thread with a scoped missing response",
+      "field_mapping": {
+        "board_id": "resolved from the Card and question in the authorized Board",
+        "qa_id": "path.qa_id"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "qa_id"
+      ],
+      "baseline_and_installed_operation_and_component_signatures_match": true,
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_delete_ideation_question": {
+      "rest": "DELETE:/api/v1/ideations/{ideation_id}/qa/{qa_id}",
+      "mapping": "subject-scoped native question removal and preservation of neighboring answers",
+      "field_mapping": {
+        "board_id": "resolved from the authorized ideation and question",
+        "ideation_id": "path.ideation_id",
+        "qa_id": "path.qa_id within the named parent"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "ideation_id",
+        "qa_id"
+      ],
+      "baseline_and_installed_operation_and_component_signatures_match": true,
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_delete_refinement_question": {
+      "rest": "DELETE:/api/v1/refinements/{refinement_id}/qa/{qa_id}",
+      "mapping": "subject-scoped native question removal and preservation of neighboring answers",
+      "field_mapping": {
+        "board_id": "resolved from the authorized refinement and question",
+        "refinement_id": "path.refinement_id",
+        "qa_id": "path.qa_id within the named parent"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "refinement_id",
+        "qa_id"
+      ],
+      "baseline_and_installed_operation_and_component_signatures_match": true,
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_delete_spec_question": {
+      "rest": "DELETE:/api/v1/specs/{spec_id}/qa/{qa_id}",
+      "mapping": "subject-scoped native question removal and preservation of neighboring answers",
+      "field_mapping": {
+        "board_id": "resolved from the authorized spec and question",
+        "spec_id": "path.spec_id",
+        "qa_id": "path.qa_id within the named parent"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "spec_id",
+        "qa_id"
+      ],
+      "baseline_and_installed_operation_and_component_signatures_match": true,
+      "destination": "REST/UI-only"
+    }
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 208,
+    "PENDING": 74,
+    "PASS": 8
+  },
+  "qualification": "Selected transport coverage using disposable SQLite and local graph storage. Aggregate A44 and A92 remain open."
+}

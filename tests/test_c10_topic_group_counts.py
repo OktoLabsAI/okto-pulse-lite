@@ -16,7 +16,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engin
 from pulse_lite.adapters.sqlalchemy_application_persistence import (
     CommunitySqlAlchemyApplicationPersistence,
 )
-from pulse_lite.adapters.sqlalchemy_models import Base, Story
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, Ideation, Story, StoryIdeationLink
+from pulse_lite.adapters.sqlalchemy_policy_subject_versioning import CommunitySemanticSession
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.api.auth_deps import require_user
 from pulse_lite.api.deps import get_unit_of_work
@@ -168,7 +169,7 @@ def topic_rig(tmp_path: Path):
     app.include_router(stories_router, prefix="/api/v1")
 
     async def _uow():
-        async with AsyncSession(engine) as session:
+        async with AsyncSession(engine, sync_session_class=CommunitySemanticSession) as session:
             yield CommunityUnitOfWork(
                 session,
                 realm_scope=RealmScope.local(),
@@ -191,6 +192,53 @@ def topic_rig(tmp_path: Path):
 
 def _by_id(items: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     return {item["id"]: item for item in items}
+
+
+def test_topic_merge_moves_only_board_stories_and_preserves_links(topic_rig) -> None:
+    client, engine, _ = topic_rig
+
+    async def seed() -> None:
+        async with AsyncSession(engine, sync_session_class=CommunitySemanticSession) as session, session.begin():
+            session.add(Board(id="board-other-local", name="Neighbor", owner_id="elsewhere", realm_id="local"))
+            session.add(Ideation(id="idea-merge", board_id="board-1", title="Linked idea", created_by="owner"))
+            await session.flush()
+            session.add_all([
+                Story(id="story-other-local", board_id="board-other-local", topic_id="topic-a",
+                      title="Legacy foreign link", description="Legacy row in another board", created_by="elsewhere"),
+                StoryIdeationLink(id="linked-story", board_id="board-1", story_id="story-a1",
+                                  ideation_id="idea-merge", created_by="owner"),
+            ])
+
+    asyncio.run(seed())
+    created = client.post("/api/v1/boards/board-1/topics", json={"name": "Destination", "description": "Keep me"})
+    assert created.status_code == 201, created.text
+    target = created.json()["id"]
+    edited = client.patch(f"/api/v1/topics/{target}", json={"name": "Renamed destination"})
+    assert edited.status_code == 200, edited.text
+    assert edited.json()["description"] == "Keep me"
+    assert client.delete("/api/v1/topics/topic-a").status_code == 409
+
+    merged = client.post("/api/v1/topics/topic-a/merge", json={"target_topic_id": target})
+    assert merged.status_code == 200, merged.text
+    result = merged.json()
+    assert result["moved_count"] == result["target_total_after"] == 3
+    assert result["active_count"] == 2 and result["archived_count"] == 1
+    assert result["source"]["archived"] is True
+    assert result["target"]["name"] == "Renamed destination"
+
+    async def verify() -> None:
+        async with AsyncSession(engine) as session:
+            for story_id in ("story-a1", "story-a2", "story-a3"):
+                assert (await session.get(Story, story_id)).topic_id == target
+            assert (await session.get(Story, "story-other-local")).topic_id == "topic-a"
+            assert (await session.get(Story, "story-cross-board")).topic_id == "topic-a"
+            link = await session.get(StoryIdeationLink, "linked-story")
+            assert (link.board_id, link.story_id, link.ideation_id) == ("board-1", "story-a1", "idea-merge")
+
+    asyncio.run(verify())
+    deleted = client.delete("/api/v1/topics/topic-empty")
+    assert deleted.status_code == 200, deleted.text
+    assert deleted.json() == {"success": True, "deleted_topic_id": "topic-empty"}
 
 
 def test_list_topics_wire_and_counts_are_exact(topic_rig) -> None:

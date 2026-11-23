@@ -151,6 +151,7 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_r01a_specs_knowledge_qa_eval_uow.py": {"test_answer_self_answer_403_with_reason"},
     "tests/test_scenario_readiness_currentness.py": {
         "test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
     },
@@ -668,7 +669,7 @@ MCP_GROUPS = {
         "ask", "ask_ideation_choice_question", "ask_refinement_choice_question",
         "ask_spec_choice_question", "answer_question", "answer_ideation_question",
         "answer_refinement_question", "answer_spec_question", "add_comment",
-        "add_choice_comment", "respond_to_choice",
+        "add_choice_comment", "respond_to_choice", "update_comment", "delete_comment",
     ),
     "pulse_transition": (
         "move_card", "move_ideation", "move_refinement", "move_spec", "move_story",
@@ -803,9 +804,9 @@ LITE_MCP_FILE_DELTAS = {
         "Preserve the native Knowledge governance rejection and field issues in Lite MCP.",
     ),
     "src/pulse_lite/adapters/lite_mcp_host.py": (
-        "_LiteTool, _read", "M02/M09/K08/K09/K15/K17/A1-08/A1-14",
+        "_LiteTool, _read, build_lite_mcp_host", "M02/M09/R08/K08/K09/K12/K15/K17/A1-08/A1-14",
         "Preserve the native Knowledge governance rejection and field issues in Lite MCP. "
-        "Dispatch scoped Design System catalog reads through pulse_read.",
+        "Dispatch scoped Design System catalog reads through pulse_read and advertise author-owned comment mutations.",
     ),
 }
 LITE_RESOURCE_SAVE_FILE = "src/pulse_lite/inbound/lite_mcp_resources.py"
@@ -963,9 +964,55 @@ DESIGN_SYSTEM_TRANSPORT_TEST = "inventory/r5-design-system-transport-parity.json
 DESIGN_SYSTEM_CATALOG = "/api/v1/design-systems"
 DESIGN_SYSTEM_DETAIL = f"{DESIGN_SYSTEM_CATALOG}/{{design_system_id}}"
 DESIGN_SYSTEM_BOARD = "/api/v1/boards/{board_id}/design-system"
+TOPIC_DISCUSSION_TRANSPORT_TEST = "inventory/r5-topic-discussion-transport-parity.json"
+TOPIC_PATH = "/api/v1/topics/{topic_id}"
+COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    "create_topic": (
+        ("POST:/api/v1/boards/{board_id}/topics",),
+        "Board-scoped creation with native Topic identity and counts",
+        TOPIC_DISCUSSION_TRANSPORT_TEST,
+    ),
+    "update_topic": (
+        (f"PATCH:{TOPIC_PATH}",),
+        "partial Topic rename and description edit with existing fields carried forward",
+        TOPIC_DISCUSSION_TRANSPORT_TEST,
+    ),
+    "delete_topic": (
+        (f"DELETE:{TOPIC_PATH}",),
+        "native empty-Topic deletion and conflict when Stories remain",
+        TOPIC_DISCUSSION_TRANSPORT_TEST,
+    ),
+    "merge_topics": (
+        ("POST:/api/v1/topics/{source_topic_id}/merge",),
+        "Board-contained Story moves, source archival, counts and preserved Story-Ideation links",
+        TOPIC_DISCUSSION_TRANSPORT_TEST,
+    ),
+    "update_comment": (
+        (f"PATCH:{COMMENT_PATH}",),
+        "native author-owned edit; Lite returns the updated message and discussion revision",
+        TOPIC_DISCUSSION_TRANSPORT_TEST,
+    ),
+    "delete_comment": (
+        (f"DELETE:{COMMENT_PATH}",),
+        "native author-owned removal; Lite returns the deleted ID and discussion revision",
+        TOPIC_DISCUSSION_TRANSPORT_TEST,
+    ),
+    "delete_question": (
+        ("DELETE:/api/v1/qa/{qa_id}",),
+        "Card question removal from the native thread with a scoped missing response",
+        TOPIC_DISCUSSION_TRANSPORT_TEST,
+    ),
+    **{
+        f"delete_{kind}_question": (
+            (f"DELETE:/api/v1/{kind}s/{{{kind}_id}}/qa/{{qa_id}}",),
+            "subject-scoped native question removal and preservation of neighboring answers",
+            TOPIC_DISCUSSION_TRANSPORT_TEST,
+        )
+        for kind in ("ideation", "refinement", "spec")
+    },
     "create_design_system": (
         (f"POST:{DESIGN_SYSTEM_CATALOG}",),
         "native structured payload, global or inline scope and initial catalog version",
@@ -1704,6 +1751,12 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_c10_topic_group_counts.py"): (
+        "M14/K05/K15", "Verify native Topic create, edit, deletion and Board-contained merge while preserving Story-Ideation links.",
+    ),
+    ("core", "tests/test_r01a_specs_knowledge_qa_eval_uow.py"): (
+        "M03/R02/K12", "Verify the authorized same-actor Spec answer while preserving both attribution fields.",
+    ),
     ("core", "src/okto_pulse/core/domain/verification_currentness.py"): (
         "M01/M05/M08/K15/A1-05/A1-07",
         "Publish authenticated native HTTP replay with manifest identity while retaining exact source-based applicability for delivery credit.",
@@ -2688,7 +2741,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M02/M03/M08/R08/K15/K17", "Apply the native dependency fence to Spec starts from review and share the dependency audit projection across transports."),
     ("core", "tests/test_spec_dependencies_core.py"): ("M03/M08", "Verify that the native dependency fence applies when execution starts from Review."),
     ("community", "tests/test_skm_spec_dependency_rest.py"): ("M02/K15/K17", "Verify legacy records without audit snapshots preserve their response shape."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches."),
+    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K05/K15/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches. Fence Topic merges by both Board and Topic before moving Stories."),
     ("community", "src/okto_pulse/community/api/specs.py"): (
         f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
         f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal and preserve native Spec dependency audit snapshots.",

@@ -9,6 +9,7 @@ from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     CHECKLIST_TRANSPORT_EVIDENCE,
     DESIGN_SYSTEM_TRANSPORT_TEST,
+    TOPIC_DISCUSSION_TRANSPORT_TEST,
     FORMAL_RECEIPT_REMOVAL_EVIDENCE,
     MCP_GROUPS,
     VERIFIED_FORMAL_REMOVALS,
@@ -103,6 +104,39 @@ CHECKLIST_REST_FIELDS = {
 
 
 REST_FIELD_VERIFICATION = {
+    "create_topic": (TOPIC_DISCUSSION_TRANSPORT_TEST, {
+        "board_id": "path.board_id", "name": "body.name", "description": "body.description",
+    }),
+    "update_topic": (TOPIC_DISCUSSION_TRANSPORT_TEST, {
+        "board_id": "resolved from the authorized Topic", "topic_id": "path.topic_id",
+        "name": "optional body.name", "description": "optional body.description",
+    }),
+    "delete_topic": (TOPIC_DISCUSSION_TRANSPORT_TEST, {
+        "board_id": "resolved from the authorized Topic", "topic_id": "path.topic_id",
+    }),
+    "merge_topics": (TOPIC_DISCUSSION_TRANSPORT_TEST, {
+        "board_id": "resolved from the source and target Topics in the authorized Board",
+        "source_topic_id": "path.source_topic_id", "target_topic_id": "body.target_topic_id",
+    }),
+    "update_comment": (TOPIC_DISCUSSION_TRANSPORT_TEST, {
+        "board_id": "resolved from the Card in REST; required in Lite pulse_message_post",
+        "comment_id": "path.comment_id or Lite comment_id with message_type=comment_edit",
+        "content": "body.content in REST or Lite body",
+    }),
+    "delete_comment": (TOPIC_DISCUSSION_TRANSPORT_TEST, {
+        "board_id": "resolved from the Card in REST; required in Lite pulse_message_post",
+        "comment_id": "path.comment_id or Lite comment_id with message_type=comment_delete",
+    }),
+    "delete_question": (TOPIC_DISCUSSION_TRANSPORT_TEST, {
+        "board_id": "resolved from the Card and question in the authorized Board", "qa_id": "path.qa_id",
+    }),
+    **{
+        f"delete_{kind}_question": (TOPIC_DISCUSSION_TRANSPORT_TEST, {
+            "board_id": f"resolved from the authorized {kind} and question",
+            f"{kind}_id": f"path.{kind}_id", "qa_id": "path.qa_id within the named parent",
+        })
+        for kind in ("ideation", "refinement", "spec")
+    },
     "create_design_system": (DESIGN_SYSTEM_TRANSPORT_TEST, {
         "board_id": "body.board_id for inline entries; the global catalog uses the local operator principal",
         "title": "body.title", "scope": "body.scope, defaults to global",
@@ -454,8 +488,13 @@ def message_input() -> dict:
         "selected": array(IDENTIFIER, minItems=1, uniqueItems=True),
     }
     answer_required = (*required, "reply_to", "expected_revision")
+    comment_mutation = {**shared, "scope_ref": card, "comment_id": IDENTIFIER, "expected_revision": THREAD_REVISION}
+    comment_mutation_required = (*required, "comment_id", "expected_revision")
     return {"type": "object", "oneOf": [
         closed({**shared, "scope_ref": card, "message_type": constant("comment"), "body": text}, *required, "body"),
+        closed({**comment_mutation, "message_type": constant("comment_edit"), "body": text},
+               *comment_mutation_required, "body"),
+        closed({**comment_mutation, "message_type": constant("comment_delete")}, *comment_mutation_required),
         closed({**shared, "scope_ref": target, "message_type": constant("question"), "body": text}, *required, "body"),
         closed({
             **shared, "scope_ref": target, "message_type": constant("choice"), "body": text,
@@ -1436,6 +1475,9 @@ def output_for() -> dict:
     success["pulse_spec_save"] = closed({
         **spec_fields, "resource_propagation": spec_resource_propagation(),
     }, *spec_fields)
+    success["pulse_message_post"] = {"oneOf": [success["pulse_message_post"], closed({
+        "deleted_comment_id": IDENTIFIER, "thread_revision": THREAD_REVISION,
+    }, "deleted_comment_id", "thread_revision")]}
     success["pulse_next"] = next_guide
     error = closed({"error": ref("LiteError")}, "error")
     return {name: {"oneOf": [payload, error]} for name, payload in success.items()}

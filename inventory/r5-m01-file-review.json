@@ -120,11 +120,11 @@
     {
       "id": "files:core:src/okto_pulse/core/application/use_cases/mcp_collaboration.py",
       "candidate_path": "src/core/application/use_cases/mcp_collaboration.py",
-      "authority": "M02/R08/K09/K15",
+      "authority": "M02/R08/K09/K12/K15",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "f1d6d278fe238325f442d5283621e99a44f306b8",
-      "candidate_blob": "04488d9349172c8998aba0c46b63c1047c458f43",
-      "review": "Stage the native attachment within the aggregate resource transaction, retaining standalone commit and attribution.",
+      "candidate_blob": "8b96f030e2dd9cac8161aba182537e1b145a00d0",
+      "review": "Stage native attachments and author-owned comment mutations within the aggregate transaction. Preserve standalone commit and attribution.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },

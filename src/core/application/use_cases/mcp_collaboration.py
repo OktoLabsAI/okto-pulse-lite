@@ -834,6 +834,7 @@ class McpUpdateCommentUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpPayloadResult:
 
         scoped = await _get_comment_with_card_in_scope(
@@ -874,7 +875,10 @@ class McpUpdateCommentUseCase:
             actor,
             {"content": command.content[:100]},
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
+        else:
+            await uow.synchronize()
         await uow.reload(comment)
         return McpPayloadResult(
             {
@@ -903,6 +907,7 @@ class McpDeleteCommentUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> McpPayloadResult:
 
         comment_service = uow.services.comments
@@ -942,7 +947,8 @@ class McpDeleteCommentUseCase:
             "comment_deleted",
             actor,
         )
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return McpPayloadResult({"success": True})
 
 

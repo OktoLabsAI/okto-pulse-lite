@@ -5,6 +5,9 @@ import re
 
 from core.application.use_cases.authorization import PermissionRequirement, require_all
 from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.application.use_cases.mcp_collaboration import (
+    McpDeleteCommentCommand, McpDeleteCommentUseCase, McpUpdateCommentCommand, McpUpdateCommentUseCase,
+)
 from core.application.use_cases.mutation_permissions import entity_state
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
@@ -157,6 +160,10 @@ async def post_message(arguments: dict, actor: ActorContext, uow: CommunityUnitO
 
     kind, state = await _parent_state(uow, actor, board_id, scope, write=True)
     message_type = arguments["message_type"]
+    if message_type in {"comment_edit", "comment_delete"}:
+        response = await _mutate_comment(arguments, actor, uow, state=state)
+        uow.lite_progress.remember(**key, response=response)
+        return response
     discussion = kind == "card" and (
         message_type in {"comment", "choice"} or arguments.get("reply_kind") == "choice_comment"
     )
@@ -216,3 +223,37 @@ async def post_message(arguments: dict, actor: ActorContext, uow: CommunityUnitO
     response = {"message": message, "thread_revision": revision}
     uow.lite_progress.remember(**key, response=response)
     return response
+
+
+async def _mutate_comment(
+    arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork, *, state: str | None,
+) -> dict:
+    board_id = arguments["board_id"]
+    card_id = arguments["scope_ref"]["id"]
+    comment_id = arguments["comment_id"]
+    await require_all(actor, PermissionRequirement("card.comments.read", entity="card", state=state),
+                      uow=uow, board_id=board_id)
+    revision, _, _, comment = await _thread_snapshot(uow, board_id, "card", card_id, discussion=True, focus=comment_id)
+    if comment is None or comment["author_id"] != actor.actor_id:
+        raise EntityNotFoundError("comment", comment_id)
+    if revision != arguments["expected_revision"]:
+        raise LiteMutationConflict("thread_revision_changed")
+
+    deleting = arguments["message_type"] == "comment_delete"
+    if deleting:
+        result = await McpDeleteCommentUseCase().execute(
+            McpDeleteCommentCommand(board_id, comment_id), actor=actor, uow=uow, commit_changes=False,
+        )
+    else:
+        result = await McpUpdateCommentUseCase().execute(
+            McpUpdateCommentCommand(board_id, comment_id, arguments["body"]), actor=actor, uow=uow, commit_changes=False,
+        )
+    if not result.payload.get("success"):
+        raise EntityNotFoundError("comment", comment_id)
+    await uow.prepare_mutation_result()
+    revision, _, _, message = await _thread_snapshot(uow, board_id, "card", card_id, discussion=True, focus=comment_id)
+    if deleting:
+        return {"deleted_comment_id": comment_id, "thread_revision": revision}
+    if message is None:
+        raise RuntimeError("thread_mutation_missing")
+    return {"message": message, "thread_revision": revision}

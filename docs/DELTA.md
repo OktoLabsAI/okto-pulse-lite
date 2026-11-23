@@ -610,6 +610,20 @@ The Refinement route reduced it to a generic HTTP 400 string. The gate still
 uses native rules and inheritance. A blocked transition keeps the original
 state and revision.
 
+## Topic merge and Card comment upkeep
+
+Topic merge selects Stories using the source Board and Topic. Older data
+can contain a Story in a different Board with a reference to the source
+Topic. The merge preserves that Story and moves the counted Stories in
+the source Board. The original Story–Ideation edges remain attached to
+the moved Stories.
+
+Lite comment edits and deletes use the native author checks and deferred
+commit. The reply and its replay receipt are validated before commit.
+The edit reads the flushed comment timestamps so the returned thread
+revision matches a subsequent read from a new SQLite transaction.
+[Transport and regression evidence](../inventory/r5-topic-discussion-transport-parity.json).
+
 ## Native decision identity in Knowledge Graph projection
 
 The deterministic worker applies the existing Spec-child identity validator

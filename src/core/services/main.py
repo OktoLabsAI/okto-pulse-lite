@@ -14129,7 +14129,10 @@ class StoryService:
         stories = await _application_list(
             self.db,
             "story",
-            filters=(_apf("topic_id", "eq", source_topic.id),),
+            filters=(
+                _apf("board_id", "eq", source_topic.board_id),
+                _apf("topic_id", "eq", source_topic.id),
+            ),
         )
         for story in stories:
             story.topic_id = target_topic.id

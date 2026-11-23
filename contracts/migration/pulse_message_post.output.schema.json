@@ -4,37 +4,61 @@
   "$comment": "Migration draft. Verify against the final Lite transport before release.",
   "oneOf": [
     {
-      "type": "object",
-      "properties": {
-        "message": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/CommentResponse"
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "message": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CommentResponse"
+                },
+                {
+                  "$ref": "#/$defs/QAResponse"
+                },
+                {
+                  "$ref": "#/$defs/SpecQAResponse"
+                },
+                {
+                  "$ref": "#/$defs/IdeationQAResponse"
+                },
+                {
+                  "$ref": "#/$defs/RefinementQAResponse"
+                }
+              ]
             },
-            {
-              "$ref": "#/$defs/QAResponse"
-            },
-            {
-              "$ref": "#/$defs/SpecQAResponse"
-            },
-            {
-              "$ref": "#/$defs/IdeationQAResponse"
-            },
-            {
-              "$ref": "#/$defs/RefinementQAResponse"
+            "thread_revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4503599627370496
             }
+          },
+          "additionalProperties": false,
+          "required": [
+            "message",
+            "thread_revision"
           ]
         },
-        "thread_revision": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 4503599627370496
+        {
+          "type": "object",
+          "properties": {
+            "deleted_comment_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "thread_revision": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4503599627370496
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "deleted_comment_id",
+            "thread_revision"
+          ]
         }
-      },
-      "additionalProperties": false,
-      "required": [
-        "message",
-        "thread_revision"
       ]
     },
     {

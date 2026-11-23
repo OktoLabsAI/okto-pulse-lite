@@ -27,10 +27,10 @@
     {
       "name": "execution",
       "uri": "pulse-lite://guides/execution",
-      "version": 5,
-      "sha256": "0a55cb2a7c4d51b7b14d05ffc69de053666fb34d15b78c5f014adbdad78df2a5",
-      "content_bytes": 760,
-      "token_budget": 768
+      "version": 6,
+      "sha256": "8b385840c474277a955103fcd28fac32729f28325b662bce2fc49f48c1a87869",
+      "content_bytes": 952,
+      "token_budget": 952
     },
     {
       "name": "progress",

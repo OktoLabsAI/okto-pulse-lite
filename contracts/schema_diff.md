@@ -184,6 +184,26 @@ link. REST applies the existing Board operations. Template default changes
 use the operator's REST route and the original global active-catalog rule.
 [Field mappings and transport evidence](../inventory/r5-design-system-transport-parity.json).
 
+## Topic mutations and discussion maintenance
+
+The four legacy Topic writers retain their REST operations. The Board
+selects the create scope. Patch and delete resolve the Board through the
+Topic ID. Merge takes the source ID in the path and the destination ID in
+`target_topic_id`. It archives the source, counts active and archived
+Stories and keeps each moved Story's existing Ideation links. A Topic
+with Stories returns a conflict on a direct delete.
+
+Legacy comment updates and deletes also use `pulse_message_post`. The
+Board and Card reference establish the discussion scope. Pass the
+original `comment_id`, the current thread `expected_revision` and a
+`request_id` with `message_type=comment_edit` or `comment_delete`. The
+legacy update `content` becomes `body` in Lite. Edits return the native
+message. Deletes return `deleted_comment_id`. Both return the committed
+thread revision and preserve exact request replay. REST retains the
+author-owned PATCH and DELETE operations. Card and planning Q&A deletion
+use the native REST paths, which return HTTP 204.
+[Field mappings and transport evidence](../inventory/r5-topic-discussion-transport-parity.json).
+
 ## Installed REST registry and schema diff
 
 The wheel retains the 424 OpenAPI operations and the internal readiness

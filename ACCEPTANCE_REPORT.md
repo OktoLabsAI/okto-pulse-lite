@@ -839,8 +839,18 @@ returned its new structured content at version 2. The Board still reported
 pin 1 and marked that pin as older than the catalog version. The native
 regression passed 44 cases. The ten Lite wire and project checks passed in
 the checkout and against the installed wheel. The comparison covered nine tagged REST
-operations and all 38 packaged tool schemas. A44 has 84 rows still pending.
+operations and all 38 packaged tool schemas.
 [Design System transport evidence](inventory/r5-design-system-transport-parity.json).
+
+Topic merge now confines Story moves to the source Board. The regression covered
+active and archived Stories, the source Topic's archival, Story–Ideation links,
+and legacy references on other Boards. Agents can edit and delete their own
+comments on active Cards through `pulse_message_post`, using the current discussion
+revision. Tests exercised authorship, scope, stale revisions, replay and rollback.
+The installed regression passed 16 cases, and ten Topic, comment and question
+REST operations matched their tagged signatures and referenced schema components.
+A44 has 74 rows still pending.
+[Topic and discussion transport evidence](inventory/r5-topic-discussion-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

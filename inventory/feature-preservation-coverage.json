@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26474,
-    "MODIFY": 3854,
+    "KEEP": 26471,
+    "MODIFY": 3857,
     "REMOVE": 3
   },
   "surfaces": {
@@ -180,7 +180,8 @@
     "api_routes:community:DELETE:/api/v1/comments/{comment_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/design-systems/{design_system_id}": {
@@ -205,7 +206,8 @@
     "api_routes:community:DELETE:/api/v1/ideations/{ideation_id}/qa/{qa_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/kg/boards/{board_id}/kg": {
@@ -229,7 +231,8 @@
     "api_routes:community:DELETE:/api/v1/qa/{qa_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/refinements/{refinement_id}": {
@@ -247,7 +250,8 @@
     "api_routes:community:DELETE:/api/v1/refinements/{refinement_id}/qa/{qa_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable/{resource_type}": {
@@ -272,7 +276,8 @@
     "api_routes:community:DELETE:/api/v1/specs/{spec_id}/qa/{qa_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/stories/{story_id}": {
@@ -284,7 +289,8 @@
     "api_routes:community:DELETE:/api/v1/topics/{topic_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/agents": {
@@ -1709,7 +1715,8 @@
     "api_routes:community:PATCH:/api/v1/comments/{comment_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/design-systems/{design_system_id}": {
@@ -1770,7 +1777,8 @@
     "api_routes:community:PATCH:/api/v1/topics/{topic_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/{entity_type}/{entity_id}/screen-mockups/{screen_id}": {
@@ -2169,7 +2177,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/topics": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate": {
@@ -2670,7 +2679,8 @@
     "api_routes:community:POST:/api/v1/topics/{source_topic_id}/merge": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/workspace-revisions/query": {
@@ -27958,8 +27968,10 @@
       "evidence": []
     },
     "files:community:tests/test_c10_topic_group_counts.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-topic-discussion-transport-parity.json"
+      ]
     },
     "files:community:tests/test_c3_adapter_contract.py": {
       "disposition": "KEEP",
@@ -33543,7 +33555,8 @@
     "files:core:src/okto_pulse/core/application/use_cases/mcp_collaboration.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_ideation_crud.py": {
@@ -36399,7 +36412,8 @@
     "files:core:src/okto_pulse/core/services/main.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-scenario-scope-progress-verification.json"
+        "inventory/r5-native-scenario-scope-progress-verification.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/missing_link_gate.py": {
@@ -40420,8 +40434,10 @@
       "evidence": []
     },
     "files:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-topic-discussion-transport-parity.json"
+      ]
     },
     "files:core:tests/test_r01a_specs_structured_validation_uow.py": {
       "disposition": "KEEP",
@@ -41605,7 +41621,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-knowledge-resources-verification.json",
-        "inventory/r5-design-system-transport-parity.json"
+        "inventory/r5-design-system-transport-parity.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -48822,7 +48839,8 @@
     "mcp_tools:core:okto_pulse_create_topic": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_deactivate_default_board_config_version": {
@@ -48854,7 +48872,8 @@
     "mcp_tools:core:okto_pulse_delete_comment": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_design_system": {
@@ -48879,13 +48898,15 @@
     "mcp_tools:core:okto_pulse_delete_ideation_question": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_question": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_refinement": {
@@ -48903,7 +48924,8 @@
     "mcp_tools:core:okto_pulse_delete_refinement_question": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_screen_mockup": {
@@ -48933,7 +48955,8 @@
     "mcp_tools:core:okto_pulse_delete_spec_question": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_test_scenario": {
@@ -48945,7 +48968,8 @@
     "mcp_tools:core:okto_pulse_delete_topic": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_derive_spec_from_ideation": {
@@ -49906,7 +49930,8 @@
     "mcp_tools:core:okto_pulse_merge_topics": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_move_card": {
@@ -50219,7 +50244,8 @@
     "mcp_tools:core:okto_pulse_update_comment": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_default_guideline_refs": {
@@ -50306,7 +50332,8 @@
     "mcp_tools:core:okto_pulse_update_topic": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-topic-discussion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_upload_attachment": {
@@ -103275,8 +103302,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py#test_answer_self_answer_403_with_reason": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-topic-discussion-transport-parity.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py#test_answer_success_when_asker_differs": {
       "disposition": "KEEP",
