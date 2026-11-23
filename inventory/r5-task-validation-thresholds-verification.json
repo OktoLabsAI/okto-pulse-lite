@@ -1,0 +1,150 @@
+{
+  "scope": "Native numeric Task Validation settings for a normal Task. Board Config edits, readback, REST validation, publication of Lite scope results and completion use the installed local package.",
+  "acceptance": [
+    "A16",
+    "A17",
+    "A82",
+    "A83",
+    "A92"
+  ],
+  "wheel": {
+    "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+    "path": "D:/tmp/r5q/shard21-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08"
+  },
+  "board_policy": {
+    "initial": {
+      "min_confidence": 70,
+      "min_completeness": 80,
+      "max_drift": 50
+    },
+    "edited_from_board_config": {
+      "min_confidence": 89,
+      "min_completeness": 91,
+      "max_drift": 19
+    },
+    "reopened": {
+      "min_confidence": 89,
+      "min_completeness": 91,
+      "max_drift": 19
+    },
+    "same_disposable_board": true,
+    "distinct_server_processes": true,
+    "different_board_at_equal_bounds": {
+      "min_confidence": 88,
+      "min_completeness": 90,
+      "max_drift": 20
+    },
+    "require_task_validation": true,
+    "evidence": [
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/edit-actions.log",
+        "sha256": "2e453d713a7118b41106ce2dc9ec14cb9e4bf4559c946bd99803b1ff251a4e5e"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/edit-readback.json",
+        "sha256": "fc863b912c8205b9a0debc813a2c9f84591ca0e76948a63446cfabf7c485b903"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/edited-live-ui.yml",
+        "sha256": "de793a210788ee57c28ad0d2ff189921c99ce264441e36e6c2e357427ba87d5a"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/capture-config.yml",
+        "sha256": "96cf3f51cb4fcc149f26b86c66d38b2076bec237dbac1f37b296648cd16f0f4f"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/before-restart.json",
+        "sha256": "30c11a0769d5373236812760ef10dca7d51389fc91102a2c2761963af0effde8"
+      }
+    ],
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-task-validation-thresholds/edited.png",
+        "sha256": "00ac36a98799e997967c45418d2fb4b949f85fe9ec6e9c7ce90120a70e4c6df4"
+      },
+      {
+        "path": "output/playwright/r5-task-validation-thresholds/reopened-clean.png",
+        "sha256": "ef4d056ae960ed118a57e4f1a2bb3810851a9b774f853c66ce90801a6089a618"
+      }
+    ]
+  },
+  "applied_native_policy": {
+    "scores": {
+      "confidence": 88,
+      "estimated_completeness": 90,
+      "estimated_drift": 20
+    },
+    "same_inputs_at_two_boards": true,
+    "strict": {
+      "threshold_violations": [
+        "confidence 88 < min 89",
+        "completeness 90 < min 91",
+        "drift 20 > max 19"
+      ],
+      "resolved_thresholds": {
+        "required": true,
+        "min_confidence": 89,
+        "min_completeness": 91,
+        "max_drift": 19,
+        "resolved_from": "board",
+        "resolved_sources": {
+          "required": "board",
+          "min_confidence": "board",
+          "min_completeness": "board",
+          "max_drift": "board"
+        }
+      },
+      "validation_outcome": "failed",
+      "completion_outcome": "rejected",
+      "card_status": "rejected"
+    },
+    "inclusive": {
+      "threshold_violations": [],
+      "resolved_thresholds": {
+        "required": true,
+        "min_confidence": 88,
+        "min_completeness": 90,
+        "max_drift": 20,
+        "resolved_from": "board",
+        "resolved_sources": {
+          "required": "board",
+          "min_confidence": "board",
+          "min_completeness": "board",
+          "max_drift": "board"
+        }
+      },
+      "validation_outcome": "success",
+      "completion_outcome": "completed",
+      "card_status": "done"
+    },
+    "history": "For each Task the dedicated GET history returned the same decision and threshold snapshot as POST. A separate GET of each Card returned the corresponding persisted status.",
+    "separate_gates": [
+      "In the initial control the matching score passed the thresholds but failed Delivery and Resource completion gates.",
+      "The qualified Tasks each used one authored criterion and one authored scenario, reported through pulse_report_progress. pulse_next returned 1 of 1 for both metrics and no pending work.",
+      "An operator recorded Architecture and Mockup as not applicable for each qualified fixture through the native Resource Gate API."
+    ],
+    "evidence": [
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/strict-result.json",
+        "sha256": "e2d791a16970190f37466a8a6793214b6e083873e9c831e7ce5506209a5df9dd"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/inclusive-result.json",
+        "sha256": "1577821c6395a4671c91e2d46003ffd4fc059cbb3ceca3e3c414ee148bf01e4a"
+      },
+      {
+        "path": "D:/tmp/r5q/task-threshold-browser/qualified-decisions.json",
+        "sha256": "65c5c3e003b650860c2cdbb0a5a890b50073b9e9dd2dcd9caaf7265defb13e45"
+      }
+    ],
+    "successful_run_log": {
+      "path": "D:/tmp/r5q/task-threshold-closure.log",
+      "sha256": "d0e0775a01485b9e3438fd24251d702a90d908ac58c799d0bd01da378eda22f4"
+    }
+  },
+  "scope_limits": [
+    "Both parent Specs were prepared in progress in a disposable database to isolate Task policy. Cards, criterion and scenario authoring, progress, resource applicability and validation went through the running package.",
+    "The fresh Board's unrelated unconfigured Spec Checklist binding returned HTTP 422. Aggregate A16 remains partial."
+  ]
+}

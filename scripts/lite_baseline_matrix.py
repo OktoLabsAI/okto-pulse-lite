@@ -52,9 +52,14 @@ SPEC_VALIDATION_TEST_EVIDENCE = (
 )
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.json"
+TASK_THRESHOLD_EVIDENCE = "inventory/r5-task-validation-thresholds-verification.json"
 DECLARED_SCENARIO_EVIDENCE = "inventory/r5-lite-declared-scenario-authority.json"
 BOARD_POLICY_READBACK_EVIDENCE = "inventory/r5-board-policy-controls-verification.json"
 GATE_TEST_EVIDENCE = {
+    **{
+        f"board_setting:{field}": TASK_THRESHOLD_EVIDENCE
+        for field in ("min_confidence", "min_completeness", "max_drift")
+    },
     **{
         f"board_setting:{field}": SPEC_THRESHOLD_EVIDENCE
         for field in (
@@ -70,7 +75,9 @@ GATE_TEST_EVIDENCE = {
     "board_setting:delivery_evidence_gate": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}"
     ),
-    "board_setting:require_task_validation": f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}",
+    "board_setting:require_task_validation": (
+        f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {TASK_THRESHOLD_EVIDENCE}"
+    ),
     "board_setting:require_spec_validation": (
         f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}; "
         f"{SPEC_THRESHOLD_EVIDENCE}"

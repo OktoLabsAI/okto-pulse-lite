@@ -8003,7 +8003,9 @@
     },
     "board_setting:max_drift": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-task-validation-thresholds-verification.json"
+      ]
     },
     "board_setting:max_ideation_ambiguity": {
       "disposition": "KEEP",
@@ -8025,11 +8027,15 @@
     },
     "board_setting:min_completeness": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-task-validation-thresholds-verification.json"
+      ]
     },
     "board_setting:min_confidence": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-task-validation-thresholds-verification.json"
+      ]
     },
     "board_setting:min_spec_assertiveness": {
       "disposition": "KEEP",
@@ -8085,7 +8091,9 @@
     },
     "board_setting:require_task_validation": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-task-validation-thresholds-verification.json"
+      ]
     },
     "board_setting:require_test_task_for_bug": {
       "disposition": "MODIFY",

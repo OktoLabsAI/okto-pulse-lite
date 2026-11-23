@@ -1208,6 +1208,16 @@ source cases and two isolated wheel cases. Both launches recorded a
 separate 422 response for the fresh Board's unconfigured checklist binding.
 [Spec Validation threshold evidence](inventory/r5-spec-validation-thresholds-verification.json).
 
+Board Config saved the three Task Validation thresholds from Chromium on
+the installed wheel. A fresh process and browser reopened the same Board
+with all three values. Identical validation scores failed all three limits
+on one Board and reached Done on the Board with inclusive bounds after
+the native criterion, scenario, progress and resource checks were met.
+Without scope results and resources, the inclusive Board returned both
+completion blockers after accepting the scores. The REST history retained
+the resolved limits and decision for each Task. Aggregate A16 remains partial.
+[Task Validation threshold evidence](inventory/r5-task-validation-thresholds-verification.json).
+
 On the installed wheel, Board Config saved Advisory and Blocking for the
 Design System Gate. The native mockup route saved an unchecked mockup in
 Off and returned a warning while saving in Advisory. Blocking returned
