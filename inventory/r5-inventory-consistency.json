@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "a1dbe508fef20fa3a4f227e0b0494e3d7afa63e35539043cd47dd2e6afd1fbbc",
+  "matrix_sha256": "32cfc7572d01d7a0056dd6b011862d092cd374cbaee913b3e036d938305a3e7f",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -43,7 +43,7 @@
     "KEEP": 2199,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 58,
+  "distinct_evidence_paths": 59,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
   "installed_rest": {
     "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
@@ -80,6 +80,6 @@
     "path": "D:/tmp/r5q/transplant-blob-verification-rechecked.json",
     "sha256": "8efc2ac98c753883e79b22331cc714235804fdb24025f2235d3f5fef1ce7258e"
   },
-  "candidate_commit": "414296f61734c84fd2f7e2181724c7d501577825",
+  "candidate_commit": "83b18487ba25dbaa1ff4e88b2a8686e62b9f1ab3",
   "rows_without_evidence_links": 27333
 }
