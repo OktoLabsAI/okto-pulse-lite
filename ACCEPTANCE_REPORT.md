@@ -201,6 +201,7 @@ acceptance on exact retry. The verified manifest identifies the run for
 scenario currentness, and delivery still requires matching source revisions.
 Resetting operational scenario status preserves the authored Spec version,
 invalidates the former passing result and retains the existing history.
+The complete current group 27 rerun passed all 244 cases.
 [Community qualification](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,

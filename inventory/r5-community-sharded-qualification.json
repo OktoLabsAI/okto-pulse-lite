@@ -2311,7 +2311,28 @@
           }
         ],
         "http_replay": "Native HTTP execution and status publication both succeeded. Exact retry returned the same acceptance. The authenticated current result retained its manifest identity, satisfied the existing method binding and did not match any implementation source revisions.",
-        "readiness_reset": "The original readiness assertions passed with a renewed source-bound run and an authenticated writer. Resetting the operational state invalidated the prior passing result, preserved Spec.version and retained the original signed evidence and delivery history."
+        "readiness_reset": "The original readiness assertions passed with a renewed source-bound run and an authenticated writer. Resetting the operational state invalidated the prior passing result, preserved Spec.version and retained the original signed evidence and delivery history.",
+        "complete_current_group_27": {
+          "tests": 244,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "implementation_commit": "3a9a8ddca38f0212cdbdb0cc540f4247ec143008",
+          "case_identity": "The same 244 test identities passed. The HTTP replay fixture now identifies its native schema in the pytest parameter.",
+          "markers": "not e2e and not stress",
+          "junit": {
+            "path": "D:/tmp/r5q/community-group27-current-full/junit.xml",
+            "sha256": "f80732bc4832f78a071357da1ab63cc45d30c4391f51a344a46c100b492dde75"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-group27-current-full/pytest.log",
+            "sha256": "1d9ddc2622867547eab527e8738561498cfe9f4a39ba3e8267301bf3e56e14f9"
+          },
+          "files": {
+            "path": "D:/tmp/r5q/community-group27-current-full/group-files.txt",
+            "sha256": "39729e5e03ceb44fad1a0abfec86bd6661d71d2582403280fe7dc0f7d0ef094e"
+          }
+        }
       }
     }
   }
