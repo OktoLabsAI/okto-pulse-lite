@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "d8a286bfd7df8976dd0ce972c8db1ff71d054e99b2b6058514210584a253ecf9",
+  "matrix_sha256": "47111bed403abb4a5aca36707f5923ef51d7f5e7f9fd864f4092dc074686df6f",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -80,6 +80,6 @@
     "path": "D:/tmp/r5q/transplant-blob-verification-rechecked.json",
     "sha256": "8efc2ac98c753883e79b22331cc714235804fdb24025f2235d3f5fef1ce7258e"
   },
-  "candidate_commit": "4bc458b659e351025561b984ca550ab9cc100520",
+  "candidate_commit": "2788c97cf97121f3edc1a1c5fbade4e62751074d",
   "rows_without_evidence_links": 27333
 }
