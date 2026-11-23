@@ -1,0 +1,100 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A50",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "M14",
+    "R08",
+    "K09",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "7d073f8aa264d52d24983182f8a0118580cb1cc1cd30d62851d186f6874eeae9",
+  "packaged_members_verified": [
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_read.py",
+    "pulse_lite/resources/lite/execution.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_execution_guide": {
+    "name": "execution",
+    "uri": "pulse-lite://guides/execution",
+    "version": 8,
+    "sha256": "cf2ad2dc7b3bc829d3e5ec06b4c9a32369173c6381d7b0654d9eddb0b219755f",
+    "content_bytes": 1321,
+    "token_budget": 1321,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "missing_public_registry_preview_before_change": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "745b7c17536a7b640dd470cc110ffdafdc7afb886a47c6672b8d3e20b777df89"
+    },
+    "pinned_native_registry_and_preview": {
+      "passed": 64,
+      "failed": 0,
+      "junit_sha256": "9f3eed2f0017d2f3213a7ad5787a1a45a5baed99c5fb334897a4c3e7db94e835"
+    },
+    "retained_native_registry_mutation_parity_and_rest_contract": {
+      "passed": 72,
+      "failed": 0,
+      "junit_sha256": "206ec1ecfdd4ee050913c6128034de8c8f5c5925c041a5ab8c0f49789fe08271"
+    },
+    "source_preview_and_host": {
+      "passed": 6,
+      "failed": 0,
+      "junit_sha256": "5a8a8d75a4fab3aa7a658ebac841d3aea135fb80ca3f2ea3360caeea6ec2eaea"
+    },
+    "installed_preview_host_and_guides": {
+      "passed": 10,
+      "failed": 0,
+      "junit_sha256": "0a38cd8dac4ac7088f7443f7543d4da93dcdbfc09af3e12a837bac7d3ace9bc1"
+    }
+  },
+  "runtime_test": "tests/test_lite_mcp_allowed_transitions.py::test_lite_transition_discovery_preserves_registry_scope_and_policy",
+  "selector_schema_cases_verified": 11,
+  "observed": [
+    "Six status-only entity types and the entity-scoped Spec and scenario previews matched native MCP and validated with the native REST response model. The policy clock was held constant for the time-dependent native digests.",
+    "Status-only gated edges require a subject. An explicit target ID uses its stored status when both selectors are present.",
+    "Scope and credential checks return the Lite not-found, policy-blocked and invalid-selector envelopes.",
+    "For a restricted credential, the policy decision is redacted and the response revision identifies the redacted view.",
+    "Discovery did not commit the Unit of Work."
+  ],
+  "fixture": "Disposable SQLite and scoped local graph storage. No original stores used.",
+  "operation": {
+    "source": "okto_pulse_get_allowed_transitions",
+    "destination": "pulse_read",
+    "profile": "allowed_transitions",
+    "field_mapping": {
+      "board_id": "board_id",
+      "entity_type": "target_type",
+      "entity_id": "target_id",
+      "current_status": "current_status"
+    },
+    "legacy_required_fields": [
+      "board_id",
+      "entity_type"
+    ],
+    "native_registry": "core_sdlc_registry_v1",
+    "rest_response_model": "AllowedTransitionsResponse"
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 226,
+    "PENDING": 56,
+    "PASS": 8
+  },
+  "qualification": "Selected transition discovery coverage. Aggregate A44 and A92 remain open."
+}

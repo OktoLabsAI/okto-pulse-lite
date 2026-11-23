@@ -810,7 +810,7 @@ LITE_MCP_FILE_DELTAS = {
     "src/pulse_lite/adapters/lite_mcp_host.py": (
         "_LiteTool, _read, build_lite_mcp_host", "M02/M09/R08/K08/K09/K12/K15/K17/A1-08/A1-14",
         "Preserve the native Knowledge governance rejection and field issues in Lite MCP. "
-        "Dispatch scoped Design System catalog, Spec evaluations and native Card and planning contexts through pulse_read. "
+        "Dispatch scoped Design System catalog, Spec evaluations, allowed transitions and native Card and planning contexts through pulse_read. "
         "Advertise author-owned comment and Spec evaluation mutations.",
     ),
 }
@@ -974,6 +974,7 @@ NATIVE_DELETION_TRANSPORT_TEST = "inventory/r5-native-deletion-transport-parity.
 SPEC_EVALUATION_TRANSPORT_TEST = "inventory/r5-spec-evaluation-transport-parity.json"
 PLANNING_CONTEXT_TRANSPORT_TEST = "inventory/r5-planning-context-transport-parity.json"
 CARD_CONTEXT_TRANSPORT_TEST = "inventory/r5-card-context-transport-parity.json"
+ALLOWED_TRANSITIONS_TRANSPORT_TEST = "inventory/r5-allowed-transitions-transport-parity.json"
 TOPIC_PATH = "/api/v1/topics/{topic_id}"
 COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
@@ -3021,6 +3022,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = f"CHECKPOINT native planning context profiles, include flags and board scope; {PLANNING_CONTEXT_TRANSPORT_TEST}"
         elif name == "get_task_context":
             verification = f"CHECKPOINT native Card context profiles, bounded gate view and one read snapshot; {CARD_CONTEXT_TRANSPORT_TEST}"
+        elif name == "get_allowed_transitions":
+            verification = f"CHECKPOINT canonical lifecycle discovery with scoped policy previews; {ALLOWED_TRANSITIONS_TRANSPORT_TEST}"
         elif destination == "pulse_discovery_save":
             verification = (
                 "CHECKPOINT native writer and field mapping. "

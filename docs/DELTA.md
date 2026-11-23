@@ -396,6 +396,12 @@ and content manifest. Foreign Spec references and foreign dependencies are
 excluded from the visible context.
 [Card context transport evidence](../inventory/r5-card-context-transport-parity.json).
 
+`pulse_read` with `profile: "allowed_transitions"` uses the native Core
+lifecycle registry for Story, Ideation, Refinement, Spec, Card and executable
+scenario transitions. It supports entity-scoped previews and status-only
+discovery, and retains permission-based Policy Compliance redaction.
+[Allowed transitions transport evidence](../inventory/r5-allowed-transitions-transport-parity.json).
+
 The baseline's separate create and update tools for Story, Ideation and
 Refinement now share `pulse_discovery_save`. The Lite transport uses the
 same structured fields and native writers. Story topics are available

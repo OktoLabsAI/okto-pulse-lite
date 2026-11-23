@@ -7,6 +7,7 @@ import json
 
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
+    ALLOWED_TRANSITIONS_TRANSPORT_TEST,
     CARD_CONTEXT_TRANSPORT_TEST,
     CHECKLIST_TRANSPORT_EVIDENCE,
     DESIGN_SYSTEM_TRANSPORT_TEST,
@@ -141,6 +142,11 @@ CARD_CONTEXT_LITE_FIELDS = {
         "profile", "context_scope", "include_knowledge", "include_mockups", "include_qa", "include_comments",
         "include_architecture", "include_superseded",
     )},
+}
+
+ALLOWED_TRANSITIONS_LITE_FIELDS = {
+    "board_id": "board_id", "entity_type": "target_type", "entity_id": "target_id",
+    "current_status": "current_status",
 }
 
 REST_FIELD_VERIFICATION = {
@@ -452,6 +458,7 @@ QUESTION_SCOPE_TYPES = ("ideation", "refinement", "spec", *CARD_SCOPE_TYPES)
 KNOWLEDGE_SCOPE_TYPES = ("board", "story", *QUESTION_SCOPE_TYPES)
 KNOWLEDGE_SOURCE_TYPES = (*KNOWLEDGE_SCOPE_TYPES, "knowledge_base", "architecture", "mockup", "decision", "kg_node")
 LIFECYCLE_SCOPE_TYPES = ("story", *QUESTION_SCOPE_TYPES)
+ALLOWED_TRANSITION_TARGETS = ("story", "ideation", "refinement", "spec", "card", "test_scenario")
 RESOURCE_PARENT_TYPES = {
     "knowledge": ("ideation", "refinement", "spec"),
     "diagram": ("ideation", "refinement", "spec"),
@@ -1061,8 +1068,9 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_read": closed({
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
-            "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system"),
-            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "evaluations", "context"),
+            "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system", "test_scenario"),
+            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "evaluations", "context", "allowed_transitions"),
+            "current_status": IDENTIFIER,
             "scope_ref": resource_scope("story", *QUESTION_SCOPE_TYPES),
             "resource_type": choices(*RESOURCE_PARENT_TYPES),
             "evaluation_id": IDENTIFIER, "view": choices("all", "current", "previous"), "offset": REVISION,
@@ -1127,8 +1135,21 @@ def input_for(models: dict, tools: dict) -> dict:
                 },
             },
             {
+                "if": {"properties": {"profile": constant("allowed_transitions")}, "required": ["profile"]},
+                "then": {
+                    "properties": {"target_type": choices(*ALLOWED_TRANSITION_TARGETS)},
+                    "anyOf": [{"required": ["target_id"]}, {"required": ["current_status"]}],
+                    "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
+                },
+                "else": {"not": {"required": ["current_status"]}},
+            },
+            {
+                "if": {"properties": {"target_type": constant("test_scenario")}},
+                "then": {"required": ["profile"], "properties": {"profile": constant("allowed_transitions")}},
+            },
+            {
                 "if": {"properties": {"target_type": constant("card")}},
-                "then": {"required": ["profile"], "properties": {"profile": choices("lifecycle", "context")}},
+                "then": {"required": ["profile"], "properties": {"profile": choices("lifecycle", "context", "allowed_transitions")}},
             },
             {
                 "if": {"properties": {"target_type": constant("lineage")}, "required": ["target_type"]},
@@ -1191,7 +1212,7 @@ def input_for(models: dict, tools: dict) -> dict:
                         "target_type": choices("story", "ideation", "refinement", "spec", "task", "test", "bug"),
                     },
                     "required": ["target_type"],
-                    "not": {"properties": {"profile": choices("evaluations", "context")}, "required": ["profile"]},
+                    "not": {"properties": {"profile": choices("evaluations", "context", "allowed_transitions")}, "required": ["profile"]},
                 },
                 "then": {
                     "required": ["target_id"],
@@ -1551,7 +1572,7 @@ def output_for() -> dict:
             "result": {"anyOf": [
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"), ref("LiteDesignSystemItem"),
-                planning_context, card_context,
+                planning_context, card_context, ref("AllowedTransitionsResponse"),
                 closed({"evaluation": evaluation_history_item}, "evaluation"), closed(evaluation_page, *evaluation_page),
                 closed(resource_save_output(), "resource", "revision", "preview"),
                 closed({"board": ref("BoardSummary"), "effective_policy": ref("BoardSettings")}, "board", "effective_policy"),
@@ -1967,6 +1988,13 @@ def main() -> None:
             diffs[name].update(
                 old_envelope_names_requiring_field_mapping=[], lite_field_mapping=CARD_CONTEXT_LITE_FIELDS,
                 verification=CARD_CONTEXT_TRANSPORT_TEST,
+            )
+        if short_name == "get_allowed_transitions":
+            if before != ALLOWED_TRANSITIONS_LITE_FIELDS.keys():
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping=ALLOWED_TRANSITIONS_LITE_FIELDS,
+                verification=ALLOWED_TRANSITIONS_TRANSPORT_TEST,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

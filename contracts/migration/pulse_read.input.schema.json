@@ -41,7 +41,8 @@
         "lineage",
         "resource",
         "knowledge_proposal",
-        "design_system"
+        "design_system",
+        "test_scenario"
       ]
     },
     "profile": {
@@ -59,8 +60,14 @@
         "project",
         "native",
         "evaluations",
-        "context"
+        "context",
+        "allowed_transitions"
       ]
+    },
+    "current_status": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
     },
     "scope_ref": {
       "type": "object",
@@ -476,6 +483,85 @@
     {
       "if": {
         "properties": {
+          "profile": {
+            "const": "allowed_transitions"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "story",
+              "ideation",
+              "refinement",
+              "spec",
+              "card",
+              "test_scenario"
+            ]
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "target_id"
+            ]
+          },
+          {
+            "required": [
+              "current_status"
+            ]
+          }
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cursor"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "current_status"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "test_scenario"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "profile"
+        ],
+        "properties": {
+          "profile": {
+            "const": "allowed_transitions"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
           "target_type": {
             "const": "card"
           }
@@ -490,7 +576,8 @@
             "type": "string",
             "enum": [
               "lifecycle",
-              "context"
+              "context",
+              "allowed_transitions"
             ]
           }
         }
@@ -762,7 +849,8 @@
               "type": "string",
               "enum": [
                 "evaluations",
-                "context"
+                "context",
+                "allowed_transitions"
               ]
             }
           },

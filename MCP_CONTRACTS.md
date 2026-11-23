@@ -327,6 +327,18 @@ native gate inputs. The returned `revision` identifies the view. Use the
 separate lifecycle revision for a transition.
 [Field mappings and transport evidence](inventory/r5-card-context-transport-parity.json).
 
+## Allowed transitions
+
+Use `pulse_read` with `profile: "allowed_transitions"` and a `target_type` of
+`story`, `ideation`, `refinement`, `spec`, `card` or `test_scenario`. Supply
+`target_id` for an entity-scoped preview, or `current_status` for the registry
+edges from that state. When both are supplied, the stored entity status takes
+precedence. A status-only preview reports `policy_subject_required` on
+applicable edges. Entity-scoped results expose Policy Compliance detail
+according to the credential's assessment-read permission. Use the
+`transition_revision` from `pulse_next` when submitting a transition.
+[Field mappings and transport evidence](inventory/r5-allowed-transitions-transport-parity.json).
+
 ## Discovery authoring
 
 `pulse_discovery_save` creates or partially updates a Story, Ideation or

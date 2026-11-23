@@ -41650,7 +41650,8 @@
         "inventory/r5-topic-discussion-transport-parity.json",
         "inventory/r5-spec-evaluation-transport-parity.json",
         "inventory/r5-planning-context-transport-parity.json",
-        "inventory/r5-card-context-transport-parity.json"
+        "inventory/r5-card-context-transport-parity.json",
+        "inventory/r5-allowed-transitions-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -49062,7 +49063,8 @@
     "mcp_tools:core:okto_pulse_get_allowed_transitions": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-allowed-transitions-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_amendment_revision": {

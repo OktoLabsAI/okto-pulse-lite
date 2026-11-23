@@ -9,6 +9,9 @@ work. Use `pulse_next` to inspect unresolved blockers.
 Pass its `transition_revision` as `expected_revision` to `pulse_transition`
 when starting, blocking, resuming or completing a Card.
 
+Preview lifecycle actions with `pulse_read` and `profile: "allowed_transitions"`.
+Supply the Card or executable scenario ID to evaluate its current gates.
+
 Read consolidated Task, Test or Bug context via `pulse_read` with
 `target_type: "card"` and `profile: "context"`. Use `context.profile: "full"`
 and `context.context_scope: "gate"` for the bounded readiness view.

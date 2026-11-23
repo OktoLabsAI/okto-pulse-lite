@@ -395,6 +395,9 @@
               ]
             },
             {
+              "$ref": "#/$defs/AllowedTransitionsResponse"
+            },
+            {
               "type": "object",
               "properties": {
                 "evaluation": {
@@ -1156,6 +1159,509 @@
       ],
       "title": "AgentSummary",
       "description": "Schema for agent summary (without sensitive data)."
+    },
+    "AllowedTransitionBindingDecisionResponse": {
+      "properties": {
+        "binding_id": {
+          "type": "string",
+          "title": "Binding Id"
+        },
+        "guideline_id": {
+          "type": "string",
+          "title": "Guideline Id"
+        },
+        "enforcement": {
+          "$ref": "#/$defs/GuidelineEnforcement"
+        },
+        "applicable_metric_count": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Applicable Metric Count"
+        },
+        "allowed": {
+          "type": "boolean",
+          "title": "Allowed"
+        },
+        "assessment_available": {
+          "type": "boolean",
+          "title": "Assessment Available"
+        },
+        "receipt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Receipt Id"
+        },
+        "currentness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicyCurrentness"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currentness_reasons": {
+          "items": {
+            "$ref": "#/$defs/SemanticAssessmentCurrentnessReason"
+          },
+          "type": "array",
+          "title": "Currentness Reasons"
+        },
+        "inadmissibility_cause": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticAssessmentInadmissibilityCause"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "failed_metric_count": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Failed Metric Count"
+        },
+        "waived_metric_count": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Waived Metric Count"
+        },
+        "blocking_metric_count": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Blocking Metric Count"
+        },
+        "advisory_issue_count": {
+          "type": "integer",
+          "minimum": 0.0,
+          "title": "Advisory Issue Count"
+        },
+        "skipped": {
+          "type": "boolean",
+          "title": "Skipped"
+        },
+        "diagnostic_codes": {
+          "items": {
+            "$ref": "#/$defs/PolicyTransitionDiagnosticCode"
+          },
+          "type": "array",
+          "title": "Diagnostic Codes"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "binding_id",
+        "guideline_id",
+        "enforcement",
+        "applicable_metric_count",
+        "allowed",
+        "assessment_available",
+        "receipt_id",
+        "currentness",
+        "inadmissibility_cause",
+        "failed_metric_count",
+        "waived_metric_count",
+        "blocking_metric_count",
+        "advisory_issue_count",
+        "skipped"
+      ],
+      "title": "AllowedTransitionBindingDecisionResponse"
+    },
+    "AllowedTransitionPolicyComplianceDecisionResponse": {
+      "properties": {
+        "projection": {
+          "type": "string",
+          "const": "full",
+          "title": "Projection"
+        },
+        "state": {
+          "$ref": "#/$defs/PolicyTransitionReasonCode"
+        },
+        "allowed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Allowed"
+        },
+        "policy_compliance_required": {
+          "type": "boolean",
+          "title": "Policy Compliance Required"
+        },
+        "reason_codes": {
+          "items": {
+            "$ref": "#/$defs/PolicyTransitionReasonCode"
+          },
+          "type": "array",
+          "title": "Reason Codes"
+        },
+        "decision_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Decision Digest"
+        },
+        "fence_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fence Digest"
+        },
+        "receipt_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Receipt Ids"
+        },
+        "currentness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicyCurrentness"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currentness_reasons": {
+          "items": {
+            "$ref": "#/$defs/SemanticAssessmentCurrentnessReason"
+          },
+          "type": "array",
+          "title": "Currentness Reasons"
+        },
+        "applicable_metric_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Applicable Metric Count"
+        },
+        "applicable_blocking_metric_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Applicable Blocking Metric Count"
+        },
+        "failed_metric_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Failed Metric Count"
+        },
+        "blocking_metric_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Blocking Metric Count"
+        },
+        "waived_metric_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Waived Metric Count"
+        },
+        "advisory_issue_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Advisory Issue Count"
+        },
+        "skipped_binding_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0.0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Skipped Binding Count"
+        },
+        "diagnostic_codes": {
+          "items": {
+            "$ref": "#/$defs/PolicyTransitionDiagnosticCode"
+          },
+          "type": "array",
+          "title": "Diagnostic Codes"
+        },
+        "binding_decisions": {
+          "items": {
+            "$ref": "#/$defs/AllowedTransitionBindingDecisionResponse"
+          },
+          "type": "array",
+          "title": "Binding Decisions"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "projection",
+        "state",
+        "allowed",
+        "policy_compliance_required",
+        "reason_codes",
+        "decision_digest",
+        "fence_digest",
+        "receipt_ids",
+        "currentness",
+        "currentness_reasons",
+        "applicable_metric_count",
+        "applicable_blocking_metric_count",
+        "failed_metric_count",
+        "blocking_metric_count",
+        "waived_metric_count",
+        "advisory_issue_count",
+        "skipped_binding_count",
+        "diagnostic_codes",
+        "binding_decisions"
+      ],
+      "title": "AllowedTransitionPolicyComplianceDecisionResponse"
+    },
+    "AllowedTransitionPolicyComplianceRedactedDecisionResponse": {
+      "properties": {
+        "projection": {
+          "type": "string",
+          "const": "redacted",
+          "title": "Projection"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "policy_compliance_redacted",
+            "policy_subject_required"
+          ],
+          "title": "State"
+        },
+        "allowed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Allowed"
+        },
+        "policy_compliance_required": {
+          "type": "boolean",
+          "title": "Policy Compliance Required"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "projection",
+        "state",
+        "allowed",
+        "policy_compliance_required"
+      ],
+      "title": "AllowedTransitionPolicyComplianceRedactedDecisionResponse"
+    },
+    "AllowedTransitionResponse": {
+      "properties": {
+        "to_status": {
+          "type": "string",
+          "title": "To Status"
+        },
+        "label": {
+          "type": "string",
+          "title": "Label"
+        },
+        "gate": {
+          "type": "string",
+          "title": "Gate"
+        },
+        "blocked_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Blocked Reason"
+        },
+        "blocked_facts": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Blocked Facts"
+        },
+        "preconditions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Preconditions"
+        },
+        "capabilities": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Capabilities"
+        },
+        "effects": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Effects"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Reason Codes"
+        },
+        "policy_compliance": {
+          "type": "boolean",
+          "title": "Policy Compliance",
+          "default": false
+        },
+        "policy_compliance_decision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AllowedTransitionPolicyComplianceDecisionResponse"
+            },
+            {
+              "$ref": "#/$defs/AllowedTransitionPolicyComplianceRedactedDecisionResponse"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Policy Compliance Decision"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "to_status",
+        "label",
+        "gate"
+      ],
+      "title": "AllowedTransitionResponse"
+    },
+    "AllowedTransitionsResponse": {
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "title": "Board Id"
+        },
+        "entity_type": {
+          "type": "string",
+          "title": "Entity Type"
+        },
+        "entity_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Entity Id"
+        },
+        "current_status": {
+          "type": "string",
+          "title": "Current Status"
+        },
+        "allowed_transitions": {
+          "items": {
+            "$ref": "#/$defs/AllowedTransitionResponse"
+          },
+          "type": "array",
+          "title": "Allowed Transitions"
+        },
+        "source": {
+          "type": "string",
+          "const": "core_sdlc_registry_v1",
+          "title": "Source",
+          "default": "core_sdlc_registry_v1"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "board_id",
+        "entity_type",
+        "entity_id",
+        "current_status",
+        "allowed_transitions"
+      ],
+      "title": "AllowedTransitionsResponse"
     },
     "AnalyticsSettings": {
       "properties": {
@@ -7696,6 +8202,44 @@
       "title": "ObservabilityRequirement",
       "description": "An observability requirement for dashboards, metrics, alerts, and thresholds."
     },
+    "PolicyCurrentness": {
+      "type": "string",
+      "enum": [
+        "current",
+        "stale"
+      ],
+      "title": "PolicyCurrentness"
+    },
+    "PolicyTransitionDiagnosticCode": {
+      "type": "string",
+      "enum": [
+        "policy_compliance_receipt_missing",
+        "policy_compliance_receipt_stale",
+        "policy_assessment_unavailable",
+        "policy_assessment_inadmissible",
+        "policy_metric_threshold_failed"
+      ],
+      "title": "PolicyTransitionDiagnosticCode",
+      "description": "Closed binding-level diagnostics beneath one top-level state."
+    },
+    "PolicyTransitionReasonCode": {
+      "type": "string",
+      "enum": [
+        "transition_not_allowed",
+        "policy_compliance_not_required",
+        "policy_subject_required",
+        "policy_compliance_receipt_missing",
+        "policy_compliance_receipt_stale",
+        "policy_compliance_blocked",
+        "policy_assessment_unavailable",
+        "policy_compliance_ready",
+        "policy_compliance_ready_with_waivers",
+        "policy_compliance_not_applicable",
+        "policy_compliance_advisory_only"
+      ],
+      "title": "PolicyTransitionReasonCode",
+      "description": "Closed top-level states shared by preview, mutation, REST, and MCP."
+    },
     "ProjectStructureClassification": {
       "type": "string",
       "enum": [
@@ -9206,6 +9750,30 @@
       ],
       "title": "ScreenMockup",
       "description": "A single screen/view in the mockup set. Contains HTML+Tailwind content."
+    },
+    "SemanticAssessmentCurrentnessReason": {
+      "type": "string",
+      "enum": [
+        "current_snapshot_missing",
+        "subject_edition_changed",
+        "subject_version_changed",
+        "subject_content_changed",
+        "guideline_revision_changed",
+        "guideline_revision_digest_changed",
+        "binding_revision_changed",
+        "binding_configuration_changed"
+      ],
+      "title": "SemanticAssessmentCurrentnessReason",
+      "description": "Ordered, closed reasons why one recorded receipt is stale."
+    },
+    "SemanticAssessmentInadmissibilityCause": {
+      "type": "string",
+      "enum": [
+        "confidence_below_minimum",
+        "assessor_separation_required"
+      ],
+      "title": "SemanticAssessmentInadmissibilityCause",
+      "description": "Closed structural causes beneath the canonical inadmissible state."
     },
     "SpecDeliveryContextProvenance": {
       "properties": {

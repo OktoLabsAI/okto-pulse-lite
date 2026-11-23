@@ -6,8 +6,9 @@ from hashlib import sha256
 import json
 from typing import Literal
 
+from core.application.use_cases.allowed_transitions import ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase
 from core.application.use_cases.authorization import PermissionRequirement, require_all
-from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.application.use_cases.base import ActorContext, CommandValidationError, EntityNotFoundError
 from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase
 from core.application.use_cases.ideations_crud import GetIdeationCommand, GetIdeationUseCase
@@ -16,6 +17,7 @@ from core.application.use_cases.mcp_admin_validation_analytics import McpGetDesi
 from core.application.use_cases.operational_rest import GetLineageGraphCommand, GetLineageGraphUseCase
 from core.application.use_cases.refinements_crud import GetRefinementCommand, GetRefinementUseCase
 from core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase
+from core.domain.delivery_inventory import delivery_digest
 from core.models.lineage_query import LineageRequest, LineageResponse
 from core.models.schemas import (
     BoardResponse, BoardSummary, CardResponse, CardSummary, IdeationResponse, IdeationSummary,
@@ -26,6 +28,7 @@ from core.ports.lineage_query import MAX_LINEAGE_BYTES
 from core.ports.traceability import TraceabilityReadError
 from core.services.design_system import DesignSystemError
 from pulse_lite.adapters.lite_operational_resources import read_operational_resource
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 
 
 CARD_TYPE_BY_TARGET = {"task": "normal", "test": "test", "bug": "bug"}
@@ -100,6 +103,24 @@ async def read_entity(
         "revision": revision,
         "provenance": [{"type": target_type, "id": target_id}],
     }
+
+
+async def read_allowed_transitions(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+    board_id = arguments["board_id"]
+    await uow.begin_consistent_read()
+    await require_all(actor, PermissionRequirement("board.read"), uow=uow, board_id=board_id)
+    command = ListAllowedTransitionsCommand(
+        board_id, arguments["target_type"], entity_id=arguments.get("target_id"),
+        current_status=arguments.get("current_status"),
+    )
+    try:
+        preview = await ListAllowedTransitionsUseCase().execute(command, actor=actor, uow=uow)
+    except CommandValidationError as exc:
+        raise LiteToolError("VALIDATION_ERROR", "invalid_transition_selector", str(exc)) from exc
+    model = preview.read_model
+    result = model.to_dict()
+    subject = {"type": model.entity_type, "id": model.entity_id} if model.entity_id else {"type": "board", "id": board_id}
+    return {"result": result, "revision": delivery_digest(result), "provenance": [subject]}
 
 
 async def read_lineage(

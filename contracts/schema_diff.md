@@ -257,6 +257,15 @@ Card with a foreign Spec is unavailable in this view. Dependencies shown
 in the view are scoped to its Board.
 [Field mappings and transport evidence](../inventory/r5-card-context-transport-parity.json).
 
+## Allowed transitions
+
+`okto_pulse_get_allowed_transitions` maps to `pulse_read` with
+`profile=allowed_transitions`. `entity_type` becomes `target_type` and
+`entity_id` becomes `target_id`. Omit empty optional selectors. The result
+keeps the Core registry fields and the full, redacted and subject-required
+Policy Compliance decisions.
+[Field mappings and transport evidence](../inventory/r5-allowed-transitions-transport-parity.json).
+
 ## Installed REST registry and schema diff
 
 The wheel retains the 424 OpenAPI operations and the internal readiness

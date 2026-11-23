@@ -6320,13 +6320,10 @@
     "candidate_input_schema": "pulse_read.input.schema.json",
     "candidate_output_schema": "pulse_read.output.schema.json",
     "same_envelope_names": [
-      "board_id"
+      "board_id",
+      "current_status"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "current_status",
-      "entity_id",
-      "entity_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "cursor",
@@ -6340,7 +6337,13 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-allowed-transitions-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "entity_type": "target_type",
+      "entity_id": "target_id",
+      "current_status": "current_status"
+    }
   },
   "okto_pulse_get_amendment_revision": {
     "destination": "REST/UI-only",
@@ -6449,6 +6452,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -6515,6 +6519,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -6578,6 +6583,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -6619,6 +6625,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -6661,6 +6668,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -6701,6 +6709,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -6754,6 +6763,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -6908,6 +6918,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -7357,6 +7368,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -7485,6 +7497,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -7552,6 +7565,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -7612,6 +7626,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "profile",
@@ -7657,6 +7672,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -7898,6 +7914,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -7965,6 +7982,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -8025,6 +8043,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "profile",
@@ -8070,6 +8089,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -8404,6 +8424,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -8470,6 +8491,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -8524,6 +8546,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "limit",
       "offset",
@@ -8580,6 +8603,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "profile",
@@ -8625,6 +8649,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -8783,6 +8808,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -9169,6 +9195,7 @@
     ],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -11740,6 +11767,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "limit",
@@ -13876,6 +13904,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "evaluation_id",
       "offset",
       "profile",
@@ -13948,6 +13977,7 @@
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
+      "current_status",
       "cursor",
       "evaluation_id",
       "profile",
