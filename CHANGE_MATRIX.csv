@@ -9142,7 +9142,7 @@ files:core:tests/test_mcp_dependency_warnings.py,core,tests/test_mcp_dependency_
 files:core:tests/test_mcp_gap_core_authorization.py,core,tests/test_mcp_gap_core_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_guideline_policy_conflict_envelope.py,core,tests/test_mcp_guideline_policy_conflict_envelope.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_list_by_board_scope.py,core,tests/test_mcp_list_by_board_scope.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_mcp_mockups_copy_lists_board_scope.py,core,tests/test_mcp_mockups_copy_lists_board_scope.py,,MODIFY,M02/R08/K09/K17/A1-09,Compare retained snapshot fields and verify source annotations and governed copies across Board boundaries.
+files:core:tests/test_mcp_mockups_copy_lists_board_scope.py,core,tests/test_mcp_mockups_copy_lists_board_scope.py,,MODIFY,M02/R08/K09/K17/A1-09,Compare retained snapshot fields and verify source annotations and governed copies across Board boundaries. Register the test Resource Gate adapter with each seeded scope for mixed Core and Lite runs.
 files:core:tests/test_mcp_move_ideation_uow_04.py,core,tests/test_mcp_move_ideation_uow_04.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_mutation_granular_permissions.py,core,tests/test_mcp_mutation_granular_permissions.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_native_booleans.py,core,tests/test_mcp_native_booleans.py,,KEEP,DEFAULT KEEP,Baseline preservation

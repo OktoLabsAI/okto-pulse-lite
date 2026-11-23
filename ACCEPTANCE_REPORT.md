@@ -815,8 +815,11 @@ payload, sanitized mockup preview hashes and rejection of direct writes. The
 REST and MCP effective pages shared the same IDs, cursor and selected fields.
 The scoped source run passed 11 cases, and five cases passed against the
 installed wheel. The separate native selections passed 116 architecture and
-29 mockup cases. Twelve architecture and mockup tool entries now point to
-those checks. The crosswalk has 108 rows marked pending under A44.
+29 mockup cases. The mockup fixture now registers its test Resource Gate
+adapter when it seeds the test Board. The combined Core and Lite run then
+passed all 40 cases, including the three that had failed because the fixture
+depended on the order of test initialization. Twelve tool entries now point
+to these checks. The crosswalk has 108 rows marked pending under A44.
 [Architecture and mockup transport evidence](inventory/r5-architecture-resource-transport.json).
 
 The default board configuration history carries the native MCP page contract

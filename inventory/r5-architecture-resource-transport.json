@@ -71,7 +71,18 @@
       "test_same_board_copy_mockup_crud_and_lists_remain_functional"
     ],
     "all_passed_in_isolated_native_run": true,
-    "combined_junit_sha256": "d58d9a046a32cb963c72f8727f693563aa794188ab08f57b97f16271ea5a3941"
+    "combined_junit_sha256": "d58d9a046a32cb963c72f8727f693563aa794188ab08f57b97f16271ea5a3941",
+    "fix": "The scope_graph fixture registers the test Resource Gate adapter when seeding each disposable two-board graph.",
+    "reconciled_mixed_run": {
+      "passed": 40,
+      "failed": 0,
+      "junit_sha256": "f92afca63a2d206007dc7dc12cb2eebdde159d0de9f3a77853a3f2b9a9b66973"
+    },
+    "focused_mixed_order_run": {
+      "passed": 7,
+      "failed": 0,
+      "junit_sha256": "c82cd206212180adeb512c887a1b0e859f044a108acb722a75ed3faaafde7dd9"
+    }
   },
   "card_snapshot_read": {
     "original_failure": "UNSUPPORTED_ACTION with resource_scope_unsupported after a successful native REST copy",

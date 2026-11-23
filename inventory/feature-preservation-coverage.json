@@ -39878,7 +39878,8 @@
     "files:core:tests/test_mcp_mockups_copy_lists_board_scope.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-rest-boundary-verification.json"
+        "inventory/r5-retained-rest-boundary-verification.json",
+        "inventory/r5-architecture-resource-transport.json"
       ]
     },
     "files:core:tests/test_mcp_move_ideation_uow_04.py": {

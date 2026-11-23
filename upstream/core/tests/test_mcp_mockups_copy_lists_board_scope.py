@@ -40,6 +40,7 @@ from core.application.use_cases.mcp_mockups_copy_lists import (
     McpUpdateScreenMockupUseCase,
 )
 from core.mcp import server as mcp_server
+from core.ports.relational_services import register_resource_gate_adapter_factory
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,
@@ -63,6 +64,7 @@ from sqlalchemy_test_models import (
     StoryStatus,
     Topic,
 )
+from sqlalchemy_test_resource_gate_service import TestSqlAlchemyResourceGateAdapter as ResourceGateFixtureAdapter
 from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWorkFactory
 
 
@@ -174,6 +176,7 @@ async def test_list_mockups_defaults_to_bounded_summary_and_pages_stably() -> No
 
 @pytest.fixture
 async def scope_graph(db_factory):
+    register_resource_gate_adapter_factory(ResourceGateFixtureAdapter)
     suffix = uuid.uuid4().hex[:8]
     ids = {
         "board_a": f"mock-scope-a-{suffix}",

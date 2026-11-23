@@ -2191,7 +2191,7 @@ FILE_DELTAS = {
         "M02/M11/R08/K17", "Seed valid cognitive ledger rows and verify skip, reopen, debt protection and filtered REST/MCP verdicts.",
     ),
     ("core", "tests/test_mcp_mockups_copy_lists_board_scope.py"): (
-        "M02/R08/K09/K17/A1-09", "Compare retained snapshot fields and verify source annotations and governed copies across Board boundaries.",
+        "M02/R08/K09/K17/A1-09", "Compare retained snapshot fields and verify source annotations and governed copies across Board boundaries. Register the test Resource Gate adapter with each seeded scope for mixed Core and Lite runs.",
     ),
     **{
         ("core", f"tests/{name}"): (
