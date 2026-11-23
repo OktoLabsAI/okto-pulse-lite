@@ -69,10 +69,10 @@ behavioral and cross-surface evidence.
 
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
-fixed sources and a new process per group of whole test files. It collected
-7,860 cases across 33 groups under the broad test selection. The first twenty-three
-groups recorded 5,533 passes, 50 failures and three skips in 5,586 cases.
-All 50 failed cases passed their targeted retests. The twenty-fourth group has started.
+fixed sources and a new process per group of whole test files. The broad selection finished all
+33 groups with 7,784 passes, 73 failures and three skips in 7,860 cases.
+Targeted retests have passed for 50 frozen failures from the first 23 groups
+and three from group 24. Reconciliation of the other 20 late-group failures is open.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -172,6 +172,12 @@ Mixed reports retained criterion-specific proof, partial telemetry earned
 no coverage, and a freshly signed report for the older scenario could
 not satisfy the revised scope. Both variants of the graph endpoint
 case passed in independent runs of the tags and Lite.
+In group 24, the partial-coverage fixture now reserves and publishes native
+verification before asserting inherited business-rule coverage, unexecuted
+integration scenarios, and REST and native MCP agreement. The fixed source
+and isolated wheel passed. The graph clean rebuild passed the original test
+on both tags and Lite. The current unified distribution identity test passed
+from source and the installed wheel.
 [Community qualification](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,

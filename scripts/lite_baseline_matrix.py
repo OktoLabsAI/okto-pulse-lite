@@ -144,6 +144,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_native_verification_context.py": {
+        "test_inherited_br_promoted_ir_and_partial_work_remain_distinct",
+    },
     "tests/test_native_verification_applicability.py": {
         "test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same_edition",
     },
@@ -1414,6 +1417,10 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_native_verification_context.py"): (
+        "K15/K17/A1-04/A1-05",
+        "Reserve and publish native verification before checking the inherited rule, promoted integration requirements and partial delivery over REST and the original MCP service.",
+    ),
     ("community", "tests/test_native_verification_applicability.py"): (
         "K15/K17/A1-05",
         "Reserve and publish native current proof while verifying that a fresh signature for an older scenario cannot satisfy the revised scope.",
@@ -1694,7 +1701,8 @@ FILE_DELTAS = {
         "M01/K15/A1-05", "Publish the real health probe through native verification after its Card and Spec basis is finalized.",
     ),
     ("community", "tests/test_delivery_evidence_integration.py"): (
-        "M01/K15/A1-05", "Allow the shared verification fixture to execute and sign a real product observation.",
+        "M01/K15/A1-05",
+        "Allow the shared verification fixture to sign a real product observation and to reserve and publish proof for the caller's explicit Board and Spec.",
     ),
     ("core", "tests/test_r5_impl3_qa_role_separation.py"): (
         "M03/R02/K15", "Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit.",

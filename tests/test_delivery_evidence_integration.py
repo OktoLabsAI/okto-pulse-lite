@@ -59,35 +59,38 @@ from test_evidence_v2_adapter import (
 )
 
 
-async def reserve_verification(session, scenario_id=SCENARIO['id'], *, actor_id=ACTOR_ID, actor_kind='agent'):
+async def reserve_verification(
+    session, scenario_id=SCENARIO['id'], *,
+    board_id=BOARD_ID, spec_id=SPEC_ID, actor_id=ACTOR_ID, actor_kind='agent',
+):
     """Allocate native authority before a controlled, genuinely signed test run."""
     from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationReservationPort
     from core.domain.verification_currentness import VerificationScope, canonical_scenario_sha256
     from core.ports.verification_currentness import VerificationReservationRequest
     from core.services.test_scenario_lifecycle import compute_test_scenario_semantic_sha256
-    spec = await session.get(Spec, SPEC_ID, populate_existing=True)
+    spec = await session.get(Spec, spec_id, populate_existing=True)
     scenario = next(s for s in spec.test_scenarios if s['id'] == scenario_id)
-    digest = canonical_scenario_sha256(compute_test_scenario_semantic_sha256(board_id=BOARD_ID,
-        spec_id=SPEC_ID, scenario=scenario, acceptance_criteria=spec.acceptance_criteria))
-    request = VerificationReservationRequest(VerificationScope(board_id=BOARD_ID, spec_id=SPEC_ID,
+    digest = canonical_scenario_sha256(compute_test_scenario_semantic_sha256(board_id=board_id,
+        spec_id=spec_id, scenario=scenario, acceptance_criteria=spec.acceptance_criteria))
+    request = VerificationReservationRequest(VerificationScope(board_id=board_id, spec_id=spec_id,
         spec_edition=spec.edition, scenario_id=scenario_id), digest, scenario['verification_method'],
         actor_id, actor_kind, spec.version)
     await session.commit()
     return (await CommunityVerificationReservationPort(build_community_session_factory(session.bind)).reserve(request)).context
 
 
-async def publish_verification(session, evidence, status, *, actor_id=ACTOR_ID, actor_kind='agent'):
+async def publish_verification(session, evidence, status, *, spec_id=SPEC_ID, actor_id=ACTOR_ID, actor_kind='agent'):
     """Use native publication and its summary decision; never seed a passing head."""
     from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
     from core.domain.verification_currentness import result_from_authenticated_evidence
     result = result_from_authenticated_evidence(evidence, actor_id=actor_id, actor_kind=actor_kind)
-    spec = await session.get(Spec, SPEC_ID, populate_existing=True)
+    spec = await session.get(Spec, spec_id, populate_existing=True)
     accepted = await CommunityVerificationCurrentnessStore(session).publish(result, evidence=evidence,
         evidence_status=status, expected_spec_version=spec.version)
     if accepted.replace_operational_summary:
         scenarios = [dict(s, status=status, evidence=evidence) if s['id'] == result.context.scenario_id
             else s for s in spec.test_scenarios]
-        await session.execute(update(Spec).where(Spec.id == SPEC_ID).values(test_scenarios=scenarios))
+        await session.execute(update(Spec).where(Spec.id == spec_id).values(test_scenarios=scenarios))
     await session.commit()
     return accepted.acceptance
 

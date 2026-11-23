@@ -12,10 +12,12 @@ from test_delivery_progress import command
 from pulse_lite.adapters.sqlalchemy_models import Card, Spec, ArchitectureClassificationReceiptRow
 from pulse_lite.adapters.sqlalchemy_delivery_evidence import CommunityDeliveryEvidenceStore
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
 from core.application.use_cases.requirement_verification import (
     GetRequirementVerificationCommand, GetRequirementVerificationUseCase,
 )
 from core.domain.requirement_verification import requirement_verification_digest
+from core.ports.verification_currentness import register_verification_currentness_store_factory
 
 adopted_context = reads.adopted_context
 classified_context = reads.classified_context
@@ -25,6 +27,7 @@ classified_context = reads.classified_context
 @pytest.mark.parametrize("adopted_context", ["native_schema"], indirect=True)
 async def test_inherited_br_promoted_ir_and_partial_work_remain_distinct(classified_context, tmp_path, monkeypatch):
     db = classified_context
+    register_verification_currentness_store_factory(CommunityVerificationCurrentnessStore)
     await reads.seed(db)
     await reads.seed_plan(db)
     batch = await classification.batch_for(db, disposition="promote_to_ir")
@@ -281,6 +284,11 @@ async def add_authenticated_partial_coverage(db, store, tmp_path):
     scenarios[0]["verification_method"] = "demonstration"
     digest = compute_test_scenario_semantic_sha256(
         board_id="board", spec_id="spec", scenario=scenarios[0], acceptance_criteria=spec.acceptance_criteria)
+    await db.execute(update(Spec).where(Spec.id == "spec").values(test_scenarios=scenarios))
+    await db.commit()
+    context = await evidence.reserve_verification(
+        db, "ts", board_id="board", spec_id="spec", actor_id="agent-1",
+    )
     value = report("demonstration")
     await bind_report_sources(db, value)
     value["observed_at"] = datetime.now(timezone.utc).isoformat()
@@ -291,10 +299,12 @@ async def add_authenticated_partial_coverage(db, store, tmp_path):
     }]
     native = CommunityEvidenceLedger(evidence_root=tmp_path / "partial-proof")
     issued = await CommunityTestVerificationReportIssuer(ledger=native).admit(TestVerificationReportRequest(
-        board_id="board", spec_id="spec", scenario_id="ts", scenario_sha256=digest, actor_id="agent-1", report=value))
+        board_id="board", spec_id="spec", scenario_id="ts", scenario_sha256=digest,
+        actor_id="agent-1", report=value, verification_context=context))
     register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=native))
-    scenarios[0].update(status="passed", evidence=dict(issued.evidence))
-    await db.execute(update(Spec).where(Spec.id == "spec").values(test_scenarios=scenarios))
+    await evidence.publish_verification(
+        db, dict(issued.evidence), "passed", spec_id="spec", actor_id="agent-1",
+    )
     await db.execute(update(Card).where(Card.id.in_(["implementation-card", "test-card"])).values(status="done"))
     await db.commit()
     shared = dict(board_id="board", spec_id="spec", expected_spec_edition=spec.edition,

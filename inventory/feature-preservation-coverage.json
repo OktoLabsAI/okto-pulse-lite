@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26505,
-    "MODIFY": 3823,
+    "KEEP": 26503,
+    "MODIFY": 3825,
     "REMOVE": 3
   },
   "surfaces": {
@@ -29788,8 +29788,10 @@
       ]
     },
     "files:community:tests/test_native_verification_context.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_offset_int64_rest_boundaries.py": {
       "disposition": "KEEP",
@@ -64661,8 +64663,10 @@
       ]
     },
     "test_baseline:community:tests/test_native_verification_context.py#test_inherited_br_promoted_ir_and_partial_work_remain_distinct": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_offset_int64_rest_boundaries.py#test_rest_lists_accept_the_maximum_valid_offset": {
       "disposition": "KEEP",

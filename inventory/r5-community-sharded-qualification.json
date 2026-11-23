@@ -1,5 +1,5 @@
 {
-  "scope": "Community qualification through the twenty-third completed shard. Each observed failure through this checkpoint passed its targeted R5 retest. The twenty-fourth shard has started.",
+  "scope": "The frozen Community run has ended for the broad 7,860-case selector. The original 73 failures and three skips remain in its results. Independent retests have passed for the first 50 frozen failures and three cases from group 24. Reconciliation of the other 20 late-group failures and edition-wide qualification remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -1563,11 +1563,435 @@
         }
       }
     },
-    "twenty_fourth_started_shard": {
-      "event": "shard_started",
-      "pid": 47684,
-      "shard": "24",
-      "expected": 253
+    "completed_shard_results": {
+      "tests": 7860,
+      "failures": 73,
+      "errors": 0,
+      "skipped": 3,
+      "passed": 7784,
+      "groups_finished": 33,
+      "successful_exit": false,
+      "terminal_events": {
+        "path": "D:/tmp/r5q/run2/events.jsonl",
+        "sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38"
+      }
+    },
+    "groups_twenty_four_to_thirty_three": {
+      "24": {
+        "event": "shard_finished",
+        "pid": 47684,
+        "exit": 1,
+        "seconds": 2015.937,
+        "output_sha256": "bc46bd9619ade95d44f31cbffb23312bb14cd4c48ebbee3d2af0fb42e632e1f2",
+        "shard": "24",
+        "expected": 253,
+        "junit_sha256": "c7cbbf8ea67a76e2959a26f35084c059eff7739993cd8eb5393654228090c7d4",
+        "results": {
+          "tests": 253,
+          "failures": 4,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit": {
+          "path": "D:/tmp/r5q/run2/24.xml",
+          "sha256": "c7cbbf8ea67a76e2959a26f35084c059eff7739993cd8eb5393654228090c7d4"
+        },
+        "output": {
+          "path": "D:/tmp/r5q/run2/24.log",
+          "sha256": "bc46bd9619ade95d44f31cbffb23312bb14cd4c48ebbee3d2af0fb42e632e1f2"
+        }
+      },
+      "25": {
+        "event": "shard_finished",
+        "pid": 29548,
+        "exit": 1,
+        "seconds": 602.469,
+        "output_sha256": "7fd8faac823d3ba62ed6e37a5f70c26d74faf063def14dd9f2938ac5fcaac79e",
+        "shard": "25",
+        "expected": 227,
+        "junit_sha256": "5bd514addcb2a9a48809de849de53337085d5ac03c1fa6088deff9644e9f68ed",
+        "results": {
+          "tests": 227,
+          "failures": 7,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit": {
+          "path": "D:/tmp/r5q/run2/25.xml",
+          "sha256": "5bd514addcb2a9a48809de849de53337085d5ac03c1fa6088deff9644e9f68ed"
+        },
+        "output": {
+          "path": "D:/tmp/r5q/run2/25.log",
+          "sha256": "7fd8faac823d3ba62ed6e37a5f70c26d74faf063def14dd9f2938ac5fcaac79e"
+        }
+      },
+      "26": {
+        "event": "shard_finished",
+        "pid": 33432,
+        "exit": 1,
+        "seconds": 475.172,
+        "output_sha256": "90e0ce7d3db6c5c171718b8449e93effa521465c5b1844bef6dedd75c401c63b",
+        "shard": "26",
+        "expected": 230,
+        "junit_sha256": "ff30b32174525e967609f9dea4e9d3297506ac844cbc58c817b193e6dfeea71b",
+        "results": {
+          "tests": 230,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit": {
+          "path": "D:/tmp/r5q/run2/26.xml",
+          "sha256": "ff30b32174525e967609f9dea4e9d3297506ac844cbc58c817b193e6dfeea71b"
+        },
+        "output": {
+          "path": "D:/tmp/r5q/run2/26.log",
+          "sha256": "90e0ce7d3db6c5c171718b8449e93effa521465c5b1844bef6dedd75c401c63b"
+        }
+      },
+      "27": {
+        "event": "shard_finished",
+        "pid": 37968,
+        "exit": 1,
+        "seconds": 159.015,
+        "output_sha256": "787740d5b5b018bf016b5fcdfeb4254e5b90ae4dc5880a05e648af78cbd1aebb",
+        "shard": "27",
+        "expected": 244,
+        "junit_sha256": "347f659b538148ab8b6df426a52a7c2b1dc4024609c8c6092730eb3b4d21fe12",
+        "results": {
+          "tests": 244,
+          "failures": 2,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit": {
+          "path": "D:/tmp/r5q/run2/27.xml",
+          "sha256": "347f659b538148ab8b6df426a52a7c2b1dc4024609c8c6092730eb3b4d21fe12"
+        },
+        "output": {
+          "path": "D:/tmp/r5q/run2/27.log",
+          "sha256": "787740d5b5b018bf016b5fcdfeb4254e5b90ae4dc5880a05e648af78cbd1aebb"
+        }
+      },
+      "28": {
+        "event": "shard_finished",
+        "pid": 34368,
+        "exit": 1,
+        "seconds": 288.266,
+        "output_sha256": "45403fcfc6826416ae09ec80085f301a789715567c68d336b30842c859343383",
+        "shard": "28",
+        "expected": 240,
+        "junit_sha256": "b913378292bb51c401d2f38ef479f1ba7be0cddf9d925189b895557252f18ac4",
+        "results": {
+          "tests": 240,
+          "failures": 6,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit": {
+          "path": "D:/tmp/r5q/run2/28.xml",
+          "sha256": "b913378292bb51c401d2f38ef479f1ba7be0cddf9d925189b895557252f18ac4"
+        },
+        "output": {
+          "path": "D:/tmp/r5q/run2/28.log",
+          "sha256": "45403fcfc6826416ae09ec80085f301a789715567c68d336b30842c859343383"
+        }
+      },
+      "29": {
+        "event": "shard_finished",
+        "pid": 47100,
+        "exit": 0,
+        "seconds": 249.062,
+        "output_sha256": "5fe4cfa460e0fb579506260625db7fbcb3f9e85698110bf729141dd899106c07",
+        "shard": "29",
+        "expected": 247,
+        "junit_sha256": "e80f816558752540113a47f935c20c81c9e4d90c8ad7712f5c19a3ed01801493",
+        "results": {
+          "tests": 247,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit": {
+          "path": "D:/tmp/r5q/run2/29.xml",
+          "sha256": "e80f816558752540113a47f935c20c81c9e4d90c8ad7712f5c19a3ed01801493"
+        },
+        "output": {
+          "path": "D:/tmp/r5q/run2/29.log",
+          "sha256": "5fe4cfa460e0fb579506260625db7fbcb3f9e85698110bf729141dd899106c07"
+        }
+      },
+      "30": {
+        "event": "shard_finished",
+        "pid": 13420,
+        "exit": 1,
+        "seconds": 497.594,
+        "output_sha256": "f27c81b0c39faec0e97c7269ead7e7bb67aa8e48f30f241a756bb0838f82a8b9",
+        "shard": "30",
+        "expected": 242,
+        "junit_sha256": "43b7b406bd2bc5c98a075d5d6f60e1c929b945594123375a191f5bc75cb86d1c",
+        "results": {
+          "tests": 242,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit": {
+          "path": "D:/tmp/r5q/run2/30.xml",
+          "sha256": "43b7b406bd2bc5c98a075d5d6f60e1c929b945594123375a191f5bc75cb86d1c"
+        },
+        "output": {
+          "path": "D:/tmp/r5q/run2/30.log",
+          "sha256": "f27c81b0c39faec0e97c7269ead7e7bb67aa8e48f30f241a756bb0838f82a8b9"
+        }
+      },
+      "31": {
+        "event": "shard_finished",
+        "pid": 48520,
+        "exit": 0,
+        "seconds": 435.86,
+        "output_sha256": "5a9aa8570587277befdb42c96b5a2d7f0d16c2f4b92a174edac8d77d00416888",
+        "shard": "31",
+        "expected": 258,
+        "junit_sha256": "6477141c6a3c9c5d9472f8ccaded2d836f9674e64d2e34faf638483e9216c5bb",
+        "results": {
+          "tests": 258,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit": {
+          "path": "D:/tmp/r5q/run2/31.xml",
+          "sha256": "6477141c6a3c9c5d9472f8ccaded2d836f9674e64d2e34faf638483e9216c5bb"
+        },
+        "output": {
+          "path": "D:/tmp/r5q/run2/31.log",
+          "sha256": "5a9aa8570587277befdb42c96b5a2d7f0d16c2f4b92a174edac8d77d00416888"
+        }
+      },
+      "32": {
+        "event": "shard_finished",
+        "pid": 40324,
+        "exit": 0,
+        "seconds": 326.281,
+        "output_sha256": "2da87c59259c0b7986ff38e44cc66575838d58363a789d222e5e7542a5642230",
+        "shard": "32",
+        "expected": 247,
+        "junit_sha256": "0f3507b50826ccc32041e82f2a3568bd8c31c7456e70856421dbf10ce1f14b26",
+        "results": {
+          "tests": 247,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit": {
+          "path": "D:/tmp/r5q/run2/32.xml",
+          "sha256": "0f3507b50826ccc32041e82f2a3568bd8c31c7456e70856421dbf10ce1f14b26"
+        },
+        "output": {
+          "path": "D:/tmp/r5q/run2/32.log",
+          "sha256": "2da87c59259c0b7986ff38e44cc66575838d58363a789d222e5e7542a5642230"
+        }
+      },
+      "33": {
+        "event": "shard_finished",
+        "pid": 40252,
+        "exit": 0,
+        "seconds": 174.157,
+        "output_sha256": "fbb1b32a4c2e584329ba57a5f04aff1a79e43241fb8172cb95d73efba226419a",
+        "shard": "33",
+        "expected": 86,
+        "junit_sha256": "55047fb1343b1c10ee7d49f40fef04f22e4cad60a86d0eb1aad5a5c6a5bbb474",
+        "results": {
+          "tests": 86,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit": {
+          "path": "D:/tmp/r5q/run2/33.xml",
+          "sha256": "55047fb1343b1c10ee7d49f40fef04f22e4cad60a86d0eb1aad5a5c6a5bbb474"
+        },
+        "output": {
+          "path": "D:/tmp/r5q/run2/33.log",
+          "sha256": "fbb1b32a4c2e584329ba57a5f04aff1a79e43241fb8172cb95d73efba226419a"
+        }
+      }
+    },
+    "late_frozen_failure_nodes": {
+      "24": [
+        "tests/test_native_verification_context.py::test_inherited_br_promoted_ir_and_partial_work_remain_distinct[native_schema]",
+        "tests/test_package_version_adapter.py::test_installed_identity_and_unknown_distribution",
+        "tests/test_projection_materialized_parity.py::test_spec_without_links_preserves_owned_decision_in_clean_rebuild",
+        "tests/test_r05b_community_adapters.py::test_ts_2b099962_deferred_adapters_not_physically_moved"
+      ],
+      "25": [
+        "tests/test_r05d_data_adapters.py::test_ts5_kg_config_effective_values_match",
+        "tests/test_r05e_imp2_community_preservation.py::test_json_evidence_defaults_to_loaded_release_versions",
+        "tests/test_r05e_imp2_community_preservation.py::test_community_functional_preservation_offline",
+        "tests/test_r08c_worker_registry.py::test_r08c_worker_boundary_real_core_and_community_trees_pass",
+        "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc25_instrumentation_samples_and_parity",
+        "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc26_overload_and_resource_isolation",
+        "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc27_safe_diagnostics"
+      ],
+      "26": [
+        "tests/test_release_credential_handoff.py::test_init_preflight_rejects_existing_handoff_before_database_init",
+        "tests/test_release_projection_oracle.py::test_release_projection_oracle_runs_with_current_worker_contract",
+        "tests/test_retired_public_rebuild.py::test_removed_modules_and_console_entrypoint_are_not_distributed"
+      ],
+      "27": [
+        "tests/test_scenario_readiness_currentness.py::test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
+        "tests/test_scenario_verification_method.py::test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation"
+      ],
+      "28": [
+        "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[False-broad-agent-native_schema]",
+        "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[False-separate-reviewer-native_schema]",
+        "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[True-broad-agent-native_schema]",
+        "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[True-separate-reviewer-native_schema]",
+        "tests/test_ska_permission_lineage_adapter.py::test_ska_tests_import_core_from_the_active_sibling_checkout",
+        "tests/test_skb3_semantic_guideline_persistence.py::test_canonical_resource_agent_journey_reassesses_same_edition_subject"
+      ],
+      "30": [
+        "tests/test_spec_takedown_ts17_ts27.py::test_ts21_second_serve_instance_fails_before_worker_or_queue_touch"
+      ]
+    },
+    "early_group_twenty_four_followup": {
+      "scope": "Three frozen failures have a passing targeted retest. The physical adapter path check remains in the pending late-group review.",
+      "verification_context": {
+        "frozen_and_tag_control": "The native issuer refused a report without reserved authority.",
+        "r5_control": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard24-context-control/junit.xml",
+            "sha256": "c19964ef506fd4f65eb2123c18f4652c37b8279885ef89df65d844ce7a502d7d"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard24-context-control/pytest.log",
+            "sha256": "ba41f7ca2eeeee5ac54616132759ed8c513971a82152e8e05f0340eac495cd34"
+          }
+        },
+        "tag_and_version_controls": {
+          "tests": 3,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+          "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard24-context-tag/junit.xml",
+            "sha256": "543ad0f8fa3cccac1d71acdc70dc65decf17a06819d94b85a2a0835299b3f0a8"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard24-context-tag/pytest.log",
+            "sha256": "e77a1082ff58fb03d208bf9cf6e6916580cd706c1706c0351bdb83ab49eff304"
+          }
+        },
+        "reconciled": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard24-context-reconciled2/junit.xml",
+            "sha256": "68f51ef9509a75ff2de860ebf1bc8cf6eb8a56c069e69195f9f5dfb9df87180d"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard24-context-reconciled2/pytest.log",
+            "sha256": "66ecf6e10ab34532af9a547b341c7523728798726bd3a94c1957edb8fa9b2ea0"
+          }
+        },
+        "related_fixture_regression": {
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard24-fixture-regression/junit.xml",
+            "sha256": "14a47e53079bd97143990ca03d3eddf65e7bc7ac201be6e2d48a73dec7da7de1"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard24-fixture-regression/pytest.log",
+            "sha256": "c6e4f4963adc1e1ba1b29dcfc431623808d13e7ec2ffd5b40fb07bf43fa16227"
+          }
+        },
+        "fixture_sources": [
+          {
+            "path": "tests/test_native_verification_context.py",
+            "sha256": "e965bc2f8561a7ae5f9627d50b38b27bdad27647668ebb9dfc7a01e81a3a0ddc"
+          },
+          {
+            "path": "tests/test_delivery_evidence_integration.py",
+            "sha256": "b70d889a31060616623171ca163dfb1d170988c8046b84897ff12f115a1fffab"
+          }
+        ]
+      },
+      "projection_rebuild": {
+        "scope": "The frozen test reported a failed projection batch. Both original pinned and current Lite assertions passed in isolated runs.",
+        "r5": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard24-projection-current/junit.xml",
+            "sha256": "68db2581dc2b4457ccc161b36e3091ecb1485e0a0d892949a41fb49fd5365d21"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard24-projection-current/pytest.log",
+            "sha256": "06789c6d0cb3b00c8c617bb8f5ed99be644200901dbe633a681b78c17db55336"
+          }
+        },
+        "tagged": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard24-projection-tag/junit.xml",
+            "sha256": "6380633db467f050ba5c6198be0de9993652328a699a985bde85551f22bf3778"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard24-projection-tag/pytest.log",
+            "sha256": "182edc05257f17f22ed6f2406cb7ac4b73c60f566dc68515788302be3eb1f822"
+          }
+        }
+      },
+      "package_identity": {
+        "scope": "The frozen assertion expected installed Core metadata. The current fixture checks the unified wheel's metadata and preserves the independent Core composition override.",
+        "r5": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-shard24-package-focused/junit.xml",
+            "sha256": "042e2739175293f1b77c13095e48029f86dcae24ade71243cf07a2d93bc103aa"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-shard24-package-focused/pytest.log",
+            "sha256": "f0917614afd9929c66ebdff716332bdfcd470ccdc1c393cd503c337b354a861a"
+          }
+        }
+      },
+      "installed_context_and_package": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "wheel_source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
+        "wheel_sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08",
+        "junit": {
+          "path": "D:/tmp/r5q/community-shard24-current-installed2/junit.xml",
+          "sha256": "efb0c756f6a609f2663271133d4c9cf45a32e9f058a06b3f1f3880f9ba284e52"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-shard24-current-installed2/pytest.log",
+          "sha256": "34f080a48dd75f0e4bb6b0735808d50ed1fd25a35900a853d828b5f2a6f439d3"
+        }
+      }
     }
   }
 }
