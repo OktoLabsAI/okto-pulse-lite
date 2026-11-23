@@ -9,6 +9,10 @@ work. Use `pulse_next` to inspect unresolved blockers.
 Pass its `transition_revision` as `expected_revision` to `pulse_transition`
 when starting, blocking, resuming or completing a Card.
 
+Read consolidated Task, Test or Bug context via `pulse_read` with
+`target_type: "card"` and `profile: "context"`. Use `context.profile: "full"`
+and `context.context_scope: "gate"` for the bounded readiness view.
+
 For cross-Spec regression coverage, open the Bug's Amendment tab. Select the
 bound Test Card and regression scenario after recording re-executable evidence.
 The coverage confirmation uses eligibility checks.

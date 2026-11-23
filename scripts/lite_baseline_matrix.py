@@ -151,6 +151,7 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_r4_imp4_gate_readiness.py": {"test_spec_validation_gate_absent_when_not_approved"},
     "tests/test_spec_evaluation_rest_parity.py": {
         "test_evaluation_rejected_in_draft", "test_mcp_tool_shares_service_write_path",
     },
@@ -809,7 +810,7 @@ LITE_MCP_FILE_DELTAS = {
     "src/pulse_lite/adapters/lite_mcp_host.py": (
         "_LiteTool, _read, build_lite_mcp_host", "M02/M09/R08/K08/K09/K12/K15/K17/A1-08/A1-14",
         "Preserve the native Knowledge governance rejection and field issues in Lite MCP. "
-        "Dispatch scoped Design System catalog, Spec evaluations and native planning contexts through pulse_read. "
+        "Dispatch scoped Design System catalog, Spec evaluations and native Card and planning contexts through pulse_read. "
         "Advertise author-owned comment and Spec evaluation mutations.",
     ),
 }
@@ -972,6 +973,7 @@ TOPIC_DISCUSSION_TRANSPORT_TEST = "inventory/r5-topic-discussion-transport-parit
 NATIVE_DELETION_TRANSPORT_TEST = "inventory/r5-native-deletion-transport-parity.json"
 SPEC_EVALUATION_TRANSPORT_TEST = "inventory/r5-spec-evaluation-transport-parity.json"
 PLANNING_CONTEXT_TRANSPORT_TEST = "inventory/r5-planning-context-transport-parity.json"
+CARD_CONTEXT_TRANSPORT_TEST = "inventory/r5-card-context-transport-parity.json"
 TOPIC_PATH = "/api/v1/topics/{topic_id}"
 COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
@@ -1794,6 +1796,9 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "tests/test_r4_imp4_gate_readiness.py"): (
+        "M03/M08", "Assert the authorized Spec Validation gate admission from Review and Approved.",
+    ),
     ("core", "tests/test_r5_test2_context_skip_overrides_readonly.py"): (
         "K15/M11", "Seed the cognitive skip through the native ledger item with its required artifact identity.",
     ),
@@ -2726,7 +2731,7 @@ FILE_DELTAS = {
     ("core", "tests/test_task_reviewer_separation.py"): ("M04/M08/R02", "Verify advisory attribution, legacy settings, and refusal of invalid executor history."),
     ("core", "tests/test_add_business_rule_structured_fr.py"): ("M14/R04", "Exercise structured requirement links with the current local operator permissions."),
     ("core", "src/okto_pulse/core/services/default_board_configuration.py"): ("M01/M08/R02", "Document the advisory default for board creation and versioned templates."),
-    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/M09/R02/R08/K09/K12/K15/K17", "Document advisory attribution and share native copy outcomes, default-board version pages, Spec dependency audits, Card dependency reads, evaluation deletion and planning context projections across transports."),
+    ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/M09/M14/R02/R08/K09/K12/K15/K17", "Document advisory attribution and share native copy outcomes, default-board version pages, dependency reads, evaluation deletion and native context across transports. Keep Card context in one read snapshot and scope its dependencies to the Board."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/errors.md"): ("M08/R02", "Document current attribution integrity errors."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/projection_profiles.md"): ("M08/R02", "Describe how to handle the remaining domain blockers."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/spec_gates.md"): ("M08/R02", "Document task validation gates and advisory attribution."),
@@ -3014,6 +3019,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = f"CHECKPOINT native scoped evaluation detail and author-owned deletion; {SPEC_EVALUATION_TRANSPORT_TEST}"
         elif name in {"get_ideation_context", "get_refinement_context", "get_spec_context"}:
             verification = f"CHECKPOINT native planning context profiles, include flags and board scope; {PLANNING_CONTEXT_TRANSPORT_TEST}"
+        elif name == "get_task_context":
+            verification = f"CHECKPOINT native Card context profiles, bounded gate view and one read snapshot; {CARD_CONTEXT_TRANSPORT_TEST}"
         elif destination == "pulse_discovery_save":
             verification = (
                 "CHECKPOINT native writer and field mapping. "

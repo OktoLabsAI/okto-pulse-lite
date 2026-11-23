@@ -7,6 +7,7 @@ import json
 
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
+    CARD_CONTEXT_TRANSPORT_TEST,
     CHECKLIST_TRANSPORT_EVIDENCE,
     DESIGN_SYSTEM_TRANSPORT_TEST,
     NATIVE_DELETION_TRANSPORT_TEST,
@@ -132,6 +133,14 @@ PLANNING_CONTEXT_LITE_FIELDS = {
         **({"include_superseded": "context.include_superseded"} if kind == "spec" else {}),
     }
     for kind in ("ideation", "refinement", "spec")
+}
+
+CARD_CONTEXT_LITE_FIELDS = {
+    "board_id": "board_id", "card_id": "target_id",
+    **{field: f"context.{field}" for field in (
+        "profile", "context_scope", "include_knowledge", "include_mockups", "include_qa", "include_comments",
+        "include_architecture", "include_superseded",
+    )},
 }
 
 REST_FIELD_VERIFICATION = {
@@ -1060,17 +1069,30 @@ def input_for(models: dict, tools: dict) -> dict:
             "context": closed({
                 "profile": choices("summary", "detail", "full"), "include_knowledge": BOOLEAN,
                 "include_mockups": BOOLEAN, "include_qa": BOOLEAN, "include_architecture": BOOLEAN,
-                "include_superseded": BOOLEAN,
-            }),
+                "include_superseded": BOOLEAN, "include_comments": BOOLEAN, "context_scope": choices("all", "gate"),
+            }, allOf=[{
+                "if": {"properties": {"context_scope": constant("gate")}, "required": ["context_scope"]},
+                "then": {"properties": {"profile": constant("full")}, "required": ["profile"]},
+            }]),
         }, "board_id", "target_type", allOf=[
             {
                 "if": {"properties": {"profile": constant("context")}, "required": ["profile"]},
                 "then": {
-                    "properties": {"target_type": choices("ideation", "refinement", "spec")},
+                    "properties": {"target_type": choices("ideation", "refinement", "spec", "card")},
                     "required": ["target_id"],
                     "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
-                    "if": {"properties": {"target_type": choices("ideation", "refinement")}},
-                    "then": {"properties": {"context": {"not": {"required": ["include_superseded"]}}}},
+                    "allOf": [
+                        {
+                            "if": {"properties": {"target_type": choices("ideation", "refinement")}},
+                            "then": {"properties": {"context": {"not": {"required": ["include_superseded"]}}}},
+                        },
+                        {
+                            "if": {"properties": {"target_type": choices("ideation", "refinement", "spec")}},
+                            "then": {"properties": {"context": {"not": {"anyOf": [
+                                {"required": ["include_comments"]}, {"required": ["context_scope"]},
+                            ]}}}},
+                        },
+                    ],
                 },
                 "else": {"not": {"required": ["context"]}},
             },
@@ -1106,7 +1128,7 @@ def input_for(models: dict, tools: dict) -> dict:
             },
             {
                 "if": {"properties": {"target_type": constant("card")}},
-                "then": {"required": ["profile"], "properties": {"profile": constant("lifecycle")}},
+                "then": {"required": ["profile"], "properties": {"profile": choices("lifecycle", "context")}},
             },
             {
                 "if": {"properties": {"target_type": constant("lineage")}, "required": ["target_type"]},
@@ -1488,6 +1510,15 @@ def output_for() -> dict:
         "projection": closed(projection_metadata, *projection_metadata),
         "resolved_references": {"type": "object"}, "gate_readiness": {"type": "object"},
     }, "id") | {"additionalProperties": True}
+    card_context = closed({
+        "card": closed({"id": IDENTIFIER, "card_type": choices("normal", "test", "bug")}, "id") | {"additionalProperties": True},
+        "context_scope": choices("all", "gate"),
+        "projection": closed({
+            **projection_metadata, "context_scope": choices("all", "gate"), "budget_bytes": REVISION,
+            "content_omitted": BOOLEAN, "truncation_reason": IDENTIFIER,
+        }, *projection_metadata),
+        "gate_readiness": {"type": "object"}, "content_manifest": {"type": "object"},
+    }, "card") | {"additionalProperties": True}
     outcomes = array(ref("LiteGateResult"))
     next_guide = closed({
         "target": ref("LiteEntityReference"), "revision": REVISION, "lifecycle": IDENTIFIER,
@@ -1520,7 +1551,7 @@ def output_for() -> dict:
             "result": {"anyOf": [
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"), ref("LiteDesignSystemItem"),
-                planning_context,
+                planning_context, card_context,
                 closed({"evaluation": evaluation_history_item}, "evaluation"), closed(evaluation_page, *evaluation_page),
                 closed(resource_save_output(), "resource", "revision", "preview"),
                 closed({"board": ref("BoardSummary"), "effective_policy": ref("BoardSettings")}, "board", "effective_policy"),
@@ -1929,6 +1960,13 @@ def main() -> None:
             diffs[name].update(
                 old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
                 verification=PLANNING_CONTEXT_TRANSPORT_TEST,
+            )
+        if short_name == "get_task_context":
+            if before != CARD_CONTEXT_LITE_FIELDS.keys():
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping=CARD_CONTEXT_LITE_FIELDS,
+                verification=CARD_CONTEXT_TRANSPORT_TEST,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

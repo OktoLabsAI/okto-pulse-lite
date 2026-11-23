@@ -313,6 +313,20 @@ An unavailable Spec Checklist binding is reported in `gate_readiness`
 alongside the planning content.
 [Field mappings and transport evidence](inventory/r5-planning-context-transport-parity.json).
 
+## Card context
+
+Use `pulse_read` with `target_type: "card"`, the Card ID as `target_id`,
+and `profile: "context"` for a Task, Test or Bug. The default native
+projection is `summary`. Supply `context.profile` for `detail` or `full`.
+`context.context_scope: "gate"` requires `context.profile: "full"` and
+returns the bounded readiness view and content manifest. The native include
+flags and `include_superseded` go in `context`.
+
+The response uses a single read snapshot for Card details, its Spec and the
+native gate inputs. The returned `revision` identifies the view. Use the
+separate lifecycle revision for a transition.
+[Field mappings and transport evidence](inventory/r5-card-context-transport-parity.json).
+
 ## Discovery authoring
 
 `pulse_discovery_save` creates or partially updates a Story, Ideation or

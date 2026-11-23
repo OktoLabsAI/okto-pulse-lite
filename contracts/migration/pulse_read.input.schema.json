@@ -141,9 +141,43 @@
         },
         "include_superseded": {
           "type": "boolean"
+        },
+        "include_comments": {
+          "type": "boolean"
+        },
+        "context_scope": {
+          "type": "string",
+          "enum": [
+            "all",
+            "gate"
+          ]
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "context_scope": {
+                "const": "gate"
+              }
+            },
+            "required": [
+              "context_scope"
+            ]
+          },
+          "then": {
+            "properties": {
+              "profile": {
+                "const": "full"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          }
+        }
+      ]
     }
   },
   "additionalProperties": false,
@@ -170,7 +204,8 @@
             "enum": [
               "ideation",
               "refinement",
-              "spec"
+              "spec",
+              "card"
             ]
           }
         },
@@ -191,28 +226,66 @@
             }
           ]
         },
-        "if": {
-          "properties": {
-            "target_type": {
-              "type": "string",
-              "enum": [
-                "ideation",
-                "refinement"
-              ]
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "target_type": {
+                  "type": "string",
+                  "enum": [
+                    "ideation",
+                    "refinement"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "context": {
+                  "not": {
+                    "required": [
+                      "include_superseded"
+                    ]
+                  }
+                }
+              }
             }
-          }
-        },
-        "then": {
-          "properties": {
-            "context": {
-              "not": {
-                "required": [
-                  "include_superseded"
-                ]
+          },
+          {
+            "if": {
+              "properties": {
+                "target_type": {
+                  "type": "string",
+                  "enum": [
+                    "ideation",
+                    "refinement",
+                    "spec"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "context": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "include_comments"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "context_scope"
+                        ]
+                      }
+                    ]
+                  }
+                }
               }
             }
           }
-        }
+        ]
       },
       "else": {
         "not": {
@@ -414,7 +487,11 @@
         ],
         "properties": {
           "profile": {
-            "const": "lifecycle"
+            "type": "string",
+            "enum": [
+              "lifecycle",
+              "context"
+            ]
           }
         }
       }

@@ -246,6 +246,17 @@ the context. The Checklist reports `allowed=false` and a null mode while its
 configuration is unavailable. Reading never initializes or repairs the binding.
 [Field mappings and transport evidence](../inventory/r5-planning-context-transport-parity.json).
 
+## Card context
+
+The legacy `card_id` becomes `target_id` under `pulse_read` with
+`target_type=card` and `profile=context`. The old projection, scope and
+include flags move under `context`. `full` with `context_scope=gate`
+retains the native 32 KiB payload limit and the omitted-content manifest.
+Card, Spec, history and dependency projections share a read snapshot. A
+Card with a foreign Spec is unavailable in this view. Dependencies shown
+in the view are scoped to its Board.
+[Field mappings and transport evidence](../inventory/r5-card-context-transport-parity.json).
+
 ## Installed REST registry and schema diff
 
 The wheel retains the 424 OpenAPI operations and the internal readiness

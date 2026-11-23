@@ -389,6 +389,13 @@ The Spec projection reports a missing Checklist binding as unavailable alongside
 the planning content and keeps its native validation diagnostic.
 [Planning context transport evidence](../inventory/r5-planning-context-transport-parity.json).
 
+The same context profile serves Tasks, Tests and Bugs through the native Card
+projection. The Card, dependency and Spec queries share a single snapshot.
+The native `full` gate-only profile retains its size limit, validation policy
+and content manifest. Foreign Spec references and foreign dependencies are
+excluded from the visible context.
+[Card context transport evidence](../inventory/r5-card-context-transport-parity.json).
+
 The baseline's separate create and update tools for Story, Ideation and
 Refinement now share `pulse_discovery_save`. The Lite transport uses the
 same structured fields and native writers. Story topics are available

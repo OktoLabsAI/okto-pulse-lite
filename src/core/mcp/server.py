@@ -1732,7 +1732,7 @@ async def _gate_select_application_record(
     return records[0] if records else None
 
 
-async def _gate_select_dependencies(services: Any, card_id: str) -> list[Any]:
+async def _gate_select_dependencies(services: Any, card_id: str, board_id: str) -> list[Any]:
     """Resolve dependency identity/state without loading dependent card bodies."""
 
     links = await services.list_application_records(
@@ -1753,7 +1753,7 @@ async def _gate_select_dependencies(services: Any, card_id: str) -> list[Any]:
         await services.list_application_records(
             ApplicationQuery(
                 entity="card",
-                filters=(ApplicationFilter("id", "in", dependency_ids),),
+                filters=(ApplicationFilter("id", "in", dependency_ids), ApplicationFilter("board_id", "eq", board_id)),
                 select_fields=("id", "title", "status"),
             )
         )
@@ -1984,7 +1984,7 @@ def _mcp_entity_not_found_error(exc: Any) -> str:
     return json.dumps({"error": f"{exc.entity_type} not found"})
 
 
-def _planning_context_uow(actor: ActorContext, existing: PulseUnitOfWork | None):
+def _entity_context_uow(actor: ActorContext, existing: PulseUnitOfWork | None):
     if existing is not None:
         return nullcontext(existing)
     return get_unit_of_work_factory_for_mcp()(actor=actor)
@@ -3662,8 +3662,36 @@ async def okto_pulse_get_task_context(
     perm_err = check_permission(ctx.permissions, "board.read")
     if perm_err:
         return _perm_error(perm_err)
+
+    from core.inbound.mcp_adapter import MCPAdapterContract
+
+    return await read_native_card_context(
+        board_id, card_id, actor=MCPAdapterContract.actor(ctx, board_id=board_id),
+        include_knowledge=include_knowledge, include_mockups=include_mockups,
+        include_qa=include_qa, include_comments=include_comments,
+        include_architecture=include_architecture, include_superseded=include_superseded,
+        profile=profile, context_scope=context_scope,
+    )
+
+
+async def read_native_card_context(
+    board_id: str,
+    card_id: str,
+    *,
+    actor: ActorContext,
+    uow: PulseUnitOfWork | None = None,
+    include_knowledge: bool = True,
+    include_mockups: bool = True,
+    include_qa: bool = True,
+    include_comments: bool = True,
+    include_architecture: bool = True,
+    include_superseded: bool = False,
+    profile: str = "summary",
+    context_scope: str = "all",
+) -> str:
+    """Project Card details and readiness from one read snapshot."""
     can_read_task_validations = (
-        check_permission(ctx.permissions, "card.validation.read") is None
+        check_permission(actor.permissions, "card.validation.read") is None
     )
 
     from core.mcp.projection_envelope import (
@@ -3701,12 +3729,10 @@ async def okto_pulse_get_task_context(
     _gate_scope = _resolved_context_scope == "gate"
     _gate_manifest_inventory: dict[str, dict[str, Any]] = {}
 
-    from core.inbound.mcp_adapter import MCPAdapterContract
-
-    actor = MCPAdapterContract.actor(ctx, board_id=board_id)
     if actor.board_id != board_id:
         return json.dumps({"error": "Card not found"})
-    async with get_unit_of_work_factory_for_mcp()(actor=actor) as uow:
+    async with _entity_context_uow(actor, uow) as uow:
+        await uow.begin_consistent_read()
         card_service = uow.services.cards
         card = (
             await _gate_select_application_record(
@@ -3721,6 +3747,27 @@ async def okto_pulse_get_task_context(
 
         if not card or card.board_id != board_id:
             return json.dumps({"error": "Card not found"})
+        spec = None
+        if card.spec_id:
+            spec_service = uow.services.specs
+            _gate_spec_select_fields = _TASK_GATE_SPEC_SELECT_FIELDS
+            if _gate_scope and card.test_scenario_ids:
+                _gate_spec_select_fields += ("test_scenarios",)
+            if _gate_scope and card.card_type and card.card_type.value == "test":
+                _gate_spec_select_fields += ("acceptance_criteria",)
+            spec = (
+                await _gate_select_application_record(
+                    uow.services,
+                    entity="spec",
+                    record_id=card.spec_id,
+                    select_fields=_gate_spec_select_fields,
+                )
+                if _gate_scope
+                else await spec_service.get_spec(card.spec_id)
+            )
+            if spec is None or spec.board_id != board_id:
+                return json.dumps({"error": "Card not found"})
+
         _gate_validations: list[dict[str, Any]] = []
         _gate_validation_count = 0
         if _gate_scope and can_read_task_validations:
@@ -3809,7 +3856,7 @@ async def okto_pulse_get_task_context(
             if (
                 _inc_architecture
                 and _mcp_check_architecture_permission(
-                    ctx.permissions,
+                    actor.permissions,
                     "card",
                     "read",
                 )
@@ -3850,7 +3897,7 @@ async def okto_pulse_get_task_context(
         card_architecture_designs: list[dict[str, Any]] = []
         if _inc_architecture and not _gate_scope:
             card_architecture_designs = await _mcp_architecture_for_parent(
-                uow.services, "card", card_id, permissions=ctx.permissions
+                uow.services, "card", card_id, permissions=actor.permissions
             )
             result["card"]["architecture_designs"] = card_architecture_designs
 
@@ -3879,265 +3926,243 @@ async def okto_pulse_get_task_context(
 
         # Dependencies
         deps = (
-            await _gate_select_dependencies(uow.services, card_id)
+            await _gate_select_dependencies(uow.services, card_id, board_id)
             if _gate_scope
-            else await card_service.get_dependencies(card_id)
+            else [dep for dep in await card_service.get_dependencies(card_id) if dep.board_id == board_id]
         )
-        await uow.commit()
         if deps:
             result["card"]["depends_on"] = [
                 {"id": d.id, "title": d.title, "status": d.status.value} for d in deps
             ]
 
-        # Spec context (the core of task context)
-        spec = None
         spec_architecture_designs: list[dict[str, Any]] = []
         linked_scenarios: list[Any] = []
-        if card.spec_id:
-            spec_service = uow.services.specs
-            _gate_spec_select_fields = _TASK_GATE_SPEC_SELECT_FIELDS
-            if _gate_scope and card.test_scenario_ids:
-                _gate_spec_select_fields += ("test_scenarios",)
-            if _gate_scope and card.card_type and card.card_type.value == "test":
-                _gate_spec_select_fields += ("acceptance_criteria",)
-            spec = (
-                await _gate_select_application_record(
-                    uow.services,
-                    entity="spec",
-                    record_id=card.spec_id,
-                    select_fields=_gate_spec_select_fields,
+        if spec:
+            if _inc_kb and not _gate_scope:
+                try:
+                    spec = await project_effective_knowledge(
+                        uow.services,
+                        spec,
+                        target_type="spec",
+                    )
+                except (
+                    KnowledgePropagationPortError,
+                    KnowledgePropagationServiceError,
+                ) as exc:
+                    return _knowledge_propagation_error(exc)
+            if _gate_scope:
+                spec_data = {
+                    "id": spec.id,
+                    "title": spec.title,
+                    "status": spec.status.value,
+                    "edition": int(getattr(spec, "edition", 1) or 1),
+                    "version": spec.version,
+                }
+                for _path, _field in (
+                    ("spec.description", "description"),
+                    ("spec.context", "context"),
+                    ("spec.functional_requirements", "functional_requirements"),
+                    ("spec.technical_requirements", "technical_requirements"),
+                    ("spec.acceptance_criteria", "acceptance_criteria"),
+                    ("spec.test_scenarios", "test_scenarios"),
+                    ("spec.business_rules", "business_rules"),
+                    ("spec.api_contracts", "api_contracts"),
+                ):
+                    _gate_manifest_inventory[_path] = (
+                        _gate_content_section_metadata(
+                            _gate_record_value(spec, _field)
+                        )
+                    )
+
+                _decisions = _gate_record_value(spec, "decisions")
+                _decision_metadata = _gate_content_section_metadata(_decisions)
+                if isinstance(_decisions, list) and not _inc_superseded:
+                    _decision_metadata["item_count"] = sum(
+                        1
+                        for _decision in _decisions
+                        if isinstance(_decision, dict)
+                        and _decision.get("status") in (None, "active")
+                    )
+                    if _decision_metadata["item_count"] == 0:
+                        _decision_metadata["presence"] = "empty"
+                _gate_manifest_inventory["spec.decisions"] = _decision_metadata
+                _decision_presence = _decision_metadata.get("presence")
+                _decisions_markdown_metadata: dict[str, Any] = {
+                    "presence": {
+                        "present": "derivable",
+                        "empty": "empty",
+                    }.get(str(_decision_presence), "unknown"),
+                    "materialization": "not_materialized",
+                    "reason": "derived_render_omitted_from_gate_scope",
+                }
+                if "item_count" in _decision_metadata:
+                    _decisions_markdown_metadata["item_count"] = int(
+                        _decision_metadata["item_count"]
+                    )
+                _gate_manifest_inventory["spec.decisions_markdown"] = (
+                    _decisions_markdown_metadata
                 )
-                if _gate_scope
-                else await spec_service.get_spec(card.spec_id)
-            )
-            await uow.commit()
 
-            if spec:
-                if _inc_kb and not _gate_scope:
-                    try:
-                        spec = await project_effective_knowledge(
-                            uow.services,
-                            spec,
-                            target_type="spec",
+                _ir_allowed = (
+                    _mcp_check_permission(
+                        actor.permissions,
+                        "spec.integration_requirements.read",
+                    )
+                    is None
+                )
+                if _ir_allowed:
+                    _gate_manifest_inventory["spec.integration_requirements"] = (
+                        _gate_content_section_metadata(
+                            _gate_record_value(spec, "integration_requirements")
                         )
-                    except (
-                        KnowledgePropagationPortError,
-                        KnowledgePropagationServiceError,
-                    ) as exc:
-                        return _knowledge_propagation_error(exc)
+                    )
+                _or_allowed = (
+                    _mcp_check_permission(
+                        actor.permissions,
+                        "spec.observability_requirements.read",
+                    )
+                    is None
+                )
+                if _or_allowed:
+                    _gate_manifest_inventory["spec.observability_requirements"] = (
+                        _gate_content_section_metadata(
+                            _gate_record_value(spec, "observability_requirements")
+                        )
+                    )
+                if _inc_mockups:
+                    _gate_manifest_inventory["spec.screen_mockups"] = (
+                        _gate_content_section_metadata(
+                            _gate_record_value(spec, "screen_mockups")
+                        )
+                    )
+                if (
+                    _inc_architecture
+                    and _mcp_check_architecture_permission(
+                        actor.permissions,
+                        "spec",
+                        "read",
+                    )
+                    is None
+                ):
+                    _gate_manifest_inventory["spec.architecture_designs"] = (
+                        _gate_content_section_metadata()
+                    )
+                if _inc_qa:
+                    _gate_manifest_inventory["spec.qa_items"] = (
+                        _gate_content_section_metadata()
+                    )
+                if _inc_kb:
+                    _gate_manifest_inventory["spec.knowledge_bases"] = (
+                        _gate_content_section_metadata()
+                    )
+            else:
+                spec_data = {
+                    "id": spec.id,
+                    "title": spec.title,
+                    "description": spec.description,
+                    "context": spec.context,
+                    "status": spec.status.value,
+                    "edition": int(getattr(spec, "edition", 1) or 1),
+                    "version": spec.version,
+                    "functional_requirements": spec.functional_requirements or [],
+                    "technical_requirements": spec.technical_requirements or [],
+                    "acceptance_criteria": spec.acceptance_criteria or [],
+                    "test_scenarios": spec.test_scenarios or [],
+                    "business_rules": spec.business_rules or [],
+                    "api_contracts": _project_api_contracts(spec.api_contracts),
+                    "decisions": _filter_decisions_by_status(
+                        getattr(spec, "decisions", None) or [],
+                        include_superseded=_inc_superseded,
+                    ),
+                    "decisions_stats": _decisions_stats(
+                        getattr(spec, "decisions", None) or []
+                    ),
+                    "decisions_markdown": _render_decisions_markdown(
+                        getattr(spec, "decisions", None) or [],
+                        include_superseded=_inc_superseded,
+                    ),
+                }
+                if (
+                    _mcp_check_permission(
+                        actor.permissions,
+                        "spec.integration_requirements.read",
+                    )
+                    is None
+                ):
+                    spec_data["integration_requirements"] = (
+                        getattr(spec, "integration_requirements", None) or []
+                    )
+                if (
+                    _mcp_check_permission(
+                        actor.permissions,
+                        "spec.observability_requirements.read",
+                    )
+                    is None
+                ):
+                    spec_data["observability_requirements"] = (
+                        getattr(spec, "observability_requirements", None) or []
+                    )
+
+                if _inc_mockups and spec.screen_mockups:
+                    spec_data["screen_mockups"] = spec.screen_mockups
+
+                if _inc_architecture:
+                    spec_architecture_designs = await _mcp_architecture_for_parent(
+                        uow.services, "spec", spec.id, permissions=actor.permissions
+                    )
+                    spec_data["architecture_designs"] = spec_architecture_designs
+
+                if _inc_qa:
+                    spec_data["qa_items"] = [
+                        {
+                            "id": q.id,
+                            "question": q.question,
+                            "answer": q.answer,
+                            "asked_by": q.asked_by,
+                            "answered_by": q.answered_by,
+                        }
+                        for q in (spec.qa_items or [])
+                    ]
+
+                if _inc_kb:
+                    spec_data["knowledge_bases"] = [
+                        _serialize_knowledge_base(kb)
+                        for kb in (spec.knowledge_bases or [])
+                    ]
+
+            result["spec"] = spec_data
+
+            # Card-own knowledge bases (JSON field)
+            if not _gate_scope and _inc_kb and card.knowledge_bases:
+                result["card_knowledge_bases"] = [
+                    _serialize_knowledge_base(kb) for kb in card.knowledge_bases
+                ]
+
+            # Filter test scenarios relevant to this card
+            if card.test_scenario_ids and spec.test_scenarios:
+                linked_scenarios = [
+                    ts
+                    for ts in spec.test_scenarios
+                    if ts.get("id") in card.test_scenario_ids
+                ]
+                result["my_test_scenarios"] = (
+                    [
+                        {
+                            key: scenario[key]
+                            for key in ("id", "title", "status", "evidence_present")
+                            if key in scenario
+                        }
+                        if isinstance(scenario, Mapping)
+                        else scenario
+                        for scenario in linked_scenarios
+                    ]
+                    if _gate_scope
+                    else linked_scenarios
+                )
                 if _gate_scope:
-                    spec_data = {
-                        "id": spec.id,
-                        "title": spec.title,
-                        "status": spec.status.value,
-                        "edition": int(getattr(spec, "edition", 1) or 1),
-                        "version": spec.version,
-                    }
-                    for _path, _field in (
-                        ("spec.description", "description"),
-                        ("spec.context", "context"),
-                        ("spec.functional_requirements", "functional_requirements"),
-                        ("spec.technical_requirements", "technical_requirements"),
-                        ("spec.acceptance_criteria", "acceptance_criteria"),
-                        ("spec.test_scenarios", "test_scenarios"),
-                        ("spec.business_rules", "business_rules"),
-                        ("spec.api_contracts", "api_contracts"),
-                    ):
-                        _gate_manifest_inventory[_path] = (
-                            _gate_content_section_metadata(
-                                _gate_record_value(spec, _field)
-                            )
-                        )
-
-                    _decisions = _gate_record_value(spec, "decisions")
-                    _decision_metadata = _gate_content_section_metadata(_decisions)
-                    if isinstance(_decisions, list) and not _inc_superseded:
-                        _decision_metadata["item_count"] = sum(
-                            1
-                            for _decision in _decisions
-                            if isinstance(_decision, dict)
-                            and _decision.get("status") in (None, "active")
-                        )
-                        if _decision_metadata["item_count"] == 0:
-                            _decision_metadata["presence"] = "empty"
-                    _gate_manifest_inventory["spec.decisions"] = _decision_metadata
-                    _decision_presence = _decision_metadata.get("presence")
-                    _decisions_markdown_metadata: dict[str, Any] = {
-                        "presence": {
-                            "present": "derivable",
-                            "empty": "empty",
-                        }.get(str(_decision_presence), "unknown"),
-                        "materialization": "not_materialized",
-                        "reason": "derived_render_omitted_from_gate_scope",
-                    }
-                    if "item_count" in _decision_metadata:
-                        _decisions_markdown_metadata["item_count"] = int(
-                            _decision_metadata["item_count"]
-                        )
-                    _gate_manifest_inventory["spec.decisions_markdown"] = (
-                        _decisions_markdown_metadata
+                    _gate_manifest_inventory["my_test_scenarios"] = (
+                        _gate_content_section_metadata(linked_scenarios)
                     )
-
-                    _ir_allowed = (
-                        _mcp_check_permission(
-                            ctx.permissions,
-                            "spec.integration_requirements.read",
-                        )
-                        is None
-                    )
-                    if _ir_allowed:
-                        _gate_manifest_inventory["spec.integration_requirements"] = (
-                            _gate_content_section_metadata(
-                                _gate_record_value(spec, "integration_requirements")
-                            )
-                        )
-                    _or_allowed = (
-                        _mcp_check_permission(
-                            ctx.permissions,
-                            "spec.observability_requirements.read",
-                        )
-                        is None
-                    )
-                    if _or_allowed:
-                        _gate_manifest_inventory["spec.observability_requirements"] = (
-                            _gate_content_section_metadata(
-                                _gate_record_value(spec, "observability_requirements")
-                            )
-                        )
-                    if _inc_mockups:
-                        _gate_manifest_inventory["spec.screen_mockups"] = (
-                            _gate_content_section_metadata(
-                                _gate_record_value(spec, "screen_mockups")
-                            )
-                        )
-                    if (
-                        _inc_architecture
-                        and _mcp_check_architecture_permission(
-                            ctx.permissions,
-                            "spec",
-                            "read",
-                        )
-                        is None
-                    ):
-                        _gate_manifest_inventory["spec.architecture_designs"] = (
-                            _gate_content_section_metadata()
-                        )
-                    if _inc_qa:
-                        _gate_manifest_inventory["spec.qa_items"] = (
-                            _gate_content_section_metadata()
-                        )
-                    if _inc_kb:
-                        _gate_manifest_inventory["spec.knowledge_bases"] = (
-                            _gate_content_section_metadata()
-                        )
-                else:
-                    spec_data = {
-                        "id": spec.id,
-                        "title": spec.title,
-                        "description": spec.description,
-                        "context": spec.context,
-                        "status": spec.status.value,
-                        "edition": int(getattr(spec, "edition", 1) or 1),
-                        "version": spec.version,
-                        "functional_requirements": spec.functional_requirements or [],
-                        "technical_requirements": spec.technical_requirements or [],
-                        "acceptance_criteria": spec.acceptance_criteria or [],
-                        "test_scenarios": spec.test_scenarios or [],
-                        "business_rules": spec.business_rules or [],
-                        "api_contracts": _project_api_contracts(spec.api_contracts),
-                        "decisions": _filter_decisions_by_status(
-                            getattr(spec, "decisions", None) or [],
-                            include_superseded=_inc_superseded,
-                        ),
-                        "decisions_stats": _decisions_stats(
-                            getattr(spec, "decisions", None) or []
-                        ),
-                        "decisions_markdown": _render_decisions_markdown(
-                            getattr(spec, "decisions", None) or [],
-                            include_superseded=_inc_superseded,
-                        ),
-                    }
-                    if (
-                        _mcp_check_permission(
-                            ctx.permissions,
-                            "spec.integration_requirements.read",
-                        )
-                        is None
-                    ):
-                        spec_data["integration_requirements"] = (
-                            getattr(spec, "integration_requirements", None) or []
-                        )
-                    if (
-                        _mcp_check_permission(
-                            ctx.permissions,
-                            "spec.observability_requirements.read",
-                        )
-                        is None
-                    ):
-                        spec_data["observability_requirements"] = (
-                            getattr(spec, "observability_requirements", None) or []
-                        )
-
-                    if _inc_mockups and spec.screen_mockups:
-                        spec_data["screen_mockups"] = spec.screen_mockups
-
-                    if _inc_architecture:
-                        spec_architecture_designs = await _mcp_architecture_for_parent(
-                            uow.services, "spec", spec.id, permissions=ctx.permissions
-                        )
-                        spec_data["architecture_designs"] = spec_architecture_designs
-
-                    if _inc_qa:
-                        spec_data["qa_items"] = [
-                            {
-                                "id": q.id,
-                                "question": q.question,
-                                "answer": q.answer,
-                                "asked_by": q.asked_by,
-                                "answered_by": q.answered_by,
-                            }
-                            for q in (spec.qa_items or [])
-                        ]
-
-                    if _inc_kb:
-                        spec_data["knowledge_bases"] = [
-                            _serialize_knowledge_base(kb)
-                            for kb in (spec.knowledge_bases or [])
-                        ]
-
-                result["spec"] = spec_data
-
-                # Card-own knowledge bases (JSON field)
-                if not _gate_scope and _inc_kb and card.knowledge_bases:
-                    result["card_knowledge_bases"] = [
-                        _serialize_knowledge_base(kb) for kb in card.knowledge_bases
-                    ]
-
-                # Filter test scenarios relevant to this card
-                if card.test_scenario_ids and spec.test_scenarios:
-                    linked_scenarios = [
-                        ts
-                        for ts in spec.test_scenarios
-                        if ts.get("id") in card.test_scenario_ids
-                    ]
-                    result["my_test_scenarios"] = (
-                        [
-                            {
-                                key: scenario[key]
-                                for key in ("id", "title", "status", "evidence_present")
-                                if key in scenario
-                            }
-                            if isinstance(scenario, Mapping)
-                            else scenario
-                            for scenario in linked_scenarios
-                        ]
-                        if _gate_scope
-                        else linked_scenarios
-                    )
-                    if _gate_scope:
-                        _gate_manifest_inventory["my_test_scenarios"] = (
-                            _gate_content_section_metadata(linked_scenarios)
-                        )
 
         if _gate_scope:
             _gate_manifest_inventory["resolved_references"] = {
@@ -4246,19 +4271,19 @@ async def okto_pulse_get_task_context(
             reviewer_was_executor = await _gate_reviewer_executed_card(
                 uow.services,
                 card_id=card.id,
-                reviewer_id=ctx.agent_id,
+                reviewer_id=actor.actor_id,
             )
             reviewer_card = SimpleNamespace(
                 id=card.id,
                 assignee_id=card.assignee_id,
                 created_by=card.created_by,
                 conclusions=(
-                    ({"author_id": ctx.agent_id},) if reviewer_was_executor else ()
+                    ({"author_id": actor.actor_id},) if reviewer_was_executor else ()
                 ),
             )
         separation = evaluate_task_reviewer_separation(
             board=board_obj,
-            reviewer_id=ctx.agent_id,
+            reviewer_id=actor.actor_id,
             card=reviewer_card,
         )
         result["reviewer_separation"] = {
@@ -7026,7 +7051,7 @@ async def read_native_ideation_context(
     # The presentation projection still uses the F12 legacy adapter context.
     async with AsyncExitStack() as stack:
         uow = await stack.enter_async_context(
-            _planning_context_uow(actor, uow)
+            _entity_context_uow(actor, uow)
         )
         try:
             ideation = (
@@ -8289,7 +8314,7 @@ async def read_native_refinement_context(
     # The presentation projection still uses the F12 legacy adapter context.
     async with AsyncExitStack() as stack:
         uow = await stack.enter_async_context(
-            _planning_context_uow(actor, uow)
+            _entity_context_uow(actor, uow)
         )
         try:
             refinement = (
@@ -10699,7 +10724,7 @@ async def read_native_spec_context(
     # gate_readiness stay here, NOT pushed into the core).
     async with AsyncExitStack() as stack:
         uow = await stack.enter_async_context(
-            _planning_context_uow(actor, uow)
+            _entity_context_uow(actor, uow)
         )
         try:
             spec = (

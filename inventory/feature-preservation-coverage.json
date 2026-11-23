@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26466,
-    "MODIFY": 3862,
+    "KEEP": 26464,
+    "MODIFY": 3864,
     "REMOVE": 3
   },
   "surfaces": {
@@ -35453,7 +35453,8 @@
         "inventory/r5-spec-dependency-rest.json",
         "inventory/r5-card-dependency-read-rest.json",
         "inventory/r5-spec-evaluation-transport-parity.json",
-        "inventory/r5-planning-context-transport-parity.json"
+        "inventory/r5-planning-context-transport-parity.json",
+        "inventory/r5-card-context-transport-parity.json"
       ]
     },
     "files:core:src/okto_pulse/core/mcp/ska_resource_manifest.py": {
@@ -40699,8 +40700,10 @@
       "evidence": []
     },
     "files:core:tests/test_r4_imp4_gate_readiness.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-card-context-transport-parity.json"
+      ]
     },
     "files:core:tests/test_r4_test2_test_card_gate_behavior.py": {
       "disposition": "KEEP",
@@ -41646,7 +41649,8 @@
         "inventory/r5-design-system-transport-parity.json",
         "inventory/r5-topic-discussion-transport-parity.json",
         "inventory/r5-spec-evaluation-transport-parity.json",
-        "inventory/r5-planning-context-transport-parity.json"
+        "inventory/r5-planning-context-transport-parity.json",
+        "inventory/r5-card-context-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -49398,7 +49402,8 @@
     "mcp_tools:core:okto_pulse_get_task_context": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-card-context-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_task_validation": {
@@ -105584,8 +105589,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_r4_imp4_gate_readiness.py#test_spec_validation_gate_absent_when_not_approved": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-card-context-transport-parity.json"
+      ]
     },
     "test_baseline:core:tests/test_r4_imp4_gate_readiness.py#test_spec_validation_gate_absent_when_not_required": {
       "disposition": "KEEP",

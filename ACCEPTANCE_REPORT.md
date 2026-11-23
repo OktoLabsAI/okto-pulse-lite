@@ -872,9 +872,14 @@ projections. Wire tests compared the defaults, summary, detail and full
 profiles and explicit section filters with the native operations. A Spec
 with an unavailable Checklist binding returned a typed readiness diagnostic
 and its planning context. Context reads used one snapshot and made no commits.
-A44 has 58 rows still pending. The Task context remains open while its
-native mid-read commits are reviewed for compatibility with a read snapshot.
 [Planning context transport evidence](inventory/r5-planning-context-transport-parity.json).
+
+Card contexts now use one snapshot for the original and Lite MCP entry
+points. The runtime test committed a concurrent Spec edit between the Card
+and Spec queries and observed the edit only in the subsequent context read.
+It checked Task, Test and Bug profiles, Board scope, validation visibility
+and the bounded gate manifest. A44 has 57 rows still pending.
+[Card context transport evidence](inventory/r5-card-context-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

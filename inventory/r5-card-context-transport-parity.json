@@ -1,0 +1,133 @@
+{
+  "acceptance": [
+    "A26",
+    "A43",
+    "A44",
+    "A50",
+    "A68",
+    "A82",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M03",
+    "M08",
+    "M09",
+    "M14",
+    "R08",
+    "K09",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "bebfc06d545724c2c4fa118d25f3480893f6c3c36537e9dabf63af687c23bac7",
+  "packaged_members_verified": [
+    "core/mcp/server.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_planning_context.py",
+    "pulse_lite/resources/lite/execution.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_execution_guide": {
+    "name": "execution",
+    "uri": "pulse-lite://guides/execution",
+    "version": 7,
+    "sha256": "6d067175b2667f94f0b5f5161dbe3a7480f681afe588357ef3cd081b0a386b0e",
+    "content_bytes": 1165,
+    "token_budget": 1165,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "pinned_native_context_and_gate_suite": {
+      "passed": 65,
+      "failed": 0,
+      "junit_sha256": "84688fc21b5f09211c0309fdcefef8bb1fca96c84cce0c070a2ab0d8566e9691"
+    },
+    "retained_native_control": {
+      "passed": 70,
+      "failed": 1,
+      "junit_sha256": "ae8e23309b940f2fda75098b62e498f0fa4787a00c28126849149c177a534091"
+    },
+    "missing_public_card_context_before_change": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "96a051ff2ea0fc00195cb6246a4c4a3cc06ace3886e404a10c17bb7d7e91ab15"
+    },
+    "foreign_link_reaches_knowledge_projection_before_scope_check": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "d25817141ba53c1d532e89a099ef07f79ddcfda2c4859dcc4bd4d22163df426b"
+    },
+    "retained_native_context_and_gate_suite": {
+      "passed": 71,
+      "failed": 0,
+      "junit_sha256": "60c1ec0385250ec22abd48d95dd1e7123c3ac717b00aa83c8dc974840d5d816c"
+    },
+    "source_context_and_host_regression": {
+      "passed": 11,
+      "failed": 0,
+      "junit_sha256": "c653f7a933ec101c0e617e46438c7afd9a5a77353093312350cd41b77409b46f"
+    },
+    "installed_context_and_host_regression": {
+      "passed": 11,
+      "failed": 0,
+      "junit_sha256": "3ca898491f4a1ffc3e2928d8912c790ce31a4fe05b006782f17eddc78774a171"
+    }
+  },
+  "runtime_test": "tests/test_lite_mcp_card_context.py::test_card_context_preserves_native_profiles_and_one_snapshot",
+  "observed": [
+    "Seven Task, Test and Bug combinations matched the legacy tool, including summary, detail, full, the bounded gate view, and selected inclusion flags.",
+    "Full includes the native comment and configured validation threshold. The Test gate view reports its native operational semantics and the bounded views stay within 32 KiB with an inventory hash.",
+    "A foreign Board Card and a Card linked to a foreign Spec return the scoped not-found result through both transports. A foreign dependency is excluded. The scoped permission without validation read omits validation history.",
+    "A separate WAL writer committed after the first Card read. The ongoing projection saw the earlier Spec title; the next projection saw the updated title and a new revision. No read committed its unit of work.",
+    "The native gate regression asserts authorized Spec evaluation from Review and Approved, with the other phases retaining their native applicability rules."
+  ],
+  "fixture": "Disposable SQLite and scoped local graph storage. No original stores used.",
+  "operation": {
+    "source": "okto_pulse_get_task_context",
+    "destination": "pulse_read",
+    "selectors": {
+      "target_type": "card",
+      "profile": "context"
+    },
+    "field_mapping": {
+      "board_id": "board_id",
+      "card_id": "target_id",
+      "profile": "context.profile",
+      "context_scope": "context.context_scope",
+      "include_knowledge": "context.include_knowledge",
+      "include_mockups": "context.include_mockups",
+      "include_qa": "context.include_qa",
+      "include_comments": "context.include_comments",
+      "include_architecture": "context.include_architecture",
+      "include_superseded": "context.include_superseded"
+    },
+    "required_legacy_fields": [
+      "board_id",
+      "card_id"
+    ],
+    "native_defaults": {
+      "include_knowledge": true,
+      "include_mockups": true,
+      "include_qa": true,
+      "include_comments": true,
+      "include_architecture": true,
+      "include_superseded": false,
+      "profile": "summary",
+      "context_scope": "all"
+    },
+    "legacy_mid_read_commits": 2,
+    "retained_mid_read_commits": 0
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 225,
+    "PENDING": 57,
+    "PASS": 8
+  },
+  "qualification": "Selected Card context coverage. Aggregate A44 and A92 remain open."
+}

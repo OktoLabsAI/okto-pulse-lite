@@ -285,15 +285,18 @@ def test_spec_validation_gate_absent_when_not_required():
     assert block["consistency"]["mismatch"] is False
 
 
-def test_spec_validation_gate_absent_when_not_approved():
-    for status in ("draft", "review", "validated", "in_progress", "done"):
+def test_spec_validation_gate_applies_in_review_and_approved():
+    for status in ("draft", "review", "approved", "validated", "in_progress", "done"):
         block = spec_gate_readiness(
             spec_id="s1",
             spec_status=status,
             require_spec_validation=True,
             cognitive_enforcement_active=False,
         )
-        assert block["active_gates"] == [], status
+        if status in {"review", "approved"}:
+            assert [gate["blocked_transition"] for gate in block["active_gates"]] == [f"{status}->validated"]
+        else:
+            assert block["active_gates"] == [], status
 
 
 def test_spec_checklist_readiness_is_visible_in_draft_without_a_premature_gate():

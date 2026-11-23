@@ -8780,16 +8780,7 @@
       "board_id",
       "profile"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id",
-      "context_scope",
-      "include_architecture",
-      "include_comments",
-      "include_knowledge",
-      "include_mockups",
-      "include_qa",
-      "include_superseded"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "cursor",
@@ -8802,7 +8793,19 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-card-context-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "card_id": "target_id",
+      "profile": "context.profile",
+      "context_scope": "context.context_scope",
+      "include_knowledge": "context.include_knowledge",
+      "include_mockups": "context.include_mockups",
+      "include_qa": "context.include_qa",
+      "include_comments": "context.include_comments",
+      "include_architecture": "context.include_architecture",
+      "include_superseded": "context.include_superseded"
+    }
   },
   "okto_pulse_get_task_validation": {
     "destination": "pulse_next",
