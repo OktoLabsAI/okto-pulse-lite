@@ -28,6 +28,7 @@ from lite_baseline_matrix import (
     PLANNING_HISTORY_TOOLS,
     PLANNING_HISTORY_TRANSPORT_TEST,
     PLANNING_SNAPSHOT_KINDS,
+    QUALITY_TRANSPORT_TEST,
     SPEC_EVALUATION_TRANSPORT_TEST,
     SPEC_COLLECTION_TRANSPORT_TEST,
     SPEC_DETAIL_TRANSPORT_TEST,
@@ -308,6 +309,42 @@ VALIDATION_LITE_FIELDS = {
         "board_id": "board_id",
         "card_id": "target_id with the matching Task, Test or Bug target_type",
         "validation_id": "validation_id",
+    },
+}
+QUALITY_REST_FIELDS = {
+    "get_requirement_lint_preflight": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.spec_id",
+    },
+    "record_requirement_lint": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.spec_id",
+        **{name: f"body.{name}" for name in (
+            "idempotency_key", "expected_subject_version", "expected_subject_edition",
+            "expected_head_revision", "ruleset_digest",
+        )},
+        **{name: f"body.assessment.{name}" for name in ("score", "summary", "findings", "evaluated_rule_count")},
+    },
+    "get_quality_assessment_receipt": {
+        "board_id": "resolved from the authorized receipt subject",
+        "receipt_id": "path.receipt_id",
+    },
+    "set_ideation_ambiguity_gate_skip": {
+        "board_id": "resolved from the authorized Ideation",
+        "ideation_id": "path.ideation_id",
+        "skip_ambiguity_gate": "body.skip_ambiguity_gate submitted by the operator",
+    },
+    "get_publish_health": {},
+}
+QUALITY_REQUIRED_REST_FIELDS = {
+    "get_requirement_lint_preflight": {
+        "query.assessment_kind": "requirement_lint on the quality-assessments alias",
+    },
+    "record_requirement_lint": {"body.assessment_kind": "requirement_lint"},
+    "set_ideation_ambiguity_gate_skip": {
+        "body.reason": "operator's reason",
+        "body.expected_ideation_version": "current technical version",
+        "body.expected_ideation_edition": "current lifecycle edition",
     },
 }
 
@@ -2577,6 +2614,22 @@ def main() -> None:
                 rest_field_mapping=fields,
                 verification=CHECKLIST_TRANSPORT_EVIDENCE,
             )
+        if short_name in QUALITY_REST_FIELDS:
+            fields = QUALITY_REST_FIELDS[short_name]
+            operations, _, _ = VERIFIED_REST_DESTINATIONS[short_name]
+            if before != fields.keys():
+                raise ValueError(f"Incomplete quality REST field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[],
+                rest_operations=[
+                    {"method": method, "path": path}
+                    for method, path in (route.split(":", 1) for route in operations)
+                ],
+                rest_field_mapping=fields,
+                verification=QUALITY_TRANSPORT_TEST,
+            )
+            if short_name in QUALITY_REQUIRED_REST_FIELDS:
+                diffs[name]["rest_required_fields"] = QUALITY_REQUIRED_REST_FIELDS[short_name]
         if short_name in REST_FIELD_VERIFICATION:
             report, fields = REST_FIELD_VERIFICATION[short_name]
             (operation,), _, _ = VERIFIED_REST_DESTINATIONS[short_name]

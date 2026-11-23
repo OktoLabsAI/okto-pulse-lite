@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26464,
-    "MODIFY": 3864,
+    "KEEP": 26462,
+    "MODIFY": 3866,
     "REMOVE": 3
   },
   "surfaces": {
@@ -2617,15 +2617,17 @@
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/quality-assessments": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-quality-and-publish-health-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/requirement-lint": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-quality-and-publish-health-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/execute": {
@@ -4251,7 +4253,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/quality_assessments.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-quality-and-publish-health-transport-parity.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/quality_summary_projection.py": {
       "disposition": "MODIFY",
@@ -27009,7 +27013,9 @@
     },
     "files:community:src/okto_pulse/community/api/quality_assessments.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-quality-and-publish-health-transport-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/quality_summary_projection.py": {
       "disposition": "MODIFY",
@@ -49332,13 +49338,15 @@
     "mcp_tools:core:okto_pulse_get_publish_health": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-quality-and-publish-health-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_quality_assessment_receipt": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-quality-and-publish-health-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_refinement": {
@@ -49379,7 +49387,8 @@
     "mcp_tools:core:okto_pulse_get_requirement_lint_preflight": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-quality-and-publish-health-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_requirement_verification": {
@@ -50120,7 +50129,8 @@
     "mcp_tools:core:okto_pulse_record_requirement_lint": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-quality-and-publish-health-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_record_semantic_guideline_assessment_v2": {
@@ -50250,7 +50260,8 @@
     "mcp_tools:core:okto_pulse_set_ideation_ambiguity_gate_skip": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-quality-and-publish-health-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_start_checklist_execution": {

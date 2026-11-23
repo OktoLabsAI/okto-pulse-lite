@@ -149,6 +149,7 @@ class RequirementLintAssessmentInput(BaseModel):
     score: float = Field(ge=0)
     summary: str = Field(min_length=1)
     findings: list[QualityFindingInput] = Field(default_factory=list)
+    evaluated_rule_count: int | None = Field(default=None, ge=1, strict=True)
 
 
 class RecordRequirementLintRequest(BaseModel):
@@ -668,6 +669,7 @@ async def record_requirement_lint(
                     findings=tuple(
                         item.to_domain() for item in data.assessment.findings
                     ),
+                    evaluated_rule_count=data.assessment.evaluated_rule_count,
                 ),
                 actor=RESTAdapterContract.actor(user_id, board_id=board_id),
             )

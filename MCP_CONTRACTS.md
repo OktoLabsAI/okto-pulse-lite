@@ -337,6 +337,25 @@ through `POST /api/v1/cards/{card_id}/validate` and read review history through
 through `GET /api/v1/specs/{spec_id}/validations`.
 [Field mappings and transport evidence](inventory/r5-validation-transport-parity.json).
 
+## Requirement Lint and quality receipts
+
+Read the Spec's edition, revision and ruleset digest through
+`GET /api/v1/specs/{spec_id}/requirement-lint/preflight`. Submit external
+Lint evidence through `POST /api/v1/specs/{spec_id}/requirement-lint` or
+`POST /api/v1/specs/{spec_id}/quality-assessments`. Both accept the
+legacy optional `assessment.evaluated_rule_count`. Omit the count to use
+the capacity derived from the Spec's requirements. Omit `assessment.findings`
+if the legacy call used `null`. Reuse the original idempotency key and payload
+for retries.
+
+Inspect the preserved receipt through
+`GET /api/v1/quality-assessment-receipts/{receipt_id}` or page its findings
+through `/findings`. The Ideation ambiguity exception uses the human
+`PATCH /api/v1/ideations/{ideation_id}/ambiguity-gate-skip` control, with
+the current edition and version and an audit reason. The local service
+reports publishing health at `GET /api/v1/metrics/publish-health`.
+[Field mappings and transport evidence](inventory/r5-quality-and-publish-health-transport-parity.json).
+
 ## Spec decomposition evaluations
 
 Use `pulse_read` with `target_type: "spec"`, the Spec ID as `target_id`

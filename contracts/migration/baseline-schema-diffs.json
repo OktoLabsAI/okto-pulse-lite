@@ -7925,7 +7925,14 @@
     "same_envelope_names": [],
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-quality-and-publish-health-transport-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/metrics/publish-health"
+      }
+    ],
+    "rest_field_mapping": {}
   },
   "okto_pulse_get_quality_assessment_receipt": {
     "destination": "REST/UI-only",
@@ -7949,12 +7956,19 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "receipt_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-quality-and-publish-health-transport-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/quality-assessment-receipts/{receipt_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized receipt subject",
+      "receipt_id": "path.receipt_id"
+    }
   },
   "okto_pulse_get_refinement": {
     "destination": "pulse_read",
@@ -8249,12 +8263,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-quality-and-publish-health-transport-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/specs/{spec_id}/requirement-lint/preflight"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/specs/{spec_id}/quality-assessments/preflight"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Spec",
+      "spec_id": "path.spec_id"
+    },
+    "rest_required_fields": {
+      "query.assessment_kind": "requirement_lint on the quality-assessments alias"
+    }
   },
   "okto_pulse_get_requirement_verification": {
     "destination": "REST/UI-only",
@@ -17652,21 +17680,35 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "evaluated_rule_count",
-      "expected_head_revision",
-      "expected_subject_edition",
-      "expected_subject_version",
-      "findings",
-      "idempotency_key",
-      "ruleset_digest",
-      "score",
-      "spec_id",
-      "summary"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-quality-and-publish-health-transport-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/requirement-lint"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/quality-assessments"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Spec",
+      "spec_id": "path.spec_id",
+      "idempotency_key": "body.idempotency_key",
+      "expected_subject_version": "body.expected_subject_version",
+      "expected_subject_edition": "body.expected_subject_edition",
+      "expected_head_revision": "body.expected_head_revision",
+      "ruleset_digest": "body.ruleset_digest",
+      "score": "body.assessment.score",
+      "summary": "body.assessment.summary",
+      "findings": "body.assessment.findings",
+      "evaluated_rule_count": "body.assessment.evaluated_rule_count"
+    },
+    "rest_required_fields": {
+      "body.assessment_kind": "requirement_lint"
+    }
   },
   "okto_pulse_record_semantic_guideline_assessment_v2": {
     "destination": "REST/UI-only",
@@ -19210,13 +19252,25 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "ideation_id",
-      "skip_ambiguity_gate"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-quality-and-publish-health-transport-parity.json",
+    "rest_operations": [
+      {
+        "method": "PATCH",
+        "path": "/api/v1/ideations/{ideation_id}/ambiguity-gate-skip"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Ideation",
+      "ideation_id": "path.ideation_id",
+      "skip_ambiguity_gate": "body.skip_ambiguity_gate submitted by the operator"
+    },
+    "rest_required_fields": {
+      "body.reason": "operator's reason",
+      "body.expected_ideation_version": "current technical version",
+      "body.expected_ideation_edition": "current lifecycle edition"
+    }
   },
   "okto_pulse_start_checklist_execution": {
     "destination": "REST/UI-only",

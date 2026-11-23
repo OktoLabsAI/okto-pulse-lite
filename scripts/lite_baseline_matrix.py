@@ -1030,6 +1030,30 @@ VALIDATION_REST_ROUTES = {
     "list_task_validations": "GET:/api/v1/cards/{card_id}/validations",
     "submit_task_validation": "POST:/api/v1/cards/{card_id}/validate",
 }
+QUALITY_TRANSPORT_TEST = "inventory/r5-quality-and-publish-health-transport-parity.json"
+QUALITY_REST_ROUTES = {
+    "get_requirement_lint_preflight": (
+        "GET:/api/v1/specs/{spec_id}/requirement-lint/preflight",
+        "GET:/api/v1/specs/{spec_id}/quality-assessments/preflight",
+    ),
+    "record_requirement_lint": (
+        "POST:/api/v1/specs/{spec_id}/requirement-lint",
+        "POST:/api/v1/specs/{spec_id}/quality-assessments",
+    ),
+    "get_quality_assessment_receipt": ("GET:/api/v1/quality-assessment-receipts/{receipt_id}",),
+    "set_ideation_ambiguity_gate_skip": ("PATCH:/api/v1/ideations/{ideation_id}/ambiguity-gate-skip",),
+    "get_publish_health": ("GET:/api/v1/metrics/publish-health",),
+}
+REQUIREMENT_LINT_WRITE_ROUTE_IDS = {
+    f"api_routes:community:{route}" for route in QUALITY_REST_ROUTES["record_requirement_lint"]
+}
+QUALITY_REST_DETAILS = {
+    "get_requirement_lint_preflight": "edition-pinned Requirement Lint preflight and its alias",
+    "record_requirement_lint": "Requirement Lint submission, evaluated rule count, and cross-transport replay",
+    "get_quality_assessment_receipt": "quality receipt, findings and currentness",
+    "set_ideation_ambiguity_gate_skip": "human Ideation ambiguity control with edition and version fences",
+    "get_publish_health": "edition-mounted local publishing health and redacted projection",
+}
 PLANNING_HISTORY_TOOLS = {f"get_{kind}_history": kind for kind in ("ideation", "refinement", "spec")}
 PLANNING_SNAPSHOT_KINDS = ("ideation", "refinement")
 NATIVE_SPEC_REQUIREMENT_LISTS = {
@@ -1043,6 +1067,10 @@ COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    **{
+        name: (routes, QUALITY_REST_DETAILS[name], QUALITY_TRANSPORT_TEST)
+        for name, routes in QUALITY_REST_ROUTES.items()
+    },
     **{
         name: ((route,), "validation projections, submission and history", VALIDATION_TRANSPORT_TEST)
         for name, route in VALIDATION_REST_ROUTES.items()
@@ -1888,6 +1916,10 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "src/okto_pulse/community/api/quality_assessments.py"): (
+        "M02/K17",
+        "Accept the legacy optional evaluated rule count in both Requirement Lint REST submission paths.",
+    ),
     ("core", "tests/test_r4_imp4_gate_readiness.py"): (
         "M03/M08", "Assert the authorized Spec Validation gate admission from Review and Approved.",
     ),
@@ -3340,6 +3372,7 @@ def apply_source_delta(entry: dict) -> None:
         }
         or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
         or entry["id"] in SPEC_DEPENDENCY_REST_ROUTE_IDS
+        or entry["id"] in REQUIREMENT_LINT_WRITE_ROUTE_IDS
         or entry["id"] in {
             "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions",
             "api_routes:community:GET:/api/v1/kg/{board_id}/cognitive-readiness/items",

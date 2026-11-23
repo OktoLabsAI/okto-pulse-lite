@@ -1,0 +1,325 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A68",
+    "A81",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M08",
+    "R08",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "d3392adcaa5db46770628d7c84b992f7ef24cfe748b3b48cc99c8c738fb4f525",
+  "preceding_wheel_sha256": "6ac9238f3809ec452fe3f38fb90242830b0a60577221be80b6fb8847ff61c492",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/api/quality_assessments.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_openapi_delta": {
+    "component": "RequirementLintAssessmentInput",
+    "optional_property": "evaluated_rule_count",
+    "schema": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1.0
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Evaluated Rule Count"
+    }
+  },
+  "verification": {
+    "preceding_wheel_refuses_legacy_count": {
+      "expected_failure": true,
+      "http_status": 422,
+      "junit_sha256": "a14aab340ddd0eb535739bcdab86c71e21b890607c31338b409983e51368bc98"
+    },
+    "source_sqlite": {
+      "passed": 3,
+      "failed": 0,
+      "junit_sha256": "1d97894f69395faafd867afb118343b29f4474379fb3600276c429764fcee094"
+    },
+    "installed_sqlite_and_controls": {
+      "passed": 73,
+      "failed": 0,
+      "junit_sha256": "de12c06ab3c3b04f488d1fe8862e89235d4bbe3a6caf759dd09c655039ae45ea"
+    }
+  },
+  "runtime_observations": [
+    "Requirement Lint preflight and receipt detail match the legacy data envelope through REST. The alias selects requirement_lint explicitly.",
+    "The optional rule count determines the stored scale maximum. Omission uses the existing derived capacity. REST and legacy MCP replay the same admitted assessment. Changed count and stale head requests are refused.",
+    "Both persisted receipts retain their original scale and attribution. Returning the Spec to Draft opens a new edition and projects the earlier receipt as previous with its original contents.",
+    "The Ideation ambiguity control rejects the legacy agent attempt and a stale REST edition. The valid operator update retains Evaluating status and records its reason and edition in the audit log.",
+    "The application mounts publishing health through its edition router. Installed REST and legacy MCP return the same allowlisted local projection in disabled mode."
+  ],
+  "operations": {
+    "okto_pulse_get_requirement_lint_preflight": {
+      "rest_operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/specs/{spec_id}/requirement-lint/preflight",
+          "compared_openapi_components": [
+            "#/components/schemas/HTTPValidationError",
+            "#/components/schemas/ValidationError"
+          ],
+          "optional_request_additions": {}
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/specs/{spec_id}/quality-assessments/preflight",
+          "compared_openapi_components": [
+            "#/components/schemas/AssessmentKind",
+            "#/components/schemas/HTTPValidationError",
+            "#/components/schemas/ValidationError"
+          ],
+          "optional_request_additions": {}
+        }
+      ],
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.spec_id"
+      },
+      "rest_required_fields": {
+        "query.assessment_kind": "requirement_lint on the quality-assessments alias"
+      },
+      "legacy_required": [
+        "board_id",
+        "spec_id"
+      ],
+      "legacy_defaults": {},
+      "baseline_use_cases": [
+        "GetRequirementLintPreflightUseCase"
+      ]
+    },
+    "okto_pulse_record_requirement_lint": {
+      "rest_operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/specs/{spec_id}/requirement-lint",
+          "compared_openapi_components": [
+            "#/components/schemas/FindingAnchorType",
+            "#/components/schemas/FindingSeverity",
+            "#/components/schemas/HTTPValidationError",
+            "#/components/schemas/QualityEvidenceRefInput",
+            "#/components/schemas/QualityFindingAnchorInput",
+            "#/components/schemas/QualityFindingInput",
+            "#/components/schemas/RecordRequirementLintRequest",
+            "#/components/schemas/RecordRequirementLintResponse",
+            "#/components/schemas/RequirementLintAssessmentInput",
+            "#/components/schemas/ValidationError"
+          ],
+          "optional_request_additions": {
+            "assessment.evaluated_rule_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Evaluated Rule Count"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/specs/{spec_id}/quality-assessments",
+          "compared_openapi_components": [
+            "#/components/schemas/FindingAnchorType",
+            "#/components/schemas/FindingSeverity",
+            "#/components/schemas/HTTPValidationError",
+            "#/components/schemas/QualityEvidenceRefInput",
+            "#/components/schemas/QualityFindingAnchorInput",
+            "#/components/schemas/QualityFindingInput",
+            "#/components/schemas/RecordRequirementLintRequest",
+            "#/components/schemas/RecordRequirementLintResponse",
+            "#/components/schemas/RequirementLintAssessmentInput",
+            "#/components/schemas/ValidationError"
+          ],
+          "optional_request_additions": {
+            "assessment.evaluated_rule_count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Evaluated Rule Count"
+            }
+          }
+        }
+      ],
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.spec_id",
+        "idempotency_key": "body.idempotency_key",
+        "expected_subject_version": "body.expected_subject_version",
+        "expected_subject_edition": "body.expected_subject_edition",
+        "expected_head_revision": "body.expected_head_revision",
+        "ruleset_digest": "body.ruleset_digest",
+        "score": "body.assessment.score",
+        "summary": "body.assessment.summary",
+        "findings": "body.assessment.findings",
+        "evaluated_rule_count": "body.assessment.evaluated_rule_count"
+      },
+      "rest_required_fields": {
+        "body.assessment_kind": "requirement_lint"
+      },
+      "legacy_required": [
+        "board_id",
+        "spec_id",
+        "idempotency_key",
+        "expected_subject_version",
+        "expected_subject_edition",
+        "expected_head_revision",
+        "ruleset_digest",
+        "score",
+        "summary"
+      ],
+      "legacy_defaults": {
+        "findings": null,
+        "evaluated_rule_count": null
+      },
+      "baseline_use_cases": [
+        "RecordRequirementLintUseCase"
+      ]
+    },
+    "okto_pulse_get_quality_assessment_receipt": {
+      "rest_operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/quality-assessment-receipts/{receipt_id}",
+          "compared_openapi_components": [
+            "#/components/schemas/AssessmentStaleReason",
+            "#/components/schemas/HTTPValidationError",
+            "#/components/schemas/QualityAssessmentReceiptResponse",
+            "#/components/schemas/ValidationError"
+          ],
+          "optional_request_additions": {}
+        }
+      ],
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized receipt subject",
+        "receipt_id": "path.receipt_id"
+      },
+      "rest_required_fields": {},
+      "legacy_required": [
+        "board_id",
+        "receipt_id"
+      ],
+      "legacy_defaults": {},
+      "baseline_use_cases": []
+    },
+    "okto_pulse_set_ideation_ambiguity_gate_skip": {
+      "rest_operations": [
+        {
+          "method": "PATCH",
+          "path": "/api/v1/ideations/{ideation_id}/ambiguity-gate-skip",
+          "compared_openapi_components": [
+            "#/components/schemas/ArchitectureDesignSummary",
+            "#/components/schemas/DeliveryContext",
+            "#/components/schemas/DirectSpecDeliveryContextProvenance",
+            "#/components/schemas/HTTPValidationError",
+            "#/components/schemas/IdeationAmbiguityGateSkipUpdate",
+            "#/components/schemas/IdeationComplexity",
+            "#/components/schemas/IdeationKnowledgeSummary",
+            "#/components/schemas/IdeationQAChoiceOption",
+            "#/components/schemas/IdeationQAResponse",
+            "#/components/schemas/IdeationResponse",
+            "#/components/schemas/IdeationStatus",
+            "#/components/schemas/MockupAnnotation",
+            "#/components/schemas/RefinementStatus",
+            "#/components/schemas/RefinementSummary",
+            "#/components/schemas/ScreenMockup",
+            "#/components/schemas/SpecDeliveryContextProvenance",
+            "#/components/schemas/SpecStatus",
+            "#/components/schemas/SpecSummary",
+            "#/components/schemas/StoryIdeationLinkResponse",
+            "#/components/schemas/StoryStatus",
+            "#/components/schemas/StorySummary",
+            "#/components/schemas/ValidationError"
+          ],
+          "optional_request_additions": {}
+        }
+      ],
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Ideation",
+        "ideation_id": "path.ideation_id",
+        "skip_ambiguity_gate": "body.skip_ambiguity_gate submitted by the operator"
+      },
+      "rest_required_fields": {
+        "body.reason": "operator's reason",
+        "body.expected_ideation_version": "current technical version",
+        "body.expected_ideation_edition": "current lifecycle edition"
+      },
+      "legacy_required": [
+        "board_id",
+        "ideation_id",
+        "skip_ambiguity_gate"
+      ],
+      "legacy_defaults": {},
+      "baseline_use_cases": []
+    },
+    "okto_pulse_get_publish_health": {
+      "rest_operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/metrics/publish-health",
+          "compared_openapi_components": [],
+          "optional_request_additions": {}
+        }
+      ],
+      "rest_field_mapping": {},
+      "rest_required_fields": {},
+      "legacy_required": [],
+      "legacy_defaults": {},
+      "baseline_use_cases": [
+        "AuthorizeOperationUseCase"
+      ]
+    }
+  },
+  "retained_quality_findings": {
+    "method": "GET",
+    "path": "/api/v1/quality-assessment-receipts/{receipt_id}/findings",
+    "compared_openapi_components": [
+      "#/components/schemas/AssessmentKind",
+      "#/components/schemas/AssessmentSubjectType",
+      "#/components/schemas/FindingAnchorType",
+      "#/components/schemas/FindingLifecycle",
+      "#/components/schemas/FindingSeverity",
+      "#/components/schemas/HTTPValidationError",
+      "#/components/schemas/PageEnvelope_QualityFindingResponse_",
+      "#/components/schemas/QualityEvidenceRefResponse",
+      "#/components/schemas/QualityFindingAnchorResponse",
+      "#/components/schemas/QualityFindingResponse",
+      "#/components/schemas/ValidationError"
+    ],
+    "optional_request_additions": {}
+  },
+  "crosswalk_counts": {
+    "CHECKPOINT": 274,
+    "PENDING": 8,
+    "PASS": 8
+  }
+}

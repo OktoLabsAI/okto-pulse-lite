@@ -397,6 +397,20 @@ receipt data. Task submission, Task history and paged Spec history use
 their native REST routes.
 [Field mappings and transport evidence](../inventory/r5-validation-transport-parity.json).
 
+## Quality and publishing health
+
+Requirement Lint preflight, writing and receipt lookup use native REST.
+The write sends `assessment_kind=requirement_lint` and nests the score,
+summary, findings and optional `evaluated_rule_count` under `assessment`.
+The optional count reaches the original scale and idempotency calculation.
+It is available through both existing write routes. The preflight alias
+requires `assessment_kind=requirement_lint` as a query parameter.
+
+The human Ideation ambiguity control takes the legacy flag with a reason
+and the current version and edition. Local publishing health uses the
+edition's parameterless REST endpoint and its redacted projection.
+[Field mappings and transport evidence](../inventory/r5-quality-and-publish-health-transport-parity.json).
+
 ## Planning history and snapshots
 
 The three planning history tools use `pulse_read` with `profile=history`.

@@ -957,8 +957,18 @@ readiness and the permission-filtered submission fence. The Lite workflow
 uses that fence and the planning manifest to submit validation and start
 execution. Task validation detail uses the public review projection.
 The native REST submission and history routes preserve review attribution,
-replay and the stored result. A44 has 13 rows pending.
+replay and the stored result.
 [Validation transport evidence](inventory/r5-validation-transport-parity.json).
+
+The two Requirement Lint REST writers accept the legacy optional rule
+count and retain the derived default. SQLite integration verifies the
+stored scale, the unchanged original receipt when the Spec advances
+edition, cross-transport replay and stale-head rejection. The human
+Ideation exception preserves its edition fence and audit reason. The
+edition-mounted local publishing health route matches the redacted
+legacy projection. All 73 focused installed tests passed.
+A44 has eight rows pending.
+[Quality and publish-health evidence](inventory/r5-quality-and-publish-health-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies
